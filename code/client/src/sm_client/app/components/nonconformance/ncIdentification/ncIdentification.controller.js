@@ -1,4 +1,4 @@
-// LINT_TAG 685D5A9C823F1336B8F118153FFFA6063F270241E2D4F7996F1248CF45B174EE
+// LINT_TAG AB6D913D883D30F34D2892E672ED773C6C17CE2EF37D83B9D81CA033F98CEFAF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4234,7 +4234,9 @@ class NcIdentificationController extends NonconformanceController {
         }
         if (this.domain.isNcCreating || this.dataService.childNcCreating) {
             this.ncRecord.ncInspector = this.userData.loginId;
-            this.ncRecord.ncDateCreat = this.getCurrentDate();
+            this.dataService.getCurrentDBTime().then(result => {
+                this.ncRecord.ncDateCreat = result.data.currentDate;
+            });
             if (this.userData.restrictCustomer) {
                 this.ncRecord.customerNumber = this.userData.restrictCustomer;
             }

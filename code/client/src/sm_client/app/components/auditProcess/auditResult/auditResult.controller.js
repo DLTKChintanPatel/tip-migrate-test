@@ -1,4 +1,4 @@
-// LINT_TAG DD0648154A5ED6B9F658A55DBC3DDD6182EE84C83B5FF38961FE64C472EC9872
+// LINT_TAG 100BBFFEE43559DF9286046BD5245AFC9C745C40170942DADC5F9270EFB3C58
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -1584,9 +1584,6 @@ class AuditResultController extends AuditProcessController {
         amRecord.auditStatus = 'C';
         amRecord.lastEscLoginid = null;
         amRecord.nextEscDate = null;
-        if (amRecord.dateCompleted == null) {
-            amRecord.dateCompleted = this.frmtDateDetailedToDate(new Date(), true);
-        }
         amRecord.inspBy = this.userData.loginId;
         amRecord.auditPerformedBy = this.uiDataSource.auditPerformedBy || this.userData.loginId;
         amRecord.inspBy = this.userData.loginId;

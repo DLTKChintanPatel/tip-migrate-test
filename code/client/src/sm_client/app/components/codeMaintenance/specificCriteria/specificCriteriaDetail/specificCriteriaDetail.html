@@ -838,7 +838,7 @@
                     </div>
                     <div class="col-sm-6">
                         <label ng-attr-title="{{vm.vari[0].DATE_EXPIRES}}">{{vm.vari[0].DATE_EXPIRES }}</label>
-                        <input type="date" ng-model="vm.dateExpires" ng-disabled="vm.isScreenReadOnly || vm.dateExpiresDisable" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"
+                        <input type="date" ng-model="vm.critRecord.dateExpires" ng-disabled="vm.isScreenReadOnly || vm.dateExpiresDisable" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"
                         ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].DATE_EXPIRES, 'Date_Expires', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:70')"/>                
                     </div>
                 </div>       
