@@ -905,7 +905,7 @@ public class ComplaintHandlingReportService {
         businessUnitList.add(req.getBusinessUnit());
         ChIdentification chRecord = chData.getChRecord();
         ChType chType = chTypeDAO.getChType(chRecord.getChType(),chRecord.getChTypeRev(),businessUnitList);
-        timeZoneConvertService.convertTimeZoneForChIdentification(chRecord);
+        chRecord = timeZoneConvertService.convertTimeZoneForChIdentification(chRecord);
 
         String webAppContextPath = context.getRealPath("");
         String fileForLabels =
@@ -1245,7 +1245,7 @@ public class ComplaintHandlingReportService {
         ProcessReportDTO approvalData = new ProcessReportDTO();
         if ("T".equals(rptTemplate.getShowApprovals())) {
             List<ChAppr> chApprList = chData.getChApprovals();
-            timeZoneConvertService.convertTimeZoneForChAppr(chApprList);
+            chApprList = timeZoneConvertService.convertTimeZoneForChAppr(chApprList);
 
             ProcessRepSectDTO sect = new ProcessRepSectDTO();
             approvalData.setSectContent1(sect);
@@ -1324,7 +1324,7 @@ public class ComplaintHandlingReportService {
 
         //CH Action History Data
         List<ChAging> actionList = complaintHandlingDAO.reportActionHistory(chRecord.getChsn(), chRecord.getBusinessUnit());
-        timeZoneConvertService.convertTimeZoneForChAging(actionList);
+        actionList = timeZoneConvertService.convertTimeZoneForChAging(actionList);
         JRBeanCollectionDataSource chActionHistoryDataSource = new JRBeanCollectionDataSource(actionList);
 
         // params for report

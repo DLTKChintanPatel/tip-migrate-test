@@ -929,7 +929,7 @@ public class CorrectiveActionReportService {
          */
 
         List<CalineD> calineList = calineDDAO.getCalineDForCa(session, caRecord.getBusinessUnit(), caRecord.getCasn());
-        timeZoneConvertService.convertTimeZoneForCaLine(calineList);
+        calineList = timeZoneConvertService.convertTimeZoneForCaLine(calineList);
         for (CalineD caLetter : calineList) {
             ProcessReportDTO letter = new ProcessReportDTO();
             letter.setLetter(caLetter.getCaLetter());

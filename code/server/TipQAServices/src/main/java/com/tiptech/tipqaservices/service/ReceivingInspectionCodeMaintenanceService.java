@@ -2393,7 +2393,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(session, request.getBusinessUnit());
         /* Fetching All Ri Records */
         List<RiRecord> riRecords = getRiRecords(request.getRisnList(), businessUnitList);
-        timeZoneConvertService.convertTimeZoneForRiRecords(riRecords);
+        riRecords = timeZoneConvertService.convertTimeZoneForRiRecords(riRecords);
 
         /* Convert List to JRBeanCollectionDataSource */
         JRBeanCollectionDataSource itemsJRBean = new JRBeanCollectionDataSource(riRecords);
