@@ -1,4 +1,4 @@
-// LINT_TAG 551D2C19537A3E357CA2BB066794C839F44FFA064AB49C95876C632BEA192E39
+// LINT_TAG 835600F891B1413BA854B8CF1AEDD83DD1B097C7D2F6925B69BF672F7B5FEFEE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2612,15 +2612,32 @@ public class InterfaceToTipQaDataService {
                         }
                     }
                 }
+
+                GItemMaster itemMaster = stgItemMasterDAO.getItemMaster(businessUnit,
+                        stgItemMaster.getPartNumber());
+                newRecord = !(itemMaster.getGItemMasterPk() > 0L);
+                if(newRecord) {
+                    // validate mbu/cbu record does not exist
+                    List<GItemMaster> validationList =  stgItemMasterDAO.getItemMasterListFromAllCBUByPn(businessUnitService.getChildParentBusinessUnitList(businessUnit), stgItemMaster.getPartNumber());
+                    if(validationList != null && validationList.size() > 0) {
+                        //If new record and list returns records then exists in child or parent bu.
+                        updateItemMaster = false;
+                        saveResult = false;
+                        errorMessage = "A duplicate Part Number: " + stgItemMaster.getPartNumber() + " already exists in the database as MBU/LBU record.";
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, errorMessage,
+                                logs);
+                    }
+                }
+
                 if(updateItemMaster) {
 
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, uniqueIndentifier, logs);
                     String[] propertiesToSkip = null;
 
-                    GItemMaster itemMaster = stgItemMasterDAO.getItemMaster(businessUnit,
-                            stgItemMaster.getPartNumber());
+//                    GItemMaster itemMaster = stgItemMasterDAO.getItemMaster(businessUnit,
+//                            stgItemMaster.getPartNumber());
                     SnSetup snSetup = stgWorkOrderDAO.getSnSetup(businessUnit);
-                    newRecord = !(itemMaster.getGItemMasterPk() > 0L);
+                    //newRecord = !(itemMaster.getGItemMasterPk() > 0L);
                     itemMaster.setRStatus("A");
                     if ("D".equals(stgItemMaster.getTransType()) && !newRecord) {
                         itemMaster.setRStatus("I");  //Inactivate the itemMaster in main table
