@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 12/13/2021
+       date: 12/14/2021
    versions: 10.0.0.16
       issue: TWJ-6426
        desc: Update CA_TYPE_EXT, CA_TYPE_EXT_HIST set FORCE_ACTION_DUE_DATE to F for NULL data
@@ -10,7 +10,7 @@
 */
 
 DECLARE @filename varchar(10)
-select @filename = 'm211213a'
+select @filename = 'm211214a'
 DECLARE @res int
 
 DECLARE @ex int
