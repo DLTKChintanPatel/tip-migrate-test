@@ -1,10 +1,11 @@
-// LINT_TAG 21F78A828C25B8040B54116DCC4D0D544B85B43261FE294488011326FC1A84A7
+// LINT_TAG 8A3473B1DB8C7DAAEB548F60870F463479DCF8E70160D5B6DA11A2CBEC36E91F
 package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
@@ -20,8 +21,8 @@ public class SaveInspectionRowRequestDTO extends UserLoginResponseDTO {
     private BigDecimal qtyRejected;
     private BigDecimal qtyMrb;
     private String whoModified;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date dateModified;
     //private long revision;
     private String hostOrderNumber;
@@ -42,8 +43,8 @@ public class SaveInspectionRowRequestDTO extends UserLoginResponseDTO {
     private boolean remarksUpdated;
     private Long inspectorAttachment;
 
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateInsp;
     private String country;
     private String additionalChanges;
