@@ -411,8 +411,12 @@ public class TimeZoneConvertService {
         String [] fields = {"scheduleDate", "dateOrgPromised"};
         List<SrReceiver> receiverListWithUpdatedTimeZone = new ArrayList<>();
         for(SrReceiver srReceiver : srReceiverList) {
-            convertToBuTimeZoneForObject(srReceiver, fields, timeZoneId);
+            SrReceiver copiedReceiver = new SrReceiver();
+            BeanUtils.copyProperties(srReceiver, copiedReceiver);
+            convertToBuTimeZoneForObject(copiedReceiver, fields, timeZoneId);
+            receiverListWithUpdatedTimeZone.add(copiedReceiver);
         }
+        return receiverListWithUpdatedTimeZone;
     }
 
     public void convertTimeZoneForTravelerIPDto(List<WorkOrderTravelerInProcessInspectionDTO> travelerIpDto) throws Exception {
