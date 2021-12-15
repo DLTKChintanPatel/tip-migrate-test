@@ -36,7 +36,7 @@
       </column>
     </property>
     <property name="lifeLimited" type="string">
-      <column length="1" name="LIFE_LIMITED"/>
+      <column length="1" name="LIFE_LIMITED" not-null="true" default="'F'"/>
     </property>
     <property name="lifeLimit" type="big_decimal">
       <column name="LIFE_LIMIT" precision="14" scale="4">
