@@ -1,4 +1,4 @@
-// LINT_TAG D8E15B2C8189B67DBC192A1079D74BBA57754BE5AFFE453C995F14E780274D05
+// LINT_TAG FCD1BF7ACAD8838BB773FA4ACC22434422EAB0F26111EB9C1CA222F33147949E
 'use strict';
 import $log from 'hlog';
 import StandardDispositionController from '../standardDisposition.controller';
@@ -89,8 +89,10 @@ class StandardDispositionFormViewController extends StandardDispositionControlle
             };
             self.standardDispositionAttachSettings.attachmentGrp = 0;
             self.standardDispositionAttachSettings.businessUnit = self.userData.businessUnit;
+            self.standardDispositionAttachSettings.isViewOnly = false;
             self.dispositionDmAttachSettings.attachmentGrp = 0;
             self.dispositionDmAttachSettings.businessUnit = self.userData.businessUnit;
+            self.dispositionDmAttachSettings.isViewOnly = false;
             self.memoTextEdited = false;
             self.memoText = "";
             // self.resetAttach();
@@ -144,8 +146,10 @@ class StandardDispositionFormViewController extends StandardDispositionControlle
         this.record = angular.copy(this.domain.currentSelectedRecord);
         this.standardDispositionAttachSettings.attachmentGrp = this.record.attachmentGrp;
         this.standardDispositionAttachSettings.businessUnit = this.record.businessUnit;
+        this.standardDispositionAttachSettings.isViewOnly = this.isMemoViewOnly();
         this.dispositionDmAttachSettings.attachmentGrp = this.record.attachmentGrpTemplate;
         this.dispositionDmAttachSettings.businessUnit = this.record.businessUnit;
+        this.dispositionDmAttachSettings.isViewOnly = this.isMemoViewOnly();
         this.memoTextEdited = false;
         if (this.record.standDispMtsn && this.record.standDispMtsn > 0) {
             let params = {

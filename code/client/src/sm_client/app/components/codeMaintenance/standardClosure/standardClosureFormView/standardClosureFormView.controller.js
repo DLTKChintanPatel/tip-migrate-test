@@ -1,4 +1,4 @@
-// LINT_TAG 3309A32D92AD33EBD7520CA473A5EE00E286AB2D3BA2E89B85990F783912FA82
+// LINT_TAG 12CA56056578BA5A8F3B3A668ED865A6CDA63087DE2454D4F1BFC3A11A62DDC4
 'use strict';
 import $log from 'hlog';
 import StandardClosureController from '../standardClosure.controller';
@@ -90,8 +90,10 @@ class StandardClosureFormViewController extends StandardClosureController {
             self.memoTextEdited = false;
             self.standardClosureAttachSettings.attachmentGrp = 0;
             self.standardClosureAttachSettings.businessUnit = self.userData.businessUnit;
+            self.standardClosureAttachSettings.isViewOnly = false;
             self.closureDmAttachSettings.attachmentGrp = 0;
             self.closureDmAttachSettings.businessUnit = self.userData.businessUnit;
+            self.closureDmAttachSettings.isViewOnly = false;
             // self.resetAttach();
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
@@ -142,8 +144,10 @@ class StandardClosureFormViewController extends StandardClosureController {
         this.record = angular.copy(this.domain.currentSelectedRecord);
         this.standardClosureAttachSettings.attachmentGrp = this.record.attachmentGrp;
         this.standardClosureAttachSettings.businessUnit = this.record.businessUnit;
+        this.standardClosureAttachSettings.isViewOnly = this.isMemoTextViewOnly();
         this.closureDmAttachSettings.attachmentGrp = this.record.attachmentGrpTemplate;
         this.closureDmAttachSettings.businessUnit = this.record.businessUnit;
+        this.closureDmAttachSettings.isViewOnly = this.isMemoTextViewOnly();
         this.memoTextEdited = false;
         if (this.record.standCloseMtsn && this.record.standCloseMtsn > 0) {
             let params = {

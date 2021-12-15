@@ -1,9 +1,9 @@
-// LINT_TAG C31CF0277EE794DE6B6E081D2EBAFDEEE1B970DE30748A4B16C35F80B0D24C75
+// LINT_TAG 256D20B99B6953BD8313E377C2F00C4D1B265523FD628FF506879B2F1E326294
 'use strict';
 import $log from 'hlog';
 import StandardClosureController from '../standardClosure.controller';
 import GridController from './../../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from './../../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring, getAllSortOptions } from './../../../grid/grid.controller';
 
 class StandardClosureListController extends StandardClosureController {
     constructor(standardClosureListService, dataService, $state, standardclosuredomain, $stateParams, $q, $scope, $location, $timeout, standardclosureservice) {
