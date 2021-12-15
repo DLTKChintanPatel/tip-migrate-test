@@ -34,8 +34,8 @@ BEGIN
 	BEGIN
 		Execute Immediate 'ALTER TABLE RSK_RECORD_HIST MODIFY ALTERNATE VARCHAR2(60 CHAR)';
       EXCEPTION
-        WHEN table_not_exists THEN
-          NULL;
+        WHEN table_not_exists THEN NULL;
+        WHEN column_not_exists THEN NULL;
     END;
 	
     -- ----------------------------------------------------------------------
