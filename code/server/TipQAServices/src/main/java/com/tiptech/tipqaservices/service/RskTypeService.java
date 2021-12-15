@@ -1,4 +1,4 @@
-// LINT_TAG 7F14C2B2AA34D13D9CCB6A6B4A9E6B6D0FDC1196768660AFD1942408F309DBA3
+// LINT_TAG 9791F797C4A0A49B6E02230370F8430470840CEC3330B8F88A2A0E5EB0763440
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,9 +7,11 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
+import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
 import com.tiptech.tipqadatamodel.dao.RskTypeDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.domain.CaType;
+import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.RskApprovals;
 import com.tiptech.tipqadatamodel.domain.RskRecord;
 import com.tiptech.tipqadatamodel.domain.RskType;
@@ -98,6 +100,9 @@ public class RskTypeService {
 
     @Autowired
     private CaTypeDAO caTypeDAO;
+
+    @Autowired
+    private GApprovalGroupsDAO gApprovalGroupsDAO;
 
 
 //    @Autowired
@@ -242,6 +247,11 @@ public class RskTypeService {
             }
         } else if (isNull(rskTypeDAO.getRskApprovalsByPk(approvalRecord.getRskApprovalsPk()))) {
             response.setMessage("RSK_TYPE_APPR_GROUP_REL_NOT_FOUND");
+            return response;
+        }
+        GApprGroups gApprGroups = gApprovalGroupsDAO.getGApprovalGroups(businessUnitList, approvalRecord.getGroupId());
+        if (isNull(gApprGroups)) {
+            response.setMessage("PLEASE_ENTER_VALID_APPROVAL_GROUP");
             return response;
         }
         Date now = dateUtils.getCurrentUTCDate();

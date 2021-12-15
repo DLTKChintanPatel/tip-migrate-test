@@ -1,4 +1,4 @@
-// LINT_TAG 32FC00E7B9C1DDB139C5916B9454573206B7905436D1995E8548F6CDF8549DF1
+// LINT_TAG 914724A9D3F4630F6CD583A939267C2F4FCCF0148B4283190141269BCE97A07
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1978,7 +1978,7 @@ public class ReceivingInspectionCodeMaintenanceService {
                             criteria.setResultMtsn(0L);
                         }
                         String resultComment = getMemoHtmlForRI(criteria.getResultMtsn(), measure.getBusinessUnit());
-                        String instructionComment = getMemoHtmlForRiInstruction(criteria.getInstMtsn(), measure.getBusinessUnit(), criteria.getCritCode(), criteria.getCritRev(), measure.getCritSn(), measure.getCritType(), riSetup.getReqCritApproval());
+                        String instructionComment = getMemoHtmlForRiInstruction(criteria.getInstMtsn(), measure.getOriginatingBusinessUnit(), criteria.getCritCode(), criteria.getCritRev(), measure.getCritSn(), measure.getCritType(), riSetup.getReqCritApproval());
                         criteria.setResultCommentsDTO(utilService.getMemoTextForReportDTO(resultComment));
                         criteria.setInstructionCommentsDTO(utilService.getMemoTextForReportDTO(instructionComment));
                         if (criteria.getResultAttachmentGrp() != 0) {
