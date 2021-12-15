@@ -1,4 +1,4 @@
-// LINT_TAG A19B1326878EBE801E14E921F6FC2BE3998E2992C50116ADE73E9097CEE411A2
+// LINT_TAG 6A564291D8E5419CA73954F511DA247AD8E13AC77B940602A4D82A00BED2BA96
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -1266,7 +1266,7 @@ public class AdvProductQualityService extends BaseDAO {
         ApqTaskPlanListResponseDTO response = new ApqTaskPlanListResponseDTO();
         ApqRecord apqRecord = advProductQualityDAO.getApqRecordByApqSn(req.getApqsn(), req.getRecordBusinessUnit());
         List<String> businessUnitList = new ArrayList<>();
-        businessUnitList.add(req.getBusinessUnit());
+        businessUnitList = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
         ApqTypeHist apqType = apqTypeDAO.getApqTypeHist(apqRecord.getApqType(), apqRecord.getTypeRev(), businessUnitList);
         List<ApqTaskPlanDTO> apqTaskPlans = req.getApqTaskPlans();
         List<ApqTaskPlan> apqTaskPlansFromDB = apqTaskPlanDAO.getApqTaskPlanListByApqsn(apqRecord.getBusinessUnit(), apqRecord.getApqsn());

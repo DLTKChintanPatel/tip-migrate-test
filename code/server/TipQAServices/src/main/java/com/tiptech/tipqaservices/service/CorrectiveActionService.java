@@ -1,4 +1,4 @@
-// LINT_TAG 35DA5406CBE2715504110544C6AFB41BCF8807770A8EC1385E58AE9D795FEF31
+// LINT_TAG 5FBFED1ADF813429A5FDAD18755E9746FA89483EB24DAFA964EB6D992B952BE7
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2857,7 +2857,7 @@ public class CorrectiveActionService extends BaseDAO {
     public CaTypesResponseDTO getCATypesToGenerateCAFromAM(CaTypesForAmRequestDTO request) throws Exception {
         CaTypesResponseDTO response = new CaTypesResponseDTO();
 
-        List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+        List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         AmType amTypeRecord = auditDAO.getAmType(request.getAmType(), request.getAmTypeRev(), buList);
         List<String> caListBySecurityGrp = securityDAO.getUserCATypesCreate(userInfo.getBusinessUnit(), buList, userInfo.getSecurityGroups());
         List<String> caTypesFromAmType = new ArrayList<>();
@@ -2869,7 +2869,7 @@ public class CorrectiveActionService extends BaseDAO {
         }
 
         if (amTypeRecord.getUseTypeToCaTypeRel().equals("T")) {
-            caTypesFromAmType = auditDAO.getCaTypesBasedOnAmType(request.getAmType(), userInfo.getBusinessUnit());
+            caTypesFromAmType = auditDAO.getCaTypesBasedOnAmType(request.getAmType(), buList);
         }
         if (caTypesFromAmType != null && !caTypesFromAmType.isEmpty()) {
             for (int i = 0; i < caListBySecurityGrp.size(); i++) {

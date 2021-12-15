@@ -1,4 +1,4 @@
-// LINT_TAG 63B2C3F902E17BA423C53BAEB6E0F82FF06342288B374F314A27DD881AA1408F
+// LINT_TAG 6733B415D028AD58F2879A6FC3C458F65225FF275E43193E5016C759A64AFCFB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -326,13 +326,13 @@ public class AuditDAO extends BaseDAO{
         return amRecord; 
     }
     
-    public List<String> getCaTypesBasedOnAmType(String amType, String businessUnit){
-        String sql = " SELECT CA_TYPE FROM AM_TYPE_CA_TYPE_REL WHERE AM_TYPE = :amType AND BUSINESS_UNIT = :businessUnit";
+    public List<String> getCaTypesBasedOnAmType(String amType, List<String> businessUnits){
+        String sql = " SELECT CA_TYPE FROM AM_TYPE_CA_TYPE_REL WHERE AM_TYPE = :amType AND BUSINESS_UNIT IN (:businessUnits)";
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql);
         query.setParameter("amType", amType);
-        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("businessUnits", businessUnits);
         
         List<String> caTypes = query.list();
         return caTypes; 
