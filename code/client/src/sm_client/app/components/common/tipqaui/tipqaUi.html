@@ -178,11 +178,11 @@
 			<div class="col-sm-12">
 				<div class="row">
 					<div class="col-sm-4">
-						<input type="checkbox" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-disabled="vm.element.isReadOnly" ng-true-value="'T'" ng-false-value="'F'" ng-click="vm.element.ngClickEvent()" ng-attr-title="{{vm.vari[0].INTERVAL_CONTROLLED_ITEM}}">
+						<input type="checkbox" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-disabled="vm.element.isReadOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.element.ngClickEvent()" ng-attr-title="{{vm.vari[0].INTERVAL_CONTROLLED_ITEM}}">
 						<label>{{vm.lang.INTERVAL_CONTROLLED_ITEM}}</label>
 					</div>
 					<div class="col-sm-4">
-						<input type="checkbox" ng-model="vm.element.dataSource[vm.element.bindValue2]" ng-disabled="!vm.element.isAvailableForMtbfReportingEnabled || vm.element.isReadOnly" ng-true-value="'T'" ng-click="vm.element.ngClickEvent()" ng-false-value="'F'" ng-attr-title="{{vm.vari[0].AVAILABLE_FOR_MTBF_REPORTING}}">
+						<input type="checkbox" ng-model="vm.element.dataSource[vm.element.bindValue2]" ng-disabled="!vm.element.isAvailableForMtbfReportingEnabled || vm.element.isReadOnly" ng-true-value="'T'" ng-change="vm.element.ngClickEvent()" ng-false-value="'F'" ng-attr-title="{{vm.vari[0].AVAILABLE_FOR_MTBF_REPORTING}}">
 						<label>{{vm.lang.AVAILABLE_FOR_MTBF_REPORTING}}</label>
 					</div>
 					<div class="col-sm-4">
@@ -653,7 +653,7 @@
 	<div class="row form-inline">
 		<div class="col-sm-12" style="margin-top:31px; margin-bottom:1px" ng-class="{'required-field2': vm.element.drawRedBorder || vm.element.isRequired}" >
 			<tipqa-ui-label element="vm.element" lang="vm.lang" parent-selector=".col-sm-12" class="tipui-checkbox-label tipui-label" ng-class="{'tipui-checkbox-label-required':vm.element.isRequired}" sibling-selector-to-negate="#{{vm.element.id}}" extra-space="{{vm.element.isRequired ? '12': '0'}}"></tipqa-ui-label><span ng-show="vm.element.isRequired" class="required">*</span>
-			<input id="{{vm.element.id}}" type="checkbox" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-readonly="vm.element.isReadOnly" ng-disabled="vm.element.isReadOnly || vm.element.isDisabled" ng-click="vm.element.ngClickEvent(vm.element)" ng-change="vm.element.ngChangeEvent()" ng-true-value="'T'" ng-false-value="'F'" ng-focus="vm.helpModalListener(vm.element.displayLabelID, vm.element.helpdoc_key, vm.element.helpdoc_key)" ng-click="vm.element.ngClickEvent()"/>
+			<input id="{{vm.element.id}}" type="checkbox" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-readonly="vm.element.isReadOnly" ng-disabled="vm.element.isReadOnly || vm.element.isDisabled" ng-change="vm.element.ngChangeEvent(); vm.element.ngClickEvent(vm.element); vm.element.ngClickEvent();" ng-true-value="'T'" ng-false-value="'F'" ng-focus="vm.helpModalListener(vm.element.displayLabelID, vm.element.helpdoc_key, vm.element.helpdoc_key)"/>
 			<div style="float: right;" ng-if="vm.element.typeCodeSetup" ng-class="{'div-not-active': vm.element.isViewOnlyUser }" ng-include="'./app/common/html/global/validationSetup.html'"></div>
 		</div>
 	</div>
@@ -678,7 +678,7 @@
 <div ng-if="vm.element.elementType == 'uicheckbox'" ng-show="vm.element.isVisible">
 	<div class="row form-inline">
 		<div class="col-sm-12" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" >
-			<input id="{{vm.element.id}}" type="checkbox" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-disabled="vm.element.isReadOnly || vm.element.isDisabled" ng-click="vm.element.ngClickEvent(vm.element)" ng-change="vm.element.ngChangeEvent()" ng-true-value="'T'" ng-false-value="'F'"/>
+			<input id="{{vm.element.id}}" type="checkbox" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-disabled="vm.element.isReadOnly || vm.element.isDisabled" ng-change="vm.element.ngChangeEvent(); vm.element.ngClickEvent(vm.element);" ng-true-value="'T'" ng-false-value="'F'"/>
 			<tipqa-ui-label element="vm.element" lang="vm.lang" parent-selector=".col-sm-12" class="tipui-checkbox-label tipui-label" sibling-selector-to-negate="#{{vm.element.id}}"></tipqa-ui-label><span ng-show="vm.element.isRequired" class="required">*</span>
 		</div>
 	</div>
@@ -943,7 +943,7 @@
 				ng-class="{'active':vm.element.forceRequired == true, 'inactive':vm.element.forceRequired == false}" style="position: absolute; font-size: 90%; margin-left: -13px;" title="Required - Required Parameter"></i> -->
 			<label ng-mouseenter="vm.element.labelMouseEnterEvent()" ng-mouseleave="vm.element.labelMouseLeaveEvent()">{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
 			<span style="float: right;" ng-if="vm.element.typeCodeSetup" ng-class="{'div-not-active': vm.element.isViewOnlyUser }" ng-include="'./app/common/html/global/validationSetup.html'"></span>
-			<input id="{{vm.element.id}}" type="checkbox" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-readonly="vm.element.isReadOnly" ng-disabled="vm.element.isReadOnly || vm.element.isDisabled" ng-click="vm.element.ngClickEvent(vm.element)" ng-change="vm.element.ngChangeEvent()" ng-true-value="'T'" ng-false-value="'F'" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}"/>
+			<input id="{{vm.element.id}}" type="checkbox" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-readonly="vm.element.isReadOnly" ng-disabled="vm.element.isReadOnly || vm.element.isDisabled" ng-change="vm.element.ngChangeEvent(); vm.element.ngClickEvent(vm.element);" ng-true-value="'T'" ng-false-value="'F'" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}"/>
 		<!-- </div> -->
 	</span>
 </span>
@@ -969,7 +969,7 @@
 		<!-- <div class="col-sm-12" style="margin-top:31px; margin-bottom:1px" ng-class="{'required-field': vm.element.drawRedBorder}" > -->
 			<label ng-mouseenter="vm.element.labelMouseEnterEvent()" ng-mouseleave="vm.element.labelMouseLeaveEvent()">{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
 			<span style="float: right;" ng-if="vm.element.typeCodeSetup" ng-class="{'div-not-active': vm.element.isViewOnlyUser }" ng-include="'./app/common/html/global/validationSetup.html'"></span>
-			<input id="{{vm.element.id}}" type="checkbox" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-readonly="vm.element.isReadOnly" ng-disabled="vm.element.isReadOnly || vm.element.isDisabled" ng-click="vm.element.ngClickEvent(vm.element)" ng-change="vm.element.ngChangeEvent()" ng-true-value="vm.element.trueValue" ng-false-value="vm.element.falseValue"/>
+			<input id="{{vm.element.id}}" type="checkbox" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-readonly="vm.element.isReadOnly" ng-disabled="vm.element.isReadOnly || vm.element.isDisabled" ng-change="vm.element.ngChangeEvent(); vm.element.ngClickEvent(vm.element);" ng-true-value="vm.element.trueValue" ng-false-value="vm.element.falseValue"/>
 		<!-- </div> -->
 	</span>
 </span>

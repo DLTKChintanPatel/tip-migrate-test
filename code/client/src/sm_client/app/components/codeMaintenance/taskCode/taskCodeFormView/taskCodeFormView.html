@@ -53,7 +53,7 @@
             </div>
         </div>
     </div>
-    <fieldset ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.rstatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit">
+    <fieldset>
         <div class="row">
             <div class="col-md-8 col-sm-12">
                 <div class="tipitem margin-betn-divs">
@@ -62,6 +62,7 @@
                         <div class="col-md-6">
                             <div style="margin-left:120px">
                                 <input type="radio" value="N" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.preventPriorTaskEditSeq"
+                                ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.rstatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit"
                                 ng-focus="vm.helpModalListener(vm.vari[0].NO_RESTRICTION, 'Prevent_Task_Editing_if', '50bfcaf5f112d743939823519f850e3706c07492f328457eac4ccbb2f2e97b81:6')" />
                                 <label>{{vm.vari[0].NO_RESTRICTION}}</label>
                             </div>
@@ -69,6 +70,7 @@
                         <div class="col-md-6">
                             <div style="margin-left:50px">
                                 <input type="radio" value="W" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.preventPriorTaskEditSeq"
+                                ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.rstatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit"
                                 ng-focus="vm.helpModalListener(vm.vari[0].WAITING_CLOSURE_WCL, 'Prevent_Task_Editing_if', '50bfcaf5f112d743939823519f850e3706c07492f328457eac4ccbb2f2e97b81:7')" />
                                 <label>{{vm.vari[0].WAITING_CLOSURE_WCL}}</label>
                             </div>
@@ -78,6 +80,7 @@
                         <div class="col-md-6">
                             <div style="margin-left:120px">
                                 <input type="radio" value="D" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.preventPriorTaskEditSeq"
+                                ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.rstatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit"
                                 ng-focus="vm.helpModalListener(vm.vari[0].WAITING_DISPOSITION_WD, 'Prevent_Task_Editing_if', '50bfcaf5f112d743939823519f850e3706c07492f328457eac4ccbb2f2e97b81:8')" />
                                 <label>{{vm.vari[0].WAITING_DISPOSITION_WD}}</label>
                             </div>
@@ -85,6 +88,7 @@
                         <div class="col-md-6">
                             <div style="margin-left:50px">
                                 <input type="radio" value="B" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.preventPriorTaskEditSeq"
+                                ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.rstatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit"
                                 ng-focus="vm.helpModalListener(vm.vari[0].BOTH, 'Prevent_Task_Editing_if', '50bfcaf5f112d743939823519f850e3706c07492f328457eac4ccbb2f2e97b81:9')" />
                                 <label>{{vm.vari[0].BOTH}}</label>
                             </div>
@@ -98,6 +102,7 @@
                     <div class="row">
                         <div class="col-md-12">
                             <input type="radio" value="T" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.taskPlanType"
+                            ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.rstatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit"
                             ng-focus="vm.helpModalListener(vm.vari[0].TASK_ONLY, 'Task_Plan_Type', '50bfcaf5f112d743939823519f850e3706c07492f328457eac4ccbb2f2e97b81:10')"/>
                             <label>{{vm.vari[0].TASK_ONLY}}</label>
                         </div>
@@ -105,6 +110,7 @@
                     <div class="row">
                         <div class="col-md-12">
                             <input type="radio" value="I" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.taskPlanType"
+                            ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.rstatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit"
                             ng-focus="vm.helpModalListener(vm.vari[0].INSPECTION_ONLY, 'Task_Plan_Type', '50bfcaf5f112d743939823519f850e3706c07492f328457eac4ccbb2f2e97b81:11')" />
                             <label>{{vm.vari[0].INSPECTION_ONLY}}</label>
                         </div>
@@ -112,6 +118,7 @@
                     <div class="row">
                         <div class="col-md-12">
                             <input type="radio" value="B" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.taskPlanType"
+                            ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.rstatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit"
                             ng-focus="vm.helpModalListener(vm.vari[0].BOTH, 'Task_Plan_Type', '50bfcaf5f112d743939823519f850e3706c07492f328457eac4ccbb2f2e97b81:12')" />
                             <label>{{vm.vari[0].BOTH}}</label>
                         </div>

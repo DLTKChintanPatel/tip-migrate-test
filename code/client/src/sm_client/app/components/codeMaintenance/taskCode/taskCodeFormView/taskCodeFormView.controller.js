@@ -1,4 +1,4 @@
-// LINT_TAG A156CF20928673047C7090CFFBBDDD2737A0CE38A20D85F39BB0C0BFA136D8F
+// LINT_TAG C98C918364A5F67846EAF00A317C89EE47C4553E75422A164258E638E8DD90AF
 'use strict';
 import $log from 'hlog';
 import TaskCodeController from '../taskCode.controller';
@@ -100,6 +100,7 @@ class TaskCodeFormViewController extends TaskCodeController {
         this.memoText = "";
         this.taskCodeAttachSettings.attachmentGrp = 0;
         this.taskCodeAttachSettings.businessUnit = this.userData.businessUnit;
+        this.taskCodeAttachSettings.isViewOnly = false;
         this.domain.currentSelectedRecord = this.record;
     }
 
@@ -107,6 +108,7 @@ class TaskCodeFormViewController extends TaskCodeController {
         this.record = angular.copy(this.domain.currentSelectedRecord);
         this.taskCodeAttachSettings.attachmentGrp = this.record.attachGrpTaskPlan;
         this.taskCodeAttachSettings.businessUnit = this.record.businessUnit;
+        this.taskCodeAttachSettings.isViewOnly = this.isMemoViewOnly();
         this.memoTextEdited = false;
         if (this.record.taskPlanMtsn && this.record.taskPlanMtsn > 0) {
             let params = {

@@ -67,12 +67,12 @@
             </div>
             <div class='col-md-3 col-sm-3 col-xs-12'>  
                 <div>
-                    <input id="tiOnly" type="checkbox" ng-click="vm.filterChange()" ng-model="vm.tiOnly">{{vm.vari[0].TRACEABLE_ITEMS_ONLY}}</input>
+                    <input id="tiOnly" type="checkbox" ng-change="vm.filterChange()" ng-model="vm.tiOnly">{{vm.vari[0].TRACEABLE_ITEMS_ONLY}}</input>
                 </div>
             </div>
             <div class='col-md-3 col-sm-3 col-xs-12'>  
                 <div>
-                    <input id="tiMissing" type="checkbox" ng-click="vm.filterChange()" ng-model="vm.tiMissing">{{vm.vari[0].MISSING_TRACEABILITY_ONLY}}</input>
+                    <input id="tiMissing" type="checkbox" ng-change="vm.filterChange()" ng-model="vm.tiMissing">{{vm.vari[0].MISSING_TRACEABILITY_ONLY}}</input>
                 </div>
             </div>
             <div class='col-md-2 col-sm-2 col-xs-12'>

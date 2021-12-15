@@ -1,4 +1,4 @@
-// LINT_TAG 61865F049D1A65CA8229795DEB027399EAE123BCAA4EFBFE96D4942A7E57193E
+// LINT_TAG 51888B2A10392BAF4FFA146B1B1F87D6AE71C553DF38E7FFB475F5CC93D561AE
 'use strict';
 
 import $log from 'hlog';
@@ -231,6 +231,12 @@ class RskTypeRelApprovalGroupController extends RskTypeController {
                             cellElement.append(self.$compile(template)(self.scope));
                         }
                     };
+                    col.validationRules = [
+                        {
+                            "type":    "required",
+                            "message": self.vari[0].ENTER_VALID_LOGIN_ID
+                        },
+                    ];
                 } else if (col.dataField === 'locateCode') {
                     col.cellTemplate = (container, options) => {
                         if (options.data.locateCode) {

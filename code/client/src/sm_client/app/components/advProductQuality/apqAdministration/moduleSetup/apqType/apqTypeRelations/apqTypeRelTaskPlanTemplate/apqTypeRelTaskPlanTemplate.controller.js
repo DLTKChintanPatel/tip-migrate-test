@@ -1,4 +1,4 @@
-// LINT_TAG 843F939E7889FF55A0DEF193E7CBFF42DA84CBABF43297D4734938F3A78B495
+// LINT_TAG 81E16ECD1DDCA7E6AD08938A28A691C395E1C3F035517B9C950D4CF5F8C5F2C4
 'use strict';
 
 import $log from 'hlog';
@@ -34,6 +34,7 @@ class ApqTypeRelTaskPlanTemplateController extends ApqTypeController {
 
         this.scope.$on('APQ_TYPE_RECORD_CHANGED', function(event, arg) {
             self.loadGridData.call(self);
+            self.relationIsScreenReadOnly = self.domain.isScreenReadOnly;
         });
     }
 
