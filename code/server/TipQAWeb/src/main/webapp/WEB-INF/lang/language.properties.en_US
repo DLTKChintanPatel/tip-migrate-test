@@ -11414,3 +11414,5 @@ COMMON_INVENTORY = Common Inventory
 USE_SETTINGS_FOR_DASHBOARD_CHART_FOR_SUPPLIER_RESTRICTED_USERS = Use These Settings for Dashboard Chart Presentation for a Supplier Restricted Login ID
 OPERATOR_ASSIGNED = Operator Assigned
 ERROR_FOR_DIMENSION=Error for Dimension %1%
+REGISTERED_MODULES = Registered Modules
+REGISTERED_INTERFACES = Registered Interfaces

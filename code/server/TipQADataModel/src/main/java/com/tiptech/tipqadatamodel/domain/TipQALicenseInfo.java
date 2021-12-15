@@ -359,8 +359,7 @@ public class TipQALicenseInfo {
 
     @JsonIgnore
     public boolean hasFleetManagement() {
-        return true;
-//        return (this.qaLicense.fleetManagement);
+        return (this.qaLicense.fleetManagement);
     }
     
     @JsonIgnore
