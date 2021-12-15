@@ -1147,7 +1147,7 @@
           </column>
       </property>
       <property name="locationAcceptValidate" type="string">
-          <column length="1" name="LOCATION_ACCEPT_VALIDATE" default="'O'" not-null="true">
+          <column length="1" name="LOCATION_ACCEPT_VALIDATE" default="'O'">
               <comment>To validate Acceptance Location with values.</comment>
           </column>
       </property>

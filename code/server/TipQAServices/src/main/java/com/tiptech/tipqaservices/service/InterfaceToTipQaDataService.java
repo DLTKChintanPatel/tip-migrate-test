@@ -4608,7 +4608,7 @@ public class InterfaceToTipQaDataService {
                         try {
                             ///if vendor type is not in SR_VENDOR_TYPE table then insert into SR_VENDOR_TYPE
                             String vType = (gVendor.getVType() != null) ? gVendor.getVType().trim() : "";
-                            if (!isNullorEmpty(vType) && !isNullorEmpty(vType.trim()) && !vendorTypeList.contains(vType)) {
+                            if (!isNullorEmpty(vType) && !isNullorEmpty(vType.trim()) && !vendorTypeList.stream().anyMatch(vType::equalsIgnoreCase)) {
                                 insetSrVendorType(vType, businessUnit);
                                 vendorTypeList.add(vType);
                             }

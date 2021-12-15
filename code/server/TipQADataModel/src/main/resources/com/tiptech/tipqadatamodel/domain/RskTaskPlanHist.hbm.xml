@@ -11,7 +11,7 @@
             </generator>
         </id>
         <property name="rskTaskPlanPk" type="long">
-            <column name="RSK_TASK_PLAN_PK" precision="10" scale="0">
+            <column name="RSK_TASK_PLAN_PK" precision="10" scale="0" not-null="true">
                 <comment>RSK Task Planning table row primary key</comment>
             </column>
         </property>

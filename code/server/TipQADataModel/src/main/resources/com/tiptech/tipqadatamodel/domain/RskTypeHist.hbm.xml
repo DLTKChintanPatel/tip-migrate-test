@@ -1030,7 +1030,7 @@
             </column>
         </property>
         <property name="snValidate" type="string">
-            <column name="SN_VALIDATE" length="1" not-null="true">
+            <column name="SN_VALIDATE" length="1" not-null="true" default="'O'">
                 <comment>Supplier Number Number Lookup Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in the
                     field will be accepted)L = Look up (any entry, including blank, will be checked against the appropriate Master table within TIPQA' and if not found the system will
                     query the user 'The field you are trying to validate is not on file OK to continue?'. The user can say OK and continue or respond NO and correct the data.V =
@@ -1039,7 +1039,7 @@
             </column>
         </property>
         <property name="pnValidate" type="string">
-            <column name="PN_VALIDATE" length="1" not-null="true">
+            <column name="PN_VALIDATE" length="1" not-null="true" default="'O'">
                 <comment>Part Number Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in the Part
                     Number field will be accepted)L = Look up (any entry, including blank, will be checked against the Master within TIPQA(TM) and if not found the system will query
                     the user 'The Part Number you are trying to validate is not on file OK to continue?'. The user can say OK and continue)V = Validate (there must be a Part Number
@@ -1048,7 +1048,7 @@
             </column>
         </property>
         <property name="contractValidate" type="string">
-            <column name="CONTRACT_VALIDATE" length="1" not-null="true">
+            <column name="CONTRACT_VALIDATE" length="1" not-null="true" default="'O'">
                 <comment>Contract Lookup Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in the
                     field will be accepted)L = Look up (any Contract, including blank, will be checked against the appropriate Master table within TIPQA(TM) and if not found the
                     system will query the user 'The Contract you are trying to validate is not on file OK to continue?'. The user can say OK and continue or respond NO and correct the
@@ -1057,7 +1057,7 @@
             </column>
         </property>
         <property name="projectValidate" type="string">
-            <column name="PROJECT_VALIDATE" length="1" not-null="true">
+            <column name="PROJECT_VALIDATE" length="1" not-null="true" default="'O'">
                 <comment>Project Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in the project
                     field will be accepted)L = Look up (any entry, including blank, will be checked against the Master within TIPQA(TM) and if not found the system will query the user
                     'The project you are trying to validate is not on file OK to continue?'. The user can say OK and continue)V = Validate (there must be a Project and it must be
@@ -1066,7 +1066,7 @@
             </column>
         </property>
         <property name="customerNumberValidate" type="string">
-            <column name="CUSTOMER_NUMBER_VALIDATE" length="1" not-null="true">
+            <column name="CUSTOMER_NUMBER_VALIDATE" length="1" not-null="true" default="'O'">
                 <comment>Customer Number Validate. Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything
                     input in the field will be accepted)D = Disable field (selecting this option will disable use of the specific field and label on NC screens)L = Look up (any entry,
                     including blank, will be checked against the appropriate Master table within TIPQA' and if not found the system will query the user 'The field you are trying to
@@ -1076,7 +1076,7 @@
             </column>
         </property>
         <property name="programValidate" type="string">
-            <column name="PROGRAM_VALIDATE" length="1" not-null="true">
+            <column name="PROGRAM_VALIDATE" length="1" not-null="true" default="'O'">
                 <comment>Program code Validate. Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything
                     input in the field will be accepted)D = Disable field (selecting this option will disable use of the specific field and label on NC screens)L = Look up (any entry,
                     including blank, will be checked against the appropriate Master table within TIPQA' and if not found the system will query the user 'The field you are trying to
@@ -1148,7 +1148,7 @@
             </column>
         </property>
         <property name="useEmailForRsk" type="string">
-            <column name="USE_EMAIL_FOR_RSK" length="1" not-null="true"/>
+            <column name="USE_EMAIL_FOR_RSK" length="1" not-null="true" default="'F'"/>
         </property>
         <property name="riskPriorityMedThres" type="java.lang.Long">
             <column name="RISK_PRIORITY_MED_THRES" precision="10" scale="0">
@@ -1236,7 +1236,7 @@
             </column>
         </property>
         <property name="useRskToStdText" type="string">
-            <column name="USE_RSK_TO_STD_TEXT" length="1" default="'M'">
+            <column name="USE_RSK_TO_STD_TEXT" length="1" default="'M'" not-null="true">
                 <comment>Schedule Automation: Indicates if the schedule status of RSK Task Code and RSK Processing will
                     be updated daily automatically.</comment>
             </column>
