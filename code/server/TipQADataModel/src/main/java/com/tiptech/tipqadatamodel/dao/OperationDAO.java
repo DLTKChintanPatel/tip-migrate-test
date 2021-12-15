@@ -1,4 +1,4 @@
-// LINT_TAG 9016E01A1D549D2CB0083E6EDD328937EF45C10CD4887A26CCB68C597A651B42
+// LINT_TAG 829DF62864A85352CA5E297E478060B31732991A13867E33656C4A4758DF5964
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -1629,8 +1629,15 @@ public class OperationDAO extends BaseDAO {
                     getGOperationExtSelectFields("gOpExt") +
                     "FROM G_OPERATION gOp \n" +
                     getGOperationHistJoinWithGoperation("gOpHist", "gOp") +
-                    getGOperationExtJoinWithGoperation("gOpExt", "gOp") +
-                    "WHERE 1=1 ");
+                    getGOperationExtJoinWithGoperation("gOpExt", "gOp"));
+
+        if (shouldFilterByFactor(request)) {
+            sb.append(" LEFT JOIN G_FACTORY_OPERATION_REL G_FACTORY_OPERATION_REL" +
+                    "       ON G_FACTORY_OPERATION_REL.OPERATION_CODE = gOp.OPERATION_CODE" +
+                    "       AND G_FACTORY_OPERATION_REL.BUSINESS_UNIT in ( :businessUnit ) ");
+        }
+
+        sb.append("WHERE 1=1 ");
 
         //G_Operation fields
 
@@ -1755,6 +1762,11 @@ public class OperationDAO extends BaseDAO {
             }
         }
 
+        if (shouldFilterByFactor(request)) {
+            sb.append(" AND G_FACTORY_OPERATION_REL.FACTORY_CODE = :factoryCode ");
+        }
+
+
         sb.append(" ORDER BY gOp.OPERATION_CODE ");
 
         return sb.toString();
@@ -1859,6 +1871,10 @@ public class OperationDAO extends BaseDAO {
         if(!StringHelper.isNullorEmpty(request.getApprovalGroup())){
             query.setParameter("approvalGroup", request.getApprovalGroup());
         }
+
+        if (shouldFilterByFactor(request)) {
+            query.setParameter("factoryCode", request.getFactory());
+        }
     }
 
     public List<GOperation> convertRawDataIntoOpCode(List<Object[]> rawOperationCodeWithExtList){
@@ -1930,5 +1946,9 @@ public class OperationDAO extends BaseDAO {
         }
 
         return operationList;
+    }
+
+    private boolean shouldFilterByFactor(OperationCodeQueryRequestDTO requestDTO) {
+        return "T".equals(requestDTO.getUseFactoryToOperation()) && !StringHelper.isNullorEmpty(requestDTO.getFactory());
     }
 }
