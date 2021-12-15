@@ -6,7 +6,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
                         <label>
-                            <input type="checkbox" ng-click="vm.changeChildCheckboxes()" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.autoProcessRiCertClose" ng-true-value="'T'" ng-false-value="'F'"
+                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified(); vm.changeChildCheckboxes();" ng-model="vm.domain.currentBuRecord.autoProcessRiCertClose" ng-true-value="'T'" ng-false-value="'F'"
                             ng-focus="vm.helpModalListener(vm.vari[0].AUTO_PROCESS_RI_CERT_CLOSE, 'Receipt_Automation_GB', 'd9c96b3c616bc12828c4b41e22e532913bd182240e6409c15fd544740fdd3e6c:0')" >
                             {{vm.vari[0].AUTO_PROCESS_RI_CERT_CLOSE}}
                         </label>                                      

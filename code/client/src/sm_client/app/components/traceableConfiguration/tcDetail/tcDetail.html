@@ -123,7 +123,7 @@
             <div class='col-md-4 col-sm-6 col-xs-12' ng-show="vm.domain.externalDomain">  
                 <div>
                     <label class="switch">
-                        <input id="opStepSub" type="checkbox" ng-click="vm.filterChange()" ng-model="vm.opStepSub" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'"/>
+                        <input id="opStepSub" type="checkbox" ng-change="vm.filterChange()" ng-model="vm.opStepSub" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'"/>
                         <span class="slider round"></span>
                       </label>
                       <label>{{vm.vari[0].CURRENT_STEP_ORDER_ONLY}}</label>
@@ -132,7 +132,7 @@
             <div class='col-md-3 col-sm-6 col-xs-12'>
                 <div>
                     <label class="switch">
-                        <input id="tiOnly" type="checkbox" ng-click="vm.filterChange()" ng-model="vm.tiOnly" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-focus="vm.helpModalListener(vm.vari[0].TRACEABLE_ITEMS_ONLY, 'TRACEABLE_ITEMS_ONLY', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:20')" />
+                        <input id="tiOnly" type="checkbox" ng-change="vm.filterChange()" ng-model="vm.tiOnly" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-focus="vm.helpModalListener(vm.vari[0].TRACEABLE_ITEMS_ONLY, 'TRACEABLE_ITEMS_ONLY', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:20')" />
                         <span class="slider round"></span>
                     </label>
                     <label>{{vm.vari[0].TRACEABLE_ITEMS_ONLY}}</label>
@@ -141,7 +141,7 @@
             <div class='col-md-3 col-sm-6 col-xs-12'>
                 <div>
                     <label class="switch">
-                        <input id="tiMissing" type="checkbox" ng-click="vm.filterChange()" ng-model="vm.tiMissing" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-focus="vm.helpModalListener(vm.vari[0].MISSING_TRACEABILITY_ONLY, 'MISSING_TRACEABILITY_ONLY', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:21')" />
+                        <input id="tiMissing" type="checkbox" ng-change="vm.filterChange()" ng-model="vm.tiMissing" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-focus="vm.helpModalListener(vm.vari[0].MISSING_TRACEABILITY_ONLY, 'MISSING_TRACEABILITY_ONLY', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:21')" />
                         <span class="slider round"></span>
                     </label>
                     <label>{{vm.vari[0].MISSING_TRACEABILITY_ONLY}}</label>
@@ -196,8 +196,8 @@
                     </div>
                 </div>
                 <div class="col-sm-5 col-md-4"  style="top: 30px;right: 0;" ng-if="vm.massDataEntry">
-                    <label ><input id="tiOnly" type="checkbox" ng-click="vm.filterChange()" ng-model="vm.tiOnly" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-focus="vm.helpModalListener(vm.vari[0].TRACEABLE_ITEMS_ONLY, 'Traceable_Items_Only', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:23')"/>{{vm.vari[0].TRACEABLE_ITEMS_ONLY}}</label>
-                    <label><input id="tiMissing" type="checkbox" ng-click="vm.filterChange()" ng-model="vm.tiMissing" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'"
+                    <label ><input id="tiOnly" type="checkbox" ng-change="vm.filterChange()" ng-model="vm.tiOnly" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-focus="vm.helpModalListener(vm.vari[0].TRACEABLE_ITEMS_ONLY, 'Traceable_Items_Only', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:23')"/>{{vm.vari[0].TRACEABLE_ITEMS_ONLY}}</label>
+                    <label><input id="tiMissing" type="checkbox" ng-change="vm.filterChange()" ng-model="vm.tiMissing" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'"
                         g-focus="vm.helpModalListener(vm.vari[0].MISSING_TRACEABILITY_ONLY, 'MISSING_TRACEABILITY_ONLY', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:24')" />{{vm.vari[0].MISSING_TRACEABILITY_ONLY}}</label>
                 </div>
                 <div class="col-sm-8 col-md-8" ng-class="{'col-sm-4 col-md-5': vm.massDataEntry}" style="position: absolute;bottom: 0;right: 0;">

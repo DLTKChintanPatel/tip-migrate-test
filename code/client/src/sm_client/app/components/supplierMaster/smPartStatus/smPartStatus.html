@@ -14,7 +14,7 @@
                 <span ng-hide="vm.isSmPartStatusViewOnly">
                     <button class="btn btn-default" title="{{vm.vari[0].MASS_UPDATE }}" ng-attr-title="{{vm.vari[0].MASS_UPDATE }}" ng-hide="vm.isSmPartStatusViewOnly" ng-disabled="!vm.multipleSelection || vm.domain.dataEdited" ng-click="vm.massUpdatePopup()"><div class="fixed-length" style="width: 90px;">{{vm.vari[0].MASS_UPDATE }}</div></button>
                     <label>
-                        <input type="checkbox" id="multipleSelection" ng-hide="vm.isSmPartStatusViewOnly" ng-click="vm.toggleSelection()" ng-model="vm.multipleSelection" ng-focus="vm.helpModalListener(vm.vari[0].MULTIPLE_SELECTIONS, 'Multiple_Selections', '456f2fa0685c3cce90f718f4be61e4d7246c91511f9cc91f95e5f164f217735b:0')">
+                        <input type="checkbox" id="multipleSelection" ng-hide="vm.isSmPartStatusViewOnly" ng-change="vm.toggleSelection()" ng-model="vm.multipleSelection" ng-focus="vm.helpModalListener(vm.vari[0].MULTIPLE_SELECTIONS, 'Multiple_Selections', '456f2fa0685c3cce90f718f4be61e4d7246c91511f9cc91f95e5f164f217735b:0')">
                         {{vm.vari[0].MULTIPLE_SELECTIONS}}
                     </label>
 				</span>

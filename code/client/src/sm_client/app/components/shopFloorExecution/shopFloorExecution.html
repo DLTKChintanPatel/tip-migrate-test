@@ -944,7 +944,7 @@
                         <label class="wrap-lablel" style="font-size: large;" ng-attr-title="{{vm.vari[0].PIECE_LEVEL_DATA}}">{{vm.vari[0].PIECE_LEVEL_DATA}}</label>
                         <hr style="margin-top: 0px;"/>
                         <div  style="display:inline-block; margin-left:10px">
-                            <input type="checkbox" ng-disabled="vm.showPieceDataHistory || vm.isCustomElementEdited || vm.domain.isBatchRecordEdited" ng-click="vm.getSavedPieceLevelData()" ng-model="vm.showActiveCustomElementValue" />
+                            <input type="checkbox" ng-disabled="vm.showPieceDataHistory || vm.isCustomElementEdited || vm.domain.isBatchRecordEdited" ng-change="vm.getSavedPieceLevelData()" ng-model="vm.showActiveCustomElementValue" />
                             <label>{{vm.vari[0].ACTIVE}}</label>
                             <button class="btn btn-md btn-sm btn-primary" ng-hide="vm.showPieceDataHistory" ng-disabled="!vm.showActiveCustomElementValue || vm.isCustomElementEdited || vm.domain.isBatchRecordEdited"  ng-click="vm.showPieceLevelDataHistory()">{{ vm.vari[0].SHOW_HISTORY }}</button>
                             <button class="btn btn-md btn-sm btn-primary" ng-hide="!vm.showPieceDataHistory" ng-click="vm.showCurrentPieceLevelData()">{{ vm.vari[0].SHOW_CURRENT }}</button>
@@ -1610,19 +1610,19 @@
                 <h5 class="col-md-2">{{vm.vari[0].TRAVELER_REPORT}}</h5>
                 <div class="col-md-4">
                     <label style="margin-right: 8px;" class="switch">
-                        <input id="includeBatchData" type="checkbox" ng-click="vm.updateLocalStorage()" ng-model="vm.includeBatchData" ng-attr-title="{{vm.vari[0].INCLUDE_COMPLETED_BATCH_DATA}}" />
+                        <input id="includeBatchData" type="checkbox" ng-change="vm.updateLocalStorage()" ng-model="vm.includeBatchData" ng-attr-title="{{vm.vari[0].INCLUDE_COMPLETED_BATCH_DATA}}" />
                         <span class="slider round"></span>
                     </label>
                     <label ng-attr-title="{{vm.vari[0].INCLUDE_COMPLETED_BATCH_DATA}}">{{vm.vari[0].INCLUDE_COMPLETED_BATCH_DATA}}</label>
                     <br/>
                     <label style="margin-right: 8px;" class="switch">
-                        <input id="includeInstructions" type="checkbox" ng-click="vm.updateLocalStorage()" ng-model="vm.includeInstructions" ng-attr-title="{{vm.vari[0].INCLUDE_INSTRUCTIONS}}" />
+                        <input id="includeInstructions" type="checkbox" ng-change="vm.updateLocalStorage()" ng-model="vm.includeInstructions" ng-attr-title="{{vm.vari[0].INCLUDE_INSTRUCTIONS}}" />
                         <span class="slider round"></span>
                     </label>
                     <label ng-attr-title="{{vm.vari[0].INCLUDE_INSTRUCTIONS}}">{{vm.vari[0].INCLUDE_INSTRUCTIONS}}</label>
                     <br/>
                     <label style="margin-right: 8px;" class="switch" ng-if="vm.userData.businessUnitObj.activateTimeCharging == 'T'">
-                        <input id="includeTimeCharges" type="checkbox" ng-click="vm.updateLocalStorage()" ng-model="vm.includeTimeCharges" ng-attr-title="{{vm.vari[0].INCLUDE_TIME_CHARGES}}" />
+                        <input id="includeTimeCharges" type="checkbox" ng-change="vm.updateLocalStorage()" ng-model="vm.includeTimeCharges" ng-attr-title="{{vm.vari[0].INCLUDE_TIME_CHARGES}}" />
                         <span class="slider round"></span>
                     </label>
                     <label ng-attr-title="{{vm.vari[0].INCLUDE_TIME_CHARGES}}" ng-if="vm.userData.businessUnitObj.activateTimeCharging == 'T'">{{vm.vari[0].INCLUDE_TIME_CHARGES}}</label>
@@ -2695,7 +2695,7 @@
                     <div class="col-md-5 text-center">
                         <label ng-attr-title="{{vm.vari[0].TRACEABLE_NON_BULK_ITEMS_ONLY}}">{{vm.vari[0].TRACEABLE_NON_BULK_ITEMS_ONLY}}</label>
                         <label style="margin-right: 8px;" class="switch">
-                            <input id="showCurrentOp" id="tiOnly" type="checkbox" ng-click="vm.filterChange()" ng-model="vm.tiOnly" ng-attr-title="{{vm.vari[0].TRACEABLE_NON_BULK_ITEMS_ONLY}}" ng-focus="vm.helpModalListener(vm.vari[0].TRACEABLE_NON_BULK_ITEMS_ONLY, 'Traceable_Items_Only', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:42')"/>
+                            <input id="showCurrentOp" id="tiOnly" type="checkbox" ng-change="vm.filterChange()" ng-model="vm.tiOnly" ng-attr-title="{{vm.vari[0].TRACEABLE_NON_BULK_ITEMS_ONLY}}" ng-focus="vm.helpModalListener(vm.vari[0].TRACEABLE_NON_BULK_ITEMS_ONLY, 'Traceable_Items_Only', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:42')"/>
                             <span class="slider round"></span>
                         </label>
                         <label>{{vm.vari[0].TCM_ITEMS_ONLY}}</label>
