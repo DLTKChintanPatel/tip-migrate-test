@@ -1,4 +1,4 @@
-// LINT_TAG DDCA2BA56DA8DAD074913632BBD460F63F4B31B393F921BCFFEA71E4502BAB05
+// LINT_TAG 2B1140184265479D61660F83B592E7A471A55BD750B66727E79252D8EF28E6B5
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAgeHours;
@@ -690,7 +690,7 @@ public class NonconformanceGeneralDAO extends BaseDAO {
     }
 
     public List<GFactoryOperationRel> validateFactoryOperationData(Session session, String factoryCode, String operationCode, long gFactoryOperationRelPk, List<String> businessUnits) {
-        Criteria cr = session.createCriteria(GFctryDfctRel.class);
+        Criteria cr = session.createCriteria(GFactoryOperationRel.class);
         cr.add(Restrictions.eq("factoryCode", factoryCode));
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("operationCode", operationCode));
