@@ -29,7 +29,7 @@
                         <div class="form-group col-xs-12 col-sm-12 col-md-8" ng-repeat="cf in vm.savedCF" >
                             <div class="row" style="padding-top: 0; padding-bottom: 0;">
                                 <div class="col-xs-12 col-sm-12 col-md-4" style="padding-top: 0; padding-bottom: 0; margin-top: 0; margin-bottom: 0">{{cf.formatName}}</div>
-                                <div class="col-xs-12 col-sm-12 col-md-4" style="padding-top: 0; padding-bottom: 0; margin-top: 0; margin-bottom: 0"> <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-model="cf.enabled" ng-click="vm.enableCF(cf,$index)"/> {{ cf.conditionValue}}</div>
+                                <div class="col-xs-12 col-sm-12 col-md-4" style="padding-top: 0; padding-bottom: 0; margin-top: 0; margin-bottom: 0"> <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-model="cf.enabled" ng-change="vm.enableCF(cf,$index)"/> {{ cf.conditionValue}}</div>
                                 <div class="col-xs-12 col-sm-6 col-md-4" style="padding-top: 0; padding-bottom: 0; margin-top: 0; margin-bottom: 0">
                                     <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.editCF(cf, 'gears')" ng-attr-title="{{vm.lang.EDIT_COND}}"><i class="fa fa-gears"></i></button>
                                     <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-if="vm.moduleType != 'NC' && vm.moduleType != 'CA'" ng-click="vm.editCF(cf, 'mobile')" ng-attr-title="{{vm.lang.EDIT_MOBILE}}"><i class="fa fa-mobile" ng-if="!vm.hasMessage(cf)"></i><i class="fa fa-mobile" style="color:blue;" ng-if="vm.hasMessage(cf)"></i></button>
