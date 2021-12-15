@@ -5,7 +5,7 @@
                 <label>{{vm.vari[0].AUTOMATE_SUPPLIER_DISTRIBUTIONS}}</label>
             </div>
             <div class="row margin-btn-rows">
-                <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.interfaceAgentOptionsData.EnableAutomateEmail" ng-change="vm.valueChanged();" ng-click="vm.handleDeliveryDateFieldEditOption()" />
+                <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.interfaceAgentOptionsData.EnableAutomateEmail" ng-change="vm.valueChanged(); vm.handleDeliveryDateFieldEditOption();" />
                 <label>{{vm.vari[0].AUTOMATE_SUPPLIER_DISTRIBUTIONS}}</label>
             </div>
             <div class="row margin-btn-rows">

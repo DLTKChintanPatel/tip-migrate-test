@@ -139,7 +139,7 @@
                         </div>
                         <div class="col-sm-6" ng-if="vm.showSavePublicQueryOption && !vm.showList">
                             <div>
-                                <input type="checkbox" ng-model="vm.newQuery.savePublic" ng-click="vm.clearSelectedGroups()"/>
+                                <input type="checkbox" ng-model="vm.newQuery.savePublic" ng-change="vm.clearSelectedGroups()"/>
                                 <label>{{vm.lang.PUBLIC}}</label>
                             </div>
                             <div>

@@ -4,7 +4,7 @@
             <div ng-if="vm.gridViewService.userCanEdit" class="col-sm-12">
                 <button class="btn" title="{{vm.vari[0].MASS_UPDATE }}" ng-attr-title="{{vm.vari[0].MASS_UPDATE }}" ng-click="vm.massUpdatePopup()"><div class="fixed-length" style="width: 86px;">{{vm.vari[0].MASS_UPDATE }}</div></button>
                 <label>
-                    <input type="checkbox" id="multipleSelection" ng-click="vm.toggleSelection()" ng-model="vm.gridViewService.multipleSelection">
+                    <input type="checkbox" id="multipleSelection" ng-change="vm.toggleSelection()" ng-model="vm.gridViewService.multipleSelection">
                     {{vm.vari[0].MULTIPLE_SELECTIONS}}
                 </label>
             </div>
