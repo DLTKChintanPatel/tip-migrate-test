@@ -1,4 +1,4 @@
-// LINT_TAG B9FBAD09DF790BB126961072C8BAD281D6D0E12F353440F8D0F59368BD92C583
+// LINT_TAG 86E3F0F9675FB6353C54E0A5476629F2D4A8C71BA03E580C6F4034F51E7C4E0B
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -10275,10 +10275,10 @@ public class ReceivingInspectionService {
         return list;
     }
 
-    private JasperPrint fillAs9102Report(String compiledReportFilePath, boolean printAttach, as9102DTO rec, AttachmentManager attachMgr, List<String> buList) throws Exception {
+    private JasperPrint fillAs9102Report(String compiledReportFilePath, boolean printAttach, as9102DTO rec, AttachmentManager attachMgr, List<String> buList, String orgiginationBusinessUnit) throws Exception {
 
         long risn = Long.valueOf(rec.getSn());
-        RiRecord riRecord = receivingDAO.getRiRecord(rec.getBusinessUnit(), risn, null);
+        RiRecord riRecord = receivingDAO.getRiRecord( orgiginationBusinessUnit != null ? orgiginationBusinessUnit : rec.getBusinessUnit(), risn, null);
         if (printAttach) {
             if (riRecord.getAttachmentGrp() > 0) {
                 AttachmentRequestDTO attachReq = new AttachmentRequestDTO("RI", "A", riRecord.getAttachmentGrp(),
@@ -10496,9 +10496,9 @@ public class ReceivingInspectionService {
 
         for (as9102DTO rec : recList) {
             rec.setOrganizationName(gSetup.getOrganizationName());
-
+            String orgiginationBusinessUnit = rec.getOriginatingBusinessUnit();
             AttachmentManager attachMgr = new AttachmentManager();
-            JasperPrint jasperPrint = this.fillAs9102Report(compiledReportFilePath, req.isPrintAttach(), rec, attachMgr, buList);
+            JasperPrint jasperPrint = this.fillAs9102Report(compiledReportFilePath, req.isPrintAttach(), rec, attachMgr, buList, orgiginationBusinessUnit);
             ReportResponseDTO responsePdf = new ReportResponseDTO();
             reportService.exportToPdf(jasperPrint, responsePdf,
                     rec.getName() + "_" + "As9102Report.pdf");

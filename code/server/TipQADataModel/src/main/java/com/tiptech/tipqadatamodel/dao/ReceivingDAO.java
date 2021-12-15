@@ -1,4 +1,4 @@
-// LINT_TAG A2C9BDA22B225E50D5E007B3F3A959E8DC83C5AD41D96C3A865A15C1A51B775A
+// LINT_TAG FC75743993726D7FDBCFDA0060239BEA3E1FCE1CFF2809F3970324A1C00A07AC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3964,6 +3964,7 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("fr.BUSINESS_UNIT, \n");
         sql.append("fr.RI_FIRST_ARTICLE_ID, \n");
         sql.append("fr.REVISION, \n");   // 25
+        sql.append("fr.ORIGINATING_BUSINESS_UNIT, \n");
         sql.append("rec.WORK_ORDER \n");
         sql.append("from ri_first_article fr \n");
         sql.append("inner join ri_record rec on rec.risn = fr.risn and rec.BUSINESS_UNIT = fr.ORIGINATING_BUSINESS_UNIT \n");
@@ -4115,9 +4116,10 @@ public class ReceivingDAO extends BaseDAO {
                 if (item[22] != null) {
                     dto.setReviewedByDate(sdf.format(dateUtils.convertToBuTimeZone((Date) item[22], buTimeZoneInfo)));
                 }
-                dto.setName(item[23].toString() + item[24].toString() + "-" + item[25].toString());
-                dto.setWorkOrder((String) item[26]);
                 dto.setBusinessUnit((String) item[23]);
+                dto.setName(item[23].toString() + item[24].toString() + "-" + item[25].toString());
+                dto.setOriginatingBusinessUnit((String) item[26]);
+                dto.setWorkOrder((String) item[27]);
                 resultList.add(dto);
             }
         }

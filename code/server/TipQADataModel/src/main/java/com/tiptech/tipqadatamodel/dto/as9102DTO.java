@@ -1,4 +1,4 @@
-// LINT_TAG 1D49AF98834FABA677C9624035C37C47D09916705AC1E5B25928A942458A373
+// LINT_TAG FB8EF8353864ABE27230C2EFD778CB53727BA5699BDAB3D8D208D37431FC331
 package com.tiptech.tipqadatamodel.dto;
 
 public class as9102DTO {
@@ -32,6 +32,7 @@ public class as9102DTO {
     private String workOrder;
     private String businessUnit;
     private String receiverNum;
+    private String originatingBusinessUnit;
 
     public as9102DTO() {
     }
@@ -265,5 +266,13 @@ public class as9102DTO {
     }
     public void setReceiverNum(String receiverNum) {
         this.receiverNum = receiverNum;
+    }
+
+    public String getOriginatingBusinessUnit() {
+        return originatingBusinessUnit;
+    }
+
+    public void setOriginatingBusinessUnit(String originatingBusinessUnit) {
+        this.originatingBusinessUnit = originatingBusinessUnit;
     }
 }
