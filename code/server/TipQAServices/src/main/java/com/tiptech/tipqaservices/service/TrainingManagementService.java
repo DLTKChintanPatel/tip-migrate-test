@@ -1,4 +1,4 @@
-// LINT_TAG 48ADB856F1D961C660A5646BF5F06936703FB13FEE652AF10ED79DCB16ED86BF
+// LINT_TAG A37F7D27BAB1F9ECDB63138446ECD5F2EC3BFB3DCFF2303B9F6CE7363A22B016
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1408,7 +1408,7 @@ public class TrainingManagementService {
 
     public GetJobCodeToSkillRelResponseDTO updateSaveTmJobCodeToSkillRelation(SaveJobCodeToSkillRelRequestDTO request) {
         GetJobCodeToSkillRelResponseDTO response = new GetJobCodeToSkillRelResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<TmJobCodeToSkillLevelRelationDetailsDTO> relations = request.getJobCodeToSkillRelationList();
         List<TmJobCodeToSkillLevelRelationDetailsDTO> updatedRelations = new ArrayList<>();
         if (relations != null) {
