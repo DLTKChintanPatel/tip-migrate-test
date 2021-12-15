@@ -1,4 +1,4 @@
-// LINT_TAG 128C107DD2DF5D28436EC692485CCC347FC04C4F337B23590DCAB61731FCCE86
+// LINT_TAG 409E600DFD39087D844CAD03C05C57214989DB9CABB92D602FB97F3CF6CC8437
 'use strict';
 import $log from 'hlog';
 import dmTypeController from '../dmType.controller';
@@ -353,7 +353,7 @@ class dmCategoryController extends dmTypeController {
             {
                 "alignment":    'center',
                 "dataField":    'businessUnit',
-                "allowEditing": true,
+                "allowEditing": false,
                 "caption":      lang.BUSINESS_UNIT
             }
         ];
