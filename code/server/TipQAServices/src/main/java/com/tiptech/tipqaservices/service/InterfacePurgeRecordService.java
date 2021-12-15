@@ -1,4 +1,4 @@
-// LINT_TAG B40DC24CE0C00EC98202EA17FA5427E428ACBF05EF0E68111E29F93D918364FB
+// LINT_TAG FEF02EAE511E349C70FAEFFBCCB4CA7009FF6425329C4B1EEE4FBF4871D3EA17
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
@@ -106,7 +106,6 @@ public class InterfacePurgeRecordService {
             case WORK_ORDER:
                 tableList.add("STG_WORK_ORDER");
                 tableList.add("STG_OPERATION");
-                tableList.add("STG_SERIAL_ASSIGN");
                 break;
             case DEPARTMENT:
                 tableList.add("STG_DEPARTMENT");
@@ -242,6 +241,7 @@ public class InterfacePurgeRecordService {
                 tables.add("STG_WO_PICK_LIST");
                 tables.add("STG_WORK_ORDER_ROUTE_HEADER");
                 tables.add("STG_WORK_ORDER_CUSTOMER");
+                tables.add("STG_SERIAL_ASSIGN");
                 break;
             case "STG_WORK_ORDER_ROUTE_HEADER":
                 tables.add("STG_WORK_ORDER_OPERATION_STEPS");
