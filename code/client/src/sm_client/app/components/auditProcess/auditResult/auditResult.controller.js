@@ -1,4 +1,4 @@
-// LINT_TAG 100BBFFEE43559DF9286046BD5245AFC9C745C40170942DADC5F9270EFB3C58
+// LINT_TAG 4F7B97AA2A8214198F046B6785F8F1CB387B242CC5005AB3A5CEB71C765B894A
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -2238,8 +2238,9 @@ class AuditResultController extends AuditProcessController {
             this.caTypeListGridData = [];
             this.caTypeListGridConfig = this.getCaTypeListGrid();
             let request = {
-                "amType":    this.auditCriteriaAndDetails.amType.auditTypeCode,
-                "amTypeRev": this.auditCriteriaAndDetails.amType.typeRev
+                "amType":       this.auditCriteriaAndDetails.amType.auditTypeCode,
+                "amTypeRev":    this.auditCriteriaAndDetails.amType.typeRev,
+                "businessUnit": this.userData.businessUnit
             };
 
             this.auditResultService.getCaTypesListForCaGeneration(request)
