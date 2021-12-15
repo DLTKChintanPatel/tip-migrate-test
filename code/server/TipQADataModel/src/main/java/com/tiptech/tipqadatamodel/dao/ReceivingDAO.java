@@ -1,4 +1,4 @@
-// LINT_TAG 26B4C46660F8CB0A64AF40711FE6974BEDE39B96032EB7CAAC4BC33BF4DE477F
+// LINT_TAG A2C9BDA22B225E50D5E007B3F3A959E8DC83C5AD41D96C3A865A15C1A51B775A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3966,7 +3966,7 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("fr.REVISION, \n");   // 25
         sql.append("rec.WORK_ORDER \n");
         sql.append("from ri_first_article fr \n");
-        sql.append("inner join ri_record rec on rec.risn = fr.risn and rec.BUSINESS_UNIT = fr.BUSINESS_UNIT \n");
+        sql.append("inner join ri_record rec on rec.risn = fr.risn and rec.BUSINESS_UNIT = fr.ORIGINATING_BUSINESS_UNIT \n");
         sql.append("left join g_item_master prt on prt.part_number = fr.part_number and prt.BUSINESS_UNIT in ( :buList ) \n");
         sql.append("left join ac_ids usr1 on usr1.LOGINID = fr.COMPLETED_BY \n");
         sql.append("left join ac_ids usr2 on usr2.LOGINID = fr.REVIEWED_BY \n");
