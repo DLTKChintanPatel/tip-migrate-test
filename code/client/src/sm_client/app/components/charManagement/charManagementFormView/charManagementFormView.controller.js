@@ -3057,6 +3057,18 @@ class CharManagementFormViewController extends CharManagementController {
     initInspectionType() {
         this.inspectionTypeRi = !this.domain.newRecord && this.charManagementRecord.inspectionType == "RI";
         this.inspectionTypeIp = !this.domain.newRecord && this.charManagementRecord.inspectionType == "IP";
+        if(!this.inspectionTypeRi && !this.inspectionTypeIp) {
+            if(this.fromModule === "IP") {
+                this.inspectionTypeIp = true;
+                this.inspectionTypeRi = false;
+                this.charManagementRecord.inspectionType = "IP";
+            } else {
+                this.inspectionTypeIp = false;
+                this.inspectionTypeRi = true;
+                this.charManagementRecord.inspectionType = "RI";
+            }
+        }
+       
     }
 
     inspectionTypeChanged(type) {
