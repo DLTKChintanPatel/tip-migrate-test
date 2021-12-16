@@ -1,4 +1,4 @@
-// LINT_TAG 73C82AA9A382619FF25A0506AD5E219684F4CF26A46712A2916F5AC8A6B22176
+// LINT_TAG 419119F2F17F995784E38BF2A2C1E3CA5F29522F74B54B82AB422A8C8D78B1CC
 'use strict';
 
 class dmLoginIdRelationService {
@@ -50,6 +50,21 @@ class dmLoginIdRelationService {
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.useAsEscalation == 'T' || data.useAsEscalation == true) ? true : false;
+                    return cellvalue;
+                },
+                "setCellValue": function (rowData, value) {
+                    var newValue = (value == true ? 'T' : 'F');
+                    this.defaultSetCellValue(rowData, newValue);
+                }
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'appliesToApprovals',
+                "caption":            lang.APPLIES_TO_APPROVALS,
+                "allowEditing":       true,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.appliesToApprovals == 'T' || data.appliesToApprovals == true) ? true : false;
                     return cellvalue;
                 },
                 "setCellValue": function (rowData, value) {

@@ -1,4 +1,4 @@
-// LINT_TAG FBC2C05E56DF1FB13F88F9471C3FD1F02F9C0F6AB0F9D3C03C77E2FCE0D97361
+// LINT_TAG 36318C93D162223E9E97A83F7E4DCFB5662FD5B2B3638EF47675D901DCCE141F
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from './../../approvalGroup.controller';
@@ -102,7 +102,7 @@ class DmLoginIdRelationController extends ApprovalGroupController {
             "appliesToModule":    this.appliesToModule,
             "useAsPrimary":       this.dmLoginIdRelationGridData.length > 0 ? "F" : "T",
             "useAsEscalation":    this.dmLoginIdRelationGridData.length > 0 ? "F" : "T",
-            "appliesToApprovals": "F"
+            "appliesToApprovals": "T"
         };
         return params;
     }
