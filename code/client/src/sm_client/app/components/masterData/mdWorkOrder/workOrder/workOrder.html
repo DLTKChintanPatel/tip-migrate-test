@@ -4,7 +4,7 @@
             <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                 <label for="workOrder">{{vm.vari[0].WORK_ORDER}}</label>
                 <input id="workOrder" class="form-control   input-sm" maxlength="50" list="workOrderMRUList" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState || !vm.domain.newRecord"
-                ng-model="vm.workOrderData.workOrder" capitalize="true" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:0')" >
+                ng-model="vm.workOrderData.workOrder" autocomplete="off" capitalize="true" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:0')" >
                 <datalist id="workOrderMRUList">
                     <option ng-repeat="workOrderMRUData in vm.workOrderMRUValues" value="{{workOrderMRUData}}"></option>
                 </datalist>
