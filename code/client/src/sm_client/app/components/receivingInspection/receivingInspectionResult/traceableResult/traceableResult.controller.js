@@ -1,4 +1,4 @@
-// LINT_TAG 23BDF7D840FB169FC8F5AF071CF6909C90CDEC66FDB2EDBD9D27C716208FCF6D
+// LINT_TAG FC733E566824D1B9E3C8837433BE897612B11A670FE00360288F5576A3D43CBC
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -229,9 +229,10 @@ class TraceableResultController extends RIResultController {
             "enabled": true
         };
 
-        gridConfig.scrolling = {
-            "mode": 'standard'
-        };
+        // gridConfig.scrolling = {
+        //     "mode": 'standard'
+        // };
+        gridConfig.scrolling.columnRenderingMode = 'virtual';
         gridConfig.height = 300;
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results'
