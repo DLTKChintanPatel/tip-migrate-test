@@ -1,4 +1,4 @@
-// LINT_TAG 3BEBD4887DEDEE54D9FC8C8387D3384886A185E235D7F200FC7ACD50553FFBD3
+// LINT_TAG CB22DBCB851FDA983EE23D5AE1CA78959E75395719B75940A06C2A53D069524A
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -227,7 +227,6 @@ import reorderPoint from './codeMaintenance/reorderPoint/reorderPoint';
 import snReports from './snReports/snReports';
 
 import './dataSegmentExport/dataSegmentExport';
-import './bubble/bubble';
 import './charManagement/charManagement';
 import dmViewer from './unAuthorized/dmViewer/dmViewer';
 
