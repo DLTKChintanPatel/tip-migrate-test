@@ -1,4 +1,4 @@
-// LINT_TAG 19C4375EAE6290A4EBF79BE234E6A9C442CACCE50A4540436D9A4CC861D5388F
+// LINT_TAG F0ABFCD3A10E88EA0A991971F188DE6569D8F2B35B9154A0EF00938324E0284D
 
 'use strict';
 import $log from 'hlog';
@@ -2170,6 +2170,8 @@ class caDiscrepancyController extends CorrectiveActionController {
 
     showStandardText () {
         this.standardTextGridConfig = this.geStandardTextGridConfig();
+        this.standardTextModalValue = '';
+        this.standardTextAttachSettings.attachmentGrp = 0;
 
         this.standardTextGridData = [];
         let params1 = {
