@@ -1,4 +1,4 @@
-// LINT_TAG 835600F891B1413BA854B8CF1AEDD83DD1B097C7D2F6925B69BF672F7B5FEFEE
+// LINT_TAG 299631208B15C97F57FBF86189CCD6EA0E7B448FC0345AE9798C098990894BEC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2180,6 +2180,7 @@ public class InterfaceToTipQaDataService {
             List<GAgentOverwriteSettings> overwriteSettings = interfaceService.getAgentOverwriteSettings(
                     agentInfo.getInterfaceType(), agentInfo.getAgentType(), agentInfo.getBusinessUnit(), agentInfo.getMrpType());
 
+            overwriteSettings.add(getOverWriteSettingForHostLastImportDate());
             Map<String, String> mapDbColToClassProp = getDbColToClassProp(target, targetObjectProperties);
 
             Method sourceMethods[] = source.getClass().getMethods();
@@ -10494,6 +10495,7 @@ stgSpecificCriteria.getSiteCode() : null,
         for(String property : properties) {
             propertiesMap.put(property, true);
         }
+        propertiesMap.put("hostLastImportDate",true);
         timezoneConversionFieldMap.put(className, propertiesMap);
         return propertiesMap;
     }
@@ -10517,6 +10519,13 @@ stgSpecificCriteria.getSiteCode() : null,
                 .distinct()
                 .collect(Collectors.toList());
         return stgReceiverDAO.receiverDatesRecordCount(distinctReceiverList, agentInfo.getBusinessUnit(), "A");
+    }
+
+    private GAgentOverwriteSettings getOverWriteSettingForHostLastImportDate() {
+        GAgentOverwriteSettings overwriteSettingsForHostLastImportDate = new GAgentOverwriteSettings();
+        overwriteSettingsForHostLastImportDate.setOverwriteSetting(0);
+        overwriteSettingsForHostLastImportDate.setOverwriteField("HOST_LAST_IMPORT_DATE");
+        return overwriteSettingsForHostLastImportDate;
     }
 
 }
