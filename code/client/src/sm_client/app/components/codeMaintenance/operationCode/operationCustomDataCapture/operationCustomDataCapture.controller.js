@@ -1,4 +1,4 @@
-// LINT_TAG B5D34BD67F7EE412AF677BB7C3714AA1D335B4930D68EA49DEA474726EE4906E
+// LINT_TAG 8E6F4C436D3C3EE935E43CE7DCBA9DE8D7A07B829E9DF634464D8D3ED04CE3D3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -124,7 +124,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                     let elementSpec = {};
                     elementSpec.elementId = this.customDataCaptureView[i].elementId;
                     elementSpec.isRequired = this.customDataCaptureView[i].isRequired ? "T" : "F";
-                    if (this.customDataCaptureView[i].elementType == "recordAsset" && this.segmentRecord && this.segmentRecord != "undefined") {
+                    if (this.customDataCaptureView[i].elementType == "recordAsset" && this.segmentRecord && this.segmentRecord.assetInputType != "undefined") {
                         elementSpec.recordAssetGroupsGrid = this.customDataCaptureView[i].recordAssetGroupsGrid;
                         elementSpec.recordAssetGroupsGrid.forEach(item => {
                             item.screenName = "shopData";
