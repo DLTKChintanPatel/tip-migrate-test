@@ -1186,6 +1186,11 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         }
         List<String> autoAssignSerials = autoGenerateSerialNumber(itemMasterForGeneration, orderQty - totalSn,
                 workOrder.getWorkOrder(), logId, agentInfo);
+       // vm.domain.currentBuRecord.activateOutSnAssignments
+        String fromHostSnFlag = "F";
+        if(buObject != null && "T".equals(buObject.getActivateOutSnAssignments())) {
+            fromHostSnFlag = "T";
+        }
 
         List<StgSerialAssign> newSnList = new ArrayList<>();
         String lastSn = itemMasterForGeneration.getLastSerialNumberUsed();
@@ -1202,7 +1207,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             newSn.setOperation(snSetup.getDefaultOpcodeConfig());
             newSn.setOpdatetime(dateUtils.getCurrentUTCDate());
             newSn.setOperator("system");
-            newSn.setFromHost("T");
+            newSn.setFromHost(fromHostSnFlag);//vm.domain.currentBuRecord.activateOutSnAssignments
             newSn.setBusinessUnit(workOrder.getBusinessUnit());
             String autoCreateConfig = "F";
             if ("T".equals(buObject.getAutoCreateConfiguration())
