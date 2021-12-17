@@ -1,4 +1,4 @@
-// LINT_TAG 76DA682F73FA0C4CFD452BCE0DC11E0A9B6CFBFE2D4BAD4EC85196C883189CD4
+// LINT_TAG B1A573A4964215EE626F0765431CD7856BB6518184CE94DEA3EA365C69B9DA87
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -26,7 +26,6 @@ class NonconformanceFindFormController {
         this.timeout = $timeout;
         this.dataService = dataService;
         this.nonconformanceListGridContainer = 'nonconformanceListGridContainer';
-        this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
@@ -125,7 +124,7 @@ class NonconformanceFindFormController {
             "programCode":         this.findForm.programCode,
             "partCriticalityCode": this.findForm.partCriticalityCode,
             "productGroup":        this.findForm.productGroup,
-            "businessUnit":        this.userData.businessUnit,
+            "businessUnit":        this.dataService.getUser().getUserData().businessUnit,
             "workCenterDesc":      this.findForm.workCenterDesc
         };
 

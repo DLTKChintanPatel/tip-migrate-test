@@ -1,4 +1,4 @@
-// LINT_TAG 37AFA5CDC26262E05F1D201F1A0ACB14ABDB165F8677891AB5C91DC57074BFC5
+// LINT_TAG 2883AE7F5C832E70B10FC905D1BD2E02948AD5D42B4E1AFB0F8CDE3DA1F37FE8
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -855,7 +855,21 @@ class SFEClockController extends ComponentController {
         this.password = "";
         this.loginAuthenticated = "";
         this.canClockOffAnyUser = this.pagescope.sfePwadmin.allowClockOffOtherUser == 'T';
-        if (this.userData.businessUnitObj.activateTimeCharging != "T" || (this.userData.businessUnitObj.allowMultiTime != "T" && this.userData.businessUnitObj.allowClockMultipleOp != "T") ) {
+        if (this.isForExternalDataSend) {
+            this.populateChargeTypeList();
+            let params = {
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getExtClockedInDataForCurrentLoggedInUser(params).then(result => {
+                let data = result.data;
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.sfeClockGridData = data.externalClockData ? data.externalClockData : [];
+                    this.openMultiClockModal();
+                }
+            });
+        } else if (this.userData.businessUnitObj.activateTimeCharging != "T" || (this.userData.businessUnitObj.allowMultiTime != "T" && this.userData.businessUnitObj.allowClockMultipleOp != "T") ) {
             let val = {
                 "userId":    null,
                 "message":   null,
@@ -882,20 +896,6 @@ class SFEClockController extends ComponentController {
                             this.deferred.resolve(val);
                         }
                     });
-            } else if (this.isForExternalDataSend) {
-                this.populateChargeTypeList();
-                let params = {
-                    "businessUnit": this.userData.businessUnit
-                };
-                this.dataService.getExtClockedInDataForCurrentLoggedInUser(params).then(result => {
-                    let data = result.data;
-                    if (data.message) {
-                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        this.sfeClockGridData = data.externalClockData ? data.externalClockData : [];
-                        this.openMultiClockModal();
-                    }
-                });
             } else {
                 let params = {
                     "businessUnit":              this.userData.businessUnit,
@@ -1203,19 +1203,26 @@ class SFEClockController extends ComponentController {
                     let data = result.data;
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        let gridInstance = getGridInstance(this.sfeClockGridContainer);
-                        if (gridInstance) {
-                            gridInstance.deselectAll();
-                            this.messageDialogBoxService.show("CLOCKED_OFF_RECORDS_SUCCESS", this.enums.MESSAGE_DIALOG_BOX.OK);
-                            for (let row in rows) {
-                                rows[row].highlightGray = true;
-                            }
-                            gridInstance.repaint();
+                        if (data.message.includes("External Clock API Call Error")) {
+                            this.markClockedOffRecords(rows);
                         }
+                    } else {
+                        this.markClockedOffRecords(rows);
                     }
                 });
             }
+        }
+    }
+
+    markClockedOffRecords(rows) {
+        let gridInstance = getGridInstance(this.sfeClockGridContainer);
+        if (gridInstance) {
+            gridInstance.deselectAll();
+            this.messageDialogBoxService.show("CLOCKED_OFF_RECORDS_SUCCESS", this.enums.MESSAGE_DIALOG_BOX.OK);
+            for (let row in rows) {
+                rows[row].highlightGray = true;
+            }
+            gridInstance.repaint();
         }
     }
 
