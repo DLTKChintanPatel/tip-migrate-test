@@ -1,4 +1,4 @@
-// LINT_TAG F9731DE883C703A7416301D64D8902DB172756C258E29D2C5583A97B29100100
+// LINT_TAG 8B02B886F67774C6B60F285BC9AC020DE57CD13F3400B0CCD0E0028A742113
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1703,7 +1703,7 @@ class IpInspectInspectController extends IpInspectController {
 
     addTool () { //Validate entered Tool Number and save.
         if ( this.toolNumEntry.toolNum && !this.toolNumEntry.toolBeingValidated ) {
-            this.toolNumEntry.toolNum = lodash.upperCase( this.toolNumEntry.toolNum );
+            this.toolNumEntry.toolNum = lodash.toUpper( this.toolNumEntry.toolNum );
             this.validateAndSaveToolNumberEntry();
         }
     }

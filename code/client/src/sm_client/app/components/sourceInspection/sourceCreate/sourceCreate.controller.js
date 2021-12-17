@@ -1,4 +1,4 @@
-// LINT_TAG AE45E2249C930EAA90641FFA6D468DFF99A904F6CB6926C4D336C9ADDEE10EB5
+// LINT_TAG C59B38C319700AF68C174D800535266328FE349E4A492658B4765D70AD062655
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -598,7 +598,7 @@ class SourceCreateController extends ComponentController {
     //         "supplier":     siRecord.supplier,
     //         "siteCode":     siRecord.siteCode,
     //         "lotQty":       siRecord.lotQty,
-    //         "poNumber":     lodash.upperCase(siRecord.poNumber),
+    //         "poNumber":     lodash.toUpper(siRecord.poNumber),
     //         "poLine":       siRecord.lineNumber,
     //         "partNumber":   siRecord.partNumber,
     //         "manufacturer": siRecord.manufacturer,

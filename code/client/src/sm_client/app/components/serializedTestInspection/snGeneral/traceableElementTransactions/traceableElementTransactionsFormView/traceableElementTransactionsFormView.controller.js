@@ -1,4 +1,4 @@
-// LINT_TAG 2CC9EDEC2523B615C95D2291C6FB4A8A5BFB26C69FDCD77F3AA0DED65475FC5F
+// LINT_TAG 8D924F7B337C765E44407DCC0E5A41FFC7A04E9B171DE918746D4869AB0F4461
 'use strict';
 import $log from 'hlog';
 import traceableElementTransactionsController from '../traceableElementTransactions.controller';
@@ -1534,7 +1534,7 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
 
     addTool() { //Validate entered Tool Number and save.
         if (this.toolNumEntry.toolNum && !this.toolNumEntry.toolBeingValidated) {
-            this.toolNumEntry.toolNum = lodash.upperCase(this.toolNumEntry.toolNum);
+            this.toolNumEntry.toolNum = lodash.toUpper(this.toolNumEntry.toolNum);
             this.validateAndSaveToolNumberEntry();
         }
     }

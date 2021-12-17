@@ -1,4 +1,4 @@
-// LINT_TAG ED622BDD4F5675348104006647F31213B259A4E8F7C9A202D90382A2052CB855
+// LINT_TAG D352842F050384F24CCDE3FB084871D57564E655FF9E4F6A1CB52C6FEAB8937
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -2221,18 +2221,18 @@ class tcDetailService {
             }
 
             if (e.newData.llSerialNumber) {
-                e.newData.llSerialNumber = lodash.upperCase(e.newData.llSerialNumber);
+                e.newData.llSerialNumber = lodash.toUpper(e.newData.llSerialNumber);
                 thisScope.llSerialNumberChanged = e.newData.llSerialNumber != e.oldData.llSerialNumber;
                 thisScope.oldLlSerialNumber = e.oldData.llSerialNumber;
             }
 
             if (e.newData.llPartNumber) {
-                e.newData.llPartNumber = lodash.upperCase( e.newData.llPartNumber );
+                e.newData.llPartNumber = lodash.toUpper( e.newData.llPartNumber );
                 thisScope.llPartNumberChanged = e.newData.llPartNumber != e.oldData.llPartNumber;
             }
 
             if (e.newData.llRefDesignator || e.newData.llRefDesignator === "" && e.oldData.llRefDesignator !== "") {
-                e.newData.llRefDesignator = lodash.upperCase(e.newData.llRefDesignator);
+                e.newData.llRefDesignator = lodash.toUpper(e.newData.llRefDesignator);
                 if (!e.oldData.isInserted) {
                     e.newData.isModified = true;
                 }

@@ -1,4 +1,4 @@
-// LINT_TAG 5A40E293AC39D322459ACD7FA2E9279952776BD562A197A5EDC89C21BAA54BB3
+// LINT_TAG B59BA909A09EEC0F6C5463AC33B02A6304CC3A125F01DD49CF077B7D75549C39
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from '../exportLicense.controller';
@@ -253,7 +253,7 @@ class ExportLicensePartNumberRelController extends ExportLicenseController {
         gridConfig['onRowInserting'] = (e) => {
             $log.info('onRowInserting', e);
             if (e.data.partNumber || e.data.partNumber === "" && e.data.partNumber !== "") {
-                e.data.partNumber = lodash.upperCase(e.data.partNumber);
+                e.data.partNumber = lodash.toUpper(e.data.partNumber);
             }
             if (e.data.partNumber) {
                 if (!this.checkIfSameRecordExist(this.partNumberRelationList, e.data.partNumber)) {
@@ -771,7 +771,7 @@ class ExportLicensePartNumberRelController extends ExportLicenseController {
         gridConfig['onRowInserting'] = (e) => {
             $log.info('onRowInserting', e);
             if (e.data.partNumber || e.data.partNumber === "" && e.data.partNumber !== "") {
-                e.data.partNumber = lodash.upperCase(e.data.partNumber);
+                e.data.partNumber = lodash.toUpper(e.data.partNumber);
             }
             if (e.data.partNumber) {
                 if (!this.checkIfSameRecordExist(this.lowerPartNumberRelationList, e.data.partNumber)) {

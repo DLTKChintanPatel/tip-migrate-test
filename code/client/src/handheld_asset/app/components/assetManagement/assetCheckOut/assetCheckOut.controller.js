@@ -1,4 +1,4 @@
-// LINT_TAG 1F30A8A7333897377A0A87A1504916E9BCAC96B76A64DA65CFB62F73D835D942
+// LINT_TAG 60177203DAAF1426D9593927166276E24828F72371408D011D4B876B63F73AEC
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -182,7 +182,7 @@ class AssetCheckOutController extends AssetManagementController {
                         "calDueDate":         data.calDueDate,
                         "locationCode":       lodash.upperCase(this.locationCode),
                         "gtStatusCode":       data.gtStatusCode,
-                        "requestingEmployee": lodash.lowerCase(this.requestingEmployee),
+                        "requestingEmployee": lodash.toLower(this.requestingEmployee),
                         "loginId":            this.loginId
                     };
                     this.addAsset(assetResponse);

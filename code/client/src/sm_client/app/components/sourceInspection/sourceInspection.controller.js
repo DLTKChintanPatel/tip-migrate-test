@@ -1,4 +1,4 @@
-// LINT_TAG A4B84FFF3C2BF227C2100F853909D01C7F2E256E85FCD8A0FDCA0244C93F55C9
+// LINT_TAG 985FB6D63B1DF7595938DEB3F08C39D47BDFC5B1CA20480AE9E8828B257307FE
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -267,7 +267,7 @@ class SourceInspectionController extends ComponentController {
         this.siConfigData = this.domain.getSiConfig();
         this.poLineReq = this.siConfigData.reqPoLineNumSi;
         let requestData = {
-            "poNumber":       lodash.upperCase(this.poNumber),
+            "poNumber":       lodash.toUpper(this.poNumber),
             "poLineNumber":   this.poLineNumber,
             "releaseNum":     this.releaseNum,
             "reqPoLineNumSi": this.poLineReq
@@ -443,7 +443,7 @@ class SourceInspectionController extends ComponentController {
         let params = {
             "supplier":     this.supplier,
             "siteCode":     this.siteCode,
-            "poNumber":     lodash.upperCase(this.poNumber),
+            "poNumber":     lodash.toUpper(this.poNumber),
             "lineNumber":   this.poLineNumber,
             "partNumber":   this.siPoPartNumber,
             "dueDate":      this.siScheduleDate,
@@ -635,7 +635,7 @@ class SourceInspectionController extends ComponentController {
             "supplier":     siRecord.supplier,
             "siteCode":     siRecord.siteCode,
             "lotQty":       siRecord.lotQty,
-            "poNumber":     lodash.upperCase(siRecord.poNumber),
+            "poNumber":     lodash.toUpper(siRecord.poNumber),
             "poLine":       siRecord.lineNumber,
             "partNumber":   siRecord.partNumber,
             "manufacturer": siRecord.manufacturer,

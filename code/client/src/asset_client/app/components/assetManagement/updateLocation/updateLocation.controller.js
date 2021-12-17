@@ -1,4 +1,4 @@
-// LINT_TAG 3A9CA942F868C4E062B7AB19E39F1500F2B1C158313D10EF159BB953C8AE460E
+// LINT_TAG D9C2F3E5CDA744C8C87C78B108C1E5DA25BF9149342B7A1F8285B0871EC42409
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -151,7 +151,7 @@ class UpdateLocationController extends AssetManagementController {
                         "calDueDate":         data.calDueDate,
                         "locationCode":       lodash.upperCase(this.locationCode),
                         "gtStatusCode":       data.gtStatusCode,
-                        "requestingEmployee": lodash.lowerCase(this.requestingEmployee),
+                        "requestingEmployee": lodash.toLower(this.requestingEmployee),
                         "loginId":            this.loginId
                     };
                     this.addAsset(assetResponse);

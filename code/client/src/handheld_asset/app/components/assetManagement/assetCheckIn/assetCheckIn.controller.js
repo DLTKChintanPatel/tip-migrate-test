@@ -1,4 +1,4 @@
-// LINT_TAG 712100C5A2F0C97E633D0FC28CA83500A55E67CEDC74E46BFA22E72B0F14FA62
+// LINT_TAG 1364602022807202CD6F3172BBE25AAADA7A6C6C16F64FD2883A75014D3901AB
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -229,7 +229,7 @@ class AssetCheckInController extends AssetManagementController {
                         "toolNumDesc":         data.toolNumDesc,
                         "locationCode":        lodash.upperCase(this.locationCode),
                         "gtStatusCode":        data.gtStatusCode,
-                        "requestingEmployee":  lodash.lowerCase(this.requestingEmployee),
+                        "requestingEmployee":  lodash.toLower(this.requestingEmployee),
                         "loginId":             this.loginId,
                         "toolCriticalityCode": data.toolCriticalityCode,
                         "priority":            data.priority,

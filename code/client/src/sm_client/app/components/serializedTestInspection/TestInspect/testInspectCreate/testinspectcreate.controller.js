@@ -1,4 +1,4 @@
-// LINT_TAG E17C5D5699D4FAA70DEB3D6B115B4A140DFE3A35EE6C5E488A1C948B34E1DB
+// LINT_TAG 6F0283EDE0B861712EF8CF570D7E77F1E3C66C6EB2A817F852D198D02637336A
 'use strict';
 import $log from 'hlog';
 import TestInspectController from "../testInspect.Controller";
@@ -1612,7 +1612,7 @@ class TetsInspectionCreateController extends TestInspectController {
 
     addTool() { //Validate entered Tool Number and save.
         if (this.toolNumEntry.toolNum && !this.toolNumEntry.toolBeingValidated) {
-            this.toolNumEntry.toolNum = lodash.upperCase(this.toolNumEntry.toolNum);
+            this.toolNumEntry.toolNum = lodash.toUpper(this.toolNumEntry.toolNum);
             this.validateAndSaveToolNumberEntry();
         }
     }

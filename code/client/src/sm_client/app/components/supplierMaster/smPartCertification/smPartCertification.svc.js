@@ -1,4 +1,4 @@
-// LINT_TAG 18924D38AE7579752475FB5CFE7A69119ECA030E0EEB91C9ADD5F22E808AC192
+// LINT_TAG B7AA970189C070AD9CB592D32C5595B819B869AD1044DC7C9857B29059F7C6DB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -52,7 +52,7 @@ class smPartCertificationService {
                 //     .appendTo(container);
                 // },
                 "setCellValue": function (rowData, value) {
-                    var newValue = value ? lodash.upperCase(value) : "";
+                    var newValue = value ? lodash.toUpper(value) : "";
                     this.defaultSetCellValue(rowData, newValue);
                 }
                 // setCellValue: function(rowData, value){
@@ -78,7 +78,7 @@ class smPartCertificationService {
                 "dataField":    'mfgPartNumber',
                 "caption":      lang.MFG_PART_NUMBER,
                 "setCellValue": function (rowData, value) {
-                    var newValue = value ? lodash.upperCase(value) : "";
+                    var newValue = value ? lodash.toUpper(value) : "";
                     this.defaultSetCellValue(rowData, newValue);
                 }
             },
@@ -101,7 +101,7 @@ class smPartCertificationService {
                 "dataField":    'pnCertRevCode',
                 "caption":      lang.CERT_REV_CODE,
                 "setCellValue": function (rowData, value) {
-                    var newValue = value ? lodash.upperCase(value) : "";
+                    var newValue = value ? lodash.toUpper(value) : "";
                     this.defaultSetCellValue(rowData, newValue);
                 }
             }, {

@@ -1,4 +1,4 @@
-// LINT_TAG 984F9D94370F08D32CCF47BE85DF7488C20B222730006E84A11A3D1F974DF514
+// LINT_TAG F1F28D8A6DB8905A62509542AAE94E611600173B0FEFE29418DF0CD2D204C56A
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -272,7 +272,7 @@ class ExportLicenseCountryCodeRelController extends ExportLicenseController {
         gridConfig['onRowInserting'] = (e) => {
             $log.info('onRowInserting', e);
             if (e.data.countryCode || e.data.countryCode === "" && e.data.countryCode !== "") {
-                e.data.countryCode = lodash.upperCase(e.data.countryCode);
+                e.data.countryCode = lodash.toUpper(e.data.countryCode);
             }
             if (e.data.countryCode) {
                 if (!this.checkIfSameRecordExist(e.data.countryCode)) {

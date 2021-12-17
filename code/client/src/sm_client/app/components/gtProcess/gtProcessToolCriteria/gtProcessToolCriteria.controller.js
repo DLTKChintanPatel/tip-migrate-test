@@ -1,4 +1,4 @@
-// LINT_TAG 352A5E9327BB31C3BA4BACD53015CFE5A0C65802AAF1952C5FC35D3FC244FEAE
+// LINT_TAG 5ED91BACE2B847C35E396BCAE956D0D151F986A1A89833AF32B464119A07E166
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -1161,7 +1161,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
 
     addTool () { //Validate entered Tool Number and save.
         if ( this.toolNumEntry.toolNum && !this.toolNumEntry.toolBeingValidated ) {
-            this.toolNumEntry.toolNum = lodash.upperCase( this.toolNumEntry.toolNum );
+            this.toolNumEntry.toolNum = lodash.toUpper( this.toolNumEntry.toolNum );
             this.validateAndSaveToolNumberEntry();
         }
     }

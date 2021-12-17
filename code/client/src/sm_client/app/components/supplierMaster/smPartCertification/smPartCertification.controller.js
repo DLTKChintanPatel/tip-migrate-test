@@ -1,4 +1,4 @@
-// LINT_TAG C7B0CFE581E7FCF3C8DE23E1F33B45031A61793D7F2FB324AE24F38A154E661F
+// LINT_TAG 4FDC3C8276C520094168A460283435F0812C4C01BEF85A9E29A96B6AAB94472D
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -749,11 +749,11 @@ class SmListController extends SupplierMasterController {
             this.dataService.addMRUEntry('partNumberMRU', this.partNumberToFind);
         }
         let request = {
-            "partNumber":    this.partNumberToFind ? lodash.upperCase(this.partNumberToFind) : null,
-            "partGroup":     this.partGroupToFind ? lodash.upperCase(this.partGroupToFind) : null,
-            "commodityCode": this.commodityCodeToFind ? lodash.upperCase(this.commodityCodeToFind) : null,
-            "routeCode":     this.routeCodeToFind ? lodash.upperCase(this.routeCodeToFind) : null,
-            "altMfgPart":    this.altMfgPartToFind ? lodash.upperCase(this.altMfgPartToFind) : null,
+            "partNumber":    this.partNumberToFind ? lodash.toUpper(this.partNumberToFind) : null,
+            "partGroup":     this.partGroupToFind ? lodash.toUpper(this.partGroupToFind) : null,
+            "commodityCode": this.commodityCodeToFind ? lodash.toUpper(this.commodityCodeToFind) : null,
+            "routeCode":     this.routeCodeToFind ? lodash.toUpper(this.routeCodeToFind) : null,
+            "altMfgPart":    this.altMfgPartToFind ? lodash.toUpper(this.altMfgPartToFind) : null,
             "businessUnit":  this.userData.businessUnit
         };
         this.partListGridContainer = 'partListGridContainer';
