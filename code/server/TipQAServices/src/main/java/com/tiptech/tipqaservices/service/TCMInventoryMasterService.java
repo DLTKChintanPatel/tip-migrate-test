@@ -2099,7 +2099,8 @@ public class TCMInventoryMasterService {
     public BaseDTO validateStockRoomLocation(StockRoomValidationRequestDTO request) {
         BaseDTO response = new BaseDTO();
         ImSetup imSetup = getImSetup(request);
-        ValidationType validation = ValidationType.fromString( imSetup.getStockRoomLocationValidate());
+        ValidationType validation = ValidationType.fromString( imSetup.getStockRoomLocationValidate() == null ?
+                "O" : imSetup.getStockRoomLocationValidate());
         if(validation == ValidationType.Off || ( validation == ValidationType.NullAllow && StringHelper.isNullorEmpty(request.getToolNum()))) {
             return response;
         }

@@ -1,4 +1,4 @@
-// LINT_TAG 346A62D5102B67630A7691DAAC48437717D40CC8FA02C4576B9E129250072DC5
+// LINT_TAG 941B3BFE5789D9C82ED6882AD990C9B96C73FD1155621EF8B99AEC199FC1694F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6017,11 +6017,11 @@ public class CommonCodeMaintService {
                 response.setMessage("RECORD_NOT_FOUND");
                 return response;
             }
-            gtAssetToStockRoomRel = new GtAssetToStockRoomRel();
-            copyProperties(gtAssetToStockRoom, gtAssetToStockRoomRel);
             if(request.isDeleting()) {
                 gtAssetToStockRoomRelDAO.deleteObject(gtAssetToStockRoomRel);
             } else {
+                gtAssetToStockRoomRel = new GtAssetToStockRoomRel();
+                copyProperties(gtAssetToStockRoom, gtAssetToStockRoomRel);
                 gtAssetToStockRoomRel.setToolNum(request.getToolNum());
                 gtAssetToStockRoomRelDAO.saveUpdateGtAssetToStockRoomRel(gtAssetToStockRoomRel);
             }
