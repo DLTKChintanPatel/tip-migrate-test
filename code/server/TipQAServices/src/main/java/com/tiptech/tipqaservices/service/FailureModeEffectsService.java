@@ -1,4 +1,4 @@
-// LINT_TAG D09D7FA7C0B9DEDD2DEBAEFA3D5CA2ADFBE5AA4C8E1A1337227EA74635E0EF17
+// LINT_TAG E91E192CDAC204C156ECA4D7A39DDCCA953649EE5D44A5FB8260D5B3E0575D06
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -1332,8 +1332,7 @@ public class FailureModeEffectsService extends BaseDAO {
     public FmeTaskPlanListResponseDTO saveFmeTaskPlans(FmeTaskPlanSaveRequestDTO req) {
         FmeTaskPlanListResponseDTO response = new FmeTaskPlanListResponseDTO();
         FmeRecord fmeRecord = failureModeEffectsDAO.getFmeRecordByFmeSn(req.getFmesn(), req.getRecordBusinessUnit());
-        List<String> businessUnitList = new ArrayList<>();
-        businessUnitList.add(req.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(fmeRecord.getBusinessUnit());
         FmeTypeHist fmeType = fmeTypeDAO.getFmeTypeHist(fmeRecord.getFmeType(), fmeRecord.getTypeRev(), businessUnitList);
         List<FmeTaskPlanDTO> fmeTaskPlans = req.getFmeTaskPlans();
         List<FmeTaskPlan> fmeTaskPlansFromDB = fmeTaskPlanDAO.getFmeTaskPlanListByFmesn(fmeRecord.getBusinessUnit(), fmeRecord.getFmesn());

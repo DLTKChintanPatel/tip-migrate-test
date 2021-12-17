@@ -1,4 +1,4 @@
-// LINT_TAG 2AB51C287915FCD146012B164475C3605B74191560F518FEB579B5FC0A0DAFA1
+// LINT_TAG 9B4D040B579936961BA3151C571BAD9CE930DB849EE5CA0BC860D587E63919C7
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.FmeAging;
@@ -168,7 +168,7 @@ public class FailureModeEffectsDAO extends BaseDAO {
             sql.append("FROM FME_RECORD \n");
             sql.append("INNER JOIN FME_TYPE_HIST ON FME_TYPE_HIST.\"TYPE\" = FME_RECORD.FME_TYPE \n");
             sql.append("       AND FME_TYPE_HIST.TYPE_REV = FME_RECORD.TYPE_REV \n");
-            sql.append("       AND FME_TYPE_HIST.BUSINESS_UNIT = FME_RECORD.BUSINESS_UNIT \n");
+            sql.append("       AND FME_TYPE_HIST.BUSINESS_UNIT in (:buList) \n");
             for ( String join : qOptions.getJoins() ) {
                 sql.append(join);
                 sql.append("\n");
