@@ -1,4 +1,4 @@
-// LINT_TAG 299631208B15C97F57FBF86189CCD6EA0E7B448FC0345AE9798C098990894BEC
+// LINT_TAG 6DCF4C599F4FDA4526C97C783D279384221071EA34A8DD146F737ACCF9B61818
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4613,7 +4613,9 @@ public class InterfaceToTipQaDataService {
                                 insetSrVendorType(vType, businessUnit);
                                 vendorTypeList.add(vType);
                             }
-
+                            if (gVendor.getVType() != null) {
+                                gVendor.setVType(gVendor.getVType().toUpperCase());
+                            }
                             saveResult = gVendorDAO.saveOrUpdateGVendor(gVendor, EnumTypes.LOG_MESSAGE.SYSTEM.getValue(), dateUtils.getCurrentUTCDate());
                         } catch (Exception ex) {
                             ex.printStackTrace();
