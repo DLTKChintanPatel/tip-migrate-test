@@ -1,4 +1,4 @@
-// LINT_TAG CB22DBCB851FDA983EE23D5AE1CA78959E75395719B75940A06C2A53D069524A
+// LINT_TAG B01C89D07ED427AB643D3169683261DED4A5774D5C6F974CAAF115BB606D1BE2
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -432,7 +432,6 @@ export default angular.module('app.components', [
     ipSkipLot.name,
     "app.datasegmentexport",
     lotCertificationLetter.name,
-    'bubble',
     'app.charmanagement',
     failureModeEffects.name,
     fmeType.name,
