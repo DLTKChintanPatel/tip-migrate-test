@@ -1,4 +1,4 @@
-// LINT_TAG F6ABAC5D66831E4ED6BE8AE2D4F9FF2212D77E880D7D39AA002CD2A75CD1A453
+// LINT_TAG 9719FA722CE393F05C3B1724E8DC3484EB647508AB423DDAC20524238D7FD50
 'use strict';
 import $log from 'hlog';
 import programToNcrApprovalRelationController from '../programToNcrApprovalRelation.controller';
@@ -285,7 +285,7 @@ class programToNcrApprovalRelationResultController extends programToNcrApprovalR
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit) {
+                        if (self.domain.selectedProgram.businessUnit == self.userData.businessUnit) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openGridloginIdFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
@@ -303,7 +303,7 @@ class programToNcrApprovalRelationResultController extends programToNcrApprovalR
                                     self.relationDataEdited = true;
                                 }
                             });
-                        if (options.data.businessUnit == self.userData.businessUnit) {
+                        if (self.domain.selectedProgram.businessUnit == self.userData.businessUnit) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridloginIdFindForm(${options.rowIndex})">`;
