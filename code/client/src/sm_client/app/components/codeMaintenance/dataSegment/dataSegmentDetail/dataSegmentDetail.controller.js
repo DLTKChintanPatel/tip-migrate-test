@@ -1,4 +1,4 @@
-// LINT_TAG 7E3E897B122128BFE960EF5F76E97B7BBDB49AEF86A7277F093BCAF2427B5126
+// LINT_TAG 69A36CE0E977F7545FDEE2F9248B21179A2B26E304EFC08D1388BD0D01710202
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -376,7 +376,7 @@ class DataSegmentDetailController extends DataSegmentController {
             }
             if (this.previewElement.elementType == 'recordAsset') {
                 let subElements = [];
-                if (this.domain.recordAssetGroupsGridData && this.domain.recordAssetGroupsGridData.length > 0) {
+                if (this.showRecordAssetGroupGrid && this.domain.recordAssetGroupsGridData && this.domain.recordAssetGroupsGridData.length > 0) {
                     let groupNames = [];
                     let groupsToShow = [];
                     this.domain.recordAssetGroupsGridData.forEach(record => {
@@ -401,8 +401,7 @@ class DataSegmentDetailController extends DataSegmentController {
                     }
                 } else if (this.segmentRecord.assetInputType == "undefined") {
                     let elem = angular.copy(this.previewElement);
-                    elem.label = '""';
-                    subElements.push(this.previewElement);
+                    subElements.push(elem);
                 }
                 this.previewElement.subElements = subElements;
             }
@@ -936,7 +935,7 @@ class DataSegmentDetailController extends DataSegmentController {
         }
 
         //Attributes for recordAsset
-        if (this.selectedElementType.id == "recordAsset") {
+        if (this.selectedElementType.id == "recordAsset" && this.segmentRecord.assetInputType != 'undefined') {
             let isValid = true;
             if (this.domain.recordAssetGroupsGridData && this.domain.recordAssetGroupsGridData.length > 0) {
                 for (let i = 0; i < this.domain.recordAssetGroupsGridData.length; i++) {
@@ -956,6 +955,8 @@ class DataSegmentDetailController extends DataSegmentController {
             }
             customAttributes.assetInputType = this.segmentRecord.assetInputType;
             customAttributes.recordAssetGroupsGrid = this.domain.recordAssetGroupsGridData;
+        } else if (this.segmentRecord.assetInputType == 'undefined') {
+            customAttributes.assetInputType = this.segmentRecord.assetInputType;
         }
 
         if (this.segmentRecord.receiverInterfaceField) {

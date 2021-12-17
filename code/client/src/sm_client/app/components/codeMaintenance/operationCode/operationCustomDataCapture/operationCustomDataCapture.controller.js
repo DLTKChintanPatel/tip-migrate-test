@@ -1,4 +1,4 @@
-// LINT_TAG 488D369DA5E5311687E92629AE6B013A520C2C2DA2A692B3ACDE94FD78E7ADDF
+// LINT_TAG B5D34BD67F7EE412AF677BB7C3714AA1D335B4930D68EA49DEA474726EE4906E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -124,7 +124,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                     let elementSpec = {};
                     elementSpec.elementId = this.customDataCaptureView[i].elementId;
                     elementSpec.isRequired = this.customDataCaptureView[i].isRequired ? "T" : "F";
-                    if (this.customDataCaptureView[i].elementType == "recordAsset") {
+                    if (this.customDataCaptureView[i].elementType == "recordAsset" && this.segmentRecord && this.segmentRecord != "undefined") {
                         elementSpec.recordAssetGroupsGrid = this.customDataCaptureView[i].recordAssetGroupsGrid;
                         elementSpec.recordAssetGroupsGrid.forEach(item => {
                             item.screenName = "shopData";
@@ -520,8 +520,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
             } else if (this.segmentRecord.assetInputType == 'undefined') {
                 let elem = angular.copy(elementToView);
                 elem.required = this.segmentRecord.required == 'T';
-                elem.label = '""';
-                subElements.push(elementToView);
+                subElements.push(elem);
             }
             elementToView.subElements = subElements;
         }
@@ -794,11 +793,13 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                     }
                     if (newElementToAdd.elementType === 'recordAsset') {
                         this.processRecordAssetGroupInfo(newElementToAdd);
-                        let showAssetTypeDataSegmentModal = this.domain.recordAssetGroupsGridData.some(item => this.isNullOrEmpty(item.assetValue));
-                        if (showAssetTypeDataSegmentModal) {
-                            this.setAssetSegmentPromptInputLabel();
-                            angular.element('#opCodeAssetTypeDataSegmentModal').modal('show');
-                            continue;
+                        if (this.segmentRecord.assetInputType != "undefined") {
+                            let showAssetTypeDataSegmentModal = this.domain.recordAssetGroupsGridData.some(item => this.isNullOrEmpty(item.assetValue));
+                            if (showAssetTypeDataSegmentModal) {
+                                this.setAssetSegmentPromptInputLabel();
+                                angular.element('#opCodeAssetTypeDataSegmentModal').modal('show');
+                                continue;
+                            }
                         }
                     }
 
