@@ -497,7 +497,7 @@ public class TimeZoneConvertService {
     }
 
     public void convertTimeZoneForGtMaster(GtMaster gtMaster, String timeZoneId) throws Exception{
-        String []fields = {"lastCalDate", "statusCodeDate", "lastActivityDate", "contractPostDate", "invDate", "invPostDate"};
+        String []fields = {"lastCalDate", "statusCodeDate", "lastActivityDate", "contractPostDate", "invDate", "invPostDate","hostLastImportDate"};
         convertToUTCTimeZoneForObject(gtMaster, fields, timeZoneId);
     }
 
