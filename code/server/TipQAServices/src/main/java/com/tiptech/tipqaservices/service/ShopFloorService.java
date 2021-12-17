@@ -656,7 +656,7 @@ public class ShopFloorService {
                     workOrderData.getWorkOrder(), userInfo.getBusinessUnit(), buList, workOrderData.getRouteRev(), false, 0,0, 0, req.getShowGroupOp());
             WorkOrderOperationStepBatchDTO woBatchDto = new WorkOrderOperationStepBatchDTO();
             woBatchDto.setWorkOrder(workOrderData.getWorkOrder());
-            woBatchDto.setBusinessUnit(workOrderData.getBusinessUnit());
+            woBatchDto.setBusinessUnit(isNullorEmpty(workOrderData.getBusinessUnit()) ? userInfo.getBusinessUnit() : workOrderData.getBusinessUnit());
             List<OperationStepBatchDTO> operationBatches = new ArrayList<>();
             for(WorkOrderOperationsResponseDTO operationData : operationListByWo) {
                 List<SfeWorkOrderGroups> groupInfo = shopFloorDAO.getWorkOrderGroupBySnsnAndBu(operationData.getMinStepSn(), operationData.getBusinessUnit());
