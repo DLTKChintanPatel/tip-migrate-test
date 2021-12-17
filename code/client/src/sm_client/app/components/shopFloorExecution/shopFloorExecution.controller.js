@@ -1,4 +1,4 @@
-// LINT_TAG 238FAE68172689EC0B1EF3CAD029DA2616C0F208B45FF65AF2921B6D2493E74C
+// LINT_TAG 10BE0EBC94758A0D3C8E6D514DF60143483D7C69F29918107962C1B57F2A4D26
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -12353,6 +12353,7 @@ class ShopFloorExecutionController extends ComponentController {
             "transactionTypeId":       this.currentLowerLevelTransactionType.hostTransactionTypeId,
             "transactionQuantity":     this.transactMaterialPartQuantity,
             "transactionType":         this.currentLowerLevelTransactionType.transactionType,
+            "hostMrpType":             this.currentSelectedTransactionModalRecord.hostMrpType,
             "transactionMaterialList": transactionMaterialList.map(item => {
                 item = angular.copy(item);
                 item.expirationDate = this.frmtDateToDate(item.expirationDate);
