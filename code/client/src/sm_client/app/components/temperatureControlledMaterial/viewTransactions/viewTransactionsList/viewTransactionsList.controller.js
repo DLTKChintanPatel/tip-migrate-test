@@ -1,4 +1,4 @@
-// LINT_TAG E1DBDB65D6EAC4BF71D25D3B1867BE0495E351EBA947334DCD0908DACF0665B4
+// LINT_TAG E0C9512354FCFBA9B841C47C0AEAA0799BDE4AB8719FC871D420EF1D12035357
 'use strict';
 import $log from 'hlog';
 import ViewTransactionsController from '../viewTransactions.controller';
@@ -419,7 +419,7 @@ class ViewTransactionsListController extends ViewTransactionsController {
     printLabel() {
         let params = {
             "businessUnit":  this.userData.businessUnit,
-            "transactionId": this.domain.currentSelectedRecord.tcmTransactionPk,
+            "transactionId": this.domain.currentSelectedRecord.tcmTransactionPk.toString(),
             "rStatus":       null,
         };
         return downloadFileFromServer('PUT', 'label/printMaterialLabel', params);

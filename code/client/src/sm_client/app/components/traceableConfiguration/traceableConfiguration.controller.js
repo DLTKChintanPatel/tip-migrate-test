@@ -1,4 +1,4 @@
-// LINT_TAG F2F6F2E0014C8D8F9C3B0D0F9914D03DC5B57403507E306E625F3B9D401003E9
+// LINT_TAG 92D9F626BBDFCAC973E6304F977CE7847C45369F620DE5D1E76FFF447D4AFE26
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -467,6 +467,7 @@ class TraceableConfigurationController extends ComponentController {
                     this.shelfLifeUpdateModalData = data;
                     this.shelfLifeUpdateModalData.manufactureDate = new Date();
                     this.calculateShelfLifeExpirationDate();
+                    this.findStorageLocationOnBlur();
                     angular.element('#shelfLifeUpdateModal').modal('show');
                 }
             });
@@ -764,6 +765,26 @@ class TraceableConfigurationController extends ComponentController {
                         this.gtLocationList = angular.copy(data.gtLocationList);
                     }
                 });
+        }
+    }
+
+    findStorageLocationOnBlur() {
+        this.shelfLifeUpdateModalData.stockRoomLocation = null;
+        if (this.shelfLifeUpdateModalData && this.shelfLifeUpdateModalData.toolNum) {
+            let params = {
+                "toolNum":      this.shelfLifeUpdateModalData.toolNum,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.findAssetNumberList(params).then(data => {
+                if (data.data.message) {
+                    this.showWarningMessage(data.data.message);
+                    return;
+                }
+                let valid = (data.data.gtMasterList && data.data.gtMasterList.length > 0);
+                this.filterStockRoomLocationDropDownList(valid ? data.data.gtMasterList[0] : null);
+            });
+        } else {
+            this.gtLocationList = [];
         }
     }
 }

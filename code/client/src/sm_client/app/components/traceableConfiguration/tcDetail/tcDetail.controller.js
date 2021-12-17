@@ -1,4 +1,4 @@
-// LINT_TAG 5934F6F7788C046EC638E1534CB00CBFBDBD372F5501749FB089B35CD77CF84D
+// LINT_TAG 5EE130DFE0D6ADDC946CA76F54F7088887F16202781FE9081561E73D30057BAF
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -5965,25 +5965,6 @@ class TcDetailController extends TraceableConfigurationController {
                     return Promise.resolve(false);
                 }
             });
-        }
-    }
-
-    findStorageLocationOnBlur() {
-        if (this.shelfLifeUpdateModalData && this.shelfLifeUpdateModalData.toolNum) {
-            let params = {
-                "toolNum":      this.shelfLifeUpdateModalData.toolNum,
-                "businessUnit": this.userData.businessUnit
-            };
-            this.dataService.findAssetNumberList(params).then(data => {
-                if (data.data.message) {
-                    this.showWarningMessage(data.data.message);
-                    return;
-                }
-                let valid = (data.data.gtMasterList && data.data.gtMasterList.length > 0);
-                this.filterStockRoomLocationDropDownList(valid ? data.data.gtMasterList[0] : null);
-            });
-        } else {
-            this.gtLocationList = [];
         }
     }
 
