@@ -1,4 +1,4 @@
-// LINT_TAG 50BA1B8F030F271D9265FAAE313954309107D0A74788F8F84842ECF5FB2F1225
+// LINT_TAG 238FAE68172689EC0B1EF3CAD029DA2616C0F208B45FF65AF2921B6D2493E74C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3632,7 +3632,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     addTool() { //Validate entered Tool Number and save.
         if (this.toolNumEntry.toolNum && !this.toolNumEntry.toolBeingValidated) {
-            this.toolNumEntry.toolNum = lodash.upperCase(this.toolNumEntry.toolNum);
+            this.toolNumEntry.toolNum = lodash.toUpper(this.toolNumEntry.toolNum);
             this.validateAndSaveToolNumberEntry();
         }
     }
