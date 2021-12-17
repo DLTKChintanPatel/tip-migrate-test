@@ -1,4 +1,4 @@
-// LINT_TAG F38D1FB935489AEFDE837DEB6E21237B272D339044E399CD085AEB7AA23EE34A
+// LINT_TAG F91C2A88CDEE71E4CC5D761ECAD136436EA1492FB474A50BA1173A03E7B43B5F
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -439,7 +439,22 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                     this.customDataCalculationElements.push(element);
                     this.elementIdtoCustomElement[element.id] = this.customDataCalculationElements.length - 1;
                 }
-                if (element.elementType === 'recordAsset') {
+
+                if (element.elementType == 'recordAsset' && element.assetInputType == 'undefined') {
+                    element.ngBlurEventName = 'assetNumberLostFocus';
+                    element.ngfocusEventName = 'assetNumberGotFocus';
+                    element.maxlength = 32;
+                    element.hasValidInput = true;
+                    let subElements = [];
+                    let elem = angular.copy(element);
+                    elem.required = element.isRequired;
+                    elem.labelOrig = elem.label;
+                    subElements.push(elem);
+                    this.assignUILayoutDataSources(subElements);
+                    element.subElements = subElements;
+                }
+
+                if (element.elementType === 'recordAsset' && element.assetInputType != 'undefined') {
                     let getAssetSpecParam = {
                         "GUiCustomRecordsPk": this.customRecordDetail.guiCustomRecordsPk,
                         "GUiElementsId":      element.elementId,
@@ -494,7 +509,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                                     elem.hasValidInput = true;
                                     elem.labelOrig = elem.label;
                                     elem.groupNo = groupsToShow[j].groupNo;
-                                    elem.bindValue = this.formKeyForRecordAssetDataSegment(element.elementId, groupsToShow[j].groupNo);
+                                    elem.bindValue = this.formKeyForRecordAssetDataSegment(element.elementId, groupsToShow[j].groupNo, element.assetInputType);
                                     subElements.push(elem);
                                 }
                             } else {
@@ -1250,6 +1265,8 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                                         correspondingElem.recordAssetData.push(recordAssetCustData);
                                     }
                                 }
+                            } else {
+                                data.textValue = this.customElementInstData[key];
                             }
                             break;
                         }
@@ -1259,7 +1276,8 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                     }
                     if (data) {
                         data.screenName = "specificInstructions";
-                        if (element.elementType != "recordAsset") {
+                        let skipCustomDataDto =  (element.elementType == "recordAsset" && element.assetInputType != 'undefined');
+                        if (!skipCustomDataDto) {
                             customElementDataDTO.push(data);
                         }
                     }
@@ -1426,6 +1444,10 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                                 break;
                             }
                             case 'recordAsset': {
+                                if (this.customDataCaptureInstView[j].assetInputType == 'undefined') {
+                                    this.customElementInstData[dataFromDb[i].elementId] = dataFromDb[i].textValue;
+                                    break;
+                                }
                                 if (this.domain.recordAssetSavedData && this.domain.recordAssetSavedData.length > 0) {
                                     let recordAssetSavedData = this.domain.recordAssetSavedData.filter(record => record.snCustomDataPk == dataFromDb[i].snCustomDataPk);
                                     if (recordAssetSavedData) {
