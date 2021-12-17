@@ -54,7 +54,7 @@
             <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible && element.elementType != 'customDataCalculation','form-group {{element.width}}': element.width != null && element.isVisible, 'col-xs-12 col-sm-12 col-md-12' : element.elementType === 'customDataCalculation','unsortable': (element.elementType == 'timeLapseEvent') || vm.screenIsViewOnly}" ng-hide="!element.isVisible" ng-repeat="element in vm.customDataCaptureView">
                 <div class="row">
                     <div class="col-sm-12">
-                        <div ng-if="element.elementType != 'recordAsset'">
+                        <div ng-if="element.elementType != 'recordAsset' || element.assetInputType == 'undefined'">
                             <input type="checkbox" ng-disabled="(element.elementType == 'sectionHeader' && !element.isRequired) || vm.screenIsViewOnly" ng-model="element.isRequired" ng-change="vm.dataModified();"/>
                             <label>{{vm.vari[0].REQUIRED}}</label>
                         </div>
