@@ -6397,7 +6397,19 @@ class ShopFloorExecutionController extends ComponentController {
                         this.customDataCaptureView[i].ngBlurEvent = this.numberToleranceValidation;
                     }
 
-                    if (this.customDataCaptureView[i].elementType === 'recordAsset') {
+                    if (this.customDataCaptureView[i].elementType === 'recordAsset' && this.customDataCaptureView[i].assetInputType === "undefined") {
+                        this.customDataCaptureView[i].ngBlurEventName = 'assetNumberLostFocus';
+                        this.customDataCaptureView[i].ngfocusEventName = 'assetNumberGotFocus';
+                        this.customDataCaptureView[i].maxlength = 32;
+                        this.customDataCaptureView[i].hasValidInput = true;
+                        let subElements = [];
+                        let elem = angular.copy(this.customDataCaptureView[i]);
+                        elem.required = this.customDataCaptureView[i].required == 'T';
+                        elem.labelOrig = elem.label;
+                        subElements.push(elem);
+                        this.assignUILayoutDataSources(subElements);
+                        this.customDataCaptureView[i].subElements = subElements;
+                    } else if (this.customDataCaptureView[i].elementType === 'recordAsset') {
                         let getAssetSpecParam = {
                             "GUiCustomRecordsPk": data.customRecordDetail.guiCustomRecordsPk,
                             "GUiElementsId":      this.customDataCaptureView[i].elementId,
@@ -7137,6 +7149,9 @@ class ShopFloorExecutionController extends ComponentController {
                     break;
                 }
                 case 'recordAsset': {
+                    if(customElement.assetInputType === 'undefined') {
+                        this.customElementData[customElement.elementId] = dataFromDb.textValue;
+                    }
                     if (this.recordAssetSavedData && this.recordAssetSavedData.length > 0) {
                         let recordAssetSavedData = this.recordAssetSavedData.filter(record => record.snCustomDataPk == dataFromDb.snCustomDataPk);
                         if (recordAssetSavedData) {
@@ -7952,7 +7967,9 @@ class ShopFloorExecutionController extends ComponentController {
                         }
                         case 'recordAsset': {
                             elements[0].addedToCustomDTO = false;
-                            if (!this.isNullOrEmpty(fullKey)) {
+                            if(element.assetInputType === 'undefined') {
+                                data.textValue = this.customElementData[key];
+                            } else if (!this.isNullOrEmpty(fullKey)) {
                                 let recordAssetCustData = {
                                     "groupNo":    fullKey.groupNo,
                                     "assetValue": this.customElementData[key]
@@ -7979,7 +7996,7 @@ class ShopFloorExecutionController extends ComponentController {
                     }
                     if (data) {
                         data.screenName = fromGroupManagement ? "specificInstructions" : "shopData";
-                        if (element.elementType != "recordAsset") {
+                        if (element.elementType != "recordAsset" || element.assetInputType === 'undefined') {
                             customElementDataDTO.push(data);
                         }
                     }
@@ -14381,7 +14398,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     getParamsForAssetNumberValidation(element) {
-        let allowedAssetNumberOrFamily = this.groupToRequiredAssetValMap ? this.getAllowedAssetNumberOrFamilyForRecordAsset(element) : null;
+        let allowedAssetNumberOrFamily = this.groupToRequiredAssetValMap && element.assetInputType !== 'undefined' ? this.getAllowedAssetNumberOrFamilyForRecordAsset(element) : null;
         let params = {
             'elementId':                  element.elementId,
             'subElementId':               element.id,
@@ -14820,7 +14837,10 @@ class ShopFloorExecutionController extends ComponentController {
         this.setFocusToBarcodeInput("barCodeInput");
     }
 
-    formKeyForRecordAssetDataSegment(elementId, groupNo) {
+    formKeyForRecordAssetDataSegment(elementId, groupNo, assetInputType) {
+        if(assetInputType === 'undefined') {
+            return elementId;
+        }
         let key = {
             "elementId": elementId,
             "groupNo":   groupNo
