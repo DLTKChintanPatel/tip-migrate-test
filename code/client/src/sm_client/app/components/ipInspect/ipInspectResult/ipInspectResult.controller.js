@@ -1,4 +1,4 @@
-// LINT_TAG AA30DBEA1FC6C5D70FA49AD118DC21FCBF6E00F7D156AF91A4217CA4FBF5494A
+// LINT_TAG 4878EFEBD2B27C6AB90428C9995D739ED23A7D4C4108A56084AE2C425EF652E3
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -497,8 +497,8 @@ class IpInspectResultController extends IpInspectController {
         }
     }
     formatDate () {
-        this.domain.inspectDetails.ipRec.dateInsp = this.domain.inspectDetails.ipRec.dateInsp ? this.dateToFrmtDateDetailedCorrectHours( this.domain.inspectDetails.ipRec.dateInsp ) : null;
-        this.domain.inspectDetails.ipRec.dateCompleted = this.domain.inspectDetails.ipRec.dateCompleted ? this.dateToFrmtDateDetailedCorrectHours( this.domain.inspectDetails.ipRec.dateCompleted ) : null;
+        this.domain.inspectDetails.ipRec.dateInsp = this.domain.inspectDetails.ipRec.dateInsp ? this.frmtDateToDate(this.domain.inspectDetails.ipRec.dateInsp, true) : null;
+        this.domain.inspectDetails.ipRec.dateCompleted = this.domain.inspectDetails.ipRec.dateCompleted ? this.frmtDateToDate(this.domain.inspectDetails.ipRec.dateCompleted, true) : null;
     }
 
     drilldownInspectedBy () {
@@ -736,7 +736,7 @@ class IpInspectResultController extends IpInspectController {
                 this.nonTraceableView3 = [
                     {
                         "id":                "inspectStartDate",
-                        "elementType":       "date",
+                        "elementType":       "datetime",
                         "displayLabelID":    "DATE_INSPECTION_STARTED",
                         "isVisible":         true,
                         "isReadOnly":        !this.canEditIP() || (this.domain.inspectDetails.ipRec.inspStatus === 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp !== 'T'),
@@ -746,7 +746,7 @@ class IpInspectResultController extends IpInspectController {
                     },
                     {
                         "id":             "inspectCompleteDate",
-                        "elementType":    "date",
+                        "elementType":    "datetime",
                         "displayLabelID": "DATE_INSP_COMPLETE",
                         "isVisible":      true,
                         "isReadOnly":     true,

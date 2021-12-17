@@ -1,4 +1,4 @@
-// LINT_TAG 87822D23236B88293019E6F37465A477C2CB8A9E6E6788FB13C82C00E788F1AE
+// LINT_TAG F05469EB4DB85E7C6C37DFFE3548A430BE6AEF87EB18D7503EA084797E6062EA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1147,7 +1147,7 @@ class AuditIdentificationController extends AuditProcessController {
             },
             {
                 "id":                      "dateModified",
-                "elementType":             "input",
+                "elementType":             "datetime",
                 "displayLabelID":          "DATE_REVISED",
                 "isVisible":               true,
                 "isReadOnly":              true,
