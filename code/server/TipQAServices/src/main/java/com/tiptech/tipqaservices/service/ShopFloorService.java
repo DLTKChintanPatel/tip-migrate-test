@@ -1,4 +1,4 @@
-// LINT_TAG CBF720169FE809837BBBD711945DD2D69D2B39BA9B6ECFC4825A417077F3A74
+// LINT_TAG E9367CAE13AD5836CFE1C664A2F24725CD850D81A093F82A9FB53EDCEEBF7AE1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2120,6 +2120,7 @@ public class ShopFloorService {
             AcIdsBum acIdsBum = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(loginId, busUnit);
             newClock.setWorkShift(acIdsBum.getWorkShift());
             sfeClockDAO.saveSfeClockRecord(newClock);
+            saveInExternalClock(newClock);
             response.setSuccess(true);
             UpdateWorkOrderOperationStepsRequestDTO stepRec = request.getgWorkOrderStep();
             if(request.getSfeClock().getTransactType().equals("I") && stepRec != null && ("W".equals(stepRec.getOperationStatus()) || "A".equals(stepRec.getOperationStatus()))){
@@ -2171,6 +2172,7 @@ public class ShopFloorService {
                 newSfeClock.setTransactType("O");
                 newSfeClock.setClockInOutTime(dateUtils.getCurrentUTCDate());
                 sfeClockDAO.saveSfeClockRecord(newSfeClock);
+                saveInExternalClock(newSfeClock);
             }
             tx.commit();
             response.setSuccess(true);
@@ -7351,6 +7353,32 @@ public class ShopFloorService {
         }
         payloadJson.set("action", action);
         return payloadJson.toString();
+    }
+
+    private void saveInExternalClock(SfeClock sfeClock) {
+        ExternalClockData alreadyClockedIn = sfeClockDAO.getExternalClockedInData(
+                sfeClock.getLoginid(),
+                sfeClock.getBusinessUnit(),
+                sfeClock.getWorkOrder(),
+                sfeClock.getStepOrder(),
+                "L"
+        );
+        if (("I".equals(sfeClock.getTransactType()) && !isNull(alreadyClockedIn))
+                || ("O".equals(sfeClock.getTransactType()) && !isNull(alreadyClockedIn) && "T".equals(alreadyClockedIn.getClockedOut()))) {
+            return;
+        }
+        GBusinessUnit businessUnit = businessUnitDAO.getGBusinessUnit(sfeClock.getBusinessUnit());
+        ExternalClockData extClock = new ExternalClockData();
+        PropertyHelper.copyProperties(sfeClock, extClock);
+        extClock.setTimeChargeType("L");
+        extClock.setEventOffline("F");
+        extClock.setClockedOut("F");
+        extClock.setBuTimeZone(businessUnit.getgBusinessUnitExt().getTimeZoneId());
+        if ("O".equals(sfeClock.getTransactType()) && !isNull(alreadyClockedIn)) {
+            alreadyClockedIn.setClockedOut("T");
+            sfeClockDAO.saveOrUpdate(alreadyClockedIn);
+        }
+        sfeClockDAO.saveOrUpdate(extClock);
     }
 }
 
