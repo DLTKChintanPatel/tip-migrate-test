@@ -41,7 +41,9 @@
 </path>
 
 <taskdef resource="proguard/ant/task.properties" classpath="proguard-ant.jar" />
-<proguard>
+<proguard
+        printusage="obfuscateusage.txt"
+        printmapping="obfuscatemapping.txt">
 
     -injars      ${obfuscation.dir}/TipQAWeb.jar
     -outjars     ${obfuscation.dir}/TipQAWeb_obf.jar
@@ -55,6 +57,8 @@
     -libraryjars ${unwar.dir}/WEB-INF/lib
 
     -keepattributes
+
+    -printmapping = true
 
     -keep class !com.tiptech.** {
         *;
