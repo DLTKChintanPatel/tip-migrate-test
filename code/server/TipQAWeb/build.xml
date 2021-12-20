@@ -58,7 +58,7 @@
 
     -keepattributes
 
-    -printmapping = true
+    -printmapping mappingfile.txt
 
     -keep class !com.tiptech.** {
         *;
