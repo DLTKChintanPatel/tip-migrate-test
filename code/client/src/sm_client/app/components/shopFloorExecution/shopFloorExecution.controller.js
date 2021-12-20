@@ -1,4 +1,4 @@
-// LINT_TAG 10BE0EBC94758A0D3C8E6D514DF60143483D7C69F29918107962C1B57F2A4D26
+// LINT_TAG 62B9B222079399C711D8291BB821449754605FA94D65B623C252FF3EEC9DD0A0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11925,7 +11925,8 @@ class ShopFloorExecutionController extends ComponentController {
             "llComponentBomConfigId": this.currentLowerRecord ? this.currentLowerRecord.llComponentBomConfigId : null,
             "hostOrganization":       upperRecordWorkOrder.hostOrganization,
             "workOrder":              this.currentLowerRecord ? this.currentLowerRecord.ulWorkOrder : upperRecordWorkOrder.workOrder,
-            "serialnum":              filter.serialnum
+            "serialnum":              filter.serialnum,
+            "llCustCode":             this.currentLowerRecord ? this.currentLowerRecord.llCustCode : null,
         };
         return this.shopFloorExecutionService.getLowerLevelTransactMaterialGridData(params).then(result => {
             if (result.message) {
