@@ -1,4 +1,4 @@
-// LINT_TAG 8392A7816927D0E18BCF42E5A778009FE22220242EA9DBE3196935B2706E13FE
+// LINT_TAG 32C2C9A7E41DC8F5A36D5E6C77500643ED17710E99781348F26021EB6A7F3901
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2269,7 +2269,7 @@ public class ShopFloorDAO extends BaseDAO {
     }
     
     public List<GSnTransactions> getSnTransactionRecords(SFELowerLevelTransactMaterialGridDataRequestDTO requestObject,
-                                                         String commonPlanningGroup) {
+                                                         String commonPlanningGroup, boolean isUsingDeltekInterface) {
         Session session = sessionFactory.getCurrentSession();
 
         CriteriaBuilder builder = session.getCriteriaBuilder();
@@ -2279,6 +2279,13 @@ public class ShopFloorDAO extends BaseDAO {
         predicates.add(builder.equal(root.get("businessUnit"), requestObject.getBusinessUnit()));
         predicates.add(builder.equal(root.get("warehouse"), requestObject.getWarehouse()));
         predicates.add(builder.equal(root.get("partNumber"), requestObject.getPartNumber()));
+        if(isUsingDeltekInterface) {
+            predicates.add(builder.equal(root.get("commonStockFl"), "Y"));
+            if(!isNullorEmpty(requestObject.getLlCustCode())) {
+                predicates.add(builder.equal(root.get("invAbbr"), requestObject.getLlCustCode()));
+            }
+        }
+
 
         List<Predicate> conditions = new ArrayList<>();
         if (!isNullorEmpty(requestObject.getPlanningGroup())) {
@@ -2309,7 +2316,7 @@ public class ShopFloorDAO extends BaseDAO {
     }
 
     public List<GLotTransactions> getLotTransactionRecords(SFELowerLevelTransactMaterialGridDataRequestDTO requestObject,
-                                                           String commonPlanningGroup) {
+                                                           String commonPlanningGroup, boolean isUsingDeltekInterface) {
         Session session = sessionFactory.getCurrentSession();
 
         CriteriaBuilder builder = session.getCriteriaBuilder();
@@ -2321,6 +2328,12 @@ public class ShopFloorDAO extends BaseDAO {
 
         if(!isNullorEmpty(requestObject.getWarehouse())) {
             predicates.add(builder.equal(root.get("warehouse"), requestObject.getWarehouse()));
+        }
+        if(isUsingDeltekInterface) {
+            predicates.add(builder.equal(root.get("commonStockFl"), "Y"));
+            if(!isNullorEmpty(requestObject.getLlCustCode())) {
+                predicates.add(builder.equal(root.get("invAbbr"), requestObject.getLlCustCode()));
+            }
         }
 
         List<Predicate> conditions = new ArrayList<>();

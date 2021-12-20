@@ -1,4 +1,4 @@
-// LINT_TAG 36162C23CCD7CF13706CBAD8F3F4D7E6999C67DA409E8D94DDFA76AFF83EC33
+// LINT_TAG 8D86C0BA72C1EAD50976C391A4BAFC9A59D608FFB797CC055FB6CFB33E9B1FF3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3410,6 +3410,13 @@ public class InterfaceService {
             response.setMessage("AGENT_ALREADY_STOPPED");
         }
         return response;
+    }
+
+    public boolean isMrpTypePresent(String businessUnit, EnumTypes.MRP_TYPE mrpType) throws Exception {
+        InterfaceProfileListResponseDTO interfaceProfiles = getInterfaceProfiles(businessUnit);
+        return interfaceProfiles.getInterfaceProfileToBuDTO()
+                .stream()
+                .anyMatch(profile -> profile.getMrpType().equals(mrpType.getValue()));
     }
 
 }

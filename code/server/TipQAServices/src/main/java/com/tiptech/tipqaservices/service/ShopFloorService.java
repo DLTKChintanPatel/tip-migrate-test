@@ -1,4 +1,4 @@
-// LINT_TAG E9367CAE13AD5836CFE1C664A2F24725CD850D81A093F82A9FB53EDCEEBF7AE1
+// LINT_TAG A2580D819A66DC81BC627CC1C1BAE43B511DD6F46EE1AD7528A0E814938FE5F2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -587,6 +587,9 @@ public class ShopFloorService {
 
     @Autowired
     private RiRecordDAO riRecordDAO;
+
+    @Autowired
+    private InterfaceService interfaceService;
 
     public SFEWorkOrderListResponseDTO getWorkOrderList ( QueryRequestDTO req ) throws Throwable {
 
@@ -5487,17 +5490,18 @@ public class ShopFloorService {
         return isSerialFromHost;
     }
 
-    public SFELowerLevelTransactMaterialGridDataResponseDTO getLowerLevelTransactMaterialGridData(SFELowerLevelTransactMaterialGridDataRequestDTO request) {
+    public SFELowerLevelTransactMaterialGridDataResponseDTO getLowerLevelTransactMaterialGridData(SFELowerLevelTransactMaterialGridDataRequestDTO request) throws Exception {
         SFELowerLevelTransactMaterialGridDataResponseDTO response = new SFELowerLevelTransactMaterialGridDataResponseDTO();
         ImSetup imSetup = tcmInventoryMasterService.getImSetup(request);
         request.setMatlAllocProjectValidate(imSetup.getMatlAllocProjectValidate());
         String commonStockPlanningGroup = interfaceDAO.getCommonStockPlanningGroup(request.getBusinessUnit());
         boolean isSerialFromHost = isSerialNumberFromHost(request.getSerialnum(), request.getPartNumber(), request.getBusinessUnit());
+        boolean isUsingDeltekInterface = interfaceService.isMrpTypePresent(request.getBusinessUnit(), EnumTypes.MRP_TYPE.DELTEK);
         List <GSnTransactions> gSnTransactionsList = new ArrayList<>();
         if(isSerialFromHost) {
-            gSnTransactionsList = shopFloorDAO.getSnTransactionRecords(request, commonStockPlanningGroup);
+            gSnTransactionsList = shopFloorDAO.getSnTransactionRecords(request, commonStockPlanningGroup, isUsingDeltekInterface);
         }
-        List <GLotTransactions> gLotTransactionList = shopFloorDAO.getLotTransactionRecords(request, commonStockPlanningGroup);
+        List <GLotTransactions> gLotTransactionList = shopFloorDAO.getLotTransactionRecords(request, commonStockPlanningGroup, isUsingDeltekInterface);
         List <GWorkOrdersPickList> gWorkOrdersPickLists = shopFloorDAO.getGWorkOrdersPickListRecords(request);
 
         Map<Long, String> projectMap = getProjectName(request, gSnTransactionsList, gLotTransactionList, gWorkOrdersPickLists);
