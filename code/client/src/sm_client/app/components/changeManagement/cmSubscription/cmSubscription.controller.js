@@ -1,11 +1,11 @@
-// LINT_TAG AA319B5D120DEA4CEE356752C79242D306CFD6DC6BA4DFA343453D00DC9977F6
+// LINT_TAG FDC236F8E4C18E64A5BD4E8224437EEB62FFA717C842850BDD61B57BBF984457
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { initGridStateStoring, getGridInstance, getToolBarConfig, getAllSortOptions } from '../../grid/grid.controller';
 import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
 import ComponentController from '../../components.controller';
-import { isNull } from 'lodash';
+import lodash from 'lodash';
 
 var selfScope = {};
 
@@ -71,7 +71,7 @@ class CmSubscriptionController extends ComponentController {
     }
 
     updateGridRow() {
-        if (!isNull(this.currentSelectedRecord) && this.currentSelectedRecordIndex > -1) {
+        if (!lodash.isNull(this.currentSelectedRecord) && this.currentSelectedRecordIndex > -1) {
             let dataGrid = getGridInstance( this.cmSubscriptionGridContainer );
             dataGrid.selectRows(this.currentSelectedRecord, false ).then(() => {
                 setTimeout(()=> {
@@ -234,13 +234,18 @@ class CmSubscriptionController extends ComponentController {
 
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
+
+            if (!this.cmSubscriptionModified) {
+                this.cmSubscriptionSavedRow = lodash.cloneDeep(e.data);
+            }
+
             let index = self.currentGridResults.findIndex(row => row.cmSubscriptionRelationPk === e.data.cmSubscriptionRelationPk);
             if (index != self.currentSelectedRecordIndex) {
                 e.cancel = true;
             }
             if (selfScope.parentInfo.allowSubscribeAllLogin != "T" && selfScope.parentInfo.allowSubscribeOwnLogin == "T" &&
              selfScope.userData.loginId != selfScope.currentSelectedRecord.loginid) {
-                if (!isNull(e.data)) {
+                if (!lodash.isNull(e.data)) {
                     self.currentSelectedRecord = e.data;
                     self.currentSelectedRecordIndex = self.currentGridResults.indexOf(e.data);
                     self.updateGridRow();
@@ -480,6 +485,24 @@ class CmSubscriptionController extends ComponentController {
                 this.getLoginIdAdditionalValues(cmSubscription.loginid);
             }
         }, 200);
+    }
+
+    validateNewOrModifiedSubScriptionRow(modifiedRow) {
+        if (!modifiedRow) {
+            return false;
+        }
+        let rowsWithSameLoginId = this.currentGridResults.filter(record => record.loginid == modifiedRow.loginid);
+        if (rowsWithSameLoginId.length > 1) {
+            this.showMessageBox("A_DUPLICATE_RECORD_ALREADY_EXISTS_IN_THE_DATABASE_PLEASE_REENTER", this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+        return true;
+    }
+
+    initiateCmSubscriptionSave() {
+        if (this.validateNewOrModifiedSubScriptionRow(this.cmSubscriptionModifiedRow)) {
+            this.saveCmSubscription();
+        }
     }
 
     saveCmSubscription() {

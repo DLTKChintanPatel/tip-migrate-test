@@ -21,7 +21,7 @@
                             <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
                             <button class="btn" title="New" ng-disabled="!vm.canCreateCmSubscription()" ng-click="vm.createCmSubscription()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
                             <button class="btn" title="Delete" ng-disabled="!vm.canDeleteCmSubscription()" ng-click="vm.deleteCmSubscription()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                            <button class="btn" title="Save" ng-disabled="!vm.canSaveCmSubscription()" ng-click="vm.saveCmSubscription()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                            <button class="btn" title="Save" ng-disabled="!vm.canSaveCmSubscription()" ng-click="vm.initiateCmSubscriptionSave()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                             <button class="btn" title="Cancel" ng-disabled="!vm.canCancelCmSubscription()" ng-click="vm.cancelCmSubscriptionChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                         </div>
                     </div>

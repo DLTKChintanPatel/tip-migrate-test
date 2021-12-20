@@ -1,4 +1,4 @@
-// LINT_TAG B5A6278818A5B723D37D2E1CE5B8C2350AC15E09E7AE506282880EF3D90465FD
+// LINT_TAG 9A46360B8340DB7FA6B884AD09A65F3AA673B570971AD8969FAC424338BD013
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1204,6 +1204,7 @@ class CmProcessingController extends ChangeManagementController {
                 if (data.data.message) {
                     if (data.data.message.includes("INVALID")) {
                         this.messageDialogBoxService.show(this.getVariMessage('THE_LOGIN_ID_OR_APPROVAL_GROUP_ENTERED_IS_NOT_VALID'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                            this.cmRecord.owner = null;
                             this.timeout(() => {
                                 $("#owner").focus();
                             }, 100);
