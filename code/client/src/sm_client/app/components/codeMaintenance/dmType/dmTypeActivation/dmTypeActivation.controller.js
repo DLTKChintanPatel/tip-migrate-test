@@ -81,7 +81,7 @@ class DmTypeActivationController extends DmTypeController {
     }
 
     useSecuredFileSystemAccess () {
-        return true; // this.vari[0].ACTIVATE_SECURED_FILE_SYSTEM_ACCESS == 'TRUE';
+        return (this.vari[0].ACTIVATE_SECURED_FILE_SYSTEM_ACCESS === 'TRUE');
     }
 
     lookupAssignedTo() {

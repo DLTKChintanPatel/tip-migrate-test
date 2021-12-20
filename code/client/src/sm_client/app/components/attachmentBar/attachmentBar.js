@@ -48,10 +48,10 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
         thisScope.businessUnitObj = thisScope.userData.businessUnitObj;
     }
     var self = $scope;
-    thisScope.activateSecuredFileSystemAccess = true; // self && self.vari && self.vari[0] && self.vari[0].ACTIVATE_SECURED_FILE_SYSTEM_ACCESS == 'TRUE';
+    thisScope.activateSecuredFileSystemAccess = (self && self.vari && self.vari[0] && self.vari[0].ACTIVATE_SECURED_FILE_SYSTEM_ACCESS == 'TRUE');
     $scope.$on( 'UPDATE_LANG', function ( event, arg ) {
         self.vari = self.dataService.returnLanguage();
-        // thisScope.activateSecuredFileSystemAccess = self && self.vari && self.vari[0] && self.vari[0].ACTIVATE_SECURED_FILE_SYSTEM_ACCESS == 'TRUE';
+        thisScope.activateSecuredFileSystemAccess = (self && self.vari && self.vari[0] && self.vari[0].ACTIVATE_SECURED_FILE_SYSTEM_ACCESS == 'TRUE');
     } );
     let dmTemplateWarningIssued = false;
     $scope.$on('DM_TEMPLATE_WARNING', function (event, arg) {

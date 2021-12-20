@@ -1071,8 +1071,8 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     useSecuredFileSystemAccess () {
-        return true;
-        // return this.vari[0].ACTIVATE_SECURED_FILE_SYSTEM_ACCESS == 'TRUE';
+        //return true;
+        return (this.vari[0].ACTIVATE_SECURED_FILE_SYSTEM_ACCESS === 'TRUE');
     }
 
     checkInLegacy(fileSelected) {
