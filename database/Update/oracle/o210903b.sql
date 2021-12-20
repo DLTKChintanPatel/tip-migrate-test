@@ -491,23 +491,6 @@ BEGIN
 	END;
     END IF;
 
-    currentfilename := 'o210903b28';
-	res := update_begin_step(currentfilename, version);
-	IF res = 0 then
-	BEGIN
-		BEGIN 
-			Execute Immediate 'UPDATE AM_AUDIT_TO_CRIT_HIST 
-			SET DATE_MODIFIED = CAST(DATE_MODIFIED AS TIMESTAMP WITH TIME ZONE) AT TIME ZONE ''UTC'' 
-			WHERE DATE_MODIFIED IS NOT NULL';
-		EXCEPTION
-		WHEN table_does_not_exist THEN
-		  NULL;
-		END;
-		update_end_step(currentfilename);
-		commit;
-	END;
-    END IF;
-
     currentfilename := 'o210903b29';
 	res := update_begin_step(currentfilename, version);
 	IF res = 0 then
