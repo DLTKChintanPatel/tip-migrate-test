@@ -469,7 +469,7 @@ public class LookupService {
     public FindFormBinLocationResponseDTO getBinLocationList(BinLocationDTO req) throws Exception {
         FindFormBinLocationResponseDTO response = new FindFormBinLocationResponseDTO();
         String businessUnit = userInfo.getBusinessUnit();
-        List<String> buList = businessUnitService.getChildParentBusinessUnitList(businessUnit);
+        List<String> buList = businessUnitService.getBusinessUnitList(businessUnit);
         String binLocCode = "";
         String binLocDesc = "";
         if ( req != null ) {
@@ -500,7 +500,7 @@ public class LookupService {
 
     public FindPartNumberResponseDTO findPartNumberList(FindPartNumberRequestDTO request) {
         FindPartNumberResponseDTO response = new FindPartNumberResponseDTO();
-        List<String> buList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+        List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         GSetup gSetup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
         List<GItemMaster> gItemMasterList = itemDao.findPartNumberList(buList, request, gSetup.getMaxRecordCount(), userInfo.getRestrictSupplier());
         List<GItemMasterExt> itemMasterExt = itemDao.getItemMasterExtList(request.getPartNumber(), buList);
@@ -679,7 +679,7 @@ public class LookupService {
     public FindManufacturerResponseDTO findManufacturer(FindFormManufacturerRequestDTO request) {
         FindManufacturerResponseDTO response = new FindManufacturerResponseDTO();
         List<GManufacturer> manufacturerList = new ArrayList<>();
-        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         manufacturerList = gManufacturerDAO.getManufacturerList(businessUnitList, request);
         response.setgManufacturerList(manufacturerList);
         return response;
@@ -687,7 +687,7 @@ public class LookupService {
 
     public FindFormCustomerListResponseDTO getCustomerList(FindFormCustomerRequestDTO req) {
         FindFormCustomerListResponseDTO response = new FindFormCustomerListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         if(!isNull(userInfo.getRestrictCustomer())) {
             req.setCustomer(userInfo.getRestrictCustomer());
         }
@@ -714,7 +714,7 @@ public class LookupService {
 
     public FindFormPoListResponseDTO getPoNumberPerModule(FindFormPoListRequestDTO req) {
         FindFormPoListResponseDTO response = new FindFormPoListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<RiPoLineItemDTO> poLineItem = poLineItemDAO.getPoNumberPerModule(businessUnits, req);
         response.setPoLineItemList(poLineItem);
         return response;
@@ -789,7 +789,7 @@ public class LookupService {
 
     public FindFormSerialAssignResponseDTO getSerialAssignList(FindFormSerialAssignRequestDTO req) throws Exception {
         FindFormSerialAssignResponseDTO response = new FindFormSerialAssignResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GSerialAssign> serialAssignList = serialAssignDAO.getSerialAssignList(req, businessUnits);
         if(!serialAssignList.isEmpty()) {
             String partNumber = serialAssignList.get(0).getPartNumber();
@@ -910,7 +910,7 @@ public class LookupService {
 
     public FindFormNCResponseDTO getNonconformanceList(FindFormNCRequestDTO req) {
         FindFormNCResponseDTO response = new FindFormNCResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<Nonconform> ncList = nonconformanceDAO.lookUpNonconform(req, businessUnits, userInfo.getRestrictCustomer());
         response.setNonconformanceList(ncList);
         return response;
@@ -920,7 +920,7 @@ public class LookupService {
     public FindFormReceiverResponseDTO getReceiverList(FindFormReceiverRequestDTO req) {
         FindFormReceiverResponseDTO response = new FindFormReceiverResponseDTO();
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit());
-        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<RiRecord> receiverList = riRecordDAO.getReceiverList(
                 req,
                 "T".equals(gBusinessUnit.getActivateSupplierBySiteCode()),
@@ -931,7 +931,7 @@ public class LookupService {
 
     public ClauseCodeListResponseDTO getClauseCodeList(ClauseCodeListRequestDTO req) {
         ClauseCodeListResponseDTO response = new ClauseCodeListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GClauseCode> clauseCodeList = gClauseCodeDAO.listClauseCodes(businessUnits, req);
         response.setClauseCodeList(clauseCodeList);
         return response;
@@ -939,7 +939,7 @@ public class LookupService {
 
     public InspectionSkillLevelResponseDTO getInspectionSkillLevelList(FindFormInspectionSkillLevelRequestDTO req) {
         InspectionSkillLevelResponseDTO response = new InspectionSkillLevelResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GInspSkillLevel> skillLevelList = gInspSkillLevelDAO.getInspSkillLevelList(req.getSkillLevel(), req.getSkillDesc(), req.getTrainingTypeCode(), req.getTrainingType(), req.getSkillClass(), "IP",req.getAppliseToIp(), businessUnits);
         response.setgInspSkillLevel(skillLevelList);
         return response;
@@ -961,7 +961,7 @@ public class LookupService {
 
     public FindFormAltItemResponseDTO getAltItemList(FindFormAltItemRequestDTO req) {
         FindFormAltItemResponseDTO response = new FindFormAltItemResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GAltItem> altItemList = itemDao.getAltItemList(businessUnits, req.getPartNumber(), req.getPreferredPart(), req.getSupplier(), req.getSupplierPartNumber(), req.getSupplierPartRev(), req.getManufacturer(), req.getMfgPartNumber(), req.getMfgPartRev());
         List<GAltItem> newAltItemList = new ArrayList<>();
         for(GAltItem altItem : altItemList) {
@@ -981,13 +981,7 @@ public class LookupService {
         return response;
     }
 
-    //   public FindFormDefectCodeResponseDTO getDefectCodeList(FindFormDefectCodeRequestDTO req){
-    //       FindFormDefectCodeResponseDTO response = new FindFormDefectCodeResponseDTO();
-    //      List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
-    //      List<GDefectCodes> defectCodeList = defectCodesDAO.getDefectCodeList(businessUnits, req);
-    //      response.setDefectCodeList(defectCodeList);
-    //      return response;
-    //  }
+
     public FindFormDefectLocationResponseDTO getDefectLocationList(FindFormDefectLocationRequestDTO req) {
         FindFormDefectLocationResponseDTO response = new FindFormDefectLocationResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
@@ -1011,7 +1005,7 @@ public class LookupService {
 
     public FindFormModelNumberResponseDTO getModelNumberList(FindFormModelNumberRequestDTO req) {
         FindFormModelNumberResponseDTO response = new FindFormModelNumberResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GModelNumber> modelNumberList = modelNumberDAO.getModelNumberList(businessUnits, req.getModelNumber(), req.getModelDesc());
         response.setModelNumberList(modelNumberList);
         return response;
@@ -1081,7 +1075,7 @@ public class LookupService {
 
     public ListDMDocumentsResponseDTO findDMDocuments(ListDMDocumentsRequestDTO req) {
         ListDMDocumentsResponseDTO response = new ListDMDocumentsResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<DMDocumentDTO> dmDocumentList = attachmentsDAO.listDMDocuments(businessUnits, req);
         response.setDmDocumentList(dmDocumentList);
         return response;
@@ -1139,7 +1133,7 @@ public class LookupService {
 
     public FindStandardTextResponseDTO findStandardText(FindStandardTextRequestDTO req) {
         FindStandardTextResponseDTO response = new FindStandardTextResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GStandardText> standardTextList = standardRemarkDAO.getStandardText(businessUnits, req.getShortDesc(), req.getModuleType());
         response.setObjectiveComments(standardTextList);
         return response;
@@ -1191,7 +1185,7 @@ public class LookupService {
 
     public FindFormDepartmentListResponseDTO getDepartmentNumber(FindFormDepartmentListRequestDTO req) {
         FindFormDepartmentListResponseDTO response = new FindFormDepartmentListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GDepartments> departmentList = departmentDAO.getDepartmentNumber(businessUnits, req);
         response.setDepartmentList(departmentList);
         return response;
@@ -1209,7 +1203,7 @@ public class LookupService {
 
     public FindFormPartCriticalityListResponseDTO getPartCriticalityList(FindFormPartCriticalityRequestDTO req) {
         FindFormPartCriticalityListResponseDTO response = new FindFormPartCriticalityListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<FindFormPartCriticalityResponseDTO> partCriticalityList = partCriticalityDAO.getPartCriticalityList(req, businessUnitList);
         response.setPartCriticalityList(partCriticalityList);
         return response;
@@ -1277,21 +1271,21 @@ public class LookupService {
 
     public PersonnelTitleFindFormResponseDTO getPersonnelTitles(PersonnelTitleFindFormRequestDTO request) {
         PersonnelTitleFindFormResponseDTO personnelTitleFindFormResponseDTO = new PersonnelTitleFindFormResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         personnelTitleFindFormResponseDTO.setPersonnelTitleList(accessControlDAO.getPersonnelTitles(request.getPersonnelTitle(), request.getPersonnelTitleDesc(), "A", businessUnits));
         return personnelTitleFindFormResponseDTO;
     }
 
     public WorkShiftFindFormResponseDTO getWorkShifts(WorkShiftFindFormRequestDTO request) {
         WorkShiftFindFormResponseDTO response = new WorkShiftFindFormResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         response.setWorkShiftList(accessControlDAO.getTmWorkShifts(request.getWorkShift(), request.getWorkShiftDesc(), "A", businessUnits));
         return response;
     }
 
     public RecordLockFindFormResponseDTO getRecordLocks(RecordLockFindFormRequestDTO request) {
         RecordLockFindFormResponseDTO recordLockFindFormResponseDTO = new RecordLockFindFormResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         recordLockFindFormResponseDTO.setLockFileList(recordLockingDAO.getRecordLocksWithValue(request.getLockSn(),
                 request.getLockBy(), request.getLockDateFrom(), request.getLockDateTo(),
                 request.getModuleCode(), request.getRecordLocked(), request.getLockedForOffline(), request.getLockValue(), businessUnits));
@@ -1300,7 +1294,7 @@ public class LookupService {
 
     public SubscriptionIdentFindFormResponseDTO getSubscriptionIdents(SubscriptionIdentFindFormRequestDTO request) {
         SubscriptionIdentFindFormResponseDTO subscriptionIdentFindFormResponseDTO = new SubscriptionIdentFindFormResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         subscriptionIdentFindFormResponseDTO.setSubscriptionIdentList(subscriptionDAO.getSubscriptionIdents(request.getSubscriptionIdent(), request.getSubscriptionDesc(), "A", businessUnits));
         return subscriptionIdentFindFormResponseDTO;
     }
@@ -1384,7 +1378,7 @@ public class LookupService {
             }
             response.setGtMasterList(gtMasterDAO.findAssetNumberList(request, "A", assetFamilyList));
         } else {
-            List<String> buList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+            List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
             response.setTransactionList(gtToolUseDAO.getGtToolUseForTranferIn(request.getToolNum(), request.getBusinessUnit(), request.getGtype(), request.getStockRoom(), buList, request.getRequestingEmployee()));
         }
         return response;
