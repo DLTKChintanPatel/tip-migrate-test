@@ -1,4 +1,4 @@
-// LINT_TAG 32C2C9A7E41DC8F5A36D5E6C77500643ED17710E99781348F26021EB6A7F3901
+// LINT_TAG 68D3A06A4A396293A050A8E18B7CB0A94BF9C0F618DA36FC036F493BAD0D519B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2280,10 +2280,12 @@ public class ShopFloorDAO extends BaseDAO {
         predicates.add(builder.equal(root.get("warehouse"), requestObject.getWarehouse()));
         predicates.add(builder.equal(root.get("partNumber"), requestObject.getPartNumber()));
         if(isUsingDeltekInterface) {
-            predicates.add(builder.equal(root.get("commonStockFl"), "Y"));
+            List<Predicate> commonStockOrCustomerCodeCondition = new ArrayList<>();
+            commonStockOrCustomerCodeCondition.add(builder.equal(root.get("commonStockFl"), "Y"));
             if(!isNullorEmpty(requestObject.getLlCustCode())) {
-                predicates.add(builder.equal(root.get("invAbbr"), requestObject.getLlCustCode()));
+                commonStockOrCustomerCodeCondition.add(builder.equal(root.get("invAbbr"), requestObject.getLlCustCode()));
             }
+            predicates.add(builder.or(commonStockOrCustomerCodeCondition.toArray(new Predicate[commonStockOrCustomerCodeCondition.size()])));
         }
 
 
@@ -2330,10 +2332,12 @@ public class ShopFloorDAO extends BaseDAO {
             predicates.add(builder.equal(root.get("warehouse"), requestObject.getWarehouse()));
         }
         if(isUsingDeltekInterface) {
-            predicates.add(builder.equal(root.get("commonStockFl"), "Y"));
+            List<Predicate> commonStockOrCustomerCodeCondition = new ArrayList<>();
+            commonStockOrCustomerCodeCondition.add(builder.equal(root.get("commonStockFl"), "Y"));
             if(!isNullorEmpty(requestObject.getLlCustCode())) {
-                predicates.add(builder.equal(root.get("invAbbr"), requestObject.getLlCustCode()));
+                commonStockOrCustomerCodeCondition.add(builder.equal(root.get("invAbbr"), requestObject.getLlCustCode()));
             }
+            predicates.add(builder.or(commonStockOrCustomerCodeCondition.toArray(new Predicate[commonStockOrCustomerCodeCondition.size()])));
         }
 
         List<Predicate> conditions = new ArrayList<>();
