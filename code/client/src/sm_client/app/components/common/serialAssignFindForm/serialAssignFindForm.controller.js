@@ -2,6 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
+import {registerEventToFocusBackModalOnceFrontModalHide} from '../../components.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 import { openPartNumberFindForm } from '../partNumberFindForm/partNumberFindForm.controller';
 import { openWorkOrderFindForm } from '../workOrderFindForm/workOrderFindForm.controller';
@@ -225,6 +226,10 @@ export function openSerialAssignFindForm ( pageScope, partNumValue, woValue ) {
         currentScope.findForm.workOrder = woValue;
         currentScope.isWoDisabled = true;
     }
+}
+
+export function focusBackModalWhenSerialAssignFindFormHide() {
+    registerEventToFocusBackModalOnceFrontModalHide("#serialAssignQuery");
 }
 
 export default SerialAssignFindFormController;

@@ -3020,3 +3020,14 @@ export function getDefaultHtmlEditorConfig() {
 
 //ComponentController.controller.$inject = [$timeout];
 export default ComponentController;
+
+export function registerEventToFocusBackModalOnceFrontModalHide(modalSelector) {
+    $(modalSelector).on('hide.bs.modal', () => {
+        $(modalSelector).off('hide.bs.modal');
+        setTimeout(() => {
+            if ($('.modal').hasClass('in')) {
+                $('body').addClass('modal-open');
+            }
+        }, 100);
+    });
+}

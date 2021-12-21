@@ -2,6 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
+import {registerEventToFocusBackModalOnceFrontModalHide} from '../../components.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
 var lookupParams = {};
@@ -465,6 +466,10 @@ export function openDataSegmentFindForm( pageScope, selectionModeSingle, params,
     } else {
         singleSelect = false;
     }
+}
+
+export function focusBackModalWhenDataSegmentFindFormHide() {
+    registerEventToFocusBackModalOnceFrontModalHide("#dataSegmentQuery");
 }
 
 export default DataSegmentFindFormController;

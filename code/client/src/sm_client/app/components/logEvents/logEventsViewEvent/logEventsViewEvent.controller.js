@@ -2,10 +2,10 @@
 'use strict';
 import $log from 'hlog';
 import LogEventsController from '../logEvents.controller';
-import { openDataSegmentFindForm } from '../../common/dataSegmentFindForm/dataSegmentFindForm.controller';
-import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
-import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
-import { openSerialAssignFindForm } from '../../common/serialAssignFindForm/serialAssignFindForm.controller';
+import { openDataSegmentFindForm, focusBackModalWhenDataSegmentFindFormHide } from '../../common/dataSegmentFindForm/dataSegmentFindForm.controller';
+import { openPartNumberFindForm, focusBackModalWhenPartNumberFindFormHide } from '../../common/partNumberFindForm/partNumberFindForm.controller';
+import { openWorkOrderFindForm, focusBackModalWhenWorkOrderFindFormHide } from '../../common/workOrderFindForm/workOrderFindForm.controller';
+import { openSerialAssignFindForm, focusBackModalWhenSerialAssignFindFormHide } from '../../common/serialAssignFindForm/serialAssignFindForm.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 var controller = null;
@@ -153,6 +153,7 @@ class LogEventsViewEventController extends LogEventsController {
                 "disableAppliesToOperation": true
             };
             openDataSegmentFindForm(this, false, findFormParams, this.timeout);
+            focusBackModalWhenDataSegmentFindFormHide();
         }, 0);
     }
 
@@ -1069,6 +1070,7 @@ class LogEventsViewEventController extends LogEventsController {
                 "forceTraceBySerialNumber": 'T'
             };
             openPartNumberFindForm(this, true, params);
+            focusBackModalWhenPartNumberFindFormHide();
         }, 0);
     }
 
@@ -1084,6 +1086,7 @@ class LogEventsViewEventController extends LogEventsController {
         this.timeout(() => {
             openWorkOrderFindForm(this, null, null);
             angular.element('#WorkOrderFind').modal('show');
+            focusBackModalWhenWorkOrderFindFormHide();
         }, 0);
     }
 
@@ -1099,6 +1102,7 @@ class LogEventsViewEventController extends LogEventsController {
         this.timeout(() => {
             angular.element("#serialAssignQuery").modal("show");
             openSerialAssignFindForm(this);
+            focusBackModalWhenSerialAssignFindFormHide();
         }, 0);
     }
 
