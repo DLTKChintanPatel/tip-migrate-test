@@ -1,4 +1,4 @@
-// LINT_TAG 318255EF0E1538C43D1BE715F4BA0BA292BC6148DE418041B2EAB528D0D3C399
+// LINT_TAG 4B2595F6D2A4A7E9E088641DBF115FC2E7A8680309372A85F038342BB1D7352A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -856,8 +856,7 @@ public class TCMInventoryMasterService {
     
     public AddMaterialAllocationToGridResponseDTO addMaterialAllocationToGrid(AddMaterialAllocationToGridRequestDTO request) throws Exception {
         AddMaterialAllocationToGridResponseDTO response = new AddMaterialAllocationToGridResponseDTO();
-        List<String> businessUnitList = new ArrayList<>();
-        businessUnitList.add(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         GWorkOrders workOrder = workOrderDAO.getActiveWorkOrder(request.getWorkOrder(), businessUnitList);
         TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(businessUnitList, request.getPartNumber(), request.getInventoryItemNumber(), null);
 
@@ -886,7 +885,7 @@ public class TCMInventoryMasterService {
         ImSetup imSetup = getImSetup(request);
         if("T".equals(imSetup.getMatlAllocProjectValidate())){
             GItemMasterExt itemMasterExt = itemDAO.getItemMasterExt(workOrder.getPartNumber(), businessUnitList);
-            if (!"T".equals(itemMasterExt.getSuppressMatAllocToHost()) && !StringHelper.isNullorEmpty(workOrder.getProject()) && !validateProject(workOrder, inventory, businessUnitList)) {
+            if (itemMasterExt != null && !"T".equals(itemMasterExt.getSuppressMatAllocToHost()) && !StringHelper.isNullorEmpty(workOrder.getProject()) && !validateProject(workOrder, inventory, businessUnitList)) {
                 throw new TIPException("MATERIAL_PROJECT_VALIDATION_FAILED");
             }
         }
@@ -897,7 +896,7 @@ public class TCMInventoryMasterService {
         if(workOrder != null && inventory != null) {
             TCMInventoryStatus tCMInventoryStatus = temperatureControlledMaterialDAO.getInventoryStatus(inventory.getInventoryStatus(), businessUnitList);
             GItemMaster gItemMasterRecord = itemDAO.getItemMaster(inventory.getPartNumber(), businessUnitList);
-            GItemMasterExt gItemMasterExtRecord = itemDAO.getItemMasterExt(gItemMasterRecord.getPartNumber(), gItemMasterRecord.getBusinessUnit());
+            GItemMasterExt gItemMasterExtRecord = gItemMasterRecord != null ? itemDAO.getItemMasterExt(gItemMasterRecord.getPartNumber(), gItemMasterRecord.getBusinessUnit()) : null;
             if(tCMInventoryStatus != null && tCMInventoryStatus.getStatus().equals("OUT") && hasPermissionForLabWorkOnly(tCMInventoryStatus.getAlwTransAllocLabWorkOnly(), tcmPwadmin.getAllowTransAllocLabWork())) {
                 MaterialAllocationDTO materialAllocation = new MaterialAllocationDTO();
                 materialAllocation.setWorkOrder(workOrder.getWorkOrder());
