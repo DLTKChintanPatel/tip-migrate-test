@@ -1,4 +1,4 @@
-// LINT_TAG E7001220982C7EA6F43276D377EA3E0A3BBB5AFD954BFBB359B44C56C0236609
+// LINT_TAG 454536AC0AE4AA7A2DCDB9C27A9E32BBDD475910FE06D498D81CC87CE109FCD7
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -7332,7 +7332,7 @@ public class ReceivingInspectionService {
             gHostTransDisp.setTranstat("R");
             gHostTransDisp.setModuleCode("RI");
             gHostTransDisp.setinspId(riRecord.getRisn());
-            gHostTransDisp.setDisposition(riTransact.getAction());
+            gHostTransDisp.setDisposition(isZeroQtyRow ? "O" : riTransact.getAction());
             gHostTransDisp.setQuantity(isZeroQtyRow ? BigDecimal.ZERO : riTransact.getQtySn());
             gHostTransDisp.setBusinessUnit(riRecord.getBusinessUnit());
             gHostTransDisp.setQaOrderNumber(riRecord.getReceiverNum());
