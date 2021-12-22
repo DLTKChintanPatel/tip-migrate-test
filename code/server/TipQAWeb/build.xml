@@ -92,6 +92,14 @@
         *;
     }
 
+    -keep class com.tiptech.tipqaweb.config.** {
+        *;
+    }
+
+    -keep class com.tiptech.tipqaweb.aspect.** {
+        *;
+    }
+    
     -keepclasseswithmembers public class ** {
         public static void main(java.lang.String[]);
     }
