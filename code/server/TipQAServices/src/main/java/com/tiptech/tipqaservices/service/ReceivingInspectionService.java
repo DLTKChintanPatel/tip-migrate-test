@@ -5956,16 +5956,18 @@ public class ReceivingInspectionService {
 					}
 					GOperationStatus gOpStat = opStatMap.get(riResult.getOperationStatus());
 					if(!isNull(gOpStat)) {
+                        
+
 						if(!"T".equals(gOpStat.getRiComplete())) {
 							resultPair = new ResultAndMessage();
 							resultPair.setIsSuccessful(false);
-							resultPair.setMessage("CANNOT_COMPLETE_INSP_WITH_NO_CRIT_STATUS");
+							resultPair.setMessage("CANNOT_COMPLETE_INSP_WITH_INVALID_CRIT_STATUS");
 							addThisFailure(fails, resultPair, ValidationType.Validation, riResult.getCritCode(), acceptedWarnings);
 						}
 					} else {
 						resultPair = new ResultAndMessage();
 						resultPair.setIsSuccessful(false);
-						resultPair.setMessage("CANNOT_COMPLETE_INSP_WITH_NO_CRIT_STATUS");
+						resultPair.setMessage("CANNOT_COMPLETE_INSP_WITH_INVALID_CRIT_STATUS");
 						addThisFailure(fails, resultPair, ValidationType.Validation, riResult.getCritCode(), acceptedWarnings);
 					}
 				}
