@@ -88,6 +88,10 @@
         *;
     }
 
+    -keep class com.tiptech.tipqaweb.listener.TipServletContextListener {
+        *;
+    }
+
     -keepclasseswithmembers public class ** {
         public static void main(java.lang.String[]);
     }
