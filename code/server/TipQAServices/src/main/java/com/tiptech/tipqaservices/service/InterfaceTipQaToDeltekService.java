@@ -1228,6 +1228,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                 : EnumTypes.DELTEK_OUTBOUND_OBJECT_TRANS_TYPE.INSERT);
         commonRecord.setSubKey(subKey);
         BigDecimal transQty = acceptedQty.add(mrbQty).add(rejectQty);
+        transQty = transQty.equals(BigDecimal.ZERO) ? hostTrans.getOrigLotQty() : transQty; //TWJ-6322
         commonRecord.setTrnQty(objectToString(transQty));
         commonRecord.setLotId(sourceRecord != null ? sourceRecord.getLotCode() : null);
 //        if(acceptedQty.compareTo(BigDecimal.ZERO) > 0) {

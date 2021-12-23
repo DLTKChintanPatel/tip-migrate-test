@@ -1,4 +1,4 @@
-// LINT_TAG 454536AC0AE4AA7A2DCDB9C27A9E32BBDD475910FE06D498D81CC87CE109FCD7
+// LINT_TAG 9188D2A6397C002303DDFD01AE1648D19809B3CAE4816F870474A490A0ED8B89
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -6124,7 +6124,7 @@ public class ReceivingInspectionService {
         }
         riRecord.setWhoModified(userInfo.getLoginId());
         if("T".equals(riRecord.getFromHost())) {
-            riRecord.setHostInspId(riRecord.getHostInspId() == null ? 1L : riRecord.getHostInspId() + 1);
+            riRecord.setHostInspId(riRecord.getHostInspId() == null ? 1L : (riRecord.getHostInspId() + 1L));
         }
         session.clear();
         receivingDAO.saveRiRecord(session, riRecord);
@@ -6625,6 +6625,7 @@ public class ReceivingInspectionService {
                 List<RiTransactDTO> oldRiTransactList = receivingDAO.getOldRiTransactList(riRecord.getReceiverNum(), buList);
                 saveGHostTrans(riRecord, riTransactList, oldRiTransactList, origRiRecord);
             }
+
         } else if("S".equals(riRecord.getInspStatus())) {
             logger.debug("Moving from started to waiting.");
             int cnt = 0;
@@ -7503,13 +7504,22 @@ public class ReceivingInspectionService {
                 }
 
                 if(needCorrection) {
+                    BigDecimal originalQtyUsed = BigDecimal.ZERO;
+                    ghtPreCorrection.setOrigLotQty(originalQtyUsed.add(oldRecord.getQtyOpen()));
+                    ghtPreCorrection.setOrigLotQty(ghtPreCorrection.getOrigLotQty().add(oldRecord.getQtyAccepted()));
+                    ghtPreCorrection.setOrigLotQty(ghtPreCorrection.getOrigLotQty().add(oldRecord.getQtyRejected()));
+                    ghtPreCorrection.setOrigLotQty(ghtPreCorrection.getOrigLotQty().add(oldRecord.getQtyScrap()));
+                    ghtPreCorrection.setOrigLotQty(ghtPreCorrection.getOrigLotQty().add(oldRecord.getQtyMrb()));
+                    riRecord.setHostInspId((riRecord.getHostInspId()+1L));
+                    receivingDAO.saveRiRecord(riRecord);
+                    ghtPreCorrection.setHostInspId(riRecord.getHostInspId());
                    long ghtPreCorrectionPk = inspectionDAO.saveGHostTrans( ghtPreCorrection );
-                    populateGHostTransDispForDeltek(ghtPreCorrectionPk, transactList, oldRecord, bu, true);
+                    populateGHostTransDispForDeltek(ghtPreCorrectionPk, transactList, riRecord, bu, true);
                 }
             }
 
             gHostTransPk = inspectionDAO.saveGHostTrans( gHostTrans );
-            populateGHostTransDispForDeltek(gHostTransPk, transactList, oldRecord, bu, false);
+            populateGHostTransDispForDeltek(gHostTransPk, transactList, riRecord, bu, false);
 //      } else {
 //          saveGHostTransPerNcline(gHostTrans, riRecord); // will create only one GHostTrans record for this time
 //      }
