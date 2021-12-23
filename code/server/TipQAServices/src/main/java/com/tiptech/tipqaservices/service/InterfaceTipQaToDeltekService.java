@@ -1196,6 +1196,17 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                         objectToString(transDisp.getHostSerialLotSubKey()),
                         hostTransactStatus != null,
                         hostTransactStatus);
+            } else if ("O".contains(transDisp.getDisposition())) {
+                return createSingleCommonTraceableRecordForReceiverOut(
+                        transDisp,
+                        BigDecimal.ZERO,
+                        BigDecimal.ZERO,
+                        BigDecimal.ZERO,
+                        null,
+                        hostTrans,
+                        objectToString(transDisp.getHostSerialLotSubKey()),
+                        hostTransactStatus != null,
+                        hostTransactStatus);
             }
         }
         return null;
