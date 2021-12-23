@@ -7520,14 +7520,15 @@ public class ReceivingInspectionService {
                     if(oldRecord.getQtyMrb() != null) {
                         ghtPreCorrection.setOrigLotQty(ghtPreCorrection.getOrigLotQty().add(oldRecord.getQtyMrb()));
                     }
-                    riRecord.setHostInspId((riRecord.getHostInspId()+1L));
-                    receivingDAO.saveRiRecord(riRecord);
-                    ghtPreCorrection.setHostInspId(riRecord.getHostInspId());
+
+                    //ghtPreCorrection.setHostInspId(riRecord.getHostInspId());
                    long ghtPreCorrectionPk = inspectionDAO.saveGHostTrans( ghtPreCorrection );
                     populateGHostTransDispForDeltek(ghtPreCorrectionPk, transactList, riRecord, bu, true);
+                    riRecord.setHostInspId((riRecord.getHostInspId()+1L));
+                    receivingDAO.saveRiRecord(riRecord);
                 }
             }
-
+            gHostTrans.setHostInspId(riRecord.getHostInspId());
             gHostTransPk = inspectionDAO.saveGHostTrans( gHostTrans );
             populateGHostTransDispForDeltek(gHostTransPk, transactList, riRecord, bu, false);
 //      } else {
