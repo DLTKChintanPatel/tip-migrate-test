@@ -99,7 +99,17 @@
     -keep class com.tiptech.tipqaweb.aspect.** {
         *;
     }
-    
+
+    -keep class com.tiptech.tipqaweb.security.** {
+        *;
+    }
+
+    -keepclasseswithmembers class ** {
+        @org.springframework.beans.factory.annotation.**;
+        @org.springframework.transaction.annotation.**;
+        @org.springframework.transaction.config.**;
+    }
+
     -keepclasseswithmembers public class ** {
         public static void main(java.lang.String[]);
     }
