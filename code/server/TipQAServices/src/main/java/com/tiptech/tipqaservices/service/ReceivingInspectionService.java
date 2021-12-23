@@ -7504,12 +7504,22 @@ public class ReceivingInspectionService {
                 }
 
                 if(needCorrection) {
-                    BigDecimal originalQtyUsed = BigDecimal.ZERO;
-                    ghtPreCorrection.setOrigLotQty(originalQtyUsed.add(oldRecord.getQtyOpen()));
-                    ghtPreCorrection.setOrigLotQty(ghtPreCorrection.getOrigLotQty().add(oldRecord.getQtyAccepted()));
-                    ghtPreCorrection.setOrigLotQty(ghtPreCorrection.getOrigLotQty().add(oldRecord.getQtyRejected()));
-                    ghtPreCorrection.setOrigLotQty(ghtPreCorrection.getOrigLotQty().add(oldRecord.getQtyScrap()));
-                    ghtPreCorrection.setOrigLotQty(ghtPreCorrection.getOrigLotQty().add(oldRecord.getQtyMrb()));
+                    ghtPreCorrection.setOrigLotQty(BigDecimal.ZERO);
+                    if(oldRecord.getQtyOpen() != null) {
+                        ghtPreCorrection.setOrigLotQty(ghtPreCorrection.getOrigLotQty().add(oldRecord.getQtyOpen()));
+                    }
+                    if(oldRecord.getQtyAccepted() != null) {
+                        ghtPreCorrection.setOrigLotQty(ghtPreCorrection.getOrigLotQty().add(oldRecord.getQtyAccepted()));
+                    }
+                    if(oldRecord.getQtyRejected() != null) {
+                        ghtPreCorrection.setOrigLotQty(ghtPreCorrection.getOrigLotQty().add(oldRecord.getQtyRejected()));
+                    }
+                    if(oldRecord.getQtyScrap() != null) {
+                        ghtPreCorrection.setOrigLotQty(ghtPreCorrection.getOrigLotQty().add(oldRecord.getQtyScrap()));
+                    }
+                    if(oldRecord.getQtyMrb() != null) {
+                        ghtPreCorrection.setOrigLotQty(ghtPreCorrection.getOrigLotQty().add(oldRecord.getQtyMrb()));
+                    }
                     riRecord.setHostInspId((riRecord.getHostInspId()+1L));
                     receivingDAO.saveRiRecord(riRecord);
                     ghtPreCorrection.setHostInspId(riRecord.getHostInspId());
