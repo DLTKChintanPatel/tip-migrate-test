@@ -6124,7 +6124,7 @@ public class ReceivingInspectionService {
         }
         riRecord.setWhoModified(userInfo.getLoginId());
         if("T".equals(riRecord.getFromHost())) {
-            riRecord.setHostInspId(riRecord.getHostInspId() == null ? 1L : riRecord.getHostInspId() + 1);
+            riRecord.setHostInspId(riRecord.getHostInspId() == null ? 1L : (riRecord.getHostInspId() + 1L));
         }
         session.clear();
         receivingDAO.saveRiRecord(session, riRecord);
@@ -6625,6 +6625,7 @@ public class ReceivingInspectionService {
                 List<RiTransactDTO> oldRiTransactList = receivingDAO.getOldRiTransactList(riRecord.getReceiverNum(), buList);
                 saveGHostTrans(riRecord, riTransactList, oldRiTransactList, origRiRecord);
             }
+
         } else if("S".equals(riRecord.getInspStatus())) {
             logger.debug("Moving from started to waiting.");
             int cnt = 0;
@@ -7503,6 +7504,15 @@ public class ReceivingInspectionService {
                 }
 
                 if(needCorrection) {
+                    BigDecimal originalQtyUsed = BigDecimal.ZERO;
+                    ghtPreCorrection.setOrigLotQty(originalQtyUsed.add(oldRecord.getQtyOpen()));
+                    ghtPreCorrection.setOrigLotQty(ghtPreCorrection.getOrigLotQty().add(oldRecord.getQtyAccepted()));
+                    ghtPreCorrection.setOrigLotQty(ghtPreCorrection.getOrigLotQty().add(oldRecord.getQtyRejected()));
+                    ghtPreCorrection.setOrigLotQty(ghtPreCorrection.getOrigLotQty().add(oldRecord.getQtyScrap()));
+                    ghtPreCorrection.setOrigLotQty(ghtPreCorrection.getOrigLotQty().add(oldRecord.getQtyMrb()));
+                    riRecord.setHostInspId((riRecord.getHostInspId()+1L));
+                    receivingDAO.saveRiRecord(riRecord);
+                    ghtPreCorrection.setHostInspId(riRecord.getHostInspId());
                    long ghtPreCorrectionPk = inspectionDAO.saveGHostTrans( ghtPreCorrection );
                     populateGHostTransDispForDeltek(ghtPreCorrectionPk, transactList, riRecord, bu, true);
                 }
