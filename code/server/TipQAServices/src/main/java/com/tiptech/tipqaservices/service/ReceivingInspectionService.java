@@ -1,4 +1,4 @@
-// LINT_TAG 454536AC0AE4AA7A2DCDB9C27A9E32BBDD475910FE06D498D81CC87CE109FCD7
+// LINT_TAG 9188D2A6397C002303DDFD01AE1648D19809B3CAE4816F870474A490A0ED8B89
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -7504,12 +7504,12 @@ public class ReceivingInspectionService {
 
                 if(needCorrection) {
                    long ghtPreCorrectionPk = inspectionDAO.saveGHostTrans( ghtPreCorrection );
-                    populateGHostTransDispForDeltek(ghtPreCorrectionPk, transactList, oldRecord, bu, true);
+                    populateGHostTransDispForDeltek(ghtPreCorrectionPk, transactList, riRecord, bu, true);
                 }
             }
 
             gHostTransPk = inspectionDAO.saveGHostTrans( gHostTrans );
-            populateGHostTransDispForDeltek(gHostTransPk, transactList, oldRecord, bu, false);
+            populateGHostTransDispForDeltek(gHostTransPk, transactList, riRecord, bu, false);
 //      } else {
 //          saveGHostTransPerNcline(gHostTrans, riRecord); // will create only one GHostTrans record for this time
 //      }
