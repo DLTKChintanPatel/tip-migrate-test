@@ -88,19 +88,13 @@
         *;
     }
 
-    -keep class com.tiptech.tipqaweb.listener.TipServletContextListener {
-        *;
+
+    -keep class com.tiptech.tipqaweb.** {
+        public protected *;
     }
 
-    -keep class com.tiptech.tipqaweb.config.** {
-        *;
-    }
 
-    -keep class com.tiptech.tipqaweb.aspect.** {
-        *;
-    }
-
-    -keep class com.tiptech.tipqaweb.security.** {
+    -keep class com.tiptech.tipqadatamodel.aspect.** {
         *;
     }
 
