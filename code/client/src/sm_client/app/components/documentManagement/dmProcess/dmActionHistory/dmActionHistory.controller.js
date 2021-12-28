@@ -1,4 +1,4 @@
-// LINT_TAG D8C5E9529A81FDE1DDD31FF28EEAFF1A730A918A9B4E9D4CEA95BD138CCC3D1E
+// LINT_TAG 750C731DD7A2CED72C676CEEB34B1C0BAFEC97579C1B77B1DF0146593350FB58
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -82,6 +82,7 @@ class dmActionHistoryController extends dmProcessController {
 
     loadData () {
         this.screenIsViewOnly = true;
+        this.getActionHistoryAttachmentSetting();
         if ( this.domain.dmData.dmRecord ) {
             let params = {
                 "dmsn":         this.domain.dmData.dmRecord.dmsn,
