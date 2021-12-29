@@ -2300,7 +2300,9 @@ public class InterfaceToTipQaDataService {
                 uniqueIdentifier = "Commodity Code record - Comm Ref Num: " + stgCommodity.getCommRefNum();
                 String errorMessage = null;
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, uniqueIdentifier, logs);
-                GCommCode commodity = stgCommCodeDAO.getCommodityCode(businessUnit, stgCommodity.getCommRefNum());
+                List<String> buList = new ArrayList<String>(1);
+                buList.add(businessUnit);
+                GCommCode commodity = stgCommCodeDAO.getCommodityCode(buList, stgCommodity.getCommRefNum());
                 Boolean newRecord = !(commodity.getGCommCodePk() > 0L);
 
                     /** transType -
@@ -2312,7 +2314,9 @@ public class InterfaceToTipQaDataService {
                     if ("D".equals(stgCommodity.getTransType()) && !newRecord) {
                         commodity.setRStatus("I");  //Inactivate the commodity in main table
                     }
-
+                    if(newRecord) {
+                        commodity.setBusinessUnit(businessUnit);
+                    }
                     commodity.setHostLastImportDate(stgCommodity.getHostLastImportDate());
                     commodity.setHostMrpType(stgCommodity.getHostMrpType());
                     commodity.setHostOrganization(stgCommodity.getHostOrganization());
@@ -6686,8 +6690,9 @@ public class InterfaceToTipQaDataService {
                     riRecord.setPartCriticalityCode(itemMasterList.get(0).getPartCriticalityCode());
                 }
                 if (!isNull(stgReceiver.getCommRefNum())) {
-                    GCommCode gCommCode = stgCommCodeDAO.getCommodityCode(businessUnit, stgReceiver.getCommRefNum());
+                    GCommCode gCommCode = stgCommCodeDAO.getCommodityCode(businessUnits, stgReceiver.getCommRefNum());
                     if (gCommCode.getGCommCodePk() == 0) {
+                        gCommCode.setBusinessUnit(businessUnit);
                         gCommCode.setRevisedBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                         gCommCode.setDateRevised(dateUtils.getCurrentUTCDate());
                         gCommCode.setHostMrpType(agentInfo.getMrpType());
