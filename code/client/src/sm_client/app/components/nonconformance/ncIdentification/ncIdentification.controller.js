@@ -2513,7 +2513,7 @@ class NcIdentificationController extends NonconformanceController {
         this.setElementState("ncBuyer", this.ncType.lockBuyerFld, this.ncType.buyerValidate, "F");
         this.setElementState("ncContract", this.ncType.lockContractFld, this.ncType.contractValidate, "F");
         this.setElementState("ncDateCreat", this.ncType.lockDateCreFld, "O", "F");
-        this.setElementState("ncDocumentPriority", this.ncPwAdmin.allowMaintainPriority == "T" ? 'F' : 'T', "O", this.checkEditableAccess(this.ncType.editNcPriorityWoReverse, allStatusList));
+        this.setElementState("ncDocumentPriority", this.ncPwAdmin.allowMaintainPriority == "T" ? 'F' : 'T', "O", "F", this.checkEditableAccess(this.ncType.editNcPriorityWoReverse, allStatusList),);
         this.setElementState("ncDrawNum", "F", this.ncType.drawingNumValidate, this.ncType.forceDrawingNum, "F");
         this.setElementState("ncDrawRev", "F", this.ncType.drawingRevValidate, this.ncType.forceDrawingRev, "F");
         this.setElementState("ncEndItemSn", this.ncType.lockNcEndItemSn, this.ncType.enditemSnValidate, "F");
@@ -7414,6 +7414,24 @@ class NcIdentificationController extends NonconformanceController {
         setTimeout(()=>{
             this.isQtySectionVisible = this.quantityView && this.quantityView.length > 0;
         });
+    }
+
+    isPriorityReadOnly() {
+        let result = false;
+        if (this.isShopFloorNcViewOnly() || this.getIsStatusViewOnly()) {
+            result = true;
+        } else if (this.ncRecord && this.ncType) {
+            if(this.ncPwAdmin && this.ncPwAdmin.allowMaintainPriority == "T" ) {
+                result = true;
+            }
+            if(this.checkEditableAccess(this.ncType.editNcPriorityWoReverse, allStatusList) == "T") {
+                result = true;
+            }
+            
+        } else {
+            result = true;
+        }
+        return result;
     }
 
     isDueDateReadOnly() {
