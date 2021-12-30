@@ -2500,10 +2500,11 @@ class NcIdentificationController extends NonconformanceController {
     enableDisableFields() {
         let lotQtyReadonly = ((this.ncType.lockNcLotQty == 'T') ? 'T' : 'F');
         let statusList = [ "WA", "WCL", "CLS" ];
+        let allStatusList = [ "WA", "WCL", "WCA", "WD", "WPD", "SPR", "CLS" ];
         this.setElementState("binLocationCode", "F", this.ncType.binLocationValidate, "F");
-        this.setElementState("customerNcnumber", "F", this.ncType.custNcNumberValidate, "F", this.checkEditiableOnWaWclCls("F", [ "WA", "WCL", "WCA", "WD", "WPD", "SPR" ]));
-        this.setElementState("customerNumber", this.userData.restrictCustomer ? "T" : this.ncType.lockCustomerNumber, this.ncType.customerNumberValidate, "F", this.checkEditiableOnWaWclCls(this.ncType.editCustomerWoReverse, statusList));
-        this.setElementState("dueDate", this.ncType.lockDueDate, "O", "F", this.checkEditiableOnWaWclCls(this.ncType.editDateDueWoReverse, statusList));
+        this.setElementState("customerNcnumber", "F", this.ncType.custNcNumberValidate, "F", this.checkEditableAccess("F", [ "WA", "WCL", "WCA", "WD", "WPD", "SPR" ]));
+        this.setElementState("customerNumber", this.userData.restrictCustomer ? "T" : this.ncType.lockCustomerNumber, this.ncType.customerNumberValidate, "F", this.checkEditableAccess(this.ncType.editCustomerWoReverse, allStatusList));
+        this.setElementState("dueDate", this.ncType.lockDueDate, "O", "F", this.checkEditableAccess(this.ncType.editDateDueWoReverse, allStatusList));
         this.setElementState("dmDocRev", "T", "O", "F");
         this.setElementState("fracasIdentifier", "F", this.ncPwAdmin.allowFracasReporting == 'T' ? this.ncType.validateFracasIdentifier : "D", "F", !this.isFromNcUIConfig ? "T" : "F");
         this.setElementState("manufacturer", this.ncType.lockMfgFld, this.ncType.mfgValidate, "F");
@@ -2512,29 +2513,29 @@ class NcIdentificationController extends NonconformanceController {
         this.setElementState("ncBuyer", this.ncType.lockBuyerFld, this.ncType.buyerValidate, "F");
         this.setElementState("ncContract", this.ncType.lockContractFld, this.ncType.contractValidate, "F");
         this.setElementState("ncDateCreat", this.ncType.lockDateCreFld, "O", "F");
-        this.setElementState("ncDocumentPriority", this.ncPwAdmin.allowMaintainPriority == "T" ? 'F' : 'T', "O", this.checkEditiableOnWaWclCls(this.ncType.editNcPriorityWoReverse, statusList));
+        this.setElementState("ncDocumentPriority", this.ncPwAdmin.allowMaintainPriority == "T" ? 'F' : 'T', "O", this.checkEditableAccess(this.ncType.editNcPriorityWoReverse, allStatusList));
         this.setElementState("ncDrawNum", "F", this.ncType.drawingNumValidate, this.ncType.forceDrawingNum, "F");
         this.setElementState("ncDrawRev", "F", this.ncType.drawingRevValidate, this.ncType.forceDrawingRev, "F");
         this.setElementState("ncEndItemSn", this.ncType.lockNcEndItemSn, this.ncType.enditemSnValidate, "F");
-        this.setElementState("ncFactoryCode", "F", this.ncType.factryCdValidate, "F", this.checkEditiableOnWaWclCls(this.ncType.editFactoryWoReverse, statusList));
-        this.setElementState("ncLocation", this.ncType.lockLocationFld, this.ncType.locationValidate, "F", this.checkEditiableOnWaWclCls(this.ncType.editLocationCodeWoReverse, statusList));
+        this.setElementState("ncFactoryCode", "F", this.ncType.factryCdValidate, "F", this.checkEditableAccess(this.ncType.editFactoryWoReverse, allStatusList));
+        this.setElementState("ncLocation", this.ncType.lockLocationFld, this.ncType.locationValidate, "F", this.checkEditableAccess(this.ncType.editLocationCodeWoReverse, allStatusList));
         this.setElementState("ncLotQty", lotQtyReadonly, "O", lotQtyReadonly == 'T' ? 'F' : 'T');
         this.setElementState("ncPartCriticality", this.ncType.lockPartCriticality, this.ncType.partCriticalityValidate, "F");
         this.setElementState("ncPriority", this.ncType.lockPriorityFld, this.ncType.priorityValidate, "F", "F");
-        this.setElementState("ncProgramcode", this.ncType.lockProgramFld, this.ncType.programValidate, "F", this.checkEditiableOnWaWclCls(this.ncType.editProgramCodeWoReverse, statusList));
+        this.setElementState("ncProgramcode", this.ncType.lockProgramFld, this.ncType.programValidate, "F", this.checkEditableAccess(this.ncType.editProgramCodeWoReverse, allStatusList));
         this.setElementState("ncProject", this.ncType.lockProjectFld, this.ncType.projectValidate, "F");
         this.setElementState("ncQtyInsp", "F", "O", this.ncType.forceInspectQty);
         this.setElementState("ncQtyNc", "F", "O", "T");
         this.setElementState("ncRecNum", "F", this.ncType.rNmbrValidate, "F");
         this.setElementState("ncReferenceDoc", "F", this.ncType.refDocValidate, this.ncType.forceReferenceDoc);
-        this.setElementState("ncSummary", "F", "O", this.ncType.forceNcSummary, this.checkEditiableOnWaWclCls("F", [ "WA", "WCL", "WCA", "WD", "WPD", "SPR" ]));
+        this.setElementState("ncSummary", "F", "O", this.ncType.forceNcSummary, this.checkEditableAccess("F", [ "WA", "WCL", "WCA", "WD", "WPD", "SPR" ]));
         // $('#ncSummary').attr('contenteditable', !this.lookUpUIElementById["ncSummary"].isReadOnly);
-        this.setElementState("ncSupplier", this.ncType.lockSupplierFld, this.ncType.snValidate, "F", this.checkEditiableOnWaWclCls(this.ncType.editSupplierWoReverse, statusList));
+        this.setElementState("ncSupplier", this.ncType.lockSupplierFld, this.ncType.snValidate, "F", this.checkEditableAccess(this.ncType.editSupplierWoReverse, statusList));
         this.setElementState("ncSupPn", "F", this.ncType.supplierPartValidate, "F");
         this.setElementState("operationCode", this.ncType.lockOperFld, this.ncType.operValidate, "F");
         this.setElementState("partFamily", this.ncType.lockPartFam, this.ncType.partFamilyValidate, "F");
         this.setElementState("planner", this.ncType.lockPlannerFld, this.ncType.plannerValidate, "F");
-        this.setElementState("processCode", this.ncType.lockProcessFld, this.ncType.processValidate, "F", this.checkEditiableOnWaWclCls(this.ncType.editProcessCodeWoReverse, statusList));
+        this.setElementState("processCode", this.ncType.lockProcessFld, this.ncType.processValidate, "F", this.checkEditableAccess(this.ncType.editProcessCodeWoReverse, allStatusList));
         this.setElementState("productGroup", this.ncType.lockProdGroup, this.ncType.productGroupValidate, "F");
         this.setElementState("productSubgroup", this.ncType.lockProdSubgroup, this.ncType.productSubGroupValidate, "F");
         this.setElementState("salesOrderLineNumber", "F", this.ncType.salesOrdLineNumValidate, "F");
@@ -2582,7 +2583,7 @@ class NcIdentificationController extends NonconformanceController {
         //  Otherwise if <businessUnit>.activateSupplierBySiteCode == 'F' then
         //  siteCode validate is "O" (because it's not D)
         let siteValidate = (this.ncType.siteCodeValidate == 'D' || this.userData.businessUnitObj.activateSupplierBySiteCode == 'F') ? this.ncType.siteCodeValidate : this.ncType.snValidate;
-        this.setElementState("siteCode", this.ncType.lockSiteCode, siteValidate, "F", this.checkEditiableOnWaWclCls(this.ncType.editSupplierWoReverse, statusList));
+        this.setElementState("siteCode", this.ncType.lockSiteCode, siteValidate, "F", this.checkEditableAccess(this.ncType.editSupplierWoReverse, statusList));
 
         // FailChain related fields use the same Validate rule
         this.setElementState("ncFailChain", "F", this.ncType.failureChainValidate, "F");
@@ -2593,7 +2594,7 @@ class NcIdentificationController extends NonconformanceController {
         this.setElementState("ncLn", this.ncType.lockPoLineFld, this.ncType.poNumberValidate, "F");
 
         // Owner related fields
-        this.setElementState("owner", this.ncType.ownerValidate, this.ncType.ownerValidate, "F", this.checkEditiableOnWaWclCls(this.ncType.editOwnerWoReverse, statusList));
+        this.setElementState("owner", this.ncType.ownerValidate, this.ncType.ownerValidate, "F", this.checkEditableAccess(this.ncType.editOwnerWoReverse, allStatusList));
 
         // Part number related fields use the same Validate rule, only ncPn can be edited
         this.setElementState("ncPn", this.ncType.lockPnFldGen, this.ncType.pnValidate, "F");
@@ -2627,7 +2628,7 @@ class NcIdentificationController extends NonconformanceController {
         }
     }
 
-    checkEditiableOnWaWclCls(editAccess, statusList) {
+    checkEditableAccess(editAccess, statusList) {
         let access = "F";
         if ((editAccess == "T" && this.canEditWithoutReverse) || (this.ncRecord && statusList.includes(this.ncRecord.ncStatus))) {
             access = "T";
