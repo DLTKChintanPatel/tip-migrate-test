@@ -2512,7 +2512,7 @@ class NcIdentificationController extends NonconformanceController {
         this.setElementState("ncBuyer", this.ncType.lockBuyerFld, this.ncType.buyerValidate, "F");
         this.setElementState("ncContract", this.ncType.lockContractFld, this.ncType.contractValidate, "F");
         this.setElementState("ncDateCreat", this.ncType.lockDateCreFld, "O", "F");
-        this.setElementState("ncDocumentPriority", this.ncPwAdmin.allowMaintainPriority == "T" ? 'F' : 'T', "O", "F");
+        this.setElementState("ncDocumentPriority", this.ncPwAdmin.allowMaintainPriority == "T" ? 'F' : 'T', "O", this.checkEditiableOnWaWclCls(this.ncType.editNcPriorityWoReverse, statusList));
         this.setElementState("ncDrawNum", "F", this.ncType.drawingNumValidate, this.ncType.forceDrawingNum, "F");
         this.setElementState("ncDrawRev", "F", this.ncType.drawingRevValidate, this.ncType.forceDrawingRev, "F");
         this.setElementState("ncEndItemSn", this.ncType.lockNcEndItemSn, this.ncType.enditemSnValidate, "F");
@@ -2520,7 +2520,7 @@ class NcIdentificationController extends NonconformanceController {
         this.setElementState("ncLocation", this.ncType.lockLocationFld, this.ncType.locationValidate, "F", this.checkEditiableOnWaWclCls(this.ncType.editLocationCodeWoReverse, statusList));
         this.setElementState("ncLotQty", lotQtyReadonly, "O", lotQtyReadonly == 'T' ? 'F' : 'T');
         this.setElementState("ncPartCriticality", this.ncType.lockPartCriticality, this.ncType.partCriticalityValidate, "F");
-        this.setElementState("ncPriority", this.ncType.lockPriorityFld, this.ncType.priorityValidate, "F", this.checkEditiableOnWaWclCls(this.ncType.editNcPriorityWoReverse, statusList));
+        this.setElementState("ncPriority", this.ncType.lockPriorityFld, this.ncType.priorityValidate, "F", "F");
         this.setElementState("ncProgramcode", this.ncType.lockProgramFld, this.ncType.programValidate, "F", this.checkEditiableOnWaWclCls(this.ncType.editProgramCodeWoReverse, statusList));
         this.setElementState("ncProject", this.ncType.lockProjectFld, this.ncType.projectValidate, "F");
         this.setElementState("ncQtyInsp", "F", "O", this.ncType.forceInspectQty);
