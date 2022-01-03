@@ -1510,10 +1510,12 @@ public class TrainingManagementService {
             response.setMessage("DUPLICATE_COURSE_ID");
             return response;
         }
-        TmCourseTemplates tmCourseTemplate = tmCourseTemplates.stream().filter(item -> item.getBusinessUnit().equals(request.getTmCourseTemplate().getBusinessUnit()))
-                .collect(Collectors.toList())
-                .get(0);
-
+        TmCourseTemplates tmCourseTemplate = null;
+        if(tmCourseTemplates != null && !tmCourseTemplates.isEmpty()) {
+            tmCourseTemplate = tmCourseTemplates.stream().filter(item -> item.getBusinessUnit().equals(request.getTmCourseTemplate().getBusinessUnit()))
+                    .collect(Collectors.toList())
+                    .get(0);
+        }
         boolean rstatusChanged = false;
 
         if(tmCourseTemplate != null) {
