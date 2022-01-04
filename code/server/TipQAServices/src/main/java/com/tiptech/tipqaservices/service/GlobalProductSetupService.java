@@ -305,8 +305,8 @@ public class GlobalProductSetupService {
      * When the user changes minimum password age, minimum password length, password history, failed login lock,
      * and password complexity group box settings from Global product parameters screen, the system will need to force all users to change
      * password during next login.
-     * @param gSetupFromDB
-     * @param newSetup
+     * @param gSetupFromDB - GSetup Object from Database
+     * @param newSetup - GSetup Object being submitted newly by the user
      * @return true if all users must be forced to change password at next login
      */
     private boolean isForceAllUsersChangePwdAtNextLogin(GSetup gSetupFromDB, GSetup newSetup) {
