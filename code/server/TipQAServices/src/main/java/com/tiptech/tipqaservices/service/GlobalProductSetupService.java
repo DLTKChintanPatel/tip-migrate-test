@@ -314,24 +314,25 @@ public class GlobalProductSetupService {
 
         shouldForceAllUsersChangePwdAtNextLogin = !Objects.equals(gSetupFromDB.getPasswdMinAge(), newSetup.getPasswdMinAge());
 
-        shouldForceAllUsersChangePwdAtNextLogin = !shouldForceAllUsersChangePwdAtNextLogin &&
-                !Objects.equals(gSetupFromDB.getPasswdMinLength(), newSetup.getPasswdMinLength());
+        if(!shouldForceAllUsersChangePwdAtNextLogin) {
+            shouldForceAllUsersChangePwdAtNextLogin = !Objects.equals(gSetupFromDB.getPasswdMinLength(), newSetup.getPasswdMinLength());
+        }
 
-        shouldForceAllUsersChangePwdAtNextLogin = !shouldForceAllUsersChangePwdAtNextLogin &&
-                !Objects.equals(gSetupFromDB.getPasswdNumToRemember(), newSetup.getPasswdNumToRemember());
-
-        shouldForceAllUsersChangePwdAtNextLogin = !shouldForceAllUsersChangePwdAtNextLogin &&
-                !Objects.equals(gSetupFromDB.getPasswdAllowAlpha(), newSetup.getPasswdAllowAlpha());
-
-        shouldForceAllUsersChangePwdAtNextLogin = !shouldForceAllUsersChangePwdAtNextLogin &&
-                !Objects.equals(gSetupFromDB.getPasswdDiffAlias(), newSetup.getPasswdDiffAlias());
-
-        shouldForceAllUsersChangePwdAtNextLogin = !shouldForceAllUsersChangePwdAtNextLogin &&
-                !Objects.equals(gSetupFromDB.getPasswdInactiveNumDays(), newSetup.getPasswdInactiveNumDays());
-
-        shouldForceAllUsersChangePwdAtNextLogin = !shouldForceAllUsersChangePwdAtNextLogin &&
-                (Long.compare(gSetupFromDB.getLockLoginCount(), gSetupFromDB.getLockLoginCount()) !=0);
-
+        if (!shouldForceAllUsersChangePwdAtNextLogin) {
+            shouldForceAllUsersChangePwdAtNextLogin = !Objects.equals(gSetupFromDB.getPasswdNumToRemember(), newSetup.getPasswdNumToRemember());
+        }
+        if (!shouldForceAllUsersChangePwdAtNextLogin) {
+            shouldForceAllUsersChangePwdAtNextLogin = !Objects.equals(gSetupFromDB.getPasswdAllowAlpha(), newSetup.getPasswdAllowAlpha());
+        }
+        if (!shouldForceAllUsersChangePwdAtNextLogin) {
+            shouldForceAllUsersChangePwdAtNextLogin = !Objects.equals(gSetupFromDB.getPasswdDiffAlias(), newSetup.getPasswdDiffAlias());
+        }
+        if (!shouldForceAllUsersChangePwdAtNextLogin) {
+            shouldForceAllUsersChangePwdAtNextLogin = !Objects.equals(gSetupFromDB.getPasswdInactiveNumDays(), newSetup.getPasswdInactiveNumDays());
+        }
+        if (!shouldForceAllUsersChangePwdAtNextLogin) {
+            shouldForceAllUsersChangePwdAtNextLogin = (Long.compare(gSetupFromDB.getLockLoginCount(), gSetupFromDB.getLockLoginCount()) != 0);
+        }
 
         return shouldForceAllUsersChangePwdAtNextLogin;
     }
