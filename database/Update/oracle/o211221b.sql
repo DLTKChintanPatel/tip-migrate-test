@@ -8,6 +8,8 @@
        desc: Updating FME Default Task Plan Template content.
 */
 
+set define off;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;
