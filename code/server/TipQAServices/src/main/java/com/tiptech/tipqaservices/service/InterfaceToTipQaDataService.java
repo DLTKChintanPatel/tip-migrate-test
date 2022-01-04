@@ -1,4 +1,4 @@
-// LINT_TAG BF6E4410001C61448F9D4AEEE962E9AC3479FCF70B7B7B20815B746A97D88903
+// LINT_TAG F80E8ABFC5C1762542E9BF9582B60809DB9D1EECDA107A4E7C0A08A5174D25BF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3291,6 +3291,18 @@ public class InterfaceToTipQaDataService {
                             heatCodes.add((String) serializedResult[0]);
                         }
                     }
+
+                    // TCS-1470/TWJ-6751 - populate tracebility using reciever number
+                    if (!isNull(stgWoPickList.getReceiverNumber())) {
+                        List<Object[]>  serializedResult = stgWoPickListDAO.getSerializedTraceability(stgWoPickList.getComponent(), stgWoPickList.getReceiverNumber(), businessUnit);
+                        if( serializedResult != null && serializedResult.size() >0) {
+                            Object[] queryResult = serializedResult.get(0);
+                            gWoPickList.setHeatCode((String) queryResult[0]);
+                            gWoPickList.setBatchLotCode((String) queryResult[1]);
+                            gWoPickList.setDateCode((String) queryResult[2]);
+                        }
+                    }
+
                     if (!isNull(stgWoPickList.getBatchLotCode())) {
                         countReceiverRecord = stgWoPickListDAO.referentialTraceabilityCount(
                                 stgWoPickList.getBusinessUnit(), stgWoPickList.getComponent(),

@@ -1,10 +1,11 @@
-// LINT_TAG 67888C1DA24C6051A44F7AF76D5613011935398335244312EAD69E79AB7D743F
+// LINT_TAG E55EA7015F240E758AF9F4545147B4EC2BAEC40A3E8828707DF3F2736B499A25
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
 import com.tiptech.tipqadatamodel.domain.GOperation;
+import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
 import com.tiptech.tipqadatamodel.domain.SnBomLower;
 import com.tiptech.tipqadatamodel.domain.SnBomLowerExt;
 import com.tiptech.tipqadatamodel.domain.SnBomUpper;
@@ -680,6 +681,18 @@ public class TraceableConfigurationListDAO extends BaseDAO{
                                 snLowerLevel.setTotalQuantity(BigDecimal.ZERO);
                             }
                             snLowerLevel.setWorkOrder(null);
+
+                            //TCS-1470 OR TWJ-6751
+                            if("T".equals(requestDTO.getUsePickList())) {
+                               List<GWorkOrdersPickList> pickList = itemDAO.getPickListValues(workOrder, bomLower.getLlPartNumber(), bomLower.getLlComponentBomConfigId() , buList);
+                               if (pickList != null && pickList.size() > 0 ){
+                                   snLowerLevel.setHeatCode(pickList.get(0).getHeatCode());
+                                   snLowerLevel.setDateCode(pickList.get(0).getDateCode());
+                                   snLowerLevel.setLotCode(pickList.get(0).getBatchLotCode());
+                                   snLowerLevel.setReceiverNumber(pickList.get(0).getReceiverNumber());
+                               }
+                            }
+
                             SnLowerLevelExt snLowerLevelExt = new SnLowerLevelExt();
                             snBomLowerExt = bomLower.getSnBomLowerExt();
                             if(snBomLowerExt != null) {

@@ -1,4 +1,4 @@
-// LINT_TAG B247C6F5FE77E82CA1D0DFFB210713750C00A560F4DFE9600D9714789688A254
+// LINT_TAG B9C623C4C3BA26A1F100D5E902AE2CFA63651C4D9A867AB12ED644B923D97339
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -264,6 +264,27 @@ public class StgWoPickListDAO {
         List<Object[]> woPickList = (List<Object[]>) query.list();
         return woPickList;
     }
+
+    public List<Object[]> getSerializedTraceability(String partNumber, String recieverNum, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("select DISTINCT T.HEAT_CODE, T.LOT_CODE, T.DATE_CODE ");
+        sql.append("from RI_TRANSACT T ");
+        sql.append("where T.BUSINESS_UNIT = :businessUnit ");
+        sql.append("    and T.PART_NUMBER = :partNumber ");
+        sql.append("    and (T.HEAT_CODE IS NOT NULL OR  T.LOT_CODE IS NOT NULL OR  T.DATE_CODE IS NOT NULL )");
+        sql.append("    and T.RECEIVER_NUM = :recieverNum ");
+
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("partNumber", partNumber);
+        query.setParameter("recieverNum", recieverNum);
+
+        List<Object[]> woPickList = (List<Object[]>) query.list();
+        return woPickList;
+    }
+
     
     public Boolean saveGWoPickList(GWorkOrdersPickList gWoPickList, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception{
         Boolean response = false;
