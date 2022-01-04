@@ -331,7 +331,7 @@ public class GlobalProductSetupService {
             shouldForceAllUsersChangePwdAtNextLogin = !Objects.equals(gSetupFromDB.getPasswdInactiveNumDays(), newSetup.getPasswdInactiveNumDays());
         }
         if (!shouldForceAllUsersChangePwdAtNextLogin) {
-            shouldForceAllUsersChangePwdAtNextLogin = (gSetupFromDB.getLockLoginCount() != gSetupFromDB.getLockLoginCount());
+            shouldForceAllUsersChangePwdAtNextLogin = (gSetupFromDB.getLockLoginCount() != newSetup.getLockLoginCount());
         }
 
         return shouldForceAllUsersChangePwdAtNextLogin;
