@@ -1,13 +1,7 @@
 // LINT_TAG 82E55347C51E0DFE698C90400FC61D3343819281801E1D054E360D721C00871B
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
-import com.tiptech.tipqadatamodel.domain.AcIds;
-import com.tiptech.tipqadatamodel.domain.AcIdsAudit;
-import com.tiptech.tipqadatamodel.domain.GSecToApprGrp;
-import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
-import com.tiptech.tipqadatamodel.domain.GUserSettings;
-import com.tiptech.tipqadatamodel.domain.TmPersonnel;
+import com.tiptech.tipqadatamodel.domain.*;
 import com.tiptech.tipqadatamodel.dto.AcIdsPwAndSaltDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormLoginIdDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormLoginIdRequestDTO;
@@ -25,6 +19,11 @@ import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaUpdate;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import java.security.SecureRandom;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -173,6 +172,7 @@ public class UserDAO extends BaseDAO {
         }
         return result;
     }
+    //BADRI - Hibernate update all records in the table
 
     public String getPasswordSalt() {
         SecureRandom random = new SecureRandom();
@@ -585,6 +585,23 @@ public class UserDAO extends BaseDAO {
          }
         
         return response;
+    }
+
+    /**
+     * Method to force all users to change password
+     * @param session
+     */
+    public void forceChangePasswdAllLogins(Session session) {
+        session = sessionFactory.getCurrentSession();
+
+        CriteriaBuilder criteriaBuilder = session.getCriteriaBuilder();
+        CriteriaUpdate<AcIds> criteria = criteriaBuilder.createCriteriaUpdate(AcIds.class);
+        Root root = criteria.from(AcIds.class);
+        criteria.set(root.get("chgPwNextLogin"), "T");
+        criteria.set(root.get("whoModified"), "system");
+        criteria.set(root.get("dateModified"), dateUtils.getCurrentUTCDate());
+        session.createQuery(criteria).executeUpdate();
+
     }
     
 }

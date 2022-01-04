@@ -6,10 +6,7 @@
  */
 package com.tiptech.tipqaservices.service;
 
-import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
-import com.tiptech.tipqadatamodel.dao.GSetupDAO;
-import com.tiptech.tipqadatamodel.dao.MemosDAO;
-import com.tiptech.tipqadatamodel.dao.UtilDAO;
+import com.tiptech.tipqadatamodel.dao.*;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.enums.ModuleMask;
@@ -37,6 +34,7 @@ import javax.servlet.ServletContext;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.Objects;
 
 import static com.tiptech.tipqaservices.service.LicenseService.TARGET_TIPQA_VERSION;
 
@@ -69,6 +67,9 @@ public class GlobalProductSetupService {
 
     @Autowired
     private BusinessUnitDAO businessUnitDao;
+
+    @Autowired
+    private UserDAO userDAO;
     
     public List<GSetupModule> modulesToList(Long clientModules) {
         long modules = 0;
@@ -293,7 +294,46 @@ public class GlobalProductSetupService {
                 }
             }
         }
+        boolean shouldForceAllUsersChangePwdAtNextLogin = isForceAllUsersChangePwdAtNextLogin(gSetup, newSetup);
+        if(shouldForceAllUsersChangePwdAtNextLogin) {
+            userDAO.forceChangePasswdAllLogins(session);
+        }
         return response;
+    }
+
+    /**
+     * When the user changes minimum password age, minimum password length, password history, failed login lock,
+     * and password complexity group box settings from Global product parameters screen, the system will need to force all users to change
+     * password during next login.
+     * @param gSetupFromDB
+     * @param newSetup
+     * @return true if all users must be forced to change password at next login
+     */
+    private boolean isForceAllUsersChangePwdAtNextLogin(GSetup gSetupFromDB, GSetup newSetup) {
+        boolean shouldForceAllUsersChangePwdAtNextLogin = false;
+
+        shouldForceAllUsersChangePwdAtNextLogin = !Objects.equals(gSetupFromDB.getPasswdMinAge(), newSetup.getPasswdMinAge());
+
+        shouldForceAllUsersChangePwdAtNextLogin = !shouldForceAllUsersChangePwdAtNextLogin &&
+                !Objects.equals(gSetupFromDB.getPasswdMinLength(), newSetup.getPasswdMinLength());
+
+        shouldForceAllUsersChangePwdAtNextLogin = !shouldForceAllUsersChangePwdAtNextLogin &&
+                !Objects.equals(gSetupFromDB.getPasswdNumToRemember(), newSetup.getPasswdNumToRemember());
+
+        shouldForceAllUsersChangePwdAtNextLogin = !shouldForceAllUsersChangePwdAtNextLogin &&
+                !Objects.equals(gSetupFromDB.getPasswdAllowAlpha(), newSetup.getPasswdAllowAlpha());
+
+        shouldForceAllUsersChangePwdAtNextLogin = !shouldForceAllUsersChangePwdAtNextLogin &&
+                !Objects.equals(gSetupFromDB.getPasswdDiffAlias(), newSetup.getPasswdDiffAlias());
+
+        shouldForceAllUsersChangePwdAtNextLogin = !shouldForceAllUsersChangePwdAtNextLogin &&
+                !Objects.equals(gSetupFromDB.getPasswdInactiveNumDays(), newSetup.getPasswdInactiveNumDays());
+
+        shouldForceAllUsersChangePwdAtNextLogin = !shouldForceAllUsersChangePwdAtNextLogin &&
+                (Long.compare(gSetupFromDB.getLockLoginCount(), gSetupFromDB.getLockLoginCount()) !=0);
+
+
+        return shouldForceAllUsersChangePwdAtNextLogin;
     }
 
 }
