@@ -8,6 +8,8 @@
        desc: Updating CM Default Notification Template content.
 */
 
+set define off;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;
