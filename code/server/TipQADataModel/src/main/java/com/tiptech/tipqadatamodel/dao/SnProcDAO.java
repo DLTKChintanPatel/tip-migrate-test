@@ -1,4 +1,4 @@
-// LINT_TAG 3DFCD20D0E2B0FCF9A63734EA1F66BBC591DB9E868282D6303CD5D7127F9F996
+// LINT_TAG E07DFB164EED392399DA65738492CF5C0F439236CBA20A275AB0F4166BBDE744
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,7 @@ import com.tiptech.tipqadatamodel.domain.SnTransCurrAudit;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.domain.SnTransHistAudit;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
+import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.GSerialAssignDTO;
@@ -1808,7 +1809,12 @@ public class SnProcDAO extends BaseDAO {
         List<SnTransHist> records = ca.list();
         return records;
     }
-    
+
+    public Long saveGHostSerialAssignment ( GHostSerialAssignments hostSerialAssign) throws Exception {
+        Session session = sessionFactory.getCurrentSession();
+        return saveGHostSerialAssignment(hostSerialAssign, session);
+    }
+
     public Long saveGHostSerialAssignment ( GHostSerialAssignments hostSerialAssign, Session session ) throws Exception {
         Long response = new Long( 0 );
         ZNextId zNextId = getNext( "G_HOST_SERIAL_ASSIGNMENTS", hostSerialAssign.getBusinessUnit(), "TRANS_ID" );
@@ -1817,9 +1823,14 @@ public class SnProcDAO extends BaseDAO {
         response = hostSerialAssign.getTransId();
         return response;
     }
+
+    public SnProcResponseDTO executeSnProc(SnProcRequestDTO aRequest, boolean isInsertOutbound, boolean isFromInterface) throws Exception {
+        return executeSnProc(aRequest, isInsertOutbound, isFromInterface, null);
+    }
     
     // method moved from SnProcService -> SnProcDAO
-    public SnProcResponseDTO executeSnProc(SnProcRequestDTO aRequest, boolean isInsertOutbound, boolean isFromInterface) throws Exception {
+    public SnProcResponseDTO executeSnProc(SnProcRequestDTO aRequest, boolean isInsertOutbound, boolean isFromInterface,
+                                           StgWorkOrder workOrder) throws Exception {
         SnProcResponseDTO responseDTO = new SnProcResponseDTO();
         initializeSetup(aRequest);
         SnTransSnDTO snTransSnDTO = new SnTransSnDTO();
@@ -1856,7 +1867,8 @@ public class SnProcDAO extends BaseDAO {
                         }
                          
                     }
-                    snTransSnDTO = processSerialNumber(aRequest, serialnum, isFromInterface);
+                    snTransSnDTO = processSerialNumber(aRequest, serialnum, isFromInterface,
+                            "T".equals(gBusinessUnit.getActivateOutSnAssignments()), workOrder);
                     Long ones = Long.valueOf(1L);
                     snTransSnDTO.setRevision(ones);
                 } catch (Throwable ex) {
@@ -1977,7 +1989,8 @@ public class SnProcDAO extends BaseDAO {
         return 0;
     }
     
-    private SnTransSnDTO processSerialNumber(SnProcRequestDTO aRequest, String serialNum, boolean isFromInterface) throws Exception{      
+    private SnTransSnDTO processSerialNumber(SnProcRequestDTO aRequest, String serialNum, boolean isFromInterface,
+                                             boolean createOutboundSerial, StgWorkOrder workOrder) throws Exception{
         if(isNull(aRequest)){
             throw new IllegalArgumentException(objToString(aRequest,SnProcRequestDTO.class));
         }
@@ -2000,7 +2013,7 @@ public class SnProcDAO extends BaseDAO {
         }
 
         OperationStepDTO nextOp = getNextOperation(aRequest, snTransCurr.getWorkOrder());
-        if (Objects.equals(aRequest.getOperationCode(), snSetup.getDfltLabelOpCode())) {
+        if (Objects.equals(aRequest.getOperationCode(), aRequest.getOperationCode())) {
             result = validateSNPNAssign(aRequest, serialNum);
             if (!result.isEmpty()) {
                 responseDTO.setMessage(result);
@@ -2044,6 +2057,9 @@ public class SnProcDAO extends BaseDAO {
             serialAssign.setIsCustSnAttachmentRevised("F");
             try {
                 this.saveGSerialAssign(serialAssign, false);
+                if (createOutboundSerial) {
+                    prepareAndCreateGHostSerialAssignment(serialAssign, workOrder, snTransCurr);
+                }
             } catch (Throwable e) {
                 e.printStackTrace();
                 Exception exception = new Exception(e);
@@ -2354,5 +2370,15 @@ public class SnProcDAO extends BaseDAO {
             throw e;
         }
         return isSuccess;
+    }
+
+    public void prepareAndCreateGHostSerialAssignment(GSerialAssign serialAssign, StgWorkOrder workOrder, SnTransCurr snTransCurr) throws Exception {
+        GHostSerialAssignments hostSerialAssign = new GHostSerialAssignments();
+        BeanUtils.copyProperties(serialAssign, hostSerialAssign, PropertyHelper.getNullPropertyNames(serialAssign));
+        hostSerialAssign.setPrevWorkOrder(snTransCurr.getPrevWorkOrder());
+        hostSerialAssign.setHostOrganization(isNull(workOrder) ? null : workOrder.getHostOrganization());
+        hostSerialAssign.setTranstat("R");
+        hostSerialAssign.setTransType("A");
+        saveGHostSerialAssignment(hostSerialAssign);
     }
 }

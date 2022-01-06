@@ -1,4 +1,4 @@
-// LINT_TAG A2580D819A66DC81BC627CC1C1BAE43B511DD6F46EE1AD7528A0E814938FE5F2
+// LINT_TAG 9277CF034260AF5934E22EF7DE54B4D6C7EB9706E071CB3749659C856560DD15
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2424,11 +2424,14 @@ public class ShopFloorService {
         
         serialUids(request.getBusinessUnit(), buList, request.getCustomerNumber(), request.getPartNumber(), aList, session);
 
+        GBusinessUnit busUnit = businessUnitDAO.getGBusinessUnit( request.getBusinessUnit(), session );
+
         for(GSerialAssignDTO dto : aList) {
             // build GSerialAssign 
             GSerialAssign asn = getGSerialAssignFromDTO(dto);
             asn.setSerialnum(dto.getSerialNum());
             asn.setLastOperation(op);
+            asn.setFromHost(busUnit.getActivateOutSnAssignments());
             snProcDAO.saveGSerialAssign(asn, true, session, userInfo.getLoginId());
             
             // get/build SN_TRANS_CURR
@@ -2470,8 +2473,7 @@ public class ShopFloorService {
             snTransHist.setRetestInsp( transCurr.getReworkStep() );
             snTransHist.setDefectPopupSn(0L);
             snProcDAO.saveSnTransHist( snTransHist, session );
-            
-            GBusinessUnit busUnit = businessUnitDAO.getGBusinessUnit( asn.getBusinessUnit(), session );
+
             if ( "T".equals( busUnit.getActivateOutSnAssignments()) ) {
                 GHostSerialAssignments hostSerialAssign = getHostSerialAssignFromSerialAssign(asn);
                 hostSerialAssign.setPrevWorkOrder(transCurr.getPrevWorkOrder());

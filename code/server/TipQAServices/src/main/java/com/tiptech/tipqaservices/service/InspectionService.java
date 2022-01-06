@@ -1,4 +1,4 @@
-// LINT_TAG 9F1CC82373C41C9F669CF4FFC724E8E7FF39183469B73FAE455A90DAE95F7151
+// LINT_TAG EF8A329B61482AF616B005AF104F4765B7D68292CD35095393937D942BCBF8C
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1302,7 +1302,7 @@ public class InspectionService {
         return errorMessage.replace("%1%", validationErrors);
     }
 
-    public IPInspectionResponseDTO updateIpRecord ( IPInspectionResponseDTO req ) throws Exception {
+    public IPInspectionResponseDTO  updateIpRecord ( IPInspectionResponseDTO req ) throws Exception {
         return saveIpRecord( req, false );
     }
 

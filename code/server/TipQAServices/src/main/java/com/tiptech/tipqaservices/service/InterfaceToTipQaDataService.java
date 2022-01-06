@@ -1,4 +1,4 @@
-// LINT_TAG F80E8ABFC5C1762542E9BF9582B60809DB9D1EECDA107A4E7C0A08A5174D25BF
+// LINT_TAG 72DA3C6EBF87C04938EF2F86000FA3DD12041773D66D938918C76F7A7FD967AD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4200,7 +4200,7 @@ public class InterfaceToTipQaDataService {
                     isOutbound = true;
                 }
                 try {
-                    String message = snProcDAO.executeSnProc(snReqDto, isOutbound, true).getMessage();
+                    String message = snProcDAO.executeSnProc(snReqDto, isOutbound, true, stgWorkOrder).getMessage();
                     if (message != null && !message.isEmpty()) {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                                 "Error executing snProc: " + message, logs);
