@@ -645,7 +645,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         stgWorkOrder.setWorkSupervisor(StringHelper.getStringValueFromQueryResult(queryResult[16]));
         stgWorkOrder.setWorkOrderStatus(StringHelper.getStringValueFromQueryResult(queryResult[17], "REL"));
         stgWorkOrder.setWarehouse(Objects.toString(queryResult[23], null));
-        stgWorkOrder.setWorkOrderType(StringHelper.getStringValueFromQueryResult(queryResult[25], "P"));
+        stgWorkOrder.setWorkOrderType(StringHelper.getStringValueFromQueryResult(queryResult[25], "S")); //S - Standard workorder
         stgWorkOrder.setWorkOrderNoteMtsn(memoService.saveMemo("G", businessUnit, Objects.toString(queryResult[26], null), 0L));
         stgWorkOrder.setMrpRouteRev(stgWorkOrder.getPartRevision());
         stgWorkOrder.setBldInvtAbbrv(Objects.toString(queryResult[27], null));
@@ -691,6 +691,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                                 "Work Order agent Error: " + mainViewName + " not found");
                         return false;
                     }
+
 
                     SnSetup snSetup = stgWorkOrderDAO.getSnSetup(agentInfo.getBusinessUnit());
 

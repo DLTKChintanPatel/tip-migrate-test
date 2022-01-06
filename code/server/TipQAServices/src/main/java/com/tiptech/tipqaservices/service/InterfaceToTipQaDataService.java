@@ -5802,9 +5802,9 @@ public class InterfaceToTipQaDataService {
                         gOperation.setLimitConfigAccess("F");
                         gOperation.setLaunchExternalType("N");
                         gOperation.setOpControlFromHost("T");
-                        gOperation.setOpControlInspection("F");
-                        gOperation.setOpControlManufacturing("F");
-                        gOperation.setOpControlOsp("F");
+                        gOperation.setOpControlInspection(stgOperation.getOpControlInspection() != null ? stgOperation.getOpControlInspection() : "F");
+                        gOperation.setOpControlManufacturing(stgOperation.getOpControlManufacturing() != null ? stgOperation.getOpControlManufacturing() : "F");
+                        gOperation.setOpControlOsp(stgOperation.getOpControlOsp() != null ? stgOperation.getOpControlOsp() : "F");
                         gOperation.setRevision(1L);
                         gOperation.setReworkStep("F");
                         gOperation.setPlanNumber(0L);
