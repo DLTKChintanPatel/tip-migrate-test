@@ -1,4 +1,4 @@
-// LINT_TAG A37E1B4F277B6B547D51ABE72CE15EE69FEB986037BEFC5D105FAC7EF1B72A0C
+// LINT_TAG 843095247DFB52C738C263ED85FEEC724315868F82448944028CECAFE21EB682
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -248,7 +248,7 @@ public class GtProcessDAO extends BaseDAO {
             idx++;
             dto.setvName((String)item[idx]);
             idx++;
-            if(item.length > 143) {
+            if(item.length > 145) {
                 dto.setPmType((String) item[idx]);
                 idx++;
                 dto.setLastPmDate(item[idx] != null ? (Date) item[idx] : null);
