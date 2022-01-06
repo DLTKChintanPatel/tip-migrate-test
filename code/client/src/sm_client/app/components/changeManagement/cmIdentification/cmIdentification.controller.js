@@ -1059,7 +1059,7 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DATE_AWARE"
+                "helpdoc_key":             "DATE_CREATED"
             },
             {
                 "id":                      "mfgPartNumber",
@@ -1599,6 +1599,7 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
+                "helpdoc_key":             "MODULE_CODE"
             },
             {
                 "id":                      "refDocSequence",
@@ -1616,7 +1617,7 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "SEQUENCE",
+                "helpdoc_key":             "SEQUENCE_NUMBER",
                 "integerLen":              10,
                 "floatLen":                0
             },
@@ -1636,6 +1637,7 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
+                "helpdoc_key":             "REVISION",
                 "integerLen":              10,
                 "floatLen":                0
             },

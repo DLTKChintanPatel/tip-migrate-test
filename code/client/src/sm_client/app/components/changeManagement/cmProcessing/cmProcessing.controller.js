@@ -660,7 +660,7 @@ class CmProcessingController extends ChangeManagementController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DATE_EXTENSION"
+                "helpdoc_key":             "DATE_EXTENDED"
             },
             {
                 "id":                      "owner",
