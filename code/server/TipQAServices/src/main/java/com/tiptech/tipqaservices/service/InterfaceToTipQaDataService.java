@@ -4759,7 +4759,7 @@ public class InterfaceToTipQaDataService {
                             }
 
                         }
-                        vendorSites.setUseForReports(noSiteCodeAvailable ? "T" : "F");
+                        vendorSites.setUseForReports((noSiteCodeAvailable || ("T".equals(stgSites.getUseForReports()))) ? "T" : "F");
                         Boolean saveResult = false;
                         try {
                             saveResult = gVendorSitesDAO.saveOrUpdateGVendorSites(vendorSites);
