@@ -1,4 +1,4 @@
-// LINT_TAG 95D988511AEA2D14F6834D52E57F7005041C57F61D7C419ADA3BEE5DE9D11F26
+// LINT_TAG 48A873CCD28984D011382FF1B0C346DD38C9C3511390162C466F206DCDD97D20
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -3037,6 +3037,16 @@ public class TraceableConfigurationListService {
                     snLowerLevel.setQaConfirmed("F");
                     snLowerLevel.setTotalQuantity(snLowerLevel.getLlQuantity().multiply(snUpperLevel.getUlQuantity()));
                     snLowerLevel.setWorkOrder(null);
+                    //TCS-1470 OR TWJ-6751
+                    if("T".equals(requestDTO.getUsePickList())) {
+                        List<GWorkOrdersPickList> pickList = itemDAO.getPickListValues(workOrder, bomLower.getLlPartNumber(), bomLower.getLlComponentBomConfigId() , buList);
+                        if (pickList != null && pickList.size() > 0 ){
+                            snLowerLevel.setHeatCode(pickList.get(0).getHeatCode());
+                            snLowerLevel.setDateCode(pickList.get(0).getDateCode());
+                            snLowerLevel.setLotCode(pickList.get(0).getBatchLotCode());
+                            snLowerLevel.setReceiverNumber(pickList.get(0).getReceiverNumber());
+                        }
+                    }
                     snLowerLevelExt.setSnLowerLevelPk(snLowerLevel.getSnLowerLevelPk());
                     snLowerLevel.setSnLowerLevelExt(snLowerLevelExt);
                     snLowerLevelExt.setSnLowerLevel(snLowerLevel);
