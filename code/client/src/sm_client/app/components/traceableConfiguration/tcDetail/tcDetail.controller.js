@@ -1,4 +1,4 @@
-// LINT_TAG 3E9211CD07D10EAC0B130468270C10FD20E587F3E27E4B4517F785CD20657FE0
+// LINT_TAG C0D87A89E1E2828C85DC8B1ED5A21A0B963DE80D6019FD5092834219EBC01151
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -4018,6 +4018,9 @@ class TcDetailController extends TraceableConfigurationController {
         if (this.specifyUseTraceBom) {
             this.newTcRecord.useTraceBom = 'T';
             this.isTraceBomConfirmed = true;
+        }
+        if (this.newTcRecord && this.newTcRecord.popLowerLvlUsingWoPickList) {
+            this.newTcRecord.usePickList = 'T';
         }
         if (!this.promptTcBomWhenTcCreate()) {
             return;
