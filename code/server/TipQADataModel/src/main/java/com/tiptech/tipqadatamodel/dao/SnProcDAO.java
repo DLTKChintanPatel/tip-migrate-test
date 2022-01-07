@@ -1,4 +1,4 @@
-// LINT_TAG E07DFB164EED392399DA65738492CF5C0F439236CBA20A275AB0F4166BBDE744
+// LINT_TAG 8643BAF93448A7F40C2B92DD3A0D06557B4611B1F80BAEB1496635C1E6663A7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1089,6 +1089,7 @@ public class SnProcDAO extends BaseDAO {
             //  When updating gSerialAssign, we want to get the old record & updateRelation it with new part number
             //  For snTransCurr, we want to find using the new part number. If record exists then updateRelation, else write a new one
             snProcRequest.setPartNumber( partNumber );
+            GBusinessUnit busUnit = businessUnitDAO.getGBusinessUnit(businessUnit, session);
 
             for ( GSerialAssign gSerialAssign : request ) {
                 if ( !isNull( gSerialAssign ) ) {
@@ -1123,6 +1124,10 @@ public class SnProcDAO extends BaseDAO {
                         snTransCurrRecord.setWorkShift(workShift);
                     }
                     saveSnTransCurrWithBatch( snTransCurrRecord, null, null );
+
+                    if ("T".equals(busUnit.getActivateOutSnAssignments())) {
+                        prepareAndCreateGHostSerialAssignment(session, gSerialAssign, wo.getHostOrganization(), snTransCurrRecord.getPrevWorkOrder());
+                    }
 
                     //get SN_UPPER_LEVEL TRANSACTION
                     SnUpperLevel originalSnUpper = itemDAO.getPnBySnUpperLevel( businessUnit, gSerialAssign.getSerialnum() );
@@ -1177,15 +1182,31 @@ public class SnProcDAO extends BaseDAO {
             SnProcRequestDTO snProcRequest = new SnProcRequestDTO();
             snProcRequest.setBusinessUnit( businessUnit );
             snProcRequest.setPartNumber( partNumber );
+
+            List<String> buList = new ArrayList<>();
+            buList.add(businessUnit);
+            GBusinessUnit busUnit = businessUnitDAO.getGBusinessUnit(businessUnit, session);
+            GWorkOrders wo = workOrderDAO.getGWorkOrder(workOrder, buList);
+            String opCode = "NOOP FOUND";
+            if (!isNullorEmpty(snSetup.getDfltUnAsgnOpcde())) {
+                GOperation operation = operationDAO.getOperation(snSetup.getDfltUnAsgnOpcde(), buList);
+                if (!isNull(operation)) {
+                    opCode = snSetup.getDfltUnAsgnOpcde();
+                }
+            }
             for ( GSerialAssignDTO serialAssignment : request ) {
                 GSerialAssign gSerialAssign = getGSerialAssignRecord( serialAssignment.getSerialNum(), partNumber, businessUnit );
                 if ( !isNull( gSerialAssign ) ) {
+                    gSerialAssign.setLastOperation(opCode);
                     session.delete( gSerialAssign );
                     SnTransCurr snTransCurr = getSnTransCurr( snProcRequest, "", serialAssignment.getSerialNum() );
                     snTransCurr.setLastOperation( snSetup.getDfltUnAsgnOpcde() );
                     snTransCurr.setNextOperation( "NOOP FOUND" );
                     snTransCurr.setNextOperationStepOrder( 0L );
                     snTransCurr.setNextOperationStepOrderSub( 0L );
+                    if ("T".equals(busUnit.getActivateOutSnAssignments())) {
+                        prepareAndCreateGHostSerialAssignment(session, gSerialAssign, wo.getHostOrganization(), snTransCurr.getPrevWorkOrder());
+                    }
                     saveSnTransCurrWithBatch( snTransCurr , null, null );
                 }
 
@@ -1810,11 +1831,6 @@ public class SnProcDAO extends BaseDAO {
         return records;
     }
 
-    public Long saveGHostSerialAssignment ( GHostSerialAssignments hostSerialAssign) throws Exception {
-        Session session = sessionFactory.getCurrentSession();
-        return saveGHostSerialAssignment(hostSerialAssign, session);
-    }
-
     public Long saveGHostSerialAssignment ( GHostSerialAssignments hostSerialAssign, Session session ) throws Exception {
         Long response = new Long( 0 );
         ZNextId zNextId = getNext( "G_HOST_SERIAL_ASSIGNMENTS", hostSerialAssign.getBusinessUnit(), "TRANS_ID" );
@@ -2058,7 +2074,8 @@ public class SnProcDAO extends BaseDAO {
             try {
                 this.saveGSerialAssign(serialAssign, false);
                 if (createOutboundSerial) {
-                    prepareAndCreateGHostSerialAssignment(serialAssign, workOrder, snTransCurr);
+                    prepareAndCreateGHostSerialAssignment(serialAssign, isNull(workOrder) ? null : workOrder.getHostOrganization(),
+                            snTransCurr.getPrevWorkOrder());
                 }
             } catch (Throwable e) {
                 e.printStackTrace();
@@ -2372,13 +2389,21 @@ public class SnProcDAO extends BaseDAO {
         return isSuccess;
     }
 
-    public void prepareAndCreateGHostSerialAssignment(GSerialAssign serialAssign, StgWorkOrder workOrder, SnTransCurr snTransCurr) throws Exception {
+    public void prepareAndCreateGHostSerialAssignment(GSerialAssign serialAssign, String hostOrganization,
+                                                      String prevWorkOrder) throws Exception {
+        Session session = sessionFactory.getCurrentSession();
+        prepareAndCreateGHostSerialAssignment(session, serialAssign, hostOrganization, prevWorkOrder);
+    }
+
+
+        public void prepareAndCreateGHostSerialAssignment(Session session, GSerialAssign serialAssign, String hostOrganization,
+                String prevWorkOrder) throws Exception {
         GHostSerialAssignments hostSerialAssign = new GHostSerialAssignments();
         BeanUtils.copyProperties(serialAssign, hostSerialAssign, PropertyHelper.getNullPropertyNames(serialAssign));
-        hostSerialAssign.setPrevWorkOrder(snTransCurr.getPrevWorkOrder());
-        hostSerialAssign.setHostOrganization(isNull(workOrder) ? null : workOrder.getHostOrganization());
+        hostSerialAssign.setPrevWorkOrder(prevWorkOrder);
+        hostSerialAssign.setHostOrganization(hostOrganization);
         hostSerialAssign.setTranstat("R");
         hostSerialAssign.setTransType("A");
-        saveGHostSerialAssignment(hostSerialAssign);
+        saveGHostSerialAssignment(hostSerialAssign, session);
     }
 }
