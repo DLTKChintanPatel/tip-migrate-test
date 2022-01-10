@@ -1,4 +1,4 @@
-// LINT_TAG AF48F270D8E0F7231BD6992FAD1218DDD85294FD9A86EA217DC5F4344089CEED
+// LINT_TAG B5A1832181F159467DA0AF29045F4850BEE97B85E3874C2B1C343B86AD500CC0
 'use strict';
 import $log from 'hlog';
 import CostWorkTypeController from '../costWorkType.controller';
@@ -38,7 +38,7 @@ class CostWorkTypeFormViewController extends CostWorkTypeController {
     }
 
     isFieldReadOnly() {
-        return this.domain.screenReadOnly ||
+        return this.domain.isScreenReadOnly ||
             (this.domain.newRecord == false &&
                 (this.objectIsEmpty(this.domain.currentSelectedRecord) ||
                     this.domain.currentSelectedRecord.rstatus != 'A' ||
