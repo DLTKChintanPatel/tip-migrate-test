@@ -1,4 +1,4 @@
-// LINT_TAG 85A8239C0720CFECAAEBDB675F75CB774AF5D3D4EDA9D587A1C0FC5CAEE84C85
+// LINT_TAG 36894D0480D96609451A5A2450098084CFCBDBA7A97E7AB8D38DC8E0847D6AE2
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.ArrayList;
@@ -1100,6 +1100,19 @@ public final class EnumTypes {
                     .filter(r -> r.getValue().equals(value))
                     .findFirst()
                     .orElse(null);
+        }
+    };
+
+    public static enum SERIAL_ASSIGNMENT_OPERATIONS {
+        NOOP_FOUND ("NOOP FOUND");
+
+        private final String value;
+        private SERIAL_ASSIGNMENT_OPERATIONS(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
         }
     };
 }

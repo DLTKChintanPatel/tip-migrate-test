@@ -1,4 +1,4 @@
-// LINT_TAG 7FB840D39570780D7610BFBE95CDF9C565F9350F65CB6878F4089B7A38CB90C
+// LINT_TAG 1A5B5D7C5B638F8574E2942C19E7AEE33468BC6557921DD690182B6E5C97E5E5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -971,7 +971,7 @@ public class SnProcDAO extends BaseDAO {
             tx.setTimeout( 1000 );
             SnSetup snSetup = getSnSetup( businessUnit );
             GOperation gOperation = getOperation( snSetup.getDfltLabelOpCode(), buList );
-            String opCode = "NOOP FOUND";
+            String opCode = EnumTypes.SERIAL_ASSIGNMENT_OPERATIONS.NOOP_FOUND.getValue();
             long opRev = 1L;
             String opCtrlIns = "F";
             String opCtrlMfg = "F";
@@ -1093,7 +1093,7 @@ public class SnProcDAO extends BaseDAO {
 
             for ( GSerialAssign gSerialAssign : request ) {
                 if ( !isNull( gSerialAssign ) ) {
-
+                    gSerialAssign.setFromHost(busUnit.getActivateOutSnAssignments());
                     saveGSerialAssign( gSerialAssign, false );
 
                     snTransCurrRecord = getSnTransCurr( snProcRequest, "", gSerialAssign.getSerialnum() );
@@ -1187,7 +1187,7 @@ public class SnProcDAO extends BaseDAO {
             buList.add(businessUnit);
             GBusinessUnit busUnit = businessUnitDAO.getGBusinessUnit(businessUnit, session);
             GWorkOrders wo = workOrderDAO.getGWorkOrder(workOrder, buList);
-            String opCode = "NOOP FOUND";
+            String opCode = EnumTypes.SERIAL_ASSIGNMENT_OPERATIONS.NOOP_FOUND.getValue();
             if (!isNullorEmpty(snSetup.getDfltUnAsgnOpcde())) {
                 GOperation operation = operationDAO.getOperation(snSetup.getDfltUnAsgnOpcde(), buList);
                 if (!isNull(operation)) {
@@ -1197,15 +1197,18 @@ public class SnProcDAO extends BaseDAO {
             for ( GSerialAssignDTO serialAssignment : request ) {
                 GSerialAssign gSerialAssign = getGSerialAssignRecord( serialAssignment.getSerialNum(), partNumber, businessUnit );
                 if ( !isNull( gSerialAssign ) ) {
-                    gSerialAssign.setLastOperation(opCode);
+                    GSerialAssign serialAssignToCopy = new GSerialAssign();
+                    BeanUtils.copyProperties(gSerialAssign, serialAssignToCopy);
+                    serialAssignToCopy.setLastOperation(opCode);
                     session.delete( gSerialAssign );
+                    logger.info("Serial Number: " + gSerialAssign.getSerialnum() + " has been deleted.");
                     SnTransCurr snTransCurr = getSnTransCurr( snProcRequest, "", serialAssignment.getSerialNum() );
                     snTransCurr.setLastOperation( snSetup.getDfltUnAsgnOpcde() );
-                    snTransCurr.setNextOperation( "NOOP FOUND" );
+                    snTransCurr.setNextOperation( EnumTypes.SERIAL_ASSIGNMENT_OPERATIONS.NOOP_FOUND.getValue() );
                     snTransCurr.setNextOperationStepOrder( 0L );
                     snTransCurr.setNextOperationStepOrderSub( 0L );
                     if ("T".equals(busUnit.getActivateOutSnAssignments())) {
-                        prepareAndCreateGHostSerialAssignment(session, gSerialAssign, wo.getHostOrganization(), snTransCurr.getPrevWorkOrder());
+                        prepareAndCreateGHostSerialAssignment(session, serialAssignToCopy, wo.getHostOrganization(), snTransCurr.getPrevWorkOrder());
                     }
                     saveSnTransCurrWithBatch( snTransCurr , null, null );
                 }
@@ -2086,8 +2089,8 @@ public class SnProcDAO extends BaseDAO {
         snTransCurr.setOperator(aRequest.getLoginId());
         snTransCurr.setLastOperation(aRequest.getOperationCode());
         snTransCurr.setNextOperation(nextOp.getOperationCode());
-        snTransCurr.setNextOperationStepOrder(nextOp.getOperationCode().equals("NOOP FOUND") ? 0: nextOp.getStepOrder());
-        snTransCurr.setNextOperationStepOrderSub(nextOp.getOperationCode().equals("NOOP FOUND") ? 0: nextOp.getStepOrderSub());
+        snTransCurr.setNextOperationStepOrder(nextOp.getOperationCode().equals(EnumTypes.SERIAL_ASSIGNMENT_OPERATIONS.NOOP_FOUND.getValue()) ? 0: nextOp.getStepOrder());
+        snTransCurr.setNextOperationStepOrderSub(nextOp.getOperationCode().equals(EnumTypes.SERIAL_ASSIGNMENT_OPERATIONS.NOOP_FOUND.getValue()) ? 0: nextOp.getStepOrderSub());
         if (Objects.equals(true, aRequest.getAccepted())) {
             snTransCurr.setAccepted("T");
         } else {
@@ -2166,7 +2169,7 @@ public class SnProcDAO extends BaseDAO {
                 } else {
                     woOperationStep = operationSteps.get(0);
                     if (isNullorEmpty(woOperationStep.getOperationCode())) {
-                        result.setOperationCode("NOOP FOUND");
+                        result.setOperationCode(EnumTypes.SERIAL_ASSIGNMENT_OPERATIONS.NOOP_FOUND.getValue());
                     }
                 }
             }
@@ -2193,7 +2196,7 @@ public class SnProcDAO extends BaseDAO {
 //                    result.setStepOrderSub(woOperationStep.getStepOrderSub());
                 } else {
                     Boolean getNext = false;
-                    result.setOperationCode("NOOP FOUND");
+                    result.setOperationCode(EnumTypes.SERIAL_ASSIGNMENT_OPERATIONS.NOOP_FOUND.getValue());
                     search: 
                         for (OperationStepDTO nextOperationStep : operationSteps) {
                             if (getNext) {
@@ -2391,8 +2394,24 @@ public class SnProcDAO extends BaseDAO {
 
     public void prepareAndCreateGHostSerialAssignment(GSerialAssign serialAssign, String hostOrganization,
                                                       String prevWorkOrder) throws Exception {
-        Session session = sessionFactory.getCurrentSession();
-        prepareAndCreateGHostSerialAssignment(session, serialAssign, hostOrganization, prevWorkOrder);
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout( 1000 );
+            prepareAndCreateGHostSerialAssignment(session, serialAssign, hostOrganization, prevWorkOrder);
+            tx.commit();
+            session.close();
+        } catch ( Exception e ) {
+            if ( tx != null ) {
+                tx.rollback();
+            }
+            logger.error( "Error saving G Host Serial Assingment Record", e );
+            session.close();
+            throw e;
+        } finally {
+            session.close();
+        }
     }
 
 
