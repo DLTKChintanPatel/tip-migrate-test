@@ -221,6 +221,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
 //            }
 
         } catch (Exception ex) {
+            ex.printStackTrace();
             soapResponse = new CpwwsgenericmoduleServiceClientBaseResponseDTO();
             soapResponse.setSuccess(false);
             soapResponse.setSoapMethodResponse(ex.getMessage());
