@@ -1,4 +1,4 @@
-// LINT_TAG E97BF1331D86EE7CD05F4354C09D56E68673E07B87426BFF16EB84DB5373A6FD
+// LINT_TAG E54B6F3B58FCD2886E1D0E9DBE6FCC5DFAC7B5898EE4C18FFC493BF0A315FB98
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -7646,10 +7646,31 @@ public class NonconformanceService {
 //        }
 
         List<NcSerialDataDTO> ncSerialClsList = nonconformanceLineDAO.getOrderedNCSerialClosures(nonconformRec.getNcsn(), nonconformRec.getBusinessUnit());
-        for(NcSerialDataDTO serial: ncSerialClsList){
+//        for(NcSerialDataDTO serial: ncSerialClsList){
+//            NcLineDataDTO lineD = nonconformanceLineDAO.getOrderedNCLineDispByLineLetter(nonconformRec.getNcsn(), serial.getNcLetter(), serial.getLineNumber(), serial.getBusinessUnit(), buList);
+//            for(SerialDTO ipSerial: ipResponse.getSerialList()){
+//                if(checkIfNcSerialMatchWithIpTransact(serial, ipSerial)) {
+//                    SerialNumberSaveDTO temp = new SerialNumberSaveDTO(serial.getSn(), lineD.getMrpDisCode());
+//                    temp.setLotCode(serial.getLotCode());
+//                    temp.setDateCode(serial.getDateCode());
+//                    temp.setHeatCode(serial.getHeatCode());
+//                    temp.setQuantity(serial.getQuantity());
+//                    temp.setIpTransactSn(ipSerial.getIpTransactSn());
+//                    serialList.add(temp);
+//                } else {
+//                    SerialNumberSaveDTO temp = new SerialNumberSaveDTO(ipSerial.getSerialNum(),
+//                            ipSerial.getMrpStatus(), ipSerial.getIpTransactSn(), ipSerial.getLotCode(),
+//                            ipSerial.getHeatCode(), ipSerial.getDateCode());
+//                    serialList.add(temp);
+//                }
+//            }
+//        }
+
+
+        for (SerialDTO ipSerial : ipResponse.getSerialList()) {
+            for (NcSerialDataDTO serial : ncSerialClsList) {
             NcLineDataDTO lineD = nonconformanceLineDAO.getOrderedNCLineDispByLineLetter(nonconformRec.getNcsn(), serial.getNcLetter(), serial.getLineNumber(), serial.getBusinessUnit(), buList);
-            for(SerialDTO ipSerial: ipResponse.getSerialList()){
-                if(checkIfNcSerialMatchWithIpTransact(serial, ipSerial)) {
+                if (checkIfNcSerialMatchWithIpTransact(serial, ipSerial)) {
                     SerialNumberSaveDTO temp = new SerialNumberSaveDTO(serial.getSn(), lineD.getMrpDisCode());
                     temp.setLotCode(serial.getLotCode());
                     temp.setDateCode(serial.getDateCode());
@@ -7657,15 +7678,16 @@ public class NonconformanceService {
                     temp.setQuantity(serial.getQuantity());
                     temp.setIpTransactSn(ipSerial.getIpTransactSn());
                     serialList.add(temp);
-                } else {
+                }
+            }
+            boolean exists = serialList.stream().anyMatch(item -> ipSerial.getSerialNum().equals(item.getSerialNum()));
+            if (!exists) {
                     SerialNumberSaveDTO temp = new SerialNumberSaveDTO(ipSerial.getSerialNum(),
                             ipSerial.getMrpStatus(), ipSerial.getIpTransactSn(), ipSerial.getLotCode(),
                             ipSerial.getHeatCode(), ipSerial.getDateCode());
                     serialList.add(temp);
-
                 }
             }
-        }
 
         //update quantitys
         BigDecimal ncrQty = ipResponse.getIpRec().getQtyMrb();
