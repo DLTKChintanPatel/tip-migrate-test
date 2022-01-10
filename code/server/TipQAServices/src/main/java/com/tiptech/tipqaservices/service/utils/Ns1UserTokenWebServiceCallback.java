@@ -61,9 +61,14 @@ public class Ns1UserTokenWebServiceCallback implements WebServiceMessageCallback
             passwordSOAPElement.addTextNode(this.password);
 
             soapMessage.saveChanges();
-//            soapMessage.writeTo(System.out);
+            //soapMessage.writeTo(System.out);
         } catch (SOAPException soapException) {
-            throw new RuntimeException("Ns1UserTokenWebServiceCallback", soapException);
+            soapException.printStackTrace();
+                throw new RuntimeException("Ns1UserTokenWebServiceCallback", soapException);
+
+        } catch (Exception ex) {
+            ex.printStackTrace();
+
         }
     }
     
