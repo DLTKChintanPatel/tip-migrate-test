@@ -56,7 +56,10 @@
     -libraryjars ${java.home}/jmods
     -libraryjars ${unwar.dir}/WEB-INF/lib
 
-    -keepattributes
+    -keepdirectories
+
+    -keepattributes Exceptions,InnerClasses,Signature,Deprecated,SourceFile,LineNumberTable,*Annotation*,EnclosingMethod
+    -optimizations !code/allocation/variable
 
     -printmapping mappingfile.txt
 
@@ -76,32 +79,20 @@
         *;
     }
 
-    -keep class com.tiptech.tipqadatamodel.util.TipCustomDialectResolver {
-        *;
-    }
+    -keep @org.springframework.stereotype.Component class *
+    -keep @org.springframework.stereotype.Repository class *
 
-    -keep class com.tiptech.tipqadatamodel.util.NextIdGeneratorFactory {
-        *;
-    }
-
-    -keep class com.tiptech.tipqadatamodel.dto.BaseDTO {
-        *;
-    }
-
-
-    -keep class com.tiptech.tipqaweb.** {
+    -keep class com.tiptech.** {
         public protected *;
     }
 
-
-    -keep class com.tiptech.tipqadatamodel.aspect.** {
-        *;
+    -keepclassmembers enum * {
+        public static **[] values();
+        public static ** valueOf(java.lang.String);
     }
 
-    -keepclasseswithmembers class ** {
-        @org.springframework.beans.factory.annotation.**;
-        @org.springframework.transaction.annotation.**;
-        @org.springframework.transaction.config.**;
+    -keepclassmembers class * {
+        @org.springframework.beans.factory.annotation.Autowired *;
     }
 
     -keepclasseswithmembers public class ** {
