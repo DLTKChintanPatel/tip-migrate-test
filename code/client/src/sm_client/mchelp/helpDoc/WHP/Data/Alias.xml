@@ -4504,5 +4504,6 @@
     <Map Name="COPY_OF_SM_EXERCISE_5D_TO_ADD_SUPPLIER_PROCESS_CAPABILITIES" Link="TIPQATrainingExercises/SM/Copy_of_sm_exercise_5d_to_add_supplier_process_capabilities.htm" ResolvedId="4315" />
     <Map Name="COPY_OF_SM_EXERCISE_5I___TO_ADD_SUPPLIER_COMMODITY_STATUS" Link="TIPQATrainingExercises/SM/Copy_of_SM_Exercise_5I_-_To_Add_Supplier_Commodity_Status.htm" ResolvedId="4316" />
     <Map Name="CM_NUMBER" Link="TIPQADefinitions/maddefC/CM Number.htm" ResolvedId="4515" />
-    <Map Name="CM_NUMBER" Link="TIPQADefinitions/maddefC/CM Type.htm" ResolvedId="4516" />
+    <Map Name="CM_TYPE" Link="TIPQADefinitions/maddefC/CM Type.htm" ResolvedId="4516" />
+    <Map Name="CM_STATUS" Link="TIPQADefinitions/maddefC/CM Status.htm" ResolvedId="4517" />
 </CatapultAliasFile>
