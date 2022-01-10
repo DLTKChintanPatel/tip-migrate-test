@@ -1,4 +1,4 @@
-// LINT_TAG 8643BAF93448A7F40C2B92DD3A0D06557B4611B1F80BAEB1496635C1E6663A7
+// LINT_TAG 7FB840D39570780D7610BFBE95CDF9C565F9350F65CB6878F4089B7A38CB90C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2029,7 +2029,7 @@ public class SnProcDAO extends BaseDAO {
         }
 
         OperationStepDTO nextOp = getNextOperation(aRequest, snTransCurr.getWorkOrder());
-        if (Objects.equals(aRequest.getOperationCode(), aRequest.getOperationCode())) {
+        if (Objects.equals(aRequest.getOperationCode(), snSetup.getDfltLabelOpCode())) {
             result = validateSNPNAssign(aRequest, serialNum);
             if (!result.isEmpty()) {
                 responseDTO.setMessage(result);
