@@ -1,4 +1,4 @@
-// LINT_TAG 677B3476074000307C64676449D0B8EA88A20C072D5BB458604182D7BC55F9C0
+// LINT_TAG DA36175897AAD9C35F1DB8EDBF30C3D6AFA415469AE11EBE97AA299C1F15ABCF
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1136,7 +1136,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 this.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
                 super.setHeaderInfo( this.ncRecord, this.parentScope );
                 if ( this.isFromNcUIConfig ) {
-                    this.setIsStatusViewOnly( true );
+                    this.setScreenViewOnly( true );
                     this.scope.letterHighest = '';
                 } else {
                     let userCanEdit = ( this.domain.userHasEditAccess && this.ncRecord && this.ncRecord.ncStatus

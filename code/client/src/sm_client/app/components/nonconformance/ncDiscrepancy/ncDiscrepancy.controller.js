@@ -1,4 +1,4 @@
-// LINT_TAG 733988E1D977EBA95AB071CDB2D49327D8E3EA43B5894E430D883A57BBE9D3FE
+// LINT_TAG 9F5A5E5458E617FC82397FB9D9465CFA92B8B7FAB034C4309A0810D440A0E61C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2830,7 +2830,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 this.resetMemoTextFlags();
                 super.setHeaderInfo( this.ncRecord, this.parentScope );
                 if ( this.isFromNcUIConfig ) {
-                    this.setIsStatusViewOnly( true );
+                    this.setScreenViewOnly( true );
                     this.scope.letterHighest = '';
                     this.isPopup75ModalReadOnly =  true;
                 } else {

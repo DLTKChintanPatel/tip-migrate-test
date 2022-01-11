@@ -1,4 +1,4 @@
-// LINT_TAG DB683E91017D19F67B605CDC274DA7F5620EE611BDBC6398F15654906FD7AA00
+// LINT_TAG E3FE907609F6E68F794D3D875C40C8D2C0650B513D092B76E7E2F48C2581673
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3592,6 +3592,7 @@ class ncDispositionController extends NonconformanceController {
                 }
                 if ( this.isFromNcUIConfig ) {
                     this.uiConfigSetup(); //Only for NcType maintenance
+                    this.setScreenViewOnly(true);
                 }
                 this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
                 this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();

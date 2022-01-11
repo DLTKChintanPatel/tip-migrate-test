@@ -1,4 +1,4 @@
-// LINT_TAG C6132FCE0224822D15E124F68A52CF8AFFD5428E4410EC031ADF2121FC36B852
+// LINT_TAG 61D1724272E488C51997256F652EC163BBB66B6B9D6E1F0CA4ADE1ADE50290C0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1075,7 +1075,7 @@ class ncClosureController extends NonconformanceController {
                 }
                 super.setHeaderInfo( this.ncRecord, this.parentScope );
                 if ( this.isFromNcUIConfig ) {
-                    this.setIsStatusViewOnly( true );
+                    this.setScreenViewOnly( true );
                 } else if ( !this.userData.restrictSupplier ) {
                     if ( this.ncRecord && this.ncRecord.ncStatus ) {
                         if ( !this.domain.userHasEditAccess || !this.screenPerm || this.ncRecord.ncStatus != 'WCL' ||
