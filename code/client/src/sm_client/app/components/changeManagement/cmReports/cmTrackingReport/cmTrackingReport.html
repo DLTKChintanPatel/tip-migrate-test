@@ -57,7 +57,7 @@
                                 <label class="wrap-lablel"
                                     ng-attr-title="{{vm.vari[0].BUYER}}">{{vm.vari[0].BUYER}}</label>
                                 <input type="text" class="form-control" capitalize="true" ng-model="vm.record.partBuyer"
-                                    name="none" autocomplete="off"/>
+                                    name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].BUYER, 'Buyer')" />
                             </div>
                         </div>
                         <div class="row">
@@ -65,7 +65,7 @@
                                 <label class="wrap-lablel"
                                     ng-attr-title="{{vm.vari[0].PLANNER}}">{{vm.vari[0].PLANNER}}</label>
                                 <input type="text" class="form-control" capitalize="true" ng-model="vm.record.planner"
-                                    name="none" autocomplete="off"/>
+                                    name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PLANNER, 'Planner')" />
                             </div>
                         </div>
                         <div class="row">
@@ -73,7 +73,7 @@
                                 <label class="wrap-lablel"
                                     ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
                                 <input type="text" class="form-control" capitalize="true" ng-model="vm.record.partNumber"
-                                    name="none" autocomplete="off"/>
+                                    name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number')" />
                                 <span ng-click="vm.openPartFind()"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -84,7 +84,7 @@
                                 <label class="wrap-lablel"
                                     ng-attr-title="{{vm.vari[0].END_USE_PART_MODEL_NUM}}">{{vm.vari[0].END_USE_PART_MODEL_NUM}}</label>
                                 <input type="text" class="form-control" capitalize="true" ng-model="vm.record.modelNumber"
-                                    name="none" autocomplete="off"/>
+                                    name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].END_USE_PART_MODEL_NUM, 'End_Use_Part_Model_Number')" />
                                 <span ng-click="vm.OpenModelNumberFindForm()"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -95,7 +95,7 @@
                                 <label class="wrap-lablel"
                                     ng-attr-title="{{vm.vari[0].OWNER}}">{{vm.vari[0].OWNER}}</label>
                                 <input type="text" class="form-control" ng-model="vm.record.owner" name="none"
-                                    autocomplete="off"/>
+                                    autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].OWNER, 'Owner')" />
                                 <span ng-click="vm.openLoginIdForm()"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -106,7 +106,7 @@
                                 <label class="wrap-lablel"
                                     ng-attr-title="{{vm.vari[0].CUSTOMER}}">{{vm.vari[0].CUSTOMER}}</label>
                                 <input type="text" class="form-control" capitalize="true" ng-model="vm.record.customer"
-                                    name="none" autocomplete="off"/>
+                                    name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER, 'Customer')" />
                                 <span ng-click="vm.openCustomerFindForm()"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -117,7 +117,7 @@
                                 <label class="wrap-lablel"
                                     ng-attr-title="{{vm.vari[0].SUPPLIER}}">{{vm.vari[0].SUPPLIER}}</label>
                                 <input type="text" class="form-control" capitalize="true" ng-model="vm.record.supplierNumber"
-                                    name="none" autocomplete="off" ng-blur="vm.getSiteCodeList()"/>
+                                    name="none" autocomplete="off" ng-blur="vm.getSiteCodeList()" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier')" />
                                 <span ng-click="vm.openSupplierFindForm()"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -137,7 +137,7 @@
                                 <label class="wrap-lablel"
                                     ng-attr-title="{{vm.vari[0].PO_NUMBER}}">{{vm.vari[0].PO_NUMBER}}</label>
                                 <input type="text" class="form-control" capitalize="true" ng-model="vm.record.poNumber"
-                                    name="none" autocomplete="off"/>
+                                    name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PO_NUMBER, 'PO_Number')" />
                                 <span ng-click="vm.openPoNumberFindForm()"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -148,7 +148,7 @@
                                 <label class="wrap-lablel"
                                     ng-attr-title="{{vm.vari[0].PART_CRITICALITY_CODE}}">{{vm.vari[0].PART_CRITICALITY_CODE}}</label>
                                 <input type="text" class="form-control" capitalize="true"
-                                    ng-model="vm.record.partCriticalityCode" name="none" autocomplete="off"/>
+                                    ng-model="vm.record.partCriticalityCode" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_CRITICALITY_CODE, 'Part_Criticality_Code')" />
                                 <span ng-click="vm.openPartCriticalityForm()"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -189,7 +189,7 @@
                                 <label class="wrap-lablel"
                                     ng-attr-title="{{vm.vari[0].COMMODITY_CODE}}">{{vm.vari[0].COMMODITY_CODE}}</label>
                                 <input type="text" class="form-control" capitalize="true" ng-model="vm.record.commRefNum"
-                                    name="none" autocomplete="off"/>
+                                    name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].COMMODITY_CODE, 'Commodity_Code')" />
                                 <span ng-click="vm.openCommodityFindForm()"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -200,7 +200,7 @@
                                 <label class="wrap-lablel"
                                     ng-attr-title="{{vm.vari[0].PRODUCT_GROUP}}">{{vm.vari[0].PRODUCT_GROUP}}</label>
                                 <input type="text" class="form-control" capitalize="true" ng-model="vm.record.productGroup"
-                                    name="none" autocomplete="off"/>
+                                    name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PRODUCT_GROUP, 'Product_Group')" />
                                 <span ng-click="vm.openProdGroupFindForm()"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -211,7 +211,7 @@
                                 <label class="wrap-lablel"
                                     ng-attr-title="{{vm.vari[0].PROGRAM_CODE}}">{{vm.vari[0].PROGRAM_CODE}}</label>
                                 <input type="text" class="form-control" capitalize="true" ng-model="vm.record.programCode"
-                                    name="none" autocomplete="off"/>
+                                    name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PROGRAM_CODE, 'Program_Code')" />
                                 <span ng-click="vm.openProgramFindForm()"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -222,7 +222,7 @@
                                 <label class="wrap-lablel"
                                     ng-attr-title="{{vm.vari[0].PROJECT}}">{{vm.vari[0].PROJECT}}</label>
                                 <input type="text" class="form-control" capitalize="true" ng-model="vm.record.project"
-                                    name="none" autocomplete="off"/>
+                                    name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PROJECT, 'Project')" />
                                 <span ng-click="vm.openProjectFindForm()"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -233,21 +233,21 @@
                                 <label class="wrap-lablel"
                                     ng-attr-title="{{vm.vari[0].DRAWING_NUMBER}}">{{vm.vari[0].DRAWING_NUMBER}}</label>
                                 <input type="text" class="form-control" capitalize="true" ng-model="vm.record.cmDrawNum"
-                                    name="none" autocomplete="off"/>
+                                    name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DRAWING_NUMBER, 'Drawing_Number')" />
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel"
                                     ng-attr-title="{{vm.vari[0].PO_LINE_NUMBER}}">{{vm.vari[0].PO_LINE_NUMBER}}</label>
-                                <input type="number" validate-number min="0" class="form-control" ng-model="vm.record.poLine"/>
+                                <input type="number" validate-number min="0" class="form-control" ng-model="vm.record.poLine" ng-focus="vm.helpModalListener(vm.vari[0].PO_LINE_NUMBER, 'PO_Line_Number')" />
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12 form-group has-feedback">
                                 <label class="wrap-lablel"
                                     ng-attr-title="{{vm.vari[0].CHANGE_CLASSIFICATION}}">{{vm.vari[0].CHANGE_CLASSIFICATION}}</label>
-                                <select ng-model="vm.record.changeClassification" class="form-control" ng-options="x for x in vm.changeClassificationList"/>
+                                <select ng-model="vm.record.changeClassification" class="form-control" ng-options="x for x in vm.changeClassificationList"  ng-focus="vm.helpModalListener(vm.vari[0].CHANGE_CLASSIFICATION, 'Change_Classification')" />
                                 </select>
                             </div>
                         </div>
@@ -255,7 +255,7 @@
                             <div class="col-md-12 form-group has-feedback">
                                 <label class="wrap-lablel"
                                     ng-attr-title="{{vm.vari[0].CHANGE_DISPOSITION}}">{{vm.vari[0].CHANGE_DISPOSITION}}</label>
-                                <select ng-model="vm.record.changeDisposition" class="form-control"  ng-options="x for x in vm.changeDispositionList"/>
+                                <select ng-model="vm.record.changeDisposition" class="form-control"  ng-options="x for x in vm.changeDispositionList" ng-focus="vm.helpModalListener(vm.vari[0].CHANGE_DISPOSITION, 'Change_Disposition')" />
                                 </select>
                             </div>
                         </div>
@@ -264,7 +264,7 @@
                                 <label class="wrap-lablel"
                                     ng-attr-title="{{vm.vari[0].CHANGE_PRIORITY}}">{{vm.vari[0].CHANGE_PRIORITY}}</label>
                                 <select ng-model="vm.record.changePriority" class="form-control"
-                                    ng-options="x for x in vm.changePriorityList" />
+                                    ng-options="x for x in vm.changePriorityList" ng-focus="vm.helpModalListener(vm.vari[0].CHANGE_PRIORITY, 'Change_Priority')" />
                                 </select>
                             </div>
                         </div>
