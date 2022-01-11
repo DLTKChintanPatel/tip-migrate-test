@@ -1,4 +1,4 @@
-// LINT_TAG 51AF2F7946766C19A66398369D9F341E69FCE957037A232DE7FA0A88F92F7729
+// LINT_TAG FEE6D7FDC2397F3D03BE41701FA164FBC508370117E2A3F0DAA3284F46998BBA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -317,29 +317,46 @@ class SpecificInstructionController extends ComponentController {
     }
 
     openOperationCodeDetails() {
-        let state = null;
         let stateParams = null;
+        let stateInfoObj = this.getStateInfoForOpCodeRedirection();
+        let { state, accessType } = stateInfoObj;
         if (this.domain.selectedStep && this.domain.selectedStep.operationCode) {
             stateParams = {
-                "accessType":    this.domain.accessType,
+                "accessType":    accessType,
                 "operationCode": (this.domain.selectedStep ? this.domain.selectedStep.operationCode : null),
                 "planNumber":    lodash.get(this, "domain.selectedStep.planNumber", null),
                 "planRevision":  lodash.get(this, "domain.selectedStep.planRevision", null),
             };
         } else {
             stateParams = {
-                "accessType":    this.domain.accessType,
+                "accessType":    accessType,
                 "operationCode": (this.domain.currentSelectedSpecificInstructionRecord ? this.domain.currentSelectedSpecificInstructionRecord.operationCode : null),
                 "planNumber":    lodash.get(this, "domain.currentSelectedSpecificInstructionRecord.planNumber", null),
                 "planRevision":  lodash.get(this, "domain.currentSelectedSpecificInstructionRecord.planRevision", null),
             };
         }
-        if (this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions")) {
-            state = "app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodequery";
-        } else {
-            state = "app.operationcode.operationcodequery";
-        }
         this.$state.go( state, stateParams);
+    }
+
+    getStateInfoForOpCodeRedirection() {
+        if (this.isFromMfgPlan) {
+            return this.getMfgPlanOpCodeStateInfo();
+        } else {
+            return this.getGeneralOpCodeStateInfo();
+        }
+    }
+
+    getMfgPlanOpCodeStateInfo() {
+        return {
+            "state":      "app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodequery",
+            "accessType": this.userData.menuAccessMap.SFEfrmManufacturingPlan822 ? this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType : "N"
+        };
+    }
+
+    getGeneralOpCodeStateInfo() {
+        return {
+            "state": "app.operationcode.operationcodequery"
+        };
     }
 
     showWarningMessage(msg, decision) {
