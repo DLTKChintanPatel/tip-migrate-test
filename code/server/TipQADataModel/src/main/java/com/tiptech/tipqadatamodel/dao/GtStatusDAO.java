@@ -1,4 +1,4 @@
-// LINT_TAG 2F9809238720694763FA9DF0C409E53568E4CABDA78A74B4A4D9DDC440D2A6F2
+// LINT_TAG 97CBA42AB55572B16A643B4137E8C4E595ABFC4C453841DA327E485130D458E5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -47,7 +47,7 @@ public class GtStatusDAO extends BaseDAO {
             if (req.getStatusDesc().contains("%") || req.getStatusDesc().contains("_")) {
                 cr.add(Restrictions.like("statusDesc", req.getStatusDesc()));
             } else {
-                cr.add(Restrictions.eq("statusDesc", req.getGtStatusCode()));
+                cr.add(Restrictions.eq("statusDesc", req.getStatusDesc()));
             }
         }
         if ("T".equals(req.getPreventModUsage())) {
