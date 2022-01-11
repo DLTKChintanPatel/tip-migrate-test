@@ -56,19 +56,22 @@
                 </div>
                 <div class="col-md-4">
                     <div class="equal-margin form-group-checkbox pl128 active-box">
-                        <div id="appliesToFmeViewer" dx-check-box="{bindingOptions: {disabled: 'vm.viewOnly || vm.segmentRecord.businessUnit != vm.userData.businessUnit'}}" ng-model="vm.segmentRecord.appliesToFme" ng-change="vm.dataModified()"></div>&nbsp;
+                        <div id="appliesToFmeViewer" dx-check-box="{bindingOptions: {disabled: 'vm.viewOnly || vm.segmentRecord.businessUnit != vm.userData.businessUnit'}}" ng-model="vm.segmentRecord.appliesToFme" ng-change="vm.dataModified()"
+                        ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_FME, 'Applies_to', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:7')"></div>&nbsp;
                         <label ng-attr-title="{{vm.vari[0].APPLIES_TO_FAILURE_MODE_EFFECTS}}">{{vm.vari[0].APPLIES_TO_FME}}</label>
                     </div>
                 </div>
                 <div class="col-md-4">
                     <div class="equal-margin form-group-checkbox pl128 active-box">
-                        <div id="appliesToRskViewer" dx-check-box="{bindingOptions: {disabled: 'vm.viewOnly || vm.segmentRecord.businessUnit != vm.userData.businessUnit'}}" ng-model="vm.segmentRecord.appliesToRsk" ng-change="vm.dataModified()"></div>&nbsp;
+                        <div id="appliesToRskViewer" dx-check-box="{bindingOptions: {disabled: 'vm.viewOnly || vm.segmentRecord.businessUnit != vm.userData.businessUnit'}}" ng-model="vm.segmentRecord.appliesToRsk" ng-change="vm.dataModified()"
+                        ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_RSK, 'Applies_to', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:8')"></div>&nbsp;
                         <label ng-attr-title="{{vm.vari[0].APPLIES_TO_RISK_MANAGEMENT}}">{{vm.vari[0].APPLIES_TO_RSK}}</label>
                     </div>
                 </div>
                 <div class="col-md-4">
                     <div class="equal-margin form-group-checkbox pl128 active-box">
-                        <div id="appliesToCmViewer" dx-check-box="{bindingOptions: {disabled: 'vm.viewOnly || vm.segmentRecord.businessUnit != vm.userData.businessUnit'}}" ng-model="vm.segmentRecord.appliesToCm" ng-change="vm.dataModified()"></div>&nbsp;
+                        <div id="appliesToCmViewer" dx-check-box="{bindingOptions: {disabled: 'vm.viewOnly || vm.segmentRecord.businessUnit != vm.userData.businessUnit'}}" ng-model="vm.segmentRecord.appliesToCm" ng-change="vm.dataModified()"
+                        ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_CM, 'Applies_to', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:9')"></div>&nbsp;
                         <label ng-attr-title="{{vm.vari[0].APPLIES_TO_CHANGE_MANAGEMENT}}">{{vm.vari[0].APPLIES_TO_CM}}</label>
                     </div>
                 </div>
