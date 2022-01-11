@@ -119,7 +119,7 @@ class SmListController extends SupplierMasterController {
 
     initAttachmentBars() {
         this.commentAttachSettings = {
-            "isViewOnly":          false,
+            "isViewOnly":          true,
             "moduleType":          "G",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
