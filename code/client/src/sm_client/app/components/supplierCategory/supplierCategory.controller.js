@@ -1,4 +1,4 @@
-// LINT_TAG 42E13BAA766F543EBCCF64E384ACC8B695EB065A575DA095D60D3DE55C50240D
+// LINT_TAG 75F8AC69E69CBAC5A92319EF2731ECA0BF9AF2AC51E66ABE2089B1FC8F104D7D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1935,11 +1935,11 @@ class SupplierCategoryController extends ComponentController {
     }
 
     allowPrev () {
-        return this.domain.categoryListGridData && this.domain.categoryListGridData.length > 1 && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 && !this.isLanguageEdited;
+        return this.domain.categoryListGridData && this.domain.categoryListGridData.length > 1 && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 && !this.isLanguageEdited();
     }
 
     allowNext () {
-        return this.domain.categoryListGridData && this.domain.saveDataDisable && !this.isLanguageEdited
+        return this.domain.categoryListGridData && this.domain.saveDataDisable && !this.isLanguageEdited()
             && this.domain.currentRecordIndex < ( this.domain.categoryListGridData.length - 1 ) && this.domain.categoryListGridData.length > 1;
     }
 
