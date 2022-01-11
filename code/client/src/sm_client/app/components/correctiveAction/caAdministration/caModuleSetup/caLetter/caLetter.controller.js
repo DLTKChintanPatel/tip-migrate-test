@@ -1,4 +1,4 @@
-// LINT_TAG 962174F1F8CE6AC807D676F4B971A1192334615A9CD949A22CEFF39DFE3AE6ED
+// LINT_TAG 6641503D208F88BC6CAEC67257FE37FB231D7D046FE1E233868D0855B335C23
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -304,6 +304,7 @@ class CaLetterController extends ComponentController {
         };
         editorConfig.readOnly = 'vm.isScreenReadOnly';
         editorConfig.bindingOptions = {
+            "value":    'vm.currentSelectedRecord.closeText',
             "readOnly": 'vm.isScreenReadOnly',
             "disabled": 'false'
         };
