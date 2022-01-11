@@ -1,4 +1,4 @@
-// LINT_TAG 5FBFED1ADF813429A5FDAD18755E9746FA89483EB24DAFA964EB6D992B952BE7
+// LINT_TAG 92B8E4EC374697B1BCC60521138CE761D62059A07D7B16E4C6019EE00DE608CC
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3321,7 +3321,7 @@ public class CorrectiveActionService extends BaseDAO {
 
     public ResultDTO saveUpdateCaHumanFactoryCategoryData(CAHumanFactoryCategorySaveUpdateRequestDTO request) throws Exception {
         ResultDTO response = new ResultDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         //Save or Update
         if (request.getCaHumanFactorCategoryPk() == 0) {
             CaHumanFactorCategory caHumanFactorCategory = caHumanFactorCategoryDAO.getCaHumanFactorCategory(request.getHumanFactorCategory(), businessUnitList);
