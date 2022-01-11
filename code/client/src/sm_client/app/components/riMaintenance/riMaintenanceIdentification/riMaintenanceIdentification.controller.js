@@ -1,4 +1,4 @@
-// LINT_TAG FE6C53113E73DE23942B3396825F5C13A0287C5A65F2C51DA209AC086BD08287
+// LINT_TAG 7AC354C9D03AD0ACB62007F1408E3D70445B437D75875C1B41DE3AD51E9585C0
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -210,7 +210,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
         */
 
         //TWJ-5875 -- inspection required needs to be set to read only on status C
-        this.lookUpUIElementById['inspRequired'].isReadOnly = this.domain.modifiedRiIdentRec.riRecord.inspStatus == "C" ? true : false;
+        this.lookUpUIElementById['inspRequired'].isReadOnly = this.domain.isFieldsReadOnly || this.domain.modifiedRiIdentRec.riRecord.inspStatus == "C";
     }
 
     activateTypeCodeSetup() {
