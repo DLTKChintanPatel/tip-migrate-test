@@ -7,7 +7,7 @@
                     <legend class="scheduler-border"> {{vm.vari[0].REVISION}} </legend>
                     <div class="row">
                         <div class="col-md-12 text-right">
-                            <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isFromRiUIConfig || !vm.userData.isWebAdmin"
+                            <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isFromRiUIConfig || !vm.userData.isWebAdmin" ng-disabled="vm.isFromRiUIConfig && vm.riParametersDomain.isScreenReadOnly"
                                 ng-click="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
                             <button class="btn btn-primary" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" ng-disabled="vm.isFromRiUIConfig" ng-click="vm.viewAuditTrail()">{{vm.vari[0].AUDIT_TRAIL}}</button>
                         </div>

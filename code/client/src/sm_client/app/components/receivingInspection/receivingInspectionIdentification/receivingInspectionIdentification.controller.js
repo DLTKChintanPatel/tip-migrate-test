@@ -1,4 +1,4 @@
-// LINT_TAG 791D0DF087837191F58A89F68BFEA1B7B649F8EA19FA77BD8E2F891376606CBF
+// LINT_TAG 7F35DCD1098588FC6E240237A7AABDBE0BC47836096E7902AE59F31A94E53D8A
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -374,6 +374,12 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
         if (uiLayoutObj.criticalView) {
             this.criticalView = this.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allSavedElements, allDefaultElements);
         }
+
+        if (this.isFromRiUIConfig && this.riParametersDomain.isScreenReadOnly) {
+            this.disableValidationIcons(this.revisionView);
+            this.disableValidationIcons(this.criticalView);
+            this.disableValidationIcons(this.RIDrawerView);
+        }
     }
 
     saveConfiguration() {
@@ -487,7 +493,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 this.updating = false;
             }
         };
-        if (this.userData.isWebAdmin == false || !this.isFromRiUIConfig || this.riParametersDomain.recordIsEdited) {
+        if (this.userData.isWebAdmin == false || !this.isFromRiUIConfig || this.riParametersDomain.recordIsEdited || (this.isFromRiUIConfig && this.riParametersDomain.isScreenReadOnly)) {
             this.sortableOptionsRIDrawer = {
                 "disabled": true,
             };

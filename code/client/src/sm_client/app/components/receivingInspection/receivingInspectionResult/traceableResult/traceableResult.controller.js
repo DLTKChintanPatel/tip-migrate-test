@@ -1,4 +1,4 @@
-// LINT_TAG FC733E566824D1B9E3C8837433BE897612B11A670FE00360288F5576A3D43CBC
+// LINT_TAG 2826E76CD1C1D478F7BFC5B29F98FF8FAD51485AC95B8154B03AC10F47D2863E
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -595,6 +595,10 @@ class TraceableResultController extends RIResultController {
                     element.labelEditEnabled = this.userData.isWebAdmin && !this.riParametersDomain.recordIsEdited;
                 }
             });
+            if (this.riParametersDomain.isScreenReadOnly) {
+                this.disableValidationIcons(this.quantityView);
+                this.disableValidationIcons(this.criticalView);
+            }
         }
 
         this.inspectionRemarksLabelElement = this.createTipUiElementForNonUiConfigLabel("INSPECTORS_REMARKS");
@@ -1639,7 +1643,7 @@ class TraceableResultController extends RIResultController {
                 this.updating = false;
             }
         };
-        if (this.userData.isWebAdmin == false || !this.isFromRiUIConfig || this.riParametersDomain.recordIsEdited) {
+        if (this.userData.isWebAdmin == false || !this.isFromRiUIConfig || this.riParametersDomain.recordIsEdited || (this.isFromRiUIConfig && this.riParametersDomain.isScreenReadOnly)) {
             this.sortableOptionsRIDrawer = {
                 "disabled": true,
             };
