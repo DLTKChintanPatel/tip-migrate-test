@@ -1,4 +1,4 @@
-// LINT_TAG EBFD8A32C6BC3F8924DFCB7E14821B34B886B65C3225D43A08F53303568A436B
+// LINT_TAG 3A0AE824185B281866E6E956A6A66B984A43BE42D8E26FB9921C80A7BCB47B00
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -913,7 +913,7 @@ class TcDetailController extends TraceableConfigurationController {
             this.$state.go( 'error', { "data": this.warningMessage } );
         } else if ( this.userData.menuAccessMap.SNfrmSnConfiguration5.accessType == "E" ) {
             this.isScreenViewOnly = false;
-            this.userCanEditLower = !this.configurationComplete;
+            this.userCanEditLower = !self.isScreenViewOnly && !this.configurationComplete;
         } else if ( this.userData.menuAccessMap.SNfrmSnConfiguration5.accessType == "V" ) {
             this.isScreenViewOnly = true;
             this.userCanEditLower = false;
@@ -1939,7 +1939,7 @@ class TcDetailController extends TraceableConfigurationController {
             self.snUpperLevel = data.snUpperLevel;
 
             self.configurationComplete = self.snUpperLevel.isConfigComplete == 'T';
-            self.userCanEditLower = !self.configurationComplete;
+            self.userCanEditLower = !self.isScreenViewOnly && !self.configurationComplete;
             self.uidUpperEnabled = self.snUpperLevel.ulSerialNumber ? true : false;
             self.gridCanEdit = self.userCanEditLower;
 
@@ -3024,7 +3024,7 @@ class TcDetailController extends TraceableConfigurationController {
                                     }
                                     this.domain.listRefreshForDetail = true;
                                     self.tcLowerLevelGridConfig = self.getLowerLevelGridConfig( self.vari[0] );
-                                    this.userCanEditLower = !this.configurationComplete;
+                                    this.userCanEditLower = !self.isScreenViewOnly && !this.configurationComplete;
                                     // self.isScreenViewOnly = true;
                                     // wait to apply filter so all is prepped before we do
                                     self.$timeout( self.filterChange, 1000, true, self );
@@ -3478,7 +3478,7 @@ class TcDetailController extends TraceableConfigurationController {
         this.domain.tcSelectedRow = this.domain.currentGridResults[this.domain.currentRecordIndex];
         this.configurationComplete = this.domain.tcSelectedRow.isConfigComplete === 'T';
         this.uidUpperEnabled = this.domain.tcSelectedRow.ulSerialNumber ? true : false;
-        this.userCanEditLower = !this.configurationComplete;
+        this.userCanEditLower = !self.isScreenViewOnly && !this.configurationComplete;
         this.gridCanEdit = this.userCanEditLower;
         this.loadUpperLevelCommentAttachments(this.domain.tcSelectedRow);
         this.getTcLowerLevelList().then(() => {
