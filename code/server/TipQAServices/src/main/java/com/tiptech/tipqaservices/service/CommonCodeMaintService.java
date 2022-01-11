@@ -1,4 +1,4 @@
-// LINT_TAG 941B3BFE5789D9C82ED6882AD990C9B96C73FD1155621EF8B99AEC199FC1694F
+// LINT_TAG D107A43AB973A5B1172C1918AF752E659166C1C76264A32D341F189C8C3A11A9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3777,6 +3777,7 @@ public class CommonCodeMaintService {
             response.setAppliesToPm(gtCommCode.getAppliesToPm());
             response.setRevisedBy(gtCommCode.getRevisedBy());
             response.setDateRevised(gtCommCode.getDateRevised());
+            response.setBusinessUnit(gtCommCode.getBusinessUnit());
         }
         return response;
     }
