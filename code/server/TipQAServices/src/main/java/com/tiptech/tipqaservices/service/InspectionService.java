@@ -1,4 +1,4 @@
-// LINT_TAG FBB493DAF99677E5119D3732A12A3C4BE2AD337963C73CA864E44BDAAD3118D9
+// LINT_TAG 9F1CC82373C41C9F669CF4FFC724E8E7FF39183469B73FAE455A90DAE95F7151
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3873,6 +3873,7 @@ public class InspectionService {
         snProcRequestDTO.setDateCode( ipTransact.getDateCode() );
         snProcRequestDTO.setLotCode( ipTransact.getLotCode() );
         snProcRequestDTO.setNcQtyNc( ipTransact.getQuantity() );
+        snProcRequestDTO.setNcsn(ipTransact.getChildNcsn());
         snProcRequestDTO.setDateCodeQuantity( ipTransact.getQuantity() );
         snProcRequestDTO.setOperator( ipTransact.getWhoResp() );
         snProcRequestDTO.setOperationCode( ipRecord.getOperationCode() );
