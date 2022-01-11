@@ -1,4 +1,4 @@
-// LINT_TAG 15841AFA9512A0CFA3204E2C1D698B818BDEF6887154A7135CACFA6FD26753F5
+// LINT_TAG 7CD581B84C6579728D77D5948199C684842BFDE7ABF11E99FA636AF437E6FA30
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -12,12 +12,13 @@ import { openManufacturerFindForm } from '../../common/manufacturerFindForm/manu
 import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
 
 class RiMasterRelationController extends ComponentController {
-    constructor ( name, dataService, rimasterrelationdomain, rimasterrelationservice, $state, $stateParams, $q, $scope, $timeout ) {
-        super( name, dataService, $state, $q, $scope );
+    constructor ( name, dataService, rimasterrelationdomain, rimasterrelationservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService ) {
+        super( name, dataService, $state, $q, $scope, messageDialogBoxService );
         this.domain = rimasterrelationdomain;
         this.Scope = $scope.vm;
         this.riMasterRelationScope = $scope;
         this.$state = $state;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.dataService = dataService;
         this.riMasterRelationService = rimasterrelationservice;
         this.userData = this.dataService.getUser().getUserData();
@@ -154,6 +155,17 @@ class RiMasterRelationController extends ComponentController {
 
     deleteRecord() {
         this.saveDataToDb(true, false);
+    }
+
+    reactivate() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].RI_MASTER_RELATION);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.saveDataToDb(false, true);
+                }
+            });
     }
 
     saveDataToDb (isDeleting, isReactivating) {
