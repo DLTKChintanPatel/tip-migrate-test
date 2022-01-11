@@ -1,4 +1,4 @@
-// LINT_TAG 2623353191565812EE007B243A1911A85B47C402391005C3C6E32EEFD5643828
+// LINT_TAG B7648444F3F617F31C7C79C7A4081E84EE3F132155B8088A80E65C96E484B40F
 'use strict';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller';
 import GridController from './../../../../grid/grid.controller';
@@ -179,7 +179,7 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly()) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openJobCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
@@ -197,7 +197,7 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
                                     self.saveJobDataDisable = false;
                                 }
                             });
-                        if (options.data.businessUnit == self.userData.businessUnit) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly()) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openJobCodeFindForm(${options.rowIndex})">`;
@@ -294,7 +294,7 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
     getTmBusinessUnitGridColumns(lang) {
         let columns = [
             {
-                "allowEditing":    true,
+                "allowEditing":    !this.isScreenReadOnly(),
                 "alignment":       'center',
                 "dataField":       'jobCode',
                 "dataType":        'string',
