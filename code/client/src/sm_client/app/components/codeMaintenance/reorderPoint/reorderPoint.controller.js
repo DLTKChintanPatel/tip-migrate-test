@@ -1,4 +1,4 @@
-// LINT_TAG FEB42A5401C7AECC52AA8F0E44B02A39240E025799E60F2969B414CB0D1B5769
+// LINT_TAG BC730FE30E2856CAAB1C5BDCABFAB4E1AEAEC00CEEBC65C2B699C6434D3D8698
 'use strict';
 
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -28,7 +28,7 @@ class ReorderPointController extends CodeMaintenanceController {
     }
 
     getEditAccess() {
-        return this.userData.menuAccessMap.GTfrmReorderPoint1156.accessType === 'E' && this.userData.businessUnitObj.buIsMasterBu === 'F';
+        return this.userData.businessUnitObj.buIsMasterBu === 'F';
     }
 
     openToolTypeFindForm() {
