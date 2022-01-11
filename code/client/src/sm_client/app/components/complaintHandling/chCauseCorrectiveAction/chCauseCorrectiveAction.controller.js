@@ -1,4 +1,4 @@
-// LINT_TAG C1D026443CC2D16F15838045CD2B505683BB985BF0A46861623B67484BE81250
+// LINT_TAG 20BBEBD2367E0FBB617307E76487902068D1E9C44E8B14CBDE672B355BC9FC8D
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -247,7 +247,7 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
     drilldownRevisedBy() {
         this.domain.findFormLoaded.tipinfodrilldownform = true;
         this.timeout(() => {
-            this.viewInfoDrilldown(this.chLineItem.loginid, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            this.viewInfoDrilldown(this.chLineItem.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
         }, 0);
     }
 
@@ -1005,7 +1005,8 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
                     this.setIsStatusViewOnly( true );
                     this.scope.letterHighest = '';
                 } else {
-                    let userCanEdit = ( this.domain.userHasEditAccess && this.chRecord && this.chRecord.chStatus && !this.chData.recordAlreadyLocked
+                    let userCanEdit = ( this.domain.userHasEditAccess && this.userCanEditCauseCorrective() && this.chRecord
+                                            && this.chRecord.chStatus && !this.chData.recordAlreadyLocked
                                             && this.domain.relatedChTypeAllowsEdit );
                     this.canEditWithoutReverse = false;
                     this.canEditThisStatus = false;
@@ -1413,6 +1414,10 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
             }
             this.updatePreventiveActionDescription();
         }
+    }
+
+    userCanEditCauseCorrective() {
+        return this.userData.menuAccessMap.userCanViewCCA && this.userData.menuAccessMap.userCanViewCCA.accessType == 'E';
     }
 }
 

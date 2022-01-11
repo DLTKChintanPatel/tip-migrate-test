@@ -1,4 +1,4 @@
-// LINT_TAG DB96E460292E15F2013D8B2996308BFBAB62F54B5DCE659FB6A05423DC474BB1
+// LINT_TAG 2E09543D8DEBBD111778F51C68DC793330C0478F92B073B5A96ABC373845EE04
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -63,6 +63,7 @@ class ChActionHistoryController extends ComplaintHandlingController {
     loadData () {
         this.screenIsViewOnly = true;
         this.checkRecordLockStatus(this.domain.selectedListRow.chsn);
+        this.getActionHistoryAttachmentSetting();
         if ( this.domain.selectedListRow ) {
             let params = {
                 "chsn":         this.domain.selectedListRow.chsn,

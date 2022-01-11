@@ -29,7 +29,7 @@
                 <div class="pull-right">
                     <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
                         <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isFromChUIConfig || vm.userData.menuAccessMap.CHfrmChType506.accessType != 'E' || (vm.domain.chType && (vm.domain.chType.businessUnit != vm.userData.businessUnit)) || !vm.userData.isWebAdmin" ng-click ="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
-                        <button class="btn btn-sm btn-primary btn-md" type="button" name="button" ng-click="vm.allocatedDeallocate()" id="allocatedDeallocate" ng-disabled="vm.isChNonTraceable || !vm.canEditThisStatus">{{vm.vari[0].ALLOCATE_OR_DEALLOCATE}}</button>
+                        <button class="btn btn-sm btn-primary btn-md" type="button" name="button" ng-click="vm.allocatedDeallocate()" id="allocatedDeallocate" ng-disabled="vm.isChNonTraceable || vm.isStatusViewOnly">{{vm.vari[0].ALLOCATE_OR_DEALLOCATE}}</button>
                         <button class="btn btn-sm btn-primary btn-md" type="button" name="button" ng-click="vm.openStandardTextFind()" ng-disabled="vm.isStatusViewOnly">{{vm.vari[0].STANDARD_TEXT}}</button>
                         <button class="btn btn-sm btn-primary btn-md" type="button" name="button" ng-click="vm.viewLetterList()" ng-disabled="vm.isFromChUIConfig">{{vm.vari[0].VIEW_LETTER_LIST}}</button>
                     </div>
@@ -59,12 +59,12 @@
                 <div>
                     <ul class="nav nav-tabs" role="tablist">
                         <li id="productTab" role="presentation" class="productComplaintTablinks active"  onclick="openTab(event, 'product', 'productComplaintTab', 'productComplaintTablinks')" ng-if="vm.domain.userCanViewProduct">
-                            <a id="productTabId" ng-attr-title="{{vm.vari[0].PRODUCT}}" ng-click="vm.complaintVisible = false" class="inner_tab wrap-lablel " aria-controls="">
+                            <a id="productTabId" ng-attr-title="{{vm.vari[0].PRODUCT}}" ng-click="vm.productComplaintTabChanged(false)" class="inner_tab wrap-lablel " aria-controls="">
                                 {{vm.vari[0].PRODUCT}}
                             </a>
                         </li>
                         <li id="complaintTab" role="presentation" class="productComplaintTablinks" onclick="openTab(event, 'complaint', 'productComplaintTab', 'productComplaintTablinks')" ng-if="vm.domain.userCanViewComplaint">
-                            <a id="complaintTabId" ng-attr-title="{{vm.vari[0].COMPLAINT}}" ng-click="vm.complaintVisible = true" class="inner_tab wrap-lablel " aria-controls="">
+                            <a id="complaintTabId" ng-attr-title="{{vm.vari[0].COMPLAINT}}" ng-click="vm.productComplaintTabChanged(true)" class="inner_tab wrap-lablel " aria-controls="">
                                 {{vm.vari[0].COMPLAINT}}
                             </a>
                         </li>

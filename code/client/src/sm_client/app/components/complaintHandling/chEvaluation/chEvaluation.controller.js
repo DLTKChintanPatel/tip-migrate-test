@@ -1,4 +1,4 @@
-// LINT_TAG 61FFA816398D5369A9E3A3A9B9EBEC4DEA9F43CF973C1CE1ACC92C3BE3C62F73
+// LINT_TAG 809B367EEEC89C492FD5981419F6FC48F3B6D822001E9CF3EC5D9AF6E353EB24
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -1674,7 +1674,8 @@ class ChEvaluationController extends ComplaintHandlingController {
                     this.setIsStatusViewOnly( true );
                     this.scope.letterHighest = '';
                 } else {
-                    let userCanEdit = ( this.domain.userHasEditAccess && this.chRecord && this.chRecord.chStatus
+                    let userCanEdit = ( this.domain.userHasEditAccess && this.userCanEditEvaluation()
+                                            && this.chRecord && this.chRecord.chStatus
                                             && !this.chData.recordAlreadyLocked && this.domain.relatedChTypeAllowsEdit );
                     this.canEditWithoutReverse = false;
                     this.canEditThisStatus = false;
@@ -2223,6 +2224,10 @@ class ChEvaluationController extends ComplaintHandlingController {
                     angular.element('#warningMessChDiscrep').modal('show');
                 }
             });
+    }
+
+    userCanEditEvaluation() {
+        return this.userData.menuAccessMap.CHtsEvaluation503 && this.userData.menuAccessMap.CHtsEvaluation503.accessType == 'E';
     }
 }
 

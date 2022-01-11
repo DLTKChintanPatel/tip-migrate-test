@@ -1,4 +1,4 @@
-// LINT_TAG 9BA28DDBD11EDCC8F724CAF54827C323FFF2DD05C7376B03DE4869B9D58E28F
+// LINT_TAG 38802C97BC43B8CE42DE4086FDD672B2C36822F8806885D47B6C4BC84E65EF90
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -2782,6 +2782,14 @@ class ChProductComplaintController extends ComplaintHandlingController {
                     this.setScreenViewOnly();
                 }
 
+                if (!this.userCanEditProductTab()) {
+                    this.setProductTabViewOnly();
+                }
+
+                if (!this.userCanEditComplaintTab()) {
+                    this.setComplaintTabViewOnly();
+                }
+
                 if (this.chRecord && this.chRecord.chsn > 0) {
                     this.checkRecordLockStatus(this.chRecord.chsn).then( data => {
                         if (!this.objectIsEmpty(data)) {
@@ -3815,6 +3823,43 @@ class ChProductComplaintController extends ComplaintHandlingController {
         if (chProductComplaint && chProductComplaint.complaint) {
             this.parentScope.dateComplaint = this.dateToFrmtDate(chProductComplaint.complaint.dateOfIncident);
         }
+    }
+
+    userCanEditCurrentTab() {
+        return this.complaintVisible ? this.userCanEditComplaintTab() : this.userCanEditProductTab();
+    }
+
+    userCanEditProductTab() {
+        return this.userData.menuAccessMap.CHtsProduct503 && this.userData.menuAccessMap.CHtsProduct503.accessType == 'E';
+    }
+
+    userCanEditComplaintTab() {
+        return this.userData.menuAccessMap.CHtsComplaint503 && this.userData.menuAccessMap.CHtsComplaint503.accessType == 'E';
+    }
+
+    productComplaintTabChanged(complaintVisible) {
+        this.complaintVisible = complaintVisible;
+        this.setIsStatusViewOnly(!this.userCanEditCurrentTab());
+    }
+
+    setProductTabViewOnly() {
+        if (!this.complaintVisible) {
+            this.setIsStatusViewOnly(true);
+        }
+        $('#commentsText').attr('contenteditable', false);
+        this.commentAttachSettings.isViewOnly = true;
+        let combinedArrayOfAllSection = [ this.productInfoView, this.productCommentView ];
+        super.setScreenViewOnly(combinedArrayOfAllSection);
+    }
+
+    setComplaintTabViewOnly() {
+        if (this.complaintVisible) {
+            this.setIsStatusViewOnly(true);
+        }
+        $('#eventProblemDescription').attr('contenteditable', false);
+        this.problemAttachSettings.isViewOnly = true;
+        let combinedArrayOfAllSection = [ this.complaintView, this.problemDescriptionView ];
+        super.setScreenViewOnly(combinedArrayOfAllSection);
     }
 }
 
