@@ -1,4 +1,4 @@
-// LINT_TAG DE59540E0711262027B6377D464702D2A90D5BC8E6A3D2849ACFD49CE5642C63
+// LINT_TAG 9D5406E2EB16D4374046C0528E2778F1A0A06BBDC585A8A73ADCE60BF16FF214
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller';
@@ -29,6 +29,10 @@ class CustomerMasterAddressController extends CustomerMasterController {
 
         $scope.$on('CANCEL_DATA', function (event, arg) {
             self.rowCancelChanges();
+        });
+   
+        $scope.$on('DELETE_DATA', function (event, arg) {
+            self.setScreenData();
         });
 
         $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {

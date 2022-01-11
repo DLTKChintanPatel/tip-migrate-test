@@ -1,4 +1,4 @@
-// LINT_TAG 9C8B4128F0D47D68E145845A3D203C19697736247F3E968F572B795C7BB140FA
+// LINT_TAG 933FAA3C85D712B203710780EAB9EDA94FD27B395279D6BB2A1F47C07F24804F
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller';
@@ -97,9 +97,11 @@ class CustomerMasterGeneralController extends CustomerMasterController {
             self.domain.recordEdited = false;
             self.screenViewOnly = self.accessType != 'E' || self.domain.viewOnly || (self.domain.currentSelectedRecord && (self.domain.currentSelectedRecord.rstatus === 'I' || (self.userData.businessUnit != self.domain.currentSelectedRecord.businessUnit)));
         });
-        //     $scope.$on( 'DELETE_DATA', function ( event, arg ) {
-        //         self.record = angular.copy(self.domain.currentSelectedRecord);
-        //     } );
+
+        $scope.$on('DELETE_DATA', function (event, arg) {
+            self.generalDataObj = self.domain.currentSelectedRecord;
+            self.copyGeneralData = angular.copy(self.generalDataObj);
+        });
 
         $scope.$on( '$stateChangeStart', function ( event, toState, toParams, fromState, fromParams ) {
             if ( self.domain.recordEdited ) {
