@@ -1,4 +1,4 @@
-// LINT_TAG 933FAA3C85D712B203710780EAB9EDA94FD27B395279D6BB2A1F47C07F24804F
+// LINT_TAG B2876A8EB43B6121A200F2635A4323D586F4E6FE875BB9564A6880171F598E44
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller';
@@ -63,6 +63,7 @@ class CustomerMasterGeneralController extends CustomerMasterController {
                 "RStatus":         "A",
             };
             self.domain.newRecord = true;
+            self.screenViewOnly =  self.accessType != 'E' || self.domain.viewOnly;
         }
 
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
@@ -77,6 +78,11 @@ class CustomerMasterGeneralController extends CustomerMasterController {
 
         $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
             self.generalDataObj = angular.copy(self.copyGeneralData);
+            let isReadOnlyScreen =  self.accessType != 'E' || self.domain.viewOnly ;
+            if (!isReadOnlyScreen && self.domain.saveDataDisable && self.domain.currentSelectedRecord) {
+                isReadOnlyScreen =  ( self.domain.currentSelectedRecord.businessUnit === self.userData.businessUnit ? false : true );
+            }
+            self.screenViewOnly = isReadOnlyScreen;
         } );
 
         $scope.$on( 'CREATE_DATA', function ( event, arg ) {
@@ -89,6 +95,7 @@ class CustomerMasterGeneralController extends CustomerMasterController {
                 "RStatus":         "A",
             };
             self.domain.newRecord = true;
+            self.screenViewOnly =  self.accessType != 'E' || self.domain.viewOnly ;
         } );
 
         $scope.$on('CUSTOMER_CHANGED', function (event, arg) {
