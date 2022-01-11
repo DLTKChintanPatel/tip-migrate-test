@@ -1,4 +1,4 @@
-// LINT_TAG C0D87A89E1E2828C85DC8B1ED5A21A0B963DE80D6019FD5092834219EBC01151
+// LINT_TAG EBFD8A32C6BC3F8924DFCB7E14821B34B886B65C3225D43A08F53303568A436B
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -575,7 +575,7 @@ class TcDetailController extends TraceableConfigurationController {
                 "elementType":      "button",
                 "displayLabelID":   "DEFAULT_ALL_SELECTED",
                 "isVisible":        true,
-                "isDisabled":       false,
+                "isDisabled":       (this.domain.externalDomain == null && this.domain.accessType != 'E'),
                 "ngClickEventName": "defaultAllSelected"
             }, {
                 "id":          12,
@@ -1229,7 +1229,7 @@ class TcDetailController extends TraceableConfigurationController {
                             });
                         if (self.gridCanEdit) {
                             let template = "";
-                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openPartNumberFindFormModalForGrid()">`;
                             template += `</i>`;
                             cellElement.append(self.$compile(template)(self.scope));
@@ -1360,7 +1360,7 @@ class TcDetailController extends TraceableConfigurationController {
                             });
                         if (self.gridCanEdit) {
                             let template = "";
-                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
                                 style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openWorkOrderFindMoadlFromGrid()">`;
                             template += `</i>`;
                             cellElement.append(self.$compile(template)(self.scope));
@@ -1375,7 +1375,7 @@ class TcDetailController extends TraceableConfigurationController {
                         }
                         if (options.data.traceByReceiverNumber != 'F') {
                             container.addClass('tip-required-traceability-blue-background');
-                        } 
+                        }
 
                         if (self.gridCanEdit) {
                             let template = "";
@@ -1405,7 +1405,7 @@ class TcDetailController extends TraceableConfigurationController {
                             });
                         if (self.gridCanEdit) {
                             let template = "";
-                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
                                 style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openReceiverFindModlaFromGrid(${options.rowIndex})">`;
                             template += `</i>`;
                             cellElement.append(self.$compile(template)(self.scope));
