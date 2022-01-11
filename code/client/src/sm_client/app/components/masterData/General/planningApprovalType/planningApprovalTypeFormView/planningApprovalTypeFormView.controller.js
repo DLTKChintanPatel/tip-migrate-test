@@ -1,4 +1,4 @@
-// LINT_TAG 77868ECC1B0B5D7F064F7E3C56F1407FF740C094E0A369F986DA6C0981B1255
+// LINT_TAG 20210B4B09C5240F9C2CA99765E4397CFB14A4B95DE5617A771751B219EE68A4
 'use strict';
 import $log from 'hlog';
 import PlanningApprovalTypeController from './../planningApprovalType.controller';
@@ -104,7 +104,6 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
         }
         record.requireCompleteCm = (record.requireCompleteCm == "T" || record.requireCompleteCm == true) ? true : false;
 
-        //if (record == null) record = {};
         //TODO
         record.appliesToDmViewer =
             record.appliesToDmViewer == 'T' ? true : false;
