@@ -1,4 +1,4 @@
-// LINT_TAG D365BE6E6D051B344FC782448FC2971BBC28DE4D48E7E1295AB9C56C08AD53AE
+// LINT_TAG 962174F1F8CE6AC807D676F4B971A1192334615A9CD949A22CEFF39DFE3AE6ED
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -304,11 +304,18 @@ class CaLetterController extends ComponentController {
         };
         editorConfig.readOnly = 'vm.isScreenReadOnly';
         editorConfig.bindingOptions = {
-            "value":    'vm.currentSelectedRecord.closeText',
             "readOnly": 'vm.isScreenReadOnly',
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    isFirstRecord() {
+        return (this.caLetterList && this.currentSelectedRecordIndex === 0) || !this.caLetterList;
+    }
+
+    isLastRecord() {
+        return (this.caLetterList && this.currentSelectedRecordIndex === this.caLetterList.length - 1) || !this.caLetterList;
     }
 }
 
