@@ -1,4 +1,4 @@
-// LINT_TAG 6641503D208F88BC6CAEC67257FE37FB231D7D046FE1E233868D0855B335C23
+// LINT_TAG AC6D2F0D9E06938F23EF680F8F111B7244D455C704E70209A9B296E194178623
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -311,12 +311,12 @@ class CaLetterController extends ComponentController {
         return editorConfig;
     }
 
-    isFirstRecord() {
-        return (this.caLetterList && this.currentSelectedRecordIndex === 0) || !this.caLetterList;
+    allowPrev() {
+        return ( this.caLetterList && this.currentSelectedRecordIndex > 0 ) || this.recordEdited;
     }
 
-    isLastRecord() {
-        return (this.caLetterList && this.currentSelectedRecordIndex === this.caLetterList.length - 1) || !this.caLetterList;
+    allowNext() {
+        return ( this.caLetterList && this.currentSelectedRecordIndex < ( this.caLetterList.length - 1 ) ) || this.recordEdited;
     }
 }
 
