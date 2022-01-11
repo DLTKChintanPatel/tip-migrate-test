@@ -51,10 +51,10 @@
         </div>
         <div class="col-md-4 col-sm-4">
             <div class="pull-right">
-                <button class="btn" title="Beginning" ng-disabled="!vm.domain.saveDataDisable || vm.isLanguageEdited()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" ng-disabled="!vm.domain.saveDataDisable || vm.isLanguageEdited()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" ng-disabled="!vm.domain.saveDataDisable || vm.isLanguageEdited()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" ng-disabled="!vm.domain.saveDataDisable || vm.isLanguageEdited()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button class="btn" title="Beginning" ng-disabled="!vm.domain.saveDataDisable || vm.isLanguageEdited() || vm.disablePrevRecord()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button class="btn" title="Back" ng-disabled="!vm.domain.saveDataDisable || vm.isLanguageEdited() || vm.disablePrevRecord()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button class="btn" title="Forward" ng-disabled="!vm.domain.saveDataDisable || vm.isLanguageEdited() || vm.disableNextRecord()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button class="btn" title="End" ng-disabled="!vm.domain.saveDataDisable || vm.isLanguageEdited() || vm.disableNextRecord()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
 
                 <button class="btn" title="New" ng-disabled="!vm.domain.saveDataDisable || vm.isLanguageEdited() || !(vm.userData.menuAccessMap && vm.userData.menuAccessMap.AMfrmAmType472 && vm.userData.menuAccessMap.AMfrmAmType472.accessType 
                 && vm.userData.menuAccessMap.AMfrmAmType472.accessType == 'E')  || vm.domain.showHistory" ng-click="vm.createNewAmType()"><i class="glyphicon glyphicon-plus noMargin"></i></button>

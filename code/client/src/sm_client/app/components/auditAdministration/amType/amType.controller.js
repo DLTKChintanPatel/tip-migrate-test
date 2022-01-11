@@ -1,4 +1,4 @@
-// LINT_TAG AAF9040E5D41ADA1310510ED990D681F8D4394F9C7CA7F1A7D148CCC213BC832
+// LINT_TAG A8F4738360C6B79D01565E861398C9567E5DA7BE08AC3A3650EF61EDE186DC8B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -366,7 +366,7 @@ class AmTypeController extends ComponentController {
                         this.domain.saveDataWarningModalActive = true;
                         this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK)
                             .then(() => this.domain.saveDataWarningModalActive = false);
-                }
+                    }
                 }
                 doLogout = false;
 
@@ -387,10 +387,18 @@ class AmTypeController extends ComponentController {
 
     isLanguageEdited() {
         return this.domain.localizationService.edited;
-}
+    }
 
     showWarningMessage(msg) {
         return this.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
+
+    disablePrevRecord() {
+        return this.domain.currentRecordIndex == 0 || this.domain.amTypeGridResults.length == 0;
+    }
+
+    disableNextRecord() {
+        return this.domain.currentRecordIndex == this.domain.amTypeGridResults.length - 1 || this.domain.amTypeGridResults.length == 0;
     }
 }
 
