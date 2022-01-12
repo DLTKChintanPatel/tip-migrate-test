@@ -3,7 +3,7 @@
         <div class="col-md-2"></div>
         <div class="col-md-2"></div>
         <div class="col-md-3">
-            <button type="button" class="btn btn-primary" ng-click="vm.openMassUpdate()" ng-disabled ="!vm.domain.currentSelectedRecord || !vm.domain.currentSelectedRecord.modelNumber" ng-attr-title="{{vm.vari[0].MASS_UPDATE}}">{{vm.vari[0].MASS_UPDATE}}</button>
+            <button type="button" class="btn btn-primary" ng-click="vm.openMassUpdate()" ng-disabled ="!vm.domain.currentSelectedRecord || !vm.domain.currentSelectedRecord.modelNumber || vm.domain.screenReadOnly" ng-attr-title="{{vm.vari[0].MASS_UPDATE}}">{{vm.vari[0].MASS_UPDATE}}</button>
         </div>
         <div class="col-md-2"></div>
         <div class="col-md-2"></div>
