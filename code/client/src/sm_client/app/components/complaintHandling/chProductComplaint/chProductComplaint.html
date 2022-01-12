@@ -14,7 +14,7 @@
                 <button class="btn btn-default" ng-click="vm.clickLast()" ng-disabled = "!vm.allowNext()" ng-attr-title="{{vm.vari[0].LAST_LETTER}}">
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
-                <button class="btn btn-default" ng-disabled="!vm.canEditThisStatus" ng-hide="vm.chRecord.chStatus == 'WPD'" ng-click="vm.clickAdd()" ng-attr-title="{{vm.vari[0].ADD_LETTER}}">
+                <button class="btn btn-default" ng-disabled="vm.isStatusViewOnly" ng-hide="vm.chRecord.chStatus == 'WPD'" ng-click="vm.clickAdd()" ng-attr-title="{{vm.vari[0].ADD_LETTER}}">
                     <span class="glyphicon glyphicon-plus"></span>
                 </button>
                 <button class="btn btn-default" ng-disabled="!vm.canDeleteLetter()" ng-hide="vm.chRecord.chStatus == 'WPD'" ng-click="vm.clickDelete()" ng-attr-title="{{vm.vari[0].DELETE_LETTER}}">

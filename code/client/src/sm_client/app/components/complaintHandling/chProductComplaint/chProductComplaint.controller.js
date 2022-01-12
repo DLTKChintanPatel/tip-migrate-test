@@ -1,4 +1,4 @@
-// LINT_TAG 38802C97BC43B8CE42DE4086FDD672B2C36822F8806885D47B6C4BC84E65EF90
+// LINT_TAG 32FD41119DF18FDCFE68A639469A5B9D72B18731F6829CC42C277F382229CE2
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -2282,7 +2282,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
     }
 
     canDeleteLetter () {
-        return this.canEditThisStatus && this.scope.currentNumber > -1 /**&& !this.hasDependency*/;
+        return !this.isStatusViewOnly && this.scope.currentNumber > -1 /**&& !this.hasDependency*/;
     }
 
     addLine () {
@@ -3839,13 +3839,10 @@ class ChProductComplaintController extends ComplaintHandlingController {
 
     productComplaintTabChanged(complaintVisible) {
         this.complaintVisible = complaintVisible;
-        this.setIsStatusViewOnly(!this.userCanEditCurrentTab());
     }
 
     setProductTabViewOnly() {
-        if (!this.complaintVisible) {
-            this.setIsStatusViewOnly(true);
-        }
+        this.setIsStatusViewOnly(true);
         $('#commentsText').attr('contenteditable', false);
         this.commentAttachSettings.isViewOnly = true;
         let combinedArrayOfAllSection = [ this.productInfoView, this.productCommentView ];
@@ -3853,9 +3850,6 @@ class ChProductComplaintController extends ComplaintHandlingController {
     }
 
     setComplaintTabViewOnly() {
-        if (this.complaintVisible) {
-            this.setIsStatusViewOnly(true);
-        }
         $('#eventProblemDescription').attr('contenteditable', false);
         this.problemAttachSettings.isViewOnly = true;
         let combinedArrayOfAllSection = [ this.complaintView, this.problemDescriptionView ];
