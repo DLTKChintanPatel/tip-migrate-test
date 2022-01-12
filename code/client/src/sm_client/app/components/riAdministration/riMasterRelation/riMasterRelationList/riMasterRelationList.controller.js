@@ -1,4 +1,4 @@
-// LINT_TAG D75B68C49D88F4E7978749AD868CA243AE25FFDD8472469A54CB57AE401D6F7B
+// LINT_TAG 53A4A732822858AE9A3387FF322443A6118CB9C13D3F21BD5AD64E5A0D6DEAF0
 'use strict';
 import $log from 'hlog';
 import RiMasterRelationController from '../riMasterRelation.controller';
@@ -69,6 +69,7 @@ class RiCommonCriteriaListController extends RiMasterRelationController {
             "store":    self_.riMasterRelationList,
             "paginate": false
         } );
+        this.domain.setCurrentGridResults(this.mapSource.store()._array.slice());
         if (this.domain.newQueryExecuted) {
             this.firstLoad = true;
             this.repaintGrid = true;
@@ -105,7 +106,7 @@ class RiCommonCriteriaListController extends RiMasterRelationController {
             $log.info( 'onContentReady', e );
             superOnContentReady(e);
 
-            if ( this.domain.riMasterRelGridData && this.domain.riMasterRelGridData.length > 0 && this.firstLoad ) {
+            if ( this.domain.riMasterRelGridData && this.domain.riMasterRelGridData.length > 0) {
                 this.firstLoad = false;
                 var dataGrid = getGridInstance( self.riMasterRelationListGridContainer );
                 let filter = dataGrid.getCombinedFilter();
@@ -136,8 +137,11 @@ class RiCommonCriteriaListController extends RiMasterRelationController {
                             $log.info( 'My filtered datasource', items );
                             self_.domain.setCurrentGridResults( items );
                             if ( !self_.firstLoad ) {
-                                self_.domain.currentRecordIndex = 0;
-                                self_.setRecord( ( self.domain.getCurrentGridResults()[self_.domain.currentRecordIndex] ), self.parentScope );
+                                self_.domain.currentRiMasterRelRecordIndex = self_.domain.currentGridResults.indexOf(self.domain.selectedListRow);
+                                if (self_.domain.currentRiMasterRelRecordIndex == -1 && self_.domain.currentGridResults.length > 0) {
+                                    self_.domain.currentRiMasterRelRecordIndex = 0;
+                                    self_.domain.setSelectedListRow(self_.domain.currentGridResults[0]);
+                                }
                                 self_.changeSelectedRow();
                                 self_.domain.createNewDisable = true;
                             // } else {
@@ -146,6 +150,13 @@ class RiCommonCriteriaListController extends RiMasterRelationController {
                         } );
                 // } else {
                 //     self_.firstLoad = false;
+                } else {
+                    self.domain.currentRiMasterRelRecordIndex = self.domain.currentGridResults.indexOf(self.domain.selectedListRow);
+                    if (self.domain.currentRiMasterRelRecordIndex == -1 && self.domain.currentGridResults.length > 0) {
+                        self.domain.currentRiMasterRelRecordIndex = 0;
+                        self.domain.setSelectedListRow(self.domain.currentGridResults[0]);
+                    }
+                    self.changeSelectedRow();
                 }
 
                 // if ( Object.keys( self.domain.getNcData() ).length == 0 ) {

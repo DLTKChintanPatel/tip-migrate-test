@@ -1,4 +1,4 @@
-// LINT_TAG 7CD581B84C6579728D77D5948199C684842BFDE7ABF11E99FA636AF437E6FA30
+// LINT_TAG 26F80065BD152E49D133893181708F08AFB741E307BA3B0CB4ACD73E5B2D0C6F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -10,6 +10,7 @@ import { openPartFamilyFindForm } from '../../common/partFamilyFindForm/partFami
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openManufacturerFindForm } from '../../common/manufacturerFindForm/manufacturerFindForm.controller';
 import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
+import lodash from 'lodash';
 
 class RiMasterRelationController extends ComponentController {
     constructor ( name, dataService, rimasterrelationdomain, rimasterrelationservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService ) {
@@ -145,6 +146,16 @@ class RiMasterRelationController extends ComponentController {
             this.setRecord( this.domain.currentGridResults[this.domain.currentRiMasterRelRecordIndex], this.Scope );
         }
         // }
+    }
+
+    disablePrev() {
+        let gridSize = lodash.size(this.domain.currentGridResults);
+        return gridSize <= 1 || this.domain.currentRiMasterRelRecordIndex == 0 || this.domain.recordCreationInProcess || this.domain.dataChanged;
+    }
+
+    disableNext() {
+        let gridSize = lodash.size(this.domain.currentGridResults);
+        return gridSize == 0 || gridSize - 1 == this.domain.currentRiMasterRelRecordIndex || this.domain.recordCreationInProcess || this.domain.dataChanged;
     }
 
     deleteWarning() {
