@@ -1,4 +1,4 @@
-// LINT_TAG D5C9FA4B7870D9D3E75EA96BEA240D90167F30C3C551C30D6286F9DFFB052B37
+// LINT_TAG 6E59CE58FC1213BC6DE8E8D10843E95E0BC8BFA7FD24E70BCF3EAB9224007A3
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -525,6 +525,14 @@ class IpTypeParamsController extends ComponentController {
 
     showWarningMessage(msg) {
         return this.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
+
+    allowPrev() {
+        return this.domain.currentGridResults && this.domain.currentGridResults.length && this.domain.currentIpTypeParamsRecordIndex > 0;
+    }
+
+    allowNext() {
+        return this.domain.currentGridResults && this.domain.currentGridResults.length && this.domain.currentIpTypeParamsRecordIndex < this.domain.currentGridResults.length - 1;
     }
 }
 
