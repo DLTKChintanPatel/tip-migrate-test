@@ -1,4 +1,4 @@
-// LINT_TAG 4B2595F6D2A4A7E9E088641DBF115FC2E7A8680309372A85F038342BB1D7352A
+// LINT_TAG 578626DAA4EBD0505CC6C2852770D558200A9DBD3AA049CF357DFF6E35C47B8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -155,6 +155,7 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.sql.SQLException;
 import java.text.DateFormat;
+import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -166,7 +167,6 @@ import java.util.Objects;
 import java.util.StringJoiner;
 import java.util.stream.Collectors;
 
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.lang.Long.max;
 import static java.util.Objects.isNull;
 
@@ -485,7 +485,7 @@ public class TCMInventoryMasterService {
         String currentLoggedInUser = utilService.getCurrentLoginId();
         TcmInventory reqInventory = req.getInventory();
 
-        if(req.isFromAPI() && isNullorEmpty(reqInventory.getStockRoomLocation())) {
+        if(req.isFromAPI() && StringHelper.isNullorEmpty(reqInventory.getStockRoomLocation())) {
             ImSetup imSetup = temperatureControlledMaterialDAO.getImSetupByRevision(temperatureControlledMaterialDAO.getMaxImSetupRevision(
                     req.getBusinessUnit()), req.getBusinessUnit());
             reqInventory.setStockRoomLocation(imSetup.getStockRoomLocation());
@@ -1644,11 +1644,17 @@ public class TCMInventoryMasterService {
         }
         label.setPartNumber(request.getPartNumber());
         label.setInventoryItemNumber(request.getInventoryItemNumber());
+        Date materialExpirationDate = null;
+        try {
+            materialExpirationDate = StringHelper.isNullorEmpty(request.getMaterialExpirationDate()) == true ? null : new SimpleDateFormat("EEE MMM dd yyyy HH:mm:ss").parse(request.getMaterialExpirationDate());
+        } catch (ParseException e) {
+            e.printStackTrace();
+        }
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss");
-        String expirationDate = df.format(request.getMaterialExpirationDate());
+        String expirationDate = materialExpirationDate == null ? "" : df.format(materialExpirationDate);
         label.setExpirationDate(expirationDate);
         df = new SimpleDateFormat("MM/dd/yyyy");
-        String dateOfInventory = df.format(request.getMaterialExpirationDate());
+        String dateOfInventory = materialExpirationDate == null ? "" : df.format(materialExpirationDate);
         label.setDateOfInventory(dateOfInventory);
         label.setContainer(request.getContainer());
         label.setDescription(request.getDescription());
