@@ -1,4 +1,4 @@
-// LINT_TAG 31793953BDF34500F51EF7D603678339CE7478621E0294AD28400C2DB00427A
+// LINT_TAG AD64A6F4FA793D0401414CC4EB8E7B1EE060077E2E63E6390FB920AABADAF0A
 'use strict';
 import $log from 'hlog';
 import CommonCalibrationController from '../commonCalibration.controller';
@@ -430,6 +430,10 @@ class CommonCalibrationListController extends CommonCalibrationController {
             if (this.commoncalibrationdomain.accessType != "E") {
                 this.commoncalibrationdomain.createNewDisable = true;
             }
+            this.toolNumberBtnDisable.add = this.isScreenReadOnly;
+            this.toolNumberBtnDisable.delete = this.isScreenReadOnly;
+            this.toolNumberBtnDisable.save = this.isScreenReadOnly;
+            this.toolNumberBtnDisable.cancel = this.isScreenReadOnly;
         } else if (this.commoncalibrationdomain.modifiedCritRecord || this.isDataModified) {
             this.commoncalibrationdomain.createNewDisable = true;
             this.commoncalibrationdomain.deleteDisable = true;
