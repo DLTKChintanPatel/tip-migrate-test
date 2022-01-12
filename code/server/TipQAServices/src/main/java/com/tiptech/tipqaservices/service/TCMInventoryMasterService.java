@@ -1,4 +1,4 @@
-// LINT_TAG 578626DAA4EBD0505CC6C2852770D558200A9DBD3AA049CF357DFF6E35C47B8
+// LINT_TAG C20B2AD74ACE35D280F831E64134BDC07D71AF12C7EEFA84DBB1604D9A84C58E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1646,7 +1646,7 @@ public class TCMInventoryMasterService {
         label.setInventoryItemNumber(request.getInventoryItemNumber());
         Date materialExpirationDate = null;
         try {
-            materialExpirationDate = StringHelper.isNullorEmpty(request.getMaterialExpirationDate()) == true ? null : new SimpleDateFormat("EEE MMM dd yyyy HH:mm:ss").parse(request.getMaterialExpirationDate());
+            materialExpirationDate = StringHelper.isNullorEmpty(request.getMaterialExpirationDate()) == true ? null : new SimpleDateFormat("MM/DD/YYYY HH:mm:ss").parse(request.getMaterialExpirationDate());
         } catch (ParseException e) {
             e.printStackTrace();
         }
