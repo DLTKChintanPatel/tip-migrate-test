@@ -1,4 +1,4 @@
-// LINT_TAG 9C691A119689F0E5C5C3C7D41F92293051CFB7500E7B680CF30368EAA9D9AEC6
+// LINT_TAG E4B18C9F60A8FB6041655D3E736B80C5C4896E5FC60F91A304EC43B04B7FE1C3
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -120,7 +120,7 @@ class InventoryMasterController extends ComponentController {
         params.dateOfInventory = this.domain.currentSelectedIM.dateOfInventory ? this.domain.currentSelectedIM.dateOfInventory : '';
         params.supplierLotCode = this.domain.currentSelectedIM.lotCode ? this.domain.currentSelectedIM.lotCode : '';
         params.container = this.domain.currentSelectedIM.container ? this.domain.currentSelectedIM.container : '';
-        params.materialExpirationDate = this.domain.currentSelectedIM.shelfLifeExpirationDate ? this.domain.currentSelectedIM.shelfLifeExpirationDate : '';
+        params.materialExpirationDate = this.domain.currentSelectedIM.shelfLifeExpirationDate ? moment(this.domain.currentSelectedIM.shelfLifeExpirationDate).format("MM/DD/YYYY HH:mm:ss").toString() : '';
         params.businessUnit = this.userData.businessUnit;
         params.remainingRoomMinutes = this.domain.currentSelectedIM.remainingRoomMinutes;
         return params;
