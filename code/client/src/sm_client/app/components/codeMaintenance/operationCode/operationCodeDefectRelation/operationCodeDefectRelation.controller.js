@@ -1,4 +1,4 @@
-// LINT_TAG 2B74075792E7A5224148234EAD186CA0954B58916C85B581126DBFBF8056CE3B
+// LINT_TAG DC2E994C2FC41FBFBA496A3783ED7C1E892B50387960A6DE8740E1A1B31D14F2
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -39,6 +39,10 @@ class OperationCodeDefectController extends OperationCodeController {
         $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
             self_.cancelData();
         } );
+
+        $scope.$on('DELETE_OPERATION_CODE', function () {
+            self_.deleteOperationCode();
+        });
     }
 
     loadData () {

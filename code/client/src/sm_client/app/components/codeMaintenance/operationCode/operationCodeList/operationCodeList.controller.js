@@ -1,4 +1,4 @@
-// LINT_TAG 56BA27225F056F4DD86C1D59EE899EE5C3BCCDDCD964A6F7B9A8FCFFC049038B
+// LINT_TAG 44C3A8E45436965D2D8975F0CA8033AF30911C4DBA4E8332F636B0DF17889190
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -45,6 +45,10 @@ class OperationCodeListController extends OperationCodeController {
         });
         $scope.$on('CHANGE_CURRENT_PLAN', function(event, arg) {
             self1.filterChange(self1);
+        });
+
+        $scope.$on('DELETE_OPERATION_CODE', function () {
+            self1.deleteOperationCode();
         });
 
         if (!this.$state.current.name.includes("app.operationcode")) {

@@ -1,4 +1,4 @@
-// LINT_TAG 6019CB6212EEBB90489C6AF28751E58A3FCEFC91A88ABF15AE109429E592228A
+// LINT_TAG 773B9EBCA2019BDCCB516C2869A37A460CB7C01172A638ADEBA505A1EC6B2E0D
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -20,6 +20,11 @@ class OperationCodeApprovalsController extends OperationCodeController {
             }, 0);
             this.viewOnlyCheck();
         });
+
+        $scope.$on('DELETE_OPERATION_CODE', () => {
+            this.deleteOperationCode();
+        });
+
         this.viewOnlyCheck();
     }
 

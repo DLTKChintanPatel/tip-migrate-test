@@ -1,4 +1,4 @@
-// LINT_TAG 488D369DA5E5311687E92629AE6B013A520C2C2DA2A692B3ACDE94FD78E7ADDF
+// LINT_TAG 2E2FF8AABF599BEBCA480BCF5CD59951955A3E8BCE06E0BF2FABF22775CF281C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -52,6 +52,11 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         $scope.$on( 'CANCEL_DATA', function () {
             self.cancelChanges();
         } );
+
+        $scope.$on('DELETE_OPERATION_CODE', function () {
+            self.deleteOperationCode();
+        });
+
         $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
             if (!self.domain.saveDataDisable) {
                 event.preventDefault();
