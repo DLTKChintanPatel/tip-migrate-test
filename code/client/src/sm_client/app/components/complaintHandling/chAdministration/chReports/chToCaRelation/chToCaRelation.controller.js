@@ -1,4 +1,4 @@
-// LINT_TAG 8A8E21CD72A3BDE3AE524F283FA50A34B52A5D129F756170B738E0E1541BC02D
+// LINT_TAG 338B4124DE1F94B0C4AB67F23179C3AE812CC969E55246FA565C1601C372993F
 'use strict';
 import $log from 'hlog';
 import chReportsController from '../chReports.controller';
@@ -22,6 +22,7 @@ class chToCaRelationController extends chReportsController {
     setupReport() {
         this.chNumber = null;
         this.location = null;
+        this.showSql = false;
     }
 
     triggerReport() {
