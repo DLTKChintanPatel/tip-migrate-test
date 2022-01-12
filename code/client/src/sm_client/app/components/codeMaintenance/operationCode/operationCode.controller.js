@@ -1,4 +1,4 @@
-// LINT_TAG 381C37BC348537029EADD6DF920F7F21672513A97B212BB2CC8A2C4B144E753F
+// LINT_TAG 25EE83DF0BB2F93A042AE0F6B62D1D35F56B90428B8EB0F9B9B771307AA1B6F9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -188,10 +188,6 @@ class OperationCodeController extends ComponentController {
     triggerDelete() {
         this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         angular.element("#operationCodeDeleteWarningModel").modal("show");
-    }
-
-    broadcastDeleteOperationCode() {
-        this.opCodeScope.$broadcast('DELETE_OPERATION_CODE');
     }
 
     reactiveOperationCode() {
@@ -472,6 +468,10 @@ class OperationCodeController extends ComponentController {
                     }
                 }
                 this.domain.currentSelectedOperationRecord = {};
+                if (this.domain.currentOperationCodeGridResults.length) {
+                    this.domain.currentRecordIndex = this.domain.currentRecordIndex > 0 ? this.domain.currentRecordIndex - 1 : 0;
+                    this.setRecord(this.domain.currentOperationCodeGridResults[this.domain.currentRecordIndex], this.Scope);
+                }
                 if (this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
                     this.$state.go("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodelist");
                 } else {

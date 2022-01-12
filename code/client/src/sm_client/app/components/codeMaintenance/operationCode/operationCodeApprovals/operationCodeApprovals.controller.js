@@ -1,4 +1,4 @@
-// LINT_TAG 773B9EBCA2019BDCCB516C2869A37A460CB7C01172A638ADEBA505A1EC6B2E0D
+// LINT_TAG BF88693152831D303FA436A2F84EB33986CF42416220E4C03A7C00B94F351596
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -19,10 +19,6 @@ class OperationCodeApprovalsController extends OperationCodeController {
                 $scope.$broadcast("APPROVAL_PARENT_RECORD_CHANGED");
             }, 0);
             this.viewOnlyCheck();
-        });
-
-        $scope.$on('DELETE_OPERATION_CODE', () => {
-            this.deleteOperationCode();
         });
 
         this.viewOnlyCheck();

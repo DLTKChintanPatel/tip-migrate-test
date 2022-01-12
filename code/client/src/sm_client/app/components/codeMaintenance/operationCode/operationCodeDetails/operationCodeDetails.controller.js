@@ -1,4 +1,4 @@
-// LINT_TAG FF2E8CF33C4FA8C630BAEAF9A0E05991D5EBB43313ADFBE878337F05F4566643
+// LINT_TAG 94D01B7CA5A104FEF453E7F2AECF0751278E3C9E998B54929ED90D448A370491
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -59,9 +59,6 @@ class OperationCodeDetailsController extends OperationCodeController {
         $scope.$on( 'CREATE_OPERATION_CODE', function ( event, arg ) {
             // self1.domain.isNewOperationCodeMode = false;
             self1.createNewOperationCode();
-        } );
-        $scope.$on( 'DELETE_OPERATION_CODE', function ( event, arg ) {
-            self1.deleteOperationCode();
         } );
 
         this.mdManufacturingPlanDomain = mdManufacturingPlanDomain;
