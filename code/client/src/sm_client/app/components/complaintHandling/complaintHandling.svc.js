@@ -1,4 +1,4 @@
-// LINT_TAG 37E0C1E8C631EE9FED8B435B1916516046DCBA467CE2EDFE7E0F79CEE9E3FD91
+// LINT_TAG 56BFA581E0345066D9EB193A69AFA629042F936D968E6E5B7E95D5D64A8FBECA
 'use strict';
 
 class ComplaintHandlingService {
@@ -88,9 +88,12 @@ class ComplaintHandlingService {
                                 self.dataChangedInGrid();
                                 cellInfo.data.isEdited = "T";
                             },
+                            "readOnly": self.domain.getPwadmin().allowSubscribeOwnLogin == 'T'
                         })
                         .appendTo(cellElement);
-                    cellElement.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform-edit" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openLoginIdFindForm(${cellInfo.rowIndex})"></i>`)(self.chscope));
+                    if (self.domain.getPwadmin().allowSubscribeOwnLogin != 'T') {
+                        cellElement.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform-edit" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openLoginIdFindForm(${cellInfo.rowIndex})"></i>`)(self.chscope));
+                    }
                 },
                 "width": "213px"
             },
