@@ -1,4 +1,4 @@
-// LINT_TAG 62B9B222079399C711D8291BB821449754605FA94D65B623C252FF3EEC9DD0A0
+// LINT_TAG 18FB0CED7A57BF19BC71040360B0D6E991F10CA993311DD80704792988EC8C73
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -625,11 +625,13 @@ class ShopFloorExecutionController extends ComponentController {
         switch (eventType) {
             case "stateChange": {
                 const goingToState = super.getGoingToState();
+                const goingToStateParams = super.getGoingToStateParams();
                 if (!goingToState.startsWith('app.shopfloorexecution')) {
                     this.domain.clockMode = null;
                     if (!this.domain.sfeClockWarningShownOnStateChange
                         && !(this.sfeEntryStateParams && this.sfeEntryStateParams.fromState == "app.testinspect.testinspectcreate")) {
                         this.domain.stateChangeGoingState = goingToState;
+                        this.domain.stateChangeParam = goingToStateParams;
                         this.domain.sfeClockWarningShownOnStateChange = true;
                         event.preventDefault();
                         this.takeActionOnClockSelection(true);
@@ -19054,7 +19056,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     sfeClockMultiOpCheckOverMethod(fromMutliOpClocModal) {
         if (this.isNullOrEmpty(this.domain.clockMode) && fromMutliOpClocModal) {
-            this.$state.go(this.domain.stateChangeGoingState);
+            this.$state.go(this.domain.stateChangeGoingState, this.domain.stateChangeParam);
         } else if (this.domain.clockMode == "multiOn") {
             this.performMultiClock();
         } else if (this.domain.clockMode == "on") {
