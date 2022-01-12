@@ -38,9 +38,10 @@
                         <label>{{vm.vari[0].ADMINISTRATOR}}</label>
                     </div>
                     <div class="col-sm-5 has-feedback">
-                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-change="vm.dataModified()"
-                        ng-model="vm.domain.currentSelectedRecord.typeAdmin" tolowercase="true" name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].ADMINISTRATOR, 'Administrator', 'a07d9b8b7a7cd15ea7c1cdad9675dbea11ec75a1a7e6cabc1959e41708974200:3')" >
+                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control"
+                            ng-change="vm.dataModified()" maxlength="8" ng-model="vm.domain.currentSelectedRecord.typeAdmin"
+                            tolowercase="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].ADMINISTRATOR,
+                            'Administrator', 'a07d9b8b7a7cd15ea7c1cdad9675dbea11ec75a1a7e6cabc1959e41708974200:3')" >
                         <span ng-click="vm.openPersonApprovalGroupModal('typeAdmin')" ng-hide="vm.domain.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
