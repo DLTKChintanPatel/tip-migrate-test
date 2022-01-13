@@ -1,4 +1,4 @@
-// LINT_TAG 80D2B14A6A4797DF1DCBF9BB981C1F31A54FB6FCB26FC11D97C16BA097AA09A5
+// LINT_TAG 903FF673235276764CF831A892079896375570B400A510C85A3DE02C1A428312
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -24,6 +24,7 @@ class DMTaskPlanTemplateController extends ComponentController {
         $scope.$on('UPDATE_LANG', function (event, arg) {
             self.vari = self.dataService.returnLanguage();
         });
+        this.validateUnAuthorizedAccess("DMfrmGTaskPlanTemplates657");
 
         $scope.$on('tip:logout', (event) => {
             this.removeOrAddListeners(false);
