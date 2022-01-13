@@ -1,4 +1,4 @@
-// LINT_TAG A27A118DE562B95B06B8E80C039CCF95F9623636E79556B1377221BA455FCD06
+// LINT_TAG 9D588A3D3AAC81BB0BD838B34ADFB05B0287E669ED3D9FF203B779E9384D6741
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -1680,7 +1680,8 @@ class DmParentDocumentController extends dmEvaluationController {
 
     allowPrintReportHeader() {
         return (this.domain && this.domain.dmData && this.domain.dmData.dmRecord &&
-                this.domain.getPwadmin().alwProcessRptPrint == "T");
+                this.domain.getPwadmin().alwProcessRptPrint == "T" &&
+                (this.domain.dmData.dmRecord.revSupersedesPreRev == 'F' || (this.domain.dmData.dmRecord.revSupersedesPreRev == 'T' && this.domain.getPwadmin().alwSupersededDocPrint == 'T')));
     }
 
     viewDocFamily() {
