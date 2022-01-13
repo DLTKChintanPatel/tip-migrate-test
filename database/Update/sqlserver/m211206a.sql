@@ -26,11 +26,15 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
     
+  set @ex = dbo.tableExists('GT_INVENTORY_TRANS');
+  if @ex > 0
+  begin
     set @ex = dbo.columnExists('GT_INVENTORY_TRANS', 'COMMENTS_MTSN');
-	if @ex < 1
-	begin
-		ALTER TABLE GT_INVENTORY_TRANS ADD COMMENTS_MTSN NUMERIC(10, 0) NULL;
-	end;
+    if @ex < 1
+    begin
+      ALTER TABLE GT_INVENTORY_TRANS ADD COMMENTS_MTSN NUMERIC(10, 0) NULL;
+    end;
+  end
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
