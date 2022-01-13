@@ -11417,3 +11417,5 @@ ERROR_FOR_DIMENSION=Error for Dimension %1%
 REGISTERED_MODULES = Registered Modules
 REGISTERED_INTERFACES = Registered Interfaces
 CANNOT_COMPLETE_INSP_WITH_INVALID_CRIT_STATUS=The inspection cannot be completed.\nThe criteria status used on criteria (%1%) does not signify completion.
+RMA_NUMBER_PRODUCT = RMA Number - Product
+RMA_NUMBER_EVALUATION = RMA Number - Evaluation
