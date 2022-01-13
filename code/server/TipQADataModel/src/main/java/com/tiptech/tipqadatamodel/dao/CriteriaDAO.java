@@ -1,4 +1,4 @@
-// LINT_TAG AA7ED24A6B86E6C72583D18DC2C710C627BBEBC227C7A3708E43EA6AA94C9919
+// LINT_TAG 67F558E5297EAD6854F7673F0D95C63C02AE0C9F01617EEB414725295D1FA936
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -71,6 +71,7 @@ import java.util.List;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static com.tiptech.tipqadatamodel.util.StringHelper.getStringValueFromQueryResult;
 import static java.util.Objects.isNull;
 
 @Repository(value = "CriteriaDAO")
@@ -1023,8 +1024,8 @@ public class CriteriaDAO extends BaseDAO{
         for ( Object item[] : qlist ){
             AmCommCrit crit = new AmCommCrit();
             crit.setCritSn(((Number) item[0]).longValue() );
-            crit.setCritCode((String) item[1] );
-            crit.setCritDesc((String) item[2] );
+            crit.setCritCode(getStringValueFromQueryResult(item[1]));
+            crit.setCritDesc(getStringValueFromQueryResult(item[2]));
             crit.setCritRev(((Number) item[3]).longValue() );
             if(item[4] != null) {
                 crit.setCritDate((Date) item[4] );
@@ -1032,8 +1033,8 @@ public class CriteriaDAO extends BaseDAO{
             if(item[5] != null){
                crit.setCritCodeOrder( ((Number) item[5]).longValue() );
             }
-            crit.setWhoModified((String) item[6] );
-            crit.setSkillLevel((String) item[7] );
+            crit.setWhoModified(getStringValueFromQueryResult(item[6]));
+            crit.setSkillLevel(getStringValueFromQueryResult(item[7]));
             if(item[8] != null){
                 crit.setInstMtsn(((Number) item[8]).longValue() );
             }
@@ -1046,12 +1047,12 @@ public class CriteriaDAO extends BaseDAO{
             if(item[11] != null){
                 crit.setWeight( (BigDecimal)item[11] );
             }
-            crit.setPassFailRequired((String) item[12] );
-            crit.setRStatus(item[13].toString() );
+            crit.setPassFailRequired(getStringValueFromQueryResult(item[12]));
+            crit.setRStatus(getStringValueFromQueryResult(item[13]));
             if(item[14] != null){
                 crit.setAttachmentGrp(((Number) item[14]).longValue() );
             }
-            crit.setBusinessUnit((String) item[15] );
+            crit.setBusinessUnit(getStringValueFromQueryResult(item[15]));
             if(item[16] != null){
                 crit.setAttachmentGrpTemplate(((Number) item[16]).longValue() );
             }
