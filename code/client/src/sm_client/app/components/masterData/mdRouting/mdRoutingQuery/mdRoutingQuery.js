@@ -1,4 +1,4 @@
-// LINT_TAG B51C31246EA47C65430C9FC42387D0333D8A06C713B7BBC2E81EE3DDAAE85355
+// LINT_TAG 556CD83C8147F6B1FC7D56D171D5B4D64CF552887A878DCB67706142A87F26C3
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -32,7 +32,11 @@ let mdRoutingQuery = angular.module('mdroutingquery', [
             .state('app.masterdata.mdrouting.mdroutingquery', {
                 //abstract: true,
                 "url":      '/mdroutingquery',
-                "template": '<mdroutingquery></mdroutingquery>'
+                "template": '<mdroutingquery></mdroutingquery>',
+                "params":   {
+                    "accessType": null,
+                    "module":     null
+                }
             });
     })
     .directive('mdroutingquery', mdRoutingQueryComponent)

@@ -1,4 +1,4 @@
-// LINT_TAG 557E7E30A16AE325186BE080895E6DAFAE6280B4AE341E7FE4409AD62283F5A6
+// LINT_TAG C640CB21153C86815C41F0E127C3D88FE5AEBDAC96C905F7206FBD1864F9ECA8
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import $log from 'hlog';
@@ -38,7 +38,7 @@ class mdRoutingRouteController extends mdRoutingController {
             self.domain.isRouteReadOnly = true;
         }
 
-        if (self.userData.menuAccessMap.MDfrmRouting953.accessType == "V" || (self.domain.routingData && self.domain.routingData.routeCode && self.domain.routingData.routeCode.businessUnit != self.userData.businessUnit)) {
+        if (self.domain.accessType == "V" || (self.domain.routingData && self.domain.routingData.routeCode && self.domain.routingData.routeCode.businessUnit != self.userData.businessUnit)) {
             self.domain.screenIsViewOnly = true;
         } else {
             self.domain.screenIsViewOnly = false;
@@ -48,7 +48,7 @@ class mdRoutingRouteController extends mdRoutingController {
             self.domain.isRouteReadOnly = self.domain.routingData.routeCode &&
                                             self.domain.routingData.routeCode.planNumber &&
                                             self.domain.routingData.routeCode.planNumber > 0;
-            if (self.userData.menuAccessMap.MDfrmRouting953.accessType == "V" || (self.domain.routingData && self.domain.routingData.routeCode && self.domain.routingData.routeCode.businessUnit != self.userData.businessUnit)) {
+            if (self.domain.accessType == "V" || (self.domain.routingData && self.domain.routingData.routeCode && self.domain.routingData.routeCode.businessUnit != self.userData.businessUnit)) {
                 self.domain.screenIsViewOnly = true;
             } else {
                 self.domain.screenIsViewOnly = false;
