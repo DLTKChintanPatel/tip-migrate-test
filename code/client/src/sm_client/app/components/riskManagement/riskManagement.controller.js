@@ -1,4 +1,4 @@
-// LINT_TAG 5D71DC776D7E4D64D8ACCB629B17C390E9CB4A8FD8AED2A6F91D01B6B119898B
+// LINT_TAG 4A8A843C01153C28655C7C961806C81DCA4FBAFA483CA3026A4546A5C58FE11
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -534,7 +534,7 @@ class RiskManagementController extends ComponentController {
                 if ( data.data.message ) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.potentialAreasOfImpactList = data.data.potentialAreasOfImpactList;
+                    this.domain.potentialAreasOfImpactList = lodash.sortBy(data.data.potentialAreasOfImpactList, [ 'potAreaOfImpactName' ]);
                 }
             } );
     }
