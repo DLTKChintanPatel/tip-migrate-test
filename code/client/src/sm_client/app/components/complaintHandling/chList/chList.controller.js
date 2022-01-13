@@ -1,4 +1,4 @@
-// LINT_TAG 313E2F621062E2E4DFA76FCEBB1F4B9C6E9955E613D8A6BFD9CDEBBDB8E73C91
+// LINT_TAG 90508148F2B2C65F30498E6635D7C12E4C1B7AB0EF6FC0A7272243A5B5D9F847
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -549,7 +549,7 @@ class ChListController extends ComplaintHandlingController {
 
             let request = {
                 "loginId":        self.userData.loginId,
-                "businessUnit":   self.userData.businessUnit,
+                "businessUnit":   rowData.businessUnit,
                 "chsn":           rowData.chsn,
                 "chnumber":       rowData.chNumber,
                 "securityGroups": self.userData.securityGroups,
@@ -576,7 +576,7 @@ class ChListController extends ComplaintHandlingController {
         if (selectedListRow) {
             let request = {
                 "loginId":        this.userData.loginId,
-                "businessUnit":   this.userData.businessUnit,
+                "businessUnit":   selectedListRow.businessUnit,
                 "chsn":           selectedListRow.chsn,
                 "chnumber":       selectedListRow.chNumber,
                 "securityGroups": this.userData.securityGroups,

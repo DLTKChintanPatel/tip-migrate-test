@@ -1,4 +1,4 @@
-// LINT_TAG 779102F9C113AC7D316916EF0E57857DD3B241E7C4DEF0F041C1A809CBEF21E2
+// LINT_TAG 5ADCBE4BCFDC2FD29864700BF65C5D645154940F3478F353C7478F8EEF89F57B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1277,7 +1277,8 @@ class ChIdentificationController extends ComplaintHandlingController {
             this.setIsStatusViewOnly(true);
         } else {
             let userCanEdit = (this.domain.userHasEditAccess && this.chRecord && this.chRecord.chStatus &&
-                    (this.domain.isChCreating || !this.chData.recordAlreadyLocked) && this.domain.relatedChTypeAllowsEdit);
+                    (this.domain.isChCreating || !this.chData.recordAlreadyLocked) && this.domain.relatedChTypeAllowsEdit &&
+                    (this.chRecord.businessUnit == this.userData.businessUnit));
             this.canEditWithoutReverse = false;
             this.canEditThisStatus = false;
             if (userCanEdit) {

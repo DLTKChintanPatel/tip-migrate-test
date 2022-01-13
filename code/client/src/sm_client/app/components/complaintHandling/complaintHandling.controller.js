@@ -1,4 +1,4 @@
-// LINT_TAG A35A0009EDFA77D8E712C849D7A547EE5D93C37615EB8E94E99153ABBBDD1F6C
+// LINT_TAG D641594C102FAC35BAB9070A1A5AF033573B3C30AF523B8049139D8D2A5CB8B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -950,7 +950,7 @@ class ComplaintHandlingController extends ComponentController {
 
             let request = {
                 "loginId":        this.userData.loginId,
-                "businessUnit":   this.userData.businessUnit,
+                "businessUnit":   record.businessUnit,
                 "chsn":           record.chsn,
                 "chnumber":       record.chNumber,
                 "securityGroups": this.userData.securityGroups,
@@ -1577,7 +1577,7 @@ class ComplaintHandlingController extends ComponentController {
                                 });
                             if (self.gridCanEdit) {
                                 let template = "";
-                                template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                                template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
                                    style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openLoginIdFindForm(${options.rowIndex})">`;
                                 template += `</i>`;
                                 cellElement.append(self.$compile(template)(self.scope));
