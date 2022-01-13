@@ -26,21 +26,12 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	select @cnt = count(1) from q_field where id = 479 AND DB_FIELD = 'CH_PRODUCT_STD.RETURN_AUTH_NUMBER';
-	if @cnt > 0
-	BEGIN
-		update q_field set DISPLAY_KEY = 'RMA_NUMBER_PRODUCT' where id = 479;
-    END;
 
+	UPDATE Q_FIELD SET DISPLAY_KEY = 'RMA_NUMBER_PRODUCT' WHERE ID = 479;
 
-    select @cnt = count(1) from q_field where id = 504 AND DB_FIELD = 'CH_EVALUATION.RETURN_AUTH_NUMBER';
-	if @cnt > 0
-	BEGIN
-		update q_field set DISPLAY_KEY = 'RMA_NUMBER_EVALUATION' where id = 504;
-    END;
+  UPDATE Q_FIELD SET DISPLAY_KEY = 'RMA_NUMBER_EVALUATION' WHERE ID = 504;
 
-
-    UPDATE Q_TYPE_QUICKFIELD SET Q_ORDER = Q_ORDER + 3 WHERE Q_TYPE = 'CH' AND Q_ORDER > 6;
+  UPDATE Q_TYPE_QUICKFIELD SET Q_ORDER = Q_ORDER + 1 WHERE Q_TYPE = 'CH' AND Q_ORDER > 6;
 
     select @cnt = count(1) from Q_TYPE_QUICKFIELD where Q_TYPE = 'CH' and q_field_id = 504;
     if @cnt < 1
