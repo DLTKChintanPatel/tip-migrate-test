@@ -1,4 +1,4 @@
-// LINT_TAG 9A26B60F3C598F02DEF072C1361C1A9DD8EB33A1C3A386A029D42F6ACC2C434A
+// LINT_TAG 7EC3042E50308C81DE06141B06F8B735D986533694CA5CBE171756520401508
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -962,7 +962,7 @@ public class GtReportService {
         parameters.put("preventMaintData", gtPreventMaintDataSource);
 
         // Asset Status
-        List<GtMasterReportToolsStatusDTO> toolStatusList = gageAndToolService.getGtMasterToolsStatus(gtMaster, request.getBusinessUnit());
+        List<GtMasterReportToolsStatusDTO> toolStatusList = gageAndToolService.getGtMasterToolsStatus(gtMaster);
         toolStatusList = toolStatusList != null ? toolStatusList : new ArrayList<>();
         parameters.put("AssetStatusData", new JRBeanCollectionDataSource(toolStatusList));
         parameters.put("displayCheckOutMemo", gtMaster.getTransOutDisplayMessage() != null ? gtMaster.getTransOutDisplayMessage() : "");

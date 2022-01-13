@@ -1,4 +1,4 @@
-// LINT_TAG BD07C7FDB2A2F04F00C6B4D3AB85CA8D8A01D0B78305B3A797EBE5E5971F30FE
+// LINT_TAG C9D741E5133B9EA449BB4426676FE64E037CBB030552881E2DB0812DEBBB7D73
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5638,14 +5638,12 @@ public class GageAndToolService {
         return responseList;
     }
 
-    public List<GtMasterReportToolsStatusDTO> getGtMasterToolsStatus(GtMaster gtMaster, String businessUnit) {
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
-        GtStatus gtStatus = gtStatusDAO.getAssetStatus(gtMaster.getGtStatusCode(), "A", businessUnits);
+    public List<GtMasterReportToolsStatusDTO> getGtMasterToolsStatus(GtMaster gtMaster) {
 
         List<GtMasterReportToolsStatusDTO> toolStatusList = new ArrayList<>();
         GtMasterReportToolsStatusDTO toolStatus = new GtMasterReportToolsStatusDTO();
 
-        toolStatus.setGtStatusCode(gtStatus.getGtStatusCode());
+        toolStatus.setGtStatusCode(gtMaster.getGtStatusCode());
         toolStatus.setDateRevised(gtMaster.getStatusCodeDate());
         toolStatus.setRevisedBy(gtMaster.getStatusCodeLogin());
         toolStatus.setRecalcCalDueTransOut(gtMaster.getRecalcCalDue());
