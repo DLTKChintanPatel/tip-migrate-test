@@ -1,4 +1,4 @@
-// LINT_TAG 7E227DD1CC1B809711F64038E0D695D8F1F15B98229C2E224688A26960315D44
+// LINT_TAG D8E90D875AF9B68EB9FEA3DDB57BDB47BF4933BDADFFDB2DFA03F4890D49AC4B
 'use strict';
 import $log from 'hlog';
 import WarehouseController from '../warehouse.controller';
@@ -78,7 +78,11 @@ class WarehousePartNumberController extends WarehouseController {
     }
 
     isReadOnly() {
-        return this.readOnly || (this.domain.currentSelectedRecord && (this.domain.currentSelectedRecord.rstatus === 'I' || (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit)));
+        let screenIsReadOnly =  this.readOnly;
+        if (!screenIsReadOnly && !this.domain.newRecord && this.domain.currentSelectedRecord) {
+            screenIsReadOnly = (this.domain.currentSelectedRecord.rstatus === 'I' || (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit));
+        }
+        return screenIsReadOnly;
     }
 
     getListGridConfig(self) {

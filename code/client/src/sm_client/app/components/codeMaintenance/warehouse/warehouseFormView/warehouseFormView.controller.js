@@ -1,4 +1,4 @@
-// LINT_TAG CB8D5877EC54AB4D467F37D93D0D0B5FCEAED66A95B398DEC5BE6CCB4B5ADED
+// LINT_TAG 28C9888CDDBC458229D7FD43299428F4BFCBACFCDD8CF246678B8A076784762B
 'use strict';
 import $log from 'hlog';
 import WarehouseController from '../warehouse.controller';
@@ -45,6 +45,8 @@ class WarehouseFormViewController extends WarehouseController {
         });
 
         $scope.$on('CREATE_WAREHOUSE_RECORD', function (event, arg) {
+            self.domain.recordEdited = true;
+            self.domain.saveDataDisable = false;
             self.changeRecordTo(newWarehouseRecord);
         });
 
@@ -167,7 +169,11 @@ class WarehouseFormViewController extends WarehouseController {
     }
 
     isReadOnly() {
-        return this.readOnly || (this.domain.currentSelectedRecord && (this.domain.currentSelectedRecord.rstatus === 'I' || (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit)));
+        let screenIsReadOnly =  this.readOnly;
+        if (!screenIsReadOnly && !this.domain.newRecord && this.domain.currentSelectedRecord) {
+            screenIsReadOnly = (this.domain.currentSelectedRecord.rstatus === 'I' || (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit));
+        }
+        return screenIsReadOnly;
     }
 
     getMrpTypeListoforCurrentBU() {

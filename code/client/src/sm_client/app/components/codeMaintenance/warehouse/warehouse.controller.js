@@ -1,4 +1,4 @@
-// LINT_TAG 872CEA7A38A563527482951A48B4DF83E8BF0FC1233563D3AF1C5AF81FA72244
+// LINT_TAG 7AF3D7C3C6A6913599B5C5437209D89D0319C5D3D505449D01ABA74FB17BB257
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -38,7 +38,7 @@ class WarehouseController extends ComponentController {
             this.domain.clear();
         }
         this.validateUnAuthorizedAccess("MDfrmWarehouse953", "NOT_AUTHORIZED");
-        this.readOnly = this.userData.menuAccessMap.MDfrmWarehouse953.accessType == 'E' ? false : true;
+        this.domain.readOnly = this.userData.menuAccessMap.MDfrmWarehouse953.accessType == 'E' ? false : true;
         this.showPartNumberRelation = (this.userData.businessUnitObj.enableWarehouseItemRel == 'T');
     }
 
