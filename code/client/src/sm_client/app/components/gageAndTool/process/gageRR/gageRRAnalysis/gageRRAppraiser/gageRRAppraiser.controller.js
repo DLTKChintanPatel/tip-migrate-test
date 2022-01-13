@@ -1,4 +1,4 @@
-// LINT_TAG 893FCC3FC7D5C801483413381C988503BFE1E048F6E8A49A5023D970392033C
+// LINT_TAG 76FA1F9DAEEA1A621C888A8347CF140DEAA855DE122F5D5D70D1732276CC6C52
 'use strict';
 import $log from 'hlog';
 import GageRRController from '../../gageRR.controller';
@@ -12,6 +12,7 @@ class GageRRAppraiserController extends GageRRController {
         this.location = $location;
         this.fromState = $stateParams.fromState;
         this.gageRRAppraiserService = gageRRAppraiserService;
+        // this.domain = gagerrdomain;
 
         if (!this.domain.recordCreationInProcess && this.domain.selectedListRow) {
             this.loadDetails();

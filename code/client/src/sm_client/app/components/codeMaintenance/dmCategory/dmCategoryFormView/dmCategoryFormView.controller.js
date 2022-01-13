@@ -1,4 +1,4 @@
-// LINT_TAG 25E56D2DB1B411EFE5890683428E8AC3AEAB4787AA67D9D780EA0D9AC199B6A5
+// LINT_TAG 658DCBE64E90D4C2064621584B1F57169DA35D08B3EED5AA7F28B60DBAEADB96
 'use strict';
 import $log from 'hlog';
 import DMCategoryController from './../dmCategory.controller';
@@ -503,6 +503,8 @@ class DMCategoryFormViewController extends DMCategoryController {
             //Focus current row
             this.currentRecordIndex = e.rowIndex;
             self.selectRow(e.data);
+            self.customEditField.approvalGroup = e.data.approvalGroup;
+            self.oldDataForCancel = angular.copy(e.data);
 
             //On double click enable, editing, check if its eligible to edit
             if (self.isReadOnly(self.domain.currentSelectedRecord)) {
@@ -575,12 +577,23 @@ class DMCategoryFormViewController extends DMCategoryController {
 
     newRecord() {
         this.formMode = this.enums.FROM_MODE_NEW;
+        // this.setFormNewMode();
         this.customEditField.approvalGroup = '';
         this.timeout(() => {
             this.setApprovalsEditModeBtnState();
         }, 0);
         let datagrid = getGridInstance(this.gridParameters.containerName);
-        datagrid.addRow();
+        const row = {
+            "dmCategory":        null,
+            "businessUnit":      null,
+            "dmCatToAprovalsPk": null,
+            "approvalGroup":     null,
+            "asmntOrder":        null,
+            "approvals":         'T',
+            "notification":      'T'
+        };
+        // datagrid.addRow();
+        this.gridData.push(row);
     }
 
     cancelChange() {
@@ -614,6 +627,14 @@ class DMCategoryFormViewController extends DMCategoryController {
             //because onRowUpdating will not fire bacase of custom edit template
             if (that.formMode == that.enums.FROM_MODE_EDIT) {
                 that.saveAprovalRecord()
+                    .done(() => {
+
+                    })
+                    .fail(() => {
+                        datagrid.editRow(this.currentRecordIndex);
+                    });
+            } else {
+                that.saveAprovalRecord(this.customEditField)
                     .done(() => {
 
                     })
