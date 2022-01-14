@@ -1,4 +1,4 @@
-// LINT_TAG 32FD41119DF18FDCFE68A639469A5B9D72B18731F6829CC42C277F382229CE2
+// LINT_TAG 97C1476C170299E5D85EE1BD74F0F76237B5BC6E9A9685FE479227A8E41073EE
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -3478,6 +3478,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
         angular.element('#partNumberQuery').modal('hide');
         this.chProductComplaint.product.partNumber = selectedRow[0].partNumber;
         this.chProductComplaint.product.partDescription = selectedRow[0].partDesc;
+        this.loadPartNumberDetails();
         this.dataModified();
     }
 
