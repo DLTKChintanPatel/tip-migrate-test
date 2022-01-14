@@ -1,4 +1,4 @@
-// LINT_TAG C9D741E5133B9EA449BB4426676FE64E037CBB030552881E2DB0812DEBBB7D73
+// LINT_TAG 52B92C736020127859DE618BD1014F82B5815B021EA925FC4B74EFD0DC4610E2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2885,7 +2885,7 @@ public class GageAndToolService {
 
                     //Updateing GT_MASTER
                     oldGtMaster.setToolNumRev(oldGtMaster.getToolNumRev() + 1);
-                    GtType gtType = toolDAO.getGtType(oldGtMaster.getGtype(), businessUnitList);
+                    GtType gtType = gtTypeDao.getGtType(oldGtMaster.getGtype(), oldGtMaster.getBusinessUnit(), businessUnitList);
                     if("Uses".equalsIgnoreCase(oldGtMaster.getFrequencyType()) && gtType != null && ("T".equalsIgnoreCase(gtType.getCalculateToolUsage()) || "B".equalsIgnoreCase(gtType.getCalculateToolUsage()))) {
                         oldGtMaster.setTotalNumUses(oldGtMaster.getTotalNumUses() + 1);
                         oldGtMaster.setCalUses(oldGtMaster.getCalUses() + 1);
