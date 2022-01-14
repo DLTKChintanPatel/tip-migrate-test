@@ -1,4 +1,4 @@
-// LINT_TAG E3FF3DCFD1DB4FC4443CB323DCDCD2A117824DDFDBD85086E21912F791BFA1F8
+// LINT_TAG 73D18717A7DE23807A59CAE020D834D8020600D2375111F5177F5923C8265741
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -17,6 +17,7 @@ class RiFaiController extends ComponentController {
         this.timeout = $timeout;
 
         this.$state = $state;
+        this.$scope = $scope;
 
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();

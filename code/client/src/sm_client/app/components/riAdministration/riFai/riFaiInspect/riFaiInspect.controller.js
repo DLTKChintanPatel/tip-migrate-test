@@ -1,4 +1,4 @@
-// LINT_TAG 882B7EB2A8EB36C9D819945391A6266CACB237FF31A1A29DBE4C90C12032A749
+// LINT_TAG 3C37B42DF10DFFA336433B6D5358391AC50388CA7F0CF732E2805116734340B2
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../grid/grid.controller';
@@ -147,6 +147,7 @@ class RiFaiInspectController extends RiFaiController {
         }
         this.noReview = this.domain.currentRecord.faiComplete == 'T' ? false : true;
         self.initAttachmentBars();
+        this.domain.setCurrentModified();
     }
 
     initAttachmentBars () {
@@ -510,6 +511,7 @@ class RiFaiInspectController extends RiFaiController {
     changeState () {
         this.domain.currentModified = false;
         angular.element( '#warnOnUnSavedData' ).modal( 'hide' );
+        this.$scope.$broadcast('FAI_RECORD_CHANGED');
         if ( this.goingToStateWithoutSaving ) {
             this.$state.go( this.goingToStateWithoutSaving, {} );
         }
