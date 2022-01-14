@@ -1,4 +1,4 @@
-// LINT_TAG 9938EE48688E0FE2A423352396804297BE466748F7435A1826FD003B52F76320
+// LINT_TAG 16F050D6E55265ABEB5EFAD0CEAD940A7E4C9BE8E7013E47FB01D5920809527E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -4063,7 +4063,7 @@ public class InspectionDAO extends BaseDAO {
         }
 
         if(!isNullorEmpty(request.getUseAsSamp())) {
-            sql.append(" AND IP_SAMP_LEVEL.USER_AS_SAMP = :useAsSamp ");
+            sql.append(" AND IP_SAMP_LEVEL.USE_AS_SAMP = :useAsSamp ");
         }
         sql.append(" AND (IP_SAMP_LEVEL.R_STATUS IS NULL OR IP_SAMP_LEVEL.R_STATUS = 'A')  ");
 
