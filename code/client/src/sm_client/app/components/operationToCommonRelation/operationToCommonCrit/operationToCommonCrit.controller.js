@@ -1,4 +1,4 @@
-// LINT_TAG 8358999732F10F5669762E7F1EA4A7C441DB1895F29BE88F112D2DB04299634E
+// LINT_TAG EA91B6C4DCACC635FAEF3DE5E776D7DFDB65AF383E43408E602405F43084DF2
 'use strict';
 import $log from 'hlog';
 import OperationToCommonRelation from '../operationToCommonRelation.controller';
@@ -152,7 +152,7 @@ class OperationToCommonCritController extends OperationToCommonRelation {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit && !self.screenIsViewOnly) {
+                        if (options.data.isNew && options.data.businessUnit == self.userData.businessUnit && !self.screenIsViewOnly) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openCommonCritGridFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
@@ -169,7 +169,7 @@ class OperationToCommonCritController extends OperationToCommonRelation {
                                     self.relationDataEdited = true;
                                 },
                             });
-                        if (options.data.businessUnit == self.userData.businessUnit && !self.screenIsViewOnly) {
+                        if (options.data.isNew && options.data.businessUnit == self.userData.businessUnit && !self.screenIsViewOnly) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openCommonCritGridFindForm(${options.rowIndex})">`;
@@ -256,6 +256,9 @@ class OperationToCommonCritController extends OperationToCommonRelation {
             }
             if (row.column && row.column.dataField && (row.column.dataField == 'revisedBy' || row.column.dataField == 'dateRevised' || row.column.dataField == 'originatingBusinessUnit' ||
             row.column.dataField == 'businessUnit' || row.column.dataField == 'critDesc')) {
+                row.cancel = true;
+            }
+            if (row.column && row.column.dataField && row.column.dataField == 'criteriaCode' && !this.currentSelectedRecord.isNew) {
                 row.cancel = true;
             }
         };
