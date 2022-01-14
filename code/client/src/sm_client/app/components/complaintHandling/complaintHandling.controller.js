@@ -1,4 +1,4 @@
-// LINT_TAG 9C26C9BBBD0F8C8A25F155C59AC16A10CA7B6737018E42B0268EAD4357E064E6
+// LINT_TAG 290FBD8DE136611C78D7F2C0C9ECA045297DDEC6E5643151ADB2701AFECD1A2F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1530,8 +1530,7 @@ class ComplaintHandlingController extends ComponentController {
                         e.editorOptions.disabled = true;
                     }
                 } else if (e.dataField === 'subscriptionIdent') {
-                    if (this.domain.getPwadmin().allowSubscribeOwnLogin !== 'T' &&
-                        this.domain.getPwadmin().allowSubscribeAllLogin !== 'T') {
+                    if (!this.isAllowedToEditSubscriptionIdent(e)) {
                         e.editorOptions.disabled = true;
                     } else {
                         e.editorElement.addClass('uppercase');
@@ -3140,6 +3139,12 @@ class ComplaintHandlingController extends ComponentController {
                 this.scope.$broadcast('CUSTOM_DATE_TIME_MODIFIED');
             }
         }
+    }
+
+    isAllowedToEditSubscriptionIdent(e) {
+        let loginId = lodash.get(e, 'row.data.loginId');
+        return this.domain.getPwadmin().allowSubscribeAllLogin == 'T' ||
+            (this.domain.getPwadmin().allowSubscribeOwnLogin == 'T' && loginId == this.userData.loginId);
     }
 }
 
