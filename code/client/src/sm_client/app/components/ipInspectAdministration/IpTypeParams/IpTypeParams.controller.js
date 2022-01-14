@@ -1,4 +1,4 @@
-// LINT_TAG 6E59CE58FC1213BC6DE8E8D10843E95E0BC8BFA7FD24E70BCF3EAB9224007A3
+// LINT_TAG 7141E40C35EB73EAEA1E4217F94825FCDF7A5EAEFCBC0BBBD083ED809B4932F7
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -131,6 +131,14 @@ class IpTypeParamsController extends ComponentController {
         cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             this.resetFlags();
             this.domain.selectedListRow = angular.copy(this.domain.originalRecord);
+            let rowIndex = this.domain.currentGridResults.findIndex(row => row.ipTypePk == this.domain.selectedListRow.ipTypePk);
+            if (rowIndex > -1) {
+                this.domain.currentGridResults[rowIndex] = this.domain.selectedListRow;
+            }
+            rowIndex = this.domain.ipTypeParamsGridData.findIndex(row => row.ipTypePk == this.domain.selectedListRow.ipTypePk);
+            if (rowIndex > -1) {
+                this.domain.ipTypeParamsGridData[rowIndex] = this.domain.selectedListRow;
+            }
             this.domain.localizationService.cancelChanges();
             this.ipTypeParamsScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
             this.ipTypeParamsScope.$broadcast( 'RECORD_CHANGED_CHILD' );
