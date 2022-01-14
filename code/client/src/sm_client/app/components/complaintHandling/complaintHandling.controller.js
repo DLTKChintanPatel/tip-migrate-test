@@ -1,4 +1,4 @@
-// LINT_TAG D641594C102FAC35BAB9070A1A5AF033573B3C30AF523B8049139D8D2A5CB8B
+// LINT_TAG 9C26C9BBBD0F8C8A25F155C59AC16A10CA7B6737018E42B0268EAD4357E064E6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -942,7 +942,7 @@ class ComplaintHandlingController extends ComponentController {
         });
     }
 
-    setRecord(record, scope) {
+    setRecord(record, scope, skipBroadcast) {
         if (record) {
             this.domain.relatedChTypeAllowsEdit = this.getChTypeAllowEdit(this);
             this.domain.setSelectedListRow(record);
@@ -965,7 +965,9 @@ class ComplaintHandlingController extends ComponentController {
                         this.setHeaderInfo(data.data.chRecord, scope);
                         this.domain.setChType(data.data.chRecord.chType);
                         this.domain.chTypeObject = data.data.chTypeObject;
-                        this.chscope.$broadcast('CH_RECORD_CHANGED');
+                        if (!skipBroadcast) {
+                            this.chscope.$broadcast('CH_RECORD_CHANGED');
+                        }
                     }
                 });
         }

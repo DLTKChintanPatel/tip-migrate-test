@@ -1,4 +1,4 @@
-// LINT_TAG 90508148F2B2C65F30498E6635D7C12E4C1B7AB0EF6FC0A7272243A5B5D9F847
+// LINT_TAG 50FBB2A97D6FF1CFC3CC41504FA4547C617E25590F246DC69CB99E4F5B343583
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -664,7 +664,11 @@ class ChListController extends ComplaintHandlingController {
         }
         let dataGrid = getGridInstance(this.chListGridContainer);
         if (dataGrid) {
-            dataGrid.selectRows(this.domain.selectedListRow, false);
+            if (this.domain.selectedRows && this.domain.selectedRows.length > 1) {
+                dataGrid.selectRows(this.domain.selectedRows, false);
+            } else {
+                dataGrid.selectRows(this.domain.selectedListRow, false);
+            }
             this.domain.selectedRows = dataGrid.getSelectedRowsData();
             this.domain.rowCount = (this.domain.selectedRows ? this.domain.selectedRows.length : 0);
             if (this.oldChRecordIndex != this.domain.currentChRecordIndex) {
