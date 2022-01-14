@@ -1,4 +1,4 @@
-// LINT_TAG 50FBB2A97D6FF1CFC3CC41504FA4547C617E25590F246DC69CB99E4F5B343583
+// LINT_TAG 6223471A3B6502E80A04EF91F61DE4C57E2306EB7FF1A274C40C00127EC6CE82
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -403,7 +403,7 @@ class ChListController extends ComplaintHandlingController {
             self.setPhysAcctButtons(e);
             self.domain.selectedRows = e.selectedRowsData;
             self.domain.rowCount = (self.domain.selectedRows ? self.domain.selectedRows.length : 0);
-            self.setRecord((self.domain.getCurrentGridResults()[self.domain.currentChRecordIndex]), self.parentScope);
+            self.setRecord((self.domain.getCurrentGridResults()[self.domain.currentChRecordIndex]), self.parentScope, true);
         };
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
