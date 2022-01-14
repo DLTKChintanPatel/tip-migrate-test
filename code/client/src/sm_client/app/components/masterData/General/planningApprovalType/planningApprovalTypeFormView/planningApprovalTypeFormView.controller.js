@@ -1,4 +1,4 @@
-// LINT_TAG 6AA911084CC417B100362FA15B5AC18B3A10C81DACFB189AE44F56E32FF45053
+// LINT_TAG F1DD4441B45B52D07630AB03F7983C410CDD9A7521F4E51834820BAA838B0472
 'use strict';
 import $log from 'hlog';
 import PlanningApprovalTypeController from './../planningApprovalType.controller';
@@ -726,7 +726,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
 
         if (this.visibleItems.length > 1) {
             this.disableBtn = {
-                "New": this.isReadOnly() || this.currentSelectedRecord.rStatus == "I",
+                "New": this.isReadOnly() || this.currentSelectedRecord.rStatus == "I" || (this.domain.formMode == this.enums.FROM_MODE_NEW),
 
                 "Delete": (this.visibleItems.length == 0)
                     || (this.currentRecordIndex == -1)
@@ -737,7 +737,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
             };
         } else {
             this.disableBtn = {
-                "New": this.isReadOnly(this.currentSelectedRecord) || (this.currentSelectedRecord && this.currentSelectedRecord.rStatus == "I"),
+                "New": this.isReadOnly(this.currentSelectedRecord) || (this.currentSelectedRecord && this.currentSelectedRecord.rStatus == "I") || (this.domain.formMode == this.enums.FROM_MODE_NEW),
 
                 "Delete": (this.visibleItems.length == 0)
                     || (this.currentRecordIndex == -1)
