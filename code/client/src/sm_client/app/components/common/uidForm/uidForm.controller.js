@@ -1,4 +1,4 @@
-// LINT_TAG 6316145E790D84DE1C846BB879A97F5F0B73FB57B0C1AE6775646FF582869206
+// LINT_TAG 8F27197EE3792AE4AAD6678698CCDF2DE6E10C18AC4B1FBCBA90E6E7ACAD7AFB
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -31,10 +31,9 @@ class UidFormController {
         this.gVendorSitesList = [];
         this.form.gVendorSites = {};
         this.viewOnly = false;
-        this.isScreenViewOnly = false;
     }
 
-    initialize (rows, allowConfirm, fromModule, riSupplier, riSiteCode) {
+    initialize (rows, allowConfirm, fromModule, riSupplier, riSiteCode, isScreenViewOnly) {
         this.form = {};
         this.userData = this.dataService.getUser().getUserData();
         if (!this.serialNumberListGridConfig) {
@@ -67,7 +66,7 @@ class UidFormController {
         this.form.whoUidConfirmed = null;
         this.form.dateUidConfirmed = null;
         this.savedRow = [];
-        this.viewOnly = (rows && rows[0] && rows[0].isViewOnly) ? true : false;
+        this.viewOnly = isScreenViewOnly || (rows && rows[0] && rows[0].isViewOnly);
         if (this.fromModule == 'RI') {
             this.getSupplier();
         }
@@ -584,8 +583,7 @@ class UidFormController {
 export function openUidForm(pageScope, rows, allowConfirm = true, fromModule = null, riSupplier = null, riSiteCode = null, isScreenViewOnly = false) {
     angular.element('#uidForm').modal('show');
     parentScope = pageScope;
-    childScope.isScreenViewOnly = isScreenViewOnly;
-    childScope.initialize(rows, allowConfirm, fromModule, riSupplier, riSiteCode);
+    childScope.initialize(rows, allowConfirm, fromModule, riSupplier, riSiteCode, isScreenViewOnly);
 }
 
 export default UidFormController;
