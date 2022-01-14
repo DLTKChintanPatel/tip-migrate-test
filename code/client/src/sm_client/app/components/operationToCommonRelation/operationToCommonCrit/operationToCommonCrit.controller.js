@@ -1,4 +1,4 @@
-// LINT_TAG EA91B6C4DCACC635FAEF3DE5E776D7DFDB65AF383E43408E602405F43084DF2
+// LINT_TAG F2B9DDA0D4023480669962A7976FD7C86BB66F81FAEDCB1867B8F7985DA17615
 'use strict';
 import $log from 'hlog';
 import OperationToCommonRelation from '../operationToCommonRelation.controller';
@@ -22,11 +22,10 @@ class OperationToCommonCritController extends OperationToCommonRelation {
         this.userData = this.dataService.getUser().getUserData();
         this.queryInactiveCriterias = false;
 
-        this.screenIsViewOnly = false;
-        if (this.domain.accessType == "V") {
-            this.screenIsViewOnly = true;
-        } else {
+        if (this.domain.accessType == "E") {
             this.screenIsViewOnly = false;
+        } else {
+            this.screenIsViewOnly = true;
         }
 
         this.originalGridData = [];
