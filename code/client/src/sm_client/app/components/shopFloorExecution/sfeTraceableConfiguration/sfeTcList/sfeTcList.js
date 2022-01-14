@@ -1,3 +1,4 @@
+// LINT_TAG A4D0778E4B8C84D554AA62D9C15AA4D6B77FB4B00705ED663025982B2C6981ED
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -30,7 +31,10 @@ let tcList = angular.module( 'sfeTcList', [
 
         $stateProvider
             .state( 'app.shopfloorexecution.sfetraceableconfiguration.sfetclist', {
-                "url":      '/sfetclist',
+                "url":    '/sfetclist',
+                "params": {
+                    "accessType": null
+                },
                 "template": '<sfetclist></sfetclist>'
             } );
     } )

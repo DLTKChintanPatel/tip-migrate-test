@@ -1,4 +1,4 @@
-// LINT_TAG A39E29C09D53A7388D4486D51A300401857B81B89861ED20A66A55F58859F633
+// LINT_TAG B588A03191C45EB38FBB50B9895A1487565B38C045BF0EF4E79C668E6BF4916F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -25,7 +25,14 @@ class TcListController extends TraceableConfigurationController {
         this.tcCompletionApprovalGridContainer = this.enums.TC_LIST_GRID_CONTAINER;
         this.tcCompletionApprovalGridGenericName = this.enums.TC_LIST_GRID_GENERIC_NAME;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.isScreenViewOnly = this.userData.menuAccessMap.SNfrmSnConfiguration5.accessType != "E";
+
+        if ($stateParams && $stateParams.accessType) {
+            this.domain.accessType = $stateParams.accessType;
+        } else if (!this.domain.accessType) {
+            this.domain.accessType = this.userData.menuAccessMap.SNfrmSnConfiguration5.accessType;
+        }
+
+        this.isScreenViewOnly = this.domain.accessType != "E";
         this.traceableConfigurationService = traceableconfigurationservice;
         this.needListRefresh = false;
 
@@ -43,10 +50,6 @@ class TcListController extends TraceableConfigurationController {
             this.openTcCompletionApprovalModal();
         } else {
             this.domain.tcCompletionApprovalGridData = [];
-        }
-
-        if ($stateParams && $stateParams.accessType) {
-            this.domain.accessType = $stateParams.accessType;
         }
 
         //user to navigate between Traceable Configuration records using the navigation function
