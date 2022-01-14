@@ -1,4 +1,4 @@
-// LINT_TAG 1864439A745DCF037817D050979949C86983F343632B9520091FA24F4D97CAE
+// LINT_TAG 45342E1A684F10AA2D79359CF5BF4BA95F7721F9DA53F66F47B3BAC5BBF757EC
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GPlanningApprovalType;
@@ -122,6 +122,14 @@ public class GPlanningApprovalTypeDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.LIKE, "planningApprovalType", planningApprovalType));
         GPlanningApprovalType response = querySingle(GPlanningApprovalType.class, conditions);
+        return response;
+    }
+
+    public List<GPlanningApprovalType> getGPlanningApprovalTypeList(String planningApprovalType, List<String> businessUnit){
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.LIKE, "planningApprovalType", planningApprovalType));
+        List<GPlanningApprovalType> response = queryList(GPlanningApprovalType.class, conditions);
         return response;
     }
 
