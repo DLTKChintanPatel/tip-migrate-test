@@ -21,7 +21,7 @@
         <div class="row">
             <div class="col-md-6">
                 <label>{{vm.vari[0].SEQUENCE_NUMBER}}</label>&nbsp;
-                <input type="text" validate-number class="form-control" ng-model="vm.domain.sequenceQuery"
+                <input type="text" validate-number class="form-control" ng-model="vm.domain.sequenceQuery" max="9999999999"
                 ng-focus="vm.helpModalListener(vm.vari[0].SEQUENCE_NUMBER, 'Sequence_Number', 'd8110f1ad8107ed6fc472ec20eddcac0e26cd8c40fe4525d52388d583e53abdd:1')" >
             </div>
         </div>
