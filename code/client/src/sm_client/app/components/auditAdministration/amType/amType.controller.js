@@ -1,8 +1,9 @@
-// LINT_TAG A8F4738360C6B79D01565E861398C9567E5DA7BE08AC3A3650EF61EDE186DC8B
+// LINT_TAG 9AEA0D262A636A3D276834CA85E403C0C66D7A0247727525D1A64AF87BF3FD1C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
+import lodash from 'lodash';
 
 class AmTypeController extends ComponentController {
     constructor(name, amTypeService, dataService, $state, amTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -20,11 +21,7 @@ class AmTypeController extends ComponentController {
 
         this.domain.allAttachmentBarSettings = [];
 
-        if (this.userData && this.userData.menuAccessMap && this.userData.menuAccessMap.AMfrmAmType472 && this.userData.menuAccessMap.AMfrmAmType472.accessType && this.domain.currentSelectedRecord && (this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit)) {
-            this.isScreenReadOnly = this.userData.menuAccessMap.AMfrmAmType472.accessType == 'E' ? false : true;
-        } else {
-            this.isScreenReadOnly = true;
-        }
+        this.setScreenAccess();
         this.domain.isScreenReadOnly = this.isScreenReadOnly;
 
         let self = this;
@@ -57,8 +54,10 @@ class AmTypeController extends ComponentController {
     }
 
     setScreenAccess() {
-        if (this.userData && this.userData.menuAccessMap && this.userData.menuAccessMap.AMfrmAmType472 && this.userData.menuAccessMap.AMfrmAmType472.accessType && this.domain.currentSelectedRecord && (this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit)) {
-            this.isScreenReadOnly = this.userData.menuAccessMap.AMfrmAmType472.accessType == 'E' ? false : true;
+        let menuItemAccess = lodash.get(this, "userData.menuAccessMap.AMfrmAmType472.accessType", "N");
+        let currentSelectedRecordBu = lodash.get(this, "domain.currentSelectedRecord.businessUnit", null);
+        if (menuItemAccess == "E" && !this.domain.showHistory && currentSelectedRecordBu == this.userData.businessUnit) {
+            this.isScreenReadOnly = false;
         } else {
             this.isScreenReadOnly = true;
         }
