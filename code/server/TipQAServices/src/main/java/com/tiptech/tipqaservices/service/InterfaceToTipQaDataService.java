@@ -6363,17 +6363,21 @@ public class InterfaceToTipQaDataService {
 
             List<GHostTransDisp> gHostTransDispList = stgReceiverDAO.getGHostTransDispList(
                     stgReceiver.getParentTransactionId(), businessUnit);
-            for (GHostTransDisp gHostTransDisp : gHostTransDispList) {
-                if(riRecordsByReceiverNum.get(gHostTransDisp.getQaOrderNumber()) == null || (riRecordsByReceiverNum.get(gHostTransDisp.getQaOrderNumber()) != null && "W".equals(riRecordsByReceiverNum.get(gHostTransDisp.getQaOrderNumber()).getInspStatus()))) {
-                    gHostTransDisp.setHostOrderNumber(stgReceiver.getHostOrderNumber());
-                    session.update(gHostTransDisp);
+            if(gHostTransDispList != null && !gHostTransDispList.isEmpty()) {
+                for (GHostTransDisp gHostTransDisp : gHostTransDispList) {
+                    if(riRecordsByReceiverNum.get(gHostTransDisp.getQaOrderNumber()) == null || (riRecordsByReceiverNum.get(gHostTransDisp.getQaOrderNumber()) != null && "W".equals(riRecordsByReceiverNum.get(gHostTransDisp.getQaOrderNumber()).getInspStatus()))) {
+                        gHostTransDisp.setHostOrderNumber(stgReceiver.getHostOrderNumber());
+                        session.update(gHostTransDisp);
+                    }
                 }
             }
 
             List<GHostTransDeliver> gHostTransDeliverList = stgReceiverDAO.getHostTransDeliverList(
                     stgReceiver.getParentTransactionId(), businessUnit);
-            for (GHostTransDeliver gHostTransDeliver : gHostTransDeliverList) {
-                session.delete(gHostTransDeliver);
+            if(gHostTransDeliverList != null && !gHostTransDeliverList.isEmpty()) {
+                for (GHostTransDeliver gHostTransDeliver : gHostTransDeliverList) {
+                    session.delete(gHostTransDeliver);
+                }
             }
             tx.commit();
 
