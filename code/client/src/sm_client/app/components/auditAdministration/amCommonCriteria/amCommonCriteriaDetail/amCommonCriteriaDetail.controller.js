@@ -1,4 +1,4 @@
-// LINT_TAG 71E49412893C72F22AB8D26D7F332FF93B2B64FF7F32E21DDFC9B14F5FEB38F3
+// LINT_TAG 4B5BAA70FA99DFDA15CAF87E02ACFDE784EB5AB16E1D0D1057ADEF8369C70963
 'use strict';
 import $log from 'hlog';
 import AmCommonCriteriaController from '../amCommonCriteria.controller';
@@ -295,7 +295,7 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
     }
 
     dataChanged () {
-        if ( !this.dataLoading && !this.domain.isScreenReadOnly ) {
+        if (!this.dataLoading) {
             this.isDataModified = true;
             this.markRecordChanged();
             this.domain.saveDataDisable = false;
