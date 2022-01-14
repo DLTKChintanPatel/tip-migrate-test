@@ -1,4 +1,4 @@
-// LINT_TAG 658DCBE64E90D4C2064621584B1F57169DA35D08B3EED5AA7F28B60DBAEADB96
+// LINT_TAG DAD8D010DD501A384F9D5F63AEC46E3F4C057C493F6C2AA6A3FE33324FA74BC4
 'use strict';
 import $log from 'hlog';
 import DMCategoryController from './../dmCategory.controller';
@@ -577,7 +577,6 @@ class DMCategoryFormViewController extends DMCategoryController {
 
     newRecord() {
         this.formMode = this.enums.FROM_MODE_NEW;
-        // this.setFormNewMode();
         this.customEditField.approvalGroup = '';
         this.timeout(() => {
             this.setApprovalsEditModeBtnState();
@@ -634,13 +633,7 @@ class DMCategoryFormViewController extends DMCategoryController {
                         datagrid.editRow(this.currentRecordIndex);
                     });
             } else {
-                that.saveAprovalRecord(this.customEditField)
-                    .done(() => {
-
-                    })
-                    .fail(() => {
-                        datagrid.editRow(this.currentRecordIndex);
-                    });
+                that.saveAprovalRecord(this.customEditField);
             }
         });
     }
