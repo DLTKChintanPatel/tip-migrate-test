@@ -1,4 +1,4 @@
-// LINT_TAG 90508148F2B2C65F30498E6635D7C12E4C1B7AB0EF6FC0A7272243A5B5D9F847
+// LINT_TAG 6223471A3B6502E80A04EF91F61DE4C57E2306EB7FF1A274C40C00127EC6CE82
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -403,7 +403,7 @@ class ChListController extends ComplaintHandlingController {
             self.setPhysAcctButtons(e);
             self.domain.selectedRows = e.selectedRowsData;
             self.domain.rowCount = (self.domain.selectedRows ? self.domain.selectedRows.length : 0);
-            self.setRecord((self.domain.getCurrentGridResults()[self.domain.currentChRecordIndex]), self.parentScope);
+            self.setRecord((self.domain.getCurrentGridResults()[self.domain.currentChRecordIndex]), self.parentScope, true);
         };
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
@@ -664,7 +664,11 @@ class ChListController extends ComplaintHandlingController {
         }
         let dataGrid = getGridInstance(this.chListGridContainer);
         if (dataGrid) {
-            dataGrid.selectRows(this.domain.selectedListRow, false);
+            if (this.domain.selectedRows && this.domain.selectedRows.length > 1) {
+                dataGrid.selectRows(this.domain.selectedRows, false);
+            } else {
+                dataGrid.selectRows(this.domain.selectedListRow, false);
+            }
             this.domain.selectedRows = dataGrid.getSelectedRowsData();
             this.domain.rowCount = (this.domain.selectedRows ? this.domain.selectedRows.length : 0);
             if (this.oldChRecordIndex != this.domain.currentChRecordIndex) {
