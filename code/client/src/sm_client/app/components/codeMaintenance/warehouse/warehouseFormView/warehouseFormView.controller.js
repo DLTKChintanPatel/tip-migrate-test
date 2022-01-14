@@ -1,4 +1,4 @@
-// LINT_TAG 28C9888CDDBC458229D7FD43299428F4BFCBACFCDD8CF246678B8A076784762B
+// LINT_TAG A69684330885FC3AA00A08D90F427A982A8ED02B6FEC408F1611EAB91B9DD8D4
 'use strict';
 import $log from 'hlog';
 import WarehouseController from '../warehouse.controller';
@@ -169,7 +169,7 @@ class WarehouseFormViewController extends WarehouseController {
     }
 
     isReadOnly() {
-        let screenIsReadOnly =  this.readOnly;
+        let screenIsReadOnly =  this.domain.readOnly;
         if (!screenIsReadOnly && !this.domain.newRecord && this.domain.currentSelectedRecord) {
             screenIsReadOnly = (this.domain.currentSelectedRecord.rstatus === 'I' || (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit));
         }
