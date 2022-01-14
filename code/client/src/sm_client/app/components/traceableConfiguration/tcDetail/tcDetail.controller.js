@@ -1,4 +1,4 @@
-// LINT_TAG EBFD8A32C6BC3F8924DFCB7E14821B34B886B65C3225D43A08F53303568A436B
+// LINT_TAG 3F987BCF52F06F831EA69815D33D8D66719881A3CDE6A8586B25BA74D1B64358
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -4843,7 +4843,7 @@ class TcDetailController extends TraceableConfigurationController {
             row.whoUidConfirmed = row.whoConfirmed;
             this.findFormLoaded.uid = true;
             this.$timeout(() => {
-                openUidForm(this, [ row ], true);
+                openUidForm(this, [ row ], true, null, null, null, this.isScreenViewOnly);
             }, 0);
         } else {
             let dataGrid = getGridInstance(this.tcLowerLevelGridContainer);
@@ -4858,7 +4858,7 @@ class TcDetailController extends TraceableConfigurationController {
                 }
                 this.findFormLoaded.uid = true;
                 this.$timeout(() => {
-                    openUidForm(this, rows, true);
+                    openUidForm(this, rows, true, null, null, null, this.isScreenViewOnly);
                 }, 0);
             }
         }

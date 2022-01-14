@@ -1,4 +1,4 @@
-// LINT_TAG AFB46B40FEF1E34B4597B75364357D09E42D2A6EDDE00CCDA073676B02792766
+// LINT_TAG 6316145E790D84DE1C846BB879A97F5F0B73FB57B0C1AE6775646FF582869206
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -31,6 +31,7 @@ class UidFormController {
         this.gVendorSitesList = [];
         this.form.gVendorSites = {};
         this.viewOnly = false;
+        this.isScreenViewOnly = false;
     }
 
     initialize (rows, allowConfirm, fromModule, riSupplier, riSiteCode) {
@@ -580,9 +581,10 @@ class UidFormController {
     }
 }
 
-export function openUidForm(pageScope, rows, allowConfirm = true, fromModule = null, riSupplier = null, riSiteCode = null) {
+export function openUidForm(pageScope, rows, allowConfirm = true, fromModule = null, riSupplier = null, riSiteCode = null, isScreenViewOnly = false) {
     angular.element('#uidForm').modal('show');
     parentScope = pageScope;
+    childScope.isScreenViewOnly = isScreenViewOnly;
     childScope.initialize(rows, allowConfirm, fromModule, riSupplier, riSiteCode);
 }
 
