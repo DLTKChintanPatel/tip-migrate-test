@@ -1,4 +1,4 @@
-// LINT_TAG FCD1BF7ACAD8838BB773FA4ACC22434422EAB0F26111EB9C1CA222F33147949E
+// LINT_TAG D06C90C328D841572B2CC4188D59B53197886F2CDDEDEB154F09CB0DA7D2C0D2
 'use strict';
 import $log from 'hlog';
 import StandardDispositionController from '../standardDisposition.controller';
@@ -18,7 +18,7 @@ class StandardDispositionFormViewController extends StandardDispositionControlle
         this.record = {};
         this.memoTextEdited = false;
         this.standardDispositionAttachSettings = {
-            "isViewOnly":          false,
+            "isViewOnly":          !this.domain.currentSelectedRecord || this.record.rstatus == 'I' || this.domain.viewOnly,
             "moduleType":          "NC",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -30,7 +30,7 @@ class StandardDispositionFormViewController extends StandardDispositionControlle
         };
 
         this.dispositionDmAttachSettings = {
-            "isViewOnly":          false,
+            "isViewOnly":          !this.domain.currentSelectedRecord || this.record.rstatus == 'I' || this.domain.viewOnly,
             "moduleType":          "NC",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
