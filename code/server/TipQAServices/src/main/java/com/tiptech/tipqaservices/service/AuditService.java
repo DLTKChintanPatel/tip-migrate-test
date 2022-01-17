@@ -1,4 +1,4 @@
-// LINT_TAG BEC1CFF29EC0BA51617D748090F55D71B05AF5D4A7E1B0BE0FF33EAB85C0F7D
+// LINT_TAG F4D6D88EE1172D34BBCBF88E28EC7A3766C1AE7EA040A78AB372F8CE26442B15
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3674,12 +3674,12 @@ public class AuditService {
                         response.getAmType().setAmTypeExt(amTypeExt);
                         
                     }else{
+                        amType = auditDAO.getAmTypeWithoutRstatus(request.getAmType().getAuditTypeCode(), businessUnitList);
                         AmType saveType = new AmType();
                         AmTypeExt amTypeExt = new AmTypeExt();
-                        
+
                         BeanUtils.copyProperties(request.getAmType(), saveType);
                         BeanUtils.copyProperties(request.getAmType().getAmTypeExt(), amTypeExt,  PropertyHelper.getNullPropertyNames(request.getAmType().getAmTypeExt()));
-                        
                         saveType.setTypeRev(amType.getTypeRev()+ 1);
                         saveType.setRStatus("A");
                         saveType.setBusinessUnit(request.getBusinessUnit());

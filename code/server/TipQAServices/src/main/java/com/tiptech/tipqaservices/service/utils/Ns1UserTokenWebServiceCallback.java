@@ -6,7 +6,9 @@
  */
 package com.tiptech.tipqaservices.service.utils;
 
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.nio.charset.Charset;
 import javax.xml.soap.Name;
 import javax.xml.soap.SOAPElement;
 import javax.xml.soap.SOAPEnvelope;
@@ -16,12 +18,16 @@ import javax.xml.soap.SOAPHeaderElement;
 import javax.xml.soap.SOAPMessage;
 import javax.xml.soap.SOAPPart;
 import javax.xml.transform.TransformerException;
+
+import com.tiptech.tipqaservices.util.JwtTokenGenerator;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.ws.WebServiceMessage;
 import org.springframework.ws.client.core.WebServiceMessageCallback;
 import org.springframework.ws.soap.saaj.SaajSoapMessage;
 
 public class Ns1UserTokenWebServiceCallback implements WebServiceMessageCallback {
-    
+    final static Logger logger = LogManager.getLogger(Ns1UserTokenWebServiceCallback.class);
     private String username;
     private String password;
 
@@ -62,6 +68,8 @@ public class Ns1UserTokenWebServiceCallback implements WebServiceMessageCallback
 
             soapMessage.saveChanges();
             //soapMessage.writeTo(System.out);
+            logger.trace(getSoapMessageAsString(soapMessage));
+
         } catch (SOAPException soapException) {
             soapException.printStackTrace();
                 throw new RuntimeException("Ns1UserTokenWebServiceCallback", soapException);
@@ -71,5 +79,20 @@ public class Ns1UserTokenWebServiceCallback implements WebServiceMessageCallback
 
         }
     }
-    
+
+    public static String getSoapMessageAsString(SOAPMessage message) {
+
+        String result = "SOAPMessage is invalid.";
+        try {
+            final ByteArrayOutputStream os = new ByteArrayOutputStream();
+            message.writeTo(os);
+            os.close();
+            result =  new String(os.toByteArray(), Charset.forName("UTF-8"));
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return result;
+    }
+
+
 }

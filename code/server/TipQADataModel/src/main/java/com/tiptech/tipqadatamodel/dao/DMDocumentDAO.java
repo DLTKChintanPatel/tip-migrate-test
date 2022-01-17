@@ -1,4 +1,4 @@
-// LINT_TAG 5ABB9133A03B659D7E141A72816A745BEE7359D79ED90CBB5BE0F9E97FC7F41E
+// LINT_TAG 8A629E0C9E436DF4D6800B0F34AD2E8A9490F0202794670D9511B79919893412
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -389,9 +389,12 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append( " t.alw_view_exp_review_date_doc, \n" );
         sql.append( " r.document_stored_as, \n" );
         sql.append( " d.is_fill_in_template, \n");
-        sql.append( " dd.dm_status as latest_dm_status \n");
+        sql.append( " dd.dm_status as latest_dm_status, \n");
+        sql.append( " dd.parent_document, \n");
+        sql.append( " COALESCE(dcd.owned_by_parent, 'F') as OWNED_BY_PARENT \n");
         sql.append( "FROM DM_DOCUMENT_HIST d \n");
         sql.append( "inner join dm_document dd on dd.business_unit = d.business_unit and dd.dmsn = d.dmsn \n");
+        sql.append( "left join DM_CHILD_DOCS dcd on dcd.business_unit = d.business_unit and dcd.child_dmsn = d.dmsn and dcd.owned_by_parent = 'T'\n");
         if(req.isAuthenticated()) {
             sql.append("inner join dm_type t on t.dm_type_code = d.dm_type_code and (t.business_unit = d.business_unit OR t.BUSINESS_UNIT IN ( :businessUnitList )) \n");
         } else {
@@ -745,7 +748,8 @@ public class DMDocumentDAO extends BaseDAO {
             record.setDocumentStoredAs( (String) element[35] );
             record.setIsFillInTemplate( (String) element[36] );
             record.setLatestDmStatus( (String) element[37] );
-
+            record.setParentDocument(StringHelper.getStringValueFromQueryResult(element[38]));
+            record.setOwnedByParent(StringHelper.getStringValueFromQueryResult(element[39]));
             response.add( record );
         }
         return response;
@@ -2879,5 +2883,22 @@ public class DMDocumentDAO extends BaseDAO {
 
         int result = query.executeUpdate();
         return result;
+    }
+
+    public List<DmChildDocs> getDmOwningParentDocumentList(Session session, long childDmsn, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "childDmsn", childDmsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ownedByParent", "T"));
+        return queryList(DmChildDocs.class, conditions, session);
+    }
+
+    public boolean saveOrUpdateDmChildDocumentList(Session session, List <DmChildDocs> childDocs) throws Exception {
+        if (!isNull(childDocs) && !childDocs.isEmpty()) {
+            for (DmChildDocs childDoc : childDocs) {
+                saveOrUpdateDmChildDocument(session, childDoc);
+            }
+        }
+        return true;
     }
 }

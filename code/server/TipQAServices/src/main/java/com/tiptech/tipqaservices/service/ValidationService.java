@@ -1,4 +1,4 @@
-// LINT_TAG AA1AC1619A017738C53D1375D4265304291909A0836082DD24B37DAA3B562948
+// LINT_TAG 41485B93164846E0CA60ECB66496613C5F7C123B2C88AEFD5B16B7ABEEA8A7D8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,12 +31,12 @@ import com.tiptech.tipqadatamodel.dao.GtFedSupplyClassDAO;
 import com.tiptech.tipqadatamodel.dao.GtFedSupplyCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GtLocationDAO;
 import com.tiptech.tipqadatamodel.dao.GtPreventMaintenanceDAO;
-import com.tiptech.tipqadatamodel.dao.GtStatusDAO;
 import com.tiptech.tipqadatamodel.dao.GtStockRoomDAO;
 import com.tiptech.tipqadatamodel.dao.GtToolClassDAO;
 import com.tiptech.tipqadatamodel.dao.GtToolFamilyDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.LocationDAO;
+import com.tiptech.tipqadatamodel.dao.NotificationTemplateDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.PartCriticalityDAO;
 import com.tiptech.tipqadatamodel.dao.ProgramDAO;
@@ -149,10 +149,8 @@ import com.tiptech.tipqaservices.dto.TraceableConfigurationLotHeatCodeRequestDTO
 import com.tiptech.tipqaservices.dto.TraceableConfigurationLotHeatCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationPickListRequestDTO;
 import com.tiptech.tipqaservices.dto.UlLlDupCheckResponseDTO;
-import com.tiptech.tipqadatamodel.dao.NotificationTemplateDAO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
-import net.sf.saxon.om.Validation;
 import org.apache.commons.validator.EmailValidator;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -350,9 +348,6 @@ public class ValidationService {
     
     @Autowired
     private GageAndToolService gageAndToolService;
-    
-    @Autowired
-    private GtStatusDAO gtStatusDAO;
 
     @Autowired
     private DMCategoryDAO dmCategoryDAO;
@@ -3152,17 +3147,17 @@ public class ValidationService {
         if(reCalcCalibDueDateFromGtMaster && "T".equals(gtType.getCalDueOnRecalcStatus())){
             switch(transactionType){
                 case CHECK_OUT_EMPLOYEE:
-                    gtStatusCode = gtStatusDAO.getAssetStatus("OE", "A", businessUnits);
+                    gtStatusCode = gageAndToolService.getAssetStatus("OE", "A", businessUnits);
                     isDisplayMessage = "T".equals(gtStatusCode.getRecalcCalDueChkOutEmp());
                     statusCode = "OE";
                     break;
                 case CHECK_OUT_SUUPLIER:
-                    gtStatusCode = gtStatusDAO.getAssetStatus("OS", "A", businessUnits);
+                    gtStatusCode = gageAndToolService.getAssetStatus("OS", "A", businessUnits);
                     isDisplayMessage = "T".equals(gtStatusCode.getRecalcCalDueChkOutSup());
                     statusCode = "OS";
                     break;
                 case CHECK_OUT_TRANSFER:
-                    gtStatusCode = gtStatusDAO.getAssetStatus("TO", "A", businessUnits);
+                    gtStatusCode = gageAndToolService.getAssetStatus("TO", "A", businessUnits);
                     isDisplayMessage = "T".equals(gtStatusCode.getRecalcCalDueTransOut());
                     statusCode = "TO";
                     break;
@@ -3207,7 +3202,7 @@ public class ValidationService {
                 if(performCalibvalidation && gtMaster.getCalDueDate() != null) {
                     GtStatus gtStatusCode = new GtStatus();
                     if (gtMaster.getGtStatusCode() != null) {
-                        gtStatusCode = gtStatusDAO.getAssetStatus(gtMaster.getGtStatusCode(), "A", buList);
+                        gtStatusCode = gageAndToolService.getAssetStatus(gtMaster.getGtStatusCode(), "A", buList);
                     }
                     if (gtStatusCode.getRecalcCalDueChkOutEmp() != null && "T".equals(gtMaster.getRecalcCalDue()) && "T".equals(gtStatusCode.getRecalcCalDueChkOutEmp())) {
                         Long numberOfDays = gtMaster.getRecalcCalStatusDate() != null ? DateUtils.differenceInDays(gtMaster.getRecalcCalStatusDate(),currentDate) : 0;
@@ -3244,7 +3239,7 @@ public class ValidationService {
                 if(performCalibvalidation && gtMaster.getCalDueDate() != null) {
                     GtStatus gtStatusCode = new GtStatus();
                     if (gtMaster.getGtStatusCode() != null) {
-                        gtStatusCode = gtStatusDAO.getAssetStatus(gtMaster.getGtStatusCode(), "A", buList);
+                        gtStatusCode = gageAndToolService.getAssetStatus(gtMaster.getGtStatusCode(), "A", buList);
                     }
                     if (gtStatusCode.getRecalcCalDueChkOutSup() != null && "T".equals(gtMaster.getRecalcCalDue()) && "T".equals(gtStatusCode.getRecalcCalDueChkOutSup())) {
                         Long numberOfDays = gtMaster.getRecalcCalStatusDate() != null ? DateUtils.differenceInDays(gtMaster.getRecalcCalStatusDate(),currentDate) : 0;
@@ -3281,7 +3276,7 @@ public class ValidationService {
                 if(performCalibvalidation && gtMaster.getCalDueDate() != null) {
                     GtStatus gtStatusCode = new GtStatus();
                     if (gtMaster.getGtStatusCode() != null) {
-                        gtStatusCode = gtStatusDAO.getAssetStatus(gtMaster.getGtStatusCode(), "A", buList);
+                        gtStatusCode = gageAndToolService.getAssetStatus(gtMaster.getGtStatusCode(), "A", buList);
                     }
                     if (gtStatusCode.getRecalcCalDueTransOut() != null && "T".equals(gtMaster.getRecalcCalDue()) && "T".equals(gtStatusCode.getRecalcCalDueTransOut())) {
                         Long numberOfDays = gtMaster.getRecalcCalStatusDate() != null ? DateUtils.differenceInDays(gtMaster.getRecalcCalStatusDate(),currentDate) : 0;

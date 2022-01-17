@@ -1,4 +1,4 @@
-// LINT_TAG 91533552F2F67D38F19E92405F9D3C9B817811066A593EA707BB674D4FE6E306
+// LINT_TAG 1D7F96E1D08ACA89D915DD4C21894CB02B84CE220443963846F4914946597435
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -128,8 +128,8 @@ public class GPartGroupDAO {
                     partGroupClauseCodeRelationDTO.setBusinessUnit((String) queryResult[2]);
                     partGroupClauseCodeRelationDTO.setOrigBusinessUnit((String) queryResult[3]);
                     partGroupClauseCodeRelationDTO.setClauseDesc((String) queryResult[4]);
-                    partGroupClauseCodeRelationDTO.setClauseMtsn(((BigDecimal) queryResult[5]).longValue());
-                    partGroupClauseCodeRelationDTO.setAttachmentGrp(((BigDecimal) queryResult[6]).longValue());
+                    partGroupClauseCodeRelationDTO.setClauseMtsn( queryResult[5] != null ? ((BigDecimal) queryResult[5]).longValue() : 0L);
+                    partGroupClauseCodeRelationDTO.setAttachmentGrp( queryResult[6] != null ? ((BigDecimal) queryResult[6]).longValue() : 0L);
                     partGroupClauseCodeRelationDTOs.add(partGroupClauseCodeRelationDTO);
                 }
             }

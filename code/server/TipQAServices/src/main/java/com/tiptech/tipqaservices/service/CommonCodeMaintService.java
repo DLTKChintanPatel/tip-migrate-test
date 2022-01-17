@@ -1,4 +1,4 @@
-// LINT_TAG D107A43AB973A5B1172C1918AF752E659166C1C76264A32D341F189C8C3A11A9
+// LINT_TAG C8BF1476867FC9ED2C4223427C0CB9ADF3B71F30FBED23D6054439D186F64854
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2683,32 +2683,19 @@ public class CommonCodeMaintService {
         } else {
             businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         }
-        response.setProcessCodeList(processDAO.getProcessCodeList(
-                request.getProcessCode(),
-                request.getProcessDesc(),
-                request.getAppliesToAm(),
-                request.getAppliesToCa(),
-                request.getAppliesToIp(),
-                request.getAppliesToNcCreate(),
-                request.getAppliesToNcIdent(),
-                request.getAppliesToSr(),
-                request.getCustomerApproval(),
-                request.getProcessCategory(),
-                request.getProcessIntS(),
-                request.getProcessIntSRev(),
-                request.getProcessSRev(),
-                request.getProcessSpec(),
-                request.getSpecialProcess(),
-                request.getrStatus(),
-                businessUnits));
+        response.setProcessCodeList(processDAO.getProcessCodeList(request, businessUnits));
         return response;
     }
 
     public ProcessCodeUpdateResponseDTO updateSaveProcessCode(ProcessCodeUpdateRequestDTO request) throws Exception {
         ProcessCodeUpdateResponseDTO response = new ProcessCodeUpdateResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        GProcessCodes processCode = processDAO.getProcess(request.getProcessRecord().getProcessCode(), businessUnits);
-        if(processCode != null && request.isIsNew() == true) {
+        ProcessCodeListRequestDTO processCodeListRequestDTO = new ProcessCodeListRequestDTO();
+        processCodeListRequestDTO.setProcessCode(request.getProcessRecord().getProcessCode());
+        processCodeListRequestDTO.setrStatus("A");
+        List<GProcessCodes> processCodeList = processDAO.getProcessCodeList(processCodeListRequestDTO, businessUnits);
+
+        if(!processCodeList.isEmpty() && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_PROCESS_CODE");
         } else {
             if(request.getProcessRecord() != null) {
@@ -7355,8 +7342,8 @@ public class CommonCodeMaintService {
     public SaveUpdateGPlanningApprovalTypeResponseDTO saveUpdateGPlanningApprovalType(SaveUpdateGPlanningApprovalTypeRequestDTO request) throws SQLException {
         SaveUpdateGPlanningApprovalTypeResponseDTO response = new SaveUpdateGPlanningApprovalTypeResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        GPlanningApprovalType gPlanningApprovalType = planningApprovalTypeDAO.getGPlanningApprovalType(request.getApprovalType().getPlanningApprovalType(), businessUnitList);
-        if(gPlanningApprovalType != null && request.isIsNew()){
+        List<GPlanningApprovalType> gPlanningApprovalTypeList = planningApprovalTypeDAO.getGPlanningApprovalTypeList(request.getApprovalType().getPlanningApprovalType(), businessUnitList);
+        if(!gPlanningApprovalTypeList.isEmpty() && request.isIsNew()){
             response.setMessage("DUPLICATE_RECORD");
         } else {
             request.getApprovalType().setDateModified(dateUtils.getCurrentUTCDate());

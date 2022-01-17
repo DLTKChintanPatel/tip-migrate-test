@@ -13,6 +13,8 @@ DECLARE
   res NUMBER;
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
+  table_does_not_exist EXCEPTION;
+  PRAGMA EXCEPTION_INIT(table_does_not_exist, -942);
 BEGIN
   filename := 'o211206a';
   res := update_begin_step(filename, '10.0.0.16');
@@ -32,7 +34,7 @@ BEGIN
 		Execute Immediate 
         'ALTER TABLE GT_INVENTORY_TRANS ADD COMMENTS_MTSN NUMBER(10, 0)';
 	  EXCEPTION
-		WHEN column_exists THEN
+		WHEN table_does_not_exist OR column_exists THEN
 		  NULL;
 	  END;
     

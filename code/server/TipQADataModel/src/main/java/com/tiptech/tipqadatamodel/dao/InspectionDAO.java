@@ -1,4 +1,4 @@
-// LINT_TAG A92F92A430FA0A7DB8F3DB4866E3E3B33E05F0AA81FD9984661627B82670B9C2
+// LINT_TAG 16F050D6E55265ABEB5EFAD0CEAD940A7E4C9BE8E7013E47FB01D5920809527E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -4063,9 +4063,9 @@ public class InspectionDAO extends BaseDAO {
         }
 
         if(!isNullorEmpty(request.getUseAsSamp())) {
-            sql.append(" AND IP_SAMP_LEVEL.USER_AS_SAMP = :useAsSamp ");
+            sql.append(" AND IP_SAMP_LEVEL.USE_AS_SAMP = :useAsSamp ");
         }
-        sql.append(" AND (IP_SAMP_LEVEL.R_STATUS IS NULL OR IP_SAMP_LEVEL.R_STATUS = :rStatus)  ");
+        sql.append(" AND (IP_SAMP_LEVEL.R_STATUS IS NULL OR IP_SAMP_LEVEL.R_STATUS = 'A')  ");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());

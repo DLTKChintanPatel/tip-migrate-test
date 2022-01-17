@@ -1,4 +1,4 @@
-// LINT_TAG 6733B415D028AD58F2879A6FC3C458F65225FF275E43193E5016C759A64AFCFB
+// LINT_TAG 3D92E241A7232CB8A2B4B8094D1F4D63B000433AD1D214620902C62242E2C758
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -287,16 +287,13 @@ public class AuditDAO extends BaseDAO{
         return amRecordList; 
     }
     
-    public AmType getAmType(String amType, long typeRev, String businessUnit){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(AmType.class);
-        cr.add(Restrictions.eq("auditTypeCode", amType));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        if(typeRev > 0) {
-            cr.add(Restrictions.eq("typeRev", typeRev));
-        }
-        cr.addOrder(Order.desc("typeRev"));
-        List<AmType> amTypeList = cr.list();
+    public AmType getAmTypeWithoutRstatus(String amType, List<String> businessUnits){
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "auditTypeCode", amType));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        List<OrderCondition> orders = new ArrayList<>();
+        orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "typeRev"));
+        List<AmType> amTypeList = queryList(AmType.class, conditions,orders);
         if(amTypeList.isEmpty()) {
             return null;
         } else {
