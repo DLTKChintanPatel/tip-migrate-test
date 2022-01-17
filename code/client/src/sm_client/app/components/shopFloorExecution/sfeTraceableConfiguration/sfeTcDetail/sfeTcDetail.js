@@ -1,4 +1,4 @@
-// LINT_TAG 5D7394A7369ED51AF629D3E725CAAAE0B507B48688F890FF3E840DB683F33572
+// LINT_TAG C2EC9D6736BD2B4935583601532300A6B2A0B7C13AC3ADF4F3875910D6D2BCDE
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -39,7 +39,8 @@ let tcDetail = angular.module( 'sfeTcDetail', [
                     "partNumber": null,
                     "snSetup":    null,
                     "snPwadmin":  null,
-                    "ulsn":       null
+                    "ulsn":       null,
+                    "accessType": null
                 },
                 "template": '<sfetcdetail></sfetcdetail>'
             } );

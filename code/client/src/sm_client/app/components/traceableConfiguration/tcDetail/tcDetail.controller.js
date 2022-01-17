@@ -1,4 +1,4 @@
-// LINT_TAG 3F987BCF52F06F831EA69815D33D8D66719881A3CDE6A8586B25BA74D1B64358
+// LINT_TAG 93E2AFC2BFABB190E57CB17E99AFCF12B03AF12141053BC00904F14BDABF6771
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -911,10 +911,10 @@ class TcDetailController extends TraceableConfigurationController {
         if ( !this.userData.menuAccessMap.SNfrmSnConfiguration5 ) {
             this.warningMessage = this.vari[0].NOT_AUTHORIZED_TC_CONFIGURATION;
             this.$state.go( 'error', { "data": this.warningMessage } );
-        } else if ( this.userData.menuAccessMap.SNfrmSnConfiguration5.accessType == "E" ) {
+        } else if ( this.domain.accessType == "E" ) {
             this.isScreenViewOnly = false;
             this.userCanEditLower = !self.isScreenViewOnly && !this.configurationComplete;
-        } else if ( this.userData.menuAccessMap.SNfrmSnConfiguration5.accessType == "V" ) {
+        } else if ( this.domain.accessType == "V" ) {
             this.isScreenViewOnly = true;
             this.userCanEditLower = false;
         }

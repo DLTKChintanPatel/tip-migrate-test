@@ -1,4 +1,4 @@
-// LINT_TAG DE7D1CF5F502F528E9BA6C2E84146219BA823FECE50EEAA825EF3D0B3B1B5BF6
+// LINT_TAG C22FA427C9B52AB310D0067FF1F65387FD39148D7349F5F4A6CF53123A1B81F2
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
@@ -601,7 +601,7 @@ class FmeIdentificationController extends FailureModeEffectsController {
             this.fmeRecord.fmeModelNumber = rec.modelNumber;
             this.fmeRecord.fmePartCriticality = rec.partCriticalityCode;
             this.fmeRecord.fmeMslLevel = rec.mslLevel;
-            this.fmeRecord.productGroup = rec.partGroup;
+            this.fmeRecord.productGroup = rec.prodGroup;
             this.fmeRecord.productSubgroup = rec.productSubgroup;
             this.fmeRecord.fmeDrawNum = rec.drawingNumber;
             this.fmeRecord.planner = rec.partPlanner;
