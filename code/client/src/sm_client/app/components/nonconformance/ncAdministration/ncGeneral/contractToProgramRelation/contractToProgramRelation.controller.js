@@ -1,4 +1,4 @@
-// LINT_TAG 7E8F8AD1D1269147F6B64242EBA344A2CD966CC3B1DC725CCEE48A801CCDED69
+// LINT_TAG 3B07500A39D77F97E2844E0C60BCC2E04DBBB278F45E1241E0BE6A0D5CDF60A4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6,13 +6,14 @@ import ComponentController from '../../../../components.controller';
 import GridController from '../../../../grid/grid.controller';
 
 class ContractToProgramRelationController extends ComponentController {
-    constructor(name, dataService, contracttoprogramrelationdomain, contracttoprogramrelationservice, $state, $stateParams, $q, $scope, $timeout) {
+    constructor(name, dataService, contracttoprogramrelationdomain, contracttoprogramrelationservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super(name, dataService, $state, $q, $scope, contracttoprogramrelationdomain);
         this.domain = contracttoprogramrelationdomain;
         this.contracttoprogramrelationservice = contracttoprogramrelationservice;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.Scope = $scope;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.vari = this.dataService.returnLanguage();
 
         this.validateUnAuthorizedAccess("MDfrmContractToProgram953", "NOT_AUTHORIZED");
@@ -24,31 +25,46 @@ class ContractToProgramRelationController extends ComponentController {
     }
 
     getContractData(contractData, onClick) {
-        let params = {
-            "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.selectedContract.businessUnit : this.userData.businessUnit,
-            "contract":     contractData.contract,
-            "queryLbu":     this.domain.usingChildren
-        };
-        this.dataService.getContractProgramData(params)
-            .then(data => {
-                $log.info('contractProgramData: ', data);
-                if (data.data.message) {
-                    this.warningMessage = data.data.message;
-                    angular.element('#generalContractProgramWarningModal').modal('show');
+        this.fetchContractToProgramDataFromDb(contractData).then(success => {
+            if (success) {
+                if (onClick) {
+                    this.navigateToProgramCodeRelTab();
                 } else {
-                    if (data.data.contractProgramData) {
-                        this.domain.contractProgramData = data.data.contractProgramData;
-                    } else {
-                        this.domain.contractProgramData = [];
-                    }
-
-                    if (onClick) {
-                        this.navigateToProgramCodeRelTab();
-                    } else {
-                        this.Scope.$broadcast('CONTRACT_CHANGED');
-                    }
+                    this.Scope.$broadcast('CONTRACT_CHANGED');
                 }
-            });
+            }
+        });
+    }
+
+    fetchContractToProgramDataFromDb(contractData) {
+        let deferred = this.$q.defer();
+        if (this.objectIsEmpty(contractData)) {
+            this.domain.contractProgramData = [];
+            deferred.resolve(false);
+        } else {
+            let params = {
+                "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.selectedContract.businessUnit : this.userData.businessUnit,
+                "contract":     contractData.contract,
+                "queryLbu":     this.domain.usingChildren
+            };
+            this.dataService.getContractProgramData(params)
+                .then(data => {
+                    $log.info('contractProgramData: ', data);
+                    if (data.data.message) {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                            deferred.resolve(false);
+                        });
+                    } else {
+                        if (data.data.contractProgramData) {
+                            this.domain.contractProgramData = data.data.contractProgramData;
+                        } else {
+                            this.domain.contractProgramData = [];
+                        }
+                        deferred.resolve(true);
+                    }
+                });
+        }
+        return deferred.promise;
     }
 
     navigateToListTab() {
