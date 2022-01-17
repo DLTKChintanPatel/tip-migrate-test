@@ -1,4 +1,4 @@
-// LINT_TAG 1D7F96E1D08ACA89D915DD4C21894CB02B84CE220443963846F4914946597435
+// LINT_TAG BD683F201D3E53EA894709281E11046DF64E820E9808579BDEBAB4A8CD4EE514
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -62,6 +62,19 @@ public class GPartGroupDAO {
        }
        List<GPartGroup> gPartGroupList = cr.list();
        return gPartGroupList;
+    }
+
+    @Transactional
+    public List<GPartGroup> getPartGroupForSaveOrUpdate(List<String> businessUnitList, String partGroup){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GPartGroup.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        if(!isNullorEmpty(partGroup)){
+            cr.add(Restrictions.like("partGroup", partGroup));
+        }
+        cr.addOrder(Order.asc("partGroup"));
+        List<GPartGroup> gPartGroupList = cr.list();
+        return gPartGroupList;
     }
       
     @Transactional
