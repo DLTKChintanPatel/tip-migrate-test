@@ -1,12 +1,12 @@
-// LINT_TAG ABDD7AC7D1AF984AF88DCE8032261C65B533512DEB48B3E0EAE3BE758977BDEE
+// LINT_TAG 473E55E03DDB970D0AFA87D9838650D541CE498EF388119D60B5401617474738
 'use strict';
 import $log from 'hlog';
 import defectLocationToDefectRelationController from '../defectLocationToDefectRelation.controller';
 import { openDefectLocationFindForm } from '../../../../../common/defectLocationFindForm/defectLocationFindForm.controller';
 
 class defectLocationToDefectRelationQueryController extends defectLocationToDefectRelationController {
-    constructor(defectLocationToDefectRelationQueryService, dataService, $state, defectlocationtodefectrelationdomain, $stateParams, $q, $scope, $timeout) {
-        super('defectLocationToDefectRelationQuery', dataService, defectlocationtodefectrelationdomain, defectLocationToDefectRelationQueryService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(defectLocationToDefectRelationQueryService, dataService, $state, defectlocationtodefectrelationdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super('defectLocationToDefectRelationQuery', dataService, defectlocationtodefectrelationdomain, defectLocationToDefectRelationQueryService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         // super.activate();
         this.dataService = dataService;
         this.scope = $scope;

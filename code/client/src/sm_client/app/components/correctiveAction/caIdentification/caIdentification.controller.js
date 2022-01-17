@@ -1,4 +1,4 @@
-// LINT_TAG B3ED23B70B60998A764ED559A979306CD1045B1D01B0907BBBCFC68CAC310856
+// LINT_TAG BFB7D210F1EB7A6EB7069308F32FAA04D46E50DC246E6BD3F43B4157A9BC2DA2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2804,7 +2804,7 @@ class CaIdentificationController extends CorrectiveActionController {
             let flag = false;
             this.associatedPartNumbersList.forEach(item => {
                 if (this.selectedAssociatedPN.caAssociatedParts.caAssociatedPartsPk != item.caAssociatedParts.caAssociatedPartsPk
-                    && this.selectedAssociatedPN.caAssociatedParts.partNumber == selectedRow[0].partNumber) {
+                    && item.caAssociatedParts.partNumber == selectedRow[0].partNumber) {
                     flag = true;
                 }
             });
