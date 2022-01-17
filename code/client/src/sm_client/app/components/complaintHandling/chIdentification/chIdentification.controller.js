@@ -1,4 +1,4 @@
-// LINT_TAG 5ADCBE4BCFDC2FD29864700BF65C5D645154940F3478F353C7478F8EEF89F57B
+// LINT_TAG 82ABE54FC8E24814D11B7D3C6B5E50831E07E579DF8023B5BBF0E8C46D3DE3CD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -549,7 +549,7 @@ class ChIdentificationController extends ComplaintHandlingController {
             if (chRecordParams.chRecord.chDateAware) {
                 chRecordParams.chRecord.chDateAware = this.dateToFrmtDateDetailed(chRecordParams.chRecord.chDateAware);
             } else {
-                chRecordParams.chRecord.chDateAware = $('#chDateAware').val() ? $('#chDateAware').val() : null;
+                chRecordParams.chRecord.chDateAware = $('#chDateAware').val() ? this.dateToFrmtDateDetailed($('#chDateAware').val()) : null;
             }
             this.chRecord.processDateWcl =  this.chRecord.processDateWcl ?  this.dateToFrmtDateDetailed( this.chRecord.processDateWcl) : null;
 
