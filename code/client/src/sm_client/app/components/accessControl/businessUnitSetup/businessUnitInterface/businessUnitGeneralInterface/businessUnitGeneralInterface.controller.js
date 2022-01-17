@@ -1,4 +1,4 @@
-// LINT_TAG D7B6782B6962E11519D889273FE74AF591AD4541B90E9F8213159E0F2FD6266C
+// LINT_TAG C0DF7EDE2B4C5F803A2F280188B066F6FC3F906CF1A395CD542E96EC4D1E95F3
 'use strict';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
 import { openNotificationTemplateFindForm } from '../../../../common/notificationTemplateFindForm/notificationTemplateFindForm.controller';
@@ -8,6 +8,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
     constructor(dataService, businessUnitSetupDomain, businessUnitGeneralInterfaceService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super('businessUnitGeneralInterface', dataService, businessUnitSetupDomain, businessUnitGeneralInterfaceService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.interfaceDBType = [ "Oracle", "MSSQL" ];
+        this.authModes = [ "Password", "JWT Token" ];
         this.queryData = {};
         this.userData = this.dataService.getUser().getUserData();
         this.interfaceProfiles = [];
@@ -448,6 +449,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
             "WebServiceURL":              "",
             "WSTokenUsername":            "",
             "WSTokenPassword":            "",
+            "WSTokenType":                "Password",
             "DeltekSystem":               "",
             "CompanyID":                  "",
             "DefaultPIDForAutoRI":        "",
@@ -476,8 +478,13 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
                 options.WebServiceURL;
             this.deltekWebServiceConfigObject.WSTokenUsername =
                 options.WSTokenUsername;
-            this.deltekWebServiceConfigObject.WSTokenPassword =
-                options.WSTokenPassword;
+            this.deltekWebServiceConfigObject.WSTokenType =
+                options.WSTokenType ? options.WSTokenType : "Password";
+            if (options.WSTokenType == 'JWT Token' && options.WSTokenPassword) {
+                this.deltekWebServiceConfigObject.WSTokenPassword = window.atob(options.WSTokenPassword);  //decode private key before load
+            } else {
+                this.deltekWebServiceConfigObject.WSTokenPassword = options.WSTokenPassword;
+            }
             this.deltekWebServiceConfigObject.DeltekSystem =
                 options.DeltekSystem;
             this.deltekWebServiceConfigObject.CompanyID =
@@ -524,7 +531,13 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
                     ];
             agentOption.WebServiceURL = this.deltekWebServiceConfigObject.WebServiceURL;
             agentOption.WSTokenUsername = this.deltekWebServiceConfigObject.WSTokenUsername;
-            agentOption.WSTokenPassword = this.deltekWebServiceConfigObject.WSTokenPassword;
+            agentOption.WSTokenType = this.deltekWebServiceConfigObject.WSTokenType;
+            if (agentOption.WSTokenType == 'JWT Token' && this.deltekWebServiceConfigObject.WSTokenPassword) {
+                agentOption.WSTokenPassword = window.btoa(this.deltekWebServiceConfigObject.WSTokenPassword); //encode private key before save
+            } else {
+                agentOption.WSTokenPassword = this.deltekWebServiceConfigObject.WSTokenPassword;
+            }
+
             agentOption.DeltekSystem = this.deltekWebServiceConfigObject.DeltekSystem;
             agentOption.DefaultPIDForAutoRI = this.deltekWebServiceConfigObject.DefaultPIDForAutoRI;
 
@@ -575,17 +588,23 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
         this.deltekWebServiceMethodObject.soapMethodRequest = "";
         this.deltekWebServiceMethodObject.soapMethodResponse = "";
         if (this.queryData) {
-            const params = {
+            let params = {
                 "mrpType":         this.queryData.mrpType,
                 "businessUnit":    this.queryData.businessUnit,
                 "agentType":       "VendorApproval",
                 "systemName":      this.deltekWebServiceMethodObject.DeltekSystem, /* "DELTEKCP" */
                 "companyId":       this.deltekWebServiceMethodObject.CompanyID,  /* "1" */
                 "wsTokenUserName": this.deltekWebServiceMethodObject.WSTokenUsername,
-                "wsTokenPassword": this.deltekWebServiceMethodObject.WSTokenPassword,
+                "wsTokenType":     this.deltekWebServiceMethodObject.WSTokenType,
                 "vendorId":        "TESTVENDOR",
                 "soapMethodXml":   this.deltekWebServiceMethodObject.soapMethodXml,
             };
+
+            if (params.wsTokenType == 'JWT Token' && this.deltekWebServiceMethodObject.WSTokenPassword) {
+                params.wsTokenPassword = window.btoa(this.deltekWebServiceMethodObject.WSTokenPassword); //encode private key before test
+            } else {
+                params.wsTokenPassword = this.deltekWebServiceMethodObject.WSTokenPassword;
+            }
 
             this.dataService.testSoapMethod(params).then(data => {
                 if (data.data) {
@@ -612,6 +631,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
             "WebServiceURL":      "",
             "WSTokenUsername":    "",
             "WSTokenPassword":    "",
+            "WSTokenType":        "Password",
             "DeltekSystem":       "",
             "CompanyID":          "",
             "method":             "test vendor",
@@ -648,6 +668,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
             this.deltekWebServiceMethodObject.WebServiceURL = this.deltekWebServiceConfigObject.WebServiceURL;
             this.deltekWebServiceMethodObject.WSTokenUsername = this.deltekWebServiceConfigObject.WSTokenUsername;
             this.deltekWebServiceMethodObject.WSTokenPassword = this.deltekWebServiceConfigObject.WSTokenPassword;
+            this.deltekWebServiceMethodObject.WSTokenType = this.deltekWebServiceConfigObject.WSTokenType;
             this.deltekWebServiceMethodObject.DeltekSystem = this.deltekWebServiceConfigObject.DeltekSystem;
             this.deltekWebServiceMethodObject.CompanyID = this.deltekWebServiceConfigObject.CompanyID;
         }
