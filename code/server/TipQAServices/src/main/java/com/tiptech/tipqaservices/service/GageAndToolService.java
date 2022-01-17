@@ -1,4 +1,4 @@
-// LINT_TAG 52B92C736020127859DE618BD1014F82B5815B021EA925FC4B74EFD0DC4610E2
+// LINT_TAG 301B94587C87C29B09047717728A6329E40A96D7DDFE9A1F88D60BE5E733F50
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1641,7 +1641,7 @@ public class GageAndToolService {
             List<String> recalcTransactionsListwithDates = new ArrayList<>();
             for(String transactionTool : transactionToolList){
                 GtMaster gtMaster = toolDAO.getGtMaster(transactionTool, businessUnit, null, null);
-                GtStatus gtStatusCode = gtStatusDAO.getAssetStatus(gtMaster.getGtStatusCode(), "A", businessUnitList);
+                GtStatus gtStatusCode = getAssetStatus(gtMaster.getGtStatusCode(), "A", businessUnitList);
                 Date currentDbDate = dateUtils.getCurrentUTCDate();
                 if("T".equals(gtMaster.getRecalcCalDue()) && "T".equals(gtStatusCode.getRecalcCalDueChkOutEmp())){
                     recalcTransactionsList.add(transactionTool);
@@ -1708,7 +1708,7 @@ public class GageAndToolService {
             List<String> recalcTransactionsListwithDates = new ArrayList<>();
             for(String transactionTool : transactionToolList){
                 GtMaster gtMaster = toolDAO.getGtMaster(transactionTool, businessUnit, null, null);
-                GtStatus gtStatusCode = gtStatusDAO.getAssetStatus(gtMaster.getGtStatusCode(), "A", businessUnitList);
+                GtStatus gtStatusCode = getAssetStatus(gtMaster.getGtStatusCode(), "A", businessUnitList);
                 Date currentDbDate = dateUtils.getCurrentUTCDate();
                 if("T".equals(gtMaster.getRecalcCalDue()) && "T".equals(gtStatusCode.getRecalcCalDueChkOutSup())){
                     recalcTransactionsList.add(transactionTool);
@@ -2194,7 +2194,7 @@ public class GageAndToolService {
                     }
                     String stockRoom = gtMaster.getStockRoom();
 
-                    GtType gtType = toolDAO.getGtType(gtMaster.getGtype(), businessUnits);
+                    GtType gtType = getGtType(gtMaster.getGtype(), businessUnits);
                     Date newDueDate = request.getEmployeeScreenInfo().getDateOfExpectedReturn();
 //                    Date newDueDate =  isNull(request.getEmployeeScreenInfo().getDateOfExpectedReturn()) ? assetManagementService.calculateToolDueDate(gtMaster.getBusinessUnit(), gtMaster, gtType) : request.getEmployeeScreenInfo().getDateOfExpectedReturn();
                     this.insertGtToolUsageRecordForCheckOut(request, currentDbDate, newDueDate, stockRoom, gtMaster, ASSET_TRANSACTION_TYPE.CHECK_OUT_EMPLOYEE, gtType);
@@ -2403,7 +2403,7 @@ public class GageAndToolService {
         GtStatus gtStatusCode = null;
         gtMaster.setToolNumRev(rev + 1L);
         if(trasnactionType.equals(ASSET_TRANSACTION_TYPE.CHECK_OUT_EMPLOYEE)){
-            gtStatusCode = gtStatusDAO.getAssetStatus(gtMaster.getGtStatusCode(), "A", businessUnits);
+            gtStatusCode = getAssetStatus(gtMaster.getGtStatusCode(), "A", businessUnits);
             gtMaster.setGtStatusCode("OE");
             gtMaster.setRecalcCalDue("F");
             gtMaster.setLocationCode(!isNullorEmpty(request.getEmployeeScreenInfo().getLocationCode()) ? request.getEmployeeScreenInfo().getLocationCode() : gtMaster.getLocationCode());
@@ -2414,7 +2414,7 @@ public class GageAndToolService {
         }
         else if(trasnactionType.equals(ASSET_TRANSACTION_TYPE.CHECK_OUT_SUUPLIER)){
             if(reCalcCalibDueDate){
-                gtStatusCode = gtStatusDAO.getAssetStatus(gtMaster.getGtStatusCode(), "A", businessUnits);
+                gtStatusCode = getAssetStatus(gtMaster.getGtStatusCode(), "A", businessUnits);
                 //gtStatusCode = gtStatusDAO.getAssetStatus("OS", "A", businessUnits);
                 if("T".equals(gtStatusCode.getRecalcCalDueChkOutSup())){
                     gtMaster.setCalDueDate(this.reCalculateCalibDueDate(currentDbDate, gtMaster));
@@ -2433,7 +2433,7 @@ public class GageAndToolService {
         else if(trasnactionType.equals(ASSET_TRANSACTION_TYPE.CHECK_OUT_TRANSFER)){
 
             if(reCalcCalibDueDate){
-                gtStatusCode = gtStatusDAO.getAssetStatus(gtMaster.getGtStatusCode(), "A", businessUnits);
+                gtStatusCode = getAssetStatus(gtMaster.getGtStatusCode(), "A", businessUnits);
                 //gtStatusCode = gtStatusDAO.getAssetStatus("TO", "A", businessUnits);
                 if("T".equals(gtStatusCode.getRecalcCalDueTransOut())){
                     gtMaster.setCalDueDate(this.reCalculateCalibDueDate(currentDbDate, gtMaster));
@@ -2590,7 +2590,7 @@ public class GageAndToolService {
                     }
                     String stockRoom = gtMaster.getStockRoom();
 
-                    GtType gtType = toolDAO.getGtType(gtMaster.getGtype(), businessUnits);
+                    GtType gtType = getGtType(gtMaster.getGtype(), businessUnits);
                     Date newDueDate =  isNull(request.getSupplierScreenInfo().getDateOfExpectedReturn()) ? assetManagementService.calculateToolDueDate(gtMaster.getBusinessUnit(), gtMaster, gtType) : request.getSupplierScreenInfo().getDateOfExpectedReturn();
                     this.insertGtToolUsageRecordForCheckOut(request, currentDbDate, newDueDate, stockRoom, gtMaster, ASSET_TRANSACTION_TYPE.CHECK_OUT_SUUPLIER, gtType);
                     this.updateGtMasterForCheckOut(request, currentDbDate, newDueDate, gtType, gtMaster, businessUnits, ASSET_TRANSACTION_TYPE.CHECK_OUT_SUUPLIER);
@@ -2645,7 +2645,7 @@ public class GageAndToolService {
                     }
                     String stockRoom = gtMaster.getStockRoom();
 
-                    GtType gtType = toolDAO.getGtType(gtMaster.getGtype(), businessUnits);
+                    GtType gtType = getGtType(gtMaster.getGtype(), businessUnits);
                     Date newDueDate =  assetManagementService.calculateToolDueDate(gtMaster.getBusinessUnit(), gtMaster, gtType);
                     this.insertGtToolUsageRecordForCheckOut(request, currentDbDate, newDueDate, stockRoom, gtMaster, ASSET_TRANSACTION_TYPE.CHECK_OUT_CUSTOMER, gtType);
                     this.updateGtMasterForCheckOut(request, currentDbDate, newDueDate, gtType, gtMaster, businessUnitList, ASSET_TRANSACTION_TYPE.CHECK_OUT_CUSTOMER);
@@ -2706,7 +2706,7 @@ public class GageAndToolService {
                         }
                     }
                     String stockRoom = gtMaster.getStockRoom();
-                    GtType gtType = toolDAO.getGtType(gtMaster.getGtype(), businessUnits);
+                    GtType gtType = getGtType(gtMaster.getGtype(), businessUnits);
                     Date newDueDate = assetManagementService.calculateToolDueDate(gtMaster.getBusinessUnit(), gtMaster, gtType);
                     this.insertGtToolUsageRecordForCheckOut(request, currentDbDate, newDueDate, stockRoom, gtMaster, ASSET_TRANSACTION_TYPE.CHECK_OUT_TRANSFER, gtType);
                     this.updateGtMasterForCheckOut(request, currentDbDate, newDueDate, gtType, gtMaster, businessUnits, ASSET_TRANSACTION_TYPE.CHECK_OUT_TRANSFER);
@@ -2731,7 +2731,7 @@ public class GageAndToolService {
             List<String> recalcTransactionsListwithDates = new ArrayList<>();
             for(String transactionTool : transactionToolList){
                 GtMaster gtMaster = toolDAO.getGtMaster(transactionTool, businessUnit, null, null);
-                GtStatus gtStatusCode = gtStatusDAO.getAssetStatus(gtMaster.getGtStatusCode(), "A", businessUnitList);
+                GtStatus gtStatusCode = getAssetStatus(gtMaster.getGtStatusCode(), "A", businessUnitList);
                 Date currentDbDate = dateUtils.getCurrentUTCDate();
                 if("T".equals(gtMaster.getRecalcCalDue()) && "T".equals(gtStatusCode.getRecalcCalDueTransOut())){
                     recalcTransactionsList.add(transactionTool);
@@ -6215,5 +6215,46 @@ public class GageAndToolService {
         }
         ZNextId nextId = gtInventoryDAO.getNext("GT_CONSUMABLE_USE", request.getBusinessUnit(), "CONS_USE_SN");
         consumableUse.setConsUseSn(nextId.getNextId());
+    }
+
+    public GtStatus getAssetStatus(String gtStatusCode,String rStatus, List<String> businessUnitList) {
+        List<BaseDAO.QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "gtStatusCode", gtStatusCode));
+
+        GtStatus gtStatus = new GtStatus();
+        List<GtStatus> assetStatusList = gtStatusDAO.getAssetStatusList(businessUnitList, rStatus, conditions);
+
+        if (!isNull(assetStatusList) && !assetStatusList.isEmpty()) {
+            gtStatus = assetStatusList.get(0);
+            if (assetStatusList.size() > 1) {
+                for (GtStatus status : assetStatusList) {
+                    if (!isNullorEmpty(userInfo.getMasterBusinessUnit()) && userInfo.getMasterBusinessUnit().equals(status.getBusinessUnit())) {
+                        gtStatus = status;
+                        break;
+                    }
+                }
+            }
+        }
+
+        return gtStatus;
+    }
+
+    GtType getGtType(String gtype, List<String> businessUnitList) {
+        GtType gtType = new GtType();
+        List<GtType> gtTypeList = toolDAO.getGtTypeList(gtype, businessUnitList);
+
+        if (!isNull(gtTypeList) && !gtTypeList.isEmpty()) {
+            gtType = gtTypeList.get(0);
+            if (gtTypeList.size() > 1) {
+                for (GtType type : gtTypeList) {
+                    if (!isNullorEmpty(userInfo.getMasterBusinessUnit()) && userInfo.getMasterBusinessUnit().equals(type.getBusinessUnit())) {
+                        gtType = type;
+                        break;
+                    }
+                }
+            }
+        }
+
+        return gtType;
     }
 }

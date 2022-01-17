@@ -1,4 +1,4 @@
-// LINT_TAG D852011531577A3E2A317A31687DF69AF414D0CC52EF9E761432F89057F83205
+// LINT_TAG C8BF1476867FC9ED2C4223427C0CB9ADF3B71F30FBED23D6054439D186F64854
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7342,8 +7342,8 @@ public class CommonCodeMaintService {
     public SaveUpdateGPlanningApprovalTypeResponseDTO saveUpdateGPlanningApprovalType(SaveUpdateGPlanningApprovalTypeRequestDTO request) throws SQLException {
         SaveUpdateGPlanningApprovalTypeResponseDTO response = new SaveUpdateGPlanningApprovalTypeResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        GPlanningApprovalType gPlanningApprovalType = planningApprovalTypeDAO.getGPlanningApprovalType(request.getApprovalType().getPlanningApprovalType(), businessUnitList);
-        if(gPlanningApprovalType != null && request.isIsNew()){
+        List<GPlanningApprovalType> gPlanningApprovalTypeList = planningApprovalTypeDAO.getGPlanningApprovalTypeList(request.getApprovalType().getPlanningApprovalType(), businessUnitList);
+        if(!gPlanningApprovalTypeList.isEmpty() && request.isIsNew()){
             response.setMessage("DUPLICATE_RECORD");
         } else {
             request.getApprovalType().setDateModified(dateUtils.getCurrentUTCDate());
