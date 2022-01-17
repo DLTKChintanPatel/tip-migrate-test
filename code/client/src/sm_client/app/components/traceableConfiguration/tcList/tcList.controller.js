@@ -1,4 +1,4 @@
-// LINT_TAG B588A03191C45EB38FBB50B9895A1487565B38C045BF0EF4E79C668E6BF4916F
+// LINT_TAG FE1028207C25B7800AC126E0D706E1671BA843E6851B56B3FBDE723A97BD29D9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -28,8 +28,6 @@ class TcListController extends TraceableConfigurationController {
 
         if ($stateParams && $stateParams.accessType) {
             this.domain.accessType = $stateParams.accessType;
-        } else if (!this.domain.accessType) {
-            this.domain.accessType = this.userData.menuAccessMap.SNfrmSnConfiguration5.accessType;
         }
 
         this.isScreenViewOnly = this.domain.accessType != "E";
