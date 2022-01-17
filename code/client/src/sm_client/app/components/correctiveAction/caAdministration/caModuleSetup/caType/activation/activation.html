@@ -240,7 +240,7 @@
                                 </div>
                                 <div class="col-sm-6">
                                     <input type="text" validate-number ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.currentSelectedRecord.effectivenessValue" class="form-control" ng-change="vm.dataModified()"
-                                    ng-model="vm.domain.currentSelectedRecord.caTypeExt.dfltEffectivenessDays"
+                                    ng-model="vm.domain.currentSelectedRecord.caTypeExt.dfltEffectivenessDays" max="9999999999" min="-9999999999"
                                     ng-focus="vm.helpModalListener(vm.vari[0].DFLT_EFFECTIVENESS_DAYS, 'Dflt_Effectiveness_DAYS', '636e2c83fa981e38c85fd26a04fa5a431ad2b5a01ef22cdae8ba9344a46b0b88:38')">
                                 </div>
                             </div> 
