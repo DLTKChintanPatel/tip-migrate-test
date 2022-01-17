@@ -1,8 +1,9 @@
-// LINT_TAG 882A58863369820DD66E30B402AC32744994C26C4C6A3A65D6C4075D5FD8155F
+// LINT_TAG 9FC7DC896FC612904686818ED6311E6EE88D993061905428C3404DC34D9C683B
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import Enums from "../enums";
 var parentScope = {};
 var moduleType = "";
 var multiSelect = false;
@@ -10,7 +11,7 @@ var ffo;
 //Currently supported module types (IP) From web release II
 
 class CommonCriteriaFindFormController {
-    constructor ( $stateParams, $state, $q, $scope, $timeout, dataService ) {
+    constructor ( $stateParams, $state, $q, $scope, $timeout, dataService, messageDialogBoxService ) {
         this.timeout = $timeout;
         this.name = 'commonCriteriaFindForm';
         this.dataService = dataService;
@@ -20,6 +21,8 @@ class CommonCriteriaFindFormController {
         this.addedColumns = false;
         this.allowMultipleSelect = false;
         this.initialize();
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.enums = new Enums();
         ffo = this;
     }
 
@@ -48,6 +51,24 @@ class CommonCriteriaFindFormController {
         return false;
     }
 
+    showWarningMessage(msg) {
+        this.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
+
+    getVariMessage(keyFori18nTranslation) {
+        /** Trim the key first and then
+         * if it exists in property file return value  else return key
+         **/
+        let translatedi18nPropertyValue = "";
+        if (keyFori18nTranslation) {
+            translatedi18nPropertyValue = keyFori18nTranslation.trim();
+            if (this.vari[0][translatedi18nPropertyValue]) {
+                translatedi18nPropertyValue = this.vari[0][translatedi18nPropertyValue];
+            }
+        }
+        return translatedi18nPropertyValue;
+    }
+
     findCommonCriteria () {
         angular.element( '#commonCriteriaListTab' ).trigger( 'click' );
         this.updateColumns();
@@ -63,8 +84,7 @@ class CommonCriteriaFindFormController {
 
             this.dataService.getRiCommonCriteriaList(params).then(data => {
                 if ( data.data.message ) {
-                    this.warningMessage = data.data.message;
-                    angular.element( '#warningMess' ).modal( 'show' );
+                    this.showWarningMessage(data.data.message);
                 } else {
                     this.commonCriteriaListGridData = data.data.riCommCritList;
                 }
@@ -79,8 +99,7 @@ class CommonCriteriaFindFormController {
             };
             this.dataService.findCommonCriteriaAmList( params ).then( data =>{
                 if ( data.data.message ) {
-                    this.warningMessage = data.data.message;
-                    angular.element( '#warningMess' ).modal( 'show' );
+                    this.showWarningMessage(data.data.message);
                 } else {
                     this.commonCriteriaListGridData = data.data.commonCriteriaList;
                 }
@@ -99,8 +118,7 @@ class CommonCriteriaFindFormController {
             this.dataService.findCommonCriteriaIpList( params ).then( data =>{
             //this.dataService.findCommonCriteriaList( params ).then( data =>{
                 if ( data.data.message ) {
-                    this.warningMessage = data.data.message;
-                    angular.element( '#warningMess' ).modal( 'show' );
+                    this.showWarningMessage(data.data.message);
                 } else {
                     this.commonCriteriaListGridData = data.data.commonCriteriaList;
                 }
@@ -119,8 +137,7 @@ class CommonCriteriaFindFormController {
             //this.dataService.findCommonCriteriaIpList( params ).then( data =>{
             this.dataService.findCommonCriteriaList( params ).then( data =>{
                 if ( data.data.message ) {
-                    this.warningMessage = data.data.message;
-                    angular.element( '#warningMess' ).modal( 'show' );
+                    this.showWarningMessage(data.data.message);
                 } else {
                     this.commonCriteriaListGridData = data.data.gtCommCritList;
                 }

@@ -1,4 +1,4 @@
-// LINT_TAG 7023BA8BADDC86EFE3DFBDB4F69DC009655A56F2A996CCD72BBBE040C4FE86EB
+// LINT_TAG 1A4EFDD2E0AB6FDEDF27C878FA440BDC25C5239E3A993C7CFAB77639B4C58A2B
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../caType.controller';
@@ -113,6 +113,7 @@ class CaTypeListController extends CaTypeController {
             if (this.domain.caTypeGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
+                this.domain.firstLoad = false;
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
                 let lastSelectedRow = self.domain.currentSelectedRecord;
                 let keys = dataGrid.getSelectedRowKeys();
@@ -143,11 +144,21 @@ class CaTypeListController extends CaTypeController {
                                     self.domain.currentRecordIndex = 0;
                                     self.setRecord(self.domain.caTypeGridResults[self.domain.currentRecordIndex]);
                                     self.changeSelectedRow();
+                                } else {
+                                    self.domain.currentRecordIndex = newCurrentRecordIndex;
+                                    self.changeSelectedRow();
                                 }
                             } else {
                                 self.domain.firstLoad = false;
                             }
                         });
+                } else {
+                    self.domain.currentRecordIndex = self.domain.caTypeGridResults.indexOf(self.domain.currentSelectedRecord);
+                    if (self.domain.currentRecordIndex === -1 && self.domain.caTypeGridResults.length > 0) {
+                        self.domain.currentRecordIndex = 0;
+                        self.setRecord(self.domain.caTypeGridResults[self.domain.currentRecordIndex]);
+                    }
+                    self.changeSelectedRow();
                 }
             }
         };

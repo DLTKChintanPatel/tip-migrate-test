@@ -12,7 +12,7 @@
 
             <div class="equal-margin form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" class="form-control" ng-model="vm.segmentRecord.humanFactorCategoryDesc" ng-readonly="vm.screenIsViewOnly" maxlength="40"
+                <input type="text" class="form-control" ng-model="vm.segmentRecord.humanFactorCategoryDesc" ng-readonly="vm.screenIsViewOnly || !vm.domain.isActive" maxlength="40"
                     ng-change="vm.dataModified();" name="none" autocomplete="off"
                     ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '3bf577086a4054873e4af9552897f0ef549537783c841dbb39b1ef289fb30944:1')" >
             </div>

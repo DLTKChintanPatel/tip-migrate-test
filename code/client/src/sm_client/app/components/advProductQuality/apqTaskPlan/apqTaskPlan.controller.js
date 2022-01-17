@@ -1,4 +1,4 @@
-// LINT_TAG BE9E92D475833D08A550B3306135043CFC74E4A4DD70C0E7CC9FD8CA78634907
+// LINT_TAG 56E46F68666CDEF08593CB5DA6116F96666A3AE27EE8DE37B51ECC76AD117AD4
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -584,8 +584,8 @@ class ApqTaskPlanController extends AdvProductQualityController {
             if (this.bindValue && this.bindValue == "taskDescText") {
                 row.taskPlanText = angular.copy(this.textValue);
             }
-            if (this.domain.lockedSnInCurrentSession != this.apqRecord.apqsn) {
-                this.lockApq(this.apqRecord.apqsn);
+            if (self.domain.lockedSnInCurrentSession != self.apqRecord.apqsn) {
+                self.lockApq(self.apqRecord.apqsn);
             }
         }
     }
@@ -617,8 +617,8 @@ class ApqTaskPlanController extends AdvProductQualityController {
         if (!self) {
             self = this;
         }
-        if (this.domain.lockedSnInCurrentSession != this.apqRecord.apqsn) {
-            this.lockApq(this.apqRecord.apqsn);
+        if (self.domain.lockedSnInCurrentSession != self.apqRecord.apqsn) {
+            self.lockApq(self.apqRecord.apqsn);
         }
         let row = self.getSelectedRow();
         if (row != null) {

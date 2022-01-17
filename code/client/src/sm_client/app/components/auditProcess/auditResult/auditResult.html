@@ -5,7 +5,7 @@
             <div class="row" style="margin-left: 0px;margin-right: 0px">
                 <div class="pull-right">
                     <button class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.domain.hasEdit || vm.domain.amPwadmin.insertCriteria != 'T' || vm.domain.selectedListRow.auditStatus == 'W' || vm.domain.isAuditReadOnly" ng-click="vm.openInsertCriteria()"> {{ vm.vari[0].INSERT_CRITERIA }}</button>
-                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isFromAmUIConfig || vm.userData.menuAccessMap.AMfrmAmType472.accessType != 'E' || (vm.domain.amType && (vm.domain.amType.businessUnit != vm.userData.businessUnit)) || !vm.userData.isWebAdmin"
+                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isFromAmUIConfig || vm.amTypeDomain.isScreenReadOnly || !vm.userData.isWebAdmin"
                         ng-click="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
                 </div>
             </div>
