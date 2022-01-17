@@ -131,10 +131,10 @@ public class StgReceiverDAO extends BaseDAO {
         return (List<GHostTransDisp>) cr.uniqueResult();
     }
 
-    public List<GHostTransDeliver> getHostTransDeliverList(String transId, String businessUnit) {
+    public List<GHostTransDeliver> getHostTransDeliverList(String hostOrderNumber, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GHostTransDeliver.class);
-        cr.add(Restrictions.eq("GHostTransId", transId));
+        cr.add(Restrictions.eq("hostOrderNumber", hostOrderNumber));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         return (List<GHostTransDeliver>) cr.uniqueResult();
     }
