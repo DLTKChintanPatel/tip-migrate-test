@@ -1,4 +1,4 @@
-// LINT_TAG 77D08FC78D76C34FD8C512D6C8FB08EE6A49DBE7B78C6C73BAA96DED7F58B9F3
+// LINT_TAG B4AEB844A439A5BFDDFB17EE4853BFA51A50D78C2E427B3B06172DFA35953BF2
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -24,6 +24,8 @@ class SpecificCriteriaQueryController extends SpecificCriteriaController {
         this.parentScope = $scope.$parent.$parent.vm;
         if ($stateParams && $stateParams.accessType) {
             this.specificcriteriadomain.accessType = $stateParams.accessType;
+        }  else {
+            this.specificcriteriadomain.accessType =  this.userData && this.userData.menuAccessMap.IPfrmIpCriteria121 ? this.userData.menuAccessMap.IPfrmIpCriteria121.accessType : "N";
         }
         this.userData = this.dataService.getUser().getUserData();
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
