@@ -1,4 +1,4 @@
-// LINT_TAG C3F6464EE9A4A54C3E9DE4926B1ABEBE3F5ACC763A80BDBD06C9FB5580643B8C
+// LINT_TAG 301B94587C87C29B09047717728A6329E40A96D7DDFE9A1F88D60BE5E733F50
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,7 +10,6 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
-import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.CustomerDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalCriteriaSpecificCalibrationDAO;
@@ -47,7 +46,6 @@ import com.tiptech.tipqadatamodel.dao.ToolDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
-import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GSkillLevelOverride;
 import com.tiptech.tipqadatamodel.domain.GVendor;
@@ -460,9 +458,6 @@ public class GageAndToolService {
 
     @Autowired
     private GtInventoryDAO gtInventoryDAO;
-
-    @Autowired
-    private BusinessUnitDAO businessUnitDAO;
 
     private void fillInStati() {
         if (inStati.size() == 0) {
@@ -2161,13 +2156,7 @@ public class GageAndToolService {
 
     public GtTransactionOutByEmployeeResponseDTO checkOutTransactionByEmployee(SaveGtTransactionOutRequestDTO request, String remoteHost) throws Exception{
         GtTransactionOutByEmployeeResponseDTO response = new GtTransactionOutByEmployeeResponseDTO();
-        GBusinessUnit businessUnit = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
-        List<String> businessUnitList = new ArrayList<>();
-        if (!isNull(businessUnit.getParentBu())) {
-            businessUnitList.add(businessUnit.getParentBu());
-        } else {
-            businessUnitList.add(businessUnit.getBusinessUnit());
-        }
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         Date currentDbDate = dateUtils.getCurrentUTCDate();
         List<String> transactionToolList = request.getTransactionToolList();
         GtType gtTypeMain = gtTypeDao.getGtType(request.getGtType(), request.getBusinessUnit(), businessUnitList);
@@ -2566,13 +2555,7 @@ public class GageAndToolService {
 
     public GtTransactionOutToSupResponseDTO checkOutTransactionToSupplier(SaveGtTransactionOutRequestDTO request, String remoteHost) throws Exception{
         GtTransactionOutToSupResponseDTO response = new GtTransactionOutToSupResponseDTO();
-        GBusinessUnit businessUnit = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
-        List<String> businessUnitList = new ArrayList<>();
-        if (!isNull(businessUnit.getParentBu())) {
-            businessUnitList.add(businessUnit.getParentBu());
-        } else {
-            businessUnitList.add(businessUnit.getBusinessUnit());
-        }
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         Date currentDbDate = dateUtils.getCurrentUTCDate();
         List<String> transactionToolList = request.getTransactionToolList();
         GtType gtTypeMain = gtTypeDao.getGtType(request.getGtType(), request.getBusinessUnit(), businessUnitList);
@@ -2627,13 +2610,7 @@ public class GageAndToolService {
 
     public GtTransactionOutToCustResponseDTO checkOutTransactionToCustomer(SaveGtTransactionOutRequestDTO request, String remoteHost) throws Exception{
         GtTransactionOutToCustResponseDTO response = new GtTransactionOutToCustResponseDTO();
-        GBusinessUnit businessUnit = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
-        List<String> businessUnitList = new ArrayList<>();
-        if (!isNull(businessUnit.getParentBu())) {
-            businessUnitList.add(businessUnit.getParentBu());
-        } else {
-            businessUnitList.add(businessUnit.getBusinessUnit());
-        }
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         Date currentDbDate = dateUtils.getCurrentUTCDate();
         List<String> transactionToolList = request.getTransactionToolList();
         GtType gtTypeMain = gtTypeDao.getGtType(request.getGtType(), request.getBusinessUnit(), businessUnitList);
@@ -2696,13 +2673,7 @@ public class GageAndToolService {
 
     public GtTransactionOutToTransResponseDTO checkOutTransactionToTransfer(SaveGtTransactionOutRequestDTO request, String remoteHost) throws Exception{
         GtTransactionOutToTransResponseDTO response = new GtTransactionOutToTransResponseDTO();
-        GBusinessUnit businessUnit = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
-        List<String> businessUnitList = new ArrayList<>();
-        if (!isNull(businessUnit.getParentBu())) {
-            businessUnitList.add(businessUnit.getParentBu());
-        } else {
-            businessUnitList.add(businessUnit.getBusinessUnit());
-        }
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         Date currentDbDate = dateUtils.getCurrentUTCDate();
         List<String> transactionToolList = request.getTransactionToolList();
         GtType gtTypeMain = gtTypeDao.getGtType(request.getGtType(), request.getBusinessUnit(), businessUnitList);
