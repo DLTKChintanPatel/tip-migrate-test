@@ -1,4 +1,4 @@
-// LINT_TAG C5AA71B6C577965AA2675B82258F8C7FA26906F0CAB1BDB4DDB3B2F5E2FB1601
+// LINT_TAG 57B86CE64C4701B48EC400E3FAB2DDC841598AF775C27F70E77000DC9F0ACE14
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -89,7 +89,7 @@ class CaTaskPlanController extends CorrectiveActionController {
         if (!this.screenReadOnly) {
             this.applyEditCapabilities();
         }
-        
+
         if (this.caRecord && this.caRecord.casn > 0) {
             //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
             this.checkRecordLockStatus(this.caRecord.casn).then( data => {
@@ -1092,6 +1092,11 @@ class CaTaskPlanController extends CorrectiveActionController {
                 }
             });
         };
+        if (!this.followElement.isReadOnly && this.caRecord.caStatus === 'WFL' && this.caData.caTypes.reqFollowupCommentTask === 'P') {
+            editorConfig.elementAttr = {
+                "class": "required-field"
+            };
+        }
         editorConfig.readOnly = 'vm.caRecord.caStatus !== "WFL" || !vm.canAddFollowupComments || vm.screenReadOnly';
         editorConfig.bindingOptions = {
             "value":    'vm.followupText',
