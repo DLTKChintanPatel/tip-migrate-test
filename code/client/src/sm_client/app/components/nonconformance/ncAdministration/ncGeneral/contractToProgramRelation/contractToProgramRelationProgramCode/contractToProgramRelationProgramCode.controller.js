@@ -1,14 +1,15 @@
-// LINT_TAG B0F58D64EEA9002A0738607821A55F85AAAD36959AD01234D968168D5ABE8477
+// LINT_TAG 952DF4E0B3DA36C60AFACCC760F3D16269BF912C5AEAFA44184FDA83A3F9B2A5
 'use strict';
 import $log from 'hlog';
 import contractToProgramRelationController from '../contractToProgramRelation.controller';
 import { openProgramFindForm } from '../../../../../common/programFindForm/programFindForm.controller';
 import GridController from '../../../../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../../../../grid/grid.controller';
+import lodash from 'lodash';
 
 class contractToProgramRelationProgramCodeController extends contractToProgramRelationController {
-    constructor(contractToProgramRelationProgramCodeService, dataService, $state, contracttoprogramrelationdomain, $stateParams, $q, $scope, $compile, $timeout) {
-        super('contractToProgramRelationProgramCode', dataService, contracttoprogramrelationdomain, contractToProgramRelationProgramCodeService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(contractToProgramRelationProgramCodeService, dataService, $state, contracttoprogramrelationdomain, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService) {
+        super('contractToProgramRelationProgramCode', dataService, contracttoprogramrelationdomain, contractToProgramRelationProgramCodeService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
 
         this.dataService = dataService;
         this.scope = $scope;
@@ -74,30 +75,13 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
     }
 
     loadContractToProgramData() {
-        let params = {
-            "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.selectedContract.businessUnit : this.userData.businessUnit,
-            "contract":     this.domain.selectedContract.contract,
-            "queryLbu":     this.domain.usingChildren
-        };
-        this.dataService.getContractProgramData(params)
-            .then(data => {
-                $log.info('contractProgramData: ', data);
-                if (data.data.message) {
-                    this.warningMessage = data.data.message;
-                    angular.element('#contractToProgramRelWarningModal').modal('show');
-                } else {
-                    if (data.data.contractProgramData && data.data.contractProgramData.length > 0) {
-                        this.domain.contractProgramData = angular.copy(data.data.contractProgramData);
-                        this.contractToProgramRelationGridData = angular.copy(data.data.contractProgramData);
-                        this.selectedRelation = this.contractToProgramRelationGridData[0];
-                    } else {
-                        this.domain.contractProgramData = [];
-                        this.contractToProgramRelationGridData = [];
-                        this.selectedRelation = {};
-                    }
-                    getGridInstance(this.gridListContainer).refresh();
-                }
-            });
+        this.fetchContractToProgramDataFromDb(this.domain.selectedContract).then(success => {
+            if (success) {
+                this.contractToProgramRelationGridData = lodash.cloneDeep(this.domain.contractProgramData);
+                this.selectedRelation = this.contractToProgramRelationGridData.length > 0 ? this.contractToProgramRelationGridData[0] : {};
+                getGridInstance(this.gridListContainer).refresh();
+            }
+        });
     }
 
     addProgramCodeRelation() {

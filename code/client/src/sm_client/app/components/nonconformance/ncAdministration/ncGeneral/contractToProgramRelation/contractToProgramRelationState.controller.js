@@ -1,17 +1,17 @@
-// LINT_TAG 41D16586778BDC41898585BDF740A5E2C81F5B9B0F9A80AF293AD5799E849DBB
+// LINT_TAG 4B82D970D07557A39D775E7B81A467E988B5302B339B8AC9AAD49A3AFBAF0720
 'use strict';
 import $log from 'hlog';
 import ContractToProgramRelationController from './contractToProgramRelation.controller';
 
-class ContractToProgramRelationStateController extends ContractToProgramRelationController{
-      constructor(dataService, contracttoprogramrelationdomain,contracttoprogramrelationservice, $state, $stateParams, $q, $scope, $timeout){
-        super('contractToProgramRelation', dataService, contracttoprogramrelationdomain,contracttoprogramrelationservice, $state, $stateParams, $q, $scope, $timeout);
+class ContractToProgramRelationStateController extends ContractToProgramRelationController {
+    constructor(dataService, contracttoprogramrelationdomain, contracttoprogramrelationservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super('contractToProgramRelation', dataService, contracttoprogramrelationdomain, contracttoprogramrelationservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.activate();
-    }   
+    }
     activate() {
-        super.activate();        
-    }    
+        super.activate();
+    }
 }
 
 export default ContractToProgramRelationStateController;

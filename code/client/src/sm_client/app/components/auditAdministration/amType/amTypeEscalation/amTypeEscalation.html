@@ -76,7 +76,7 @@
                                         <label ng-attr-title="{{vm.vari[0].WARN_USER}}">{{vm.vari[0].WARN_USER}}</label>
                                     </div>
                                     <div class="col-md-6 col-sm-6">
-                                        <input type="text" validate-number class="form-control" step="any" max="999"
+                                        <input type="text" validate-number class="form-control" step="any" min="-99" max="999"
                                             ng-class="{'required-field': vm.element.drawRedBorder}"
                                             ng-disabled="vm.domain.isScreenReadOnly" 
                                             ng-model="vm.domain.currentSelectedRecord.escNotify" 
@@ -105,7 +105,7 @@
                                         <label ng-attr-title="{{vm.vari[0].ESCALATION}}" >{{vm.vari[0].ESCALATION }}</label>
                                     </div>
                                     <div class="col-md-6 col-sm-6">
-                                        <input type="text" validate-number class="form-control" step="any" max="999"
+                                        <input type="text" validate-number class="form-control" step="any" min="-99" max="999"
                                             ng-class="{'required-field': vm.element.drawRedBorder}"
                                             ng-disabled="vm.domain.isScreenReadOnly" 
                                             ng-model="vm.domain.currentSelectedRecord.escOverdue"
