@@ -1,4 +1,4 @@
-// LINT_TAG 20210B4B09C5240F9C2CA99765E4397CFB14A4B95DE5617A771751B219EE68A4
+// LINT_TAG 6AA911084CC417B100362FA15B5AC18B3A10C81DACFB189AE44F56E32FF45053
 'use strict';
 import $log from 'hlog';
 import PlanningApprovalTypeController from './../planningApprovalType.controller';
@@ -100,6 +100,9 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
         let record = this.domain.currentSelectedRecord;
         if (record == null) {
             this.formMode = this.enums.FROM_MODE_BROWSE;
+            this.record = null;
+            this.domain.setBrowseModeBtnState();
+            this.resetBtnState(false);
             return;
         }
         record.requireCompleteCm = (record.requireCompleteCm == "T" || record.requireCompleteCm == true) ? true : false;
