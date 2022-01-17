@@ -1,4 +1,4 @@
-// LINT_TAG D103E04BE0947472AF015995BE493A26ACA4D5030E5F3FF2E405879E2D64ADCF
+// LINT_TAG A9DDA80299788F988E0FC06C7487D217F285C7A71CE225CB7644A0BEA794A668
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -450,6 +450,7 @@ public class DMDocumentService {
                 
                 BeanUtils.copyProperties( tempTree, upperLevel );
                 tempTree.setParentId( req.getDmsn() );
+                tempTree.setOwnedByParent(lowerList1.getOwnedByParent());
                 if ( "T".equals( lowerList1.getDocSuperseded() ) ) {
                     tempChart.setClassName( "supersededDoc" );
                 } else if ( "OBS".equals( lowerList1.getDmStatus() ) ) {
@@ -1402,10 +1403,27 @@ public class DMDocumentService {
                         PropertyHelper.copyProperties(dmChildDoc, dbChild);
                     }
 
-                    dbChild.setWhoModified(userInfo.getLoginId());
-                    dbChild.setDateModified(utilDAO.getCurrentUTCDate());
+                    Date curDate = utilDAO.getCurrentUTCDate();
 
-                    dmDocumentDAO.saveOrUpdateDmChildDocument(session, dbChild);
+                    dbChild.setWhoModified(userInfo.getLoginId());
+                    dbChild.setDateModified(curDate);
+
+                    List<DmChildDocs> childDocsToSave = new ArrayList<>();
+                    childDocsToSave.add(dbChild);
+
+                    if ("T".equals(dbChild.getOwnedByParent())) {
+                        List <DmChildDocs> ownedByParentDocs = dmDocumentDAO.getDmOwningParentDocumentList(session, dbChild.getChildDmsn(), req.getBusinessUnit());
+                        if (!isNull(ownedByParentDocs) && !ownedByParentDocs.isEmpty()) {
+                            ownedByParentDocs.forEach(doc -> {
+                                doc.setOwnedByParent("F");
+                                doc.setWhoModified(userInfo.getLoginId());
+                                doc.setDateModified(curDate);
+                            });
+                            childDocsToSave.addAll(ownedByParentDocs);
+                        }
+                    }
+
+                    dmDocumentDAO.saveOrUpdateDmChildDocumentList(session, childDocsToSave);
                 }
 
                 tx.commit();
