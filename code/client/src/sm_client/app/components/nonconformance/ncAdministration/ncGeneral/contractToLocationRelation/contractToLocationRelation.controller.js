@@ -1,4 +1,4 @@
-// LINT_TAG C934AEED904AF120858AED4D26AD1F6BB3FC52B26CC9A3A648EF1F24FDC4A4A1
+// LINT_TAG 49259649E7668695F6269B54A494AF98E17EE0CD75CC5FD5B39806C4B8E5742
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6,13 +6,14 @@ import ComponentController from '../../../../components.controller';
 import GridController from '../../../../grid/grid.controller';
 
 class ContractToLocationRelationController extends ComponentController {
-    constructor(name, dataService, contracttolocationrelationdomain, contracttolocationrelationservice, $state, $stateParams, $q, $scope, $timeout) {
+    constructor(name, dataService, contracttolocationrelationdomain, contracttolocationrelationservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super(name, dataService, $state, $q, $scope);
         this.domain = contracttolocationrelationdomain;
         this.contracttolocationrelationservice = contracttolocationrelationservice;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.Scope = $scope;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.vari = this.dataService.returnLanguage();
 
         this.validateUnAuthorizedAccess("MDfrmContractToLocation953", "NOT_AUTHORIZED");
@@ -24,31 +25,46 @@ class ContractToLocationRelationController extends ComponentController {
     }
 
     getContractData(contractData, onClick) {
-        let params = {
-            "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? contractData.businessUnit : this.userData.businessUnit,
-            "contract":     contractData.contract,
-            "queryLbu":     this.domain.usingChildren
-        };
-        this.dataService.getContractLocationData(params)
-            .then(data => {
-                $log.info('contractLocationData: ', data);
-                if (data.data.message) {
-                    this.warningMessage = data.data.message;
-                    angular.element('#generalContractLocationWarningModal').modal('show');
+        this.fetchContractToLocationDataFromDb(contractData).then(success => {
+            if (success) {
+                if (onClick) {
+                    this.navigateToLocationCodeRelTab();
                 } else {
-                    if (data.data.contractLocationData) {
-                        this.domain.contractLocationData = data.data.contractLocationData;
-                    } else {
-                        this.domain.contractLocationData = [];
-                    }
-
-                    if (onClick) {
-                        this.navigateToLocationCodeRelTab();
-                    } else {
-                        this.Scope.$broadcast('CONTRACT_CHANGED');
-                    }
+                    this.Scope.$broadcast('CONTRACT_CHANGED');
                 }
-            });
+            }
+        });
+    }
+
+    fetchContractToLocationDataFromDb(contractData) {
+        let defferred = this.$q.defer();
+        if (this.objectIsEmpty(contractData)) {
+            this.domain.contractLocationData = [];
+            defferred.resolve(false);
+        } else {
+            let params = {
+                "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? contractData.businessUnit : this.userData.businessUnit,
+                "contract":     contractData.contract,
+                "queryLbu":     this.domain.usingChildren
+            };
+            this.dataService.getContractLocationData(params)
+                .then(data => {
+                    $log.info('contractLocationData: ', data);
+                    if (data.data.message) {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                            defferred.resolve(false);
+                        });
+                    } else {
+                        if (data.data.contractLocationData) {
+                            this.domain.contractLocationData = data.data.contractLocationData;
+                        } else {
+                            this.domain.contractLocationData = [];
+                        }
+                        defferred.resolve(true);
+                    }
+                });
+        }
+        return defferred.promise;
     }
 
     navigateToListTab() {
