@@ -1,4 +1,4 @@
-// LINT_TAG 6ECC89920894D5C9126CE6585CAA84900888D7F7C566C445DA3F67EC44387E2A
+// LINT_TAG 1B8DEBEBFC729314A938744D4AC637B95FB3A023268D09E03E5A8CD23329D340
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -201,11 +201,11 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
     }
 
     public CpwwsgenericmoduleServiceClientBaseResponseDTO testSoapMethod(String companyId, String systemName, String wsTokenUserName,
-                                                                         String wsTokenPassword, String vendorId, String soapMethodXml, AgentInfoDTO agentInfo) throws Exception {
+                                                                         String wsTokenPassword, String wsTokenType, String vendorId, String soapMethodXml, AgentInfoDTO agentInfo) throws Exception {
         CpwwsgenericmoduleServiceClientBaseResponseDTO soapResponse = null;
         try {
             soapResponse = cpwwsgenericmoduleServiceClient.testSoapMethod(
-                    companyId, systemName, wsTokenUserName, wsTokenPassword, vendorId, soapMethodXml, agentInfo);
+                    companyId, systemName, wsTokenUserName, wsTokenPassword, wsTokenType, vendorId, soapMethodXml, agentInfo);
 
             soapResponse.setSuccess(soapResponse.getMessage().toLowerCase().contains("row not found") ? true: false);
             soapResponse.setSoapMethodResponse(soapResponse.getMessage());

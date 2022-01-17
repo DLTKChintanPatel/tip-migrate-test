@@ -1,4 +1,4 @@
-// LINT_TAG 7CF41AD27255BD5AD79AD3D8F7B5C949034B534B2760E7B05F3397E9E9214DFB
+// LINT_TAG 4FC70FEFC89A88CF869524D41F158F2FDB0BAC45E20705DAC0275E2122E34B4C
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
@@ -69,7 +69,8 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
                 marshaller,
                 generateUserNameWithSysNameAndTokenUserName(deltekOptions.wSTokenUsername, deltekOptions.deltekSystem),
                 deltekOptions.wSTokenUsername,
-                deltekOptions.wSTokenPassword);
+                deltekOptions.wSTokenPassword,
+                deltekOptions.wSTokenType);
         if(soapResponse != null) {
             response = new CpwwsgenericmoduleServiceClientBaseResponseDTO(soapResponse.getComDeltekEnterpriseSystemServerapiRemoteapiIntegrationMethodResponse());
         }
@@ -93,7 +94,8 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
                 marshaller,
                 generateUserNameWithSysNameAndTokenUserName(deltekOptions.wSTokenUsername, deltekOptions.deltekSystem),
                 deltekOptions.wSTokenUsername,
-                deltekOptions.wSTokenPassword);
+                deltekOptions.wSTokenPassword,
+                deltekOptions.wSTokenType);
         if(soapResponse != null) {
             response = new CpwwsgenericmoduleServiceClientBaseResponseDTO(soapResponse.getComDeltekEnterpriseSystemServerapiRemoteapiIntegrationMethodResponse());
         }
@@ -102,7 +104,7 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
     }
 
     public CpwwsgenericmoduleServiceClientBaseResponseDTO testSoapMethod(String companyId, String systemName, String wsTokenUserName,
-                                                                         String wsTokenPassword, String vendorId, String soapMethodXml, AgentInfoDTO agentInfo) {
+                                                                         String wsTokenPassword, String wsTokenType, String vendorId, String soapMethodXml, AgentInfoDTO agentInfo) {
         CpwwsgenericmoduleServiceClientBaseResponseDTO response =  new CpwwsgenericmoduleServiceClientBaseResponseDTO();
         Cpwwsgenericimport request = new Cpwwsgenericimport();
         QAToDeltekOptions deltekOptions = agentInfo.getInterfaceOptions().qAToDeltekOptions;
@@ -116,7 +118,8 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
                 marshaller,
                 generateUserNameWithSysNameAndTokenUserName(wsTokenUserName, systemName),
                 wsTokenUserName,
-                wsTokenPassword);
+                wsTokenPassword,
+                wsTokenType);
         if(soapResponse != null) {
             response = new CpwwsgenericmoduleServiceClientBaseResponseDTO(soapResponse.getComDeltekEnterpriseSystemServerapiRemoteapiIntegrationMethodResponse());
         }
@@ -138,7 +141,8 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
                 marshaller,
                 generateUserNameWithSysNameAndTokenUserName(deltekOptions.wSTokenUsername, deltekOptions.deltekSystem),
                 deltekOptions.wSTokenUsername,
-                deltekOptions.wSTokenPassword);
+                deltekOptions.wSTokenPassword,
+                deltekOptions.wSTokenType);
         if(soapResponse != null) {
             response = new CpwwsgenericmoduleServiceClientBaseResponseDTO(soapResponse.getComDeltekEnterpriseSystemServerapiRemoteapiIntegrationMethodResponse());
         }
@@ -161,7 +165,8 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
                 marshaller,
                 generateUserNameWithSysNameAndTokenUserName(deltekOptions.wSTokenUsername, deltekOptions.deltekSystem),
                 deltekOptions.wSTokenUsername,
-                deltekOptions.wSTokenPassword);
+                deltekOptions.wSTokenPassword,
+                deltekOptions.wSTokenType);
         if(soapResponse != null) {
             response = new CpwwsgenericmoduleServiceClientBaseResponseDTO(soapResponse.getComDeltekEnterpriseSystemServerapiRemoteapiIntegrationMethodResponse());
         }
@@ -251,7 +256,8 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
                 marshaller,
                 generateUserNameWithSysNameAndTokenUserName(deltekOptions.wSTokenUsername, deltekOptions.deltekSystem),
                 deltekOptions.wSTokenUsername,
-                deltekOptions.wSTokenPassword);
+                deltekOptions.wSTokenPassword,
+                deltekOptions.wSTokenType);
         if(soapResponse != null) {
             response = new CpwwsgenericmoduleServiceClientBaseResponseDTO(soapResponse.getComDeltekEnterpriseSystemServerapiRemoteapiIntegrationMethodResponse());
         }
@@ -324,7 +330,8 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
                 marshaller,
                 generateUserNameWithSysNameAndTokenUserName(deltekOptions.wSTokenUsername, deltekOptions.deltekSystem),
                 deltekOptions.wSTokenUsername,
-                deltekOptions.wSTokenPassword);
+                deltekOptions.wSTokenPassword,
+                deltekOptions.wSTokenType);
         if (soapResponse != null) {
             response = new CpwwsgenericmoduleServiceClientBaseResponseDTO(soapResponse.getComDeltekEnterpriseSystemServerapiRemoteapiIntegrationMethodResponse());
         }
@@ -397,7 +404,8 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
                 marshaller,
                 generateUserNameWithSysNameAndTokenUserName(deltekOptions.wSTokenUsername, deltekOptions.deltekSystem),
                 deltekOptions.wSTokenUsername,
-                deltekOptions.wSTokenPassword);
+                deltekOptions.wSTokenPassword,
+                deltekOptions.wSTokenType);
         if(soapResponse != null) {
             response = new CpwwsgenericmoduleServiceClientBaseResponseDTO(soapResponse.getComDeltekEnterpriseSystemServerapiRemoteapiIntegrationMethodResponse());
         }

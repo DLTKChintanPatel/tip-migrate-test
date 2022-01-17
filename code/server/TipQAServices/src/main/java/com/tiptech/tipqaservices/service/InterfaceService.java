@@ -1,4 +1,4 @@
-// LINT_TAG 8D86C0BA72C1EAD50976C391A4BAFC9A59D608FFB797CC055FB6CFB33E9B1FF3
+// LINT_TAG 6618C2F97C39B1C9E423943140BEB1EAAEB9DC49E5E5EDAA9BE84ED78B7237AF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2546,7 +2546,7 @@ public class InterfaceService {
                     .collect(Collectors.toList()).get(0);
 
             soapResponse = interfaceTipQaToDeltekService.testSoapMethod(request.getCompanyId(),
-                    request.getSystemName(), request.getWsTokenUserName(), request.getWsTokenPassword(), request.getVendorId(), request.getSoapMethodXml(), agentInfo);
+                    request.getSystemName(), request.getWsTokenUserName(), request.getWsTokenPassword(), request.getWsTokenType(), request.getVendorId(), request.getSoapMethodXml(), agentInfo);
 
             if (soapResponse.getSuccess()) {
                 soapResponse.setMessage("CONNECTION_SUCCESS_TO_SOAP");

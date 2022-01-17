@@ -1,4 +1,4 @@
-// LINT_TAG 21BBFF6C2D88CDA060B9061CFCE87B9D1BAF50441D5A26567C7F43BC0CD2C952
+// LINT_TAG F3BF4269CB54AE6C1E87E7609855A44FF846B8466F2D8621BB40DD9385BF5384
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -11,6 +11,8 @@ import org.springframework.oxm.jaxb.Jaxb2Marshaller;
 import org.springframework.ws.client.core.WebServiceTemplate;
 import org.springframework.ws.client.core.support.WebServiceGatewaySupport;
 
+import java.util.Base64;
+
 public class BaseSOAPClient extends WebServiceGatewaySupport {
     private static final Logger log = LoggerFactory.getLogger(BaseSOAPClient.class);
 
@@ -19,10 +21,10 @@ public class BaseSOAPClient extends WebServiceGatewaySupport {
 
   
   public Object makeSOAPRequest(String endpoint, Object request, Jaxb2Marshaller marshaller) {
-      return makeSOAPRequest(endpoint, request, marshaller, null, null, null);
+      return makeSOAPRequest(endpoint, request, marshaller, null, null, null, null);
   }
   
-  public Object makeSOAPRequest(String endpoint, Object request, Jaxb2Marshaller marshaller, String username, String usernameWithoutSysName, String password) {
+  public Object makeSOAPRequest(String endpoint, Object request, Jaxb2Marshaller marshaller, String username, String usernameWithoutSysName, String password, String tokenType) {
       log.debug("Making SOAP request");
       WebServiceTemplate template = getWebServiceTemplate();
       template.setMarshaller(marshaller);
@@ -32,8 +34,10 @@ public class BaseSOAPClient extends WebServiceGatewaySupport {
           return template.marshalSendAndReceive(endpoint, request);
       } else {
           log.debug("with security");
-          if(password != null && password.length() > 200) {
-              //if length is greater than assume that it is a private key
+          if(password != null && "JWT Token".equals(tokenType)) {
+              //base64 decode private key before use
+              byte[] decodedBytes = Base64.getDecoder().decode(password);
+              password = new String(decodedBytes);
               password = jwtTokenGenerator.generateToken("TIPQA", endpoint, usernameWithoutSysName, password);
           }
 

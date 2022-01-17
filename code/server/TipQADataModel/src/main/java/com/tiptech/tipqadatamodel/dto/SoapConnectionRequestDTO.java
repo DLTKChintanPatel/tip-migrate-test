@@ -1,4 +1,4 @@
-// LINT_TAG 9EB5D4FAF823ECCBA73AAEE3172418CC9C028953A0753207701E41CEAB3FEFC8
+// LINT_TAG 949CF17D4F1E7BBA6229378EC1668BDE01C5685C4123D5E8EE85B10208999DA6
 package com.tiptech.tipqadatamodel.dto;
 
 public class SoapConnectionRequestDTO extends BaseRequestDTO{
@@ -10,6 +10,7 @@ public class SoapConnectionRequestDTO extends BaseRequestDTO{
     private String companyId;
     private String wsTokenUserName;
     private String wsTokenPassword;
+    private String wsTokenType;
     private String vendorId;
     private String soapMethodXml;
 
@@ -83,6 +84,14 @@ public class SoapConnectionRequestDTO extends BaseRequestDTO{
     public String getSoapMethodXml() { return soapMethodXml; }
 
     public void setSoapMethodXml(String soapMethodXml) { this.soapMethodXml = soapMethodXml; }
+
+    public String getWsTokenType() {
+        return wsTokenType;
+    }
+
+    public void setWsTokenType(String wsTokenType) {
+        this.wsTokenType = wsTokenType;
+    }
 
     @Override
     public boolean validate() throws Exception {
