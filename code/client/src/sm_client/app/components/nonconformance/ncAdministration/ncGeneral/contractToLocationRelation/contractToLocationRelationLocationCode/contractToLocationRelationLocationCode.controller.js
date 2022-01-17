@@ -1,4 +1,4 @@
-// LINT_TAG B78C275F47256DC55A7800BD3D1E44264F4BBE052B2FB4CF82669F19871D8682
+// LINT_TAG 59181EC699688CC97BDFF5EC8E3367296D3EA9E71A3C702DE63A845B1F4A7181
 'use strict';
 import $log from 'hlog';
 import contractToLocationRelationController from '../contractToLocationRelation.controller';
@@ -7,8 +7,8 @@ import GridController from '../../../../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../../../../grid/grid.controller';
 
 class contractToLocationRelationLocationCodeController extends contractToLocationRelationController {
-    constructor(contractToLocationRelationLocationCodeService, dataService, $state, contracttolocationrelationdomain, $stateParams, $q, $scope, $compile, $timeout) {
-        super('contractToLocationRelationLocationCode', dataService, contracttolocationrelationdomain, contractToLocationRelationLocationCodeService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(contractToLocationRelationLocationCodeService, dataService, $state, contracttolocationrelationdomain, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService) {
+        super('contractToLocationRelationLocationCode', dataService, contracttolocationrelationdomain, contractToLocationRelationLocationCodeService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         // super.activate();
         this.dataService = dataService;
         this.scope = $scope;
@@ -74,28 +74,13 @@ class contractToLocationRelationLocationCodeController extends contractToLocatio
     }
 
     loadContractToLocationData() {
-        let params = {
-            "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.selectedContract.businessUnit : this.userData.businessUnit,
-            "contract":     this.domain.selectedContract.contract,
-            "queryLbu":     this.domain.usingChildren
-        };
-        this.dataService.getContractLocationData(params)
-            .then(data => {
-                $log.info('contractLocationData: ', data);
-                if (data.data.message) {
-                    this.warningMessage = data.data.message;
-                    angular.element('#contractToLocationRelWarningModal').modal('show');
-                } else {
-                    if (data.data.contractLocationData) {
-                        this.domain.contractLocationData = data.data.contractLocationData;
-                    } else {
-                        this.domain.contractLocationData = [];
-                    }
-                    this.contractToLocationRelationGridData = this.domain.contractLocationData;
-                    this.selectedRelation = this.contractToLocationRelationGridData[0] ? this.contractToLocationRelationGridData[0] : {};
-                    getGridInstance(this.gridListContainer).refresh();
-                }
-            });
+        this.fetchContractToLocationDataFromDb(this.domain.selectedContract).then(success => {
+            if (success) {
+                this.contractToLocationRelationGridData = this.domain.contractLocationData;
+                this.selectedRelation = this.contractToLocationRelationGridData[0] ? this.contractToLocationRelationGridData[0] : {};
+                getGridInstance(this.gridListContainer).refresh();
+            }
+        });
     }
 
     addLocationCodeRelation() {

@@ -1,17 +1,17 @@
-// LINT_TAG 94128525D24AD7DE91F97705D04A48DFFC9146DF493DE32FB38337CF4A651A79
+// LINT_TAG B206129D51A9AC31B1379BBF4EE9BEA79CBD11C7CE313913BCBA7EEFAB82E9C4
 'use strict';
 import $log from 'hlog';
 import DefectLocationToDefectRelationController from './defectLocationToDefectRelation.controller';
 
-class DefectLocationToDefectRelationStateController extends DefectLocationToDefectRelationController{
-      constructor(dataService, defectlocationtodefectrelationdomain,defectlocationtodefectrelationservice, $state, $stateParams, $q, $scope, $timeout){
-        super('defectLocationToDefectRelation', dataService, defectlocationtodefectrelationdomain,defectlocationtodefectrelationservice, $state, $stateParams, $q, $scope, $timeout);
+class DefectLocationToDefectRelationStateController extends DefectLocationToDefectRelationController {
+    constructor(dataService, defectlocationtodefectrelationdomain, defectlocationtodefectrelationservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super('defectLocationToDefectRelation', dataService, defectlocationtodefectrelationdomain, defectlocationtodefectrelationservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.activate();
-    }   
+    }
     activate() {
-        super.activate();        
-    }    
+        super.activate();
+    }
 }
 
 export default DefectLocationToDefectRelationStateController;

@@ -1,4 +1,4 @@
-// LINT_TAG 40607C880231B20000E8E18DAC11640BA5FF1AC0755A5EAFF1D31B92BB0F11A8
+// LINT_TAG F5240F42EEC700C335A5357C9553E7003A569756C90F1A3E874D206A9B1B12E9
 'use strict';
 import $log from 'hlog';
 import contractToLocationRelationController from '../contractToLocationRelation.controller';
@@ -6,8 +6,8 @@ import GridController from '../../../../../grid/grid.controller';
 import { getGridInstance, gridDoubleClick } from '../../../../../grid/grid.controller';
 
 class contractToLocationRelationListController extends contractToLocationRelationController {
-    constructor(contractToLocationRelationListService, dataService, $state, contracttolocationrelationdomain, $stateParams, $q, $scope, $timeout) {
-        super('contractToLocationRelationList', dataService, contracttolocationrelationdomain, contractToLocationRelationListService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(contractToLocationRelationListService, dataService, $state, contracttolocationrelationdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super('contractToLocationRelationList', dataService, contracttolocationrelationdomain, contractToLocationRelationListService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         // super.activate();
         this.dataService = dataService;
         this.scope = $scope;
