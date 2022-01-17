@@ -1,4 +1,4 @@
-// LINT_TAG 1533347F5172F122F67D63A2252BCE708A1D1617DD543E86725DA2712687577E
+// LINT_TAG BD033CDD40929DF16DEB5491BE70A0D46CC0446F8A5F04C01391B8622AC3BED4
 'use strict';
 import $log from 'hlog';
 import defectLocationToDefectRelationController from '../defectLocationToDefectRelation.controller';
@@ -6,8 +6,8 @@ import GridController from '../../../../../grid/grid.controller';
 import { getGridInstance, gridDoubleClick } from '../../../../../grid/grid.controller';
 
 class defectLocationToDefectRelationListController extends defectLocationToDefectRelationController {
-    constructor(defectLocationToDefectRelationListService, dataService, $state, defectlocationtodefectrelationdomain, $stateParams, $q, $scope, $timeout) {
-        super('defectLocationToDefectRelationList', dataService, defectlocationtodefectrelationdomain, defectLocationToDefectRelationListService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(defectLocationToDefectRelationListService, dataService, $state, defectlocationtodefectrelationdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super('defectLocationToDefectRelationList', dataService, defectlocationtodefectrelationdomain, defectLocationToDefectRelationListService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         // super.activate();
         this.dataService = dataService;
         this.scope = $scope;
