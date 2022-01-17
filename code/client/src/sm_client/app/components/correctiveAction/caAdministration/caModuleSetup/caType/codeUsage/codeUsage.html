@@ -182,13 +182,13 @@
                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DEFAULT_STANDARD_TEXT}}">{{vm.vari[0].DEFAULT_STANDARD_TEXT}}</legend>
                         <div class="col-xs-12 col-md-4">
                             <label>{{vm.vari[0].DISCREPANCY_DESCRIPTION}}</label>
-                            <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.domain.currentSelectedRecord.caTypeExt.discrepancyDesc" name="discrepancyDesc" ng-change="vm.dataModified();" autocomplete="off" ng-blur="vm.validateStandardTextOnBlur('discrepancyDesc')" ng-focus="vm.helpModalListener(vm.vari[0].DISCREPANCY_DESCRIPTION, 'Comments_Global', 'c1ac46a825b47d3c9e1bdb6f075dd533ae7a97d1fd5bf4cbe7c415adc4731ec3:17')">
+                            <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.domain.currentSelectedRecord.caTypeExt.discrepancyDesc" name="discrepancyDesc" maxlength="40" ng-change="vm.dataModified();" autocomplete="off" ng-blur="vm.validateStandardTextOnBlur('discrepancyDesc')" ng-focus="vm.helpModalListener(vm.vari[0].DISCREPANCY_DESCRIPTION, 'Comments_Global', 'c1ac46a825b47d3c9e1bdb6f075dd533ae7a97d1fd5bf4cbe7c415adc4731ec3:17')">
                             <span ng-hide="vm.domain.isScreenReadOnly" class="form-control-feedback" style="pointer-events: auto; cursor:pointer; top: 23px; left: calc(100% - 46px);"
                                 ng-click="vm.showStandardText('discrepancyDesc')"><i class="fa fa-ellipsis-v"/></span>
                         </div>
                         <div class="col-xs-12 col-md-4">
                             <label>{{vm.vari[0].FOLLOW_UP_COMMENTS_HYPHENATED}}</label>
-                            <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.domain.currentSelectedRecord.caTypeExt.followUpDesc" name="followUpDesc" ng-change="vm.dataModified();" autocomplete="off"
+                            <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.domain.currentSelectedRecord.caTypeExt.followUpDesc" name="followUpDesc" maxlength="40" ng-change="vm.dataModified();" autocomplete="off"
                             ng-blur="vm.validateStandardTextOnBlur('followUpDesc')" ng-focus="vm.helpModalListener(vm.vari[0].FOLLOW_UP_COMMENTS_HYPHENATED, 'Follow_Up_Comments', 'c1ac46a825b47d3c9e1bdb6f075dd533ae7a97d1fd5bf4cbe7c415adc4731ec3:18')" />
                             <span ng-hide="vm.domain.isScreenReadOnly" class="form-control-feedback" style="pointer-events: auto; cursor:pointer; top: 23px;left: calc(100% - 46px);"
                                 ng-click="vm.showStandardText('followUpDesc')"><i class="fa fa-ellipsis-v"/></span>
