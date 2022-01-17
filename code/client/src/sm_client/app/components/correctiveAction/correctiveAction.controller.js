@@ -1,4 +1,4 @@
-// LINT_TAG A74B694ACFB165B2712AE027D7925CE7054CC10BE8B383D81F1FAC80559EDEB7
+// LINT_TAG F3F6F84D84A7D6B1325CCF45462CF12BCCD37AB4D3BE01D9F3F3046AEF9D1C97
 import * as dx from 'DevExpress/dist/js/dx.all';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
@@ -2761,6 +2761,32 @@ class CorrectiveActionController extends ComponentController {
                 this.cascope.$broadcast('CUSTOM_DATE_TIME_MODIFIED');
             }
         }
+    }
+
+    allowCopyToClipboard() {
+        if ( this.domain.getCaRecord() &&  this.domain.getCaRecord().casn && !this.domain.getIsCaCreating()) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    copyToClipboard() {
+        let link = window.location.href;
+        let split = link.split("/", 3);
+        //let clipboardLink = split[0] + "//" + split[2];
+        let clipboardLink = "%http%//%url%/TipQAWeb/views/home.html?state=app.correctiveaction.caidentification&casn=%casn%&businessUnit=%bu%";
+        clipboardLink = clipboardLink.replace("%http%", split[0]);
+        clipboardLink = clipboardLink.replace("%url%", split[2]);
+        clipboardLink = clipboardLink.replace("%casn%", this.domain.getCaRecord().casn);
+        clipboardLink = clipboardLink.replace("%bu%", this.domain.getCaRecord().businessUnit);
+        var textArea = document.createElement("textarea");
+        document.body.appendChild(textArea);
+        textArea.value = clipboardLink;
+        textArea.focus();
+        textArea.select();
+        document.execCommand("copy");
+        document.body.removeChild(textArea);
     }
 }
 
