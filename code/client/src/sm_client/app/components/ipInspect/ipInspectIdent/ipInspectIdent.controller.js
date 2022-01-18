@@ -1,4 +1,4 @@
-// LINT_TAG D12BA0457038008B98476E2A78ADF3CB0714FFDAE862C2BFE60160D37B0C3AF4
+// LINT_TAG C36D83E10306188F1A1C7322767574C527A17171FF54AAF829FE09F9513B6101
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -474,7 +474,7 @@ class IpInspectIdentController extends IpInspectController {
                 "elementType":       "input",
                 "displayLabelID":    "PART_DESCRIPTION",
                 "isVisible":         true,
-                "isReadOnly":        false,
+                "isReadOnly":        true,
                 "isRequired":        false,
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.inspectDetails.ipRec",
