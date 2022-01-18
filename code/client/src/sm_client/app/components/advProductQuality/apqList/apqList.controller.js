@@ -1,4 +1,4 @@
-// LINT_TAG 7C8395FF9655817F28E1E594CA61B17828080F32F36824A08FA0B3DC604F8C91
+// LINT_TAG EFBA32425DEF91CCD029FC135159F497292F4050F36BA80807F335CF5427A3B5
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -12,6 +12,7 @@ class ApqListController extends AdvProductQualityController {
         if ($stateParams.data) {
             this.passedQuery = $stateParams.data.params;
             $log.info("passedQuery: ", this.passedQuery);
+            this.domain.showTaskPlanningDetail = this.passedQuery.taskPlanQuery ? true : false;
         }
 
         this.apqListService = apqListService;
