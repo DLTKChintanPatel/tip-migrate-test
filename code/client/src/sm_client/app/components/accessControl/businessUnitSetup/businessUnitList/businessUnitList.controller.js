@@ -1,4 +1,4 @@
-// LINT_TAG AE9903DBADE393C7BC8E9B1EE2E40BD793A425108929956607280EC049F0E829
+// LINT_TAG FC9A473F7D2A6C78F9F663CE040CC35913C42CEA8B5240942B43D4D1A7137C70
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from '../businessUnitSetup.controller';
@@ -93,15 +93,18 @@ class BusinessUnitListController extends BusinessUnitSetupController {
         gridConfig['showRowLines'] = true;
         gridConfig['onSelectionChanged'] = (e) => {
             $log.info('onSelectionChanged', e);
-            this.domain.setCurrentRecord(e.selectedRowsData[0]);
-            this.domain.currentRecordIndex = this.getRowIndex(e.currentSelectedRowKeys[0]);
-            if (this.domain.isARootBU(this.domain.currentBuRecord)) {
-                this.domain.updateNavigateListRecord(this.domain.currentBuRecord);
-            } else {
-                this.domain.updateNavigateListRecord(this.domain.getParentRecord(this.domain.currentBuRecord));
+            self.domain.setCurrentRecord(e.selectedRowsData[0]);
+            self.domain.currentRecordIndex = self.getRowIndex(e.currentSelectedRowKeys[0]);
+            if (self.domain.showBuHistory) {
+                return;
             }
-            let scrollToRow = this.domain.currentGridPointer ;
-            let gridInstance = getTreeListInstance(this.buListTreeViewContainer);
+            if (self.domain.isARootBU(self.domain.currentBuRecord)) {
+                self.domain.updateNavigateListRecord(self.domain.currentBuRecord);
+            } else {
+                self.domain.updateNavigateListRecord(self.domain.getParentRecord(self.domain.currentBuRecord));
+            }
+            let scrollToRow = self.domain.currentGridPointer ;
+            let gridInstance = getTreeListInstance(self.buListTreeViewContainer);
             var pageSize = gridInstance.pageSize();
             var pageIndex = Math.floor(scrollToRow / pageSize);
             if (pageIndex !== gridInstance.pageIndex()) {
