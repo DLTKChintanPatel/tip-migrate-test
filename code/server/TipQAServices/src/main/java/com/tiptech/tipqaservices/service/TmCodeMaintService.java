@@ -1,4 +1,4 @@
-// LINT_TAG F4F1FAE360BD2615E4B4A57FC27EBCD09A263D6EA0761D55EF7074ADDC5F6C60
+// LINT_TAG E04BDF4DEC4A8023B8354C45335BD9E4897D5CABB3C22A29DC48F11BBCA2A899
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -359,10 +359,11 @@ public class TmCodeMaintService {
         }
         if(isUpdated){
             if("T".equalsIgnoreCase(potentiallyUpdatedTmSetup.getIsCommentRevised())){
-                potentiallyUpdatedTmSetup.setCommentsMtsn(memoService.saveMemoHtml("TM", potentiallyUpdatedTmSetup.getBusinessUnit(), potentiallyUpdatedTmSetup.getCommentsText(), potentiallyUpdatedTmSetup.getCommentsMtsn()));
+                potentiallyUpdatedTmSetup.setCommentsMtsn(memoService.saveMemoHtml("TM", potentiallyUpdatedTmSetup.getBusinessUnit(), potentiallyUpdatedTmSetup.getCommentsText(), null));
             }
             potentiallyUpdatedTmSetup.setRevisedBy(userInfo.getLoginId());
             potentiallyUpdatedTmSetup.setTmsetupSn(tmSetupFromDb.getTmsetupSn() + 1);
+            potentiallyUpdatedTmSetup.setTmSetupPk(0L);
             tmCodeMaintDAO.saveTmSetup(potentiallyUpdatedTmSetup);
             response.setTmSetupRecord(potentiallyUpdatedTmSetup);
         }
