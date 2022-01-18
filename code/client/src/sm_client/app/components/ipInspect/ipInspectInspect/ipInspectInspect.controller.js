@@ -1,4 +1,4 @@
-// LINT_TAG 8B02B886F67774C6B60F285BC9AC020DE57CD13F3400B0CCD0E0028A742113
+// LINT_TAG A2128865A3FC5C389076ED53D7525CE00158C2FC2127381517E4D503D151EF8F
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -3461,7 +3461,7 @@ class IpInspectInspectController extends IpInspectController {
     calculateCellValueForDefectCode(defectCode, businessUnit) {
         if (!this.isNullOrUndefined(this.inspectionData.defectCodeList)) {
             let defectCodeData = this.inspectionData.defectCodeList.filter(item => item.defectCode == defectCode);
-            return defectCodeData[0] ? (defectCodeData[0].defectCode + " - " + defectCodeData[0].defLongDesc) : '';
+            return defectCodeData[0] ? (defectCodeData[0].defectCode + (defectCodeData[0].defLongDesc ? ' - ' + defectCodeData[0].defLongDesc : '')) : '';
         }
     }
 
