@@ -1,4 +1,4 @@
-// LINT_TAG E04BDF4DEC4A8023B8354C45335BD9E4897D5CABB3C22A29DC48F11BBCA2A899
+// LINT_TAG 15567E659B43082D7DBD2336367B054290C25D5DC999B3B9CC7EE765B552615C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -51,6 +51,7 @@ import com.tiptech.tipqadatamodel.dto.TrainingTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TrainingTypeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TrainingTypeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.TmSetupUpdateRequestDTO;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -260,11 +261,11 @@ public class TmCodeMaintService {
     public TrainingMethodUpdateResponseDTO updateSaveTrainingMethod(TrainingMethodUpdateRequestDTO request) throws Exception {
         TrainingMethodUpdateResponseDTO response = new TrainingMethodUpdateResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        TmTrainingMethod trainingMethod = tmCodeMaintDAO.getTrainingMethod(request.getTrainingMethodRecord().getTrainingMethod(), businessUnits);
-        if (trainingMethod != null && request.isIsNew()== true) {
+        List<TmTrainingMethod> trainingMethodList = tmCodeMaintDAO.getTrainingMethodList(request.getTrainingMethodRecord().getTrainingMethod(), null, null, businessUnits);
+        if (!ListUtils.isListNullOrEmpty(trainingMethodList) && request.isIsNew()) {
             response.setMessage("DUPLICATE_TRAINING_METHOD");
         } else {
-            if(request.isIsNew()== true){
+            if(request.isIsNew()){
                 request.getTrainingMethodRecord().setRStatus("A");
             }
             request.getTrainingMethodRecord().setDateRevised(dateUtils.getCurrentUTCDate());
@@ -291,11 +292,11 @@ public class TmCodeMaintService {
     public RoomSetupUpdateResponseDTO updateSaveRoomSetup(RoomSetupUpdateRequestDTO request) throws Exception {
         RoomSetupUpdateResponseDTO response = new RoomSetupUpdateResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        TmRoomSetup roomSetup = tmCodeMaintDAO.getRoomSetup(request.getRoomSetupRecord().getRoomSetup(), businessUnits);
-        if (roomSetup != null && request.isIsNew()== true) {
+        List<TmRoomSetup> roomSetupList = tmCodeMaintDAO.getRoomSetupList(request.getRoomSetupRecord().getRoomSetup(), null, null, businessUnits);
+        if (!ListUtils.isListNullOrEmpty(roomSetupList) && request.isIsNew()) {
             response.setMessage("DUPLICATE_ROOM_SETUP");
         } else {
-            if(request.isIsNew()== true){
+            if(request.isIsNew()){
                 request.getRoomSetupRecord().setRStatus("A");
             }
             request.getRoomSetupRecord().setDateRevised(dateUtils.getCurrentUTCDate());
@@ -322,11 +323,11 @@ public class TmCodeMaintService {
     public TrainingTypeUpdateResponseDTO updateSaveTrainingType(TrainingTypeUpdateRequestDTO request) throws Exception {
         TrainingTypeUpdateResponseDTO response = new TrainingTypeUpdateResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        TmTrainingType trainingType = tmCodeMaintDAO.getTrainingType(request.getTrainingTypeRecord().getTrainingType(), businessUnits);
-        if (trainingType != null && request.isIsNew()== true) {
+        List<TmTrainingType> trainingTypeList = tmCodeMaintDAO.getTrainingTypeList(request.getTrainingTypeRecord().getTrainingType(), null, null, businessUnits);
+        if (!ListUtils.isListNullOrEmpty(trainingTypeList) && request.isIsNew()) {
             response.setMessage("DUPLICATE_TRAINING_TYPE");
         } else {
-            if(request.isIsNew()== true){
+            if(request.isIsNew()){
                 request.getTrainingTypeRecord().setRStatus("A");
             }
             request.getTrainingTypeRecord().setDateRevised(dateUtils.getCurrentUTCDate());
