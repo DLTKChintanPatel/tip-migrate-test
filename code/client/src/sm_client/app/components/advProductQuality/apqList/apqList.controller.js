@@ -1,4 +1,4 @@
-// LINT_TAG 6CE2693C8D43E69EB7B7BD0F9E2DAC416B92058D33FCD6646FD3592B911BCFA5
+// LINT_TAG 7C8395FF9655817F28E1E594CA61B17828080F32F36824A08FA0B3DC604F8C91
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -83,7 +83,6 @@ class ApqListController extends AdvProductQualityController {
             } );
             setTimeout(() => {
                 self.buildAdditionalGridColumns(self);
-                self.addOrRemoveTaskPlanColumns(self);
             }, 0);
             this.domain.currentGridResults = this.apqListGridData;
         } else {
@@ -261,10 +260,6 @@ class ApqListController extends AdvProductQualityController {
                         this.getDataAndGo(this.domain.selectedApqListRow);
                     }
                 }
-                if (params.showTaskPlanningDetail != this.domain.showTaskPlanningDetail) {
-                    this.domain.showTaskPlanningDetail = params.showTaskPlanningDetail;
-                    this.addOrRemoveTaskPlanColumns(this);
-                }
             } );
     }
 
@@ -302,6 +297,10 @@ class ApqListController extends AdvProductQualityController {
         let state = dataGrid.state();
 
         dataGrid.beginUpdate();
+        if (self.domain.showTaskPlanningDetail) {
+            self.addOrRemoveTaskPlanColumns(self, columns);
+            columns = dataGrid.option("columns");
+        }
 
         for (let i = 0; i < addon.length; i++) {
             let name = "AD-" + addon[i].displayName;
@@ -340,9 +339,11 @@ class ApqListController extends AdvProductQualityController {
         dataGrid.endUpdate();
     }
 
-    addOrRemoveTaskPlanColumns(self) {
+    addOrRemoveTaskPlanColumns(self, columns) {
         let dataGrid = getGridInstance(self.apqListGridContainer);
-        let columns = self.apqListService.getListGridColumns(self.vari[0]);
+        if (this.isNullOrUndefined(columns) || columns.length == 0) {
+            columns = self.apqListService.getListGridColumns(self.vari[0]);
+        }
         if (this.domain.showTaskPlanningDetail) {
             columns = columns.concat(self.apqListService.getTaskPlanColumns(self.vari[0], self));
         }
