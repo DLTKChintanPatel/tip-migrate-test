@@ -1,4 +1,4 @@
-// LINT_TAG 457428600B789D18640FCDEFA9AAB0B5B53B86861DAC54D762032A24E390A50
+// LINT_TAG 67F10FC7A15F1E999971CCCBCAA7218D23F2F461BFA50F0A3715B30244DF0F37
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ApqAging;
@@ -29,11 +29,8 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.Date;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
-import java.util.stream.IntStream;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static java.util.Objects.isNull;
