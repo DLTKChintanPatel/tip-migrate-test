@@ -1,4 +1,4 @@
-// LINT_TAG 6D75B5A7EE8D6A005F4039D402C3203DF5CA8B61C4F4A523A2174CF16F17F6E0
+// LINT_TAG 8122804AB1ACE6F8821C2D6963F3DA077726B6FF9A999C3959D9183AE1B12799
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -588,8 +588,8 @@ class SmSurveyResultsController extends SupplierMasterController {
                         //this.formatDate();
                         this.saveCustomElementsData(data.smRecord, false).then(() => {
                             this.eraseRedBorders();
-                            this.assingViewDataSources(this.criticalView, this.adminDrawerView);
                             this.domain.dataEdited = false;
+                            this.loadSurveyResults();
                         });
                     }
                     this.smRecord.isCommentsRevised = "F";
