@@ -1,4 +1,4 @@
-// LINT_TAG 6AC2F4277C27C44B91A2E2B4BA1CB40B7B8655335FE757E6915CE7D4A2C9E2A7
+// LINT_TAG BBC42896DDDF7CADB2B3FEAC2A24C45B167E44D60E2B1CD67701B11DB282D17C
 'use strict';
 import $log from 'hlog';
 import SpecificCalibrationController from '../specificCalibration.controller';
@@ -1056,6 +1056,7 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
     partNumberFindFormGridClickOK(res) {
         if (res && res[0]) {
             this.critRecord.componentPartNumber = res[0].partNumber;
+            this.dataChanged();
         }
     }
 
