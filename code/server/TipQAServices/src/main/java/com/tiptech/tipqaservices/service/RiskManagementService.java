@@ -1,4 +1,4 @@
-// LINT_TAG C4C8343C85640E55CBB16667163C96C85E33D64F008863BF34165A1C13E72EB8
+// LINT_TAG F22C658682BB8D292A8226D0D8BF2C4857DBFE5CE4681FCA38FAA2BE0D982BEB
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -1192,7 +1192,7 @@ public class RiskManagementService extends BaseDAO {
                 populateReassignFieldsAndSendEmail(rskRecord, typeHist, req.getNewRskWhoResp(), req.getCcLoginId(),
                         req.getReassignCommentText(), "T".equals(typeHist.getUseEmailForRsk()), false, rskApprList);
                 riskManagementDAO.updateRskRecord(session, rskRecord);
-                updateActionHistory(session, rskRecord, rskRecord.getBusinessUnit(), rskRecord.getRskWhoResp(), rskRecord.getRskStatus(),
+                updateActionHistory(session, rskRecord, rskRecord.getBusinessUnit(), rskRecord.getWhoModified(), rskRecord.getRskStatus(),
                         rskRecord.getRskStatus(), req.getReassignCommentText(), 0L);
                 session.flush();
 
