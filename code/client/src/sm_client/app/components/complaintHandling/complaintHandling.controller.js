@@ -1,4 +1,4 @@
-// LINT_TAG 290FBD8DE136611C78D7F2C0C9ECA045297DDEC6E5643151ADB2701AFECD1A2F
+// LINT_TAG 58A043122396C6E88414DA0D621D4093452A20D67C1A776C40539CEFEEA1CC47
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1383,6 +1383,7 @@ class ComplaintHandlingController extends ComponentController {
         if (this.domain.externalDomain) {
             this.domain.externalDomain.refreshData = true;
         }
+        this.domain.serialsAddedToCh = false;
     }
 
     fullScreenModal() {
