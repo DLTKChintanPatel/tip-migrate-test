@@ -1,4 +1,4 @@
-// LINT_TAG 56E46F68666CDEF08593CB5DA6116F96666A3AE27EE8DE37B51ECC76AD117AD4
+// LINT_TAG 868838C686AA645B35A9E8DF86C87A3535B00AC4A9F939106EEFA39B3BA6BDDE
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -33,6 +33,7 @@ class ApqTaskPlanController extends AdvProductQualityController {
         this.allAttachmentBarSettings = [];
         this.isHeaderTask = false;
         this.timeout = $timeout;
+        this.forceLoadApqTaskRelatedMemo = false;
         this.activate(false);
 
         $scope.$on( this.BROADCAST_MESSAGES.APQ_RECORD_CHANGED, () => {
@@ -178,6 +179,10 @@ class ApqTaskPlanController extends AdvProductQualityController {
                 if (index >= 0) {
                     self.selectedApqTaskPlanRowIndex = index;
                     e.component.selectRowsByIndexes(index);
+                    if (self.forceLoadApqTaskRelatedMemo) {
+                        self.updateViews();
+                        self.forceLoadApqTaskRelatedMemo = false;
+                    }
                 }
             }
             self.initDragging( e.element, this );
@@ -527,6 +532,7 @@ class ApqTaskPlanController extends AdvProductQualityController {
                         this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         deferred.resolve(false);
                     } else {
+                        this.forceLoadApqTaskRelatedMemo = true;
                         this.isModified = false;
                         this.apqTaskPlanGridData = data.apqTaskPlanList ? data.apqTaskPlanList : [];
                         this.prepareApqTaskPlanGridData();
