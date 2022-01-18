@@ -45,14 +45,14 @@
                                 <label class="wrap-lablel">{{vm.vari[0].DATE_FROM}}</label>
                             </div>
                             <div class="col-sm-5">
-                                <input type="date" class="form-control" ng-model="vm.domain.queryData.nextEscDateFrom" ng-change="vm.dateChanged('nextEscDateFrom')"
+                                <input type="date" maxlength="7" class="form-control" ng-model="vm.domain.queryData.nextEscDateFrom" ng-change="vm.dateChanged('nextEscDateFrom')"
                                 ng-focus="vm.helpModalListener(vm.vari[0].DATE_FROM, 'Date_Next_Escalation', '5cf733f54591f7d5c1d2605564900a259824b7bff57fd89e16d5583a9c778351:4')" >
                             </div>
                             <div class="col-sm-1">
                                 <label class="wrap-lablel">{{vm.vari[0].DATE_TO}}</label>
                             </div>
                             <div class="col-sm-5" style="padding-left: 0 !important;">
-                                <input type="date" class="form-control" ng-model="vm.domain.queryData.nextEscDateTo" ng-change="vm.dateChanged('nextEscDateTo')"
+                                <input type="date" maxlength="7" class="form-control" ng-model="vm.domain.queryData.nextEscDateTo" ng-change="vm.dateChanged('nextEscDateTo')"
                                 ng-focus="vm.helpModalListener(vm.vari[0].DATE_TO, 'Date_Next_Escalation', '5cf733f54591f7d5c1d2605564900a259824b7bff57fd89e16d5583a9c778351:5')" >
                             </div>
                         </div>
