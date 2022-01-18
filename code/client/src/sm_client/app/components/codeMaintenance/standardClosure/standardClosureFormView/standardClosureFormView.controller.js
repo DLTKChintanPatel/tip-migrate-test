@@ -1,4 +1,4 @@
-// LINT_TAG 12CA56056578BA5A8F3B3A668ED865A6CDA63087DE2454D4F1BFC3A11A62DDC4
+// LINT_TAG 4536E16C8E0C1DA401BBB6CBB6831F7C0CFE3D9BA6741C35D4A103A59D4C741D
 'use strict';
 import $log from 'hlog';
 import StandardClosureController from '../standardClosure.controller';
@@ -18,7 +18,7 @@ class StandardClosureFormViewController extends StandardClosureController {
         this.memoTextEdited = false;
         this.memoText = "";
         this.standardClosureAttachSettings = {
-            "isViewOnly":          false,
+            "isViewOnly":          !this.domain.currentSelectedRecord || this.domain.currentSelectedRecord.rstatus == 'I' || this.domain.viewOnly,
             "moduleType":          "NC",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -30,7 +30,7 @@ class StandardClosureFormViewController extends StandardClosureController {
         };
 
         this.closureDmAttachSettings = {
-            "isViewOnly":          false,
+            "isViewOnly":          !this.domain.currentSelectedRecord || this.domain.currentSelectedRecord.rstatus == 'I' || this.domain.viewOnly,
             "moduleType":          "NC",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,

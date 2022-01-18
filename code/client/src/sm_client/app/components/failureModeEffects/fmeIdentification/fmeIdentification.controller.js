@@ -1,4 +1,4 @@
-// LINT_TAG C22FA427C9B52AB310D0067FF1F65387FD39148D7349F5F4A6CF53123A1B81F2
+// LINT_TAG 858CAD899B5024568B07E04F381D88DFC061D7CC3496D19E2A0393EEF6AEAABC
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
@@ -594,6 +594,7 @@ class FmeIdentificationController extends FailureModeEffectsController {
 
     partInfoFromItemMaster(rec) {
         if (this.fmeRecord) {
+            this.isPrevDrawNumSameToCurDrawNum(this.fmeRecord.fmeDrawNum, rec.drawingNumber);
             this.fmeRecord.fmePn = rec.partNumber;
             this.fmeRecord.partDescription = rec.partDesc;
             this.fmeRecord.fmePnRev = rec.partRevision;
@@ -606,6 +607,12 @@ class FmeIdentificationController extends FailureModeEffectsController {
             this.fmeRecord.fmeDrawNum = rec.drawingNumber;
             this.fmeRecord.planner = rec.partPlanner;
             this.fmeRecord.fmeBuyer = rec.partBuyer;
+        }
+    }
+
+    isPrevDrawNumSameToCurDrawNum(prevFmeDrawNum, curFmeDrawNum) {
+        if (prevFmeDrawNum !== curFmeDrawNum) {
+            this.fmeRecord.fmeDrawRev = "";
         }
     }
 

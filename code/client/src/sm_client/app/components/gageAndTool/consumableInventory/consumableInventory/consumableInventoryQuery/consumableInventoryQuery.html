@@ -36,7 +36,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label>{{vm.vari[0].REORDER_POINT}}</label>
-                <input type="text" validate-number class="form-control input-sm" ng-model="vm.domain.queryData.reorder" autocomplete="off" />
+                <input type="text" validate-number min="-9999999999" max="9999999999" class="form-control input-sm" ng-model="vm.domain.queryData.reorder" autocomplete="off" />
             </div>
         </div>
     </div>
@@ -44,7 +44,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label>{{vm.vari[0].REORDER_QUANTITY}}</label>
-                <input type="text" validate-number class="form-control input-sm" ng-model="vm.domain.queryData.reorderQty" autocomplete="off" />
+                <input type="text" validate-number min="-9999999999" max="9999999999" class="form-control input-sm" ng-model="vm.domain.queryData.reorderQty"  autocomplete="off" />
             </div>
         </div>
     </div>
@@ -52,7 +52,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label>{{vm.vari[0].QUANTITY_ON_HAND}}</label>
-                <input type="text" validate-number class="form-control input-sm" ng-model="vm.domain.queryData.qtyOnHand" autocomplete="off" />
+                <input type="text" validate-number min="-9999999999" max="9999999999" class="form-control input-sm" ng-model="vm.domain.queryData.qtyOnHand"  autocomplete="off" />
             </div>
         </div>
     </div>
@@ -68,7 +68,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label>{{vm.vari[0].DATE_LAST_ACTIVE}}</label>
-                <input type="date" class="form-control input-sm" ng-model="vm.domain.queryData.lastActivity" autocomplete="off" />
+                <input type="date" min="1900-01-01" max="9999-12-31" class="form-control input-sm" ng-model="vm.domain.queryData.lastActivity" autocomplete="off" />
             </div>
         </div>
     </div>
@@ -76,7 +76,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label>{{vm.vari[0].COST}}</label>
-                <input type="text" validate-number class="form-control input-sm" ng-model="vm.domain.queryData.cost" autocomplete="off" />
+                <input type="text" validate-number class="form-control input-sm" ng-model="vm.domain.queryData.cost" oninput="makeValidFloatingPointData(this,11,4)" autocomplete="off" />
             </div>
         </div>
     </div>
@@ -84,7 +84,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label>{{vm.vari[0].EXTENDED_COST}}</label>
-                <input type="text" validate-number class="form-control input-sm" ng-model="vm.domain.queryData.extendedCost" autocomplete="off" />
+                <input type="text" validate-number class="form-control input-sm" ng-model="vm.domain.queryData.extendedCost" oninput="makeValidFloatingPointData(this,11,4)" autocomplete="off" />
             </div>
         </div>
     </div>

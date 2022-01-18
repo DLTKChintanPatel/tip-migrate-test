@@ -1,4 +1,4 @@
-// LINT_TAG 75F8AC69E69CBAC5A92319EF2731ECA0BF9AF2AC51E66ABE2089B1FC8F104D7D
+// LINT_TAG 19CC1AF06AD0578604E6AB5457EE2CD847C3FCBCD850A6D01CF505626D3D85BD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1037,7 +1037,7 @@ class SupplierCategoryController extends ComponentController {
             $log.info('onInitNewRow', e);
             e.component.columnOption("qicCode", "allowEditing", true);
             e.data.businessUnit = this.userData.businessUnit;
-            e.data.srCategory =  e.data.srCategory.toUpperCase();
+            e.data.srCategory =  lodash.toUpper(this.srCategory);
             this.updateQualitativeGridEditFlags();
         };
         qualitativeGridConfig['onRowInserting'] = (e) => {
@@ -1221,6 +1221,7 @@ class SupplierCategoryController extends ComponentController {
             || (this.domain.dataEdited && !this.domain.isCategoryCreating));
         this.isCategoryUpdating = this.domain.isCategoryCreating ? false : this.isCategoryUpdating;
         this.setValuesFromDomain();
+        this.setSrCategoryInQicWeight();
 
         let params = {
             "businessUnit":                     this.userData.businessUnit,
@@ -2014,6 +2015,16 @@ class SupplierCategoryController extends ComponentController {
         return this.domain.srCategorySpecificData &&
         this.domain.srCategorySpecificData.supplierCategory &&
         this.domain.srCategorySpecificData.supplierCategory.businessUnit != this.userData.businessUnit;
+    }
+
+    setSrCategoryInQicWeight() {
+        if (this.isQicWeightsUpdating && this.qicWeightsData && this.qicWeightsData.length > 0) {
+            this.qicWeightsData.forEach(item => {
+                if (this.isNullOrEmptyString(item.srCategory)) {
+                    item.srCategory = lodash.toUpper(this.srCategory);
+                }
+            });
+        }
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG EB0F51E27BA0AE6C29394B03ABB32A796A6AE9B56AC5C1B5EF267E9D6F43A0BB
+// LINT_TAG 833D966A19412899069B608503423AE31C1274E7B9C87B2DF1D53B790492A2D6
 'use strict';
 import $log from 'hlog';
 import defectLocationToDefectRelationController from '../defectLocationToDefectRelation.controller';
@@ -119,7 +119,8 @@ class defectLocationToDefectRelationDefectCodeController extends defectLocationT
                 this.warningMessage = data.data.message;
                 angular.element('#defectLocationToDefectRelWarningModal').modal('show');
             } else {
-                this.defectLocationToDefectRelationGridData = data.data.defectLocationDefectData;
+                this.domain.defectLocationDefectData = data.data.defectLocationDefectData;
+                this.defectLocationToDefectRelationGridData = this.domain.defectLocationDefectData;
                 this.selectedRelation = this.defectLocationToDefectRelationGridData[0] ? this.defectLocationToDefectRelationGridData[0] : {};
                 getGridInstance(this.gridListContainer).refresh();
             }
