@@ -1,4 +1,4 @@
-// LINT_TAG CEC656AE44F2590AF5E8135510CBA0240F8A3392B095B279ECFF55F388A958B6
+// LINT_TAG D7D7391448EF39C3D4F5F3A7D27FA42F9739408CEF670950C05ED9354EB0F387
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -337,6 +337,7 @@ class ItemMasterQueryController extends ItemMasterController {
         this.itemmasterdomain.queryObj.intervalControlledItem = undefined;
         this.itemmasterdomain.queryObj.availableForMtbfReporting = undefined;
         this.itemmasterdomain.queryObj.usingChildren = false;
+        this.itemmasterdomain.queryObj.segmentName = null;
     }
 
     handleEnterKey () {
