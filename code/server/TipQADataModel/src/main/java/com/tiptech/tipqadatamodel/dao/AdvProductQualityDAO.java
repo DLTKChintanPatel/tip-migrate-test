@@ -1,4 +1,4 @@
-// LINT_TAG BD4DA510344666542705B83EECA3EE8E91D56203B0EAEBEB7559188C95B3F29E
+// LINT_TAG 457428600B789D18640FCDEFA9AAB0B5B53B86861DAC54D762032A24E390A50
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ApqAging;
@@ -258,35 +258,38 @@ public class AdvProductQualityDAO extends BaseDAO {
                 response.add(new ApqListResultDTO(item, selects, showTaskPlanningDetail));
             }
 
-            response = postProcesApqList(response, businessUnit);
+//            response = postProcesApqList(response, businessUnit);
         }
         return response;
     }
 
-    private List<ApqListResultDTO> postProcesApqList(List<ApqListResultDTO> apqList, String businessUnit) {
-        List<ApqListResultDTO> processedList = new ArrayList<>();
-        Set<String> apqNumberList = new HashSet<>();
-
-        for (ApqListResultDTO apq : apqList) {
-            if (apqNumberList.contains(apq.getApqnumber())) {
-                if (businessUnit.equals(apq.getItemMasterBu())) {
-                    int index = IntStream.range(0, processedList.size())
-                            .filter(i -> processedList.get(i).getApqnumber().equals(apq.getApqnumber()))
-                            .findFirst()
-                            .orElse(-1);
-                    processedList.remove(index);
-                    processedList.add(apq);
-                }
-            } else {
-                processedList.add(apq);
-                apqNumberList.add(apq.getApqnumber());
-            }
-        }
-
-        processedList.sort((ApqListResultDTO a, ApqListResultDTO b) -> a.getApqsn() < b.getApqsn() ? -1: 1);
-
-        return  processedList;
-    }
+    // This function does not support detailed Task Planning Query
+    // This function takes affect for records with Part Number where the Part Number exists in both Parent and Child BU.
+    // But this case is considered invalid under general use case. Keeping the function for future reference for now.
+//    private List<ApqListResultDTO> postProcesApqList(List<ApqListResultDTO> apqList, String businessUnit) {
+//        List<ApqListResultDTO> processedList = new ArrayList<>();
+//        Set<String> apqNumberList = new HashSet<>();
+//
+//        for (ApqListResultDTO apq : apqList) {
+//            if (apqNumberList.contains(apq.getApqnumber())) {
+//                if (businessUnit.equals(apq.getItemMasterBu())) {
+//                    int index = IntStream.range(0, processedList.size())
+//                            .filter(i -> processedList.get(i).getApqnumber().equals(apq.getApqnumber()))
+//                            .findFirst()
+//                            .orElse(-1);
+//                    processedList.remove(index);
+//                    processedList.add(apq);
+//                }
+//            } else {
+//                processedList.add(apq);
+//                apqNumberList.add(apq.getApqnumber());
+//            }
+//        }
+//
+//        processedList.sort((ApqListResultDTO a, ApqListResultDTO b) -> a.getApqsn() < b.getApqsn() ? -1: 1);
+//
+//        return  processedList;
+//    }
 
     public ApqRecord getApqRecordByApqSn(long apqsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
