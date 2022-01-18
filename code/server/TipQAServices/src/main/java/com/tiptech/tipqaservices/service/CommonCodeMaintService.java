@@ -1,4 +1,4 @@
-// LINT_TAG C8BF1476867FC9ED2C4223427C0CB9ADF3B71F30FBED23D6054439D186F64854
+// LINT_TAG 960371C94030147BAF2BADD2CEFBFD00B6BC4B4AB7E007E11D45703D98AE03E0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3534,12 +3534,11 @@ public class CommonCodeMaintService {
 
     public GtLocationResponseDTO deleteStockRoomLocation(GtLocationRequestDTO req) throws Exception {
         GtLocationResponseDTO response = new GtLocationResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         GtLocation gtLocation = null;
         if("I".equals(req.getStatus())) {
-            gtLocation = gtLocationDAO.getStockRoomLocation(req.getLocation(), "A", businessUnits);
+            gtLocation = gtLocationDAO.getStockRoomLocation(req, "A");
         } else if("A".equals(req.getStatus())) {
-            gtLocation = gtLocationDAO.getStockRoomLocation(req.getLocation(), "I", businessUnits);
+            gtLocation = gtLocationDAO.getStockRoomLocation(req, "I");
         }
 
         if(gtLocation != null) {
