@@ -1,4 +1,4 @@
-// LINT_TAG FE40184F2581D2B7A1ABD1D5CB2D2C1F5F6E614447DE38BFBEF47CCD1C552953
+// LINT_TAG 766D781CFF6D1E675AA391143B9DCD5CE6A5ED34381EB6BC5D995BB164F9D629
 'use strict';
 
 import $log from 'hlog';
@@ -131,6 +131,7 @@ class RskTypeController extends ComponentController {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromGrid();
+                this.isFieldReadOnly();
             }
         });
     }
