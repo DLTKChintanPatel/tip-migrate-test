@@ -1,4 +1,4 @@
-// LINT_TAG 3976AC5307443811514F16357B20751D447B7907BDC8648736ED604C5ED5B0B0
+// LINT_TAG A2B7471CF44D60646448BD1CD4AFE32924C34E6E5713ADFDADEF40B12A94E9A2
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -391,7 +391,8 @@ class AuditProcessController extends ComponentController {
                 "supplierName":         null,
                 "toBeAudited":          null,
                 "toBeAuditedName":      null,
-                "whoModified":          this.userData.loginId
+                "whoModified":          this.userData.loginId,
+                "isNew":                true
             }
 
         };
@@ -413,7 +414,7 @@ class AuditProcessController extends ComponentController {
         this.setHeaderInfo(header, this.Scope);
         this.domain.isFromUIConfiguration = false;
         this.domain.setAuditIdentificationParams(newAuditParams);
-        this.$state.go('app.auditprocess.auditidentification', newAuditParams);
+        this.$state.go('app.auditprocess.auditidentification', newAuditParams, { "reload": 'app.auditprocess.auditidentification' });
         // this.$state.go('app.auditprocess.auditidentification', newAuditParams);
     }
     //unlockAudit

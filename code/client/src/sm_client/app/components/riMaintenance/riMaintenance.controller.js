@@ -1,4 +1,4 @@
-// LINT_TAG 48123E688A7E92103213CE590A080281387E7EC48F1A3A4019AB72F46BCEE9F1
+// LINT_TAG B59D9DF2C958A68AAFA16B94032678EDA318FA645115A2426681938C9997B8E0
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -341,21 +341,23 @@ class RiMaintenanceController extends ComponentController {
         this.domain.isFieldsReadOnly = !this.domain.recordNew && (this.domain.isScreenReadOnly || (this.objectIsEmpty(this.domain.riIdentRec) && this.objectIsEmpty(this.domain.riIdentRec.riRecord)));
         this.domain.recordNew = false;
         let params = {};
-        params.risn = this.domain.currentSelectedRI.risn;
-        params.businessUnit = this.userData.businessUnit;
-        return this.$q((resolve, reject) => {
-            this.riMaintenanceService.getRIIdent(params).then(data => {
-                $log.info("getRIIdent results: ", data);
-                if (data.message) {
-                    this.warningMessage = this.getVariMessage(data.message);
-                    angular.element('#warningMessRiIdent').modal('show');
-                    reject([]);
-                } else {
-                    this.initializeRiRecordWithData(data);
-                    resolve([]);
-                }
+        if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn) {
+            params.risn = this.domain.currentSelectedRI.risn;
+            params.businessUnit = this.userData.businessUnit;
+            return this.$q((resolve, reject) => {
+                this.riMaintenanceService.getRIIdent(params).then(data => {
+                    $log.info("getRIIdent results: ", data);
+                    if (data.message) {
+                        this.warningMessage = this.getVariMessage(data.message);
+                        angular.element('#warningMessRiIdent').modal('show');
+                        reject([]);
+                    } else {
+                        this.initializeRiRecordWithData(data);
+                        resolve([]);
+                    }
+                });
             });
-        });
+        }
     }
 
     initializeRiRecordWithData(data) {

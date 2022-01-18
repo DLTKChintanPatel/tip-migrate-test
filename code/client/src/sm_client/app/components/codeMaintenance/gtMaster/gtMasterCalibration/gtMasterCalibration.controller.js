@@ -1,4 +1,4 @@
-// LINT_TAG CF92AF39DE0D4C3F4CEFA8700C294C56D2600E6587D078CF6FC10140B37AED6
+// LINT_TAG 6C4154BB1B88FB750936C04333EECF03D1FF45A12E723A29A2E2A7FFECB3503B
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -23,6 +23,7 @@ class GTMasterCalibrationController extends GTMasterController {
         this.warningMessOkClickAction = null;
         this.findFormLoaded = {};
         this.currentScreenName = 'gtMasterCalibration';
+        this.tabViewOnly = !this.doesUserHaveEditAccessOnTab("GTtsCalibration232");
 
         if (this.$state.current.name.includes('gttypeuiconfig')) {
             this.isFromGtMasterUIConfig = true;
@@ -392,7 +393,7 @@ class GTMasterCalibrationController extends GTMasterController {
             //this.setIsStatusViewOnly(true);
             this.setScreenViewOnly();
         } else {
-            if (this.domain.viewOnly || this.domain.isGtMasterRecReadOnly) {
+            if (this.tabViewOnly || this.domain.isGtMasterRecReadOnly) {
                 this.setScreenViewOnly();
             }
         }
@@ -403,7 +404,7 @@ class GTMasterCalibrationController extends GTMasterController {
         if (readOnlyValue == 'T' || this.getIsStatusViewOnly()) {
             this.lookUpUIElementById[element].isReadOnly = true;
         } else {
-            this.lookUpUIElementById[element].isReadOnly = this.domain.viewOnly;
+            this.lookUpUIElementById[element].isReadOnly = this.tabViewOnly;
         }
         this.lookUpUIElementById[element].validationType = validateValue;
         this.lookUpUIElementById[element].isLocked = readOnlyValue == 'T' ? true : false;

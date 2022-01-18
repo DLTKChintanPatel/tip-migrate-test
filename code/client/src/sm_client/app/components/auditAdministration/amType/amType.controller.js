@@ -1,4 +1,4 @@
-// LINT_TAG 9AEA0D262A636A3D276834CA85E403C0C66D7A0247727525D1A64AF87BF3FD1C
+// LINT_TAG 7A5B83FF8BE70DD229F72069D9EC4A78309BF0816122B2CDB19589C23843954E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -101,14 +101,15 @@ class AmTypeController extends ComponentController {
         }
     }
 
-    updateSaveAmTypeRecord() {
+    updateSaveAmTypeRecord(useHist) {
         saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             const params = {
                 "amType":         this.domain.currentSelectedRecord,
                 "isDeleting":     false,
                 "businessUnit":   this.userData.businessUnit,
                 "memoText":       this.domain.memoText,
-                "memoTextEdited": this.domain.memoTextEdited
+                "memoTextEdited": this.domain.memoTextEdited,
+                "histReactivate": useHist
             };
 
             return this.amTypeService
@@ -159,7 +160,7 @@ class AmTypeController extends ComponentController {
                 this.deleteAmTypeRecord();
                 break;
             case this.vari[0].USE_AM_TYPE_HISTORY:
-                this.reactivateAmTypeRecord();
+                this.updateSaveAmTypeRecord("true");
                 break;
         }
     }
@@ -188,32 +189,6 @@ class AmTypeController extends ComponentController {
                     }
                     this.domain.clearFlags();
                     this.$state.go('app.amtype.amtypelist');
-                }
-            });
-    }
-
-    reactivateAmTypeRecord() {
-        const params = {
-            "amType":         this.domain.currentSelectedRecord,
-            "histReactivate": true,
-            "businessUnit":   this.userData.businessUnit,
-            "memoText":       this.domain.memoText,
-            "memoTextEdited": this.domain.memoTextEdited
-        };
-
-        return this.amTypeService
-            .updateSaveAmTypeRecord(params)
-            .then(data => {
-                if (data.message) {
-                    this.warningMessage = this.vari[0][data.message] || data.message;
-                    angular.element('#amTypeWarningModal').modal('show');
-                } else {
-                    this.domain.amTypeGridData.push(data.amType);
-                    this.domain.amTypeGridOriginalData = angular.copy(this.amTypeGridData);
-                    this.domain.amTypeGridResults.push(data.amType);
-                    this.domain.currentRecordIndex = this.domain.amTypeGridResults.length - 1;
-                    this.domain.currentSelectedRecord = data.amType;
-                    this.domain.clearFlags();
                 }
             });
     }
@@ -398,6 +373,16 @@ class AmTypeController extends ComponentController {
 
     disableNextRecord() {
         return this.domain.currentRecordIndex == this.domain.amTypeGridResults.length - 1 || this.domain.amTypeGridResults.length == 0;
+    }
+
+    softWarningMessageClickNo() {
+        switch ( this.warningYesNoMessage ) {
+            case this.vari[0].USE_AM_TYPE_HISTORY:
+                this.updateSaveAmTypeRecord("false");
+                break;
+            default:
+                break;
+        }
     }
 }
 

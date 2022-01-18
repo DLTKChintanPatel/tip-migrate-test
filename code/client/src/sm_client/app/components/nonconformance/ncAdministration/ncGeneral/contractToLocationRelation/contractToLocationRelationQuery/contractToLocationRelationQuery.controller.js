@@ -1,12 +1,12 @@
-// LINT_TAG E3FB75E8D9ADD94F86624B14134A2A336A2C6B500BEC8777374E312B16C1A5CC
+// LINT_TAG 6393D964CF310CABFA0A3160F5D3B42F7008435B80230EC23844529820427595
 'use strict';
 import $log from 'hlog';
 import contractToLocationRelationController from '../contractToLocationRelation.controller';
 import { openContractFindForm } from '../../../../../common/contractFindForm/contractFindForm.controller';
 
 class contractToLocationRelationQueryController extends contractToLocationRelationController {
-    constructor(contractToLocationRelationQueryService, dataService, $state, contracttolocationrelationdomain, $stateParams, $q, $scope, $timeout) {
-        super('contractToLocationRelationQuery', dataService, contracttolocationrelationdomain, contractToLocationRelationQueryService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(contractToLocationRelationQueryService, dataService, $state, contracttolocationrelationdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super('contractToLocationRelationQuery', dataService, contracttolocationrelationdomain, contractToLocationRelationQueryService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         // super.activate();
         this.dataService = dataService;
         this.scope = $scope;

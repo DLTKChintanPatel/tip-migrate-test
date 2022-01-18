@@ -1,4 +1,4 @@
-// LINT_TAG F05469EB4DB85E7C6C37DFFE3548A430BE6AEF87EB18D7503EA084797E6062EA
+// LINT_TAG 9B91F60691FE25A94A8C15B742262D8D92E2C5354DFDA3599C9014C5295E8956
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1320,7 +1320,10 @@ class AuditIdentificationController extends AuditProcessController {
                 "procCodeTabVisible":  (('T' == auditType.showTabProcessCode) ? true : false)*/
             };
 
-            this.bindDataToScreen(data);
+            this.bindDataToScreen(data, true);
+            if (auditParams.isNew) {
+                this.dataUpdated();
+            }
         }
     }
 
@@ -1395,8 +1398,8 @@ class AuditIdentificationController extends AuditProcessController {
     }
 
     /** bindDataToScreen binds the audit information to the UI: Fields, grids and the Audit Objective attachment bar. */
-    bindDataToScreen(data) {
-        this.assignDataToElements(data);
+    bindDataToScreen(data, dontClearDataChanged) {
+        this.assignDataToElements(data, dontClearDataChanged);
         this.loadAndPopulateCodesInDomain();
         this.loadUILayout(data.amRecord.auditType, data.amRecord.auditTypeRev);
         this.updateViews();
@@ -1404,7 +1407,7 @@ class AuditIdentificationController extends AuditProcessController {
         super.setHeaderInfo(data.amRecord, this.parentScope);
     }
 
-    assignDataToElements(data) {
+    assignDataToElements(data, dontClearDataChanged) {
         data.amRecord.scheduledDate = data.amRecord.scheduledDate ? ((typeof data.amRecord.scheduledDate) == "string" ? this.frmtDateToDate(data.amRecord.scheduledDate) : this.dateToFrmtDate(data.amRecord.scheduledDate)) : data.amRecord.scheduledDate;
         data.amRecord.dateApproved = data.amRecord.dateApproved ? ((typeof data.amRecord.dateApproved) == "string" ? this.frmtDateToDate(data.amRecord.dateApproved) : this.dateToFrmtDate(data.amRecord.dateApproved)) : data.amRecord.dateApproved;
         data.amRecord.dateCompleted = data.amRecord.dateCompleted ? ((typeof data.amRecord.dateCompleted) == "string" ? this.frmtDateToDate(data.amRecord.dateCompleted) : this.dateToFrmtDate(data.amRecord.dateCompleted)) : data.amRecord.dateCompleted;
@@ -1439,8 +1442,10 @@ class AuditIdentificationController extends AuditProcessController {
         //Updating datasource may fire on change event
         self = this;
         setTimeout(function() {
-            self.dataChanged = false;
-            self.clearRecordChanged();
+            if (!dontClearDataChanged) {
+                self.dataChanged = false;
+                self.clearRecordChanged();
+            }
         }, 250);
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG A021C6312C04496DC3668794FCEB5980F5085E16DE78519C1AD469A38CB6603E
+// LINT_TAG 88A72C259386D3E4C52F28D137420FD7A11B1FA1E0FD3E39041F918BC933710
 'use strict';
 
 class Enums {
@@ -2159,6 +2159,10 @@ class Enums {
         // Consumable Transaction In Grid
         this.CONSUMABLE_TRANSACTION_IN_GRID_CONTAINER = "consumableTransactionInListGridContainer";
         this.CONSUMABLE_TRANSACTION_IN_GENERIC_NAME = "consumableTransactionInListGenericName";
+
+        // AM Pass Fail Code list
+        this.AM_PASS_FAIL_CODE_GRID_CONTAINER = "amPassFailCodeListGridContainer";
+        this.AM_PASS_FAIL_CODE_GENERIC_NAME = "amPassFailCodeListGenericName";
     }
 }
 

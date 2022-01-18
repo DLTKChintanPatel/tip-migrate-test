@@ -96,18 +96,21 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].MINIMUM}}">{{vm.vari[0].MINIMUM }}</label>
-                        <input type="text" validate-number ng-model="vm.critRecord.minScore" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"
-                        ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].MINIMUM, 'Minimum_Score', '9d3e3d32f863522354bbee01dc615f2aa378950551a6ec8c495728137da72b8f:11')" />                
+                        <input type="text" validate-number ng-model="vm.critRecord.minScore" ng-disabled="vm.domain.isScreenReadOnly"
+                               class="form-control" ng-class="{'required-field': vm.drawRedBorder}" oninput="makeValidFloatingPointData(this, 6, 1)"
+                               ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].MINIMUM, 'Minimum_Score', '9d3e3d32f863522354bbee01dc615f2aa378950551a6ec8c495728137da72b8f:11')" />
                     </div>
                     <div class="col-sm-4">
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].MAXIMUM}}">{{vm.vari[0].MAXIMUM }}</label>
-                        <input type="text" validate-number ng-model="vm.critRecord.maxScore" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"
-                        ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].MAXIMUM, 'Maximum_Score', '9d3e3d32f863522354bbee01dc615f2aa378950551a6ec8c495728137da72b8f:12')" />                
+                        <input type="text" validate-number ng-model="vm.critRecord.maxScore" ng-disabled="vm.domain.isScreenReadOnly"
+                               class="form-control" ng-class="{'required-field': vm.drawRedBorder}" oninput="makeValidFloatingPointData(this, 6, 1)"
+                               ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].MAXIMUM, 'Maximum_Score', '9d3e3d32f863522354bbee01dc615f2aa378950551a6ec8c495728137da72b8f:12')" />
                     </div>
                     <div class="col-sm-4">
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].WEIGHT}}">{{vm.vari[0].WEIGHT }}</label>
-                        <input type="text" validate-number ng-model="vm.critRecord.weight" ng-disabled="vm.domain.isScreenReadOnly"  class="form-control" ng-class="{'required-field': vm.drawRedBorder}"
-                        ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].WEIGHT, 'Weight_Score', '9d3e3d32f863522354bbee01dc615f2aa378950551a6ec8c495728137da72b8f:13')" />                
+                        <input type="text" validate-number ng-model="vm.critRecord.weight" ng-disabled="vm.domain.isScreenReadOnly"
+                               class="form-control" ng-class="{'required-field': vm.drawRedBorder}" oninput="makeValidFloatingPointData(this, 6, 1)"
+                               ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].WEIGHT, 'Weight_Score', '9d3e3d32f863522354bbee01dc615f2aa378950551a6ec8c495728137da72b8f:13')" />
                     </div>
                 </div>       
             </div>

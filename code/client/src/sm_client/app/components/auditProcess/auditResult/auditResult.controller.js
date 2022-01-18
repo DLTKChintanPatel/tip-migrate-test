@@ -1,4 +1,4 @@
-// LINT_TAG 4F7B97AA2A8214198F046B6785F8F1CB387B242CC5005AB3A5CEB71C765B894A
+// LINT_TAG EA2DBE33A3DE0DD232C75B8A0E61B8AE2D9F3A9D36B22985AFBC7EC34B20083D
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -741,6 +741,9 @@ class AuditResultController extends AuditProcessController {
         this.percentOfWeightedScoreElement = this.createTipUiElementForNonUiConfigLabel("PERCENT_OF_WEIGHTED_SCORE");
         this.totalPassedElement = this.createTipUiElementForNonUiConfigLabel("TOTAL_PASSED");
         this.totalFailedElement = this.createTipUiElementForNonUiConfigLabel("TOTAL_FAILED");
+        this.auditApprovedLabelElement = this.createTipUiElementForNonUiConfigLabel("AUDIT_APPROVED");
+        this.whoApprovedLabelElement = this.createTipUiElementForNonUiConfigLabel("APPROVED_BY");
+        this.dateApprovedLabelElement = this.createTipUiElementForNonUiConfigLabel("DATE_APPROVED");
     }
 
     createTipUiElementForNonUiConfigLabel(displayLabelID) {
