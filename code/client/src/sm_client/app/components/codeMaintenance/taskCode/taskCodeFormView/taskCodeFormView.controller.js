@@ -1,4 +1,4 @@
-// LINT_TAG B8F901FE33B423C4AEFE52EA553B4BAC4A7BA4FDF8F37F4E3C0FA35A2003EA2E
+// LINT_TAG 6573AB0BE3D99562F89C49F467AE65F99785E498011C6E16385D92EF0794D97F
 'use strict';
 import $log from 'hlog';
 import TaskCodeController from '../taskCode.controller';
@@ -19,7 +19,7 @@ class TaskCodeFormViewController extends TaskCodeController {
         this.record = {};
         this.memoTextEdited = false;
         this.taskCodeAttachSettings = {
-            "isViewOnly":          !this.domain.currentSelectedRecord || this.record.rstatus == 'I' || this.domain.viewOnly,
+            "isViewOnly":          !this.domain.currentSelectedRecord || this.domain.currentSelectedRecord.rstatus == 'I' || this.domain.viewOnly,
             "moduleType":          "NC",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
