@@ -7,11 +7,20 @@
     </div> -->
 </div>
 <div class="container-fluid white-bk">
-    <tipgrid gridcontainer="vm.dmTypeListGridContainer" gridconfig="vm.dmTypeListGridConfig" results="vm.dmTypeListGridData"
-        pagescope="vm" lang="vm.vari[0]">
+    <tipgrid
+        gridcontainer="vm.dmTypeListGridContainer"
+        gridconfig="vm.dmTypeListGridConfig"
+        results="vm.domain.originalGridData"
+        pagescope="vm"
+        lang="vm.vari[0]"
+        stategenericname="vm.dmTypeListGenericName"
+        selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.dmTypeListGridContainer]"
+        securitygroups= "vm.securityGroups"
+        savestate="vm.saveGridConfigOkClick"
+        deletestate="vm.onGridConfigDeleteClick"
+    >
     </tipgrid>
 </div>
-
 
 <!-- Warning Modal -->
 <div class="modal" id="dmtypeListWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">

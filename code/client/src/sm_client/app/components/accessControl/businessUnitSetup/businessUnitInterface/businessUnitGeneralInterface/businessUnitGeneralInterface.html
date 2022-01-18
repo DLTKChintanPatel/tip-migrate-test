@@ -434,6 +434,17 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-3">
+                        <label style="float:right" ng-attr-title="{{vm.vari[0].AUTHENTICATION_MODE}}">{{vm.vari[0].AUTHENTICATION_MODE}}</label>
+                    </div>
+                    <div class="col-md-5 col-sm-6">
+                        <select class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.deltekWebServiceConfigObject.WSTokenType"
+                        ng-focus="vm.helpModalListener(vm.vari[0].AUTHENTICATION_MODE, 'AUTHENTICATION_MODE', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:18')" >
+                            <option ng-repeat="select in vm.authModes" value="{{select}}">{{select}}</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows" ng-if="vm.deltekWebServiceConfigObject.WSTokenType == 'Password'">
+                    <div class="col-md-3">
                         <label for="wstPassword" style="float:right" ng-attr-title="{{vm.vari[0].WEBSERVICE_SECURITY_TOKEN_PASSWORD}}">{{vm.vari[0].WEBSERVICE_SECURITY_TOKEN_PASSWORD}}</label>
                     </div>
                     <div class="col-md-5">
@@ -443,6 +454,20 @@
                             ng-change="vm.deltekWebServiceConfigObject.handleConfigurationChanged()"
                             class="form-control" ng-disabled="vm.screenIsViewOnly"
                             ng-focus="vm.helpModalListener(vm.vari[0].WEBSERVICE_SECURITY_TOKEN_PASSWORD, 'WEBSERVICE_SECURITY_TOKEN_PASSWORD', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:24')" />
+                    </div>
+                    <div class="col-md-3">
+                        <button type="button" class="btn btn-primary" ng-disabled="vm.screenIsViewOnly"
+                        ng-hide="vm.queryData.mrpType != 'DELTEK'" ng-click="vm.deltekWebServiceMethod()" ng-attr-title="{{vm.vari[0].TEST_CONNECTION}}">
+                            {{vm.vari[0].TEST_CONNECTION}}
+                        </button>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows" ng-if="vm.deltekWebServiceConfigObject.WSTokenType == 'JWT Token'">
+                    <div class="col-md-3">
+                        <label for="wstPassword" style="float:right" ng-attr-title="{{vm.vari[0].WEBSERVICE_SECURITY_TOKEN_PRIVATE_KEY}}">{{vm.vari[0].WEBSERVICE_SECURITY_TOKEN_PRIVATE_KEY}}</label>
+                    </div>
+                    <div class="col-md-5">
+                        <textarea id="" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" rows="5" ng-model="vm.deltekWebServiceConfigObject.WSTokenPassword"></textarea>
                     </div>
                     <div class="col-md-3">
                         <button type="button" class="btn btn-primary" ng-disabled="vm.screenIsViewOnly"
@@ -544,6 +569,17 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-3">
+                        <label style="float:right" ng-attr-title="{{vm.vari[0].AUTHENTICATION_MODE}}">{{vm.vari[0].AUTHENTICATION_MODE}}</label>
+                    </div>
+                    <div class="col-md-5 col-sm-6">
+                        <select class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.deltekWebServiceMethodObject.WSTokenType"
+                        ng-focus="vm.helpModalListener(vm.vari[0].AUTHENTICATION_MODE, 'AUTHENTICATION_MODE', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:18')" >
+                            <option ng-repeat="select in vm.authModes" value="{{select}}">{{select}}</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows" ng-if="vm.deltekWebServiceMethodObject.WSTokenType == 'Password'">
+                    <div class="col-md-3">
                         <label for="wstPassword" style="float:right" ng-attr-title="{{vm.vari[0].WEBSERVICE_SECURITY_TOKEN_PASSWORD}}">{{vm.vari[0].WEBSERVICE_SECURITY_TOKEN_PASSWORD}}</label>
                     </div>
                     <div class="col-md-5">
@@ -552,6 +588,14 @@
                             ng-model="vm.deltekWebServiceMethodObject.WSTokenPassword"
                             class="form-control" ng-disabled="vm.screenIsViewOnly"
                             ng-focus="vm.helpModalListener(vm.vari[0].WEBSERVICE_SECURITY_TOKEN_PASSWORD, 'Password', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:30')"/>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows" ng-if="vm.deltekWebServiceMethodObject.WSTokenType == 'JWT Token'">
+                    <div class="col-md-3">
+                        <label for="wstPassword" style="float:right" ng-attr-title="{{vm.vari[0].WEBSERVICE_SECURITY_TOKEN_PRIVATE_KEY}}">{{vm.vari[0].WEBSERVICE_SECURITY_TOKEN_PRIVATE_KEY}}</label>
+                    </div>
+                    <div class="col-md-5">
+                        <textarea id="" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" rows="5" ng-model="vm.deltekWebServiceMethodObject.WSTokenPassword"></textarea>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">

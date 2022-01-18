@@ -1,4 +1,4 @@
-// LINT_TAG A8DF66F41591228F2F26D29D6192B7FE6D96CFEBB40A3758A9763F127C2D2CBB
+// LINT_TAG 2A5CD8E6CE03FB686EE53AF9D70518D1A04EF3C2580883920EB9EC593481EFBD
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from './riMaintenance.controller';
@@ -285,11 +285,7 @@ class RiMaintenanceStateController extends RiMaintenanceController {
                             this.domain.currentRIIndex = visibleIndex;
                             this.setRecord(this.domain.currentRiMaintenanceGridResults[visibleIndex]);
                         } else if (visibleIndex == 0) {
-                            if (this.$state.current.name.indexOf('list') == -1) {
-                                this.setRecord(this.domain.currentRiMaintenanceGridResults[1]);
-                            } else {
-                                this.setRecord(this.domain.currentRiMaintenanceGridResults[0]);
-                            }
+                            this.setRecord(this.domain.currentRiMaintenanceGridResults[0]);
                         }
                     }
                 }

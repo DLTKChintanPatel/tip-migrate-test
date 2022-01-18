@@ -1,4 +1,4 @@
-// LINT_TAG 649694169EAE7490C0C1402510DCAB4AA93DE9EC5C9B7243F8A7E3E02AB571D0
+// LINT_TAG B8FC6EB873AA6EDEC7E752F9C2B85889723B49BE58BC9C3C8FE9031657B5D2B5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -128,6 +128,8 @@ class DMTypeController extends ComponentController {
                         this.domain.dmTypeOriginal = angular.copy(this.domain.dmType);
                         if (!this.newDMType) {
                             this.domain.dmTypeListGridData[this.domain.currentRecordIndex] = data.data.dmType;
+                            let index = this.domain.originalGridData.findIndex(x => x.dmTypePk === this.domain.dmTypeOriginal.dmTypePk);
+                            this.domain.originalGridData[index] = data.data.dmType;
                         } else {
                             this.domain.dmTypeListGridData.push(data.data.dmType);
                             this.domain.currentRecordIndex = this.domain.dmTypeListGridData.length - 1;
@@ -190,7 +192,21 @@ class DMTypeController extends ComponentController {
                     if (rowIndex > -1) {
                         this.domain.dmTypeListGridData.splice(rowIndex, 1);
                     }
-                    this.domain.dmType = null;
+                    let index = this.domain.originalGridData.findIndex(x => x.dmTypePk === this.domain.dmType.dmTypePk);
+                    if (index > -1) {
+                        this.domain.originalGridData.splice(index, 1);
+                    }
+                    if (this.domain.originalGridData.length) {
+                        if (this.domain.currentRecordIndex > 0) {
+                            this.domain.currentRecordIndex--;
+                        } else {
+                            this.domain.currentRecordIndex = 0;
+                        }
+                        this.domain.setDMType(this.domain.dmTypeListGridData[this.domain.currentRecordIndex]);
+                        this.changeSelectedRow();
+                    } else {
+                        this.domain.dmType = null;
+                    }
                     this.$state.go('app.dmtype.dmtypelist', {}, { "reload": 'app.dmtype.dmtypelist' });
                 }
             }

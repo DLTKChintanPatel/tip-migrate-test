@@ -1,4 +1,4 @@
-// LINT_TAG 20210B4B09C5240F9C2CA99765E4397CFB14A4B95DE5617A771751B219EE68A4
+// LINT_TAG F1DD4441B45B52D07630AB03F7983C410CDD9A7521F4E51834820BAA838B0472
 'use strict';
 import $log from 'hlog';
 import PlanningApprovalTypeController from './../planningApprovalType.controller';
@@ -100,6 +100,9 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
         let record = this.domain.currentSelectedRecord;
         if (record == null) {
             this.formMode = this.enums.FROM_MODE_BROWSE;
+            this.record = null;
+            this.domain.setBrowseModeBtnState();
+            this.resetBtnState(false);
             return;
         }
         record.requireCompleteCm = (record.requireCompleteCm == "T" || record.requireCompleteCm == true) ? true : false;
@@ -723,7 +726,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
 
         if (this.visibleItems.length > 1) {
             this.disableBtn = {
-                "New": this.isReadOnly() || this.currentSelectedRecord.rStatus == "I",
+                "New": this.isReadOnly() || this.currentSelectedRecord.rStatus == "I" || (this.domain.formMode == this.enums.FROM_MODE_NEW),
 
                 "Delete": (this.visibleItems.length == 0)
                     || (this.currentRecordIndex == -1)
@@ -734,7 +737,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
             };
         } else {
             this.disableBtn = {
-                "New": this.isReadOnly(this.currentSelectedRecord) || (this.currentSelectedRecord && this.currentSelectedRecord.rStatus == "I"),
+                "New": this.isReadOnly(this.currentSelectedRecord) || (this.currentSelectedRecord && this.currentSelectedRecord.rStatus == "I") || (this.domain.formMode == this.enums.FROM_MODE_NEW),
 
                 "Delete": (this.visibleItems.length == 0)
                     || (this.currentRecordIndex == -1)

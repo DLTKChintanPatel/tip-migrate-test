@@ -1,4 +1,4 @@
-// LINT_TAG D11A41E3FE94321A9F4433F6B73FB8429A596A74300237AFF0003A7B71D1152B
+// LINT_TAG 53DAB5F50289D4378D23E4A9886F54FA984ACDF5EC47964FFB5C6CDD11AB33C6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -23,6 +23,7 @@ class GTMasterController extends CodeMaintenanceController {
         this.domain.enablePrintLable = false;
         this.gtTypeDomain = gttypedomain;
         this.domain.allAttachmentBarSettings = [];
+        this.creationDisabled = !this.doesUserHaveEditAccessOnTab("GTtsFormView232"); // if identification is read-only then user should not have ability to create
 
         if (this.$state.current.name.includes("gtmasteridentification")) {
             this.domain.enablePrintLable = true;
@@ -130,6 +131,10 @@ class GTMasterController extends CodeMaintenanceController {
         saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             this.segmentScope.$broadcast('SAVE_DATA');
         });
+    }
+
+    doesUserHaveEditAccessOnTab(tabAccessKey) {
+        return this.getUserHasEditAccess(this) && lodash.get(this.userData, "menuAccessMap." + tabAccessKey + ".accessType", "N") == 'E';
     }
 
     // formatDates (data) {

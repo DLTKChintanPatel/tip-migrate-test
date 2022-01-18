@@ -1,4 +1,4 @@
-// LINT_TAG 9F5A5E5458E617FC82397FB9D9465CFA92B8B7FAB034C4309A0810D440A0E61C
+// LINT_TAG 1AF49919327F2BBED13AD442D11451708F62A8730A8E1E130ADC9984D4F7E060
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -888,30 +888,26 @@ class ncDiscrepancyController extends NonconformanceController {
 
     loadDefectCodeBasedOnFactoryCode() {
         let ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
-        if ( ncType ) {
-            if ( ncType.useFactoryToDef == "T" ) {
-                this.ncData.ncDefectCodes = [];
-                this.ncLineItem.ncDefectCodes = this.ncData.ncDefectCodes;
-                if (!this.isNullOrEmpty(this.ncRecord.ncFactoryCode)) {
-                    let req = {
-                        "businessUnit": this.userData.businessUnit,
-                        "factoryCode":  this.ncRecord.ncFactoryCode
-                    };
-                    this.dataService.getDefectCodeBasedOnFactoryForNc( req )
-                        .then( data =>{
-                            if ( data.data.message ) {
-                                this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
-                                    this.doFocus();
-                                });
-                            } else if (data.data.defectCodeList && data.data.defectCodeList.length > 0) {
-                                this.ncData.ncDefectCodes = data.data.defectCodeList;
-                                this.ncLineItem.ncDefectCodes = this.ncData.ncDefectCodes;
-                                if (this.ncLineItem && this.ncLineItem.ncDefectCodes) {
-                                    this.ncLineItem.ncDefectCodes.sort((a, b) => (a.defectCode > b.defectCode) ? 1 : -1);
-                                }
+        if (ncType) {
+            if (ncType.useFactoryToDef == "T" && this.ncRecord.ncFactoryCode) {
+                let req = {
+                    "businessUnit": this.userData.businessUnit,
+                    "factoryCode":  this.ncRecord.ncFactoryCode
+                };
+                this.dataService.getDefectCodeBasedOnFactoryForNc(req)
+                    .then(data => {
+                        if (data.data.message) {
+                            this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                                this.doFocus();
+                            });
+                        } else if (data.data.defectCodeList && data.data.defectCodeList.length > 0) {
+                            this.ncData.ncDefectCodes = data.data.defectCodeList;
+                            this.ncLineItem.ncDefectCodes = this.ncData.ncDefectCodes;
+                            if (this.ncLineItem && this.ncLineItem.ncDefectCodes) {
+                                this.ncLineItem.ncDefectCodes.sort((a, b) => (a.defectCode > b.defectCode) ? 1 : -1);
                             }
-                        } );
-                }
+                        }
+                    });
             }
         }
     }
