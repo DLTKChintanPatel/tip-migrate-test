@@ -1,4 +1,4 @@
-// LINT_TAG F6DFAE2A8ABB41C9ABE998A745D67FA9E01122FB0EA27748A38D21423B935732
+// LINT_TAG C5B7E54424A4BEDAD4765CD6BE39A6BB442E4C551197442C9E650D1926E84C67
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -277,6 +277,17 @@ public class GProcessCodesDAO extends BaseDAO {
         cr.add(Restrictions.eq("ipsn", ipsn));
         response = cr.list(); 
         return response;
+    }
+
+    public List<GProcessCodes> getProcessCodeListForSaveUpdate( String  processCode, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GProcessCodes.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        if(!isNullorEmpty(processCode)){
+            cr.add(Restrictions.like("processCode", processCode));
+        }
+        List<GProcessCodes> gProcessCodeList = cr.list();
+        return gProcessCodeList;
     }
     
     public List<GProcessCodes> getProcessCodeList( ProcessCodeListRequestDTO request, List<String> businessUnits){

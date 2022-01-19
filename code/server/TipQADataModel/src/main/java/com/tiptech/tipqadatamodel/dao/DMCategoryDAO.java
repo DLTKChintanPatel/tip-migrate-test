@@ -1,4 +1,4 @@
-// LINT_TAG BAF00C9FB89647A8FCF7EE1790B4D19A71F7A5097982D70201403F04FB642423
+// LINT_TAG 56FCE264948D0DCFD92BFCB71F5B6CF0B30449A84975913381171AB1FB6AD505
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -367,5 +367,13 @@ public class DMCategoryDAO extends BaseDAO {
         dmTypeToCatRelList = queryList(DmTypeToCatRel.class, conditions);
 
         return dmTypeToCatRelList;
+    }
+
+    public List<DmCategory> getDmCategoryList(List<String> businessUnitList, String dmCategory) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "dmCategory", dmCategory));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        List<DmCategory> dmCategoryList = queryList(DmCategory.class, conditions);
+        return dmCategoryList;
     }
 }

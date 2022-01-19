@@ -1,4 +1,4 @@
-// LINT_TAG 960371C94030147BAF2BADD2CEFBFD00B6BC4B4AB7E007E11D45703D98AE03E0
+// LINT_TAG C9ED7C13ACB3FA497A05C21A04FA30017E0BF45AA4C8C3EB1C7D95861DA976DC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2288,7 +2288,7 @@ public class CommonCodeMaintService {
     public PartGroupUpdateResponseDTO updateSavePartGroup(PartGroupUpdateRequestDTO request) throws Exception {
         PartGroupUpdateResponseDTO response = new PartGroupUpdateResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        List<GPartGroup> partGroups = gPartGroupDAO.getPartGroupForPartGroupQuery(businessUnits, request.getPartGroupRecord().getPartGroup(), null);
+        List<GPartGroup> partGroups = gPartGroupDAO.getPartGroupForSaveOrUpdate(businessUnits, request.getPartGroupRecord().getPartGroup());
         if(!partGroups.isEmpty() && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_PART_GROUP");
         } else {
@@ -2690,10 +2690,7 @@ public class CommonCodeMaintService {
     public ProcessCodeUpdateResponseDTO updateSaveProcessCode(ProcessCodeUpdateRequestDTO request) throws Exception {
         ProcessCodeUpdateResponseDTO response = new ProcessCodeUpdateResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        ProcessCodeListRequestDTO processCodeListRequestDTO = new ProcessCodeListRequestDTO();
-        processCodeListRequestDTO.setProcessCode(request.getProcessRecord().getProcessCode());
-        processCodeListRequestDTO.setrStatus("A");
-        List<GProcessCodes> processCodeList = processDAO.getProcessCodeList(processCodeListRequestDTO, businessUnits);
+        List<GProcessCodes> processCodeList = processDAO.getProcessCodeListForSaveUpdate(request.getProcessRecord().getProcessCode(), businessUnits);
 
         if(!processCodeList.isEmpty() && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_PROCESS_CODE");

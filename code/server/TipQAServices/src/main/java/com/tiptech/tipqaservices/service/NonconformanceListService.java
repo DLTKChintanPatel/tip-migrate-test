@@ -1,4 +1,4 @@
-// LINT_TAG E5E0A71D2DAD69E5C0F240E0E03FA5186184C36FFB4196781091DEBB6BEA94F9
+// LINT_TAG AD66FBD08A76E765C7933F7758661DC6A1F0259A118DCBCDF3753560951A822F
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -812,7 +812,11 @@ public class NonconformanceListService {
         String template = curr.getOp().getTemplate();
         List vals = curr.getValues();
         Date today = DateUtils.truncate(utilDAO.getCurrentUTCDate(), java.util.Calendar.DAY_OF_MONTH);
-        List<String> dateres = queryService.processDate(dates, curr.getOp(), vals, today, "QBNCdateMod", 0 );
+
+        List<String> dateres = new ArrayList<>();
+        if (!isNull(vals) && !vals.isEmpty()) {
+            dateres = queryService.processDate(dates, curr.getOp(), vals, today, "QBNCdateMod", 0 );
+        }
         //
         String temp = "";
         String temp2 = "";

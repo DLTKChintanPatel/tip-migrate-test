@@ -1,4 +1,4 @@
-// LINT_TAG FD2E5C69C499F820DC423A9851D5AE5DA29BE6D7EAD42ECF06337214FFC21B21
+// LINT_TAG 675141D3DBB407DBDB3DEDDBBF9FCF704B6C5172D417215ED5A1B8BF8EA47263
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -455,6 +455,9 @@ public class ComplaintHandlingService {
 
                 }
                 else if(req.isIsChUpdating()) {
+                    if(req.isSerialsAddedAfterCreation())  {
+                        chRecord.setChSerials(booleanToSimpleString(req.isIsSerialized()));
+                    }
                     complaintHandlingDAO.updateChRecord(chRecord);
                     saveChSerialMaster(req.getSerialMaster(), chRecord.getChsn(),req.getBusinessUnit());
                     if (!previousStatus.equals(chRecord.getChStatus()) || !previousResp.equals(chRecord.getChWhoResp())) {
