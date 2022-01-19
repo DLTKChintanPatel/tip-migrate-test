@@ -1,4 +1,4 @@
-// LINT_TAG 382CFB19858801F6C9FD62BB5E412B119E360DFEF95A032604AEAB5EC240FF4B
+// LINT_TAG 6E0D2C0CFF2DCDFA94E1A1D1DFD1DA915346C5F2E8D4295396F2C8A0343839A5
 'use strict';
 
 import $log from 'hlog';
@@ -391,7 +391,7 @@ class FmeTypeController extends ComponentController {
             "escOverdueWa":              null,
             "escNotifyWcl":              null,
             "escOverdueWcl":             null,
-            "reqTaskActionDueDate":      'T',
+            "reqTaskActionDueDate":      'F',
             "sendTaskEmailAssigned":     'T',
             "sendTaskEmailPrior":        'T',
             "commentsMtsn":              0,
