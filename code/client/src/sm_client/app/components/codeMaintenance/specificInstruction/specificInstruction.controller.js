@@ -1,4 +1,4 @@
-// LINT_TAG FEE6D7FDC2397F3D03BE41701FA164FBC508370117E2A3F0DAA3284F46998BBA
+// LINT_TAG DCA064A18C0871B8C8DFDA45D99A8F4FB0CF335DE1AF226BB91476146E4FE582
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -39,7 +39,7 @@ class SpecificInstructionController extends ComponentController {
             ? this.userData.menuAccessMap.SFEfrmSnSpecInstruct828 : this.userData.menuAccessMap.SNfrmSnSpecInstruct218;// Needs to be checked when iFrame module is implemented
 
         this.domain.accessType = currentAccessVariable && currentAccessVariable.accessType === "E" ? 'E' : 'V';
-
+        this.domain.isNew = false;
         this.operationStepsGridContainer = "specInstSplitScreenOpStepGridContainer";
         this.operationStepsGridGenericName = "specInstSplitScreenOpStepGridGenericName";
         this.operationStepsGridConfig = this.getOperationStepsGridConfig();
