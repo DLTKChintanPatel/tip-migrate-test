@@ -1,4 +1,4 @@
-// LINT_TAG EFBA32425DEF91CCD029FC135159F497292F4050F36BA80807F335CF5427A3B5
+// LINT_TAG 700A72742016E2826D1008A6D562BB3B9301DE3315B79520EAC95DF462BC9217
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -237,6 +237,7 @@ class ApqListController extends AdvProductQualityController {
         this.domain.currentApqRecordIndex = 0;
         this.domain.query = params;
         params.showTaskPlanningDetail = this.queryArg.addCol.showTaskPlanningDetail.val;
+        this.domain.showTaskPlanningDetail = params.showTaskPlanningDetail;
         this.dataService.queryApqList( params )
             .then( data => {
                 $log.info( 'loadApqList Received: ', data );
