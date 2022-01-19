@@ -1,4 +1,4 @@
-// LINT_TAG 59181EC699688CC97BDFF5EC8E3367296D3EA9E71A3C702DE63A845B1F4A7181
+// LINT_TAG 96ECEBD501DACB7EB0C5170FD19BD48E5FF1185076D64CA53445B789D93A08AC
 'use strict';
 import $log from 'hlog';
 import contractToLocationRelationController from '../contractToLocationRelation.controller';
@@ -121,6 +121,7 @@ class contractToLocationRelationLocationCodeController extends contractToLocatio
                 angular.element('#contractToLocationRelWarningModal').modal('show');
             } else {
                 this.contractToLocationRelationGridData = data.data.contractLocationData;
+                this.domain.contractLocationData = data.data.contractLocationData;
                 this.selectedRelation = this.contractToLocationRelationGridData[0] ? this.contractToLocationRelationGridData[0] : {};
                 getGridInstance(this.gridListContainer).refresh();
             }
