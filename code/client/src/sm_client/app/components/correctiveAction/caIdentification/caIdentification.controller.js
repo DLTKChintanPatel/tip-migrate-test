@@ -1,4 +1,4 @@
-// LINT_TAG BFB7D210F1EB7A6EB7069308F32FAA04D46E50DC246E6BD3F43B4157A9BC2DA2
+// LINT_TAG B42491393D19C0F1574FEC3F64FA38B13CD1AD5EF8DD9CF628ACD12ED0EB5391
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2661,8 +2661,8 @@ class CaIdentificationController extends CorrectiveActionController {
         if (this.caRecord) {
         //To differentiate incase of mutiple supplier fields, set a flag anf then assign the value
             this.caRecord.caSupplier = supplierRowData.supplierNumber;
-            this.focusId = "caSupplier";
-            this.doFocus();
+            // this.focusId = "caSupplier";
+            // this.doFocus();
             if (supplierRowData && supplierRowData.siteCode) {
                 this.caRecord.siteCode = supplierRowData.siteCode;
             } else {
@@ -2822,8 +2822,8 @@ class CaIdentificationController extends CorrectiveActionController {
                 this.partInfoFromItemMaster(selectedRow[0]);
             }
             this.dataModified();
-            this.focusId = "caPn";
-            this.doFocus();
+            // this.focusId = "caPn";
+            // this.doFocus();
         }
     }
 
@@ -2868,8 +2868,8 @@ class CaIdentificationController extends CorrectiveActionController {
             this.loadPartNumberDetails(this.caRecord.caPn);
             this.updateSiteCode();
             this.dataModified();
-            this.focusId = "caPo";
-            this.doFocus();
+            // this.focusId = "caPo";
+            // this.doFocus();
         }
     }
 
@@ -2906,8 +2906,8 @@ class CaIdentificationController extends CorrectiveActionController {
         if (this.caRecord) {
             this.caRecord.caProgramcode = programRowData[0].programCode;
             this.dataModified();
-            this.focusId = "caProgramcode";
-            this.doFocus();
+            // this.focusId = "caProgramcode";
+            // this.doFocus();
         }
     }
 
@@ -2928,8 +2928,8 @@ class CaIdentificationController extends CorrectiveActionController {
                 this.caRecord.caContract = projectRowData[0].contract;
             }
             this.dataModified();
-            this.focusId = "caProject";
-            this.doFocus();
+            // this.focusId = "caProject";
+            // this.doFocus();
         }
     }
 
@@ -2946,8 +2946,8 @@ class CaIdentificationController extends CorrectiveActionController {
         if (this.caRecord) {
             this.caRecord.caFactoryCode = factoryRowData[0].factoryCode;
             this.dataModified();
-            this.focusId = "caFactoryCode";
-            this.doFocus();
+            // this.focusId = "caFactoryCode";
+            // this.doFocus();
         }
     }
 
@@ -2964,8 +2964,8 @@ class CaIdentificationController extends CorrectiveActionController {
         if (this.caRecord) {
             this.caRecord.productGroup = selectedRow[0].productGroup;
             this.dataModified();
-            this.focusId = "productGroup";
-            this.doFocus();
+            // this.focusId = "productGroup";
+            // this.doFocus();
         }
     }
 
@@ -2982,8 +2982,8 @@ class CaIdentificationController extends CorrectiveActionController {
         if (this.caRecord) {
             this.caRecord.productSubgroup = selectedRow[0].productSubgroup;
             this.dataModified();
-            this.focusId = "productSubgroup";
-            this.doFocus();
+            // this.focusId = "productSubgroup";
+            // this.doFocus();
         }
     }
 
@@ -3002,8 +3002,8 @@ class CaIdentificationController extends CorrectiveActionController {
         if (this.caRecord && RowData) {
             this.caRecord.caLocation = RowData[0].locateCode;
             this.dataModified();
-            this.focusId = "caLocation";
-            this.doFocus();
+            // this.focusId = "caLocation";
+            // this.doFocus();
         }
     }
 
@@ -3023,8 +3023,8 @@ class CaIdentificationController extends CorrectiveActionController {
                 this.caRecord.caProject = selectedRow[0].project;
             }
             this.dataModified();
-            this.focusId = "caContract";
-            this.doFocus();
+            // this.focusId = "caContract";
+            // this.doFocus();
         }
     }
 
@@ -3041,8 +3041,8 @@ class CaIdentificationController extends CorrectiveActionController {
         if (this.caRecord) {
             this.caRecord.customerNumber = selectedRow[0].customer;
             this.dataModified();
-            this.focusId = "customerNumber";
-            this.doFocus();
+            // this.focusId = "customerNumber";
+            // this.doFocus();
         }
     }
 
@@ -3062,8 +3062,8 @@ class CaIdentificationController extends CorrectiveActionController {
             this.caRecord.caProject = selectedRow.project;
             // this.caRecord.caQtyNc = selectedRow.orderQty; // DDD: 38097 - Greg does not want qty populated from WO
             this.lookupPartNumber();
-            this.focusId = "workOrder";
-            this.doFocus();
+            // this.focusId = "workOrder";
+            // this.doFocus();
         }
     }
 
@@ -3141,8 +3141,8 @@ class CaIdentificationController extends CorrectiveActionController {
             this.caRecord.workCenter = selectedRow.workCenter;
             this.caRecord.workCenterDesc = selectedRow.wcDesc;
             this.dataModified();
-            this.focusId = "workCenter";
-            this.doFocus();
+            // this.focusId = "workCenter";
+            // this.doFocus();
         }
     }
 
@@ -3170,13 +3170,13 @@ class CaIdentificationController extends CorrectiveActionController {
             if (this.focusId == 'caSupPn') {
                 this.caRecord.caSupPn = selectedRow.supplierPartNumber;
                 this.dataModified();
-                this.focusId = "caSupPn";
-                this.doFocus();
+                // this.focusId = "caSupPn";
+                // this.doFocus();
             } else if (this.focusId == 'mfgPartNumber') {
                 this.caRecord.mfgPartNumber = selectedRow.mfgPartNumber;
                 this.dataModified();
-                this.focusId = "mfgPartNumber";
-                this.doFocus();
+                // this.focusId = "mfgPartNumber";
+                // this.doFocus();
             }
         }
     }
