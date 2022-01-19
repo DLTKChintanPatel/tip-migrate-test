@@ -1,4 +1,4 @@
-// LINT_TAG 67D6B219B2FBC2572F51DDF6834453F8379EDCEC25FF606D3BAA38F0BD2EFBC0
+// LINT_TAG 5A9E037ABA46E1FEB0F00DDA2DAED46776B1D899943C0CAD0C2C5DFF447C661F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -116,6 +116,17 @@ public class GVendorDAO extends BaseDAO{
             vendor = (GVendor) cr.uniqueResult();
         }
         return vendor;
+    }
+
+    @Transactional
+    public List<GVendor> getGVendorListForSaveUpdate(String supplier, List<String> businessUnits) {
+        Session session= sessionFactory.getCurrentSession();
+
+        Criteria cr = session.createCriteria(GVendor.class);
+        cr.add(Restrictions.eq("VNumber", supplier));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        List<GVendor> response = cr.list();
+        return  response;
     }
     
     @Transactional
