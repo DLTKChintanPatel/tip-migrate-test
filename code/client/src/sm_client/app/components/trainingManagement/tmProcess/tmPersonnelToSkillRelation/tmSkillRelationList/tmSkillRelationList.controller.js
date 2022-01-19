@@ -1,4 +1,4 @@
-// LINT_TAG C043C9E8C1963BDE719B0A23A1984C3B2596A4489341C12F5B410D8C1064E95C
+// LINT_TAG EFFE57092D4BD5D5EA414D85BED24C320EFC8439084EE6898BF2F32BA4BB8140
 'use strict';
 import $log from 'hlog';
 import TmPersonnelToSkillRelController from '../tmPersonnelToSkillRelation.controller';
@@ -515,6 +515,7 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
         if (this.validateSavingData()) {
             saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
                 getGridInstance(this.tmSkillRelationListGridContainer).saveEditData().then(data => {
+                    this.convertDate();
                     let params = {
                         "personnelToSkillRelList": this.tmSkillRelationListGridData,
                         "businessUnit":            this.userData.businessUnit,
@@ -921,6 +922,19 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    getAllDateFieldsOfApqRecord() {
+        return [ 'dateSkillObtained', 'dateSkillExpires', 'dateModified' ];
+    }
+
+    convertDate() {
+        let allDateFields = this.getAllDateFieldsOfApqRecord();
+        this.tmSkillRelationListGridData.forEach(tmSkill => {
+            allDateFields.forEach(dateField => {
+                tmSkill[dateField] = tmSkill[dateField] ? this.frmtDateDetailedToDate(tmSkill[dateField]) : null;
+            });
+        });
     }
 }
 
