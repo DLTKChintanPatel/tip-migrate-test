@@ -1,4 +1,4 @@
-// LINT_TAG 4A8A843C01153C28655C7C961806C81DCA4FBAFA483CA3026A4546A5C58FE11
+// LINT_TAG 69481FF1EA894624FA6C69C65754B6B9EA6D0D0AF6276C8FFCE8EBCF831480E5
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -349,6 +349,7 @@ class RiskManagementController extends ComponentController {
             this.taskPlanningDisable = true;
             this.processReport.includeTaskPlanning = false;
             this.processReport.reportType = null;
+            this.processReport.printRelatedAttachments = false;
         } else {
             this.reportTypeDisable = false;
             this.printRelAttachDisable = false;
