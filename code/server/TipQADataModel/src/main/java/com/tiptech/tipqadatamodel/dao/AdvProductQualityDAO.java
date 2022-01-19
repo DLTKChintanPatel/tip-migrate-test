@@ -1,4 +1,4 @@
-// LINT_TAG 67F10FC7A15F1E999971CCCBCAA7218D23F2F461BFA50F0A3715B30244DF0F37
+// LINT_TAG A7A0EC2B7B5B250481737929CE3562EB89FFEC5562A2874689246FE4FF7951CF
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ApqAging;
@@ -711,10 +711,11 @@ public class AdvProductQualityDAO extends BaseDAO {
         session.save(object);
     }
 
-    public List<ApqAppr> getApqApprovalsList(Long apqsn) {
+    public List<ApqAppr> getApqApprovalsList(Long apqsn, String businessUnit) {
         List<QueryCondition> conditions = new ArrayList<>();
         List<OrderCondition> orderConditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "apqsn", apqsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "asmntOrder"));
         orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "revision"));
         return queryList(ApqAppr.class, conditions, orderConditions);
