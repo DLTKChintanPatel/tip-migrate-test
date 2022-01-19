@@ -1,4 +1,4 @@
-// LINT_TAG F12EB1E1A25153B190C41829447BFE1A692DAB9A8D81D87C5A25A412548CA16C
+// LINT_TAG D37221A4A788BC036B301BEA16E0E64157BE4AF3AA73E1757B1EAEB492B40EBD
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -808,7 +808,8 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
-                "maxlength":               10,
+                "integerLen":              10,
+                "floatLen":                0,
                 "bindValue":               "receiptLine",
                 "ngChangeEventName":       "valueChanged",
                 "isLockIconVisible":       false,
@@ -1423,14 +1424,15 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
             // },
             {
                 "id":                      "srcsn",
-                "elementType":             "input",
+                "elementType":             "number",
                 "displayLabelID":          "SOURCE_INSPECTION",
                 "isVisible":               true,
                 "isReadOnly":              true,
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
-                "maxlength":               10,
+                "integerLen":              10,
+                "floatLen":                0,
                 "bindValue":               "srcsn",
                 "ngChangeEventName":       "valueChanged",
                 "isLockIconVisible":       false,
@@ -1703,7 +1705,8 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
-                "maxlength":               10,
+                "integerLen":              10,
+                "floatLen":                0,
                 "bindValue":               "timeSpent",
                 "ngChangeEventName":       "valueChanged",
                 "isLockIconVisible":       false,
