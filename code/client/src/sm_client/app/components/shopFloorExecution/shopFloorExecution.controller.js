@@ -1,4 +1,4 @@
-// LINT_TAG 18FB0CED7A57BF19BC71040360B0D6E991F10CA993311DD80704792988EC8C73
+// LINT_TAG 3C6A7D15650BD7CBE458E2E1D8CAF27B347AB0C3246888CCE652BA8448E6506F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1445,11 +1445,11 @@ class ShopFloorExecutionController extends ComponentController {
         self.domain.stepsToColor = [];
 
         this.domain.sfeViewOnly = this.hasViewOnlyAccess();
-        self.domain.disableWOButtons = (this.hasViewOnlyAccess() ||
-                    (rowData && rowData.planApprovalStatus != null && rowData.planApprovalStatus != 'APPROVED' && this.isNullOrEmpty(rowData.holdStepOrder) && this.isNullOrEmpty(rowData.holdStepOrderSub)) ||
-                    (self.domain.selectedWorkOrderData && self.domain.selectedWorkOrderData.planApprovalStatus != null && self.domain.selectedWorkOrderData.planApprovalStatus != 'APPROVED' && this.isNullOrEmpty(self.domain.selectedWorkOrderData.holdStepOrder) && this.isNullOrEmpty(self.domain.selectedWorkOrderData.holdStepOrderSub)) ||
-                    (rowData && rowData.launchExternalType && rowData.launchExternalType == "P")
-        );
+        self.disableTraceabilityAndShopData = (rowData && rowData.planApprovalStatus != null && rowData.planApprovalStatus != 'APPROVED' && this.isNullOrEmpty(rowData.holdStepOrder) && this.isNullOrEmpty(rowData.holdStepOrderSub)) ||
+                (self.domain.selectedWorkOrderData && self.domain.selectedWorkOrderData.planApprovalStatus != null && self.domain.selectedWorkOrderData.planApprovalStatus != 'APPROVED' && this.isNullOrEmpty(self.domain.selectedWorkOrderData.holdStepOrder) && this.isNullOrEmpty(self.domain.selectedWorkOrderData.holdStepOrderSub)) ||
+                (rowData && rowData.launchExternalType && rowData.launchExternalType == "P") ||
+                (self.domain.selectedWorkOrderData && (self.domain.selectedWorkOrderData.workOrderStatus === 'CLS' || self.woIsViewOnly()));
+        self.domain.disableWOButtons = (this.hasViewOnlyAccess() || self.disableTraceabilityAndShopData);
         if (rowData) {
             let promise1 = self.doCheckItemMasterControl(self, showItemHoldWarning);
             let promise2 = self.loadWoOperationsList(self.domain.selectedWorkOrderData, self, fromNotification);
@@ -1471,6 +1471,7 @@ class ShopFloorExecutionController extends ComponentController {
             });
         } else {
             self.domain.disableWOButtons = true;
+            self.disableTraceabilityAndShopData = true;
             deferred.resolve();
         }
         return deferred.promise;
