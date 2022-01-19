@@ -1,4 +1,4 @@
-// LINT_TAG AF547D8140258ADD6373F1B04870E7905573DAA03325989ECC471B50408CA0DC
+// LINT_TAG 3C6A7D15650BD7CBE458E2E1D8CAF27B347AB0C3246888CCE652BA8448E6506F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1447,7 +1447,8 @@ class ShopFloorExecutionController extends ComponentController {
         this.domain.sfeViewOnly = this.hasViewOnlyAccess();
         self.disableTraceabilityAndShopData = (rowData && rowData.planApprovalStatus != null && rowData.planApprovalStatus != 'APPROVED' && this.isNullOrEmpty(rowData.holdStepOrder) && this.isNullOrEmpty(rowData.holdStepOrderSub)) ||
                 (self.domain.selectedWorkOrderData && self.domain.selectedWorkOrderData.planApprovalStatus != null && self.domain.selectedWorkOrderData.planApprovalStatus != 'APPROVED' && this.isNullOrEmpty(self.domain.selectedWorkOrderData.holdStepOrder) && this.isNullOrEmpty(self.domain.selectedWorkOrderData.holdStepOrderSub)) ||
-                (rowData && rowData.launchExternalType && rowData.launchExternalType == "P");
+                (rowData && rowData.launchExternalType && rowData.launchExternalType == "P") ||
+                (self.domain.selectedWorkOrderData && (self.domain.selectedWorkOrderData.workOrderStatus === 'CLS' || self.woIsViewOnly()));
         self.domain.disableWOButtons = (this.hasViewOnlyAccess() || self.disableTraceabilityAndShopData);
         if (rowData) {
             let promise1 = self.doCheckItemMasterControl(self, showItemHoldWarning);
