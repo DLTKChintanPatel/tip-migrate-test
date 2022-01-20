@@ -1,4 +1,4 @@
-// LINT_TAG EFFE57092D4BD5D5EA414D85BED24C320EFC8439084EE6898BF2F32BA4BB8140
+// LINT_TAG 8063C124C158B1BCF70907B267EAC94345BBC6C695DF653CF2ADFE48D18F32ED
 'use strict';
 import $log from 'hlog';
 import TmPersonnelToSkillRelController from '../tmPersonnelToSkillRelation.controller';
@@ -321,13 +321,13 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
                 self.selectedSkillRowData = e.data;
                 e.component.selectRows(e.data, false);
             } else {
-                e.component.selectRows(self.selectedSkillRowData, false);
-                e.cancel = true;
+                e.component.selectRowsByIndexes(this.selectedRelationIndex);
             }
         };
         gridConfig.onEditingStart = (e) => {
             if (self.domain.dataChanged) {
-                if (e.data != self.selectedSkillRowData)  {
+                let index = e.component.getRowIndexByKey(e.data);
+                if (index !== this.selectedRelationIndex)  {
                     e.cancel = true;
                 }
             } else {
@@ -356,8 +356,6 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
                 this.loadSkillRelatedData();
                 //     }, 0);
                 // });
-            } else {
-                e.component.selectRows(this.selectedSkillRowData, false);
             }
         };
         gridConfig.stateStoring = initGridStateStoring( self, self.tmSkillRelationListGridContainer, self.tmSkillRelationListGenericName );

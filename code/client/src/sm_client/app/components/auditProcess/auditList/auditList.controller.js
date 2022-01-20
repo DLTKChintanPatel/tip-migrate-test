@@ -1,4 +1,4 @@
-// LINT_TAG C860B512517A83DBBC7D94067176875A241B58CA4E042A41796B2E1E53A6698F
+// LINT_TAG 6507B0D3C27AE574C0D78B6F1060E03DF95A45312DEE2BD7BD3EA477AEA94206
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -399,8 +399,10 @@ class AuditListController extends AuditProcessController {
                         }
                     }
                     self.timeout(() => {
-                        self.loadPivotGrid = true;
-                        self.setPivotGridConfig();
+                        if (this.$state.current.name.includes('auditlist')) {
+                            self.loadPivotGrid = true;
+                            self.setPivotGridConfig();
+                        }
                     }, 100);
                     $log.info('RESULTS: ', self.auditListGridData);
                 }
