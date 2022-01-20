@@ -11426,3 +11426,4 @@ API_KEY = Api Key
 SFT_EXTERNAL_API_BASE_URL = External API Base URL
 USE_AM_TYPE_HISTORY=This AM Type Code type already exists in the history record. Do you want to use the history data?
 REQUIRE_AN_ACTION_DUE_DATE_FOR_ANY_TASK_THAT_IS_ASSIGNED_TO_A_LOGINID=Require an Action Due Date for any Task that is Assigned to a LoginID
+DUPLICATE_G_SERIAL_ASSIGN_EXIST = A duplicate serial assign exists.
