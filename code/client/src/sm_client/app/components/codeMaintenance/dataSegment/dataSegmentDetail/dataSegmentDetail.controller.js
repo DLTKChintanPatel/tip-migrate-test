@@ -1,4 +1,4 @@
-// LINT_TAG 7E3E897B122128BFE960EF5F76E97B7BBDB49AEF86A7277F093BCAF2427B5126
+// LINT_TAG 51B8AE2F1A11487AE3B26FB507FE7F7FFA6CFA21B5677FFE1AE72CDE6EE37C7C
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -1278,7 +1278,8 @@ class DataSegmentDetailController extends DataSegmentController {
             "elementType":            "",
             "businessUnit":           this.userData.businessUnit,
             "dataCaptureLevel":       "",
-            "isFromDataSegmentQuery": true
+            "isFromDataSegmentQuery": true,
+            "RStatus":                "A"
         };
         return this.dataSegmentDetailService.findCustomElement(params).then(data =>{
             if (data.message) {
