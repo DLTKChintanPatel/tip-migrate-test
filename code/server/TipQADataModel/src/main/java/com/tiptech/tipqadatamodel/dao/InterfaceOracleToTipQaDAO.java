@@ -1,4 +1,4 @@
-// LINT_TAG 5B3350B31039731EE190E3CA55F2492EA9C302AC2D60D8FB0FCC139BED704C95
+// LINT_TAG 7997FDD3FA295360494D113505EEEAC52BD997561B9688207F95C0AD920274DB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -84,6 +84,7 @@ import javax.annotation.PreDestroy;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.sql.Blob;
+import java.sql.Clob;
 import java.sql.SQLException;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
@@ -3418,7 +3419,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
     String getClauseTextStr(Object shortText,Object longText) throws Exception{
             String clauseTextStr =  shortText == null ? "" : shortText.toString();
-            clauseTextStr += (longText == null ? "" : longText.toString());
+            clauseTextStr += (longText == null ? "" : StringHelper.clobToString((Clob) longText)); //longText is Clob in TIPQA_QUALITY_CLAUSE_V
             return clauseTextStr;
     }
 
