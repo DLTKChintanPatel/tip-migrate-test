@@ -6556,8 +6556,10 @@ public class InterfaceToTipQaDataService {
             isCombined = false;
         }
 
-        previouslyCombined = riRecordDAO.receiverPreviouslyCombined(stgReceiver.getReceiverNum(), businessUnit,
-                    stgReceiver.getHostOrderNumber(), isFromOracle);
+        if(isFromOracle) {
+            previouslyCombined = riRecordDAO.receiverPreviouslyCombined(stgReceiver.getReceiverNum(), businessUnit,
+                    stgReceiver.getHostOrderNumber());
+        }
 
         if((riRecord == null && !previouslyCombined) || (riRecord != null && "W".equals(riRecord.getInspStatus()) && !previouslyCombined )) {
 
