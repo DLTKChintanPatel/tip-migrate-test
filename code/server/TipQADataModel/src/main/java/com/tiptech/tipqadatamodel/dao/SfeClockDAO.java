@@ -513,6 +513,8 @@ public class SfeClockDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "eventOffline", "F"));
         conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        List<OrderCondition> orders = new ArrayList<>();
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "externalClockDataPk"));
         return queryList(ExternalClockData.class, conditions);
     }
 }
