@@ -1,4 +1,4 @@
-// LINT_TAG DC769158C4F975BB1661E58F46ED17BAA210CD8AD277516ED0C6955FFF3F6FC8
+// LINT_TAG FD97689B7FF106C8846E899F054502F4E2A018378AF337BB2F72FA552034EEB0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7308,7 +7308,8 @@ public class ShopFloorService {
                 URL loginUrl = new URL(buObject.getgBusinessUnitExt().getSftApiBaseUrl() + "/IHTTPLCE/REST/login"); //https://avionics.demo.kronos.com/IHTTPLCE/REST/login
                 HttpURLConnection authConnection = (HttpURLConnection)loginUrl.openConnection();
                 authConnection.setRequestMethod("POST");
-                authConnection.setRequestProperty("Content-Type", "text/plain");
+                authConnection.setRequestProperty("Content-Type", "application/json");
+                authConnection.setRequestProperty("Accept", "application/json");
                 authConnection.setRequestProperty("Api-Key", buObject.getgBusinessUnitExt().getSftApiKey());
 
                 authConnection.setDoOutput(true);
@@ -7343,8 +7344,11 @@ public class ShopFloorService {
                     JsonNode responseJson = JsonHelper.stringToJSON(response);
                     ArrayNode errorDetail = (ArrayNode) responseJson.get("errorDetail");
                     if (errorDetail != null) {
-                        for (JsonNode error : errorDetail) {
-                            errorMsg += error.get("message") + "\n";
+                        //Display error message only for current clock on/in
+                        if(current.contains(data.getExternalClockDataPk())) {
+                            for (JsonNode error : errorDetail) {
+                                errorMsg += error.get("message") + "\n";
+                            }
                         }
                     }
                 }
@@ -7411,6 +7415,10 @@ public class ShopFloorService {
                             data.setEventOffline("T");
                         }
                     }
+                } else {
+                    //If there is issue in configuration, set eventoffline to T
+                    data.setEventOffline("T");
+                    sfeClockDAO.saveOrUpdate(data);
                 }
             }
         } catch (Exception e) {
@@ -7435,10 +7443,21 @@ public class ShopFloorService {
         ObjectNode payloadJson = mapper.createObjectNode();
         ObjectNode action = mapper.createObjectNode();
         action.put("personNum", data.getLoginid());
-        action.put("stage", data.getTransactType());
+        if ("I".equals(data.getTransactType())) {
+            action.put("eventStage", "S");
+        } else {
+            action.put("eventStage", "E");
+        }
         action.put("eventName", data.getTimeChargeType());
-        action.put("timestamp", data.getClockInOutTime().toString());
-        action.put("timezone", data.getBuTimeZone());
+
+        if ("F".equals(data.getEventOffline())) {
+            action.put("isOffline", false);
+        } else {
+            action.put("isOffline", true);
+        }
+
+        action.put("timestamp", data.getClockInOutTime().getTime());
+        action.put("timezone", data.getBuTimeZone());//TODO
         action.put("laborType", data.getLaborType());
         if (!isNull(data.getWorkCenter())) {
             action.put("workCenter", data.getWorkCenter());
@@ -7471,9 +7490,11 @@ public class ShopFloorService {
         extClock.setTimeChargeType("L");
         extClock.setEventOffline("F");
         extClock.setClockedOut("F");
+        extClock.setRStatus("A");
         extClock.setBuTimeZone(businessUnit.getgBusinessUnitExt().getTimeZoneId());
         if ("O".equals(sfeClock.getTransactType()) && !isNull(alreadyClockedIn)) {
             alreadyClockedIn.setClockedOut("T");
+            alreadyClockedIn.setRStatus("I");
             sfeClockDAO.saveOrUpdate(alreadyClockedIn);
         }
         sfeClockDAO.saveOrUpdate(extClock);
