@@ -1,4 +1,4 @@
-// LINT_TAG C8202699710A68137B902B02EFF36591633F823CD14607EED97707152DB809E7
+// LINT_TAG DC769158C4F975BB1661E58F46ED17BAA210CD8AD277516ED0C6955FFF3F6FC8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7309,6 +7309,8 @@ public class ShopFloorService {
                 HttpURLConnection authConnection = (HttpURLConnection)loginUrl.openConnection();
                 authConnection.setRequestMethod("POST");
                 authConnection.setRequestProperty("Content-Type", "text/plain");
+                authConnection.setRequestProperty("Api-Key", buObject.getgBusinessUnitExt().getSftApiKey());
+
                 authConnection.setDoOutput(true);
 
                 String authPayloadJson = prepareLoginPayloadJsonString(buObject.getgBusinessUnitExt().getSftUsername(), buObject.getgBusinessUnitExt().getSftPassword());
@@ -7352,8 +7354,10 @@ public class ShopFloorService {
                     URL url = new URL(buObject.getgBusinessUnitExt().getSftApiBaseUrl() + "/IHTTPLCE/REST/import?logical_name=TIP_SFE_ACTION_IMPORT&import_name=TIPSFE&show_success_details=true");
                     HttpURLConnection con = (HttpURLConnection)url.openConnection();
                     con.setRequestMethod("POST");
-                    con.setRequestProperty("Content-Type", "text/plain");
-                    con.setRequestProperty("Accept", "application/json");
+                    con.setRequestProperty("Content-Type", "application/json");
+                    //con.setRequestProperty("Accept", "application/json");
+                    con.setRequestProperty("Api-Key", buObject.getgBusinessUnitExt().getSftApiKey());
+                    con.setRequestProperty("Authorization", "Bearer "+ sessionToken);
                     con.setDoOutput(true);
 
                     String payloadJsonString = preparePayloadJsonString(data);
