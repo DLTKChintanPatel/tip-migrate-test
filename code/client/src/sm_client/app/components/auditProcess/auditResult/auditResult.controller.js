@@ -1,4 +1,4 @@
-// LINT_TAG EA2DBE33A3DE0DD232C75B8A0E61B8AE2D9F3A9D36B22985AFBC7EC34B20083D
+// LINT_TAG 401EB874D0A2CD7D67F187DB03F14CB3D1FA05377237624B4180D5C639162158
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -1197,7 +1197,8 @@ class AuditResultController extends AuditProcessController {
             || ( this.auditCriteriaAndDetails && (this.auditCriteriaAndDetails.auditRecord.auditStatus == "W" || (this.auditCriteriaAndDetails.auditRecord.auditStatus == "C" && (!this.domain.getAmPwadmin() || this.domain.getAmPwadmin().editCompletedAudit == 'F') )) )
             || ( this.auditCriteriaAndDetails && this.auditCriteriaAndDetails.auditRecord.RStatus == "I")
             || (this.auditCriteriaAndDetails.auditRecord && this.auditCriteriaAndDetails.auditRecord.businessUnit != this.userData.businessUnit)
-            || (this.auditCriteriaAndDetails.auditRecord && this.auditCriteriaAndDetails.auditRecord.amsn && this.auditCriteriaAndDetails.auditRecord.assignedTo != this.userData.loginId && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwAssignedToEditOnly == 'T' ) ) {
+            || (this.auditCriteriaAndDetails.auditRecord && this.auditCriteriaAndDetails.auditRecord.amsn && this.auditCriteriaAndDetails.auditRecord.assignedTo != this.userData.loginId && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwAssignedToEditOnly == 'T' )
+            && !(this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.auditIdentificationData.amRecord.assignedTo, "AM"))) {
             this.setScreenViewOnly();
         } else {
             this.setScreenEditable();
@@ -2702,6 +2703,7 @@ class AuditResultController extends AuditProcessController {
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.updateRecordFieldAfterReassign(data.data);
+                    this.applyMenuItemAccess();
                     this.warningMessage = this.vari[0].RECORD_REASSIGNED + " " + data.data.assignedTo;
                     angular.element('#warningMess').modal('show');
                 }
