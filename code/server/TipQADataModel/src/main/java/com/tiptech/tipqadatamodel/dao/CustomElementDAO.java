@@ -1,4 +1,4 @@
-// LINT_TAG C84B1DBFA570000C0F7A5FB8AC3B75AB21379E79886EEE9730EE8C6BE74B49CC
+// LINT_TAG 2C739834594C25ED98F874EE9506844786043017E2768D05FABAA67E6BBE0B23
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1163,8 +1163,6 @@ public class CustomElementDAO extends BaseDAO {
                     "   AND A.REVISION = B.REVISION ");
         if (!isNullorEmpty(RStatus)) {
             sql.append("   AND A.R_STATUS = :rStatus\n");
-        } else {
-            sql.append("   AND A.R_STATUS = 'A'\n");
         }
 
         if(isFromDataSegmentQuery){
