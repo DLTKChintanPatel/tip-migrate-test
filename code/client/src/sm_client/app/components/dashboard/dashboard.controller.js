@@ -1,4 +1,4 @@
-// LINT_TAG 3552BD057E1741594C0B20280FEB4D174528363D8498BF51C9D09744E1F26
+// LINT_TAG B6C9A919E84EBDBA61303AF670E9DB8CE45EF691A305618A7A0F004A76E27489
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -19,6 +19,7 @@ class DashboardController extends ComponentController {
         this.dataService = dataService;
         this.$compile = $compile;
         this.$scope = $scope;
+        this.$state = $state;
         super.activate();
         $("#dashboard").addClass("active");
         $('#woStatus,#nonconformance,#tc,#ipInspection').removeClass("active");
@@ -29,6 +30,10 @@ class DashboardController extends ComponentController {
 
         this.setLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
+
+        if (this.$state.previousState.name.includes("app.dashboarddataManager") || this.$state.previousState.name.includes("app.dashboardchartWizard")) {
+            angular.element('#dashboardChartingTab').trigger('click');
+        }
 
         var self = this;
 
