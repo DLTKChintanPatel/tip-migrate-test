@@ -11439,3 +11439,5 @@ DATE_REVISED_WD=Date Revised - WD
 DATE_REVISED_WCA=Date Revised - WCA
 DATE_REVISED_WCL=Date Revised - WCL
 DATE_REVISED_TASK_PLAN=Date Revised - Task Plan
+DUPLICATE_G_SERIAL_ASSIGN_EXIST = A duplicate serial assign exists.
+INACTIVE_RELATED_SEGMENT_EXISTS = One or more added data segments are Inactive. Please Reactivate.
