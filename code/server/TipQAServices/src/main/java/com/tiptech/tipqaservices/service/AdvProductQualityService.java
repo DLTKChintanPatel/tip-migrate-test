@@ -1,4 +1,4 @@
-// LINT_TAG 9233649FF8668606434CEA7324DE385953F3635ED5702E92183D44D91E82FB5E
+// LINT_TAG 1C005A6269F8F638994A753C3FA07773DDC638F1314E1A5823A8329E620DE6F
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -1190,7 +1190,7 @@ public class AdvProductQualityService extends BaseDAO {
 
     public ApqApprovalsListResponseDTO getApqApprovalsList(ApqApprovalsListRequestDTO request) {
         ApqApprovalsListResponseDTO response = new ApqApprovalsListResponseDTO();
-        List<ApqAppr> approvalsList = advProductQualityDAO.getApqApprovalsList(request.getApqsn());
+        List<ApqAppr> approvalsList = advProductQualityDAO.getApqApprovalsList(request.getApqsn(), request.getBusinessUnit());
         response.setApqApprList(approvalsList);
         return response;
     }
@@ -1198,7 +1198,7 @@ public class AdvProductQualityService extends BaseDAO {
     public ApqApprovalsListResponseDTO saveApprovalList(ApqApprovalsListSaveRequestDTO request) {
         ApqApprovalsListResponseDTO response = new ApqApprovalsListResponseDTO();
         advProductQualityDAO.saveOrUpdateObjects(request.getApqApprList());
-        response.setApqApprList(advProductQualityDAO.getApqApprovalsList(request.getApqsn()));
+        response.setApqApprList(advProductQualityDAO.getApqApprovalsList(request.getApqsn(), request.getBusinessUnit()));
         return response;
     }
 
@@ -1230,13 +1230,13 @@ public class AdvProductQualityService extends BaseDAO {
             if (!apqAppr.getApprovalStatus().equals("REJ")) {
                 ApqTypeHist typeHist = apqTypeDAO.getApqTypeHist(apqRecord.getApqType(), apqRecord.getTypeRev(), businessUnitList);
                 if (!isNullorEmpty(request.getReassignTo())) {
-                    populateReassignFieldsAndSendEmail(apqRecord, typeHist, request.getReassignTo(), null, null, true, false, advProductQualityDAO.getApqApprovalsList(apqRecord.getApqsn()));
+                    populateReassignFieldsAndSendEmail(apqRecord, typeHist, request.getReassignTo(), null, null, true, false, advProductQualityDAO.getApqApprovalsList(apqRecord.getApqsn(), apqRecord.getBusinessUnit()));
                     advProductQualityDAO.updateApqRecord(prepareApqRecordForSaving(apqRecord, userInfo.getLoginId(), now));
                 }
                 response.setApqRecord(apqRecord);
             }
         }
-        response.setApqApprList(advProductQualityDAO.getApqApprovalsList(apqRecord.getApqsn()));
+        response.setApqApprList(advProductQualityDAO.getApqApprovalsList(apqRecord.getApqsn(), apqRecord.getBusinessUnit()));
         return response;
     }
 

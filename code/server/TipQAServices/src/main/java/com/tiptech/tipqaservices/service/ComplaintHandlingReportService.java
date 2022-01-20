@@ -1,4 +1,4 @@
-// LINT_TAG E20BB88C1F6C8A14CFE3A5941268AD6389F9890748CB31C794FB9331F7F000FD
+// LINT_TAG 1726814C550B2DC5278340704F2186F3A04A3F547082ED5CDEE0644E400BA532
 package com.tiptech.tipqaservices.service;
 
 
@@ -914,7 +914,8 @@ public class ComplaintHandlingReportService {
         Map<String,String> reportLabels = reportService.getLabelsForReport(fileForLabels);
 
         // get assigned custom data elements
-        List<UiElemRecDTO> custRec = customElementDAO.getChCustomElementsForAllScreens(chType, chRecord.getBusinessUnit());
+        List<String> buList = businessUnitService.getBusinessUnitList(chRecord.getBusinessUnit());
+        List<UiElemRecDTO> custRec = customElementDAO.getChCustomElementsForAllScreens(chType, buList);
 
         DeepCopyViaJackson deepCopy = new DeepCopyViaJackson();
 

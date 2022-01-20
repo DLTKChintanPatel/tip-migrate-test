@@ -1,16 +1,17 @@
 /*
    Quality Database Modification SQL Script
-   Copyright (C) TIP Technologies, Inc. 1989-2022
-    mods by: Enosis
-       date: 1/19/2022
-   versions: 10.0.0.16
-      issue: TWJ-6898
-       desc: Deletion of duplicate data from the G_CLASS_CODE_EXT table.
+   Copyright (C) TIP Technologies, Inc. 1989-2021
+    mods by: njp
+       date: 01/19/2022
+    versions: 10.0.0.16
+      issue: TWJ-6080
+       desc: Addded new fields in G_BUSINESS_UNIT_EXT
 */
+
 
 DECLARE @filename varchar(10)
 DECLARE @res int
-DECLARE @cnt int
+DECLARE @ex int
 select @filename = 'm220119a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
@@ -25,17 +26,31 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-
-
-    DELETE  gClassCodeExt FROM (
-	SELECT  *,
-	        ROW_NUMBER() over (PARTITION BY 
-                G_CLASS_CODE_PK
-            ORDER BY 
-               DATE_REVISED DESC) as rowNumber
-	From    G_CLASS_CODE_EXT) gClassCodeExt 
-	Where   rowNumber > 1
-
+	
+	set @ex = dbo.columnExists('G_BUSINESS_UNIT_EXT', 'SFT_USERNAME');
+	if @ex < 1
+	begin
+		ALTER TABLE G_BUSINESS_UNIT_EXT ADD SFT_USERNAME nvarchar(64) NULL;
+	end;
+	
+	set @ex = dbo.columnExists('G_BUSINESS_UNIT_EXT', 'SFT_PASSWORD');
+	if @ex < 1
+	begin
+		ALTER TABLE G_BUSINESS_UNIT_EXT ADD SFT_PASSWORD nvarchar(255) NULL;
+	end;
+	
+	set @ex = dbo.columnExists('G_BUSINESS_UNIT_EXT', 'SFT_API_KEY');
+	if @ex < 1
+	begin
+		ALTER TABLE G_BUSINESS_UNIT_EXT ADD SFT_API_KEY nvarchar(255) NULL;
+	end;
+	
+	set @ex = dbo.columnExists('G_BUSINESS_UNIT_EXT', 'SFT_API_BASE_URL');
+	if @ex < 1
+	begin
+		ALTER TABLE G_BUSINESS_UNIT_EXT ADD SFT_API_BASE_URL nvarchar(255) NULL;
+	end;
+	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------

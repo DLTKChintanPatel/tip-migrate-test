@@ -11420,5 +11420,9 @@ CANNOT_COMPLETE_INSP_WITH_INVALID_CRIT_STATUS=The inspection cannot be completed
 RMA_NUMBER_PRODUCT = RMA Number - Product
 RMA_NUMBER_EVALUATION = RMA Number - Evaluation
 WFL_STATUS_WITH_DETAILS = WFL - Waiting Follow Up
+SHOP_FLOOR_TIME_API_INTEGRATION_CONFIG
+SHOP_FLOOR_TIME_API_INTEGRATION_CONFIG = Shop Floor Time API Integration Configuration
+API_KEY = Api Key
+SFT_EXTERNAL_API_BASE_URL = External API Base URL
 USE_AM_TYPE_HISTORY=This AM Type Code type already exists in the history record. Do you want to use the history data?
 REQUIRE_AN_ACTION_DUE_DATE_FOR_ANY_TASK_THAT_IS_ASSIGNED_TO_A_LOGINID=Require an Action Due Date for any Task that is Assigned to a LoginID
