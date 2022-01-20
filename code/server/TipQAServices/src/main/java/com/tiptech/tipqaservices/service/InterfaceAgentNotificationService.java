@@ -109,7 +109,11 @@ public class InterfaceAgentNotificationService {
 
     private String populateValues(String text, GInterfaceProfile interfaceProfile, AgentInfoDTO agentInfo, boolean isSubject) {
         text = text.replace(generateKeyForFields(isSubject, "INTERFACE_PROFILE"), interfaceProfile.getProfileName());
-        text = text.replace(generateKeyForFields(isSubject, "AGENT_NAME"), agentInfo.getAgentType());
+        if (("Contract").equals(agentInfo.getAgentType())) {
+            text = text.replace(generateKeyForFields(isSubject, "AGENT_NAME"), "Project");
+        } else {
+            text = text.replace(generateKeyForFields(isSubject, "AGENT_NAME"), agentInfo.getAgentType());
+        }
         text = text.replace(generateKeyForFields(isSubject, "AGENT_STATUS"), agentInfo.getAgentStatus());
         text = text.replace(generateKeyForFields(isSubject, "TRANS_TYPE"), "E");
         return text;
