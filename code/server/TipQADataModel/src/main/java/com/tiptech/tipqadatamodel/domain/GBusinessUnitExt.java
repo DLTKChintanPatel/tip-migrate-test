@@ -1,4 +1,4 @@
-// LINT_TAG 454DB8FFBEC08F257B2312625E5C13FA878CD0AF27A02BB7570EF00FDC7078F2
+// LINT_TAG A7B5DB43D312884F48CBD4FE30DA9CC094BB54B4156FB4C481D6DF8C07C7CD90
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -12,6 +12,10 @@ public class GBusinessUnitExt {
     private long businessUnitRev;
     private String timeZoneId;
     private String sendLaborChargingDataExt;
+    private String sftUsername;
+    private String sftPassword;
+    private String sftApiBaseUrl;
+    private String sftApiKey;
 
     @JsonIgnore
     private GBusinessUnit gBusinessUnit;
@@ -67,5 +71,37 @@ public class GBusinessUnitExt {
 
     public void setSendLaborChargingDataExt(String sendLaborChargingDataExt) {
         this.sendLaborChargingDataExt = sendLaborChargingDataExt;
+    }
+
+    public String getSftUsername() {
+        return sftUsername;
+    }
+
+    public void setSftUsername(String sftUsername) {
+        this.sftUsername = sftUsername;
+    }
+
+    public String getSftPassword() {
+        return sftPassword;
+    }
+
+    public void setSftPassword(String sftPassword) {
+        this.sftPassword = sftPassword;
+    }
+
+    public String getSftApiBaseUrl() {
+        return sftApiBaseUrl;
+    }
+
+    public void setSftApiBaseUrl(String sftApiBaseUrl) {
+        this.sftApiBaseUrl = sftApiBaseUrl;
+    }
+
+    public String getSftApiKey() {
+        return sftApiKey;
+    }
+
+    public void setSftApiKey(String sftApiKey) {
+        this.sftApiKey = sftApiKey;
     }
 }
