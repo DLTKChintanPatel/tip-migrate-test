@@ -1,4 +1,4 @@
-// LINT_TAG C7EB2E26452F747B9AF60796EB7D68C43B6B797D0AFB1AA435FD9C4AE9F1CE0F
+// LINT_TAG 5DDAC3538EFE5575227D5DB71330C09D3724767A307F3BE5D7166CE44D38536C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -511,7 +511,6 @@ public class SfeClockDAO extends BaseDAO {
     public List<ExternalClockData> getExternalClockDataOffline(String businessUnit) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        conditions.add(new QueryCondition(ConditionType.EQ, "eventOffline", "F"));
         conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         List<OrderCondition> orders = new ArrayList<>();
         orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "externalClockDataPk"));
