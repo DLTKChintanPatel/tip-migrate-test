@@ -1,4 +1,4 @@
-// LINT_TAG A5081335FC3D5610C6492CF1D343B0CE7A475BE6D55C074B1D180AD685AAEA21
+// LINT_TAG 56F5D8A7CD7E7D2A5B9977D54008E88A0AAD823145D9F680156989652E2F5DB4
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -354,14 +354,14 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
                             $log.info('My filtered datasource', items);
                             this.currentDateDetailGridResults = items;
                             if (!this.firstLoad) {
-                                if (this.currentDateDetailGridResults) {
+                                if (this.currentDateDetailGridResults && !this.editedDateDetail) {
                                     if (this.currentSelectedDateDetail) {
                                         this.currentDateDetailIndex =  this.currentDateDetailGridResults.findIndex(rec => rec.srReceiverId === this.currentSelectedDateDetail.srReceiverId);
                                     } else {
                                         this.currentDateDetailIndex = 0;
                                     }
                                     this.currentDateDetailIndex = (this.currentDateDetailIndex === -1) ? 0 : this.currentDateDetailIndex;
-                                    this.setDateDetail(this.currentDateDetailGridResults[this.currentDateDetailIndex]);
+                                    e.component.selectRowsByIndexes(this.currentDateDetailIndex);
                                 }
                             } else {
                                 this.firstLoad = false;
@@ -733,7 +733,6 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
             }
             this.timeout(() => {
                 this.createMapSource();
-                this.setDateDetail(this.currentDateDetailGridResults[this.currentDateDetailIndex]);
                 this.editedDateDetail = null;
                 this.isRecordCreating = false;
                 this.domain.subrecordIsEdited = false;
