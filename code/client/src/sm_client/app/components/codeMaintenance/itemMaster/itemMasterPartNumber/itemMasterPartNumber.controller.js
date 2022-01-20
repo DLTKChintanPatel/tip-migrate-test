@@ -1,4 +1,4 @@
-// LINT_TAG 38ED8D6538C916A09242A2CDD5452441038AD3CD3D0B4F8A0769A9E40C0C51B9
+// LINT_TAG B670C4455730168EB850C8FA07886C79A16855D97CCFCC4978AEC5D8A15721A
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -1358,7 +1358,7 @@ class ItemMasterPartNumber extends ItemMasterController {
             "bindValue":               "partIsOnHold",
             "ngChangeEventName":       "dataChanged",
             "helpName":                "On_Hold_chkbx",
-            "isLockIconVisible":       true,
+            "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
