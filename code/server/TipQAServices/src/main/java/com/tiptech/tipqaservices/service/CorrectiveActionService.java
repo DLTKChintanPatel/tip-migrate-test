@@ -1,4 +1,4 @@
-// LINT_TAG 92B8E4EC374697B1BCC60521138CE761D62059A07D7B16E4C6019EE00DE608CC
+// LINT_TAG 84E669B8C16F40BF310E869EFC3C35E447EA35E75CC4DFA19238794D9F850EC1
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3575,7 +3575,7 @@ public class CorrectiveActionService extends BaseDAO {
         }
         temp = req.getWorkOrder();
         if (org.apache.commons.lang.StringUtils.isNotEmpty(temp)) {
-            crit.put("WORK_ORDER", temp);
+            crit.put("CORRECT.WORK_ORDER", temp);
         }
         List<String> ncs = req.getCaStatus();
         if (ncs != null && !ncs.isEmpty()) {
