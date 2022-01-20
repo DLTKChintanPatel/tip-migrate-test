@@ -1,4 +1,4 @@
-// LINT_TAG DC769158C4F975BB1661E58F46ED17BAA210CD8AD277516ED0C6955FFF3F6FC8
+// LINT_TAG 8A46C60DA72CCA01F4F126749822D024ECAD38C64A7A448195E54B401EB017FF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7308,7 +7308,7 @@ public class ShopFloorService {
                 URL loginUrl = new URL(buObject.getgBusinessUnitExt().getSftApiBaseUrl() + "/IHTTPLCE/REST/login"); //https://avionics.demo.kronos.com/IHTTPLCE/REST/login
                 HttpURLConnection authConnection = (HttpURLConnection)loginUrl.openConnection();
                 authConnection.setRequestMethod("POST");
-                authConnection.setRequestProperty("Content-Type", "text/plain");
+                authConnection.setRequestProperty("Content-Type", "application/json");
                 authConnection.setRequestProperty("Api-Key", buObject.getgBusinessUnitExt().getSftApiKey());
 
                 authConnection.setDoOutput(true);
