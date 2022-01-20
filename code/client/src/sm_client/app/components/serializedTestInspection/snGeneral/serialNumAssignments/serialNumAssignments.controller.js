@@ -1,4 +1,4 @@
-// LINT_TAG 18C0D762EB142FC924A81C9A95430C6D2DE66B58A51300DFB2C5E4AF5E19DA8D
+// LINT_TAG 8C8FD89D88792A327DF2EFB4FB9961CD8C8AABB702176AD17AA7D7643106F8FB
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -192,6 +192,9 @@ class SerialNumAssignmentsController extends ComponentController {
                         } else if (params.isCreating) {
                             data.data.gSerialAssignRecord.opdatetime = this.frmtDateToDate(data.data.gSerialAssignRecord.opdatetime);
                             this.domain.serialNumAssignmentsGridData.push(data.data.gSerialAssignRecord);
+                            if (this.domain.currentGridResults == undefined) {
+                                this.domain.currentGridResults = [];
+                            }
                             this.domain.currentGridResults.push( data.data.gSerialAssignRecord );
                             this.domain.currentSerialNumAssignmentsRecordIndex = this.domain.currentGridResults.length - 1;
                         } else if (params.isDeleting) {
