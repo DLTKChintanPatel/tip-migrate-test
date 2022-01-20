@@ -30,7 +30,7 @@ Begin
 	set @ex = dbo.indexExists('AC_IDS', 'AC_IDS002');
 	if @ex < 1
 	begin
-	    CREATE INDEX AC_IDS02 ON AC_IDS (LOGINID_ALIAS);
+	    CREATE INDEX AC_IDS002 ON AC_IDS (LOGINID_ALIAS);
 	end;	
 	
 	-- ----------------------------------------------------------------------
