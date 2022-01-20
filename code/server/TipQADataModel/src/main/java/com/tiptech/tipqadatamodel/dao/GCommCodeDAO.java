@@ -1,4 +1,4 @@
-// LINT_TAG E9B90872A0A54231CE9D277C941C2D4F7AB14F0EA314B1C24DE4F6C31F8289
+// LINT_TAG B82D2E7D618215FFF4AD2F8F561A5F80965FD2EC1BAA70D8280CB48C86EB2199
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -268,7 +268,7 @@ public class GCommCodeDAO extends BaseDAO {
                     commCodeClauseCodeRelationDTO.setBusinessUnit((String) queryResult[2]);
                     commCodeClauseCodeRelationDTO.setOrigBusinessUnit((String) queryResult[3]);
                     commCodeClauseCodeRelationDTO.setClauseDesc((String) queryResult[4]);
-                    commCodeClauseCodeRelationDTO.setClauseMtsn(((BigDecimal) queryResult[5]).longValue());
+                    commCodeClauseCodeRelationDTO.setClauseMtsn(convertBigDecimalToLong((BigDecimal) queryResult[5]));
                     commCodeClauseCodeRelationDTO.setAttachmentGrp(((BigDecimal) queryResult[6]).longValue());
                     commCodeClauseCodeRelationDTO.setGCommCodeToClauseRelPk(((BigDecimal) queryResult[7]).longValue());
                     commCodeClauseCodeRelationDTOs.add(commCodeClauseCodeRelationDTO);
@@ -318,7 +318,7 @@ public class GCommCodeDAO extends BaseDAO {
                 commCodeClauseCodeRelationDTO.setBusinessUnit((String) queryResult[2]);
                 commCodeClauseCodeRelationDTO.setOrigBusinessUnit((String) queryResult[3]);
                 commCodeClauseCodeRelationDTO.setClauseDesc((String) queryResult[4]);
-                commCodeClauseCodeRelationDTO.setClauseMtsn(((BigDecimal) queryResult[5]).longValue());
+                commCodeClauseCodeRelationDTO.setClauseMtsn(convertBigDecimalToLong((BigDecimal) queryResult[5]));
                 commCodeClauseCodeRelationDTO.setAttachmentGrp(((BigDecimal) queryResult[6]).longValue());
                 commCodeClauseCodeRelationDTO.setGCommCodeToClauseRelPk(((BigDecimal) queryResult[7]).longValue());
             }
@@ -328,6 +328,14 @@ public class GCommCodeDAO extends BaseDAO {
         }
         return commCodeClauseCodeRelationDTO;
     }
+
+    Long convertBigDecimalToLong(BigDecimal inputValue) {
+         if(inputValue == null) {
+             return null;
+         }
+         return inputValue.longValue();
+    }
+
     
     public GCommCodeToClauseRel getGCommCodeToClauseRel(long GCommCodeToClauseRelPk){
         Session session = sessionFactory.getCurrentSession();
