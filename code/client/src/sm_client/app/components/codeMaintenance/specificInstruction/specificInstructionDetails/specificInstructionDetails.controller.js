@@ -1,4 +1,4 @@
-// LINT_TAG BCAC0F3F87E9342FD76A32ED1827D3753F9D96C1375B59E9D7D9772E00CAF022
+// LINT_TAG C856D9B4F3D188781211A2C03B855F12F4A93E8CCAED7048C5202DC64AF7622F
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -328,6 +328,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         //this.domain.isDataModified = false;
         this.domain.isCreatingNewSpecificInstruction = false;
         this.domain.isSpecficInstructionAddToPlan = false;
+        this.domain.isNew = false;
         if (this.isInMfgPlanSpecificInstruction()) {
             this.displaySpecInstHeader = false;
         }
