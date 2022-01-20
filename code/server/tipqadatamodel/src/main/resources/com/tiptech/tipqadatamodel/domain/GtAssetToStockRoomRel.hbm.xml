@@ -7,7 +7,7 @@
         <id name="gtAssetToStockRoomRelPk" type="long">
             <column name="GT_ASSET_TO_STOCK_ROOM_REL_PK" precision="10" scale="0"/>
             <generator class="native">
-                <param name="sequence">GT_ASSET_TO_STOCK_ROOM_REL_SQL</param>
+                <param name="sequence">GT_ASSET_TO_STOCK_ROOM_REL_SEQ</param>
             </generator>
         </id>
         <property name="toolNum" type="string">

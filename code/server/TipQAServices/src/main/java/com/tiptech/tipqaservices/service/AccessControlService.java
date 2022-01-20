@@ -1,4 +1,4 @@
-// LINT_TAG A4C7975E0AC10D86C5EF9DF7799E72FC4E250467827638019E6D39D65D7788B4
+// LINT_TAG 1C47A1FD1B6B94177A14D3F2795C7AC9CEB57463D7B155C221CC380DB48F9CD6
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -616,10 +616,8 @@ public class AccessControlService {
                 }
             }
 
-            Transaction tx = null;
-            Session session = sessionFactory.openSession();
+            Session session = sessionFactory.getCurrentSession(); // since the method is already transactional, we can use current session, opening another session and transaction will cause ambiguity
             try{
-                tx = session.beginTransaction();
 
                 if(isValid && request.getCreatePersonnelRecord()) {
                     TmPersonnelMasterSaveUpdateDTO tmPersonnelMasterSaveRequestDTO = preparePersonnelMasterDTOFromLoginIdInfo(request);
@@ -753,15 +751,11 @@ public class AccessControlService {
                         response.setCurrentBusinessUnit(currentBusinessUnitDTO);
                     }
 
-                    tx.commit();
                 } else {
                     response.setMessage(errorMessage);
                 }
             } catch (Exception ex) {
-                tx.rollback();
                 throw ex;
-            } finally {
-                session.close();
             }
 
         }

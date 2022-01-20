@@ -1,4 +1,4 @@
-// LINT_TAG C9A3FC61D3D7619BE8B5919FA209DB64DB9BC13D5B7831819F8EA9F422286C6F
+// LINT_TAG 97BE5AEA1F75D78568C4B3057CB0F18056D502E47C42EE124E73EE516B2AB188
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -3990,13 +3990,15 @@ public class NotificationTemplateService {
     public void populateTemplateFieldsForCm(GNotificationTemplate template, CmRecord cmRecord, String comments,
                                              TEmailOptions emailOptions, String formattedWhoResp, CmTaskPlan taskPlanRecord) {
 
-        template.setContentText(populateFieldsForCm(template.getContentText(), cmRecord, false, comments, emailOptions,
-                formattedWhoResp, taskPlanRecord));
-        template.setSubject(populateFieldsForCm(template.getSubject(), cmRecord, true, comments, emailOptions,
-                formattedWhoResp, taskPlanRecord));
-        // to handle default notifications
-        if ("SMTP_USERNAME".equals(template.getFromEmail())) {
-            template.setFromEmail(emailOptions.smtpUserName);
+        if (template != null) {
+            template.setContentText(populateFieldsForCm(template.getContentText(), cmRecord, false, comments, emailOptions,
+                    formattedWhoResp, taskPlanRecord));
+            template.setSubject(populateFieldsForCm(template.getSubject(), cmRecord, true, comments, emailOptions,
+                    formattedWhoResp, taskPlanRecord));
+            // to handle default notifications
+            if ("SMTP_USERNAME".equals(template.getFromEmail())) {
+                template.setFromEmail(emailOptions.smtpUserName);
+            }
         }
     }
 
@@ -4530,7 +4532,13 @@ public class NotificationTemplateService {
             if (notificationTemplateDb != null) {
                 BeanUtils.copyProperties(notificationTemplateDb, notificationTemplate);
             } else {
-                notificationTemplate = null;
+                notificationTemplate.setBusinessUnit(fmeRecord.getBusinessUnit());
+                notificationTemplate.setContent("");
+                notificationTemplate.setContentText("");
+                notificationTemplate.setFromEmail("SMTP_USERNAME");
+                notificationTemplate.setModuleType("FME");
+                notificationTemplate.setSubject(escalation ? "FME Escalation" : "FME Notification");
+                notificationTemplate.setDescription("Template Not Found");
             }
 
             Map<String, String> emailByLogin = new HashMap<>();
@@ -4611,7 +4619,13 @@ public class NotificationTemplateService {
             if (notificationTemplateDb != null) {
                 BeanUtils.copyProperties(notificationTemplateDb, notificationTemplate);
             } else {
-                notificationTemplate = null;
+                notificationTemplate.setBusinessUnit(rskRecord.getBusinessUnit());
+                notificationTemplate.setContent("");
+                notificationTemplate.setContentText("");
+                notificationTemplate.setFromEmail("SMTP_USERNAME");
+                notificationTemplate.setModuleType("RSK");
+                notificationTemplate.setSubject(escalation ? "RSK Escalation" : "RSK Notification");
+                notificationTemplate.setDescription("Template Not Found");
             }
 
             Map<String, String> emailByLogin = new HashMap<>();
@@ -4862,26 +4876,29 @@ public class NotificationTemplateService {
     public void populateTemplateFieldsForFme(GNotificationTemplate template, FmeRecord fmeRecord, String comments,
                                              TEmailOptions emailOptions, String formattedWhoResp, FmeTaskPlanDTO taskPlanRecord) {
 
-        template.setContentText(populateFieldsForFme(template.getContentText(), fmeRecord, false, comments, emailOptions,
-                formattedWhoResp, taskPlanRecord));
-        template.setSubject(populateFieldsForFme(template.getSubject(), fmeRecord, true, comments, emailOptions,
-                formattedWhoResp, taskPlanRecord));
-        // to handle default notifications
-        if ("SMTP_USERNAME".equals(template.getFromEmail())) {
-            template.setFromEmail(emailOptions.smtpUserName);
+        if (template != null) {
+            template.setContentText(populateFieldsForFme(template.getContentText(), fmeRecord, false, comments, emailOptions,
+                    formattedWhoResp, taskPlanRecord));
+            template.setSubject(populateFieldsForFme(template.getSubject(), fmeRecord, true, comments, emailOptions,
+                    formattedWhoResp, taskPlanRecord));
+            // to handle default notifications
+            if ("SMTP_USERNAME".equals(template.getFromEmail())) {
+                template.setFromEmail(emailOptions.smtpUserName);
+            }
         }
     }
 
     public void populateTemplateFieldsForRsk(GNotificationTemplate template, RskRecord rskRecord, String comments,
                                              TEmailOptions emailOptions, String formattedWhoResp, RskTaskPlanDTO taskPlanRecord) {
-
-        template.setContentText(populateFieldsForRsk(template.getContentText(), rskRecord, false, comments, emailOptions,
-                formattedWhoResp, taskPlanRecord));
-        template.setSubject(populateFieldsForRsk(template.getSubject(), rskRecord, true, comments, emailOptions,
-                formattedWhoResp, taskPlanRecord));
-        // to handle default notifications
-        if ("SMTP_USERNAME".equals(template.getFromEmail())) {
-            template.setFromEmail(emailOptions.smtpUserName);
+        if (template != null) {
+            template.setContentText(populateFieldsForRsk(template.getContentText(), rskRecord, false, comments, emailOptions,
+                    formattedWhoResp, taskPlanRecord));
+            template.setSubject(populateFieldsForRsk(template.getSubject(), rskRecord, true, comments, emailOptions,
+                    formattedWhoResp, taskPlanRecord));
+            // to handle default notifications
+            if ("SMTP_USERNAME".equals(template.getFromEmail())) {
+                template.setFromEmail(emailOptions.smtpUserName);
+            }
         }
     }
 
@@ -5500,7 +5517,13 @@ public class NotificationTemplateService {
             if (notificationTemplateDb != null) {
                 BeanUtils.copyProperties(notificationTemplateDb, notificationTemplate);
             } else {
-                notificationTemplate = null;
+                notificationTemplate.setBusinessUnit(cmRecord.getBusinessUnit());
+                notificationTemplate.setContent("");
+                notificationTemplate.setContentText("");
+                notificationTemplate.setFromEmail("SMTP_USERNAME");
+                notificationTemplate.setModuleType("CM");
+                notificationTemplate.setSubject(escalation ? "CM Escalation" : "CM Notification");
+                notificationTemplate.setDescription("Template Not Found");
             }
 
             Map<String, String> emailByLogin = new HashMap<>();
