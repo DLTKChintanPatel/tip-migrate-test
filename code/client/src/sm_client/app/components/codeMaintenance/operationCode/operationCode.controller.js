@@ -310,7 +310,7 @@ class OperationCodeController extends ComponentController {
                         "planNumber":         this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber,
                         "planRevision":       this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision,
                         "planApprovalStatus": this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus,
-                        "commonOperation":    this.domain.currentSelectedOperationRecord.commonOperation === true ? 'T' : (this.domain.currentSelectedOperationRecord.commonOperation === false ? 'F' : this.domain.currentSelectedOperationRecord.commonOperation)
+                        "commonOperation":    this.domain.currentSelectedOperationRecord.commonOperation
                     },
                     "businessUnit": this.mdManufacturingPlanDomain.currentSelectedRecord.businessUnit
                 };
