@@ -1,4 +1,4 @@
-// LINT_TAG A2128865A3FC5C389076ED53D7525CE00158C2FC2127381517E4D503D151EF8F
+// LINT_TAG ABDE529D74E9B320EE9FF1D1ADD9307DED90276F6B4B05D97C66CB77E8E93DBD
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -393,7 +393,6 @@ class IpInspectInspectController extends IpInspectController {
             self.gridInstance = e.component;
             var keys = self.gridInstance.getSelectedRowKeys();
             if (keys.length == 0 || this.selectedRowIndex < 0) {
-                this.selectedRowIndex = -1;
                 this.selectedRowIndex = (this.selectedRowIndex && this.selectedRowIndex > 0) ? this.selectedRowIndex : 0;
                 if (this.selectedRowIndex >= this.ipInspectInspectionGridData.length) {
                     this.selectedRowIndex = this.ipInspectInspectionGridData.length > 0 ? 0 : -1;

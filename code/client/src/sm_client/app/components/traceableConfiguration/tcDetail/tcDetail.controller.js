@@ -1,4 +1,4 @@
-// LINT_TAG 93E2AFC2BFABB190E57CB17E99AFCF12B03AF12141053BC00904F14BDABF6771
+// LINT_TAG 76AF89D3E135080054BE6164166DEE7854674B4A33451E231F1E0D37B24F7D3
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -5823,11 +5823,9 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     getElementIdsFromView(view) {
-        return view.map(item => {
-            if (item.isCustomElement) {
-                return item.elementId;
-            }
-        });
+        return lodash.filter(view, (row)=>{
+            return row.isCustomElement;
+        }).map(element => element.elementId);
     }
 
     addCustomElementDataToLowerLevelRecords() {

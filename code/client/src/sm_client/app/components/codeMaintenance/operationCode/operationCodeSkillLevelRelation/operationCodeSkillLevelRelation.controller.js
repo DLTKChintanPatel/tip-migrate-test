@@ -1,4 +1,4 @@
-// LINT_TAG 4FA58E1C2A0F3EFC64D87C9C0E810B957D7E2D2B80072D2634B99AFC01FEF162
+// LINT_TAG 7FC08319A94EE28DEC076E7ECFC261EDA3C7B579B64C71F870780C330FF9E6D9
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -20,18 +20,16 @@ class OperationCodeSkillLevelController extends OperationCodeController {
         this.operationCodeSkillLevelRelationListGridContainer = this.enums.OPERATION_CODE_SKILL_LEVEL_RELATION_LIST_GRID_CONTAINER;
         this.operationCodeSkillLevelRelationListGenericName = this.enums.OPERATION_CODE_SKILL_LEVEL_RELATION_LIST_GENERIC_NAME;
         this.operationCodeSkillRelationListData = [];
-        this.domain.deleteDisable = true;
         this.domain.saveDataDisable = true;
-        this.domain.createNewDisable = true;
-
         //this.gridConfig = this.getGridConfig();
-
+        this.initializeVariables();
         this.loadData();
         let self_ = this;
         $scope.$on( 'LANGUAGE_READY', function ( event, arg ) {
             self_.vari = self.dataService.returnLanguage();
         } );
         $scope.$on( 'OPERATION_RECORD_CHANGED', function ( event, arg ) {
+            self_.initializeVariables();
             self_.loadSkillLevelRelationList();
         } );
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
@@ -46,6 +44,22 @@ class OperationCodeSkillLevelController extends OperationCodeController {
         this.loadSkillLevelRelationList();
         this.operationCodeSkillLevelRelationListGridConfig = this.skillRelationSetGridConfig( this );
     }
+
+    initializeVariables() {
+        if ( this.domain.currentSelectedOperationRecord.rstatus == "I" || this.domain.currentSelectedOperationRecord.businessUnit != this.userData.businessUnit || this.domain.accessType == "V" || !this.domain.accessType || (!this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode") && this.domain.currentSelectedOperationRecord.planNumber)) {
+            this.domain.deleteDisable = true;
+            if ( !this.domain.accessType ) {
+                this.warningMessage = this.vari[0].NOT_AUTHORIZED_G_OPERATION;
+                this.$state.go( 'error', { "data": this.warningMessage } );
+            } else if ( this.domain.accessType == "V" ) {
+                this.domain.createNewDisable = true;
+            }
+        } else {
+            this.domain.deleteDisable = false;
+            this.domain.createNewDisable = false;
+        }
+    }
+
     clickAdd () {
         $log.info( "clickAdd" );
         this.openSkillLevelForm();

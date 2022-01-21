@@ -1,4 +1,4 @@
-// LINT_TAG BC2B9D3AB59F8D7777F0E90493DC1C3625C53298B07F9EB23DADB1D176E24284
+// LINT_TAG F342E0FE8A7C19126869855D7A53D3D4A39C315384A520C7B1B12DFB47DB8790
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -204,6 +204,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
                 } else if (this.commentsAttachSettings) {
                     this.commentsAttachSettings.attachmentGrp = 0;
                 }
+                this.loadLlMemoText();
             } else {
                 e.component.selectRows(this.domain.currentSelectedLowerRecord, false);
             }
@@ -635,36 +636,30 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
         this.dataChanged();
     }
 
-    loadUlMemoText() {
-        var deferred = this.$q.defer();
-        // crit instruction
-        let memoTextReqDto = {
-            "moduleType":   "SN",
-            "rStatus":      "A",
-            "mtsn":         this.domain.currentSelectedRecord ? this.domain.currentSelectedRecord.llCustMtsn : 0,
-            "businessUnit": this.userData.businessUnit
-        };
+    loadLlMemoText() {
+        if (this.domain.currentSelectedLowerRecord) {
+            let memoTextReqDto = {
+                "moduleType":   "SN",
+                "rStatus":      "A",
+                "mtsn":         this.domain.currentSelectedLowerRecord ? this.domain.currentSelectedLowerRecord.llCustMtsn : 0,
+                "businessUnit": this.userData.businessUnit
+            };
 
-        if (memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
-            return this.traceableBOMService.getMemoText(memoTextReqDto)
-                .then(data => {
-                    if (data && data.memoHtml !== null && data.memoHtml !== "") {
-                        this.domain.memoText = data.memoHtml;
-                        this.domain.currentSelectedLowerRecord.memoText = data.memoHtml;
-                    } else {
-                        this.domain.memoText = '';
-                        this.domain.currentSelectedLowerRecord.memoText = "";
-                    }
-                    this.dataLoading = false;
-                    deferred.resolve();
-                });
-        } else {
-            this.domain.currentSelectedLowerRecord.memoText = '';
-            this.domain.currentSelectedLowerRecord.memoTextEdited = false;
-            deferred.resolve();
+            if (memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
+                return this.traceableBOMService.getMemoText(memoTextReqDto)
+                    .then(data => {
+                        if (data && data.memoHtml !== null && data.memoHtml !== "") {
+                            this.domain.currentSelectedLowerRecord.memoText = data.memoHtml;
+                        } else {
+                            this.domain.currentSelectedLowerRecord.memoText = "";
+                        }
+                        this.domain.currentSelectedLowerRecord.memoTextEdited = false;
+                    });
+            } else {
+                this.domain.currentSelectedLowerRecord.memoText = '';
+                this.domain.currentSelectedLowerRecord.memoTextEdited = false;
+            }
         }
-
-        return deferred.promise;
     }
 
     getEditorConfig() {

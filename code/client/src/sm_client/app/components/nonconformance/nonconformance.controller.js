@@ -1,4 +1,4 @@
-// LINT_TAG 3165D2392DE18E87746B93D92A140EC47ABE2386ACA6FF07360E8633E823357
+// LINT_TAG 1774DC8267FCD9AFC2ADFDF7C65044E2DCD0C111D6244B0F29132FBFDA4DDFA5
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -2195,11 +2195,7 @@ class NonconformanceController extends ComponentController {
     }
 
     canClickDone() {
-        if ((this.domain.getNcData() && this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.modLinkSn) || (this.domain.previousState && ((this.domain.previousState.url == "/sfetcmanageindentureconfig") || (this.domain.previousState.url == "/sfetcmanageindenturenc") || (this.domain.previousState.url == "/nontraceableresult") || (this.domain.previousState.url == "/ipinspectresult") || (this.domain.previousState.url == "/traceableelementtransactionsformview"))) || this.domain.stateToReturn) {
-            return true;
-        } else {
-            return false;
-        }
+        return Boolean(this.domain.stateToReturn);
     }
 
     processNcToNxtState() {

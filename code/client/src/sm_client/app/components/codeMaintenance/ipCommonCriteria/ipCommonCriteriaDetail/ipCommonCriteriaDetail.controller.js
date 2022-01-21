@@ -1,4 +1,4 @@
-// LINT_TAG 883CF8EF5756B16D434D23F8699D1CEBD9154C342EDBEED213B7029EF3E6C225
+// LINT_TAG FCF5834511570E698271846B44C3E579270EA889462C2A2F469CB2EC4A30087A
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -526,7 +526,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
 
     enableDisableMeasurmentReq () {
         this.measurementReqDisable = this.critRecord.measurementType == 'A';
-        this.critRecord.measurementReq = this.critRecord.measurementType == 'A' ? "F" : this.critRecord.measurementType;
+        this.critRecord.measurementReq = this.critRecord.measurementType == 'A' ? "F" : this.critRecord.measurementReq;
         this.defaultPreloadDataCaptureInfo();
         this.dataChanged();
     }
