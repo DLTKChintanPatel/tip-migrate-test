@@ -1,4 +1,4 @@
-// LINT_TAG 41485B93164846E0CA60ECB66496613C5F7C123B2C88AEFD5B16B7ABEEA8A7D8
+// LINT_TAG F424F387B5EAF2BFA72763F264616F2D3095C85FE7F53318140BD28384CD2772
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -34,6 +34,7 @@ import com.tiptech.tipqadatamodel.dao.GtPreventMaintenanceDAO;
 import com.tiptech.tipqadatamodel.dao.GtStockRoomDAO;
 import com.tiptech.tipqadatamodel.dao.GtToolClassDAO;
 import com.tiptech.tipqadatamodel.dao.GtToolFamilyDAO;
+import com.tiptech.tipqadatamodel.dao.GtTypeDOA;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.LocationDAO;
 import com.tiptech.tipqadatamodel.dao.NotificationTemplateDAO;
@@ -375,6 +376,9 @@ public class ValidationService {
     
     @Autowired
     private NotificationTemplateDAO notificationTemplateDAO;
+
+    @Autowired
+    private GtTypeDOA gtTypeDao;
 
     public ValidationType convertNMPtoValidationType(String in) {
         ValidationType validationType;
@@ -1032,7 +1036,7 @@ public class ValidationService {
                     if(!done) {
                         //Failed Calibration ref. #24195
                         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-                        GtType gtTypeRecord = toolDAO.getGtType(toolRecord.getGtype(), businessUnits);
+                        GtType gtTypeRecord = gtTypeDao.getGtType(toolRecord.getGtype(), toolRecord.getBusinessUnit(), businessUnits);
                         if(!isNull(gtTypeRecord) && "F".equalsIgnoreCase(toolRecord.getPassFail()) && "F".equalsIgnoreCase(gtTypeRecord.getAlwRecToolIfCalFail())) {
                             message.append(String.format("The Asset Number %s have failed calibration inspection. Due to GT Type setup, the Record Tool(s) Usage cannot be done at this time.  ", req.getToolNum()));
                             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);

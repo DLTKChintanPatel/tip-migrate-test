@@ -1,6 +1,7 @@
-// LINT_TAG 9B630E090BCAC8614E0D4E0E5F9D75139F26240C47825B64936B395FBBE68012
+// LINT_TAG 8887478245A5E55AC2C01BEA584BDA1913BE2D39224F4908D1E8A5D524868B04
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.GtTypeDOA;
 import com.tiptech.tipqadatamodel.dao.IpToolUsageDAO;
 import com.tiptech.tipqadatamodel.dao.RiToolUsageDAO;
 import com.tiptech.tipqadatamodel.dao.ToolDAO;
@@ -45,7 +46,10 @@ public class ToolUsageService {
     
     @Autowired
     private BusinessUnitService businessUnitService;
-    
+
+    @Autowired
+    private GtTypeDOA gtTypeDao;
+
     public RecordToolUsageResponseDTO updateToolUsageIP(RecordToolUsageRequestDTO req) throws Exception {
         if (isNull(req)) {
             throw new IllegalArgumentException(objToString(req, RecordToolUsageRequestDTO.class));
@@ -122,7 +126,7 @@ public class ToolUsageService {
         GtPreventMaintenance gtPM = toolDAO.getGtPM(req.getToolNum(), req.getBusinessUnit());
         GtType gtType = null;
         if(!isNull(gtMaster)){           
-            gtType = toolDAO.getGtType(gtMaster.getGtype(), businessUnits);
+            gtType = gtTypeDao.getGtType(gtMaster.getGtype(), gtMaster.getBusinessUnit(), businessUnits);
         }
         String calculateToolUsage = "";
         if(!isNull(gtType)){
