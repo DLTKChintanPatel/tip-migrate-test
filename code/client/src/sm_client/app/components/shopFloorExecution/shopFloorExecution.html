@@ -646,18 +646,18 @@
             <div class="modal-body">
                 <ul class="nav nav-tabs" role="tablist">
                     <!-- <li id="customElementsTab" ng-if="vm.domain.currentOperationInfo.operation.launchExternalType != 'S' && vm.enableCustomDataCapture"  role="presentation" class="tablinks" onclick="openTab(event, 'customElements')"> -->
-                    <li id="customElementsTab" ng-if="vm.enableCustomDataCapture"  role="presentation" class="shopDataDataCollectionLink tablinks" ng-click="vm.dataCollectionClicked()" ng-class="{'disabled': vm.isOperationNotesEdited}" onclick="openTab(event, 'customElements', 'shopDataDataCollectionClass', 'shopDataDataCollectionLink')">
+                    <li id="customElementsTab" ng-if="vm.enableCustomDataCapture"  role="presentation" class="shopDataTabLink tablinks" ng-click="vm.dataCollectionClicked()" ng-class="{'disabled': vm.isOperationNotesEdited}" onclick="openTab(event, 'customElements', 'shopDataTabContent', 'shopDataTabLink')">
                         <a id="mtffresult" ng-attr-title="{{vm.vari[0].DATA_COLLECTION}}" class="inner_tab wrap-lablel " aria-controls="">
                             {{vm.vari[0].DATA_COLLECTION}}
                         </a>
                     </li>
-                    <li id="operationNotesTab" role="presentation" class="shopDataOpNoteLink tablinks active" ng-class="{'disabled': vm.unsavedChangesInDataCollectionTab()}" onclick="openTab(event, 'operationNotes', 'shopDataOpNoteClass', 'shopDataOpNoteLink')">
+                    <li id="operationNotesTab" role="presentation" class="shopDataTabLink tablinks active" ng-class="{'disabled': vm.unsavedChangesInDataCollectionTab()}" onclick="openTab(event, 'operationNotes', 'shopDataTabContent', 'shopDataTabLink')">
                         <a id="mtffopnote" ng-attr-title="{{vm.vari[0].SFE_OPERATION_NOTES}}" class="inner_tab wrap-lablel " aria-controls="">
                             {{vm.vari[0].SFE_OPERATION_NOTES}}
                         </a>
                     </li>
                 </ul>
-                <div id="customElements" class="shopDataDataCollectionClass tabcontent" style="display: none;">
+                <div id="customElements" class="shopDataTabContent tabcontent" style="display: none;">
                     <div class="col-xs-12 col-sm-12 col-md-12" ng-if="!vm.enableCustomDataCapture">
                         {{vm.vari[0].CUSTOM_ELEMENTS_NOT_FOUND}}
                     </div>
@@ -670,7 +670,7 @@
                             <button class="btn btn-md btn-sm btn-default" title="Back" ng-disabled="!vm.allowPrevDataCapture()" ng-click="vm.prevRecordDataCapture()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
                             <button class="btn btn-md btn-sm btn-default" title="Forward" ng-disabled="!vm.allowNextDataCapture()" ng-click="vm.nextRecordDataCapture()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                             <button class="btn btn-md btn-sm btn-default" title="End" ng-disabled="!vm.allowNextDataCapture()" ng-click="vm.lastRecordDataCapture()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                            <button class="btn" title="New" ng-click="vm.createBatchClicked()" ng-disabled="vm.orderQty == 1 || vm.isCustomElementEdited || vm.domain.isBatchRecordEdited || vm.domain.sfeViewOnly || vm.domain.readonlyOpSteps || vm.domain.shopDataOpenedFromGroupManagement"
+                            <button class="btn" title="New" ng-click="vm.createBatchClicked()" ng-disabled="vm.orderQty == 1 || vm.priorStepIncomplete() || vm.isCustomElementEdited || vm.domain.isBatchRecordEdited || vm.domain.sfeViewOnly || vm.domain.readonlyOpSteps || vm.domain.shopDataOpenedFromGroupManagement"
                              ><i class="glyphicon glyphicon-plus noMargin"></i></button>
                             <button class="btn btn-md btn-sm btn-default" title="save" ng-click="vm.saveInitCustomElementsData()" ng-disabled="vm.disableSaveDataCollection()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                             <button class="btn btn-md btn-sm btn-default" title="cancel" ng-mousedown="vm.cancelCustomElementsData()" ng-disabled="vm.disableSaveDataCollection()"><i class="glyphicon glyphicon-remove noMargin"></i></button>            
@@ -975,7 +975,7 @@
                         </div>
                     </div>
                 </div>
-                <div id="operationNotes" class="shopDataOpNoteClass tabcontent" style="display: block;">
+                <div id="operationNotes" class="shopDataTabContent tabcontent" style="display: block;">
                     <div class="col-xs-12 col-sm-12 col-md-12">
                         <div class="pull-right" style='display:inline-block; margin-left:10px'>
                             <button class="btn btn-md btn-sm btn-default" title="save" ng-click="vm.saveOperationData()" ng-disabled="vm.domain.sfeViewOnly || !vm.isOperationNotesEdited"><i class="glyphicon glyphicon-ok noMargin"></i></button>

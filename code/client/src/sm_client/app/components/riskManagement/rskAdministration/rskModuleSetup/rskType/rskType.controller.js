@@ -1,4 +1,4 @@
-// LINT_TAG 766D781CFF6D1E675AA391143B9DCD5CE6A5ED34381EB6BC5D995BB164F9D629
+// LINT_TAG 1A702BD695B0DD1A4C754F5ACFB548FCECF99D91115DE51A35F8DBF9FDB95919
 'use strict';
 
 import $log from 'hlog';
@@ -15,6 +15,9 @@ class RskTypeController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
+        if (this.domain.queryBusinessUnit && this.domain.queryBusinessUnit != this.userData.businessUnit) {
+            this.domain.clear();
+        }
         this.timeout = $timeout;
         this.useHistory = null;
         this.setScreenReadOnly();

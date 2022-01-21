@@ -1,4 +1,4 @@
-// LINT_TAG E78929AF1357E3DF6687C1488BB66DCF90FAAD731D43C438B2B4022D976A5E94
+// LINT_TAG 921606E276C8E54B5283E7AF37B0717EA479DD9ACC6F7AE259AC4998A9E891FE
 'use strict';
 import $log from 'hlog';
 
@@ -60,7 +60,8 @@ class NodeViewController {
         $('#chart-container').find('.node').on('click', function () {
             if (this.id) {
                 let params = {
-                    "ncsn": this.id
+                    "ncsn":          this.id,
+                    "stateToReturn": state.current.name
                 };
                 state.go('app.nonconformance.ncidentification', params);
             }

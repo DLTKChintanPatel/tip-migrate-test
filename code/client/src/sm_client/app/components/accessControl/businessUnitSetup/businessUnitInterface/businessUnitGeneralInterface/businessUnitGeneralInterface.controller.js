@@ -1,4 +1,4 @@
-// LINT_TAG C0DF7EDE2B4C5F803A2F280188B066F6FC3F906CF1A395CD542E96EC4D1E95F3
+// LINT_TAG 32FFF3B46305376DE682C0A3973232496220EEAF7224A9FDC06E8EDB7B9399D8
 'use strict';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
 import { openNotificationTemplateFindForm } from '../../../../common/notificationTemplateFindForm/notificationTemplateFindForm.controller';
@@ -39,13 +39,13 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
         this.loadAllTimeZoneList();
         this.activate();
         this.authTypes = {
-            bearerSamlToken: "BEARER_SAML_TOKEN",
-            basicAuth:       "BASIC_AUTH"
+            "bearerSamlToken": "BEARER_SAML_TOKEN",
+            "basicAuth":       "BASIC_AUTH"
         };
         this.samlProviders = {
-            okta:  "OKTA",
-            azure: "AZURE",
-            other: "OTHER_SAML"
+            "okta":  "OKTA",
+            "azure": "AZURE",
+            "other": "OTHER_SAML"
         };
     }
 
@@ -294,6 +294,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
             if (params.timeZoneInfo) {
                 params.timeZoneId = params.timeZoneInfo.zoneId;
             }
+            params.notifiTemplt = this.enums.DEFAULT_ERROR_NOTIFICATION_TEMPLATE_FOR_INTERFACE;
             this.dataService.saveInterFaceProfile(params).then(data => {
                 if (data.data.message) {
                     this.warningMessage = this.getVariMessage(data.data.message);
@@ -314,12 +315,14 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
     removeQuery(query) {
         let message = this.vari[0].DELETE_INTERFACE_PROFILE_WARN_MSG;
         message = message.replace('%1%', query.profileName);
+        let profileToDelete = this.getSelectedInterfaceProfile(query.profileName);
         this.showDeleteWarningMessage(message).then( confirm => {
             if (confirm == 'Yes') {
                 let params = {
                     "businessUnit":  query.businessUnit,
                     "profileName":   query.profileName,
-                    "deleteProfile": true
+                    "deleteProfile": true,
+                    ...profileToDelete
                 };
                 this.dataService.deleteInterFaceProfile(params).then(data => {
                     if (data.data.message) {
@@ -330,6 +333,14 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
                         this.getInterfaceProfile();
                     }
                 });
+            }
+        });
+    }
+
+    getSelectedInterfaceProfile(profileName) {
+        return this.interfaceProfiles.find(item => {
+            if (item.profileName == profileName) {
+                return item;
             }
         });
     }

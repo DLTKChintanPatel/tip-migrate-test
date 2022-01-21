@@ -1,4 +1,4 @@
-// LINT_TAG 7B3CA003EF1BC393B67575F35E4A06A2A3385347264DAD6F9193492E55651133
+// LINT_TAG 526E83FB7BE187DAA95415E54C784B60D72F2312790FB53BAAEEB3713609000E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1249,7 +1249,7 @@ class SerialAssignController extends ComponentController {
     }
 
     setCurrentSerialPattern () {
-        this.currentSerialPattern = ( this.isPhantomPart || this.workOrderData.snPattern == "" ) ? this.itemMaster.patternNumber : this.workOrderData.snPattern;
+        this.currentSerialPattern = ( this.isPhantomPart || this.isNullOrEmptyString(this.workOrderData.snPattern) ) ? this.itemMaster.patternNumber : this.workOrderData.snPattern;
     }
 
     partNumberChanged () {
