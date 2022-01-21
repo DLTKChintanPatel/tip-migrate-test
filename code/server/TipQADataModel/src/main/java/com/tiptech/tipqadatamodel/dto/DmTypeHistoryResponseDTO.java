@@ -1,3 +1,4 @@
+// LINT_TAG CAD0293F3646498DAFE048057487C8364BBACBD6E5FCD80BBDEB4B22EC237435
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.tiptech.tipqadatamodel.domain.DmTypeExtHist;
 import com.tiptech.tipqadatamodel.domain.DmTypeHist;
 import java.util.List;
 
@@ -13,8 +15,9 @@ import java.util.List;
  * @author CSD5597
  */
 public class DmTypeHistoryResponseDTO extends BaseDTO{
-    
+
     private List<DmTypeHist> dmTypeHistList;
+    private List<DmTypeExtHist> dmTypeExtHistList;
 
     public List<DmTypeHist> getDmTypeHistList() {
         return dmTypeHistList;
@@ -22,5 +25,13 @@ public class DmTypeHistoryResponseDTO extends BaseDTO{
 
     public void setDmTypeHistList(List<DmTypeHist> dmTypeHistList) {
         this.dmTypeHistList = dmTypeHistList;
+    }
+
+    public List<DmTypeExtHist> getDmTypeExtHistList() {
+        return dmTypeExtHistList;
+    }
+
+    public void setDmTypeExtHistList(List<DmTypeExtHist> dmTypeExtHistList) {
+        this.dmTypeExtHistList = dmTypeExtHistList;
     }
 }
