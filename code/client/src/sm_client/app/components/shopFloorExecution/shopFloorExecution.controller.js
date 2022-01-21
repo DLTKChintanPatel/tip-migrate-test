@@ -1,4 +1,4 @@
-// LINT_TAG 9BD2EBF719A996C61FB8D03F3D115BA40074AA9AE9B17F093BB31C9012E789FC
+// LINT_TAG 2F5CAB2F68E7E2CFF1382DD8B387553B910A211B62E3EBFC29A5C2A4BFF352B7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9966,8 +9966,8 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     priorStepIncomplete() {
-        let failedOpList = this.getIncompleteOperationsList();
-        return lodash.get(this, "domain.currentOperationInfo.operation.preventIfPriorIncomplete", 'F') == 'T' && failedOpList && failedOpList.length > 0;
+        let failedOpList = this.getIncompleteOperationsList(null, true);
+        return failedOpList && failedOpList.length > 0;
     }
 
     priorStepOrdersIncomplete(groupManagementInfo, completeAll) {
@@ -19076,7 +19076,7 @@ class ShopFloorExecutionController extends ComponentController {
     preventPriorCheckOnCustomElement() {
         let self = this;
         this.timeout(() => {
-            if (self.priorStepOrdersIncomplete() && self.isCustomElementEdited) {
+            if (self.priorStepOrdersIncomplete(null, true) && self.isCustomElementEdited) {
                 self.cancelCustomElementsData();
             }
         }, 300);
