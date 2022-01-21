@@ -139,7 +139,7 @@ public class AdvProductQualityDAO extends BaseDAO {
                 sql.append("    APQ_TASK_PLAN.IS_HEADER, \n");
                 sql.append("    APQ_TASK_PLAN.PERCENT_COMPLETE, \n");
                 sql.append("    APQ_TASK_PLAN.SCHEDULED_START_DATE, \n");
-                sql.append("    APQ_TASK_PLAN.RISK_ASSESSMENT_LEVEL AS TASK_PLAN_RISK_ASSESSMENT_LEVEL, \n");
+                sql.append("    APQ_TASK_PLAN.RISK_ASSESSMENT_LEVEL AS TSK_PLN_RSK_ASSESSMENT_LVL, \n");
                 sql.append("    APQ_TASK_PLAN.DAYS_REQUIRED, \n");
                 sql.append("    APQ_TASK_PLAN.SCHEDULE_STATUS TASK_PLAN_SCHEDULE_STATUS \n");
             }
