@@ -1,4 +1,4 @@
-// LINT_TAG EA5C4A551635E1F3916D382031BF1EFBFF1462105B607D9A69F99A91249D8652
+// LINT_TAG B9681FDB9B7B21DE518CAB78BBFB9E71A698B3F4A1CB8AF6F6C50917E14C6CA3
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -27,6 +27,8 @@ class scheduleController extends configurationInterface {
             this.queryData = $stateParams.agentData;
             if (this.queryData != null) {
                 this.agentServer = this.queryData.agentServer;
+                let agentName = this.queryData.agentType == "Contract" ? "Project" : this.queryData.agentType;
+                this.queryData.agentType = agentName;
             }
             // console.log(JSON.stringify(this.queryData));
             if ((this.queryData) && (this.queryData.agentOptions) && (this.queryData.agentOptions.interfaceAgentOptionsData)) {
