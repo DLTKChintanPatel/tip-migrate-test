@@ -1,4 +1,4 @@
-// LINT_TAG 48A873CCD28984D011382FF1B0C346DD38C9C3511390162C466F206DCDD97D20
+// LINT_TAG C2B0B87FB442EB83DAE5A35A498A73C0F08E00DBEA9A763785C4EA58DB7622D9
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -1412,16 +1412,18 @@ public class TraceableConfigurationListService {
                 }
 
                 // Updataing Lower Level Custom data
-                for (Map.Entry<Long, TraceableCustomData> entry : lowerConfigurationDTO.getCustomElementDataMap().entrySet()) {
-                    TraceableCustomData customData = entry.getValue();
-                    customData.setTraceableCustomDataPk(0);
-                    customData.setUlRev(newSnLowerLevel.getUlRev());
-                    customData.setLlsn(newSnLowerLevel.getLlsn());
-                    customData.setUlsn(newSnLowerLevel.getLlUlsn());
-                    customData.setWhoModified(userInfo.getLoginId());
-                    customData.setDateModified(dateUtils.getCurrentUTCDate());
-                    customData.setBusinessUnit(userInfo.getBusinessUnit());
-                    customElementDAO.saveOrUpdate(customData);
+                if (!isNull(lowerConfigurationDTO.getCustomElementDataMap())) {
+                    for (Map.Entry<Long, TraceableCustomData> entry : lowerConfigurationDTO.getCustomElementDataMap().entrySet()) {
+                        TraceableCustomData customData = entry.getValue();
+                        customData.setTraceableCustomDataPk(0);
+                        customData.setUlRev(newSnLowerLevel.getUlRev());
+                        customData.setLlsn(newSnLowerLevel.getLlsn());
+                        customData.setUlsn(newSnLowerLevel.getLlUlsn());
+                        customData.setWhoModified(userInfo.getLoginId());
+                        customData.setDateModified(dateUtils.getCurrentUTCDate());
+                        customData.setBusinessUnit(userInfo.getBusinessUnit());
+                        customElementDAO.saveOrUpdate(customData);
+                    }
                 }
             }
 
