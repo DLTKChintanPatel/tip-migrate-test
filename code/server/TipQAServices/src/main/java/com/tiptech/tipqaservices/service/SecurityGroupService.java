@@ -1,4 +1,4 @@
-// LINT_TAG CCB6163A63E0C3C732B9456FB2E9C32837D8219D7E360B53F7C66FF63EB14637
+// LINT_TAG BC8F50E3A760BDD317D7163E64C28A974193BAABD52946EA6A52196096042870
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -69,6 +69,7 @@ import com.tiptech.tipqadatamodel.domain.SnPwadmin;
 import com.tiptech.tipqadatamodel.domain.SpcPwadmin;
 import com.tiptech.tipqadatamodel.domain.SprType;
 import com.tiptech.tipqadatamodel.domain.SrPwadmin;
+import com.tiptech.tipqadatamodel.domain.TcmPwadmin;
 import com.tiptech.tipqadatamodel.domain.TmPwadmin;
 import com.tiptech.tipqadatamodel.dto.AcSecurityGroupDTO;
 import com.tiptech.tipqadatamodel.dto.GetItemMasterUiConfigRequestDTO;
