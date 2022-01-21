@@ -1,4 +1,4 @@
-// LINT_TAG E63861120B3DC7E8C6AC00B5664460042C0E235BBA935E0AEAA3A5CA1920BE35
+// LINT_TAG 1AADA9BF0BEF3AF67DDABE7EB5C47B2680A2F4E8AFC5564210B7B5F39619DF3F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -661,9 +661,6 @@ public class ItemMasterService {
                 GItemMasterRelSegment newRelatedSegment = newRelatedSegmentList.get(i);
                 if (relatedSegment.getElementId() == newRelatedSegment.getElementId() && !isNull(relatedSegment.getOrigBusinessUnit())
                         && !isNull(newRelatedSegment.getOrigBusinessUnit()) && relatedSegment.getOrigBusinessUnit().equals(newRelatedSegment.getOrigBusinessUnit())){
-                    if (("I").equals(relatedSegment.getRStatus()) && !("A").equals(newRelatedSegment.getRStatus()) && !relatedSegment.getRStatus().equals(newRelatedSegment.getRStatus())) {
-                        response.setMessage("INACTIVE_RELATED_SEGMENT_EXISTS");
-                    }
                     copyProperties(newRelatedSegment, relatedSegment, new String[]{ "GItemMasterRelSegmentPk", "partNumber", "businessUnit" });
                     saveUpdateRelatedSegmentList.add(relatedSegment);
                     newRelatedSegmentList.remove(i);
