@@ -1,4 +1,4 @@
-// LINT_TAG 756C7AB780BDD951148EE39596F62A1EC212086BCA7703BF8D0A95BB87418AA
+// LINT_TAG 307AB28D4CBD84D4754FF53BCF2172F3580B673F4D8758390EEC4F61CC0AF38B
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2919,7 +2919,7 @@ class AppController extends ComponentController {
                                     "name":       lang.VIEW_ALLOCATIONS,
                                     "url":        "app.viewallocations.viewallocationslist",
                                     "parentName": "app.viewallocations",
-                                    "accessType": this.userData && this.userData.menuAccessMap.TCMfrmViewAllocations998 ? this.userData.menuAccessMap.TCMfrmViewAllocations998.accessType : "N"
+                                    "accessType": this.getUserAccessTypeValue('TCMfrmViewAllocations998')
                                 },
                                 {
                                     "isVisible":  this.userCanViewPage('TCMfrmViewTransactions998'),
