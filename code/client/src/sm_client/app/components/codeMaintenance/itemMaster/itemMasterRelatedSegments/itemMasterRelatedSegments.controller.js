@@ -1,4 +1,4 @@
-// LINT_TAG A1DEE8A24C6DADC6D01C232C4D5820F504EB658FDE6393FB1F94B613A4530C5A
+// LINT_TAG 42EBE76949C2A86303884C91FD63D11452EC59F101F2B42CEEDBF371B994AF34
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -131,7 +131,18 @@ class ItemMasterRelatedSegments extends ItemMasterController {
         if (rows && rows.length > 0) {
             rows.forEach(row => {
                 let found = this.allRelatedSegmentList.find(row1 => row1.elementId == row.elementId && row1.origBusinessUnit == row.businessUnit);
-                if (!found) {
+                if (found) {
+                    if (found.rstatus == "I") {
+                        let warningMessage = this.vari[0].INACTIVE_RELATED_SEGMENT_EXISTS;
+                        warningMessage = warningMessage.replace("%1%", row.label);
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                            if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                found.rstatus = "A";
+                                this.applyRStatusFilter();
+                            }
+                        });
+                    }
+                } else {
                     this.allRelatedSegmentList.push({
                         "partNumber":           this.itemMasterRecord.partNumber,
                         "businessUnit":         this.userData.businessUnit,
