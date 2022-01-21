@@ -1,4 +1,4 @@
-// LINT_TAG C0DF7EDE2B4C5F803A2F280188B066F6FC3F906CF1A395CD542E96EC4D1E95F3
+// LINT_TAG EFD4347A8550380721ACC5D982D96D4F62D6D955F72E7CB7509AB9BA02D74761
 'use strict';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
 import { openNotificationTemplateFindForm } from '../../../../common/notificationTemplateFindForm/notificationTemplateFindForm.controller';
@@ -314,12 +314,14 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
     removeQuery(query) {
         let message = this.vari[0].DELETE_INTERFACE_PROFILE_WARN_MSG;
         message = message.replace('%1%', query.profileName);
+        let profileToDelete = this.getSelectedInterfaceProfile(query.profileName);
         this.showDeleteWarningMessage(message).then( confirm => {
             if (confirm == 'Yes') {
                 let params = {
                     "businessUnit":  query.businessUnit,
                     "profileName":   query.profileName,
-                    "deleteProfile": true
+                    "deleteProfile": true,
+                    ...profileToDelete
                 };
                 this.dataService.deleteInterFaceProfile(params).then(data => {
                     if (data.data.message) {
@@ -330,6 +332,14 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
                         this.getInterfaceProfile();
                     }
                 });
+            }
+        });
+    }
+
+    getSelectedInterfaceProfile(profileName) {
+        return this.interfaceProfiles.find(item => {
+            if (item.profileName == profileName) {
+                return item;
             }
         });
     }
