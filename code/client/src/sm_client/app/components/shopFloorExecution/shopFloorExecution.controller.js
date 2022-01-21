@@ -1,4 +1,4 @@
-// LINT_TAG 2F5CAB2F68E7E2CFF1382DD8B387553B910A211B62E3EBFC29A5C2A4BFF352B7
+// LINT_TAG 483FF511694A9305EB55C291FBD6E96E53ECD2C625EF1072C86BE93940C2BD0C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3712,7 +3712,9 @@ class ShopFloorExecutionController extends ComponentController {
         $log.info('New Tool entered. ', newTool);
         //Save to database
         return this.saveTool(newTool).then(result => {
-            if (result.sfeToolUsageDTO) {
+            if (result.message) {
+                this.domain.messageDialogBoxService.show(this.getVariMessage(result.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (result.sfeToolUsageDTO) {
                 shopToolsGridData.push(result.sfeToolUsageDTO);
                 this.reqToolSatisfied();
             }
