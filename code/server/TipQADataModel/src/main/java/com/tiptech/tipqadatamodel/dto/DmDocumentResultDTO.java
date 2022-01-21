@@ -1,4 +1,4 @@
-// LINT_TAG B893E9F2FFF23B88CE25641FB4CA1EA6117D946B800A29AF6951B82552C4106C
+// LINT_TAG DF1C8FDB3D8AE2D013CE6D05DA7D33F7BAB48E87D80AFE13B30AD381950A13C3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -144,6 +144,11 @@ public class DmDocumentResultDTO {
     private Long cmRecordPk;
     
     private List<CustomDataDTO> additionalFields;
+
+    //item master related data
+    private String partNumber;
+    private String countryCode;
+    private String proprietary;
     
     
     public DmDocumentResultDTO() {
@@ -899,5 +904,29 @@ public class DmDocumentResultDTO {
 
     public void setCmRecordPk(Long cmRecordPk) {
         this.cmRecordPk = cmRecordPk;
+    }
+
+    public String getPartNumber() {
+        return partNumber;
+    }
+
+    public void setPartNumber(String partNumber) {
+        this.partNumber = partNumber;
+    }
+
+    public String getCountryCode() {
+        return countryCode;
+    }
+
+    public void setCountryCode(String countryCode) {
+        this.countryCode = countryCode;
+    }
+
+    public String getProprietary() {
+        return proprietary;
+    }
+
+    public void setProprietary(String proprietary) {
+        this.proprietary = proprietary;
     }
 }

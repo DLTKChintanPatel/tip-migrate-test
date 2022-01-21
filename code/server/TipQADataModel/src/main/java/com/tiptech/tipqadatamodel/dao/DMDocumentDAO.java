@@ -1,4 +1,4 @@
-// LINT_TAG 8A629E0C9E436DF4D6800B0F34AD2E8A9490F0202794670D9511B79919893412
+// LINT_TAG CB4202B47956B497679820806680E88BFA828203529A7A33863BE5AA539BE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -391,7 +391,10 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append( " d.is_fill_in_template, \n");
         sql.append( " dd.dm_status as latest_dm_status, \n");
         sql.append( " dd.parent_document, \n");
-        sql.append( " COALESCE(dcd.owned_by_parent, 'F') as OWNED_BY_PARENT \n");
+        sql.append( " COALESCE(dcd.owned_by_parent, 'F') as OWNED_BY_PARENT, \n");
+        sql.append( " dimr.part_number, \n");
+        sql.append( " gim.country_code, \n");
+        sql.append( " gim.proprietary \n");
         sql.append( "FROM DM_DOCUMENT_HIST d \n");
         sql.append( "inner join dm_document dd on dd.business_unit = d.business_unit and dd.dmsn = d.dmsn \n");
         sql.append( "left join DM_CHILD_DOCS dcd on dcd.business_unit = d.business_unit and dcd.child_dmsn = d.dmsn and dcd.owned_by_parent = 'T'\n");
@@ -408,6 +411,8 @@ public class DMDocumentDAO extends BaseDAO {
         } else {
             sql.append("left join dm_released r on r.dmsn = d.dmsn and r.business_unit = d.business_unit and r.doc_rev = d.doc_rev \n");
         }
+        sql.append( " left join G_DM_ITEM_MASTER_REL dimr on dimr.dmsn = d.dmsn and dimr.business_unit = d.business_unit\n");
+        sql.append( " left join G_ITEM_MASTER gim on dimr.part_number = gim.part_number and gim.business_unit = dimr.business_unit\n");
         sql.append( " WHERE d.revision = (SELECT MAX (revision) \n" );
         sql.append( "     FROM dm_document_hist x \n" );
         sql.append( "     WHERE     ((r.doc_rev IS NOT NULL AND x.doc_rev = r.doc_rev) OR (r.doc_rev IS NULL AND x.doc_rev = dd.doc_rev)) \n" );
@@ -750,6 +755,9 @@ public class DMDocumentDAO extends BaseDAO {
             record.setLatestDmStatus( (String) element[37] );
             record.setParentDocument(StringHelper.getStringValueFromQueryResult(element[38]));
             record.setOwnedByParent(StringHelper.getStringValueFromQueryResult(element[39]));
+            record.setPartNumber(StringHelper.getStringValueFromQueryResult(element[40]));
+            record.setCountryCode(StringHelper.getStringValueFromQueryResult(element[41]));
+            record.setProprietary(StringHelper.getStringValueFromQueryResult(element[42]));
             response.add( record );
         }
         return response;
