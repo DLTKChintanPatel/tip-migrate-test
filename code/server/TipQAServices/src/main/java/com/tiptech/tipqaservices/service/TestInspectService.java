@@ -1,4 +1,4 @@
-// LINT_TAG 8BCDC7A1A86437A652C54E7EEA9D9AD55514B8BF6399A2D5C6112FAFAF6E378E
+// LINT_TAG 76F1C48BDEC842A5DB45AA17C8554B318D5A8DEAA9AB1C77AB972D4FE43E3865
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -953,7 +953,7 @@ public class TestInspectService {
         } else if(request.isIsCreating() && "SN_ASSIGNMENTS".equals(request.getFromScreen())) {
             gSerialAssignRec = gSerialAssignDAO.getGSerialAssignRecord(requestData.getSerialnum(), requestData.getPartNumber(), requestData.getBusinessUnit());
             if(!isNull(gSerialAssignRec)) {
-                response.setMessage("DUPLICATE_G_SERIAL_ASSIGN_EXIST");
+                response.setMessage("DUPLICATE_SERIAL_P");
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 return response;
             } else {
