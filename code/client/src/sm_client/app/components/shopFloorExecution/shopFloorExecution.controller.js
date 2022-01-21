@@ -1,4 +1,4 @@
-// LINT_TAG C1AC607079BFF45FA1A8754D1D38B9FEA17344F18284F260717C59EDF1E68345
+// LINT_TAG 9BD2EBF719A996C61FB8D03F3D115BA40074AA9AE9B17F093BB31C9012E789FC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9967,7 +9967,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     priorStepIncomplete() {
         let failedOpList = this.getIncompleteOperationsList();
-        return this.domain.currentOperationInfo.operation.preventIfPriorIncomplete == 'T' && failedOpList && failedOpList.length > 0;
+        return lodash.get(this, "domain.currentOperationInfo.operation.preventIfPriorIncomplete", 'F') == 'T' && failedOpList && failedOpList.length > 0;
     }
 
     priorStepOrdersIncomplete(groupManagementInfo, completeAll) {
