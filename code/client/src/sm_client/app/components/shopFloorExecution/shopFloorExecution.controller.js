@@ -1,4 +1,4 @@
-// LINT_TAG 3C6A7D15650BD7CBE458E2E1D8CAF27B347AB0C3246888CCE652BA8448E6506F
+// LINT_TAG C1AC607079BFF45FA1A8754D1D38B9FEA17344F18284F260717C59EDF1E68345
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6304,7 +6304,7 @@ class ShopFloorExecutionController extends ComponentController {
                     this.customDataCaptureView[i].isRequired = (!this.isNullOrEmpty(this.customDataCaptureView[i].isRequired) && (this.customDataCaptureView[i].isRequired === "T"
                     || this.customDataCaptureView[i].isRequired == true)) ? true : false;
                     this.customDataCaptureView[i].mruCapable = this.customDataCaptureView[i].mruCapable === "T" ? true : false;
-                    if (this.domain.sfeViewOnly || this.recordIsViewOnly) {
+                    if (this.domain.sfeViewOnly || this.recordIsViewOnly || this.priorStepIncomplete()) {
                         this.customDataCaptureView[i].isReadOnly = true;
                     } else {
                         this.customDataCaptureView[i].isReadOnly = false;
@@ -9963,6 +9963,11 @@ class ShopFloorExecutionController extends ComponentController {
     priorStepIncompleteForSingleQtyWO() {
         let failedOpList = this.getIncompleteOperationsList();
         return this.domain.selectedWorkOrderData.orderQty == 1 && failedOpList && failedOpList.length > 0;
+    }
+
+    priorStepIncomplete() {
+        let failedOpList = this.getIncompleteOperationsList();
+        return this.domain.currentOperationInfo.operation.preventIfPriorIncomplete == 'T' && failedOpList && failedOpList.length > 0;
     }
 
     priorStepOrdersIncomplete(groupManagementInfo, completeAll) {
@@ -14260,7 +14265,8 @@ class ShopFloorExecutionController extends ComponentController {
 
     disableSaveDataCollection() {
         return this.domain.sfeViewOnly || this.objectIsEmpty(this.domain.currentSelectedBatch) || (!this.isCustomElementEdited
-            && !this.domain.isBatchRecordEdited) || this.domain.currentSelectedBatch.status == 'C' || this.domain.batchLockedByOther;
+            && !this.domain.isBatchRecordEdited) || this.domain.currentSelectedBatch.status == 'C' || this.domain.batchLockedByOther
+            || this.priorStepIncomplete();
     }
 
     disableSelectSerialOp() {
