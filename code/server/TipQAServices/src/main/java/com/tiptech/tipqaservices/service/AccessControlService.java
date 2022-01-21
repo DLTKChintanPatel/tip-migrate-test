@@ -1584,13 +1584,17 @@ public class AccessControlService {
                         PropertyHelper.copyProperties(source, newRec, exclude);
                         newRec.setSecurityGroup(req.getTargetGroup());
                         newRec.setBusinessUnit(req.getTargetBusUnit());
-                        if("GT".equals(newRec.getModuleType()) && !isNullorEmpty(source.getGtype()) && !isNullorEmpty(source.getStockRoom())){
-                            AcGtAccess gtAcc = gtStockRoomDAO.getGtAccess(session, newRec.getSecurityGroup(), source.getStockRoom(), source.getGtype(), newRec.getBusinessUnit());
-                            if(!isNull(gtAcc)) {
-                                newRec.setAcGtsn(gtAcc.getAcGtsn());
+                        if("GT".equals(newRec.getModuleType())) {
+                            if (!isNullorEmpty(source.getGtype()) && !isNullorEmpty(source.getStockRoom())) {
+                                AcGtAccess gtAcc = gtStockRoomDAO.getGtAccess(session, newRec.getSecurityGroup(), source.getStockRoom(), source.getGtype(), newRec.getBusinessUnit());
+                                if (!isNull(gtAcc)) {
+                                    newRec.setAcGtsn(gtAcc.getAcGtsn());
+                                    session.saveOrUpdate(newRec);
+                                }
                             }
+                        } else {
+                            session.saveOrUpdate(newRec);
                         }
-                        session.saveOrUpdate(newRec);
                         sidx++;
                     } else if (relate == 0) {
                         target.setAccessType(source.getAccessType());
