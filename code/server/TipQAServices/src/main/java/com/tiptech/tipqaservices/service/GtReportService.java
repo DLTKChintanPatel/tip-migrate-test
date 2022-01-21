@@ -1,4 +1,4 @@
-// LINT_TAG 7EC3042E50308C81DE06141B06F8B735D986533694CA5CBE171756520401508
+// LINT_TAG B43586FE04EC2B5998C94B9E71FE094D1D06BBBC00D92FD9960C44362388CDB1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -910,7 +910,13 @@ public class GtReportService {
         parameters.put("toolTypeDesc", ((gtType != null && gtType.getGtypeDesc() != null) ? gtType.getGtypeDesc() : ""));
 
         
-        GtStockRoom stockRoom = gtStockRoomDAO.duplicateStockRoom(gtMaster.getStockRoom(), buList);
+        GtStockRoom stockRoom = null;
+        List<GtStockRoom> stockRoomlist = gtStockRoomDAO.duplicateStockRoomList(gtMaster.getStockRoom(), buList);
+        if(!stockRoomlist.isEmpty() && stockRoomlist.size() > 1) {
+            stockRoom = stockRoomlist.stream().filter( x -> x.getBusinessUnit().equals(request.getBusinessUnit())).findFirst().orElse(null);
+        } else if (!stockRoomlist.isEmpty() && stockRoomlist.size() == 1) {
+            stockRoom = stockRoomlist.get(0);
+        }
         parameters.put("stockRoom", ((gtMaster.getStockRoom() != null) ? gtMaster.getStockRoom() : ""));
         parameters.put("StockRoomDesc", ((stockRoom != null && stockRoom.getStockRoomDesc() != null) ? stockRoom.getStockRoomDesc() : ""));
         if(stockRoom != null) {
