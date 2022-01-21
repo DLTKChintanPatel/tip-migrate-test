@@ -1,4 +1,4 @@
-// LINT_TAG 1ED751C78274E792F43AAE7D0163F40FCC17AF9B0FADF9801752E671A53141CD
+// LINT_TAG D7662B07CD18C011066CAD2751A70FCA564986BAACB2B46BCF66F0F09481151D
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -20,17 +20,16 @@ class OperationCodeDefectController extends OperationCodeController {
         this.operationCodeDefectRelationListGenericName = this.enums.OPERATION_CODE_DEFECT_RELATION_LIST_GENERIC_NAME;
         this.operationCodeDefectRelationListData = [];
         //this.gridConfig = this.getGridConfig();
-        this.domain.deleteDisable = true;
         this.domain.saveDataDisable = true;
-        this.domain.createNewDisable = true;
         this.isDataModified = false;
-
+        this.initializeVariables();
         this.loadData();
         let self_ = this;
         $scope.$on( 'LANGUAGE_READY', function ( event, arg ) {
             self_.vari = self.dataService.returnLanguage();
         } );
         $scope.$on( 'OPERATION_RECORD_CHANGED', function ( event, arg ) {
+            self_.initializeVariables();
             self_.loadDefectRelationList();
         } );
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
@@ -45,6 +44,22 @@ class OperationCodeDefectController extends OperationCodeController {
         this.loadDefectRelationList();
         this.operationCodeDefectRelationListGridConfig = this.defectRelationSetGridConfig( this );
     }
+
+    initializeVariables() {
+        if ( this.domain.currentSelectedOperationRecord.rstatus == "I" || this.domain.currentSelectedOperationRecord.businessUnit != this.userData.businessUnit || this.domain.accessType == "V" || !this.domain.accessType || (!this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode") && this.domain.currentSelectedOperationRecord.planNumber)) {
+            this.domain.deleteDisable = true;
+            if ( !this.domain.accessType ) {
+                this.warningMessage = this.vari[0].NOT_AUTHORIZED_G_OPERATION;
+                this.$state.go( 'error', { "data": this.warningMessage } );
+            } else if ( this.domain.accessType == "V" ) {
+                this.domain.createNewDisable = true;
+            }
+        } else {
+            this.domain.deleteDisable = false;
+            this.domain.createNewDisable = false;
+        }
+    }
+
     clickAdd () {
         $log.info( "clickAdd" );
         this.openDefectFindForm();

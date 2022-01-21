@@ -1,4 +1,4 @@
-// LINT_TAG 9B91F60691FE25A94A8C15B742262D8D92E2C5354DFDA3599C9014C5295E8956
+// LINT_TAG A32F70E2DE940D9A708FF6CB24E8A6E0B32BFE02C68F14F215976622D251B1D3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1496,7 +1496,8 @@ class AuditIdentificationController extends AuditProcessController {
         if (this.userData.restrictSupplier || this.isRecordLocked || this.domain.isAuditReadOnly
             || ( this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.rstatus == "I")
             || (this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.businessUnit != this.userData.businessUnit)
-            || (this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.amsn && this.auditIdentificationData.amRecord.assignedTo != this.userData.loginId && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwAssignedToEditOnly == 'T' )
+            || (this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.amsn && this.auditIdentificationData.amRecord.assignedTo != this.userData.loginId && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwAssignedToEditOnly == 'T'
+            && !(this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.auditIdentificationData.amRecord.assignedTo, "AM")))
             || (this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.auditStatus == "C" && (!this.domain.getAmPwadmin() || this.domain.getAmPwadmin().editCompletedAudit == 'F') )) {
             this.setScreenViewOnly();
         } else if (!this.userData.restrictSupplier) {
@@ -2414,6 +2415,7 @@ class AuditIdentificationController extends AuditProcessController {
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.updateRecordFieldAfterReassign(data.data);
+                    this.applyMenuItemAccess();
                     this.warningMessage = this.vari[0].RECORD_REASSIGNED + " " + data.data.assignedTo;
                     angular.element('#warningMess').modal('show');
                 }

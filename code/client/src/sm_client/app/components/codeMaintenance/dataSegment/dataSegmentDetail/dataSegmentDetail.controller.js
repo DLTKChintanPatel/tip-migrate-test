@@ -1,4 +1,4 @@
-// LINT_TAG 51B8AE2F1A11487AE3B26FB507FE7F7FFA6CFA21B5677FFE1AE72CDE6EE37C7C
+// LINT_TAG 65273F19748A379E125BC1847067A0392DDA056DC6BE56CC2C9FB50338D5F024
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -1211,6 +1211,11 @@ class DataSegmentDetailController extends DataSegmentController {
     }
 
     isValidCustomElement() {
+        if (!this.segmentRecord.label) {
+            this.warningMessage = this.vari[0].PLEASE_ENTER_A_SEGMENT_NAME_BEFORE_CONTINUING;
+            angular.element('#warningModal').modal('show');
+            return false;
+        }
         let isValid = ((this.segmentRecord.appliesToOperation == true)
         || (this.segmentRecord.appliesToAM == true)
         || (this.segmentRecord.appliesToDM == true)
@@ -1230,8 +1235,9 @@ class DataSegmentDetailController extends DataSegmentController {
         if (!isValid) {
             this.warningMessage = this.vari[0].APPLIES_TO_SELECTION_IS_REQUIRED;
             angular.element('#warningModal').modal('show');
+            return false;
         }
-        return isValid;
+        return true;
     }
 
     cleanup(eventType, event) {
