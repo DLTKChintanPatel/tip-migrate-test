@@ -1,4 +1,4 @@
-// LINT_TAG B8FC6EB873AA6EDEC7E752F9C2B85889723B49BE58BC9C3C8FE9031657B5D2B5
+// LINT_TAG EC5B556F77C9E961BA2B83F912E9D1769F62C47C83C840FEA7927B51806EBB97
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -292,10 +292,23 @@ class DMTypeController extends ComponentController {
             } else {
                 this.domain.dmType = data.data.dmTypeHistList ? data.data.dmTypeHistList[0] : [];
                 this.domain.dmType.revision = this.domain.dmType.revision + 1;
+                if (data.data.dmTypeExtHistList.length > 0) {
+                    this.domain.dmType.dmTypeExt = data.data.dmTypeExtHistList[0];
+                } else {
+                    this.domain.dmType.dmTypeExt = {
+                        "useEmailForDm":        userData.businessUnitObj.useEmailForDm,
+                        "notiTempltWarnUser":   'Default DM Escalation Template',
+                        "notiTempltEscalation": 'Default DM Escalation Template',
+                        "notiTempltReassigned": 'Default DM Notification Template',
+                        "requireCompleteCm":    'F'
+                    };
+                }
+                
                 delete this.domain.dmType.dmTypeHistPk;
-                this.domain.createNewDisable = true;
-                this.domain.deleteDisable = true;
-                this.domain.saveDataDisable = false;
+                // this.domain.createNewDisable = true;
+                // this.domain.deleteDisable = true;
+                // this.domain.saveDataDisable = false;
+                this.saveData();
                 // this.domain.dmTypeListGridData.push(this.domain.dmType);
                 // this.domain.currentRecordIndex = this.domain.dmTypeListGridData.length - 1;
             }
