@@ -1,4 +1,4 @@
-// LINT_TAG EFD4347A8550380721ACC5D982D96D4F62D6D955F72E7CB7509AB9BA02D74761
+// LINT_TAG 32FFF3B46305376DE682C0A3973232496220EEAF7224A9FDC06E8EDB7B9399D8
 'use strict';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
 import { openNotificationTemplateFindForm } from '../../../../common/notificationTemplateFindForm/notificationTemplateFindForm.controller';
@@ -39,13 +39,13 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
         this.loadAllTimeZoneList();
         this.activate();
         this.authTypes = {
-            bearerSamlToken: "BEARER_SAML_TOKEN",
-            basicAuth:       "BASIC_AUTH"
+            "bearerSamlToken": "BEARER_SAML_TOKEN",
+            "basicAuth":       "BASIC_AUTH"
         };
         this.samlProviders = {
-            okta:  "OKTA",
-            azure: "AZURE",
-            other: "OTHER_SAML"
+            "okta":  "OKTA",
+            "azure": "AZURE",
+            "other": "OTHER_SAML"
         };
     }
 
