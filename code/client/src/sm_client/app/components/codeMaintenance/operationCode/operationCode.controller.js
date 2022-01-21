@@ -482,7 +482,7 @@ class OperationCodeController extends ComponentController {
     }
 
     prepareOperationCodeBeforeSaving () {
-        let fieldsToConvert = [ 'commonOperation', 'cloneAssociatedSpecInst', 'allowEditPieceLevelData' ];
+        let fieldsToConvert = [ 'allowEditPieceLevelData' ];
 
         fieldsToConvert.forEach(field => {
             if (typeof this.domain.currentSelectedOperationRecord[field] === 'boolean') {
