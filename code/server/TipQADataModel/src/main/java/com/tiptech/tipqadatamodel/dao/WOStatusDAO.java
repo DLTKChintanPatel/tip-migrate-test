@@ -1,4 +1,4 @@
-// LINT_TAG DBB8731C834E5B4D5A916512C978488B8F1A99821D5BE35F020CBE9CF234E0C3
+// LINT_TAG 55857813D20E6F52634FBB3F3574E1AE8AEE0CE39C325A9FCC05C2D4F723A41C
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -410,6 +410,15 @@ public class WOStatusDAO extends BaseDAO {
         Criteria cr = session.createCriteria(GWorkOrders.class);
         cr.add(Restrictions.eq("workOrder", workOrder));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
+        GWorkOrders gWorkOrderRecord = (GWorkOrders) cr.uniqueResult();
+        return gWorkOrderRecord;
+    }
+
+    public GWorkOrders getWorkOrderStatusRecord(String workOrder, List<String> businessUnitList){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GWorkOrders.class);
+        cr.add(Restrictions.eq("workOrder", workOrder));
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
         GWorkOrders gWorkOrderRecord = (GWorkOrders) cr.uniqueResult();
         return gWorkOrderRecord;
     }
