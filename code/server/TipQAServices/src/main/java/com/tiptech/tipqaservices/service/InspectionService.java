@@ -1,4 +1,4 @@
-// LINT_TAG 291B42E2249910E6E4DB3D83709E60F48E9CC74D9FD8F96FFC89EDEC93813AA1
+// LINT_TAG 30663AEDD303730766CB4C09CACDD37EFA7AD8F27ED5DF404F387082CDAEFE2E
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -6976,6 +6976,7 @@ public class InspectionService {
                 return response;
             }
             if (ipSkipLotRecord.getLotsSkipped() == ipSkipLotRecord.getCurrentSkipped()) {
+                ipSkipLotRecord.setCurrentSkipped(0L);  //reset skip value to 0 so that application can continue skipping after 1 inspection
                 return response;
             }
 
