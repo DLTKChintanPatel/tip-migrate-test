@@ -3184,6 +3184,8 @@ public class InterfaceService {
         columns = columns.stream().map(columnName -> {
             columnName = columnName.replace("[", "");
             columnName = columnName.replace("]", "");
+            columnName = columnName.replace("\"", "");
+
             return columnName;
         }).collect(Collectors.toList());
 
@@ -3283,6 +3285,9 @@ public class InterfaceService {
             }
         }
         activeDirectoryAndDatabaseFieldMaps = activeDirectoryAndDatabaseFieldMaps.stream().map((activeDirectoryAndDatabaseFieldMap) -> {
+            if(activeDirectoryAndDatabaseFieldMap.databaseField != null) {
+                activeDirectoryAndDatabaseFieldMap.databaseField = activeDirectoryAndDatabaseFieldMap.databaseField.replace("\"", "");
+            }
             if("AC_SUPERVISOR".equals(activeDirectoryAndDatabaseFieldMap.databaseField)
                     || "TM_SUPERVISOR".equals(activeDirectoryAndDatabaseFieldMap.databaseField)) {
                 activeDirectoryAndDatabaseFieldMap.activeDirectoryField = "manager";
@@ -3301,14 +3306,17 @@ public class InterfaceService {
         LdapTemplate ldapConnectionTemplate = null;
 
         LdapContextSource ctxSrc = new LdapContextSource();
-        ctxSrc.setUrl(configuration.activeDirectoryHostUrl);
-        ctxSrc.setBase(configuration.activeDirectoryUserContext);
-        ctxSrc.setUserDn(configuration.activeDirectoryUserDn);
-        ctxSrc.setPassword(configuration.activeDirectoryUserPassword);
-        ctxSrc.setReferral("follow");
-        ctxSrc.afterPropertiesSet();
-
         ldapConnectionTemplate = new LdapTemplate(ctxSrc);
+
+        if(configuration!= null) {
+            ctxSrc.setUrl(configuration.activeDirectoryHostUrl);
+            ctxSrc.setBase(configuration.activeDirectoryUserContext);
+            ctxSrc.setUserDn(configuration.activeDirectoryUserDn);
+            ctxSrc.setPassword(configuration.activeDirectoryUserPassword);
+            ctxSrc.setReferral("follow");
+            ctxSrc.afterPropertiesSet();
+        }
+
         if (limitOfRecord != -1) {
             ldapConnectionTemplate.setDefaultCountLimit(limitOfRecord);
         }

@@ -137,8 +137,10 @@ public class TEmailOptions {
      */
     public String decryptPassword(String encryptedText) {
         String password = "";
-        for(int i=0; i<encryptedText.length(); i++) {
-            password = password + ((char)(encryptedText.charAt(i)>>1));
+        if(encryptedText != null) {
+            for (int i = 0; i < encryptedText.length(); i++) {
+                password = password + ((char) (encryptedText.charAt(i) >> 1));
+            }
         }
         return password;
     }
