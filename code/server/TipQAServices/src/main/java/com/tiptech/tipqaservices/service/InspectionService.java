@@ -1,4 +1,4 @@
-// LINT_TAG ABE2FACCB59F7DC1C8A13F08262F08CA14AE7E34E91142706D20287DC0B3C1CD
+// LINT_TAG 291B42E2249910E6E4DB3D83709E60F48E9CC74D9FD8F96FFC89EDEC93813AA1
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -6830,7 +6830,8 @@ public class InspectionService {
 
     public IpSkipLotListResponseDTO getIpSkipLotList(IpSkipLotListRequestDTO request) {
         IpSkipLotListResponseDTO response = new IpSkipLotListResponseDTO();
-        response.setIpSkipLotList(ipSkipLotDAO.getIpSkipLotList(request, request.getBusinessUnit()));
+        List<String> businessUnitList = businessUnitDAO.getBusinessUnitList(request.getBusinessUnit());
+        response.setIpSkipLotList(ipSkipLotDAO.getIpSkipLotList(request, businessUnitList));
         return response;
     }
 
@@ -6906,7 +6907,8 @@ public class InspectionService {
         List<IpSkipLot> ipSkipLotList = new ArrayList<>();
         IpSetup ipSetup = ipSetupDAO.getIpSetup(request.getBusinessUnit());
         if (!isNullorEmpty(request.getPartNumber())) {
-            ipSkipLotList = ipSkipLotDAO.getIpSkipLotListByPartNumber(request.getPartNumber(), "A", request.getBusinessUnit());
+            List<String> businessUnitList = businessUnitDAO.getBusinessUnitList(request.getBusinessUnit());
+            ipSkipLotList = ipSkipLotDAO.getIpSkipLotListByPartNumber(request.getPartNumber(), "A", businessUnitList);
         }
         if (!isNullorEmpty(request.getPartNumber()) && !isNullorEmpty(request.getOperationCode()) && !isNullorEmpty(request.getPartRevision())) {
             ipSkipLotRecord = ipSkipLotList.stream().

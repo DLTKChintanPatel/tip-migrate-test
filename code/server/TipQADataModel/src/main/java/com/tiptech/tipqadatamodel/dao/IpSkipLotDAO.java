@@ -1,4 +1,4 @@
-// LINT_TAG D58D21F5F3430C5E77A18D392B1C6664E1CA9FC4E12AA3A029A79A1B48E9AD21
+// LINT_TAG 59A3285E0D774AA7CBAD9020939D51666FEE5B21B0C0C997D15A30D5010B9B50
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.IpSkipLot;
@@ -20,9 +20,9 @@ import static java.util.Objects.isNull;;
 @Transactional
 public class IpSkipLotDAO extends BaseDAO{
 
-    public List<IpSkipLot> getIpSkipLotList(IpSkipLotListRequestDTO request, String businessUnit) {
+    public List<IpSkipLot> getIpSkipLotList(IpSkipLotListRequestDTO request, List<String> businessUnitList) {
         List<BaseDAO.QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.IN, "businessUnit", businessUnitList));
         conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "rStatus", request.getrStatus()));
         if (!isNullorEmpty(request.getPartNumber())) {
             conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "partNumber", request.getPartNumber()));
@@ -108,9 +108,9 @@ public class IpSkipLotDAO extends BaseDAO{
         return queryList(IpSkipLotAudit.class, conditions);
     }
 
-    public List<IpSkipLot> getIpSkipLotListByPartNumber(String partNumber, String rStatus, String businessUnit) {
+    public List<IpSkipLot> getIpSkipLotListByPartNumber(String partNumber, String rStatus, List<String> businessUnitList) {
         List<BaseDAO.QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new BaseDAO.QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new BaseDAO.QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "rStatus", rStatus));
         conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "partNumber", partNumber));
         return queryList(IpSkipLot.class, conditions);
