@@ -1,4 +1,4 @@
-// LINT_TAG DA36175897AAD9C35F1DB8EDBF30C3D6AFA415469AE11EBE97AA299C1F15ABCF
+// LINT_TAG 806A9CD94412D35B22369A2DA87B6B676CD0A66E2D9231BC34279DA6BE3ACBEE
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1253,7 +1253,8 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         let self = scope;
         self.updateCustomElementValidations(self);
         self.ncType.subtierSupplierValidate = self.lookUpUIElementById.subtierSupplier.validationType;
-
+        self.nctypesetupdomain.createNewDisable = true;
+        self.nctypesetupdomain.deleteDisable = true;
         self.nctypesetupdomain.saveDataDisable = false;
     }
 
