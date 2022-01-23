@@ -373,8 +373,6 @@ public class TmCodeMaintDAO extends BaseDAO{
         
         if(!isNullorEmpty(RStatus)){
             cr.add(Restrictions.eq("RStatus", RStatus));
-        }else{
-            cr.add(Restrictions.eq("RStatus", "A"));
         }
         
         if(!isNullorEmpty(trainingMethod)){
@@ -414,8 +412,6 @@ public class TmCodeMaintDAO extends BaseDAO{
         
         if(!isNullorEmpty(RStatus)){
             cr.add(Restrictions.eq("RStatus", RStatus));
-        }else{
-            cr.add(Restrictions.eq("RStatus", "A"));
         }
         
         if(!isNullorEmpty(roomSetup)){
@@ -455,8 +451,6 @@ public class TmCodeMaintDAO extends BaseDAO{
         
         if(!isNullorEmpty(RStatus)){
             cr.add(Restrictions.eq("RStatus", RStatus));
-        }else{
-            cr.add(Restrictions.eq("RStatus", "A"));
         }
         
         if(!isNullorEmpty(trainingType)){

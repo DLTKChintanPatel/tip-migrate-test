@@ -5278,31 +5278,32 @@ public class NotificationTemplateService {
         Boolean response = false;
 
         AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(viewAllocationDTO.getBusinessUnit(), "CRONS", "EMAIL", "CRONS");
-        TEmailOptions emailOptions = new TEmailOptions();
+
         if (agentInfo != null && agentInfo.getAgentOptions() != null && agentInfo.getAgentOptions().tEmailOptions != null) {
-            emailOptions = agentInfo.getAgentOptions().tEmailOptions;
-        }
+            TEmailOptions emailOptions = agentInfo.getAgentOptions().tEmailOptions;
 
-        String templateDescription = conditionalFormat.getNotifiTemplt();
-        List<String> businessUnitList = new ArrayList<>();
-        businessUnitList.add(EnumTypes.COMMON_BUSINESS_UNITS.UNSPECIFIC_BU.getValue()); //hard coded bu of "???" as conditional-format notification template is not bu specific
-        GNotificationTemplate notificationTemplate = notificationTemplateDAO.getNotificationTemplate(templateDescription,
-                EnumTypes.CONDITIONAL_FORMAT_MODULE_NAMES.CONDITIONAL_FORMAT_EMAIL_TEMPLATE_MODULE_TYPE.getValue(), businessUnitList);
-        if (notificationTemplate == null) {
-            notificationTemplate = getTemplateNotFound(viewAllocationDTO.getBusinessUnit());
-        }
-        populateTemplateFieldsForTCMViewAllocation(notificationTemplate, viewAllocationDTO, emailOptions);
 
-        Date today = dateUtils.getCurrentUTCDate();
-        List<String> toEmails = new ArrayList<>();
-        AcIds acIds = businessUnitDAO.getAcIds(toLoginId);
-        if (acIds != null && acIds.getEmail() != null && acIds.getEmail() != null && !acIds.getEmail().trim().isEmpty()) {
-            toEmails.add(acIds.getEmail());
-            GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, acIds, toEmails, today, false);
-            emailMsg.setMessageType(conditionalFormat.getModuleType());
-            response = sendEmailAndInsertLogEmail(emailMsg, today,
-                    getEmailErrorTextHeader(templateDescription, "Conditional Format", conditionalFormat.getFormatName(), acIds.getLoginid()),
-                    getEmailSuccessfulMessage(templateDescription, "Conditional Format", conditionalFormat.getFormatName(), acIds.getLoginid()), emailOptions);
+            String templateDescription = conditionalFormat.getNotifiTemplt();
+            List<String> businessUnitList = new ArrayList<>();
+            businessUnitList.add(EnumTypes.COMMON_BUSINESS_UNITS.UNSPECIFIC_BU.getValue()); //hard coded bu of "???" as conditional-format notification template is not bu specific
+            GNotificationTemplate notificationTemplate = notificationTemplateDAO.getNotificationTemplate(templateDescription,
+                    EnumTypes.CONDITIONAL_FORMAT_MODULE_NAMES.CONDITIONAL_FORMAT_EMAIL_TEMPLATE_MODULE_TYPE.getValue(), businessUnitList);
+            if (notificationTemplate == null) {
+                notificationTemplate = getTemplateNotFound(viewAllocationDTO.getBusinessUnit());
+            }
+            populateTemplateFieldsForTCMViewAllocation(notificationTemplate, viewAllocationDTO, emailOptions);
+
+            Date today = dateUtils.getCurrentUTCDate();
+            List<String> toEmails = new ArrayList<>();
+            AcIds acIds = businessUnitDAO.getAcIds(toLoginId);
+            if (acIds != null && acIds.getEmail() != null && acIds.getEmail() != null && !acIds.getEmail().trim().isEmpty()) {
+                toEmails.add(acIds.getEmail());
+                GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, acIds, toEmails, today, false);
+                emailMsg.setMessageType(conditionalFormat.getModuleType());
+                response = sendEmailAndInsertLogEmail(emailMsg, today,
+                        getEmailErrorTextHeader(templateDescription, "Conditional Format", conditionalFormat.getFormatName(), acIds.getLoginid()),
+                        getEmailSuccessfulMessage(templateDescription, "Conditional Format", conditionalFormat.getFormatName(), acIds.getLoginid()), emailOptions);
+            }
         }
         
         return response;
