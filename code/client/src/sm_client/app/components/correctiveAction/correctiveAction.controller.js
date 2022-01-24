@@ -1,6 +1,7 @@
-// LINT_TAG 688C02F9D715B50774E405A6342F6C1CA0175EC17B01CE8237814FF44B5FA448
+// LINT_TAG DD03FDE148B67C5B2F298E0568CDF22209F27B77B244B3B6C94B2F3F34332176
 import * as dx from 'DevExpress/dist/js/dx.all';
 import $log from 'hlog';
+import lodash from 'lodash';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
 import { openReassignModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
 import ComponentController from '../components.controller';
@@ -52,6 +53,10 @@ class CorrectiveActionController extends ComponentController {
         this.focusId = null;
         this.subscriptionIdentifiers = [];
         this.vari = this.dataService.returnLanguage();
+        let currentStateName = lodash.get(this, '$state.current.name');
+        if (!currentStateName.includes("catypeuiconfig")) {
+            this.domain.isAuthorizedAccess = this.validateUnAuthorizedAccess("CAfrmCaProcess1");
+        }
         this.getSubscriptionIdentifiers();
         this.domain.pwadminLoaded = this.getPwadmin();
         this.domain.userHasViewAccessCaType = this.getUserHasViewAccess(this);

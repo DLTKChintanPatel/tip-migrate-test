@@ -1,4 +1,4 @@
-// LINT_TAG 20BBEBD2367E0FBB617307E76487902068D1E9C44E8B14CBDE672B355BC9FC8D
+// LINT_TAG 7B548B45EF2BDD05B07EF6B2D446D4294F67547DCF62496028FD26A4D98B4840
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -46,6 +46,10 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
             });
 
             this.setLanguageFromUiConfiguration();
+        } else {
+            if (this.domain.isAuthorizedAccess) {
+                this.validateUnAuthorizedAccess("CHtsCause503");
+            }
         }
         this.defaultContacts = [];
         this.hasDependency = true;

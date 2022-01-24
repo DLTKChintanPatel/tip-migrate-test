@@ -1,4 +1,4 @@
-// LINT_TAG 90C83A0311701627504F93027D560D16D64E331BA49C61E7CCAF33B348C4444A
+// LINT_TAG C8629BBB6401B9C4CC04C019827A012E90475C1A46E32154BA94A095A2E666DF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -27,6 +27,10 @@ class SmCurrentRatingController extends SupplierMasterController {
             this.setScreenViewOnly();
             this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
             this.setLanguageFromUiConfiguration();
+        } else {
+            if (this.domain.isAuthorizedAccess) {
+                this.validateUnAuthorizedAccess("SRtsCurrentRatings7");
+            }
         }
         this.isSmCurrentRatingViewOnly();
         this.activate();

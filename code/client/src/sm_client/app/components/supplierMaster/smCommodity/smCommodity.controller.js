@@ -1,4 +1,4 @@
-// LINT_TAG 24BA2115E967297F4A4B7FCEE50494892410448FC086E0D226CA0E947134666A
+// LINT_TAG D18474036F3B9CC6E34DD75ACB4E82D3443A3AAC49A886E67706EE7834BE8D43
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -40,6 +40,9 @@ class SmCommodityController extends SupplierMasterController {
         this.comodityCodeList = [];
         this.supplierStatusList1 = [];
         this.smCommodityGridData = [];
+        if (this.domain.isAuthorizedAccess) {
+            this.validateUnAuthorizedAccess("SRtsCommCodeStatus7");
+        }
 
         let self = this;
         this.suppliermasterSelectedRow = this.domain.getCurrentSupplier();

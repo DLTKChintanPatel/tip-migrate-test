@@ -1,4 +1,4 @@
-// LINT_TAG 64F8D5CE6BD79509006458BC062372643F4E0B2898259363EE0723008185CFE8
+// LINT_TAG B57E2DE4F527615994F2555E14BFFE5F721BE2F71EED5657425ECC7348A2ABDE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -23,6 +23,7 @@ class GTTypeController extends ComponentController {
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
+        this.validateUnAuthorizedAccess("GTfrmGtType475");
 
         if (!this.domain.toolFamilyList || this.domain.toolFamilyList.length == 0) {
             this.getToolFamilyList();

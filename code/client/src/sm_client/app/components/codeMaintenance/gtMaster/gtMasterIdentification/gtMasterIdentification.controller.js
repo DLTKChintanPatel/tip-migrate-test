@@ -1,4 +1,4 @@
-// LINT_TAG 70EFC94A346B7BDDA91B8EE5E8BC48649648913879C8F37618A3DAC9697DB2E6
+// LINT_TAG B8A9CAE6D4ED4216E95F46F5250A0201FE7E05B5D3C257F2BDC5F59070076DB3
 'use strict';
 import GTMasterController from '../gtMaster.controller';
 import $log from 'hlog';
@@ -44,6 +44,9 @@ class GTMasterIdentificationController extends GTMasterController {
         } else {
             this.gtType = this.domain.gtType || {};
             this.isFromGtMasterUIConfig = false;
+            if (this.domain.isAuthorizedAccess) {
+                this.validateUnAuthorizedAccess("GTtsFormView232");
+            }
         }
 
         $scope.$on( 'RECORD_CHANGED', function ( ) {

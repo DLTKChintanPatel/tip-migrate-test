@@ -1,4 +1,4 @@
-// LINT_TAG 72F71DCE9F3862C44D5EE710F3F267ADA4B3672CCF611C8B0A2E4171598AEB77
+// LINT_TAG 122F2E5781867B3DD1642E9F7B47C6921ACE559F75F8FA22AC44FECE090DCD48
 'use strict';
 import $log from 'hlog';
 import { openExpiredSkillSearchForm } from '../../../../common/expiredSkillSearchForm/expiredSkillSearchForm.controller';
@@ -27,6 +27,10 @@ class TmSchedulingController extends TmClassSchedulingController {
         this.findFormLoaded = {};
         console.log(`$compile ${JSON.stringify($compile)}`);
         this.$compile = $compile;
+        if (this.domain.isAuthorizedAccess) {
+            this.validateUnAuthorizedAccess("TMtsScheduling671");
+        }
+
         this.loadData();
         let self_ = this;
         $scope.$on( 'LANGUAGE_READY', function ( event, arg ) {

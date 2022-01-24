@@ -1,4 +1,4 @@
-// LINT_TAG 53DAB5F50289D4378D23E4A9886F54FA984ACDF5EC47964FFB5C6CDD11AB33C6
+// LINT_TAG AC642B458D5ABF73126581458A55929A15BAC510CC5B6386805DB2B88BA74620
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -31,6 +31,11 @@ class GTMasterController extends CodeMaintenanceController {
 
         if (!this.vari) {
             this.initLanguage($timeout);
+        }
+
+        let currentStateName = lodash.get(this, '$state.current.name');
+        if (!currentStateName.includes("gttypeuiconfig")) {
+            this.domain.isAuthorizedAccess = this.validateUnAuthorizedAccess("GTfrmGtMaintBase231");
         }
 
         if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {

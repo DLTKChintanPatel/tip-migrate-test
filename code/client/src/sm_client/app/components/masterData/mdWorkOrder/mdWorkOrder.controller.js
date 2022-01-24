@@ -1,4 +1,4 @@
-// LINT_TAG E6B8A33191DF6E7BC4668E4DC111B55195D783A277C83FC07DEE9274DAADC9D4
+// LINT_TAG 9B95ADD72858809EC510C3544B6C0F201A4AAF893D2CD0D9C4BDEC5B9C20783B
 'use strict';
 import $log from 'hlog';
 import MasterDataController from '../masterData.controller';
@@ -64,6 +64,11 @@ class MDWorkOrderController extends MasterDataController {
             this.domain.screenIsViewOnly = true;
         }
 
+        if ($stateParams && $stateParams.module == "MD") {
+            this.validateUnAuthorizedAccess("MDfrmWorkOrder953");
+        } else if ($stateParams && $stateParams.module == "SFE") {
+            this.validateUnAuthorizedAccess("SFEfrmGWorkOrders822");
+        }
         //Moved this code to woQuery.controller
         // this.domain.screenIsViewOnly = false;
         // if ( this.userData.menuAccessMap.MDfrmWorkOrder953.accessType == "V" || !this.userData.menuAccessMap.MDfrmWorkOrder953.accessType ) {

@@ -1,4 +1,4 @@
-// LINT_TAG 2D3B95A091BAE3515D683FE6E2553995E489D2D8EB3E1AF2F4DBF1EE8EF467EF
+// LINT_TAG 765E856DD0D099CD262AC70280BA43711961122A130F6D9D3375D242CCD1125D
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -32,7 +32,11 @@ class AdvProductQualityController extends ComponentController {
             "APQ_RECORD_CHANGED":    'APQ_RECORD_CHANGED',
             "MAKE_SCREEN_VIEW_ONLY": "MAKE_SCREEN_VIEW_ONLY"
         };
-        this.domain.userHasEditAccess = this.userData.menuAccessMap.APQfrmApqProcess1075.accessType == 'E';
+        let currentStateName = lodash.get(this, '$state.current.name');
+        if (!currentStateName.includes("apqtypeuiconfig")) {
+            this.validateUnAuthorizedAccess("APQfrmApqProcess1075");
+        }
+        this.domain.userHasEditAccess = lodash.get(this, 'userData.menuAccessMap.APQfrmApqProcess1075.accessType') == 'E';
         this.findFormLoaded = {};
         this.getApqAuxiliaryData();
         this.subscribeForRecordLockNotification();

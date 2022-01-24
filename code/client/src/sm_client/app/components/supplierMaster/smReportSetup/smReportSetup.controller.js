@@ -1,4 +1,4 @@
-// LINT_TAG 8E73E41CC94EA3C5C7D42C836F65A92AB7D0A4788448B1776055C0E1F7802511
+// LINT_TAG 3EFD4B403D8DBFD6A446EDEDE4A50DDEDD4CA5772446E967F70845FCF9278783
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -27,6 +27,10 @@ class SmReportSetupController extends SupplierMasterController {
             this.setScreenViewOnly();
             this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
             this.setLanguageFromUiConfiguration();
+        } else {
+            if (this.domain.isAuthorizedAccess) {
+                this.validateUnAuthorizedAccess("SRtsReportSetup7");
+            }
         }
         this.userData = this.dataService.getUser().getUserData();
         this.activateBySiteCode = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? true : false;

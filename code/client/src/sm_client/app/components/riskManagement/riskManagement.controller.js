@@ -1,4 +1,4 @@
-// LINT_TAG 69481FF1EA894624FA6C69C65754B6B9EA6D0D0AF6276C8FFCE8EBCF831480E5
+// LINT_TAG FA18BA2DDC072DC9BFE9881C7EA0FE18430FF8056798C581EFDBD35C7608D2F6
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -30,7 +30,12 @@ class RiskManagementController extends ComponentController {
             "RSK_RECORD_CHANGED":    'RSK_RECORD_CHANGED',
             "MAKE_SCREEN_VIEW_ONLY": "MAKE_SCREEN_VIEW_ONLY"
         };
-        this.domain.userHasEditAccess = this.userData.menuAccessMap.RSKfrmRskProcess1114.accessType == 'E';
+        let currentStateName = lodash.get(this, '$state.current.name');
+        if (!currentStateName.includes("rsktypeuiconfig")) {
+            this.validateUnAuthorizedAccess("RSKfrmRskProcess1114");
+        }
+
+        this.domain.userHasEditAccess = lodash.get(this, 'userData.menuAccessMap.RSKfrmRskProcess1114.accessType') == 'E';
         this.findFormLoaded = {};
         this.getRskAuxiliaryData();
         if (this.domain.rskData && this.domain.rskData.rskType) {

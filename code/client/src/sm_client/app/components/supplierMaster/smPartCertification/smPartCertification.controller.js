@@ -1,4 +1,4 @@
-// LINT_TAG B332EB19210E0F89C4BD7F0259CBC7A46F2811B22B23018E97E4BF74F6209816
+// LINT_TAG 6EEDAF84DE8B7AE5A2C91EC6BB637CD2F6977A4BA64415E2D6769DD5960BC88A
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -32,6 +32,9 @@ class SmListController extends SupplierMasterController {
             this.userCanEdit = true;
         } else {
             this.userCanEdit = false;
+        }
+        if (this.domain.isAuthorizedAccess) {
+            this.validateUnAuthorizedAccess("SRtsPnCertifications7");
         }
         this.isSmPartCertiViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit);
         this.gridCanEdit = !this.isSmPartCertiViewOnly;

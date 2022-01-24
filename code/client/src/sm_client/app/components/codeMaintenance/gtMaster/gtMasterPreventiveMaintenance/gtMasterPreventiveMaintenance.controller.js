@@ -1,4 +1,4 @@
-// LINT_TAG 70289A72C3FC0F1C97146F526A73756CA65B31B0B77549A8AF6F255CCE466FF3
+// LINT_TAG B933398217643962D6EAD18F1957869F4ECFE23A6E97179C6AEC62C08FBDFBE2
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -28,6 +28,9 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
         this.preventiveMaintenanceGridGenericName = this.enums.GT_PREVENTIVE_MAINTENANCE_GENERIC_NAME;
         this.gridPreventiveMaintenanceConfig = this.getPreventiveMaintenanceGridConfigs(this);
         this.gridCanEdit = !this.tabViewOnly;
+        if (this.domain.isAuthorizedAccess) {
+            this.validateUnAuthorizedAccess("GTtsPreventiveMaintenance232");
+        }
 
         let self = this;
         this.getIntervalTypes();

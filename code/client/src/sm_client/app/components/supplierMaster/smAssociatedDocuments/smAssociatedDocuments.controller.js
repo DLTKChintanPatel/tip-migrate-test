@@ -1,4 +1,4 @@
-// LINT_TAG A7A9A898BAA724438238807A026B2781D3AFF2749415E4ED2DE0B0C3B75AEE7
+// LINT_TAG DA92C6AC07BA6BF5BE953A5F2A02E0CC8EB27B3110268EE5D2B15F63B451DCF2
 'use strict';
 import $log from 'hlog';
 import 'angular-ui';
@@ -55,6 +55,9 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
             this.userCanEdit = true;
         } else {
             this.userCanEdit = false;
+        }
+        if (this.domain.isAuthorizedAccess) {
+            this.validateUnAuthorizedAccess("SRtsAssocDox7");
         }
         this.isSmAssocViewOnly = this.domain.getSupplierReadOnly();
         this.gridCanEdit = !this.isSmAssocViewOnly;
