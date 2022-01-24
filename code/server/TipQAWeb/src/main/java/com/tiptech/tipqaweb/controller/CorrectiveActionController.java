@@ -1,4 +1,4 @@
-// LINT_TAG D59E63815512C86C351B53514FEC2380AA603071166DE98F919D8BD2BD908FF
+// LINT_TAG 3C177C623D6413F0D7BBECEEEF8D9CD8CADA9F31D722183692751649B98B6967
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -158,6 +158,7 @@ import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServletRequest;
 import java.util.List;
 
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
 import static org.springframework.http.MediaType.APPLICATION_FORM_URLENCODED_VALUE;
 
@@ -1070,14 +1071,22 @@ public class CorrectiveActionController {
                 ReportResponseDTO attachment = correctiveActionReportService.generateLateLetterReport(req);
 
                 byte[] contents = attachment.getAttachment();
-
+                String message = attachment.getMessage();
                 HttpHeaders headers = new HttpHeaders();
-                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
-                String filename = attachment.getFilename();
-                headers.setContentDispositionFormData("attachment", filename);
-                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+
+                if (!isNullorEmpty(message)) {
+                    headers.add("Warning", message);
+                    headers.add("Access-Control-Expose-Headers", "Warning");
+                    headers.setContentDispositionFormData("", "");
+                    response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                } else {
+                    headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                    String filename = attachment.getFilename();
+                    headers.setContentDispositionFormData("attachment", filename);
+                    headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                    headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                    response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                }
             }
 
         } catch (Exception e) {

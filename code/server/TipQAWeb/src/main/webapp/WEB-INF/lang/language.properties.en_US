@@ -11442,3 +11442,4 @@ DATE_REVISED_WCA=Date Revised - WCA
 DATE_REVISED_WCL=Date Revised - WCL
 DATE_REVISED_TASK_PLAN=Date Revised - Task Plan
 INACTIVE_RELATED_SEGMENT_EXISTS = Data Segment- %1% is currently inactive. Would you like to reactivate?
+UNSET_CA_LETTER = Unset CA Letter
