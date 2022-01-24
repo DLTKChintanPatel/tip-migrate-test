@@ -97,17 +97,17 @@
 <div class="white-bk" ng-hide="vm.instructionsExpanded">
     <div class="row">
         <div class="col-md-12">
-            <!-- <button type="button" class="btn btn-md btn-sm btn-default" ng-click="vm.zoomOut()" ng-disabled="vm.zoom <= 1 || vm.inspectionImage == vm.transparentImage"><i class="fa fa-search-minus noMargin"></i></button> 
+            <!-- <button type="button" class="btn btn-md btn-sm btn-default" ng-click="vm.zoomOut()" ng-disabled="vm.zoom <= 1 || vm.inspectionImage == vm.transparentImage"><i class="fa fa-search-minus noMargin"></i></button>
             <button type="button" class="btn btn-md btn-sm btn-default" ng-click="vm.zoomIn()" ng-disabled="vm.inspectionImage == vm.transparentImage"><i class="fa fa-search-plus noMargin"></i></button> -->
             <button type="button" class="btn btn-md btn-primary" ng-disabled="vm.fieldReadOnly || vm.domain.riPwAdmin.insertCriteria == 'F'"  ng-click="vm.openInsertCriteria()">{{vm.vari[0].INSERT_CRITERIA}}</button>
             <button type="button" class="btn btn-md btn-primary" ng-disabled="vm.fieldReadOnly || vm.domain.currentSelectedRICriteria.measurementType != 'V' || vm.domain.currentSelectedRICriteria.critType == 'X'" ng-click="vm.manageRows()">{{vm.vari[0].MANAGE_ROWS}}</button>
             <button type="button" class="btn btn-md btn-primary" ng-disabled="vm.fieldReadOnly" ng-click="vm.createTimeStamp()">{{vm.vari[0].TIMESTAMP}}</button>
             <button type="button" class="btn btn-md btn-primary" ng-disabled="vm.fieldReadOnly" ng-click="vm.openStandardRemarks()" style="width:130px">{{vm.vari[0].STANDARD_RESULT}}</button>
-            <button type="button" class="btn btn-md btn-primary" ng-disabled="vm.fieldReadOnly" ng-click="vm.riRecordToolsClick()" data-toggle="modal" data-target="#riRecordTools">{{vm.vari[0].RECORD_TOOLS}}</button>
+            <button type="button" class="btn btn-md btn-primary" ng-disabled="vm.fieldReadOnly || vm.isCriteriaGridEmpty()" ng-click="vm.riRecordToolsClick()" data-toggle="modal" data-target="#riRecordTools">{{vm.vari[0].RECORD_TOOLS}}</button>
             <button type="button" class="btn btn-md btn-primary" ng-if="vm.domain.riFirstArticle" ng-click="vm.faiDetailOpen()">{{vm.vari[0].FAI_DETAIL}}</button>
             <button type="button" class="btn btn-md btn-primary" ng-disabled="vm.domain.currentSelectedRICriteria.toleranceType !='C' || vm.domain.currentSelectedRICriteria.measurementType !='V'" ng-click="vm.customDataCalc()" >{{vm.vari[0].CUSTOM}}</button>
             <button class="btn btn-md btn-sm btn-primary" ng-hide="vm.domain.riSetup.enableIpCriteriaImport === 'F' || vm.domain.riPwAdmin.allowIpResultsImport === 'F'" ng-disabled="vm.fieldReadOnly || !vm.domain.currentSelectedRICriteria.inspStatus == 'S'" ng-click="vm.importRiCriteriaResults()">{{vm.vari[0].IMPORT_CRITERIA_RESULTS}}</button>
-            <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.fieldReadOnly || vm.disableMachineButton('inspCriteria')" 
+            <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.fieldReadOnly || vm.disableMachineButton('inspCriteria')"
                     ng-click="vm.machine('inspCriteria')" ng-hide = !vm.hideAcceptForMachine()> {{ vm.vari[0].MACHINE }}</button>
             <button class="btn btn-md btn-sm btn-primary" ng-hide = "vm.hideAcceptForMachine()" ng-click="vm.acceptPolingValueForMachineFunction()"> {{ vm.vari[0].ACCEPT }}</button>
             <button class="btn btn-md btn-sm btn-primary" ng-attr-title="{{vm.vari[0].VIEW_OVERRIDE}}" ng-click="vm.openSkillLevelOverride()" ng-disabled="!vm.domain.currentSelectedRICriteria">{{vm.vari[0].VIEW_OVERRIDE}}</button>
