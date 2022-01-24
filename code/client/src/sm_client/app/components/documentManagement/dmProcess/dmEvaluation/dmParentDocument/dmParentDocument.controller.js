@@ -1,4 +1,4 @@
-// LINT_TAG 9D588A3D3AAC81BB0BD838B34ADFB05B0287E669ED3D9FF203B779E9384D6741
+// LINT_TAG A0655FE6F422B3ABF80226FDD16EE2993E7C801ED871DEE65FACED768D099A2A
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -25,7 +25,7 @@ import { openAuditFindForm } from '../../../../common/auditFindForm/auditFindFor
 import { openReceiverFindForm } from '../../../../common/receiverFindForm/receiverFindForm.controller';
 import { openPoNumberFindForm } from '../../../../common/poNumberFindForm/poNumberFindForm.controller';
 import { openReassignModal } from '../../../../common/reassigneeFindForm/reassigneeFindForm.controller';
-import TreeListController from '../../../../treeList/treeList.controller';
+import TreeListController, { getTreeListInstance } from '../../../../treeList/treeList.controller';
 import NodeViewController from '../../../../nodeView/nodeView.controller';
 import { openLinkedNcCreationPrompt } from '../../../../common/linkedNcCreationPrompt/linkedNcCreationPrompt.controller';
 import { openFracasIdentifierFindForm } from '../../../../common/fracasIdentifierFindForm/fracasIdentifierFindForm.controller';
@@ -1699,7 +1699,10 @@ class DmParentDocumentController extends dmEvaluationController {
                 } else {
                     this.dmTreeGridList = data.data.documentFamilyTreeView;
                     if (this.dmTreeGridList.length > 0) {
-                        this.parentDmNumber = this.dmTreeGridList[0].dmsn;
+                        let index = this.dmTreeGridList.findIndex(dm => dm.parentId === 0);
+                        this.parentDmNumber = this.dmTreeGridList[index].dmsn;
+                        let treegrid = getTreeListInstance(this.treeViewListGridContainer);
+                        treegrid.selectRowsByIndexes(0);
                     }
                     this.dmNodeView = data.data.documentFamilyNodeView;
                     this.treeListOptions = this.getTreeListGridConfig();
