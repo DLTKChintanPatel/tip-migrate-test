@@ -1,4 +1,4 @@
-// LINT_TAG 6618C2F97C39B1C9E423943140BEB1EAAEB9DC49E5E5EDAA9BE84ED78B7237AF
+// LINT_TAG DE28F4F5EBD3B229411AD1F3EC64AB885CD4512D540CFFB18EDCA78A6675436B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3184,6 +3184,8 @@ public class InterfaceService {
         columns = columns.stream().map(columnName -> {
             columnName = columnName.replace("[", "");
             columnName = columnName.replace("]", "");
+            columnName = columnName.replace("\"", "");
+
             return columnName;
         }).collect(Collectors.toList());
 
@@ -3283,6 +3285,9 @@ public class InterfaceService {
             }
         }
         activeDirectoryAndDatabaseFieldMaps = activeDirectoryAndDatabaseFieldMaps.stream().map((activeDirectoryAndDatabaseFieldMap) -> {
+            if(activeDirectoryAndDatabaseFieldMap.databaseField != null) {
+                activeDirectoryAndDatabaseFieldMap.databaseField = activeDirectoryAndDatabaseFieldMap.databaseField.replace("\"", "");
+            }
             if("AC_SUPERVISOR".equals(activeDirectoryAndDatabaseFieldMap.databaseField)
                     || "TM_SUPERVISOR".equals(activeDirectoryAndDatabaseFieldMap.databaseField)) {
                 activeDirectoryAndDatabaseFieldMap.activeDirectoryField = "manager";
@@ -3301,14 +3306,17 @@ public class InterfaceService {
         LdapTemplate ldapConnectionTemplate = null;
 
         LdapContextSource ctxSrc = new LdapContextSource();
-        ctxSrc.setUrl(configuration.activeDirectoryHostUrl);
-        ctxSrc.setBase(configuration.activeDirectoryUserContext);
-        ctxSrc.setUserDn(configuration.activeDirectoryUserDn);
-        ctxSrc.setPassword(configuration.activeDirectoryUserPassword);
-        ctxSrc.setReferral("follow");
-        ctxSrc.afterPropertiesSet();
-
         ldapConnectionTemplate = new LdapTemplate(ctxSrc);
+
+        if(configuration!= null) {
+            ctxSrc.setUrl(configuration.activeDirectoryHostUrl);
+            ctxSrc.setBase(configuration.activeDirectoryUserContext);
+            ctxSrc.setUserDn(configuration.activeDirectoryUserDn);
+            ctxSrc.setPassword(configuration.activeDirectoryUserPassword);
+            ctxSrc.setReferral("follow");
+            ctxSrc.afterPropertiesSet();
+        }
+
         if (limitOfRecord != -1) {
             ldapConnectionTemplate.setDefaultCountLimit(limitOfRecord);
         }

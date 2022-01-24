@@ -1,4 +1,4 @@
-// LINT_TAG 84E669B8C16F40BF310E869EFC3C35E447EA35E75CC4DFA19238794D9F850EC1
+// LINT_TAG 383086AED71D9AAB85BC830491D73661D9D14408B39EC149B982C186B98CDC93
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4477,14 +4477,24 @@ public class CorrectiveActionService extends BaseDAO {
     }
 
     private CaLinkedDocuments prepareAndSaveCaLinkedDocuments(Correct caRecord, String modLinkFrom, long modLinkSn, String modLinkNum) {
-        CaLinkedDocuments linkedDocument = new CaLinkedDocuments();
-        linkedDocument.setBusinessUnit(caRecord.getBusinessUnit());
-        linkedDocument.setModLinkSn(modLinkSn);
-        linkedDocument.setModLinkFrom(modLinkFrom);
-        linkedDocument.setModLinkNum(modLinkNum);
-        linkedDocument.setCasn(caRecord.getCasn());
-        linkedDocument.setIsmaster("T");
-        correctiveActionDAO.updateSaveCaLinkedDocument(linkedDocument);
-        return linkedDocument;
+        CaLinkedDocuments linkedDocument = caLinkedDocumentsDAO.getCaLinkedDocument(
+                caRecord.getCasn(),
+                modLinkFrom,
+                modLinkSn,
+                caRecord.getBusinessUnit()
+        );
+        if (isNull(linkedDocument)) {
+            linkedDocument = new CaLinkedDocuments();
+            linkedDocument.setBusinessUnit(caRecord.getBusinessUnit());
+            linkedDocument.setModLinkSn(modLinkSn);
+            linkedDocument.setModLinkFrom(modLinkFrom);
+            linkedDocument.setModLinkNum(modLinkNum);
+            linkedDocument.setCasn(caRecord.getCasn());
+            linkedDocument.setIsmaster("T");
+            correctiveActionDAO.updateSaveCaLinkedDocument(linkedDocument);
+            return linkedDocument;
+        } else {
+            return linkedDocument;
+        }
     }
 }

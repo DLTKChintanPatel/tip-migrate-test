@@ -1,4 +1,4 @@
-// LINT_TAG E54B6F3B58FCD2886E1D0E9DBE6FCC5DFAC7B5898EE4C18FFC493BF0A315FB98
+// LINT_TAG 14EB46D8BA30984F30F3D3B8EC1CEA123FAB84EFDC559F6F107F360961BB7499
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1894,7 +1894,10 @@ public class NonconformanceService {
         
         for (TraceableElementDTO element: elements) {
             boolean isNew = false;
-            NcSerialMaster serialRecord = nonconformanceDAO.getNcSerialMaster(element.getTransactSn(), element.getBusinessUnit());
+            NcSerialMaster serialRecord = null;
+            if (element.getTransactSn() != 0) {
+                serialRecord = nonconformanceDAO.getNcSerialMaster(element.getTransactSn(), element.getBusinessUnit());
+            }
 
             if (isNull(serialRecord)) {
                 serialRecord = new NcSerialMaster();

@@ -1,4 +1,4 @@
-// LINT_TAG 6FE029AB5F80EA563D7EC0901EACD578D111EE612C99DA3D9A44064E4A5805B6
+// LINT_TAG 9A9CABDF4CE59C52BADB40C2DD162BC593E187B2FFED49EF489D7FDB6FE65DF2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -69,6 +69,7 @@ import com.tiptech.tipqadatamodel.domain.SnPwadmin;
 import com.tiptech.tipqadatamodel.domain.SpcPwadmin;
 import com.tiptech.tipqadatamodel.domain.SprType;
 import com.tiptech.tipqadatamodel.domain.SrPwadmin;
+import com.tiptech.tipqadatamodel.domain.TcmPwadmin;
 import com.tiptech.tipqadatamodel.domain.TmPwadmin;
 import com.tiptech.tipqadatamodel.dto.AcSecurityGroupDTO;
 import com.tiptech.tipqadatamodel.dto.GetItemMasterUiConfigRequestDTO;
@@ -291,7 +292,7 @@ public class SecurityGroupService {
     public void setDeafultPwadmins(CaPwadmin caPwadmin, AcPwadmin acPwadmin, ChPwadmin chPwadmin, IpPwadmin ipPwadmin,
                                    NcPwadmin ncPwadmin, RiPwadmin riPwadmin, SnPwadmin snPwadmin, SpcPwadmin spcPwadmin, SfePwadmin sfePwadmin,
                                    SrPwadmin srPwadmin, TmPwadmin tmPwadmin, AmPwadmin amPwadmin, DmPwadmin dmPwadmin, ApqPwadmin apqPwadmin,
-                                   FmePwadmin fmePwadmin, RskPwadmin rskPwadmin, CmPwadmin cmPwadmin, String securityGroup, String businessUnit) {
+                                   FmePwadmin fmePwadmin, RskPwadmin rskPwadmin, CmPwadmin cmPwadmin, TcmPwadmin tcmPwadmin, String securityGroup, String businessUnit) {
         acPwadmin.update(0, securityGroup, businessUnit, 1, "F", "F", "F", "F", "F", "F");
         chPwadmin.update(0, securityGroup, businessUnit, "T", "T", "T", "T", "F", "F", "F", "F", "F", "F", "F", "F", "F", "T", "F", "F", "F", "F");
         ipPwadmin.update(0, securityGroup, "F", "T", "T", "T", "T", businessUnit, "F", "F", "F", "F", "F", "F", "T", "F", "T", "F", "F", "T", "F", "F", "F", "F","F");
@@ -305,7 +306,7 @@ public class SecurityGroupService {
         amPwadmin.update(0, securityGroup, "F", "T", businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "T", "T", "F", "F", "F", "F", "F");
         dmPwadmin.update(0, securityGroup, "T", businessUnit, "T", "T", "T", "T", "T", "T", "T", "T", "T", "F", "F", "F", "F", "F", "T", "T", "T");
         caPwadmin.update(0, securityGroup, "T", "T", "T", "T", "T", "T", "T", businessUnit, "T", "F", "T", "T", "F", "F", "T", "F", "T", "T", "F", "F", "T", "T", "T", "T", "F", "F", "F", "T", "F", "F", "F", "T", "F", "T", "T", "T");
-        //        tcmPwadmin.update(securityGroup, businessUnit, 3, 0, "F", "T", "T", "T");
+        tcmPwadmin.update(securityGroup, businessUnit, 0, 0, "F", "F", "F", "F", "F", "F", "F");
         apqPwadmin.update(0, securityGroup, businessUnit, "F", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "F");
         fmePwadmin.update(0, securityGroup, businessUnit, "F", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "F", "F", "T");
         rskPwadmin.update(0, securityGroup, businessUnit, "F", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T");
@@ -337,7 +338,8 @@ public class SecurityGroupService {
         FmePwadmin fmePwadmin = new FmePwadmin();
         RskPwadmin rskPwadmin = new RskPwadmin();
         CmPwadmin cmPwadmin = new CmPwadmin();
-        this.setDeafultPwadmins(caPwadmin, acPwadmin, chPwadmin, ipPwadmin, ncPwadmin, riPwadmin, snPwadmin, spcPwadmin, sfePwadmin, srPwadmin, tmPwadmin, amPwadmin, dmPwadmin, apqPwadmin, fmePwadmin, rskPwadmin, cmPwadmin, securityGroup, businessUnit);
+        TcmPwadmin tcmPwadmin = new TcmPwadmin();
+        this.setDeafultPwadmins(caPwadmin, acPwadmin, chPwadmin, ipPwadmin, ncPwadmin, riPwadmin, snPwadmin, spcPwadmin, sfePwadmin, srPwadmin, tmPwadmin, amPwadmin, dmPwadmin, apqPwadmin, fmePwadmin, rskPwadmin, cmPwadmin, tcmPwadmin, securityGroup, businessUnit);
         securityDao.saveOrUpdate(caPwadmin);
         securityDao.saveOrUpdate(acPwadmin);
         securityDao.saveOrUpdate(chPwadmin);
@@ -355,6 +357,7 @@ public class SecurityGroupService {
         securityDao.saveOrUpdate(fmePwadmin);
         securityDao.saveOrUpdate(rskPwadmin);
         securityDao.saveOrUpdate(cmPwadmin);
+        securityDao.saveOrUpdate(tcmPwadmin);
     }
     
     public ObjectListResponseDTO getAllActiveTypeList(GetActiveTypeListRequestDTO request) throws ClassNotFoundException {

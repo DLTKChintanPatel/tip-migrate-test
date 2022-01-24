@@ -1,4 +1,4 @@
-// LINT_TAG CFD9E943FF3AF80A5D6B748D97F6FB9E480DFCF0608D0E8A4ECC2EAF4FE56EBC
+// LINT_TAG 9665C2B67C1345B37B1B74963599F3C6A5D064DF2EC4F014FD2B5D13E897E63E
 package com.tiptech.tipqadatamodel.domain;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -137,8 +137,10 @@ public class TEmailOptions {
      */
     public String decryptPassword(String encryptedText) {
         String password = "";
-        for(int i=0; i<encryptedText.length(); i++) {
-            password = password + ((char)(encryptedText.charAt(i)>>1));
+        if(encryptedText != null) {
+            for (int i = 0; i < encryptedText.length(); i++) {
+                password = password + ((char) (encryptedText.charAt(i) >> 1));
+            }
         }
         return password;
     }

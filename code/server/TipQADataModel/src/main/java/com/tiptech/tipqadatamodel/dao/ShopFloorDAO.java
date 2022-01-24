@@ -1,4 +1,4 @@
-// LINT_TAG 68D3A06A4A396293A050A8E18B7CB0A94BF9C0F618DA36FC036F493BAD0D519B
+// LINT_TAG 37375F060004BD726D606BDC373B777210032245609380C0D24AE57E4EB23B05
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -450,7 +450,8 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( "G_ITEM_MASTER.MSL_LEVEL, \n" );
         sb.append( "G_ITEM_MASTER.UNIT_OF_MEASURE, \n" );
         sb.append( "G_WORK_ORDERS.PLAN_NUMBER, \n" );
-        sb.append( "G_WORK_ORDERS.PLAN_REVISION \n" );
+        sb.append( "G_WORK_ORDERS.PLAN_REVISION, \n" );
+        sb.append( "G_WORK_ORDERS.BUSINESS_UNIT \n" );
         
         sb.append( "FROM SN_TRANS_CURR \n" );
         sb.append( "INNER JOIN G_WORK_ORDERS ON G_WORK_ORDERS.WORK_ORDER = SN_TRANS_CURR.WORK_ORDER AND G_WORK_ORDERS.BUSINESS_UNIT IN (:buList) \n" );
@@ -584,6 +585,7 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setUnitOfMeasure((String) item[49]);
             dto.setPlanNumber(isNull(item[50]) ? 0L : ((BigDecimal) item[50]).longValue());
             dto.setPlanRevision(isNull(item[51]) ? 0L : ((BigDecimal) item[51]).longValue());
+            dto.setBusinessUnit((String) item[52]);
             
             response.add( dto );
         }

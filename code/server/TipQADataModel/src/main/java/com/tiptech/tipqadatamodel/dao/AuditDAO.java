@@ -1,4 +1,4 @@
-// LINT_TAG 3D92E241A7232CB8A2B4B8094D1F4D63B000433AD1D214620902C62242E2C758
+// LINT_TAG B75C1BAFAA56AD13E0DFAA5A48A319E2BB1A11D68E4A20A260CA1BD4C39F6C48
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -731,7 +731,7 @@ public class AuditDAO extends BaseDAO{
         return response;
     }
     
-    public List<AuditListResultDTO> getAuditList(List<String> suppliers, List<String> businessUnitList, List<String> auditTypes, QueryOptionsDTO qOptions, String rStatus, String customer, int limit) {
+    public List<AuditListResultDTO> getAuditList(List<String> suppliers, String businessUnit, List<String> auditTypes, QueryOptionsDTO qOptions, String rStatus, String customer, int limit) {
         
         List<AuditListResultDTO> response = new ArrayList<>();
         List<SelectDTO> selects = qOptions.getSelects();
@@ -787,7 +787,7 @@ public class AuditDAO extends BaseDAO{
             sql.append("\n");
         }
         sql.append("WHERE AM_RECORD.AUDIT_STATUS IN ( 'W', 'S', 'C')\n");
-        sql.append("AND AM_RECORD.BUSINESS_UNIT IN ( :buList ) \n");
+        sql.append("AND AM_RECORD.BUSINESS_UNIT = :businessUnit  \n");
         if ((suppliers != null) && !suppliers.isEmpty()){
             sql.append("AND AM_RECORD.SUPPLIER IN (:supplier) \n");
         }
@@ -823,7 +823,7 @@ public class AuditDAO extends BaseDAO{
         if (!isNull(customer) && !customer.isEmpty()) {
             query.setParameter("customer", customer);
         }
-        query.setParameter("buList", businessUnitList);
+        query.setParameter("businessUnit", businessUnit);
         if(auditTypes.isEmpty()){
             auditTypes.add("");
         }
@@ -2787,7 +2787,7 @@ public class AuditDAO extends BaseDAO{
         return response;
     }
     
-    public List<AuditCompletionDetailGroupsDTO> auditCompletionAuditsReport(AuditCompletionReportDTO req, List<String> businessUnitList, String loginId){
+    public List<AuditCompletionDetailGroupsDTO> auditCompletionAuditsReport(AuditCompletionReportDTO req, String businessUnit, List<String> businessUnitList, String loginId){
         
         StringBuilder sql = new StringBuilder(512);
         if(req.getGroupBy().equals("A")){
@@ -2807,15 +2807,14 @@ public class AuditDAO extends BaseDAO{
         }
         
         sql.append(" FROM  AM_RECORD \n" +
-                " LEFT JOIN AM_RESULT ON  (AM_RECORD.AMSN=AM_RESULT.AMSN)  AND  (AM_RECORD.BUSINESS_UNIT=AM_RESULT.BUSINESS_UNIT) \n" +
-                " LEFT JOIN AM_PF_CODES ON  (AM_RESULT.PF_CODE=AM_PF_CODES.PF_CODE)  AND  (AM_RESULT.BUSINESS_UNIT=AM_PF_CODES.BUSINESS_UNIT) \n");
+                " LEFT JOIN AM_RESULT ON  (AM_RECORD.AMSN=AM_RESULT.AMSN)  AND  (AM_RECORD.BUSINESS_UNIT=AM_RESULT.BUSINESS_UNIT) \n");
         
         if(!StringHelper.isNullorEmpty(req.getPartNumber())){
             sql.append(" LEFT JOIN AM_AUDIT_TO_PN ON AM_RECORD.AMSN = AM_AUDIT_TO_PN.AMSN AND AM_RECORD.BUSINESS_UNIT = AM_AUDIT_TO_PN.BUSINESS_UNIT \n");
         }
         
         sql.append(" WHERE 1=1 \n" +
-                " AND AM_RECORD.BUSINESS_UNIT in :businessUnitList \n" +
+                " AND AM_RECORD.BUSINESS_UNIT = :businessUnit \n" +
                 " AND AM_RECORD.AUDIT_TYPE in :auditType \n");
 
         if (!StringHelper.isNullorEmpty(req.getProcessCode())) {
@@ -2830,10 +2829,9 @@ public class AuditDAO extends BaseDAO{
             sql.append(" AND ( SUBSTRING(am_record.Project,1,25)  not in (select  SUBSTRING(PROJECT,1,25) \n");
         }
         sql.append(" from G_PROJECT_ID_REL WHERE  ( LOGINID = :loginId ) \n" +
-                " AND (BUSINESS_UNIT in :businessUnitList))) \n" +
+                " AND (BUSINESS_UNIT = :businessUnit))) \n" +
                 " AND (AM_RECORD.DATE_COMPLETED is not null) \n" +
-                " AND (AM_PF_CODES.PF_CODE_STATUS = 'P'  or \n" +
-                " AM_PF_CODES.PF_CODE_STATUS = 'F' ) \n" +
+                " AND AM_RESULT.PF_CODE IN (SELECT PF_CODE FROM AM_PF_CODES WHERE (PF_CODE_STATUS = 'P'  or PF_CODE_STATUS = 'F') AND BUSINESS_UNIT IN (:businessUnitList)) \n" +
                 " AND (AM_RECORD.AUDIT_STATUS = 'C') \n" +
                 " AND (AM_RECORD.R_STATUS = 'A') \n");
         
@@ -2855,7 +2853,8 @@ public class AuditDAO extends BaseDAO{
            
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
-        
+
+        query.setParameter("businessUnit", businessUnit);
         query.setParameterList("businessUnitList", businessUnitList);
         query.setParameterList("auditType", req.getAuditType());
         query.setParameter("loginId", loginId);

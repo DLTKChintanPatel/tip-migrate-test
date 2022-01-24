@@ -1,4 +1,4 @@
-// LINT_TAG ED1A9DD707622662E9FD6BBD408D86EDE91B8CAA5D6AF8C8631C841EE4CC6CAC
+// LINT_TAG A698BD4DA71052DAE2633E93C247FA44B805624BDF2ADFA90FD55C35D92CFD6F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.domain.DmAppr;
 import com.tiptech.tipqadatamodel.domain.DmChildDocs;
 import com.tiptech.tipqadatamodel.domain.DmDocumentToKeyword;
 import com.tiptech.tipqadatamodel.domain.DmNotifications;
+import com.tiptech.tipqadatamodel.domain.DmTypeExtHist;
 import com.tiptech.tipqadatamodel.domain.DmTypeHist;
 import com.tiptech.tipqadatamodel.domain.DmTypePageHeaderRequestDTO;
 import com.tiptech.tipqadatamodel.domain.DmTypeToAprovals;
@@ -517,12 +518,19 @@ public class DMDocumentController {
     public DmTypeHistoryResponseDTO getDmTypeHistoryList(@RequestBody DmTypeHistoryRequestDTO req) throws Exception, Throwable {
         DmTypeHistoryResponseDTO response = new DmTypeHistoryResponseDTO();
         List<DmTypeHist> dmTypeHistList = new ArrayList<>();
+        List<DmTypeExtHist> dmTypeExtHistList = new ArrayList<>();
+        Long dmTypePk = 0L;
         try {
             if (req != null) {
                 dmTypeHistList = dmTypeDAO.getDmTypeHistoryList(req.getBusinessUnit(), req.getDmType());
+                if (!dmTypeHistList.isEmpty()) {
+                    dmTypePk = dmTypeHistList.get(0).getDmTypePk();
+                }
+                dmTypeExtHistList = dmTypeDAO.getDmTypeExtHistoryList(req.getBusinessUnit(), dmTypePk);
             }
 //            if(!req.isGetDmTypeFromHist()){
-                response.setDmTypeHistList(dmTypeHistList);
+            response.setDmTypeHistList(dmTypeHistList);
+            response.setDmTypeExtHistList(dmTypeExtHistList);
 //            }else{
 //                DmType dmType = new DmType();
 //                PropertyHelper.copyProperties(dmTypeHistList.get(0), dmType);

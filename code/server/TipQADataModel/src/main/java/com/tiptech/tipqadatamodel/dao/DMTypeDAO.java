@@ -1,4 +1,4 @@
-// LINT_TAG 2C2C3B25FFFF4FE4AFC8CA4D83FD7CCA27D69665A67AC70745AB6FAFF285E256
+// LINT_TAG CB63758B9B82BC7D19D756CF91C486EE1E743C7BBC30DC73F8B2344704B14F8E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -423,6 +423,19 @@ public class DMTypeDAO extends BaseDAO{
         ca.add( Restrictions.eq( "dmTypeCode", typeCode ) );
         ca.addOrder(Order.desc("dmTypeHistPk"));
         List<DmTypeHist> resList = (List<DmTypeHist>) ca.list();
+        if ( resList == null ) {
+            resList = new ArrayList<>();
+        }
+        return resList;
+    }
+
+    public List<DmTypeExtHist> getDmTypeExtHistoryList ( String businessUnit, Long dmTypePk ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria( DmTypeExtHist.class );
+        ca.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        ca.add( Restrictions.eq( "dmTypePk", dmTypePk ) );
+        ca.addOrder(Order.desc("dmTypeHistPk"));
+        List<DmTypeExtHist> resList = (List<DmTypeExtHist>) ca.list();
         if ( resList == null ) {
             resList = new ArrayList<>();
         }

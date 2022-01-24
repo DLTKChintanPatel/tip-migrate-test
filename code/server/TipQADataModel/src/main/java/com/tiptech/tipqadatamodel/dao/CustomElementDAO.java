@@ -1,4 +1,4 @@
-// LINT_TAG 2C739834594C25ED98F874EE9506844786043017E2768D05FABAA67E6BBE0B23
+// LINT_TAG 42248F525746CC81A6D7DC2D10557CAA7DAEA5C8EE6666E68DC4DCFF012746D4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -791,8 +791,13 @@ public class CustomElementDAO extends BaseDAO {
         cr.add(Restrictions.le("moduleRev", moduleRev));
         cr.add(Restrictions.eq("moduleName", moduleName));
         cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
-        GUiCustomRecords result = (GUiCustomRecords) cr.uniqueResult();
-        return result;
+        cr.addOrder(Order.desc("moduleRev"));
+        List<GUiCustomRecords> result = cr.list();
+        if (result.isEmpty()) {
+            return null;
+        } else {
+            return result.get(0);
+        }
     }
     
     public GUiCustomRecords getLatestCustomRecord(long moduleFk, long moduleRev, String moduleName) {

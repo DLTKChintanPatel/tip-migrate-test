@@ -1,4 +1,4 @@
-// LINT_TAG F4D6D88EE1172D34BBCBF88E28EC7A3766C1AE7EA040A78AB372F8CE26442B15
+// LINT_TAG DC2995046BD1AB7715B6F567481501A8EF1BCB9BD0D1A7869B46E7668E380EE6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -900,8 +900,6 @@ public class AuditService {
         if ( auditTypesToView == null || auditTypesToView.isEmpty() ) {
             throw new NullPointerException("No audit types are viewable");
         }
-        
-        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
          
         QueryOptionsDTO qOptions = queryService.processQuery(req.getQueryType(), req.getConditions());
         
@@ -913,8 +911,8 @@ public class AuditService {
         //Project access
         String cond = projectAccess.createProjectSQL("AM_RECORD.PROJECT", userInfo.getLoginId(), userInfo.getBusinessUnit(), true);
         qOptions.getCriteria().add(cond);
-        
-        List<AuditListResultDTO> tempList = auditDAO.getAuditList(userInfo.getSuppliers(), businessUnitList, auditTypesToView, qOptions, req.getrStatus(), userInfo.getRestrictCustomer(), maxplus);
+
+        List<AuditListResultDTO> tempList = auditDAO.getAuditList(userInfo.getSuppliers(), userInfo.getBusinessUnit(), auditTypesToView, qOptions, req.getrStatus(), userInfo.getRestrictCustomer(), maxplus);
         if (!tempList.isEmpty() && max > 0 && tempList.size() > max) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");

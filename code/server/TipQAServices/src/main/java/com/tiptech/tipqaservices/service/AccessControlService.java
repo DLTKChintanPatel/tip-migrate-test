@@ -1,4 +1,4 @@
-// LINT_TAG 1C47A1FD1B6B94177A14D3F2795C7AC9CEB57463D7B155C221CC380DB48F9CD6
+// LINT_TAG BCA11D6EA2EDE18F989F0A6FA5099B72CC8223C1A27A95D97BD25E22C792AD40
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1584,13 +1584,17 @@ public class AccessControlService {
                         PropertyHelper.copyProperties(source, newRec, exclude);
                         newRec.setSecurityGroup(req.getTargetGroup());
                         newRec.setBusinessUnit(req.getTargetBusUnit());
-                        if("GT".equals(newRec.getModuleType()) && !isNullorEmpty(source.getGtype()) && !isNullorEmpty(source.getStockRoom())){
-                            AcGtAccess gtAcc = gtStockRoomDAO.getGtAccess(session, newRec.getSecurityGroup(), source.getStockRoom(), source.getGtype(), newRec.getBusinessUnit());
-                            if(!isNull(gtAcc)) {
-                                newRec.setAcGtsn(gtAcc.getAcGtsn());
+                        if("GT".equals(newRec.getModuleType())) {
+                            if (!isNullorEmpty(source.getGtype()) && !isNullorEmpty(source.getStockRoom())) {
+                                AcGtAccess gtAcc = gtStockRoomDAO.getGtAccess(session, newRec.getSecurityGroup(), source.getStockRoom(), source.getGtype(), newRec.getBusinessUnit());
+                                if (!isNull(gtAcc)) {
+                                    newRec.setAcGtsn(gtAcc.getAcGtsn());
+                                    session.saveOrUpdate(newRec);
+                                }
                             }
+                        } else {
+                            session.saveOrUpdate(newRec);
                         }
-                        session.saveOrUpdate(newRec);
                         sidx++;
                     } else if (relate == 0) {
                         target.setAccessType(source.getAccessType());
