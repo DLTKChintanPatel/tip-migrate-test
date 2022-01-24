@@ -1,4 +1,4 @@
-// LINT_TAG 9665C2B67C1345B37B1B74963599F3C6A5D064DF2EC4F014FD2B5D13E897E63E
+// LINT_TAG 3FA25614EFED2803FB38E3A35843E73D24F354C3CED5AE8594D0F9D92BA891F9
 package com.tiptech.tipqadatamodel.domain;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
