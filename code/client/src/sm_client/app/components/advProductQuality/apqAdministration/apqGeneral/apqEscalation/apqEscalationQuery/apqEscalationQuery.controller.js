@@ -1,4 +1,4 @@
-// LINT_TAG 564463CF77A4E06E4FDC67291DCF8250F9D884A92FFBBC5DB26343C5CBE6A27C
+// LINT_TAG FDFFBC4E24475702BCE773561923BC55346FB6167AF7D1E79003045E97D441CB
 'use strict';
 import $log from 'hlog';
 import apqEscalationController from '../apqEscalation.controller';
@@ -9,7 +9,7 @@ class apqEscalationQueryController extends apqEscalationController {
         this.apqEscalationQueryService = apqEscalationQueryService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.queryData = [];
-        this.queryData.selectedStatus = [ "NEW", "WCA", "WA", "WFL", "WCL" ];
+        this.queryData.selectedStatus = [ "NEW", "WCA", "WA", "WP", "WCL" ];
         this.allOpenStatusSelected = true;
         this.toggleBtn = this.vari[0].CLEAR;
         var self = this;
@@ -87,7 +87,7 @@ class apqEscalationQueryController extends apqEscalationController {
 
     selectAllOpenStatus() {
         if (!this.allOpenStatusSelected) {
-            this.queryData.selectedStatus = [ "NEW", "WCA", "WA", "WFL", "WCL" ];
+            this.queryData.selectedStatus = [ "NEW", "WCA", "WA", "WP", "WCL" ];
             this.allOpenStatusSelected = true;
             this.toggleBtn = this.vari[0].CLEAR;
         } else {
