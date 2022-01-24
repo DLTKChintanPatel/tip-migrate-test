@@ -1,4 +1,4 @@
-// LINT_TAG 58A043122396C6E88414DA0D621D4093452A20D67C1A776C40539CEFEEA1CC47
+// LINT_TAG FAB1EB166775D36765E176DFCF8B683001FD74F4674E58E5516A33DDBA3C38B8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -821,7 +821,8 @@ class ComplaintHandlingController extends ComponentController {
                 (this.domain.chData.chRecord.chStatus == 'WE' || this.domain.chData.chRecord.chStatus == 'WCA') &&
                 this.domain.chData.chProductComplaint && this.domain.chData.chProductComplaint.length > 0 &&
                 (this.domain.sName == 'chcausecorrectiveaction' || this.domain.sName == 'chclosure' || this.domain.sName == 'chevaluation' || this.domain.sName == 'chproductcomplaint') &&
-                this.domain.relatedChTypeAllowsEdit) {
+                this.domain.relatedChTypeAllowsEdit
+                && this.userData.businessUnitObj.buIsMasterBu == 'F') {
             result = true;
         }
         return result;

@@ -1,4 +1,4 @@
-// LINT_TAG E336E17F174233F78347A5D7252112F0A3F348A2CD822BF25A1BFB516F1FD731
+// LINT_TAG E13F30160C01C63395DD757AAE1D8507C697E92B921E4D8E94AB5BFCFBEC99EC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -226,9 +226,10 @@ class TcManageIndentureController extends TraceableConfigurationController {
             } else if (e.selectedRowsData[0] && e.selectedRowsData[0].ncsn) {
                 if (treeListDoubleClick(e)) {
                     let params = {
-                        "ncsn": e.selectedRowsData[0].ncsn
+                        "ncsn":          e.selectedRowsData[0].ncsn,
+                        "stateToReturn": this.state.current.name
                     };
-                    state.go('app.nonconformance.ncidentification', params);
+                    this.state.go('app.nonconformance.ncidentification', params);
                 }
             }
         };

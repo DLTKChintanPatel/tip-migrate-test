@@ -1,4 +1,4 @@
-// LINT_TAG 2FA841FA8E7DD6AB36402A556EDB9910BF623D20C0811FD12830D93DF6BDB240
+// LINT_TAG 9865B2292916B22597A65B27D6F664C70339AEA846901F162C5E6F74E5431949
 'use strict';
 
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -559,7 +559,6 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
             let instance = e.component;
             let quillInstane = instance.getQuillInstance();
             if (quillInstane) {
-                $(quillInstane.scrollingContainer).css("overflow", "hidden");
                 quillInstane.on('text-change', function (delta, oldDelta, source) {
                     if (source == 'user') {
                         self.updatememoText('#sfHeaderText');

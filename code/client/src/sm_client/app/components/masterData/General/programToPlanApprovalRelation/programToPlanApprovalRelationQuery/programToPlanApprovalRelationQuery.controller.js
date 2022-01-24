@@ -1,7 +1,9 @@
-// LINT_TAG 968571134B6D32597DED384B6FC0183162ED55CD5DA516EA4AC342CEC0CD52FB
+// LINT_TAG 9915A71DB9037EBAB845F192EA6D9432D8DEF82D63203FFE494801476040BD2D
 'use strict';
 import $log from 'hlog';
 import ProgramToPlanApprovalRelationController from '../programToPlanApprovalRelation.controller';
+import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
+import { openProgramFindForm } from '../../../../common/programFindForm/programFindForm.controller';
 
 class ProgramToPlanApprovalRelationQueryController extends ProgramToPlanApprovalRelationController {
     constructor(programToPlanApprovalRelationQueryService, dataService, $state, programToPlanApprovalRelationDomain, $stateParams, $q, $scope, $location, $timeout, programToPlanApprovalRelationService, messageDialogBoxService) {
@@ -42,6 +44,29 @@ class ProgramToPlanApprovalRelationQueryController extends ProgramToPlanApproval
                     this.$state.go('app.programtoplanapprovalrelation.programtoplanapprovalrelationlist');
                 }
             } );
+    }
+
+    openLoginIdForm() {
+        angular.element("#loginIdQuery").modal("show");
+        openLoginIdFindForm(this);
+    }
+
+    loginIdFindFormGridClickOK(selectedRecords) {
+        angular.element('#loginIdQuery').modal('hide');
+        if (selectedRecords && selectedRecords.length > 0 && selectedRecords[0].loginId) {
+            this.domain.queryData.loginId = selectedRecords[0].loginId;
+        }
+    }
+
+    openProgramFindForm() {
+        angular.element("#programQuery").modal("show");
+        openProgramFindForm(this);
+    }
+
+    programFindFormGridClickOK(selectedRecords) {
+        if (selectedRecords && selectedRecords.length > 0 && selectedRecords[0].programCode) {
+            this.domain.queryData.programCode = selectedRecords[0].programCode;
+        }
     }
 }
 export default ProgramToPlanApprovalRelationQueryController;

@@ -1,4 +1,4 @@
-// LINT_TAG 23FE3A17963FB4A5946A656F40C332F0843BBD5E6452E7CBA2A87099446BF30B
+// LINT_TAG 4285522EBFC5C9BE89104181DD15DFA694C8EAD7F3D03F76D4D626C502C13483
 'use strict';
 
 const AP = new WeakMap();
@@ -6,9 +6,6 @@ const AP = new WeakMap();
 class RskTypeDomain {
     constructor () {
         this.clear();
-        this.rskTypeGridData = [];
-        this.gridSettings = {};
-        this.gridDataResults = [];
         this.dataToConvert = [
             "alwVdFromNew",
             "alwVdFromWp",
@@ -227,6 +224,11 @@ class RskTypeDomain {
         this.showHistory = false;
         this.mapSource = {};
         this.timeOfDayWarn = false;
+        this.rskTypeGridData = [];
+        this.gridSettings = {};
+        this.gridDataResults = [];
+        this.savedgridDataResults = [];
+        this.queryBusinessUnit = "";
     }
 
     clearFlags() {

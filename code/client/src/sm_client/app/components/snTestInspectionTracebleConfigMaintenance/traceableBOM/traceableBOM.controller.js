@@ -1,4 +1,4 @@
-// LINT_TAG C3A126563D22A09347F45768F44B7BE3F0D2C788E3D9756BD92B9EB1673EBF83
+// LINT_TAG 9479EE538F7F7964FBC4A2D911145808813BDE39AF2289D09F31D0E9D40BFAD5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -549,6 +549,17 @@ class TraceableBOMController extends ComponentController {
                 return this.$q.resolve([]);
             }
         });
+    }
+
+    reactivate() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].TRACEABLE_BOM);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.toggleUpperLevelRecordStatus('A');
+                }
+            });
     }
 
     toggleUpperLevelRecordStatus(status) {

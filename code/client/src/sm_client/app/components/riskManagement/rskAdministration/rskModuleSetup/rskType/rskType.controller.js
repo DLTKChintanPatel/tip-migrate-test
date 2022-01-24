@@ -1,4 +1,4 @@
-// LINT_TAG FE40184F2581D2B7A1ABD1D5CB2D2C1F5F6E614447DE38BFBEF47CCD1C552953
+// LINT_TAG 1A702BD695B0DD1A4C754F5ACFB548FCECF99D91115DE51A35F8DBF9FDB95919
 'use strict';
 
 import $log from 'hlog';
@@ -15,6 +15,9 @@ class RskTypeController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
+        if (this.domain.queryBusinessUnit && this.domain.queryBusinessUnit != this.userData.businessUnit) {
+            this.domain.clear();
+        }
         this.timeout = $timeout;
         this.useHistory = null;
         this.setScreenReadOnly();
@@ -131,6 +134,7 @@ class RskTypeController extends ComponentController {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromGrid();
+                this.isFieldReadOnly();
             }
         });
     }

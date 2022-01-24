@@ -1,4 +1,4 @@
-// LINT_TAG 2826E76CD1C1D478F7BFC5B29F98FF8FAD51485AC95B8154B03AC10F47D2863E
+// LINT_TAG FC6BCA43999449A60D7537B051F16C4D5E38F3203194EBFA1EB6EF379C024A19
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -996,14 +996,14 @@ class TraceableResultController extends RIResultController {
     canCreateConfiguration(selectedRows) {
         let canUpdate = false;
         let canCreate = false;
-        if (!(this.domain.riPwAdmin && this.domain.riSetup && this.snPwadmin && this.snSetup)) {
+        if (!(this.domain.riPwAdmin && this.domain.riSetup && this.snSetup)) {
             return false;
         }
         if (selectedRows.length >= 1) {
-            canCreate = (!this.inspectionViewOnly && this.hasAllSerialsWithoutConfiguration(selectedRows) && this.domain.riPwAdmin.allowConfigCreate === 'T' && this.snPwadmin.allowConfigCreate === 'T') ? true : false;
+            canCreate = (!this.inspectionViewOnly && this.hasAllSerialsWithoutConfiguration(selectedRows) && this.domain.riPwAdmin.allowConfigCreate === 'T') ? true : false;
         }
         if (selectedRows.length == 1) {
-            canUpdate = (selectedRows[0].configCreated === 'T' && this.domain.riPwAdmin.allowConfigUpdate === 'T' && this.domain.riSetup.enableConfigUpdate == 'T' && this.snPwadmin.allowConfigUpdate === 'T' && this.snSetup.enableConfigUpdate === 'T') ? true : false;
+            canUpdate = (selectedRows[0].configCreated === 'T' && this.domain.riPwAdmin.allowConfigUpdate === 'T' && this.domain.riSetup.enableConfigUpdate == 'T') ? true : false;
         }
         return canCreate || canUpdate;
     }
@@ -1143,7 +1143,7 @@ class TraceableResultController extends RIResultController {
                     angular.element('#noTcBomWarningMessYesNo').modal('show');
                 } else if (data.message == "SINGLE_TC_BOM_FOUND") {
                     this.partRevWarningMessage = this.vari[0].SINGLE_TC_BOM_FIND_WANT_TO_YES_NO;
-                    this.partRevWarningMessage = partRevWarningMessage.replace("%1%", this.configurationPartRev);
+                    this.partRevWarningMessage = this.partRevWarningMessage.replace("%1%", this.configurationPartRev);
                     angular.element('#singleTcBomWarningMessYesNo').modal('show');
                 } else if (data.message == "MULTIPLE_TC_BOM_FOUND") {
                     this.snBOMUpperList = data.snBOMUpperList;

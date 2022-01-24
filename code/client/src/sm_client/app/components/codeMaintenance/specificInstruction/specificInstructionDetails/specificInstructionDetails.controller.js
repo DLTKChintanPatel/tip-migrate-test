@@ -1,4 +1,4 @@
-// LINT_TAG FE3B672DF298E29BAD4960EABBED65298AB1B3B6EAE00698177577EAF4BBB3A9
+// LINT_TAG C856D9B4F3D188781211A2C03B855F12F4A93E8CCAED7048C5202DC64AF7622F
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -218,6 +218,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         if (this.isInMfgPlanSpecificInstruction()) {
             this.displaySpecInstHeader = true;
         }
+        this.domain.isNew = true;
         this.originalSpecificInstruction = this.domain.currentSelectedSpecificInstructionRecord;
         this.domain.currentSelectedSpecificInstructionRecord = {};
         this.specificInstructionRecord = this.domain.currentSelectedSpecificInstructionRecord;
@@ -327,6 +328,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         //this.domain.isDataModified = false;
         this.domain.isCreatingNewSpecificInstruction = false;
         this.domain.isSpecficInstructionAddToPlan = false;
+        this.domain.isNew = false;
         if (this.isInMfgPlanSpecificInstruction()) {
             this.displaySpecInstHeader = false;
         }
@@ -776,7 +778,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
 
     saveData () {
         if ( this.specificInstructionRecord && this.specificInstructionRecord.operationCode ) {
-            if ( this.domain.isDataModified ) {
+            if ( this.domain.isDataModified || this.domain.isNew ) {
                 let elementSpecs = this.updateRecordsToElementsRelation();
                 let params = {};
                 if (!this.isNullOrEmpty(this.domain.isSpecficInstructionAddToPlan) && this.domain.isSpecficInstructionAddToPlan == true) {
@@ -809,6 +811,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                         angular.element( "#specificInstructionDetailsWarningModal" ).modal( "show" );
                     } else if ( data.message == "NO_DATA_CHANGES" ) {
                         this.domain.isDataModified = false;
+                        this.domain.isNew = false;
                         this.domain.saveDataDisable = true;
                         console.log( "NO DATA CHANGES" );
                     } else if ( data.message ) {
@@ -820,6 +823,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                         }
                         this.domain.isCreatingNewSpecificInstruction = false;
                         this.domain.isDataModified = false;
+                        this.domain.isNew = false;
                         this.domain.saveDataDisable = true;
                         this.domain.auditTrailDisable = false;
                         this.domain.isCopyHeaderDisable = true;

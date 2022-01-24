@@ -22,7 +22,7 @@
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
                         <label>{{vm.vari[0].ALLOW_GENERATION_OF_LINKED_CORRECTIVE_ACTIONS}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || vm.userData.masterBusinessUnit == vm.domain.currentSelectedRecord.businessUnit'}}"
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
                         ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.usingCaTraceValue"
                         ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_GENERATION_OF_LINKED_CORRECTIVE_ACTIONS, 'Allow_Generation_of_Linked_CAs', '48669c065a63a0f959e7dd1ba82514d0d102158d6cad6658694abd770340de3a:1')" ></div>
                     </div>
@@ -30,7 +30,7 @@
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
                         <label>{{vm.vari[0].REQUIRE_LINKED_CA_TO_BE_CLOSED_BEFORE_COMPLAINT_CAN_BE_CLOSED}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || vm.userData.masterBusinessUnit == vm.domain.currentSelectedRecord.businessUnit'}}"
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
                         ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.pventClsWOpnCaValue"
                         ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_LINKED_CA_TO_BE_CLOSED_BEFORE_COMPLAINT_CAN_BE_CLOSED, 'Require_Linked_CA_Closure', '48669c065a63a0f959e7dd1ba82514d0d102158d6cad6658694abd770340de3a:2')" ></div>
                     </div>
@@ -38,7 +38,7 @@
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
                         <label>{{vm.vari[0].USE_CH_TYPE_TO_CA_TYPE_RELATION}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || vm.userData.masterBusinessUnit == vm.domain.currentSelectedRecord.businessUnit'}}"
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
                         ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.useTypeToCaTypeRelValue"
                         ng-focus="vm.helpModalListener(vm.vari[0].USE_CH_TYPE_TO_CA_TYPE_RELATION, 'Use_CH_Type', '48669c065a63a0f959e7dd1ba82514d0d102158d6cad6658694abd770340de3a:3')" ></div>
                     </div>
@@ -46,7 +46,7 @@
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
                         <label>{{vm.vari[0].NCTYPE_ALLOW_CA_ASSOCIATION}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || vm.userData.masterBusinessUnit == vm.domain.currentSelectedRecord.businessUnit'}}"
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
                              ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.chTypeExt.allowAssociationExistingCa"
                              ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_ALLOW_CA_ASSOCIATION, 'Allow_Association_Of_An_Existing_CA')" ></div>
                     </div>

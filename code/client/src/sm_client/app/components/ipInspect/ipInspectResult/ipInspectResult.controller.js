@@ -1,4 +1,4 @@
-// LINT_TAG 4878EFEBD2B27C6AB90428C9995D739ED23A7D4C4108A56084AE2C425EF652E3
+// LINT_TAG 46454CFE273FD27A8AB9B071D396131D7E7385016BA578CDC451CBED98488520
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -2889,7 +2889,7 @@ class IpInspectResultController extends IpInspectController {
             canCreate = ( !this.inspectionViewOnly && this.isConfigurationRequired() && this.hasAllSerialsWithoutConfiguration( selectedRows ) );
         } else if ( selectedRows.length == 1 ) {
             canCreate = ( !this.inspectionViewOnly && this.isConfigurationRequired() && this.hasAllSerialsWithoutConfiguration( selectedRows ) );
-            canUpdate = ( selectedRows[0].configCreated === 'T' && this.domain.inspectDetails.ipPwadmin.allowConfigUpdate === 'T' && this.snPwadmin.allowConfigUpdate === 'T' && this.snSetup.enableConfigUpdate === 'T' ) ? true : false;
+            canUpdate = ( selectedRows[0].configCreated === 'T' && this.domain.inspectDetails.ipPwadmin.allowConfigUpdate === 'T' && this.snSetup.enableConfigUpdate === 'T') ? true : false;
         }
         return canCreate || canUpdate;
     }

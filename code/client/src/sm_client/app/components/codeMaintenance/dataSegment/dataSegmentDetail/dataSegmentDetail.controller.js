@@ -1,4 +1,4 @@
-// LINT_TAG 7E3E897B122128BFE960EF5F76E97B7BBDB49AEF86A7277F093BCAF2427B5126
+// LINT_TAG 65273F19748A379E125BC1847067A0392DDA056DC6BE56CC2C9FB50338D5F024
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -1211,6 +1211,11 @@ class DataSegmentDetailController extends DataSegmentController {
     }
 
     isValidCustomElement() {
+        if (!this.segmentRecord.label) {
+            this.warningMessage = this.vari[0].PLEASE_ENTER_A_SEGMENT_NAME_BEFORE_CONTINUING;
+            angular.element('#warningModal').modal('show');
+            return false;
+        }
         let isValid = ((this.segmentRecord.appliesToOperation == true)
         || (this.segmentRecord.appliesToAM == true)
         || (this.segmentRecord.appliesToDM == true)
@@ -1230,8 +1235,9 @@ class DataSegmentDetailController extends DataSegmentController {
         if (!isValid) {
             this.warningMessage = this.vari[0].APPLIES_TO_SELECTION_IS_REQUIRED;
             angular.element('#warningModal').modal('show');
+            return false;
         }
-        return isValid;
+        return true;
     }
 
     cleanup(eventType, event) {
@@ -1278,7 +1284,8 @@ class DataSegmentDetailController extends DataSegmentController {
             "elementType":            "",
             "businessUnit":           this.userData.businessUnit,
             "dataCaptureLevel":       "",
-            "isFromDataSegmentQuery": true
+            "isFromDataSegmentQuery": true,
+            "RStatus":                "A"
         };
         return this.dataSegmentDetailService.findCustomElement(params).then(data =>{
             if (data.message) {

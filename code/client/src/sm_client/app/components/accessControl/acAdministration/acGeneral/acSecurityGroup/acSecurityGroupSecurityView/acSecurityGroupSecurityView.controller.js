@@ -82,7 +82,7 @@ class acSecurityGroupSecurityViewController extends acSecurityGroupController {
             "performSkillOverride":        "F",
             "allowAcAuditTrail":           "T",
             "allowAcLabelPrint":           "T",
-            "viewOnlySecurityGroup":       "T",
+            "viewOnlySecurityGroup":       "F",
             "businessUnit":                this.userData.businessUnit,
             "allowFreeformToUser":         "F",
             "allowDenyApqType":            "D",

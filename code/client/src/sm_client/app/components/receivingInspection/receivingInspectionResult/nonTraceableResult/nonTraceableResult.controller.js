@@ -1,4 +1,4 @@
-// LINT_TAG AA2E9EAE1AF41112F18A12409B9797CE5599468DDC15774C98BC4AB359593733
+// LINT_TAG 653E95D04181B80C77FA2F2ED92001A5F5D1351D64FE2CD2C54578C9BDE16809
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -176,7 +176,7 @@ class NonTraceableResultController extends RIResultController {
                 if (gridDoubleClick(e)) {
                     let rowData = e.data;
                     if (rowData && rowData.ncsn) {
-                        this.$state.go("app.nonconformance.ncidentification", { "ncsn": rowData.ncsn });
+                        this.$state.go("app.nonconformance.ncidentification", { "ncsn": rowData.ncsn, "stateToReturn": this.$state.current.name  });
                     }
                 } else {
                     this.domain.currentRINonTraceableResultRecord = e.data;
