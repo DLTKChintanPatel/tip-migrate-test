@@ -1,4 +1,4 @@
-// LINT_TAG 858CAD899B5024568B07E04F381D88DFC061D7CC3496D19E2A0393EEF6AEAABC
+// LINT_TAG E3940048080403DC25BFBD525923D5017A07E27EE477461679B8279ED608D9B0
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
@@ -810,6 +810,9 @@ class FmeIdentificationController extends FailureModeEffectsController {
                         this.showWarningMessage(data.message);
                     } else  if (data.itemMaster) {
                         this.partInfoFromItemMaster(data.itemMaster);
+                    } else {
+                        //Clear the part number associated fields when there is no valid pn record for the corresponding part number input
+                        this.partInfoFromItemMaster({});
                     }
                     this.dataModified();
                 });
