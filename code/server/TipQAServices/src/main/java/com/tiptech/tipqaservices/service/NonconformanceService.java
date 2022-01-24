@@ -1,4 +1,4 @@
-// LINT_TAG 689806A346DD6B85CAA99EB99EBEA895475D021EDECC1985B7C2D141D10221AE
+// LINT_TAG 91935B1056C126B6D7806EE067C279E92A49FB5C9E32E2B5418FFBABC0F2B52B
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2940,7 +2940,7 @@ public class NonconformanceService {
                 if(!isNull(element.getSerialNumber()) || !isNull(element.getDateCode()) || !isNull(element.getHeatCode()) || !isNull(element.getLotCode())){
                     boolean isNew = false;
                     NcSerialMaster serialRecord = nonconformanceDAO.getNcSerialMaster(element.getTransactSn(), element.getBusinessUnit());
-                    if (isNull(serialRecord)) {
+                    if (isNull(serialRecord) || element.getTransactSn() == 0) {
                         isNew = true;
                     }
                     if(isNew) {
@@ -3753,7 +3753,11 @@ public class NonconformanceService {
             for (TraceableElementDTO element: elements) {
                 if(!isNull(element.getSerialNumber()) || !isNull(element.getDateCode()) || !isNull(element.getHeatCode()) || !isNull(element.getLotCode())){
                     boolean isNew = false;
-                    NcSerialMaster serialRecord = ncSerialObjects.get(element.getTransactSn());
+                    NcSerialMaster serialRecord = null;
+
+                    if (element.getTransactSn() != 0) {
+                        serialRecord = ncSerialObjects.get(element.getTransactSn());
+                    }
 
                     if (isNull(serialRecord)) {
                         serialRecord = new NcSerialMaster();
