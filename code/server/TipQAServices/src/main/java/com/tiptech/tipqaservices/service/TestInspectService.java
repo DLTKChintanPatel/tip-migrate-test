@@ -1,4 +1,4 @@
-// LINT_TAG 1D32B0CDA0301080E1AC22CA007C6B22E7C00E06FDFCBC034CDAF84038646788
+// LINT_TAG 76F1C48BDEC842A5DB45AA17C8554B318D5A8DEAA9AB1C77AB972D4FE43E3865
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -953,10 +953,14 @@ public class TestInspectService {
         } else if(request.isIsCreating() && "SN_ASSIGNMENTS".equals(request.getFromScreen())) {
             gSerialAssignRec = gSerialAssignDAO.getGSerialAssignRecord(requestData.getSerialnum(), requestData.getPartNumber(), requestData.getBusinessUnit());
             if(!isNull(gSerialAssignRec)) {
-                response.setMessage("DUPLICATE_G_SERIAL_ASSIGN_EXIST");
+                response.setMessage("DUPLICATE_SERIAL_P");
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 return response;
             } else {
+                if(requestData.getSerialnum() == "" || requestData.getSerialnum() == null) {
+                    response.setMessage("PLEASE_SERIALNUM");
+                    return response;
+                }
                 List<GSerialAssign> gSnAssignList = gSerialAssignDAO.getGSerialAssignRecordBySn(requestData.getSerialnum(), requestData.getBusinessUnit());
                 if(gSnAssignList != null && gSnAssignList.size() > 0) {
                     response.setMessage("DUPLICATE_SN_EXIST");

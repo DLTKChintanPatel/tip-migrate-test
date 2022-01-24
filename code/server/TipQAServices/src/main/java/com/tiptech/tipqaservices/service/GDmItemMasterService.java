@@ -1,4 +1,4 @@
-// LINT_TAG 16CDC899579744D2C0533B0A8B95ECEE4F447B67624854438B713BE3E35D8D06
+// LINT_TAG 510EE0B5C47220E6DA611F50C48E34A2642BBA3B6BA105F3E8C847DEC3F120BE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -59,7 +59,7 @@ public class GDmItemMasterService {
 
         for (GDmItemMasterRel gDmItemMasterRelObj : req.getDmItemMasterRelList()) {
             GItemMaster gItemMaster  = StringHelper.isNullorEmpty(gDmItemMasterRelObj.getPartNumber()) ? null : gDmItemMasterDAO.getValidPartNumber(gDmItemMasterRelObj.getPartNumber(), businessUnits);
-            if (gItemMaster == null && !"O".equals(dmType.getPnValidate())) {
+            if (gItemMaster == null && !"O".equals(dmType.getPnValidate()) && !req.getWarningsAccepted()) {
                 response.setMessage("INVALID_PART_NUM");
                 return response;
             }

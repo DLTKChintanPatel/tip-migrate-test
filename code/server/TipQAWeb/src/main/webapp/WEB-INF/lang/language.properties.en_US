@@ -11302,4 +11302,12 @@ MANUFACTURING=Manufacturing
 NO_CHANGES_HAVE_BEEN_APPLIED_DO_YOU_WISH_TO_CONTINUE=No Changes have been applied. Do you wish to continue?
 
 
+PLEASE_ENTER_A_SEGMENT_NAME_BEFORE_CONTINUING = Please Enter a Segment Name before continuing.
+NEW_STATUS = NEW - New
+WP_STATUS = WP - Waiting Processing
+INACTIVE_RELATED_SEGMENT_EXISTS = Data Segment- %1% is currently inactive. Would you like to reactivate?
+UNSET_CA_LETTER = Unset CA Letter
+
 ############################### ALL NEW OR UPDATED PROPERTIES TO BE ADDED BELOW #########################
+
+

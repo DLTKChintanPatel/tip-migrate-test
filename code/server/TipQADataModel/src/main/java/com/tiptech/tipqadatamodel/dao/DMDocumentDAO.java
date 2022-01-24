@@ -1,4 +1,4 @@
-// LINT_TAG CB4202B47956B497679820806680E88BFA828203529A7A33863BE5AA539BE
+// LINT_TAG 1E756F98DE6833FA8F325026746B829D20FF57990DC2C59F5BB053F676285904
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2510,20 +2510,31 @@ public class DMDocumentDAO extends BaseDAO {
     public List<DmItemDTO> getDmItemList(long dmsn, List<String> businessUnitList) {
 
         StringBuilder sql = new StringBuilder(2048);
-        sql.append(" SELECT R.DMSN, R.PART_NUMBER, R.BUSINESS_UNIT, R.WHO_MODIFIED, R.DATE_MODIFIED, R.DMSN_BUSINESS_UNIT, R.G_DM_ITEM_MASTER_REL_PK, \n"
-                + " ITEM.PART_DESC, \n"
-                + " ITEM.DESIGN_AUTHORITY, \n"
-                + " ITEM.PART_CRITICALITY_CODE, \n"
-                + " ITEM.PART_GROUP, \n"
-                + " ITEM.PART_BUYER, \n"
-                + " ITEM.PART_PLANNER, \n"
-                + " ITEM.COMM_REF_NUM \n"
-                + " FROM G_DM_ITEM_MASTER_REL R, G_ITEM_MASTER ITEM \n"
-                + " WHERE     (R.PART_NUMBER = ITEM.PART_NUMBER) \n"
-                + " AND (ITEM.BUSINESS_UNIT IN (:businessUnitList)) \n"
-                + " AND (R.DMSN = :dmsn) \n"
-                + " AND (R.BUSINESS_UNIT IN (:businessUnitList)) \n"
-                + " ORDER BY R.PART_NUMBER ");
+        sql.append(" SELECT \n");
+        sql.append(" 	R.DMSN, \n");
+        sql.append(" 	R.PART_NUMBER, \n");
+        sql.append(" 	R.BUSINESS_UNIT, \n");
+        sql.append(" 	R.WHO_MODIFIED, \n");
+        sql.append(" 	R.DATE_MODIFIED, \n");
+        sql.append(" 	R.DMSN_BUSINESS_UNIT, \n");
+        sql.append(" 	R.G_DM_ITEM_MASTER_REL_PK, \n");
+        sql.append(" 	ITEM.PART_DESC, \n");
+        sql.append(" 	ITEM.DESIGN_AUTHORITY, \n");
+        sql.append(" 	ITEM.PART_CRITICALITY_CODE, \n");
+        sql.append(" 	ITEM.PART_GROUP, \n");
+        sql.append(" 	ITEM.PART_BUYER, \n");
+        sql.append(" 	ITEM.PART_PLANNER, \n");
+        sql.append(" 	ITEM.COMM_REF_NUM \n");
+        sql.append(" FROM \n");
+        sql.append(" 	G_DM_ITEM_MASTER_REL R \n");
+        sql.append(" LEFT JOIN G_ITEM_MASTER ITEM ON \n");
+        sql.append(" 	ITEM.PART_NUMBER = R.PART_NUMBER \n");
+        sql.append(" 	AND ITEM.BUSINESS_UNIT IN (:businessUnitList) \n");
+        sql.append(" WHERE \n");
+        sql.append(" 	R.DMSN = :dmsn \n");
+        sql.append(" 	AND R.BUSINESS_UNIT IN (:businessUnitList) \n");
+        sql.append(" ORDER BY \n");
+        sql.append(" 	R.PART_NUMBER \n");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
