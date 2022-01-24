@@ -26,10 +26,9 @@ copy /B TipQAWeb\target\TipQAWeb.war ..\product\TipQAWeb.war
 copy /B TipQAWeb\target\TipQAWeb_obf.war ..\product\TipQAWeb_obf.war
 copy TipQAWeb\target\obfuscateusage.txt ..\product\obfuscateusage.txt
 copy TipQAWeb\target\mappingfile.txt ..\product\mappingfile.txt
-copy /B TipQAWeb\target\TipQAWeb_obf.war ..\sqm_installer\sm_installation_root\TipQAWeb.war
+REM copy /B TipQAWeb\target\TipQAWeb_obf.war ..\sqm_installer\sm_installation_root\TipQAWeb.war
+copy /B TipQAWeb\target\TipQAWeb.war ..\sqm_installer\sm_installation_root\TipQAWeb.war
 
-Rem this is necessary because ant is not invoked.
-REM copy /B TipQAWeb\target\TipQAWeb.war ..\sqm_installer\sm_installation_root\TipQAWeb.war
 
 MKDIR ..\product\TipQAWeb\WEB-INF\database_scripts
 xcopy /s TipQAWeb\target\TipQAWeb\WEB-INF\database_scripts ..\product\TipQAWeb\WEB-INF\database_scripts
