@@ -1,4 +1,4 @@
-// LINT_TAG 153DBA3F46CFEFB48CA95FC4FC8DC1C914AF5111ADD8A061F0E015984D62A2A6
+// LINT_TAG 67601DDA2EF61B491D6BE054C6E88F74CB551BF3D7DFD0D07D06283F46B95F98
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -156,6 +156,28 @@ public class GAqlSampleDAO extends BaseDAO{
         }
     
         return list.get(0);
+    }
+
+    public GAqlSample getGAqlSampleWithBUList(List<String> busUnitList, BigDecimal aql, String planCode, String sampleCode, String planType) {
+        Session session = sessionFactory.getCurrentSession();
+
+        return getGAqlSampleWithBUList(session, busUnitList, aql, planCode, sampleCode, planType);
+    }
+
+    public GAqlSample getGAqlSampleWithBUList(Session session, List<String> busUnitList, BigDecimal aql, String planCode, String sampleCode, String planType) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", busUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planCode", planCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "sampleCode", sampleCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
+        if(StringUtils.isNotEmpty(planType)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "samplePlanType", planType));
+        }
+        if(aql != null) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "aql", aql));
+        }
+        List<GAqlSample> list = queryList(GAqlSample.class, conditions);
+        return list.size() > 0 ? list.get(0) : null;
     }
     
     public GAqlSampleExt getAqlExt(String businessUnitList, long gAqlSamplePk) {
