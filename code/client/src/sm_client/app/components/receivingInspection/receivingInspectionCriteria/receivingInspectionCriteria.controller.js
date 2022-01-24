@@ -1,4 +1,4 @@
-// LINT_TAG D3B61B06F9576E8A303FC70723716EA175F59B9C5D0F24AAD5FAE9DB04675F99
+// LINT_TAG C77FB5CE91D0853285ABEE1B0E335F0B4C4E222FB383461FF0AB8330C12D16E7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3689,6 +3689,10 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             this.domain.currentSelectedRICriteria.charDimensionProperties = charDimensionProperties;
             this.dataModified();
         }
+    }
+
+    noCriteriaRecord() {
+        return this.domain.actualCriteriaGridData.length <= 0;
     }
 }
 
