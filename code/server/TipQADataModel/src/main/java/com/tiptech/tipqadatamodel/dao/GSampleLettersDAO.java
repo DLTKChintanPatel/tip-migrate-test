@@ -1,4 +1,4 @@
-// LINT_TAG DBB25D6594E605DD589BC5767E2558F07B8CF8BE4748B7A98BBD3F56317FCB8
+// LINT_TAG F64370D7F3D6C9C07DCB8DF8248F50C7F440303B1A8B80DBB211EB6A3A5358D4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -33,19 +33,19 @@ public class GSampleLettersDAO extends BaseDAO{
     @Autowired
     private SessionFactory sessionFactory;
     
-    public List<GSampleLetters> getGSampleLettersList(String busUnit, String inspectLevel) {
+    public List<GSampleLetters> getGSampleLettersList(List<String> busUnitList, String inspectLevel) {
         Session session = sessionFactory.getCurrentSession();
 
-        return getGSampleLettersList(session, busUnit, inspectLevel);
+        return getGSampleLettersList(session, busUnitList, inspectLevel);
     }
 
-    public List<GSampleLetters> getGSampleLettersList(Session session, String busUnit, String inspectLevel) {
+    public List<GSampleLetters> getGSampleLettersList(Session session, List<String> busUnitList, String inspectLevel) {
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<GSampleLetters> criteria = builder.createQuery(GSampleLetters.class);
         Root<GSampleLetters> root = criteria.from(GSampleLetters.class);
 
         criteria.select(root).where(
-                builder.equal(root.get("businessUnit"), busUnit),
+                builder.in(root.get("businessUnit")).value(busUnitList),
                 builder.equal(root.get("inspectionLevel"), inspectLevel),
                 builder.equal(root.get("rStatus"), "A")
         );
