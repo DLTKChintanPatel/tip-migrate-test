@@ -1,4 +1,4 @@
-// LINT_TAG 61D1724272E488C51997256F652EC163BBB66B6B9D6E1F0CA4ADE1ADE50290C0
+// LINT_TAG 6C05E3EA762F3F1C554761C9829E8A15FE3CD508A8D57EEDD6CE21F7D191D583
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -179,6 +179,8 @@ class ncClosureController extends NonconformanceController {
     updateNcType(scope) {
         let self = scope;
         self.updateCustomElementValidations(self);
+        self.nctypesetupdomain.createNewDisable = true;
+        self.nctypesetupdomain.deleteDisable = true;
         self.nctypesetupdomain.saveDataDisable = false;
     }
 

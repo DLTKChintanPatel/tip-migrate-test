@@ -1,4 +1,4 @@
-// LINT_TAG 1774DC8267FCD9AFC2ADFDF7C65044E2DCD0C111D6244B0F29132FBFDA4DDFA5
+// LINT_TAG 8993D57A12890EF124198B9FA174BDA05D0E5E56BEE40972C08CD3DF6E2AFB06
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -3599,12 +3599,14 @@ class NonconformanceController extends ComponentController {
 
     updateCustomElementValidations(self) {
         let tmpNCDrawerView = self.originalNCDrawerView;
-        let ncDrawerViewDiff = tmpNCDrawerView.filter(x => !self.NCDrawerView.includes(x));
-        ncDrawerViewDiff.forEach(diffRecord => {
-            if (diffRecord.elementType == "dropdown" && diffRecord.isCustomElement) {
-                self.isCustomElementUpdated = true;
-            }
-        });
+        if (tmpNCDrawerView) {
+            let ncDrawerViewDiff = tmpNCDrawerView.filter(x => !self.NCDrawerView.includes(x));
+            ncDrawerViewDiff.forEach(diffRecord => {
+                if (diffRecord.elementType == "dropdown" && diffRecord.isCustomElement) {
+                    self.isCustomElementUpdated = true;
+                }
+            });
+        }
         self.originalNCDrawerView = [];
         self.NCDrawerView.forEach(drawerRecord => {
             self.originalNCDrawerView.push(drawerRecord);
