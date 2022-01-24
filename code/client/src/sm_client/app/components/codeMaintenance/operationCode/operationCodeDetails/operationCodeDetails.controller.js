@@ -104,13 +104,7 @@ class OperationCodeDetailsController extends OperationCodeController {
         this.clonedRequiredToolList = [];
         this.operationRecord = this.domain.currentSelectedOperationRecord ? this.domain.currentSelectedOperationRecord : {};
         this.requiredToolChanged(false);
-        if (this.operationRecord && this.operationRecord.commonOperation) {
-            this.operationRecord.commonOperation = this.operationRecord.commonOperation == 'T' ? true : false;
-        }
-
-        if (this.operationRecord && this.operationRecord.cloneAssociatedSpecInst) {
-            this.operationRecord.cloneAssociatedSpecInst = this.operationRecord.cloneAssociatedSpecInst == 'T' ? true : false;
-        }
+        
 
         if (this.operationRecord && this.operationRecord.allowEditPieceLevelData) {
             this.operationRecord.allowEditPieceLevelData = this.operationRecord.allowEditPieceLevelData == 'T' ? true : false;
@@ -263,8 +257,8 @@ class OperationCodeDetailsController extends OperationCodeController {
         && !this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)
         && this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber != null ? "NEW" : "APPROVED";
 
-        this.operationRecord.commonOperation = false;
-        this.operationRecord.cloneAssociatedSpecInst = true;
+        this.operationRecord.commonOperation = "F";
+        this.operationRecord.cloneAssociatedSpecInst = "T";
         this.operationRecord.allowEditPieceLevelData = false;
 
         this.operationRecord.planNumber = this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")
@@ -603,8 +597,6 @@ class OperationCodeDetailsController extends OperationCodeController {
                 angular.element( "#operationCodeDetailsWarningModal" ).modal( "show" );
             } else {
                 if ( this.isDataModified ) {
-                    this.operationRecord.commonOperation = this.operationRecord.commonOperation == false ? "F" : "T";
-                    this.operationRecord.cloneAssociatedSpecInst = this.operationRecord.cloneAssociatedSpecInst == false ? "F" : "T";
                     this.operationRecord.allowEditPieceLevelData = this.operationRecord.allowEditPieceLevelData == false ? "F" : "T";
                     this.operationRecord.reqSfeWitness = this.operationRecord.reqSfeWitness ? this.operationRecord.reqSfeWitness : "N";
                     this.operationRecord.operationCode = this.operationRecord.operationCode.toUpperCase();
@@ -625,8 +617,6 @@ class OperationCodeDetailsController extends OperationCodeController {
                             angular.element( "#operationCodeDetailsWarningModal" ).modal( "show" );
                         } else {
                             this.operationRecord = data.operationRecord;
-                            this.operationRecord.commonOperation = data.operationRecord.commonOperation == 'T' ? true : false;
-                            this.operationRecord.cloneAssociatedSpecInst = data.operationRecord.cloneAssociatedSpecInst == 'T' ? true : false;
                             this.operationRecord.allowEditPieceLevelData = data.operationRecord.allowEditPieceLevelData == 'T' ? true : false;
                             this.dateModified = this.operationRecord.dateModified ? this.dateToFrmtDateDetailedWithoutAmPm( this.operationRecord.dateModified ) : null;
                             this.updateOperationCodeGridData();

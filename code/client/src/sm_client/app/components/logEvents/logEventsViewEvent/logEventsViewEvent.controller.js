@@ -1,4 +1,4 @@
-// LINT_TAG D397479C92AF701C2E8759A0D0E03B22BF9F5E20477C09461F0CC849C2241DDC
+// LINT_TAG 9620DFBC1BE11246A14A86762BCE04DB6B0EFA517AD95DBBF5E13296C6515DDC
 'use strict';
 import $log from 'hlog';
 import LogEventsController from '../logEvents.controller';
@@ -188,6 +188,9 @@ class LogEventsViewEventController extends LogEventsController {
 
         if (this.isFromUIConfig) {
             elementToView.isRequiredIconVisible = true;
+            if (this.domain.viewOnly) {
+                elementToView.isValidationIconDisabled = true;
+            }
             elementToView.forceRequired = elementToView.isRequired;
             elementToView.typeCodeSetup = true;
             elementToView.typeCodeChangeEvent = () => {

@@ -1,4 +1,4 @@
-// LINT_TAG 502E26482566CDE9859AB87BB3DF5C318EF6096D3CADBD1B1256CAE1F3F5C5B
+// LINT_TAG 490E91FFC2909089E8EE8BB6159351A68EFBB0070CD2EE3BC9460E928BD298B4
 'use strict';
 import $log from 'hlog';
 import RskTypeController from '../rskType.controller';
@@ -80,6 +80,7 @@ class RskTypeListController extends RskTypeController {
                     });
                     this.domain.rskTypeGridOriginalData = angular.copy(dateModifiedData);
                     this.domain.rskTypeGridData = angular.copy(dateModifiedData);
+                    this.domain.queryBusinessUnit = this.userData.businessUnit;
                     this.activate();
                 } else {
                     this.domain.rskTypeGridData = [];

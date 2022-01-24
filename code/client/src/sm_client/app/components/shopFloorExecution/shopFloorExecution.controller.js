@@ -1,4 +1,4 @@
-// LINT_TAG 3C6A7D15650BD7CBE458E2E1D8CAF27B347AB0C3246888CCE652BA8448E6506F
+// LINT_TAG 483FF511694A9305EB55C291FBD6E96E53ECD2C625EF1072C86BE93940C2BD0C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3712,7 +3712,9 @@ class ShopFloorExecutionController extends ComponentController {
         $log.info('New Tool entered. ', newTool);
         //Save to database
         return this.saveTool(newTool).then(result => {
-            if (result.sfeToolUsageDTO) {
+            if (result.message) {
+                this.domain.messageDialogBoxService.show(this.getVariMessage(result.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (result.sfeToolUsageDTO) {
                 shopToolsGridData.push(result.sfeToolUsageDTO);
                 this.reqToolSatisfied();
             }
@@ -6304,7 +6306,7 @@ class ShopFloorExecutionController extends ComponentController {
                     this.customDataCaptureView[i].isRequired = (!this.isNullOrEmpty(this.customDataCaptureView[i].isRequired) && (this.customDataCaptureView[i].isRequired === "T"
                     || this.customDataCaptureView[i].isRequired == true)) ? true : false;
                     this.customDataCaptureView[i].mruCapable = this.customDataCaptureView[i].mruCapable === "T" ? true : false;
-                    if (this.domain.sfeViewOnly || this.recordIsViewOnly) {
+                    if (this.domain.sfeViewOnly || this.recordIsViewOnly || this.priorStepIncomplete()) {
                         this.customDataCaptureView[i].isReadOnly = true;
                     } else {
                         this.customDataCaptureView[i].isReadOnly = false;
@@ -9963,6 +9965,11 @@ class ShopFloorExecutionController extends ComponentController {
     priorStepIncompleteForSingleQtyWO() {
         let failedOpList = this.getIncompleteOperationsList();
         return this.domain.selectedWorkOrderData.orderQty == 1 && failedOpList && failedOpList.length > 0;
+    }
+
+    priorStepIncomplete() {
+        let failedOpList = this.getIncompleteOperationsList(null, true);
+        return failedOpList && failedOpList.length > 0;
     }
 
     priorStepOrdersIncomplete(groupManagementInfo, completeAll) {
@@ -14260,7 +14267,8 @@ class ShopFloorExecutionController extends ComponentController {
 
     disableSaveDataCollection() {
         return this.domain.sfeViewOnly || this.objectIsEmpty(this.domain.currentSelectedBatch) || (!this.isCustomElementEdited
-            && !this.domain.isBatchRecordEdited) || this.domain.currentSelectedBatch.status == 'C' || this.domain.batchLockedByOther;
+            && !this.domain.isBatchRecordEdited) || this.domain.currentSelectedBatch.status == 'C' || this.domain.batchLockedByOther
+            || this.priorStepIncomplete();
     }
 
     disableSelectSerialOp() {
@@ -19070,7 +19078,7 @@ class ShopFloorExecutionController extends ComponentController {
     preventPriorCheckOnCustomElement() {
         let self = this;
         this.timeout(() => {
-            if (self.priorStepOrdersIncomplete() && self.isCustomElementEdited) {
+            if (self.priorStepOrdersIncomplete(null, true) && self.isCustomElementEdited) {
                 self.cancelCustomElementsData();
             }
         }, 300);

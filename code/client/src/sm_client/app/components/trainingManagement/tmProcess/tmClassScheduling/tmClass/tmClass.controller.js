@@ -72,7 +72,7 @@ class TmClassController extends TmClassSchedulingController {
         } );
 
         $scope.$on( '$stateChangeStart', function ( event ) {
-            if ( self.domain.recordEdited && !self.domain.newRecord) {
+            if ( self.domain.recordEdited) {
                 event.preventDefault();
                 self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
                 angular.element('#warningMessTmClass').modal('show');

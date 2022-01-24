@@ -213,8 +213,6 @@ class OperationCustomDataCaptureController extends OperationCodeController {
     saveOperationData() {
         if (this.operationRecord && this.operationRecord.operationCode) {
             if (!this.objectIsEmpty(this.domain.currentSelectedOperationRecord) && !!this.domain.currentSelectedOperationRecord.businessUnit) {
-                this.operationRecord.commonOperation = this.operationRecord.commonOperation == false ? "F" : "T";
-                this.operationRecord.cloneAssociatedSpecInst = this.operationRecord.cloneAssociatedSpecInst == false ? "F" : "T";
                 this.operationRecord.reqSfeWitness = this.operationRecord.reqSfeWitness ? this.operationRecord.reqSfeWitness : "N";
                 this.operationRecord.allowEditPieceLevelData = this.operationRecord.allowEditPieceLevelData == true ? "T" : "F";
                 this.operationRecord.operationCode = this.operationRecord.operationCode.toUpperCase();
@@ -235,8 +233,6 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                         angular.element("#operationCustomDataCaptureWarningModal").modal("show");
                     } else {
                         this.operationRecord = data.operationRecord;
-                        this.operationRecord.commonOperation = data.operationRecord.commonOperation == 'T' ? true : false;
-                        this.operationRecord.cloneAssociatedSpecInst = data.operationRecord.cloneAssociatedSpecInst == 'T' ? true : false;
                         this.operationRecord.allowEditPieceLevelData = data.operationRecord.allowEditPieceLevelData == 'T' ? true : false;
                         this.dateModified = this.operationRecord.dateModified ? this.dateToFrmtDateDetailedWithoutAmPm(this.operationRecord.dateModified) : null;
                         this.requiredToolsList = data.requiredToolsList;

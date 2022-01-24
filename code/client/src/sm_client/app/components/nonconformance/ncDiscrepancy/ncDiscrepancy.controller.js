@@ -1,4 +1,4 @@
-// LINT_TAG 1AF49919327F2BBED13AD442D11451708F62A8730A8E1E130ADC9984D4F7E060
+// LINT_TAG DB2261A2E804B1540FBC554E207F460DF3174F346DD64F44B2F56D9C77D25C17
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1263,6 +1263,8 @@ class ncDiscrepancyController extends NonconformanceController {
         self.ncType.lockDispSnFld = self.lookUpUIElementById.dispPnSn.isLocked ? "T" : "F";
         self.ncType.dispRefDesigValidate = self.lookUpUIElementById.referenceDesignator.validationType;
         self.ncType.forceReferenceDesig = self.lookUpUIElementById.referenceDesignator.forceRequired ? "T" : "F";
+        self.nctypesetupdomain.createNewDisable = true;
+        self.nctypesetupdomain.deleteDisable = true;
         self.nctypesetupdomain.saveDataDisable = false;
     }
 
