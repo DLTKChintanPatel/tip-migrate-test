@@ -1,4 +1,4 @@
-// LINT_TAG AB99F802B951ACFFA699BAAA288E9ADE46CA0D5918F9C4EAE9A835E575C9394B
+// LINT_TAG AEA93E0F1C40E5DAD25C793E984CC6A8F9035D4B7DFC55204448F821EF9D1071
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -938,7 +938,7 @@ public class RiRecordDAO extends BaseDAO{
                 + nameSpacewithDot + "DATE_SOURCE_INSP_DUE";
     }
 
-    public Boolean receiverPreviouslyCombined(String receiverNum, String businessUnit, String hostOrderNumber, boolean isFromOracle) {
+    public Boolean receiverPreviouslyCombined(String receiverNum, String businessUnit, String hostOrderNumber) {
         Boolean response;
         if ( isNullorEmpty(hostOrderNumber) ) {
             response = false;
@@ -953,18 +953,10 @@ public class RiRecordDAO extends BaseDAO{
                     + " AND SR.BUSINESS_UNIT = :BUSINESS_UNIT \n"
                     + " AND SR.HOST_ORDER_NUMBER = :HOST_ORDER_NUMBER \n" );
 
-            if(!isFromOracle) {
-                sql.append(" AND RI.RECEIVER_NUM = :RECEIVER_NUM ");
-            }
-
             Session session = sessionFactory.getCurrentSession();
             SQLQuery query = session.createSQLQuery(sql.toString());
             query.setParameter("BUSINESS_UNIT", businessUnit);
             query.setParameter("HOST_ORDER_NUMBER", hostOrderNumber);
-
-            if(!isFromOracle) {
-                query.setParameter("RECEIVER_NUM", receiverNum);
-            }
 
             List<Object[]> resultList = query.list();
             response = !resultList.isEmpty();

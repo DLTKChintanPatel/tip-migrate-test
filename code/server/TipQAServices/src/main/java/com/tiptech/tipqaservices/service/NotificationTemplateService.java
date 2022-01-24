@@ -1,4 +1,4 @@
-// LINT_TAG 97BE5AEA1F75D78568C4B3057CB0F18056D502E47C42EE124E73EE516B2AB188
+// LINT_TAG 5789D4AF90E5A378444434C63CE25AFB691C1278C30B7F87A71537460DF2B23C
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -3922,7 +3922,13 @@ public class NotificationTemplateService {
             if (notificationTemplateDb != null) {
                 BeanUtils.copyProperties(notificationTemplateDb, notificationTemplate);
             } else {
-                notificationTemplate = null;
+                notificationTemplate.setBusinessUnit(apqRecord.getBusinessUnit());
+                notificationTemplate.setContent("");
+                notificationTemplate.setContentText("");
+                notificationTemplate.setFromEmail("SMTP_USERNAME");
+                notificationTemplate.setModuleType("APQ");
+                notificationTemplate.setSubject(escalation ? "APQ Escalation" : "APQ Notification");
+                notificationTemplate.setDescription("Template Not Found");
             }
 
             Map<String, String> emailByLogin = new HashMap<>();
@@ -5272,31 +5278,32 @@ public class NotificationTemplateService {
         Boolean response = false;
 
         AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(viewAllocationDTO.getBusinessUnit(), "CRONS", "EMAIL", "CRONS");
-        TEmailOptions emailOptions = new TEmailOptions();
+
         if (agentInfo != null && agentInfo.getAgentOptions() != null && agentInfo.getAgentOptions().tEmailOptions != null) {
-            emailOptions = agentInfo.getAgentOptions().tEmailOptions;
-        }
+            TEmailOptions emailOptions = agentInfo.getAgentOptions().tEmailOptions;
 
-        String templateDescription = conditionalFormat.getNotifiTemplt();
-        List<String> businessUnitList = new ArrayList<>();
-        businessUnitList.add(EnumTypes.COMMON_BUSINESS_UNITS.UNSPECIFIC_BU.getValue()); //hard coded bu of "???" as conditional-format notification template is not bu specific
-        GNotificationTemplate notificationTemplate = notificationTemplateDAO.getNotificationTemplate(templateDescription,
-                EnumTypes.CONDITIONAL_FORMAT_MODULE_NAMES.CONDITIONAL_FORMAT_EMAIL_TEMPLATE_MODULE_TYPE.getValue(), businessUnitList);
-        if (notificationTemplate == null) {
-            notificationTemplate = getTemplateNotFound(viewAllocationDTO.getBusinessUnit());
-        }
-        populateTemplateFieldsForTCMViewAllocation(notificationTemplate, viewAllocationDTO, emailOptions);
 
-        Date today = dateUtils.getCurrentUTCDate();
-        List<String> toEmails = new ArrayList<>();
-        AcIds acIds = businessUnitDAO.getAcIds(toLoginId);
-        if (acIds != null && acIds.getEmail() != null && acIds.getEmail() != null && !acIds.getEmail().trim().isEmpty()) {
-            toEmails.add(acIds.getEmail());
-            GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, acIds, toEmails, today, false);
-            emailMsg.setMessageType(conditionalFormat.getModuleType());
-            response = sendEmailAndInsertLogEmail(emailMsg, today,
-                    getEmailErrorTextHeader(templateDescription, "Conditional Format", conditionalFormat.getFormatName(), acIds.getLoginid()),
-                    getEmailSuccessfulMessage(templateDescription, "Conditional Format", conditionalFormat.getFormatName(), acIds.getLoginid()), emailOptions);
+            String templateDescription = conditionalFormat.getNotifiTemplt();
+            List<String> businessUnitList = new ArrayList<>();
+            businessUnitList.add(EnumTypes.COMMON_BUSINESS_UNITS.UNSPECIFIC_BU.getValue()); //hard coded bu of "???" as conditional-format notification template is not bu specific
+            GNotificationTemplate notificationTemplate = notificationTemplateDAO.getNotificationTemplate(templateDescription,
+                    EnumTypes.CONDITIONAL_FORMAT_MODULE_NAMES.CONDITIONAL_FORMAT_EMAIL_TEMPLATE_MODULE_TYPE.getValue(), businessUnitList);
+            if (notificationTemplate == null) {
+                notificationTemplate = getTemplateNotFound(viewAllocationDTO.getBusinessUnit());
+            }
+            populateTemplateFieldsForTCMViewAllocation(notificationTemplate, viewAllocationDTO, emailOptions);
+
+            Date today = dateUtils.getCurrentUTCDate();
+            List<String> toEmails = new ArrayList<>();
+            AcIds acIds = businessUnitDAO.getAcIds(toLoginId);
+            if (acIds != null && acIds.getEmail() != null && acIds.getEmail() != null && !acIds.getEmail().trim().isEmpty()) {
+                toEmails.add(acIds.getEmail());
+                GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, acIds, toEmails, today, false);
+                emailMsg.setMessageType(conditionalFormat.getModuleType());
+                response = sendEmailAndInsertLogEmail(emailMsg, today,
+                        getEmailErrorTextHeader(templateDescription, "Conditional Format", conditionalFormat.getFormatName(), acIds.getLoginid()),
+                        getEmailSuccessfulMessage(templateDescription, "Conditional Format", conditionalFormat.getFormatName(), acIds.getLoginid()), emailOptions);
+            }
         }
         
         return response;

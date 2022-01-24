@@ -1,4 +1,4 @@
-// LINT_TAG 580B0E94892C67900F85B048FE31A5179AB7F8734B5A307AFB40B3BAD66A6D6D
+// LINT_TAG 7C40B32A6B492EA21D9C1DC95103F76E528422057719BA08040F01A070E1BCCF
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -109,7 +109,11 @@ public class InterfaceAgentNotificationService {
 
     private String populateValues(String text, GInterfaceProfile interfaceProfile, AgentInfoDTO agentInfo, boolean isSubject) {
         text = text.replace(generateKeyForFields(isSubject, "INTERFACE_PROFILE"), interfaceProfile.getProfileName());
-        text = text.replace(generateKeyForFields(isSubject, "AGENT_NAME"), agentInfo.getAgentType());
+        if (("Contract").equals(agentInfo.getAgentType())) {
+            text = text.replace(generateKeyForFields(isSubject, "AGENT_NAME"), "Project");
+        } else {
+            text = text.replace(generateKeyForFields(isSubject, "AGENT_NAME"), agentInfo.getAgentType());
+        }
         text = text.replace(generateKeyForFields(isSubject, "AGENT_STATUS"), agentInfo.getAgentStatus());
         text = text.replace(generateKeyForFields(isSubject, "TRANS_TYPE"), "E");
         return text;

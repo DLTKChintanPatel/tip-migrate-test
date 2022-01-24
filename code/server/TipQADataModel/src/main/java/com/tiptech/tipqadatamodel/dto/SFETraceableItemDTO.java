@@ -1,4 +1,4 @@
-// LINT_TAG 64305F52549F4A43D46702E3D78A15FB2097C83E5657D5567B2AF981487AC49
+// LINT_TAG 5DE5BF7CDF4678C553AE6912784F1CC12A2AA5ED7F471DC5C69EEC345E147BE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -78,6 +78,7 @@ public class SFETraceableItemDTO {
     private String partFamily;
     private long planNumber;
     private long planRevision;
+    private String businessUnit;
 
     public SFETraceableItemDTO () {
     }
@@ -504,5 +505,13 @@ public class SFETraceableItemDTO {
 
     public void setPlanRevision(long planRevision) {
         this.planRevision = planRevision;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
     }
 }

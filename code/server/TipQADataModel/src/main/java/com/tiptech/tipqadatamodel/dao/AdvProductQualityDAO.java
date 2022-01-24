@@ -1,4 +1,4 @@
-// LINT_TAG A7A0EC2B7B5B250481737929CE3562EB89FFEC5562A2874689246FE4FF7951CF
+// LINT_TAG 67F707C418FD0CB6E0F762061F1DC442D7E73009F6A0F234083BAA2DC200F521
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ApqAging;
@@ -139,7 +139,7 @@ public class AdvProductQualityDAO extends BaseDAO {
                 sql.append("    APQ_TASK_PLAN.IS_HEADER, \n");
                 sql.append("    APQ_TASK_PLAN.PERCENT_COMPLETE, \n");
                 sql.append("    APQ_TASK_PLAN.SCHEDULED_START_DATE, \n");
-                sql.append("    APQ_TASK_PLAN.RISK_ASSESSMENT_LEVEL AS TASK_PLAN_RISK_ASSESSMENT_LEVEL, \n");
+                sql.append("    APQ_TASK_PLAN.RISK_ASSESSMENT_LEVEL AS TSK_PLN_RSK_ASSESSMENT_LVL, \n");
                 sql.append("    APQ_TASK_PLAN.DAYS_REQUIRED, \n");
                 sql.append("    APQ_TASK_PLAN.SCHEDULE_STATUS TASK_PLAN_SCHEDULE_STATUS \n");
             }
