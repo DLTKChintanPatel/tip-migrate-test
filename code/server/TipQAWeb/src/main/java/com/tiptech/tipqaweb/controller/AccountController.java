@@ -1,4 +1,4 @@
-// LINT_TAG 5784959380243D72D6A21AF15BDC17E4C2E9D341AC1E2B081520BB5BE47F4A7B
+// LINT_TAG B8246D7C762DF810EADC5C8BC782CBE36533F73B578BA4624485754BF5EEE53
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -60,7 +60,7 @@ public class AccountController {
     AccessControlService accessControlService;
 
     @RequestMapping(value = "/getloginidqueryresult", method = RequestMethod.PUT)
-    LoginIdQueryResponseDTO getLoginIdQueryResult(@RequestBody LoginIdQueryRequestDTO request) {
+    public LoginIdQueryResponseDTO getLoginIdQueryResult(@RequestBody LoginIdQueryRequestDTO request) {
         LoginIdQueryResponseDTO response = null;
         try {
             response = accessControlService.getLoginIdQueryResult(request);
@@ -75,7 +75,7 @@ public class AccountController {
     }
 
     @RequestMapping(value = "/getLoginIdSupplierAccess", method = RequestMethod.PUT)
-    LoginIdSupplierAccessResponseDTO getLoginIdSupplierAccess(@RequestBody BaseLoginIdRequestDTO request) {
+    public LoginIdSupplierAccessResponseDTO getLoginIdSupplierAccess(@RequestBody BaseLoginIdRequestDTO request) {
         LoginIdSupplierAccessResponseDTO response = null;
         try {
             response = accessControlService.getLoginIdSupplierAccess(request);
@@ -90,7 +90,7 @@ public class AccountController {
     }
 
     @RequestMapping(value = "/saveOrUpdateLoginIdSupplierAccess", method = RequestMethod.PUT)
-    SaveOrUpdateLoginIdSupplierAccessResponseDTO saveOrUpdateLoginIdSupplierAccess(@RequestBody SaveOrUpdateLoginIdSupplierAccessRequestDTO request) {
+    public SaveOrUpdateLoginIdSupplierAccessResponseDTO saveOrUpdateLoginIdSupplierAccess(@RequestBody SaveOrUpdateLoginIdSupplierAccessRequestDTO request) {
         SaveOrUpdateLoginIdSupplierAccessResponseDTO response = null;
         try {
             response = accessControlService.saveOrUpdateLoginIdSupplierAccess(request);
@@ -105,7 +105,7 @@ public class AccountController {
     }
 
     @RequestMapping(value = "/deleteLoginIdSupplierAccess", method = RequestMethod.PUT)
-    DeleteLoginIdSupplierAccessResponseDTO deleteLoginIdSupplierAccess
+    public DeleteLoginIdSupplierAccessResponseDTO deleteLoginIdSupplierAccess
             (@RequestBody DeleteLoginIdSupplierAccessRequestDTO request) {
         DeleteLoginIdSupplierAccessResponseDTO response = null;
         try {
@@ -120,7 +120,7 @@ public class AccountController {
     }
 
     @RequestMapping(value = "/getLoginIdSupplierAccessAuditTrail", method = RequestMethod.PUT)
-    LoginIdSupplierAccessHistoryResponseDTO getLoginIdSupplierAccessAuditTrail
+    public LoginIdSupplierAccessHistoryResponseDTO getLoginIdSupplierAccessAuditTrail
             (@RequestBody LoginIdSupplierAccessHistoryRequestDTO request) {
         LoginIdSupplierAccessHistoryResponseDTO response = null;
         try {
@@ -136,7 +136,7 @@ public class AccountController {
     }
 
     @RequestMapping(value = "/getLoginIdSupplierAccessAllBusinessUnits", method = RequestMethod.PUT)
-    LoginIdSupplierAccessAllBusinessUnitsResponseDTO getLoginIdSupplierAccessAllBusinessUnits
+    public LoginIdSupplierAccessAllBusinessUnitsResponseDTO getLoginIdSupplierAccessAllBusinessUnits
             (@RequestBody LoginIdSupplierAccessAllBusinessUnitsRequestDTO request) {
         LoginIdSupplierAccessAllBusinessUnitsResponseDTO response = null;
         try {
@@ -152,7 +152,7 @@ public class AccountController {
     }
 
     @RequestMapping(value = "/setDefaultLoginIdSupplierAccess", method = RequestMethod.PUT)
-    BaseDTO setDefaultLoginIdSupplierAccess
+    public BaseDTO setDefaultLoginIdSupplierAccess
             (@RequestBody SetDefaultLoginIdSupplierAccessRequestDTO request) {
         BaseDTO response = null;
         try {
@@ -168,7 +168,7 @@ public class AccountController {
     }
             
     @RequestMapping(value = "/massUpdateAcIdBum", method = RequestMethod.PUT)
-    BaseDTO massUpdateAcIdsBum(@RequestBody LoginIdMassUpdateRequestDTO request) {
+    public BaseDTO massUpdateAcIdsBum(@RequestBody LoginIdMassUpdateRequestDTO request) {
         BaseDTO response = null;
         try {
             accessControlService.massUpdateAcIdsBum(request);
@@ -183,7 +183,7 @@ public class AccountController {
     }
 
     @RequestMapping(value = "/getLoginIdSecurityGroupListAllBusinessUnitsData", method = RequestMethod.PUT)
-    SecurityGroupAllBusinessUnitResponseDTO getLoginIdSecurityGroupListAllBusinessUnitsData(@RequestBody SecurityGroupAllBusinessUnitsRequestDTO request) {
+    public SecurityGroupAllBusinessUnitResponseDTO getLoginIdSecurityGroupListAllBusinessUnitsData(@RequestBody SecurityGroupAllBusinessUnitsRequestDTO request) {
         SecurityGroupAllBusinessUnitResponseDTO response = null;
         try {
             response = accessControlService.getLoginIdSecurityGroupListAllBusinessUnitsData(request);
@@ -198,7 +198,7 @@ public class AccountController {
     }
 
     @RequestMapping(value = "/getLoginIdSecurityGroupListAuditTrailData", method = RequestMethod.PUT)
-    SecurityGroupAuditTrailResponseDTO getLoginIdSecurityGroupListAuditTrailData(@RequestBody LoginIdSecurityGroupListRequestDTO request) {
+    public SecurityGroupAuditTrailResponseDTO getLoginIdSecurityGroupListAuditTrailData(@RequestBody LoginIdSecurityGroupListRequestDTO request) {
         SecurityGroupAuditTrailResponseDTO response = null;
         try {
             response = accessControlService.getLoginIdSecurityGroupListAuditTrailData(request);
@@ -213,7 +213,7 @@ public class AccountController {
     }
 
     @RequestMapping(value = "/getLoginIdSecurityGroupListData", method = RequestMethod.PUT)
-    LoginIdSecurityGroupListResponseDTO getLoginIdSecurityGroupListData(@RequestBody LoginIdSecurityGroupListRequestDTO request) {
+    public LoginIdSecurityGroupListResponseDTO getLoginIdSecurityGroupListData(@RequestBody LoginIdSecurityGroupListRequestDTO request) {
         LoginIdSecurityGroupListResponseDTO response = null;
         try {
             response = accessControlService.getLoginIdSecurityGroupListData(request);
@@ -228,7 +228,7 @@ public class AccountController {
     }
 
     @RequestMapping(value = "/saveLoginIdSecurityGroupListData", method = RequestMethod.PUT)
-    SaveLoginIdSecurityGroupListResponseDTO saveLoginIdSecurityGroupListData(@RequestBody SaveLoginIdSecurityGroupRequest request) {
+    public SaveLoginIdSecurityGroupListResponseDTO saveLoginIdSecurityGroupListData(@RequestBody SaveLoginIdSecurityGroupRequest request) {
         SaveLoginIdSecurityGroupListResponseDTO response = null;
         try {
             response = accessControlService.saveLoginIdSecurityGroupListData(request);
@@ -243,7 +243,7 @@ public class AccountController {
     }
 
     @RequestMapping(value = "getLoginIdExportLicenseList", method = RequestMethod.PUT)
-    LoginIdExportLicenseResponseDTO getLoginIdExportLicenseList(@RequestBody BaseLoginIdRequestDTO request) {
+    public LoginIdExportLicenseResponseDTO getLoginIdExportLicenseList(@RequestBody BaseLoginIdRequestDTO request) {
         LoginIdExportLicenseResponseDTO response = null;
         try {
             response = accessControlService.getLoginIdExportLicenseList(request);
@@ -257,7 +257,7 @@ public class AccountController {
     }
 
     @RequestMapping(value = "/getloginiddata", method = RequestMethod.PUT)
-    LoginIdResponseDTO getLoginIdData(@RequestBody LoginIdRequestDTO request) {
+    public LoginIdResponseDTO getLoginIdData(@RequestBody LoginIdRequestDTO request) {
         LoginIdResponseDTO response = null;
         try {
             response = accessControlService.getLoginIdData(request);
@@ -271,7 +271,7 @@ public class AccountController {
     }
     
     @RequestMapping(value = "/saveorupdateloginid", method = RequestMethod.PUT)
-    SaveLoginIdResponseDTO saveOrUpdateLoginId(@RequestBody SaveLoginIdRequestDTO request) {
+    public SaveLoginIdResponseDTO saveOrUpdateLoginId(@RequestBody SaveLoginIdRequestDTO request) {
         SaveLoginIdResponseDTO response = null;
         try {
             response = accessControlService.saveOrUpdateLoginId(request);
@@ -285,7 +285,7 @@ public class AccountController {
     }
     
     @RequestMapping(value = "/activateOrDeleteLoginId", method = RequestMethod.PUT)
-    LoginIdResponseDTO activateOrDeleteLoginId(@RequestBody DeleteLoginIdRequestDTO request) {
+    public LoginIdResponseDTO activateOrDeleteLoginId(@RequestBody DeleteLoginIdRequestDTO request) {
         LoginIdResponseDTO response = null;
         try {
             response = accessControlService.activateOrDeleteLoginId(request);
@@ -299,7 +299,7 @@ public class AccountController {
     }
     
     @RequestMapping(value = "/clearfailedlogincount", method = RequestMethod.PUT)
-    SuccessDTO clearFailedLoginCount(@RequestBody LoginIdRequestDTO request) {
+    public SuccessDTO clearFailedLoginCount(@RequestBody LoginIdRequestDTO request) {
         SuccessDTO response = null;
         try {
             response = accessControlService.clearFailedLoginCount(request);
@@ -314,7 +314,7 @@ public class AccountController {
     }
     
     @RequestMapping(value = "/getloginidcountrycodeaudittrail", method = RequestMethod.PUT)
-    AcIdCountryCodeRelAuditResponseDTO getLoginIdCountryCodeAuditTrail(@RequestBody LoginIdRequestDTO request) {
+    public AcIdCountryCodeRelAuditResponseDTO getLoginIdCountryCodeAuditTrail(@RequestBody LoginIdRequestDTO request) {
         AcIdCountryCodeRelAuditResponseDTO response = null;
         try {
             response = accessControlService.getLoginIdCountryCodeAuditTrail(request);
@@ -328,7 +328,7 @@ public class AccountController {
     }
     
     @RequestMapping(value = "/getloginidaudittrail", method = RequestMethod.PUT)
-    AcIdsAuditResponseDTO getLoginIdAuditTrail(@RequestBody LoginIdRequestDTO request) {
+    public AcIdsAuditResponseDTO getLoginIdAuditTrail(@RequestBody LoginIdRequestDTO request) {
         AcIdsAuditResponseDTO response = null;
         try {
             response = accessControlService.getLoginIdAuditTrail(request);
@@ -342,7 +342,7 @@ public class AccountController {
     }
     
     @RequestMapping(value = "/getcurrentbusinessunitaudittrail", method = RequestMethod.PUT)
-    AcIdsBumAuditResponseDTO getCurrentBusinessUnitAuditTrail(@RequestBody LoginIdRequestDTO request) {
+    public AcIdsBumAuditResponseDTO getCurrentBusinessUnitAuditTrail(@RequestBody LoginIdRequestDTO request) {
         AcIdsBumAuditResponseDTO response = null;
         try {
             response = accessControlService.getCurrentBusinessUnitAuditTrail(request);
@@ -356,7 +356,7 @@ public class AccountController {
     }
 
     @RequestMapping(value = "/getLoginIdProjectAccess", method = RequestMethod.PUT)
-    LoginIdProjectAccessResponseDTO getLoginIdProjectAccess(@RequestBody BaseLoginIdRequestDTO request) {
+    public LoginIdProjectAccessResponseDTO getLoginIdProjectAccess(@RequestBody BaseLoginIdRequestDTO request) {
         LoginIdProjectAccessResponseDTO response = null;
         try {
             response = accessControlService.getLoginIdProjectAccess(request);
@@ -371,7 +371,7 @@ public class AccountController {
     }
 
     @RequestMapping(value = "/getLoginIdProjectAccessAuditTrail", method = RequestMethod.PUT)
-    LoginIdProjectAccessHistoryResponseDTO getLoginIdProjectAccessAuditTrail
+    public LoginIdProjectAccessHistoryResponseDTO getLoginIdProjectAccessAuditTrail
             (@RequestBody BaseLoginIdRequestDTO request) {
         LoginIdProjectAccessHistoryResponseDTO response = null;
         try {
@@ -387,7 +387,7 @@ public class AccountController {
     }
 
     @RequestMapping(value = "/getLoginIdProjectAccessAllBusinessUnits", method = RequestMethod.PUT)
-    LoginIdProjectAccessAllBusinessUnitsResponseDTO getLoginIdProjectAccessAllBusinessUnits
+    public LoginIdProjectAccessAllBusinessUnitsResponseDTO getLoginIdProjectAccessAllBusinessUnits
             (@RequestBody BaseLoginIdRequestDTO request) {
         LoginIdProjectAccessAllBusinessUnitsResponseDTO response = null;
         try {
@@ -403,7 +403,7 @@ public class AccountController {
     }
 
     @RequestMapping(value = "/deleteLoginIdProjectAccess", method = RequestMethod.PUT)
-    BaseDTO deleteLoginIdProjectAccess
+    public BaseDTO deleteLoginIdProjectAccess
             (@RequestBody DeleteLoginIdProjectAccessRequestDTO request) {
         DeleteLoginIdSupplierAccessResponseDTO response = null;
         try {
@@ -418,7 +418,7 @@ public class AccountController {
     }
 
     @RequestMapping(value = "/saveOrUpdateLoginIdProjectAccess", method = RequestMethod.PUT)
-    BaseDTO saveOrUpdateLoginIdProjectAccess(@RequestBody LoginIdProjectAccessSaveRequestDTO request) {
+    public BaseDTO saveOrUpdateLoginIdProjectAccess(@RequestBody LoginIdProjectAccessSaveRequestDTO request) {
         SaveOrUpdateLoginIdSupplierAccessResponseDTO response = null;
         try {
             accessControlService.saveLoginIdProjectAccess(request);
@@ -448,7 +448,7 @@ public class AccountController {
 //    }
     
     @RequestMapping(value = "/getAllBusinessUnits", method = RequestMethod.PUT)
-    AllBusinessUnitResponseDTO getAllBusinessUnits(@RequestBody LoginIdRequestDTO request) {
+    public AllBusinessUnitResponseDTO getAllBusinessUnits(@RequestBody LoginIdRequestDTO request) {
         AllBusinessUnitResponseDTO response = null;
         try {
             response = accessControlService.getAllBusinessUnits(request);
@@ -463,7 +463,7 @@ public class AccountController {
     }
     
     @RequestMapping(value = "/getloginidassociationaudittrail", method = RequestMethod.PUT)
-    AcIdAssociationAuditResponseDTO getLoginIdAssociationAuditTrail(@RequestBody LoginIdRequestDTO request) {
+    public AcIdAssociationAuditResponseDTO getLoginIdAssociationAuditTrail(@RequestBody LoginIdRequestDTO request) {
         AcIdAssociationAuditResponseDTO response = null;
         try {
             response = accessControlService.getLoginIdAssociationAuditTrail(request);
