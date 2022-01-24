@@ -1,4 +1,4 @@
-// LINT_TAG DE01CB174B1F2C1CAB658FA74EA0C009A130F68BA174785159C51877AC118C76
+// LINT_TAG 7EDE7E1DDD9FAA2ECFB803FDC8F4322C06F6A4EBC85C5FF7DABA9791AA095878
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -27,7 +27,6 @@ class ChApprovalsController extends ComplaintHandlingController {
         this.chApprovalsgridCanEdit = false;
         this.$scope = $scope;
         this.$compile = $compile;
-        this.validateUnAuthorizedAccess("CHtsApprovals503");
         this.setIsStatusViewOnly( false );
         this.domain.sName = this.lastDotName(this.$state.current.name);
         this.loadData( this );

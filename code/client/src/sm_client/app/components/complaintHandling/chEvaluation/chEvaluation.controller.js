@@ -1,4 +1,4 @@
-// LINT_TAG 909CE913B078C6BC164510F2A12C5B35DB89C4B8958BB1BBF4C54F9045CC18A7
+// LINT_TAG A509C689CAD5F6531482D039D97FDA06BC3B770B5513E0D79FD4980F9850441A
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -63,10 +63,6 @@ class ChEvaluationController extends ComplaintHandlingController {
                 this.$state.go(this.stateName, {}, { "reload": this.stateName });
             });
             this.setLanguageFromUiConfiguration();
-        } else {
-            if (this.domain.isAuthorizedAccess) {
-                this.validateUnAuthorizedAccess("CHtsEvaluation503");
-            }
         }
         this.creatingCH = false;
         this.caChanged = new Set();

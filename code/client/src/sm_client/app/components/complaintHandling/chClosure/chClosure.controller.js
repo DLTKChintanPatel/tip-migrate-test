@@ -1,4 +1,4 @@
-// LINT_TAG 4932F761526B4D344032AC364A0AB9B0072C1C36C62D7A5434263E3E3786BE47
+// LINT_TAG B3218607D99A4ED20C9F0C6E802AB7D6205707F9389F2DE589A667DBC6E7E454
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -46,10 +46,6 @@ class chClosureController extends ComplaintHandlingController {
                 this.$state.go(this.stateName, {}, { "reload": this.stateName });
             });
             this.setLanguageFromUiConfiguration();
-        } else {
-            if (this.domain.isAuthorizedAccess) {
-                this.validateUnAuthorizedAccess("CHtsClosure503");
-            }
         }
 
         this.hasClosureTabEditAccess = this.setClosureEditAccess();
