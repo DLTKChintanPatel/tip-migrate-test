@@ -1,4 +1,4 @@
-// LINT_TAG 30663AEDD303730766CB4C09CACDD37EFA7AD8F27ED5DF404F387082CDAEFE2E
+// LINT_TAG D008EC61C40C192F422362E828E4B5D5D032ED7BA52A3550330AE645193ACE2
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -6838,7 +6838,7 @@ public class InspectionService {
     public IpSkipLotSaveUpdateRequestResponseDTO saveOrUpdateIpSkipLot(IpSkipLotSaveUpdateRequestResponseDTO request) {
         IpSkipLotSaveUpdateRequestResponseDTO response = new IpSkipLotSaveUpdateRequestResponseDTO();
         IpSkipLot ipSkipLotRecord = request.getIpSkipLotRecord();
-        IpSetup ipSetup = ipSetupDAO.getIpSetup(request.getBusinessUnit());
+        IpSetup ipSetup = ipSetupDAO.getIpSetupObject(request.getBusinessUnit());
         GBusinessUnit bu = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
 
         boolean controlSampleFaSkipInMbuParam = (bu != null && "T".equals(bu.getBuIsMasterBu()) && "T".equals(bu.getControlInspectionsAtMbu()));
@@ -6879,10 +6879,10 @@ public class InspectionService {
                 return response;
             }
             ipSkipLotRecord.setRevision(1);
-            if(StringUtils.isEmpty(ipSkipLotRecord.getPartNumber())) {
+            if(isNullorEmpty(ipSkipLotRecord.getPartNumber())) {
                 ipSkipLotRecord.setPartNumber(ipSetup.getDfltKeyValue());
             }
-            if(StringUtils.isEmpty(ipSkipLotRecord.getOperationCode())) {
+            if(isNullorEmpty(ipSkipLotRecord.getOperationCode())) {
                 ipSkipLotRecord.setOperationCode(ipSetup.getDfltKeyValue());
             }
         } else {

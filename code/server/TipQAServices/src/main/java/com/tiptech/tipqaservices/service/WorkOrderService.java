@@ -1,4 +1,4 @@
-// LINT_TAG C7CE861EAD4B680F4869EA3717F35F1EF7F52EEE108661E15F241D3F64711533
+// LINT_TAG F73BCB34C1892432079FB90CB3BF731296ED834B8D26D8645C2AA802A0FCF008
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -734,7 +734,7 @@ public class WorkOrderService {
         if(workOrderNew.getWorkOrderRevision() < 0) {
             workOrderNew.setWorkOrderRevision(workOrderDAO.getMaxWorkOrderRevision(workOrderNew.getWorkOrder(), workOrderNew.getBusinessUnit()));
         }
-        List<String> businessUnits = businessUnitService.getChildBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         if(request.isSpecificRoutingInit()) {
             GItemMaster gItemMaster = itemDAO.getItemMaster(workOrderNew.getPartNumber(), businessUnits);
             GItemMasterExt gItemMasterExt = itemDAO.getItemMasterExt(workOrderNew.getPartNumber(), businessUnits);

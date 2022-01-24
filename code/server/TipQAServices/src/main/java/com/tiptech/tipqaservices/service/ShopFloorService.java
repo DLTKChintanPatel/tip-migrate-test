@@ -1,4 +1,4 @@
-// LINT_TAG FD97689B7FF106C8846E899F054502F4E2A018378AF337BB2F72FA552034EEB0
+// LINT_TAG 1BA31A22BAE4E5520E90A5AF1E4112C8D7AD167786534DAD1EBAB43C7E0C1B61
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3935,7 +3935,8 @@ public class ShopFloorService {
     
     public BaseDTO changeWorkOrderStatusToWIPIfRel(GetWorkOrderOperationStepsForMassUpdateRequestDTO request) throws SQLException, Exception{
         BaseDTO response = new BaseDTO();
-        GWorkOrders record = woStatusDAO.getWorkOrderStatusRecord( request.getWorkOrder(), request.getBusinessUnit() );
+        List<String> buList = businessUnitDAO.getBusinessUnitList(request.getBusinessUnit());
+        GWorkOrders record = woStatusDAO.getWorkOrderStatusRecord( request.getWorkOrder(), buList);
         if("REL".equals(record.getWorkOrderStatus())) {
             record.setWorkOrderStatus( "WIP" );
             woStatusDAO.updateWorkOrderStatusRecord( record );

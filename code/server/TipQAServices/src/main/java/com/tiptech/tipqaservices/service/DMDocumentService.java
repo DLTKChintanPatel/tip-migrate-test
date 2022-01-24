@@ -1,4 +1,4 @@
-// LINT_TAG 86E56171F328D2937386A5E01700F1E22D619D2B18A61935F53D8EF252F84544
+// LINT_TAG A4C23739C0BFD4EF8DEDE505A98259AA9D3AD80A418D7085429C3E8B0153691F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -387,7 +387,12 @@ public class DMDocumentService {
             }
         }
 
-        List<DmDocumentResultDTO> filteredDmRecords = exportLicenseSvc.filterExportUnrestricted(expItems);
+        List<DmDocumentResultDTO> filteredDmRecords = new ArrayList<>();
+        if (req.isAuthenticated()) {
+            filteredDmRecords = exportLicenseSvc.filterExportUnrestricted(expItems);
+        } else {
+            filteredDmRecords = dmRecordsWithPartNumbers;
+        }
 
         // adding if none of (dmsn, bu) records is excluded by checking count
         for (DmDocumentResultDTO dmRecord : filteredDmRecords) {
@@ -422,13 +427,27 @@ public class DMDocumentService {
     public DMTypeListResponseDTO getDmTypeList ( DmTypeListRequestDTO request ) throws Exception {
 
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
-        List<String> dmTypes = allowDenyMap.get( "DMTypesCreate" );
-        if(dmTypes == null || dmTypes.isEmpty()) {
-            throw new IllegalStateException(PropertyUtil.getString("NO_DOCUMENT_TYPES_HAVE_BEEN_CONFIGURED_FOR_DOCUMENT_SUBMITTAL"));
-        }
-        List<DmType> dmTypeList = dmTypeDAO.getDmTypeList( request.getBusinessUnit(), dmTypes );
         DMTypeListResponseDTO response = new DMTypeListResponseDTO();
-        response.setDmTypeList( dmTypeList );
+
+        if (request.getForDmViewerQuery()) {
+            List<String> businessUnitList = new ArrayList<>();
+            if (!isNullorEmpty(request.getBusinessUnit())) {
+                businessUnitList = businessUnitDAO.getBusinessUnitList(request.getBusinessUnit());
+            } else {
+                List<GBusinessUnit> allBUs = businessUnitDAO.getAllBusinessUnitList();
+                businessUnitList = allBUs.stream().map(x -> x.getBusinessUnit()).toList();
+            }
+            List<DmType> dmTypeList = dmTypeDAO.getDmTypeListForDMViewerQuery(businessUnitList, true);
+            response.setDmTypeList(dmTypeList);
+        } else {
+            List<String> dmTypes = allowDenyMap.get("DMTypesCreate");
+            if (dmTypes == null || dmTypes.isEmpty()) {
+                throw new IllegalStateException(PropertyUtil.getString("NO_DOCUMENT_TYPES_HAVE_BEEN_CONFIGURED_FOR_DOCUMENT_SUBMITTAL"));
+            }
+            List<DmType> dmTypeList = dmTypeDAO.getDmTypeList(request.getBusinessUnit(), dmTypes);
+            response.setDmTypeList(dmTypeList);
+        }
+
         return response;
     }
 
