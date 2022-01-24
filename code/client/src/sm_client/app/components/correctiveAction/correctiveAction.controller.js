@@ -1,4 +1,4 @@
-// LINT_TAG F3F6F84D84A7D6B1325CCF45462CF12BCCD37AB4D3BE01D9F3F3046AEF9D1C97
+// LINT_TAG 688C02F9D715B50774E405A6342F6C1CA0175EC17B01CE8237814FF44B5FA448
 import * as dx from 'DevExpress/dist/js/dx.all';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
@@ -888,6 +888,7 @@ class CorrectiveActionController extends ComponentController {
                     this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentCaRecordIndex], this.Scope );
                     this.domain.setIsCaCreating( false );
                     this.domain.setIsCaUpdating( false );
+                    this.scope.$broadcast('CANCEL_DATA_ACTION_HISTORY');
                 }
             }
         });
