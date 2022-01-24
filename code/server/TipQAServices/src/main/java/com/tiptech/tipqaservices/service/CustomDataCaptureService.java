@@ -1,4 +1,4 @@
-// LINT_TAG DE996B1BA1A063BD7A431BDA131B628E41DCFBD0C5D3C80A46783B38BD3F226C
+// LINT_TAG 80F4C3A3A77CD9A196CEE323C98A6FA97D3C1A050D7DFCDD6C37943C5B945C7D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1023,10 +1023,11 @@ public class CustomDataCaptureService {
                     false,
                     null,
                     null,
+                    null,
                     null);
             
             if(!customElements.isEmpty()) {
-                response.setMessage("DUPLICATE_DATA_SEGMENT_ALREADY_EXIST");
+                response.setMessage("DUPLICATE_ACTIVE_INACTIVE_DATA_SEGMENT_ALREADY_EXIST");
             } else {
                 this.createNewElement(session, request, response);
             }

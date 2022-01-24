@@ -1,4 +1,4 @@
-// LINT_TAG C84B1DBFA570000C0F7A5FB8AC3B75AB21379E79886EEE9730EE8C6BE74B49CC
+// LINT_TAG 2CA40CDF0D8705F2B3A5B8F6AD0CAAA7CE9C8D6592A72CA3C9FF76F3347580CC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -791,8 +791,13 @@ public class CustomElementDAO extends BaseDAO {
         cr.add(Restrictions.le("moduleRev", moduleRev));
         cr.add(Restrictions.eq("moduleName", moduleName));
         cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
-        GUiCustomRecords result = (GUiCustomRecords) cr.uniqueResult();
-        return result;
+        cr.addOrder(Order.desc("moduleRev"));
+        List<GUiCustomRecords> result = cr.list();
+        if (result.isEmpty()) {
+            return null;
+        } else {
+            return result.get(0);
+        }
     }
     
     public GUiCustomRecords getLatestCustomRecord(long moduleFk, long moduleRev, String moduleName) {
@@ -1163,8 +1168,6 @@ public class CustomElementDAO extends BaseDAO {
                     "   AND A.REVISION = B.REVISION ");
         if (!isNullorEmpty(RStatus)) {
             sql.append("   AND A.R_STATUS = :rStatus\n");
-        } else {
-            sql.append("   AND A.R_STATUS = 'A'\n");
         }
 
         if(isFromDataSegmentQuery){

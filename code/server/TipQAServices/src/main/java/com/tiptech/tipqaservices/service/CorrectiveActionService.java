@@ -1,4 +1,4 @@
-// LINT_TAG 92B8E4EC374697B1BCC60521138CE761D62059A07D7B16E4C6019EE00DE608CC
+// LINT_TAG D4A22EE3F165B0B1BEE2C93CD932B1388C8B8821711B0F601788E65A7345C0D7
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3575,7 +3575,7 @@ public class CorrectiveActionService extends BaseDAO {
         }
         temp = req.getWorkOrder();
         if (org.apache.commons.lang.StringUtils.isNotEmpty(temp)) {
-            crit.put("WORK_ORDER", temp);
+            crit.put("CORRECT.WORK_ORDER", temp);
         }
         List<String> ncs = req.getCaStatus();
         if (ncs != null && !ncs.isEmpty()) {
@@ -4477,14 +4477,24 @@ public class CorrectiveActionService extends BaseDAO {
     }
 
     private CaLinkedDocuments prepareAndSaveCaLinkedDocuments(Correct caRecord, String modLinkFrom, long modLinkSn, String modLinkNum) {
-        CaLinkedDocuments linkedDocument = new CaLinkedDocuments();
-        linkedDocument.setBusinessUnit(caRecord.getBusinessUnit());
-        linkedDocument.setModLinkSn(modLinkSn);
-        linkedDocument.setModLinkFrom(modLinkFrom);
-        linkedDocument.setModLinkNum(modLinkNum);
-        linkedDocument.setCasn(caRecord.getCasn());
-        linkedDocument.setIsmaster("T");
-        correctiveActionDAO.updateSaveCaLinkedDocument(linkedDocument);
-        return linkedDocument;
+        CaLinkedDocuments linkedDocument = caLinkedDocumentsDAO.getCaLinkedDocument(
+                caRecord.getCasn(),
+                modLinkFrom,
+                modLinkSn,
+                caRecord.getBusinessUnit()
+        );
+        if (isNull(linkedDocument)) {
+            linkedDocument = new CaLinkedDocuments();
+            linkedDocument.setBusinessUnit(caRecord.getBusinessUnit());
+            linkedDocument.setModLinkSn(modLinkSn);
+            linkedDocument.setModLinkFrom(modLinkFrom);
+            linkedDocument.setModLinkNum(modLinkNum);
+            linkedDocument.setCasn(caRecord.getCasn());
+            linkedDocument.setIsmaster("T");
+            correctiveActionDAO.updateSaveCaLinkedDocument(linkedDocument);
+            return linkedDocument;
+        } else {
+            return linkedDocument;
+        }
     }
 }

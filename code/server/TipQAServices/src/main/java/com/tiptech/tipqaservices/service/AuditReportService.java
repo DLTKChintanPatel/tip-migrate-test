@@ -1,4 +1,4 @@
-// LINT_TAG E2DD54616D48A86289ECB56141945ED6C6D47D9E8DA2A34585106D6C066CE90C
+// LINT_TAG 657CDAABBF782002F6E731F163597675FC2865615C13258A3E1D568F781C60FA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -198,8 +198,8 @@ public class AuditReportService {
     private List<AuditCompletionDetailGroupsDTO>  fillCompletionDetailData(AuditCompletionReportDTO request) throws Exception {
         List<AuditCompletionDetailGroupsDTO>  response = new ArrayList<>();
         //List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        List<String> businessUnits = Arrays.asList(request.getBusinessUnit());
-        List<AuditCompletionDetailGroupsDTO> groupResults = auditDAO.auditCompletionAuditsReport(request, businessUnits, userInfo.getLoginId());
+        List<String> businessUnits = businessUnitDAO.getBusinessUnitList(request.getBusinessUnit());
+        List<AuditCompletionDetailGroupsDTO> groupResults = auditDAO.auditCompletionAuditsReport(request, request.getBusinessUnit(), businessUnits, userInfo.getLoginId());
         
         for(AuditCompletionDetailGroupsDTO tempGroup : groupResults){
             AuditCompletionDetailGroupsDTO amsnResult = new AuditCompletionDetailGroupsDTO();
@@ -303,8 +303,8 @@ public class AuditReportService {
     private List<AuditCompletionSummaryGroupsDTO>  fillCompletionSummaryData(AuditCompletionReportDTO request, String groupByType){
         List<AuditCompletionSummaryGroupsDTO>  response = new ArrayList<>();
         //List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        List<String> businessUnits = Arrays.asList(request.getBusinessUnit());
-        List<AuditCompletionDetailGroupsDTO> groupResults = auditDAO.auditCompletionAuditsReport(request, businessUnits, userInfo.getLoginId());
+        List<String> businessUnits = businessUnitDAO.getBusinessUnitList(request.getBusinessUnit());
+        List<AuditCompletionDetailGroupsDTO> groupResults = auditDAO.auditCompletionAuditsReport(request, request.getBusinessUnit(), businessUnits, userInfo.getLoginId());
         
         for(AuditCompletionDetailGroupsDTO tempGroup : groupResults){
             AuditCompletionSummaryGroupsDTO summaryGroup = new AuditCompletionSummaryGroupsDTO();
