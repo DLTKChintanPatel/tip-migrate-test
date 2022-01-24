@@ -1,4 +1,4 @@
-// LINT_TAG A4C23739C0BFD4EF8DEDE505A98259AA9D3AD80A418D7085429C3E8B0153691F
+// LINT_TAG 9EAFCA5C06E285F6C56A820E93BEA004CF53E086B09B3AC6CDE3255852165F47
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2258,7 +2258,7 @@ public class DMDocumentService {
         String response = null;
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         DmType dmType = dmDocumentDAO.getDmType(dmDocument.getDmTypeCode(), businessUnits);
-        if(dmDocument.getParentDocument().equals("T") && dmType.getEnableLinkedPc().equals("T")){
+        if(dmDocument.getParentDocument().equals("T") && dmType.getEnableLinkedPc().equals("T") && isNullorEmpty(req.getByPassUpdateChild())){
             List<DmChildDocsResponseDTO> childDocs = dmDocumentDAO.getDmChildDocsList(dmDocument.getDmsn(),
                     dmDocument.getBusinessUnit());
             for(DmChildDocsResponseDTO child : childDocs){
