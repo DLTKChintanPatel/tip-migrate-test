@@ -1,4 +1,4 @@
-// LINT_TAG 3A2239D939F17399DBFA9108B0BCD1939AAF50B5874F79763A1955152D5C0612
+// LINT_TAG 684DF90130960DD1FA717D4AF6194CAF0B7E68B63C29F23EC45ECCE2A750AAE7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1394,7 +1394,7 @@ class CmProcessingController extends ChangeManagementController {
     loadCmProcessingGridList() {
         let elementIdList = this.getElementIdList();
 
-        if (this.cmRecord && this.cmRecord.cmsn && elementIdList.length > 0) {
+        if (this.cmRecord && this.cmRecord.cmsn) {
             let params = {
                 "cmsn":          this.cmRecord.cmsn,
                 "businessUnit":  this.userData.businessUnit,
