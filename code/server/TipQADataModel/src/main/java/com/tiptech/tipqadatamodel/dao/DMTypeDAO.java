@@ -1,4 +1,4 @@
-// LINT_TAG E0C66633AFD61F1E76A2AD1ED1714C979692908FCE7131CBFE54CB9B97093179
+// LINT_TAG E2AC40419516B42F01EF94FBC7AAF56FBE3DB3EE409D6CDA88394EBA4D4A4916
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -557,5 +557,14 @@ public class DMTypeDAO extends BaseDAO{
         } finally {
             session.close();
         }
+    }
+
+    public List<DmType> getDmTypeListForDMViewerQuery(List<String> businessUnitList, boolean userNotLoggedIn) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        if (userNotLoggedIn) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToDmViewer", "T"));
+        }
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(DmType.class, conditions);
     }
 }
