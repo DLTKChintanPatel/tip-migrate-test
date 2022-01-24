@@ -1,4 +1,4 @@
-// LINT_TAG 90C83A0311701627504F93027D560D16D64E331BA49C61E7CCAF33B348C4444A
+// LINT_TAG 8B43E2B1DBB9B52E1A68AFF41E15E849E6D9272832271725EF14FF9C36F87865
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -27,6 +27,10 @@ class SmCurrentRatingController extends SupplierMasterController {
             this.setScreenViewOnly();
             this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
             this.setLanguageFromUiConfiguration();
+        } else {
+            if (this.domain.isAuthorizedAccess) {
+                this.validateUnAuthorizedAccess("SRtsCurrentRatings7");
+            }
         }
         this.isSmCurrentRatingViewOnly();
         this.activate();
@@ -743,7 +747,8 @@ class SmCurrentRatingController extends SupplierMasterController {
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if (this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V") {
+        let accessType = lodash.get(this, 'userData.menuAccessMap.SRfrmSupplier3.accessType');
+        if (accessType == "V") {
             this.setScreenViewOnly();
         }
     }

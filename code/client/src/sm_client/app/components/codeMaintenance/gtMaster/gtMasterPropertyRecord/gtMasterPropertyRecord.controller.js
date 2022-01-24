@@ -1,4 +1,4 @@
-// LINT_TAG ACD5E23DCDC13D53DAD3285174A8EFEB6B4D5E5CEA5672DB88D1C40831682F14
+// LINT_TAG F57B732D9424905ECC96AFE90FA6C648CAC1474A4A5449EBD5F890F94C200072
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -35,6 +35,9 @@ class GTMasterPropertyRecordController extends GTMasterController {
             this.setLanguageFromUiConfiguration();
         } else {
             this.isFromGtMasterUIConfig = false;
+            if (this.domain.isAuthorizedAccess) {
+                this.validateGtUnAuthorizedAccess("GTtsPropertyRecord232");
+            }
         }
 
         let self = this;

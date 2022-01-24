@@ -1,4 +1,4 @@
-// LINT_TAG 1FA22C2CA76E8DE2CC1D4D7F141439352BF62842FEA0B79617281B599C32C212
+// LINT_TAG E1581617B9D28F456CA0B7CDAA9C7ECA3A2C78E2C4017A7FCC653DF43AB0FBCE
 'use strict';
 
 class CmProcessingService {
@@ -36,20 +36,18 @@ class CmProcessingService {
                 }
             },
             {
-                "alignment":    'center',
-                "minWidth":     120,
-                "dataType":     'string',
-                "dataField":    'oldRev',
-                "caption":      lang.OLD_REVISION,
-                "allowEditing": self.canEditCmProcessingGrid(),
+                "alignment": 'center',
+                "minWidth":  120,
+                "dataType":  'string',
+                "dataField": 'oldRev',
+                "caption":   lang.OLD_REVISION,
             },
             {
-                "alignment":    'center',
-                "minWidth":     120,
-                "dataType":     'string',
-                "dataField":    'newRev',
-                "caption":      lang.NEW_REVISION,
-                "allowEditing": self.canEditCmProcessingGrid(),
+                "alignment": 'center',
+                "minWidth":  120,
+                "dataType":  'string',
+                "dataField": 'newRev',
+                "caption":   lang.NEW_REVISION,
             },
             {
                 "alignment":    'center',
@@ -105,7 +103,6 @@ class CmProcessingService {
                     "valueExpr":   "id",
                     "displayExpr": "name"
                 },
-                "allowEditing": self.canEditCmProcessingGrid(),
                 "cellTemplate": (container, options) => {
                     if (options.data.changeClassification) {
                         container.append(`${options.data.changeClassification} `);
@@ -128,7 +125,6 @@ class CmProcessingService {
                     "valueExpr":   "id",
                     "displayExpr": "name"
                 },
-                "allowEditing": self.canEditCmProcessingGrid(),
                 "cellTemplate": (container, options) => {
                     if (options.data.category) {
                         container.append(`${options.data.category} `);
@@ -151,7 +147,6 @@ class CmProcessingService {
                     "valueExpr":   "id",
                     "displayExpr": "name"
                 },
-                "allowEditing": self.canEditCmProcessingGrid(),
                 "cellTemplate": (container, options) => {
                     if (options.data.changeDisposition) {
                         container.append(`${options.data.changeDisposition} `);
@@ -170,7 +165,6 @@ class CmProcessingService {
                 "dataType":     'string',
                 "dataField":    'changeEffectivity',
                 "caption":      lang.CHANGE_EFFECTIVITY,
-                "allowEditing": self.canEditCmProcessingGrid(),
                 "cellTemplate": (container, options) => {
                     if (options.data.changeEffectivity) {
                         container.append(`${options.data.changeEffectivity} `);

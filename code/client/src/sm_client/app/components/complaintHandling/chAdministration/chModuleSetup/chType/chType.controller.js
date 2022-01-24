@@ -1,4 +1,4 @@
-// LINT_TAG C305DEF4631B5E512FECF5085B3DE7E7C57A2DA0D02EF1E56A0E7662478A9ED0
+// LINT_TAG 8273FFC393EEF871B6668E2FDDFF7760C226139E2A404389D097C8EF485FC33E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -19,6 +19,7 @@ class ChTypeController extends ComponentController {
             this.initLanguage($timeout);
         }
 
+        this.validateUnAuthorizedAccess("CHfrmChType506");
         let self = this;
         $scope.$on('UPDATE_LANG', function (event, arg) {
             self.vari = self.dataService.returnLanguage();

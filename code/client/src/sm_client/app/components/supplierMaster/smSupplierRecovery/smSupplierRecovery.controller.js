@@ -1,4 +1,4 @@
-// LINT_TAG B0E17D7F59E4C867E55F94CF1E77C3E67474F8196D7742B68359FD97ABD7F8B3
+// LINT_TAG 6D7F916A5BC3C9548BFD4E071A8EA86146ED3C633D5BE0196FB5E0656C183689
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -26,7 +26,9 @@ class SmListController extends SupplierMasterController {
         }
         this.isSmSuppRecoveryViewOnly = false;
         this.smSupplierRecoverygridCanEdit = true;
-
+        if (this.domain.isAuthorizedAccess) {
+            this.validateUnAuthorizedAccess("SRtsSupplierRecovery7");
+        }
         if (this.domain.getSMList().length > 0) {
             this.smSupplierRecoveryGridData = this.domain.getSMList();
         } else {

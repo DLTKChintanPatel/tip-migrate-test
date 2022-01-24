@@ -1,4 +1,4 @@
-// LINT_TAG 7A5B83FF8BE70DD229F72069D9EC4A78309BF0816122B2CDB19589C23843954E
+// LINT_TAG E7DCF337AF77232B84BD3E43AEA10B5147FC0348E101439655284D35E1D0767F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -20,7 +20,7 @@ class AmTypeController extends ComponentController {
         }
 
         this.domain.allAttachmentBarSettings = [];
-
+        this.validateUnAuthorizedAccess("AMfrmAmType472");
         this.setScreenAccess();
         this.domain.isScreenReadOnly = this.isScreenReadOnly;
 

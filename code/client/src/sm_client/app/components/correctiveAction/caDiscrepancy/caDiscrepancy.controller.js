@@ -1,4 +1,4 @@
-// LINT_TAG F0ABFCD3A10E88EA0A991971F188DE6569D8F2B35B9154A0EF00938324E0284D
+// LINT_TAG FD9EA6136F919821AAB2FA1D2120F6FB8527A75E8F23AE46FD84257DB33A35B7
 
 'use strict';
 import $log from 'hlog';
@@ -65,6 +65,10 @@ class caDiscrepancyController extends CorrectiveActionController {
             });
 
             this.setLanguageFromUiConfiguration();
+        } else {
+            if (this.domain.isAuthorizedAccess) {
+                this.validateUnAuthorizedAccess("CAtsDiscrepancy336");
+            }
         }
 
         let self = this;

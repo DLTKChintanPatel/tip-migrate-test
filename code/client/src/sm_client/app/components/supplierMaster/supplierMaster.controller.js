@@ -1,4 +1,4 @@
-// LINT_TAG 38BDEBB0ED27C97B6E57F71ACFD9B3634CB7CF99A58CD6BCCF14BD93DE35F61C
+// LINT_TAG 952BFA3ABA25F5E847309E04988BBD56427424A85165D5956B24FC830E959558
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -24,6 +24,10 @@ class SupplierMasterController extends ComponentController {
         this.findFormLoaded = {};
         this.domain.allAttachmentBarSettings = [];
         this.userData = this.dataService.getUser().getUserData();
+        let currentStateName = lodash.get(this, '$state.current.name');
+        if (!currentStateName.includes("suppliercategoryuiconfig")) {
+            this.domain.isAuthorizedAccess = this.validateUnAuthorizedAccess("SRfrmSupplier3");
+        }
         this.activateBySiteCode = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? true : false;
         this.buildAccessMap();
         super.activate();

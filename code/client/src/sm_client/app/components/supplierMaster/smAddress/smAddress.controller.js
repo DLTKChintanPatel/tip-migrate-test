@@ -1,4 +1,4 @@
-// LINT_TAG 7EDB037CAE1E06CF7D2780C3903833B3944A53A47B735C3821E885D6639EC957
+// LINT_TAG 1CEB17FF5C58DB4EB4822DA6E13E1C756AE0822C1CE229475B2BAFB2C3E90022
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -25,6 +25,10 @@ class SmAddressController extends SupplierMasterController {
             this.setScreenViewOnly();
             this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
             this.setLanguageFromUiConfiguration();
+        } else {
+            if (this.domain.isAuthorizedAccess) {
+                this.validateUnAuthorizedAccess("SRtsAddress7");
+            }
         }
         if (!this.domain.accessMap.tsAddress7) {
             // should never get here as this tab should have been hidden
