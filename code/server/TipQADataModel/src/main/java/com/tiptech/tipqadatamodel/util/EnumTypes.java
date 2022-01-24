@@ -1,4 +1,4 @@
-// LINT_TAG 36894D0480D96609451A5A2450098084CFCBDBA7A97E7AB8D38DC8E0847D6AE2
+// LINT_TAG 35E74B47628FA172DE948489A4D2354D2DD7C72D4156BB3113B88E0306DF1D27
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.ArrayList;
@@ -1115,4 +1115,17 @@ public final class EnumTypes {
             return value;
         }
     };
+
+    public enum CHAR_MANAGEMENT_MODULES {
+        RI("RI"),
+        IP("IP");
+
+        private final String value;
+        CHAR_MANAGEMENT_MODULES(String value) {
+            this.value = value;
+        }
+        public String getValue() {
+            return value;
+        }
+    }
 }
