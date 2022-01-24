@@ -1,4 +1,4 @@
-// LINT_TAG 76AF89D3E135080054BE6164166DEE7854674B4A33451E231F1E0D37B24F7D3
+// LINT_TAG FEF7014E48ECA2101C90EDC69951F7E0D6867A8CE69730CFA508FE98D8693DBB
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -4994,7 +4994,7 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     assetNumberFindFormGridClickOK(selectedRows) {
-        if (selectedRows && selectedRows[0].toolNum) {
+        if (selectedRows && selectedRows[0].toolNum && selectedRows[0].toolNum !== this.shelfLifeUpdateModalData.toolNum) {
             this.shelfLifeUpdateModalData.toolNum = selectedRows[0].toolNum;
             this.filterStockRoomLocationDropDownList(selectedRows[0]);
         }
@@ -5991,6 +5991,8 @@ class TcDetailController extends TraceableConfigurationController {
                             stockRoomLocationRelationList.includes(row.location + "#" + row.gtype + "#" + row.stockRoom));
                         if (this.gtLocationList.length === 1) {
                             this.shelfLifeUpdateModalData.stockRoomLocation = this.gtLocationList[0].location;
+                        } else {
+                            this.shelfLifeUpdateModalData.stockRoomLocation = null;
                         }
                         this.gtLocationList.unshift({});
                     }
@@ -5998,8 +6000,10 @@ class TcDetailController extends TraceableConfigurationController {
         } else if (gtMaster) {
             this.gtLocationList = this.domain.gtLocationList.filter(row => row.gtype == gtMaster.gtype && row.stockRoom == gtMaster.stockRoom);
             this.gtLocationList.unshift({});
+            this.shelfLifeUpdateModalData.stockRoomLocation = null;
         } else {
             this.gtLocationList = [];
+            this.shelfLifeUpdateModalData.stockRoomLocation = null;
         }
     }
 }
