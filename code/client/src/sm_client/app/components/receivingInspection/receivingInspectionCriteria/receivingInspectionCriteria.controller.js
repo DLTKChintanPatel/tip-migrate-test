@@ -1,4 +1,4 @@
-// LINT_TAG C77FB5CE91D0853285ABEE1B0E335F0B4C4E222FB383461FF0AB8330C12D16E7
+// LINT_TAG 8E57BAE993EDE774DA6681DA07AC6106ECD4D15D05B35899F32F42FA3BECC4E0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3691,8 +3691,8 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         }
     }
 
-    noCriteriaRecord() {
-        return this.domain.actualCriteriaGridData.length <= 0;
+    isCriteriaGridEmpty() {
+        return this.domain.actualCriteriaGridData.length == 0;
     }
 }
 
