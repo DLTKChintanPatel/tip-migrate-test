@@ -11300,8 +11300,6 @@ YES_NO_VARIABLE_EMPTY=You have not entered the %1%. Do you wish to continue?
 INSPECTION_QTY=Inspection Qty
 MANUFACTURING=Manufacturing
 NO_CHANGES_HAVE_BEEN_APPLIED_DO_YOU_WISH_TO_CONTINUE=No Changes have been applied. Do you wish to continue?
-
-
 PLEASE_ENTER_A_SEGMENT_NAME_BEFORE_CONTINUING = Please Enter a Segment Name before continuing.
 NEW_STATUS = NEW - New
 WP_STATUS = WP - Waiting Processing
