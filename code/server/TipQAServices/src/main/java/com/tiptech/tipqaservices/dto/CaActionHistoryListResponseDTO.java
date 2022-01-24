@@ -1,4 +1,4 @@
-// LINT_TAG 728A26CBD2E05D6293D6CC132412B21F35D877D54B9AE0AE5374563F264B9DC1
+// LINT_TAG 3726897C4D1935E1A7AD6B3C9EC030863C93F07197DF2BDE7F200F37D1FEC5D1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.CaAging;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+
 import java.util.List;
 
 /**
@@ -16,6 +17,7 @@ import java.util.List;
  */
 public class CaActionHistoryListResponseDTO extends BaseDTO{
     List<CaAging> caActionHistoryList;
+    private CaAging caAging;
 
     public List<CaAging> getCaActionHistoryList() {
         return caActionHistoryList;
@@ -23,6 +25,14 @@ public class CaActionHistoryListResponseDTO extends BaseDTO{
 
     public void setCaActionHistoryList(List<CaAging> caActionHistoryList) {
         this.caActionHistoryList = caActionHistoryList;
+    }
+
+    public CaAging getCaAging() {
+        return caAging;
+    }
+
+    public void setCaAging(CaAging caAging) {
+        this.caAging = caAging;
     }
 
     @Override
