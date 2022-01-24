@@ -2359,8 +2359,20 @@ class ComponentController {
     }
 
     //https://dev.to/alldanielscott/how-to-compare-numbers-correctly-in-javascript-1l4i
-    compareDecimalEqual(a, b, delta = Number.EPSILON) {
+    compareDecimalEqual(a, b, delta = 0.000001) {
         return Math.abs(a - b) < delta;
+    }
+
+    /**
+     * Returns TRUE only if a > b.
+     * Accounts for 6 digit decimal tolerance
+     * @param {*} a 
+     * @param {*} b 
+     * @param {*} delta 
+     * @returns 
+     */
+    compareDecimalGreater(a, b, delta = 0.000001) {
+        return Math.abs(a - b) > delta;
     }
 
     lastDotName(text) {

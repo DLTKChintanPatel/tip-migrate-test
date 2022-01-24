@@ -689,10 +689,11 @@ class ncClosureController extends NonconformanceController {
         for ( let i = 0; i < this.ncData.nclinesCls.length; i++ ) {
             physicalQty = physicalQty + this.ncData.nclinesCls[i].physicalQty;
         }
-        if (physicalQty > this.ncRecord.ncQtyNc) {
+        if (this.compareDecimalGreater(physicalQty, this.ncRecord.ncQtyNc)) {
             return true;
+        } else {
+            return false;
         }
-        return false;
     }
 
     checkFromState () {
