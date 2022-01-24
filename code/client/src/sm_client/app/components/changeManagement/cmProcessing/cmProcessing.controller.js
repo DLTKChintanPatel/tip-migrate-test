@@ -1,4 +1,4 @@
-// LINT_TAG 9A46360B8340DB7FA6B884AD09A65F3AA673B570971AD8969FAC424338BD013
+// LINT_TAG 3A2239D939F17399DBFA9108B0BCD1939AAF50B5874F79763A1955152D5C0612
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -385,6 +385,11 @@ class CmProcessingController extends ChangeManagementController {
         this.populateDefaultFields();
         this.populateStatusFields();
         this.initializeUILayout();
+        this.initializeGridCanEdit();
+    }
+
+    initializeGridCanEdit() {
+        this.gridCanEdit = this.canEditCmProcessingGrid();
     }
 
     populateStatusFields() {
@@ -1274,7 +1279,8 @@ class CmProcessingController extends ChangeManagementController {
             "allowUpdating": true
         };
         gridConfig.bindingOptions = {
-            "dataSource": 'vm.results'
+            "dataSource":            'vm.results',
+            "editing.allowUpdating": 'vm.gridcanedit'
         };
         gridConfig.height = 400;
 
