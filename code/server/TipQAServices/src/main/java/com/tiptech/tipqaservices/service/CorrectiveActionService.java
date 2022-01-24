@@ -1,4 +1,4 @@
-// LINT_TAG D4A22EE3F165B0B1BEE2C93CD932B1388C8B8821711B0F601788E65A7345C0D7
+// LINT_TAG 262A6CB69D4A4E0C854CE926A3E3E2E37E599461A0032A63C943E5C84592A97F
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -179,6 +179,7 @@ import com.tiptech.tipqaservices.dto.ApprovalGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.CASortApprovalRequestDTO;
 import com.tiptech.tipqaservices.dto.CASortApprovalResponseDTO;
 import com.tiptech.tipqaservices.dto.CaActionHistoryListResponseDTO;
+import com.tiptech.tipqaservices.dto.CaActionHistoryRequestDTO;
 import com.tiptech.tipqaservices.dto.CaApprovalsListRequestDTO;
 import com.tiptech.tipqaservices.dto.CaApprovalsListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaCodeListRequestDTO;
@@ -4496,5 +4497,19 @@ public class CorrectiveActionService extends BaseDAO {
         } else {
             return linkedDocument;
         }
+    }
+
+    public CaActionHistoryListResponseDTO updateActionHistory(CaActionHistoryRequestDTO request) {
+        CaActionHistoryListResponseDTO response = new CaActionHistoryListResponseDTO();
+        CaAging caAging = request.getCaAging();
+        caAging.setAgingMtsn(memosDAO.updateMemo(
+                "CA",
+                request.getActionHistoryComments(),
+                request.getBusinessUnit(),
+                caAging.getAgingMtsn()));
+
+        correctiveActionDAO.saveOrUpdate(caAging);
+        response.setCaAging(caAging);
+        return response;
     }
 }

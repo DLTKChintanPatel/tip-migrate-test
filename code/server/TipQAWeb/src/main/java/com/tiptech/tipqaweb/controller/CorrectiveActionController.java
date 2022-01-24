@@ -1,4 +1,4 @@
-// LINT_TAG 42B8A45FA99D25E803A05975195A4937D15B68626BE4B1288F5CA726EF105988
+// LINT_TAG 3C177C623D6413F0D7BBECEEEF8D9CD8CADA9F31D722183692751649B98B6967
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,9 +21,9 @@ import com.tiptech.tipqadatamodel.dto.CAToCHRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CAToNCRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.Ca6MPopupDataDTO;
 import com.tiptech.tipqadatamodel.dto.CaAgingReportRequestDTO;
-import com.tiptech.tipqadatamodel.dto.CaAssociatedPartsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaAssociatedPartsListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaAssociatedPartsListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CaAssociatedPartsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaAssociatedPartsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaCategoryListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaCategoryListResponseDTO;
@@ -78,6 +78,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.CASortApprovalRequestDTO;
 import com.tiptech.tipqaservices.dto.CASortApprovalResponseDTO;
 import com.tiptech.tipqaservices.dto.CaActionHistoryListResponseDTO;
+import com.tiptech.tipqaservices.dto.CaActionHistoryRequestDTO;
 import com.tiptech.tipqaservices.dto.CaApprovalsListRequestDTO;
 import com.tiptech.tipqaservices.dto.CaApprovalsListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaCodeListRequestDTO;
@@ -1864,4 +1865,20 @@ public class CorrectiveActionController {
         }
         return response;
     }
+
+    @RequestMapping(value = "ca/updateActionHistory", method = RequestMethod.PUT)
+    public @ResponseBody CaActionHistoryListResponseDTO updateActionHistory(@RequestBody CaActionHistoryRequestDTO request) {
+        CaActionHistoryListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = correctiveActionService.updateActionHistory(request);
+            }
+        } catch (Exception ex) {
+            response = new CaActionHistoryListResponseDTO();
+            logger.error(ex.getMessage(), ex);
+            response.setMessage(ex.getMessage());
+        }
+        return response;
+    }
+
  }
