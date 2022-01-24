@@ -1,4 +1,4 @@
-// LINT_TAG 19196FF1EABEE2FF9D81CA3F2C4F638873D0DAA7DD83C93203841EC627072B1A
+// LINT_TAG 97F7E9CA19C24A663F1866E38BAF52C6B8BD28274A4FB49BD19D0171EDE9172C
 'use strict';
 
 var parentScope = {};
@@ -90,14 +90,14 @@ class FailureModeEffectsModuleController {
     }
 
     allowSubscribeAllLoginUpdated() {
-        if (this.failureModeEffects) {
-            this.failureModeEffects.allowSubscribeOwnLogin = this.failureModeEffects.allowSubscribeAllLogin ? false : this.failureModeEffects.allowSubscribeOwnLogin;
+        if (this.vm && this.vm.failureModeEffects) {
+            this.vm.failureModeEffects.allowSubscribeOwnLogin = this.vm.failureModeEffects.allowSubscribeAllLogin ? false : this.vm.failureModeEffects.allowSubscribeOwnLogin;
         }
     }
 
     allowSubscribeOwnLoginUpdated() {
-        if (this.failureModeEffects) {
-            this.failureModeEffects.allowSubscribeAllLogin = this.failureModeEffects.allowSubscribeOwnLogin ? false : this.failureModeEffects.allowSubscribeAllLogin;
+        if (this.vm && this.vm.failureModeEffects) {
+            this.vm.failureModeEffects.allowSubscribeAllLogin = this.vm.failureModeEffects.allowSubscribeOwnLogin ? false : this.vm.failureModeEffects.allowSubscribeAllLogin;
         }
     }
 }

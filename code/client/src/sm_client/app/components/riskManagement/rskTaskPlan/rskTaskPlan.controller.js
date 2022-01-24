@@ -1,4 +1,4 @@
-// LINT_TAG D65D43A58FBD4FB9A087B2E8F60979B72AAFA571AA8CA1C2F61C97B062583ACE
+// LINT_TAG 8330E07EA140AED9018D841420AFA001FEF90906CCCD335045CCAF1DF23EDD51
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskManagement.controller';
@@ -257,33 +257,36 @@ class RskTaskPlanController extends RiskManagementController {
         return gridConfig;
     }
 
-    setScreenViewOnly () { 
+    setScreenViewOnly () {
         this.gridCanEdit = false;
         this.isScreenViewOnly = true;
     }
 
     validateAndSetLoginIdData(loginId, rowIndex, cellElement, field, self) {
-        let params = {
-            "loginId":      loginId,
-            "businessUnit": self.userData.businessUnit
-        };
-
-        self.rskTaskPlanService.validateAssignToData( params ).then( data =>{
-            if ( data.message ) {
-                if ( data.message.includes( "INVALID" ) ) {
-                    let msgKey = field == "assignTo" ?
-                        "ENTER_VALID_LOGINID_OR_APPROVAL_GROUP" :
-                        "THE_LOGIN_ID_OR_APPROVAL_GROUP_ENTERED_IS_NOT_VALID";
-                    self.showMessageBox(msgKey, self.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                        self.focusCellByTaskPlan(field, null, rowIndex, cellElement);
-                    });
+        if (!this.isNullOrEmpty(loginId)) {
+            let params = {
+                "loginId":      loginId,
+                "businessUnit": self.userData.businessUnit
+            };
+            self.rskTaskPlanService.validateAssignToData( params ).then( data =>{
+                if ( data.message ) {
+                    if ( data.message.includes( "INVALID" ) ) {
+                        let msgKey = field == "assignTo" ?
+                            "ENTER_VALID_LOGINID_OR_APPROVAL_GROUP" :
+                            "THE_LOGIN_ID_OR_APPROVAL_GROUP_ENTERED_IS_NOT_VALID";
+                        self.showMessageBox(msgKey, self.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                            self.focusCellByTaskPlan(field, null, rowIndex, cellElement);
+                        });
+                    } else {
+                        self.showMessageBox(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
                 } else {
-                    self.showMessageBox(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
+                    self.setOwnerOrAssignToData(loginId, field, rowIndex, self);
                 }
-            } else {
-                self.setOwnerOrAssignToData(loginId, field, rowIndex, self);
-            }
-        } );
+            } );
+        } else {
+            self.setOwnerOrAssignToData(loginId, field, rowIndex, self);
+        }
     }
 
     setOwnerOrAssignToData(loginId, field, rowIndex, self) {
