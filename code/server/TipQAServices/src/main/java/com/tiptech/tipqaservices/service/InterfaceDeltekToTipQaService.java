@@ -1,4 +1,4 @@
-// LINT_TAG E3498EDA7D77979F33C8B65077D38F1DBFDDAB290A61F914F735A03960A0CAE1
+// LINT_TAG E4AD84A3583F96CA29048B239DB2D28E227D82E3FCAFA520890AAEFFDA101362
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -626,7 +626,36 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
     @Override
     public Boolean processAgentWorkOrder(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception{
-        return this.processAgentWorkOrder(interfaceAgentLogDTO, null);
+        return processAgentWorkOrderPriorToSnAssign(interfaceAgentLogDTO, true);
+    }
+
+    @Override
+    public Boolean processAgentSnAssign(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        return processAgentWorkOrderPriorToSnAssign(interfaceAgentLogDTO, false);
+    }
+
+    /**
+     * this method is called for both "SN Assign" and "Work Order" agents, which ensures that the Work Order agent always runs prior to SNAssign.
+     * @param interfaceAgentLogDTO
+     * @param isFromWOrkOrder
+     * @throws Exception
+     */
+    private Boolean processAgentWorkOrderPriorToSnAssign(InterfaceAgentLogDTO interfaceAgentLogDTO, Boolean isFromWOrkOrder) throws Exception{
+        Boolean response;
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+
+        if (!isFromWOrkOrder) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "SNAssign is running the Work Order Agent prior to processing records");
+        }
+        response = this.processAgentWorkOrder(interfaceAgentLogDTO, null);
+
+        if (isFromWOrkOrder) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Work Order Agent is now running the SNAssign Agent");
+        }
+        response &= processAgentSnAssignHost(interfaceAgentLogDTO);
+        
+        return  response;
     }
 
     private void populateWorkOrderFromView(StgWorkOrder stgWorkOrder, Object[] queryResult, String businessUnit) {
@@ -986,9 +1015,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         return true;
     }
 
-
-    @Override
-    public Boolean processAgentSnAssign(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+    
+    public Boolean processAgentSnAssignHost(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
 
         Boolean response = false;
         List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
