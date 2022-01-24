@@ -1,3 +1,4 @@
+// LINT_TAG 2A1BD333EFE8C50F44E1EA9C8AC0E206C97ED577EEA210293C3A043DCB9BA15C
 'use strict';
 import $log from 'hlog';
 
@@ -8,7 +9,7 @@ class DocumentViewerDomain {
         this.mapSource = [];
         this.dmPwadmin = {};
         this.memoMap = new Map();
-       
+        this.dmTypes = [];
     }
 
     clear () {

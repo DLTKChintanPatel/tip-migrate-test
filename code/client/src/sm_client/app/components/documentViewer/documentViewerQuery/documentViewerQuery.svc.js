@@ -1,4 +1,4 @@
-// LINT_TAG 511DE6DD7BE9895BB1A9C0B6F1F40C0A67CCAA4762F5B09F836A21074BE5B988
+// LINT_TAG C957505C515D2527389C3D1DC0C8384DBA6CEBB8E6303908C6DFDBE7CD749D3D
 'use strict';
 
 class documentViewerQueryService {
@@ -12,6 +12,10 @@ class documentViewerQueryService {
 
     getAllBusinessUnitList() {
         return this.dataService.getAllBusinessUnitList().then(data=>data);
+    }
+
+    getDmTypeList(params) {
+        return this.dataService.getDmTypeList(params).then(result => result.data);
     }
 
     getBusinessUnitListGridColumns(lang) {
