@@ -1,4 +1,4 @@
-// LINT_TAG B933398217643962D6EAD18F1957869F4ECFE23A6E97179C6AEC62C08FBDFBE2
+// LINT_TAG 8D450E3D68DD917D18F6983C9FF1FE7B7E216028B8A3457F23F30130E87E37F3
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -29,7 +29,7 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
         this.gridPreventiveMaintenanceConfig = this.getPreventiveMaintenanceGridConfigs(this);
         this.gridCanEdit = !this.tabViewOnly;
         if (this.domain.isAuthorizedAccess) {
-            this.validateUnAuthorizedAccess("GTtsPreventiveMaintenance232");
+            this.validateGtUnAuthorizedAccess("GTtsPreventiveMaintenance232");
         }
 
         let self = this;

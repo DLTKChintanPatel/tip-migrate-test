@@ -1,4 +1,4 @@
-// LINT_TAG 258D8AB81BCAD7CEAF4BA2123A9403A69CAADE7B6EB47CBF8640F64BF0CB855F
+// LINT_TAG F57B732D9424905ECC96AFE90FA6C648CAC1474A4A5449EBD5F890F94C200072
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -36,7 +36,7 @@ class GTMasterPropertyRecordController extends GTMasterController {
         } else {
             this.isFromGtMasterUIConfig = false;
             if (this.domain.isAuthorizedAccess) {
-                this.validateUnAuthorizedAccess("GTtsPropertyRecord232");
+                this.validateGtUnAuthorizedAccess("GTtsPropertyRecord232");
             }
         }
 

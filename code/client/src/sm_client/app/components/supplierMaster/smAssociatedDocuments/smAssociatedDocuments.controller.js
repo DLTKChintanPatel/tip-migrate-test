@@ -1,4 +1,4 @@
-// LINT_TAG DA92C6AC07BA6BF5BE953A5F2A02E0CC8EB27B3110268EE5D2B15F63B451DCF2
+// LINT_TAG 582D13F07FFCAC25D5B22E7A24A4AD384A5E937DDC03C9674EC287DD4F18F294
 'use strict';
 import $log from 'hlog';
 import 'angular-ui';
@@ -726,8 +726,8 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
         /*If user is restrictSupplier, they have no permission to edit docs regardless of menu security*/
-
-        if (this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V" ) {
+        let accessType = lodash.get(this, 'userData.menuAccessMap.SRfrmSupplier3.accessType');
+        if (accessType == "V" ) {
             this.setScreenViewOnly();
         }
     }

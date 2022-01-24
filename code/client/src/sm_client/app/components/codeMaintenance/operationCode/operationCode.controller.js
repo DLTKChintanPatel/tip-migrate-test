@@ -1,4 +1,4 @@
-// LINT_TAG F92F23B84B19C60F5DE738FF25932BFDBD487D4939382544ABCCE1247344A4F0
+// LINT_TAG 51A0DD9CC564899E9635F680D33621E4CA6703AE0179EA730933CC10463EFF48
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -52,12 +52,6 @@ class OperationCodeController extends ComponentController {
         if (mdMenuAccess == "N" && sfeMenuAccess == "N") {
             this.warningMessage = this.vari[0].NOT_AUTHORIZED;
             this.$state.go( 'error', { "data": this.warningMessage } );
-        }
-
-        if ($stateParams && $stateParams.module == "MD") {
-            this.validateUnAuthorizedAccess("MDfrmOperation953");
-        } else if ($stateParams && $stateParams.module == "SFE") {
-            this.validateUnAuthorizedAccess("SFEfrmGOperation828");
         }
 
         if (this.isNullOrEmpty(this.domain.accessType)) {

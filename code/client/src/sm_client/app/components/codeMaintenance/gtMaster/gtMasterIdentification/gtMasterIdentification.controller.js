@@ -1,4 +1,4 @@
-// LINT_TAG B8A9CAE6D4ED4216E95F46F5250A0201FE7E05B5D3C257F2BDC5F59070076DB3
+// LINT_TAG E6C20C6332D6D30B8DF25B795CF53D7F2958B74A044E744DA595B4F411DDD3D7
 'use strict';
 import GTMasterController from '../gtMaster.controller';
 import $log from 'hlog';
@@ -45,7 +45,7 @@ class GTMasterIdentificationController extends GTMasterController {
             this.gtType = this.domain.gtType || {};
             this.isFromGtMasterUIConfig = false;
             if (this.domain.isAuthorizedAccess) {
-                this.validateUnAuthorizedAccess("GTtsFormView232");
+                this.validateGtUnAuthorizedAccess("GTtsFormView232");
             }
         }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 70848373F955F0D8127FA0E6F9487A9CA0A2DFD79675374014CC7D3F1CE276F1
+// LINT_TAG 223598A526E3B9C8A298CBFDE1FF01F7F3E3710CE0F8A525AFD83AB33B15A8B2
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -38,7 +38,7 @@ class GTMasterToolStatusController extends GTMasterController {
         } else {
             this.isFromGtMasterUIConfig = false;
             if (this.domain.isAuthorizedAccess) {
-                this.validateUnAuthorizedAccess("GTtsToolStatus232");
+                this.validateGtUnAuthorizedAccess("GTtsToolStatus232");
             }
         }
 
