@@ -1,4 +1,4 @@
-// LINT_TAG 577443B3E1EF4C8D2D3C194028ACC2C0570AC273DBE31625E98D2C27AC5B68B3
+// LINT_TAG D365BE6E6D051B344FC782448FC2971BBC28DE4D48E7E1295AB9C56C08AD53AE
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -111,6 +111,7 @@ class CaLetterController extends ComponentController {
         let params = {
             "businessUnit": this.userData.businessUnit
         };
+        let curBusinessUnit = this.userData.businessUnit;
         this.caLetterService.getCaLetterList(params).then(data => {
             if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -119,7 +120,7 @@ class CaLetterController extends ComponentController {
                 this.caLetterList = data.caLetterList;
                 let defaultCaLetter = [ 'LTRESPONSE', 'LTACTION' ];
                 defaultCaLetter.forEach(item => {
-                    if (this.caLetterList.findIndex(item2 => item2.configName == item) == -1) {
+                    if (this.caLetterList.findIndex(item2 => (item2.configName == item && item2.businessUnit === curBusinessUnit) ) == -1) {
                         this.createNewCaLetter(item);
                     }
                 });
