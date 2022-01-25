@@ -1,4 +1,4 @@
-// LINT_TAG 1726814C550B2DC5278340704F2186F3A04A3F547082ED5CDEE0644E400BA532
+// LINT_TAG FFEA53CE1758B25AD0D8DCE30E1760B32ABFC4B4B1213CF9565011321E25A1FA
 package com.tiptech.tipqaservices.service;
 
 
@@ -1662,8 +1662,8 @@ public class ComplaintHandlingReportService {
 
     private String formatStringForReport(Date dateFrom, Date dateTo) {
         DateFormat dateFormat = new SimpleDateFormat("MM/dd/yyyy");
-        String dateToString = dateFormat.format(dateFrom);
-        String dateFromString = dateFormat.format(dateTo);
+        String dateToString = isNull(dateFrom) ? "        " : dateFormat.format(dateFrom);
+        String dateFromString = isNull(dateTo) ? "        " : dateFormat.format(dateTo);
         return dateToString + " TO " + dateFromString;
     }
 

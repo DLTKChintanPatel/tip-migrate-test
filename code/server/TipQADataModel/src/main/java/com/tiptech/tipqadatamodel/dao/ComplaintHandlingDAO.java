@@ -1,4 +1,4 @@
-// LINT_TAG B709E5908C8E65E9FBE70F467247358105760615A9D45E5CDB45142D6685FFD5
+// LINT_TAG 7C4C21DED3EC0BC9C1C9FD3D2FBF64840AAC4D19D87BF9DA0C86FEAC34111072
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3269,10 +3269,10 @@ public class ComplaintHandlingDAO extends BaseDAO {
         }
 
         if (request.getDateFrom() != null) {
-            sb.append("AND ((CH_IDENTIFICATION.CH_DATE_CREAT >= :dateFrom ) ");
+            sb.append("AND (CH_IDENTIFICATION.CH_DATE_CREAT >= :dateFrom ) ");
         }
         if (request.getDateTo() != null) {
-            sb.append(" AND (CH_IDENTIFICATION.CH_DATE_CREAT < :dateTo) ) ");
+            sb.append(" AND (CH_IDENTIFICATION.CH_DATE_CREAT < :dateTo) ");
         }
         if(StringUtils.isNotEmpty(request.getChnumber())) {
             sb.append("AND (CH_IDENTIFICATION.CHNUMBER = :chnumber) ");
