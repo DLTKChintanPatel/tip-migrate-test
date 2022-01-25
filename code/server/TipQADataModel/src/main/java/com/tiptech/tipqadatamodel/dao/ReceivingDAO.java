@@ -1,4 +1,4 @@
-// LINT_TAG FC75743993726D7FDBCFDA0060239BEA3E1FCE1CFF2809F3970324A1C00A07AC
+// LINT_TAG A7A94B4878F9A48278D18569499FEA5B85534A22BECF5906F95229A215BC3C16
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3936,7 +3936,8 @@ public class ReceivingDAO extends BaseDAO {
 
     @Transactional
     public List<as9102DTO> getAs9102InitialData(RiFaiReportRequestDTO req, List<String> buList) {
-        String buTimeZoneInfo = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit()).getgBusinessUnitExt().getTimeZoneId();
+        String buTimeZoneInfo = businessUnitDAO.getBuTimeZone(req.getBusinessUnit());
+
         StringBuilder sql = new StringBuilder(2048);
         sql.append("select fr.part_number,  \n");
         sql.append("prt.part_desc,  \n");

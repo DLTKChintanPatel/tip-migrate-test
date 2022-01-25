@@ -1,4 +1,4 @@
-// LINT_TAG 2670A0F5A6817ED0432E3A0642D0D84405D5D02CDFA1E857635A6940476BDEB5
+// LINT_TAG A7DE08660A467657460258FE04C7C349C8C62CC068A5AE03B526B4EE6E324CAE
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
@@ -629,6 +629,18 @@ public class BusinessUnitDAO extends BaseDAO {
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("deleteFrom", deleteFromDate);
         query.executeUpdate();
+    }
+
+    // keeping consistent with client side. If Business Unit Ext is null then dateUtils.getDatabaseServerTimeZoneId() becomes Time Zone Id in client side
+    public String getBuTimeZone(String businessUnit) {
+        GBusinessUnit gBusinessUnit = getGBusinessUnit(businessUnit);
+        String buTimeZone = null;
+        if (gBusinessUnit.getgBusinessUnitExt() != null) {
+            buTimeZone = gBusinessUnit.getgBusinessUnitExt().getTimeZoneId();
+        } else {
+            buTimeZone = dateUtils.getDatabaseServerTimeZoneId();
+        }
+        return buTimeZone;
     }
     
 }
