@@ -1,4 +1,4 @@
-// LINT_TAG 80F4C3A3A77CD9A196CEE323C98A6FA97D3C1A050D7DFCDD6C37943C5B945C7D
+// LINT_TAG EE7445E850C998C1FBAD875D3834E64E1605326D535AD61F4B6B7B5DB1FD90DB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -998,11 +998,12 @@ public class CustomDataCaptureService {
     
     public void saveElement(Session session, CustomElementCreateRequestDTO request, CustomElementCreateResponseDTO response) throws SQLException, IOException {
         if(request.getGUiElementsPk() == 0){//Create
+            List <String> businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
             List<GUiElements> customElements = customElementDao.findCustomElements(
                     session, 
                     request.getLabel(), 
-                    null, 
-                    request.getBusinessUnit(), 
+                    null,
+                    businessUnits,
                     null, 
                     null, 
                     null, 
