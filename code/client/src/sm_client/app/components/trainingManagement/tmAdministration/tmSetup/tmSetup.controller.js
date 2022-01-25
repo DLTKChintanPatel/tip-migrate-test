@@ -1,4 +1,4 @@
-// LINT_TAG 28FC6AC2CEAEE0D16F8730944D5FFE35563BDA6B9D34B2AF47702E70BF91CD42
+// LINT_TAG 26C7807811E311527EB07415CECC68DDF474F421CB222A5B28F31D0240941D99
 'use strict';
 import $log from 'hlog';
 import TrainingManagementController from '../../trainingManagement.controller';
@@ -17,6 +17,7 @@ class TmSetupController extends TrainingManagementController {
         this.vari = this.dataService.returnLanguage();
         this.$state = $state;
         this.domain.allAttachmentBarSettings = [];
+        this.validateUnAuthorizedAccess("TMfrmTMSetup577");
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );

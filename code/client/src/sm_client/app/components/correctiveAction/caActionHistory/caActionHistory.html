@@ -29,7 +29,7 @@
             <div class="col-sm-12" style="padding-bottom: 25px">
                 <!-- <textarea class="form-control" rows="6" ng-model="vm.currentActionHistoryComments" readonly></textarea> -->
                 <div id="instructionsMemo" dx-html-editor="vm.getEditorConfig()"></div>
-                <attachmentbar class="dropup" settings="vm.commentsAttachSettings">
+                <attachmentbar class="dropup" settings="vm.commentsAttachSettings" save-parent="vm.commentAttachmentSaveEvent(attachmentGrp)">
                 </attachmentbar>
             </div>
         </div>

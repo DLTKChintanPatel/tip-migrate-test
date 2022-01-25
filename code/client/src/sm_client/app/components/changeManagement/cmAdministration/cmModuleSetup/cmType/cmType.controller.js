@@ -1,4 +1,4 @@
-// LINT_TAG B15B596330BFC5C70DB49099316F8A0DBFC6BB326CEA43B7DD7117860393A182
+// LINT_TAG 9883E9FFDD5CCEA6A7E769C601D296E9D9483F42A3B460E09C972A26CB08C67A
 'use strict';
 
 import ComponentController from '../../../../components.controller';
@@ -20,7 +20,7 @@ class CmTypeController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
 
         this.useHistory = null;
-
+        this.validateUnAuthorizedAccess("CMfrmCmType1135");
         this.setScreenReadOnly();
 
         this.scope.$on('tip:logout', (event) => {

@@ -1,4 +1,4 @@
-// LINT_TAG 813130736953AA2EEB54DCE796485F0E23F7D3DBECCC06FEEED9E928F371B5C4
+// LINT_TAG D7C5985F2A34131E4EC7E49FBAC48D2FECDBF902128ADD76D153F6692146D370
 'use strict';
 import $log from 'hlog';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -69,6 +69,10 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             });
 
             this.setLanguageFromUiConfiguration();
+        } else {
+            if (this.domain.isAuthorizedAccess) {
+                this.validateUnAuthorizedAccess("CAtsCauseCorrect336");
+            }
         }
 
         let self = this;

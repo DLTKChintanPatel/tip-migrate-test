@@ -1,4 +1,4 @@
-// LINT_TAG 29FABDECA43265C11BD800D81969F72DAD7073BEC8CED28F5A710E036AE4E567
+// LINT_TAG BBAF9D99EF6441D4BCDB7910E7A38D51EA64CF5BABA7E0DA3D3BB8455FDE7CE6
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -44,7 +44,9 @@ class DmApprovalsController extends dmProcessController {
                 self.dmApprovalsGridConfig = self.getApprovalsGridConfig(self.vari);
             });
         }
-
+        if (this.domain.isAuthorizedAccess) {
+            this.validateUnAuthorizedAccess("DMtsApprovals659");
+        }
         $scope.$on('tip:logout', () => {
             $log.info("dmApprovals tip:logout");
             this.removeOrAddListeners(false);

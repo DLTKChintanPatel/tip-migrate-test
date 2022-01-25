@@ -1,4 +1,4 @@
-// LINT_TAG 5AD3D374396F2698898DEF935810E3FD63FC7A0492CC054A8AC87DEF266FC2F2
+// LINT_TAG 669309E92468ED74B4F62B2B4C310E192C7BD1E357DC2733F76BEEE3AE07F656
 'use strict';
 
 class RskTaskPlanService {
@@ -158,7 +158,7 @@ class RskTaskPlanService {
                     if (options.data.owner) {
                         container.append(`${options.data.owner} `);
                     }
-                    if (!self.isScreenReadOnly()) {
+                    if (!self.isScreenViewOnly) {
                         container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex}, 'owner')"></i>`)($scope));
                     }
                 },
@@ -229,7 +229,7 @@ class RskTaskPlanService {
                                 container.append(`${options.data.assignTo} `);
                                 container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drillDownInfoForAssignTo(${options.rowIndex}, 'assignTo')"></i>`)($scope));
                             }
-                            if (!self.isScreenReadOnly()) {
+                            if (!self.isScreenViewOnly) {
                                 container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex}, 'assignTo')"></i>`)($scope));
                             }
                         },

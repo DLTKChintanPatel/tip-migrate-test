@@ -1,4 +1,4 @@
-// LINT_TAG CE4E6BBE48B2250A1E95BCC9E8710767E208E06C5F544036C3D51AEBFE5D5CA1
+// LINT_TAG B670C4455730168EB850C8FA07886C79A16855D97CCFCC4978AEC5D8A15721A
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -1132,7 +1132,7 @@ class ItemMasterPartNumber extends ItemMasterController {
     enableDisableFields() {
         this.setElementState("partNumber", !this.itemMasterRecord ? "T" : (this.itemMasterRecord.gitemMasterPk > 0 ? "T" : this.uiConfig.lockPartNumber), "O", "F");
         this.setElementState("partRevision", this.uiConfig.lockPartRevision, "O", "F");
-        this.setElementState("partIsOnHold", this.uiConfig.lockPartIsOnHold, "O", "F");
+        this.setElementState("partIsOnHold", "T", "O", "F");
         this.setElementState("partBuyer", this.uiConfig.lockPartBuyer, "O", "F");
         this.setElementState("partPlanner", this.uiConfig.lockPartPlanner, "O", "F");
         this.setElementState("partDesc", this.uiConfig.lockPartDesc, "O", "F");
@@ -1353,12 +1353,12 @@ class ItemMasterPartNumber extends ItemMasterController {
             "displayLabelID":          "ON_HOLD",
             "isVisible":               true,
             "drawRedBorder":           false,
-            "isReadOnly":              false,
+            "isReadOnly":              true,
             "dataSourceName":          "itemMasterRecord",
             "bindValue":               "partIsOnHold",
             "ngChangeEventName":       "dataChanged",
             "helpName":                "On_Hold_chkbx",
-            "isLockIconVisible":       true,
+            "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,

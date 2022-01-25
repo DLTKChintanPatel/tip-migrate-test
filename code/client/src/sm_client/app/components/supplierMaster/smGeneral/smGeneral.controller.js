@@ -1,4 +1,4 @@
-// LINT_TAG 99E3A6D860BC1AD649818E1E10BC29234B352F2F6B53AE96ECD6828A89CC6617
+// LINT_TAG 174F1BD205E0FE73309BCA282E2C900F1887B424429DF814F71924F75CF5BC2F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -34,6 +34,10 @@ class SmGeneralController extends SupplierMasterController {
             this.initAttachmentBars();
             this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
             this.setLanguageFromUiConfiguration();
+        } else {
+            if (this.domain.isAuthorizedAccess) {
+                this.validateUnAuthorizedAccess("SRtsGeneralInfo7");
+            }
         }
         $log.info("tsGeneralInfo7: " + this.domain.accessMap.tsGeneralInfo7);
         if (!this.domain.accessMap.tsGeneralInfo7) {

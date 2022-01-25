@@ -1,4 +1,4 @@
-// LINT_TAG 3001C2F094E5A923986C7B9045742BA66700C1E8C3734871555F895E40A4C0B8
+// LINT_TAG C4235BE202DABF2108B8E52AF23CC48F23AE8DCB1C80D969565C8F8797A20153
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -52,6 +52,10 @@ class dmProcessController extends ComponentController {
         this.inputElem = null;
         this.messageDialogBoxService = messageDialogBoxService;
         this.notificationService = notificationService;
+        let currentStateName = lodash.get(this, '$state.current.name');
+        if (!currentStateName.includes("dmtypeuiconfig")) {
+            this.domain.isAuthorizedAccess = this.validateUnAuthorizedAccess("DMfrmDmProcess646");
+        }
         let isReadOnlyScreen = (this.userData.menuAccessMap.DMfrmDmProcess646 && this.userData.menuAccessMap.DMfrmDmProcess646.accessType == "E" ? false : true );
         if (!isReadOnlyScreen && this.domain.saveDataDisable && this.domain.selectedListRow) {
             isReadOnlyScreen = ( this.domain.selectedListRow.businessUnit === this.userData.businessUnit ? false : true );

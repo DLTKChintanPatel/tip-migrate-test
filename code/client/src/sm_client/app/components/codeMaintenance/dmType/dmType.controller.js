@@ -1,4 +1,4 @@
-// LINT_TAG EC5B556F77C9E961BA2B83F912E9D1769F62C47C83C840FEA7927B51806EBB97
+// LINT_TAG B73659ED9ACA34F5CD218CDA39CAC574C7EFE18405FB6D540063D110E3BC25
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -35,7 +35,7 @@ class DMTypeController extends ComponentController {
             this.initLanguage($timeout);
         }
 
-        this.validateUnAuthorizedAccess("DMfrmDmType651", "NOT_AUTHORIZED");
+        this.validateUnAuthorizedAccess("DMfrmDmType651");
 
         $scope.$on('tip:logout', () => {
             $log.info(" tip:logout");
@@ -303,7 +303,7 @@ class DMTypeController extends ComponentController {
                         "requireCompleteCm":    'F'
                     };
                 }
-                
+
                 delete this.domain.dmType.dmTypeHistPk;
                 // this.domain.createNewDisable = true;
                 // this.domain.deleteDisable = true;

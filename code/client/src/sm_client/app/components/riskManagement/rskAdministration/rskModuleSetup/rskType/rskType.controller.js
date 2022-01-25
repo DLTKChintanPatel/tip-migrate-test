@@ -1,4 +1,4 @@
-// LINT_TAG 1A702BD695B0DD1A4C754F5ACFB548FCECF99D91115DE51A35F8DBF9FDB95919
+// LINT_TAG C304FABB6233175F8C6B42DEB735B8AD51D6C01494EEFCA65FE8A8EFEE403CE7
 'use strict';
 
 import $log from 'hlog';
@@ -21,6 +21,7 @@ class RskTypeController extends ComponentController {
         this.timeout = $timeout;
         this.useHistory = null;
         this.setScreenReadOnly();
+        this.validateUnAuthorizedAccess("RSKfrmRskType1124");
 
         $scope.$on('tip:logout', (event) => {
             this.removeOrAddListeners(false);

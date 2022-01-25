@@ -1,4 +1,4 @@
-// LINT_TAG AA7158826B952EB8BF549508CB42A58D991A26991908EB7D550973D3891E3AE2
+// LINT_TAG B86387BC112CE6146EBD907EDC5705654B0BC2BA62DB379A9F30D784E57CBD9E
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -1408,6 +1408,7 @@ class ApqTaskPlanController extends AdvProductQualityController {
             if (lowerDataGrid) {
                 lowerDataGrid.refresh();
             }
+            dataGrid.refresh();
         }, 100);
     }
 

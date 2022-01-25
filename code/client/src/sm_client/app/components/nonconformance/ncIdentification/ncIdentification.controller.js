@@ -1,4 +1,4 @@
-// LINT_TAG AB6D913D883D30F34D2892E672ED773C6C17CE2EF37D83B9D81CA033F98CEFAF
+// LINT_TAG 5B5F8F7F5D22A94F9182D3DA702DDC516E9C192832089D1973A1074411FA44C2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2513,7 +2513,7 @@ class NcIdentificationController extends NonconformanceController {
         this.setElementState("ncBuyer", this.ncType.lockBuyerFld, this.ncType.buyerValidate, "F");
         this.setElementState("ncContract", this.ncType.lockContractFld, this.ncType.contractValidate, "F");
         this.setElementState("ncDateCreat", this.ncType.lockDateCreFld, "O", "F");
-        this.setElementState("ncDocumentPriority", this.ncPwAdmin.allowMaintainPriority == "T" ? 'F' : 'T', "O", "F", this.checkEditableAccess(this.ncType.editNcPriorityWoReverse, allStatusList),);
+        this.setElementState("ncDocumentPriority", this.ncPwAdmin.allowMaintainPriority == "T" ? 'F' : 'T', "O", "F", this.checkEditableAccess(this.ncType.editNcPriorityWoReverse, allStatusList));
         this.setElementState("ncDrawNum", "F", this.ncType.drawingNumValidate, this.ncType.forceDrawingNum, "F");
         this.setElementState("ncDrawRev", "F", this.ncType.drawingRevValidate, this.ncType.forceDrawingRev, "F");
         this.setElementState("ncEndItemSn", this.ncType.lockNcEndItemSn, this.ncType.enditemSnValidate, "F");
@@ -2731,7 +2731,8 @@ class NcIdentificationController extends NonconformanceController {
         self.ncType.gageValidate = self.lookUpUIElementById.ncToolNum.validationType;
         self.ncType.lockGageCode = self.lookUpUIElementById.ncToolNum.isLocked ? "T" : "F";
         self.ncType.lockNcReleaseNum = self.lookUpUIElementById.releaseNum.isLocked ? "T" : "F";
-
+        self.nctypesetupdomain.createNewDisable = true;
+        self.nctypesetupdomain.deleteDisable = true;
         self.nctypesetupdomain.saveDataDisable = false;
         if (self.ncType.poNumberValidate === 'V') {
             self.lookUpUIElementById.ncPo.isRequired = true;
@@ -7421,13 +7422,12 @@ class NcIdentificationController extends NonconformanceController {
         if (this.isShopFloorNcViewOnly() || this.getIsStatusViewOnly()) {
             result = true;
         } else if (this.ncRecord && this.ncType) {
-            if(this.ncPwAdmin && this.ncPwAdmin.allowMaintainPriority == "T" ) {
+            if (this.ncPwAdmin && this.ncPwAdmin.allowMaintainPriority == "T" ) {
                 result = true;
             }
-            if(this.checkEditableAccess(this.ncType.editNcPriorityWoReverse, allStatusList) == "T") {
+            if (this.checkEditableAccess(this.ncType.editNcPriorityWoReverse, allStatusList) == "T") {
                 result = true;
             }
-            
         } else {
             result = true;
         }

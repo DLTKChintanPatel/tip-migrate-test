@@ -1,4 +1,4 @@
-// LINT_TAG A7A9A898BAA724438238807A026B2781D3AFF2749415E4ED2DE0B0C3B75AEE7
+// LINT_TAG 582D13F07FFCAC25D5B22E7A24A4AD384A5E937DDC03C9674EC287DD4F18F294
 'use strict';
 import $log from 'hlog';
 import 'angular-ui';
@@ -55,6 +55,9 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
             this.userCanEdit = true;
         } else {
             this.userCanEdit = false;
+        }
+        if (this.domain.isAuthorizedAccess) {
+            this.validateUnAuthorizedAccess("SRtsAssocDox7");
         }
         this.isSmAssocViewOnly = this.domain.getSupplierReadOnly();
         this.gridCanEdit = !this.isSmAssocViewOnly;
@@ -723,8 +726,8 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
         /*If user is restrictSupplier, they have no permission to edit docs regardless of menu security*/
-
-        if (this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V" ) {
+        let accessType = lodash.get(this, 'userData.menuAccessMap.SRfrmSupplier3.accessType');
+        if (accessType == "V" ) {
             this.setScreenViewOnly();
         }
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 24829FE4F7A893ED98BECF76FA91D80532918BDA548A9C98CEBAE8F4C17EC7B8
+// LINT_TAG FEB23402E71994E9F9CC109F04ACE0AB65ADFCFFD2BBCAAA5D058CF6C7E75A44
 'use strict';
 
 import GTMasterController from "../gtMaster.controller";
@@ -432,7 +432,7 @@ class GTMasterStockRoomLocationController extends GTMasterController {
 
     saveStockRoomLocationRel() {
         let data = [];
-        if (this.deletedRow && this.deletedIndex) {
+        if (this.deletedRow && !this.isNullOrEmptyZeroAsNotNull(this.deletedIndex) && this.deletedIndex >= 0) {
             data.push(this.deletedRow);
         } else {
             data.push(this.currentStockLocationSelectedRecord);

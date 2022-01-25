@@ -1,4 +1,4 @@
-// LINT_TAG 355364C1D887BE79ACD522EF2A3756B9558549E294A538C6CC76273D04223901
+// LINT_TAG 3A11BFC9B9CD9B20958FC828184B8469459AC3804B93B8B7D90AFA20F5534E81
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
@@ -33,6 +33,7 @@ class TmPersonnelMasterController extends ComponentController {
             this.initLanguage( $timeout );
         }
 
+        this.validateUnAuthorizedAccess("TMfrmTMPersonnelMaster571");
         let self = this;
         $scope.$on('UPDATE_LANG', function ( ) {
             self.vari = self.dataService.returnLanguage();

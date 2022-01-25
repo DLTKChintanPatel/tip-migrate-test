@@ -1,4 +1,4 @@
-// LINT_TAG E4B18C9F60A8FB6041655D3E736B80C5C4896E5FC60F91A304EC43B04B7FE1C3
+// LINT_TAG C18318CEE37A65FFF595625F05C504A520E2A32D02C0CF8BB8496F1F69A7CA5A
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -24,6 +24,7 @@ class InventoryMasterController extends ComponentController {
         this.domain.isImCreating = false;
         this.requalificationCommentText = '';
         this.domain.allAttachmentBarSettings = [];
+        this.validateUnAuthorizedAccess("TCMfrmInventoryMaster998");
         if (!this.vari) {
             this.initLanguage(this.timeout);
         }

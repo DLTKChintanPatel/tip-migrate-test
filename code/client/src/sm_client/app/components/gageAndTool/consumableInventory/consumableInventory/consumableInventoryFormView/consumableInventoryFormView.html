@@ -45,7 +45,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
                 <label>{{vm.vari[0].QUANTITY_ON_HAND}}</label>
-                <input type="text" validate-number class="form-control input-sm" max="9999999999" min="-9999999999" ng-model="vm.record.qtyOnHand" ng-disabled="!vm.canEdit()" ng-change="vm.qtyOnHandChange()" autocomplete="off" />
+                <input type="text" id="qtyOnHand" validate-number class="form-control input-sm" max="9999999999" min="-9999999999" ng-model="vm.record.qtyOnHand" ng-disabled="!vm.canEdit()" ng-change="vm.qtyOnHandChange()" ng-blur="vm.qtyOnHandChange()" autocomplete="off" />
             </div>
         </div>
     </div>

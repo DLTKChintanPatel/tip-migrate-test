@@ -1,4 +1,4 @@
-// LINT_TAG 32FFF3B46305376DE682C0A3973232496220EEAF7224A9FDC06E8EDB7B9399D8
+// LINT_TAG EC8793957C8615FD5CCD386B6B6FBE3F3E32A8C59C80AAD1A4237120C444F410
 'use strict';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
 import { openNotificationTemplateFindForm } from '../../../../common/notificationTemplateFindForm/notificationTemplateFindForm.controller';
@@ -162,7 +162,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
                 this.warningMessage = data.data.message;
             } else {
                 this.mrpVersions = data.data.mrpVersions;
-                this.mrpVersions.push("Finance & Operations");  //TODO-NJP - remove this. It should come from db
+                //this.mrpVersions.push("Finance & Operations");  //TODO-NJP - remove this. It should come from db
                 // angular.element("#interfaceProfileModal").modal("hide");
                 // angular.element("#interfaceProfileModal").modal("show");
             }

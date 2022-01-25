@@ -1,4 +1,4 @@
-// LINT_TAG 1A4EFDD2E0AB6FDEDF27C878FA440BDC25C5239E3A993C7CFAB77639B4C58A2B
+// LINT_TAG B91536487670C5974D15EA6EDE746F787F04D7D28CBA0DB4DF6323A21605AE3B
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../caType.controller';
@@ -90,16 +90,12 @@ class CaTypeListController extends CaTypeController {
         }
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.paging = {
-            "enabled":  false,
-            "pageSize": 8
-        };
         gridConfig.export = {
             "enabled": true
         };
-        // gridConfig.scrolling = {
-        //     "mode": 'infinite'
-        // };
+        gridConfig.scrolling = {
+            "mode": 'infinite'
+        };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results'

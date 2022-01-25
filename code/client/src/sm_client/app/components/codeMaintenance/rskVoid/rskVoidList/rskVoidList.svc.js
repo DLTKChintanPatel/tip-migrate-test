@@ -1,4 +1,4 @@
-// LINT_TAG AE04C6CAAF431756C1B9D193B2B5E712A260D5272324823FE134B543E83BD389
+// LINT_TAG DB040AE1C2735D358F55AA56660186B0DCB44C7F582731178ACD0C9C619D07EC
 'use strict';
 
 class RSKVoidListService {
@@ -58,7 +58,6 @@ class RSKVoidListService {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang.BUSINESS_UNIT,
-                "dataType":  'date'
             }
         ];
 

@@ -1,4 +1,4 @@
-// LINT_TAG 8D8BE0DF86951ABE19893A831E35887EE518F3F58AFB52004216EFD7D558521A
+// LINT_TAG 8F196D2526210C5426A895676BF04FA304E7F1EAC1086C5766FB169495434381
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -51,6 +51,10 @@ class CaFollowUpController extends CorrectiveActionController {
             });
 
             this.setLanguageFromUiConfiguration();
+        } else {
+            if (this.domain.isAuthorizedAccess) {
+                this.validateUnAuthorizedAccess("CAtsFollowup336");
+            }
         }
 
         $scope.$on( 'tip:logout', () => {

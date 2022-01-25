@@ -1,4 +1,4 @@
-// LINT_TAG 24BA2115E967297F4A4B7FCEE50494892410448FC086E0D226CA0E947134666A
+// LINT_TAG AECE747E103CFA3E4F8AE400BB5328237F9C59C02AF08E2AF41B1DDEA9569496
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -40,6 +40,9 @@ class SmCommodityController extends SupplierMasterController {
         this.comodityCodeList = [];
         this.supplierStatusList1 = [];
         this.smCommodityGridData = [];
+        if (this.domain.isAuthorizedAccess) {
+            this.validateUnAuthorizedAccess("SRtsCommCodeStatus7");
+        }
 
         let self = this;
         this.suppliermasterSelectedRow = this.domain.getCurrentSupplier();
@@ -657,7 +660,8 @@ class SmCommodityController extends SupplierMasterController {
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if (this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V") {
+        let accessType = lodash.get(this, 'userData.menuAccessMap.SRfrmSupplier3.accessType');
+        if (accessType == "V") {
             this.setScreenViewOnly();
         }
     }

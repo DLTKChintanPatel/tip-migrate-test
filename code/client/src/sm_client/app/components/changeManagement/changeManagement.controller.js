@@ -1,4 +1,4 @@
-// LINT_TAG 60E5D7FB13D2069AC10B5E5266227372F50A5EB4DFD708CB9E10B2C1F0D0FAB5
+// LINT_TAG 5785CFADDF8C2DCD17943F810B55553FB0F4F056846C43D7CC8497937EF3336
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -37,7 +37,12 @@ class ChangeManagementController extends ComponentController {
             "MAKE_SCREEN_VIEW_ONLY": "MAKE_SCREEN_VIEW_ONLY",
             "CM_TYPE_RECORD_EDITED": "CM_TYPE_RECORD_EDITED"
         };
-        this.domain.userHasEditAccess = this.userData.menuAccessMap.CMfrmCmProcess1130.accessType == 'E';
+
+        let currentStateName = lodash.get(this, '$state.current.name');
+        if (!currentStateName.includes("cmtypeuiconfig")) {
+            this.validateUnAuthorizedAccess("CMfrmCmProcess1130");
+        }
+        this.domain.userHasEditAccess = lodash.get(this, 'userData.menuAccessMap.CMfrmCmProcess1130.accessType') == 'E';
         this.findFormLoaded = {};
         if (this.isHeaderScreen()) {
             this.getCmAuxiliaryData(this.isComingFromDifferentScreen());
