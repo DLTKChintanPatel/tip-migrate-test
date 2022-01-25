@@ -2447,12 +2447,30 @@ class ComponentController {
         }
     }
 
+    navigateToUnAuthorizedState(errorMsg) {
+        let message = errorMsg ? this.getVariMessage(errorMsg) : this.vari[0].NOT_AUTHORIZED;
+        this.$state.go('error', { "data": message });
+    }
+
+    // Some screens are common in multiple module, e.g Operation Code, DM Task Plan Template, 
+    // if user visits the screen by url, then it is not possible to determine the exact menu item access
+    // in this case, if user does not have access to none of the menu items, then the application will mark that as unauthorized
+    // if the user has access to either of the menu, then user should still see the screen
+    // Reference: TWJ-1047
+    validateUnAuthorizedAccessForMultipleMenuItems(menuItems, errorMsg) {
+        let unAuthorizedMenus = menuItems.filter(key => lodash.get(this, `userData.menuAccessMap[${key}].accessType`, 'N') == 'N');
+        if(unAuthorizedMenus.length == menuItems.length) {
+            this.navigateToUnAuthorizedState(errorMsg);
+            return false;
+        }
+        return true;
+    }
+
     validateUnAuthorizedAccess(menuItem, errorMsg) {
         let accessType = this.userData && this.userData.menuAccessMap[menuItem]
             ? this.userData.menuAccessMap[menuItem].accessType : "N";
         if (accessType == "N") {
-            let message = errorMsg ? this.getVariMessage(errorMsg) : this.vari[0].NOT_AUTHORIZED;
-            this.$state.go('error', { "data": message });
+            this.navigateToUnAuthorizedState(errorMsg);
             return false;
         }
         return true;
@@ -2462,8 +2480,7 @@ class ComponentController {
     validateUnAuthorizedMBUAccess(menuItem, errorMsg) {
         let buIsMasterBu = this.userData.businessUnitObj.buIsMasterBu == 'T';
         if (buIsMasterBu) {
-            let message = errorMsg ? this.getVariMessage(errorMsg) : this.vari[0].NOT_AUTHORIZED;
-            this.$state.go('error', { "data": message });
+            this.navigateToUnAuthorizedState(errorMsg);
             return false;
         }
         return this.validateUnAuthorizedAccess(menuItem, errorMsg);
@@ -2473,8 +2490,7 @@ class ComponentController {
         let accessType = this.userData && this.userData.gtData && this.userData.gtData.gtAccessMap[menuItem]
             ? this.userData.gtData.gtAccessMap[menuItem].accessType : "N";
         if (accessType == "N") {
-            let message = errorMsg ? this.getVariMessage(errorMsg) : this.vari[0].NOT_AUTHORIZED;
-            this.$state.go('error', { "data": message });
+            this.navigateToUnAuthorizedState(errorMsg);
             return false;
         }
         return true;
