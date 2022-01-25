@@ -1,4 +1,4 @@
-// LINT_TAG 6702204CB2D149C62936A2469FDC273BEE5FA14F4FA86F4AC8790B574605C385
+// LINT_TAG 5C097594883DA2E61985A793C60B147BD9A90868CDCF1A02592E8671E095F83B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -46,6 +46,7 @@ public class RskVoidDAO extends BaseDAO {
         sql.append(" LEFT JOIN RSK_TYPE_HIST ath ON \n");
         sql.append(" 	ath.TYPE = arc.RSK_TYPE \n");
         sql.append(" 	AND ath.TYPE_REV = arc.TYPE_REV \n");
+        sql.append(" 	AND ath.BUSINESS_UNIT = arc.BUSINESS_UNIT \n");
         sql.append(" WHERE \n");
         sql.append(" 	arc.BUSINESS_UNIT IN :businessUnitList \n");
         sql.append(" 	AND arc.RSK_STATUS IN :statusList \n");
