@@ -1,4 +1,4 @@
-// LINT_TAG E06644597536D4BB1AFD36FBB3952EE53FC0F50CDADA13D76BCBA7F157648392
+// LINT_TAG 74E13BEF368777C0BA9478CD714D73294E4263ECB56B4B8BA3D7FAED6E4E141E
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -208,7 +208,7 @@ class ItemMasterListController extends ItemMasterController {
                 } else {
                     self.itemmasterdomain.selectedListRow = e.data;
                     self.itemmasterdomain.currentItemMasterRecordIndex = self.itemmasterdomain.itemMasterList.indexOf(e.data);
-                    self.changeSelectedRow();
+                    self.changeSelectedRow(true);
                 }
             }
         };
@@ -251,11 +251,13 @@ class ItemMasterListController extends ItemMasterController {
         this.changeSelectedRow();
     }
 
-    changeSelectedRow () {
-        let dataGrid = getGridInstance( this.itemMasterListGridContainer );
-        dataGrid.selectRows( this.itemmasterdomain.selectedListRow, false ).then(() => {
-            this.scrollToSelectedListRow( dataGrid, this.itemmasterdomain.currentItemMasterRecordIndex );
-        });
+    changeSelectedRow (avoidScroll = false) {
+        if (!avoidScroll) {
+            let dataGrid = getGridInstance( this.itemMasterListGridContainer );
+            dataGrid.selectRows( this.itemmasterdomain.selectedListRow, false ).then(() => {
+                this.scrollToSelectedListRow( dataGrid, this.itemmasterdomain.currentItemMasterRecordIndex );
+            });
+        }
         this.updateHeaderInfo(this.itemmasterdomain.selectedListRow);
         this.storeCurrentBuDataInDomain(this.itemmasterdomain.selectedListRow);
     }
