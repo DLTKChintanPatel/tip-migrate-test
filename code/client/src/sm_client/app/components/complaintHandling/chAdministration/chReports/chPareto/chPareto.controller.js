@@ -1,4 +1,4 @@
-// LINT_TAG B0F19174AF9C2561CDECF6DE74DB367A7A0B53B519A08C2551CA483A127B33C6
+// LINT_TAG D656A007C3C52AC188F934FC86B722FB6A788F2098D6E040F5CA18FF3E8ABA3D
 'use strict';
 import $log from 'hlog';
 import chReportsController from '../chReports.controller';
@@ -197,6 +197,7 @@ class chParetoController extends chReportsController {
     }
 
     doReportDownload() {
+        this.populateDateFromAndTo();
         let params = {};
         params.reportOption = this.reportOption;
         params.chTypeList = this.chType;
@@ -212,6 +213,11 @@ class chParetoController extends chReportsController {
         params.statusList = this.status;
         params.showSql = this.showSql;
         downloadFileFromServer('PUT', 'ch/getParetoReport', params);
+    }
+
+    populateDateFromAndTo() {
+        this.fromDate = this.fromDate ? this.fromDate : this.toDate;
+        this.toDate = this.toDate ? this.toDate : this.fromDate;
     }
 
     updateMRUs () {
