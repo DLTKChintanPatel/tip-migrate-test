@@ -326,11 +326,11 @@
                         {{vm.vari[0].OPEN_CRITERIA}}</button>
                 </div>
                 <div class="col-sm-2">
-                    <button class="btn btn-sm btn-primary pull-right" ng-disabled="" type="button" name="button" ng-click="vm.deleteBubble()">
+                    <button class="btn btn-sm btn-primary pull-right" ng-disabled="!vm.charDimEnabled" type="button" name="button" ng-click="vm.deleteBubble()">
                         {{vm.vari[0].DELETE}}</button>
                 </div>
                 <div class="col-sm-2">
-                    <button class="btn btn-sm btn-primary pull-right" ng-disabled="" type="button" name="button" ng-click="vm.bubbleAcceptEdit()">
+                    <button class="btn btn-sm btn-primary pull-right" ng-disabled="!vm.charDimEnabled" type="button" name="button" ng-click="vm.bubbleAcceptEdit()">
                         {{vm.acceptEditLabel}}</button>
                 </div>
             </div>

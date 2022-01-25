@@ -1,4 +1,4 @@
-// LINT_TAG 56FC0D21F78688AADBDBC94F185196CB2B611F078B0123A8942DFEF9242A550F
+// LINT_TAG A57036900BB172FE343BCDD14286165D1F18B92A62D8EBC30754DD980D9A7486
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -52,6 +52,7 @@ class AmCommonCriteriaController extends ComponentController {
         //this.updateButtons();
         this.updateHeaderInfo( record );
         this.updateTextRevision();
+        this.domain.deleteDisable = this.domain.selectedListRow.businessUnit !== this.userData.businessUnit;
         this.domain.isScreenReadOnly = this.domain.accessType !== "E" || (this.domain.selectedListRow && this.domain.selectedListRow.businessUnit != this.userData.businessUnit);
         this.critCodeScope.$broadcast( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
     }

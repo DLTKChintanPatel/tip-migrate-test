@@ -2,8 +2,9 @@
     <div class="row">
         <div class="col-xs-4 col-md-4 col-sm-4 col-lg-4">
             <label>{{vm.vari[0].ASSET_NUMBER_TO_STOCK_ROOM_LOCATION_RELATION}}</label>
-            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-disabled="vm.isGtMasterDisabled() || vm.originalGridData.length > 0"
-                   ng-model="vm.domain.gtMaster.useAssetStockLocRel" ng-click="vm.useAssetToStockLocRelCheckBoxClick()">
+            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  
+                ng-disabled="vm.isGtMasterDisabled() || vm.originalGridData.length > 0 || vm.relationDataEdited"
+                ng-model="vm.domain.gtMaster.useAssetStockLocRel" ng-click="vm.useAssetToStockLocRelCheckBoxClick()">
         </div>
         <div class="col-xs-4 col-md-4 col-sm-4 col-lg-4">
             <button class="btn btn-md btn-sm btn-primary ng-binding" ng-disabled="vm.isGtMasterDisabled() || vm.domain.gtMaster.useAssetStockLocRel != 'T' || !vm.domain.saveDataDisable || vm.relationDataEdited"

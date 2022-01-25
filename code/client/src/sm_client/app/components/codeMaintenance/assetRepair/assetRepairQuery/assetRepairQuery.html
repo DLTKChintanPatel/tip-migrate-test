@@ -72,7 +72,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPAIR_COST}}">{{vm.vari[0].REPAIR_COST}}</label>
-                <input type="text" validate-number class="form-control" ng-model="vm.record.repairCost" id="repairCost"
+                <input type="text" validate-number min=-99999999999.9999 max=99999999999.9999 integerLen=11 floatLen=4 oninput="makeValidFloatingPointData(this, this.getAttribute('integerLen'), this.getAttribute('floatLen'))" class="form-control" ng-model="vm.record.repairCost" id="repairCost"
                 ng-focus="vm.helpModalListener(vm.vari[0].REPAIR_COST, 'Repair_Cost', '905791ade220a10a6827f6851c19918dab82dc14e0c84c28fa35993536d63674:6')" >
             </div>
         </div>
