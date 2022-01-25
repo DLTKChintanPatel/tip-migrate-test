@@ -1,4 +1,4 @@
-// LINT_TAG 56FCA551D16F97B39F0CB55884523CE1F69E1CBF768F968E1CDFF1B4C5F7AA5A
+// LINT_TAG 7492C910D0BA3C653F9584A78AE76B77A359F6BF95ECD20EDF529790674BEF7C
 'use strict';
 import $log from 'hlog';
 import chReportsController from '../chReports.controller';
@@ -196,6 +196,7 @@ class chListingController extends chReportsController {
     }
 
     doReportDownload() {
+        this.populateDateFromAndTo();
         let params = {};
         params.chTypeList = this.chType;
         params.groupBy = this.groupBy;
@@ -210,6 +211,10 @@ class chListingController extends chReportsController {
         params.statusList = this.status;
         params.showSql = this.showSql;
         downloadFileFromServer('PUT', 'ch/getListingReport', params);
+    }
+    populateDateFromAndTo() {
+        this.fromDate = this.fromDate ? this.fromDate : this.toDate;
+        this.toDate = this.toDate ? this.toDate : this.fromDate;
     }
 
     updateMRUs () {

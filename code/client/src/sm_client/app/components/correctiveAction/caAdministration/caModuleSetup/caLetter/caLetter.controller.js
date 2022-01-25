@@ -1,4 +1,4 @@
-// LINT_TAG D365BE6E6D051B344FC782448FC2971BBC28DE4D48E7E1295AB9C56C08AD53AE
+// LINT_TAG 8559B3A05715BDEBA0F368A38D2933A7B6A635EAA66A8F7C7B09C3E703EDBC72
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -309,6 +309,14 @@ class CaLetterController extends ComponentController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    allowPrev() {
+        return ( this.caLetterList && this.currentSelectedRecordIndex > 0 && !this.recordEdited);
+    }
+
+    allowNext() {
+        return ( this.caLetterList && this.currentSelectedRecordIndex < ( this.caLetterList.length - 1 ) && !this.recordEdited ) ;
     }
 }
 
