@@ -1,4 +1,4 @@
-// LINT_TAG E00AAC45372C3833630A115912FA293E94F8C10C4F814021DDF1AA6F389F211
+// LINT_TAG 2BD95A81601B2FD390EA30CC685174D30E827724C44C58F59F194C9CDF7F70D7
 /**
  * Base controller class
  */
@@ -2366,10 +2366,10 @@ class ComponentController {
     /**
      * Returns TRUE only if a > b.
      * Accounts for 6 digit decimal tolerance
-     * @param {*} a 
-     * @param {*} b 
-     * @param {*} delta 
-     * @returns 
+     * @param {*} a
+     * @param {*} b
+     * @param {*} delta
+     * @returns
      */
     compareDecimalGreater(a, b, delta = 0.000001) {
         return Math.abs(a - b) > delta;
@@ -2452,14 +2452,14 @@ class ComponentController {
         this.$state.go('error', { "data": message });
     }
 
-    // Some screens are common in multiple module, e.g Operation Code, DM Task Plan Template, 
+    // Some screens are common in multiple module, e.g Operation Code, DM Task Plan Template,
     // if user visits the screen by url, then it is not possible to determine the exact menu item access
     // in this case, if user does not have access to none of the menu items, then the application will mark that as unauthorized
     // if the user has access to either of the menu, then user should still see the screen
     // Reference: TWJ-1047
     validateUnAuthorizedAccessForMultipleMenuItems(menuItems, errorMsg) {
         let unAuthorizedMenus = menuItems.filter(key => lodash.get(this, `userData.menuAccessMap[${key}].accessType`, 'N') == 'N');
-        if(unAuthorizedMenus.length == menuItems.length) {
+        if (unAuthorizedMenus.length == menuItems.length) {
             this.navigateToUnAuthorizedState(errorMsg);
             return false;
         }
