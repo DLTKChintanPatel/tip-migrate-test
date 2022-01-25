@@ -10511,7 +10511,6 @@ CONFIRM_PASSWORD=Confirm Password
 DIM_X_MAX=Dim. X Max
 CUSTOMER_NOTIFIED=Customer Notified
 FIND_RECORD_LOCK=Find Record Lock
-VENDOR_ALREADY_EXIST=Entered supplier number already exists.
 PLEASE_ENTER_A_REPLACEMENT_PART_NUMBER_BEFORE_CONTINUING=Please enter a Replacement Part Number before continuing
 ALLOW_USERS_TO_IMPORT_CRITERIA_RESULTS=Allow users to Import Criteria Results from Screen
 IN_TOL_CAL=Number of In-tolerance Calibrations Required for Reduced Frequency
@@ -11308,4 +11307,4 @@ UNSET_CA_LETTER = Unset CA Letter
 
 ############################### ALL NEW OR UPDATED PROPERTIES TO BE ADDED BELOW #########################
 
-
+VENDOR_ALREADY_EXIST= A duplicate Supplier Number already exists in the Local Business Unit or Master Business Unit. Please re-enter
