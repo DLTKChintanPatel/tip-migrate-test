@@ -1,4 +1,4 @@
-// LINT_TAG FE0E143031C47A17E3D253AD4165886709C5E800E65DFFDC5E23B4438951DBA
+// LINT_TAG EEB3A231CF72F32D57DDF3582E20E83BBE0067E1F2EB4B0487CCA0B0959E6639
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -890,9 +890,9 @@ public class ReceivingInspectionService {
     public String getSampleLetter(Session session, String businessUnit, String inspectLevel, BigDecimal lotQty) {
         List<GSampleLetters> letList;
         if(session != null) {
-            letList = gSampleLettersDAO.getGSampleLettersList(session, businessUnit, inspectLevel);
+            letList = gSampleLettersDAO.getGSampleLettersList(session, businessUnitService.getBusinessUnitList(businessUnit), inspectLevel);
         } else {
-            letList = gSampleLettersDAO.getGSampleLettersList(businessUnit, inspectLevel);
+            letList = gSampleLettersDAO.getGSampleLettersList(businessUnitService.getBusinessUnitList(businessUnit), inspectLevel);
         }
         String letter = null;
         GSampleLetters lastLetter = null;
@@ -1019,9 +1019,9 @@ public class ReceivingInspectionService {
             default:
                 letter = getSampleLetter(session, businessUnit, inspectLevel, lotQty);
                 if(session != null) {
-                    gas = gAqlSampleDAO.getGAqlSample(session, businessUnit, aql, planCode, letter, null);
+                    gas = gAqlSampleDAO.getGAqlSampleWithBUList(session, businessUnitService.getBusinessUnitList(businessUnit), aql, planCode, letter, null);
                 } else {
-                    gas = gAqlSampleDAO.getGAqlSample(businessUnit, aql, planCode, letter, null);
+                    gas = gAqlSampleDAO.getGAqlSampleWithBUList(businessUnitService.getBusinessUnitList(businessUnit), aql, planCode, letter, null);
                 }
                 sampleSize = (gas != null ? BigDecimal.valueOf(gas.getSampleSize()) : BigDecimal.ZERO);
                 break;

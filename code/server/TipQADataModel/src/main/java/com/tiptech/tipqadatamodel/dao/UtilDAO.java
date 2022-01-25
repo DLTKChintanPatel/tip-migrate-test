@@ -1,4 +1,4 @@
-// LINT_TAG B532792426A05E9601AE7F4B9397F93A58F304BA2C366157EAD54A870F2926F5
+// LINT_TAG EF8D8D386415D83C40C093F97941C580B5F5C69749B2DC97766FE73D71057335
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -14,6 +14,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
+import java.math.BigDecimal;
 import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.Date;
@@ -187,6 +188,13 @@ public class UtilDAO extends BaseDAO {
             logger.error("Error encountered while trying to get the DB Timezone Offset", ex);
         }
         return offsetString;
+    }
+
+    Long convertBigDecimalToLong(BigDecimal inputValue) {
+        if(inputValue == null) {
+            return null;
+        }
+        return inputValue.longValue();
     }
    
 }

@@ -1,4 +1,4 @@
-// LINT_TAG A9DDA80299788F988E0FC06C7487D217F285C7A71CE225CB7644A0BEA794A668
+// LINT_TAG 9EAFCA5C06E285F6C56A820E93BEA004CF53E086B09B3AC6CDE3255852165F47
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -113,6 +113,7 @@ import com.tiptech.tipqadatamodel.dto.DocumentFamilyNodeView;
 import com.tiptech.tipqadatamodel.dto.DocumentFamilyTreeView;
 import com.tiptech.tipqadatamodel.dto.DocumentFamilyViewRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DocumentFamilyViewResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ExportItemDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormLoginIdDTO;
 import com.tiptech.tipqadatamodel.dto.GEscalationDocumentQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
@@ -350,7 +351,7 @@ public class DMDocumentService {
         DmPwadmin dmPwAdmin = null;
         boolean limitedTypes = false;
         List<String> dmTypes = new ArrayList<>();
-        List<DmDocumentResultDTO> responseList = null;
+        List<DmDocumentResultDTO> responseList = new ArrayList<>();
         if(req.isAuthenticated()) {
             allowDenyMap = userInfo.getAllowDenyMap();
             if (isNull(allowDenyMap)) {
@@ -369,7 +370,41 @@ public class DMDocumentService {
             businessUnitList = req.getBusinessUnits();
             limitedTypes = true;
         }
-        responseList = dmDocumentDAO.getDmDocumentQueryList( req, businessUnitList, dmTypes, dmPwAdmin, limitedTypes);
+        List<DmDocumentResultDTO> dmRecordsWithPartNumbers = dmDocumentDAO.getDmDocumentQueryList( req, businessUnitList, dmTypes, dmPwAdmin, limitedTypes);
+
+        List<ExportItemDTO<DmDocumentResultDTO>> expItems = new ArrayList<>();
+        Map<Pair<Long,String>, Integer> dmsnCnt = new HashMap<>();
+
+
+        // preparing expItems and counting records for each (dmsn, bu) pair
+        for(DmDocumentResultDTO dmRecord : dmRecordsWithPartNumbers) {
+            Pair<Long,String> dmsnBu = new ImmutablePair<>(dmRecord.getDmsn(), dmRecord.getBusinessUnit());
+            expItems.add(new ExportItemDTO<>(dmRecord.getPartNumber(), dmRecord.getProprietary(), dmRecord.getCountryCode(), dmRecord));
+            if (dmsnCnt.containsKey(dmsnBu)) {
+                dmsnCnt.compute(dmsnBu, (k, v) -> v+1); //increasing count of (dmsn, bu) pair
+            } else {
+                dmsnCnt.put(dmsnBu, 1);
+            }
+        }
+
+        List<DmDocumentResultDTO> filteredDmRecords = new ArrayList<>();
+        if (req.isAuthenticated()) {
+            filteredDmRecords = exportLicenseSvc.filterExportUnrestricted(expItems);
+        } else {
+            filteredDmRecords = dmRecordsWithPartNumbers;
+        }
+
+        // adding if none of (dmsn, bu) records is excluded by checking count
+        for (DmDocumentResultDTO dmRecord : filteredDmRecords) {
+            Pair<Long,String> dmsnBu = new ImmutablePair<>(dmRecord.getDmsn(), dmRecord.getBusinessUnit());
+            if (dmsnCnt.get(dmsnBu) == 1) {
+                responseList.add(dmRecord);
+            } else {
+                dmsnCnt.compute(dmsnBu, (k, v) -> v-1); //decreasing count of (dmsn, bu) pair
+            }
+        }
+
+
         return responseList;
     }
 
@@ -392,13 +427,27 @@ public class DMDocumentService {
     public DMTypeListResponseDTO getDmTypeList ( DmTypeListRequestDTO request ) throws Exception {
 
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
-        List<String> dmTypes = allowDenyMap.get( "DMTypesCreate" );
-        if(dmTypes == null || dmTypes.isEmpty()) {
-            throw new IllegalStateException(PropertyUtil.getString("NO_DOCUMENT_TYPES_HAVE_BEEN_CONFIGURED_FOR_DOCUMENT_SUBMITTAL"));
-        }
-        List<DmType> dmTypeList = dmTypeDAO.getDmTypeList( request.getBusinessUnit(), dmTypes );
         DMTypeListResponseDTO response = new DMTypeListResponseDTO();
-        response.setDmTypeList( dmTypeList );
+
+        if (request.getForDmViewerQuery()) {
+            List<String> businessUnitList = new ArrayList<>();
+            if (!isNullorEmpty(request.getBusinessUnit())) {
+                businessUnitList = businessUnitDAO.getBusinessUnitList(request.getBusinessUnit());
+            } else {
+                List<GBusinessUnit> allBUs = businessUnitDAO.getAllBusinessUnitList();
+                businessUnitList = allBUs.stream().map(x -> x.getBusinessUnit()).toList();
+            }
+            List<DmType> dmTypeList = dmTypeDAO.getDmTypeListForDMViewerQuery(businessUnitList, true);
+            response.setDmTypeList(dmTypeList);
+        } else {
+            List<String> dmTypes = allowDenyMap.get("DMTypesCreate");
+            if (dmTypes == null || dmTypes.isEmpty()) {
+                throw new IllegalStateException(PropertyUtil.getString("NO_DOCUMENT_TYPES_HAVE_BEEN_CONFIGURED_FOR_DOCUMENT_SUBMITTAL"));
+            }
+            List<DmType> dmTypeList = dmTypeDAO.getDmTypeList(request.getBusinessUnit(), dmTypes);
+            response.setDmTypeList(dmTypeList);
+        }
+
         return response;
     }
 
@@ -850,6 +899,7 @@ public class DMDocumentService {
                     dmType2.setRevisionDate(dateUtils.getCurrentUTCDate());
                     if (!isNullorEmpty(req.getUseHistory()) && ("T").equals(req.getUseHistory())) {
                         dmType2.setDmTypePk(0l);
+                        dmTypeExt2.setDmTypePk(0l);
                     }
 //                    Long commentsMtsnToSave = ((dmType != null && dmType.getCommentsMtsn() != null) ? dmType.getCommentsMtsn() : 0L);
                     long savedComments = memoService.saveMemo("DM", req.getBusinessUnit(), req.getCommentsStringMtsn(),
@@ -2208,7 +2258,7 @@ public class DMDocumentService {
         String response = null;
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         DmType dmType = dmDocumentDAO.getDmType(dmDocument.getDmTypeCode(), businessUnits);
-        if(dmDocument.getParentDocument().equals("T") && dmType.getEnableLinkedPc().equals("T")){
+        if(dmDocument.getParentDocument().equals("T") && dmType.getEnableLinkedPc().equals("T") && isNullorEmpty(req.getByPassUpdateChild())){
             List<DmChildDocsResponseDTO> childDocs = dmDocumentDAO.getDmChildDocsList(dmDocument.getDmsn(),
                     dmDocument.getBusinessUnit());
             for(DmChildDocsResponseDTO child : childDocs){

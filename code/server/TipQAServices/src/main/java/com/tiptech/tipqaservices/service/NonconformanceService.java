@@ -1,4 +1,4 @@
-// LINT_TAG E54B6F3B58FCD2886E1D0E9DBE6FCC5DFAC7B5898EE4C18FFC493BF0A315FB98
+// LINT_TAG 91935B1056C126B6D7806EE067C279E92A49FB5C9E32E2B5418FFBABC0F2B52B
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1894,7 +1894,10 @@ public class NonconformanceService {
         
         for (TraceableElementDTO element: elements) {
             boolean isNew = false;
-            NcSerialMaster serialRecord = nonconformanceDAO.getNcSerialMaster(element.getTransactSn(), element.getBusinessUnit());
+            NcSerialMaster serialRecord = null;
+            if (element.getTransactSn() != 0) {
+                serialRecord = nonconformanceDAO.getNcSerialMaster(element.getTransactSn(), element.getBusinessUnit());
+            }
 
             if (isNull(serialRecord)) {
                 serialRecord = new NcSerialMaster();
@@ -2937,7 +2940,7 @@ public class NonconformanceService {
                 if(!isNull(element.getSerialNumber()) || !isNull(element.getDateCode()) || !isNull(element.getHeatCode()) || !isNull(element.getLotCode())){
                     boolean isNew = false;
                     NcSerialMaster serialRecord = nonconformanceDAO.getNcSerialMaster(element.getTransactSn(), element.getBusinessUnit());
-                    if (isNull(serialRecord)) {
+                    if (isNull(serialRecord) || element.getTransactSn() == 0) {
                         isNew = true;
                     }
                     if(isNew) {
@@ -3750,7 +3753,11 @@ public class NonconformanceService {
             for (TraceableElementDTO element: elements) {
                 if(!isNull(element.getSerialNumber()) || !isNull(element.getDateCode()) || !isNull(element.getHeatCode()) || !isNull(element.getLotCode())){
                     boolean isNew = false;
-                    NcSerialMaster serialRecord = ncSerialObjects.get(element.getTransactSn());
+                    NcSerialMaster serialRecord = null;
+
+                    if (element.getTransactSn() != 0) {
+                        serialRecord = ncSerialObjects.get(element.getTransactSn());
+                    }
 
                     if (isNull(serialRecord)) {
                         serialRecord = new NcSerialMaster();

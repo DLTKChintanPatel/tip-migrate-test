@@ -1,4 +1,4 @@
-// LINT_TAG 53052E5B0A13685ACD1D7CF0DA444C883E3678FF873E13803783E686DE981CAE
+// LINT_TAG 56CD51F5A6971E593DDEAA7CCCA8AD399337350E37C315248E835D42D988722B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -581,9 +581,6 @@ public class InterfaceERPService extends BaseBackgroundService {
                     break;
                 case SN_ASSIGN:
                     response = processAgentSnAssign(interfaceAgentLogDTO);
-                case MANUFACTURING:
-                    response = processAgentManufacturing(interfaceAgentLogDTO);
-                    break;
 		        case SN_ASSING_OUT:
                     response = processAgentSnAssignOut(interfaceAgentLogDTO);
                     break;

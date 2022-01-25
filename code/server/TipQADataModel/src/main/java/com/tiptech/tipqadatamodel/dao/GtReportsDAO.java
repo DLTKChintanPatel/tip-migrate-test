@@ -1,4 +1,4 @@
-// LINT_TAG 997BDD67BE970022D1C5E1E9E3D38C2794C8D21AE1A585F74E1449EE73687D64
+// LINT_TAG BA66F8594CB4836D45055F57023185F5BEE0E947AE9843C4B252217BB89D8D2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1707,7 +1707,7 @@ public class GtReportsDAO {
     }
 
     public List<GtInactiveToolsResponseDTO> getGtInactiveToolsList(GtInactiveToolsRequestDTO req) {
-        String buTimeZoneInfo =  businessUnitDAO.getGBusinessUnit(req.getBusinessUnit()).getgBusinessUnitExt().getTimeZoneId();
+        String buTimeZoneInfo = businessUnitDAO.getBuTimeZone(req.getBusinessUnit());
         String sql = getGtInactiveToolsQueryString(req);
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -2158,7 +2158,7 @@ public class GtReportsDAO {
     }
 
  public List<GtCalibrationHistorySubReportDTO> getCalibrationHistoryReportData(GtCalibrationHistoryRequestDTO req) {
-        String buTimeZoneId = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit()).getgBusinessUnitExt().getTimeZoneId();
+        String buTimeZoneId = businessUnitDAO.getBuTimeZone(req.getBusinessUnit());
         List<GtCalibrationHistorySubReportDTO> calibrationHistorySubReports = new ArrayList();
         Session session = sessionFactory.getCurrentSession();
         String sb = getCalibrationHistoryReportSql(req);
@@ -2904,7 +2904,7 @@ public class GtReportsDAO {
         String sql = getToolCurrentlyInUseEmployeeSqlString(req);
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
-        String buTimeZoneId = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit()).getgBusinessUnitExt().getTimeZoneId();
+        String buTimeZoneId = businessUnitDAO.getBuTimeZone(req.getBusinessUnit());
 
         query.setParameter("businessUnit", req.getBusinessUnit());
         if (req.getDateTakenFrom() != null) {
@@ -3034,7 +3034,7 @@ public class GtReportsDAO {
         String sql = getToolCurrentlyInUseEmployeeSqlString(req);
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
-        String buTimeZoneId = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit()).getgBusinessUnitExt().getTimeZoneId();
+        String buTimeZoneId = businessUnitDAO.getBuTimeZone(req.getBusinessUnit());
         query.setParameter("businessUnit", req.getBusinessUnit());
         if (req.getDateTakenFrom() != null) {
             query.setParameter("takenFromDate", req.getDateTakenFrom());
@@ -3140,7 +3140,7 @@ public class GtReportsDAO {
     
     public List<ToolCurrentlyInUseSubReportDTO> getToolCurrentlyInUseSupplier(GtToolCurrentlyInUseReportRequestDTO req, List <String> businessUnits) {
         List<ToolCurrentlyInUseSubReportDTO> response = new ArrayList();
-        String buTimeZoneId = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit()).getgBusinessUnitExt().getTimeZoneId();
+        String buTimeZoneId = businessUnitDAO.getBuTimeZone(req.getBusinessUnit());
         Session session = sessionFactory.getCurrentSession();
         String sb = getToolCurrentlyInUseSupplierSql(req);
         
@@ -3257,7 +3257,7 @@ public class GtReportsDAO {
         List<ToolCurrentlyInUseSubReportDTO> response = new ArrayList();
         Session session = sessionFactory.getCurrentSession();
         String sb = getToolCurrentlyInUseTransferSql(req);
-        String butTimeZoneId = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit()).getgBusinessUnitExt().getTimeZoneId();
+        String buTimeZoneId = businessUnitDAO.getBuTimeZone(req.getBusinessUnit());
         
         NativeQuery query = session.createNativeQuery(sb);
         query.setParameter("businessUnit", req.getBusinessUnit());
@@ -3291,13 +3291,13 @@ public class GtReportsDAO {
         if(results != null && !results.isEmpty()) {
             for(Object[] result : results) {
                 ToolCurrentlyInUseSubSubReportDTO subSubGroupDTO = new ToolCurrentlyInUseSubSubReportDTO();
-                subSubGroupDTO.setOutDateTaken(dateUtils.convertToBuTimeZone((Date) result[3], butTimeZoneId));
+                subSubGroupDTO.setOutDateTaken(dateUtils.convertToBuTimeZone((Date) result[3], buTimeZoneId));
                 subSubGroupDTO.setOutStockRoomLocation((String) result[5]);
                 subSubGroupDTO.setOutStockRoom((String) result[6]);
                 subSubGroupDTO.setOutEmployee((String) result[2]);
                 subSubGroupDTO.setOutQty((result[9] != null) ? ((Number)result[9]).longValue() : null);
                 subSubGroupDTO.setOutAssetType((String) result[14]);
-                subSubGroupDTO.setInDateTaken(dateUtils.convertToBuTimeZone((Date) result[12], butTimeZoneId));
+                subSubGroupDTO.setInDateTaken(dateUtils.convertToBuTimeZone((Date) result[12], buTimeZoneId));
                 subSubGroupDTO.setInStockRoom((String) result[7]);
                 subSubGroupDTO.setInStockRoomLocation((String) result[13]);
                 subSubGroupDTO.setInEmployee((String) result[11]);

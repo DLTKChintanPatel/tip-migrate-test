@@ -1537,7 +1537,7 @@ public class SnEventDAO extends BaseDAO{
             query.setParameter("programCode", req.getProgramCode());
         }
         List<Long> orderedSnLogEventPk = new ArrayList<>();
-        List<Object[]> result = new ArrayList<>();
+        List<Object> result = new ArrayList<>();
         List<Long> currentParameter = new ArrayList<>();
         for(Long pk: allLogEventPks) {
             currentParameter.add(pk);
@@ -1553,7 +1553,19 @@ public class SnEventDAO extends BaseDAO{
             result.addAll(query.list());
         }
         Map<Long, Long> defectCountByPk = new HashMap<>();
-        for(Object[] row: result) {
+        for(Object logEventPKValue:result) {
+            Long snLogEventPk = ((BigDecimal) logEventPKValue).longValue();
+            Long count = 0L;
+            if(defectCountByPk.containsKey(snLogEventPk)) {
+                count = defectCountByPk.get(snLogEventPk);
+            } else {
+                orderedSnLogEventPk.add(snLogEventPk);
+            }
+            count++;
+            defectCountByPk.put(snLogEventPk, count);
+
+        }
+        /*for(Object[] row: result) {
             Long snLogEventPk = row[0] == null ? 0L: ((BigDecimal) row[0]).longValue();
             Long count = 0L;
             if(defectCountByPk.containsKey(snLogEventPk)) {
@@ -1563,7 +1575,7 @@ public class SnEventDAO extends BaseDAO{
             }
             count++;
             defectCountByPk.put(snLogEventPk, count);
-        }
+        }*/
 
         for(MtbfSegmentDataResultDTO row: initialResults) {
             if(defectCountByPk.containsKey(row.getSnLogEventPk())) {

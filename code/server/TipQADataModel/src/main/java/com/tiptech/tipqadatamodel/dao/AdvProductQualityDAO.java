@@ -1,4 +1,4 @@
-// LINT_TAG 67F10FC7A15F1E999971CCCBCAA7218D23F2F461BFA50F0A3715B30244DF0F37
+// LINT_TAG 67F707C418FD0CB6E0F762061F1DC442D7E73009F6A0F234083BAA2DC200F521
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ApqAging;
@@ -139,7 +139,7 @@ public class AdvProductQualityDAO extends BaseDAO {
                 sql.append("    APQ_TASK_PLAN.IS_HEADER, \n");
                 sql.append("    APQ_TASK_PLAN.PERCENT_COMPLETE, \n");
                 sql.append("    APQ_TASK_PLAN.SCHEDULED_START_DATE, \n");
-                sql.append("    APQ_TASK_PLAN.RISK_ASSESSMENT_LEVEL AS TASK_PLAN_RISK_ASSESSMENT_LEVEL, \n");
+                sql.append("    APQ_TASK_PLAN.RISK_ASSESSMENT_LEVEL AS TSK_PLN_RSK_ASSESSMENT_LVL, \n");
                 sql.append("    APQ_TASK_PLAN.DAYS_REQUIRED, \n");
                 sql.append("    APQ_TASK_PLAN.SCHEDULE_STATUS TASK_PLAN_SCHEDULE_STATUS \n");
             }
@@ -711,10 +711,11 @@ public class AdvProductQualityDAO extends BaseDAO {
         session.save(object);
     }
 
-    public List<ApqAppr> getApqApprovalsList(Long apqsn) {
+    public List<ApqAppr> getApqApprovalsList(Long apqsn, String businessUnit) {
         List<QueryCondition> conditions = new ArrayList<>();
         List<OrderCondition> orderConditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "apqsn", apqsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "asmntOrder"));
         orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "revision"));
         return queryList(ApqAppr.class, conditions, orderConditions);

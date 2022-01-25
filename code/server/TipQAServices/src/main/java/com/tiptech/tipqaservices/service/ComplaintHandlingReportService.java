@@ -1,4 +1,4 @@
-// LINT_TAG E20BB88C1F6C8A14CFE3A5941268AD6389F9890748CB31C794FB9331F7F000FD
+// LINT_TAG FFEA53CE1758B25AD0D8DCE30E1760B32ABFC4B4B1213CF9565011321E25A1FA
 package com.tiptech.tipqaservices.service;
 
 
@@ -914,7 +914,8 @@ public class ComplaintHandlingReportService {
         Map<String,String> reportLabels = reportService.getLabelsForReport(fileForLabels);
 
         // get assigned custom data elements
-        List<UiElemRecDTO> custRec = customElementDAO.getChCustomElementsForAllScreens(chType, chRecord.getBusinessUnit());
+        List<String> buList = businessUnitService.getBusinessUnitList(chRecord.getBusinessUnit());
+        List<UiElemRecDTO> custRec = customElementDAO.getChCustomElementsForAllScreens(chType, buList);
 
         DeepCopyViaJackson deepCopy = new DeepCopyViaJackson();
 
@@ -1661,8 +1662,8 @@ public class ComplaintHandlingReportService {
 
     private String formatStringForReport(Date dateFrom, Date dateTo) {
         DateFormat dateFormat = new SimpleDateFormat("MM/dd/yyyy");
-        String dateToString = dateFormat.format(dateFrom);
-        String dateFromString = dateFormat.format(dateTo);
+        String dateToString = isNull(dateFrom) ? "        " : dateFormat.format(dateFrom);
+        String dateFromString = isNull(dateTo) ? "        " : dateFormat.format(dateTo);
         return dateToString + " TO " + dateFromString;
     }
 

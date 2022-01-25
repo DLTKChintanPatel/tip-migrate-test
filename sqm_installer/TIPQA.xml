@@ -2192,29 +2192,6 @@ saml.keystore.alias.password = ${aliasPassword}
             </ruleList>
         </deleteFile>
         <showInfo>
-            <text>The system.properties and instruction file has been placed in the ${installdir} folder.</text>
-            <ruleList>
-                <ruleGroup>
-                    <ruleList>
-                        <compareValues>
-                            <logic>equals</logic>
-                            <value1>complete</value1>
-                            <value2>${autoInstall}</value2>
-                        </compareValues>
-                        <compareValues>
-                            <logic>equals</logic>
-                            <negate>1</negate>
-                            <value1>tip</value1>
-                            <value2>${authenticationProvider}</value2>
-                        </compareValues>
-                    </ruleList>
-                </ruleGroup>
-                <isFalse>
-                    <value>${onlyReplaceWarfile}</value>
-                </isFalse>
-            </ruleList>
-        </showInfo>
-        <showInfo>
             <text>The system.properties and instruction file has been placed in the ${tomcatDir}\TipQA folder.</text>
             <ruleList>
                 <compareValues>

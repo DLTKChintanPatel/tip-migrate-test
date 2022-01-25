@@ -1,4 +1,4 @@
-// LINT_TAG 16F050D6E55265ABEB5EFAD0CEAD940A7E4C9BE8E7013E47FB01D5920809527E
+// LINT_TAG C3F6663B2874E64AB0C59856523E99725A80AAF1A92C51F640BDDDF6FE03CBA8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -3621,7 +3621,7 @@ public class InspectionDAO extends BaseDAO {
         sql.append(" FROM IP_NUM_CUST_DATA_CALC_HIST A\n");
         sql.append(" INNER JOIN (SELECT MAX(REVISION) AS MAX_REV\n");
         sql.append(" FROM IP_NUM_CUST_DATA_CALC_HIST\n");
-        sql.append(" WHERE IP_NUM_RESULT_FK = :ipNumResultFk) AS B\n");
+        sql.append(" WHERE IP_NUM_RESULT_FK = :ipNumResultFk) B\n");
         sql.append(" ON A.REVISION = B.MAX_REV\n");
         sql.append(" WHERE A.IP_NUM_RESULT_FK = :ipNumResultFk\n");
         
@@ -3774,7 +3774,7 @@ public class InspectionDAO extends BaseDAO {
     }
 
     public List<as9102DTO> getAs9102InitialData(IpFaiReportRequestDTO req, List<String> buList) {
-        String buTimeZoneId = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit()).getgBusinessUnitExt().getTimeZoneId();
+        String buTimeZoneId = businessUnitDAO.getBuTimeZone(req.getBusinessUnit());
         StringBuilder sql = new StringBuilder(2048);
         sql.append("select fr.part_number,  \n");
         sql.append("prt.part_desc,  \n");

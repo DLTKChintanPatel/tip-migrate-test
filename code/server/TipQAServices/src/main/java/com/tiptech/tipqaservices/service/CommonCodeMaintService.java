@@ -1,4 +1,4 @@
-// LINT_TAG C9ED7C13ACB3FA497A05C21A04FA30017E0BF45AA4C8C3EB1C7D95861DA976DC
+// LINT_TAG 3ED774AD2F9B53CA0A8D527A252F2EE795AE73931744DAAD95A00F18F07F687E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2653,8 +2653,8 @@ public class CommonCodeMaintService {
     public ProgramCodeUpdateResponseDTO updateSaveProgramCode(ProgramCodeUpdateRequestDTO request) throws Exception {
         ProgramCodeUpdateResponseDTO response = new ProgramCodeUpdateResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        GProgramCode programCode = programDAO.getProgram(request.getProgramRecord().getProgramCode(), businessUnits);
-        if(programCode != null && request.isIsNew() == true) {
+        List<GProgramCode> programCodeList = programDAO.getProgramCodeListForSaveUpdate(request.getProgramRecord().getProgramCode(), businessUnits);
+        if(!programCodeList.isEmpty() && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_PROGRAM_CODE");
         } else {
             if(request.getProgramRecord() != null) {
@@ -6548,7 +6548,7 @@ public class CommonCodeMaintService {
         GetInspToLotQtyListResponseDTO response = new GetInspToLotQtyListResponseDTO();
         //List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         List<GSampleLettersDTO> sampleLettersList = new ArrayList<>();
-        List<GSampleLetters> letterList = gSampleLettersDAO.getGSampleLettersList(request.getBusinessUnit(), request.getInspectionLevel());
+        List<GSampleLetters> letterList = gSampleLettersDAO.getGSampleLettersList(Arrays.asList(request.getBusinessUnit()), request.getInspectionLevel());
         for(GSampleLetters temp : letterList) {
             GSampleLettersDTO mergedRecord = new GSampleLettersDTO();
             BeanUtils.copyProperties(temp, mergedRecord);

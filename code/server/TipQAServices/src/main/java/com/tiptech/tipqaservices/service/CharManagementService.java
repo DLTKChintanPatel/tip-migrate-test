@@ -1,4 +1,4 @@
-// LINT_TAG B8E3BF34B34E6F16A1AC3DEAFE08617647EBC6E3424C2D61719A544DBD7577D4
+// LINT_TAG 8425BCDDD5ED1451DA3F79D6ACBDCF5FA13F28771CE0B3454EAD086D925B05D3
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dao.CharManagementDrawingDAO;
 import com.tiptech.tipqadatamodel.dao.GCharMngmntBubbleDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
+import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.RiCriteriaDAO;
 import com.tiptech.tipqadatamodel.domain.GCharManagement;
 import com.tiptech.tipqadatamodel.domain.GCharManagementDrawing;
@@ -77,7 +78,7 @@ public class CharManagementService {
     private RiCriteriaDAO riCriteriaDAO;
 
     @Autowired
-    private MemoService memoService;
+    private MemosDAO memosDAO;
 
     @Autowired
     private InspectionDAO inspectionDAO;
@@ -199,7 +200,7 @@ public class CharManagementService {
         GCharManagement record = request.getCharManagement();
         List<GCharMngmntBubbles> bubblesList = request.getBubbles();
 
-        if ("RI".equals(request.getModuleType())) {
+        if (EnumTypes.CHAR_MANAGEMENT_MODULES.RI.getValue().equals(request.getModuleType())) {
             response = createRiCriteriaRecords(session, bubblesList, record, curDate);
         } else {
             response = createIpCriteriaRecords(session, bubblesList, record, curDate);
@@ -261,7 +262,8 @@ public class CharManagementService {
                     List<RiCritRequiredTools> riCritRequiredTools = new ArrayList<>();
                     setCriteriaDefaultValues(riCriteria, null, null);
                     setRiCriteriaApproval(riCriteria, riSetup, curDate);
-                    RiCriteria criteria = setValuesFromJson("RI", critRow, record.getBusinessUnit(), riCritRequiredTools);
+                    RiCriteria criteria = setValuesFromJson(critRow, riCritRequiredTools, RiCriteria.class);
+                    criteria.setInstMtsn(saveMemoText(session, critRow, EnumTypes.CHAR_MANAGEMENT_MODULES.RI.getValue(), record.getBusinessUnit()));
                     PropertyHelper.copyProperties(criteria, riCriteria, PropertyHelper.getNullPropertyNames(criteria));
                     riCriteriaDAO.saveRiSpecCriteria(session, riCriteria, riCritRequiredTools);
                     ((ObjectNode) critRow).put("critSn", riCriteria.getCritSn());
@@ -313,7 +315,10 @@ public class CharManagementService {
                     ipCriteria.setCritRev(1L);
                     setCriteriaDefaultValues(null, ipCriteria, ipSetup);
                     setIpCriteriaApproval(ipCriteria, ipSetup, curDate);
-                    RiCriteria criteria = setValuesFromJson("IP", critRow, record.getBusinessUnit(), riCritRequiredTools);
+                    removeRiNodes(critRow);
+                    IpCriteria criteria = setValuesFromJson(critRow, riCritRequiredTools, IpCriteria.class);
+                    criteria.setInstMtsn(saveMemoText(session, critRow, EnumTypes.CHAR_MANAGEMENT_MODULES.IP.getValue(),
+                            record.getBusinessUnit()));
                     PropertyHelper.copyProperties(criteria, ipCriteria, PropertyHelper.getNullPropertyNames(criteria));
                     ipCriteria.setRequiredToolsList(convertToolsFromRiToIp(riCritRequiredTools));
                     inspectionDAO.saveOnlyIpCriteria(session, ipCriteria);
@@ -398,8 +403,8 @@ public class CharManagementService {
         }
     }
 
-    private RiCriteria setValuesFromJson(String moduleType, JsonNode node, String businessUnit,
-                                         List<RiCritRequiredTools> riCritRequiredTools) throws Exception {
+    private <T> T setValuesFromJson(JsonNode node, List<RiCritRequiredTools> riCritRequiredTools,
+                                    Class<T> className) throws Exception {
         ObjectMapper mapper = new ObjectMapper();
         if (node.has("requiredToolsList")) {
                 JsonNode tools = node.get("requiredToolsList");
@@ -410,11 +415,7 @@ public class CharManagementService {
                 }
             ((ObjectNode) node).remove("requiredToolsList");
         }
-        RiCriteria criteria = mapper.treeToValue(node, RiCriteria.class);
-        if (node.has("instText")) {
-            Long mtsn = memoService.saveMemo(moduleType, businessUnit, node.get("instText").asText(), 0L);
-            criteria.setInstMtsn(mtsn);
-        }
+        T criteria = mapper.treeToValue(node, className);
         return criteria;
     }
 
@@ -533,5 +534,21 @@ public class CharManagementService {
             }
         }
         return ipCritRequiredTools;
+    }
+
+    private Long saveMemoText(Session session, JsonNode node, String moduleType, String businessUnit) throws Exception {
+        if (node.has("instText")) {
+            return memosDAO.updateMemo(session, moduleType, businessUnit, node.get("instText").asText(), 0L);
+        }
+        return null;
+    }
+
+    private void removeRiNodes(JsonNode critRow) {
+        String[] nodesToRemove = {"periodicInsp", "sourceInsp", "appliesToCertify"};
+        for (String node : nodesToRemove) {
+            if (critRow.has(node)) {
+                ((ObjectNode) critRow).remove(node);
+            }
+        }
     }
 }
