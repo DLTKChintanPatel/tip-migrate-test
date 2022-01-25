@@ -1,4 +1,4 @@
-// LINT_TAG 18C1DF8CF8D241AD77A9ED0A7B8975F43013A9EFA4D79EDB79F372EE12F36B97
+// LINT_TAG E06644597536D4BB1AFD36FBB3952EE53FC0F50CDADA13D76BCBA7F157648392
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -208,6 +208,7 @@ class ItemMasterListController extends ItemMasterController {
                 } else {
                     self.itemmasterdomain.selectedListRow = e.data;
                     self.itemmasterdomain.currentItemMasterRecordIndex = self.itemmasterdomain.itemMasterList.indexOf(e.data);
+                    self.changeSelectedRow();
                 }
             }
         };
