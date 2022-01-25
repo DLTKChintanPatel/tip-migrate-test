@@ -1,4 +1,4 @@
-// LINT_TAG 5C097594883DA2E61985A793C60B147BD9A90868CDCF1A02592E8671E095F83B
+// LINT_TAG 1EBCC848A9C3046F2ED14B07847000BE66B764CE9121FDC912B3C8C9D11D1663
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,7 +27,7 @@ import java.util.stream.Collectors;
 public class RskVoidDAO extends BaseDAO {
     final static Logger logger = LogManager.getLogger(RskVoidDAO.class);
 
-    public List<RskVoidDTO> getRskVoidDataList(List<String> businessUnitList, RskVoidDataRequestDTO req) {
+    public List<RskVoidDTO> getRskVoidDataList(String businessUnit, RskVoidDataRequestDTO req) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append(" SELECT \n");
         sql.append(" 	arc.RSKSN, \n");
@@ -48,7 +48,7 @@ public class RskVoidDAO extends BaseDAO {
         sql.append(" 	AND ath.TYPE_REV = arc.TYPE_REV \n");
         sql.append(" 	AND ath.BUSINESS_UNIT = arc.BUSINESS_UNIT \n");
         sql.append(" WHERE \n");
-        sql.append(" 	arc.BUSINESS_UNIT IN :businessUnitList \n");
+        sql.append(" 	arc.BUSINESS_UNIT = :businessUnit \n");
         sql.append(" 	AND arc.RSK_STATUS IN :statusList \n");
 
         if (!StringHelper.isNullorEmpty(req.getRskNumber())) {
@@ -78,7 +78,7 @@ public class RskVoidDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
 
-        query.setParameterList("businessUnitList", businessUnitList);
+        query.setParameter("businessUnit", businessUnit);
         query.setParameterList("statusList", req.getRskStatus());
 
         if (!StringHelper.isNullorEmpty(req.getRskNumber())) {
