@@ -1,8 +1,9 @@
-// LINT_TAG D008EC61C40C192F422362E828E4B5D5D032ED7BA52A3550330AE645193ACE2
+// LINT_TAG 51D5DF2D853C47447F916AE0F914321ED9662C064E5CBD16D66FC85303CF16E0
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
+import com.tiptech.tipqadatamodel.dao.AutoSamplingDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
@@ -7726,6 +7727,7 @@ public class InspectionService {
         ipSampLevel.setChangeId(userInfo.getLoginId());
         ipSampLevel.setChangeDate(currentDate);
         ipSampLevel.setIpMasterPk(ipMasterPk);
+        ipSampLevel.setChangeSource(AutoSamplingDAO.TChangeSource.IP_CHANGE_SRC.getValue());
     }
 
     public void saveOrUpdateIpSampLevels (List<IpSampLevel> ipSampLevels , long ipMasterPk) {
