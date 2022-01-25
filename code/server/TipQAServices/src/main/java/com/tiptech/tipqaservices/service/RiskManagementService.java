@@ -1,4 +1,4 @@
-// LINT_TAG F22C658682BB8D292A8226D0D8BF2C4857DBFE5CE4681FCA38FAA2BE0D982BEB
+// LINT_TAG F3FBA09E6CCF45E4DB8E6E6872736864C53A520EBCB81CC9A73D26392C38405A
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -717,8 +717,7 @@ public class RiskManagementService extends BaseDAO {
 
     public RskVoidDataResponseDTO getRskVoidData(RskVoidDataRequestDTO req) {
         RskVoidDataResponseDTO response = new RskVoidDataResponseDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
-        List<RskVoidDTO> list = rskVoidDAO.getRskVoidDataList(businessUnitList, req);
+        List<RskVoidDTO> list = rskVoidDAO.getRskVoidDataList(userInfo.getBusinessUnit(), req);
         response.setList(list);
 
         return response;
@@ -1022,7 +1021,7 @@ public class RiskManagementService extends BaseDAO {
                         setEscalationFields(typeHist, rskRecord);
                     }
                     riskManagementDAO.updateRskRecord(session, rskRecord);
-                    updateActionHistory(session, rskRecord, rskRecord.getBusinessUnit(), rskRecord.getRskWhoResp(), nextStatus,
+                    updateActionHistory(session, rskRecord, rskRecord.getBusinessUnit(), userInfo.getLoginId(), nextStatus,
                             currentStatus, req.getReassignCommentText(), req.getReassignCommentAttachmentGrp());
                     session.flush();
                     notificationTemplateService.sendRskSubscriptionEmailsWhileProcessing(rskRecord, "", nextStatus, emailSentToLogins); //TODO: Add notification template support

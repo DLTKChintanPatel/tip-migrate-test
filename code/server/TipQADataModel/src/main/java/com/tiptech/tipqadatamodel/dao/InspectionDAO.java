@@ -1,4 +1,4 @@
-// LINT_TAG 1977B2B52BD0CB3C6FA12F5343C6A5EE9FCF832E83618BCFFB9F3497E4AE7DA3
+// LINT_TAG C3F6663B2874E64AB0C59856523E99725A80AAF1A92C51F640BDDDF6FE03CBA8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -3774,7 +3774,7 @@ public class InspectionDAO extends BaseDAO {
     }
 
     public List<as9102DTO> getAs9102InitialData(IpFaiReportRequestDTO req, List<String> buList) {
-        String buTimeZoneId = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit()).getgBusinessUnitExt().getTimeZoneId();
+        String buTimeZoneId = businessUnitDAO.getBuTimeZone(req.getBusinessUnit());
         StringBuilder sql = new StringBuilder(2048);
         sql.append("select fr.part_number,  \n");
         sql.append("prt.part_desc,  \n");

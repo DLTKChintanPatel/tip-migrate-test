@@ -1,4 +1,4 @@
-// LINT_TAG E31BD93E6B0CA5D9FAD9A80B5810DE4F5F5107A77C64AD87B988031705C10DD
+// LINT_TAG 602C22C6F163741A6D7C30E03110865DDD5E062B68DBF0643BAF1329F26BF60A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4112,7 +4112,7 @@ public class NonconformanceDAO extends BaseDAO {
     }
     
     public List<NcToChRelationDTO> ncToChRelationList(NCToCHRelationRequestDTO req){
-        String buTimeZoneId = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit()).getgBusinessUnitExt().getTimeZoneId();
+        String buTimeZoneId = businessUnitDAO.getBuTimeZone(req.getBusinessUnit());
         List<NcToChRelationDTO> response = new ArrayList<>();
         Session session = sessionFactory.getCurrentSession();
         
