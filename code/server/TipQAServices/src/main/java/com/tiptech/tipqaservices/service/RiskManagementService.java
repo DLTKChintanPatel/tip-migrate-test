@@ -1,4 +1,4 @@
-// LINT_TAG F22C658682BB8D292A8226D0D8BF2C4857DBFE5CE4681FCA38FAA2BE0D982BEB
+// LINT_TAG AB8D0E489F994E9B61B088E61CD3D313D6148F29FEE59CAD64EC41D91D06EC9
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -1022,7 +1022,7 @@ public class RiskManagementService extends BaseDAO {
                         setEscalationFields(typeHist, rskRecord);
                     }
                     riskManagementDAO.updateRskRecord(session, rskRecord);
-                    updateActionHistory(session, rskRecord, rskRecord.getBusinessUnit(), rskRecord.getRskWhoResp(), nextStatus,
+                    updateActionHistory(session, rskRecord, rskRecord.getBusinessUnit(), userInfo.getLoginId(), nextStatus,
                             currentStatus, req.getReassignCommentText(), req.getReassignCommentAttachmentGrp());
                     session.flush();
                     notificationTemplateService.sendRskSubscriptionEmailsWhileProcessing(rskRecord, "", nextStatus, emailSentToLogins); //TODO: Add notification template support
