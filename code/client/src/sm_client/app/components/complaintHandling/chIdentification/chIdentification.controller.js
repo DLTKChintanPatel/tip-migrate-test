@@ -1280,8 +1280,8 @@ class ChIdentificationController extends ComplaintHandlingController {
             this.setIsStatusViewOnly(true);
         } else {
             let userCanEdit = (this.domain.userHasEditAccess && this.chRecord && this.chRecord.chStatus &&
-                    (this.domain.isChCreating || !this.chData.recordAlreadyLocked) && this.domain.relatedChTypeAllowsEdit &&
-                    (this.chRecord.businessUnit == this.userData.businessUnit));
+                    (this.domain.isChCreating || (this.chData && !this.chData.recordAlreadyLocked)) && this.domain.relatedChTypeAllowsEdit &&
+                    (this.chRecord.businessUnit && this.chRecord.businessUnit == this.userData.businessUnit));
             this.canEditWithoutReverse = false;
             this.canEditThisStatus = false;
             if (userCanEdit) {
@@ -2187,9 +2187,10 @@ class ChIdentificationController extends ComplaintHandlingController {
     bindDataToScreen() {
         this.chRecord = this.chData.chRecord ? this.chData.chRecord : this.chRecord;
         this.populateCodes();
+        this.chRecord.businessUnit = this.chRecord.businessUnit ? this.chRecord.businessUnit : this.userData.businessUnit;
         // getDefaultContacts
         if (this.userData.restrictSupplier) {
-            this.chRecord.businessUnit = this.userData.businessUnit;
+            //this.chRecord.businessUnit = this.userData.businessUnit;
             this.getDefaultContacts();
         }
         if (this.domain.isChCreating) {
