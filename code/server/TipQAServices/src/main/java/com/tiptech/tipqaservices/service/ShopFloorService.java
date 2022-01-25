@@ -1,4 +1,4 @@
-// LINT_TAG 1BA31A22BAE4E5520E90A5AF1E4112C8D7AD167786534DAD1EBAB43C7E0C1B61
+// LINT_TAG ADD1890D1EF61DD2A4E7C20A0F7F37125DF5A9A981C2FBDAD42D8790529DD2B9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
@@ -7362,6 +7363,7 @@ public class ShopFloorService {
                     con.setRequestProperty("Content-Type", "application/json");
                     //con.setRequestProperty("Accept", "application/json");
                     con.setRequestProperty("Api-Key", buObject.getgBusinessUnitExt().getSftApiKey());
+                    sessionToken = sessionToken.replace("\"", "");
                     con.setRequestProperty("Authorization", "Bearer "+ sessionToken);
                     con.setDoOutput(true);
 
@@ -7439,7 +7441,7 @@ public class ShopFloorService {
         return payloadJson.toString();
     }
 
-    private String preparePayloadJsonString(ExternalClockData data) {
+    private String preparePayloadJsonString(ExternalClockData data) throws JsonProcessingException {
         ObjectMapper mapper = new ObjectMapper();
         ObjectNode payloadJson = mapper.createObjectNode();
         ObjectNode action = mapper.createObjectNode();
@@ -7470,7 +7472,7 @@ public class ShopFloorService {
             action.put("operationNum", data.getStepOrder());
         }
         payloadJson.set("action", action);
-        return payloadJson.toString();
+        return mapper.writerWithDefaultPrettyPrinter().writeValueAsString(payloadJson);
     }
 
     private void saveInExternalClock(SfeClock sfeClock) {
