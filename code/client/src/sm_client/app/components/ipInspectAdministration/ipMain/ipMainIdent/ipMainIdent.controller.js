@@ -1,4 +1,4 @@
-// LINT_TAG 7467B68B239CB98F27CD83EB30E8C2CE00C8D58AC33DA6AFB6142064C06A5873
+// LINT_TAG 4265C7A8DDA5DC510535705C57171A92CA03C3E67A64E5872C6FA0D3BCA4490
 'use strict';
 
 import $log from 'hlog';
@@ -1659,8 +1659,6 @@ class IpMainIdentController extends IpMainController {
             this.myType = this.getIPType(this.domain.inspectDetails.ipRec.typeCode);
             if (this.myType && this.myType.defaultManProcRefToWo === 'T') {
                 this.domain.inspectDetails.ipRec.mfgProcessRef = this.domain.inspectDetails.ipRec.workOrder;
-            } else {
-                this.domain.inspectDetails.ipRec.mfgProcessRef = "";
             }
         }
     }
