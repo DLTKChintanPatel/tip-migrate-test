@@ -1,4 +1,4 @@
-// LINT_TAG AB8D0E489F994E9B61B088E61CD3D313D6148F29FEE59CAD64EC41D91D06EC9
+// LINT_TAG F3FBA09E6CCF45E4DB8E6E6872736864C53A520EBCB81CC9A73D26392C38405A
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -717,8 +717,7 @@ public class RiskManagementService extends BaseDAO {
 
     public RskVoidDataResponseDTO getRskVoidData(RskVoidDataRequestDTO req) {
         RskVoidDataResponseDTO response = new RskVoidDataResponseDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
-        List<RskVoidDTO> list = rskVoidDAO.getRskVoidDataList(businessUnitList, req);
+        List<RskVoidDTO> list = rskVoidDAO.getRskVoidDataList(userInfo.getBusinessUnit(), req);
         response.setList(list);
 
         return response;
