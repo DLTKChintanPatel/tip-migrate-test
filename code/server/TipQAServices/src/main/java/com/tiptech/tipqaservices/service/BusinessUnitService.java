@@ -1,4 +1,4 @@
-// LINT_TAG B2DBE7846FE1306B9DA9BB1C260188C469AEBC33FE70D3C3D1806A5FE59E8AB2
+// LINT_TAG E52B145F45C840F6C93AE81A279CB0982AC022D02773A11E0AE678A6CCF2C715
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -394,11 +394,12 @@ public class BusinessUnitService {
         response.setBusinessUnitList(buList);
         return response;
     }
-    
+
     private List<BusinessUnitDTO> convertBusinessUnitListToTreeList(List<GBusinessUnit> buObjList, Boolean userHistory) throws SQLException{
         List<BusinessUnitDTO> response = new ArrayList<>();
         if(!isNull(buObjList) && !buObjList.isEmpty() ){
             for(GBusinessUnit buObj: buObjList){
+                addExtensionOfBusinessUnit(buObj);
                 BusinessUnitDTO buDTO = new BusinessUnitDTO();
                 PropertyHelper.copyProperties(buObj, buDTO);
                 buDTO.setReportHeaderImageFromBlob(buObj.getReportHeaderImage());    
@@ -412,6 +413,19 @@ public class BusinessUnitService {
             }
         }
         return response;
+    }
+
+    public void addExtensionOfBusinessUnit(GBusinessUnit businessUnit) {
+        if(businessUnit.getgBusinessUnitExt() != null) {
+            return;
+        }
+        GBusinessUnitExt gBusinessUnitExt = new GBusinessUnitExt();
+        gBusinessUnitExt.setSendLaborChargingDataExt("F");
+        String buTimeZoneId = businessUnitDao.getBuTimeZone(businessUnit.getBusinessUnit());
+        gBusinessUnitExt.setTimeZoneId(buTimeZoneId);
+        BeanUtils.copyProperties(businessUnit, gBusinessUnitExt);
+        businessUnit.setgBusinessUnitExt(gBusinessUnitExt);
+        gBusinessUnitExt.setgBusinessUnit(businessUnit);
     }
     
     public BusinessUnitListResponseDTO getBusinessUnitHistory(BaseRequestDTO request) throws SQLException{
