@@ -1,4 +1,4 @@
-// LINT_TAG A0655FE6F422B3ABF80226FDD16EE2993E7C801ED871DEE65FACED768D099A2A
+// LINT_TAG 37CC666466BBC455C0E02D68603291EF8FB102E431AB2934EA5A4291177686
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -1734,13 +1734,6 @@ class DmParentDocumentController extends dmEvaluationController {
             var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
-            }
-        };
-        gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
-            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                let dmsn = e.data.dmsn;
-                this.parentDmNumber = dmsn;
             }
         };
 

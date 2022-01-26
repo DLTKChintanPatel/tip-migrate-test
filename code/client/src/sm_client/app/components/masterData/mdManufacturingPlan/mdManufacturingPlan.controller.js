@@ -1,4 +1,4 @@
-// LINT_TAG E09DE58B99BCE03485575A54C4E74B079B22B4E953222CA3942D615211261404
+// LINT_TAG AB0D43E6B03F3C8FF70E7BCBDD1560C13B93A455F9866F768629853D6BC71157
 'use strict';
 
 import masterDataController from '../masterData.controller';
@@ -687,6 +687,7 @@ class MdManufacturingPlanController extends masterDataController {
             "businessUnit": this.userData.businessUnit,
             "routeCode":    this.domain.currentSelectedRecord.routeCode
         };
+        this.domain.mfgPlanReportOpStepGridData = [];
         if (params.planNumber && params.planRevision && params.businessUnit) {
             this.dataService.getManufacturingPlanRouteCode(params).then(data=> {
                 console.log(data);
@@ -705,6 +706,7 @@ class MdManufacturingPlanController extends masterDataController {
     }
 
     loadRoutingOperationsData(routeCode) {
+        this.domain.mfgPlanReportOpStepGridData = [];
         if (!this.objectIsEmpty(routeCode)) {
             this.getRouteCodeData(routeCode).then(data => {
                 if (data) {

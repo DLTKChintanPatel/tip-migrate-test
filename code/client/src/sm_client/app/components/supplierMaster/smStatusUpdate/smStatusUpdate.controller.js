@@ -1,4 +1,4 @@
-// LINT_TAG 9EE7729543693E8281299C6A92D79A9E1C4C659827CF1999D029C61F54A20C8F
+// LINT_TAG FA34CB8B49A7F912D9B2B00264E4F00DF0288108A07130F6DBCACFB196FC520
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -39,9 +39,6 @@ class SmStatusUpdateController extends SupplierMasterController {
             this.userCanEdit = true;
         } else {
             this.userCanEdit = false;
-        }
-        if (this.domain.isAuthorizedAccess) {
-            this.validateUnAuthorizedAccess("SRtsPartStatus7");
         }
 
         let self = this;

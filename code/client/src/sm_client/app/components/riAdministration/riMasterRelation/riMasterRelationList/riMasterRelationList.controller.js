@@ -1,9 +1,9 @@
-// LINT_TAG 53A4A732822858AE9A3387FF322443A6118CB9C13D3F21BD5AD64E5A0D6DEAF0
+// LINT_TAG F163BE59DD732C32A1F662FFE37C5FF574646C56814EC56FFD68ED9CA6B1E200
 'use strict';
 import $log from 'hlog';
 import RiMasterRelationController from '../riMasterRelation.controller';
 import GridController from '../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick, gridGetSelectedRowsDataAll } from '../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick, gridGetSelectedRowsDataAll, getAllSortOptions } from '../../../grid/grid.controller';
 
 class RiCommonCriteriaListController extends RiMasterRelationController {
     constructor(riMasterRelationListService, dataService, $state, rimasterrelationdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
@@ -27,6 +27,8 @@ class RiCommonCriteriaListController extends RiMasterRelationController {
         this.repaintGrid = false;
         this.firstLoad = true;
         this.multipleSelection = false;
+        this.sortOptions = null;
+        this.filter = null;
 
         var self = this;
 
@@ -94,7 +96,9 @@ class RiCommonCriteriaListController extends RiMasterRelationController {
             "mode": "virtual"
         };
         gridConfig.height = 500;
-        gridConfig.pageSize = 10;
+        gridConfig.paging = {
+            "pageSize": 10
+        };
         gridConfig.bindingOptions = {
             'dataSource':            'vm.results',
             'editing.allowUpdating': false,
@@ -106,12 +110,9 @@ class RiCommonCriteriaListController extends RiMasterRelationController {
             $log.info( 'onContentReady', e );
             superOnContentReady(e);
 
-            if ( this.domain.riMasterRelGridData && this.domain.riMasterRelGridData.length > 0) {
+            if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 0 && self.firstLoad) {
                 this.firstLoad = false;
                 var dataGrid = getGridInstance( self.riMasterRelationListGridContainer );
-                let filter = dataGrid.getCombinedFilter();
-                $log.info( 'filter', filter );
-                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 var lastSelectedRow = self.domain.getSelectedListRow();
                 var keys = dataGrid.getSelectedRowKeys();
@@ -124,44 +125,37 @@ class RiCommonCriteriaListController extends RiMasterRelationController {
                 } else if ( lastSelectedRow ) {
                     this.changeSelectedRow();
                 }
+            }
 
-                self.mapSource.filter( filter ? filter : null );
-                self.mapSource.sort( sortOptions ? sortOptions : null );
+            if ( this.domain.riMasterRelGridData && this.domain.riMasterRelGridData.length > 0) {
+                let newFilter = e.component.getCombinedFilter();
+                let newSortOptions = getAllSortOptions(e.component);
+                let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.filter, newFilter, self.sortOptions, newSortOptions);
 
-                self.domain.setCurrentGridResults( self.mapSource.store()._array );
+                if (isFilterOrSortChanged) {
+                    self.filter = newFilter;
+                    self.sortOptions = newSortOptions;
+                    self.mapSource.filter( newFilter ? newFilter : null );
+                    self.mapSource.sort( newSortOptions ? newSortOptions : null );
 
-                let self_ = this;
-                if ( filter || sortOptions ) {
-                    self_.mapSource.load()
-                        .done( function ( items ) {
+                    self.domain.setCurrentGridResults( self.mapSource.store()._array );
+
+                    if (newFilter || newSortOptions) {
+                        self.mapSource.load().done((items) => {
                             $log.info( 'My filtered datasource', items );
-                            self_.domain.setCurrentGridResults( items );
-                            if ( !self_.firstLoad ) {
-                                self_.domain.currentRiMasterRelRecordIndex = self_.domain.currentGridResults.indexOf(self.domain.selectedListRow);
-                                if (self_.domain.currentRiMasterRelRecordIndex == -1 && self_.domain.currentGridResults.length > 0) {
-                                    self_.domain.currentRiMasterRelRecordIndex = 0;
-                                    self_.domain.setSelectedListRow(self_.domain.currentGridResults[0]);
+                            self.domain.setCurrentGridResults( items );
+                            if ( !self.firstLoad ) {
+                                self.domain.currentRiMasterRelRecordIndex = self.domain.currentGridResults.indexOf(self.domain.selectedListRow);
+                                if (self.domain.currentRiMasterRelRecordIndex == -1 && self.domain.currentGridResults.length > 0) {
+                                    self.domain.currentRiMasterRelRecordIndex = 0;
+                                    self.domain.setSelectedListRow(self.domain.currentGridResults[0]);
                                 }
-                                self_.changeSelectedRow();
-                                self_.domain.createNewDisable = true;
-                            // } else {
-                            //     self_.firstLoad = false;
+                                self.changeSelectedRow();
+                                self.domain.createNewDisable = true;
                             }
-                        } );
-                // } else {
-                //     self_.firstLoad = false;
-                } else {
-                    self.domain.currentRiMasterRelRecordIndex = self.domain.currentGridResults.indexOf(self.domain.selectedListRow);
-                    if (self.domain.currentRiMasterRelRecordIndex == -1 && self.domain.currentGridResults.length > 0) {
-                        self.domain.currentRiMasterRelRecordIndex = 0;
-                        self.domain.setSelectedListRow(self.domain.currentGridResults[0]);
+                        });
                     }
-                    self.changeSelectedRow();
                 }
-
-                // if ( Object.keys( self.domain.getNcData() ).length == 0 ) {
-                //     self.loadSelectedListRow( self.domain.selectedListRow );
-                // }
 
                 if ( self.repaintGrid ) { // grid isn't always loading showing all data
                     self.repaintGrid = false;

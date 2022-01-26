@@ -1,4 +1,4 @@
-// LINT_TAG 68CFA7800796E97D9FA81BAF18DBD5CCE4C104F29BD3FDF04918D157632F238E
+// LINT_TAG 414BF4D931043CEAEA78FBA7EA1B1A7DFD935ED80E40C1477619EFC845F035D6
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -37,9 +37,6 @@ class dmReleaseController extends dmProcessController {
         this.investTextLoadedSet = new Set();
         this.hasDependency = true;
         this.currentDate = this.getCurrentDate();
-        if (this.domain.isAuthorizedAccess) {
-            this.validateUnAuthorizedAccess("DMtsRelease659");
-        }
         this.loadData(this);
         this.canEditWithoutReverse = false;
         this.canEditThisStatus = false;

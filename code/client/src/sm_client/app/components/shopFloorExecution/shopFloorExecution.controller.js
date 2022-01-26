@@ -1,4 +1,4 @@
-// LINT_TAG F724AE3CBAFF2D4E627B204CB6F360CE2D090116D9319A0FF2167FB94A2B7B0D
+// LINT_TAG BB5629553D6646373CCECC75CB96DDBECDE6FE9B647C8CF6E897CADFCDD37AF9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -49,7 +49,6 @@ class ShopFloorExecutionController extends ComponentController {
         this.dataService = dataService;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
-        this.validateUnAuthorizedAccess("SFEfrmSfeProcess822");
         this.sendWoMaterialTransactToOracle = this.userData.businessUnitObj.materialTransaction === "T";
 
         this.shopFloorExecutionService = shopfloorexecutionservice;

@@ -1,4 +1,4 @@
-// LINT_TAG E7DCF337AF77232B84BD3E43AEA10B5147FC0348E101439655284D35E1D0767F
+// LINT_TAG 83771D5AF586D554D0795B080B828F9F0B1D10C9B228690302CECEAA88ED49B4
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -20,7 +20,6 @@ class AmTypeController extends ComponentController {
         }
 
         this.domain.allAttachmentBarSettings = [];
-        this.validateUnAuthorizedAccess("AMfrmAmType472");
         this.setScreenAccess();
         this.domain.isScreenReadOnly = this.isScreenReadOnly;
 
@@ -101,7 +100,19 @@ class AmTypeController extends ComponentController {
         }
     }
 
+    validateAmTypeRecordUpdate() {
+        let auditTypeCode = lodash.get(this, "domain.currentSelectedRecord.auditTypeCode", null);
+        if (this.isNullOrEmpty(auditTypeCode)) {
+            this.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_AN_AUDIT_TYPE_CODE_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+        return true;
+    }
+
     updateSaveAmTypeRecord(useHist) {
+        if (!this.validateAmTypeRecordUpdate()) {
+            return;
+        }
         saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             const params = {
                 "amType":         this.domain.currentSelectedRecord,
@@ -127,7 +138,7 @@ class AmTypeController extends ComponentController {
                         if (this.domain.newRecord) {
                             this.domain.amTypeGridData = this.domain.amTypeGridData.filter(row => row.amTypePk > 0);
                             this.domain.amTypeGridData.push(data.amType);
-                            this.domain.amTypeGridOriginalData = angular.copy(this.amTypeGridData);
+                            this.domain.amTypeGridOriginalData = lodash.cloneDeep(this.domain.amTypeGridData);
                             this.domain.amTypeGridResults.push(data.amType);
                             this.domain.currentRecordIndex = this.domain.amTypeGridResults.length - 1;
                             this.domain.currentSelectedRecord = data.amType;
@@ -137,7 +148,7 @@ class AmTypeController extends ComponentController {
                                 this.domain.amTypeGridData[index] = data.amType;
                             }
                             this.domain.amTypeGridResults[this.domain.currentRecordIndex] = data.amType;
-                            this.domain.amTypeGridOriginalData = angular.copy(this.amTypeGridData);
+                            this.domain.amTypeGridOriginalData = lodash.cloneDeep(this.domain.amTypeGridData);
                             this.domain.currentSelectedRecord = data.amType;
                         }
                         this.Scope.$broadcast('SAVE_CONFIGURATION');
@@ -195,6 +206,7 @@ class AmTypeController extends ComponentController {
 
     cancelChanges() {
         cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.domain.currentRecordIndex = this.domain.newRecord ? this.domain.previouslySelectedRecordIndex : this.domain.currentRecordIndex;
             this.domain.clearFlags();
             this.domain.amTypeGridData = angular.copy(this.domain.amTypeGridOriginalData);
             this.domain.localizationService.cancelChanges();
@@ -272,6 +284,7 @@ class AmTypeController extends ComponentController {
 
         this.domain.amTypeGridData.push(newAuditType);
         this.domain.currentSelectedRecord = newAuditType;
+        this.domain.previouslySelectedRecordIndex = this.domain.currentRecordIndex;
         this.domain.currentRecordIndex = this.domain.amTypeGridData.length - 1;
         this.dataChanged();
         this.$state.go('app.amtype.amtypeactivation');
@@ -284,6 +297,8 @@ class AmTypeController extends ComponentController {
 
     toggleHistory() {
         this.domain.showHistory = !this.domain.showHistory;
+        this.setScreenAccess();
+        this.domain.isScreenReadOnly = this.isScreenReadOnly;
         this.loadAuditTypeListGridData().then(() => {
             this.Scope.$broadcast('AM_SHOW_HISTORY_CHANGED');
         });
@@ -299,7 +314,7 @@ class AmTypeController extends ComponentController {
         } else {
             const params = {
                 "auditTypeCode": this.domain.currentSelectedRecord.auditTypeCode,
-                "businessUnit":  this.userData.businessUnit
+                "businessUnit":  this.domain.currentSelectedRecord.businessUnit
             };
             dataPromise = this.amTypeService.getAuditTypeHistory(params);
         }
@@ -318,7 +333,8 @@ class AmTypeController extends ComponentController {
                     this.domain.currentSelectedRecord = {};
                     this.domain.currentRecordIndex = -1;
                 }
-                this.domain.amTypeGridOriginalData = angular.copy(this.domain.amTypeGridData);
+                this.domain.amTypeGridOriginalData = lodash.cloneDeep(this.domain.amTypeGridData);
+                this.domain.amTypeGridResults = lodash.cloneDeep(this.domain.amTypeGridData);
                 this.domain.firstLoad = true;
             }
         });

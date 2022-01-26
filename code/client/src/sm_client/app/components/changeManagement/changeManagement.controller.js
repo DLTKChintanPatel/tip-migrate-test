@@ -1,4 +1,4 @@
-// LINT_TAG 5785CFADDF8C2DCD17943F810B55553FB0F4F056846C43D7CC8497937EF3336
+// LINT_TAG 6EEBA0D2BD69479A307DC7FE1AC2649E9ECA78FE91E85B738B46D3E7FF1B04FF
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -38,10 +38,6 @@ class ChangeManagementController extends ComponentController {
             "CM_TYPE_RECORD_EDITED": "CM_TYPE_RECORD_EDITED"
         };
 
-        let currentStateName = lodash.get(this, '$state.current.name');
-        if (!currentStateName.includes("cmtypeuiconfig")) {
-            this.validateUnAuthorizedAccess("CMfrmCmProcess1130");
-        }
         this.domain.userHasEditAccess = lodash.get(this, 'userData.menuAccessMap.CMfrmCmProcess1130.accessType') == 'E';
         this.findFormLoaded = {};
         if (this.isHeaderScreen()) {

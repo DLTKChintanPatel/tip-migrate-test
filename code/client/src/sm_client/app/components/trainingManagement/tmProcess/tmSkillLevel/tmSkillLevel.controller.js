@@ -1,4 +1,4 @@
-// LINT_TAG FA363178A83AFBB519BD51B5A016E4261983F304DDB14B2BC8C5D2C82FAA04DA
+// LINT_TAG 29504906766A5FBB0983681241D8B6F071C0158831B2C21F0C4A4CBB534D93CE
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
@@ -28,7 +28,6 @@ class TmSkillLevelController extends ComponentController {
             this.initLanguage( $timeout );
         }
 
-        this.validateUnAuthorizedAccess("TMfrmGInspSkillLevel571");
         if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
             this.domain.viewOnly = false;
         } else {

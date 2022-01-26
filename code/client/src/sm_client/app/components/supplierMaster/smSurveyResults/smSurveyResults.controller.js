@@ -1,4 +1,4 @@
-// LINT_TAG 583FABB45A234826D24A82E495AEACCF9C8CFC94BFDA69EBF8531197F86BD111
+// LINT_TAG 2BCEC18CF485A7F0C95B90BBE944378F58123CAB040C04005752FCCA2BF307C2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -27,10 +27,6 @@ class SmSurveyResultsController extends SupplierMasterController {
             this.setScreenViewOnly();
             this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
             this.setLanguageFromUiConfiguration();
-        } else {
-            if (this.domain.isAuthorizedAccess) {
-                this.validateUnAuthorizedAccess("SRtsSurveyResults7");
-            }
         }
         this.initUISortingOptions();
         if (!this.domain.accessMap.tsSurveyResults7) {
@@ -183,6 +179,9 @@ class SmSurveyResultsController extends SupplierMasterController {
                     this.smRecord.isAttachmentRevised = "F";
                     this.commentsAttachSettings.attachmentGrp = this.smRecord.attachmentGrp;
                     this.commentsAttachSettings.businessUnit = this.smRecord.businessUnit;
+                    if (!this.commentsAttachSettings.businessUnit) {
+                        this.commentsAttachSettings.businessUnit = this.userData.businessUnit;
+                    }
                     this.loadMemoText();
                     this.formatDateForScreen();
                     if (data.data.supplier == null) {

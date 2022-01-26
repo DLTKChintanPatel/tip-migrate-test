@@ -1,4 +1,4 @@
-// LINT_TAG 19DA38AFC4F23B2B53F9694A6051D2E7FB0D6003DE048FD7952357B43797E464
+// LINT_TAG 796B07540B9D5ACD52182ADF1F82C7C06BB8018463D5C11CBC9DD345BB38B875
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -55,9 +55,6 @@ class SmPartStatusController extends SupplierMasterController {
         this.isSmPartStatusViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit);
         this.gridCanEdit = !this.isSmPartStatusViewOnly;
         this.newRow = {};
-        if (this.domain.isAuthorizedAccess) {
-            this.validateUnAuthorizedAccess("SRtsPartStatus7");
-        }
 
         //this.checkPrerequisites();
 

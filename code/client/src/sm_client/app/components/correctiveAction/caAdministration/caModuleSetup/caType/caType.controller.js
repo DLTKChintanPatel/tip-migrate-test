@@ -1,4 +1,4 @@
-// LINT_TAG F62F3CDD7369392E447E7DD9826CF98158B1983E70188893D2CE2DD35876D1CD
+// LINT_TAG C6C6529CC420DA2E134D6464EDD1FABB659FF1303ECA1A81A02E372AD020416
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -44,7 +44,6 @@ class CaTypeController extends ComponentController {
             this.domain.clear();
         }
 
-        this.validateUnAuthorizedAccess("CAfrmCaType416");
         if (this.userData.menuAccessMap.CAfrmCaType416 && this.userData.menuAccessMap.CAfrmCaType416.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
             if (!this.domain.showHistory) {
                 this.domain.isScreenReadOnly = false;

@@ -3,7 +3,7 @@
         <div class="col-lg-8 col-md-12 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROCESS_CODE}}">{{vm.vari[0].PROCESS_CODE}}</label>
-                <input type="text" maxlength="20" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.newRecord != true"
+                <input type="text" maxlength="20" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.rstatus == 'I' || vm.domain.newRecord != true"
                     class="form-control uppercase" ng-model="vm.record.processCode" ng-change="vm.domain.recordIsEdited()"
                     capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PROCESS_CODE, 'Process_Code', 'fc22aac5958d4c80224330ed393730a2f35273bd14bbdddeef49630d15dbea4c:0')" >
             </div>
@@ -13,7 +13,7 @@
         <div class="col-lg-8 col-md-12 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="80" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit"
+                <input type="text" maxlength="80" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.rstatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit"
                     class="form-control" ng-model="vm.record.processDesc" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off"
                     ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'fc22aac5958d4c80224330ed393730a2f35273bd14bbdddeef49630d15dbea4c:1')" >
             </div>
@@ -23,7 +23,7 @@
         <div class="col-lg-8 col-md-12 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SPECIFICATION}}">{{vm.vari[0].SPECIFICATION}}</label>
-                <input type="text" maxlength="20" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit"
+                <input type="text" maxlength="20" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.rstatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit"
                     class="form-control uppercase" ng-model="vm.record.processSpec" ng-change="vm.domain.recordIsEdited()"
                     capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SPECIFICATION, 'Specification', 'fc22aac5958d4c80224330ed393730a2f35273bd14bbdddeef49630d15dbea4c:2')" >
             </div>
@@ -33,7 +33,7 @@
         <div class="col-lg-8 col-md-12 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SPECIFICATION_REVISION}}">{{vm.vari[0].SPECIFICATION_REVISION}}</label>
-                <input type="text" maxlength="4" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit"
+                <input type="text" maxlength="4" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.rstatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit"
                     class="form-control" ng-model="vm.record.processSRev" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off"
                     ng-focus="vm.helpModalListener(vm.vari[0].SPECIFICATION_REVISION, 'Specification_Revision', 'fc22aac5958d4c80224330ed393730a2f35273bd14bbdddeef49630d15dbea4c:3')" >
             </div>
@@ -43,7 +43,7 @@
         <div class="col-lg-8 col-md-12 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROCESS_CATEGORY_CODE}}">{{vm.vari[0].PROCESS_CATEGORY_CODE}}</label>
-                <input type="text" maxlength="10" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit"
+                <input type="text" maxlength="10" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.rstatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit"
                     class="form-control" ng-model="vm.record.processCategory" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off"
                     ng-focus="vm.helpModalListener(vm.vari[0].PROCESS_CATEGORY_CODE, 'Category_Code', 'fc22aac5958d4c80224330ed393730a2f35273bd14bbdddeef49630d15dbea4c:4')" >
             </div>
@@ -53,7 +53,7 @@
         <div class="col-lg-8 col-md-12 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INTERNAL_SPECIFICATION}}" >{{vm.vari[0].INTERNAL_SPECIFICATION}}</label>
-                <input type="text" maxlength="30" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit"
+                <input type="text" maxlength="30" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.rstatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit"
                     class="form-control uppercase" ng-model="vm.record.processIntS" ng-change="vm.domain.recordIsEdited()"
                     capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].INTERNAL_SPECIFICATION, 'Internal_Specification', 'fc22aac5958d4c80224330ed393730a2f35273bd14bbdddeef49630d15dbea4c:5')">
             </div>
@@ -63,7 +63,7 @@
         <div class="col-lg-8 col-md-12 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INTERNAL_SPECIFICATION_REVISION}}">{{vm.vari[0].INTERNAL_SPECIFICATION_REVISION}}</label>
-                <input type="text" maxlength="4" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit"
+                <input type="text" maxlength="4" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.rstatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit"
                     class="form-control" ng-model="vm.record.processIntSRev" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off"
                     ng-focus="vm.helpModalListener(vm.vari[0].INTERNAL_SPECIFICATION_REVISION, 'Internal_Specification_Revision', 'fc22aac5958d4c80224330ed393730a2f35273bd14bbdddeef49630d15dbea4c:6')" >
             </div>
@@ -73,8 +73,8 @@
         <div class="col-lg-8 col-md-12 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER_APPROVAL_REQUIRED}}">{{vm.vari[0].CUSTOMER_APPROVAL_REQUIRED}}</label>
-                <select class="form-control" ng-model="vm.record.customerApproval" ng-change="vm.domain.recordIsEdited()" 
-                ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit" ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER_APPROVAL_REQUIRED, 'Customer_Approval_Required', 'fc22aac5958d4c80224330ed393730a2f35273bd14bbdddeef49630d15dbea4c:7')"> 
+                <select class="form-control" ng-model="vm.record.customerApproval" ng-change="vm.domain.recordIsEdited()"
+                ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.rstatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit" ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER_APPROVAL_REQUIRED, 'Customer_Approval_Required', 'fc22aac5958d4c80224330ed393730a2f35273bd14bbdddeef49630d15dbea4c:7')">
                         <option value="Yes">{{vm.vari[0].YES}}</option>
                         <option value="No">{{vm.vari[0].NO}}</option>
                         <option value="N/A">{{vm.vari[0].NA}}</option>
@@ -86,13 +86,13 @@
         <div class="col-lg-8 col-md-12 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SPECIAL_PROCESSES}}">{{vm.vari[0].SPECIAL_PROCESSES}}</label>
-                <input type="text" maxlength="30" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit"
+                <input type="text" maxlength="30" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.rstatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit"
                     class="form-control" ng-model="vm.record.specialProcess" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off"
                     ng-focus="vm.helpModalListener(vm.vari[0].SPECIAL_PROCESSES, 'Special_Processes', 'fc22aac5958d4c80224330ed393730a2f35273bd14bbdddeef49630d15dbea4c:8')">
             </div>
         </div>
     </div>
-    <fieldset ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit">
+    <fieldset ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.rstatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit">
         <div class="row">
             <div class="col-lg-8 col-md-12 col-sm-12">
                 <div class="tipitem margin-betn-divs">

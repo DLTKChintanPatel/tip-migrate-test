@@ -1,4 +1,4 @@
-// LINT_TAG 182DD139834E1FB53F6B6CD5B0750A5C104E05B6CDC4FFCDB25F9FF478819340
+// LINT_TAG 18F3702C66816FA2DF66D30D0BBFE72E15A5CF8B5341BA3777A8F635CBB24677
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -51,10 +51,6 @@ class CaClosureController extends CorrectiveActionController {
             });
 
             this.setLanguageFromUiConfiguration();
-        } else {
-            if (this.domain.isAuthorizedAccess) {
-                this.validateUnAuthorizedAccess("CAtsClosure336");
-            }
         }
 
         if ( this.userData.restrictSupplier ) {
