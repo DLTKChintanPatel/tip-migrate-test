@@ -1,4 +1,4 @@
-// LINT_TAG 37A3340D6F66525D63D317344B96BFF8D192069784AD417DBDCE5308501C2DC2
+// LINT_TAG 59CC0C8C371556DA0AB1BC230532395D5A6E4FF408510AF08E272E2E5C764F56
 'use strict';
 import $log from 'hlog';
 import RiClauseController from '../riClause.controller';
@@ -36,7 +36,7 @@ class RiClauseQueryController extends RiClauseController {
     query() {
         $log.info( 'query' );
         let params = {
-            "clauseCode":   this.domain.query.clauseCode,
+            "clauseCode":   this.domain.query.clauseCode ? this.domain.query.clauseCode.toUpperCase() : null,
             "clauseDesc":   this.domain.query.clauseDesc,
             "RStatus":      this.domain.query.active == true ? "A" : "I",
             "businessUnit": this.userData.businessUnit,

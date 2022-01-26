@@ -633,32 +633,34 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
     }
 
     loadApprovalsList() {
-        let params = {
-            "planningApprovalType": this.record.planningApprovalType,
-            "businessUnit":         this.record.businessUnit,
-        };
+        if (this.record) {
+            let params = {
+                "planningApprovalType": this.record.planningApprovalType,
+                "businessUnit":         this.record.businessUnit,
+            };
 
-        this.planningApprovalTypeFormViewService.getApprovalGroupRelationList(params)
-            .then(data => {
-                if (data.message) {
-                    let warningMessage = data.message;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
-                        .then(() => {
-                            this.focusGridApprovalGroupField();
-                        });
-                } else {
-                    this.gridData = [];
-                    this.currentRecordIndex = -1;
-                    this.currentSelectedRecord = null;
-
-                    if (data.gplanApprTypeApprGrpList != null) {
-                        this.gridData = data.gplanApprTypeApprGrpList;
-
+            this.planningApprovalTypeFormViewService.getApprovalGroupRelationList(params)
+                .then(data => {
+                    if (data.message) {
+                        let warningMessage = data.message;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                            .then(() => {
+                                this.focusGridApprovalGroupField();
+                            });
+                    } else {
+                        this.gridData = [];
                         this.currentRecordIndex = -1;
-                        this.currentSelectedRecord = {};
+                        this.currentSelectedRecord = null;
+
+                        if (data.gplanApprTypeApprGrpList != null) {
+                            this.gridData = data.gplanApprTypeApprGrpList;
+
+                            this.currentRecordIndex = -1;
+                            this.currentSelectedRecord = {};
+                        }
                     }
-                }
             });
+        }
     }
 
     validateApprovalEditedRecord() {

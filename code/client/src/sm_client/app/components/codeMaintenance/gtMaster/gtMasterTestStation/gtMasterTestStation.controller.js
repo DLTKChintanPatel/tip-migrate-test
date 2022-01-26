@@ -1,4 +1,4 @@
-// LINT_TAG 842DFD9F50D86E5B526210FEBE6D681B765DEA0DE57BA120804F89F9107F6061
+// LINT_TAG FDE8B50725F594C5E8CB317769EA3A065C3F9A1E7890E580380FDB30871DBAE4
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -24,9 +24,6 @@ class GTMasterTestStationController extends GTMasterController {
         this.tabViewOnly = !this.doesUserHaveEditAccessOnTab("GTtsTestStation232");
         this.gridCanEdit = !this.tabViewOnly;
         this.findFormLoaded = {};
-        if (this.domain.isAuthorizedAccess) {
-            this.validateUnAuthorizedAccess("GTtsTestStation232");
-        }
 
         this.gridTestStationListContainer = this.enums.GT_MASTER_TEST_LIST_GRID_CONTAINER;
         this.gridTestStationListGenericName = this.enums.GT_MASTER_TEST_LIST_GENERIC_NAME;

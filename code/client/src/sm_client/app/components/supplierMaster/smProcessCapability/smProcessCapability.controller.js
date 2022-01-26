@@ -1,4 +1,4 @@
-// LINT_TAG 3BD6AD16AEB2C9057F23F5A04BC7C1C819114D54368D0E91E4A1A25B9B15B358
+// LINT_TAG FB8BB61201C042D277CAC330B6403101B0E661035B1F4AB854680729AD538B79
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -41,9 +41,6 @@ class SmProcessCapabilityController extends SupplierMasterController {
             this.userCanEdit = true;
         } else {
             this.userCanEdit = false;
-        }
-        if (this.domain.isAuthorizedAccess) {
-            this.validateUnAuthorizedAccess("SRtsProcessCapability7");
         }
         this.isSmProcessViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit);
         this.gridCanEdit = !this.isSmProcessViewOnly;

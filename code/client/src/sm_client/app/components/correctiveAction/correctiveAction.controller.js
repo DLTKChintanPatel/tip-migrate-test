@@ -1,4 +1,4 @@
-// LINT_TAG DD03FDE148B67C5B2F298E0568CDF22209F27B77B244B3B6C94B2F3F34332176
+// LINT_TAG 3CCCE2D0AB7BDB1D7690EEECB2252AF371782609F3EC219EEA9B33EE7A8A3BD1
 import * as dx from 'DevExpress/dist/js/dx.all';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -53,10 +53,6 @@ class CorrectiveActionController extends ComponentController {
         this.focusId = null;
         this.subscriptionIdentifiers = [];
         this.vari = this.dataService.returnLanguage();
-        let currentStateName = lodash.get(this, '$state.current.name');
-        if (!currentStateName.includes("catypeuiconfig")) {
-            this.domain.isAuthorizedAccess = this.validateUnAuthorizedAccess("CAfrmCaProcess1");
-        }
         this.getSubscriptionIdentifiers();
         this.domain.pwadminLoaded = this.getPwadmin();
         this.domain.userHasViewAccessCaType = this.getUserHasViewAccess(this);

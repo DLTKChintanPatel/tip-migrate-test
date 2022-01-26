@@ -1,4 +1,4 @@
-// LINT_TAG 702791785517660F8861A2D41F0BDD9A0A64E34CF9D61E131E9CAB87058F7E2F
+// LINT_TAG CDD9047289D9743ECE6D699FDEF3AF86BF7B74D9C7E40F97B466D1F541451127
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -16,7 +16,6 @@ class SupplierCommAdminController extends SupplierManagementController {
         this.domain.isScreenReadOnlyForAdmin = this.getIsScreenReadOnly();
         this.messageDialogBoxService = messageDialogBoxService;
         let self = this;
-        this.validateUnAuthorizedAccess("SRfrmSrLetterText468");
         $scope.$on('UPDATE_LANG', function(event, arg) {
             self.vari = self.dataService.returnLanguage();
         });

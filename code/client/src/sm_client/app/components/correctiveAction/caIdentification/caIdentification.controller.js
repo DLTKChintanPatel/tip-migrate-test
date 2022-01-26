@@ -1,4 +1,4 @@
-// LINT_TAG B42491393D19C0F1574FEC3F64FA38B13CD1AD5EF8DD9CF628ACD12ED0EB5391
+// LINT_TAG 68382297160EF63688F570F0763B216C797AC45848DC42C6C69F8013C0FCCA5A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4942,8 +4942,12 @@ class CaIdentificationController extends CorrectiveActionController {
     }
 
     changeSelectedRow(gridContainer, index) {
-        let dataGrid = getGridInstance(gridContainer);
-        dataGrid.selectRowsByIndexes(index);
+        if (index >= 0) {
+            let dataGrid = getGridInstance(gridContainer);
+            this.timeout(() => {
+                dataGrid.selectRowsByIndexes(index);
+            }, 100);
+        }
     }
 
     validatePartNumber(partNumber, options) {

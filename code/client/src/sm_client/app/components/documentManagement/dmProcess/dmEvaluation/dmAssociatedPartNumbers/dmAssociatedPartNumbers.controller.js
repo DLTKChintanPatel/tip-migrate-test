@@ -1,4 +1,4 @@
-// LINT_TAG 76C843428D6569A9ADA1134704D9290A9901636DCDC90D91A52BDAABE6A2201C
+// LINT_TAG C160C1BF800B7501C3A21EE1604B3F494B47E892DA44E590EE7754419CC416C0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -349,6 +349,7 @@ class DmAssociatedPartNumbersController extends dmEvaluationController {
         let dataGrid = getGridInstance(this.gridContainer);
         dataGrid.saveEditData().then(() => {
             let records = [];
+            let nullOrEmptyPNFound = false;
             for (var i = 0; i < this.gridData.length;i++) {
                 if (this.gridData[i].modified == true) {
                     let rec = {
@@ -359,8 +360,16 @@ class DmAssociatedPartNumbersController extends dmEvaluationController {
                         //whoModified: this.gridData[i].whoModified,
                         //dateModified: this.gridData[i].dateModified,
                     };
+                    if (this.isNullOrEmptyString(this.gridData[i].partNumber)) {
+                        nullOrEmptyPNFound = true;
+                        break;
+                    }
                     records.push(rec);
                 }
+            }
+            if (nullOrEmptyPNFound) {
+                this.messageDialogBoxService.show(this.getVariMessage("PART_CERTIFICATION_BLANK_WARN"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                return;
             }
             let params = {
                 "dmsn":                this.domain.dmData.dmRecord.dmsn,
@@ -371,8 +380,8 @@ class DmAssociatedPartNumbersController extends dmEvaluationController {
             this.dataService.updateSavedmAssocPartNumberRecord(params).then(data => {
                 if (data.data.message) {
                     if (data.data.message === "INVALID_PART_NUM" && this.domain.dmData && this.domain.dmData.dmType && this.domain.dmData.dmType.pnValidate === 'L') {
-                        this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                            if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                        this.messageDialogBoxService.show(this.getVariMessage("YES_NO_TC_PN"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                 this.saveRelationChanges(true);
                             }
                         });

@@ -1,4 +1,4 @@
-// LINT_TAG 97E14130DFC92E02039E4D4448E40F0998561962104DA0F1E1827BFBC8B5B316
+// LINT_TAG 1ECC13C01272E76FC7882419EDBE7A01E775001E0550DDCBC9487DC5EDDF6127
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -24,9 +24,6 @@ class TmClassController extends TmClassSchedulingController {
         this.findFormLoaded = {};
         this.initializeAttachmentSetting();
         this.disableCourseId = false;
-        if (this.domain.isAuthorizedAccess) {
-            this.validateUnAuthorizedAccess("TMtsFormView671");
-        }
 
         this.record = {};
         if (this.domain.currentSelectedRecord) {

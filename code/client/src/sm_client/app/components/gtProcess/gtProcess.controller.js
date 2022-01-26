@@ -1,4 +1,4 @@
-// LINT_TAG 3A0F3CE5EEBD48864E6F0A7EC18F8680DDAA773D958E813E8492FACC8E90C658
+// LINT_TAG 2F6248FA1370DFC9944504ED1326BBFA28C9CB161FD3414B3A6E4DD5E402A4EB
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -37,7 +37,6 @@ class GtProcessController extends ComponentController {
         } else {
             this.domain.viewOnlyUser = true;
         }
-        this.validateGtUnAuthorizedAccess("GTfrmGTCalibration231");
 
         this.getNcPwadmin();
         this.activate();
