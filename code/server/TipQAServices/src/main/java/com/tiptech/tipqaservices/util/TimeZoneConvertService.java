@@ -85,7 +85,7 @@ public class TimeZoneConvertService {
     }
 
     public String getBusinessUnitTimeZoneID(String businessUnit) {
-        return businessUnitDAO.getGBusinessUnit(businessUnit).getgBusinessUnitExt().getTimeZoneId();
+        return businessUnitDAO.getBuTimeZone(businessUnit);
     }
 
     public void convertTimeZoneForApqListResultDTO(ApqListResultDTO record) throws Exception {
