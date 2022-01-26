@@ -1,4 +1,4 @@
-// LINT_TAG 17F934CB04FF9293CB65600F25A0942E5331F5A02430C20538E7DB7172D15CB4
+// LINT_TAG 428EA3E9433EC7111956C8DF94AD5FBD183AF4718017DBB1F3C8C29CAB668A60
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2848,10 +2848,10 @@ public class AuditDAO extends BaseDAO{
         query.setParameterList("auditType", req.getAuditType());
         query.setParameter("loginId", loginId);
         if(req.getToDate() != null){
-            query.setParameter("dateTo", req.getToDate());
+            query.setParameter("dateTo", DateUtils.truncate(dateUtils.addDay(req.getToDate(), 1)));
         }
         if(req.getFromDate() != null){
-            query.setParameter("dateFrom", req.getFromDate());
+            query.setParameter("dateFrom", DateUtils.truncate(req.getFromDate()));
         }
         List<Object[]> queryResponse = query.list();
         List<AuditCompletionDetailGroupsDTO> response = new ArrayList<>();
@@ -2972,7 +2972,7 @@ public class AuditDAO extends BaseDAO{
                sql.append("and AM_AUDIT_TO_PN.PART_NUMBER = '" + req.getPartNumber() + "' \n");
            }
         }
-        
+
         if(req.getToDate() != null){
             sql.append(" and AM_RECORD.DATE_COMPLETED < :dateTo \n");
         }
