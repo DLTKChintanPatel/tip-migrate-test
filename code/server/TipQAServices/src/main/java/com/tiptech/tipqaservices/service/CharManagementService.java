@@ -1,4 +1,4 @@
-// LINT_TAG 8425BCDDD5ED1451DA3F79D6ACBDCF5FA13F28771CE0B3454EAD086D925B05D3
+// LINT_TAG FDD8CE4496A4EF5A87EB3E1B8D48DF5B1FFDAF6FDAFB0D1DABE84FA5393E3440
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -538,7 +538,7 @@ public class CharManagementService {
 
     private Long saveMemoText(Session session, JsonNode node, String moduleType, String businessUnit) throws Exception {
         if (node.has("instText")) {
-            return memosDAO.updateMemo(session, moduleType, businessUnit, node.get("instText").asText(), 0L);
+            return memosDAO.updateMemo(session, moduleType, node.get("instText").asText(), businessUnit, 0L);
         }
         return null;
     }

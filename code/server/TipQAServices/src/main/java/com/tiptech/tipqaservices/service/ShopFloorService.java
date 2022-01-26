@@ -7268,9 +7268,10 @@ public class ShopFloorService {
                     clockIn.getWorkOrder(), clockIn.getStepOrder(), clockIn.getTimeChargeType());
 
             if (isNull(alreadyClockedIn)) {
+                String timeZoneId = businessUnitDAO.getBuTimeZone(businessUnitObj);
                 clockIn.setClockedOut("F");
                 clockIn.setEventOffline("F");
-                clockIn.setBuTimeZone(businessUnitObj.getgBusinessUnitExt().getTimeZoneId());
+                clockIn.setBuTimeZone(timeZoneId);
                 clockIn.setClockInOutTime(dateUtils.getCurrentUTCDate());
                 clockIn.setRStatus("A");
                 sfeClockDAO.saveOrUpdate(clockIn);
@@ -7501,7 +7502,7 @@ public class ShopFloorService {
         extClock.setEventOffline("F");
         extClock.setClockedOut("F");
         extClock.setRStatus("A");
-        extClock.setBuTimeZone(businessUnit.getgBusinessUnitExt().getTimeZoneId());
+        extClock.setBuTimeZone(businessUnitDAO.getBuTimeZone(businessUnit));
         if ("O".equals(sfeClock.getTransactType()) && !isNull(alreadyClockedIn)) {
             alreadyClockedIn.setClockedOut("T");
             alreadyClockedIn.setRStatus("I");

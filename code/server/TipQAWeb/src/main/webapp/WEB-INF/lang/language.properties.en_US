@@ -11308,3 +11308,4 @@ UNSET_CA_LETTER = Unset CA Letter
 ############################### ALL NEW OR UPDATED PROPERTIES TO BE ADDED BELOW #########################
 
 VENDOR_ALREADY_EXIST= A duplicate Supplier Number already exists in the Local Business Unit or Master Business Unit. Please re-enter
+PLEASE_ENTER_AN_AUDIT_TYPE_CODE_BEFORE_CONTINUING = Please enter an Audit Type Code before continuing

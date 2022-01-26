@@ -2748,7 +2748,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
 
     public List<ChToCAResultDTO> getChToCaListingResults(String busUnit, String chnumber, String location, List<String> chTypeList, StringBuilder sb) {
         StringBuilder sql = sb;
-        String buTimeZoneId = businessUnitDAO.getGBusinessUnit(busUnit).getgBusinessUnitExt().getTimeZoneId();
+        String buTimeZoneId = businessUnitDAO.getBuTimeZone(busUnit);
         if (sb == null) {
             sql = new StringBuilder(512);
         }
