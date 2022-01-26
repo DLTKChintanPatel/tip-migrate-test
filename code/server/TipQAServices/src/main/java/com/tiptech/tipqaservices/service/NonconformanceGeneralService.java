@@ -1,4 +1,4 @@
-// LINT_TAG 73C1D553674B02D01EB2C507450A7664101A2308B9C1EA1682BC98743ADF2DE5
+// LINT_TAG DD60479B308DCE5D54B96DB56659C243EB5D6AE9BA95956B5B3BE781AEA17217
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
@@ -381,7 +381,7 @@ public class NonconformanceGeneralService extends BaseDAO {
 
         for (int i = 0; i < defectLocationDefectData.size(); i++) {
             DefectLocationDefectRelDTO obj = new DefectLocationDefectRelDTO();
-            GDefectCodes defectCodeData = nonconformanceGeneralDAO.getDefectCodeData(defectLocationDefectData.get(i).getDefectCode(), defectLocationDefectData.get(i).getBusinessUnit());
+            GDefectCodes defectCodeData = nonconformanceGeneralDAO.getDefectCodeData(defectLocationDefectData.get(i).getDefectCode(), defectLocationDefectData.get(i).getOrigBusinessUnit());
             PropertyHelper.copyProperties(defectLocationDefectData.get(i), obj);
             obj.setDefLongDesc(defectCodeData.getDefLongDesc());
             res.add(obj);
@@ -399,7 +399,7 @@ public class NonconformanceGeneralService extends BaseDAO {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             for(GDefectLocRel defectRel : request.getgDefectLocationDefectRel()) {
-                GDefectCodes defectCodeData = nonconformanceGeneralDAO.getDefectCodeData(session, defectRel.getDefectCode(),defectRel.getBusinessUnit());
+                GDefectCodes defectCodeData = nonconformanceGeneralDAO.getDefectCodeData(session, defectRel.getDefectCode(),defectRel.getOrigBusinessUnit());
                 if (!isNull(defectCodeData)) {
                     // need to check for existing relation
                     List<GDefectLocRel> duplicateCheck =  nonconformanceGeneralDAO.validateDefectLocationData(session, defectRel.getDefectCode(), defectRel.getDefectLocation(), defectRel.getGDefectLocRelPk(), businessUnitService.getAllChildrenOrParentBusinessUnits(session, defectRel.getBusinessUnit()));
