@@ -1,4 +1,4 @@
-// LINT_TAG ADD1890D1EF61DD2A4E7C20A0F7F37125DF5A9A981C2FBDAD42D8790529DD2B9
+// LINT_TAG 3CF8B5B10042C501C3AE7C0F6E1652F1E70081065404BDD70FCF70224FB365FD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,6 @@
  */
 package com.tiptech.tipqaservices.service;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
@@ -7358,15 +7357,19 @@ public class ShopFloorService {
 
                 if(sessionToken != null) {
                     //2. Use the session token
-                    URL url = new URL(buObject.getgBusinessUnitExt().getSftApiBaseUrl() + "/IHTTPLCE/REST/import?logical_name=TIP_SFE_ACTION_IMPORT&import_name=TIPSFE&show_success_details=true");
+                    URL url = new URL(buObject.getgBusinessUnitExt().getSftApiBaseUrl() + "/IHTTPLCE/REST/import?logical_name=TIP_SFE_ACTION_IMPORT&import_name=TIPSFEjson&show_success_details=true");
                     HttpURLConnection con = (HttpURLConnection)url.openConnection();
                     con.setRequestMethod("POST");
+                    con.setDoOutput(true);
+                    con.setDoInput(true);
+
                     con.setRequestProperty("Content-Type", "application/json");
-                    //con.setRequestProperty("Accept", "application/json");
+                    con.setRequestProperty("Transfer-Encoding", "chunked");
+                    con.setRequestProperty("Accept", "application/json");
                     con.setRequestProperty("Api-Key", buObject.getgBusinessUnitExt().getSftApiKey());
                     sessionToken = sessionToken.replace("\"", "");
                     con.setRequestProperty("Authorization", "Bearer "+ sessionToken);
-                    con.setDoOutput(true);
+
 
                     String payloadJsonString = preparePayloadJsonString(data);
                     try (OutputStream os = con.getOutputStream()) {
@@ -7419,6 +7422,7 @@ public class ShopFloorService {
                             data.setEventOffline("T");
                         }
                     }
+                    con.disconnect();
                 } else {
                     //If there is issue in configuration, set eventoffline to T
                     data.setEventOffline("T");
@@ -7442,7 +7446,7 @@ public class ShopFloorService {
         return payloadJson.toString();
     }
 
-    private String preparePayloadJsonString(ExternalClockData data) throws JsonProcessingException {
+    private String preparePayloadJsonString(ExternalClockData data) {
         ObjectMapper mapper = new ObjectMapper();
         ObjectNode payloadJson = mapper.createObjectNode();
         ObjectNode action = mapper.createObjectNode();
@@ -7460,8 +7464,11 @@ public class ShopFloorService {
             action.put("isOffline", true);
         }
 
-        action.put("timestamp", data.getClockInOutTime().getTime());
-        action.put("timezone", data.getBuTimeZone());//TODO
+        SimpleDateFormat df = new SimpleDateFormat("yyyyMMddHHmmss");
+        String date = df.format(data.getClockInOutTime());
+        action.put("timestamp", date);
+        action.put("timezone", "UTC");
+
         action.put("laborType", data.getLaborType());
         if (!isNull(data.getWorkCenter())) {
             action.put("workCenter", data.getWorkCenter());
@@ -7473,7 +7480,7 @@ public class ShopFloorService {
             action.put("operationNum", data.getStepOrder());
         }
         payloadJson.set("action", action);
-        return mapper.writerWithDefaultPrettyPrinter().writeValueAsString(payloadJson);
+        return payloadJson.toString();
     }
 
     private void saveInExternalClock(SfeClock sfeClock) {
