@@ -37,7 +37,7 @@
                         <div class="row">
                             <div class="col-sm-6">
                                 <label ng-attr-title="{{vm.vari[0].SCANNED_UID}}">{{vm.vari[0].SCANNED_UID}}</label>
-                                <input type="text" class="form-control" id="scannedUid" ng-disabled="!vm.allowConfirm" ng-change="vm.scannedUidChanged()" ng-model="vm.form.scannedUid" capitalize="true" name="">
+                                <input type="text" class="form-control" id="scannedUid" ng-disabled="!vm.allowConfirm || vm.viewOnly" ng-change="vm.scannedUidChanged()" ng-model="vm.form.scannedUid" capitalize="true" name="">
                             </div>
                         </div>
                         <div class="row">
