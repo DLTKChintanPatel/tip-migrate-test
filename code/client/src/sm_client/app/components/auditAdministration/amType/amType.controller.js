@@ -1,4 +1,4 @@
-// LINT_TAG E7DCF337AF77232B84BD3E43AEA10B5147FC0348E101439655284D35E1D0767F
+// LINT_TAG 5579D04D4A4768941235D2D6810212A218477D0590D221561EB4410A4C87C812
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -101,7 +101,19 @@ class AmTypeController extends ComponentController {
         }
     }
 
+    validateAmTypeRecordUpdate() {
+        let auditTypeCode = lodash.get(this, "domain.currentSelectedRecord.auditTypeCode", null);
+        if (this.isNullOrEmpty(auditTypeCode)) {
+            this.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_AN_AUDIT_TYPE_CODE_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+        return true;
+    }
+
     updateSaveAmTypeRecord(useHist) {
+        if (!this.validateAmTypeRecordUpdate()) {
+            return;
+        }
         saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             const params = {
                 "amType":         this.domain.currentSelectedRecord,
@@ -284,6 +296,8 @@ class AmTypeController extends ComponentController {
 
     toggleHistory() {
         this.domain.showHistory = !this.domain.showHistory;
+        this.setScreenAccess();
+        this.domain.isScreenReadOnly = this.isScreenReadOnly;
         this.loadAuditTypeListGridData().then(() => {
             this.Scope.$broadcast('AM_SHOW_HISTORY_CHANGED');
         });

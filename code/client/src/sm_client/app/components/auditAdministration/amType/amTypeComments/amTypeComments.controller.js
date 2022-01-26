@@ -1,4 +1,4 @@
-// LINT_TAG 9CDDE5C9A2BF4526CE88969DC505A9A65DEB3F00710BE7CAAF1EA84622E10E27
+// LINT_TAG C9619480268FEB61502966692B587986EE2FE1B47B71EDEA440D109B756A1569
 'use strict';
 import $log from 'hlog';
 import AmTypeController from '../amType.controller';
@@ -36,6 +36,8 @@ class AmTypeCommentsController extends AmTypeController {
         });
 
         $scope.$on('AM_SHOW_HISTORY_CHANGED', function (event, arg) {
+            self.isScreenReadOnly = self.domain.isScreenReadOnly;
+            self.initAttachmentBars();
             self.loadCommentsMemoText();
         });
 

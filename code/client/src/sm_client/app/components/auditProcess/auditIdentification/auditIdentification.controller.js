@@ -1,4 +1,4 @@
-// LINT_TAG A32F70E2DE940D9A708FF6CB24E8A6E0B32BFE02C68F14F215976622D251B1D3
+// LINT_TAG 45FEB267C3575C910D077C5EB5DE0870E61534D1108300F87FB8E474A9EAD5A8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -155,11 +155,7 @@ class AuditIdentificationController extends AuditProcessController {
         });
 
         $scope.$on('AM_TYPE_RECORD_CHANGED', () =>{
-            self.domain.setAmType(self.amTypeDomain.currentSelectedRecord);
-            self.domain.setAuditIdentificationParams(self.amTypeDomain.currentSelectedRecord);
-            self.setIsStatusViewOnly(true);
-            self.activate(self);
-            self.loadUILayout(self.domain.getAmType().auditTypeCode, self.domain.getAmType().typeRev);
+            self.reflectChangesInAmTypeRecord();
         });
 
         var displayAdminPane = false;
@@ -182,6 +178,18 @@ class AuditIdentificationController extends AuditProcessController {
         $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
             this.setLanguageFromUiConfiguration();
         });
+
+        $scope.$on('AM_SHOW_HISTORY_CHANGED', () =>{
+            self.reflectChangesInAmTypeRecord();
+        });
+    }
+
+    reflectChangesInAmTypeRecord() {
+        this.domain.setAmType(this.amTypeDomain.currentSelectedRecord);
+        this.domain.setAuditIdentificationParams(this.amTypeDomain.currentSelectedRecord);
+        this.setIsStatusViewOnly(true);
+        this.activate(this);
+        this.loadUILayout(this.domain.getAmType().auditTypeCode, this.domain.getAmType().typeRev);
     }
 
     setLanguageFromUiConfiguration() {
