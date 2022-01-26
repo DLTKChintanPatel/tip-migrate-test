@@ -1,4 +1,4 @@
-// LINT_TAG 884B0829589F519402C0C54834645B519B75686AB9B5D041B3EE5E6B57ED08D5
+// LINT_TAG 9D48428F6C801E77E72E9D9A7EAC706D23767E72B3B0A63040EF4EAE576D47B3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2228,7 +2228,7 @@ public class InterfaceService {
                         List<GHostTrans> gHostTransData;
                         String moduleCode = "";
                         if(EnumTypes.MRP_TYPE.DELTEK.getValue().equals(hostMrpType)) {
-                            moduleCode = "IP;SN";
+                            moduleCode = "IP;SN;SFE";
                         } else if(EnumTypes.MRP_TYPE.ORACLE.getValue().equals(hostMrpType)) {
                             moduleCode = "SFE";
                         }

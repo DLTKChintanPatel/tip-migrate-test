@@ -3316,7 +3316,7 @@ public class DMDocumentService {
         DmProcessReport dmProcessReport = dmProcessReportDAO.getDmProcessReport(businessUnits,
                 request.getPageHeader());
         
-        String buTimeZoneId = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit()).getgBusinessUnitExt().getTimeZoneId();
+        String buTimeZoneId = businessUnitDAO.getBuTimeZone(request.getBusinessUnit());
         Map parameters = new HashMap();
         ArrayList<DmPageHeaderDTO> dmPageHeaderDataList = new ArrayList<>();
         ArrayList<DmApprovalForReportHeaderDTO> approvalListForReportHeader = new ArrayList<>();

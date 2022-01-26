@@ -2634,8 +2634,7 @@ public class NonconformanceService {
                         ncRecord.setNcDateCreat(request.getNcDateCreat());
                     } else {
                         Date now = dateUtils.getCurrentUTCDate();
-                        String buTimeZoneInfo = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit())
-                                .getgBusinessUnitExt().getTimeZoneId();
+                        String buTimeZoneInfo = businessUnitDAO.getBuTimeZone(request.getBusinessUnit());
                         now = dateUtils.convertToBuTimeZone(now, buTimeZoneInfo);
                         ncRecord.setNcDateCreat(DateUtils.truncate(now));
                     }

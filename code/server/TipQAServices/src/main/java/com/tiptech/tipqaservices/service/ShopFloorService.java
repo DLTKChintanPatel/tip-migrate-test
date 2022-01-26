@@ -1,4 +1,4 @@
-// LINT_TAG 1BA31A22BAE4E5520E90A5AF1E4112C8D7AD167786534DAD1EBAB43C7E0C1B61
+// LINT_TAG 3CF8B5B10042C501C3AE7C0F6E1652F1E70081065404BDD70FCF70224FB365FD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7268,9 +7268,10 @@ public class ShopFloorService {
                     clockIn.getWorkOrder(), clockIn.getStepOrder(), clockIn.getTimeChargeType());
 
             if (isNull(alreadyClockedIn)) {
+                String timeZoneId = businessUnitDAO.getBuTimeZone(businessUnitObj);
                 clockIn.setClockedOut("F");
                 clockIn.setEventOffline("F");
-                clockIn.setBuTimeZone(businessUnitObj.getgBusinessUnitExt().getTimeZoneId());
+                clockIn.setBuTimeZone(timeZoneId);
                 clockIn.setClockInOutTime(dateUtils.getCurrentUTCDate());
                 clockIn.setRStatus("A");
                 sfeClockDAO.saveOrUpdate(clockIn);
@@ -7356,14 +7357,19 @@ public class ShopFloorService {
 
                 if(sessionToken != null) {
                     //2. Use the session token
-                    URL url = new URL(buObject.getgBusinessUnitExt().getSftApiBaseUrl() + "/IHTTPLCE/REST/import?logical_name=TIP_SFE_ACTION_IMPORT&import_name=TIPSFE&show_success_details=true");
+                    URL url = new URL(buObject.getgBusinessUnitExt().getSftApiBaseUrl() + "/IHTTPLCE/REST/import?logical_name=TIP_SFE_ACTION_IMPORT&import_name=TIPSFEjson&show_success_details=true");
                     HttpURLConnection con = (HttpURLConnection)url.openConnection();
                     con.setRequestMethod("POST");
-                    con.setRequestProperty("Content-Type", "application/json");
-                    //con.setRequestProperty("Accept", "application/json");
-                    con.setRequestProperty("Api-Key", buObject.getgBusinessUnitExt().getSftApiKey());
-                    con.setRequestProperty("Authorization", "Bearer "+ sessionToken);
                     con.setDoOutput(true);
+                    con.setDoInput(true);
+
+                    con.setRequestProperty("Content-Type", "application/json");
+                    con.setRequestProperty("Transfer-Encoding", "chunked");
+                    con.setRequestProperty("Accept", "application/json");
+                    con.setRequestProperty("Api-Key", buObject.getgBusinessUnitExt().getSftApiKey());
+                    sessionToken = sessionToken.replace("\"", "");
+                    con.setRequestProperty("Authorization", "Bearer "+ sessionToken);
+
 
                     String payloadJsonString = preparePayloadJsonString(data);
                     try (OutputStream os = con.getOutputStream()) {
@@ -7416,6 +7422,7 @@ public class ShopFloorService {
                             data.setEventOffline("T");
                         }
                     }
+                    con.disconnect();
                 } else {
                     //If there is issue in configuration, set eventoffline to T
                     data.setEventOffline("T");
@@ -7457,8 +7464,11 @@ public class ShopFloorService {
             action.put("isOffline", true);
         }
 
-        action.put("timestamp", data.getClockInOutTime().getTime());
-        action.put("timezone", data.getBuTimeZone());//TODO
+        SimpleDateFormat df = new SimpleDateFormat("yyyyMMddHHmmss");
+        String date = df.format(data.getClockInOutTime());
+        action.put("timestamp", date);
+        action.put("timezone", "UTC");
+
         action.put("laborType", data.getLaborType());
         if (!isNull(data.getWorkCenter())) {
             action.put("workCenter", data.getWorkCenter());
@@ -7492,7 +7502,7 @@ public class ShopFloorService {
         extClock.setEventOffline("F");
         extClock.setClockedOut("F");
         extClock.setRStatus("A");
-        extClock.setBuTimeZone(businessUnit.getgBusinessUnitExt().getTimeZoneId());
+        extClock.setBuTimeZone(businessUnitDAO.getBuTimeZone(businessUnit));
         if ("O".equals(sfeClock.getTransactType()) && !isNull(alreadyClockedIn)) {
             alreadyClockedIn.setClockedOut("T");
             alreadyClockedIn.setRStatus("I");

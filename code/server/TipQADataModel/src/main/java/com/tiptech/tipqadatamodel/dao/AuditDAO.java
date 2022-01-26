@@ -1,4 +1,4 @@
-// LINT_TAG 8B008294F63B2B9C0C1876528BC610B600072A63FED55A25C56B487015239E09
+// LINT_TAG 17F934CB04FF9293CB65600F25A0942E5331F5A02430C20538E7DB7172D15CB4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -267,14 +267,14 @@ public class AuditDAO extends BaseDAO{
     }
         
     //return list of am type all hist
-    public List<AmType> getAmTypeHist(String amType, List<String> businessUnits){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(AmType.class);
-        cr.add(Restrictions.eq("auditTypeCode", amType));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.addOrder((Order.desc("typeRev")));
-        List<AmType> amTypeRecord = cr.list();
-        return amTypeRecord; 
+    public List<AmType> getAmTypeHist(String amType, String businessUnit){
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "auditTypeCode", amType));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        List<OrderCondition> orders = new ArrayList<>();
+        orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "typeRev"));
+        List<AmType> amTypeList = queryList(AmType.class, conditions,orders);
+        return amTypeList;
     }
     
     public List<AmRecord> getAmRecordList(String auditStatus, String businessUnit){
@@ -287,20 +287,9 @@ public class AuditDAO extends BaseDAO{
         return amRecordList; 
     }
     
-    public AmType getAmTypeWithoutRstatus(String amType, List<String> businessUnits){
-        List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "auditTypeCode", amType));
-        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
-        List<OrderCondition> orders = new ArrayList<>();
-        orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "typeRev"));
-        List<AmType> amTypeList = queryList(AmType.class, conditions,orders);
-        if(amTypeList.isEmpty()) {
-            return null;
-        } else {
-            return amTypeList.get(0);
-        }
-    }
-    
+
+
+
     public AmTypeExt getAmTypeExt(long amTypePk){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AmTypeExt.class);

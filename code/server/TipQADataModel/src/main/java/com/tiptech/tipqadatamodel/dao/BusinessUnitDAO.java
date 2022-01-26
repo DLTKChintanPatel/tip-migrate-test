@@ -632,10 +632,15 @@ public class BusinessUnitDAO extends BaseDAO {
     }
 
     // keeping consistent with client side. If Business Unit Ext is null then dateUtils.getDatabaseServerTimeZoneId() becomes Time Zone Id in client side
+    @Transactional
     public String getBuTimeZone(String businessUnit) {
-        GBusinessUnit gBusinessUnit = getGBusinessUnit(businessUnit);
+        return getBuTimeZone(getGBusinessUnit(businessUnit));
+    }
+
+    @Transactional
+    public String getBuTimeZone(GBusinessUnit gBusinessUnit) {
         String buTimeZone = null;
-        if (gBusinessUnit.getgBusinessUnitExt() != null) {
+        if (gBusinessUnit != null && gBusinessUnit.getgBusinessUnitExt() != null) {
             buTimeZone = gBusinessUnit.getgBusinessUnitExt().getTimeZoneId();
         } else {
             buTimeZone = dateUtils.getDatabaseServerTimeZoneId();

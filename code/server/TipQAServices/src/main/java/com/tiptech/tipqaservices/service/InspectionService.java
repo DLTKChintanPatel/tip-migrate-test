@@ -1,4 +1,4 @@
-// LINT_TAG 2D71EE25F14D0F1521843C0F58A20EF82AA201D7AFC044D5F6F275E31AC36F1
+// LINT_TAG 5803D765DC6DFD8AF888E64ED50AAEDB5BEDAB421916C66BE335A0211D11C227
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3527,7 +3527,7 @@ public class InspectionService {
                 IpResult ipResult = new IpResult();
                 if ( !inspectionSaveCritDTO.isIsNewCriteriaRow() ) {
                     ipResult = inspectionDAO.getIpResultByPk(inspectionSaveCritDTO.getPk());
-                    preExistingFailure = ipResult.getFailQty().compareTo(BigDecimal.ZERO) > 0;
+                    preExistingFailure = ipResult.getFailQty() != null && ipResult.getFailQty().compareTo(BigDecimal.ZERO) > 0;
                 }
 
                 if ( inspectionSaveCritDTO.isIsTextRevised() && !inspectionSaveCritDTO.isIsBlankInstRevised() ) {

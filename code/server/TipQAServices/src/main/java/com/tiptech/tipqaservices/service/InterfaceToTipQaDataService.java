@@ -10531,7 +10531,7 @@ stgSpecificCriteria.getSiteCode() : null,
             InterfaceProfileToBuDTO interfaceProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
             return interfaceProfile.getTimeZoneId();
         } else {
-            return businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit()).getgBusinessUnitExt().getTimeZoneId();
+            return businessUnitDAO.getBuTimeZone(agentInfo.getBusinessUnit());
         }
     }
 
