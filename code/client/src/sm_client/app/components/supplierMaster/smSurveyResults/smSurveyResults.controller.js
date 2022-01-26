@@ -1,4 +1,4 @@
-// LINT_TAG 583FABB45A234826D24A82E495AEACCF9C8CFC94BFDA69EBF8531197F86BD111
+// LINT_TAG AEFD79D88A9280E66042B3EFC378CF711DA6EC7AC24CB9A3BB9044347E3BC8C6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -183,6 +183,9 @@ class SmSurveyResultsController extends SupplierMasterController {
                     this.smRecord.isAttachmentRevised = "F";
                     this.commentsAttachSettings.attachmentGrp = this.smRecord.attachmentGrp;
                     this.commentsAttachSettings.businessUnit = this.smRecord.businessUnit;
+                    if (!this.commentsAttachSettings.businessUnit) {
+                        this.commentsAttachSettings.businessUnit = this.userData.businessUnit;
+                    }
                     this.loadMemoText();
                     this.formatDateForScreen();
                     if (data.data.supplier == null) {
