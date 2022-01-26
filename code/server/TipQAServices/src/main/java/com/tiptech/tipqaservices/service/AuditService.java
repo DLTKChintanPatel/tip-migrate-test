@@ -1,4 +1,4 @@
-// LINT_TAG 35B88466D2A248C319238861182700122CB75FC1B543FBB02276E4529868FCCD
+// LINT_TAG 74D8B40756110A7FD94807F4CBF2C7ACFB08987B730AF67C213A47B94EF69414
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1084,8 +1084,7 @@ public class AuditService {
     
     public AmTypeListResponseDTO getAuditTypeHistory(AuditTypeHistoryRequestDTO req){
         AmTypeListResponseDTO response = new AmTypeListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
-        response.setAmTypes(auditDAO.getAmTypeHist(req.getAuditTypeCode(), businessUnitList));
+        response.setAmTypes(auditDAO.getAmTypeHist(req.getAuditTypeCode(), req.getBusinessUnit()));
         return response;
     }
     
@@ -3609,8 +3608,13 @@ public class AuditService {
         //is new
         if(request.getAmType().getAmTypePk()== 0){
             
-            List<AmType> histList = auditDAO.getAmTypeHist(request.getAmType().getAuditTypeCode(), businessUnitList);
-            if(histList.size() < 1){
+            List<AmType> histList = auditDAO.getAmTypeHist(request.getAmType().getAuditTypeCode(), request.getBusinessUnit());
+            //if current record is active
+            if(amType != null && amType.getRStatus().equals("A")){
+                response.setMessage("DUPLICATE_AUDIT_TYPE_CODE_EXISTS");
+                return response;
+            }
+            else if(histList.size() < 1){
                 AmType saveType = request.getAmType();
                 AmTypeExt amTypeExt = new AmTypeExt();
                  
@@ -3640,19 +3644,14 @@ public class AuditService {
                 response.setAmType(auditDAO.getAmType(request.getAmType().getAuditTypeCode(), 0, businessUnitList));
                 response.getAmType().setAmTypeExt(amTypeExt);
             }
-            //if current record is active
-            else if(amType != null && amType.getRStatus().equals("A")){
-                response.setMessage("DUPLICATE_AUDIT_TYPE_CODE_EXISTS");
-                return response;
-            }
             else{
-                
+
                 if(!isNullorEmpty(request.getHistReactivate())){
                     //use history
                     if(request.getHistReactivate().equals("true")){
                         amType = new AmType();
                         AmTypeExt amTypeExt = new AmTypeExt();
-                        
+
                         BeanUtils.copyProperties(histList.get(0), amType);
                         BeanUtils.copyProperties(histList.get(0).getAmTypeExt(), amTypeExt);
                         
@@ -3672,10 +3671,11 @@ public class AuditService {
                         response.getAmType().setAmTypeExt(amTypeExt);
                         
                     }else{
-                        amType = auditDAO.getAmTypeWithoutRstatus(request.getAmType().getAuditTypeCode(), businessUnitList);
                         AmType saveType = new AmType();
+                        amType = new AmType();
                         AmTypeExt amTypeExt = new AmTypeExt();
 
+                        BeanUtils.copyProperties(histList.get(0), amType);
                         BeanUtils.copyProperties(request.getAmType(), saveType);
                         BeanUtils.copyProperties(request.getAmType().getAmTypeExt(), amTypeExt,  PropertyHelper.getNullPropertyNames(request.getAmType().getAmTypeExt()));
                         saveType.setTypeRev(amType.getTypeRev()+ 1);
