@@ -1,4 +1,4 @@
-// LINT_TAG 6B4AE622EA949BCB35B7F660D3025E30114D194D7F929EAD6D5331C34E7BD706
+// LINT_TAG E7902F795E6162F30EA0A10FD3CC41CE9D7EFD1815BC2DEB62FC49C11DB4B8F2
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -21,7 +21,6 @@ class IpTypeParamsController extends ComponentController {
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
-        this.validateUnAuthorizedAccess("IPfrmIpType478");
 
         this.messageTypeArray = [ {
             "id":   'N',

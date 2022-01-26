@@ -1,4 +1,4 @@
-// LINT_TAG 3CDA1246301A8404A88EC0A1E60AC15ADDD492571B53BA6B9C37015F232789D5
+// LINT_TAG EBD71DF0322EB9CCBCF9204F9F256503659DECF99030B4AB5F9EF36DD67ECFC0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -83,10 +83,6 @@ class ComplaintHandlingController extends ComponentController {
         // for standalone this should always be true, from external need to set according to their rules
         this.domain.externalCreateFlag = (!this.domain.isShopFloorCh);
 
-        let currentStateName = lodash.get(this, '$state.current.name');
-        if (!currentStateName.includes("chtypeuiconfig") && !this.domain.isShopFloorCh) {
-            this.domain.isAuthorizedAccess = this.validateUnAuthorizedAccess("CHfrmChProcess502");
-        }
         this.domain.isChUpdating = false;
         this.domain.isChCreating = false;
         this.domain.userHasEditAccess = this.getUserHasEditAccess(this);

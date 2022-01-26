@@ -1,4 +1,4 @@
-// LINT_TAG B73659ED9ACA34F5CD218CDA39CAC574C7EFE18405FB6D540063D110E3BC25
+// LINT_TAG A03999C43679EB3CF39CD20652A3BE258C21A02195972C78E05FD8DDDBF791CC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -34,8 +34,6 @@ class DMTypeController extends ComponentController {
         if (!this.vari) {
             this.initLanguage($timeout);
         }
-
-        this.validateUnAuthorizedAccess("DMfrmDmType651");
 
         $scope.$on('tip:logout', () => {
             $log.info(" tip:logout");

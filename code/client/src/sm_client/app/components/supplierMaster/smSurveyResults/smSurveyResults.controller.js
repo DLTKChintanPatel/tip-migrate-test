@@ -1,4 +1,4 @@
-// LINT_TAG AEFD79D88A9280E66042B3EFC378CF711DA6EC7AC24CB9A3BB9044347E3BC8C6
+// LINT_TAG 2BCEC18CF485A7F0C95B90BBE944378F58123CAB040C04005752FCCA2BF307C2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -27,10 +27,6 @@ class SmSurveyResultsController extends SupplierMasterController {
             this.setScreenViewOnly();
             this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
             this.setLanguageFromUiConfiguration();
-        } else {
-            if (this.domain.isAuthorizedAccess) {
-                this.validateUnAuthorizedAccess("SRtsSurveyResults7");
-            }
         }
         this.initUISortingOptions();
         if (!this.domain.accessMap.tsSurveyResults7) {

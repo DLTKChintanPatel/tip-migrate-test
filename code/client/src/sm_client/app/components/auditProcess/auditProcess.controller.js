@@ -1,4 +1,4 @@
-// LINT_TAG AF519AC5B9FF46E541FE30636C1D917E7E92BC141C181203CCEDCE37A73E6A57
+// LINT_TAG B507C7E3EC424610DC206CD4058A0F7D7B15334A45AE8162004ADF9235A80266
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -38,10 +38,6 @@ class AuditProcessController extends ComponentController {
 
         this.domain.isAuditReadOnly = true;
         this.domain.hasEdit = false;
-        let currentStateName = lodash.get(this, '$state.current.name');
-        if (!currentStateName.includes("amtypeuiconfig")) {
-            this.validateUnAuthorizedAccess("AMfrmAMAudit384");
-        }
         if (this.userData.menuAccessMap.AMfrmAMAudit384) {
             if (this.userData.menuAccessMap.AMfrmAMAudit384.accessType == "E") {
                 this.domain.isAuditReadOnly = false;

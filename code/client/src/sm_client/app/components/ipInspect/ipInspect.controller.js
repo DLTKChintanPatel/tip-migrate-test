@@ -1,4 +1,4 @@
-// LINT_TAG 7C3F9A4D0F839942698AA1D708F55772F2BB20E4FC87483DFABF70462274E1EC
+// LINT_TAG 824A007799115D102C292272B9EF889FB5CC5D4A7C68B91DD765090409BE605
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -100,11 +100,6 @@ class IpInspectController extends ComponentController {
 
         this.domain.isShopFloorIP = ( $state.current.name.includes( 'shopfloorexecution' ) );
         this.domain.flagChange = false;
-
-        let currentStateName = lodash.get(this, '$state.current.name');
-        if (!currentStateName.includes("app.iptypeparams") && !this.domain.isShopFloorIP) {
-            this.domain.isAuthorizedAccess = this.validateUnAuthorizedAccess("IPfrmIpInspect4");
-        }
 
         this.ipInspectGridContainer = 'ipInspectGridContainer';
         this.ipInspectGridConfig = null;

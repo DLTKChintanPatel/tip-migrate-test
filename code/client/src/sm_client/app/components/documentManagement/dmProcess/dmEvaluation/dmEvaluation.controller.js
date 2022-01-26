@@ -1,4 +1,4 @@
-// LINT_TAG 9D3A8644AF9E711B81FDB5933A6F78B6F7E539FA11CEED0C12DB02EFEB75D10C
+// LINT_TAG 43765F44C889942DE25C6459D8972B850089F48C8585FC9FF8D341B9ED06D3FA
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -40,9 +40,6 @@ class DmEvaluationController extends dmProcessController {
         this.$compile = $compile;
         this.win = $window;
         this.additionalColumns = [];
-        if (this.domain.isAuthorizedAccess) {
-            this.validateUnAuthorizedAccess("DMtsEvaluation659");
-        }
         this.checkRecordLockStatus(this.domain.dmData.dmRecord.dmsn).then( data => {
             if (!this.objectIsEmpty(data)) {
                 if (data.message) {
