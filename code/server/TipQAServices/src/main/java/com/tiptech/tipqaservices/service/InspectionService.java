@@ -6124,7 +6124,7 @@ public class InspectionService {
 
             SaveIpCriteriaRequestDTO saveIpCriteriaRequest = new SaveIpCriteriaRequestDTO();
             IpCriteria ipCriteria = new IpCriteria();
-
+            ipCriteria.setValidateAlphanumVal("F");
             ipCriteria.setFirstarticle(ipSetup.getDfltFirstarticle());
             ipCriteria.setLotByLot(ipSetup.getDfltLotByLot());
             ipCriteria.setRework(ipSetup.getDfltRework());
