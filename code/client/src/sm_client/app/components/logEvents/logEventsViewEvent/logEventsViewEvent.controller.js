@@ -1,4 +1,4 @@
-// LINT_TAG F5FC2EBC946DE228F38D89BEA3330ED7F9984DCF8AE57E6474A9661E219984F
+// LINT_TAG 9620DFBC1BE11246A14A86762BCE04DB6B0EFA517AD95DBBF5E13296C6515DDC
 'use strict';
 import $log from 'hlog';
 import LogEventsController from '../logEvents.controller';
@@ -188,6 +188,9 @@ class LogEventsViewEventController extends LogEventsController {
 
         if (this.isFromUIConfig) {
             elementToView.isRequiredIconVisible = true;
+            if (this.domain.viewOnly) {
+                elementToView.isValidationIconDisabled = true;
+            }
             elementToView.forceRequired = elementToView.isRequired;
             elementToView.typeCodeSetup = true;
             elementToView.typeCodeChangeEvent = () => {
@@ -1064,6 +1067,9 @@ class LogEventsViewEventController extends LogEventsController {
     }
 
     openPartNumberFindForm() {
+        if (this.recordViewOnly) {
+            return;
+        }
         this.findFormLoaded.partNumber = true;
         this.timeout(() => {
             let params = {
@@ -1082,6 +1088,9 @@ class LogEventsViewEventController extends LogEventsController {
     }
 
     openWorkOrderFindForm() {
+        if (this.recordViewOnly) {
+            return;
+        }
         this.findFormLoaded.workOrder = true;
         this.timeout(() => {
             openWorkOrderFindForm(this, null, null);
@@ -1098,6 +1107,9 @@ class LogEventsViewEventController extends LogEventsController {
     }
 
     openSerialAssignFindForm() {
+        if (this.recordViewOnly) {
+            return;
+        }
         this.findFormLoaded.serialAssign = true;
         this.timeout(() => {
             angular.element("#serialAssignQuery").modal("show");

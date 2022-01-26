@@ -1,4 +1,4 @@
-// LINT_TAG CE3C0C2378B46612F8E4D44A28D8D6693CB35723C06F023D482BBE275EC9E3EB
+// LINT_TAG 6616A58B4BAA03C62CF57D51E21B9229D2E38480BBCFF304466BE1B171B43488
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -40,6 +40,9 @@ class SmAssociatedSubtiersController extends SupplierMasterController {
             this.userCanEdit = true;
         } else {
             this.userCanEdit = false;
+        }
+        if (this.domain.isAuthorizedAccess) {
+            this.validateUnAuthorizedAccess("SRtsSubtierlist7");
         }
         this.isSmAssocSubViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit || !this.currentSiteCode);
         this.smAssociatedSubtiersgridCanEdit = !this.isSmAssocSubViewOnly;

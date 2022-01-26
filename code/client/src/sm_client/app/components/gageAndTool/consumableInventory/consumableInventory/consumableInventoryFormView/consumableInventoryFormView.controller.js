@@ -1,4 +1,4 @@
-// LINT_TAG E829B239C11AE6326FCA6A9CC6C6E839C612B2612E8C76EE10CA8D5DB3096F08
+// LINT_TAG 1E6D73C3928F40B16C7FAE81CDE7870C26EC05D5EDCE863C191A7D8E7CA9DA01
 'use strict';
 
 import ConsumableInventoryController from '../consumableInventory.controller';
@@ -64,7 +64,14 @@ class ConsumableInventoryFormViewController extends ConsumableInventoryControlle
         this.valueChanged();
         let cost = this.isNullOrEmpty(this.record.cost) ? 0 : this.record.cost;
         let qtyOnHand = this.isNullOrEmpty(this.record.qtyOnHand) ? 0 : this.record.qtyOnHand;
-        this.record.extendedCost = parseFloat(cost * qtyOnHand).toFixed(2);
+        let extendedCost = parseFloat(cost * qtyOnHand).toFixed(4);
+        if (extendedCost > 99999999999.9999 || extendedCost < -99999999999.9999) {
+            this.messageDialogBoxService.show(this.vari[0].INVALID_NUMERIC_RANGE_MIN_MAX.replace('%1%', "-99999999999.9999").replace('%2%', "99999999999.9999"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.doFocus("qtyOnHand");
+            });
+        } else {
+            this.record.extendedCost = extendedCost;
+        }
     }
 
     validateAndSaveData() {

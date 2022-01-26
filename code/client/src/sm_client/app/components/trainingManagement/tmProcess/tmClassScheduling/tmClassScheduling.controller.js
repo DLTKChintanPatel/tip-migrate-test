@@ -1,4 +1,4 @@
-// LINT_TAG 7B380818C2FA00791929D445167C1B045579EB15F0704D8E0C3E1A37C531EB0
+// LINT_TAG 401A6329E28D3A07B3CD88689B564B9240235D02125124A3ED264563FA32CB9C
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
@@ -28,6 +28,8 @@ class TmClassSchedulingController extends ComponentController {
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
+        this.domain.isAuthorizedAccess = this.validateUnAuthorizedAccess("TMfrmTMClassSchedule571");
+
         this.getSetupParams();
         this.loadTmPwAdmin();
         super.activate();

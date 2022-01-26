@@ -1,4 +1,4 @@
-// LINT_TAG 3F9845551193BCB6918C5CDEB09E2D1D2962673FB13442C37754898FB0E481E6
+// LINT_TAG 45AE264BEA0E0EFA0F8ECD5E65583ACC12D9209D64DF61B8A134C0F116FAD4A0
 'use strict';
 
 import $log from 'hlog';
@@ -18,6 +18,7 @@ class ApqTypeController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.domain.allAttachmentBarSettings = [];
         this.hasSavedAttachmentBars = false;
+        this.validateUnAuthorizedAccess("APQfrmApqType1080");
         this.setScreenReadOnly();
 
         $scope.$on('tip:logout', (event) => {

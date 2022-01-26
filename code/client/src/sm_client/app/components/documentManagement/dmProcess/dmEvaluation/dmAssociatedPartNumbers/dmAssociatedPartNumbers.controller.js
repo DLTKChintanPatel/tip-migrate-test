@@ -1,4 +1,4 @@
-// LINT_TAG F5F03BD7F7C3ED0506E47263F76088EB6D0C3EF9A0ABAE801FB9DFF3AAEDC6FC
+// LINT_TAG 76C843428D6569A9ADA1134704D9290A9901636DCDC90D91A52BDAABE6A2201C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -345,7 +345,7 @@ class DmAssociatedPartNumbersController extends dmEvaluationController {
         this.domain.relationDataEdited = false;
     }
 
-    saveRelationChanges() {
+    saveRelationChanges(warningsAccepted = false) {
         let dataGrid = getGridInstance(this.gridContainer);
         dataGrid.saveEditData().then(() => {
             let records = [];
@@ -366,11 +366,19 @@ class DmAssociatedPartNumbersController extends dmEvaluationController {
                 "dmsn":                this.domain.dmData.dmRecord.dmsn,
                 "businessUnit":        this.userData.businessUnit,
                 "dmItemMasterRelList": records,
+                "warningsAccepted":    warningsAccepted
             };
             this.dataService.updateSavedmAssocPartNumberRecord(params).then(data => {
                 if (data.data.message) {
-                    let warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    if (data.data.message === "INVALID_PART_NUM" && this.domain.dmData && this.domain.dmData.dmType && this.domain.dmData.dmType.pnValidate === 'L') {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                                this.saveRelationChanges(true);
+                            }
+                        });
+                    } else {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
                 } else {
                     this.domain.relationDataEdited = false;
                     for (var i = 0; i < this.gridData.length;i++) {

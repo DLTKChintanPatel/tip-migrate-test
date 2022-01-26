@@ -1,6 +1,7 @@
-// LINT_TAG A74B694ACFB165B2712AE027D7925CE7054CC10BE8B383D81F1FAC80559EDEB7
+// LINT_TAG DD03FDE148B67C5B2F298E0568CDF22209F27B77B244B3B6C94B2F3F34332176
 import * as dx from 'DevExpress/dist/js/dx.all';
 import $log from 'hlog';
+import lodash from 'lodash';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
 import { openReassignModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
 import ComponentController from '../components.controller';
@@ -52,6 +53,10 @@ class CorrectiveActionController extends ComponentController {
         this.focusId = null;
         this.subscriptionIdentifiers = [];
         this.vari = this.dataService.returnLanguage();
+        let currentStateName = lodash.get(this, '$state.current.name');
+        if (!currentStateName.includes("catypeuiconfig")) {
+            this.domain.isAuthorizedAccess = this.validateUnAuthorizedAccess("CAfrmCaProcess1");
+        }
         this.getSubscriptionIdentifiers();
         this.domain.pwadminLoaded = this.getPwadmin();
         this.domain.userHasViewAccessCaType = this.getUserHasViewAccess(this);
@@ -888,6 +893,7 @@ class CorrectiveActionController extends ComponentController {
                     this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentCaRecordIndex], this.Scope );
                     this.domain.setIsCaCreating( false );
                     this.domain.setIsCaUpdating( false );
+                    this.scope.$broadcast('CANCEL_DATA_ACTION_HISTORY');
                 }
             }
         });
@@ -2761,6 +2767,32 @@ class CorrectiveActionController extends ComponentController {
                 this.cascope.$broadcast('CUSTOM_DATE_TIME_MODIFIED');
             }
         }
+    }
+
+    allowCopyToClipboard() {
+        if ( this.domain.getCaRecord() &&  this.domain.getCaRecord().casn && !this.domain.getIsCaCreating()) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    copyToClipboard() {
+        let link = window.location.href;
+        let split = link.split("/", 3);
+        //let clipboardLink = split[0] + "//" + split[2];
+        let clipboardLink = "%http%//%url%/TipQAWeb/views/home.html?state=app.correctiveaction.caidentification&casn=%casn%&businessUnit=%bu%";
+        clipboardLink = clipboardLink.replace("%http%", split[0]);
+        clipboardLink = clipboardLink.replace("%url%", split[2]);
+        clipboardLink = clipboardLink.replace("%casn%", this.domain.getCaRecord().casn);
+        clipboardLink = clipboardLink.replace("%bu%", this.domain.getCaRecord().businessUnit);
+        var textArea = document.createElement("textarea");
+        document.body.appendChild(textArea);
+        textArea.value = clipboardLink;
+        textArea.focus();
+        textArea.select();
+        document.execCommand("copy");
+        document.body.removeChild(textArea);
     }
 }
 

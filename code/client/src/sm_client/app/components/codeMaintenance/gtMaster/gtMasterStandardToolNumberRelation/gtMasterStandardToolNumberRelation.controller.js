@@ -1,4 +1,4 @@
-// LINT_TAG 3DB2B91859F9CAD963185AE068831C50E03A0488827E57263C25A44467CA40F6
+// LINT_TAG 27D806566DFFCEE788BD4A4DAF9D752635F39CBD39199305C8C15474584A7F4A
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -27,6 +27,9 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
         this.gridDataCopyBeforeInserting = [];
         this.gridCanEdit = !this.tabViewOnly;
         this.oldRecord = {};
+        if (this.domain.isAuthorizedAccess) {
+            this.validateUnAuthorizedAccess("GTtsStandardToolNumber232");
+        }
 
         let self = this;
 

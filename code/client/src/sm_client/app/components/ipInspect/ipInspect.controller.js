@@ -1,4 +1,4 @@
-// LINT_TAG 7AB7CC830429A18B765688380AC3585B469602ECCEA9607575AA672CFA391BEA
+// LINT_TAG 7C3F9A4D0F839942698AA1D708F55772F2BB20E4FC87483DFABF70462274E1EC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -56,7 +56,7 @@ class IpInspectController extends ComponentController {
         this.savingNewIpRecord = false;
         this.findFormLoaded = {};
         this.scope = $scope;
-        this.domain.IPAccess = (this.domain.externalDomain && this.domain.externalDomain.sfeViewOnly) ? 'V' : this.userData.menuAccessMap.IPfrmIpInspect4.accessType;
+        this.domain.IPAccess = (this.domain.externalDomain && this.domain.externalDomain.sfeViewOnly) ? 'V' : lodash.get(this, 'userData.menuAccessMap.IPfrmIpInspect4.accessType');
         this.disableIncludeInspectionCriteria = false;
         this.disableIncludeDetailedManagementResult = false;
         this.disableMeasurements = false;
@@ -100,6 +100,11 @@ class IpInspectController extends ComponentController {
 
         this.domain.isShopFloorIP = ( $state.current.name.includes( 'shopfloorexecution' ) );
         this.domain.flagChange = false;
+
+        let currentStateName = lodash.get(this, '$state.current.name');
+        if (!currentStateName.includes("app.iptypeparams") && !this.domain.isShopFloorIP) {
+            this.domain.isAuthorizedAccess = this.validateUnAuthorizedAccess("IPfrmIpInspect4");
+        }
 
         this.ipInspectGridContainer = 'ipInspectGridContainer';
         this.ipInspectGridConfig = null;

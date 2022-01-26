@@ -433,7 +433,7 @@
                         </a>
                     </li>
                     <li class="nav-item side_Menu"
-                        ng-if="vm.hasModuleAccess('TCM') && vm.userData.licenseInfo.tcm && vm.isTCMEnabled">
+                        ng-if="vm.hasModuleAccess('TCM') && vm.userData && vm.userData.licenseInfo.tcm && vm.isTCMEnabled && vm.userData.businessUnitObj && vm.userData.businessUnitObj.buIsMasterBu != 'T'">
                         <a ng-click="vm.megaMenu('TCM', 'images/icons/temperature_controlled_material.png')" id="tcmMenuLink">
                             <span class="left-menu-icon">
                                 <img src="images/icons/temperature_controlled_material.png" title="Temperature Controlled Material">
@@ -511,8 +511,7 @@
                       </div>
                       </div>
 
-
-                    <li class="nav-item side_Menu " id="sfeMenu" ng-if="vm.userData.moduleId == vm.enums.MODULE_NAME.SFE && vm.userData.licenseInfo.sfe">
+                    <li class="nav-item side_Menu " id="sfeMenu" ng-if="vm.userData && vm.userData.moduleId == vm.enums.MODULE_NAME.SFE && vm.userData.licenseInfo.sfe && vm.userData.businessUnitObj && vm.userData.businessUnitObj.buIsMasterBu != 'T'">
                         <a ng-click="vm.megaMenu('SFE', 'images/icons/shop_floor_execution.png')">
                             <span class="left-menu-icon">
                                 <img src="images/icons/shop_floor_execution.png" title="Shop Floor Execution">
@@ -552,7 +551,7 @@
     </div>
 
     <div class="page-footer navbar-fixed-bottom ng-scope">
-        <div class="page-footer-inner text-center" style="width:100%">Trademark and Copyright information. &copy; 2021 TIP Technologies, Inc. </div>
+        <div class="page-footer-inner text-center" style="width:100%">Trademark and Copyright information. &copy; 2022 TIP Technologies, Inc. </div>
         <div class="scroll-to-top">
             <i class="icon-arrow-up"></i>
         </div>

@@ -40,9 +40,16 @@
                         </div>
                     </div>
                     <div class="row">
-                        <div class="col-sm-8 equal-margin has-feedback">
+                        <div class="col-sm-6 equal-margin has-feedback">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}" >{{vm.vari[0].DATE_REVISED}}</label>
-                            <input type="date" class="form-control" ng-model="vm.domain.query.ulDateRevised" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:4')">
+                            <tip-date-field 
+                            type="date"
+                            max='2999-12-31'
+                            min='1753-01-01'
+                            ng-model="vm.domain.query.ulDateRevised"
+                            class-name="form-control" 
+                            ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:4')"
+                            show-message-in-modal="true"></tip-date-field>
                         </div>
                     </div>
                     <div class="row">

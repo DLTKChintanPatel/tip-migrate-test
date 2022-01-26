@@ -1,4 +1,4 @@
-// LINT_TAG F1D7038CCB3CF8C12418C755B6B5E333DFCB3883A87C57AE15A13979FE848930
+// LINT_TAG D2A73FE94126C90489FBF7557E0ECE64DAC6C5DA86214EC9B7531B3D5B4EBA2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -822,6 +822,7 @@ class DashboardService {
                                 params.conditions = JSON.stringify(cond);
                                 let navigateToState = 'app.advproductquality.apqlist';
                                 params.menuAccessMap = 'APQfrmApqProcess1075';
+                                params.taskPlanQuery = true;
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
@@ -1947,6 +1948,7 @@ class DashboardService {
                                 params.conditions = JSON.stringify(cond);
                                 let navigateToState = 'app.advproductquality.apqlist';
                                 params.menuAccessMap = 'APQfrmApqProcess1075';
+                                params.taskPlanQuery = true;
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);

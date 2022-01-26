@@ -1,4 +1,4 @@
-// LINT_TAG 7045CDCEA55F392E44A98B015EDB91E3FF2F2FEA29886EB9FFD3003292322C8A
+// LINT_TAG 500C3D342D9244C2E6F21AD1E8B93FD2AF3BFD098A03E233C9D0F708994C29AB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -24,6 +24,7 @@ class NcTypeSetupController extends ComponentController {
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
+        this.validateUnAuthorizedAccess("NCfrmNcType372");
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "ncCauseCorrective tip:logout" );

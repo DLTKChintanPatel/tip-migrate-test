@@ -1,4 +1,4 @@
-// LINT_TAG 9A6A5A989F9F3C42255568AEF8CD144B050D255025B84651E3FCDB3C77688A27
+// LINT_TAG 678814972D15E7AFF5AA191F88BE479B00707B1116EF23C144D584D74A20C8E2
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -15,7 +15,6 @@ class ScheduleController extends EmailIntegrationEscalationController {
         this.emailEscalationScheduleService = emailEscalationScheduleService;
         this.agentServerList = [];
         this.scheduledTypes = [ "", "Minutes", "Hours", "Daily", "Weekly", "Monthly" ];
-        this.daysList = [ "", "Mon", "Tue", "Wed", "Thur", "Fri", "Sat", "Sun" ];
         this.monthList = [ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28 ];
         this.loggingLevel = [ "Errors", "Warnings", "Detailed", "Debugging" ];
         this.getAgentServerList();

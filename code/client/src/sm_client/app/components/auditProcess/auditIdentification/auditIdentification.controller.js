@@ -1,4 +1,4 @@
-// LINT_TAG 9B91F60691FE25A94A8C15B742262D8D92E2C5354DFDA3599C9014C5295E8956
+// LINT_TAG 45FEB267C3575C910D077C5EB5DE0870E61534D1108300F87FB8E474A9EAD5A8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -155,11 +155,7 @@ class AuditIdentificationController extends AuditProcessController {
         });
 
         $scope.$on('AM_TYPE_RECORD_CHANGED', () =>{
-            self.domain.setAmType(self.amTypeDomain.currentSelectedRecord);
-            self.domain.setAuditIdentificationParams(self.amTypeDomain.currentSelectedRecord);
-            self.setIsStatusViewOnly(true);
-            self.activate(self);
-            self.loadUILayout(self.domain.getAmType().auditTypeCode, self.domain.getAmType().typeRev);
+            self.reflectChangesInAmTypeRecord();
         });
 
         var displayAdminPane = false;
@@ -182,6 +178,18 @@ class AuditIdentificationController extends AuditProcessController {
         $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
             this.setLanguageFromUiConfiguration();
         });
+
+        $scope.$on('AM_SHOW_HISTORY_CHANGED', () =>{
+            self.reflectChangesInAmTypeRecord();
+        });
+    }
+
+    reflectChangesInAmTypeRecord() {
+        this.domain.setAmType(this.amTypeDomain.currentSelectedRecord);
+        this.domain.setAuditIdentificationParams(this.amTypeDomain.currentSelectedRecord);
+        this.setIsStatusViewOnly(true);
+        this.activate(this);
+        this.loadUILayout(this.domain.getAmType().auditTypeCode, this.domain.getAmType().typeRev);
     }
 
     setLanguageFromUiConfiguration() {
@@ -1496,7 +1504,8 @@ class AuditIdentificationController extends AuditProcessController {
         if (this.userData.restrictSupplier || this.isRecordLocked || this.domain.isAuditReadOnly
             || ( this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.rstatus == "I")
             || (this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.businessUnit != this.userData.businessUnit)
-            || (this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.amsn && this.auditIdentificationData.amRecord.assignedTo != this.userData.loginId && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwAssignedToEditOnly == 'T' )
+            || (this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.amsn && this.auditIdentificationData.amRecord.assignedTo != this.userData.loginId && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwAssignedToEditOnly == 'T'
+            && !(this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.auditIdentificationData.amRecord.assignedTo, "AM")))
             || (this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.auditStatus == "C" && (!this.domain.getAmPwadmin() || this.domain.getAmPwadmin().editCompletedAudit == 'F') )) {
             this.setScreenViewOnly();
         } else if (!this.userData.restrictSupplier) {
@@ -2414,6 +2423,7 @@ class AuditIdentificationController extends AuditProcessController {
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.updateRecordFieldAfterReassign(data.data);
+                    this.applyMenuItemAccess();
                     this.warningMessage = this.vari[0].RECORD_REASSIGNED + " " + data.data.assignedTo;
                     angular.element('#warningMess').modal('show');
                 }

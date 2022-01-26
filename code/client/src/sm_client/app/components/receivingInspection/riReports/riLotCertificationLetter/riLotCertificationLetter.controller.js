@@ -1,4 +1,4 @@
-// LINT_TAG 6E67134C931AB2BC09D210AF15C3AB887725618B78FFB3DCB6B6201A08BBA7C0
+// LINT_TAG 41A84E54DF493DE733C4BCF39B9F4383F6C88E9690AE28550872DE593C6E4101
 'use strict';
 import $log from 'hlog';
 
@@ -21,6 +21,10 @@ class RiLotCertificationLetterController extends ComponentController {
 
         let self = this;
         this.receiverNumberMRUValues = this.dataService.getMRUList("receiverNumberMRU");
+
+        $scope.$on('UPDATE_LANG', () => {
+            self.vari = self.dataService.returnLanguage();
+        });
 
         $scope.$on('tip:logout', () => {
             $log.info("RiLotCertificationLetterController tip:logout");

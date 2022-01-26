@@ -1,4 +1,4 @@
-// LINT_TAG 4CA0FD5B959E7535EE945D44AD7E41DF79CFA00F9429C5EE1589C1AA67A825D5
+// LINT_TAG CC54E4FD560FBDDB19D03C69A41364A41028F2FAFC18FF4C48172F1A2356305E
 'use strict';
 import $log from 'hlog';
 import IpMasterRelationController from '../ipMasterRelation.controller';
@@ -82,7 +82,7 @@ class IpMasterRelationQueryController extends IpMasterRelationController {
             "partNumber":           this.domain.queryObject.partNumber,
             "operationCode":        this.domain.queryObject.operationCode,
             "currLevel":            this.domain.queryObject.currLevel,
-            "previousLevel":        this.domain.queryObject.previousLevel,
+            "prevLevel":            this.domain.queryObject.previousLevel,
             "changeDirection":      this.domain.queryObject.changeDirection,
             "changeId":             this.domain.queryObject.changeId,
             "changeSource":         this.domain.queryObject.changeSource,
@@ -90,8 +90,8 @@ class IpMasterRelationQueryController extends IpMasterRelationController {
             "currentLevelRevision": this.domain.queryObject.currentLevelRevision,
             "changeDateFrom":       this.domain.queryObject.changeDateFrom ? this.dateToFrmtDate(this.domain.queryObject.changeDateFrom) : this.domain.queryObject.changeDateFrom,
             "changeDateTo":         this.domain.queryObject.changeDateTo ? this.dateToFrmtDate(this.domain.queryObject.changeDateTo) : this.domain.queryObject.changeDateTo,
-            "discontinue":          this.domain.queryObject.discontinue ? (this.domain.queryObject.discontinue == true ? "T" : "F") : null,
-            "useAsSamp":            this.domain.queryObject.useAsSamp ? (this.domain.queryObject.useAsSamp == true ? "T" : "F") : null,
+            "discontinue":          this.domain.queryObject.discontinue != undefined ? (this.domain.queryObject.discontinue ? "T" : "F") : null,
+            "useAsSamp":            this.domain.queryObject.useAsSamp != undefined ? (this.domain.queryObject.useAsSamp ? "T" : "F") : null,
             "rStatus":              this.domain.queryObject.rstatus == "T" ? "A" : "I"
         };
         this.ipMasterRelationQueryService.getIpMasterRelationQueryResult(params).then(data =>{

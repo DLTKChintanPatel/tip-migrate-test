@@ -1,4 +1,4 @@
-// LINT_TAG 6D75B5A7EE8D6A005F4039D402C3203DF5CA8B61C4F4A523A2174CF16F17F6E0
+// LINT_TAG AEFD79D88A9280E66042B3EFC378CF711DA6EC7AC24CB9A3BB9044347E3BC8C6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -27,6 +27,10 @@ class SmSurveyResultsController extends SupplierMasterController {
             this.setScreenViewOnly();
             this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
             this.setLanguageFromUiConfiguration();
+        } else {
+            if (this.domain.isAuthorizedAccess) {
+                this.validateUnAuthorizedAccess("SRtsSurveyResults7");
+            }
         }
         this.initUISortingOptions();
         if (!this.domain.accessMap.tsSurveyResults7) {
@@ -179,6 +183,9 @@ class SmSurveyResultsController extends SupplierMasterController {
                     this.smRecord.isAttachmentRevised = "F";
                     this.commentsAttachSettings.attachmentGrp = this.smRecord.attachmentGrp;
                     this.commentsAttachSettings.businessUnit = this.smRecord.businessUnit;
+                    if (!this.commentsAttachSettings.businessUnit) {
+                        this.commentsAttachSettings.businessUnit = this.userData.businessUnit;
+                    }
                     this.loadMemoText();
                     this.formatDateForScreen();
                     if (data.data.supplier == null) {
@@ -588,8 +595,8 @@ class SmSurveyResultsController extends SupplierMasterController {
                         //this.formatDate();
                         this.saveCustomElementsData(data.smRecord, false).then(() => {
                             this.eraseRedBorders();
-                            this.assingViewDataSources(this.criticalView, this.adminDrawerView);
                             this.domain.dataEdited = false;
+                            this.loadSurveyResults();
                         });
                     }
                     this.smRecord.isCommentsRevised = "F";
@@ -848,7 +855,8 @@ class SmSurveyResultsController extends SupplierMasterController {
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if (this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V") {
+        let accessType = lodash.get(this, 'userData.menuAccessMap.SRfrmSupplier3.accessType');
+        if (accessType == "V") {
             this.setScreenViewOnly();
         }
     }

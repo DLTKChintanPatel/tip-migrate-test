@@ -1,4 +1,4 @@
-// LINT_TAG 3165D2392DE18E87746B93D92A140EC47ABE2386ACA6FF07360E8633E823357
+// LINT_TAG 8993D57A12890EF124198B9FA174BDA05D0E5E56BEE40972C08CD3DF6E2AFB06
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -2195,11 +2195,7 @@ class NonconformanceController extends ComponentController {
     }
 
     canClickDone() {
-        if ((this.domain.getNcData() && this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.modLinkSn) || (this.domain.previousState && ((this.domain.previousState.url == "/sfetcmanageindentureconfig") || (this.domain.previousState.url == "/sfetcmanageindenturenc") || (this.domain.previousState.url == "/nontraceableresult") || (this.domain.previousState.url == "/ipinspectresult") || (this.domain.previousState.url == "/traceableelementtransactionsformview"))) || this.domain.stateToReturn) {
-            return true;
-        } else {
-            return false;
-        }
+        return Boolean(this.domain.stateToReturn);
     }
 
     processNcToNxtState() {
@@ -3603,12 +3599,14 @@ class NonconformanceController extends ComponentController {
 
     updateCustomElementValidations(self) {
         let tmpNCDrawerView = self.originalNCDrawerView;
-        let ncDrawerViewDiff = tmpNCDrawerView.filter(x => !self.NCDrawerView.includes(x));
-        ncDrawerViewDiff.forEach(diffRecord => {
-            if (diffRecord.elementType == "dropdown" && diffRecord.isCustomElement) {
-                self.isCustomElementUpdated = true;
-            }
-        });
+        if (tmpNCDrawerView) {
+            let ncDrawerViewDiff = tmpNCDrawerView.filter(x => !self.NCDrawerView.includes(x));
+            ncDrawerViewDiff.forEach(diffRecord => {
+                if (diffRecord.elementType == "dropdown" && diffRecord.isCustomElement) {
+                    self.isCustomElementUpdated = true;
+                }
+            });
+        }
         self.originalNCDrawerView = [];
         self.NCDrawerView.forEach(drawerRecord => {
             self.originalNCDrawerView.push(drawerRecord);

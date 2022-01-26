@@ -1,4 +1,4 @@
-// LINT_TAG 23BB1483122773CB0547BAEB750AA2A7A21C055E4C9BB905BD2013CDF1D6EB9A
+// LINT_TAG B45FD4E6AF8031DE2F28A80E19D0B3B666411C12C574D9E00552212021251409
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -89,6 +89,14 @@ class WOOpStepRelController extends MasterDataController {
 
         this.setupAttachBars(this.stepOrderAttachSettings);
         this.domain.allAttachmentBarSettings = [ this.stepOrderAttachSettings ];
+
+        $scope.$on('$stateChangeStart', function(event) {
+            if (self.domain.recordEdited) {
+                event.preventDefault();
+                self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
+                angular.element('#generalRoutingOpWarningModal').modal('show');
+            }
+        });
 
         $scope.$on('tip:logout', () => {
             $log.info("woOpStepRel tip:logout");

@@ -1,4 +1,4 @@
-// LINT_TAG F1DD4441B45B52D07630AB03F7983C410CDD9A7521F4E51834820BAA838B0472
+// LINT_TAG F2613D2D0E5B2181F0E1A2BE40EAD17AAA7E85FF5E8B387769AF2BDC7F563152
 'use strict';
 import $log from 'hlog';
 import PlanningApprovalTypeController from './../planningApprovalType.controller';
@@ -98,7 +98,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
 
     setFormBrowseMode() {
         let record = this.domain.currentSelectedRecord;
-        if (record == null) {
+        if (this.objectIsEmpty(record)) {
             this.formMode = this.enums.FROM_MODE_BROWSE;
             this.record = null;
             this.domain.setBrowseModeBtnState();
@@ -633,32 +633,34 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
     }
 
     loadApprovalsList() {
-        let params = {
-            "planningApprovalType": this.record.planningApprovalType,
-            "businessUnit":         this.record.businessUnit,
-        };
+        if (this.record) {
+            let params = {
+                "planningApprovalType": this.record.planningApprovalType,
+                "businessUnit":         this.record.businessUnit,
+            };
 
-        this.planningApprovalTypeFormViewService.getApprovalGroupRelationList(params)
-            .then(data => {
-                if (data.message) {
-                    let warningMessage = data.message;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
-                        .then(() => {
-                            this.focusGridApprovalGroupField();
-                        });
-                } else {
-                    this.gridData = [];
-                    this.currentRecordIndex = -1;
-                    this.currentSelectedRecord = null;
-
-                    if (data.gplanApprTypeApprGrpList != null) {
-                        this.gridData = data.gplanApprTypeApprGrpList;
-
+            this.planningApprovalTypeFormViewService.getApprovalGroupRelationList(params)
+                .then(data => {
+                    if (data.message) {
+                        let warningMessage = data.message;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                            .then(() => {
+                                this.focusGridApprovalGroupField();
+                            });
+                    } else {
+                        this.gridData = [];
                         this.currentRecordIndex = -1;
-                        this.currentSelectedRecord = {};
+                        this.currentSelectedRecord = null;
+
+                        if (data.gplanApprTypeApprGrpList != null) {
+                            this.gridData = data.gplanApprTypeApprGrpList;
+
+                            this.currentRecordIndex = -1;
+                            this.currentSelectedRecord = {};
+                        }
                     }
-                }
             });
+        }
     }
 
     validateApprovalEditedRecord() {
@@ -704,7 +706,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
             };
         } else {
             this.disableBtn = {
-                "New":    this.isReadOnly() || !this.record.planningApprovalType || this.record.rStatus == "I",
+                "New":    this.isReadOnly() || this.objectIsEmpty(this.record) || !this.record.planningApprovalType || this.record.rStatus == "I",
                 "Delete": true,
                 "Accept": true,
                 "Cancel": true

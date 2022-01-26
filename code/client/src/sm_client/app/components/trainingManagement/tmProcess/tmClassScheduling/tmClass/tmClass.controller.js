@@ -1,4 +1,4 @@
-// LINT_TAG 7F39D85EBA9C01465107DFF7BBA2805AF9CCAECA9AE2225E1B31B6B8294DE5D
+// LINT_TAG 97E14130DFC92E02039E4D4448E40F0998561962104DA0F1E1827BFBC8B5B316
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -24,6 +24,9 @@ class TmClassController extends TmClassSchedulingController {
         this.findFormLoaded = {};
         this.initializeAttachmentSetting();
         this.disableCourseId = false;
+        if (this.domain.isAuthorizedAccess) {
+            this.validateUnAuthorizedAccess("TMtsFormView671");
+        }
 
         this.record = {};
         if (this.domain.currentSelectedRecord) {
@@ -72,7 +75,7 @@ class TmClassController extends TmClassSchedulingController {
         } );
 
         $scope.$on( '$stateChangeStart', function ( event ) {
-            if ( self.domain.recordEdited && !self.domain.newRecord) {
+            if ( self.domain.recordEdited) {
                 event.preventDefault();
                 self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
                 angular.element('#warningMessTmClass').modal('show');

@@ -1,4 +1,4 @@
-// LINT_TAG 25EE83DF0BB2F93A042AE0F6B62D1D35F56B90428B8EB0F9B9B771307AA1B6F9
+// LINT_TAG 51A0DD9CC564899E9635F680D33621E4CA6703AE0179EA730933CC10463EFF48
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -310,7 +310,7 @@ class OperationCodeController extends ComponentController {
                         "planNumber":         this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber,
                         "planRevision":       this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision,
                         "planApprovalStatus": this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus,
-                        "commonOperation":    this.domain.currentSelectedOperationRecord.commonOperation === true ? 'T' : (this.domain.currentSelectedOperationRecord.commonOperation === false ? 'F' : this.domain.currentSelectedOperationRecord.commonOperation)
+                        "commonOperation":    this.domain.currentSelectedOperationRecord.commonOperation
                     },
                     "businessUnit": this.mdManufacturingPlanDomain.currentSelectedRecord.businessUnit
                 };
@@ -482,7 +482,7 @@ class OperationCodeController extends ComponentController {
     }
 
     prepareOperationCodeBeforeSaving () {
-        let fieldsToConvert = [ 'commonOperation', 'cloneAssociatedSpecInst', 'allowEditPieceLevelData' ];
+        let fieldsToConvert = [ 'allowEditPieceLevelData' ];
 
         fieldsToConvert.forEach(field => {
             if (typeof this.domain.currentSelectedOperationRecord[field] === 'boolean') {

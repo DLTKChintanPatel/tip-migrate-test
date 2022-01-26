@@ -42,8 +42,18 @@
             <div class="row">
                 <div class="col-xs-10 col-sm-9 col-lg-6 col-md-6">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_NEXT_ESC_DUE}}">{{vm.vari[0].DATE_NEXT_ESC_DUE}}</label>
-                    <input type="date" class="form-control" ng-model="vm.nextEscDate" ng-change="vm.escalationUpdated()"
-                        ng-disabled="vm.domain.screenIsViewOnly" ng-focus="vm.helpModalListener(vm.vari[0].DATE_NEXT_ESC_DUE, 'Date_Next_Escalation', 'eb7a76a36d7b8d909c135cd8d55968c31ca95a1b92c36401989e1aa263c43687:6')" >
+                    <tip-date-field
+                        input-id="dateFrom"
+                        class-name="form-control"
+                        class="margin-btn-rows"
+                        type="date"
+                        min="1900-01-01"
+                        max="9999-12-31"
+                        show-message-in-modal="true"
+                        ng-model="vm.nextEscDate"
+                        ng-disabled="vm.domain.screenIsViewOnly"
+                        ng-change="vm.escalationUpdated()">
+                    </tip-date-field>
                 </div>
             </div>
             <div class="row">
@@ -72,7 +82,7 @@
             <div class="row">
                 <div class="col-md-12 col-sm-12">
                     <div class="tipitem margin-betn-divs">
-                        <label class="section-font-size-header" ng-focus="vm.helpModalListener(vm.vari[0].TASK_PLANNING, 'Task_Planning_GB', 'eb7a76a36d7b8d909c135cd8d55968c31ca95a1b92c36401989e1aa263c43687:9')" >{{ vm.vari[0].TASK_PLANNING }}</label>    
+                        <label class="section-font-size-header" ng-focus="vm.helpModalListener(vm.vari[0].TASK_PLANNING, 'Task_Planning_GB', 'eb7a76a36d7b8d909c135cd8d55968c31ca95a1b92c36401989e1aa263c43687:9')" >{{ vm.vari[0].TASK_PLANNING }}</label>
                         <div class="tipitem margin-betn-divs">
                             <tipgrid gridcontainer="vm.caTaskPlanGridContainer" gridconfig="vm.caTaskPlanGridConfig" results="vm.caTaskPlanGridData" gridcanedit="vm.gridCanEdit"></tipgrid>
                         </div>

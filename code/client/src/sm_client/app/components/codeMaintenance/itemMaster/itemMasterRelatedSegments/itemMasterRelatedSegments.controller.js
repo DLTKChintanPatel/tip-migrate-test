@@ -1,4 +1,4 @@
-// LINT_TAG 73F5BBD90EB2D6076DB17226CADA1300E65B99C730DFD376220F951C9CFC1B32
+// LINT_TAG 42EBE76949C2A86303884C91FD63D11452EC59F101F2B42CEEDBF371B994AF34
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -131,7 +131,18 @@ class ItemMasterRelatedSegments extends ItemMasterController {
         if (rows && rows.length > 0) {
             rows.forEach(row => {
                 let found = this.allRelatedSegmentList.find(row1 => row1.elementId == row.elementId && row1.origBusinessUnit == row.businessUnit);
-                if (!found) {
+                if (found) {
+                    if (found.rstatus == "I") {
+                        let warningMessage = this.vari[0].INACTIVE_RELATED_SEGMENT_EXISTS;
+                        warningMessage = warningMessage.replace("%1%", row.label);
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                            if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                found.rstatus = "A";
+                                this.applyRStatusFilter();
+                            }
+                        });
+                    }
+                } else {
                     this.allRelatedSegmentList.push({
                         "partNumber":           this.itemMasterRecord.partNumber,
                         "businessUnit":         this.userData.businessUnit,
@@ -517,6 +528,16 @@ class ItemMasterRelatedSegments extends ItemMasterController {
         }
     }
 
+    updateSegmentGridData(data) {
+        data.relatedSegmentList = data.relatedSegmentList ? data.relatedSegmentList : [];
+        this.allRelatedSegmentList.splice(0, this.allRelatedSegmentList.length, ...data.relatedSegmentList);
+        this.applyRStatusFilter();
+        this.isDataModified = false;
+        this.itemmasterdomain.saveDataDisable = true;
+        this.itemmasterdomain.createNewDisable = false;
+        this.itemmasterdomain.deleteDisable = false;
+    }
+
     saveRelatedSegments () {
         let params = {
             "partNumber":         this.itemMasterRecord.partNumber,
@@ -525,15 +546,15 @@ class ItemMasterRelatedSegments extends ItemMasterController {
         };
         this.dataService.saveUpdateRelatedSegment(params).then(result => result.data).then(data => {
             if (data.message) {
-                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                if (data.message.includes("INACTIVE_RELATED_SEGMENT_EXISTS")) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                        this.updateSegmentGridData(data);
+                    });
+                } else {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
             } else {
-                data.relatedSegmentList = data.relatedSegmentList ? data.relatedSegmentList : [];
-                this.allRelatedSegmentList.splice(0, this.allRelatedSegmentList.length, ...data.relatedSegmentList);
-                this.applyRStatusFilter();
-                this.isDataModified = false;
-                this.itemmasterdomain.saveDataDisable = true;
-                this.itemmasterdomain.createNewDisable = false;
-                this.itemmasterdomain.deleteDisable = false;
+                this.updateSegmentGridData(data);
             }
         });
     }

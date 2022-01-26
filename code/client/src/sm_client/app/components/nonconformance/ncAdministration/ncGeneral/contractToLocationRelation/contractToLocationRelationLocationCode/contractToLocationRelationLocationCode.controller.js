@@ -1,4 +1,4 @@
-// LINT_TAG 59181EC699688CC97BDFF5EC8E3367296D3EA9E71A3C702DE63A845B1F4A7181
+// LINT_TAG 358DB0E2416250FF33D7D83F4AD98ED076F4959CEFEB0FF751D79AC8A9A676AE
 'use strict';
 import $log from 'hlog';
 import contractToLocationRelationController from '../contractToLocationRelation.controller';
@@ -121,6 +121,7 @@ class contractToLocationRelationLocationCodeController extends contractToLocatio
                 angular.element('#contractToLocationRelWarningModal').modal('show');
             } else {
                 this.contractToLocationRelationGridData = data.data.contractLocationData;
+                this.domain.contractLocationData = data.data.contractLocationData;
                 this.selectedRelation = this.contractToLocationRelationGridData[0] ? this.contractToLocationRelationGridData[0] : {};
                 getGridInstance(this.gridListContainer).refresh();
             }
@@ -132,7 +133,7 @@ class contractToLocationRelationLocationCodeController extends contractToLocatio
         let param = {
             "gcontractLocationRelPk": 0,
             "locateCode":             this.selectedRelation.locateCode ? this.selectedRelation.locateCode.toUpperCase() : null,
-            "businessUnit":           this.selectedRelation.businessUnit
+            "businessUnit":           this.selectedRelation.origBusinessUnit
         };
         data.push(param);
         if (!this.multiSelectLocationFindForm) {
@@ -350,7 +351,7 @@ class contractToLocationRelationLocationCodeController extends contractToLocatio
             this.LocationGridkey.locateCodeDesc = data[0].locateCodeDesc;
             this.LocationGridkey.whoModified = this.userData.loginId;
             this.LocationGridkey.dateRevised = this.getCurrentDate();
-            this.LocationGridkey.businessUnit = data[0].businessUnit;
+            this.LocationGridkey.businessUnit = this.userData.businessUnit;
             this.LocationGridkey.origBusinessUnit = data[0].businessUnit;
             this.relationDataEdited = true;
         }
@@ -389,7 +390,7 @@ class contractToLocationRelationLocationCodeController extends contractToLocatio
                         "locateCode":             data[i].locateCode,
                         "whoModified":            this.userData.loginId,
                         "dateModified":           this.getCurrentDate(),
-                        "businessUnit":           data[i].businessUnit,
+                        "businessUnit":           this.userData.businessUnit,
                         "origBusinessUnit":       data[i].businessUnit,
                     };
                     params.gContractLocationRel.push(ContractLocationRel);

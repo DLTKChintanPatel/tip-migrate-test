@@ -1,4 +1,4 @@
-// LINT_TAG A14C2A715A4D5BAA02703DFE38C7A5A2489782059372A9B86F4F6D8A1CED09C9
+// LINT_TAG 6E0BE7B0B98E9144F3BB063C5A5AA8B73DD011C0B2D5CFEA290984970F688C07
 'use strict';
 import PartGroupController from '../partGroup.controller';
 
@@ -18,6 +18,10 @@ class PartGroupFormViewController extends PartGroupController {
         this.record = {};
         if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
             this.record = angular.copy(this.domain.currentSelectedRecord);
+        }
+
+        if (this.domain.newRecord) {
+            this.domain.recordEdited = true;
         }
 
         if (this.domain.recordEdited) {
@@ -52,6 +56,7 @@ class PartGroupFormViewController extends PartGroupController {
             self.record = {
                 "businessUnit": self.userData.businessUnit
             };
+            self.domain.recordEdited = true;
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);

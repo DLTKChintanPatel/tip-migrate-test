@@ -1,4 +1,4 @@
-// LINT_TAG E5FCFC3D8FB32ECF896BD1136D0166BD0BF05CB4219BEB97C25463719E392B3B
+// LINT_TAG FFE35A749EA68CC496EF957D6B6A19FB23B507D890B88CA1F42D707F48B14F39
 'use strict';
 import $log from 'hlog';
 import BusinessUnitEmailIntegrationController from '../businessUnitEmailIntegration.controller';
@@ -10,6 +10,7 @@ class EmailIntegrationEscalationController extends BusinessUnitEmailIntegrationC
         this.emailIntegrationEscalationService = emailIntegrationEscalationService;
         this.domain = businessUnitEmailIntegrationDomain;
         this.vari = this.dataService.returnLanguage();
+        this.daysList = [ "", "Mon", "Tue", "Wed", "Thur", "Fri", "Sat", "Sun" ];
         this.TEscalationOptions = {};
         this.agentInfoListEscalation = {};
         this.Scope = $scope;

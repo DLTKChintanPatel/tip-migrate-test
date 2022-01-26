@@ -1,4 +1,4 @@
-// LINT_TAG 8EC40D562469AE068EBF84DF8F74BF5BDBEA2A863C636EFBA33B6EC547C10A59
+// LINT_TAG A0F0760BF5142753D8DAF62008FF9976D0548567C38679FEB5F3F4ACDAB59A84
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -1712,8 +1712,8 @@ class CharManagementFormViewController extends CharManagementController {
                 let propertyRow = {
                     "rowText":            row,
                     "critCode":           "",
-                    "characteristic":     this.parseCharecteristics(row),
-                    "toleranceType":      "T",
+                    "characteristic":     this.parseCharacteristics(row),
+                    "toleranceType":      this.checkMultipleNumeric(row) ? null : "T",
                     "multi":              this.parseMulti(row),
                     "valueType":          "V",
                     "critInstruction":    this.parseNotes(row),
@@ -1857,7 +1857,7 @@ class CharManagementFormViewController extends CharManagementController {
     }
 
     //Finds and returns the first gdt symbol found in the string.
-    parseCharecteristics(text) {
+    parseCharacteristics(text) {
         // let subst = [ "À", "Æ", "Ç", "È", "Ì", "Ð", "Ò", "Ñ", "Ù", "¶", "Ý", "Þ", "ß", "à", "æ", "è", "¥", "£", "µ" ];
         for (let i = 0; i < text.length; i++) {
             let findIndex = this.charDropDownList.findIndex(c => c.symbol == text[i]);
@@ -1892,7 +1892,7 @@ class CharManagementFormViewController extends CharManagementController {
         return "";
     }
 
-    //Finds Charecters given in last frames of feature control frame
+    //Finds Characters given in last frames of feature control frame
     //Example: "12|10.121|A|B|C" will return [A, B, C]
     //Example: "12|10.12 D|A|C" will return [A, C]
     parseDatum(text) {
@@ -1912,8 +1912,46 @@ class CharManagementFormViewController extends CharManagementController {
     //Example: "x2 123.113" will return 123.113
     //Example: "ABC 12X 10+-.12" will return 10
     parseTarget(text) {
-        let matches = text.match(/(?!(x|¶))(\d*\.?\d+|\d+)(?!x)/ig);
+        let matches = this.getNumericMatches(text);
+        matches = this.filterToleranceMultiValues(text, matches, true);
         return matches && matches.length > 0 ? matches[0] : "";
+    }
+
+    // checks if more than one numeric value exists excluding the numeric values that indicates multi.
+    //Example: "x2 123.113" will return 1
+    //Example: "ABC 12X 10+-.12" will return 2
+    checkMultipleNumeric(text) {
+        let matches = this.getNumericMatches(text);
+        matches = this.filterToleranceMultiValues(text, matches, false);
+        return matches && matches.length > 1;
+    }
+
+    getNumericMatches(text) {
+        return text.match(/(\d*\.?\d+|\d+)/ig);
+    }
+
+    filterToleranceMultiValues(text, matches, filterTol) {
+        let result = [];
+        if (matches) {
+            for (let match of matches) {
+                let index = text.indexOf(matches);
+                if (!this.checkPrecedingChar(text, "X", index - 1)
+                    && !this.checkFollowingChar(text, "X", index + match.length + 1)
+                    && (!filterTol || !this.checkPrecedingChar(text, "¶", index - 1)) ) {
+                    result.push(match);
+                }
+                text = text.substring(index + match.length + 1);
+            }
+        }
+        return result;
+    }
+
+    checkPrecedingChar(text, char, index) {
+        return index >= 0 && lodash.toUpper(text[index]) == char;
+    }
+
+    checkFollowingChar(text, char, index) {
+        return index < text.length && lodash.toUpper(text[index]) == char;
     }
 
     parseNotes(text) {

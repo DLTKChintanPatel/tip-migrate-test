@@ -1,4 +1,4 @@
-// LINT_TAG 32B6313B74B61E508814E5449A03F426066701745F4E397B06C725E21BD2A039
+// LINT_TAG 733685EF6FD93F533A00BFEE94A8B09608550137EEE12EB7B097CEF082500036
 'use strict';
 import $log from 'hlog';
 
@@ -127,6 +127,10 @@ class CaActionHistoryService {
         params.moduleType = "CA";
         params.rStatus = "A";
         return this.dataService.getMemo(params).then(result => result.data);
+    }
+
+    updateActionHistory(request) {
+        return this.dataService.updateCaActionHistory(request).then(result => result.data);
     }
 
     static factory(dataService) {

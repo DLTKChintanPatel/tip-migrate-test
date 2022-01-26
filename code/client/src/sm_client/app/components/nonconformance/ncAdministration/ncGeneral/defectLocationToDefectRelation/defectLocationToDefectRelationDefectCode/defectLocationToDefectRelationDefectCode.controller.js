@@ -1,4 +1,4 @@
-// LINT_TAG EB0F51E27BA0AE6C29394B03ABB32A796A6AE9B56AC5C1B5EF267E9D6F43A0BB
+// LINT_TAG A98F5B039C162238E8557721F1E270D533D83400B171FD445D585BD2E585551B
 'use strict';
 import $log from 'hlog';
 import defectLocationToDefectRelationController from '../defectLocationToDefectRelation.controller';
@@ -119,7 +119,8 @@ class defectLocationToDefectRelationDefectCodeController extends defectLocationT
                 this.warningMessage = data.data.message;
                 angular.element('#defectLocationToDefectRelWarningModal').modal('show');
             } else {
-                this.defectLocationToDefectRelationGridData = data.data.defectLocationDefectData;
+                this.domain.defectLocationDefectData = data.data.defectLocationDefectData;
+                this.defectLocationToDefectRelationGridData = this.domain.defectLocationDefectData;
                 this.selectedRelation = this.defectLocationToDefectRelationGridData[0] ? this.defectLocationToDefectRelationGridData[0] : {};
                 getGridInstance(this.gridListContainer).refresh();
             }
@@ -131,7 +132,7 @@ class defectLocationToDefectRelationDefectCodeController extends defectLocationT
         let param = {
             "gdefectLocRelPk": 0,
             "defectCode":      this.selectedRelation.defectCode ? this.selectedRelation.defectCode.toUpperCase() : null,
-            "businessUnit":    this.selectedRelation.businessUnit
+            "businessUnit":    this.selectedRelation.origBusinessUnit
         };
         data.push(param);
         if (!this.multiSelectDefectCodeFindForm) {
@@ -345,7 +346,7 @@ class defectLocationToDefectRelationDefectCodeController extends defectLocationT
             this.DefectGridkey.defLongDesc = data[0].defLongDesc;
             this.DefectGridkey.whoModified = this.userData.loginId;
             this.DefectGridkey.dateModified = this.getCurrentDate();
-            this.DefectGridkey.businessUnit = data[0].businessUnit;
+            this.DefectGridkey.businessUnit = this.userData.businessUnit;
             this.DefectGridkey.origBusinessUnit = data[0].businessUnit;
             this.relationDataEdited = true;
         }
@@ -383,7 +384,7 @@ class defectLocationToDefectRelationDefectCodeController extends defectLocationT
                         "defectCode":       data[i].defectCode,
                         "whoModified":      this.userData.loginId,
                         "dateModified":     this.getCurrentDate(),
-                        "businessUnit":     data[i].businessUnit,
+                        "businessUnit":     this.userData.businessUnit,
                         "origBusinessUnit": data[i].businessUnit,
                     };
                     params.gDefectLocationDefectRel.push(defectLocationProgramRel);

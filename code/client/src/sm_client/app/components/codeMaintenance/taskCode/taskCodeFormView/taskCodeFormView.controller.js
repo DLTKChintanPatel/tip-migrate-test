@@ -1,4 +1,4 @@
-// LINT_TAG C98C918364A5F67846EAF00A317C89EE47C4553E75422A164258E638E8DD90AF
+// LINT_TAG 6573AB0BE3D99562F89C49F467AE65F99785E498011C6E16385D92EF0794D97F
 'use strict';
 import $log from 'hlog';
 import TaskCodeController from '../taskCode.controller';
@@ -19,7 +19,7 @@ class TaskCodeFormViewController extends TaskCodeController {
         this.record = {};
         this.memoTextEdited = false;
         this.taskCodeAttachSettings = {
-            "isViewOnly":          false,
+            "isViewOnly":          !this.domain.currentSelectedRecord || this.domain.currentSelectedRecord.rstatus == 'I' || this.domain.viewOnly,
             "moduleType":          "NC",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -32,7 +32,6 @@ class TaskCodeFormViewController extends TaskCodeController {
 
         this.setupAttachBars(this.taskCodeAttachSettings);
         this.domain.allAttachmentBarSettings = [ this.taskCodeAttachSettings ];
-
         if ($stateParams.createData) {
             this.domain.createRecord();
             this.createRecord();
@@ -40,7 +39,6 @@ class TaskCodeFormViewController extends TaskCodeController {
         if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
             this.recordChange();
         }
-
         if (this.domain.recordEdited) {
             this.record.businessUnit = this.userData.businessUnit;
             this.record = {

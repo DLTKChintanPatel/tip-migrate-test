@@ -1,4 +1,4 @@
-// LINT_TAG 2632F2E11BD150992131DBA83602417DFB7418233D4C992D4741720B5D013DE6
+// LINT_TAG 5B579DC404E4BA29C1DD2696561EB7D36D2F70F928621B8CD38F9DB89036C81B
 
 'use strict';
 import $log from 'hlog';
@@ -731,6 +731,11 @@ class ItemMasterController extends ComponentController {
                         data.data.gItemMaster.dateModified = new Date(data.data.gItemMaster.dateModified);
                         this.domain.currentGridResults[this.domain.currentItemMasterRecordIndex] = data.data.gItemMaster;
                         this.domain.selectedListRow = data.data.gItemMaster;
+                        let index = this.domain.itemMasterGridData.findIndex(record => record.gitemMasterPk == this.domain.selectedListRow.gitemMasterPk);
+                        if (index != -1) {
+                            this.domain.itemMasterGridData.splice(index, 1, data.data.gItemMaster);
+                        }
+                        this.domain.itemMasterList[this.domain.currentItemMasterRecordIndex] = data.data.gItemMaster;
                     }
                     this.itemMasterScope.$broadcast( 'LOAD_ITEM_MASTER_HOLD_DATA' );
                 }

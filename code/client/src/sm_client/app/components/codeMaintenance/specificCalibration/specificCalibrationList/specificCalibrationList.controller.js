@@ -1,4 +1,4 @@
-// LINT_TAG CCF234825F07839303009D27D169A7B02DE80132F516EA5947CFB70F216B135C
+// LINT_TAG 8A736957AE828CF788B8E88CD32833E28CC41F40736D3D2A129B88CB3650D25B
 'use strict';
 import $log from 'hlog';
 import SpecificCalibrationController from '../specificCalibration.controller';
@@ -72,7 +72,7 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
         this.specificCalibrationList = this.specificcalibrationdomain.criteriaGridData ? this.specificcalibrationdomain.criteriaGridData : [];
 
         this.mapSource = new DevExpress.data.DataSource( {
-            "store":    this.specificCalibrationList,
+            "store":    this.specificCalibrationList.slice(),
             "paginate": false
         } );
 
@@ -128,8 +128,6 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
                 } else if ( lastSelectedRow ) {
                     this.changeSelectedRow();
                 }
-
-                this.specificcalibrationdomain.setCurrentGridResults( angular.copy(this.specificcalibrationdomain.criteriaGridData) );
 
                 this.mapSource.filter( filter ? filter : null );
                 this.mapSource.sort( sortOptions ? sortOptions : null );

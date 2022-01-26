@@ -1,4 +1,4 @@
-// LINT_TAG 290FBD8DE136611C78D7F2C0C9ECA045297DDEC6E5643151ADB2701AFECD1A2F
+// LINT_TAG 3CDA1246301A8404A88EC0A1E60AC15ADDD492571B53BA6B9C37015F232789D5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -83,6 +83,10 @@ class ComplaintHandlingController extends ComponentController {
         // for standalone this should always be true, from external need to set according to their rules
         this.domain.externalCreateFlag = (!this.domain.isShopFloorCh);
 
+        let currentStateName = lodash.get(this, '$state.current.name');
+        if (!currentStateName.includes("chtypeuiconfig") && !this.domain.isShopFloorCh) {
+            this.domain.isAuthorizedAccess = this.validateUnAuthorizedAccess("CHfrmChProcess502");
+        }
         this.domain.isChUpdating = false;
         this.domain.isChCreating = false;
         this.domain.userHasEditAccess = this.getUserHasEditAccess(this);
@@ -821,7 +825,8 @@ class ComplaintHandlingController extends ComponentController {
                 (this.domain.chData.chRecord.chStatus == 'WE' || this.domain.chData.chRecord.chStatus == 'WCA') &&
                 this.domain.chData.chProductComplaint && this.domain.chData.chProductComplaint.length > 0 &&
                 (this.domain.sName == 'chcausecorrectiveaction' || this.domain.sName == 'chclosure' || this.domain.sName == 'chevaluation' || this.domain.sName == 'chproductcomplaint') &&
-                this.domain.relatedChTypeAllowsEdit) {
+                this.domain.relatedChTypeAllowsEdit
+                && this.userData.businessUnitObj.buIsMasterBu == 'F') {
             result = true;
         }
         return result;
@@ -1383,6 +1388,7 @@ class ComplaintHandlingController extends ComponentController {
         if (this.domain.externalDomain) {
             this.domain.externalDomain.refreshData = true;
         }
+        this.domain.serialsAddedToCh = false;
     }
 
     fullScreenModal() {
