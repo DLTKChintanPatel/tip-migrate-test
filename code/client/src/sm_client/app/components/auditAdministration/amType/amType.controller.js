@@ -1,4 +1,4 @@
-// LINT_TAG 5579D04D4A4768941235D2D6810212A218477D0590D221561EB4410A4C87C812
+// LINT_TAG 7F2A3FD9831829C253F689588CE4F1D932A9B20EC394B5B4FC0E6D69130AA23E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -207,6 +207,7 @@ class AmTypeController extends ComponentController {
 
     cancelChanges() {
         cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.domain.currentRecordIndex = this.domain.newRecord ? this.domain.previouslySelectedRecordIndex : this.domain.currentRecordIndex;
             this.domain.clearFlags();
             this.domain.amTypeGridData = angular.copy(this.domain.amTypeGridOriginalData);
             this.domain.localizationService.cancelChanges();
@@ -284,6 +285,7 @@ class AmTypeController extends ComponentController {
 
         this.domain.amTypeGridData.push(newAuditType);
         this.domain.currentSelectedRecord = newAuditType;
+        this.domain.previouslySelectedRecordIndex = this.domain.currentRecordIndex;
         this.domain.currentRecordIndex = this.domain.amTypeGridData.length - 1;
         this.dataChanged();
         this.$state.go('app.amtype.amtypeactivation');
