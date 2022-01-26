@@ -1,4 +1,4 @@
-// LINT_TAG 51D5DF2D853C47447F916AE0F914321ED9662C064E5CBD16D66FC85303CF16E0
+// LINT_TAG 2D71EE25F14D0F1521843C0F58A20EF82AA201D7AFC044D5F6F275E31AC36F1
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1037,10 +1037,10 @@ public class InspectionService {
         if ( reqRec.getBusinessUnit() == null ) {
             reqRec.setBusinessUnit( userInfo.getBusinessUnit() );
         }
-        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits( reqRec.getBusinessUnit() );
+        List<String> buList = businessUnitService.getBusinessUnitList( reqRec.getBusinessUnit() );
         GWorkOrders gWorkOrders = null;
         if(!isNullorEmpty(req.getIpRec().getWorkOrder())) {
-            gWorkOrders = workOrderDAO.getGWorkOrder( reqRec.getWorkOrder(), reqRec.getBusinessUnit() );
+            gWorkOrders = workOrderDAO.getGWorkOrder( reqRec.getWorkOrder(), buList );
         }
         if(gWorkOrders != null && !isNull(req.isIsFromSfe()) && (req.isIsFromSfe() == true)){
             List<WorkOrderOperationStepDTO> opStepList = workOrderDAO.getWorkOrderOperationsList( reqRec.getWorkOrder(), gWorkOrders.getRouteRev(), buList );
