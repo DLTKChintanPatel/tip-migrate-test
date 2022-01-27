@@ -1,4 +1,4 @@
-// LINT_TAG F3FBA09E6CCF45E4DB8E6E6872736864C53A520EBCB81CC9A73D26392C38405A
+// LINT_TAG CC1CCAEF5A16DD81A564CEF32AF2FF2C913415D5C74425385EA3AA5E8E5BC117
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -1461,9 +1461,7 @@ public class RiskManagementService extends BaseDAO {
             taskPlanFromReq.setLastEscLoginid(null);
         }
 
-        // set new escalation date on assignedTo value change
-        if ((!isNullorEmpty(taskPlanFromReq.getAssignTo()) && !taskPlanFromReq.getAssignTo().equals(taskPlanOrig.getAssignTo())) &&
-                (taskPlanFromReq.getDateActionDue() != null || taskPlanFromReq.getDateExtended() != null) && rskType.getEscNotifyWp() != null) {
+        if ((taskPlanFromReq.getDateActionDue() != null || taskPlanFromReq.getDateExtended() != null) && rskType.getEscNotifyWp() != null) {
             Date indexDate = taskPlanFromReq.getDateExtended() != null ? taskPlanFromReq.getDateExtended() : taskPlanFromReq.getDateActionDue();
             taskPlanFromReq.setNextEscDate(nextDateInRange.calculateNextDateWithTime(indexDate, rskType.getEscNotifyWp().intValue(), taskPlanFromReq.getBusinessUnit()));
         }
@@ -1483,7 +1481,7 @@ public class RiskManagementService extends BaseDAO {
             taskPlanFromReq.setDateCompleted(null);
             taskPlanFromReq.setLastEscLoginid(null);
             taskPlanFromReq.setTaskComplete("F");
-            if (!isNullorEmpty(taskPlanFromReq.getAssignTo()) && (taskPlanFromReq.getDateActionDue() != null || taskPlanFromReq.getDateExtended() != null) && rskType.getEscNotifyWp() != null) {
+            if ((taskPlanFromReq.getDateActionDue() != null || taskPlanFromReq.getDateExtended() != null) && rskType.getEscNotifyWp() != null) {
                 Date indexDate = taskPlanFromReq.getDateExtended() != null ? taskPlanFromReq.getDateExtended() : taskPlanFromReq.getDateActionDue();
                 taskPlanFromReq.setNextEscDate(nextDateInRange.calculateNextDateWithTime(indexDate, rskType.getEscNotifyWp().intValue(), taskPlanFromReq.getBusinessUnit()));
             }
