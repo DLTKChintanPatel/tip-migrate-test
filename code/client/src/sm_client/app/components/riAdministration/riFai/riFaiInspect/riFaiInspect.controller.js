@@ -1,4 +1,4 @@
-// LINT_TAG 3C37B42DF10DFFA336433B6D5358391AC50388CA7F0CF732E2805116734340B2
+// LINT_TAG D68114633D13291175E9E0F583D4369956D4185C19B3869981904DA3DFA9F264
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../grid/grid.controller';
@@ -532,12 +532,14 @@ class RiFaiInspectController extends RiFaiController {
     clearReview () {
         this.domain.currentRecord.reviewedBy = null;
         this.domain.currentRecord.reviewDate = null;
+        this.valChanged();
     }
 
     setReview () {
         this.domain.currentRecord.reviewedBy = this.userData.loginId;
         this.dataService.getCurrentDBTime().then( result => {
             this.domain.currentRecord.reviewDate = new Date( result.data.currentDate );
+            this.valChanged();
         } );
     }
 

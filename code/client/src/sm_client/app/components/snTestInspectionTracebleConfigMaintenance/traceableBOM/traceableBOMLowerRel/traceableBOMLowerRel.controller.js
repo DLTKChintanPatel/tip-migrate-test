@@ -1,4 +1,4 @@
-// LINT_TAG EEAC86BEE2727690C52684CC1ECB0569C1BECB4F03FF2F9686753DDAC5CA3149
+// LINT_TAG 50C774BE22AD08CA112CEC665D0C75E0B5508CC51DD067917BF79621F0CCBA3A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -55,6 +55,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
         $scope.$on('TRACEABLE_BOM_LOWER_CHANGED', () => {
             this.isFilteredOrSorted = true;
             this.loadMapSource();
+            this.initAttachmentBars();
             getGridInstance(this.traceableBOMLowerRelGridContainer).refresh();
         });
         this.initAttachmentBars();
@@ -205,6 +206,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
                 } else if (this.commentsAttachSettings) {
                     this.commentsAttachSettings.attachmentGrp = 0;
                 }
+                this.commentsAttachSettings.isViewOnly = this.lowerCommentsDisabled();
                 this.loadLlMemoText();
             } else if (!this.objectIsEmpty(this.domain.currentSelectedLowerRecord)) {
                 e.component.selectRows(this.domain.currentSelectedLowerRecord, false);
@@ -413,7 +415,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
 
     initAttachmentBars() {
         this.commentsAttachSettings = {
-            "isViewOnly":          this.domain.isScreenReadOnly,
+            "isViewOnly":          this.lowerCommentsDisabled(),
             "moduleType":          "SN",
             "canInsertAttachment": false,
             "maxAttachmentSize":   0,
