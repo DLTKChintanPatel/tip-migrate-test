@@ -951,9 +951,19 @@ public class SupplierPerformanceService {
         GVendor gVendor = null;
         
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        
+
         if (request.getSupplier() != null && !request.getSupplier().contentEquals("%")) {
-            gVendor = gVendorDAO.getGVendor(request.getSupplier(), businessUnits);
+            List<GVendor> gVendorList = gVendorDAO.getGVendorListForSaveUpdate(request.getSupplier(), businessUnits);
+            if (gVendorList.size() > 1) {
+                for (GVendor item : gVendorList) {
+                    if (item.getBusinessUnit().equals(request.getBusinessUnit())) {
+                        gVendor = item;
+                        break;
+                    }
+                }
+            } else if (gVendorList.size() == 1) {
+                gVendor = gVendorList.get(0);
+            }
         }
         if ((request.getSupplier() != null && request.getSupplier().contentEquals("%")) || !isNull(gVendor)) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
