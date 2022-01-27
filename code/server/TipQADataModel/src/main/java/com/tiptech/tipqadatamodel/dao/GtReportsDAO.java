@@ -1,4 +1,4 @@
-// LINT_TAG BA66F8594CB4836D45055F57023185F5BEE0E947AE9843C4B252217BB89D8D2
+// LINT_TAG 4DB3A85ACDC858380877E55A1A305F8351FB57F9E29B4670D29CD2C67E15A197
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -207,16 +207,25 @@ public class GtReportsDAO {
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
 
-        DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
+        String buTimeZoneId = businessUnitDAO.getBuTimeZone(req.getBusinessUnit());
+        Date fromDate = dateUtils.convertToUTCTimezone(req.getDateCreatedFrom(), buTimeZoneId);
+        Date toDate = dateUtils.addDay(dateUtils.convertToUTCTimezone(req.getDateCreatedTo(), buTimeZoneId), 1);
+        DateFormat df = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss");
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
-            df = new SimpleDateFormat("dd/MMM/yyyy");
+            if(!isNull(req.getDateCreatedFrom())){
+                query.setParameter("dateCreateFrom", fromDate);
+            }
+            if(!isNull(req.getDateCreatedTo())){
+                query.setParameter("dateCreateTo", toDate);
+            }
+        } else {
+            if(!isNull(req.getDateCreatedFrom())){
+                query.setParameter("dateCreateFrom", df.format(fromDate));
+            }
+            if(!isNull(req.getDateCreatedTo())){
+                query.setParameter("dateCreateTo", df.format(toDate));
+            }
         }
-        if(!isNull(req.getDateCreatedFrom())){
-            query.setParameter("dateCreateFrom", df.format(req.getDateCreatedFrom()));          
-        }
-        if(!isNull(req.getDateCreatedTo())){
-            query.setParameter("dateCreateTo", df.format(req.getToAddedDate()));
-        }      
                    
         if(!isNullorEmpty(req.getToolNum())) {  
              query.setParameter("toolNumber", req.getToolNum()); 
@@ -280,10 +289,10 @@ public class GtReportsDAO {
             tmp.setInEmployee((String) item[4]);
             tmp.setBusinessUnit((String) item[5]);
             tmp.setToolNumDesc((String) item[6]);
-            tmp.setOutDate((Date)item[7]);
-            tmp.setInDate((Date)item[8]);
+            tmp.setOutDate(item[7] != null? dateUtils.convertToBuTimeZone((Date)item[7], buTimeZoneId) : null);
+            tmp.setInDate(item[8] != null? dateUtils.convertToBuTimeZone((Date)item[8], buTimeZoneId): null);
             tmp.setWorkCenter(item[9] == null? "" : (String) item[9]);
-            tmp.setDueDate((Date)item[10]);
+            tmp.setDueDate(item[10] != null? dateUtils.convertToBuTimeZone((Date)item[10], buTimeZoneId): null);
             tmp.setWorkOrder((String) item[11]);
             tmp.setFactoryCode(item[12] == null? "" : (String) item[12]);
             tmp.setOutLocation((String) item[13]);
@@ -461,22 +470,44 @@ public class GtReportsDAO {
     }
     
     public AssetHistoryResponseGroupDTO assetHistoryResponseGroupBySupplier(GtAssetHistoryDTO req, List<String> businuessUnitList){
-
         StringBuilder sql = new StringBuilder(2048);
         sql.append(assetHistoryTransactionBySupplierSql(req));
         sql.append(assetHistoryTransactionBySupplierConditions(req, businuessUnitList));
         
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
-        
-        DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
+
+        String buTimeZoneId = businessUnitDAO.getBuTimeZone(req.getBusinessUnit());
+        Date fromDate = dateUtils.convertToUTCTimezone(req.getDateCreatedFrom(), buTimeZoneId);
+        Date toDate = dateUtils.addDay(dateUtils.convertToUTCTimezone(req.getDateCreatedTo(), buTimeZoneId), 1);
+        DateFormat df = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss");
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
-            df = new SimpleDateFormat("dd/MMM/yyyy");
+            if(!isNull(req.getDateCreatedFrom())){
+                query.setParameter("dateCreatedFrom", fromDate);
+            }
+            if(!isNull(req.getDateCreatedTo())){
+                query.setParameter("dateCreatedTo", toDate);
+            }
+            if(!isNull(req.getDateShipperFrom())){
+                query.setParameter("shipperDateFrom", dateUtils.convertToUTCTimezone(req.getDateShipperFrom(), buTimeZoneId));
+            }
+            if(!isNull(req.getDateShipperTo())){
+                query.setParameter("shipperDateTo", dateUtils.convertToUTCTimezone(req.getDateShipperTo(), buTimeZoneId));
+            }
+        } else {
+            if(!isNull(req.getDateCreatedFrom())){
+                query.setParameter("dateCreatedFrom", df.format(fromDate));
+            }
+            if(!isNull(req.getDateCreatedTo())){
+                query.setParameter("dateCreatedTo", df.format(toDate));
+            }
+            if(!isNull(req.getDateShipperFrom())){
+                query.setParameter("shipperDateFrom", df.format(dateUtils.convertToUTCTimezone(req.getDateShipperFrom(), buTimeZoneId)));
+            }
+            if(!isNull(req.getDateShipperTo())){
+                query.setParameter("shipperDateTo", df.format(dateUtils.convertToUTCTimezone(req.getDateShipperTo(), buTimeZoneId)));
+            }
         }
-        if(!isNull(req.getDateCreatedFrom())){
-        }  query.setParameter("dateCreatedFrom", df.format(req.getDateCreatedFrom())); 
-        if(!isNull(req.getDateCreatedTo())){
-        }  query.setParameter("dateCreatedTo", df.format(req.getToAddedDate())); 
                    
         if(!isNullorEmpty(req.getToolNum())) {
           query.setParameter("toolNumber", req.getToolNum());             
@@ -511,13 +542,6 @@ public class GtReportsDAO {
         if(!isNullorEmpty(req.getShipperNumber())) {
             query.setParameter("shipperNumber", req.getShipperNumber()); 
         }
-        
-        if(!isNull(req.getDateShipperFrom())){
-            query.setParameter("shipperDateFrom", df.format(req.getDateShipperFrom())); 
-        }
-        if(!isNull(req.getDateShipperTo())){
-            query.setParameter("shipperDateTo", df.format(req.getDateShipperTo())); 
-        }   
                 
         if(!isNullorEmpty(req.getSupplier())) {
             query.setParameter("supplier", req.getSupplier());            
@@ -538,18 +562,18 @@ public class GtReportsDAO {
             tmp.setSiteCode((String) item[3]);            
             tmp.setOutEmployee((String) item[4]);
             tmp.setBusinessUnit((String) item[5]);
-            tmp.setOutDate((Date)item[6]);
+            tmp.setOutDate(item[6] != null? dateUtils.convertToBuTimeZone((Date)item[6], buTimeZoneId): null);
             tmp.setOutLocation((String) item[7]);
             tmp.setOutStockRoom((String) item[8]);
             tmp.setInEmployee((String) item[9]);
-            tmp.setInDate((Date)item[10]);
+            tmp.setInDate(item[10] != null? dateUtils.convertToBuTimeZone((Date)item[10], buTimeZoneId): null);
             tmp.setInLocation((String) item[11]);
             tmp.setToolNumDesc((String) item[12]);
             tmp.setInStockRoom((String) item[13]);
-            tmp.setDueDate((Date)item[14]);
+            tmp.setDueDate(item[14] != null? dateUtils.convertToBuTimeZone((Date)item[14], buTimeZoneId): null);
             tmp.setvName((String) item[15]);
             tmp.setShipperNumber((String) item[16]);
-            tmp.setShipperDate((Date)item[17]);
+            tmp.setShipperDate(item[17] != null? dateUtils.convertToBuTimeZone((Date)item[17], buTimeZoneId): null);
             assetHistoryResultList.add(tmp);
         }
         
@@ -618,17 +642,26 @@ public class GtReportsDAO {
         
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
-        
-        DateFormat df = new SimpleDateFormat("MM/dd/yyyy");       
+
+        String buTimeZoneId = businessUnitDAO.getBuTimeZone(req.getBusinessUnit());
+        Date fromDate = dateUtils.convertToUTCTimezone(req.getDateCreatedFrom(), buTimeZoneId);
+        Date toDate = dateUtils.addDay(dateUtils.convertToUTCTimezone(req.getDateCreatedTo(), buTimeZoneId), 1);
+        DateFormat df = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss");
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
-            df = new SimpleDateFormat("dd/MMM/yyyy");        
+            if(!isNull(req.getDateCreatedFrom())){
+                query.setParameter("dateCreatedFrom", fromDate);
+            }
+            if(!isNull(req.getDateCreatedTo())){
+                query.setParameter("dateCreatedTo", toDate);
+            }
+        } else {
+            if(!isNull(req.getDateCreatedFrom())){
+                query.setParameter("dateCreatedFrom", df.format(fromDate));
+            }
+            if(!isNull(req.getDateCreatedTo())){
+                query.setParameter("dateCreatedTo", df.format(toDate));
+            }
         }
-        if(!isNull(req.getDateCreatedFrom())){
-            query.setParameter("dateCreatedFrom", df.format(req.getDateCreatedFrom()));         
-        }
-        if(!isNull(req.getDateCreatedTo())){
-            query.setParameter("dateCreatedTo", df.format(req.getToAddedDate()));         
-        }      
                    
         if(!isNullorEmpty(req.getToolNum())) {
             query.setParameter("toolNum", req.getToolNum());                     
@@ -669,13 +702,13 @@ public class GtReportsDAO {
             tmp.setToolNum((String) item[0]);
             tmp.setgType((String) item[1]);
             tmp.setOutEmployee((String) item[2]);
-            tmp.setOutDate((Date)item[3]);
+            tmp.setOutDate(item[3] != null? dateUtils.convertToBuTimeZone((Date)item[3], buTimeZoneId): null);
             tmp.setBusinessUnit((String)item[4]);
             tmp.setOutLocation((String) item[5]);
             tmp.setOutStockRoom((String) item[6]);
             tmp.setOutQty((String)item[7]);
             tmp.setInEmployee((String) item[8]);
-            tmp.setInDate((Date)item[9]);
+            tmp.setInDate(item[9] != null? dateUtils.convertToBuTimeZone((Date)item[9], buTimeZoneId): null);
             tmp.setInLocation((String) item[10]);
             tmp.setInStockRoom((String) item[11]);
             tmp.setInQty((String)item[12]);
