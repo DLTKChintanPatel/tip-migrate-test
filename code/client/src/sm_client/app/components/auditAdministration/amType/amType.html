@@ -60,8 +60,8 @@
                 && vm.userData.menuAccessMap.AMfrmAmType472.accessType == 'E')  || vm.domain.showHistory" ng-click="vm.createNewAmType()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
                 <button class="btn" title="Delete" ng-disabled="!vm.domain.saveDataDisable || vm.isLanguageEdited() || vm.domain.isScreenReadOnly || vm.domain.showHistory || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit" ng-click="vm.openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 
-                <button class="btn" title="Save" ng-disabled="(vm.domain.saveDataDisable && !vm.isLanguageEdited()) || vm.domain.isScreenReadOnly || vm.domain.showHistory" ng-click="vm.saveAllChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" ng-disabled="(vm.domain.saveDataDisable && !vm.isLanguageEdited()) || vm.domain.isScreenReadOnly || vm.domain.showHistory" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'" ng-mousedown="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
+                <button class="btn" title="Save" ng-disabled="(vm.domain.saveDataDisable && !vm.isLanguageEdited()) || vm.domain.showHistory" ng-click="vm.saveAllChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button class="btn" title="Cancel" ng-disabled="(vm.domain.saveDataDisable && !vm.isLanguageEdited()) || vm.domain.showHistory" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'" ng-mousedown="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
             </div>
         </div>
     </div>
