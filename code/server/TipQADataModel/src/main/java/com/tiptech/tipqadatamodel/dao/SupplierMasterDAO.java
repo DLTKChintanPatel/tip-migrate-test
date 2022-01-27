@@ -1,4 +1,4 @@
-// LINT_TAG A1762AA1BBF7EAEC564AAC166E3D5861CB18E72E4E19A883DF746C10982A21A1
+// LINT_TAG 729FC05A3F928F712D7F51ABD33F7C97C174ABF44355BC9B15AD01002AC5A620
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -420,14 +420,20 @@ public class SupplierMasterDAO {
             supplier.setPoYearToDate((item[31] != null)?((BigDecimal)item[31]) : null);
             supplier.setPaymentYearToDate((item[32] != null)?((BigDecimal)item[32]) : null); 
             supplier.setPreviousYearPOTotal((item[33] != null)?((BigDecimal)item[33]) : null);
-            supplier.setSupplierStatus((String)item[34]);
             supplier.setAppliesToFRACAS((String)item[35]);
             supplier.setParentSupplierID((String)item[36]);
             date = DateUtils.getDateFromISOString((String)item[43]);
             supplier.setDateSupplierLastLoggedIn(date);
             supplier.setSupplierLimitedToToolManufacturing((String)item[44]);
             supplier.setSubtierType((String)item[46]);
-            supplier.setMRP_Status((String)item[50]);
+
+            if (item[50] != null || item[34] != null) {
+                supplier.setSupplierStatus((String)item[34]);
+                supplier.setMRP_Status((String)item[50]);
+            } else {
+                //If there is no records in Status Update tab then Supplier Status would be from G_VENDOR
+                supplier.setSupplierStatus((String)item[2]);
+            }
 
             //getRatingInfo(supplier, buInfo);
             supplier.setOverall1Month((item[51] != null)?((BigDecimal)item[51]) : null);
