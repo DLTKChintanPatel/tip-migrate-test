@@ -1,4 +1,4 @@
-// LINT_TAG 1DCA0584523C34E838B3031B310AA24C03AB0BF18D350D9588B5E08D4D22BE65
+// LINT_TAG F9E85C1F4A2799D15944ABE1A1A4AF728232D5BDDAB2CF75FE950F0894098F08
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -70,7 +70,8 @@ public class InterfaceToTipQaService extends InterfaceERPService {
                 response = processAgentVendor(agentInfo, agentNotifications);
                 break;
             case WORK_ORDER:
-                response = processAgentWorkOrderPriorToSnAssign(agentInfo, agentNotifications, true);
+                response = EnumTypes.MRP_TYPE.DELTEK.getValue().equals(agentInfo.getMrpType()) ? 
+                        processAgentWorkOrderPriorToSnAssign(agentInfo, agentNotifications, true) : processAgentWorkOrder(agentInfo, agentNotifications);
                 break;
             case ASL:
                 response = processAgentASL(agentInfo, agentNotifications);
@@ -97,7 +98,8 @@ public class InterfaceToTipQaService extends InterfaceERPService {
                 response = processAgentPersonnel(agentInfo, agentNotifications);
                 break;
             case SN_ASSIGN:
-                response = processAgentWorkOrderPriorToSnAssign(agentInfo, agentNotifications, false);
+                response = EnumTypes.MRP_TYPE.DELTEK.getValue().equals(agentInfo.getMrpType()) ? 
+                        processAgentWorkOrderPriorToSnAssign(agentInfo, agentNotifications, false) : processAgentSnAssign(agentInfo, agentNotifications);
                 break;
             case NONCONFORMANCE:
                 response = processAgentNonconformance(agentInfo, agentNotifications);
