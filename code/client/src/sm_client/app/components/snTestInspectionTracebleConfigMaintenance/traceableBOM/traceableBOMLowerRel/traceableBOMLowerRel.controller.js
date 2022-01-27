@@ -1,4 +1,4 @@
-// LINT_TAG F342E0FE8A7C19126869855D7A53D3D4A39C315384A520C7B1B12DFB47DB8790
+// LINT_TAG EEAC86BEE2727690C52684CC1ECB0569C1BECB4F03FF2F9686753DDAC5CA3149
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -68,6 +68,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
     }
 
     loadMapSource() {
+        this.domain.currentSelectedLowerRecord = null;
         this.mapSource = new DevExpress.data.DataSource({
             "store":    this.domain.traceableBOMLowerRelGridData ? this.domain.traceableBOMLowerRelGridData.slice() : [],
             "paginate": false
@@ -195,7 +196,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             // saveAttachmentBars(this.domain.lowerAttachmentBarSettings).then(() => {
-            if (this.domain.lowerRelSaveDeleteEnabled) {
+            if (this.domain.lowerRelSaveDeleteEnabled && e.selectedRowsData[0]) {
                 this.domain.currentSelectedLowerRecord = e.selectedRowsData[0];
                 this.domain.currentRecordLowerIndex = this.domain.traceableBOMLowerGridResults.indexOf(this.domain.currentSelectedLowerRecord);
                 this.orgSelectRowStatus = angular.copy(e.selectedRowsData[0]);
@@ -205,7 +206,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
                     this.commentsAttachSettings.attachmentGrp = 0;
                 }
                 this.loadLlMemoText();
-            } else {
+            } else if (!this.objectIsEmpty(this.domain.currentSelectedLowerRecord)) {
                 e.component.selectRows(this.domain.currentSelectedLowerRecord, false);
             }
             // e.component.repaint();
@@ -676,10 +677,10 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
                 }
             });
         };
-        editorConfig.readOnly = 'vm.domain.isScreenReadOnly';
+        editorConfig.readOnly = 'vm.lowerCommentsDisabled()';
         editorConfig.bindingOptions = {
             "value":    'vm.domain.currentSelectedLowerRecord.memoText',
-            "readOnly": 'vm.domain.isScreenReadOnly',
+            "readOnly": 'vm.lowerCommentsDisabled()',
             "disabled": 'false'
         };
         return editorConfig;
@@ -735,6 +736,10 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
                 break;
         }
         return doLogout;
+    }
+
+    lowerCommentsDisabled() {
+        return this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedLowerRecord) || !this.domain.currentSelectedLowerRecord.llsn;
     }
 }
 
