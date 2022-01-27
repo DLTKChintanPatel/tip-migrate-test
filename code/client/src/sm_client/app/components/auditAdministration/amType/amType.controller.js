@@ -1,4 +1,4 @@
-// LINT_TAG BE1F3DDE7243FA104A73C18EA0053A95A981205C2F2904D2FB497EB9671E3D41
+// LINT_TAG 4B30A36EB845621D9564BCD979E85B3586B0DCA730FE05B397AD85D307DA2C57
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -20,7 +20,6 @@ class AmTypeController extends ComponentController {
         }
 
         this.domain.allAttachmentBarSettings = [];
-        this.validateUnAuthorizedAccess("AMfrmAmType472");
         this.setScreenAccess();
         this.domain.isScreenReadOnly = this.isScreenReadOnly;
 
@@ -56,10 +55,10 @@ class AmTypeController extends ComponentController {
     setScreenAccess() {
         let menuItemAccess = lodash.get(this, "userData.menuAccessMap.AMfrmAmType472.accessType", "N");
         let currentSelectedRecordBu = lodash.get(this, "domain.currentSelectedRecord.businessUnit", null);
-        if (menuItemAccess == "E" && !this.domain.showHistory && currentSelectedRecordBu == this.userData.businessUnit) {
-            this.isScreenReadOnly = false;
-        } else {
+        if (menuItemAccess != "E" || this.domain.showHistory || (currentSelectedRecordBu && currentSelectedRecordBu != this.userData.businessUnit)) {
             this.isScreenReadOnly = true;
+        } else {
+            this.isScreenReadOnly = false;
         }
     }
 
@@ -142,7 +141,6 @@ class AmTypeController extends ComponentController {
                             this.domain.amTypeGridOriginalData = lodash.cloneDeep(this.domain.amTypeGridData);
                             this.domain.amTypeGridResults.push(data.amType);
                             this.domain.currentRecordIndex = this.domain.amTypeGridResults.length - 1;
-                            this.domain.currentSelectedRecord = data.amType;
                         } else {
                             let index = this.domain.amTypeGridData.indexOf(this.domain.currentSelectedRecord);
                             if (index != -1) {
@@ -150,8 +148,8 @@ class AmTypeController extends ComponentController {
                             }
                             this.domain.amTypeGridResults[this.domain.currentRecordIndex] = data.amType;
                             this.domain.amTypeGridOriginalData = lodash.cloneDeep(this.domain.amTypeGridData);
-                            this.domain.currentSelectedRecord = data.amType;
                         }
+                        this.setRecord(data.amType);
                         this.Scope.$broadcast('SAVE_CONFIGURATION');
                         this.domain.clearFlags();
                     }
@@ -197,7 +195,7 @@ class AmTypeController extends ComponentController {
                     this.domain.amTypeGridResults.splice(this.domain.amTypeGridResults.indexOf(this.domain.currentSelectedRecord), 1);
                     if (this.domain.amTypeGridResults.length) {
                         this.domain.currentRecordIndex = 0;
-                        this.domain.currentSelectedRecord = this.domain.amTypeGridResults[0];
+                        this.setRecord(this.domain.amTypeGridResults[0]);
                     }
                     this.domain.clearFlags();
                     this.$state.go('app.amtype.amtypelist');
@@ -287,8 +285,11 @@ class AmTypeController extends ComponentController {
         this.domain.currentSelectedRecord = newAuditType;
         this.domain.previouslySelectedRecordIndex = this.domain.currentRecordIndex;
         this.domain.currentRecordIndex = this.domain.amTypeGridData.length - 1;
+        this.setScreenAccess();
+        this.domain.isScreenReadOnly = this.isScreenReadOnly;
         this.dataChanged();
         this.$state.go('app.amtype.amtypeactivation');
+        this.domain.isScreenReadOnly = false;
     }
 
     dataChanged() {
@@ -327,8 +328,8 @@ class AmTypeController extends ComponentController {
             } else {
                 if (data.amTypes && data.amTypes.length > 0) {
                     this.domain.amTypeGridData = data.amTypes;
-                    this.domain.currentSelectedRecord = this.domain.amTypeGridData[0];
                     this.domain.currentRecordIndex = 0;
+                    this.setRecord(this.domain.amTypeGridData[0]);
                 } else {
                     this.domain.amTypeGridData = [];
                     this.domain.currentSelectedRecord = {};

@@ -1,4 +1,4 @@
-// LINT_TAG A57036900BB172FE343BCDD14286165D1F18B92A62D8EBC30754DD980D9A7486
+// LINT_TAG 2178DB529D1751B681C5C2576235E1502BDD0C0419B1B052EE2C83655286B63C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -200,13 +200,24 @@ class AmCommonCriteriaController extends ComponentController {
                             this.domain.currentGridResults.splice( rowIndex, 1 );
                         }
                     }
-                    this.domain.selectedListRow = null;
-                    this.domain.modifiedCritRecord = null;
-                    this.updateHeaderInfo();
+                    this.changeSelectionAfterRemovingRecord();
                     console.log( "GOING TO LIST!" );
                     this.$state.go( 'app.amcommoncriteria.amcommoncriterialist' );
                 }
             } );
+        }
+    }
+
+    changeSelectionAfterRemovingRecord() {
+        if (this.domain.currentGridResults.length > 0) {
+            this.domain.currentCritRecordIndex = this.domain.currentCritRecordIndex < this.domain.currentGridResults.length ?
+                this.domain.currentCritRecordIndex : this.domain.currentCritRecordIndex - 1;
+            this.setRecord(this.domain.currentGridResults[this.domain.currentCritRecordIndex]);
+        } else {
+            this.domain.selectedListRow = null;
+            this.domain.deleteDisable = true;
+            this.domain.modifiedCritRecord = null;
+            this.updateHeaderInfo();
         }
     }
 
@@ -390,9 +401,7 @@ class AmCommonCriteriaController extends ComponentController {
                             this.domain.currentGridResults.splice( rowIndex, 1 );
                         }
                     }
-                    this.domain.selectedListRow = null;
-                    this.domain.modifiedCritRecord = null;
-                    this.updateHeaderInfo();
+                    this.changeSelectionAfterRemovingRecord();
                     this.$state.go( 'app.amcommoncriteria.amcommoncriterialist' );
                 }
             }

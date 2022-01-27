@@ -1,4 +1,4 @@
-// LINT_TAG 7E642364EFF115BF58F76A828D4A41DDFB83C22D861C505728FA97CC7DE3A6D6
+// LINT_TAG D80B202D094A082F4C73B571EFFE19ADC019ECA216A48936BD9A89570EAB800
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -18,7 +18,6 @@ class RiParametersController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
         this.domain.allAttachmentBarSettings = [];
         this.hasSavedAttachmentBars = false;
-        this.validateUnAuthorizedAccess("RIfrmRiSetup480");
         if (!this.vari) {
             this.initLanguage($timeout);
         }

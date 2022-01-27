@@ -1,4 +1,4 @@
-// LINT_TAG 63217F8D6F5EE211478A7C81D40E46FFAE65FE8A040303912403C062397B55EC
+// LINT_TAG 7282A41949663FD06651A69929DD2EAEA80B863D5A0A82CD70CB9BE2A4BC31F2
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -46,7 +46,6 @@ class CaApprovalsController extends CorrectiveActionController {
                 self.caApprovalsGridConfig = self.getApprovalsGridConfig( self.vari );
             } );
         }
-        this.validateUnAuthorizedAccess("CAtsApprovals336");
 
         this.getHistory();
 

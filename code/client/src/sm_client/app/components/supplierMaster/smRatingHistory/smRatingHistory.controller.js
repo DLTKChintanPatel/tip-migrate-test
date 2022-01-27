@@ -1,4 +1,4 @@
-// LINT_TAG 661B0EF601AFB30A886291DF3A528E98174DACCC413EF99A375A023822D5A1DA
+// LINT_TAG 9EC68037B66B1E0A2F88CBB56550B44B6DDE8739B03CC86A1EAA0BAD3E8781C2
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -27,9 +27,6 @@ class SmRatingHistoryController extends SupplierMasterController {
             this.userCanEdit = true;
         } else {
             this.userCanEdit = false;
-        }
-        if (this.domain.isAuthorizedAccess) {
-            this.validateUnAuthorizedAccess("SRtsRatingHistory7");
         }
         this.isSmRatingViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit);
         this.gridCanEdit = !this.isSmRatingViewOnly;

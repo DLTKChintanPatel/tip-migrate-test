@@ -1,4 +1,4 @@
-// LINT_TAG D37221A4A788BC036B301BEA16E0E64157BE4AF3AA73E1757B1EAEB492B40EBD
+// LINT_TAG BBB7BED393A264E31B7E65CD1364B511DDC467133FC2B7FE37EF848DABE6A18E
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -687,7 +687,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "elementType":             "input",
                 "displayLabelID":          "SUPPLIER_NAME",
                 "isVisible":               true,
-                "isReadOnly":              this.domain.isFieldsReadOnly,
+                "isReadOnly":              true,
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSourceName":          "domain.modifiedRiIdentRec",
@@ -868,7 +868,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
-                "maxlength":               255,
+                "maxlength":               50,
                 "bindValue":               "workOrder",
                 "ngChangeEventName":       "valueChanged",
                 "isLockIconVisible":       false,
@@ -1801,7 +1801,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
-                "maxlength":               255,
+                "maxlength":               50,
                 "bindValue":               "supplierPartNumber",
                 "ngChangeEventName":       "valueChanged",
                 "isLockIconVisible":       false,

@@ -1,4 +1,4 @@
-// LINT_TAG 223598A526E3B9C8A298CBFDE1FF01F7F3E3710CE0F8A525AFD83AB33B15A8B2
+// LINT_TAG 247FF1DBFA88559F70E3EAD640623874EB6187F03F696799096BF94F749BB636
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -37,9 +37,6 @@ class GTMasterToolStatusController extends GTMasterController {
             this.setLanguageFromUiConfiguration();
         } else {
             this.isFromGtMasterUIConfig = false;
-            if (this.domain.isAuthorizedAccess) {
-                this.validateGtUnAuthorizedAccess("GTtsToolStatus232");
-            }
         }
 
         $scope.$on( 'RECORD_CHANGED', function ( ) {

@@ -17,7 +17,7 @@
             <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
             <button class="btn" title="New" ng-disabled="vm.isGtMasterDisabled() || !vm.domain.saveDataDisable || vm.relationDataEdited"
                     ng-hide="vm.domain.currentSelectedRecord.status == 'I'" ng-click="vm.addStockRoomLocationRelation()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-            <button class="btn" title="Delete" ng-disabled="vm.isGtMasterDisabled() || !vm.domain.saveDataDisable ||  vm.relationDataEdited || vm.domain.gtMaster.useAssetStockLocRel != 'T'"
+            <button class="btn" title="Delete" ng-disabled="vm.isGtMasterDisabled() || !vm.domain.saveDataDisable ||  vm.relationDataEdited || vm.domain.gtMaster.useAssetStockLocRel != 'T' || vm.currentStockLocationSelectedRecord == null"
                     ng-hide="vm.domain.currentSelectedRecord.status == 'I'" ng-click="vm.deleteStockRoomLocationRelWarning()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
             <button class="btn" title="Save" ng-disabled="vm.isGtMasterDisabled() || !vm.domain.saveDataDisable || !vm.relationDataEdited"
                     ng-hide="vm.domain.currentSelectedRecord.status == 'I'" ng-click="!vm.domain.currentSelectedRecord || vm.saveStockRoomLocationRel()"><i class="glyphicon glyphicon-ok noMargin"></i></button>

@@ -1,4 +1,4 @@
-// LINT_TAG B1F0F683114B9D7B8B4B5F8AF2347D55D37FD8092FA47419C7BCB7314BBE8D02
+// LINT_TAG F1E55E1055717ABB60FE34DED4CEF5198E38A52A4280060E998C8F6C584FBF5A
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -30,10 +30,6 @@ class GTMasterCalibrationController extends GTMasterController {
             this.gttypedomain = gttypedomain;
             this.gtType = gttypedomain.gtType;
             this.setLanguageFromUiConfiguration();
-        } else {
-            if (this.domain.isAuthorizedAccess) {
-                this.validateGtUnAuthorizedAccess("GTtsCalibration232");
-            }
         }
 
         let self = this;

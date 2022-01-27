@@ -1,4 +1,4 @@
-// LINT_TAG 17F207129884E5BEFD02CD141EB49126D516A67E2B8760EB5C14FBC0E5529EB
+// LINT_TAG 5501F3367B8120A812D7EA95190B8B533E4A3D948AF43645D1D5368304E5904F
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -46,10 +46,6 @@ class FailureModeEffectsController extends ComponentController {
             this.domain.userHasEditAccess = false;
             this.warningMessage = this.getVariMessage('NOT_AUTHORIZED');
             this.$state.go('error', { "data": this.warningMessage });
-        }
-        let currentStateName = lodash.get(this, '$state.current.name');
-        if (!currentStateName.includes("fmetypeuiconfig")) {
-            this.validateUnAuthorizedAccess("FMEfrmFmeProcess1098");
         }
         this.findFormLoaded = {};
         this.getFmeAuxiliaryData();

@@ -1,4 +1,4 @@
-// LINT_TAG 122F2E5781867B3DD1642E9F7B47C6921ACE559F75F8FA22AC44FECE090DCD48
+// LINT_TAG 5F8545E6D5897349D5B2F2F5431D170B039BECB77E5D44B16EB85826A3B3779D
 'use strict';
 import $log from 'hlog';
 import { openExpiredSkillSearchForm } from '../../../../common/expiredSkillSearchForm/expiredSkillSearchForm.controller';
@@ -27,9 +27,6 @@ class TmSchedulingController extends TmClassSchedulingController {
         this.findFormLoaded = {};
         console.log(`$compile ${JSON.stringify($compile)}`);
         this.$compile = $compile;
-        if (this.domain.isAuthorizedAccess) {
-            this.validateUnAuthorizedAccess("TMtsScheduling671");
-        }
 
         this.loadData();
         let self_ = this;
