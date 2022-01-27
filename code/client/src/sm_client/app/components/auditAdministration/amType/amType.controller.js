@@ -1,4 +1,4 @@
-// LINT_TAG A4BC21BAB67C687AC51545DA62DF308712DA0777A3352120BB128DCD6E13296C
+// LINT_TAG 4B30A36EB845621D9564BCD979E85B3586B0DCA730FE05B397AD85D307DA2C57
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -285,6 +285,8 @@ class AmTypeController extends ComponentController {
         this.domain.currentSelectedRecord = newAuditType;
         this.domain.previouslySelectedRecordIndex = this.domain.currentRecordIndex;
         this.domain.currentRecordIndex = this.domain.amTypeGridData.length - 1;
+        this.setScreenAccess();
+        this.domain.isScreenReadOnly = this.isScreenReadOnly;
         this.dataChanged();
         this.$state.go('app.amtype.amtypeactivation');
         this.domain.isScreenReadOnly = false;
