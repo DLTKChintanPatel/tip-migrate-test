@@ -1,4 +1,4 @@
-// LINT_TAG FC9A473F7D2A6C78F9F663CE040CC35913C42CEA8B5240942B43D4D1A7137C70
+// LINT_TAG F0C6F3D0947922197E4F24BB990AAADD338FE9A8559639370F57F584892A9420
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from '../businessUnitSetup.controller';
@@ -94,11 +94,10 @@ class BusinessUnitListController extends BusinessUnitSetupController {
         gridConfig['onSelectionChanged'] = (e) => {
             $log.info('onSelectionChanged', e);
             self.domain.setCurrentRecord(e.selectedRowsData[0]);
-            self.domain.currentRecordIndex = self.getRowIndex(e.currentSelectedRowKeys[0]);
+            self.domain.currentRecordIndex = self.getRowIndex(e.currentSelectedRowKeys[0], self);
             if (self.domain.showBuHistory) {
-                return;
-            }
-            if (self.domain.isARootBU(self.domain.currentBuRecord)) {
+                self.domain.currentGridPointer = self.domain.currentRecordIndex;
+            } else if (self.domain.isARootBU(self.domain.currentBuRecord)) {
                 self.domain.updateNavigateListRecord(self.domain.currentBuRecord);
             } else {
                 self.domain.updateNavigateListRecord(self.domain.getParentRecord(self.domain.currentBuRecord));
@@ -116,7 +115,13 @@ class BusinessUnitListController extends BusinessUnitSetupController {
         gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady', e, self);
             superGridConfig(e);
-            if (self.domain.currentBuRecord && self.domain.currentBuRecord.businessUnit) {
+            if (self.domain.showBuHistory) {
+                if (self.domain.currentBuRecord && self.domain.currentBuRecord.businessUnit) {
+                    e.component.selectRows([ self.domain.currentBuRecord.businessUnitRev ], false);
+                } else {
+                    e.component.selectRows([ self.domain.currentBuMaxRev ], false);
+                }
+            } else if (self.domain.currentBuRecord && self.domain.currentBuRecord.businessUnit) {
                 e.component.selectRows([ self.domain.currentBuRecord.businessUnit ], false);
                 self.domain.updateNavigateListRecord(self.domain.currentBuRecord);
             } else {
@@ -124,6 +129,7 @@ class BusinessUnitListController extends BusinessUnitSetupController {
                 self.domain.updateNavigateListRecord({ 'businessUnit': self.userData.businessUnit });
             }
         };
+
         gridConfig['onRowClick'] = (e) => {
             $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
@@ -138,18 +144,28 @@ class BusinessUnitListController extends BusinessUnitSetupController {
         return gridConfig;
     }
 
-    getRowIndex(bu) {
-        for (let i = 0;i < this.domain.businessUnitList.length;i++) {
-            if (this.domain.businessUnitList[i].businessUnit == bu) {
+    getRowIndex(key, self) {
+        for (let i = 0;i < self.domain.businessUnitList.length;i++) {
+            if (self.compareBuRecord(self, self.domain.businessUnitList[i], key)) {
                 return i;
             }
         }
         return 0;
     }
 
+    compareBuRecord(self, recordFromList, keyOfSelectedRecord) {
+        return self.domain.showBuHistory ?
+            (recordFromList.businessUnitRev == keyOfSelectedRecord) :
+            (recordFromList.businessUnit == keyOfSelectedRecord);
+    }
+
     changeSelectedRow() {
         let dataGrid = getTreeListInstance(this.buListTreeViewContainer);
-        dataGrid.selectRows([ this.domain.currentBuRecord.businessUnit ], false);
+        if (this.domain.showBuHistory) {
+            dataGrid.selectRows([ this.domain.currentBuRecord.businessUnitRev ], false);
+        } else {
+            dataGrid.selectRows([ this.domain.currentBuRecord.businessUnit ], false);
+        }
     }
 }
 

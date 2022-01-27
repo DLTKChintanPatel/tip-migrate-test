@@ -1,4 +1,4 @@
-// LINT_TAG 9479EE538F7F7964FBC4A2D911145808813BDE39AF2289D09F31D0E9D40BFAD5
+// LINT_TAG F45A15F33B46728E0001848060C495EB4F684EDAABE58CE532366802402B4503
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -463,7 +463,7 @@ class TraceableBOMController extends ComponentController {
                     });
                 }
 
-                let updateMRU = this.domain.newRecord || this.domain.modKeyData || this.domain.copyUlsn; 
+                let updateMRU = this.domain.newRecord || this.domain.modKeyData || this.domain.copyUlsn;
                 if (this.domain.currentSelectedRecord.workOrder && updateMRU) {
                     this.dataService.addMRUEntry('workOrderMRU', this.domain.currentSelectedRecord.workOrder);
                 }
@@ -776,10 +776,10 @@ class TraceableBOMController extends ComponentController {
                 }
             });
         };
-        editorConfig.readOnly = 'vm.domain.isScreenReadOnly || !vm.domain.currentSelectedRecord';
+        editorConfig.readOnly = 'vm.upperCommentsDisabled()';
         editorConfig.bindingOptions = {
             "value":    'vm.domain.memoText',
-            "readOnly": 'vm.domain.isScreenReadOnly || !vm.domain.currentSelectedRecord',
+            "readOnly": 'vm.upperCommentsDisabled()',
             "disabled": 'false'
         };
         return editorConfig;
@@ -789,10 +789,10 @@ class TraceableBOMController extends ComponentController {
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
-        editorConfig.readOnly = 'vm.domain.isScreenReadOnly || !vm.domain.currentSelectedRecord';
+        editorConfig.readOnly = 'vm.upperCommentsDisabled()';
         editorConfig.bindingOptions = {
             "value":    'vm.domain.memoText',
-            "readOnly": 'vm.domain.isScreenReadOnly || !vm.domain.currentSelectedRecord',
+            "readOnly": 'vm.upperCommentsDisabled()',
             "disabled": 'false'
         };
         return editorConfig;
@@ -842,6 +842,10 @@ class TraceableBOMController extends ComponentController {
             "store":    this.domain.traceableBOMUpperListGridData.slice(),
             "paginate": false
         });
+    }
+
+    upperCommentsDisabled() {
+        return this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRecord) || !this.domain.currentSelectedRecord.ulsn;
     }
 }
 

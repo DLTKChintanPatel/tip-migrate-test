@@ -1,4 +1,4 @@
-// LINT_TAG B91536487670C5974D15EA6EDE746F787F04D7D28CBA0DB4DF6323A21605AE3B
+// LINT_TAG EBE2F3A5219FE254F92E77C2D8C3A1BE3455329907EB246B4037F1945FC464BA
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../caType.controller';
@@ -94,7 +94,7 @@ class CaTypeListController extends CaTypeController {
             "enabled": true
         };
         gridConfig.scrolling = {
-            "mode": 'infinite'
+            "mode": 'standard'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
@@ -175,6 +175,13 @@ class CaTypeListController extends CaTypeController {
                 }
             }
         };
+        let superOnRowScroll = gridConfig.onRowScroll;
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+            self.domain.currentRecordIndex = self.domain.caTypeGridResults.indexOf(e.selectedRowsData[0]);
+            self.domain.currentSelectedRecord = self.domain.caTypeGridResults[self.domain.currentRecordIndex];
+            superOnRowScroll(e);
+        };
 
         return gridConfig;
     }
@@ -182,18 +189,6 @@ class CaTypeListController extends CaTypeController {
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.caTypeListGridContainer);
         dataGrid.selectRows(this.domain.currentSelectedRecord, false);
-        this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex);
-    }
-
-    // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page
-    scrollToSelectedListRow ( dataGrid, rowIndex ) {
-        if ( rowIndex >= 0 ) {
-            let pgSize = dataGrid.pageSize();
-            let pageIndex = Math.floor( rowIndex / pgSize );
-            if ( pageIndex !== dataGrid.pageIndex() ) {
-                dataGrid.pageIndex( pageIndex );
-            }
-        }
     }
 
     caTypeFilter() {

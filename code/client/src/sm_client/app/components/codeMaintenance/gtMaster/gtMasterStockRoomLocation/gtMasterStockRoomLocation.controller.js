@@ -1,4 +1,4 @@
-// LINT_TAG FEB23402E71994E9F9CC109F04ACE0AB65ADFCFFD2BBCAAA5D058CF6C7E75A44
+// LINT_TAG 433DE4F8BA8146CD7FD14AD4812FE3E6D077EB179D21174247DF05C18D197CB3
 'use strict';
 
 import GTMasterController from "../gtMaster.controller";
@@ -494,6 +494,9 @@ class GTMasterStockRoomLocationController extends GTMasterController {
             this.currentStockLocationSelectedRecord = this.gtAssetToStockRoomLocationGridData[this.currentRecordIndex];
             let dataGrid = getGridInstance(this.assetToStockRoomLocationGridContainer);
             dataGrid.selectRows(this.currentStockLocationSelectedRecord, false);
+        } else {
+            this.currentRecordIndex = -1;
+            this.currentStockLocationSelectedRecord = null;
         }
     }
 

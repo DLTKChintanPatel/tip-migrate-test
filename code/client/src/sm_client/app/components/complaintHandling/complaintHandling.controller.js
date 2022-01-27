@@ -1,4 +1,4 @@
-// LINT_TAG EBD71DF0322EB9CCBCF9204F9F256503659DECF99030B4AB5F9EF36DD67ECFC0
+// LINT_TAG 523D04199F237170DE29479E4A45723E988EFF5FAD17E56797BD5543F3534242
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1125,63 +1125,38 @@ class ComplaintHandlingController extends ComponentController {
     updateWithChRecord(chRecord) {
         if (chRecord) {
             this.setHeaderInfo(chRecord, this.chscope.$parent.vm);
-            let row = {
-                "chsn":          chRecord.chsn,
-                "businessUnit":  chRecord.businessUnit,
-                "chSupplier":    chRecord.chSupplier,
-                "siteCode":      chRecord.siteCode,
-                "chnumber":      chRecord.chnumber,
-                "chType":        chRecord.chType,
-                "chStatus":      chRecord.chStatus,
-                "chPartNumber":  chRecord.chPn,
-                "chDateCreated": chRecord.chDateCreat ? this.frmtDateToDate(chRecord.chDateCreat) : null,
-                "chDateClosed":  chRecord.chDateCls ? this.frmtDateToDate(chRecord.chDateCls) : null,
-                "chSummary":     chRecord.chSummary,
-                "chPo":          chRecord.chPo,
-                "chLn":          chRecord.chLn,
-                "releaseNum":    chRecord.releaseNum,
-                "chRev":         chRecord.chRev,
-                "isChViewOnly":  false
-            };
             let chList = this.domain.getChList();
-            let index = chList.indexOf(this.domain.getSelectedListRow());
+            let index = chList.findIndex(ch => ch.chIdentificationPk === chRecord.chIdentificationPk);
+            let updatedChRecord = {};
             if (index != -1) {
-                chList[index] = row;
+                updatedChRecord = lodash.merge(chList[index], chRecord);
+                chList[index] = updatedChRecord;
             }
             this.domain.setChList(chList);
-            // this.domain.currentGridResults[this.domain.currentChRecordIndex] = row;
-            this.domain.setSelectedListRow(row);
+
+            let currentChList = this.domain.getCurrentGridResults();
+            index = currentChList.findIndex(ch => ch.chIdentificationPk === chRecord.chIdentificationPk);
+            if (index != -1) {
+                currentChList[index] = updatedChRecord;
+            }
+            this.domain.setCurrentGridResults(currentChList);
+
+            this.domain.setSelectedListRow(updatedChRecord);
         }
     }
 
     addNewChRecord(chRecord) {
         if (chRecord) {
             this.setHeaderInfo(chRecord, this.chscope.$parent.vm);
-            let row = {
-                "chsn":          chRecord.chsn,
-                "businessUnit":  chRecord.businessUnit,
-                "chSupplier":    chRecord.chSupplier,
-                "siteCode":      chRecord.siteCode,
-                "chnumber":      chRecord.chnumber,
-                "chType":        chRecord.chType,
-                "chStatus":      chRecord.chStatus,
-                "chPartNumber":  chRecord.chPn,
-                "chDateCreated": chRecord.chDateCreat ? this.frmtDateToDate(chRecord.chDateCreat) : null,
-                "chDateClosed":  chRecord.chDateCls ? this.frmtDateToDate(chRecord.chDateCls) : null,
-                "chSummary":     chRecord.chSummary,
-                "chPo":          chRecord.chPo,
-                "chLn":          chRecord.chLn,
-                "releaseNum":    chRecord.releaseNum,
-                "chRev":         chRecord.chRev,
-                "isChViewOnly":  false
-            };
             let chList = this.domain.getChList();
-            chList.push(row);
+            chList.push(chRecord);
             this.domain.setChList(chList);
-            this.domain.currentGridResults.push(row);
+            let currentChList = this.domain.getCurrentGridResults();
+            currentChList.push(chRecord);
+            this.domain.setCurrentGridResults(currentChList);
             // this.domain.currentGridResults.push(row);    //duplicate CH records are being added after new CH creation
             this.domain.currentChRecordIndex = this.domain.currentGridResults.length - 1;
-            this.domain.setSelectedListRow(row);
+            this.domain.setSelectedListRow(chRecord);
         }
     }
 
