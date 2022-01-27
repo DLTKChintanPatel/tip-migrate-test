@@ -1506,7 +1506,7 @@ class ComponentController {
     }
 
     isNullOrEmpty(field) {
-        return (field == null || field == '' || field == 0);
+        return (field == null || field == '' || (field == 0 && typeof field !== "string"));
     }
 
     isNullOrEmptyString(field) {
