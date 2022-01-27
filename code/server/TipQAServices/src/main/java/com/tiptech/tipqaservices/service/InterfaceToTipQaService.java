@@ -1,4 +1,4 @@
-// LINT_TAG 10547C88E61CABC4DF94B0CBE428E25DEBE70E5A5646C74F40F1187C63F20C33
+// LINT_TAG 1DCA0584523C34E838B3031B310AA24C03AB0BF18D350D9588B5E08D4D22BE65
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -70,7 +70,7 @@ public class InterfaceToTipQaService extends InterfaceERPService {
                 response = processAgentVendor(agentInfo, agentNotifications);
                 break;
             case WORK_ORDER:
-                response = processAgentWorkOrder(agentInfo, agentNotifications);
+                response = processAgentWorkOrderPriorToSnAssign(agentInfo, agentNotifications, true);
                 break;
             case ASL:
                 response = processAgentASL(agentInfo, agentNotifications);
@@ -97,7 +97,7 @@ public class InterfaceToTipQaService extends InterfaceERPService {
                 response = processAgentPersonnel(agentInfo, agentNotifications);
                 break;
             case SN_ASSIGN:
-                response = processAgentSnAssign(agentInfo, agentNotifications);
+                response = processAgentWorkOrderPriorToSnAssign(agentInfo, agentNotifications, false);
                 break;
             case NONCONFORMANCE:
                 response = processAgentNonconformance(agentInfo, agentNotifications);
@@ -532,6 +532,24 @@ public class InterfaceToTipQaService extends InterfaceERPService {
         return response;
     }
 
+    private Boolean processAgentWorkOrderPriorToSnAssign(AgentInfoDTO agentInfo, List<InterfaceAgentNotificationDTO> agentNotifications, Boolean isFromWOrkOrder) throws Exception{
+        Boolean response;
+
+        if (!isFromWOrkOrder) {
+            agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    "SNAssign Agent is running Work Order STG to TIPQA, prior to processing records");
+        }
+        response = processAgentWorkOrder(agentInfo, agentNotifications);
+
+        if (isFromWOrkOrder) {
+            agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    "Work Order Agent is now running the SNAssign STG to TIPQA");
+        }
+        response &= processAgentSnAssign(agentInfo, agentNotifications);
+
+        return  response;
+    }
+    
     private Boolean processAgentSnAssign(AgentInfoDTO agentInfo, List<InterfaceAgentNotificationDTO> agentNotifications) throws Exception{
         Boolean response = false;
         long logId = 0L;
