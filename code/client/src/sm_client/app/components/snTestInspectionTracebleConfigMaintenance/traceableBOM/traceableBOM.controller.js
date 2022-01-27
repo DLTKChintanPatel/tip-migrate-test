@@ -1,4 +1,4 @@
-// LINT_TAG F45A15F33B46728E0001848060C495EB4F684EDAABE58CE532366802402B4503
+// LINT_TAG DBCA62CA498CDF078AE719E6D65C5922D28BA25FBB3549EE63246F80F948C37C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -151,7 +151,7 @@ class TraceableBOMController extends ComponentController {
 
     initAttachmentBars () {
         this.domain.ulCommentsAttachSettings = {
-            "isViewOnly":          this.domain.isScreenReadOnly,
+            "isViewOnly":          this.upperCommentsDisabled(),
             "moduleType":          "SN",
             "canInsertAttachment": false,
             "maxAttachmentSize":   0,
@@ -746,6 +746,7 @@ class TraceableBOMController extends ComponentController {
                     this.domain.lowerRelDataEdited = false;
                     this.loadUlMemoText('#ulCommentsMemo');
                     this.domain.ulCommentsAttachSettings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
+                    this.domain.ulCommentsAttachSettings.isViewOnly = this.upperCommentsDisabled();
                     this.Scope.$broadcast('TRACEABLE_BOM_LOWER_CHANGED');
                 }
             });
