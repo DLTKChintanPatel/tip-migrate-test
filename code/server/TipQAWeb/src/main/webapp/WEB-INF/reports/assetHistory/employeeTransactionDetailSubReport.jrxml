@@ -78,7 +78,7 @@
 				<textFieldExpression><![CDATA["Asset Number/ Description"]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight">
-				<reportElement x="73" y="23" width="58" height="50" uuid="6bd360b2-be11-4e19-b580-0e69c0e28545"/>
+				<reportElement x="73" y="23" width="67" height="50" uuid="6bd360b2-be11-4e19-b580-0e69c0e28545"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
@@ -88,7 +88,7 @@
 				<textFieldExpression><![CDATA["Date"]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight">
-				<reportElement x="132" y="23" width="50" height="50" uuid="98560594-347c-49ae-abc8-0eb765ff32c1"/>
+				<reportElement x="138" y="23" width="50" height="50" uuid="98560594-347c-49ae-abc8-0eb765ff32c1"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
@@ -98,7 +98,7 @@
 				<textFieldExpression><![CDATA["Stock Room Location"]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="186" y="23" width="45" height="50" uuid="7ceed272-d53d-454d-991e-97dd5f35a304"/>
+				<reportElement x="188" y="23" width="45" height="50" uuid="7ceed272-d53d-454d-991e-97dd5f35a304"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
@@ -108,7 +108,7 @@
 				<textFieldExpression><![CDATA["Stock Room"]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight">
-				<reportElement x="231" y="23" width="41" height="50" uuid="eb8146b4-1f58-4cbb-97aa-e747a39cb328"/>
+				<reportElement x="233" y="23" width="41" height="50" uuid="eb8146b4-1f58-4cbb-97aa-e747a39cb328"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
@@ -118,7 +118,7 @@
 				<textFieldExpression><![CDATA["Work Order"]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight">
-				<reportElement x="273" y="23" width="62" height="50" uuid="f09e43df-14f2-4f67-a568-bec9c97ce558"/>
+				<reportElement x="274" y="23" width="62" height="50" uuid="f09e43df-14f2-4f67-a568-bec9c97ce558"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
