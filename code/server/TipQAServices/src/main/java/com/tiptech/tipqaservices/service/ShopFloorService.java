@@ -1,4 +1,4 @@
-// LINT_TAG 72C3FFAF4068A1A3DF4EF85AF62505BB99BBB638BFCE6A9D890CC88AD60B0975
+// LINT_TAG 64B139BB589097C2C95B03589F64448D68D3DB52F9481450909A2730EB6B3C6D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2124,28 +2124,34 @@ public class ShopFloorService {
             
             AcIdsBum acIdsBum = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(loginId, busUnit);
             newClock.setWorkShift(acIdsBum.getWorkShift());
-            sfeClockDAO.saveSfeClockRecord(newClock);
-            saveInExternalClock(newClock);
-            response.setSuccess(true);
-            UpdateWorkOrderOperationStepsRequestDTO stepRec = request.getgWorkOrderStep();
-            if(request.getSfeClock().getTransactType().equals("I") && stepRec != null && ("W".equals(stepRec.getOperationStatus()) || "A".equals(stepRec.getOperationStatus()))){
-                stepRec.setOperationStatus("S");
-                isSuccessWoSteps = workOrderDAO.startOperationStep(stepRec, session);
-                if ( isSuccessWoSteps ) {
-                    response.setClockedOnOperationStatusChanged(isSuccessWoSteps);
-                    response.setClockedOnOperationStatus(stepRec.getOperationStatus());
-                    response.setClockedOnOperation(request.getSfeClock().getOperationCode());
-                    GWorkOrders record = woStatusDAO.getWorkOrderStatusRecord(stepRec.getWorkOrder(), stepRec.getBusinessUnit());
-                    if ( !isNull( record ) && record.getWorkOrderStatus().equals( "REL" ) ) {
-                        record.setWorkOrderStatus( "WIP" );
-                        session.update(record);
-                        response.setClockedOnOperationWorkOrder(record.getWorkOrder());
+
+            String externalApiError = saveInExternalClock(newClock);
+
+            if (StringHelper.isNullorEmpty(externalApiError)) {
+                sfeClockDAO.saveSfeClockRecord(newClock);
+                response.setSuccess(true);
+                UpdateWorkOrderOperationStepsRequestDTO stepRec = request.getgWorkOrderStep();
+                if(request.getSfeClock().getTransactType().equals("I") && stepRec != null && ("W".equals(stepRec.getOperationStatus()) || "A".equals(stepRec.getOperationStatus()))){
+                    stepRec.setOperationStatus("S");
+                    isSuccessWoSteps = workOrderDAO.startOperationStep(stepRec, session);
+                    if ( isSuccessWoSteps ) {
+                        response.setClockedOnOperationStatusChanged(isSuccessWoSteps);
+                        response.setClockedOnOperationStatus(stepRec.getOperationStatus());
+                        response.setClockedOnOperation(request.getSfeClock().getOperationCode());
+                        GWorkOrders record = woStatusDAO.getWorkOrderStatusRecord(stepRec.getWorkOrder(), stepRec.getBusinessUnit());
+                        if ( !isNull( record ) && record.getWorkOrderStatus().equals( "REL" ) ) {
+                            record.setWorkOrderStatus( "WIP" );
+                            session.update(record);
+                            response.setClockedOnOperationWorkOrder(record.getWorkOrder());
+                        }
+                    }
+                    tx.commit();
+                    if ( !isSuccessWoSteps ) {
+                        response.setMessage( PropertyUtil.getString("SAVE_FAILED"));
                     }
                 }
-                tx.commit();
-                if ( !isSuccessWoSteps ) {
-                    response.setMessage( PropertyUtil.getString("SAVE_FAILED"));
-                }
+            } else {
+                response.setMessage(externalApiError);
             }
         } catch ( Exception e ) {
             if ( tx != null ) {
@@ -2172,12 +2178,17 @@ public class ShopFloorService {
                     response.setMessage( "ALREADY_CLOCKED_ON" );
                     return response;
                 }
-                newSfeClock.setSfeClockPk(0);
-                newSfeClock.setClockSn(0);
-                newSfeClock.setTransactType("O");
-                newSfeClock.setClockInOutTime(dateUtils.getCurrentUTCDate());
-                sfeClockDAO.saveSfeClockRecord(newSfeClock);
-                saveInExternalClock(newSfeClock);
+                String externalApiError = saveInExternalClock(newSfeClock);
+                if (StringHelper.isNullorEmpty(externalApiError)) {
+                    newSfeClock.setSfeClockPk(0);
+                    newSfeClock.setClockSn(0);
+                    newSfeClock.setTransactType("O");
+                    newSfeClock.setClockInOutTime(dateUtils.getCurrentUTCDate());
+                    sfeClockDAO.saveSfeClockRecord(newSfeClock);
+                } else {
+                    response.setMessage( externalApiError );
+                    return response;
+                }
             }
             tx.commit();
             response.setSuccess(true);
@@ -7497,6 +7508,7 @@ public class ShopFloorService {
         GBusinessUnit businessUnit = businessUnitDAO.getGBusinessUnit(sfeClock.getBusinessUnit());
         ExternalClockData extClock = new ExternalClockData();
         PropertyHelper.copyProperties(sfeClock, extClock);
+        extClock.setClockInOutTime( dateUtils.getCurrentUTCDate() );
         extClock.setTimeChargeType("L");
         extClock.setEventOffline("F");
         extClock.setClockedOut("F");
