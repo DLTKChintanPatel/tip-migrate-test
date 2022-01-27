@@ -1,4 +1,4 @@
-// LINT_TAG 3CF8B5B10042C501C3AE7C0F6E1652F1E70081065404BDD70FCF70224FB365FD
+// LINT_TAG 72C3FFAF4068A1A3DF4EF85AF62505BB99BBB638BFCE6A9D890CC88AD60B0975
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7301,7 +7301,7 @@ public class ShopFloorService {
     }
 
     private String sendDataToExternalAPI(List<Long> current) {
-        String errorMsg = null;
+        String errorMsg = "";
         GBusinessUnit buObject = businessUnitDAO.getGBusinessUnit(userInfo.getBusinessUnit());
         List<ExternalClockData> clockDataList = sfeClockDAO.getExternalClockDataOffline(userInfo.getBusinessUnit());
         try {
@@ -7394,10 +7394,9 @@ public class ShopFloorService {
                                         errorMsg += error.get("message") + "\n";
                                     }
                                 }
-                                data.setEventOffline("T");
-                            } else {
-                                data.setRStatus("I");
                             }
+                            data.setEventOffline("F");
+                            data.setRStatus("I");
                         }
                         sfeClockDAO.saveOrUpdate(data);
                     } else {
@@ -7414,13 +7413,13 @@ public class ShopFloorService {
                         ArrayNode errorDetail = (ArrayNode) responseJson.get("errorDetail");
                         if (errorDetail != null) {
                             //Display error message only for current clock on/in
-                            if(current.contains(data.getExternalClockDataPk())) {
+                            if (current.contains(data.getExternalClockDataPk())) {
                                 for (JsonNode error : errorDetail) {
                                     errorMsg += error.get("message") + "\n";
                                 }
                             }
-                            data.setEventOffline("T");
                         }
+                        data.setEventOffline("T");
                     }
                     con.disconnect();
                 } else {
@@ -7433,7 +7432,7 @@ public class ShopFloorService {
             errorMsg = e.getMessage();
             logger.error("External Clock API Call Error: " + errorMsg);
         }
-        return errorMsg == null ? errorMsg : "External Clock API Call Error: "+errorMsg;
+        return StringHelper.isNullorEmpty(errorMsg) ? errorMsg : "External Clock API Call Error: "+errorMsg;
     }
 
     private String prepareLoginPayloadJsonString(String username, String password) {
@@ -7466,8 +7465,8 @@ public class ShopFloorService {
 
         SimpleDateFormat df = new SimpleDateFormat("yyyyMMddHHmmss");
         String date = df.format(data.getClockInOutTime());
-        action.put("timestamp", date);
-        action.put("timezone", "UTC");
+        action.put("timestamp", date+"-0000");
+        //action.put("timezone", "UTC");
 
         action.put("laborType", data.getLaborType());
         if (!isNull(data.getWorkCenter())) {
@@ -7483,7 +7482,7 @@ public class ShopFloorService {
         return payloadJson.toString();
     }
 
-    private void saveInExternalClock(SfeClock sfeClock) {
+    private String saveInExternalClock(SfeClock sfeClock) {
         ExternalClockData alreadyClockedIn = sfeClockDAO.getExternalClockedInData(
                 sfeClock.getLoginid(),
                 sfeClock.getBusinessUnit(),
@@ -7493,7 +7492,7 @@ public class ShopFloorService {
         );
         if (("I".equals(sfeClock.getTransactType()) && !isNull(alreadyClockedIn))
                 || ("O".equals(sfeClock.getTransactType()) && !isNull(alreadyClockedIn) && "T".equals(alreadyClockedIn.getClockedOut()))) {
-            return;
+            return null;
         }
         GBusinessUnit businessUnit = businessUnitDAO.getGBusinessUnit(sfeClock.getBusinessUnit());
         ExternalClockData extClock = new ExternalClockData();
@@ -7509,6 +7508,15 @@ public class ShopFloorService {
             sfeClockDAO.saveOrUpdate(alreadyClockedIn);
         }
         sfeClockDAO.saveOrUpdate(extClock);
+
+        if ("T".equals(businessUnit.getgBusinessUnitExt().getSendLaborChargingDataExt())) {
+            List<Long> current = new ArrayList<>();
+            current.add(extClock.getExternalClockDataPk());
+            String msg = sendDataToExternalAPI(current);
+            return msg;
+        } else {
+            return null;
+        }
     }
 }
 
