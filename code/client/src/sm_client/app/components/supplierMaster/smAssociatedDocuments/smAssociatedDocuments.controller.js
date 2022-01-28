@@ -1,4 +1,4 @@
-// LINT_TAG D36B2DBA4908577018B8158B844FB6876FCDFC0DB4F0114EB72545F7098EC4C
+// LINT_TAG D593EF192307C7E5753849DD761537E100FC0CFF52F1AA1C8F4FFD5D540E06D9
 'use strict';
 import $log from 'hlog';
 import 'angular-ui';
@@ -12,7 +12,7 @@ import { openPoNumberFindForm } from '../../common/poNumberFindForm/poNumberFind
 import { openDmDocumentFindForm } from '../../common/dmDocumentFindForm/dmDocumentFindForm.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 import { downloadFileFromServer } from '../../common/downloadFile/downloadFile.controller';
-
+import lodash from 'lodash';
 class SmAssociatedDocumentsController extends SupplierMasterController {
     constructor ( smAssociatedDocumentsService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $compile, $location, restService, $http, messageDialogBoxService, $timeout) {
         super( 'smAssociatedDocuments', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location );

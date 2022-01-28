@@ -1,9 +1,10 @@
-// LINT_TAG 9EC68037B66B1E0A2F88CBB56550B44B6DDE8739B03CC86A1EAA0BAD3E8781C2
+// LINT_TAG 9711A0AB6ECE4B4156DFE7AE0B82DC1E54163BA510D7096D7FD61050310BC1CE
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
+import lodash from 'lodash';
 
 class SmRatingHistoryController extends SupplierMasterController {
     constructor(smRatingHistoryService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location) {
