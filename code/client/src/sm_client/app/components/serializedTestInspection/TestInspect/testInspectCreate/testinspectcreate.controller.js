@@ -2261,7 +2261,7 @@ class TetsInspectionCreateController extends TestInspectController {
 
     validateWorkOrder() {
         if (this.dataObject.workOrder) {
-            if (!this.workOrderList) {
+            //if (!this.workOrderList) {
                 let params = {
                     "businessUnit": this.userData.businessUnit,
                     "workOrder": this.dataObject.workOrder
@@ -2277,9 +2277,9 @@ class TetsInspectionCreateController extends TestInspectController {
                             this.populateWorkOrderFields();
                         }
                     });
-            } else {
+           /* } else {
                 this.populateWorkOrderFields();
-            }
+            }*/
         }
     }
 
