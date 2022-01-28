@@ -3753,7 +3753,8 @@ public class AuditService {
         for (AmTypeCaTypeRel temp : relationData ){
             CaTypeRelationDTO relation = new CaTypeRelationDTO();
             BeanUtils.copyProperties(temp, relation);
-            relation.setDescription(caTypeDAO.getCaType(businessUnitList, relation.getCaType()).getTypeDesc());  
+            CaType caTypeFromDB = caTypeDAO.getCaType(businessUnitList, relation.getCaType());
+            relation.setDescription(caTypeFromDB != null ? caTypeFromDB.getTypeDesc() : "");
             response.addCaTypeList(relation);
         }
         return response;
