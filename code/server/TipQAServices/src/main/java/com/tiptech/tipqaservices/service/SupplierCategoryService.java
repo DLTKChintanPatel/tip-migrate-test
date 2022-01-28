@@ -105,7 +105,7 @@ public class SupplierCategoryService {
     
     public SrCategoryResponseDTO getCategoryByName(SrCategoryRequestDTO request){
         SrCategoryResponseDTO response = new SrCategoryResponseDTO();
-        SrSetup srSetup = srSetupDao.getActiveCategory(request.getSupplierCategory(), userInfo.getBusinessUnit());
+        SrSetup srSetup = srSetupDao.getActiveCategory(request.getSupplierCategory(), StringHelper.isNullorEmpty(request.getBusinessUnit()) ? userInfo.getBusinessUnit() : request.getBusinessUnit());
         response.setSupplierCategory(srSetup);
         return response;
     }
