@@ -2301,7 +2301,7 @@ class CaIdentificationController extends CorrectiveActionController {
                     this.setIsStatusViewOnly(true);
                     this.uiConfigSetup(); //Only for CaType maintenance
                 } else if (this.caRecord) {
-                    if (!this.caRecord.caStatus.match(/^(NEW|NA)$/)) {
+                    if (this.caRecord.caStatus && !this.caRecord.caStatus.match(/^(NEW|NA)$/)) {
                         this.setScreenViewOnly();
                     }
                     // rjw: following NC pattern as we will be layering in other things like edit without reversing soon
