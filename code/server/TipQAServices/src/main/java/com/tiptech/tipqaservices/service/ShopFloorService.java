@@ -1,4 +1,4 @@
-// LINT_TAG 532EB6591C946E905AF96F6A72ACF91A0A39089066B5F745D5EA0E5C7CFFDA87
+// LINT_TAG 7CBE1AE208919041DA5DE43F538B18F622611389AB5086F36C4F213DD238F839
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2125,7 +2125,6 @@ public class ShopFloorService {
             AcIdsBum acIdsBum = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(loginId, busUnit);
             newClock.setWorkShift(acIdsBum.getWorkShift());
 
-            /** Niraj - Where is the parameter check and we need to call external clock only if the parameter is true. */
             String externalApiError = saveInExternalClock(newClock);
 
             /** TIPQA Logic continues below, if there are no errors*/
@@ -2184,7 +2183,7 @@ public class ShopFloorService {
                     response.setMessage( "ALREADY_CLOCKED_ON" );
                     return response;
                 }
-                /** Niraj - Parameter ??*/
+
                 String externalApiError = saveInExternalClock(newSfeClock);
                 if (StringHelper.isNullorEmpty(externalApiError)) {
                     newSfeClock.setSfeClockPk(0);
@@ -7320,7 +7319,7 @@ public class ShopFloorService {
 
     /**
      * This function will push the clock data to external API - SFT Integration.
-     * List<Long> current - Niraj --> Explain the parameter
+     * List<Long> current - This function sends all previously failed data to external API. However, we only need to show the error related to current clock in/out transaction to the user on screen. This parameter contains the primary key of all current clock in/out transaction
      */
     private String sendDataToExternalAPI(List<Long> current) {
         String errorMsg = "";
@@ -7430,7 +7429,7 @@ public class ShopFloorService {
                                 }
                             }
                             data.setEventOffline("F");
-                            data.setRStatus("I");   //Niraj - Why is this not inside the IF block. Check Comment on line:7420
+                            data.setRStatus("I");
                         }
                         sfeClockDAO.saveOrUpdate(data);
                     } else {
@@ -7487,7 +7486,7 @@ public class ShopFloorService {
 
     /**
      *
-     * Niraj - Explain
+     * Create json string which can be sent as payload to the external API
      * @param data
      * @return
      */
@@ -7496,7 +7495,7 @@ public class ShopFloorService {
         ObjectNode payloadJson = mapper.createObjectNode();
         ObjectNode action = mapper.createObjectNode();
         action.put("personNum", data.getLoginid());
-        /** Niraj - What are the different Event Types and What does it mean */
+        // S = 'Start' and E = 'End'
         if ("I".equals(data.getTransactType())) {
             action.put("eventStage", "S");
         } else {
@@ -7512,10 +7511,8 @@ public class ShopFloorService {
 
         SimpleDateFormat df = new SimpleDateFormat("yyyyMMddHHmmss");
         String date = df.format(data.getClockInOutTime());
-        /** Niraj - Explain why the Zeroes are being added and that its specific to Kronos/SFT*/
+        /**By looking at -0000 external system will know that this is UTC time*/
         action.put("timestamp", date+"-0000");
-        /** Niraj - What happened to timezone and why arent we sending Kronos/SFT*/
-        //action.put("timezone", "UTC");
 
         action.put("laborType", data.getLaborType());
         if (!isNull(data.getWorkCenter())) {
@@ -7532,9 +7529,9 @@ public class ShopFloorService {
     }
 
     /**
-     * Niraj - Pleease provide JAVA Doc comments.
+     * Save the data in EXTERNAL_CLOCK_DATA and call the external API to push that data
      * @param sfeClock
-     * @return
+     * @return returns error message if anything is failed.
      */
     private String saveInExternalClock(SfeClock sfeClock) {
         ExternalClockData alreadyClockedIn = sfeClockDAO.getExternalClockedInData(
@@ -7542,7 +7539,7 @@ public class ShopFloorService {
                 sfeClock.getBusinessUnit(),
                 sfeClock.getWorkOrder(),
                 sfeClock.getStepOrder(),
-                "L" //Explain the different types of time charge type and its values
+                "L" //this function is being used when clocking on/off in SFE work orders hence charge type will be "Labor" only. Other types are "U"(Lunch), "M"(Misc) and "B"(Break) which are not applicable for this function.
         );
         if (("I".equals(sfeClock.getTransactType()) && !isNull(alreadyClockedIn))
                 || ("O".equals(sfeClock.getTransactType()) && !isNull(alreadyClockedIn) && "T".equals(alreadyClockedIn.getClockedOut()))) {
@@ -7563,7 +7560,6 @@ public class ShopFloorService {
             sfeClockDAO.saveOrUpdate(alreadyClockedIn);
         }
         sfeClockDAO.saveOrUpdate(extClock);
-
 
         if ("T".equals(businessUnit.getgBusinessUnitExt().getSendLaborChargingDataExt())) {
             List<Long> current = new ArrayList<>();
