@@ -965,9 +965,11 @@ public class WorkOrderService {
                 List<WoOpStepResultDTO> WoOpStepRelList = workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(request.getWorkOrderRecord().getWorkOrder(), request.getBusinessUnit(), businessUnits, workOrderNew.getRouteRev());
                 response.setWoOperationStepsList(getWoOpStepRelText(WoOpStepRelList));
 
-                TcBOMResponseDTO defaultBomCreateResponse = createWobomFromDefaultBom(workOrderNew, businessUnits);
-                if (isNullorEmpty(response.getMessage())) {
-                    response.setMessage(defaultBomCreateResponse.getMessage());
+                if(!isNullorEmpty(workOrderNew.getPartNumber())) {
+                    TcBOMResponseDTO defaultBomCreateResponse = createWobomFromDefaultBom(workOrderNew, businessUnits);
+                    if (isNullorEmpty(response.getMessage())) {
+                        response.setMessage(defaultBomCreateResponse.getMessage());
+                    }
                 }
             }
         } else {
