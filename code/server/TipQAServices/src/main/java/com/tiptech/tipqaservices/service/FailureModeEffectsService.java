@@ -1,4 +1,4 @@
-// LINT_TAG E91E192CDAC204C156ECA4D7A39DDCCA953649EE5D44A5FB8260D5B3E0575D06
+// LINT_TAG B11EB74E306369963B37AD948AFC2D5EE31606EADFB0014E9AD0C971AC958F55
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -1015,7 +1015,7 @@ public class FailureModeEffectsService extends BaseDAO {
                         setEscalationFields(typeHist, fmeRecord);
                     }
                     failureModeEffectsDAO.updateFmeRecord(session, fmeRecord);
-                    updateActionHistory(session, fmeRecord, fmeRecord.getBusinessUnit(), fmeRecord.getFmeWhoResp(), nextStatus,
+                    updateActionHistory(session, fmeRecord, fmeRecord.getBusinessUnit(), userInfo.getLoginId(), nextStatus,
                             currentStatus, req.getReassignCommentText(), req.getReassignCommentAttachmentGrp());
                     session.flush();
                     notificationTemplateService.sendFmeSubscriptionEmailsWhileProcessing(fmeRecord, "", nextStatus, emailSentToLogins); //TODO: Add notification template support
@@ -1185,7 +1185,7 @@ public class FailureModeEffectsService extends BaseDAO {
                 populateReassignFieldsAndSendEmail(fmeRecord, typeHist, req.getNewFmeWhoResp(), req.getCcLoginId(),
                         req.getReassignCommentText(), true, false, fmeApprList);
                 failureModeEffectsDAO.updateFmeRecord(session, fmeRecord);
-                updateActionHistory(session, fmeRecord, fmeRecord.getBusinessUnit(), fmeRecord.getFmeWhoResp(), fmeRecord.getFmeStatus(),
+                updateActionHistory(session, fmeRecord, fmeRecord.getBusinessUnit(), userInfo.getLoginId(), fmeRecord.getFmeStatus(),
                         fmeRecord.getFmeStatus(), req.getReassignCommentText(), 0L);
                 session.flush();
 
