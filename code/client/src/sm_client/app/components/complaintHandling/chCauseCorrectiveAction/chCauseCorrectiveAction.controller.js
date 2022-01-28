@@ -1418,7 +1418,7 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
     }
 
     userCanEditCauseCorrective() {
-        return this.userData.menuAccessMap.userCanViewCCA && this.userData.menuAccessMap.userCanViewCCA.accessType == 'E';
+        return this.userData.menuAccessMap.CHtsCause503 && this.userData.menuAccessMap.CHtsCause503.accessType == 'E';
     }
 }
 
