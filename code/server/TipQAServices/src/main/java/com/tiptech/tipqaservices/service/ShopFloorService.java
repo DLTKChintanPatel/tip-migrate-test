@@ -1,4 +1,4 @@
-// LINT_TAG 7CBE1AE208919041DA5DE43F538B18F622611389AB5086F36C4F213DD238F839
+// LINT_TAG 793BA1CEE01AF8BAB7CCF224B1203687F56A5E9E0B27199267F05E02498B21C5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -229,6 +229,7 @@ import com.tiptech.tipqaservices.dto.DataSegmentOverrideRequestDTO;
 import com.tiptech.tipqaservices.dto.DataSegmentOverrideResponseDTO;
 import com.tiptech.tipqaservices.dto.DeleteSpecificInstructionRequestDTO;
 import com.tiptech.tipqaservices.dto.EnableCustomDataCaptureRequestDTO;
+import com.tiptech.tipqaservices.dto.ExternalClockResponseDTO;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataForSnRequestDTO;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataForSnResponseDTO;
 import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsRequestDTO;
@@ -7311,8 +7312,11 @@ public class ShopFloorService {
             }
         }
         if ("T".equals(businessUnitObj.getgBusinessUnitExt().getSendLaborChargingDataExt())) {
-            String msg = sendDataToExternalAPI(current);
-            response.setMessage(msg);
+            ExternalClockResponseDTO clockResponse = sendDataToExternalAPI(current);
+            if(clockResponse.getExternalClockData() != null && !"T".equals(clockResponse.getExternalClockData().getEventOffline())) {
+                //Display the error to the user only if Event is not offline. This will also fail clock on/off on the screen
+                response.setMessage(clockResponse.getMessage());
+            }
         }
         return response;
     }
@@ -7321,14 +7325,16 @@ public class ShopFloorService {
      * This function will push the clock data to external API - SFT Integration.
      * List<Long> current - This function sends all previously failed data to external API. However, we only need to show the error related to current clock in/out transaction to the user on screen. This parameter contains the primary key of all current clock in/out transaction
      */
-    private String sendDataToExternalAPI(List<Long> current) {
+    private ExternalClockResponseDTO sendDataToExternalAPI(List<Long> current) {
+        ExternalClockResponseDTO responseObj = new ExternalClockResponseDTO();
         String errorMsg = "";
         GBusinessUnit buObject = businessUnitDAO.getGBusinessUnit(userInfo.getBusinessUnit());
 
         //Get all clock data in the order they were inserted
         List<ExternalClockData> clockDataList = sfeClockDAO.getExternalClockDataOffline(userInfo.getBusinessUnit());
-        try {
-            for (ExternalClockData data : clockDataList) {
+
+        for (ExternalClockData data : clockDataList) {
+            try {
                 //LOGIN API BEGIN
                 //1. Get session token
                 URL loginUrl = new URL(buObject.getgBusinessUnitExt().getSftApiBaseUrl() + "/IHTTPLCE/REST/login"); //https://avionics.demo.kronos.com/IHTTPLCE/REST/login
@@ -7427,6 +7433,11 @@ public class ShopFloorService {
                                         errorMsg += error.get("message") + "\n";
                                     }
                                 }
+                                if("I".equals(data.getTransactType())) {
+                                    //If we receive any validation error from API and if the record Transaction Type is "Clock In", immediately mark the record as Clocked Out since we are not going to process this record again.
+                                    //This should also prevent this record from showing under "Clocked In" transaction list
+                                    data.setClockedOut("T");
+                                }
                             }
                             data.setEventOffline("F");
                             data.setRStatus("I");
@@ -7466,12 +7477,26 @@ public class ShopFloorService {
                     data.setEventOffline("T");
                     sfeClockDAO.saveOrUpdate(data);
                 }
+            } catch (Exception e) {
+                if(current.contains(data.getExternalClockDataPk())) {
+                    //Return the error only for current transaction
+                    errorMsg = e.getMessage();
+                }
+                logger.error("External Clock API Call Error: " + errorMsg, e);
+                //If we come here than chances are external system is offline
+                data.setEventOffline("T");
+                sfeClockDAO.saveOrUpdate(data);
+            } finally {
+                if(current.contains(data.getExternalClockDataPk())) {
+                    //Return the response only for current transaction
+                    responseObj.setExternalClockData(data);
+                    if(!StringHelper.isNullorEmpty(errorMsg)) {
+                        responseObj.setMessage("External Clock API Call Error: "+errorMsg);
+                    }
+                }
             }
-        } catch (Exception e) {
-            errorMsg = e.getMessage();
-            logger.error("External Clock API Call Error: " + errorMsg, e);
         }
-        return (StringHelper.isNullorEmpty(errorMsg) ? errorMsg : "External Clock API Call Error: "+errorMsg);
+        return responseObj;
     }
 
     private String prepareLoginPayloadJsonString(String username, String password) {
@@ -7564,8 +7589,13 @@ public class ShopFloorService {
         if ("T".equals(businessUnit.getgBusinessUnitExt().getSendLaborChargingDataExt())) {
             List<Long> current = new ArrayList<>();
             current.add(extClock.getExternalClockDataPk());
-            String msg = sendDataToExternalAPI(current);
-            return msg;
+            ExternalClockResponseDTO clockResponse = sendDataToExternalAPI(current);
+            if (StringHelper.isNullorEmpty(clockResponse.getMessage()) && clockResponse.getExternalClockData() != null && !"T".equals(clockResponse.getExternalClockData().getEventOffline())) {
+                //Display the error to the user only if Event is not offline. This will also fail clock on/off on the screen
+                return clockResponse.getMessage();
+            } else {
+                return null;
+            }
         } else {
             return null;
         }
