@@ -2263,12 +2263,13 @@ class TetsInspectionCreateController extends TestInspectController {
         if (this.dataObject.workOrder) {
             if (!this.workOrderList) {
                 let params = {
-                    "businessUnit": this.userData.businessUnit
+                    "businessUnit": this.userData.businessUnit,
+                    "workOrder": this.dataObject.workOrder
                 };
                 this.dataService.findWorkOrderList(params)
                     .then(data => {
                         if (data.data.message) {
-                            this.validationWarningMessage = data.data.message;
+                            this.validationWarningMessage =  this.vari[0].data.data.message;
                             this.dataObject.workOrder = null;
                             angular.element('#validationWarningMess').modal('show');
                         } else {
