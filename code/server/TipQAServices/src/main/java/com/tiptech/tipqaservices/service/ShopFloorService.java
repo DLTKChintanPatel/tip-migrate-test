@@ -1,4 +1,4 @@
-// LINT_TAG 793BA1CEE01AF8BAB7CCF224B1203687F56A5E9E0B27199267F05E02498B21C5
+// LINT_TAG 2100A8B3244CE7C859B2FD71B77BCD92A8BCE7FA0A4E9E312D34427DB7150FBC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7581,7 +7581,6 @@ public class ShopFloorService {
         extClock.setBuTimeZone(businessUnitDAO.getBuTimeZone(businessUnit));
         if ("O".equals(sfeClock.getTransactType()) && !isNull(alreadyClockedIn)) {
             alreadyClockedIn.setClockedOut("T");
-            alreadyClockedIn.setRStatus("I");
             sfeClockDAO.saveOrUpdate(alreadyClockedIn);
         }
         sfeClockDAO.saveOrUpdate(extClock);
@@ -7590,7 +7589,7 @@ public class ShopFloorService {
             List<Long> current = new ArrayList<>();
             current.add(extClock.getExternalClockDataPk());
             ExternalClockResponseDTO clockResponse = sendDataToExternalAPI(current);
-            if (StringHelper.isNullorEmpty(clockResponse.getMessage()) && clockResponse.getExternalClockData() != null && !"T".equals(clockResponse.getExternalClockData().getEventOffline())) {
+            if (!StringHelper.isNullorEmpty(clockResponse.getMessage()) && clockResponse.getExternalClockData() != null && !"T".equals(clockResponse.getExternalClockData().getEventOffline())) {
                 //Display the error to the user only if Event is not offline. This will also fail clock on/off on the screen
                 return clockResponse.getMessage();
             } else {
