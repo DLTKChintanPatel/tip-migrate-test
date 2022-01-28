@@ -90,7 +90,7 @@ REM add_scripts_here
 -- manually reviewed / edited before being used (if required).
 -- @MsSql_Schema_setup.sql
 @DELTEKUSER.sql
-@mDELTEK_INDEX_v71.SQL
+@mDELTEK_INDEX_v8x.SQL
 @TIPQA_RI_ROUTINGS.sql
 @Collation_Conversion.sql
 @TIPQA_VIEW.sql
