@@ -2125,13 +2125,17 @@ public class ShopFloorService {
             AcIdsBum acIdsBum = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(loginId, busUnit);
             newClock.setWorkShift(acIdsBum.getWorkShift());
 
+            /** Niraj - Where is the parameter check and we need to call external clock only if the parameter is true. */
             String externalApiError = saveInExternalClock(newClock);
 
+            /** TIPQA Logic continues below, if there are no errors*/
             if (StringHelper.isNullorEmpty(externalApiError)) {
                 sfeClockDAO.saveSfeClockRecord(newClock);
                 response.setSuccess(true);
                 UpdateWorkOrderOperationStepsRequestDTO stepRec = request.getgWorkOrderStep();
-                if(request.getSfeClock().getTransactType().equals("I") && stepRec != null && ("W".equals(stepRec.getOperationStatus()) || "A".equals(stepRec.getOperationStatus()))){
+                if ( request.getSfeClock().getTransactType().equals("I") &&
+                        stepRec != null &&
+                        ("W".equals(stepRec.getOperationStatus()) || "A".equals(stepRec.getOperationStatus()))) {
                     stepRec.setOperationStatus("S");
                     isSuccessWoSteps = workOrderDAO.startOperationStep(stepRec, session);
                     if ( isSuccessWoSteps ) {
@@ -2154,6 +2158,7 @@ public class ShopFloorService {
                 response.setMessage(externalApiError);
             }
         } catch ( Exception e ) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
             if ( tx != null ) {
                 tx.rollback();
             }
@@ -2163,6 +2168,7 @@ public class ShopFloorService {
         }
         return response;
     }
+
 
     public SfeClockOnOffResponseDTO saveMultiClockOffRecords( SaveClockOffRequestDTO request ) throws Exception {
         SfeClockOnOffResponseDTO response = new SfeClockOnOffResponseDTO();
@@ -2178,6 +2184,7 @@ public class ShopFloorService {
                     response.setMessage( "ALREADY_CLOCKED_ON" );
                     return response;
                 }
+                /** Niraj - Parameter ??*/
                 String externalApiError = saveInExternalClock(newSfeClock);
                 if (StringHelper.isNullorEmpty(externalApiError)) {
                     newSfeClock.setSfeClockPk(0);
@@ -7311,12 +7318,14 @@ public class ShopFloorService {
         return response;
     }
 
-    /*
-    This function will push the clock data to external API
+    /**
+     * This function will push the clock data to external API - SFT Integration.
+     * List<Long> current - Niraj --> Explain the parameter
      */
     private String sendDataToExternalAPI(List<Long> current) {
         String errorMsg = "";
         GBusinessUnit buObject = businessUnitDAO.getGBusinessUnit(userInfo.getBusinessUnit());
+
         //Get all clock data in the order they were inserted
         List<ExternalClockData> clockDataList = sfeClockDAO.getExternalClockDataOffline(userInfo.getBusinessUnit());
         try {
@@ -7365,6 +7374,7 @@ public class ShopFloorService {
                     JsonNode responseJson = JsonHelper.stringToJSON(response);
                     ArrayNode errorDetail = (ArrayNode) responseJson.get("errorDetail");
                     if (errorDetail != null) {
+                        logger.debug("7377 - Preparing to display the error message for Clock in action. "+response.toString() );
                         //Display error message only for current clock on/in
                         if(current.contains(data.getExternalClockDataPk())) {
                             for (JsonNode error : errorDetail) {
@@ -7405,11 +7415,14 @@ public class ShopFloorService {
                             while ((responseLine = bufferedReader.readLine()) != null) {
                                 response.append(responseLine.trim());
                             }
+                            logger.trace("7417 - The external clock data API response is : " + response.toString());
                             JsonNode responseJson = JsonHelper.stringToJSON(response.toString());
                             ArrayNode errorDetail = (ArrayNode) responseJson.get("errorDetail");
                             //If there is any error then display it to the user but mark the record as inactive
+                            logger.debug("Marking the errored record as inactive");
                             if (errorDetail != null) {
                                 //Display error message only for current clock on/in
+                                logger.debug("7422 - Preparing to display the error message for Clock in action. "+response.toString() );
                                 if(current.contains(data.getExternalClockDataPk())) {
                                     for (JsonNode error : errorDetail) {
                                         errorMsg += error.get("message") + "\n";
@@ -7417,11 +7430,12 @@ public class ShopFloorService {
                                 }
                             }
                             data.setEventOffline("F");
-                            data.setRStatus("I");
+                            data.setRStatus("I");   //Niraj - Why is this not inside the IF block. Check Comment on line:7420
                         }
                         sfeClockDAO.saveOrUpdate(data);
                     } else {
                         //If we are here that means our request did not reach the server hence mark the record as Event Offline
+                        logger.debug("External clock data API is offline");
                         InputStream stream = con.getErrorStream();
                         if (stream == null) {
                             stream = con.getInputStream();
@@ -7432,9 +7446,11 @@ public class ShopFloorService {
                             response = scanner.next();
                         }
                         JsonNode responseJson = JsonHelper.stringToJSON(response);
+                        logger.trace("7446 - The external clock data API response is : " + response);
                         ArrayNode errorDetail = (ArrayNode) responseJson.get("errorDetail");
                         if (errorDetail != null) {
                             //Display error message only for current clock on/in
+                            logger.debug("7450 - Preparing to display the error message for Clock in action");
                             if (current.contains(data.getExternalClockDataPk())) {
                                 for (JsonNode error : errorDetail) {
                                     errorMsg += error.get("message") + "\n";
@@ -7447,15 +7463,16 @@ public class ShopFloorService {
                     con.disconnect();
                 } else {
                     //If there is issue in configuration, set eventoffline to T
+                    logger.debug("Configuration issue detected in the external API recipient. Setting offline to True");
                     data.setEventOffline("T");
                     sfeClockDAO.saveOrUpdate(data);
                 }
             }
         } catch (Exception e) {
             errorMsg = e.getMessage();
-            logger.error("External Clock API Call Error: " + errorMsg);
+            logger.error("External Clock API Call Error: " + errorMsg, e);
         }
-        return StringHelper.isNullorEmpty(errorMsg) ? errorMsg : "External Clock API Call Error: "+errorMsg;
+        return (StringHelper.isNullorEmpty(errorMsg) ? errorMsg : "External Clock API Call Error: "+errorMsg);
     }
 
     private String prepareLoginPayloadJsonString(String username, String password) {
@@ -7468,11 +7485,18 @@ public class ShopFloorService {
         return payloadJson.toString();
     }
 
+    /**
+     *
+     * Niraj - Explain
+     * @param data
+     * @return
+     */
     private String preparePayloadJsonString(ExternalClockData data) {
         ObjectMapper mapper = new ObjectMapper();
         ObjectNode payloadJson = mapper.createObjectNode();
         ObjectNode action = mapper.createObjectNode();
         action.put("personNum", data.getLoginid());
+        /** Niraj - What are the different Event Types and What does it mean */
         if ("I".equals(data.getTransactType())) {
             action.put("eventStage", "S");
         } else {
@@ -7488,7 +7512,9 @@ public class ShopFloorService {
 
         SimpleDateFormat df = new SimpleDateFormat("yyyyMMddHHmmss");
         String date = df.format(data.getClockInOutTime());
+        /** Niraj - Explain why the Zeroes are being added and that its specific to Kronos/SFT*/
         action.put("timestamp", date+"-0000");
+        /** Niraj - What happened to timezone and why arent we sending Kronos/SFT*/
         //action.put("timezone", "UTC");
 
         action.put("laborType", data.getLaborType());
@@ -7505,13 +7531,18 @@ public class ShopFloorService {
         return payloadJson.toString();
     }
 
+    /**
+     * Niraj - Pleease provide JAVA Doc comments.
+     * @param sfeClock
+     * @return
+     */
     private String saveInExternalClock(SfeClock sfeClock) {
         ExternalClockData alreadyClockedIn = sfeClockDAO.getExternalClockedInData(
                 sfeClock.getLoginid(),
                 sfeClock.getBusinessUnit(),
                 sfeClock.getWorkOrder(),
                 sfeClock.getStepOrder(),
-                "L"
+                "L" //Explain the different types of time charge type and its values
         );
         if (("I".equals(sfeClock.getTransactType()) && !isNull(alreadyClockedIn))
                 || ("O".equals(sfeClock.getTransactType()) && !isNull(alreadyClockedIn) && "T".equals(alreadyClockedIn.getClockedOut()))) {
@@ -7532,6 +7563,7 @@ public class ShopFloorService {
             sfeClockDAO.saveOrUpdate(alreadyClockedIn);
         }
         sfeClockDAO.saveOrUpdate(extClock);
+
 
         if ("T".equals(businessUnit.getgBusinessUnitExt().getSendLaborChargingDataExt())) {
             List<Long> current = new ArrayList<>();
