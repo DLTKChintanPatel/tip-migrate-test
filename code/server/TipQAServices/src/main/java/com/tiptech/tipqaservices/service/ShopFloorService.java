@@ -1,4 +1,4 @@
-// LINT_TAG 64B139BB589097C2C95B03589F64448D68D3DB52F9481450909A2730EB6B3C6D
+// LINT_TAG 532EB6591C946E905AF96F6A72ACF91A0A39089066B5F745D5EA0E5C7CFFDA87
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7311,12 +7311,17 @@ public class ShopFloorService {
         return response;
     }
 
+    /*
+    This function will push the clock data to external API
+     */
     private String sendDataToExternalAPI(List<Long> current) {
         String errorMsg = "";
         GBusinessUnit buObject = businessUnitDAO.getGBusinessUnit(userInfo.getBusinessUnit());
+        //Get all clock data in the order they were inserted
         List<ExternalClockData> clockDataList = sfeClockDAO.getExternalClockDataOffline(userInfo.getBusinessUnit());
         try {
             for (ExternalClockData data : clockDataList) {
+                //LOGIN API BEGIN
                 //1. Get session token
                 URL loginUrl = new URL(buObject.getgBusinessUnitExt().getSftApiBaseUrl() + "/IHTTPLCE/REST/login"); //https://avionics.demo.kronos.com/IHTTPLCE/REST/login
                 HttpURLConnection authConnection = (HttpURLConnection)loginUrl.openConnection();
@@ -7328,6 +7333,7 @@ public class ShopFloorService {
                 authConnection.setDoOutput(true);
 
                 String authPayloadJson = prepareLoginPayloadJsonString(buObject.getgBusinessUnitExt().getSftUsername(), buObject.getgBusinessUnitExt().getSftPassword());
+                //write the payload in outputstream
                 try (OutputStream os = authConnection.getOutputStream()) {
                     byte[] input = authPayloadJson.getBytes("utf-8");
                     os.write(input, 0, input.length);
@@ -7335,6 +7341,7 @@ public class ShopFloorService {
                 String sessionToken = null;
                 int loginResponseCode = authConnection.getResponseCode();
                 if (loginResponseCode == 200) {
+                    //If we do not get any error then extract the session token from response
                     try (BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(authConnection.getInputStream(), "utf-8"))) {
                         String responseLine = null;
                         StringBuilder response = new StringBuilder();
@@ -7345,6 +7352,7 @@ public class ShopFloorService {
                         sessionToken = responseJson.get("sessionToken") + "";
                     }
                 } else {
+                    //If we get any error then fail
                     InputStream stream = authConnection.getErrorStream();
                     if (stream == null) {
                         stream = authConnection.getInputStream();
@@ -7365,7 +7373,7 @@ public class ShopFloorService {
                         }
                     }
                 }
-
+                //LOGIN API ENDS
                 if(sessionToken != null) {
                     //2. Use the session token
                     URL url = new URL(buObject.getgBusinessUnitExt().getSftApiBaseUrl() + "/IHTTPLCE/REST/import?logical_name=TIP_SFE_ACTION_IMPORT&import_name=TIPSFEjson&show_success_details=true");
@@ -7383,6 +7391,7 @@ public class ShopFloorService {
 
 
                     String payloadJsonString = preparePayloadJsonString(data);
+                    //write the payload in output stream
                     try (OutputStream os = con.getOutputStream()) {
                         byte[] input = payloadJsonString.getBytes("utf-8");
                         os.write(input, 0, input.length);
@@ -7398,6 +7407,7 @@ public class ShopFloorService {
                             }
                             JsonNode responseJson = JsonHelper.stringToJSON(response.toString());
                             ArrayNode errorDetail = (ArrayNode) responseJson.get("errorDetail");
+                            //If there is any error then display it to the user but mark the record as inactive
                             if (errorDetail != null) {
                                 //Display error message only for current clock on/in
                                 if(current.contains(data.getExternalClockDataPk())) {
@@ -7411,6 +7421,7 @@ public class ShopFloorService {
                         }
                         sfeClockDAO.saveOrUpdate(data);
                     } else {
+                        //If we are here that means our request did not reach the server hence mark the record as Event Offline
                         InputStream stream = con.getErrorStream();
                         if (stream == null) {
                             stream = con.getInputStream();
@@ -7431,6 +7442,7 @@ public class ShopFloorService {
                             }
                         }
                         data.setEventOffline("T");
+                        sfeClockDAO.saveOrUpdate(data);
                     }
                     con.disconnect();
                 } else {
