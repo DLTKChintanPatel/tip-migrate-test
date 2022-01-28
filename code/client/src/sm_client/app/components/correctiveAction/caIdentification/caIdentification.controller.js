@@ -1584,7 +1584,7 @@ class CaIdentificationController extends CorrectiveActionController {
 
     updatefracasIdentifierList() {
         let self = this;
-        if (this.caType.validateFracasIdentifier != 'V') {
+        if (this.caType && this.caType.validateFracasIdentifier && this.caType.validateFracasIdentifier != 'V') {
             this.caRecord.fracasIdentifierList = [ "" ];
         } else {
             this.caRecord.fracasIdentifierList = [];

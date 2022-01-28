@@ -512,7 +512,7 @@ class CaFollowUpController extends CorrectiveActionController {
                 "isReadOnly":              false,
                 "dataSourceName":          "caRecord",
                 "bindValue":               "pcaEffectivityVerified",
-                "isRequired":              this.caType.effectiveness === 'T' && this.caType.typeStyle === 'T',
+                "isRequired":              this.caType && this.caType.effectiveness === 'T' && this.caType.typeStyle === 'T',
                 "drawRedBorder":           false,
                 "ngChangeEventName":       "setResetPca",
                 "isLockIconVisible":       false,

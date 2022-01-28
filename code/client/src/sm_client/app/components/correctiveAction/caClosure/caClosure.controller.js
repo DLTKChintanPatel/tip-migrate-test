@@ -254,7 +254,7 @@ class CaClosureController extends CorrectiveActionController {
                 "isReadOnly":              false,
                 "dataSourceName":          "caRecord",
                 "bindValue":               "effectVerified",
-                "isRequired":              this.caType.effectiveness === 'T',
+                "isRequired":              this.caType && this.caType.effectiveness === 'T',
                 "drawRedBorder":           false,
                 "ngChangeEventName":       "setResetEffectiveness",
                 "isLockIconVisible":       false,

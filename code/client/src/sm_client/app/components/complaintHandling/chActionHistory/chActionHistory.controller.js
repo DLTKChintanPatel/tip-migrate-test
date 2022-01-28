@@ -62,25 +62,29 @@ class ChActionHistoryController extends ComplaintHandlingController {
 
     loadData () {
         this.screenIsViewOnly = true;
-        this.checkRecordLockStatus(this.domain.selectedListRow.chsn);
-        this.getActionHistoryAttachmentSetting();
-        if ( this.domain.selectedListRow ) {
-            let params = {
-                "chsn":         this.domain.selectedListRow.chsn,
-                "businessUnit": this.userData.businessUnit
-            };
-            this.chActionHistoryService.getActionHistoryList( params ).then( data =>{
-                if ( data.message ) {
-                    this.warningMessage = data.message;
-                    angular.element( "#warningMessChAction" ).modal( "show" );
-                } else {
-                    if ( data.chActionHistoryList ) {
-                        this.chActionHistoryData = data.chActionHistoryList;
+        if(this.domain && this.domain.selectedListRow && this.domain.selectedListRow.chsn) {
+            this.checkRecordLockStatus(this.domain.selectedListRow.chsn);
+            this.getActionHistoryAttachmentSetting();
+            if ( this.domain.selectedListRow ) {
+                let params = {
+                    "chsn":         this.domain.selectedListRow.chsn,
+                    "businessUnit": this.userData.businessUnit
+                };
+                this.chActionHistoryService.getActionHistoryList( params ).then( data =>{
+                    if ( data.message ) {
+                        this.warningMessage = data.message;
+                        angular.element( "#warningMessChAction" ).modal( "show" );
                     } else {
-                        this.chActionHistoryData = [];
+                        if ( data.chActionHistoryList ) {
+                            this.chActionHistoryData = data.chActionHistoryList;
+                        } else {
+                            this.chActionHistoryData = [];
+                        }
                     }
-                }
-            } );
+                } );
+            }
+        } else {
+            this.chActionHistoryData = [];
         }
     }
 
