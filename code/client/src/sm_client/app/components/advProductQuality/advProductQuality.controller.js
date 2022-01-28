@@ -1,4 +1,4 @@
-// LINT_TAG 8B1906563B663E2E9481DD74144C97A2C6F06F89A8F63E4FAE95FE8EBEB627CC
+// LINT_TAG D068D292199542EA688161A256AE3AA21DC8E1D981F43A4FA243AE8BD3013572
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1013,6 +1013,9 @@ class AdvProductQualityController extends ComponentController {
     }
 
     saveDataCompleted(apqData, apqListRow, insertNewRecord, unlock = true) {
+        if (unlock) {
+            this.unlockApq(this.domain.getApqRecord().apqsn, true);
+        }
         this.resetEditFlags();
         if (!this.objectIsEmpty(apqData)) {
             this.setApqDataInScreen(apqData);
@@ -1022,9 +1025,6 @@ class AdvProductQualityController extends ComponentController {
                 this.insertRecordIntoGrid(apqListRow);
             }
             this.updateSelectedListRow(apqListRow);
-        }
-        if (unlock) {
-            this.unlockApq(this.domain.getApqRecord().apqsn, true);
         }
     }
 
