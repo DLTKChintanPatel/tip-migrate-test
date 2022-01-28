@@ -2076,6 +2076,7 @@ class IpInspectInspectController extends IpInspectController {
                         }
                     }
                     this.domain.setFlagChange(false);
+                    this.unlockIP( false );
                     this.resetSaveChecks();
                     super.ipDataWasSaved();
                     this.isInAutoAcceptMode = false;
