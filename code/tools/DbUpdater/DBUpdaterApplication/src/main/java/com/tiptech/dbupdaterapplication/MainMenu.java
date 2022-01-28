@@ -1,4 +1,4 @@
-// LINT_TAG 8ECB02FA8F6B3286F342B94D3B717CC93AC168A390D4C1CFC7F8C75774F31540
+// LINT_TAG 82BEB0A6742CC15419C4BA02FF6DAF43E4331E9876D84CA1F22A2C56C953377E
 package com.tiptech.dbupdaterapplication;
 
 import javax.swing.AbstractButton;
@@ -374,14 +374,7 @@ public class MainMenu extends JFrame {
 					continue;
 				}
                 if("Build-Number".equalsIgnoreCase(splittedLine[0])) {
-                    String currentVersion = splittedLine[1];
-                    if(currentVersion != null) {
-                        int indexOfTipWeb = currentVersion.indexOf("-TIPWEB");
-                        int endIndex = indexOfTipWeb + ((currentVersion.charAt(indexOfTipWeb + 10) == '.') ? 13 : 10);
-                        currentVersion = currentVersion.substring(0, endIndex); // endIndex is exclusive
-                        currentVersion = currentVersion.replaceAll("-TIPWEB", "");
-                    }
-                    return currentVersion;
+                    return extractCurretnVersionFromBuildNumber(splittedLine[1]);
                 }
             }
             return  null;
@@ -390,6 +383,26 @@ public class MainMenu extends JFrame {
             Log.appendLog("Error occurred while checking TIPQA version from the application directory", e);
             return  null;
         }
+    }
+
+    private String extractCurretnVersionFromBuildNumber(String buildNumber) {
+        if(buildNumber != null) {
+            int indexOfTipWeb = buildNumber.indexOf("-TIPWEB");
+            //10 has been used considering 7 chars for "TIPWEB" string, then a dot(.)
+            //and then 2 chars for the version number and after that there will either be a dot(.) for any subversion
+            //or any other string if no subversion is available
+            int baseIndexToFindOutTheVersion = indexOfTipWeb + 10;
+            int indexExtension = 10;
+            if(baseIndexToFindOutTheVersion < buildNumber.length() && buildNumber.charAt(baseIndexToFindOutTheVersion) == '.') {
+                //we have a sub-version available, need to include them also in the current version
+                //3 chars mean a dot followed by 2 digit sub-version
+                indexExtension += 3;
+            }
+            int endIndex = indexOfTipWeb + indexExtension;
+            buildNumber = buildNumber.substring(0, endIndex); // endIndex is exclusive
+            buildNumber = buildNumber.replaceAll("-TIPWEB", "");
+        }
+        return buildNumber;
     }
 
     private boolean warnUserAboutDirectoryChange() {
