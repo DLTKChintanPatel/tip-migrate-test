@@ -1,4 +1,4 @@
-// LINT_TAG 68382297160EF63688F570F0763B216C797AC45848DC42C6C69F8013C0FCCA5A
+// LINT_TAG C4126E3B2DC650F7AA195BE66FEFF0141B04F8E7D6EEEB02C9900CB3F9BA4A36
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1584,7 +1584,7 @@ class CaIdentificationController extends CorrectiveActionController {
 
     updatefracasIdentifierList() {
         let self = this;
-        if (this.caType.validateFracasIdentifier != 'V') {
+        if (this.caType && this.caType.validateFracasIdentifier != 'V') {
             this.caRecord.fracasIdentifierList = [ "" ];
         } else {
             this.caRecord.fracasIdentifierList = [];
@@ -2301,7 +2301,7 @@ class CaIdentificationController extends CorrectiveActionController {
                     this.setIsStatusViewOnly(true);
                     this.uiConfigSetup(); //Only for CaType maintenance
                 } else if (this.caRecord) {
-                    if (!this.caRecord.caStatus.match(/^(NEW|NA)$/)) {
+                    if (this.caRecord.caStatus && !this.caRecord.caStatus.match(/^(NEW|NA)$/)) {
                         this.setScreenViewOnly();
                     }
                     // rjw: following NC pattern as we will be layering in other things like edit without reversing soon

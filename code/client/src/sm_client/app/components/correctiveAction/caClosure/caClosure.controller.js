@@ -1,4 +1,4 @@
-// LINT_TAG 18F3702C66816FA2DF66D30D0BBFE72E15A5CF8B5341BA3777A8F635CBB24677
+// LINT_TAG 4B294CC3A2D831A7928EA1031A9611B49F7BBA8A12EC8CD946F520136AB63071
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -254,7 +254,7 @@ class CaClosureController extends CorrectiveActionController {
                 "isReadOnly":              false,
                 "dataSourceName":          "caRecord",
                 "bindValue":               "effectVerified",
-                "isRequired":              this.caType.effectiveness === 'T',
+                "isRequired":              this.caType && this.caType.effectiveness === 'T',
                 "drawRedBorder":           false,
                 "ngChangeEventName":       "setResetEffectiveness",
                 "isLockIconVisible":       false,
@@ -322,7 +322,7 @@ class CaClosureController extends CorrectiveActionController {
                 "dataSourceName":          "caRecord",
                 "attachmentSettingsName":  "effectivenessAttachSettings",
                 "attachmentSaveEventName": "saveEffectivenessAttachments",
-                "isRequired":              this.caType.mustEnterEffectivenessText === 'T' && this.caType.effectiveness === 'T',
+                "isRequired":              this.caType && this.caType.mustEnterEffectivenessText === 'T' && this.caType.effectiveness === 'T',
                 "drawRedBorder":           false,
                 "ngChangeEventName":       "updateEffectivenessText",
                 "bindValue":               "effectivenessText",
