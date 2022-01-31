@@ -6380,6 +6380,10 @@ class DataService {
         return this.doPut("getAllBusinessUnitObjList");
     }
 
+    getDmViewerBusinessUnitObjList(params) {
+        return this.doPut("getDmViewerBusinessUnitObjList", params);
+    }
+
     saveOrUpdateBusinessUnit(params) {
         return this.doPut("saveOrUpdateBusinessUnit", params);
     }
