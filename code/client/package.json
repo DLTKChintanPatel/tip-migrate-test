@@ -130,7 +130,6 @@
       "font-awesome": "npm:font-awesome@^4.5.0",
       "graceful-fs": "npm:graceful-fs@^4.1.15",
       "gsklee/ngStorage": "github:gsklee/ngStorage@^0.3.10",
-      "hlog": "github:hiramsoft/es6-logger@^0.0.3",
       "jquery": "github:components/jquery@^2.1.4",
       "jquery-ui-dist": "npm:jquery-ui-dist@^1.12.1",
       "jquery/globalize": "github:globalizejs/globalize@0.1.1",
