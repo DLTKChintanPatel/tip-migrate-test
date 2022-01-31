@@ -1,4 +1,4 @@
-// LINT_TAG 405CF6398DC8DE03FEE057807D07AEB91563A4C97048ED9E9397EAA822B1F37E
+// LINT_TAG EC82B04CFD00EBE3152AF2169B9ACFB7BE97D51CE94448BCD89A0F8F21833B29
 'use strict';
 import {
     cloneDeep,
@@ -695,6 +695,19 @@ class NotificationTemplateFindFormController {
                 { 'displayKey': 'Time Lapse Warning', 'displayValue': 'Time Lapse Warning' },
                 { 'displayKey': 'Work Center', 'displayValue': 'Work Center' },
                 { 'displayKey': 'Work Order', 'displayValue': 'Work Order' }
+            ];
+        }
+
+        if (moduleType == 'OPERATION_CODE') {
+            return [
+                { 'displayKey': 'WORK_ORDER', 'displayValue': 'Work Order' },
+                { 'displayKey': 'OPERATION_CODE', 'displayValue': 'Operation Code' },
+                { 'displayKey': 'STEP_ORDER', 'displayValue': 'Step Order' },
+                { 'displayKey': 'SUB_STEP_ORDER', 'displayValue': 'Sub Step Order' },
+                { 'displayKey': 'WORK_CENTER', 'displayValue': 'Work Center' },
+                { 'displayKey': 'OPERATION_STATUS', 'displayValue': 'Operation Status' },
+                { 'displayKey': 'PART_NUMBER', 'displayValue': 'Part Number' },
+                { 'displayKey': 'APPROVAL_GROUP', 'displayValue': 'Approval Group' }
             ];
         }
 

@@ -93,7 +93,54 @@
                                     <label>{{vm.vari[0].APPROVAL_GROUP }}</label>
                                     <input type="text" id="approvalGroupField" maxlength="8" ng-model="vm.operationRecord.approvalGroup" class="form-control" name="approvalGroupField"
                                     ng-disabled="vm.disableSfeOpWitnessRequired() || vm.operationRecord.reqSfeWitness === 'N'" capitalize="true" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].APPROVAL_GROUP, 'Approval_Group', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:12')" />
-                                    <span ng-disabled="vm.disableSfeOpWitnessRequired() || vm.operationRecord.reqSfeWitness === 'N'" ng-click="vm.openApprovalGroupFindForm()" style="pointer-events: auto; cursor: pointer; left: calc(100% - 46px); top: 25px" class="form-control-feedback">
+                                    <span ng-disabled="vm.disableSfeOpWitnessRequired() || vm.operationRecord.reqSfeWitness === 'N'" 
+                                        ng-click="vm.openApprovalGroupFindForm('approvalGroup')" class="form-control-feedback"
+                                        style="pointer-events: auto; cursor: pointer; left: calc(100% - 46px); top: 25px" >
+                                        <i class="fa fa-ellipsis-v"></i>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <label>{{vm.vari[0].WITNESS_EMAIL_TEMPLATE }}</label>
+                                    <input type="text" id="witnessEmailTemplt" maxlength="100" ng-model="vm.operationRecord.witnessEmailTemplt" 
+                                    class="form-control" name="witnessEmailTemplt" ng-change="vm.dataModified()" 
+                                     />
+                                    <span class="form-control-feedback" style="pointer-events: auto; cursor: pointer; left: calc(100% - 46px); top: 25px"
+                                        
+                                        ng-click="vm.openNotificationTemplateFind('witnessEmailTemplt')" >
+                                        <i class="fa fa-ellipsis-v"></i>
+                                    </span>
+                                </div>
+                            </div>
+                    </fieldset>
+                </div>
+                <div>
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].OPERATION_WITNESS}}">{{vm.vari[0].INSPECTION_ASSIGNMENT_NOTIFICATION}}</legend>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <label>{{vm.vari[0].APPROVAL_GROUP }}</label>
+                                    <input type="text" id="inspectApprovalGrp" maxlength="8" 
+                                    ng-model="vm.operationRecord.inspectApprovalGrp" class="form-control" name="inspectApprovalGrp"
+                                    ng-disabled="vm.disableInspectAssignmentGrpBox()" capitalize="true" ng-change="vm.dataModified()" />
+                                    <span class="form-control-feedback" style="pointer-events: auto; cursor: pointer; left: calc(100% - 46px); top: 25px"
+                                        ng-disabled="vm.disableInspectAssignmentGrpBox()" 
+                                        ng-click="vm.openApprovalGroupFindForm('inspectApprovalGrp')" >
+                                        <i class="fa fa-ellipsis-v"></i>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <label>{{vm.vari[0].INSPECTION_EMAIL_TEMPLATE }}</label>
+                                    <input type="text" id="inspectEmailTemplt" maxlength="100" class="form-control"
+                                        ng-disabled="vm.disableInspectAssignmentGrpBox()" 
+                                        ng-model="vm.operationRecord.inspectEmailTemplt" 
+                                        name="inspectEmailTemplt" ng-change="vm.dataModified()" />
+                                    <span class="form-control-feedback" style="pointer-events: auto; cursor: pointer; left: calc(100% - 46px); top: 25px"
+                                        ng-disabled="vm.disableInspectAssignmentGrpBox()"
+                                        ng-click="vm.openNotificationTemplateFind('inspectEmailTemplt')" >
                                         <i class="fa fa-ellipsis-v"></i>
                                     </span>
                                 </div>
@@ -391,5 +438,8 @@
 
 <!-- Approval Group find form -->
 <tipreassigneefindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.tipReassigneeFindForm"></tipreassigneefindform>
+
+<!-- Notification Template find form -->
+<tipnotificationtemplatefindform lang="vm.vari[0]" pagescope="vm" ></tipnotificationtemplatefindform>
 
     
