@@ -1,4 +1,4 @@
-// LINT_TAG 2100A8B3244CE7C859B2FD71B77BCD92A8BCE7FA0A4E9E312D34427DB7150FBC
+// LINT_TAG 6FACF42DAB9C5388CD85AC9E52000670EDE978CE98E44860E4094254E1277C6A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7378,13 +7378,17 @@ public class ShopFloorService {
                     }
                     JsonNode responseJson = JsonHelper.stringToJSON(response);
                     ArrayNode errorDetail = (ArrayNode) responseJson.get("errorDetail");
+                    String errorMessage = "";
                     if (errorDetail != null) {
                         logger.debug("7377 - Preparing to display the error message for Clock in action. "+response.toString() );
                         //Display error message only for current clock on/in
                         if(current.contains(data.getExternalClockDataPk())) {
                             for (JsonNode error : errorDetail) {
                                 errorMsg += error.get("message") + "\n";
+                                errorMessage += error.get("message") + "\n";
                             }
+                            logger.error(errorMessage);
+                            data.setErrorMsg(errorMessage);
                         }
                     }
                 }
@@ -7458,13 +7462,17 @@ public class ShopFloorService {
                         JsonNode responseJson = JsonHelper.stringToJSON(response);
                         logger.trace("7446 - The external clock data API response is : " + response);
                         ArrayNode errorDetail = (ArrayNode) responseJson.get("errorDetail");
+                        String errorMessage = "";
                         if (errorDetail != null) {
                             //Display error message only for current clock on/in
                             logger.debug("7450 - Preparing to display the error message for Clock in action");
                             if (current.contains(data.getExternalClockDataPk())) {
                                 for (JsonNode error : errorDetail) {
                                     errorMsg += error.get("message") + "\n";
+                                    errorMessage += error.get("message") + "\n";
                                 }
+                                logger.error(errorMessage);
+                                data.setErrorMsg(errorMessage);
                             }
                         }
                         data.setEventOffline("T");
@@ -7475,6 +7483,7 @@ public class ShopFloorService {
                     //If there is issue in configuration, set eventoffline to T
                     logger.debug("Configuration issue detected in the external API recipient. Setting offline to True");
                     data.setEventOffline("T");
+                    data.setErrorMsg("System unresponsive");
                     sfeClockDAO.saveOrUpdate(data);
                 }
             } catch (Exception e) {
