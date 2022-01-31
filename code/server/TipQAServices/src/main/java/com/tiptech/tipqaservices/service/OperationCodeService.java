@@ -1,4 +1,4 @@
-// LINT_TAG C193B92FDDC6B45BBBAFF77CA3A10EC72D76CB98ECFA92F3F2BE8E863D43448A
+// LINT_TAG BF9CD6962E575E6383366591877C19CEBD1CB844E4286989919ED640C659583C
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -168,7 +168,17 @@ public class OperationCodeService {
             if(!StringHelper.isNullorEmpty(approvalGroup)){
                 GApprGroups gApprGroups = gApprovalGroupsDAO.getGApprovalGroups(businessUnits, approvalGroup);
                 if(isNull(gApprGroups)) {
-                    response.setMessage("INVALID_APPROVAL_GROUP");
+                    String msg = "INVALID_APPROVAL_GROUP" + "_1";
+                    response.setMessage(msg);
+                    return response;
+                }
+            }
+            approvalGroup = request.getOperationRecord().getInspectApprovalGrp();
+            if(!StringHelper.isNullorEmpty(approvalGroup)){
+                GApprGroups gApprGroups = gApprovalGroupsDAO.getGApprovalGroups(businessUnits, approvalGroup);
+                if(isNull(gApprGroups)) {
+                    String msg = "INVALID_APPROVAL_GROUP" + "_2";
+                    response.setMessage(msg);
                     return response;
                 }
             }
