@@ -10,7 +10,8 @@ System.config({
   },
   paths: {
     "github:*": "jspm_packages/github/*",
-    "npm:*": "jspm_packages/npm/*"
+    "npm:*": "jspm_packages/npm/*",
+    "hlog": "src/sm_client/scripts/hiram-logger.js"
   },
 
   meta: {
@@ -46,7 +47,6 @@ System.config({
     "font-awesome": "npm:font-awesome@4.7.0",
     "graceful-fs": "npm:graceful-fs@4.2.8",
     "gsklee/ngStorage": "github:gsklee/ngStorage@0.3.11",
-    "hlog": "github:hiramsoft/es6-logger@0.0.3",
     "jquery": "github:components/jquery@2.1.4",
     "jquery-ui-dist": "npm:jquery-ui-dist@1.12.1",
     "jquery/globalize": "github:jquery/globalize@0.1.1",
