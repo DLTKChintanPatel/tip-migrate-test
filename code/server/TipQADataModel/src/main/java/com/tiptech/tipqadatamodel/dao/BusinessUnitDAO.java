@@ -1,4 +1,4 @@
-// LINT_TAG A7DE08660A467657460258FE04C7C349C8C62CC068A5AE03B526B4EE6E324CAE
+// LINT_TAG DCC38C115E930C7954E8FAD620B09838F27868816852A91874F7A4B26D89CFB
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
@@ -646,6 +646,27 @@ public class BusinessUnitDAO extends BaseDAO {
             buTimeZone = dateUtils.getDatabaseServerTimeZoneId();
         }
         return buTimeZone;
+    }
+
+    @Transactional
+    public List<GBusinessUnit> getAllBusinessUnitList(List<String> buList) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT *\n" +
+                "  FROM G_BUSINESS_UNIT BU\n" +
+                " WHERE     (BUSINESS_UNIT_REV =\n" +
+                "                (SELECT MAX (BUSINESS_UNIT_REV)\n" +
+                "                   FROM G_BUSINESS_UNIT\n" +
+                "                  WHERE     BUSINESS_UNIT = BU.BUSINESS_UNIT\n" +
+                "                        AND (R_STATUS = BU.R_STATUS)))\n" +
+                "       AND (BU.R_STATUS = 'A') \n" +
+                " AND BU.BUSINESS_UNIT IN (:buList) \n" +
+                " ORDER BY BU.BUSINESS_UNIT ASC ");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("buList", buList);
+        query.addEntity(GBusinessUnit.class);
+        List<GBusinessUnit> result = query.list();
+        return result;
     }
     
 }
