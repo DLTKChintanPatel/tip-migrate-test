@@ -82,10 +82,17 @@
                 readonly  ng-focus="vm.helpModalListener(vm.vari[0].PLAN_NUMBER, 'PLAN_NUMBER', '82cce06e9ebc6a30075a0df9f307b817002c3de5c81dc36aa1f9c21ae34647dc:0')" >
         </div>
         <div class="col-md-3">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MRP_REVISION}}">{{vm.vari[0].MRP_REVISION}}</label><span class="required">*</span>
-            <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.mrpRouteRev" capitalize="true"
-            ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.newRecord"
-            ng-focus="vm.helpModalListener(vm.vari[0].MRP_REVISION, 'MRP_Revision', '82cce06e9ebc6a30075a0df9f307b817002c3de5c81dc36aa1f9c21ae34647dc:1')" >
+            <div class="col-md-6">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ROUTING_NUMBER}}">{{vm.vari[0].ROUTING_NUMBER}}</label>
+                <input id="routingNum" type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.routingNumber"
+                       ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.planApprovalStatus != 'NEW'" >
+            </div>
+            <div class="col-md-6">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MRP_REVISION}}">{{vm.vari[0].MRP_REVISION}}</label><span class="required">*</span>
+                <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.mrpRouteRev" capitalize="true"
+                       ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.newRecord"
+                       ng-focus="vm.helpModalListener(vm.vari[0].MRP_REVISION, 'MRP_Revision', '82cce06e9ebc6a30075a0df9f307b817002c3de5c81dc36aa1f9c21ae34647dc:1')" >
+            </div>
         </div>
         <div class="col-md-3">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PLAN_REVISION}}">{{vm.vari[0].PLAN_REVISION}}</label>

@@ -218,7 +218,8 @@ class MdManufacturingPlanController extends masterDataController {
             "priorPlanOnHold":      'T',
             "priorPlanOnHoldValue": true,
             "planningType":         this.domain.defaultPlanningType,
-            "mrpRouteRev":          "NEW"
+            "mrpRouteRev":          "NEW",
+            "routingNumber":        '1'
 
         };
     }
