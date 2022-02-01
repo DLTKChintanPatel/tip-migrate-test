@@ -11322,3 +11322,7 @@ INSPECTION_ASSIGNMENT_NOTIFICATION = Inspection Assignment/Notification
 INSPECTION_EMAIL_TEMPLATE = Inspection Email Template
 INSPECTION_APPROVAL_GROUP = Inspection Approval Group
 ALLOW_PROCESS_WITH_OPEN_ACTION_ITEM = Allow Process with open Action Item Records
+SFE_ACTION_ITEM_EMAIL_TEMPLATE=SFE Action Item Email Template
+ACTION_ITEM_NUMBER=Action Item Number
+ACTION_ITEM_SUMMARY=Action Item Summary
+ACTION_ITEM_TEXT=Action Item Text

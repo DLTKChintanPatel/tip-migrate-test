@@ -1,4 +1,4 @@
-// LINT_TAG 8EDB073DD9012700BA551507BC14492F37D26163643889896BDFCB2D8715E750
+// LINT_TAG A48EE4FBE4139EF945D8C71F85AFB49773D3563C79EECB7BAFB074307CBC9D85
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -125,7 +125,6 @@ import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.InputStream;
 import java.math.BigDecimal;
-import java.sql.Array;
 import java.sql.SQLException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -795,7 +794,7 @@ public class ChangeManagementService {
 
         CmPwadmin cmPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), CmPwadmin.class);
         List<GCategory> categoryList = gCategoryDAO.getGCategoryList(new GCategoryListRequestDTO(null, null,
-                "A", null, null,null, null, "T"), buList);
+                "A", null, null,null, null, "T",null), buList);
         List<CmChangeDisposition> changeDispositionList = cmChangeDispositionDAO.getChangeDispositions(null, null, "A", buList);
         List<CmChangeClassification> changeClassificationList = cmChangeClassificationDAO.getChangeClassifications(null, null, "A", buList);
         List<CmChangePriority> changePriorityList = cmChangePriorityDAO.getChangePrioritys(null, null, "A", buList);
