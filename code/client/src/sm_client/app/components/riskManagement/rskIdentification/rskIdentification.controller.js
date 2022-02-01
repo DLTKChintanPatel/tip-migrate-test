@@ -1,4 +1,4 @@
-// LINT_TAG A7E50F60FF344EDA88984F7543FCE8665ED4042CDD6C1598E35713D368C38275
+// LINT_TAG 2CB6B2902892FC98E14DAE4B4B1AB9879671B324C97B12965E58FFB6674E58C
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskManagement.controller';
@@ -147,7 +147,7 @@ class RskIdentificationController extends RiskManagementController {
     }
 
     isIdentificationViewOnly() {
-        return this.isFromUIConfig || this.isScreenReadOnly();
+        return this.isFromUIConfig || this.isScreenReadOnly() || this.rskRecord.rskStatus != 'NEW';
     }
 
     getRskRecordForIdentification() {
