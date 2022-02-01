@@ -1,4 +1,4 @@
-// LINT_TAG 6676D32B254E11D22DA522297FE2EF70F6ACF1A0BD7B22A6AB94EC83043DFA0D
+// LINT_TAG AFDB935A3C00EF9EFFD43D8141A2BCE954BB1B55880CAC333487F42AEA5F37EF
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiFirstArticle;
@@ -177,12 +177,12 @@ public class RiFirstArticleDAO extends BaseDAO {
         }
     }
 
-    public List<RiFirstArticle> getRiFaiQueryResult (RiFaiRequestDTO req, RiSetup riSetup, List<String> buList) throws Exception {
+    public List<RiFirstArticle> getRiFaiQueryResult (RiFaiRequestDTO req, RiSetup riSetup, List<String> buList, boolean filterWithFirstRcptKeyRel) throws Exception {
         Session session = sessionFactory.getCurrentSession();
-        return getRiFaiQueryResult(session, req, riSetup, buList);
+        return getRiFaiQueryResult(session, req, riSetup, buList, filterWithFirstRcptKeyRel);
     }
     
-    public List<RiFirstArticle> getRiFaiQueryResult (Session session, RiFaiRequestDTO req,  RiSetup riSetup, List<String> buList) throws Exception {
+    public List<RiFirstArticle> getRiFaiQueryResult (Session session, RiFaiRequestDTO req,  RiSetup riSetup, List<String> buList, boolean filterWithFirstRcptKeyRel) throws Exception {
         Criteria cr = session.createCriteria( RiFirstArticle.class );
         if (req.isIncludeMbu()) {
             cr.add( Restrictions.in( "businessUnit", buList ) );
@@ -203,7 +203,7 @@ public class RiFirstArticleDAO extends BaseDAO {
                 cr.add( Restrictions.eq( "partRevision", req.getPartRevision() ) );
             }
         }
-        if("M".equals(riSetup.getFirstRcptKeyRel()) || "B".equals(riSetup.getFirstRcptKeyRel())) {
+        if(!filterWithFirstRcptKeyRel || "M".equals(riSetup.getFirstRcptKeyRel()) || "B".equals(riSetup.getFirstRcptKeyRel())) {
             if (!isNullorEmpty(req.getManufacturer())) {
                 if (req.getManufacturer().contains("%") || req.getManufacturer().contains("_")) {
                     cr.add(Restrictions.like("manufacturer", req.getManufacturer()));
@@ -213,7 +213,7 @@ public class RiFirstArticleDAO extends BaseDAO {
             }
         }
 
-        if("S".equals(riSetup.getFirstRcptKeyRel()) || "B".equals(riSetup.getFirstRcptKeyRel())) {
+        if(!filterWithFirstRcptKeyRel || "S".equals(riSetup.getFirstRcptKeyRel()) || "B".equals(riSetup.getFirstRcptKeyRel())) {
             if (!isNullorEmpty(req.getVNumber())) {
                 if (req.getVNumber().contains("%") || req.getVNumber().contains("_")) {
                     cr.add(Restrictions.like("VNumber", req.getVNumber()));
@@ -252,7 +252,7 @@ public class RiFirstArticleDAO extends BaseDAO {
             }
         }
         if(req.getReviewDate() != null){
-            Date reviewDate = DateUtils.truncate(req.getFirstDate());
+            Date reviewDate = DateUtils.truncate(req.getReviewDate());
             cr.add( Restrictions.ge( "reviewDate", reviewDate) );
             cr.add( Restrictions.lt( "reviewDate", dateUtils.addDay(reviewDate, 1) ) );
         }

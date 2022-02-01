@@ -40,7 +40,7 @@ import java.util.Objects;
 public class LicenseService {
     
     /** TODO!!! temporary hard code the version until it's coming from a manifest or some sort. */
-    public static final String TARGET_TIPQA_VERSION = "10.0.0.15"; //NOPMD
+    public static final String TARGET_TIPQA_VERSION = "10.0.0.16"; //NOPMD
     
     final static Logger logger = LogManager.getLogger(LicenseService.class);    
     

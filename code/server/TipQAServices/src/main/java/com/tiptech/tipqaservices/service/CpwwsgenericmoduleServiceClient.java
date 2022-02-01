@@ -1,4 +1,4 @@
-// LINT_TAG 7CF41AD27255BD5AD79AD3D8F7B5C949034B534B2760E7B05F3397E9E9214DFB
+// LINT_TAG A98CE0500CA254E9244032AB5EE7A2A62116B8C20FE8ACEFBC5DDCA20F53DBD2
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
@@ -69,7 +69,8 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
                 marshaller,
                 generateUserNameWithSysNameAndTokenUserName(deltekOptions.wSTokenUsername, deltekOptions.deltekSystem),
                 deltekOptions.wSTokenUsername,
-                deltekOptions.wSTokenPassword);
+                deltekOptions.wSTokenPassword,
+                deltekOptions.wSTokenType);
         if(soapResponse != null) {
             response = new CpwwsgenericmoduleServiceClientBaseResponseDTO(soapResponse.getComDeltekEnterpriseSystemServerapiRemoteapiIntegrationMethodResponse());
         }
@@ -93,7 +94,8 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
                 marshaller,
                 generateUserNameWithSysNameAndTokenUserName(deltekOptions.wSTokenUsername, deltekOptions.deltekSystem),
                 deltekOptions.wSTokenUsername,
-                deltekOptions.wSTokenPassword);
+                deltekOptions.wSTokenPassword,
+                deltekOptions.wSTokenType);
         if(soapResponse != null) {
             response = new CpwwsgenericmoduleServiceClientBaseResponseDTO(soapResponse.getComDeltekEnterpriseSystemServerapiRemoteapiIntegrationMethodResponse());
         }
@@ -102,7 +104,7 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
     }
 
     public CpwwsgenericmoduleServiceClientBaseResponseDTO testSoapMethod(String companyId, String systemName, String wsTokenUserName,
-                                                                         String wsTokenPassword, String vendorId, String soapMethodXml, AgentInfoDTO agentInfo) {
+                                                                         String wsTokenPassword, String wsTokenType, String vendorId, String soapMethodXml, AgentInfoDTO agentInfo) {
         CpwwsgenericmoduleServiceClientBaseResponseDTO response =  new CpwwsgenericmoduleServiceClientBaseResponseDTO();
         Cpwwsgenericimport request = new Cpwwsgenericimport();
         QAToDeltekOptions deltekOptions = agentInfo.getInterfaceOptions().qAToDeltekOptions;
@@ -116,7 +118,8 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
                 marshaller,
                 generateUserNameWithSysNameAndTokenUserName(wsTokenUserName, systemName),
                 wsTokenUserName,
-                wsTokenPassword);
+                wsTokenPassword,
+                wsTokenType);
         if(soapResponse != null) {
             response = new CpwwsgenericmoduleServiceClientBaseResponseDTO(soapResponse.getComDeltekEnterpriseSystemServerapiRemoteapiIntegrationMethodResponse());
         }
@@ -138,7 +141,8 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
                 marshaller,
                 generateUserNameWithSysNameAndTokenUserName(deltekOptions.wSTokenUsername, deltekOptions.deltekSystem),
                 deltekOptions.wSTokenUsername,
-                deltekOptions.wSTokenPassword);
+                deltekOptions.wSTokenPassword,
+                deltekOptions.wSTokenType);
         if(soapResponse != null) {
             response = new CpwwsgenericmoduleServiceClientBaseResponseDTO(soapResponse.getComDeltekEnterpriseSystemServerapiRemoteapiIntegrationMethodResponse());
         }
@@ -161,7 +165,8 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
                 marshaller,
                 generateUserNameWithSysNameAndTokenUserName(deltekOptions.wSTokenUsername, deltekOptions.deltekSystem),
                 deltekOptions.wSTokenUsername,
-                deltekOptions.wSTokenPassword);
+                deltekOptions.wSTokenPassword,
+                deltekOptions.wSTokenType);
         if(soapResponse != null) {
             response = new CpwwsgenericmoduleServiceClientBaseResponseDTO(soapResponse.getComDeltekEnterpriseSystemServerapiRemoteapiIntegrationMethodResponse());
         }
@@ -251,7 +256,8 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
                 marshaller,
                 generateUserNameWithSysNameAndTokenUserName(deltekOptions.wSTokenUsername, deltekOptions.deltekSystem),
                 deltekOptions.wSTokenUsername,
-                deltekOptions.wSTokenPassword);
+                deltekOptions.wSTokenPassword,
+                deltekOptions.wSTokenType);
         if(soapResponse != null) {
             response = new CpwwsgenericmoduleServiceClientBaseResponseDTO(soapResponse.getComDeltekEnterpriseSystemServerapiRemoteapiIntegrationMethodResponse());
         }
@@ -324,7 +330,8 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
                 marshaller,
                 generateUserNameWithSysNameAndTokenUserName(deltekOptions.wSTokenUsername, deltekOptions.deltekSystem),
                 deltekOptions.wSTokenUsername,
-                deltekOptions.wSTokenPassword);
+                deltekOptions.wSTokenPassword,
+                deltekOptions.wSTokenType);
         if (soapResponse != null) {
             response = new CpwwsgenericmoduleServiceClientBaseResponseDTO(soapResponse.getComDeltekEnterpriseSystemServerapiRemoteapiIntegrationMethodResponse());
         }
@@ -397,7 +404,8 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
                 marshaller,
                 generateUserNameWithSysNameAndTokenUserName(deltekOptions.wSTokenUsername, deltekOptions.deltekSystem),
                 deltekOptions.wSTokenUsername,
-                deltekOptions.wSTokenPassword);
+                deltekOptions.wSTokenPassword,
+                deltekOptions.wSTokenType);
         if(soapResponse != null) {
             response = new CpwwsgenericmoduleServiceClientBaseResponseDTO(soapResponse.getComDeltekEnterpriseSystemServerapiRemoteapiIntegrationMethodResponse());
         }
@@ -456,9 +464,18 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
                 "                    <ITEM_ID>%partNumber%</ITEM_ID>" +
                 "                    <ITEM_RVSN_ID>%partRev%</ITEM_RVSN_ID>" +
                 "                    <TRN_QTY>%qty%</TRN_QTY>" +
+                "                   <MMMSRLT tranType='INSERT'>" +
+                "                       <LOT_ID>%lotID%</LOT_ID>" +
+                "                       <LOT_ID_TO>%toLotID%</LOT_ID_TO>" +
+                "                       <MAINT_FL>Y</MAINT_FL>" +
+                "                       <MMMSRLT_TRN_QTY>%mmmsrltTRNQty%</MMMSRLT_TRN_QTY>" +
+                "                       <SERIAL_ID>%serialID%</SERIAL_ID>" +
+                "                       <SERIAL_ID_TO>%toSerialID%</SERIAL_ID_TO>" +
+                "                   </MMMSRLT>" +
                 "              </PCMMOISS_INVTTRNLN_CTW>" +
                 "        </PCMMOISS_INVTTRN_HDR>" +
                 "</pcmmoissinvttrn>";
+
         xml = xml.replace("%personneld%", materialTransactionRecord.getPersonnelId());
         xml = xml.replace("%workOrder%", materialTransactionRecord.getQaOrderNumber());
         xml = xml.replace("%currentDate%", simpleDateFormat.format(currentDate));
@@ -468,6 +485,12 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
         xml = xml.replace("%partNumber%", materialTransactionRecord.getPartNumber());
         xml = xml.replace("%partRev%", materialTransactionRecord.getPartRevision() == null ? "" : materialTransactionRecord.getPartRevision());
         xml = xml.replace("%qty%", String.valueOf(gHostTransDisp.getQuantity().negate()));
+        xml = xml.replace("%lotID%", gHostTransDisp.getLotCode() == null ? "" : gHostTransDisp.getLotCode());
+        xml = xml.replace("%toLotID%",gHostTransDisp.getLotCode() == null ? "" : gHostTransDisp.getLotCode());
+        xml = xml.replace("%mmmsrltTRNQty%",  String.valueOf(gHostTransDisp.getQuantity().negate()));
+        xml = xml.replace("%serialID%", gHostTransDisp.getSerialNum() == null ? "" : gHostTransDisp.getSerialNum());
+        xml = xml.replace("%toSerialID%", gHostTransDisp.getSerialNum() == null ? "" : gHostTransDisp.getSerialNum());
+
         return xml;
     }
 }

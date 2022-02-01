@@ -2249,7 +2249,9 @@ public class InterfaceCronsService extends InterfaceERPService {
             for (ApqRecord record : apqRecordList) {
                 ApqTypeHist typeHist = apqTypeDAO.getApqTypeHist(record.getApqType() , record.getTypeRev() != null ?
                         record.getTypeRev() : 0, businessUnitList);
-                processEscalationEmailForApqRecord(record, typeHist, currentDate, agentInfo, logId, logs);
+                if(typeHist != null) {
+                    processEscalationEmailForApqRecord(record, typeHist, currentDate, agentInfo, logId, logs);
+                }
             }
         }
 
@@ -2468,7 +2470,9 @@ public class InterfaceCronsService extends InterfaceERPService {
             for (FmeRecord record : fmeRecordList) {
                 FmeTypeHist typeHist = fmeTypeDAO.getFmeTypeHist(record.getFmeType() , record.getTypeRev() != null ?
                         record.getTypeRev() : 0, businessUnitList);
-                processEscalationEmailForFmeRecord(record, typeHist, currentDate, agentInfo, logId, logs);
+                if(typeHist != null) {
+                    processEscalationEmailForFmeRecord(record, typeHist, currentDate, agentInfo, logId, logs);
+                }
             }
         }
 

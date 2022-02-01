@@ -1,4 +1,4 @@
-// LINT_TAG 341B8CE3A06C63298508A07C5046CB6371188A70F64728E74FFF651701B6A8AE
+// LINT_TAG 8E8A16661A5CFC700D5120B550104E16FC8757111FAF90E72502779EAE51D43D
 package com.tiptech.tipqaservices.util;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -28,6 +28,7 @@ import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.domain.IpRecord;
 import com.tiptech.tipqadatamodel.domain.NcAging;
 import com.tiptech.tipqadatamodel.domain.NcAppr;
+import com.tiptech.tipqadatamodel.domain.NcHoldRel;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RskAging;
@@ -54,11 +55,13 @@ import com.tiptech.tipqaservices.dto.AmAuditToPgrpTabDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToProcTabDTO;
 import com.tiptech.tipqaservices.dto.AmRecordAndDescriptionDTO;
 import com.tiptech.tipqaservices.service.UserInfo;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
 import java.lang.reflect.Method;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
@@ -83,7 +86,7 @@ public class TimeZoneConvertService {
     }
 
     public String getBusinessUnitTimeZoneID(String businessUnit) {
-        return businessUnitDAO.getGBusinessUnit(businessUnit).getgBusinessUnitExt().getTimeZoneId();
+        return businessUnitDAO.getBuTimeZone(businessUnit);
     }
 
     public void convertTimeZoneForApqListResultDTO(ApqListResultDTO record) throws Exception {
@@ -93,47 +96,68 @@ public class TimeZoneConvertService {
         convertToBuTimeZoneForObject(record, fields, targetTimeZone);
     }
 
-    public void convertTimeZoneForApqRecord(ApqRecord record) throws Exception {
+    public ApqRecord convertTimeZoneForApqRecord(ApqRecord record) throws Exception {
         String targetTimeZone = getBusinessUnitTimeZoneID();
         String [] fields = {"apqDateCreat", "dateModified", "dateRiskCompleted", "processDateWp", "processDateAppr",
                 "processDateWcl", "processDateCls"};
-        convertToBuTimeZoneForObject(record, fields, targetTimeZone);
+        ApqRecord copiedRecord = new ApqRecord();
+        BeanUtils.copyProperties(record, copiedRecord);
+        convertToBuTimeZoneForObject(copiedRecord, fields, targetTimeZone);
+        return copiedRecord;
     }
 
-    public void convertTimeZoneForApqTypeHist(ApqTypeHist record) throws Exception {
+    public ApqTypeHist convertTimeZoneForApqTypeHist(ApqTypeHist record) throws Exception {
         String targetTimeZone = getBusinessUnitTimeZoneID();
         String [] fields = {"dateModified", "nextRunDate"};
-        convertToBuTimeZoneForObject(record, fields, targetTimeZone);
+        ApqTypeHist copiedRecord = new ApqTypeHist();
+        BeanUtils.copyProperties(record, copiedRecord);
+        convertToBuTimeZoneForObject(copiedRecord, fields, targetTimeZone);
+        return copiedRecord;
     }
 
-    public void convertTimeZoneForApqTaskPlan(ApqTaskPlan record) throws Exception {
+    public ApqTaskPlan convertTimeZoneForApqTaskPlan(ApqTaskPlan record) throws Exception {
         String targetTimeZone = getBusinessUnitTimeZoneID();
         String [] fields = {"dateModified"};
-        convertToBuTimeZoneForObject(record, fields, targetTimeZone);
+        ApqTaskPlan copiedRecord = new ApqTaskPlan();
+        BeanUtils.copyProperties(record, copiedRecord);
+        convertToBuTimeZoneForObject(copiedRecord, fields, targetTimeZone);
+        return copiedRecord;
     }
 
-    public void convertTimeZoneForApqAppr(ApqAppr record) throws Exception {
+    public ApqAppr convertTimeZoneForApqAppr(ApqAppr record) throws Exception {
         String targetTimeZone = getBusinessUnitTimeZoneID();
         String [] fields = {"datetimeAppr"};
-        convertToBuTimeZoneForObject(record, fields, targetTimeZone);
+        ApqAppr copiedRecord = new ApqAppr();
+        BeanUtils.copyProperties(record, copiedRecord);
+        convertToBuTimeZoneForObject(copiedRecord, fields, targetTimeZone);
+        return copiedRecord;
     }
 
-    public void convertTimeZoneForApqAging(ApqAging record) throws Exception {
+    public ApqAging convertTimeZoneForApqAging(ApqAging record) throws Exception {
         String targetTimeZone = getBusinessUnitTimeZoneID();
         String [] fields = {"actionDate", "prevActionDate"};
-        convertToBuTimeZoneForObject(record, fields, targetTimeZone);
+        ApqAging copiedRecord = new ApqAging();
+        BeanUtils.copyProperties(record, copiedRecord);
+        convertToBuTimeZoneForObject(copiedRecord, fields, targetTimeZone);
+        return copiedRecord;
     }
 
-    public void convertTimeZoneForAmRecord(AmRecord record) throws Exception {
+    public AmRecord convertTimeZoneForAmRecord(AmRecord record) throws Exception {
         String targetTimeZone = getBusinessUnitTimeZoneID();
         String [] fields = {"dateStarted", "dateCompleted", "dateModified"};
-        convertToBuTimeZoneForObject(record, fields, targetTimeZone);
+        AmRecord copiedRecord = new AmRecord();
+        BeanUtils.copyProperties(record, copiedRecord);
+        convertToBuTimeZoneForObject(copiedRecord, fields, targetTimeZone);
+        return copiedRecord;
     }
 
-    public void convertTimeZoneForAmResult(AmResult record) throws Exception {
+    public AmResult convertTimeZoneForAmResult(AmResult record) throws Exception {
         String targetTimeZone = getBusinessUnitTimeZoneID();
         String [] fields = {"revisionDate"};
-        convertToBuTimeZoneForObject(record, fields, targetTimeZone);
+        AmResult copiedRecord = new AmResult();
+        BeanUtils.copyProperties(record, copiedRecord);
+        convertToBuTimeZoneForObject(copiedRecord, fields, targetTimeZone);
+        return copiedRecord;
     }
 
     public void convertTimeZoneForAmRecordAndDescriptionDTO(AmRecordAndDescriptionDTO record) throws Exception {
@@ -142,23 +166,29 @@ public class TimeZoneConvertService {
         convertToBuTimeZoneForObject(record, fields, targetTimeZone);
     }
 
-    public void convertTimeZoneForAmType(AmType record) throws Exception {
+    public AmType convertTimeZoneForAmType(AmType record) throws Exception {
         String targetTimeZone = getBusinessUnitTimeZoneID();
         String [] fields = {"revDate",};
-        convertToBuTimeZoneForObject(record, fields, targetTimeZone);
+        AmType copiedRecord = new AmType();
+        BeanUtils.copyProperties(record, copiedRecord);
+        convertToBuTimeZoneForObject(copiedRecord, fields, targetTimeZone);
+        return copiedRecord;
     }
 
     public void convertTimeZoneForCorrect(List<Correct> records)  throws Exception{
         for(Correct record : records) {
-            convertTimeZoneForCorrect(record);
+            record = convertTimeZoneForCorrect(record);
         }
     }
 
-    public void convertTimeZoneForCorrect(Correct correct)  throws Exception{
+    public Correct convertTimeZoneForCorrect(Correct correct)  throws Exception{
         String targetTimeZone = getBusinessUnitTimeZoneID();
         String [] fields = {"caDateCreat", "dateModified", "flwDateModified", "processDateDis", "processDateCca", "processDateAppr",
         "processDateFlw", "processDateCls"};
-        convertToBuTimeZoneForObject(correct, fields, targetTimeZone);
+        Correct copiedRecord = new Correct();
+        BeanUtils.copyProperties(correct, copiedRecord);
+        convertToBuTimeZoneForObject(copiedRecord, fields, targetTimeZone);
+        return copiedRecord;
     }
 
     public void convertTimeZoneForAmAuditToProcTabDTO(AmAuditToProcTabDTO record) throws Exception {
@@ -223,16 +253,21 @@ public class TimeZoneConvertService {
         }
     }
 
-    public void convertTimeZoneForRiRecords(List<RiRecord> riRecords) throws Exception {
+    public List<RiRecord> convertTimeZoneForRiRecords(List<RiRecord> riRecords) throws Exception {
+        List<RiRecord> response = new ArrayList<>();
         for(RiRecord riRecord : riRecords) {
-            convertTimeZoneForRiRecord(riRecord);
+            response.add(convertTimeZoneForRiRecord(riRecord));
         }
+        return response;
     }
 
-    public void convertTimeZoneForRiRecord(RiRecord riRecord)  throws Exception{
+    public RiRecord convertTimeZoneForRiRecord(RiRecord riRecord)  throws Exception{
+        RiRecord convertedRiRecord = new RiRecord();
         String buTimeZone = getBusinessUnitTimeZoneID();
+        BeanUtils.copyProperties(riRecord, convertedRiRecord);
         String [] fields = {"dateRec", "dateInsp", "dateCompleted", "dateCreated", "dateModified", "shelfLifeExpire", "srcDateInserted",};
-        convertToBuTimeZoneForObject(riRecord, fields, buTimeZone);
+        convertToBuTimeZoneForObject(convertedRiRecord, fields, buTimeZone);
+        return convertedRiRecord;
     }
 
     public void convertTimeZoneForRiRecordDTO(List<ReceivingInspectionRecordReportDTO> riRecords) throws Exception{
@@ -244,94 +279,145 @@ public class TimeZoneConvertService {
         }
     }
 
-    public void convertTimeZoneForNonConforms(List<Nonconform> nonconforms) throws Exception {
+    public ArrayList<Nonconform> convertTimeZoneForNonConforms(List<Nonconform> nonconforms) throws Exception {
+        ArrayList<Nonconform> convertedNonConform = new ArrayList<>();
         for(Nonconform nonconform : nonconforms) {
-            convertTimeZoneForNonConform(nonconform);
+            convertedNonConform.add(convertTimeZoneForNonConform(nonconform));
         }
+        return convertedNonConform;
     }
 
-    public void convertTimeZoneForNonConform(Nonconform nonconform)  throws Exception{
+    public Nonconform convertTimeZoneForNonConform(Nonconform nonconform)  throws Exception{
+        Nonconform convertedNonconform = new Nonconform();
+        BeanUtils.copyProperties(nonconform, convertedNonconform);
         String buTimeZone = getBusinessUnitTimeZoneID();
         String [] fields = {"ncDatePre", "ncDateDis", "ncDateCca", "ncDateAppr", "dateModified", "dateCheckedIn", "dateCheckedOut",
         "dateReleased"};
-        convertToBuTimeZoneForObject(nonconform, fields, buTimeZone);
+        convertToBuTimeZoneForObject(convertedNonconform, fields, buTimeZone);
+        return convertedNonconform;
     }
 
-    public void convertTimeZoneForIpRecords(List<IpRecord> ipRecords)  throws Exception {
+    public List<IpRecord> convertTimeZoneForIpRecords(List<IpRecord> ipRecords)  throws Exception {
+        List<IpRecord> convertedIpRecords = new ArrayList<>();
         String timeZoneId = getBusinessUnitTimeZoneID();
         String [] fields = {"dateCompleted", "dateModified", "dateInsp"};
         for(IpRecord ipRecord : ipRecords) {
-            convertToBuTimeZoneForObject(ipRecord, fields, timeZoneId);
+            IpRecord copiedIpRecord = new IpRecord();
+            BeanUtils.copyProperties(ipRecord, copiedIpRecord);
+            convertToBuTimeZoneForObject(copiedIpRecord, fields, timeZoneId);
+            convertedIpRecords.add(copiedIpRecord);
         }
+        return convertedIpRecords;
     }
 
-    public void convertTimeZoneGTMaster(GtMaster gtMaster) throws Exception {
+    public GtMaster convertTimeZoneGTMaster(GtMaster gtMaster) throws Exception {
+        GtMaster convertedGtMaster = new GtMaster();
+        BeanUtils.copyProperties(gtMaster, convertedGtMaster);
         String timeZoneId = getBusinessUnitTimeZoneID();
-        String [] fields = {"statusCodeDate", "invDate", "invPostDate"};
-        convertToBuTimeZoneForObject(gtMaster, fields, timeZoneId);
+        String [] fields = {"statusCodeDate", "invDate", "invPostDate", "dateModified"};
+        convertToBuTimeZoneForObject(convertedGtMaster, fields, timeZoneId);
+        return convertedGtMaster;
     }
 
-    public void convertTimeZoneForChIdentification(ChIdentification chIdentification)  throws Exception {
+    public ChIdentification convertTimeZoneForChIdentification(ChIdentification chIdentification)  throws Exception {
+        ChIdentification convertedChIdentification = new ChIdentification();
+        BeanUtils.copyProperties(chIdentification, convertedChIdentification);
         String timeZoneId = getBusinessUnitTimeZoneID();
         String [] fields = {"chDateCreat", "chDateAware", "dateModified", "processDateNew", "processDateWc", "processDateWe",
         "processDateWa", "processDateWca", "processDateWcl", "nextEscDate"};
-        convertToBuTimeZoneForObject(chIdentification, fields, timeZoneId);
+        convertToBuTimeZoneForObject(convertedChIdentification, fields, timeZoneId);
+        return convertedChIdentification;
     }
 
-    public void convertTimeZoneForCaLine(List<CalineD> calineDList) throws Exception {
+    public List<CalineD> convertTimeZoneForCaLine(List<CalineD> calineDList) throws Exception {
+        List<CalineD> convertedCaLineDList = new ArrayList<>();
         String timeZoneId = getBusinessUnitTimeZoneID();
         String [] fields = {"revisedDate", "dateEraComplete", "dateContainComplete", "dateContainmentDue"};
         for(CalineD calineD : calineDList) {
-            convertToBuTimeZoneForObject(calineD, fields, timeZoneId);
+            CalineD copiedCalineD = new CalineD();
+            BeanUtils.copyProperties(calineD, copiedCalineD);
+            convertToBuTimeZoneForObject(copiedCalineD, fields, timeZoneId);
+            convertedCaLineDList.add(copiedCalineD);
         }
+        return convertedCaLineDList;
     }
 
-    public void convertTimeZoneForCaActionHistory(List<CaAging> caAgingList) throws Exception {
+    public List<CaAging> convertTimeZoneForCaActionHistory(List<CaAging> caAgingList) throws Exception {
+        List<CaAging> convertedCaAgingList = new ArrayList<>();
         String timeZoneId = getBusinessUnitTimeZoneID();
         String [] fields = {"prevActionDate", "actionDate"};
         for(CaAging caAging : caAgingList) {
-            convertToBuTimeZoneForObject(caAging, fields, timeZoneId);
+            CaAging copiedCaAging = new CaAging();
+            BeanUtils.copyProperties(caAging, copiedCaAging);
+            convertToBuTimeZoneForObject(copiedCaAging, fields, timeZoneId);
+            convertedCaAgingList.add(copiedCaAging);
         }
+        return convertedCaAgingList;
     }
 
-    public void convertTimeZoneForChAging(List<ChAging> chAgingList) throws Exception {
+    public List<ChAging> convertTimeZoneForChAging(List<ChAging> chAgingList) throws Exception {
+        List<ChAging> convertedChagingList = new ArrayList<>();
         String timeZoneId = getBusinessUnitTimeZoneID();
         String [] fields = {"prevActionDate", "actionDate"};
         for(ChAging chAging : chAgingList) {
-            convertToBuTimeZoneForObject(chAging, fields, timeZoneId);
+            ChAging copiedChAging = new ChAging();
+            BeanUtils.copyProperties(chAging, copiedChAging);
+            convertToBuTimeZoneForObject(copiedChAging, fields, timeZoneId);
+            convertedChagingList.add(copiedChAging);
         }
+        return convertedChagingList;
     }
 
-    public void convertTimeZoneForChAppr(List<ChAppr> chApprList) throws Exception {
+    public List<ChAppr> convertTimeZoneForChAppr(List<ChAppr> chApprList) throws Exception {
+        List<ChAppr> convertedChApprList = new ArrayList<>();
         String timeZoneId = getBusinessUnitTimeZoneID();
         String [] fields = {"datetimeAppr"};
         for(ChAppr chAppr : chApprList) {
-            convertToBuTimeZoneForObject(chAppr, fields, timeZoneId);
+            ChAppr copiedChAppr = new ChAppr();
+            BeanUtils.copyProperties(chAppr, copiedChAppr);
+            convertToBuTimeZoneForObject(copiedChAppr, fields, timeZoneId);
+            convertedChApprList.add(copiedChAppr);
         }
+        return convertedChApprList;
     }
 
-    public void convertTimeZoneForNcAppr(List<NcAppr> ncApprs) throws Exception {
+    public List<NcAppr> convertTimeZoneForNcAppr(List<NcAppr> ncApprs) throws Exception {
+        List<NcAppr> convertedNcApprs = new ArrayList<>();
         String timeZoneId = getBusinessUnitTimeZoneID();
         String [] fields = {"datetimeAppr"};
         for(NcAppr ncAppr : ncApprs) {
-            convertToBuTimeZoneForObject(ncAppr, fields, timeZoneId);
+            NcAppr copiedNcAppr = new NcAppr();
+            BeanUtils.copyProperties(ncAppr, copiedNcAppr);
+            convertToBuTimeZoneForObject(copiedNcAppr, fields, timeZoneId);
+            convertedNcApprs.add(copiedNcAppr);
         }
+        return convertedNcApprs;
     }
 
-    public void convertTimeZoneForNcAging(List<NcAging> ncAgingList) throws Exception{
+    public ArrayList<NcAging> convertTimeZoneForNcAging(ArrayList<NcAging> ncAgingList) throws Exception{
+        ArrayList<NcAging> convertedNcAgingList = new ArrayList<>();
         String timeZoneId = getBusinessUnitTimeZoneID();
         String [] fields = {"prevActionDate", "actionDate"};
         for(NcAging ncAging : ncAgingList) {
-            convertToBuTimeZoneForObject(ncAging, fields, timeZoneId);
+            NcAging copiedNcAging = new NcAging();
+            BeanUtils.copyProperties(ncAging, copiedNcAging);
+            convertToBuTimeZoneForObject(copiedNcAging, fields, timeZoneId);
+            convertedNcAgingList.add(copiedNcAging);
         }
+        return convertedNcAgingList;
     }
 
-    public void convertTimeZoneForSrReceiver(List<SrReceiver> srReceiverList) throws Exception {
+    public List<SrReceiver> convertTimeZoneForSrReceiver(List<SrReceiver> srReceiverList) throws Exception {
         String timeZoneId = getBusinessUnitTimeZoneID();
         String [] fields = {"scheduleDate", "dateOrgPromised"};
+        List<SrReceiver> receiverListWithUpdatedTimeZone = new ArrayList<>();
         for(SrReceiver srReceiver : srReceiverList) {
-            convertToBuTimeZoneForObject(srReceiver, fields, timeZoneId);
+            SrReceiver copiedReceiver = new SrReceiver();
+            BeanUtils.copyProperties(srReceiver, copiedReceiver);
+            convertToBuTimeZoneForObject(copiedReceiver, fields, timeZoneId);
+            receiverListWithUpdatedTimeZone.add(copiedReceiver);
         }
+        return receiverListWithUpdatedTimeZone;
     }
 
     public void convertTimeZoneForTravelerIPDto(List<WorkOrderTravelerInProcessInspectionDTO> travelerIpDto) throws Exception {
@@ -350,46 +436,69 @@ public class TimeZoneConvertService {
         }
     }
 
-    public void convertTimeZoneForSpecInstruction(List<SnSpecInstructions> specificInstructionList) throws Exception{
+    public List<SnSpecInstructions> convertTimeZoneForSpecInstruction(List<SnSpecInstructions> specificInstructionList) throws Exception{
         String timeZoneId = getBusinessUnitTimeZoneID();
         String [] fields = {"dateModified"};
+        List<SnSpecInstructions> instListWithUpdatedTimeZone = new ArrayList<>();
         for(SnSpecInstructions specInstructions : specificInstructionList) {
-            convertToBuTimeZoneForObject(specInstructions, fields, timeZoneId);
+            SnSpecInstructions updatedInst = new SnSpecInstructions();
+            BeanUtils.copyProperties(specInstructions, updatedInst);
+            convertToBuTimeZoneForObject(updatedInst, fields, timeZoneId);
+            instListWithUpdatedTimeZone.add(updatedInst);
         }
+        return instListWithUpdatedTimeZone;
     }
 
-    public void convertTimeZoneForFME(FmeRecord fmeRecord) throws Exception {
+    public FmeRecord convertTimeZoneForFME(FmeRecord fmeRecord) throws Exception {
         String timeZoneId = getBusinessUnitTimeZoneID();
         String [] fields = {"fmeDateCreat", "dateModified", "processDateWp", "processDateAppr", "processDateWcl", "processDateCls"};
-        convertToBuTimeZoneForObject(fmeRecord, fields, timeZoneId);
+        FmeRecord fmeRecordWithUpdatedTimeZone = new FmeRecord();
+        BeanUtils.copyProperties(fmeRecord, fmeRecordWithUpdatedTimeZone);
+        convertToBuTimeZoneForObject(fmeRecordWithUpdatedTimeZone, fields, timeZoneId);
+        return fmeRecordWithUpdatedTimeZone;
     }
 
-    public void convertTimeZoneForFMEApprovals(List<FmeAppr> approvalRows) throws Exception {
+    public List<FmeAppr> convertTimeZoneForFMEApprovals(List<FmeAppr> approvalRows) throws Exception {
         String timeZoneId = getBusinessUnitTimeZoneID();
         String [] fields = {"datetimeAppr"};
+        List<FmeAppr> approvalRowsWithUpdatedTimeZone = new ArrayList<>();
         for(FmeAppr fmeAppr : approvalRows) {
-            convertToBuTimeZoneForObject(fmeAppr, fields, timeZoneId);
+            FmeAppr updatedApprovalRow = new FmeAppr();
+            BeanUtils.copyProperties(fmeAppr, updatedApprovalRow);
+            convertToBuTimeZoneForObject(updatedApprovalRow, fields, timeZoneId);
+            approvalRowsWithUpdatedTimeZone.add(updatedApprovalRow);
         }
+        return approvalRowsWithUpdatedTimeZone;
     }
 
-    public void convertTimeZoneForFMEAging(List<FmeAging> fmeAgings) throws Exception{
+    public List<FmeAging> convertTimeZoneForFMEAging(List<FmeAging> fmeAgings) throws Exception{
         String timeZoneId = getBusinessUnitTimeZoneID();
         String [] fields = {"prevActionDate", "actionDate"};
-        for(FmeAging chAging : fmeAgings) {
-            convertToBuTimeZoneForObject(chAging, fields, timeZoneId);
+        List<FmeAging> agingsWithUpdatedTimeZone = new ArrayList<>();
+        for(FmeAging fmeAging : fmeAgings) {
+            FmeAging updatedAging = new FmeAging();
+            BeanUtils.copyProperties(fmeAging, updatedAging);
+            convertToBuTimeZoneForObject(updatedAging, fields, timeZoneId);
+            agingsWithUpdatedTimeZone.add(updatedAging);
         }
+        return agingsWithUpdatedTimeZone;
     }
 
-    public void convertTimeZoneForChCustomData(List<ChCustomData> chCustomDataList) throws Exception {
+    public List<ChCustomData> convertTimeZoneForChCustomData(List<ChCustomData> chCustomDataList) throws Exception {
         String [] fields = {"dateValue", "startTime", "endTime", "dateModified"};
         String timeZoneId = getBusinessUnitTimeZoneID();
+        List<ChCustomData> customDataWithUpdatedTimeZone = new ArrayList<>();
         for(ChCustomData chCustomData : chCustomDataList) {
-            convertToBuTimeZoneForObject(chCustomData, fields, timeZoneId);
+            ChCustomData updatedCustomData = new ChCustomData();
+            BeanUtils.copyProperties(chCustomData, updatedCustomData);
+            convertToBuTimeZoneForObject(updatedCustomData, fields, timeZoneId);
+            customDataWithUpdatedTimeZone.add(updatedCustomData);
         }
+        return customDataWithUpdatedTimeZone;
     }
 
     public void convertTimeZoneForGtMaster(GtMaster gtMaster, String timeZoneId) throws Exception{
-        String []fields = {"lastCalDate", "statusCodeDate", "lastActivityDate", "contractPostDate", "invDate", "invPostDate"};
+        String []fields = {"lastCalDate", "statusCodeDate", "lastActivityDate", "contractPostDate", "invDate", "invPostDate","hostLastImportDate"};
         convertToUTCTimeZoneForObject(gtMaster, fields, timeZoneId);
     }
 
@@ -441,41 +550,68 @@ public class TimeZoneConvertService {
                 "processDateWcl", "processDateCls", "dateCompleted", "taskPlanDateModified"};
         convertToBuTimeZoneForObject(record, fields, targetTimeZone);
     }
-    public void convertTimeZoneForCmRecord(CmRecord record) throws Exception {
+    public CmRecord convertTimeZoneForCmRecord(CmRecord record) throws Exception {
         String targetTimeZone = getBusinessUnitTimeZoneID();
         String [] fields = {"cmDateCreat", "dateModified", "processDateWp", "processDateAppr",
                 "processDateWcl", "processDateCls"};
-        convertToBuTimeZoneForObject(record, fields, targetTimeZone);
+        CmRecord updatedCmRecord = new CmRecord();
+        BeanUtils.copyProperties(record, updatedCmRecord);
+        convertToBuTimeZoneForObject(updatedCmRecord, fields, targetTimeZone);
+        return updatedCmRecord;
     }
 
-    public void convertTimeZoneForCmAppr(CmAppr record) throws Exception {
+    public CmAppr convertTimeZoneForCmAppr(CmAppr record) throws Exception {
         String targetTimeZone = getBusinessUnitTimeZoneID();
         String [] fields = {"datetimeAppr"};
-        convertToBuTimeZoneForObject(record, fields, targetTimeZone);
+        CmAppr updatedRecord = new CmAppr();
+        BeanUtils.copyProperties(record, updatedRecord);
+        convertToBuTimeZoneForObject(updatedRecord, fields, targetTimeZone);
+        return updatedRecord;
     }
 
-    public void convertTimeZoneForCmAging(CmAging record) throws Exception {
+    public CmAging convertTimeZoneForCmAging(CmAging record) throws Exception {
         String targetTimeZone = getBusinessUnitTimeZoneID();
         String [] fields = {"actionDate", "prevActionDate"};
-        convertToBuTimeZoneForObject(record, fields, targetTimeZone);
+        CmAging updatedRecord = new CmAging();
+        BeanUtils.copyProperties(record, updatedRecord);
+        convertToBuTimeZoneForObject(updatedRecord, fields, targetTimeZone);
+        return updatedRecord;
     }
 
-    public void convertTimeZoneForRskRecord(RskRecord record) throws Exception {
+    public RskRecord convertTimeZoneForRskRecord(RskRecord record) throws Exception {
         String targetTimeZone = getBusinessUnitTimeZoneID();
         String [] fields = {"rskDateCreat", "dateModified", "processDateWp", "processDateAppr",
                 "processDateWcl", "processDateCls"};
-        convertToBuTimeZoneForObject(record, fields, targetTimeZone);
+        RskRecord updatedRecord = new RskRecord();
+        BeanUtils.copyProperties(record, updatedRecord);
+        convertToBuTimeZoneForObject(updatedRecord, fields, targetTimeZone);
+        return updatedRecord;
     }
 
-    public void convertTimeZoneForRskAppr(RskAppr record) throws Exception {
+    public RskAppr convertTimeZoneForRskAppr(RskAppr record) throws Exception {
         String targetTimeZone = getBusinessUnitTimeZoneID();
         String [] fields = {"datetimeAppr"};
-        convertToBuTimeZoneForObject(record, fields, targetTimeZone);
+        RskAppr updatedRecord = new RskAppr();
+        BeanUtils.copyProperties(record, updatedRecord);
+        convertToBuTimeZoneForObject(updatedRecord, fields, targetTimeZone);
+        return updatedRecord;
     }
 
-    public void convertTimeZoneForRskAging(RskAging record) throws Exception {
+    public RskAging convertTimeZoneForRskAging(RskAging record) throws Exception {
         String targetTimeZone = getBusinessUnitTimeZoneID();
         String [] fields = {"actionDate", "prevActionDate"};
-        convertToBuTimeZoneForObject(record, fields, targetTimeZone);
+        RskAging updatedRecord = new RskAging();
+        BeanUtils.copyProperties(record, updatedRecord);
+        convertToBuTimeZoneForObject(updatedRecord, fields, targetTimeZone);
+        return updatedRecord;
+    }
+
+    public NcHoldRel convertTimeZoneForNcHoldRel(NcHoldRel record) throws Exception {
+        String targetTimeZone = getBusinessUnitTimeZoneID();
+        String [] fields = {"dateModified"};
+        NcHoldRel updatedRecord = new NcHoldRel();
+        BeanUtils.copyProperties(record, updatedRecord);
+        convertToBuTimeZoneForObject(updatedRecord, fields, targetTimeZone);
+        return updatedRecord;
     }
 }

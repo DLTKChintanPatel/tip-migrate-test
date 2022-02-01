@@ -1,4 +1,4 @@
-// LINT_TAG 98911BFC231DD389B251AEA0A39EF1D1D4ED80A2889A3432AEE499FA18B99C0C
+// LINT_TAG 52B05119ED1439EBF6B502153590E9E67480F0E95F7C9CCEF5D9CAAC975AFD4A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -667,9 +667,9 @@ public class SupplierMasterService {
 //                }
 //            }
         } else if ( "T".equalsIgnoreCase( request.getIsSmCreating() ) ) {
-            List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-            smRecord = gVendorDAO.getGVendor( request.getVNumber(), businessUnits );
-            if ( smRecord != null ) {
+            List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+            List<GVendor> smRecordList = gVendorDAO.getGVendorListForSaveUpdate(request.getVNumber(), businessUnits );
+            if ( !smRecordList.isEmpty() ) {
                 response.setMessage( "VENDOR_ALREADY_EXIST" );
                 response.setMessageType( EnumTypes.MESSAGE_TYPE.ERROR );
                 return response;
@@ -1769,6 +1769,7 @@ public class SupplierMasterService {
         }
         String[] ignoreProperties = {"hostMrpType", "hostOrganization", "hostLastImportDate"};
         BeanUtils.copyProperties( req, commodityStatus, ignoreProperties );
+        commodityStatus.setDateModified(dateUtils.getCurrentUTCDate());
 
         boolean success = srCommodityStatusDAO.saveCommodityStatus( commodityStatus, latestSupplierRevision );
 

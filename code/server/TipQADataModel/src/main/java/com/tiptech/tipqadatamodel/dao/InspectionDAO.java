@@ -1,4 +1,4 @@
-// LINT_TAG A92F92A430FA0A7DB8F3DB4866E3E3B33E05F0AA81FD9984661627B82670B9C2
+// LINT_TAG C3F6663B2874E64AB0C59856523E99725A80AAF1A92C51F640BDDDF6FE03CBA8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -3621,7 +3621,7 @@ public class InspectionDAO extends BaseDAO {
         sql.append(" FROM IP_NUM_CUST_DATA_CALC_HIST A\n");
         sql.append(" INNER JOIN (SELECT MAX(REVISION) AS MAX_REV\n");
         sql.append(" FROM IP_NUM_CUST_DATA_CALC_HIST\n");
-        sql.append(" WHERE IP_NUM_RESULT_FK = :ipNumResultFk) AS B\n");
+        sql.append(" WHERE IP_NUM_RESULT_FK = :ipNumResultFk) B\n");
         sql.append(" ON A.REVISION = B.MAX_REV\n");
         sql.append(" WHERE A.IP_NUM_RESULT_FK = :ipNumResultFk\n");
         
@@ -3774,7 +3774,7 @@ public class InspectionDAO extends BaseDAO {
     }
 
     public List<as9102DTO> getAs9102InitialData(IpFaiReportRequestDTO req, List<String> buList) {
-        String buTimeZoneId = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit()).getgBusinessUnitExt().getTimeZoneId();
+        String buTimeZoneId = businessUnitDAO.getBuTimeZone(req.getBusinessUnit());
         StringBuilder sql = new StringBuilder(2048);
         sql.append("select fr.part_number,  \n");
         sql.append("prt.part_desc,  \n");
@@ -4063,9 +4063,9 @@ public class InspectionDAO extends BaseDAO {
         }
 
         if(!isNullorEmpty(request.getUseAsSamp())) {
-            sql.append(" AND IP_SAMP_LEVEL.USER_AS_SAMP = :useAsSamp ");
+            sql.append(" AND IP_SAMP_LEVEL.USE_AS_SAMP = :useAsSamp ");
         }
-        sql.append(" AND (IP_SAMP_LEVEL.R_STATUS IS NULL OR IP_SAMP_LEVEL.R_STATUS = :rStatus)  ");
+        sql.append(" AND (IP_SAMP_LEVEL.R_STATUS IS NULL OR IP_SAMP_LEVEL.R_STATUS = 'A')  ");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());

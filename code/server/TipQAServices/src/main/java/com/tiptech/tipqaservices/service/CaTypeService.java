@@ -1,4 +1,4 @@
-// LINT_TAG 49595485E6BFC7532B2A14BB0D67C8B6F810AEAEDFAE58F24136DF30C4FEAC8C
+// LINT_TAG 22FF2C21539AF9F38B702AFD3062B3253C6969EAF15A0AD2A71363EB937CC758
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -119,7 +119,7 @@ public class CaTypeService {
     
     public CaTypeListResponseDTO getCaTypeList(CaTypeRequestDTO request) {
         CaTypeListResponseDTO response = new CaTypeListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
         List<CaType> caTypeList = new ArrayList<>();
         if(isNullorEmpty(request.getUseRisk())) {
@@ -222,6 +222,9 @@ public class CaTypeService {
         newCaTypeRecord.getCaTypeExt().setBusinessUnit(newCaTypeRecord.getBusinessUnit());
         newCaTypeRecord.getCaTypeExt().setTypeCode(newCaTypeRecord.getType());
         newCaTypeRecord.getCaTypeExt().setTypeRev(newCaTypeRecord.getTypeRev());
+        if (isNullorEmpty(newCaTypeRecord.getCaTypeExt().getForceActionDueDate())) {
+            newCaTypeRecord.getCaTypeExt().setForceActionDueDate("F");
+        }
         caTypeDAO.updateSaveCaTypeRecord(newCaTypeRecord, request.isIsNew());
         caTypeRecord = caTypeDAO.getCaType(businessUnits, request.getCaTypeRecord().getType());
         response.setCaTypeRecord(caTypeRecord);

@@ -1,4 +1,4 @@
-// LINT_TAG 5A1189B46ACCF6AB51EDA2ABF3A2C24CD0265A05750A3D6A29D1A6061D98F162
+// LINT_TAG DAC60ED2CF656CBC0B7255B9BA3E678EE6FD202B0A74ACA807EAE4C66E50F4E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -57,8 +57,8 @@ public class TmCodeMaintDAO extends BaseDAO{
         Criteria cr = session.createCriteria(TmJobCode.class);
         cr.add(Restrictions.eq("jobCode", value));
         cr.add(Restrictions.in("businessUnit", businessUnitList));
-        TmJobCode tmJobCode = (TmJobCode) cr.uniqueResult();   
-        return tmJobCode;        
+        List<TmJobCode> tmJobCode = cr.list();
+        return tmJobCode.size() > 0 ? tmJobCode.get(0) : null;
     }
     
     public List<TmJobCode> getJobTypeCodes(String jobCode, String jobCodeDesc, String RStatus, List<String> businessUnitList){
@@ -157,8 +157,8 @@ public class TmCodeMaintDAO extends BaseDAO{
         Criteria cr = session.createCriteria(TmPersonnelType.class);
         cr.add(Restrictions.eq("personnelType", value));
         cr.add(Restrictions.in("businessUnit", businessUnitList));
-        TmPersonnelType tmPersonnelType = (TmPersonnelType) cr.uniqueResult();   
-        return tmPersonnelType;        
+        List<TmPersonnelType> tmPersonnelType = cr.list();   
+        return tmPersonnelType.size() > 0 ? tmPersonnelType.get(0) : null;        
     }
     
     public List<TmPersonnelType> getPersonnelTypeList(String personnelType, String personnelTypeDesc, String RStatus, List<String> businessUnitList){
@@ -373,8 +373,6 @@ public class TmCodeMaintDAO extends BaseDAO{
         
         if(!isNullorEmpty(RStatus)){
             cr.add(Restrictions.eq("RStatus", RStatus));
-        }else{
-            cr.add(Restrictions.eq("RStatus", "A"));
         }
         
         if(!isNullorEmpty(trainingMethod)){
@@ -414,8 +412,6 @@ public class TmCodeMaintDAO extends BaseDAO{
         
         if(!isNullorEmpty(RStatus)){
             cr.add(Restrictions.eq("RStatus", RStatus));
-        }else{
-            cr.add(Restrictions.eq("RStatus", "A"));
         }
         
         if(!isNullorEmpty(roomSetup)){
@@ -455,8 +451,6 @@ public class TmCodeMaintDAO extends BaseDAO{
         
         if(!isNullorEmpty(RStatus)){
             cr.add(Restrictions.eq("RStatus", RStatus));
-        }else{
-            cr.add(Restrictions.eq("RStatus", "A"));
         }
         
         if(!isNullorEmpty(trainingType)){

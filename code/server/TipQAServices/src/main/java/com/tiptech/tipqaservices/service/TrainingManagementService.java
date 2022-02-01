@@ -1,4 +1,4 @@
-// LINT_TAG 61D75B94CAE43D0BBECE95546B9817DF2D6C7BBDDB6BE3B9C6C38017E61EA62E
+// LINT_TAG CA7B39F7D17E2934813A660CA976AF67306F37297F8790289881BAF0BD335C0B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1058,11 +1058,12 @@ public class TrainingManagementService {
 
     private void applyModule(StringBuilder sql, QuerySpecificDTO curr) {
         List<String> values = curr.getValues();
-        boolean first = true;
+        boolean isFirstIteration = true;
         for( String val : values) {
-            if( !first ) {
+            if( !isFirstIteration ) {
                 sql.append("OR ");
-                first = false;
+            } else {
+                isFirstIteration = false;
             }
             switch(val) {
                 case "AM":
@@ -1384,21 +1385,31 @@ public class TrainingManagementService {
 
     public GetTmJobCodeListResponseDTO getTmJobCodeList(GetTmJobCodeListRequestDTO req) {
         GetTmJobCodeListResponseDTO response = new GetTmJobCodeListResponseDTO();
-        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<String> buList;
+        if(req.getQueryLbu()) {
+            buList = businessUnitService.getChildrenOrParentBusinessUnits(isNullorEmpty(req.getBusinessUnit()) ? userInfo.getBusinessUnit() : req.getBusinessUnit());
+        } else {
+            buList = businessUnitService.getBusinessUnitList(isNullorEmpty(req.getBusinessUnit()) ? userInfo.getBusinessUnit() : req.getBusinessUnit());
+        }
         response.setJobCodeList(trainingManagementDAO.getTmJobCodeList(req.getJobCode(), req.getJobCodeDesc(), buList));
         return response;
     }
 
     public GetJobCodeToSkillRelResponseDTO getTmJobCodeToSkillRelationList(GetJobCodeToSkillRelRequestDTO req) {
         GetJobCodeToSkillRelResponseDTO response = new GetJobCodeToSkillRelResponseDTO();
-        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<String> buList;
+        if(req.getQueryLbu()) {
+            buList = businessUnitService.getChildrenOrParentBusinessUnits(isNullorEmpty(req.getBusinessUnit()) ? userInfo.getBusinessUnit() : req.getBusinessUnit());
+        } else {
+            buList = businessUnitService.getBusinessUnitList(isNullorEmpty(req.getBusinessUnit()) ? userInfo.getBusinessUnit() : req.getBusinessUnit());
+        }
         response.setJobCodeToSkillRelationList(trainingManagementDAO.getTmJobCodeToSkillRelationList(req.getJobCode(), buList));
         return response;
     }
 
     public GetJobCodeToSkillRelResponseDTO updateSaveTmJobCodeToSkillRelation(SaveJobCodeToSkillRelRequestDTO request) {
         GetJobCodeToSkillRelResponseDTO response = new GetJobCodeToSkillRelResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<TmJobCodeToSkillLevelRelationDetailsDTO> relations = request.getJobCodeToSkillRelationList();
         List<TmJobCodeToSkillLevelRelationDetailsDTO> updatedRelations = new ArrayList<>();
         if (relations != null) {
@@ -1500,10 +1511,12 @@ public class TrainingManagementService {
             response.setMessage("DUPLICATE_COURSE_ID");
             return response;
         }
-        TmCourseTemplates tmCourseTemplate = tmCourseTemplates.stream().filter(item -> item.getBusinessUnit().equals(request.getTmCourseTemplate().getBusinessUnit()))
-                .collect(Collectors.toList())
-                .get(0);
-
+        TmCourseTemplates tmCourseTemplate = null;
+        if(tmCourseTemplates != null && !tmCourseTemplates.isEmpty()) {
+            tmCourseTemplate = tmCourseTemplates.stream().filter(item -> item.getBusinessUnit().equals(request.getTmCourseTemplate().getBusinessUnit()))
+                    .collect(Collectors.toList())
+                    .get(0);
+        }
         boolean rstatusChanged = false;
 
         if(tmCourseTemplate != null) {

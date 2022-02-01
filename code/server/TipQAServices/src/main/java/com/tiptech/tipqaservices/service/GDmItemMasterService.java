@@ -1,4 +1,4 @@
-// LINT_TAG 6C349C37E24390DEF8B93866684BD003BE43CA806111DEF5662537D8E2FED5CD
+// LINT_TAG 510EE0B5C47220E6DA611F50C48E34A2642BBA3B6BA105F3E8C847DEC3F120BE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,10 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
 import com.tiptech.tipqadatamodel.dao.GDmItemMasterDAO;
+import com.tiptech.tipqadatamodel.domain.DmDocument;
+import com.tiptech.tipqadatamodel.domain.DmType;
 import com.tiptech.tipqadatamodel.domain.GDmItemMasterRel;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.dto.GDmItemMasterRequestDTO;
@@ -14,12 +17,13 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.ResultDTO;
-import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 /**
  *
@@ -43,13 +47,19 @@ public class GDmItemMasterService {
     @Autowired
     private BusinessUnitService businessUnitService;
 
+    @Autowired
+    private DMDocumentDAO dmDocumentDAO;
+
     public ResultDTO saveOrUpdateGDmItemMasterRel(GDmItemMasterRequestDTO req) throws Exception, Throwable {
         ResultDTO response = new ResultDTO();
         GDmItemMasterRel gDmItemMasterRel = null;
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        DmDocument dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn());
+        DmType dmType = dmDocumentDAO.getDmType(dmDocument.getDmTypeCode(), businessUnits);
+
         for (GDmItemMasterRel gDmItemMasterRelObj : req.getDmItemMasterRelList()) {
             GItemMaster gItemMaster  = StringHelper.isNullorEmpty(gDmItemMasterRelObj.getPartNumber()) ? null : gDmItemMasterDAO.getValidPartNumber(gDmItemMasterRelObj.getPartNumber(), businessUnits);
-            if(gItemMaster == null){
+            if (gItemMaster == null && !"O".equals(dmType.getPnValidate()) && !req.getWarningsAccepted()) {
                 response.setMessage("INVALID_PART_NUM");
                 return response;
             }

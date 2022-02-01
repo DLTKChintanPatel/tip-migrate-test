@@ -1,4 +1,4 @@
-// LINT_TAG 6987D9627073A01E4E55B6EE95140262ABF37146CE2B7BD722127E94C7B25F9F
+// LINT_TAG 39EDA42801698FF82E8623EA4AC17E76104E0400EF99347BB2F349985FA1935A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -57,6 +57,7 @@ import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.dto.sfePwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.snSetupResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.BatchInformationForWorkOrdersRequestDTO;
 import com.tiptech.tipqaservices.dto.CommonBooleanResponseDTO;
 import com.tiptech.tipqaservices.dto.DataSegmentExportListResponseDTO;
 import com.tiptech.tipqaservices.dto.DataSegmentOverrideRequestDTO;
@@ -1632,6 +1633,20 @@ public class ShopFloorController {
             }
         } catch (Exception e) {
             response = new BaseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    @RequestMapping(value = "sf/getBatchInformationForWorkOrders", method = RequestMethod.PUT)
+    public SFEWorkOrderListResponseDTO getBatchInformationForWorkOrders(@RequestBody BatchInformationForWorkOrdersRequestDTO request) {
+        SFEWorkOrderListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = shopFloorService.getBatchInformationForWorkOrders(request);
+            }
+        } catch (Exception e) {
+            response = new SFEWorkOrderListResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

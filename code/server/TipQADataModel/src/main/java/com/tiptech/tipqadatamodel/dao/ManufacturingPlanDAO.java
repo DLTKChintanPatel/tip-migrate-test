@@ -1,4 +1,4 @@
-// LINT_TAG B2527EC41F449CD406A6C4EB0CA4E662C0E3D184DEF78D5D32E47B85DD442FA3
+// LINT_TAG 94A8B04C3A9A947932E8A0B82EBCC57CDB5005E22601A1823F8F3FA99FF7FC83
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -501,8 +501,9 @@ public class ManufacturingPlanDAO extends BaseDAO{
     }
     
     private void addManufacturingPlanDTOJoinString(StringBuilder sql) {
-        sql.append("        INNER JOIN (SELECT PLAN_NUMBER, MAX(PLAN_REVISION) AS LATEST_PLAN_REVISION FROM G_MANUFACTURING_PLAN GROUP BY PLAN_NUMBER) G_MANUFACTURING_PLAN2");
+        sql.append("        INNER JOIN (SELECT PLAN_NUMBER, MAX(PLAN_REVISION) AS LATEST_PLAN_REVISION, BUSINESS_UNIT FROM G_MANUFACTURING_PLAN GROUP BY PLAN_NUMBER, BUSINESS_UNIT) G_MANUFACTURING_PLAN2");
         sql.append("        ON G_MANUFACTURING_PLAN.PLAN_NUMBER = G_MANUFACTURING_PLAN2.PLAN_NUMBER AND G_MANUFACTURING_PLAN.PLAN_REVISION = G_MANUFACTURING_PLAN2.LATEST_PLAN_REVISION");
+        sql.append("        AND G_MANUFACTURING_PLAN.BUSINESS_UNIT = G_MANUFACTURING_PLAN2.BUSINESS_UNIT");
         sql.append("        LEFT JOIN G_ITEM_MASTER");
         sql.append("        ON G_ITEM_MASTER.PART_NUMBER = G_MANUFACTURING_PLAN.PART_NUMBER");
         sql.append("        AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :businessUnitList )");
@@ -551,12 +552,13 @@ public class ManufacturingPlanDAO extends BaseDAO{
         StringBuilder sql = new StringBuilder(4096);
         sql.append(" SELECT * FROM G_MANUFACTURING_PLAN A  ");
         sql.append(" INNER JOIN ( ");
-        sql.append(" SELECT MAX(PLAN_REVISION) PLAN_REVISION, PLAN_NUMBER FROM G_MANUFACTURING_PLAN ");
-        sql.append(" GROUP BY PLAN_NUMBER ");
+        sql.append(" SELECT MAX(PLAN_REVISION) PLAN_REVISION, PLAN_NUMBER, BUSINESS_UNIT FROM G_MANUFACTURING_PLAN ");
+        sql.append(" GROUP BY PLAN_NUMBER, BUSINESS_UNIT ");
         sql.append(" ) B ");
         sql.append(" ON  ");
         sql.append(" A.PLAN_NUMBER = B.PLAN_NUMBER ");
         sql.append(" AND A.PLAN_REVISION = B.PLAN_REVISION ");
+        sql.append(" AND A.BUSINESS_UNIT = B.BUSINESS_UNIT ");
         sql.append(" WHERE A.PLAN_NUMBER = :planNumber ");
         sql.append(" AND A.BUSINESS_UNIT IN ( :businessUnitList ) ");
         Session session = sessionFactory.getCurrentSession();

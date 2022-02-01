@@ -1,4 +1,4 @@
-// LINT_TAG 8392A7816927D0E18BCF42E5A778009FE22220242EA9DBE3196935B2706E13FE
+// LINT_TAG DADFD2FD73EEF7595838EE0CC1F791A00A007B0AA26BD7A375362B2B7EB9CBFC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -450,7 +450,8 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( "G_ITEM_MASTER.MSL_LEVEL, \n" );
         sb.append( "G_ITEM_MASTER.UNIT_OF_MEASURE, \n" );
         sb.append( "G_WORK_ORDERS.PLAN_NUMBER, \n" );
-        sb.append( "G_WORK_ORDERS.PLAN_REVISION \n" );
+        sb.append( "G_WORK_ORDERS.PLAN_REVISION, \n" );
+        sb.append( "G_WORK_ORDERS.BUSINESS_UNIT \n" );
         
         sb.append( "FROM SN_TRANS_CURR \n" );
         sb.append( "INNER JOIN G_WORK_ORDERS ON G_WORK_ORDERS.WORK_ORDER = SN_TRANS_CURR.WORK_ORDER AND G_WORK_ORDERS.BUSINESS_UNIT IN (:buList) \n" );
@@ -584,6 +585,7 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setUnitOfMeasure((String) item[49]);
             dto.setPlanNumber(isNull(item[50]) ? 0L : ((BigDecimal) item[50]).longValue());
             dto.setPlanRevision(isNull(item[51]) ? 0L : ((BigDecimal) item[51]).longValue());
+            dto.setBusinessUnit((String) item[52]);
             
             response.add( dto );
         }
@@ -2269,7 +2271,7 @@ public class ShopFloorDAO extends BaseDAO {
     }
     
     public List<GSnTransactions> getSnTransactionRecords(SFELowerLevelTransactMaterialGridDataRequestDTO requestObject,
-                                                         String commonPlanningGroup) {
+                                                         String commonPlanningGroup, boolean isUsingDeltekInterface) {
         Session session = sessionFactory.getCurrentSession();
 
         CriteriaBuilder builder = session.getCriteriaBuilder();
@@ -2279,6 +2281,15 @@ public class ShopFloorDAO extends BaseDAO {
         predicates.add(builder.equal(root.get("businessUnit"), requestObject.getBusinessUnit()));
         predicates.add(builder.equal(root.get("warehouse"), requestObject.getWarehouse()));
         predicates.add(builder.equal(root.get("partNumber"), requestObject.getPartNumber()));
+        if(isUsingDeltekInterface) {
+            List<Predicate> commonStockOrCustomerCodeCondition = new ArrayList<>();
+            commonStockOrCustomerCodeCondition.add(builder.equal(root.get("commonStockFl"), "Y"));
+            if(!isNullorEmpty(requestObject.getLlCustCode())) {
+                commonStockOrCustomerCodeCondition.add(builder.equal(root.get("invAbbr"), requestObject.getLlCustCode()));
+            }
+            predicates.add(builder.or(commonStockOrCustomerCodeCondition.toArray(new Predicate[commonStockOrCustomerCodeCondition.size()])));
+        }
+
 
         List<Predicate> conditions = new ArrayList<>();
         if (!isNullorEmpty(requestObject.getPlanningGroup())) {
@@ -2309,7 +2320,7 @@ public class ShopFloorDAO extends BaseDAO {
     }
 
     public List<GLotTransactions> getLotTransactionRecords(SFELowerLevelTransactMaterialGridDataRequestDTO requestObject,
-                                                           String commonPlanningGroup) {
+                                                           String commonPlanningGroup, boolean isUsingDeltekInterface) {
         Session session = sessionFactory.getCurrentSession();
 
         CriteriaBuilder builder = session.getCriteriaBuilder();
@@ -2321,6 +2332,14 @@ public class ShopFloorDAO extends BaseDAO {
 
         if(!isNullorEmpty(requestObject.getWarehouse())) {
             predicates.add(builder.equal(root.get("warehouse"), requestObject.getWarehouse()));
+        }
+        if(isUsingDeltekInterface) {
+            List<Predicate> commonStockOrCustomerCodeCondition = new ArrayList<>();
+            commonStockOrCustomerCodeCondition.add(builder.equal(root.get("commonStockFl"), "Y"));
+            if(!isNullorEmpty(requestObject.getLlCustCode())) {
+                commonStockOrCustomerCodeCondition.add(builder.equal(root.get("invAbbr"), requestObject.getLlCustCode()));
+            }
+            predicates.add(builder.or(commonStockOrCustomerCodeCondition.toArray(new Predicate[commonStockOrCustomerCodeCondition.size()])));
         }
 
         List<Predicate> conditions = new ArrayList<>();

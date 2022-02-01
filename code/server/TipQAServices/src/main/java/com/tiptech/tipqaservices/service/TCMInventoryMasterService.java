@@ -1,4 +1,4 @@
-// LINT_TAG 318255EF0E1538C43D1BE715F4BA0BA292BC6148DE418041B2EAB528D0D3C399
+// LINT_TAG C20B2AD74ACE35D280F831E64134BDC07D71AF12C7EEFA84DBB1604D9A84C58E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -155,6 +155,7 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.sql.SQLException;
 import java.text.DateFormat;
+import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -166,7 +167,6 @@ import java.util.Objects;
 import java.util.StringJoiner;
 import java.util.stream.Collectors;
 
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.lang.Long.max;
 import static java.util.Objects.isNull;
 
@@ -485,7 +485,7 @@ public class TCMInventoryMasterService {
         String currentLoggedInUser = utilService.getCurrentLoginId();
         TcmInventory reqInventory = req.getInventory();
 
-        if(req.isFromAPI() && isNullorEmpty(reqInventory.getStockRoomLocation())) {
+        if(req.isFromAPI() && StringHelper.isNullorEmpty(reqInventory.getStockRoomLocation())) {
             ImSetup imSetup = temperatureControlledMaterialDAO.getImSetupByRevision(temperatureControlledMaterialDAO.getMaxImSetupRevision(
                     req.getBusinessUnit()), req.getBusinessUnit());
             reqInventory.setStockRoomLocation(imSetup.getStockRoomLocation());
@@ -856,8 +856,7 @@ public class TCMInventoryMasterService {
     
     public AddMaterialAllocationToGridResponseDTO addMaterialAllocationToGrid(AddMaterialAllocationToGridRequestDTO request) throws Exception {
         AddMaterialAllocationToGridResponseDTO response = new AddMaterialAllocationToGridResponseDTO();
-        List<String> businessUnitList = new ArrayList<>();
-        businessUnitList.add(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         GWorkOrders workOrder = workOrderDAO.getActiveWorkOrder(request.getWorkOrder(), businessUnitList);
         TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(businessUnitList, request.getPartNumber(), request.getInventoryItemNumber(), null);
 
@@ -886,7 +885,7 @@ public class TCMInventoryMasterService {
         ImSetup imSetup = getImSetup(request);
         if("T".equals(imSetup.getMatlAllocProjectValidate())){
             GItemMasterExt itemMasterExt = itemDAO.getItemMasterExt(workOrder.getPartNumber(), businessUnitList);
-            if (!"T".equals(itemMasterExt.getSuppressMatAllocToHost()) && !StringHelper.isNullorEmpty(workOrder.getProject()) && !validateProject(workOrder, inventory, businessUnitList)) {
+            if (itemMasterExt != null && !"T".equals(itemMasterExt.getSuppressMatAllocToHost()) && !StringHelper.isNullorEmpty(workOrder.getProject()) && !validateProject(workOrder, inventory, businessUnitList)) {
                 throw new TIPException("MATERIAL_PROJECT_VALIDATION_FAILED");
             }
         }
@@ -897,7 +896,7 @@ public class TCMInventoryMasterService {
         if(workOrder != null && inventory != null) {
             TCMInventoryStatus tCMInventoryStatus = temperatureControlledMaterialDAO.getInventoryStatus(inventory.getInventoryStatus(), businessUnitList);
             GItemMaster gItemMasterRecord = itemDAO.getItemMaster(inventory.getPartNumber(), businessUnitList);
-            GItemMasterExt gItemMasterExtRecord = itemDAO.getItemMasterExt(gItemMasterRecord.getPartNumber(), gItemMasterRecord.getBusinessUnit());
+            GItemMasterExt gItemMasterExtRecord = gItemMasterRecord != null ? itemDAO.getItemMasterExt(gItemMasterRecord.getPartNumber(), gItemMasterRecord.getBusinessUnit()) : null;
             if(tCMInventoryStatus != null && tCMInventoryStatus.getStatus().equals("OUT") && hasPermissionForLabWorkOnly(tCMInventoryStatus.getAlwTransAllocLabWorkOnly(), tcmPwadmin.getAllowTransAllocLabWork())) {
                 MaterialAllocationDTO materialAllocation = new MaterialAllocationDTO();
                 materialAllocation.setWorkOrder(workOrder.getWorkOrder());
@@ -1645,11 +1644,17 @@ public class TCMInventoryMasterService {
         }
         label.setPartNumber(request.getPartNumber());
         label.setInventoryItemNumber(request.getInventoryItemNumber());
+        Date materialExpirationDate = null;
+        try {
+            materialExpirationDate = StringHelper.isNullorEmpty(request.getMaterialExpirationDate()) == true ? null : new SimpleDateFormat("MM/DD/YYYY HH:mm:ss").parse(request.getMaterialExpirationDate());
+        } catch (ParseException e) {
+            e.printStackTrace();
+        }
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss");
-        String expirationDate = df.format(request.getMaterialExpirationDate());
+        String expirationDate = materialExpirationDate == null ? "" : df.format(materialExpirationDate);
         label.setExpirationDate(expirationDate);
         df = new SimpleDateFormat("MM/dd/yyyy");
-        String dateOfInventory = df.format(request.getMaterialExpirationDate());
+        String dateOfInventory = materialExpirationDate == null ? "" : df.format(materialExpirationDate);
         label.setDateOfInventory(dateOfInventory);
         label.setContainer(request.getContainer());
         label.setDescription(request.getDescription());
@@ -2099,7 +2104,8 @@ public class TCMInventoryMasterService {
     public BaseDTO validateStockRoomLocation(StockRoomValidationRequestDTO request) {
         BaseDTO response = new BaseDTO();
         ImSetup imSetup = getImSetup(request);
-        ValidationType validation = ValidationType.fromString( imSetup.getStockRoomLocationValidate());
+        ValidationType validation = ValidationType.fromString( imSetup.getStockRoomLocationValidate() == null ?
+                "O" : imSetup.getStockRoomLocationValidate());
         if(validation == ValidationType.Off || ( validation == ValidationType.NullAllow && StringHelper.isNullorEmpty(request.getToolNum()))) {
             return response;
         }

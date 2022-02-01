@@ -1,3 +1,4 @@
+// LINT_TAG E303CC404398B0DC257526A311DB52383FA8C68290BA9C534BEF2746BEC9A6D4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +18,14 @@ import static java.util.Objects.isNull;
 public class AttachmentCopyRequestDTO implements TipQADataModelIF{
     private AttachmentRequestDTO copyFromAttachmentDTO;
     private AttachmentRequestDTO copyToAttachmentDTO;
+
+    public AttachmentCopyRequestDTO() {
+    }
+
+    public AttachmentCopyRequestDTO(AttachmentRequestDTO copyFromAttachmentDTO, AttachmentRequestDTO copyToAttachmentDTO) {
+        this.copyFromAttachmentDTO = copyFromAttachmentDTO;
+        this.copyToAttachmentDTO = copyToAttachmentDTO;
+    }
 
     public AttachmentRequestDTO getCopyFromAttachmentDTO() {
         return copyFromAttachmentDTO;

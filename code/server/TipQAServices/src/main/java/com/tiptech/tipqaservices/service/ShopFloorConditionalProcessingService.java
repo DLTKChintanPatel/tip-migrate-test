@@ -293,8 +293,10 @@ public class ShopFloorConditionalProcessingService extends ConditionalFormatQuer
 
             if(!hasOperation && !hasAllocation) {
                 allWorkOrderStepForNotification = workOrderList;
-            } else if (hasDataSegment && !allSteps.isEmpty()) {
-                shopFloorService.getCustomDataSegments(workOrderList);
+            } else if (hasDataSegment || !allSteps.isEmpty()) {
+                if (hasDataSegment) {
+                    shopFloorService.getCustomDataSegments(workOrderList);
+                }
                 allWorkOrderStepForNotification = allSteps.stream().filter(item -> {
                     try {
                         return processRecord(item, conditionalFormat.getConditions());

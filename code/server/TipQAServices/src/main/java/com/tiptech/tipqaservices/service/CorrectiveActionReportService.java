@@ -1,4 +1,4 @@
-// LINT_TAG 87A4CF9C8B8C9A8907A4BE3E73C4C0BEB5C37BE1823052BB792564934C5706C1
+// LINT_TAG 445DF4BE9873CDE97AD94BC208FA1629D34C7AF4B95B12C6A8226E6E7EEAC0B7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -576,7 +576,7 @@ public class CorrectiveActionReportService {
         List<String> businessUnitList = new ArrayList<>();
         businessUnitList.add(request.getCaBusinessUnit());
         Correct caRecord = correctiveActionDAO.getCaRecords(session, request.getCaBusinessUnit(), request.getCasn());
-        timeZoneConvertService.convertTimeZoneForCorrect(caRecord);
+        caRecord = timeZoneConvertService.convertTimeZoneForCorrect(caRecord);
         CaType caType = caTypeDAO.getCaType(caRecord.getCaType(), caRecord.getTypeRev(), businessUnitList);
         request.setCaNumber(caRecord.getCanumber());
         String webAppContextPath = context.getRealPath("");
@@ -734,7 +734,7 @@ public class CorrectiveActionReportService {
 
         //CA Action History Data        
         List<CaAging> actionHistoryData = fillActionHistory(session, caRecord);
-        timeZoneConvertService.convertTimeZoneForCaActionHistory(actionHistoryData);
+        actionHistoryData = timeZoneConvertService.convertTimeZoneForCaActionHistory(actionHistoryData);
         JRBeanCollectionDataSource caActionHistoryDataSource = new JRBeanCollectionDataSource(actionHistoryData);
 
         //CA Task Plan Data        
@@ -929,7 +929,7 @@ public class CorrectiveActionReportService {
          */
 
         List<CalineD> calineList = calineDDAO.getCalineDForCa(session, caRecord.getBusinessUnit(), caRecord.getCasn());
-        timeZoneConvertService.convertTimeZoneForCaLine(calineList);
+        calineList = timeZoneConvertService.convertTimeZoneForCaLine(calineList);
         for (CalineD caLetter : calineList) {
             ProcessReportDTO letter = new ProcessReportDTO();
             letter.setLetter(caLetter.getCaLetter());
@@ -1583,7 +1583,7 @@ public class CorrectiveActionReportService {
     public CaLetterUpdateSaveResponseDTO updateSaveCaLetterRecord(CaLetterUpdateSaveRequestDTO request) {
         CaLetterUpdateSaveResponseDTO response = new CaLetterUpdateSaveResponseDTO();
         List<String> businessUnits = new ArrayList<>();
-        businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getCaLetterRecord().getBusinessUnit());
+        businessUnits.add(request.getBusinessUnit());
         CaLetterDTO caLetterRecord = correctiveActionDAO.getCaLetter(request.getCaLetterRecord().getConfigName(),
                 businessUnits);
         CaLetter newCaLetterRecord = new CaLetter();

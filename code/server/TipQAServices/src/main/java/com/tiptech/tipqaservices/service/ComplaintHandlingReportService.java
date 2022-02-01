@@ -1,4 +1,4 @@
-// LINT_TAG 2E3587E09597ED6F988F6CADE2D8004B1B38C09BF85F3C984214E951523660DB
+// LINT_TAG FFEA53CE1758B25AD0D8DCE30E1760B32ABFC4B4B1213CF9565011321E25A1FA
 package com.tiptech.tipqaservices.service;
 
 
@@ -905,7 +905,7 @@ public class ComplaintHandlingReportService {
         businessUnitList.add(req.getBusinessUnit());
         ChIdentification chRecord = chData.getChRecord();
         ChType chType = chTypeDAO.getChType(chRecord.getChType(),chRecord.getChTypeRev(),businessUnitList);
-        timeZoneConvertService.convertTimeZoneForChIdentification(chRecord);
+        chRecord = timeZoneConvertService.convertTimeZoneForChIdentification(chRecord);
 
         String webAppContextPath = context.getRealPath("");
         String fileForLabels =
@@ -914,7 +914,8 @@ public class ComplaintHandlingReportService {
         Map<String,String> reportLabels = reportService.getLabelsForReport(fileForLabels);
 
         // get assigned custom data elements
-        List<UiElemRecDTO> custRec = customElementDAO.getChCustomElementsForAllScreens(chType, chRecord.getBusinessUnit());
+        List<String> buList = businessUnitService.getBusinessUnitList(chRecord.getBusinessUnit());
+        List<UiElemRecDTO> custRec = customElementDAO.getChCustomElementsForAllScreens(chType, buList);
 
         DeepCopyViaJackson deepCopy = new DeepCopyViaJackson();
 
@@ -930,7 +931,7 @@ public class ComplaintHandlingReportService {
                 }
                 List<ChCustomData> custData = customElementDAO.getChCustomElementsData(chRecord.getChsn(),
                         null, "chIdentification", elemList, chRecord.getBusinessUnit());
-                timeZoneConvertService.convertTimeZoneForChCustomData(custData);
+                custData = timeZoneConvertService.convertTimeZoneForChCustomData(custData);
                 mergeCustDatatoCustRec(identCustRec, custData);
             }
         }
@@ -1007,7 +1008,7 @@ public class ComplaintHandlingReportService {
 
                 if (productInclude != null && !productInclude.isEmpty()) {
                     List<ChCustomData> custData = customElementDAO.getChCustomElementsData(prod.getChsn(), prod.getChLetter(), "chProductComplaint", productInclude, prod.getBusinessUnit());
-                    timeZoneConvertService.convertTimeZoneForChCustomData(custData);
+                    custData = timeZoneConvertService.convertTimeZoneForChCustomData(custData);
                     mergeCustDatatoCustRec(prodCustRec, custData);
                 }
 
@@ -1068,7 +1069,7 @@ public class ComplaintHandlingReportService {
                 if (complaintInclude != null && !complaintInclude.isEmpty()) {
                     List<ChCustomData> custData = customElementDAO.getChCustomElementsData(complaint.getChsn(),
                             complaint.getChLetter(), "chProductComplaint", complaintInclude, complaint.getBusinessUnit());
-                    timeZoneConvertService.convertTimeZoneForChCustomData(custData);
+                    custData = timeZoneConvertService.convertTimeZoneForChCustomData(custData);
                     mergeCustDatatoCustRec(complaintCustRec, custData);
                 }
 
@@ -1121,7 +1122,7 @@ public class ComplaintHandlingReportService {
                         }
                         List<ChCustomData> custData = customElementDAO.getChCustomElementsData(chRecord.getChsn(),
                                 eval.getChLetter(), "chEvaluation", elemList, chRecord.getBusinessUnit());
-                        timeZoneConvertService.convertTimeZoneForChCustomData(custData);
+                        custData = timeZoneConvertService.convertTimeZoneForChCustomData(custData);
                         mergeCustDatatoCustRec(evalCustRec, custData);
                     }
                 }
@@ -1184,7 +1185,7 @@ public class ComplaintHandlingReportService {
                         }
                         List<ChCustomData> custData = customElementDAO.getChCustomElementsData(chRecord.getChsn(),
                                 cca.getChLetter(), "chCauseCorrectiveAction", elemList, chRecord.getBusinessUnit());
-                        timeZoneConvertService.convertTimeZoneForChCustomData(custData);
+                        custData = timeZoneConvertService.convertTimeZoneForChCustomData(custData);
                         mergeCustDatatoCustRec(ccaCustRec, custData);
                     }
                 }
@@ -1245,7 +1246,7 @@ public class ComplaintHandlingReportService {
         ProcessReportDTO approvalData = new ProcessReportDTO();
         if ("T".equals(rptTemplate.getShowApprovals())) {
             List<ChAppr> chApprList = chData.getChApprovals();
-            timeZoneConvertService.convertTimeZoneForChAppr(chApprList);
+            chApprList = timeZoneConvertService.convertTimeZoneForChAppr(chApprList);
 
             ProcessRepSectDTO sect = new ProcessRepSectDTO();
             approvalData.setSectContent1(sect);
@@ -1292,7 +1293,7 @@ public class ComplaintHandlingReportService {
                         }
                         List<ChCustomData> custData = customElementDAO.getChCustomElementsData(chRecord.getChsn(),
                                 close.getChLetter(), "chClosure", elemList, chRecord.getBusinessUnit());
-                        timeZoneConvertService.convertTimeZoneForChCustomData(custData);
+                        custData = timeZoneConvertService.convertTimeZoneForChCustomData(custData);
                         mergeCustDatatoCustRec(closeCustRec, custData);
                     }
                 }
@@ -1324,7 +1325,7 @@ public class ComplaintHandlingReportService {
 
         //CH Action History Data
         List<ChAging> actionList = complaintHandlingDAO.reportActionHistory(chRecord.getChsn(), chRecord.getBusinessUnit());
-        timeZoneConvertService.convertTimeZoneForChAging(actionList);
+        actionList = timeZoneConvertService.convertTimeZoneForChAging(actionList);
         JRBeanCollectionDataSource chActionHistoryDataSource = new JRBeanCollectionDataSource(actionList);
 
         // params for report
@@ -1661,8 +1662,8 @@ public class ComplaintHandlingReportService {
 
     private String formatStringForReport(Date dateFrom, Date dateTo) {
         DateFormat dateFormat = new SimpleDateFormat("MM/dd/yyyy");
-        String dateToString = dateFormat.format(dateFrom);
-        String dateFromString = dateFormat.format(dateTo);
+        String dateToString = isNull(dateFrom) ? "        " : dateFormat.format(dateFrom);
+        String dateFromString = isNull(dateTo) ? "        " : dateFormat.format(dateTo);
         return dateToString + " TO " + dateFromString;
     }
 

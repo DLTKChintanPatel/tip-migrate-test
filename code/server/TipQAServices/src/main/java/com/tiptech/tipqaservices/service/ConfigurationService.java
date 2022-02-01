@@ -1,4 +1,4 @@
-// LINT_TAG A7A37D027CB5103EC7A1F871F909C1E4D7342C8A2602E406A2C4160F59CC04
+// LINT_TAG 50B3C265EFA4CC126A793C8791AA7E1A2D5B9BB125C5C82AD0D89D5EF05F1863
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,7 +24,6 @@ import com.tiptech.tipqadatamodel.domain.SrValidStatus;
 import com.tiptech.tipqadatamodel.domain.SrVendorType;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.CapabilityCodesListResponseDTO;
 import com.tiptech.tipqaservices.dto.CodeCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.CodeRequestDTO;
@@ -233,8 +232,12 @@ public class ConfigurationService {
     public SupplierTypeListingResponseDTO getSupplierTypes(CodeRequestDTO request) {
         SupplierTypeListingResponseDTO supplierTypeResponse = new SupplierTypeListingResponseDTO();
         List<SrVendorType> tempSrVendorTypeList = new ArrayList<>();
-        List<String> businessUnits = new ArrayList<>();
-        businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnits;
+        if(request.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
 
         tempSrVendorTypeList = supplierTypeDAO.getSupplierTypes(businessUnits, request.getrStatus(), request.getCode(), request.getCodeDesc());
         supplierTypeResponse.setSrVendorTypeList(tempSrVendorTypeList);
@@ -359,8 +362,12 @@ public class ConfigurationService {
     public SurveyApprovalListingResponseDTO getSurveyApprovalClasses(CodeRequestDTO request) {
         SurveyApprovalListingResponseDTO surveyApprovalResponse = new SurveyApprovalListingResponseDTO();
         List<GAppClass> tempGAppClassList = new ArrayList<>();
-        List<String> businessUnits = new ArrayList<>();
-        businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnits;
+        if(request.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         tempGAppClassList = gApprovalClassDAO.getSurveyApprovalClasses(businessUnits, request.getrStatus(), request.getCode(), request.getCodeDesc());
         surveyApprovalResponse.setgAppClass(tempGAppClassList);
 
@@ -485,8 +492,12 @@ public class ConfigurationService {
     public SrQICCodeListingResponseDTO getSrQICCodeList(CodeRequestDTO request) {
         SrQICCodeListingResponseDTO srQICCodeListResponse = new SrQICCodeListingResponseDTO();
         List<SrQICCodes> tempSrQICCodesList = new ArrayList<>();
-        List<String> businessUnits = new ArrayList();
-        businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnits;
+        if(request.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         tempSrQICCodesList = srQICCodesDAO.getSrQICCodesList(businessUnits, request.getrStatus(), request.getCode(), request.getCodeDesc());
         srQICCodeListResponse.setSrQICCodeList(tempSrQICCodesList);
 
@@ -619,8 +630,12 @@ public class ConfigurationService {
     public SupplierStatusCodesListResponseDTO getSupplierStatusList(CodeRequestDTO request) {
         SupplierStatusCodesListResponseDTO responseDTO = new SupplierStatusCodesListResponseDTO();
         List<SrValidStatus> supplierStatus = new ArrayList<>();
-        List<String> businessUnits = new ArrayList();
-        businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnits;
+        if(request.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         supplierStatus = supplierStatusCodesDAO.getSupplierStatusCodesList(businessUnits, request.getrStatus(), request.getMrp(), request.getCode(), request.getCodeDesc(), request.getAppliesToSupplier(), request.getAppliesToPart(), request.getAppliesToCommodity());
         responseDTO.setSupplierStatusCodes(supplierStatus);
         return responseDTO;
@@ -644,9 +659,9 @@ public class ConfigurationService {
             supplierStatusCode.setRevisedBy(userInfo.getLoginId());
             Date currentDBDate = dateUtils.getCurrentUTCDate();
             supplierStatusCode.setDateRevised(currentDBDate);
-            supplierStatusCode.setAppliesToSupplier(StringHelper.isNullorEmpty(request.getAppliesToSupplier()) ? "F" : request.getAppliesToSupplier());
-            supplierStatusCode.setAppliesToPart(StringHelper.isNullorEmpty(request.getAppliesToPart()) ? "F" : request.getAppliesToPart());
-            supplierStatusCode.setAppliesToCommodity(StringHelper.isNullorEmpty(request.getAppliesToCommodity()) ? "F" : request.getAppliesToCommodity());
+            supplierStatusCode.setAppliesToSupplier(isNullorEmpty(request.getAppliesToSupplier()) ? "F" : request.getAppliesToSupplier());
+            supplierStatusCode.setAppliesToPart(isNullorEmpty(request.getAppliesToPart()) ? "F" : request.getAppliesToPart());
+            supplierStatusCode.setAppliesToCommodity(isNullorEmpty(request.getAppliesToCommodity()) ? "F" : request.getAppliesToCommodity());
             supplierStatusCode.setPnAslStatus(request.getPnAslStatus());
             supplierStatusCode.setBusinessUnit(request.getBusinessUnit());
         } else {
@@ -684,9 +699,9 @@ public class ConfigurationService {
                 supplierStatusCode.setRevisedBy(userInfo.getLoginId());
                 Date currentDBDate = dateUtils.getCurrentUTCDate();
                 supplierStatusCode.setDateRevised(currentDBDate);
-                supplierStatusCode.setAppliesToSupplier(StringHelper.isNullorEmpty(request.getAppliesToSupplier()) ? "F" : request.getAppliesToSupplier());
-                supplierStatusCode.setAppliesToPart(StringHelper.isNullorEmpty(request.getAppliesToPart()) ? "F" : request.getAppliesToPart());
-                supplierStatusCode.setAppliesToCommodity(StringHelper.isNullorEmpty(request.getAppliesToCommodity()) ? "F" : request.getAppliesToCommodity());
+                supplierStatusCode.setAppliesToSupplier(isNullorEmpty(request.getAppliesToSupplier()) ? "F" : request.getAppliesToSupplier());
+                supplierStatusCode.setAppliesToPart(isNullorEmpty(request.getAppliesToPart()) ? "F" : request.getAppliesToPart());
+                supplierStatusCode.setAppliesToCommodity(isNullorEmpty(request.getAppliesToCommodity()) ? "F" : request.getAppliesToCommodity());
                 supplierStatusCode.setPnAslStatus(request.getPnAslStatus());
                 supplierStatusCode.setBusinessUnit(request.getBusinessUnit());
             }

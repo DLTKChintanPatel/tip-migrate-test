@@ -1,4 +1,4 @@
-// LINT_TAG A1AE6F2268C375D5AA9020BA33A8621BE0A70ED464AC75356D8787510EB90A09
+// LINT_TAG EEB3A231CF72F32D57DDF3582E20E83BBE0067E1F2EB4B0487CCA0B0959E6639
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -890,9 +890,9 @@ public class ReceivingInspectionService {
     public String getSampleLetter(Session session, String businessUnit, String inspectLevel, BigDecimal lotQty) {
         List<GSampleLetters> letList;
         if(session != null) {
-            letList = gSampleLettersDAO.getGSampleLettersList(session, businessUnit, inspectLevel);
+            letList = gSampleLettersDAO.getGSampleLettersList(session, businessUnitService.getBusinessUnitList(businessUnit), inspectLevel);
         } else {
-            letList = gSampleLettersDAO.getGSampleLettersList(businessUnit, inspectLevel);
+            letList = gSampleLettersDAO.getGSampleLettersList(businessUnitService.getBusinessUnitList(businessUnit), inspectLevel);
         }
         String letter = null;
         GSampleLetters lastLetter = null;
@@ -1019,9 +1019,9 @@ public class ReceivingInspectionService {
             default:
                 letter = getSampleLetter(session, businessUnit, inspectLevel, lotQty);
                 if(session != null) {
-                    gas = gAqlSampleDAO.getGAqlSample(session, businessUnit, aql, planCode, letter, null);
+                    gas = gAqlSampleDAO.getGAqlSampleWithBUList(session, businessUnitService.getBusinessUnitList(businessUnit), aql, planCode, letter, null);
                 } else {
-                    gas = gAqlSampleDAO.getGAqlSample(businessUnit, aql, planCode, letter, null);
+                    gas = gAqlSampleDAO.getGAqlSampleWithBUList(businessUnitService.getBusinessUnitList(businessUnit), aql, planCode, letter, null);
                 }
                 sampleSize = (gas != null ? BigDecimal.valueOf(gas.getSampleSize()) : BigDecimal.ZERO);
                 break;
@@ -1472,7 +1472,7 @@ public class ReceivingInspectionService {
         req.setSiteCode(riRecord.getSiteCode());
         req.setManufacturer(riRecord.getManufacturer());
         req.setIncludeMbu(false);
-        List<RiFirstArticle> riFaiList = riFirstArticleDAO.getRiFaiQueryResult(session, req, riSetup, buList);
+        List<RiFirstArticle> riFaiList = riFirstArticleDAO.getRiFaiQueryResult(session, req, riSetup, buList, true);
         if (!riFaiList.isEmpty()) {
             return receivingDAO.getFaiIncompleteCritCodes(session, riRecord.getBusinessUnit(), riFaiList.get(0).getRisn());
         } else {
@@ -3841,6 +3841,28 @@ public class ReceivingInspectionService {
         List<RiCriteria> riCritList = new ArrayList<>();
         if(request.getRiCritList()!= null && !(request.getRiCritList().isEmpty()) && !isNullorEmpty(request.getBusinessUnit())){
             for(RiCriteria riCritRecord: request.getRiCritList()){
+                // copy attachments and memotext
+                if(riCritRecord.getAttachmentGrp() != 0) {
+                    AttachmentRequestDTO toAttach = new AttachmentRequestDTO("RI", "A", 0, request.getBusinessUnit());
+                    AttachmentRequestDTO fromAttach = new AttachmentRequestDTO("RI", "A", riCritRecord.getAttachmentGrp(), riCritRecord.getBusinessUnit());
+                    AttachmentCopyRequestDTO copyAttachmentRequest = new AttachmentCopyRequestDTO(fromAttach, toAttach);
+                    riCritRecord.setAttachmentGrp(attachmentsService.copyAttachments(copyAttachmentRequest));
+                }
+                if(riCritRecord.getAttachmentGrpTemplate() != 0) {
+                    AttachmentRequestDTO toAttach = new AttachmentRequestDTO("RI", "A", 0, request.getBusinessUnit());
+                    AttachmentRequestDTO fromAttach = new AttachmentRequestDTO("RI", "A", riCritRecord.getAttachmentGrpTemplate(), riCritRecord.getBusinessUnit());
+                    AttachmentCopyRequestDTO copyAttachmentRequest = new AttachmentCopyRequestDTO(fromAttach, toAttach);
+                    riCritRecord.setAttachmentGrpTemplate(attachmentsService.copyAttachments(copyAttachmentRequest));
+                }
+                if(riCritRecord.getAttachmentGrpViewable() != 0) {
+                    AttachmentRequestDTO toAttach = new AttachmentRequestDTO("RI", "A", 0, request.getBusinessUnit());
+                    AttachmentRequestDTO fromAttach = new AttachmentRequestDTO("RI", "A", riCritRecord.getAttachmentGrpViewable(), riCritRecord.getBusinessUnit());
+                    AttachmentCopyRequestDTO copyAttachmentRequest = new AttachmentCopyRequestDTO(fromAttach, toAttach);
+                    riCritRecord.setAttachmentGrpViewable(attachmentsService.copyAttachments(copyAttachmentRequest));
+                }
+                if(riCritRecord.getInstMtsn() != null && riCritRecord.getInstMtsn() != 0) {
+                    riCritRecord.setInstMtsn(memoService.copyMemo("RI", riCritRecord.getInstMtsn(), riCritRecord.getBusinessUnit(), "RI", request.getBusinessUnit()));
+                }
                 riCritRecord.setRiCriteriaPk(0);
                 riCritRecord.setBusinessUnit(request.getBusinessUnit());
                 riCritRecord.setCritSn(0L);
@@ -5934,16 +5956,18 @@ public class ReceivingInspectionService {
 					}
 					GOperationStatus gOpStat = opStatMap.get(riResult.getOperationStatus());
 					if(!isNull(gOpStat)) {
+                        
+
 						if(!"T".equals(gOpStat.getRiComplete())) {
 							resultPair = new ResultAndMessage();
 							resultPair.setIsSuccessful(false);
-							resultPair.setMessage("CANNOT_COMPLETE_INSP_WITH_NO_CRIT_STATUS");
+							resultPair.setMessage("CANNOT_COMPLETE_INSP_WITH_INVALID_CRIT_STATUS");
 							addThisFailure(fails, resultPair, ValidationType.Validation, riResult.getCritCode(), acceptedWarnings);
 						}
 					} else {
 						resultPair = new ResultAndMessage();
 						resultPair.setIsSuccessful(false);
-						resultPair.setMessage("CANNOT_COMPLETE_INSP_WITH_NO_CRIT_STATUS");
+						resultPair.setMessage("CANNOT_COMPLETE_INSP_WITH_INVALID_CRIT_STATUS");
 						addThisFailure(fails, resultPair, ValidationType.Validation, riResult.getCritCode(), acceptedWarnings);
 					}
 				}
@@ -7344,48 +7368,6 @@ public class ReceivingInspectionService {
             logger.log( Level.DEBUG, "save gHostTrans data" );
             gHostTrans.setPaymentDisp(bu.getCostpointDisposition());
             gHostTrans.setPaymentDispDit(bu.getCostpointDitPaymentDisp());
-
-            //TWJ-6322 - The purpose of this code is to insert extra row before inserting actual row in G_HOST_TRANS to prevent over calculation of QTY in case of correction (eg Accepting MRB qty)
-            if(gHostTrans.getGHostTransPk() == 0) {
-                GHostTrans ghtPreCorrection = new GHostTrans();
-                org.springframework.beans.BeanUtils.copyProperties(gHostTrans, ghtPreCorrection);
-                ghtPreCorrection.setQtyAccepted(!isNull(oldRecord.getQtyAccepted()) ? oldRecord.getQtyAccepted() : BigDecimal.ZERO);
-                ghtPreCorrection.setQtyRejected(!isNull(oldRecord.getQtyRejected()) ? oldRecord.getQtyRejected() : BigDecimal.ZERO);
-                ghtPreCorrection.setQtyMrb(!isNull(oldRecord.getQtyMrb()) ? oldRecord.getQtyMrb() : BigDecimal.ZERO);
-                ghtPreCorrection.setQtyScrap(!isNull(oldRecord.getQtyScrap()) ? oldRecord.getQtyScrap() : BigDecimal.ZERO);
-                ghtPreCorrection.setQtyDestroyed(!isNull(oldRecord.getQtyDestroyed()) ? oldRecord.getQtyDestroyed() : BigDecimal.ZERO);
-                boolean needCorrection = false;
-                if(oldRecord.getQtyMrb() != null && riRecord.getQtyMrb() != null && oldRecord.getQtyMrb().compareTo(riRecord.getQtyMrb()) > 0) {
-                    //If we come here, that means MRB quantity is corrected
-                    ghtPreCorrection.setQtyMrb(riRecord.getQtyMrb());
-                    needCorrection = true;
-                }
-                if(oldRecord.getQtyScrap() != null && riRecord.getQtyScrap() != null && oldRecord.getQtyScrap().compareTo(riRecord.getQtyScrap()) > 0) {
-                    //If we come here, that means Scrap quantity is corrected
-                    ghtPreCorrection.setQtyScrap(riRecord.getQtyScrap());
-                    needCorrection = true;
-                }
-                if(oldRecord.getQtyRejected() != null && riRecord.getQtyRejected() != null && oldRecord.getQtyRejected().compareTo(riRecord.getQtyRejected()) > 0) {
-                    //If we come here, that means REJ quantity is corrected
-                    ghtPreCorrection.setQtyRejected(riRecord.getQtyRejected());
-                    needCorrection = true;
-                }
-                if(oldRecord.getQtyAccepted() != null && riRecord.getQtyAccepted() != null && oldRecord.getQtyAccepted().compareTo(riRecord.getQtyAccepted()) > 0) {
-                    //If we come here, that means ACC quantity is corrected
-                    ghtPreCorrection.setQtyAccepted(riRecord.getQtyAccepted());
-                    needCorrection = true;
-                }
-                if(oldRecord.getQtyDestroyed() != null && riRecord.getQtyDestroyed() != null && oldRecord.getQtyDestroyed().compareTo(riRecord.getQtyDestroyed()) > 0) {
-                    //If we come here, that means ACC quantity is corrected
-                    ghtPreCorrection.setQtyDestroyed(riRecord.getQtyDestroyed());
-                    needCorrection = true;
-                }
-
-                if(needCorrection) {
-                    inspectionDAO.saveGHostTrans( ghtPreCorrection );
-                }
-            }
-
             gHostTransPk = inspectionDAO.saveGHostTrans( gHostTrans );
 //      } else {
 //          saveGHostTransPerNcline(gHostTrans, riRecord); // will create only one GHostTrans record for this time
@@ -9035,7 +9017,7 @@ public class ReceivingInspectionService {
         faiReq.setManufacturer(riRecord.getManufacturer());
         faiReq.setIncludeMbu(false);
 
-        List<RiFirstArticle> riFaiList = riFirstArticleDAO.getRiFaiQueryResult(faiReq, riSetup, buList);
+        List<RiFirstArticle> riFaiList = riFirstArticleDAO.getRiFaiQueryResult(faiReq, riSetup, buList, true);
 
         if((riFaiList == null || riFaiList.isEmpty()) && "T".equals(riSetup.getActivateFirstArticle())) {
             isFaiRequired = true;
@@ -9884,8 +9866,9 @@ public class ReceivingInspectionService {
         RiRecord oldRiRecord = riRecord.clone();
         if (sourceInspection != null) {
             autoFillRiCriteriaUsingSi(riRecord, tlist, sourceInspection.getRisn(), riSetup, automationLogs);
-            riRecord = receivingDAO.getRiRecord(riRecord.getBusinessUnit(), riRecord.getRisn(), null);
         }
+        // TWJ-6130 - To fix NonUniqueObjectException with session
+        riRecord = receivingDAO.getRiRecord(riRecord.getBusinessUnit(), riRecord.getRisn(), null);
         riRecord.setInspStatus("C");  //Closing the receiver;
         riRecord.setQtyAccepted(riRecord.getLotQty());
         riRecord.setQtyDestroyed(BigDecimal.ZERO);
@@ -10253,10 +10236,10 @@ public class ReceivingInspectionService {
         return list;
     }
 
-    private JasperPrint fillAs9102Report(String compiledReportFilePath, boolean printAttach, as9102DTO rec, AttachmentManager attachMgr, List<String> buList) throws Exception {
+    private JasperPrint fillAs9102Report(String compiledReportFilePath, boolean printAttach, as9102DTO rec, AttachmentManager attachMgr, List<String> buList, String orgiginationBusinessUnit) throws Exception {
 
         long risn = Long.valueOf(rec.getSn());
-        RiRecord riRecord = receivingDAO.getRiRecord(rec.getBusinessUnit(), risn, null);
+        RiRecord riRecord = receivingDAO.getRiRecord( orgiginationBusinessUnit != null ? orgiginationBusinessUnit : rec.getBusinessUnit(), risn, null);
         if (printAttach) {
             if (riRecord.getAttachmentGrp() > 0) {
                 AttachmentRequestDTO attachReq = new AttachmentRequestDTO("RI", "A", riRecord.getAttachmentGrp(),
@@ -10474,9 +10457,9 @@ public class ReceivingInspectionService {
 
         for (as9102DTO rec : recList) {
             rec.setOrganizationName(gSetup.getOrganizationName());
-
+            String orgiginationBusinessUnit = rec.getOriginatingBusinessUnit();
             AttachmentManager attachMgr = new AttachmentManager();
-            JasperPrint jasperPrint = this.fillAs9102Report(compiledReportFilePath, req.isPrintAttach(), rec, attachMgr, buList);
+            JasperPrint jasperPrint = this.fillAs9102Report(compiledReportFilePath, req.isPrintAttach(), rec, attachMgr, buList, orgiginationBusinessUnit);
             ReportResponseDTO responsePdf = new ReportResponseDTO();
             reportService.exportToPdf(jasperPrint, responsePdf,
                     rec.getName() + "_" + "As9102Report.pdf");

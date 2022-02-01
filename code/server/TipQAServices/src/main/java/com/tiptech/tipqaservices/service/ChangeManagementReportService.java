@@ -1,4 +1,4 @@
-// LINT_TAG F162389BBC8FF93052E9EF30E04CBED87408883C5BE93C7E5BAD488582D43E66
+// LINT_TAG C31768AEE6C54320B9C2BF1BCB16D1B8CC97463929CCC31F5CC1A98DCCB50633
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -160,7 +160,7 @@ public class ChangeManagementReportService extends BaseDAO {
         CmRecord cmRecordFromDb = changeManagementDAO.getCmRecordByCmsn(request.getCmsn(), request.getBusinessUnit());
         CmRecord cmRecord = new CmRecord();
         copyProperties(cmRecordFromDb, cmRecord);
-        timeZoneConvertService.convertTimeZoneForCmRecord(cmRecord);
+        cmRecord = timeZoneConvertService.convertTimeZoneForCmRecord(cmRecord);
         CmListResultDTO cmData = new CmListResultDTO();
 
         copyProperties(cmRecord, cmData);
@@ -331,7 +331,7 @@ public class ChangeManagementReportService extends BaseDAO {
         for (CmAppr item : cmApprList) {
             CmAppr cloneCmAppr = new CmAppr();
             copyProperties(item, cloneCmAppr);
-            timeZoneConvertService.convertTimeZoneForCmAppr(cloneCmAppr);
+            cloneCmAppr = timeZoneConvertService.convertTimeZoneForCmAppr(cloneCmAppr);
             approvalRows.add(cloneCmAppr);
         }
 
@@ -385,8 +385,8 @@ public class ChangeManagementReportService extends BaseDAO {
         for (CmAging actionHistory : cmAgingList) {
             CmAging cloneActionHistory = new CmAging();
             copyProperties(actionHistory, cloneActionHistory);
+            cloneActionHistory = timeZoneConvertService.convertTimeZoneForCmAging(cloneActionHistory);
             cmHistoryData.add(cloneActionHistory);
-            timeZoneConvertService.convertTimeZoneForCmAging(cloneActionHistory);
             if (!isNull(actionHistory.getAttachmentGrp()) && actionHistory.getAttachmentGrp() > 0) {
                 attachmentList.add(actionHistory.getAttachmentGrp());
             }

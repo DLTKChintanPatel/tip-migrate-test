@@ -1,4 +1,4 @@
-// LINT_TAG 564C15A770EE4E83C7A62FAC62BB947BFE69C73DCF3C6B2C5E5CB49E4A8045D5
+// LINT_TAG A21B1635D5C02FC4D05AC2881145998B85355EECF47E102521DFBE2F385B9114
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -125,6 +125,7 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
     private String rawMaterial;
     private String commonStock;
     private String projAbbrev;
+    private String currentSNAssignment;
 
     public WorkOrderQueryRequestDTO() {
     }
@@ -718,5 +719,13 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
 
     public void setDashboardSelectedGroup(String dashboardSelectedGroup) {
         this.dashboardSelectedGroup = dashboardSelectedGroup;
+    }
+
+    public String getCurrentSNAssignment() {
+        return currentSNAssignment;
+    }
+
+    public void setCurrentSNAssignment(String currentSNAssignment) {
+        this.currentSNAssignment = currentSNAssignment;
     }
 }

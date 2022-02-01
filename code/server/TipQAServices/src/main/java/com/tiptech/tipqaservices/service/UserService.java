@@ -988,7 +988,7 @@ public class UserService {
             if(gSetup.getPasswdMinLength() > 0 && newpassword.length() < gSetup.getPasswdMinLength()) {
                 strPwErrorMessage = "PASSWORD_LESSTHAN_REQUIRED_LENGTH";
             }
-            if(strPwErrorMessage == null && "T".equals(gSetup.getPasswdDiffAlias()) && password.equalsIgnoreCase(acIds.getLoginidAlias())) {
+            if(strPwErrorMessage == null && "T".equals(gSetup.getPasswdDiffAlias()) && newpassword.equalsIgnoreCase(acIds.getLoginidAlias())) {
                 //may be here we should use new password
                 strPwErrorMessage = "PASSWORD_SAME_AS_ALIAS";
             }

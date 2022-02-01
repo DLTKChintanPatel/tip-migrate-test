@@ -1,4 +1,4 @@
-// LINT_TAG EA131A114AFAE0A042D9A74F530EAFFF71B061223989F8E00E78CD9DB1627C86
+// LINT_TAG EEA43B1E819124CB1F3DF353A1B7367D22819393F301BC4C49E7A89D1E03DCBA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,6 +32,15 @@ public class RiClauseToCommonCrit {
     @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateRevised;
     private boolean isCreating;
+    private String origBusinessUnit;
+
+    public String getOrigBusinessUnit() {
+        return origBusinessUnit;
+    }
+
+    public void setOrigBusinessUnit(String origBusinessUnit) {
+        this.origBusinessUnit = origBusinessUnit;
+    }
 
     public String getRevisedBy() {
         return revisedBy;

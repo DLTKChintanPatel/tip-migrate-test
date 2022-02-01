@@ -1,4 +1,4 @@
-// LINT_TAG 91533552F2F67D38F19E92405F9D3C9B817811066A593EA707BB674D4FE6E306
+// LINT_TAG BD683F201D3E53EA894709281E11046DF64E820E9808579BDEBAB4A8CD4EE514
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -62,6 +62,19 @@ public class GPartGroupDAO {
        }
        List<GPartGroup> gPartGroupList = cr.list();
        return gPartGroupList;
+    }
+
+    @Transactional
+    public List<GPartGroup> getPartGroupForSaveOrUpdate(List<String> businessUnitList, String partGroup){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GPartGroup.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        if(!isNullorEmpty(partGroup)){
+            cr.add(Restrictions.like("partGroup", partGroup));
+        }
+        cr.addOrder(Order.asc("partGroup"));
+        List<GPartGroup> gPartGroupList = cr.list();
+        return gPartGroupList;
     }
       
     @Transactional
@@ -128,8 +141,8 @@ public class GPartGroupDAO {
                     partGroupClauseCodeRelationDTO.setBusinessUnit((String) queryResult[2]);
                     partGroupClauseCodeRelationDTO.setOrigBusinessUnit((String) queryResult[3]);
                     partGroupClauseCodeRelationDTO.setClauseDesc((String) queryResult[4]);
-                    partGroupClauseCodeRelationDTO.setClauseMtsn(((BigDecimal) queryResult[5]).longValue());
-                    partGroupClauseCodeRelationDTO.setAttachmentGrp(((BigDecimal) queryResult[6]).longValue());
+                    partGroupClauseCodeRelationDTO.setClauseMtsn( queryResult[5] != null ? ((BigDecimal) queryResult[5]).longValue() : 0L);
+                    partGroupClauseCodeRelationDTO.setAttachmentGrp( queryResult[6] != null ? ((BigDecimal) queryResult[6]).longValue() : 0L);
                     partGroupClauseCodeRelationDTOs.add(partGroupClauseCodeRelationDTO);
                 }
             }

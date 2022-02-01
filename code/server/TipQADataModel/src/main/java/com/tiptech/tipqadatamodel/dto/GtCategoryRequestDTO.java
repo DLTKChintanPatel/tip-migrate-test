@@ -1,4 +1,4 @@
-// LINT_TAG CB7F45673E1EF4BD673E5880DC42E7BDFE4C5F631CBF845A1E6C75A598415B1B
+// LINT_TAG 74243922CEE0871629109D6416C468825F93BC85A18CDC3D287718D2F538AB8E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +17,15 @@ public class GtCategoryRequestDTO extends BaseDTO {
     private String status;
     private String businessUnit;
     private boolean isNew;
+    private Boolean queryLbu = false;
+
+    public Boolean getQueryLbu() {
+        return queryLbu;
+    }
+
+    public void setQueryLbu(Boolean queryLbu) {
+        this.queryLbu = queryLbu;
+    }
 
     public String getCategory() {
         return category;

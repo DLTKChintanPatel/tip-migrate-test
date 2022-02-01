@@ -1,4 +1,4 @@
-// LINT_TAG A01A0A66C282982CC8655741FCAC656DD8881B4B69E6C91C2072B907F1C08FB4
+// LINT_TAG 2CA40CDF0D8705F2B3A5B8F6AD0CAAA7CE9C8D6592A72CA3C9FF76F3347580CC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -791,8 +791,13 @@ public class CustomElementDAO extends BaseDAO {
         cr.add(Restrictions.le("moduleRev", moduleRev));
         cr.add(Restrictions.eq("moduleName", moduleName));
         cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
-        GUiCustomRecords result = (GUiCustomRecords) cr.uniqueResult();
-        return result;
+        cr.addOrder(Order.desc("moduleRev"));
+        List<GUiCustomRecords> result = cr.list();
+        if (result.isEmpty()) {
+            return null;
+        } else {
+            return result.get(0);
+        }
     }
     
     public GUiCustomRecords getLatestCustomRecord(long moduleFk, long moduleRev, String moduleName) {
@@ -1163,8 +1168,6 @@ public class CustomElementDAO extends BaseDAO {
                     "   AND A.REVISION = B.REVISION ");
         if (!isNullorEmpty(RStatus)) {
             sql.append("   AND A.R_STATUS = :rStatus\n");
-        } else {
-            sql.append("   AND A.R_STATUS = 'A'\n");
         }
 
         if(isFromDataSegmentQuery){
@@ -1755,7 +1758,7 @@ public class CustomElementDAO extends BaseDAO {
         return getChCustomElementsByType(session, typeCode, typeRev, businessUnit);
     }
 
-    public List<UiElemRecDTO> getChCustomElementsForAllScreens(ChType chType, String businessUnit) {
+    public List<UiElemRecDTO> getChCustomElementsForAllScreens(ChType chType, List<String> buList) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(1024);
         sql.append("SELECT DISTINCT UE.G_UI_ELEMENTS_PK, \n");
@@ -1767,7 +1770,7 @@ public class CustomElementDAO extends BaseDAO {
         sql.append("FROM G_UI_CUSTOM_RECORDS UCR \n");
         sql.append("INNER JOIN G_UI_RECORDS_TO_ELEMENTS URTO ON UCR.G_UI_CUSTOM_RECORDS_PK = URTO.G_UI_CUSTOM_RECORDS_PK \n");
         sql.append("INNER JOIN G_UI_ELEMENTS UE ON URTO.G_UI_ELEMENTS_PK = UE.G_UI_ELEMENTS_PK\n");
-        sql.append("WHERE UE.BUSINESS_UNIT = :busUnit \n");
+        sql.append("WHERE UE.BUSINESS_UNIT IN :busUnit \n");
         sql.append("AND UCR.MODULE_NAME = 'CH' \n");
         sql.append("AND UCR.MODULE_REV <= :typeRev\n");
         sql.append("AND UCR.MODULE_FK = :typeCode\n");
@@ -1777,7 +1780,7 @@ public class CustomElementDAO extends BaseDAO {
         sql.append("ORDER BY URTO.SCREEN_NAME, UE.ELEMENT_ID, UE.REVISION");
 
         NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameter("busUnit", businessUnit);
+        query.setParameterList("busUnit", buList);
         query.setParameter("typeCode", chType.getChTypeKey());
         query.setParameter("typeRev", chType.getTypeRev());
 

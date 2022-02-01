@@ -1,4 +1,4 @@
-// LINT_TAG 9B0E7CF14431D03A2348E7D4705FC827EC010737C32109BAF116485A05E22595
+// LINT_TAG 914724A9D3F4630F6CD583A939267C2F4FCCF0148B4283190141269BCE97A07
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -559,12 +559,11 @@ public class ReceivingInspectionCodeMaintenanceService {
     public RiSpecCritListResponseDTO getRiSpecificCriteriaQueryResult(RiSpecCritQueryRequestDTO request) {
         RiSpecCritListResponseDTO response = new RiSpecCritListResponseDTO();
         List<String> businessUnitList;
-        businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-//        if(request.isIncludeChildBU()) {
-//            businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-//        } else {
-//            businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-//        }
+        if(request.getQueryLbu()) {
+            businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         response.setRiSpecCritList(riCriteriaDAO.getRiSpecificCriteriaList(request.getCritCode(), request.getDateRevisedFrom(), request.getDateRevisedTo(), request.getPartNumber(), request.getPartRevision(), request.getSupplier(), request.getSiteCode(), request.getManufacturer(), request.getPoNumber(), request.getPoLine(), request.getCustomer(), request.getrStatus(),
                 request.getRevisedBy(), request.getSkillLevel(), request.getAccountability(), businessUnitList, request.getMachineDataDeviceId()));
         return response;
@@ -988,7 +987,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         }
         List<String> buList = businessUnitService.getBusinessUnitList(businessUnit);
         RiSetup riSetup = riSetupDAO.getSiConfig(req.getBusinessUnit());
-        List<RiFirstArticle> riFaiList = riFirstArticleDAO.getRiFaiQueryResult(req, riSetup, buList);
+        List<RiFirstArticle> riFaiList = riFirstArticleDAO.getRiFaiQueryResult(req, riSetup, buList, false);
         response.setRiFaiList(riFaiList);
         return response;
     }
@@ -1189,17 +1188,24 @@ public class ReceivingInspectionCodeMaintenanceService {
 
     public GetRiClauseToCommonCritListResponseDTO getRiClauseToCommonCritRelList(GetRiClauseToCommonCritListRequestDTO request){
         GetRiClauseToCommonCritListResponseDTO response = new GetRiClauseToCommonCritListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+        List<String> businessUnitList;
+        if(request.getQueryLbu()) {
+            businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         List<RiClauseToCommonCrit> clauseToCommonCritList = new ArrayList<>();
         List<RiClauseToCrit> critList = criteriaDAO.getRiClauseToCritList(request.getClauseCode(), businessUnitList);
         for(RiClauseToCrit temp : critList){
+            List<String> recordBuList = businessUnitService.getBusinessUnitList(temp.getBusinessUnit());
             RiClauseToCommonCrit mergedRecord = new RiClauseToCommonCrit();
             copyProperties(temp, mergedRecord);
-            RiCommCrit comCrit = criteriaDAO.getRiCriteria(businessUnitList, temp.getCritCode());
+            RiCommCrit comCrit = criteriaDAO.getRiCriteria(recordBuList, temp.getCritCode());
             if(comCrit != null) {
                 mergedRecord.setAppliesToCertify(comCrit.getAppliesToCertify());
                 mergedRecord.setCritDesc(comCrit.getCritDesc());
-                RiClauseToCritExt clauseToCritExt = criteriaDAO.getRiClauseToCritExt(businessUnitList, temp.getRiClauseToCritPk());
+                mergedRecord.setOrigBusinessUnit(comCrit.getBusinessUnit());
+                RiClauseToCritExt clauseToCritExt = criteriaDAO.getRiClauseToCritExt(recordBuList, temp.getRiClauseToCritPk());
                 if(clauseToCritExt != null) {
                     mergedRecord.setRevisedBy(clauseToCritExt.getRevisedBy());
                     mergedRecord.setDateRevised(clauseToCritExt.getDateRevised());
@@ -1259,18 +1265,25 @@ public class ReceivingInspectionCodeMaintenanceService {
 
     public GetRiCommodityToCommonCritListResponseDTO getRiCommodityToCommonCritRelList(GetRiCommodityToCommonCritListRequestDTO request){
         GetRiCommodityToCommonCritListResponseDTO response = new GetRiCommodityToCommonCritListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnitList;
+        if(request.getQueryLbu()) {
+            businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         List<RiCommodityToCommonDTO> commodityToCommonCritList = new ArrayList<>();
         List<RiCommToCrit> critList = criteriaDAO.getRiCommodityToCritList(request.getCommRefNum(), businessUnitList);
         for(RiCommToCrit temp : critList){
+            List<String> recordBuList = businessUnitService.getBusinessUnitList(temp.getBusinessUnit());
             RiCommodityToCommonDTO mergedRecord = new RiCommodityToCommonDTO();
             copyProperties(temp, mergedRecord);
-            RiCommCrit comCrit = criteriaDAO.getRiCriteria(businessUnitList, temp.getCritCode());
+            RiCommCrit comCrit = criteriaDAO.getRiCriteria(recordBuList, temp.getCritCode());
             if(!isNull(comCrit)) {
                 mergedRecord.setCritDesc(comCrit.getCritDesc());
                 mergedRecord.setAppliesToCertify(comCrit.getAppliesToCertify());
+                mergedRecord.setOrigBusinessUnit(comCrit.getBusinessUnit());
             }
-            RiCommToCritExt ext = criteriaDAO.getRiCommToCritExt(businessUnitList, temp.getRiCommToCritPk());
+            RiCommToCritExt ext = criteriaDAO.getRiCommToCritExt(recordBuList, temp.getRiCommToCritPk());
             if(ext != null) {
                 mergedRecord.setRevisedBy(ext.getRevisedBy());
                 mergedRecord.setDateRevised(ext.getDateRevised());
@@ -1327,17 +1340,24 @@ public class ReceivingInspectionCodeMaintenanceService {
 
     public GetRiPartGrpToCommonCritListResponseDTO getRiPartGrpToCommonCritRelList(GetRiPartGrpToCommonCritListRequestDTO request){
         GetRiPartGrpToCommonCritListResponseDTO response = new GetRiPartGrpToCommonCritListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnitList;
+        if(request.getQueryLbu()) {
+            businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         List<RiPgrpToComCritDTO> pgrpToCommonCritList = new ArrayList<>();
         List<RiPgrpToCrit> critList = criteriaDAO.getRiPartGroupToCritList(request.getPartGroup(), businessUnitList);
         for(RiPgrpToCrit temp : critList){
+            List<String> recordBuList = businessUnitService.getBusinessUnitList(temp.getBusinessUnit());
             RiPgrpToComCritDTO mergedRecord = new RiPgrpToComCritDTO();
             copyProperties(temp, mergedRecord);
-            RiCommCrit comCrit = criteriaDAO.getRiCriteria(businessUnitList, temp.getCritCode());
+            RiCommCrit comCrit = criteriaDAO.getRiCriteria(recordBuList, temp.getCritCode());
             if(comCrit != null) {
                 mergedRecord.setCritDesc(comCrit.getCritDesc());
                 mergedRecord.setAppliesToCertify(comCrit.getAppliesToCertify());
-                RiPgrpToCritExt ext = criteriaDAO.getRiPgrpToCritExt(businessUnitList, temp.getRiPgrpToCritPk());
+                mergedRecord.setOrigBusinessUnit(comCrit.getBusinessUnit());
+                RiPgrpToCritExt ext = criteriaDAO.getRiPgrpToCritExt(recordBuList, temp.getRiPgrpToCritPk());
                 if(ext != null) {
                     mergedRecord.setRevisedBy(ext.getRevisedBy());
                 mergedRecord.setDateRevised(ext.getDateRevised());
@@ -1958,7 +1978,7 @@ public class ReceivingInspectionCodeMaintenanceService {
                             criteria.setResultMtsn(0L);
                         }
                         String resultComment = getMemoHtmlForRI(criteria.getResultMtsn(), measure.getBusinessUnit());
-                        String instructionComment = getMemoHtmlForRiInstruction(criteria.getInstMtsn(), measure.getBusinessUnit(), criteria.getCritCode(), criteria.getCritRev(), measure.getCritSn(), measure.getCritType(), riSetup.getReqCritApproval());
+                        String instructionComment = getMemoHtmlForRiInstruction(criteria.getInstMtsn(), measure.getOriginatingBusinessUnit(), criteria.getCritCode(), criteria.getCritRev(), measure.getCritSn(), measure.getCritType(), riSetup.getReqCritApproval());
                         criteria.setResultCommentsDTO(utilService.getMemoTextForReportDTO(resultComment));
                         criteria.setInstructionCommentsDTO(utilService.getMemoTextForReportDTO(instructionComment));
                         if (criteria.getResultAttachmentGrp() != 0) {
@@ -2033,7 +2053,7 @@ public class ReceivingInspectionCodeMaintenanceService {
 
         List<SrReceiver> srReceiverData = new ArrayList<>();
         srReceiverData= fillSrReceiver(request, receiverNu);
-        timeZoneConvertService.convertTimeZoneForSrReceiver(srReceiverData);
+        srReceiverData = timeZoneConvertService.convertTimeZoneForSrReceiver(srReceiverData);
         JRBeanCollectionDataSource srReceivertDataSource = new JRBeanCollectionDataSource(srReceiverData);
 
         byte companyLogoByteArray[] = userInfo.getReportHeaderImage();
@@ -2393,7 +2413,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(session, request.getBusinessUnit());
         /* Fetching All Ri Records */
         List<RiRecord> riRecords = getRiRecords(request.getRisnList(), businessUnitList);
-        timeZoneConvertService.convertTimeZoneForRiRecords(riRecords);
+        riRecords = timeZoneConvertService.convertTimeZoneForRiRecords(riRecords);
 
         /* Convert List to JRBeanCollectionDataSource */
         JRBeanCollectionDataSource itemsJRBean = new JRBeanCollectionDataSource(riRecords);

@@ -1,4 +1,4 @@
-// LINT_TAG 2BC78C54D549D5CA33CFB542CC4E46E45730C48FA72908A57D60FB27C8E449B2
+// LINT_TAG 2D35CB000384ED065C19A2954BFE752A91DB9D1514BAF52C601AB70D9E9A3026
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
@@ -590,6 +590,10 @@ public class SnEventDAO extends BaseDAO{
         sql.append("ON U.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER \n");
         sql.append("AND U.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT \n");
         sql.append("AND U.CONTROL_TYPE = 'Use' \n");
+
+        sql.append("LEFT JOIN G_ITEM_MASTER_INT_CONTROL \n");
+        sql.append("ON G_ITEM_MASTER_INT_CONTROL.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER \n");
+        sql.append("AND G_ITEM_MASTER_INT_CONTROL.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT \n");
 
         sql.append("LEFT JOIN G_UI_ELEMENTS G_UI_ELEMENTS \n");
         sql.append("ON SN_EVENT_SEGMENT_REL.ELEMENT_ID = G_UI_ELEMENTS.ELEMENT_ID AND SN_EVENT_SEGMENT_REL.ORIG_BUSINESS_UNIT = G_UI_ELEMENTS.BUSINESS_UNIT \n");
@@ -1537,7 +1541,7 @@ public class SnEventDAO extends BaseDAO{
             query.setParameter("programCode", req.getProgramCode());
         }
         List<Long> orderedSnLogEventPk = new ArrayList<>();
-        List<Object[]> result = new ArrayList<>();
+        List<Object> result = new ArrayList<>();
         List<Long> currentParameter = new ArrayList<>();
         for(Long pk: allLogEventPks) {
             currentParameter.add(pk);
@@ -1553,7 +1557,19 @@ public class SnEventDAO extends BaseDAO{
             result.addAll(query.list());
         }
         Map<Long, Long> defectCountByPk = new HashMap<>();
-        for(Object[] row: result) {
+        for(Object logEventPKValue:result) {
+            Long snLogEventPk = ((BigDecimal) logEventPKValue).longValue();
+            Long count = 0L;
+            if(defectCountByPk.containsKey(snLogEventPk)) {
+                count = defectCountByPk.get(snLogEventPk);
+            } else {
+                orderedSnLogEventPk.add(snLogEventPk);
+            }
+            count++;
+            defectCountByPk.put(snLogEventPk, count);
+
+        }
+        /*for(Object[] row: result) {
             Long snLogEventPk = row[0] == null ? 0L: ((BigDecimal) row[0]).longValue();
             Long count = 0L;
             if(defectCountByPk.containsKey(snLogEventPk)) {
@@ -1563,7 +1579,7 @@ public class SnEventDAO extends BaseDAO{
             }
             count++;
             defectCountByPk.put(snLogEventPk, count);
-        }
+        }*/
 
         for(MtbfSegmentDataResultDTO row: initialResults) {
             if(defectCountByPk.containsKey(row.getSnLogEventPk())) {

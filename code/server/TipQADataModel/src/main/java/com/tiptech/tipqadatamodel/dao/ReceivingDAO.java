@@ -1,4 +1,4 @@
-// LINT_TAG 51A4F82AF741A61E28337963756AC5252E119AA8E634812D362F4809595DE025
+// LINT_TAG A7A94B4878F9A48278D18569499FEA5B85534A22BECF5906F95229A215BC3C16
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2637,7 +2637,14 @@ public class ReceivingDAO extends BaseDAO {
                 + "       WHERE rt.R_STATUS <> 'I' AND (rr.R_STATUS != 'I' OR rr.R_STATUS is NUll) AND (sr.R_STATUS  <> 'I' OR sr.R_STATUS is NULL) \n"
                 + "       AND rt.BUSINESS_UNIT IN (:buList) AND rt.PART_NUMBER = :partNumber AND rt.R_STATUS = 'A'\n");
         if (serialNums != null && !serialNums.isEmpty()) {
-            sb.append("      AND rt.BEGINNING_SN  IN (:beginningSn)\n");
+            // TWJ-6383 - To handle more than 2100 serials in List
+            List<String> serialNumsWithQuote = new ArrayList<>();
+            for (String serial : serialNums) {
+                serialNumsWithQuote.add("'" + serial +"'");
+            }
+            sb.append("      AND ");
+            sb.append(getInClause("rt.BEGINNING_SN", serialNumsWithQuote));
+//            sb.append("      AND rt.BEGINNING_SN  IN (:beginningSn)\n");
         }
         if (StringUtils.isNotEmpty(receiverNum)) {
             sb.append("      AND rt.RECEIVER_NUM <> :receiverNum\n");
@@ -2647,9 +2654,9 @@ public class ReceivingDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameterList("buList", buList);
         query.setParameter("partNumber", partNum);
-        if (serialNums != null && !serialNums.isEmpty()) {
-            query.setParameterList("beginningSn", serialNums);
-        }
+//        if (serialNums != null && !serialNums.isEmpty()) {
+//            query.setParameterList("beginningSn", serialNums);
+//        }
         if (StringUtils.isNotEmpty(receiverNum)) {
             query.setParameter("receiverNum", receiverNum);
         }
@@ -3929,7 +3936,8 @@ public class ReceivingDAO extends BaseDAO {
 
     @Transactional
     public List<as9102DTO> getAs9102InitialData(RiFaiReportRequestDTO req, List<String> buList) {
-        String buTimeZoneInfo = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit()).getgBusinessUnitExt().getTimeZoneId();
+        String buTimeZoneInfo = businessUnitDAO.getBuTimeZone(req.getBusinessUnit());
+
         StringBuilder sql = new StringBuilder(2048);
         sql.append("select fr.part_number,  \n");
         sql.append("prt.part_desc,  \n");
@@ -3957,9 +3965,10 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("fr.BUSINESS_UNIT, \n");
         sql.append("fr.RI_FIRST_ARTICLE_ID, \n");
         sql.append("fr.REVISION, \n");   // 25
+        sql.append("fr.ORIGINATING_BUSINESS_UNIT, \n");
         sql.append("rec.WORK_ORDER \n");
         sql.append("from ri_first_article fr \n");
-        sql.append("inner join ri_record rec on rec.risn = fr.risn and rec.BUSINESS_UNIT = fr.BUSINESS_UNIT \n");
+        sql.append("inner join ri_record rec on rec.risn = fr.risn and rec.BUSINESS_UNIT = fr.ORIGINATING_BUSINESS_UNIT \n");
         sql.append("left join g_item_master prt on prt.part_number = fr.part_number and prt.BUSINESS_UNIT in ( :buList ) \n");
         sql.append("left join ac_ids usr1 on usr1.LOGINID = fr.COMPLETED_BY \n");
         sql.append("left join ac_ids usr2 on usr2.LOGINID = fr.REVIEWED_BY \n");
@@ -4108,9 +4117,10 @@ public class ReceivingDAO extends BaseDAO {
                 if (item[22] != null) {
                     dto.setReviewedByDate(sdf.format(dateUtils.convertToBuTimeZone((Date) item[22], buTimeZoneInfo)));
                 }
-                dto.setName(item[23].toString() + item[24].toString() + "-" + item[25].toString());
-                dto.setWorkOrder((String) item[26]);
                 dto.setBusinessUnit((String) item[23]);
+                dto.setName(item[23].toString() + item[24].toString() + "-" + item[25].toString());
+                dto.setOriginatingBusinessUnit((String) item[26]);
+                dto.setWorkOrder((String) item[27]);
                 resultList.add(dto);
             }
         }

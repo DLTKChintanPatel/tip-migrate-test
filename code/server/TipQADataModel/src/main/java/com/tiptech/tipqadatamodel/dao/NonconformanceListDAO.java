@@ -3,6 +3,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.Nonconform;
+import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcCauseCodePortableParametersDTO;
 import com.tiptech.tipqadatamodel.dto.NcSQMListDTO;
@@ -607,7 +608,7 @@ public class NonconformanceListDAO extends BaseDAO {
                 sql.append(join);
                 sql.append("\n");
             }
-            sql.append("LEFT JOIN G_WORK_CENTER ON (G_WORK_CENTER.WORK_CENTER = NONCONFORM.WORK_CENTER AND G_WORK_CENTER.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT) \n");
+            sql.append("LEFT JOIN G_WORK_CENTER ON (G_WORK_CENTER.WORK_CENTER = NONCONFORM.WORK_CENTER AND G_WORK_CENTER.BUSINESS_UNIT IN (:buList)) \n");
             sql.append("LEFT JOIN AC_IDS AC_IDS1 ON (NONCONFORM.NC_WHO_RESP = AC_IDS1.LOGINID) \n");
             sql.append("LEFT JOIN AC_IDS AC_IDS2 ON (NONCONFORM.NC_INSPECTOR = AC_IDS2.LOGINID) \n");
             sql.append("LEFT JOIN G_VENDOR ON (NONCONFORM.NC_SUPPLIER = G_VENDOR.V_NUMBER) \n");
@@ -910,46 +911,53 @@ public class NonconformanceListDAO extends BaseDAO {
         return result;
     }
 
+
+
     public List<NcCauseCodePortableParametersDTO> getCauseCodePortableParametersByNcsnList(List<Long> ncsnList,
                                                                                            String businessUnit) {
-        StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT LINES.NCSN, \n");
-        sql.append("    G_CAUSE_CODES.ALLOW_PORTAL_VIEW, \n");
-        sql.append("    G_CAUSE_CODES.CHARGE_V, \n");
-        sql.append("    LINES.TAB_CODE \n");
-        sql.append("FROM ((\n");
-        sql.append(queryStringForCauseCodeFromLineTables("NCLINE", "P") + " ) \n");
-        sql.append("UNION (\n");
-        sql.append(queryStringForCauseCodeFromLineTables("NCLINE_C", "C") + " ) \n");
-        sql.append("UNION (\n");
-        sql.append(queryStringForCauseCodeFromLineTables("NCLINE_D", "D") + " )) LINES \n");
-        sql.append("INNER JOIN G_CAUSE_CODES ON\n");
-        sql.append("    LINES.CAUSE_CODE = G_CAUSE_CODES.CAUSE_CODE\n");
-        sql.append("    AND LINES.BUSINESS_UNIT = G_CAUSE_CODES.BUSINESS_UNIT\n");
+        List<NcCauseCodePortableParametersDTO> causeCodeLineObjLists = buildAndExecutequeryForCauseCodeFromLineTables("NCLINE", "P",  ncsnList,
+                 businessUnit);
+        causeCodeLineObjLists.addAll(buildAndExecutequeryForCauseCodeFromLineTables("NCLINE_C", "C",  ncsnList,
+                businessUnit));
+        causeCodeLineObjLists.addAll(buildAndExecutequeryForCauseCodeFromLineTables("NCLINE_D", "D",  ncsnList,
+                businessUnit));
 
-        Map<String, Object> parameters = new HashMap<>();
-        parameters.put("businessUnit", businessUnit);
-
-        List<Object[]> queryResponse = rawQueryList(sql.toString(), parameters, "ncsnList", ncsnList);
-
-        List<NcCauseCodePortableParametersDTO> result = queryResponse.stream()
-                .map(NcCauseCodePortableParametersDTO::new).collect(Collectors.toList());
-        return result;
+        return causeCodeLineObjLists;
     }
 
-    public String queryStringForCauseCodeFromLineTables(String lineTable, String tabCode) {
+    private List<NcCauseCodePortableParametersDTO> buildAndExecutequeryForCauseCodeFromLineTables(String lineTable,
+                                                                  String tabCode,
+                                                                  List<Long> ncsnList,
+                                                                  String businessUnit) {
+
+
+        String fieldName = "NCLINE_C".equals(lineTable) ? "LINES.CA_CODE" : "LINES.CAUSE_CODE";
+
         StringBuilder sql = new StringBuilder(2048);
-
-        String fieldName = "NCLINE_C".equals(lineTable) ? "CA_CODE" : "CAUSE_CODE";
-
-        sql.append("SELECT BUSINESS_UNIT, \n");
-        sql.append("    NCSN, \n");
+        sql.append(" SELECT LINES.BUSINESS_UNIT, LINES.NCSN, \n");
         sql.append("    '" + tabCode + "' AS TAB_CODE, \n");
-        sql.append("    " + fieldName + " AS CAUSE_CODE \n");
-        sql.append("FROM " + lineTable + " \n");
-        sql.append("    WHERE NCSN in :ncsnList \n");
-        sql.append("    AND BUSINESS_UNIT = :businessUnit \n");
+        sql.append("    " + fieldName + " AS CAUSE_CODE, \n");
+        sql.append(" G_CAUSE_CODES.ALLOW_PORTAL_VIEW, \n");
+        sql.append(" G_CAUSE_CODES.CHARGE_V \n");
+        sql.append(" FROM " + lineTable + " LINES \n");
+        sql.append(" INNER JOIN G_CAUSE_CODES ON \n");
+        sql.append(" " + fieldName + " = G_CAUSE_CODES.CAUSE_CODE \n");
+        sql.append(" AND LINES.BUSINESS_UNIT = G_CAUSE_CODES.BUSINESS_UNIT \n");
+        sql.append("    WHERE \n");
+        sql.append(getInClause("NCSN", ncsnList));
+        sql.append("    AND LINES.BUSINESS_UNIT = :businessUnit \n");
         sql.append("    AND " + fieldName + " IS NOT NULL \n");
-        return sql.toString();
+        sql.append("    AND " + fieldName + " <> '' \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
+        List<Object[]> queryResults = query.list();
+
+        List<NcCauseCodePortableParametersDTO> causeCodeLineObjList = queryResults.stream().map(NcCauseCodePortableParametersDTO::new).collect(Collectors.toList());
+
+        return causeCodeLineObjList;
     }
+
+
 }

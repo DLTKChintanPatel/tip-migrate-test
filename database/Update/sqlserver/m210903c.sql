@@ -2302,10 +2302,14 @@ Begin
 	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
 	if @res = 0
 	begin
-		set @ex = dbo.columnExists('GT_INVENTORY_TRANS', 'TRANS_DATE');
+		set @ex = dbo.tableExists('GT_INVENTORY_TRANS');
 		if @ex > 0
 		begin
-			UPDATE GT_INVENTORY_TRANS SET TRANS_DATE = DATEADD(MI, @timeDifferece, TRANS_DATE) WHERE TRANS_DATE IS NOT NULL;
+			set @ex = dbo.columnExists('GT_INVENTORY_TRANS', 'TRANS_DATE');
+			if @ex > 0
+			begin
+				UPDATE GT_INVENTORY_TRANS SET TRANS_DATE = DATEADD(MI, @timeDifferece, TRANS_DATE) WHERE TRANS_DATE IS NOT NULL;
+			end;
 		end;
     execute update_end_step @p_update_filename = @currentFileName;
 	end;

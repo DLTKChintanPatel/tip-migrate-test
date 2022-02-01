@@ -1,4 +1,4 @@
-// LINT_TAG 959650AED0EB189CAADA7A2E7CE099FA15403A319B476CC7D7D3249BC56DB17
+// LINT_TAG D6C83E8C83CA007338682ACC258288D0BC63FA109EDFD3CAA87C61122E153D0D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -92,8 +92,8 @@ public class SupplierCategoryService {
     public SrCategoryListResponseDTO getSupplierCategories(SrCategoryListRequestDTO request){
         SrCategoryListResponseDTO response = new SrCategoryListResponseDTO();
         List<SrCategoryDTO> srCategoryList = new ArrayList<>();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        List<SrSetup> srSetupList = srSetupDao.getActiveCategories(businessUnits);
+//        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<SrSetup> srSetupList = srSetupDao.getActiveCategories(request.getBusinessUnit());
         for(SrSetup srSetup : srSetupList){
             SrCategoryDTO srCategory = new SrCategoryDTO();
             BeanUtils.copyProperties(srSetup, srCategory, PropertyHelper.getNullPropertyNames(srSetup));
@@ -105,7 +105,7 @@ public class SupplierCategoryService {
     
     public SrCategoryResponseDTO getCategoryByName(SrCategoryRequestDTO request){
         SrCategoryResponseDTO response = new SrCategoryResponseDTO();
-        SrSetup srSetup = srSetupDao.getActiveCategory(request.getSupplierCategory(), userInfo.getBusinessUnit());
+        SrSetup srSetup = srSetupDao.getActiveCategory(request.getSupplierCategory(), StringHelper.isNullorEmpty(request.getBusinessUnit()) ? userInfo.getBusinessUnit() : request.getBusinessUnit());
         response.setSupplierCategory(srSetup);
         return response;
     }

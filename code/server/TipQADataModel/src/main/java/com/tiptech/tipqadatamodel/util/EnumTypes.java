@@ -1,4 +1,4 @@
-// LINT_TAG 85A8239C0720CFECAAEBDB675F75CB774AF5D3D4EDA9D587A1C0FC5CAEE84C85
+// LINT_TAG 597EBB852C14B1C18D5F47FFD163FDBB7F3AE51641B8D4807F63B285085A7A94
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.ArrayList;
@@ -461,7 +461,6 @@ public final class EnumTypes {
         GT_CALIBRATION ("GtCalibration"),
 	    SN_ASSING_OUT ("SNAssignOut"),
         SN_CONFIG ("SNConfig"),
-        MANUFACTURING("Manufacturing"),
         GT_MASTER ("Gage"),
         PO_CLAUSE ("POClause"),
         SR_LETTER_DISTRIBUTION ("SRLETTERDIST"),
@@ -1102,4 +1101,30 @@ public final class EnumTypes {
                     .orElse(null);
         }
     };
+
+    public static enum SERIAL_ASSIGNMENT_OPERATIONS {
+        NOOP_FOUND ("NOOP FOUND");
+
+        private final String value;
+        private SERIAL_ASSIGNMENT_OPERATIONS(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    };
+
+    public enum CHAR_MANAGEMENT_MODULES {
+        RI("RI"),
+        IP("IP");
+
+        private final String value;
+        CHAR_MANAGEMENT_MODULES(String value) {
+            this.value = value;
+        }
+        public String getValue() {
+            return value;
+        }
+    }
 }

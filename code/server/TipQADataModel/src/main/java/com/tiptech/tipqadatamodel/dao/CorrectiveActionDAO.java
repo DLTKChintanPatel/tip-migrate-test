@@ -2504,7 +2504,7 @@ public class CorrectiveActionDAO extends BaseDAO {
     public List<CaListingCaTypeDTO> getCaListing(CaListingReportRequestDTO request, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         String queryString = getCaListingSql(request);
-        String businessUnitTimeZoneId = businessUnitDAO.getGBusinessUnit(businessUnits.get(0)).getgBusinessUnitExt().getTimeZoneId();
+        String businessUnitTimeZoneId = businessUnitDAO.getBuTimeZone(businessUnits.get(0));
         
         NativeQuery query = session.createNativeQuery( queryString );
         if (request.getCaDateCreatFrom() != null) {
@@ -3630,8 +3630,7 @@ public class CorrectiveActionDAO extends BaseDAO {
     public List<CaToChRelationDTO> caToChRelationList(CAToCHRelationRequestDTO req, List<String> caTypes){
         List<CaToChRelationDTO> response = new ArrayList<>();
         Session session = sessionFactory.getCurrentSession();
-        String businessUnitTimeZone = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit())
-                .getgBusinessUnitExt().getTimeZoneId();
+        String businessUnitTimeZone = businessUnitDAO.getBuTimeZone(req.getBusinessUnit());
 
         if (caTypes.size() == 0) {
             caTypes.add("");
@@ -3697,8 +3696,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         String sql = getCaToNcRelationListSql(req);
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql);
-        String businessUnitTimeZoneId = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit())
-                .getgBusinessUnitExt().getTimeZoneId();
+        String businessUnitTimeZoneId = businessUnitDAO.getBuTimeZone(req.getBusinessUnit());
 
         if (caTypes.size() == 0) {
             caTypes.add("");
@@ -3879,7 +3877,7 @@ public class CorrectiveActionDAO extends BaseDAO {
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString() );
-        String userTimeZoneId = businessUnitDAO.getGBusinessUnit(businessUnit).getgBusinessUnitExt().getTimeZoneId();
+        String userTimeZoneId = businessUnitDAO.getBuTimeZone(businessUnit);
         
         if(req.getDateCreatedFrom() != null) {
             query.setParameter("dateCreatedFrom", req.getDateCreatedFrom());

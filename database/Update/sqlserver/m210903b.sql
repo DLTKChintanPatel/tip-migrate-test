@@ -353,18 +353,6 @@ Begin
     execute update_end_step @p_update_filename = @currentFileName;
 	end;
 
-    set @currentFileName = 'm210903b28';
-	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
-	if @res = 0
-	begin
-		set @ex = dbo.columnExists('AM_AUDIT_TO_CRIT_HIST', 'DATE_MODIFIED');
-		if @ex > 0
-		begin
-			UPDATE AM_AUDIT_TO_CRIT_HIST SET DATE_MODIFIED = DATEADD(MI, @timeDifferece, DATE_MODIFIED) WHERE DATE_MODIFIED IS NOT NULL;
-		end;
-    execute update_end_step @p_update_filename = @currentFileName;
-	end;
-
     set @currentFileName = 'm210903b29';
 	execute @res = update_begin_step @p_update_filename = @currentFileName, @p_version = @version;
 	if @res = 0

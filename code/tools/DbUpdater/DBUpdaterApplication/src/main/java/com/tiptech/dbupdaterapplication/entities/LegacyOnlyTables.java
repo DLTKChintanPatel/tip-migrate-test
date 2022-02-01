@@ -1,3 +1,4 @@
+// LINT_TAG C6AEDED6481D3095F076583C40275F978AEE0604E98A51245ED1C17CDE7A1A86
 package com.tiptech.dbupdaterapplication.entities;
 
 import java.util.Arrays;
@@ -129,6 +130,7 @@ public class LegacyOnlyTables {
             "INT_WORK_ORDER_OPERATION_STEPS",
             "INT_WORK_ORDER_ROUTE_HEADER",
             "INT_WO_PICK_LIST",
+            "INT_SN_TRANS_TMP",
             "IP_ATTACHMENTS",
             "IP_ATTACH_HIST",
             "IP_COMPONENT_USEAGE",

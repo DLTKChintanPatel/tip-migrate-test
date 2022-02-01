@@ -47,6 +47,7 @@ public final class Enums {
 
     public enum MRP_VERSION {
         V7p1p1p42("V7.1.1.42"),
+        V8px("V8.X"),
         R12("R12"),
         R12p2p5("R12.2.5"),
         V11p5p10("V11.5.10");

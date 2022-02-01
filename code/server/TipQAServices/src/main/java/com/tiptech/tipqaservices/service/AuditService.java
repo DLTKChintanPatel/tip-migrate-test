@@ -1,4 +1,4 @@
-// LINT_TAG 5E9BA670B1D90BB1D5A4B17DEDEA3D735E945FAFC073F0F7B331E4DBF0320B79
+// LINT_TAG 74D8B40756110A7FD94807F4CBF2C7ACFB08987B730AF67C213A47B94EF69414
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -533,6 +533,7 @@ public class AuditService {
 //                        return req;
 //                    }
                     if("C".equals(request.getAmRecord().getAuditStatus()) && !"C".equals(amRecord.getAuditStatus())){
+                        request.getAmRecord().setDateCompleted(dateUtils.getCurrentUTCDate());
                         isCompleting = true;
                     }
                     oldAmRecord = new AmRecord();
@@ -899,8 +900,6 @@ public class AuditService {
         if ( auditTypesToView == null || auditTypesToView.isEmpty() ) {
             throw new NullPointerException("No audit types are viewable");
         }
-        
-        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
          
         QueryOptionsDTO qOptions = queryService.processQuery(req.getQueryType(), req.getConditions());
         
@@ -912,8 +911,8 @@ public class AuditService {
         //Project access
         String cond = projectAccess.createProjectSQL("AM_RECORD.PROJECT", userInfo.getLoginId(), userInfo.getBusinessUnit(), true);
         qOptions.getCriteria().add(cond);
-        
-        List<AuditListResultDTO> tempList = auditDAO.getAuditList(userInfo.getSuppliers(), businessUnitList, auditTypesToView, qOptions, req.getrStatus(), userInfo.getRestrictCustomer(), maxplus);
+
+        List<AuditListResultDTO> tempList = auditDAO.getAuditList(userInfo.getSuppliers(), userInfo.getBusinessUnit(), auditTypesToView, qOptions, req.getrStatus(), userInfo.getRestrictCustomer(), maxplus);
         if (!tempList.isEmpty() && max > 0 && tempList.size() > max) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
@@ -1085,8 +1084,7 @@ public class AuditService {
     
     public AmTypeListResponseDTO getAuditTypeHistory(AuditTypeHistoryRequestDTO req){
         AmTypeListResponseDTO response = new AmTypeListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
-        response.setAmTypes(auditDAO.getAmTypeHist(req.getAuditTypeCode(), businessUnitList));
+        response.setAmTypes(auditDAO.getAmTypeHist(req.getAuditTypeCode(), req.getBusinessUnit()));
         return response;
     }
     
@@ -1742,20 +1740,11 @@ public class AuditService {
         if(request.getBusinessUnit() == null) {
             request.setBusinessUnit(userInfo.getBusinessUnit());
         }
-        if(isNullorEmpty(request.getAllowQueryLbuCodeMaint())) {
-            businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+
+        if(request.getQueryLbu() || request.isUsingChildren()) {
+            businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         } else {
-            GBusinessUnit gBusUnit = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
-            if ("T".equals(gBusUnit.getBuIsMasterBu())) {
-                if (request.isUsingChildren()) {
-                    businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
-                } else {
-                    businessUnitList = new ArrayList<>();
-                    businessUnitList.add(request.getBusinessUnit());
-                }
-            } else {
-                businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-            }
+            businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         }
         
         List<GCommCode> commCodeList = gCommCodeDAO.getCommodityCodeList(request.getCommodityCode(), request.getDescription(), businessUnitList);
@@ -3619,8 +3608,13 @@ public class AuditService {
         //is new
         if(request.getAmType().getAmTypePk()== 0){
             
-            List<AmType> histList = auditDAO.getAmTypeHist(request.getAmType().getAuditTypeCode(), businessUnitList);
-            if(histList.size() < 1){
+            List<AmType> histList = auditDAO.getAmTypeHist(request.getAmType().getAuditTypeCode(), request.getBusinessUnit());
+            //if current record is active
+            if(amType != null && amType.getRStatus().equals("A")){
+                response.setMessage("DUPLICATE_AUDIT_TYPE_CODE_EXISTS");
+                return response;
+            }
+            else if(histList.size() < 1){
                 AmType saveType = request.getAmType();
                 AmTypeExt amTypeExt = new AmTypeExt();
                  
@@ -3650,19 +3644,14 @@ public class AuditService {
                 response.setAmType(auditDAO.getAmType(request.getAmType().getAuditTypeCode(), 0, businessUnitList));
                 response.getAmType().setAmTypeExt(amTypeExt);
             }
-            //if current record is active
-            else if(amType != null && amType.getRStatus().equals("A")){
-                response.setMessage("DUPLICATE_AUDIT_TYPE_CODE_EXISTS");
-                return response;
-            }
             else{
-                
+
                 if(!isNullorEmpty(request.getHistReactivate())){
                     //use history
                     if(request.getHistReactivate().equals("true")){
                         amType = new AmType();
                         AmTypeExt amTypeExt = new AmTypeExt();
-                        
+
                         BeanUtils.copyProperties(histList.get(0), amType);
                         BeanUtils.copyProperties(histList.get(0).getAmTypeExt(), amTypeExt);
                         
@@ -3683,11 +3672,12 @@ public class AuditService {
                         
                     }else{
                         AmType saveType = new AmType();
+                        amType = new AmType();
                         AmTypeExt amTypeExt = new AmTypeExt();
-                        
+
+                        BeanUtils.copyProperties(histList.get(0), amType);
                         BeanUtils.copyProperties(request.getAmType(), saveType);
                         BeanUtils.copyProperties(request.getAmType().getAmTypeExt(), amTypeExt,  PropertyHelper.getNullPropertyNames(request.getAmType().getAmTypeExt()));
-                        
                         saveType.setTypeRev(amType.getTypeRev()+ 1);
                         saveType.setRStatus("A");
                         saveType.setBusinessUnit(request.getBusinessUnit());
@@ -3763,7 +3753,8 @@ public class AuditService {
         for (AmTypeCaTypeRel temp : relationData ){
             CaTypeRelationDTO relation = new CaTypeRelationDTO();
             BeanUtils.copyProperties(temp, relation);
-            relation.setDescription(caTypeDAO.getCaType(businessUnitList, relation.getCaType()).getTypeDesc());  
+            CaType caTypeFromDB = caTypeDAO.getCaType(businessUnitList, relation.getCaType());
+            relation.setDescription(caTypeFromDB != null ? caTypeFromDB.getTypeDesc() : "");
             response.addCaTypeList(relation);
         }
         return response;

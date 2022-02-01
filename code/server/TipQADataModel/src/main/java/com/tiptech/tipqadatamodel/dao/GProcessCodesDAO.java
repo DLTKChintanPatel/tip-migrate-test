@@ -1,4 +1,4 @@
-// LINT_TAG 9DB99CC0052C9E2DA0AC1839205D9F3B810E73B05194C07D31362CD9D19FF804
+// LINT_TAG C5B7E54424A4BEDAD4765CD6BE39A6BB442E4C551197442C9E650D1926E84C67
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.AmAuditToProc;
 import com.tiptech.tipqadatamodel.domain.CaTypeProcessCdRel;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.IpRecordToProc;
+import com.tiptech.tipqadatamodel.dto.ProcessCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MODULE_NAME;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.ArrayList;
@@ -277,124 +278,118 @@ public class GProcessCodesDAO extends BaseDAO {
         response = cr.list(); 
         return response;
     }
+
+    public List<GProcessCodes> getProcessCodeListForSaveUpdate( String  processCode, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GProcessCodes.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        if(!isNullorEmpty(processCode)){
+            cr.add(Restrictions.like("processCode", processCode));
+        }
+        List<GProcessCodes> gProcessCodeList = cr.list();
+        return gProcessCodeList;
+    }
     
-    public List<GProcessCodes> getProcessCodeList(
-            String processCode,
-            String processDesc,
-            String appliesToAm,
-            String appliesToCa,
-            String appliesToIp,
-            String appliesToNcCreate,
-            String appliesToNcIdent,
-            String appliesToSr,
-            String customerApproval,
-            String processCategory,
-            String processIntS,
-            String processIntSRev,
-            String processSRev,
-            String processSpec,
-            String specialProcess,
-            String rStatus,
-            List<String> businessUnits){
+    public List<GProcessCodes> getProcessCodeList( ProcessCodeListRequestDTO request, List<String> businessUnits){
         
         Session session = sessionFactory.getCurrentSession();
         
         Criteria cr = session.createCriteria(GProcessCodes.class);
         
-        if(!isNullorEmpty(rStatus)){
-            cr.add(Restrictions.eq("RStatus", rStatus));
+        if(!isNullorEmpty(request.getrStatus())){
+            cr.add(Restrictions.eq("RStatus", request.getrStatus()));
         }else{
             cr.add(Restrictions.eq("RStatus", "A"));
         }
         
-        if(!isNullorEmpty(processCode)){
-            if(processCode.contains("%") || processCode.contains("_")){
-                cr.add(Restrictions.like("processCode", processCode));
+        if(!isNullorEmpty(request.getProcessCode())){
+            if(request.getProcessCode().contains("%") || request.getProcessCode().contains("_")){
+                cr.add(Restrictions.like("processCode", request.getProcessCode()));
             }else{
-                cr.add(Restrictions.eq("processCode", processCode));
+                cr.add(Restrictions.eq("processCode", request.getProcessCode()));
             }
         }
         
-        if(!isNullorEmpty(processDesc)){
-            if(processDesc.contains("%") || processDesc.contains("_")){
-                cr.add(Restrictions.like("processDesc", processDesc));
+        if(!isNullorEmpty(request.getProcessDesc())){
+            if(request.getProcessDesc().contains("%") || request.getProcessDesc().contains("_")){
+                cr.add(Restrictions.like("processDesc", request.getProcessDesc()));
             }else{
-                cr.add(Restrictions.eq("processDesc", processDesc));
+                cr.add(Restrictions.eq("processDesc", request.getProcessDesc()));
             }
         }
         
-        if(!isNullorEmpty(customerApproval)){
-            if(customerApproval.contains("%") || customerApproval.contains("_")){
-                cr.add(Restrictions.like("customerApproval", customerApproval));
+        if(!isNullorEmpty(request.getCustomerApproval())){
+            if(request.getCustomerApproval().contains("%") || request.getCustomerApproval().contains("_")){
+                cr.add(Restrictions.like("customerApproval", request.getCustomerApproval()));
             }else{
-                cr.add(Restrictions.eq("customerApproval", customerApproval));
+                cr.add(Restrictions.eq("customerApproval", request.getCustomerApproval()));
             }
         }
         
-        if(!isNullorEmpty(processCategory)){
-            if(processCategory.contains("%") || processCategory.contains("_")){
-                cr.add(Restrictions.like("processCategory", processCategory));
+        if(!isNullorEmpty(request.getProcessCategory())){
+            if(request.getProcessCategory().contains("%") || request.getProcessCategory().contains("_")){
+                cr.add(Restrictions.like("processCategory", request.getProcessCategory()));
             }else{
-                cr.add(Restrictions.eq("processCategory", processCategory));
+                cr.add(Restrictions.eq("processCategory", request.getProcessCategory()));
             }
         }
         
-        if(!isNullorEmpty(processIntS)){
-            if(processIntS.contains("%") || processIntS.contains("_")){
-                cr.add(Restrictions.like("processIntS", processIntS));
+        if(!isNullorEmpty(request.getProcessIntS())){
+            if(request.getProcessIntS().contains("%") || request.getProcessIntS().contains("_")){
+                cr.add(Restrictions.like("processIntS", request.getProcessIntS()));
             }else{
-                cr.add(Restrictions.eq("processIntS", processIntS));
+                cr.add(Restrictions.eq("processIntS", request.getProcessIntS()));
             }
         }
         
-        if(!isNullorEmpty(processIntSRev)){
-            if(processIntSRev.contains("%") || processIntSRev.contains("_")){
-                cr.add(Restrictions.like("processIntSRev", processIntSRev));
+        if(!isNullorEmpty(request.getProcessIntSRev())){
+            if(request.getProcessIntSRev().contains("%") || request.getProcessIntSRev().contains("_")){
+                cr.add(Restrictions.like("processIntSRev", request.getProcessIntSRev()));
             }else{
-                cr.add(Restrictions.eq("processIntSRev", processIntSRev));
+                cr.add(Restrictions.eq("processIntSRev", request.getProcessIntSRev()));
             }
         }
         
-        if(!isNullorEmpty(processSRev)){
-            if(processSRev.contains("%") || processSRev.contains("_")){
-                cr.add(Restrictions.like("processSRev", processSRev));
+        if(!isNullorEmpty(request.getProcessSRev())){
+            if(request.getProcessSRev().contains("%") || request.getProcessSRev().contains("_")){
+                cr.add(Restrictions.like("processSRev", request.getProcessSRev()));
             }else{
-                cr.add(Restrictions.eq("processSRev", processSRev));
+                cr.add(Restrictions.eq("processSRev", request.getProcessSRev()));
             }
         }
         
-        if(!isNullorEmpty(processSpec)){
-            if(processSpec.contains("%") || processSpec.contains("_")){
-                cr.add(Restrictions.like("processSpec", processSpec));
+        if(!isNullorEmpty(request.getProcessSpec())){
+            if(request.getProcessSpec().contains("%") || request.getProcessSpec().contains("_")){
+                cr.add(Restrictions.like("processSpec", request.getProcessSpec()));
             }else{
-                cr.add(Restrictions.eq("processSpec", processSpec));
+                cr.add(Restrictions.eq("processSpec", request.getProcessSpec()));
             }
         }
-        if(!isNullorEmpty(specialProcess)){
-            if(specialProcess.contains("%") || specialProcess.contains("_")){
-                cr.add(Restrictions.like("specialProcess", specialProcess));
+        if(!isNullorEmpty(request.getSpecialProcess())){
+            if(request.getSpecialProcess().contains("%") || request.getSpecialProcess().contains("_")){
+                cr.add(Restrictions.like("specialProcess", request.getSpecialProcess()));
             }else{
-                cr.add(Restrictions.eq("specialProcess", specialProcess));
+                cr.add(Restrictions.eq("specialProcess", request.getSpecialProcess()));
             }
         }
         
-        if(!isNullorEmpty(appliesToAm)){
-            cr.add(Restrictions.eq("appliesToAm", appliesToAm));
+        if(!isNullorEmpty(request.getAppliesToAm())){
+            cr.add(Restrictions.eq("appliesToAm", request.getAppliesToAm()));
         }
-        if(!isNullorEmpty(appliesToCa)){
-            cr.add(Restrictions.eq("appliesToCa", appliesToCa));
+        if(!isNullorEmpty(request.getAppliesToCa())){
+            cr.add(Restrictions.eq("appliesToCa", request.getAppliesToCa()));
         }
-        if(!isNullorEmpty(appliesToIp)){
-            cr.add(Restrictions.eq("appliesToIp", appliesToIp));
+        if(!isNullorEmpty(request.getAppliesToIp())){
+            cr.add(Restrictions.eq("appliesToIp", request.getAppliesToIp()));
         }
-        if(!isNullorEmpty(appliesToNcCreate)){
-            cr.add(Restrictions.eq("appliesToNcCreate", appliesToNcCreate));
+        if(!isNullorEmpty(request.getAppliesToNcCreate())){
+            cr.add(Restrictions.eq("appliesToNcCreate", request.getAppliesToNcCreate()));
         }
-        if(!isNullorEmpty(appliesToNcIdent)){
-            cr.add(Restrictions.eq("appliesToNcIdent", appliesToNcIdent));
+        if(!isNullorEmpty(request.getAppliesToNcIdent())){
+            cr.add(Restrictions.eq("appliesToNcIdent", request.getAppliesToNcIdent()));
         }
-        if(!isNullorEmpty(appliesToSr)){
-            cr.add(Restrictions.eq("appliesToSr", appliesToSr));
+        if(!isNullorEmpty(request.getAppliesToSr())){
+            cr.add(Restrictions.eq("appliesToSr", request.getAppliesToSr()));
         }
         cr.add(Restrictions.in("businessUnit", businessUnits));
 

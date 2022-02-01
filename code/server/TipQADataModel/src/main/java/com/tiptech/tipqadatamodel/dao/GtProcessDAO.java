@@ -1,4 +1,4 @@
-// LINT_TAG A37E1B4F277B6B547D51ABE72CE15EE69FEB986037BEFC5D105FAC7EF1B72A0C
+// LINT_TAG 290AFD1300284DBC14CC257B074299EDDD45D1C1DCDCBB75710AC123DFFB43D8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -59,7 +59,9 @@ public class GtProcessDAO extends BaseDAO {
     @Autowired
     private GtMasterDAO gtMasterDAO;
     
-    public List<GtProcessItemDTO> queryGtProcessList(List<String> buList, QueryOptionsDTO qOptions, String statusOptions, String inspStatus, String inspType, QueryRequestDTO req, int limit) {
+    public List<GtProcessItemDTO> queryGtProcessList(List<String> buList, QueryOptionsDTO qOptions,
+                                                     String statusOptions, String inspStatus, String inspType,
+                                                     QueryRequestDTO req, int limit, String rStatus) {
         Session session = sessionFactory.getCurrentSession();
         
         List<GtProcessItemDTO> records = new ArrayList<>();
@@ -155,7 +157,7 @@ public class GtProcessDAO extends BaseDAO {
         }
 
         sql.append( "WHERE GT_MASTER.BUSINESS_UNIT = :busUnit \n" );
-        sql.append( "AND GT_MASTER.R_STATUS = 'A' \n" );
+        sql.append( "AND GT_MASTER.R_STATUS = :rStatus \n" );
         if(!StringHelper.isNullorEmpty(req.getStatus()) && "W".equals(req.getStatus()) && req.getScheduledAssetsOnly()) {
             sql.append("AND GT_MASTER.CAL_DUE_DATE IS NOT NULL \n");
         } else if(req.getScheduledAssetsOnly()) {
@@ -180,6 +182,7 @@ public class GtProcessDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameter("busUnit", buList.get(0));
+        query.setParameter("rStatus", rStatus);
         query.setParameterList("buList", buList);
         if (limit > 0L) {
             query.setMaxResults(limit);
@@ -248,7 +251,7 @@ public class GtProcessDAO extends BaseDAO {
             idx++;
             dto.setvName((String)item[idx]);
             idx++;
-            if(item.length > 143) {
+            if(item.length > 145) {
                 dto.setPmType((String) item[idx]);
                 idx++;
                 dto.setLastPmDate(item[idx] != null ? (Date) item[idx] : null);

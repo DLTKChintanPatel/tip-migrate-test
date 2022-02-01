@@ -1,4 +1,4 @@
-// LINT_TAG A44D12A97E8FACB30DFF2F717961F728A249D67FAE7C8440B0B6D1B640E66F57
+// LINT_TAG 15567E659B43082D7DBD2336367B054290C25D5DC999B3B9CC7EE765B552615C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -51,6 +51,7 @@ import com.tiptech.tipqadatamodel.dto.TrainingTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TrainingTypeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TrainingTypeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.TmSetupUpdateRequestDTO;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -185,7 +186,12 @@ public class TmCodeMaintService {
     
     public SkillClassificationListResponseDTO getSkillClassificationList(SkillClassificationListRequestDTO request) throws Exception {
         SkillClassificationListResponseDTO response = new SkillClassificationListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits;
+        if(request.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         response.setSkillClassificationList(tmCodeMaintDAO.getSkillClassificationList(request.getSkillClass(), request.getSkillClassDesc(), request.getrStatus(), businessUnits));
         return response;
     }
@@ -211,7 +217,12 @@ public class TmCodeMaintService {
     
     public SurveyFollowUpListResponseDTO getSurveyFollowUpList(SurveyFollowUpListRequestDTO request) throws Exception {
         SurveyFollowUpListResponseDTO response = new SurveyFollowUpListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits;
+        if(request.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         response.setSurveyFollowUpList(tmCodeMaintDAO.getSurveyFollowUpList(request.getSurveyFreq(), request.getSurveyFreqDesc(), request.getrStatus(), businessUnits));
         return response;
     }
@@ -237,7 +248,12 @@ public class TmCodeMaintService {
     
     public TrainingMethodListResponseDTO getTrainingMethodList(TrainingMethodListRequestDTO request) throws Exception {
         TrainingMethodListResponseDTO response = new TrainingMethodListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits;
+        if(request.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         response.setTrainingMethodList(tmCodeMaintDAO.getTrainingMethodList(request.getTrainingMethod(), request.getTrainingMethodDesc(), request.getrStatus(), businessUnits));
         return response;
     }
@@ -245,11 +261,11 @@ public class TmCodeMaintService {
     public TrainingMethodUpdateResponseDTO updateSaveTrainingMethod(TrainingMethodUpdateRequestDTO request) throws Exception {
         TrainingMethodUpdateResponseDTO response = new TrainingMethodUpdateResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        TmTrainingMethod trainingMethod = tmCodeMaintDAO.getTrainingMethod(request.getTrainingMethodRecord().getTrainingMethod(), businessUnits);
-        if (trainingMethod != null && request.isIsNew()== true) {
+        List<TmTrainingMethod> trainingMethodList = tmCodeMaintDAO.getTrainingMethodList(request.getTrainingMethodRecord().getTrainingMethod(), null, null, businessUnits);
+        if (!ListUtils.isListNullOrEmpty(trainingMethodList) && request.isIsNew()) {
             response.setMessage("DUPLICATE_TRAINING_METHOD");
         } else {
-            if(request.isIsNew()== true){
+            if(request.isIsNew()){
                 request.getTrainingMethodRecord().setRStatus("A");
             }
             request.getTrainingMethodRecord().setDateRevised(dateUtils.getCurrentUTCDate());
@@ -263,7 +279,12 @@ public class TmCodeMaintService {
     
     public RoomSetupListResponseDTO getRoomSetupList(RoomSetupListRequestDTO request) throws Exception {
         RoomSetupListResponseDTO response = new RoomSetupListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits;
+        if(request.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         response.setRoomSetupList(tmCodeMaintDAO.getRoomSetupList(request.getRoomSetup(), request.getRoomSetupDesc(), request.getrStatus(), businessUnits));
         return response;
     }
@@ -271,11 +292,11 @@ public class TmCodeMaintService {
     public RoomSetupUpdateResponseDTO updateSaveRoomSetup(RoomSetupUpdateRequestDTO request) throws Exception {
         RoomSetupUpdateResponseDTO response = new RoomSetupUpdateResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        TmRoomSetup roomSetup = tmCodeMaintDAO.getRoomSetup(request.getRoomSetupRecord().getRoomSetup(), businessUnits);
-        if (roomSetup != null && request.isIsNew()== true) {
+        List<TmRoomSetup> roomSetupList = tmCodeMaintDAO.getRoomSetupList(request.getRoomSetupRecord().getRoomSetup(), null, null, businessUnits);
+        if (!ListUtils.isListNullOrEmpty(roomSetupList) && request.isIsNew()) {
             response.setMessage("DUPLICATE_ROOM_SETUP");
         } else {
-            if(request.isIsNew()== true){
+            if(request.isIsNew()){
                 request.getRoomSetupRecord().setRStatus("A");
             }
             request.getRoomSetupRecord().setDateRevised(dateUtils.getCurrentUTCDate());
@@ -289,7 +310,12 @@ public class TmCodeMaintService {
     
     public TrainingTypeListResponseDTO getTrainingTypeList(TrainingTypeListRequestDTO request) throws Exception {
         TrainingTypeListResponseDTO response = new TrainingTypeListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits;
+        if(request.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         response.setTrainingTypeList(tmCodeMaintDAO.getTrainingTypeList(request.getTrainingType(), request.getTrainingTypeDesc(), request.getrStatus(), businessUnits));
         return response;
     }
@@ -297,11 +323,11 @@ public class TmCodeMaintService {
     public TrainingTypeUpdateResponseDTO updateSaveTrainingType(TrainingTypeUpdateRequestDTO request) throws Exception {
         TrainingTypeUpdateResponseDTO response = new TrainingTypeUpdateResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        TmTrainingType trainingType = tmCodeMaintDAO.getTrainingType(request.getTrainingTypeRecord().getTrainingType(), businessUnits);
-        if (trainingType != null && request.isIsNew()== true) {
+        List<TmTrainingType> trainingTypeList = tmCodeMaintDAO.getTrainingTypeList(request.getTrainingTypeRecord().getTrainingType(), null, null, businessUnits);
+        if (!ListUtils.isListNullOrEmpty(trainingTypeList) && request.isIsNew()) {
             response.setMessage("DUPLICATE_TRAINING_TYPE");
         } else {
-            if(request.isIsNew()== true){
+            if(request.isIsNew()){
                 request.getTrainingTypeRecord().setRStatus("A");
             }
             request.getTrainingTypeRecord().setDateRevised(dateUtils.getCurrentUTCDate());
@@ -334,10 +360,11 @@ public class TmCodeMaintService {
         }
         if(isUpdated){
             if("T".equalsIgnoreCase(potentiallyUpdatedTmSetup.getIsCommentRevised())){
-                potentiallyUpdatedTmSetup.setCommentsMtsn(memoService.saveMemoHtml("TM", potentiallyUpdatedTmSetup.getBusinessUnit(), potentiallyUpdatedTmSetup.getCommentsText(), potentiallyUpdatedTmSetup.getCommentsMtsn()));
+                potentiallyUpdatedTmSetup.setCommentsMtsn(memoService.saveMemoHtml("TM", potentiallyUpdatedTmSetup.getBusinessUnit(), potentiallyUpdatedTmSetup.getCommentsText(), null));
             }
             potentiallyUpdatedTmSetup.setRevisedBy(userInfo.getLoginId());
             potentiallyUpdatedTmSetup.setTmsetupSn(tmSetupFromDb.getTmsetupSn() + 1);
+            potentiallyUpdatedTmSetup.setTmSetupPk(0L);
             tmCodeMaintDAO.saveTmSetup(potentiallyUpdatedTmSetup);
             response.setTmSetupRecord(potentiallyUpdatedTmSetup);
         }

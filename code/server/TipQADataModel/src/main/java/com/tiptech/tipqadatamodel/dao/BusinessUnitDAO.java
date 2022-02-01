@@ -1,4 +1,4 @@
-// LINT_TAG 2670A0F5A6817ED0432E3A0642D0D84405D5D02CDFA1E857635A6940476BDEB5
+// LINT_TAG DCC38C115E930C7954E8FAD620B09838F27868816852A91874F7A4B26D89CFB
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
@@ -629,6 +629,44 @@ public class BusinessUnitDAO extends BaseDAO {
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("deleteFrom", deleteFromDate);
         query.executeUpdate();
+    }
+
+    // keeping consistent with client side. If Business Unit Ext is null then dateUtils.getDatabaseServerTimeZoneId() becomes Time Zone Id in client side
+    @Transactional
+    public String getBuTimeZone(String businessUnit) {
+        return getBuTimeZone(getGBusinessUnit(businessUnit));
+    }
+
+    @Transactional
+    public String getBuTimeZone(GBusinessUnit gBusinessUnit) {
+        String buTimeZone = null;
+        if (gBusinessUnit != null && gBusinessUnit.getgBusinessUnitExt() != null) {
+            buTimeZone = gBusinessUnit.getgBusinessUnitExt().getTimeZoneId();
+        } else {
+            buTimeZone = dateUtils.getDatabaseServerTimeZoneId();
+        }
+        return buTimeZone;
+    }
+
+    @Transactional
+    public List<GBusinessUnit> getAllBusinessUnitList(List<String> buList) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT *\n" +
+                "  FROM G_BUSINESS_UNIT BU\n" +
+                " WHERE     (BUSINESS_UNIT_REV =\n" +
+                "                (SELECT MAX (BUSINESS_UNIT_REV)\n" +
+                "                   FROM G_BUSINESS_UNIT\n" +
+                "                  WHERE     BUSINESS_UNIT = BU.BUSINESS_UNIT\n" +
+                "                        AND (R_STATUS = BU.R_STATUS)))\n" +
+                "       AND (BU.R_STATUS = 'A') \n" +
+                " AND BU.BUSINESS_UNIT IN (:buList) \n" +
+                " ORDER BY BU.BUSINESS_UNIT ASC ");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("buList", buList);
+        query.addEntity(GBusinessUnit.class);
+        List<GBusinessUnit> result = query.list();
+        return result;
     }
     
 }

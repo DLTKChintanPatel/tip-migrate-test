@@ -1,7 +1,9 @@
-// LINT_TAG 19A26E2AB29513E4468634EF8F3E0114A624B32BA5E53ECF4C97A29691B3E660
+// LINT_TAG ABF649B1851AA49E6E6C04AC7218D0BFF6BBF95AB3D06FB4F7B649BD93029996
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+
 import java.math.BigDecimal;
 import java.util.List;
 
@@ -12,6 +14,7 @@ public class OutboundRecordCreationNonTcmReqDTO extends BaseRequestDTO {
     private BigDecimal transactionQuantity;
     private String transactionType; // P = positive, N=Negative
     private List<OutboundRecordCreationNonTcmDTO> transactionMaterialList;
+    private String hostMrpType;
 
     public String getWorkOrder() {
         return workOrder;
@@ -60,7 +63,15 @@ public class OutboundRecordCreationNonTcmReqDTO extends BaseRequestDTO {
     public void setTransactionType(String transactionType) {
         this.transactionType = transactionType;
     }
-     
+
+    public String getHostMrpType() {
+        return hostMrpType;
+    }
+
+    public void setHostMrpType(String hostMrpType) {
+        this.hostMrpType = hostMrpType;
+    }
+
     @Override
     public boolean validate() throws Exception {
         boolean result = super.validate();
@@ -68,7 +79,7 @@ public class OutboundRecordCreationNonTcmReqDTO extends BaseRequestDTO {
             String message = "Request expects a value for the following : \nReceived the values :\nWork Order (workOrder) : " + getWorkOrder();
             throw new IllegalArgumentException(message);
         }
-        if (this.getStepOrder()== null) {
+        if (this.getStepOrder()== null && !EnumTypes.MRP_TYPE.DELTEK.getValue().equals(this.getHostMrpType())) {
             String message = "Request expects a value for the following : \nReceived the values :\nStep Order (stepOrder) : " + getStepOrder();
             throw new IllegalArgumentException(message);
         }

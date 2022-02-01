@@ -1,4 +1,4 @@
-// LINT_TAG A19B1326878EBE801E14E921F6FC2BE3998E2992C50116ADE73E9097CEE411A2
+// LINT_TAG 1C005A6269F8F638994A753C3FA07773DDC638F1314E1A5823A8329E620DE6F
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -700,8 +700,7 @@ public class AdvProductQualityService extends BaseDAO {
 
     public ApqAuxiliaryDataResponseDTO getApqAuxiliaryData(BaseRequestDTO request) throws Exception {
         ApqAuxiliaryDataResponseDTO response = new ApqAuxiliaryDataResponseDTO();
-        List<String> buList = new ArrayList<>();
-        buList.add(request.getBusinessUnit());
+        List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         ApqPwadmin apqPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), ApqPwadmin.class);
         List<GCategory> categoryList = gCategoryDAO.getGCategoryList(new GCategoryListRequestDTO(null, null,
                 "A", null, "T",null, null, null), buList);
@@ -1191,7 +1190,7 @@ public class AdvProductQualityService extends BaseDAO {
 
     public ApqApprovalsListResponseDTO getApqApprovalsList(ApqApprovalsListRequestDTO request) {
         ApqApprovalsListResponseDTO response = new ApqApprovalsListResponseDTO();
-        List<ApqAppr> approvalsList = advProductQualityDAO.getApqApprovalsList(request.getApqsn());
+        List<ApqAppr> approvalsList = advProductQualityDAO.getApqApprovalsList(request.getApqsn(), request.getBusinessUnit());
         response.setApqApprList(approvalsList);
         return response;
     }
@@ -1199,7 +1198,7 @@ public class AdvProductQualityService extends BaseDAO {
     public ApqApprovalsListResponseDTO saveApprovalList(ApqApprovalsListSaveRequestDTO request) {
         ApqApprovalsListResponseDTO response = new ApqApprovalsListResponseDTO();
         advProductQualityDAO.saveOrUpdateObjects(request.getApqApprList());
-        response.setApqApprList(advProductQualityDAO.getApqApprovalsList(request.getApqsn()));
+        response.setApqApprList(advProductQualityDAO.getApqApprovalsList(request.getApqsn(), request.getBusinessUnit()));
         return response;
     }
 
@@ -1231,13 +1230,13 @@ public class AdvProductQualityService extends BaseDAO {
             if (!apqAppr.getApprovalStatus().equals("REJ")) {
                 ApqTypeHist typeHist = apqTypeDAO.getApqTypeHist(apqRecord.getApqType(), apqRecord.getTypeRev(), businessUnitList);
                 if (!isNullorEmpty(request.getReassignTo())) {
-                    populateReassignFieldsAndSendEmail(apqRecord, typeHist, request.getReassignTo(), null, null, true, false, advProductQualityDAO.getApqApprovalsList(apqRecord.getApqsn()));
+                    populateReassignFieldsAndSendEmail(apqRecord, typeHist, request.getReassignTo(), null, null, true, false, advProductQualityDAO.getApqApprovalsList(apqRecord.getApqsn(), apqRecord.getBusinessUnit()));
                     advProductQualityDAO.updateApqRecord(prepareApqRecordForSaving(apqRecord, userInfo.getLoginId(), now));
                 }
                 response.setApqRecord(apqRecord);
             }
         }
-        response.setApqApprList(advProductQualityDAO.getApqApprovalsList(apqRecord.getApqsn()));
+        response.setApqApprList(advProductQualityDAO.getApqApprovalsList(apqRecord.getApqsn(), apqRecord.getBusinessUnit()));
         return response;
     }
 
@@ -1266,7 +1265,7 @@ public class AdvProductQualityService extends BaseDAO {
         ApqTaskPlanListResponseDTO response = new ApqTaskPlanListResponseDTO();
         ApqRecord apqRecord = advProductQualityDAO.getApqRecordByApqSn(req.getApqsn(), req.getRecordBusinessUnit());
         List<String> businessUnitList = new ArrayList<>();
-        businessUnitList.add(req.getBusinessUnit());
+        businessUnitList = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
         ApqTypeHist apqType = apqTypeDAO.getApqTypeHist(apqRecord.getApqType(), apqRecord.getTypeRev(), businessUnitList);
         List<ApqTaskPlanDTO> apqTaskPlans = req.getApqTaskPlans();
         List<ApqTaskPlan> apqTaskPlansFromDB = apqTaskPlanDAO.getApqTaskPlanListByApqsn(apqRecord.getBusinessUnit(), apqRecord.getApqsn());

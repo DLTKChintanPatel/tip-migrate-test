@@ -1574,7 +1574,7 @@ public class TrainingManagementDAO extends BaseDAO {
 
     public List<TmSkillsExpirationReportSubGroupDTO> getSkillsExpirationRecords(TmSkillsReportRequestDTO request) {
         String sql = getSkillsExpirationReportSql(request);
-        String buTimeZoneId = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit()).getgBusinessUnitExt().getTimeZoneId();
+        String buTimeZoneId = businessUnitDAO.getBuTimeZone(request.getBusinessUnit());
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql);
         query.setParameter("businessUnit", request.getBusinessUnit());
@@ -1703,7 +1703,7 @@ public class TrainingManagementDAO extends BaseDAO {
 
     public List<TmSkillLevelByPersonnelReportDTO> getSkillLevelByPersonnelReportData(TmSkillsReportRequestDTO request) {
         String sql = getSkillLevelByPersonnelReportSql(request);
-        String buTimeZoneId = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit()).getgBusinessUnitExt().getTimeZoneId();
+        String buTimeZoneId = businessUnitDAO.getBuTimeZone(request.getBusinessUnit());
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql);
         if(!isNullorEmpty(request.getLoginId())) {

@@ -1,3 +1,4 @@
+// LINT_TAG 805D3D822D50638E5296320349F4C97941866428FDDDD50142BD094F7DD50028
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,6 +19,7 @@ public class GDmItemMasterRequestDTO {
     private long dmsn;
     private String businessUnit;
     private List<GDmItemMasterRel> dmItemMasterRelList;
+    private boolean warningsAccepted;
 
     public long getDmsn() {
         return dmsn;
@@ -42,4 +44,11 @@ public class GDmItemMasterRequestDTO {
         this.dmItemMasterRelList = dmItemMasterRelList;
     }
 
+    public boolean getWarningsAccepted() {
+        return warningsAccepted;
+    }
+
+    public void setWarningsAccepted(boolean warningsAccepted) {
+        this.warningsAccepted = warningsAccepted;
+    }
 }

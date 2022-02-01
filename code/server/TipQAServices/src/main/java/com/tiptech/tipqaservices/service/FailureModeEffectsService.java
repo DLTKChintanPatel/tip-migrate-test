@@ -1,4 +1,4 @@
-// LINT_TAG D09D7FA7C0B9DEDD2DEBAEFA3D5CA2ADFBE5AA4C8E1A1337227EA74635E0EF17
+// LINT_TAG B11EB74E306369963B37AD948AFC2D5EE31606EADFB0014E9AD0C971AC958F55
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -1015,7 +1015,7 @@ public class FailureModeEffectsService extends BaseDAO {
                         setEscalationFields(typeHist, fmeRecord);
                     }
                     failureModeEffectsDAO.updateFmeRecord(session, fmeRecord);
-                    updateActionHistory(session, fmeRecord, fmeRecord.getBusinessUnit(), fmeRecord.getFmeWhoResp(), nextStatus,
+                    updateActionHistory(session, fmeRecord, fmeRecord.getBusinessUnit(), userInfo.getLoginId(), nextStatus,
                             currentStatus, req.getReassignCommentText(), req.getReassignCommentAttachmentGrp());
                     session.flush();
                     notificationTemplateService.sendFmeSubscriptionEmailsWhileProcessing(fmeRecord, "", nextStatus, emailSentToLogins); //TODO: Add notification template support
@@ -1185,7 +1185,7 @@ public class FailureModeEffectsService extends BaseDAO {
                 populateReassignFieldsAndSendEmail(fmeRecord, typeHist, req.getNewFmeWhoResp(), req.getCcLoginId(),
                         req.getReassignCommentText(), true, false, fmeApprList);
                 failureModeEffectsDAO.updateFmeRecord(session, fmeRecord);
-                updateActionHistory(session, fmeRecord, fmeRecord.getBusinessUnit(), fmeRecord.getFmeWhoResp(), fmeRecord.getFmeStatus(),
+                updateActionHistory(session, fmeRecord, fmeRecord.getBusinessUnit(), userInfo.getLoginId(), fmeRecord.getFmeStatus(),
                         fmeRecord.getFmeStatus(), req.getReassignCommentText(), 0L);
                 session.flush();
 
@@ -1332,8 +1332,7 @@ public class FailureModeEffectsService extends BaseDAO {
     public FmeTaskPlanListResponseDTO saveFmeTaskPlans(FmeTaskPlanSaveRequestDTO req) {
         FmeTaskPlanListResponseDTO response = new FmeTaskPlanListResponseDTO();
         FmeRecord fmeRecord = failureModeEffectsDAO.getFmeRecordByFmeSn(req.getFmesn(), req.getRecordBusinessUnit());
-        List<String> businessUnitList = new ArrayList<>();
-        businessUnitList.add(req.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(fmeRecord.getBusinessUnit());
         FmeTypeHist fmeType = fmeTypeDAO.getFmeTypeHist(fmeRecord.getFmeType(), fmeRecord.getTypeRev(), businessUnitList);
         List<FmeTaskPlanDTO> fmeTaskPlans = req.getFmeTaskPlans();
         List<FmeTaskPlan> fmeTaskPlansFromDB = fmeTaskPlanDAO.getFmeTaskPlanListByFmesn(fmeRecord.getBusinessUnit(), fmeRecord.getFmesn());

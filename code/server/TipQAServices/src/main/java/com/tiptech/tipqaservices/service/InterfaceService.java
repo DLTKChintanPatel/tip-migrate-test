@@ -1,4 +1,4 @@
-// LINT_TAG 36162C23CCD7CF13706CBAD8F3F4D7E6999C67DA409E8D94DDFA76AFF83EC33
+// LINT_TAG 9D48428F6C801E77E72E9D9A7EAC706D23767E72B3B0A63040EF4EAE576D47B3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2228,7 +2228,7 @@ public class InterfaceService {
                         List<GHostTrans> gHostTransData;
                         String moduleCode = "";
                         if(EnumTypes.MRP_TYPE.DELTEK.getValue().equals(hostMrpType)) {
-                            moduleCode = "IP;SN";
+                            moduleCode = "IP;SN;SFE";
                         } else if(EnumTypes.MRP_TYPE.ORACLE.getValue().equals(hostMrpType)) {
                             moduleCode = "SFE";
                         }
@@ -2546,7 +2546,7 @@ public class InterfaceService {
                     .collect(Collectors.toList()).get(0);
 
             soapResponse = interfaceTipQaToDeltekService.testSoapMethod(request.getCompanyId(),
-                    request.getSystemName(), request.getWsTokenUserName(), request.getWsTokenPassword(), request.getVendorId(), request.getSoapMethodXml(), agentInfo);
+                    request.getSystemName(), request.getWsTokenUserName(), request.getWsTokenPassword(), request.getWsTokenType(), request.getVendorId(), request.getSoapMethodXml(), agentInfo);
 
             if (soapResponse.getSuccess()) {
                 soapResponse.setMessage("CONNECTION_SUCCESS_TO_SOAP");
@@ -3184,6 +3184,8 @@ public class InterfaceService {
         columns = columns.stream().map(columnName -> {
             columnName = columnName.replace("[", "");
             columnName = columnName.replace("]", "");
+            columnName = columnName.replace("\"", "");
+
             return columnName;
         }).collect(Collectors.toList());
 
@@ -3283,6 +3285,9 @@ public class InterfaceService {
             }
         }
         activeDirectoryAndDatabaseFieldMaps = activeDirectoryAndDatabaseFieldMaps.stream().map((activeDirectoryAndDatabaseFieldMap) -> {
+            if(activeDirectoryAndDatabaseFieldMap.databaseField != null) {
+                activeDirectoryAndDatabaseFieldMap.databaseField = activeDirectoryAndDatabaseFieldMap.databaseField.replace("\"", "");
+            }
             if("AC_SUPERVISOR".equals(activeDirectoryAndDatabaseFieldMap.databaseField)
                     || "TM_SUPERVISOR".equals(activeDirectoryAndDatabaseFieldMap.databaseField)) {
                 activeDirectoryAndDatabaseFieldMap.activeDirectoryField = "manager";
@@ -3301,14 +3306,17 @@ public class InterfaceService {
         LdapTemplate ldapConnectionTemplate = null;
 
         LdapContextSource ctxSrc = new LdapContextSource();
-        ctxSrc.setUrl(configuration.activeDirectoryHostUrl);
-        ctxSrc.setBase(configuration.activeDirectoryUserContext);
-        ctxSrc.setUserDn(configuration.activeDirectoryUserDn);
-        ctxSrc.setPassword(configuration.activeDirectoryUserPassword);
-        ctxSrc.setReferral("follow");
-        ctxSrc.afterPropertiesSet();
-
         ldapConnectionTemplate = new LdapTemplate(ctxSrc);
+
+        if(configuration!= null) {
+            ctxSrc.setUrl(configuration.activeDirectoryHostUrl);
+            ctxSrc.setBase(configuration.activeDirectoryUserContext);
+            ctxSrc.setUserDn(configuration.activeDirectoryUserDn);
+            ctxSrc.setPassword(configuration.activeDirectoryUserPassword);
+            ctxSrc.setReferral("follow");
+            ctxSrc.afterPropertiesSet();
+        }
+
         if (limitOfRecord != -1) {
             ldapConnectionTemplate.setDefaultCountLimit(limitOfRecord);
         }
@@ -3410,6 +3418,13 @@ public class InterfaceService {
             response.setMessage("AGENT_ALREADY_STOPPED");
         }
         return response;
+    }
+
+    public boolean isMrpTypePresent(String businessUnit, EnumTypes.MRP_TYPE mrpType) throws Exception {
+        InterfaceProfileListResponseDTO interfaceProfiles = getInterfaceProfiles(businessUnit);
+        return interfaceProfiles.getInterfaceProfileToBuDTO()
+                .stream()
+                .anyMatch(profile -> profile.getMrpType().equals(mrpType.getValue()));
     }
 
 }

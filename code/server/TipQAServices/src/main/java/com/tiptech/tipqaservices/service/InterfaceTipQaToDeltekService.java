@@ -1,4 +1,4 @@
-// LINT_TAG 6ECC89920894D5C9126CE6585CAA84900888D7F7C566C445DA3F67EC44387E2A
+// LINT_TAG 708BF8670F837DF66344B6BA9657F410F1F461DC56BA9BE20261B4D62E414285
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -201,11 +201,11 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
     }
 
     public CpwwsgenericmoduleServiceClientBaseResponseDTO testSoapMethod(String companyId, String systemName, String wsTokenUserName,
-                                                                         String wsTokenPassword, String vendorId, String soapMethodXml, AgentInfoDTO agentInfo) throws Exception {
+                                                                         String wsTokenPassword, String wsTokenType, String vendorId, String soapMethodXml, AgentInfoDTO agentInfo) throws Exception {
         CpwwsgenericmoduleServiceClientBaseResponseDTO soapResponse = null;
         try {
             soapResponse = cpwwsgenericmoduleServiceClient.testSoapMethod(
-                    companyId, systemName, wsTokenUserName, wsTokenPassword, vendorId, soapMethodXml, agentInfo);
+                    companyId, systemName, wsTokenUserName, wsTokenPassword, wsTokenType, vendorId, soapMethodXml, agentInfo);
 
             soapResponse.setSuccess(soapResponse.getMessage().toLowerCase().contains("row not found") ? true: false);
             soapResponse.setSoapMethodResponse(soapResponse.getMessage());
@@ -221,6 +221,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
 //            }
 
         } catch (Exception ex) {
+            ex.printStackTrace();
             soapResponse = new CpwwsgenericmoduleServiceClientBaseResponseDTO();
             soapResponse.setSuccess(false);
             soapResponse.setSoapMethodResponse(ex.getMessage());
@@ -325,50 +326,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
             agentLog.pushAgentLog(logs, true);
         }
     }
-
-    @Override
-    Boolean processAgentManufacturing(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
-        Boolean response = true;
-
-        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
-        long logId = interfaceAgentLogDTO.getLogId();
-        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
-
-        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Fetching Host Manufacturing Records.", logs);
-
-        try {
-            QAToDeltekOptions deltekOptions = agentInfo.getInterfaceOptions().qAToDeltekOptions;
-
-            if (deltekOptions.companyID == null || deltekOptions.companyID.isEmpty()) {
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Manufacturing filter 'companyID' is empty");
-                return false;
-            }
-
-            List<String> moduleCodeListForMFGOut = Arrays.asList(new String[]{"SFE", "WO"});
-            List<GHostTrans> manufacturingRecordsList = gHostTransDAO
-                    .getGHostTransListForManufacturingOutbound(agentInfo.getBusinessUnit(),
-                            deltekOptions.companyID, moduleCodeListForMFGOut);
-
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Found " + manufacturingRecordsList.size() + " records.", logs);
-
-            for (GHostTrans manufacturingRecord : manufacturingRecordsList) {
-                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
-                    break;
-                }
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                        "Processing Manufacturing Record: (Operation Code = " + manufacturingRecord.getOperationCode()
-                                + ", Operation Status= " + manufacturingRecord.getOperationStatus() + ")", logs);
-                processSingleManufacturingRecord(manufacturingRecord, interfaceAgentLogDTO);
-            }
-        } catch (Exception e) {
-            response = false;
-            logExceptionForAgent(e, "InterfaceTipQaToDeltekService.processAgentManufacturing", interfaceAgentLogDTO);
-        } finally {
-            agentLog.pushAgentLog(logs, true);
-        }
-        return response;
-    }
-
+    
     private void processSingleManufacturingRecord(GHostTrans manufacturingRecord, InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         boolean deltekRequestComplete = false;
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
@@ -422,14 +380,33 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
         List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
         long logId = interfaceAgentLogDTO.getLogId();
-        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Fetching Host Operation Records.", logs);
+        
         try {
             QAToDeltekOptions deltekOptions = agentInfo.getInterfaceOptions().qAToDeltekOptions;
             if (StringHelper.isNullorEmpty(deltekOptions.companyID)) {
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                        "Operation filter 'companyID' is empty");
+                        "Manufacturing and Operation filter 'companyID' is empty");
                 return false;
             }
+
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Fetching Host Manufacturing Records.", logs);
+            
+            List<GHostTrans> manufacturingRecordsList = gHostTransDAO.getGHostTransListForManufacturingOutbound(agentInfo.getBusinessUnit(), deltekOptions.companyID, Arrays.asList(new String[]{"SFE"}));
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Found " + manufacturingRecordsList.size() + " records.", logs);
+
+            for (GHostTrans manufacturingRecord : manufacturingRecordsList) {
+                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                    break;
+                }
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        "Processing Manufacturing Record: (Operation Code = " + manufacturingRecord.getOperationCode()
+                                + ", Operation Status= " + manufacturingRecord.getOperationStatus() + ")", logs);
+                processSingleManufacturingRecord(manufacturingRecord, interfaceAgentLogDTO);
+            }
+
+            
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Fetching Host Operation Records.", logs);
+            
             List<GHostTrans> operationInspectionList = gHostTransDAO.getGHostTransListForOperationOutbound(agentInfo.getBusinessUnit(), deltekOptions.companyID);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Found " + operationInspectionList.size() + " records.", logs);

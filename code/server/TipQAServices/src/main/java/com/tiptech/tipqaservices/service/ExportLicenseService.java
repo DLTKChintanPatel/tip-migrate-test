@@ -1,4 +1,4 @@
-// LINT_TAG 50AF439AC9E300432AC648BC8B955A48499173AB3143CF5087BD0201FDAEAC80
+// LINT_TAG CC94A3B54CFD4FB2FDABDA969F91D6F065AA35EA051161EC9B60905DFB29E93
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -126,6 +126,8 @@ public class ExportLicenseService {
                 result = (Boolean) valueInMap;
             }
         } else {
+            List<String> countryCodesAssociatedWithLoginID = exportLicenseDAO.getLoginCountryCodes(loginId);
+
             List<String> businessUnits = businessUnitMap.get(businessUnit);
                 if (businessUnits == null) {
                     businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
@@ -137,7 +139,8 @@ public class ExportLicenseService {
             // Activate AC > Global > Export Control 
             if (exportLicense.getActivateExportControl()) { 
                 boolean isExportLicenseRelationValidAndExists = false;
-                List<String> exportLicenseList = exportLicenseDAO.doesExportLicenseRelationExist(loginId, businessUnits);
+                List<String> exportLicenseList = exportLicenseDAO.doesExportLicenseRelationExistForLoginId(loginId,
+                        countryCodesAssociatedWithLoginID, businessUnits);
                 if(exportLicenseList != null && exportLicenseList.size() > 0){
                     isExportLicenseRelationValidAndExists = exportLicenseDAO.doesExportLicenseRelationExist(exportLicenseList, businessUnits, partNumber, gItemMaster.getCountryCode());
                 }
@@ -159,8 +162,7 @@ public class ExportLicenseService {
                     }
                 } else { 
                     //Login ID / Country Relation 
-                    List<String> countryCodesAssociatedWithLoginID = exportLicenseDAO.getLoginCountryCodes(loginId);
-                    if(countryCodesAssociatedWithLoginID != null && countryCodesAssociatedWithLoginID.contains(gItemMaster.getCountryCode())) { 
+                    if(countryCodesAssociatedWithLoginID != null && countryCodesAssociatedWithLoginID.contains(gItemMaster.getCountryCode())) {
                         //Item Master Proprietary / Restricted
                         if(isItemMasterProprietaryOrRestricted) { 
                             //Export License Relation Relation
@@ -210,7 +212,8 @@ public class ExportLicenseService {
             businessUnitMap.put(businessUnit, businessUnits);
         }
 
-        List<String> exportLicenseNameList = exportLicenseDAO.doesExportLicenseRelationExist(loginId, businessUnits);
+        List<String> exportLicenseNameList = exportLicenseDAO.doesExportLicenseRelationExistForLoginId(loginId,
+                countryCodesAssociatedWithLoginID, businessUnits);
         List<AcExportLicenseDetail> exportLicenseList = exportLicenseDAO.getExportLicenses(exportLicenseNameList, businessUnits);
 
         Map hm = exportLicense.getPartNumberMap();

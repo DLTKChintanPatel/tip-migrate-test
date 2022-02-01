@@ -1,4 +1,4 @@
-// LINT_TAG 8F7DF8CB3DDE6060A390069D7AA611318673D8C750740E6EDBA3C692E7DEFA3
+// LINT_TAG 675141D3DBB407DBDB3DEDDBBF9FCF704B6C5172D417215ED5A1B8BF8EA47263
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -455,6 +455,9 @@ public class ComplaintHandlingService {
 
                 }
                 else if(req.isIsChUpdating()) {
+                    if(req.isSerialsAddedAfterCreation())  {
+                        chRecord.setChSerials(booleanToSimpleString(req.isIsSerialized()));
+                    }
                     complaintHandlingDAO.updateChRecord(chRecord);
                     saveChSerialMaster(req.getSerialMaster(), chRecord.getChsn(),req.getBusinessUnit());
                     if (!previousStatus.equals(chRecord.getChStatus()) || !previousResp.equals(chRecord.getChWhoResp())) {
@@ -524,14 +527,16 @@ public class ComplaintHandlingService {
     }
     
     private void saveChSerialMaster(List<ChSerialMaster> serials, long chsn, String businessUnit ) throws IllegalAccessException, InvocationTargetException{
-        if (serials != null && serials.size() > 0) {
-            List<ChSerialMaster> chSerialMasters = complaintHandlingDAO.getChSerialMaster(chsn, businessUnit);
+        List<ChSerialMaster> chSerialMasters = complaintHandlingDAO.getChSerialMaster(chsn, businessUnit);
+        if ((serials != null && serials.size() > 0) || (chSerialMasters != null && chSerialMasters.size() > 0)) {
             for (ChSerialMaster serialMaster : chSerialMasters) {
                 boolean serialIsExits = false;
-                for (int i = 0; i < serials.size(); i++) {
-                    if (serialMaster.getSn().equals(serials.get(i).getSn())) {
-                        serialIsExits = true;
-                        break;
+                if (serials != null) {
+                    for (int i = 0; i < serials.size(); i++) {
+                        if (serialMaster.getSn().equals(serials.get(i).getSn())) {
+                            serialIsExits = true;
+                            break;
+                        }
                     }
                 }
                 //If serial is not exits then delete from Master table before Update
@@ -1163,6 +1168,7 @@ public class ComplaintHandlingService {
                     found = chProductComplaintList.get(i).getProduct().getChLetter().equals(chProductsFromDb.getChLetter());
                 }
                 if (!found) {
+                    deleteChProductSerials(chProductsFromDb);
                     complaintHandlingDAO.deleteObject(chProductsFromDb);
                 }
             });
@@ -1199,6 +1205,24 @@ public class ComplaintHandlingService {
         List<ChProductComplaintDTO> chProductComplaintResponse = getChProductComplaintList(req.getChsn(), req.getBusinessUnit(), false);
         response.setChProductComplaint(chProductComplaintResponse);
         return response;
+    }
+    
+    private void deleteChProductSerials(ChProduct req) {
+        ChSerialProductListDTO serialReq = new ChSerialProductListDTO();
+        List<ChSerialProduct> serProdList = complaintHandlingDAO.getChSerialProductList(req.getChsn(), req.getChLetter(), req.getBusinessUnit());
+        if (serProdList!= null && serProdList.size() > 0) {
+            List<ChSerialProductDTO> chSerialProductDTOList = new ArrayList<>();
+            for (ChSerialProduct chSerialProduct: serProdList ) {
+                ChSerialProductDTO chSerialProductDTO = new ChSerialProductDTO();
+                chSerialProductDTO.setChLetter(chSerialProduct.getChLetter());
+                chSerialProductDTO.setChsn(chSerialProduct.getChsn());
+                chSerialProductDTO.setSn(chSerialProduct.getSn());
+                chSerialProductDTO.setBusinessUnit(chSerialProduct.getBusinessUnit());
+                chSerialProductDTOList.add(chSerialProductDTO);
+            }
+            serialReq.setChSerialProductList(chSerialProductDTOList);
+            deleteChSerialProductPerLetterPerTracebility(serialReq);
+        }
     }
     
    private void saveUpdateChProducts(List<ChProductComplaintDTO> chProductList, List<ChProduct> chProductListFromDb, List<ChProductStd> chProductStdListFromDb, long chsn, Date now, String loginId, String businessUnit) throws IllegalAccessException, InvocationTargetException {//NOPMD
@@ -2726,7 +2750,7 @@ public class ComplaintHandlingService {
     
     public ChProcessReportListResponseDTO getChProcessReportList(ChProcessReportListRequestDTO request) {
         ChProcessReportListResponseDTO response = new ChProcessReportListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         response.setChProcessReportList(complaintHandlingDAO.getChProcessReportList(null, businessUnitList));
         return response;
     }

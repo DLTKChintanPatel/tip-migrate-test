@@ -1,4 +1,4 @@
-// LINT_TAG 4795B2AF138855F9565348322A13F42DB5B0ADB519E6424A86060BBCFDB79B64
+// LINT_TAG C60F73063AFA783E724DAC51F3A279F276BC0397EC848AF804866376E8CC519E
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -130,7 +130,7 @@ public class AdvProductQualityReportService extends BaseDAO {
 
     public ApqProcessReportListResponseDTO getApqProcessReportList(BaseRequestDTO request) {
         ApqProcessReportListResponseDTO response = new ApqProcessReportListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<ApqProcessReport> apqProcessReportList = apqProcessReportDAO.getApqProcessReportTypeRecordsList(businessUnitList);
         response.setApqProcessReportList(apqProcessReportList);
         return response;
@@ -246,7 +246,7 @@ public class AdvProductQualityReportService extends BaseDAO {
     private ReportResponseDTO fillJasperReportFromUI(String compiledReportFilePath, ApqReportRequestDTO request, List<Long> attachmentList) throws IOException, JRException, IllegalArgumentException, SQLException, Exception{
         List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         ApqRecord apqRecord = advProductQualityDAO.getApqRecordByApqSn(request.getApqsn(), request.getBusinessUnit());
-        timeZoneConvertService.convertTimeZoneForApqRecord(apqRecord);
+        apqRecord = timeZoneConvertService.convertTimeZoneForApqRecord(apqRecord);
         ApqListResultDTO apqData = new ApqListResultDTO();
 
         copyProperties(apqRecord, apqData);
@@ -271,7 +271,7 @@ public class AdvProductQualityReportService extends BaseDAO {
             if(isNull(apqTypeHist)){
                 apqTypeHist = new ApqTypeHist();
             }
-            timeZoneConvertService.convertTimeZoneForApqTypeHist(apqTypeHist);
+            apqTypeHist = timeZoneConvertService.convertTimeZoneForApqTypeHist(apqTypeHist);
         }
 
         ArrayList<ApqProcessreportHeaderContentDTO> headerContents = new ArrayList<>();
@@ -414,7 +414,7 @@ public class AdvProductQualityReportService extends BaseDAO {
                                   List<String> approvalCommentDataSource, List<String> attachmentNames, List<Long> attachments) throws SQLException, Exception {
         approvalRows.addAll(advProductQualityDAO.getApqApprovals(apqRecord.getApqsn(), apqRecord.getBusinessUnit()));
         for (ApqAppr item : approvalRows) {
-            timeZoneConvertService.convertTimeZoneForApqAppr(item);
+            item = timeZoneConvertService.convertTimeZoneForApqAppr(item);
         }
 
         if(showBlankApproval && approvalRows.isEmpty()) {
@@ -506,7 +506,7 @@ public class AdvProductQualityReportService extends BaseDAO {
     private List<ApqAging> fillApqActionHistory(List<ApqAging> response, ApqRecord apqRecord, List<Long> attachmentList) throws Exception{
         response.addAll(advProductQualityDAO.getApqActionHistory(apqRecord.getApqsn(), apqRecord.getBusinessUnit()));
         for(ApqAging actionHistory : response){
-            timeZoneConvertService.convertTimeZoneForApqAging(actionHistory);
+            actionHistory = timeZoneConvertService.convertTimeZoneForApqAging(actionHistory);
             if(!isNull(actionHistory.getAttachmentGrp()) && actionHistory.getAttachmentGrp() > 0){
                 attachmentList.add(actionHistory.getAttachmentGrp());
             }
@@ -518,7 +518,7 @@ public class AdvProductQualityReportService extends BaseDAO {
         ApqTaskPlanDataSourceDTO response = new ApqTaskPlanDataSourceDTO();
         List<ApqTaskPlan> apqTaskPlansFromDb = advProductQualityDAO.getApqTaskPlansFromDb(apqRecord.getBusinessUnit(), apqRecord.getApqsn());
         for (ApqTaskPlan item : apqTaskPlansFromDb) {
-            timeZoneConvertService.convertTimeZoneForApqTaskPlan(item);
+            item = timeZoneConvertService.convertTimeZoneForApqTaskPlan(item);
         }
 
         Comparator comparator = (arg0, arg1) -> {

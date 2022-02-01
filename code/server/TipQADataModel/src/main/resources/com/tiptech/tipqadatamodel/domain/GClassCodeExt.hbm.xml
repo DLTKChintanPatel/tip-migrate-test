@@ -4,23 +4,23 @@
 <hibernate-mapping>
     <class name="com.tiptech.tipqadatamodel.domain.GClassCodeExt" optimistic-lock="version" table="G_CLASS_CODE_EXT">
         <comment>G_CLASS_CODE EXTENSION TABLE FOR NEW WEB CLASS CODE</comment>
-        <composite-id>
-          <key-property name="revisedBy" type="string">
-            <column length="8" name="REVISED_BY" not-null="true">
-              <comment>Revised By</comment>
-            </column>
-          </key-property>
-          <key-property name="businessUnit" type="string">
-            <column length="3" name="BUSINESS_UNIT" not-null="true">
-              <comment>Business Unit</comment>
-            </column>
-          </key-property>
-          <key-property name="GClassCodePk" type="long">
+
+          <id name="GClassCodePk" type="long">
             <column name="G_CLASS_CODE_PK" precision="10" scale="0" not-null="true">
               <comment>Parent tables pk value</comment>
             </column>
-          </key-property>
-        </composite-id>
+          </id>
+
+        <property name="revisedBy" type="string">
+            <column length="8" name="REVISED_BY" not-null="true">
+                <comment>Revised By</comment>
+            </column>
+        </property>
+        <property name="businessUnit" type="string">
+            <column length="3" name="BUSINESS_UNIT" not-null="true">
+                <comment>Business Unit</comment>
+            </column>
+        </property>
         <property name="dateRevised" type="timestamp">
           <column length="7" name="DATE_REVISED" not-null="true">
             <comment>Date Revised</comment>

@@ -1,4 +1,4 @@
-// LINT_TAG D103E04BE0947472AF015995BE493A26ACA4D5030E5F3FF2E405879E2D64ADCF
+// LINT_TAG D7F424C6AC2C2FFDD9F2D98C12B2EC59B47B65D6F697EF325BB9546F51215F42
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -70,12 +70,14 @@ import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BusinessUnitDTO;
 import com.tiptech.tipqadatamodel.dto.DMAttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DMDocumentQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DMLowerLevelDocumentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMTypeRespListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMTypeResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DMViewerBUResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmApprRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmApprovalForReportHeaderDTO;
 import com.tiptech.tipqadatamodel.dto.DmAttachmentToRiLinkRequestDTO;
@@ -113,6 +115,7 @@ import com.tiptech.tipqadatamodel.dto.DocumentFamilyNodeView;
 import com.tiptech.tipqadatamodel.dto.DocumentFamilyTreeView;
 import com.tiptech.tipqadatamodel.dto.DocumentFamilyViewRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DocumentFamilyViewResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ExportItemDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormLoginIdDTO;
 import com.tiptech.tipqadatamodel.dto.GEscalationDocumentQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
@@ -350,7 +353,7 @@ public class DMDocumentService {
         DmPwadmin dmPwAdmin = null;
         boolean limitedTypes = false;
         List<String> dmTypes = new ArrayList<>();
-        List<DmDocumentResultDTO> responseList = null;
+        List<DmDocumentResultDTO> responseList = new ArrayList<>();
         if(req.isAuthenticated()) {
             allowDenyMap = userInfo.getAllowDenyMap();
             if (isNull(allowDenyMap)) {
@@ -369,8 +372,81 @@ public class DMDocumentService {
             businessUnitList = req.getBusinessUnits();
             limitedTypes = true;
         }
-        responseList = dmDocumentDAO.getDmDocumentQueryList( req, businessUnitList, dmTypes, dmPwAdmin, limitedTypes);
+        List<DmDocumentResultDTO> dmRecordsWithPartNumbers = dmDocumentDAO.getDmDocumentQueryList( req, businessUnitList, dmTypes, dmPwAdmin, limitedTypes);
+
+        List<ExportItemDTO<DmDocumentResultDTO>> expItems = new ArrayList<>();
+        Map<Pair<Long,String>, Integer> dmsnCnt = new HashMap<>();
+
+
+        // preparing expItems and counting records for each (dmsn, bu) pair
+        for(DmDocumentResultDTO dmRecord : dmRecordsWithPartNumbers) {
+            Pair<Long,String> dmsnBu = new ImmutablePair<>(dmRecord.getDmsn(), dmRecord.getBusinessUnit());
+            expItems.add(new ExportItemDTO<>(dmRecord.getPartNumber(), dmRecord.getProprietary(), dmRecord.getCountryCode(), dmRecord));
+            if (dmsnCnt.containsKey(dmsnBu)) {
+                dmsnCnt.compute(dmsnBu, (k, v) -> v+1); //increasing count of (dmsn, bu) pair
+            } else {
+                dmsnCnt.put(dmsnBu, 1);
+            }
+        }
+
+        List<DmDocumentResultDTO> filteredDmRecords = new ArrayList<>();
+        if (req.isAuthenticated()) {
+            filteredDmRecords = exportLicenseSvc.filterExportUnrestricted(expItems);
+        } else {
+            filteredDmRecords = dmRecordsWithPartNumbers;
+        }
+
+        // adding if none of (dmsn, bu) records is excluded by checking count
+        for (DmDocumentResultDTO dmRecord : filteredDmRecords) {
+            Pair<Long,String> dmsnBu = new ImmutablePair<>(dmRecord.getDmsn(), dmRecord.getBusinessUnit());
+            if (dmsnCnt.get(dmsnBu) == 1) {
+                responseList.add(dmRecord);
+            } else {
+                dmsnCnt.compute(dmsnBu, (k, v) -> v-1); //decreasing count of (dmsn, bu) pair
+            }
+        }
+
+
         return responseList;
+    }
+
+    public DMViewerBUResponseDTO getDmViewerBusinessUnitObjList (DMDocumentQueryRequestDTO req ) throws Exception {
+        DMViewerBUResponseDTO response = new DMViewerBUResponseDTO();
+        req.setBusinessUnits(businessUnitDAO.getAllBusinessUnitList().stream().map(e -> (e.getBusinessUnit() )).collect(
+                Collectors.toList()));
+        List<DmDocumentResultDTO> dmList = getDmDocumentList(req);
+        if(dmList == null || dmList.size() == 0){
+            response.setMessage("DM_VIEWER_NO_RECORDS_FOUND");
+            return response;
+        }
+        HashSet<String> filterBUList = new HashSet<>(dmList.stream().map(dm -> (dm.getBusinessUnit() )).collect(
+                Collectors.toList()));
+        List<GBusinessUnit> allBUs = businessUnitDAO.getAllBusinessUnitList(filterBUList.stream().toList());
+        List<BusinessUnitDTO> buList = this.convertBusinessUnitListToTreeList(allBUs, false);
+        if(allBUs != null && allBUs.size() == 1) {
+            response.setResultList(dmList);
+        }
+        response.setBusinessUnitList(buList);
+        return response;
+    }
+
+    private List<BusinessUnitDTO> convertBusinessUnitListToTreeList(List<GBusinessUnit> buObjList, Boolean userHistory) throws SQLException{
+        List<BusinessUnitDTO> response = new ArrayList<>();
+        if(!isNull(buObjList) && !buObjList.isEmpty() ){
+            for(GBusinessUnit buObj: buObjList){
+                BusinessUnitDTO buDTO = new BusinessUnitDTO();
+                PropertyHelper.copyProperties(buObj, buDTO);
+                buDTO.setReportHeaderImageFromBlob(buObj.getReportHeaderImage());
+                if(buDTO.getBuIsMasterBu().equals("T") || isNullorEmpty(buDTO.getParentBu()) || buDTO.getParentBu().equals(buDTO.getBusinessUnit()) || userHistory){
+                    buDTO.setParentId(null);
+                }
+                else{
+                    buDTO.setParentId(buDTO.getParentBu());
+                }
+                response.add(buDTO);
+            }
+        }
+        return response;
     }
 
     public dmPwAdminResponseDTO getPwadmin ( pwAdminRequestDTO request ) throws Exception {
@@ -392,13 +468,27 @@ public class DMDocumentService {
     public DMTypeListResponseDTO getDmTypeList ( DmTypeListRequestDTO request ) throws Exception {
 
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
-        List<String> dmTypes = allowDenyMap.get( "DMTypesCreate" );
-        if(dmTypes == null || dmTypes.isEmpty()) {
-            throw new IllegalStateException(PropertyUtil.getString("NO_DOCUMENT_TYPES_HAVE_BEEN_CONFIGURED_FOR_DOCUMENT_SUBMITTAL"));
-        }
-        List<DmType> dmTypeList = dmTypeDAO.getDmTypeList( request.getBusinessUnit(), dmTypes );
         DMTypeListResponseDTO response = new DMTypeListResponseDTO();
-        response.setDmTypeList( dmTypeList );
+
+        if (request.getForDmViewerQuery()) {
+            List<String> businessUnitList = new ArrayList<>();
+            if (!isNullorEmpty(request.getBusinessUnit())) {
+                businessUnitList = businessUnitDAO.getBusinessUnitList(request.getBusinessUnit());
+            } else {
+                List<GBusinessUnit> allBUs = businessUnitDAO.getAllBusinessUnitList();
+                businessUnitList = allBUs.stream().map(x -> x.getBusinessUnit()).toList();
+            }
+            List<DmType> dmTypeList = dmTypeDAO.getDmTypeListForDMViewerQuery(businessUnitList, true);
+            response.setDmTypeList(dmTypeList);
+        } else {
+            List<String> dmTypes = allowDenyMap.get("DMTypesCreate");
+            if (dmTypes == null || dmTypes.isEmpty()) {
+                throw new IllegalStateException(PropertyUtil.getString("NO_DOCUMENT_TYPES_HAVE_BEEN_CONFIGURED_FOR_DOCUMENT_SUBMITTAL"));
+            }
+            List<DmType> dmTypeList = dmTypeDAO.getDmTypeList(request.getBusinessUnit(), dmTypes);
+            response.setDmTypeList(dmTypeList);
+        }
+
         return response;
     }
 
@@ -450,6 +540,7 @@ public class DMDocumentService {
                 
                 BeanUtils.copyProperties( tempTree, upperLevel );
                 tempTree.setParentId( req.getDmsn() );
+                tempTree.setOwnedByParent(lowerList1.getOwnedByParent());
                 if ( "T".equals( lowerList1.getDocSuperseded() ) ) {
                     tempChart.setClassName( "supersededDoc" );
                 } else if ( "OBS".equals( lowerList1.getDmStatus() ) ) {
@@ -849,6 +940,7 @@ public class DMDocumentService {
                     dmType2.setRevisionDate(dateUtils.getCurrentUTCDate());
                     if (!isNullorEmpty(req.getUseHistory()) && ("T").equals(req.getUseHistory())) {
                         dmType2.setDmTypePk(0l);
+                        dmTypeExt2.setDmTypePk(0l);
                     }
 //                    Long commentsMtsnToSave = ((dmType != null && dmType.getCommentsMtsn() != null) ? dmType.getCommentsMtsn() : 0L);
                     long savedComments = memoService.saveMemo("DM", req.getBusinessUnit(), req.getCommentsStringMtsn(),
@@ -1402,10 +1494,27 @@ public class DMDocumentService {
                         PropertyHelper.copyProperties(dmChildDoc, dbChild);
                     }
 
-                    dbChild.setWhoModified(userInfo.getLoginId());
-                    dbChild.setDateModified(utilDAO.getCurrentUTCDate());
+                    Date curDate = utilDAO.getCurrentUTCDate();
 
-                    dmDocumentDAO.saveOrUpdateDmChildDocument(session, dbChild);
+                    dbChild.setWhoModified(userInfo.getLoginId());
+                    dbChild.setDateModified(curDate);
+
+                    List<DmChildDocs> childDocsToSave = new ArrayList<>();
+                    childDocsToSave.add(dbChild);
+
+                    if ("T".equals(dbChild.getOwnedByParent())) {
+                        List <DmChildDocs> ownedByParentDocs = dmDocumentDAO.getDmOwningParentDocumentList(session, dbChild.getChildDmsn(), req.getBusinessUnit());
+                        if (!isNull(ownedByParentDocs) && !ownedByParentDocs.isEmpty()) {
+                            ownedByParentDocs.forEach(doc -> {
+                                doc.setOwnedByParent("F");
+                                doc.setWhoModified(userInfo.getLoginId());
+                                doc.setDateModified(curDate);
+                            });
+                            childDocsToSave.addAll(ownedByParentDocs);
+                        }
+                    }
+
+                    dmDocumentDAO.saveOrUpdateDmChildDocumentList(session, childDocsToSave);
                 }
 
                 tx.commit();
@@ -2190,7 +2299,7 @@ public class DMDocumentService {
         String response = null;
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         DmType dmType = dmDocumentDAO.getDmType(dmDocument.getDmTypeCode(), businessUnits);
-        if(dmDocument.getParentDocument().equals("T") && dmType.getEnableLinkedPc().equals("T")){
+        if(dmDocument.getParentDocument().equals("T") && dmType.getEnableLinkedPc().equals("T") && isNullorEmpty(req.getByPassUpdateChild())){
             List<DmChildDocsResponseDTO> childDocs = dmDocumentDAO.getDmChildDocsList(dmDocument.getDmsn(),
                     dmDocument.getBusinessUnit());
             for(DmChildDocsResponseDTO child : childDocs){
@@ -3248,7 +3357,7 @@ public class DMDocumentService {
         DmProcessReport dmProcessReport = dmProcessReportDAO.getDmProcessReport(businessUnits,
                 request.getPageHeader());
         
-        String buTimeZoneId = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit()).getgBusinessUnitExt().getTimeZoneId();
+        String buTimeZoneId = businessUnitDAO.getBuTimeZone(request.getBusinessUnit());
         Map parameters = new HashMap();
         ArrayList<DmPageHeaderDTO> dmPageHeaderDataList = new ArrayList<>();
         ArrayList<DmApprovalForReportHeaderDTO> approvalListForReportHeader = new ArrayList<>();

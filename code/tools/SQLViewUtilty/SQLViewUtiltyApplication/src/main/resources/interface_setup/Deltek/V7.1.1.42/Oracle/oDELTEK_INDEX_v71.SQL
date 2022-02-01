@@ -602,7 +602,7 @@ CREATE OR REPLACE TRIGGER <TIPQAWEBTBL>.TIPQA_RI_SERIAL_LOT_DELETE_TR
                      :old.LOT_ID,
                      tmpCOMPANY_ID,
                      :old.SUB_KEY,
-                     sysdate,
+                     (to_date(sysdate, 'yyyy/mm/dd hh24:mi:ss')),
                      :old.SUB_LN_KEY
                     );
          END;
