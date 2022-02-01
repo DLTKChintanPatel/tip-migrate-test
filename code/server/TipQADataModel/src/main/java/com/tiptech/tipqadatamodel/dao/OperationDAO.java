@@ -1,4 +1,4 @@
-// LINT_TAG 829DF62864A85352CA5E297E478060B31732991A13867E33656C4A4758DF5964
+// LINT_TAG 8B7FA2241F5E5CB51A09BA6079EF8A189B402BB5502BA94B22A8C82AC561E4CA
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -1578,7 +1578,8 @@ public class OperationDAO extends BaseDAO {
     public String getGOperationExtSelectFields(String nameSpace){
         List<String> columnNames = new ArrayList<>(Arrays.asList("REQ_SFE_WITNESS", "COMMON_OPERATION", "PLAN_APPROVAL_STATUS",
                 "APPROVAL_MTSN", "ATTACH_GRP_APPR", "OPERATION_EXT_ID", "ALLOW_PROCESS_PRERELEASE_TCM", "ALLOW_GROUP_OP_COMPLETION",
-                "APPLIES_TO_TC", "APPLIES_TO_MFG", "CLONE_ASSOCIATED_SPEC_INST", "APPROVAL_GROUP", "ALLOW_EDIT_PIECE_LEVEL_DATA"));
+                "APPLIES_TO_TC", "APPLIES_TO_MFG", "CLONE_ASSOCIATED_SPEC_INST", "APPROVAL_GROUP", "ALLOW_EDIT_PIECE_LEVEL_DATA",
+                "WITNESS_EMAIL_TEMPLT", "INSPECT_APPROVAL_GRP", "INSPECT_EMAIL_TEMPLT", "AlW_PROC_OPEN_ACTION_ITEM"));
         return convertColumnsToSelectQueryString(columnNames, nameSpace);
     }
 
@@ -1762,6 +1763,19 @@ public class OperationDAO extends BaseDAO {
             }
         }
 
+        if(!StringHelper.isNullorEmpty(request.getInspectApprovalGrp())) {
+            if(request.getApprovalGroup().contains("%") || request.getApprovalGroup().contains("_")){
+                sb.append(" AND gOpExt.INSPECT_APPROVAL_GRP LIKE :inspectApprovalGrp ");
+            }
+            else{
+                sb.append(" AND gOpExt.INSPECT_APPROVAL_GRP = :inspectApprovalGrp ");
+            }
+        }
+
+        if(!StringHelper.isNullorEmpty(request.getAlwProcOpenActionItem())) {
+            sb.append(" AND gOpExt.AlW_PROC_OPEN_ACTION_ITEM = :alwProcOpenActionItem ");
+        }
+
         if (shouldFilterByFactor(request)) {
             sb.append(" AND G_FACTORY_OPERATION_REL.FACTORY_CODE = :factoryCode ");
         }
@@ -1860,6 +1874,14 @@ public class OperationDAO extends BaseDAO {
             query.setParameterList("launchExternalTypeList", request.getLaunchExternalTypeList());
         }
 
+        if(!StringHelper.isNullorEmpty(request.getInspectApprovalGrp())){
+            query.setParameter("inspectApprovalGrp", request.getInspectApprovalGrp());
+        }
+
+        if(!StringHelper.isNullorEmpty(request.getAlwProcOpenActionItem())){
+            query.setParameter("alwProcOpenActionItem", request.getAlwProcOpenActionItem());
+        }
+
         if(!StringHelper.isNullorEmpty(request.getAppliesToTc())){
             query.setParameter("appliesToTc", request.getAppliesToTc());
         }
@@ -1941,6 +1963,10 @@ public class OperationDAO extends BaseDAO {
             opCode.setCloneAssociatedSpecInst((String) queryResult[51]);
             opCode.setApprovalGroup((String) queryResult[52]);
             opCode.setAllowEditPieceLevelData((String) queryResult[53]);
+            opCode.setWitnessEmailTemplt((String) queryResult[54]);
+            opCode.setInspectApprovalGrp((String) queryResult[55]);
+            opCode.setInspectEmailTemplt((String) queryResult[56]);
+            opCode.setAlwProcOpenActionItem((String) queryResult[57]);
 
             operationList.add(opCode);
         }
