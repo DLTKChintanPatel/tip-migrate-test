@@ -120,6 +120,17 @@
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].OPERATION_WITNESS}}">{{vm.vari[0].INSPECTION_ASSIGNMENT_NOTIFICATION}}</legend>
                             <div class="row">
                                 <div class="col-md-12">
+                                    <div>
+                                        <label>{{vm.vari[0].ALLOW_PROCESS_WITH_OPEN_ACTION_ITEM}}</label>
+                                    </div>
+                                    <div>
+                                        <select class="form-control"ng-model="vm.operationRecord.alwProcOpenActionItem" ng-disabled="vm.disableInspectAssignmentGrpBox()" ng-change="vm.dataModified()" ng-options="x.id as x.name for x in vm.nmpOptions">
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
                                     <label>{{vm.vari[0].APPROVAL_GROUP }}</label>
                                     <input type="text" id="inspectApprovalGrp" maxlength="8" 
                                     ng-model="vm.operationRecord.inspectApprovalGrp" class="form-control" name="inspectApprovalGrp"

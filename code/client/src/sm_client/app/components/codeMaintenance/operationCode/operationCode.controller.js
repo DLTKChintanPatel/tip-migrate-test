@@ -1,4 +1,4 @@
-// LINT_TAG 51A0DD9CC564899E9635F680D33621E4CA6703AE0179EA730933CC10463EFF48
+// LINT_TAG F85FC825C1D59B3185175E5F33B97634E9C87503DEA13F95DAF6AC08AF51DA99
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -34,6 +34,20 @@ class OperationCodeController extends ComponentController {
         if (this.displayDetail == null) {
             this.displayDetail = true;
         }
+
+        this.nmpOptions = [ {
+            "id":   '',
+            "name": ''
+        }, {
+            "id":   'N',
+            "name": this.vari[0].NMP_NO_MESSAGE
+        }, {
+            "id":   'M',
+            "name": this.vari[0].NMP_MESSAGE
+        }, {
+            "id":   'P',
+            "name": this.vari[0].NMP_PREVENT
+        } ];
 
         let self = this;
 
