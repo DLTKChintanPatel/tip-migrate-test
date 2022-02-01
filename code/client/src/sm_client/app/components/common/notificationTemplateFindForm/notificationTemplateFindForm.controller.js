@@ -1,4 +1,4 @@
-// LINT_TAG 8BDB475984FE57B3F08891FDD34D971EE7F69D08E785605C6B85D3EA4400569F
+// LINT_TAG 13048BFD3DBDFD068B18B42DA1905FD96880173555B0D300FE9F63438FBC39DB
 'use strict';
 import {
     cloneDeep,
@@ -700,29 +700,29 @@ class NotificationTemplateFindFormController {
 
         if (moduleType == 'OPERATION_CODE') {
             return [
-                { 'displayKey': 'WORK_ORDER', 'displayValue': 'Work Order' },
-                { 'displayKey': 'OPERATION_CODE', 'displayValue': 'Operation Code' },
-                { 'displayKey': 'STEP_ORDER', 'displayValue': 'Step Order' },
-                { 'displayKey': 'SUB_STEP_ORDER', 'displayValue': 'Sub Step Order' },
-                { 'displayKey': 'WORK_CENTER', 'displayValue': 'Work Center' },
-                { 'displayKey': 'OPERATION_STATUS', 'displayValue': 'Operation Status' },
-                { 'displayKey': 'PART_NUMBER', 'displayValue': 'Part Number' },
-                { 'displayKey': 'APPROVAL_GROUP', 'displayValue': 'Approval Group' }
+                { 'displayKey': 'Approval Group', 'displayValue': 'Approval Group' },
+                { 'displayKey': 'Operation Code', 'displayValue': 'Operation Code' },
+                { 'displayKey': 'Operation Status', 'displayValue': 'Operation Status' },
+                { 'displayKey': 'Part Number', 'displayValue': 'Part Number' },
+                { 'displayKey': 'Step Order', 'displayValue': 'Step Order' },
+                { 'displayKey': 'Sub Step Order', 'displayValue': 'Sub Step Order' },
+                { 'displayKey': 'Work Center', 'displayValue': 'Work Center' },
+                { 'displayKey': 'Work Order', 'displayValue': 'Work Order' }
             ];
         }
 
         if (moduleType == 'SFE') {
             return [
-                { 'displayKey': 'ACTION_ITEM_NUMBER', 'displayValue': 'Action Item Number' },
-                { 'displayKey': 'ACTION_ITEM_SUMMARY', 'displayValue': 'Action Item Summary' },
-                { 'displayKey': 'ACTION_ITEM_TEXT', 'displayValue': 'Action Item Text' },
-                { 'displayKey': 'OPERATION_CODE', 'displayValue': 'Operation Code' },
-                { 'displayKey': 'OPERATION_STATUS', 'displayValue': 'Operation Status' },
-                { 'displayKey': 'PART_NUMBER', 'displayValue': 'Part Number' },
-                { 'displayKey': 'STEP_ORDER', 'displayValue': 'Step Order' },
-                { 'displayKey': 'SUB_STEP_ORDER', 'displayValue': 'Sub Step Order' },
-                { 'displayKey': 'WORK_CENTER', 'displayValue': 'Work Center' },
-                { 'displayKey': 'WORK_ORDER', 'displayValue': 'Work Order' }
+                { 'displayKey': 'Action Item Number', 'displayValue': 'Action Item Number' },
+                { 'displayKey': 'Action Item Summary', 'displayValue': 'Action Item Summary' },
+                { 'displayKey': 'Action Item Text', 'displayValue': 'Action Item Text' },
+                { 'displayKey': 'Operation Code', 'displayValue': 'Operation Code' },
+                { 'displayKey': 'Operation Status', 'displayValue': 'Operation Status' },
+                { 'displayKey': 'Part Number', 'displayValue': 'Part Number' },
+                { 'displayKey': 'Step Order', 'displayValue': 'Step Order' },
+                { 'displayKey': 'Sub Step Order', 'displayValue': 'Sub Step Order' },
+                { 'displayKey': 'Work Center', 'displayValue': 'Work Center' },
+                { 'displayKey': 'Work Order', 'displayValue': 'Work Order' }
             ];
         }
 
