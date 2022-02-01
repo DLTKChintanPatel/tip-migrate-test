@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncProcessReport" pageWidth="595" pageHeight="792" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.2100000000000006"/>
@@ -43,6 +44,8 @@
 	<parameter name="showInvestigationText" class="java.lang.String">
 		<defaultValueExpression><![CDATA["T"]]></defaultValueExpression>
 	</parameter>
+	<parameter name="ncHoldInfoText" class="java.lang.String"/>
+	<parameter name="isNcOnHold" class="java.lang.Boolean"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -91,7 +94,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{reportTitle}]]></textFieldExpression>
 			</textField>
-			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement x="0" y="50" width="554" height="20" uuid="1e24b48b-84c1-49e1-ad95-7fdf0d14e7bb">
 					<printWhenExpression><![CDATA[new Boolean("T".equals($F{addPageHeader}))]]></printWhenExpression>
 				</reportElement>
@@ -109,6 +112,17 @@
 				<dataSourceExpression><![CDATA[$P{supplierAddressDataSource}]]></dataSourceExpression>
 				<subreportExpression><![CDATA["ncSupplierAddress.jasper"]]></subreportExpression>
 			</subreport>
+			<textField textAdjust="ScaleFont">
+				<reportElement x="132" y="0" width="422" height="30" isRemoveLineWhenBlank="true" uuid="1e91a852-73d6-4a05-b098-a7223ca64a80">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<printWhenExpression><![CDATA[$P{isNcOnHold}]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
+					<font size="14" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{ncHoldInfoText}]]></textFieldExpression>
+			</textField>
 		</band>
 	</columnHeader>
 	<detail>
@@ -158,7 +172,7 @@
 				<dataSourceExpression><![CDATA[$P{ncIdentificationDataSource}]]></dataSourceExpression>
 				<subreportExpression><![CDATA["ncIdentificationFullSubreport.jasper"]]></subreportExpression>
 			</subreport>
-			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement x="4" y="4" width="296" height="20" uuid="c1b96400-ec83-444d-944c-bf2cb5ffb4ea">
 					<printWhenExpression><![CDATA[new Boolean($F{showIntroMtsn} == "T")]]></printWhenExpression>
 				</reportElement>
@@ -371,7 +385,7 @@
 		</band>
 		<band height="45" splitType="Stretch">
 			<printWhenExpression><![CDATA[new Boolean($P{sqlQuery} != null)]]></printWhenExpression>
-			<textField isStretchWithOverflow="true">
+			<textField textAdjust="StretchHeight">
 				<reportElement x="1" y="0" width="553" height="38" uuid="b6d783f4-85e9-44f3-8a76-1c17b0eb2eb4"/>
 				<box>
 					<pen lineWidth="1.0"/>
@@ -384,21 +398,21 @@
 			</textField>
 		</band>
 		<band height="78">
-			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement stretchType="RelativeToBandHeight" x="4" y="5" width="550" height="17" uuid="e1f5a12e-f41b-4f1b-abf6-58f07dad3f28">
 					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showCloseMtsn}))]]></printWhenExpression>
 				</reportElement>
 				<textElement markup="html"/>
 				<textFieldExpression><![CDATA[$P{closingText}]]></textFieldExpression>
 			</textField>
-			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement x="4" y="31" width="296" height="17" uuid="4bde9d72-d90a-4ea6-b41a-0af3462f8f51">
 					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showAuthor}))]]></printWhenExpression>
 				</reportElement>
 				<textElement markup="none"/>
 				<textFieldExpression><![CDATA[$F{author}]]></textFieldExpression>
 			</textField>
-			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement x="4" y="48" width="296" height="17" uuid="35639135-effe-44b5-8db0-8b9000cec95d">
 					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showAuthTile}))]]></printWhenExpression>
 				</reportElement>
@@ -430,7 +444,7 @@
 				</reportElement>
 				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
 			</textField>
-			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement x="2" y="16" width="568" height="49" uuid="76659cad-67e5-4356-b823-9a44fe2a8e4d">
 					<printWhenExpression><![CDATA[new Boolean("T".equals($F{addPageFooter}))]]></printWhenExpression>
 				</reportElement>
