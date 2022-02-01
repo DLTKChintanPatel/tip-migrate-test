@@ -51,6 +51,9 @@
         <property name="RStatus" type="string">
             <column length="1" name="R_STATUS" not-null="true" default="'A'"/>
         </property>
+        <property name="errorMsg" type="clob">
+            <column name="ERROR_MSG"/>
+        </property>
     </class>
 
     <database-object>
