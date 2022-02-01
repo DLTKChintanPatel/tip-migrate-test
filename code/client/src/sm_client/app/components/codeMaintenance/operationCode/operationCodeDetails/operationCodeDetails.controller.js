@@ -1,4 +1,4 @@
-// LINT_TAG 96169FF989039CE0A1123F7792D3DAD69760020DA081B4532C598E056EFFA42D
+// LINT_TAG E93A58C320760C85DE1A403D6B1C7E4E6A41AE577B5720780FFE3D933C860CEF
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -252,6 +252,10 @@ class OperationCodeDetailsController extends OperationCodeController {
         this.operationRecord.useForFaiProcessing = "T";
         this.operationRecord.reqSfeWitness = "N";
         this.operationRecord.approvalGroup = "";
+        this.operationRecord.inspectApprovalGrp = "";
+        this.operationRecord.alwProcOpenActionItem = "N";
+        this.operationRecord.witnessEmailTemplt = "Shop Floor Witness Notification";
+        this.operationRecord.inspectEmailTemplt = "Shop Floor Inspection Notification";
         this.requiredToolsList = [];
 
         this.operationRecord.planApprovalStatus = this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")
@@ -710,12 +714,13 @@ class OperationCodeDetailsController extends OperationCodeController {
 
     warningModalClickOk () {
         if ( this.warningMessage == this.vari[0].DUPLICATE_OPERATION_CODE ) {
-            // setTimeout( function () {
-            //     $( "#operationCodeField" ).focus();
-            // }, 250 );
-            this.doFocus("operationCodeField");
+            this.timeout(() => {
+                this.doFocus("operationCodeField");
+            }, 250 );
         } else if ( this.warningMessage == this.vari[0].INVALID_APPROVAL_GROUP ) {
-            this.doFocus(this.focusKey);
+            this.timeout(() => {
+                this.doFocus(this.focusKey);
+            }, 250 );
         }
     }
 

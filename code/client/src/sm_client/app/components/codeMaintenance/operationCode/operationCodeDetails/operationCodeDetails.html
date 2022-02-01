@@ -104,6 +104,7 @@
                                 <div class="col-md-12">
                                     <label>{{vm.vari[0].WITNESS_EMAIL_TEMPLATE }}</label>
                                     <input type="text" id="witnessEmailTemplt" maxlength="100" ng-model="vm.operationRecord.witnessEmailTemplt" 
+                                    ng-disabled="vm.disableSfeOpWitnessRequired() || vm.operationRecord.reqSfeWitness === 'N'"
                                     class="form-control" name="witnessEmailTemplt" ng-change="vm.dataModified()" 
                                      />
                                     <span class="form-control-feedback" style="pointer-events: auto; cursor: pointer; left: calc(100% - 46px); top: 25px"
