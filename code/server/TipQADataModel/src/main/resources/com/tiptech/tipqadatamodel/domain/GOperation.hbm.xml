@@ -177,26 +177,6 @@
     <property name="planRevision" type="long">
       <column name="PLAN_REVISION" precision="10" scale="0" not-null="true" default="0"/>
     </property>
-    <property name="witnessEmailTemplt" type="string">
-      <column length="100" name="WITNESS_EMAIL_TEMPLT">
-        <comment>Witness email template to be used for warning SFE Action Item Witness.</comment>
-      </column>
-    </property>
-    <property name="inspectApprovalGrp" type="string">
-      <column length="8" name="INSPECT_APPROVAL_GRP">
-        <comment>Inspection Approval Group.</comment>
-      </column>
-    </property>
-    <property name="inspectEmailTemplt" type="string">
-      <column length="100" name="INSPECT_EMAIL_TEMPLT">
-        <comment>Witness email template to be used for warning SFE Action Item Inspection.</comment>
-      </column>
-    </property>
-    <property name="alwProcOpenActionItem" type="string">
-      <column length="1" name="AlW_PROC_OPEN_ACTION_ITEM">
-        <comment>Allow process with open Action Item records flag.</comment>
-      </column>
-    </property>
 
   </class>
 

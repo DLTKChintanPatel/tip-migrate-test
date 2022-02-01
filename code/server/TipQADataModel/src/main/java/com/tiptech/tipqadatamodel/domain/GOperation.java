@@ -1,4 +1,4 @@
-// LINT_TAG 78820416A0D16B495E7591BC45385C7A4F4C18E0BA4F03E85441F443B5CB3E2F
+// LINT_TAG 4A550948011048924B895AE5B3CA2A34A97C8FA26B28874E765ACB62F07B7B6F
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -75,10 +75,6 @@ public class GOperation  extends DomainBase {
      private String appliesToMfg;
      private String appliesToTc;
      private String cloneAssociatedSpecInst;
-     private String witnessEmailTemplt;
-     private String inspectApprovalGrp;
-     private String inspectEmailTemplt;
-     private String alwProcOpenActionItem;
      // Non DB Field
      private String isAttachmentGrpTemplateRevised;
      private String customDataCaptureEnabled;
@@ -86,6 +82,10 @@ public class GOperation  extends DomainBase {
      private Long GOperationHistPk;
      private String allowEditPieceLevelData;
      private String approvalGroup;
+     private String witnessEmailTemplt;
+     private String inspectApprovalGrp;
+     private String inspectEmailTemplt;
+     private String alwProcOpenActionItem;
 
     public String getAppliesToTc() {
         return appliesToTc;
