@@ -1,4 +1,4 @@
-// LINT_TAG 3A406326DE763AF0F877CD7F29E813ACD4B6CF308B24E1B12CD49FF6A7CB3A1B
+// LINT_TAG 5D15DE24A9D09A531607C343FD2F1AADD05269C62461EE0D394D6B9CF8D41A67
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,6 +29,7 @@ import com.tiptech.tipqadatamodel.dto.DMDocumentQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DMTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMTypeRespListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMTypeResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DMViewerBUResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmApprRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmAttachmentToRiLinkRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmChildDocsRequestDTO;
@@ -174,6 +175,22 @@ public class DMDocumentController {
             response = new DmDocumentListResultDTO();
             response.setMessage(e.getMessage());
         }
+        return response;
+    }
+
+    @RequestMapping(value = "/getDmViewerBusinessUnitObjList", method = RequestMethod.PUT)
+    public @ResponseBody
+    DMViewerBUResponseDTO getDmViewerBusinessUnitObjList(@RequestBody DMDocumentQueryRequestDTO req) {
+        DMViewerBUResponseDTO response = null;
+        try{
+            response = dmDocumentService.getDmViewerBusinessUnitObjList(req);
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new DMViewerBUResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+
         return response;
     }
     
