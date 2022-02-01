@@ -1,4 +1,4 @@
-// LINT_TAG BB5629553D6646373CCECC75CB96DDBECDE6FE9B647C8CF6E897CADFCDD37AF9
+// LINT_TAG 70637F3321E1F059CE3A019CB7385A114D39BCF91692DBEADCB06E241D4973D4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2709,6 +2709,7 @@ class ShopFloorExecutionController extends ComponentController {
             this.materialExpirViewOverrideGridData = [];
             this.materialExpirViewOverrideGridConfig = this.getMaterialExpirViewOverrideGridConfig(this);
             this.filterChange(this);
+            this.activateActionItemsTab();
         });
     }
 
@@ -19403,6 +19404,210 @@ class ShopFloorExecutionController extends ComponentController {
             angular.element('#bmWoTab').trigger('click');
             angular.element('#groupManagementWorkOrderTab').addClass('active');
         });
+    }
+
+    activateActionItemsTab() {
+        this.actionItemsGridContainer = this.enums.ACTION_ITEMS_GRID_CONTAINER;
+        this.actionItemsListGridGenericName = this.enums.ACTION_ITEMS_GRID_GENERIC_NAME;
+        this.actionItemsGridConfig = this.getActionItemsGridConfig();
+        let val = window.localStorage.getItem('showCurrentOperationActionItemsToggle');
+        this.showCurrentOperationActionItemsToggle = this.isNullOrUndefined(val) ? true : val;
+        this.filterActionItemRecords();
+    }
+
+    getActionItemsGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = this.getActionItemsGridColumns(this.vari[0]);
+        gridConfig.paging = {
+            "pageSize": 8
+        };
+        gridConfig.height = 500;
+        gridConfig.scrolling = {
+            "mode": "standard"
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
+            e.component.beginUpdate();
+            superOnContentReady(e);
+            let dataGrid = getGridInstance(this.actionItemsGridContainer);
+            if (this.actionItemRecordsList.length > 0) {
+                let filter = dataGrid.getCombinedFilter();
+                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
+                let lastSelectedRow = this.selectedActionItem;
+                let keys = dataGrid.getSelectedRowKeys();
+                if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
+                    e.component.selectRowsByIndexes(0);
+                    let rowData = e.component.getSelectedRowsData(0)[0];
+                    if (selectedActionItem) {
+                        this.selectedActionItem = rowData;
+                    }
+                } else if (lastSelectedRow) {
+                    this.changeActionItemSelectedRow();
+                }
+                this.actionItemMapSource.filter(filter ? filter : null);
+                this.actionItemMapSource.sort(sortOptions ? sortOptions : null);
+                this.actionItemResultList = this.actionItemMapSource.store()._array;
+                if (filter || sortOptions) {
+                    this.actionItemMapSource.load().done(function(items) {
+                        this.actionItemResultList = items;
+                        let newCurrentRecordIndex = items.indexOf(this.selectedActionItem);
+                        if (newCurrentRecordIndex === -1) {
+                            this.currentActionItemIndex = 0;
+                            this.selectedActionItem = this.actionItemResultList[self.domain.currentRecordIndex];
+                            this.changeActionItemSelectedRow();
+                        }
+                    });
+                }
+            }
+            e.component.endUpdate();
+        };
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+            if (e.selectedRowsData.length > 0) {
+                this.selectedActionItem = e.selectedRowsData[0];
+                this.currentActionItemIndex = this.actionItemResultList.indexOf(e.selectedRowsData[0]);
+            }
+        };
+        gridConfig.onRowClick = (e) => {
+            $log.info('onRowClick', e);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    document.getElementById('actionItemFormView').click();
+                } else {
+                    this.selectedActionItem = e.data;
+                    this.currentActionItemIndex = this.actionItemResultList.indexOf(e.data);
+                }
+            }
+        };
+        gridConfig.stateStoring = initGridStateStoring(this, this.actionItemsGridContainer, this.actionItemsListGridGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, this, this.actionItemsGridContainer, this.actionItemsListGridGenericName, this.gridConfigList, this.vari[0]);
+        };
+        return gridConfig;
+    }
+
+    getActionItemsGridColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'actionItemNumber',
+                "caption":   lang.ACTION_ITEM_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'status',
+                "caption":   lang.STATUS
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'workOrder',
+                "caption":   lang.WORK_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'project',
+                "caption":   lang.PROJECT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'contract',
+                "caption":   lang.CONTRACT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'category',
+                "caption":   lang.CATEGORY_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'operationCode',
+                "caption":   lang.OPERATION_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrder',
+                "caption":   lang.STEP_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrderSub',
+                "caption":   lang.STEP_ORDER_SUB
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'author',
+                "caption":   lang.AUTHOR
+            },
+            {
+                "alignment": 'center',
+                "dataType":  'date',
+                "dataField": 'dateCreated',
+                "format":    'MM/dd/yyyy',
+                "caption":   lang.DATE_CREATED
+            },
+            {
+                "alignment": 'center',
+                "dataType":  'date',
+                "dataField": 'dateResolved',
+                "format":    'MM/dd/yyyy',
+                "caption":   lang.DATE_RESOLVED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'resolvedBy',
+                "caption":   lang.RESOLVED_BY
+            },
+            {
+                "alignment": 'center',
+                "dataType":  'date',
+                "dataField": 'dateRevised',
+                "format":    'MM/dd/yyyy',
+                "caption":   lang.DATE_REVISED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "caption":   lang.REVISED_BY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'revision',
+                "caption":   lang.REVISION
+            }
+        ];
+        return columns;
+    }
+
+    createActionItemMapSource() {
+        this.actionItemMapSource = new DevExpress.data.DataSource({
+            "store":    this.actionItemRecordsList.slice(),
+            "paginate": false
+        });
+        this.actionItemResultList = this.mapSource.store()._array.slice();
+    }
+
+    toggleShowCurrentOperationActionItems() {
+        window.localStorage.setItem('showCurrentOperationActionItemsToggle', this.showCurrentOperationActionItemsToggle);
+        this.filterActionItemRecords();
+    }
+
+    filterActionItemRecords() {
+        this.actionItemRecordsList = []; // TODO: Set this somehow from server side
+        if (this.showCurrentOperationActionItemsToggle) {
+            this.actionItemRecordsList = lodash.filter(this.actionItemRecordsList, (record) => {
+                return record.operationCode === this.domain.currentOperationInfo.woOperationStepRecord.operationCode &&
+                       record.stepOrderSub === this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub &&
+                       record.stepOrder === this.domain.currentOperationInfo.woOperationStepRecord.stepOrder;
+            });
+        }
+        this.createActionItemMapSource();
+        // TODO: Refresh grid and select record
+    }
+
+    changeActionItemSelectedRow() {
+        let dataGrid = getGridInstance(this.actionItemsGridContainer);
+        dataGrid.selectRows(this.selectedActionItem, false);
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG A62723E2FB2BE96262B9B68805D40DBDDB0007C9954A317D6D688D96A36C38E3
+// LINT_TAG 559A40C3C00227932319B5F5A71DDF3A6C8531568D9A59E06CB410AA414A08C6
 'use strict';
 
 class Enums {
@@ -2165,6 +2165,10 @@ class Enums {
         this.AM_PASS_FAIL_CODE_GENERIC_NAME = "amPassFailCodeListGenericName";
 
         this.DEFAULT_ERROR_NOTIFICATION_TEMPLATE_FOR_INTERFACE = "DEFAULT Agent Error Notification";
+
+        // SFE Action Items List
+        this.ACTION_ITEMS_GRID_CONTAINER = "actionItemsGridContainer";
+        this.ACTION_ITEMS_GRID_GENERIC_NAME = "actionItemsGridGenericName";
         this.SFE_ACTION_ITEM_EMAIL_TEMPLATE = "SFE Action Item Notification";
     }
 }
