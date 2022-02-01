@@ -11316,6 +11316,7 @@ PLEASE_ENTER_AN_AUDIT_TYPE_CODE_BEFORE_CONTINUING = Please enter an Audit Type C
 
 ############################### ALL NEW OR UPDATED PROPERTIES TO BE ADDED BELOW #########################
 
+DM_VIEWER_NO_RECORDS_FOUND = Warning: No records were found, or you may not have the necessary permission to view a particular document, without first logging into the system.
 WITNESS_EMAIL_TEMPLATE = Witness Email Template
 INSPECTION_ASSIGNMENT_NOTIFICATION = Inspection Assignment/Notification
 INSPECTION_EMAIL_TEMPLATE = Inspection Email Template

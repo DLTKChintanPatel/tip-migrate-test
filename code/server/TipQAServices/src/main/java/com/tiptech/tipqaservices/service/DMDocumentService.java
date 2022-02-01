@@ -1,4 +1,4 @@
-// LINT_TAG 9EAFCA5C06E285F6C56A820E93BEA004CF53E086B09B3AC6CDE3255852165F47
+// LINT_TAG D7F424C6AC2C2FFDD9F2D98C12B2EC59B47B65D6F697EF325BB9546F51215F42
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -70,12 +70,14 @@ import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BusinessUnitDTO;
 import com.tiptech.tipqadatamodel.dto.DMAttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DMDocumentQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DMLowerLevelDocumentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMTypeRespListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMTypeResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DMViewerBUResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmApprRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmApprovalForReportHeaderDTO;
 import com.tiptech.tipqadatamodel.dto.DmAttachmentToRiLinkRequestDTO;
@@ -406,6 +408,45 @@ public class DMDocumentService {
 
 
         return responseList;
+    }
+
+    public DMViewerBUResponseDTO getDmViewerBusinessUnitObjList (DMDocumentQueryRequestDTO req ) throws Exception {
+        DMViewerBUResponseDTO response = new DMViewerBUResponseDTO();
+        req.setBusinessUnits(businessUnitDAO.getAllBusinessUnitList().stream().map(e -> (e.getBusinessUnit() )).collect(
+                Collectors.toList()));
+        List<DmDocumentResultDTO> dmList = getDmDocumentList(req);
+        if(dmList == null || dmList.size() == 0){
+            response.setMessage("DM_VIEWER_NO_RECORDS_FOUND");
+            return response;
+        }
+        HashSet<String> filterBUList = new HashSet<>(dmList.stream().map(dm -> (dm.getBusinessUnit() )).collect(
+                Collectors.toList()));
+        List<GBusinessUnit> allBUs = businessUnitDAO.getAllBusinessUnitList(filterBUList.stream().toList());
+        List<BusinessUnitDTO> buList = this.convertBusinessUnitListToTreeList(allBUs, false);
+        if(allBUs != null && allBUs.size() == 1) {
+            response.setResultList(dmList);
+        }
+        response.setBusinessUnitList(buList);
+        return response;
+    }
+
+    private List<BusinessUnitDTO> convertBusinessUnitListToTreeList(List<GBusinessUnit> buObjList, Boolean userHistory) throws SQLException{
+        List<BusinessUnitDTO> response = new ArrayList<>();
+        if(!isNull(buObjList) && !buObjList.isEmpty() ){
+            for(GBusinessUnit buObj: buObjList){
+                BusinessUnitDTO buDTO = new BusinessUnitDTO();
+                PropertyHelper.copyProperties(buObj, buDTO);
+                buDTO.setReportHeaderImageFromBlob(buObj.getReportHeaderImage());
+                if(buDTO.getBuIsMasterBu().equals("T") || isNullorEmpty(buDTO.getParentBu()) || buDTO.getParentBu().equals(buDTO.getBusinessUnit()) || userHistory){
+                    buDTO.setParentId(null);
+                }
+                else{
+                    buDTO.setParentId(buDTO.getParentBu());
+                }
+                response.add(buDTO);
+            }
+        }
+        return response;
     }
 
     public dmPwAdminResponseDTO getPwadmin ( pwAdminRequestDTO request ) throws Exception {
