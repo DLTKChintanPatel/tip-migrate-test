@@ -1,4 +1,4 @@
-// LINT_TAG E3940048080403DC25BFBD525923D5017A07E27EE477461679B8279ED608D9B0
+// LINT_TAG F3418489460A0E6D08C96D16392FDC18D1A9FA9C5A9F69F2194A2EAE07527854
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
@@ -136,7 +136,7 @@ class FmeIdentificationController extends FailureModeEffectsController {
     }
 
     isIdentificationViewOnly() {
-        return this.isFromUIConfig || this.isScreenReadOnly();
+        return this.isFromUIConfig || this.isScreenReadOnly() || this.fmeRecord.fmeStatus != 'NEW';
     }
 
     getFmeRecordForIdentification() {
