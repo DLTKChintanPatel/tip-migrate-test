@@ -1,4 +1,4 @@
-// LINT_TAG B68C811EC5597721737465C3445CF193F5DC2936C2B2D30E966D649AD39D55EF
+// LINT_TAG F5DE4DDC74BE04E27356D2C16AACE3A460E5CC3520127D02877990EFD954FD07
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from '../businessUnitSetup.controller';
@@ -14,6 +14,7 @@ import {
 
 // import TreeListController from '../../../treeList/treeList.controller';
 import { openPersonApprovalGroupModal } from '../../../common/reassigneeFindForm/reassigneeFindForm.controller';
+import { openNotificationTemplateFindForm } from '../../../common/notificationTemplateFindForm/notificationTemplateFindForm.controller';
 
 class BusinessUnitActivationController extends BusinessUnitSetupController {
     constructor(dataService, businessUnitSetupDomain, businessUnitActivationService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -45,6 +46,9 @@ class BusinessUnitActivationController extends BusinessUnitSetupController {
         this.screenIsViewOnly = false;
         if (this.domain.currentBuRecord) {
             this.setScreenAcess();
+            if (this.isNullOrEmpty(this.domain.currentBuRecord.sfeActionItemEmailTemplate)) {
+                this.domain.currentBuRecord.sfeActionItemEmailTemplate = this.enums.SFE_ACTION_ITEM_EMAIL_TEMPLATE;
+            }
         } else {
             this.screenIsViewOnly = true;
         }
@@ -147,6 +151,16 @@ class BusinessUnitActivationController extends BusinessUnitSetupController {
     controlInspectionsAtMbuModified() {
         this.domain.isControlInspectionsAtMbuModified = true;
         this.dataModified();
+    }
+    openNotificationTemplateFindForm() {
+        openNotificationTemplateFindForm(this, 'SFE', this.enums.SFE_ACTION_ITEM_EMAIL_TEMPLATE);
+    }
+
+    notificationTemplateGridClickOK(template) {
+        if (template) {
+            this.domain.currentBuRecord.sfeActionItemEmailTemplate = template.description;
+            this.dataModified();
+        }
     }
 }
 

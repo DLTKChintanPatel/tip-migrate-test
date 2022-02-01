@@ -1,4 +1,4 @@
-// LINT_TAG EC82B04CFD00EBE3152AF2169B9ACFB7BE97D51CE94448BCD89A0F8F21833B29
+// LINT_TAG 8BDB475984FE57B3F08891FDD34D971EE7F69D08E785605C6B85D3EA4400569F
 'use strict';
 import {
     cloneDeep,
@@ -708,6 +708,21 @@ class NotificationTemplateFindFormController {
                 { 'displayKey': 'OPERATION_STATUS', 'displayValue': 'Operation Status' },
                 { 'displayKey': 'PART_NUMBER', 'displayValue': 'Part Number' },
                 { 'displayKey': 'APPROVAL_GROUP', 'displayValue': 'Approval Group' }
+            ];
+        }
+
+        if (moduleType == 'SFE') {
+            return [
+                { 'displayKey': 'ACTION_ITEM_NUMBER', 'displayValue': 'Action Item Number' },
+                { 'displayKey': 'ACTION_ITEM_SUMMARY', 'displayValue': 'Action Item Summary' },
+                { 'displayKey': 'ACTION_ITEM_TEXT', 'displayValue': 'Action Item Text' },
+                { 'displayKey': 'OPERATION_CODE', 'displayValue': 'Operation Code' },
+                { 'displayKey': 'OPERATION_STATUS', 'displayValue': 'Operation Status' },
+                { 'displayKey': 'PART_NUMBER', 'displayValue': 'Part Number' },
+                { 'displayKey': 'STEP_ORDER', 'displayValue': 'Step Order' },
+                { 'displayKey': 'SUB_STEP_ORDER', 'displayValue': 'Sub Step Order' },
+                { 'displayKey': 'WORK_CENTER', 'displayValue': 'Work Center' },
+                { 'displayKey': 'WORK_ORDER', 'displayValue': 'Work Order' }
             ];
         }
 
