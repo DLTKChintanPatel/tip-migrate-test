@@ -1,4 +1,4 @@
-// LINT_TAG A0CE7D7BA12FB2227504F9C2298349B84F0B8192819E3A3AC90E80083D5AF275
+// LINT_TAG 5228FE2F805ADF320D5A7A758B113F1F153DAF08BE3DC6047CB3AB3913420F8B
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -147,7 +147,7 @@ class ApqIdentificationController extends AdvProductQualityController {
     }
 
     isIdentificationViewOnly() {
-        return this.isFromUIConfig || this.isScreenReadOnly();
+        return this.isFromUIConfig || this.isScreenReadOnly() || this.apqRecord.apqStatus != 'NEW';
     }
 
     getApqRecordForIdentification() {

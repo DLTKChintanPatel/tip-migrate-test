@@ -1,4 +1,4 @@
-// LINT_TAG 5BBCCAFA4E536CD98FF2918DBB9321EA1BD680B61F6BB656E1E5D1C6579257D6
+// LINT_TAG 95286FC5402979B9CA5A0944BB1CD8314A7E32E8F6B5968AAF9BBC73CF0A6422
 'use strict';
 import $log from 'hlog';
 import ChangeManagementController from '../changeManagement.controller';
@@ -145,7 +145,7 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
     }
 
     isIdentificationViewOnly() {
-        return this.isFromUIConfig || this.isScreenReadOnly();
+        return this.isFromUIConfig || this.isScreenReadOnly() || this.cmRecord.cmStatus != 'NEW';
     }
 
     getCmRecordForIdentification() {

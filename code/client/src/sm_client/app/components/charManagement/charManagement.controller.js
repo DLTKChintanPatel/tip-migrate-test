@@ -1,4 +1,4 @@
-// LINT_TAG 24112488ABDC256F734AE296E9170B64FBDB9A11AD7196777D15CC14965511A1
+// LINT_TAG 789661488340E0DAF80532A9E09C0CA479474C51E757D48B849FF8706C346D85
 'use strict';
 import ComponentController from '../components.controller';
 import lodash from 'lodash';
@@ -57,9 +57,11 @@ class CharManagementController extends ComponentController {
     createTesseractWorker() {
         let self = this;
         self.domain.tesseractWorker = Tesseract.createWorker({
-            "langPath": './scripts',
-            "gzip":     false,
-            "logger":   m => console.log(m)
+            "workerPath": './scripts/worker.min.js',
+            "corePath":   './scripts/tesseract-core.wasm.js',
+            "langPath":   './scripts',
+            "gzip":       false,
+            "logger":     m => console.log(m)
         });
 
         (async () => {
