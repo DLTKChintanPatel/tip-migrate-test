@@ -1,4 +1,4 @@
-// LINT_TAG 6FACF42DAB9C5388CD85AC9E52000670EDE978CE98E44860E4094254E1277C6A
+// LINT_TAG 384C40283C9E2117B19C0BB3106421C9983A3A2F98BF5F435A4800275FDC55CA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -50,6 +50,7 @@ import com.tiptech.tipqadatamodel.dao.WorkOrderOperationStepsDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdAssociation;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
+import com.tiptech.tipqadatamodel.domain.ActionItem;
 import com.tiptech.tipqadatamodel.domain.DataSegmentSupOverride;
 import com.tiptech.tipqadatamodel.domain.ExternalClockData;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
@@ -110,6 +111,8 @@ import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.domain.SnTransSpecInstRel;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AcSecurityGroupDTO;
+import com.tiptech.tipqadatamodel.dto.ActionItemSaveUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ActionItemSaveUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AdditionalParamsToFetchInstruction;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
@@ -7607,6 +7610,33 @@ public class ShopFloorService {
         } else {
             return null;
         }
+    }
+
+    public ActionItemSaveUpdateResponseDTO saveOrUpdateActionItem(ActionItemSaveUpdateRequestDTO request) {
+        ActionItemSaveUpdateResponseDTO response = new ActionItemSaveUpdateResponseDTO();
+        ActionItem actionItem = request.getActionItem();
+        Date now = dateUtils.getCurrentUTCDate();
+        if (actionItem.getActionItemPk() == 0) {
+            actionItem.setDateCreated(now);
+            actionItem.setAuthor(userInfo.getLoginId());
+            actionItem.setBusinessUnit(userInfo.getBusinessUnit());
+            actionItem.setActionItemNumber(shopFloorDAO.getNext("ACTION_ITEM", request.getBusinessUnit(), "ACTION_ITEM_NUMBER").getNextId());
+        }
+        actionItem.setDateRevised(now);
+        actionItem.setRevisedBy(userInfo.getLoginId());
+        actionItem.setRevision(actionItem.getRevision() + 1);
+        if (!isNullorEmpty(actionItem.getResolvedBy())) {
+            actionItem.setDateResolved(now);
+        }
+        if (request.getActionItemUpdated()) {
+            actionItem.setActionItemMtsn(memoService.saveMemo("SFE", actionItem.getBusinessUnit(), actionItem.getActionItemText(), actionItem.getActionItemMtsn()));
+        }
+        if (request.getResolutionUpdated()) {
+            actionItem.setResolutionMtsn(memoService.saveMemo("SFE", actionItem.getBusinessUnit(), actionItem.getResolutionText(), actionItem.getResolutionMtsn()));
+        }
+        shopFloorDAO.saveOrUpdateActionItem(actionItem);
+        response.setActionItem(actionItem);
+        return response;
     }
 }
 

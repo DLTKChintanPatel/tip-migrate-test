@@ -1,4 +1,4 @@
-// LINT_TAG DADFD2FD73EEF7595838EE0CC1F791A00A007B0AA26BD7A375362B2B7EB9CBFC
+// LINT_TAG 27C25F0152DBE3F8649C28AE919E4431FDF047AB79979923A93DED59F8CDC25A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.ActionItem;
 import com.tiptech.tipqadatamodel.domain.DataSegmentSupOverride;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
@@ -80,6 +81,7 @@ import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import java.math.BigDecimal;
+import java.sql.Clob;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -3453,5 +3455,52 @@ public class ShopFloorDAO extends BaseDAO {
 
         return !itemMasterExtList.isEmpty() ? itemMasterExtList.get(0) : null;
 
+    }
+
+    public List<ActionItem> getActionItemList(String workOrder, String businessUnit) throws SQLException {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" SELECT \n");
+        sql.append(" 	a.* \n");
+        sql.append(" FROM \n");
+        sql.append(" 	ACTION_ITEM a \n");
+        sql.append(" INNER JOIN ( \n");
+        sql.append(" 	SELECT \n");
+        sql.append(" 		ACTION_ITEM_NUMBER, \n");
+        sql.append(" 		BUSINESS_UNIT, \n");
+        sql.append(" 		MAX(REVISION) REVISION \n");
+        sql.append(" 	FROM \n");
+        sql.append(" 		ACTION_ITEM \n");
+        sql.append(" 	GROUP BY \n");
+        sql.append(" 		ACTION_ITEM_NUMBER, \n");
+        sql.append(" 		BUSINESS_UNIT \n");
+        sql.append(" ) b ON \n");
+        sql.append(" 	b.ACTION_ITEM_NUMBER = a.ACTION_ITEM_NUMBER \n");
+        sql.append(" 	AND b.BUSINESS_UNIT = a.BUSINESS_UNIT \n");
+        sql.append(" 	AND b.REVISION = a.REVISION \n");
+        sql.append(" WHERE \n");
+        sql.append(" 	a.WORK_ORDER = :workOrder \n");
+        sql.append(" 	AND a.BUSINESS_UNIT = :businessUnit \n");
+        sql.append(" 	AND a.R_STATUS = 'A' \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addEntity(ActionItem.class);
+        query.setParameter("workOrder", workOrder);
+        query.setParameter("businessUnit", businessUnit);
+        List<ActionItem> actionItemList = query.getResultList();
+        for (ActionItem actionItem : actionItemList) {
+            actionItem.setSummaryText(actionItem.getSummary().getSubString(1, (int) actionItem.getSummary().length()));
+        }
+        return actionItemList;
+    }
+
+    public ActionItem saveOrUpdateActionItem(ActionItem actionItem) {
+        Session session = sessionFactory.getCurrentSession();
+        if (!isNullorEmpty(actionItem.getSummaryText())) {
+            Clob clob = org.hibernate.Hibernate.getLobCreator(session).createClob(actionItem.getSummaryText());
+            actionItem.setSummary(clob);
+        }
+        session.saveOrUpdate(actionItem);
+        return actionItem;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 39EDA42801698FF82E8623EA4AC17E76104E0400EF99347BB2F349985FA1935A
+// LINT_TAG F79BFC005F59B87266D1EEE6EE43A53203D9FD23651FE3B5A619986A650CE7AA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,8 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.dto.ActionItemSaveUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ActionItemSaveUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -1647,6 +1649,21 @@ public class ShopFloorController {
             }
         } catch (Exception e) {
             response = new SFEWorkOrderListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sf/saveOrUpdateActionItem", method = RequestMethod.PUT)
+    public ActionItemSaveUpdateResponseDTO saveOrUpdateActionItem(@RequestBody ActionItemSaveUpdateRequestDTO request) {
+        ActionItemSaveUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = shopFloorService.saveOrUpdateActionItem(request);
+            }
+        } catch (Exception e) {
+            response = new ActionItemSaveUpdateResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

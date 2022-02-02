@@ -1,4 +1,4 @@
-// LINT_TAG F73BCB34C1892432079FB90CB3BF731296ED834B8D26D8645C2AA802A0FCF008
+// LINT_TAG 9F57F68E030FDD269480C57FAF9EC5A1C03929F1D8B7B8114B690265FF8AA24A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -602,6 +602,7 @@ public class WorkOrderService {
             }
         }
 
+        response.setActionItemList(shopFloorDAO.getActionItemList(request.getWorkOrder(), request.getBusinessUnit()));
         response.setWorkOrderOperationsList(resultList);
 
         return response;
