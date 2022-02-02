@@ -1,4 +1,4 @@
-// LINT_TAG E93A58C320760C85DE1A403D6B1C7E4E6A41AE577B5720780FFE3D933C860CEF
+// LINT_TAG 1A78D9454ED198396441D870D6FB57155B0D8C1F366ECD543C5D1C6395B79D9B
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -802,6 +802,9 @@ class OperationCodeDetailsController extends OperationCodeController {
     }
 
     openApprovalGroupFindForm(field) {
+        if (this.isWitnessOrAssignementGroupBoxFindFormDisabled(field)) {
+            return;
+        }
         this.findFormLoaded.tipReassigneeFindForm = true;
         this.approvalGrpField = field;
         this.timeout(() => {
@@ -815,6 +818,9 @@ class OperationCodeDetailsController extends OperationCodeController {
     }
 
     openNotificationTemplateFind(field) {
+        if (this.isWitnessOrAssignementGroupBoxFindFormDisabled(field)) {
+            return;
+        }
         this.templateField = field;
         openNotificationTemplateFindForm(this, 'OPERATION_CODE');
     }
@@ -828,6 +834,16 @@ class OperationCodeDetailsController extends OperationCodeController {
 
     disableInspectAssignmentGrpBox() {
         return this.screenIsViewOnly || ![ 'I', 'S' ].includes(this.operationRecord.launchExternalType);
+    }
+
+    isWitnessOrAssignementGroupBoxFindFormDisabled(field) {
+        return ((field == 'approvalGroup'
+        || field == 'witnessEmailTemplt')
+        && (this.disableSfeOpWitnessRequired()
+        || this.operationRecord.reqSfeWitness === 'N'))
+        || ((field == 'inspectApprovalGrp'
+        || field == 'inspectEmailTemplt')
+        && this.disableInspectAssignmentGrpBox());
     }
 }
 
