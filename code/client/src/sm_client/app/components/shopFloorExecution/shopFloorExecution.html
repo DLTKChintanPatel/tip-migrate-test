@@ -1013,25 +1013,25 @@
                         </div>
                         <div class="col-md-4 col-sm-4" style="padding-top: 30px;">
                             <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].ACTION_ITEM_NUMBER}}">{{vm.vari[0].ACTION_ITEM_NUMBER}} : &nbsp;</div>
-                            <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.actionItemNumber}}">{{vm.actionItemNumber}}</div>
+                            <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.actionItemNumber}}">{{vm.selectedActionItem.actionItemNumber}}</div>
                             <div class="hidden-xs" style="display: inline-block;">&ensp;|&ensp;</div>
                             <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].STATUS}}">{{vm.vari[0].STATUS}} : &nbsp;</div>
-                            <div class="blue-text" style="max-width: 1em; display: inline-block;" ng-attr-title="{{vm.vari[0][vm.status]}}">{{vm.status}}</div>
+                            <div class="blue-text" style="max-width: 1em; display: inline-block;" ng-attr-title="{{vm.vari[0][vm.status]}}">{{vm.selectedActionItem.status}}</div>
                             <div class="hidden-xs" style="display: inline-block;">&ensp;|&ensp;</div>
                             <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].ASSIGNED_TO}}">{{vm.vari[0].ASSIGNED_TO}} : &nbsp;</div>
-                            <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.assignedTo}}">{{vm.assignedTo}}</div>
+                            <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.assignedTo}}">{{vm.selectedActionItem.assignedTo}}</div>
                         </div>
                         <div class="col-md-8 col-sm-8" style="margin-top: -30px;">
                             <div class="pull-right">
-                                <button class="btn" title="Beginning" ng-disabled="" ng-click="vm.firstActionItem()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                                <button class="btn" title="Back"      ng-disabled="" ng-click="vm.prevActionItem()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                                <button class="btn" title="Forward"   ng-disabled="" ng-click="vm.nextActionItem()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                                <button class="btn" title="End"       ng-disabled="" ng-click="vm.lastActionItem()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                                <button class="btn" title="New"       ng-disabled="" ng-click="vm.createActionItem()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                                <button class="btn" title="Delete"    ng-disabled="" ng-click="vm.deleteActionItem()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                                <button class="btn" title="Save"      ng-disabled="" ng-click="vm.saveActionItem()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                                <button class="btn" title="Cancel"    ng-disabled="" ng-click="vm.cancelActionItemChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-                                <button class="btn" title="History"   ng-disabled="" ng-click="vm.showActionItemAuditTrail()" ><i class="fa fa-history"></i></button>
+                                <button class="btn" title="Beginning" ng-disabled="!vm.allowPrevActionItem()" ng-click="vm.firstActionItem()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                                <button class="btn" title="Back"      ng-disabled="!vm.allowPrevActionItem()" ng-click="vm.prevActionItem()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                                <button class="btn" title="Forward"   ng-disabled="!vm.allowNextActionitem()" ng-click="vm.nextActionItem()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                                <button class="btn" title="End"       ng-disabled="!vm.allowNextActionitem()" ng-click="vm.lastActionItem()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                                <button class="btn" title="New"       ng-disabled="!vm.canCreateActionItem()" ng-click="vm.createActionItem()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                                <button class="btn" title="Delete"    ng-disabled="!vm.canDeleteActionItem()" ng-click="vm.deleteActionItem()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                                <button class="btn" title="Save"      ng-disabled="!vm.recordEditedActionItem" ng-click="vm.saveActionItem()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                                <button class="btn" title="Cancel"    ng-disabled="!vm.recordEditedActionItem || !vm.recordEditedActionItem" ng-click="vm.cancelActionItemChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                                <button class="btn" title="History"   ng-disabled="!vm.selectedActionItem" ng-click="vm.showActionItemAuditTrail()" ><i class="fa fa-history"></i></button>
                             </div>
                         </div>
                         <div class="col-md-8 col-sm-8 pull-right" style="padding-right: 5px; padding-top: 10px;">
@@ -1086,13 +1086,13 @@
                                     <div class="col-md-8">
                                         <div class="equal-margin">
                                             <label>{{vm.vari[0].SUMMARY}}</label>
-                                            <input type="text" class="form-control input-sm" ng-model="vm.record.summary" ng-disabled="" ng-change="" autocomplete="off" />
+                                            <input type="text" class="form-control input-sm" ng-model="vm.selectedActionItem.summaryText" ng-disabled="" ng-change="" autocomplete="off" />
                                         </div>
                                     </div>
                                     <div class="col-md-4">
                                         <div class="equal-margin">
                                             <label>{{vm.vari[0].CATEGORY_CODE}}</label>
-                                            <select class="form-control" ng-options="temp.id as temp.name group by temp.group for temp in vm.categoryCodeList" ng-model="vm.record.category" ng-disabled="" ng-change=""></select>            
+                                            <select class="form-control" ng-options="temp.id as temp.name group by temp.group for temp in vm.categoryCodeList" ng-model="vm.selectedActionItem.category" ng-disabled="" ng-change=""></select>            
                                         </div>
                                     </div>
                                 </div>
@@ -1100,19 +1100,19 @@
                                     <div class="col-md-4">
                                         <div class="equal-margin">
                                             <label>{{vm.vari[0].WORK_ORDER}}</label>
-                                            <input type="text" class="form-control input-sm" ng-model="vm.record.workdOrder" readonly/>
+                                            <input type="text" class="form-control input-sm" ng-model="vm.selectedActionItem.workdOrder" readonly/>
                                         </div>
                                     </div>
                                     <div class="col-md-4">
                                         <div class="equal-margin">
                                             <label>{{vm.vari[0].PROJECT}}</label>
-                                            <input type="text" class="form-control input-sm" ng-model="vm.record.project" readonly/>
+                                            <input type="text" class="form-control input-sm" ng-model="vm.selectedActionItem.project" readonly/>
                                         </div>
                                     </div>
                                     <div class="col-md-4">
                                         <div class="equal-margin">
                                             <label>{{vm.vari[0].CONTRACT}}</label>
-                                            <input type="text" class="form-control input-sm" ng-model="vm.record.contract" readonly/>
+                                            <input type="text" class="form-control input-sm" ng-model="vm.selectedActionItem.contract" readonly/>
                                         </div>
                                     </div>
                                 </div>
@@ -1120,19 +1120,19 @@
                                     <div class="col-md-4">
                                         <div class="equal-margin">
                                             <label>{{vm.vari[0].OPERATION_CODE}}</label>
-                                            <input type="text" class="form-control input-sm" ng-model="vm.record.operationCode" readonly/>
+                                            <input type="text" class="form-control input-sm" ng-model="vm.selectedActionItem.operationCode" readonly/>
                                         </div>
                                     </div>
                                     <div class="col-md-4">
                                         <div class="equal-margin">
                                             <label>{{vm.vari[0].STEP_SUB_STEP_ORDER}}</label>
-                                            <input type="text" class="form-control input-sm" ng-model="vm.record.stepAndSubStep" readonly/>
+                                            <input type="text" class="form-control input-sm" ng-model="vm.selectedActionItem.stepAndSubStep" readonly/>
                                         </div>
                                     </div>
                                     <div class="col-md-4">
                                         <div class="equal-margin">
                                             <label>{{vm.vari[0].DATE_CREATED}}</label>
-                                            <input type="text" class="form-control input-sm" ng-model="vm.record.dateCreated" readonly/>
+                                            <input type="text" class="form-control input-sm" ng-model="vm.selectedActionItem.dateCreated" readonly/>
                                         </div>
                                     </div>
                                 </div>
@@ -1140,26 +1140,26 @@
                                     <div class="col-md-4">
                                         <div class="equal-margin">
                                             <label>{{vm.vari[0].AUTHOR}}</label>
-                                            <input type="text" class="form-control input-sm" ng-model="vm.record.author" readonly/>
+                                            <input type="text" class="form-control input-sm" ng-model="vm.selectedActionItem.author" readonly/>
                                         </div>
                                     </div>
                                     <div class="col-md-4">
                                         <div class="equal-margin">
                                             <label>{{vm.vari[0].RESOLVED_BY}}</label>
-                                            <input type="text" class="form-control input-sm" ng-model="vm.record.resolvedBy" readonly/>
+                                            <input type="text" class="form-control input-sm" ng-model="vm.selectedActionItem.resolvedBy" readonly/>
                                         </div>
                                     </div>
                                     <div class="col-md-4">
                                         <div class="equal-margin">
                                             <label>{{vm.vari[0].DATE_RESOLVED}}</label>
-                                            <input type="text" class="form-control input-sm" ng-model="vm.record.dateResolved" readonly/>
+                                            <input type="text" class="form-control input-sm" ng-model="vm.selectedActionItem.dateResolved" readonly/>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-sm-12">
                                         <label>{{vm.vari[0].ACTION_ITEM}}</label>
-                                        <div ng-model="vm.record.actionItem" contenteditable="{{!vm.element.isReadOnly}}" class="form-control" style="height:83px; overflow: auto" ng-readonly="" ng-change=""></div>
+                                        <div ng-model="vm.selectedActionItem.actionItemText" contenteditable="{{!vm.element.isReadOnly}}" class="form-control" style="height:83px; overflow: auto" ng-readonly="" ng-change=""></div>
                                     </div>
                                 </div>
                                 <div class="row">
@@ -1170,7 +1170,7 @@
                                 <div class="row">
                                     <div class="col-sm-12">
                                         <label>{{vm.vari[0].RESOLUTION}}</label>
-                                        <div ng-model="vm.record.resolution" contenteditable="{{!vm.element.isReadOnly}}" class="form-control" style="height:83px; overflow: auto" ng-readonly="" ng-change=""></div>
+                                        <div ng-model="vm.selectedActionItem.resolutionText" contenteditable="{{!vm.element.isReadOnly}}" class="form-control" style="height:83px; overflow: auto" ng-readonly="" ng-change=""></div>
                                     </div>
                                 </div>
                                 <div class="row">
@@ -1182,19 +1182,19 @@
                                     <div class="col-md-4">
                                         <div class="equal-margin">
                                             <label>{{vm.vari[0].DATE_REVISED}}</label>
-                                            <input type="text" class="form-control input-sm" ng-model="vm.record.dateRevised" readonly/>
+                                            <input type="text" class="form-control input-sm" ng-model="vm.selectedActionItem.dateRevised" readonly/>
                                         </div>
                                     </div>
                                     <div class="col-md-4">
                                         <div class="equal-margin">
                                             <label>{{vm.vari[0].REVISED_BY}}</label>
-                                            <input type="text" class="form-control input-sm" ng-model="vm.record.revisedBy" readonly/>
+                                            <input type="text" class="form-control input-sm" ng-model="vm.selectedActionItem.revisedBy" readonly/>
                                         </div>
                                     </div>
                                     <div class="col-md-4">
                                         <div class="equal-margin">
                                             <label>{{vm.vari[0].REVISION}}</label>
-                                            <input type="text" class="form-control input-sm" ng-model="vm.record.revision" readonly/>
+                                            <input type="text" class="form-control input-sm" ng-model="vm.selectedActionItem.revision" readonly/>
                                         </div>
                                     </div>
                                 </div>

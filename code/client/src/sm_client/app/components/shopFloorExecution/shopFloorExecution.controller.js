@@ -1,4 +1,4 @@
-// LINT_TAG 70637F3321E1F059CE3A019CB7385A114D39BCF91692DBEADCB06E241D4973D4
+// LINT_TAG A711F12ECCAF2790606E1827E6608A529C083D1123A0DD73579A1BF042F12AF7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1650,6 +1650,8 @@ class ShopFloorExecutionController extends ComponentController {
                     // So the usage of operationListModifiedNotApproved is now obsolete and thats why commenting all the codes
                     // edge case that user is refreshing screen waiting for wo to be approved if this is the case keep rows highlighted so they know what was changed
                     this.processWorkOrderChangeEventInformationForWorkOrder(selectedWorkOrderData, data.data.stepsThatAreChangedInApprovedChangeEvent, fromNotification);
+                    this.domain.workOrderActionItemList = data.data.actionItemList;
+                    this.addRedBorderToShopDataButton();
                 }
                 deferred.resolve();
                 $log.info("loadWoOperationsList resolved");
@@ -19406,6 +19408,17 @@ class ShopFloorExecutionController extends ComponentController {
         });
     }
 
+    //////////////////////////// ACTION ITEM CODE
+
+    addRedBorderToShopDataButton() {
+        let found = lodash.find(this.domain.workOrderActionItemList, (record) => {
+            return record.status !== 'CLS';
+        });
+        if (found) {
+            angular.element('#shopDataButton').addClass("red-border-for-button");
+        }
+    }
+
     activateActionItemsTab() {
         this.actionItemsGridContainer = this.enums.ACTION_ITEMS_GRID_CONTAINER;
         this.actionItemsListGridGenericName = this.enums.ACTION_ITEMS_GRID_GENERIC_NAME;
@@ -19439,8 +19452,8 @@ class ShopFloorExecutionController extends ComponentController {
                 if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
                     e.component.selectRowsByIndexes(0);
                     let rowData = e.component.getSelectedRowsData(0)[0];
-                    if (selectedActionItem) {
-                        this.selectedActionItem = rowData;
+                    if (rowData) {
+                        this.setActionItemRecord(rowData);
                     }
                 } else if (lastSelectedRow) {
                     this.changeActionItemSelectedRow();
@@ -19454,7 +19467,7 @@ class ShopFloorExecutionController extends ComponentController {
                         let newCurrentRecordIndex = items.indexOf(this.selectedActionItem);
                         if (newCurrentRecordIndex === -1) {
                             this.currentActionItemIndex = 0;
-                            this.selectedActionItem = this.actionItemResultList[self.domain.currentRecordIndex];
+                            this.setActionItemRecord(this.actionItemResultList[this.currentActionItemIndex]);
                             this.changeActionItemSelectedRow();
                         }
                     });
@@ -19465,7 +19478,7 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             if (e.selectedRowsData.length > 0) {
-                this.selectedActionItem = e.selectedRowsData[0];
+                this.setActionItemRecord(e.selectedRowsData[0]);
                 this.currentActionItemIndex = this.actionItemResultList.indexOf(e.selectedRowsData[0]);
             }
         };
@@ -19475,7 +19488,7 @@ class ShopFloorExecutionController extends ComponentController {
                 if (gridDoubleClick(e)) {
                     document.getElementById('actionItemFormView').click();
                 } else {
-                    this.selectedActionItem = e.data;
+                    this.setActionItemRecord(e.data);
                     this.currentActionItemIndex = this.actionItemResultList.indexOf(e.data);
                 }
             }
@@ -19584,7 +19597,7 @@ class ShopFloorExecutionController extends ComponentController {
             "store":    this.actionItemRecordsList.slice(),
             "paginate": false
         });
-        this.actionItemResultList = this.mapSource.store()._array.slice();
+        this.actionItemResultList = this.actionItemMapSource.store()._array.slice();
     }
 
     toggleShowCurrentOperationActionItems() {
@@ -19593,7 +19606,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     filterActionItemRecords() {
-        this.actionItemRecordsList = []; // TODO: Set this somehow from server side
+        this.actionItemRecordsList = this.domain.workOrderActionItemList;
         if (this.showCurrentOperationActionItemsToggle) {
             this.actionItemRecordsList = lodash.filter(this.actionItemRecordsList, (record) => {
                 return record.operationCode === this.domain.currentOperationInfo.woOperationStepRecord.operationCode &&
@@ -19608,6 +19621,54 @@ class ShopFloorExecutionController extends ComponentController {
     changeActionItemSelectedRow() {
         let dataGrid = getGridInstance(this.actionItemsGridContainer);
         dataGrid.selectRows(this.selectedActionItem, false);
+    }
+
+    allowPrevActionItem() {
+        return this.actionItemResultList && this.actionItemResultList.length > 1 && this.currentActionItemIndex > 0 && !this.recordEditedActionItem;
+    }
+
+    allowNextActionitem() {
+        return this.actionItemResultList && this.actionItemResultList.length > 1 && this.currentActionItemIndex < this.actionItemResultList.length - 1 && !this.recordEditedActionItem;
+    }
+
+    firstActionItem() {
+        if (this.actionItemResultList && this.actionItemResultList.length > 0) {
+            this.currentActionItemIndex = 0;
+            this.setActionItemRecord(this.actionItemResultList[this.currentActionItemIndex]);
+        }
+    }
+
+    lastActionItem() {
+        if (this.actionItemResultList && this.actionItemResultList.length > 0) {
+            this.currentActionItemIndex = this.actionItemResultList.length - 1;
+            this.setActionItemRecord(this.actionItemResultList[this.currentActionItemIndex]);
+        }
+    }
+
+    prevActionItem() {
+        if (this.actionItemResultList && this.actionItemResultList.length > 1 && this.currentActionItemIndex > 0) {
+            this.currentActionItemIndex--;
+            this.setActionItemRecord(this.actionItemResultList[this.currentActionItemIndex]);
+        }
+    }
+
+    nextActionItem() {
+        if (this.actionItemResultList && this.actionItemResultList.length > 1 && this.currentActionItemIndex < this.actionItemResultList.length - 1) {
+            this.currentActionItemIndex++;
+            this.setActionItemRecord(this.actionItemResultList[this.currentActionItemIndex]);
+        }
+    }
+
+    setActionItemRecord(record) {
+        this.selectedActionItem = record;
+    }
+
+    canCreateActionItem() {
+        return this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrderStatus !== 'CLS';
+    }
+
+    canDeleteActionItem() {
+        return this.selectedActionItem && this.selectedActionItem.status !== 'CLS' && !this.recordEditedActionItem;
     }
 }
 
