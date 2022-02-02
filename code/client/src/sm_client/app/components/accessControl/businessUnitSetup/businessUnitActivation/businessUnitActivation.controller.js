@@ -1,4 +1,4 @@
-// LINT_TAG F5DE4DDC74BE04E27356D2C16AACE3A460E5CC3520127D02877990EFD954FD07
+// LINT_TAG 3113C4F4503B4A390BA5EDA3BC9F0EB6FBF3403A4EBAECF52EBF441F6D767E2C
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from '../businessUnitSetup.controller';
@@ -46,8 +46,9 @@ class BusinessUnitActivationController extends BusinessUnitSetupController {
         this.screenIsViewOnly = false;
         if (this.domain.currentBuRecord) {
             this.setScreenAcess();
-            if (this.isNullOrEmpty(this.domain.currentBuRecord.sfeActionItemEmailTemplate)) {
-                this.domain.currentBuRecord.sfeActionItemEmailTemplate = this.enums.SFE_ACTION_ITEM_EMAIL_TEMPLATE;
+            if (!this.isNullOrUndefined(this.domain.currentBuRecord.gBusinessUnitExt)
+            && this.isNullOrEmpty(this.domain.currentBuRecord.gBusinessUnitExt.sfeActionItemEmailTemplate)) {
+                this.domain.currentBuRecord.gBusinessUnitExt.sfeActionItemEmailTemplate = this.enums.SFE_ACTION_ITEM_EMAIL_TEMPLATE;
             }
         } else {
             this.screenIsViewOnly = true;
@@ -158,7 +159,7 @@ class BusinessUnitActivationController extends BusinessUnitSetupController {
 
     notificationTemplateGridClickOK(template) {
         if (template) {
-            this.domain.currentBuRecord.sfeActionItemEmailTemplate = template.description;
+            this.domain.currentBuRecord.gBusinessUnitExt.sfeActionItemEmailTemplate = template.description;
             this.dataModified();
         }
     }
