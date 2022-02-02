@@ -74,9 +74,6 @@ class DocumentViewerQueryController extends DocumentViewerController {
         } else {
             this.getPwadmin();
         }
-        if (!this.userData) {
-            this.getAllBusinessUnitList();
-        }
     }
 
     queryButtonClick(lang) {
@@ -89,7 +86,7 @@ class DocumentViewerQueryController extends DocumentViewerController {
 
     openBusinessUnitModal() {
         this.dmViewerBusinessUnitListGridConfig = this.getBusinessUnitGridConfig();
-        angular.element( '#dmViewerBusinessUnitModal' ).modal( 'show' );
+        this.getBusinessUnitList();
     }
 
     businessUnitModalClickOk() {
@@ -428,18 +425,26 @@ class DocumentViewerQueryController extends DocumentViewerController {
         this.dataObject.docReviewDateTo = undefined;
     }
 
-    getAllBusinessUnitList() {
-        if (!this.domain.businessUnitList || this.domain.businessUnitList.length == 0) {
-            this.service.getAllBusinessUnitList()
-                .then(data => {
-                    if (data.data.message) {
-                        this.warningMessage = data.message;
-                        angular.element( '#warningMess' ).modal( 'show' );
+    getBusinessUnitList() {
+        let self = this;
+        let params = this.setBaseParams();
+        this.service.getDmViewerBusinessUnitObjList(params)
+            .then(data => {
+                if (data.data.message) {
+                    self.warningMessage = self.getVariMessage(data.data.message)
+                    angular.element( '#warningMess' ).modal( 'show' );
+                } else {
+                    self.domain.businessUnitList = data.data.businessUnitList;
+                    if(data.data.businessUnitList.length == 1) {
+                        self.domain.dmViewerListGridData = data.data.resultList;
+                        self.$state.go(self.userData ?  "app.documentviewer.documentviewerlist" : "app.unauthorizeddocumentviewer.unauthorizeddocumentviewerlist");
+            
                     } else {
-                        this.domain.businessUnitList = data.data.businessUnitList;
+                        angular.element( '#dmViewerBusinessUnitModal' ).modal( 'show' );
                     }
-                });
-        }
+                    
+                }
+            });
     }
 
     getBusinessUnitGridConfig() {
