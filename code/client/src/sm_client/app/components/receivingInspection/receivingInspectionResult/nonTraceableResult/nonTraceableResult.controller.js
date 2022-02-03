@@ -1,4 +1,4 @@
-// LINT_TAG 8380A1694E750F0750D29232455A24530FD0C347DDDFFE611BDC3245F1EF618B
+// LINT_TAG 653E95D04181B80C77FA2F2ED92001A5F5D1351D64FE2CD2C54578C9BDE16809
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -176,7 +176,7 @@ class NonTraceableResultController extends RIResultController {
                 if (gridDoubleClick(e)) {
                     let rowData = e.data;
                     if (rowData && rowData.ncsn) {
-                        this.$state.go("app.nonconformance.ncidentification", { "ncsn": rowData.ncsn });
+                        this.$state.go("app.nonconformance.ncidentification", { "ncsn": rowData.ncsn, "stateToReturn": this.$state.current.name  });
                     }
                 } else {
                     this.domain.currentRINonTraceableResultRecord = e.data;
@@ -608,6 +608,11 @@ class NonTraceableResultController extends RIResultController {
                     element.labelEditEnabled = this.userData.isWebAdmin && !this.riParametersDomain.recordIsEdited;
                 }
             });
+            if (this.riParametersDomain.isScreenReadOnly) {
+                this.disableValidationIcons(this.inspectedQuantityView);
+                this.disableValidationIcons(this.quantityView);
+                this.disableValidationIcons(this.criticalView);
+            }
         }
         this.inspectionRemarksLabelElement = this.createTipUiElementForNonUiConfigLabel("INSPECTORS_REMARKS");
         this.inspectionApprovedLabelElement = this.createTipUiElementForNonUiConfigLabel("INSPECTION_APPROVED");
@@ -1009,7 +1014,7 @@ class NonTraceableResultController extends RIResultController {
                 this.updating = false;
             }
         };
-        if (this.userData.isWebAdmin == false || !this.isFromRiUIConfig || this.riParametersDomain.recordIsEdited) {
+        if (this.userData.isWebAdmin == false || !this.isFromRiUIConfig || this.riParametersDomain.recordIsEdited || (this.isFromRiUIConfig && this.riParametersDomain.isScreenReadOnly)) {
             this.sortableOptionsRIDrawer = {
                 "disabled": true,
             };

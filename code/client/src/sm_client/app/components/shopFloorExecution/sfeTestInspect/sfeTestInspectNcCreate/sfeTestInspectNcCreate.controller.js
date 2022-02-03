@@ -1,4 +1,4 @@
-// LINT_TAG B82EF679596303C240796AAC9F16493560E12072C0D83848746EFDBEC81AF869
+// LINT_TAG 6DFA1C8084AC845089E1BBEA5312F3F045853451926EB54A85E74D2C9FD07F55
 /* global critCode */
 'use strict';
 import $log from 'hlog';
@@ -293,15 +293,22 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
         this.ncRecordParams.businessUnit = this.userData.businessUnit;
         this.ncRecordParams.isNcCreating = true;
         this.ncRecordParams.createFromSFE = true;
-        if (this.isNcCreating) {
-            this.ncRecordParams.isSerialized = this.isSerialized;
-            this.ncRecordParams.isLotControlled = false;
-        }
+
         this.ncRecordParams.serialMaster = [];
         // let uniqueSerials = this.selectedCritUnqSerials();
         for (let i = 0; i < this.defectList.length; i++) {
             this.serialMasterList(this.defectList[i]);
             //}   this.serialMasterList(this.ncRecordParams.defects.serialNumber);
+        }
+        if (this.isNcCreating) {
+            if (this.isSerialized) {
+                this.ncRecordParams.isSerialized = this.isSerialized;
+            } else if (this.ncRecordParams && this.ncRecordParams.serialMaster && this.ncRecordParams.serialMaster.length && this.ncRecordParams.serialMaster[0].serialNumber) {
+                this.ncRecordParams.isSerialized = true;
+            } else {
+                this.ncRecordParams.isSerialized = false;
+            }
+            this.ncRecordParams.isLotControlled = false;
         }
         this.ncRecordParams.serialCreate = [];
         this.ncRecordParams.defects = [];

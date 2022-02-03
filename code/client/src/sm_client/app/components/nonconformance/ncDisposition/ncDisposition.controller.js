@@ -1,4 +1,4 @@
-// LINT_TAG DB683E91017D19F67B605CDC274DA7F5620EE611BDBC6398F15654906FD7AA00
+// LINT_TAG 19A9C5BFE21649264341271F675D0136A5C5C98C11A4AC32231310285527FAFE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1277,7 +1277,8 @@ class ncDispositionController extends NonconformanceController {
         self.ncType.lockDispSnFld = self.lookUpUIElementById.dispPnSn.isLocked ? "T" : "F";
         self.ncType.dispRefDesigValidate = self.lookUpUIElementById.referenceDesignator.validationType;
         self.ncType.forceReferenceDesig = self.lookUpUIElementById.referenceDesignator.forceRequired ? "T" : "F";
-
+        self.nctypesetupdomain.createNewDisable = true;
+        self.nctypesetupdomain.deleteDisable = true;
         self.nctypesetupdomain.saveDataDisable = false;
     }
 
@@ -3592,6 +3593,7 @@ class ncDispositionController extends NonconformanceController {
                 }
                 if ( this.isFromNcUIConfig ) {
                     this.uiConfigSetup(); //Only for NcType maintenance
+                    this.setScreenViewOnly(true);
                 }
                 this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
                 this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();

@@ -1,4 +1,4 @@
-// LINT_TAG B5FADD37FB8C062512437820D6D7AD2FB3DC5BCA25AEA7AE70F315B9698F26D5
+// LINT_TAG 31B2870EE548C71BE4FA031721F1E5ECCD685905805CDF12170686B6FC4434FD
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -51,7 +51,7 @@ class CmProcessReportTypeController extends ComponentController {
             this.domain.isScreenViewOnly = true;
         }
         if ((!this.isNullOrEmpty(this.domain.currentSelectedRecord.cmRptType || this.domain.newRecord))) {
-            this.domain.isScreenReadOnly = false;
+            this.domain.isScreenReadOnly = this.domain.isScreenViewOnly;
         } else {
             this.domain.isScreenReadOnly = true;
         }

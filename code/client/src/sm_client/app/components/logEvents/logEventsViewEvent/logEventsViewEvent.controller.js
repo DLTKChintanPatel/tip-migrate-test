@@ -1,11 +1,11 @@
-// LINT_TAG F5FC2EBC946DE228F38D89BEA3330ED7F9984DCF8AE57E6474A9661E219984F
+// LINT_TAG 9620DFBC1BE11246A14A86762BCE04DB6B0EFA517AD95DBBF5E13296C6515DDC
 'use strict';
 import $log from 'hlog';
 import LogEventsController from '../logEvents.controller';
-import { openDataSegmentFindForm } from '../../common/dataSegmentFindForm/dataSegmentFindForm.controller';
-import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
-import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
-import { openSerialAssignFindForm } from '../../common/serialAssignFindForm/serialAssignFindForm.controller';
+import { openDataSegmentFindForm, focusBackModalWhenDataSegmentFindFormHide } from '../../common/dataSegmentFindForm/dataSegmentFindForm.controller';
+import { openPartNumberFindForm, focusBackModalWhenPartNumberFindFormHide } from '../../common/partNumberFindForm/partNumberFindForm.controller';
+import { openWorkOrderFindForm, focusBackModalWhenWorkOrderFindFormHide } from '../../common/workOrderFindForm/workOrderFindForm.controller';
+import { openSerialAssignFindForm, focusBackModalWhenSerialAssignFindFormHide } from '../../common/serialAssignFindForm/serialAssignFindForm.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 var controller = null;
@@ -153,6 +153,7 @@ class LogEventsViewEventController extends LogEventsController {
                 "disableAppliesToOperation": true
             };
             openDataSegmentFindForm(this, false, findFormParams, this.timeout);
+            focusBackModalWhenDataSegmentFindFormHide();
         }, 0);
     }
 
@@ -187,6 +188,9 @@ class LogEventsViewEventController extends LogEventsController {
 
         if (this.isFromUIConfig) {
             elementToView.isRequiredIconVisible = true;
+            if (this.domain.viewOnly) {
+                elementToView.isValidationIconDisabled = true;
+            }
             elementToView.forceRequired = elementToView.isRequired;
             elementToView.typeCodeSetup = true;
             elementToView.typeCodeChangeEvent = () => {
@@ -1063,12 +1067,16 @@ class LogEventsViewEventController extends LogEventsController {
     }
 
     openPartNumberFindForm() {
+        if (this.recordViewOnly) {
+            return;
+        }
         this.findFormLoaded.partNumber = true;
         this.timeout(() => {
             let params = {
                 "forceTraceBySerialNumber": 'T'
             };
             openPartNumberFindForm(this, true, params);
+            focusBackModalWhenPartNumberFindFormHide();
         }, 0);
     }
 
@@ -1080,10 +1088,14 @@ class LogEventsViewEventController extends LogEventsController {
     }
 
     openWorkOrderFindForm() {
+        if (this.recordViewOnly) {
+            return;
+        }
         this.findFormLoaded.workOrder = true;
         this.timeout(() => {
             openWorkOrderFindForm(this, null, null);
             angular.element('#WorkOrderFind').modal('show');
+            focusBackModalWhenWorkOrderFindFormHide();
         }, 0);
     }
 
@@ -1095,10 +1107,14 @@ class LogEventsViewEventController extends LogEventsController {
     }
 
     openSerialAssignFindForm() {
+        if (this.recordViewOnly) {
+            return;
+        }
         this.findFormLoaded.serialAssign = true;
         this.timeout(() => {
             angular.element("#serialAssignQuery").modal("show");
             openSerialAssignFindForm(this);
+            focusBackModalWhenSerialAssignFindFormHide();
         }, 0);
     }
 

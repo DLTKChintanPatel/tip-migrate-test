@@ -1,4 +1,4 @@
-// LINT_TAG 8A8E21CD72A3BDE3AE524F283FA50A34B52A5D129F756170B738E0E1541BC02D
+// LINT_TAG 13DFF406B18AB511C58A7E96DF81AE59D9D146C263D27CFE48DB39EE10455BF4
 'use strict';
 import $log from 'hlog';
 import chReportsController from '../chReports.controller';
@@ -22,30 +22,42 @@ class chToCaRelationController extends chReportsController {
     setupReport() {
         this.chNumber = null;
         this.location = null;
+        this.showSql = false;
     }
 
     triggerReport() {
-        this.updateMRUs();
-        this.doReportDownload();
+        this.validateChNumber()
+            .then(pass => {
+                if (pass) {
+                    this.updateMRUs();
+                    this.doReportDownload();
+                }
+            });
     }
 
     validateChNumber() {
-        let params = {};
-        params.chnumber = this.chNumber;
-        params.businessUnit = this.userData.businessUnit;
-        this.chToCaRelationService.checkChIdentification(params).then( data => {
-            $log.info("validateChNumber data: ", data);
-            if (data.message) {
-                this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                if (!data.success) {
-                    let warn = this.vari[0].CH_NUMBER_NOT_VALID;
-                    warn = warn.replace("%1%", this.chNumber);
-                    this.messageDialogBoxService.show(warn, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    this.chNumber = null;
+        if (this.chNumber) {
+            let params = {};
+            params.chnumber = this.chNumber;
+            params.businessUnit = this.userData.businessUnit;
+            return this.chToCaRelationService.checkChIdentification(params).then( data => {
+                $log.info("validateChNumber data: ", data);
+                if (data.message) {
+                    this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                } else {
+                    if (!data.success) {
+                        let warn = this.vari[0].CH_NUMBER_NOT_VALID;
+                        warn = warn.replace("%1%", this.chNumber);
+                        this.messageDialogBoxService.show(warn, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.chNumber = null;
+                        return false;
+                    }
+                    return true;
                 }
-            }
-        });
+            });
+        }
+        return Promise.resolve(true);
     }
 
     doReportDownload() {

@@ -1,4 +1,4 @@
-// LINT_TAG 4F7B97AA2A8214198F046B6785F8F1CB387B242CC5005AB3A5CEB71C765B894A
+// LINT_TAG A3628FBFA617C19E47C6DB5F2807DE0CD4D2C13CB2DC6E09A5B00DFC4D6F8AE2
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -178,10 +178,7 @@ class AuditResultController extends AuditProcessController {
         });
 
         $scope.$on('AM_TYPE_RECORD_CHANGED', () =>{
-            self.domain.setAmType(self.amTypeDomain.currentSelectedRecord);
-            self.uiDataSource = self.amTypeDomain.currentSelectedRecord;
-            self.initUISortingOptions();
-            self.loadUILayout(self.domain.getAmType().auditTypeCode, self.domain.getAmType().typeRev);
+            self.reflectChangesInAmTypeRecord();
         });
 
         $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
@@ -196,8 +193,19 @@ class AuditResultController extends AuditProcessController {
             }
         });
 
+        $scope.$on('AM_SHOW_HISTORY_CHANGED', () =>{
+            self.reflectChangesInAmTypeRecord();
+        });
+
         var displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("parentId", displayAdminPane);
+    }
+
+    reflectChangesInAmTypeRecord() {
+        this.domain.setAmType(this.amTypeDomain.currentSelectedRecord);
+        this.uiDataSource = this.amTypeDomain.currentSelectedRecord;
+        this.initUISortingOptions();
+        this.loadUILayout(this.domain.getAmType().auditTypeCode, this.domain.getAmType().typeRev);
     }
 
     setLanguageFromUiConfiguration() {
@@ -741,6 +749,9 @@ class AuditResultController extends AuditProcessController {
         this.percentOfWeightedScoreElement = this.createTipUiElementForNonUiConfigLabel("PERCENT_OF_WEIGHTED_SCORE");
         this.totalPassedElement = this.createTipUiElementForNonUiConfigLabel("TOTAL_PASSED");
         this.totalFailedElement = this.createTipUiElementForNonUiConfigLabel("TOTAL_FAILED");
+        this.auditApprovedLabelElement = this.createTipUiElementForNonUiConfigLabel("AUDIT_APPROVED");
+        this.whoApprovedLabelElement = this.createTipUiElementForNonUiConfigLabel("APPROVED_BY");
+        this.dateApprovedLabelElement = this.createTipUiElementForNonUiConfigLabel("DATE_APPROVED");
     }
 
     createTipUiElementForNonUiConfigLabel(displayLabelID) {
@@ -1194,7 +1205,8 @@ class AuditResultController extends AuditProcessController {
             || ( this.auditCriteriaAndDetails && (this.auditCriteriaAndDetails.auditRecord.auditStatus == "W" || (this.auditCriteriaAndDetails.auditRecord.auditStatus == "C" && (!this.domain.getAmPwadmin() || this.domain.getAmPwadmin().editCompletedAudit == 'F') )) )
             || ( this.auditCriteriaAndDetails && this.auditCriteriaAndDetails.auditRecord.RStatus == "I")
             || (this.auditCriteriaAndDetails.auditRecord && this.auditCriteriaAndDetails.auditRecord.businessUnit != this.userData.businessUnit)
-            || (this.auditCriteriaAndDetails.auditRecord && this.auditCriteriaAndDetails.auditRecord.amsn && this.auditCriteriaAndDetails.auditRecord.assignedTo != this.userData.loginId && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwAssignedToEditOnly == 'T' ) ) {
+            || (this.auditCriteriaAndDetails.auditRecord && this.auditCriteriaAndDetails.auditRecord.amsn && this.auditCriteriaAndDetails.auditRecord.assignedTo != this.userData.loginId && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwAssignedToEditOnly == 'T' )
+            && !(this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.auditIdentificationData.amRecord.assignedTo, "AM"))) {
             this.setScreenViewOnly();
         } else {
             this.setScreenEditable();
@@ -2699,6 +2711,7 @@ class AuditResultController extends AuditProcessController {
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.updateRecordFieldAfterReassign(data.data);
+                    this.applyMenuItemAccess();
                     this.warningMessage = this.vari[0].RECORD_REASSIGNED + " " + data.data.assignedTo;
                     angular.element('#warningMess').modal('show');
                 }

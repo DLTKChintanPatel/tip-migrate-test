@@ -1,4 +1,4 @@
-// LINT_TAG 80D2B14A6A4797DF1DCBF9BB981C1F31A54FB6FCB26FC11D97C16BA097AA09A5
+// LINT_TAG ACCD43AEBD8250AA0A23E4D351FD50A8031114F667A592C4767E2321EE723E14
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -65,6 +65,8 @@ class DMTaskPlanTemplateController extends ComponentController {
             this.validateUnAuthorizedAccess('APQfrmApqTaskPlanTemplates1079');
         } else if (this.domain.fromModule == 'CM') {
             this.validateUnAuthorizedAccess('CMfrmCmTaskPlanTemplate1134');
+        } else {
+            this.validateUnAuthorizedAccessForMultipleMenuItems([ 'DMfrmGTaskPlanTemplates657', 'APQfrmApqTaskPlanTemplates1079', 'CMfrmCmTaskPlanTemplate1134' ]);
         }
     }
 

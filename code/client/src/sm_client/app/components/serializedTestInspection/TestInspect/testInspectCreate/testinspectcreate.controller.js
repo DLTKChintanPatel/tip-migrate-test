@@ -1,4 +1,4 @@
-// LINT_TAG 6F0283EDE0B861712EF8CF570D7E77F1E3C66C6EB2A817F852D198D02637336A
+// LINT_TAG 58226F384A9A8E62D518378EDAA25C4A74BBA2541CA2CC891DB4AA9FC3FB1460
 'use strict';
 import $log from 'hlog';
 import TestInspectController from "../testInspect.Controller";
@@ -2261,14 +2261,15 @@ class TetsInspectionCreateController extends TestInspectController {
 
     validateWorkOrder() {
         if (this.dataObject.workOrder) {
-            if (!this.workOrderList) {
+            //if (!this.workOrderList) {
                 let params = {
-                    "businessUnit": this.userData.businessUnit
+                    "businessUnit": this.userData.businessUnit,
+                    "workOrder":    this.dataObject.workOrder
                 };
                 this.dataService.findWorkOrderList(params)
                     .then(data => {
                         if (data.data.message) {
-                            this.validationWarningMessage = data.data.message;
+                            this.validationWarningMessage =  this.getVariMessage(data.data.message);
                             this.dataObject.workOrder = null;
                             angular.element('#validationWarningMess').modal('show');
                         } else {
@@ -2276,9 +2277,9 @@ class TetsInspectionCreateController extends TestInspectController {
                             this.populateWorkOrderFields();
                         }
                     });
-            } else {
+           /* } else {
                 this.populateWorkOrderFields();
-            }
+            }*/
         }
     }
 

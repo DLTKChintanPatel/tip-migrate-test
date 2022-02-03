@@ -1,4 +1,4 @@
-// LINT_TAG F5F03BD7F7C3ED0506E47263F76088EB6D0C3EF9A0ABAE801FB9DFF3AAEDC6FC
+// LINT_TAG C160C1BF800B7501C3A21EE1604B3F494B47E892DA44E590EE7754419CC416C0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -345,10 +345,11 @@ class DmAssociatedPartNumbersController extends dmEvaluationController {
         this.domain.relationDataEdited = false;
     }
 
-    saveRelationChanges() {
+    saveRelationChanges(warningsAccepted = false) {
         let dataGrid = getGridInstance(this.gridContainer);
         dataGrid.saveEditData().then(() => {
             let records = [];
+            let nullOrEmptyPNFound = false;
             for (var i = 0; i < this.gridData.length;i++) {
                 if (this.gridData[i].modified == true) {
                     let rec = {
@@ -359,18 +360,34 @@ class DmAssociatedPartNumbersController extends dmEvaluationController {
                         //whoModified: this.gridData[i].whoModified,
                         //dateModified: this.gridData[i].dateModified,
                     };
+                    if (this.isNullOrEmptyString(this.gridData[i].partNumber)) {
+                        nullOrEmptyPNFound = true;
+                        break;
+                    }
                     records.push(rec);
                 }
+            }
+            if (nullOrEmptyPNFound) {
+                this.messageDialogBoxService.show(this.getVariMessage("PART_CERTIFICATION_BLANK_WARN"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                return;
             }
             let params = {
                 "dmsn":                this.domain.dmData.dmRecord.dmsn,
                 "businessUnit":        this.userData.businessUnit,
                 "dmItemMasterRelList": records,
+                "warningsAccepted":    warningsAccepted
             };
             this.dataService.updateSavedmAssocPartNumberRecord(params).then(data => {
                 if (data.data.message) {
-                    let warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    if (data.data.message === "INVALID_PART_NUM" && this.domain.dmData && this.domain.dmData.dmType && this.domain.dmData.dmType.pnValidate === 'L') {
+                        this.messageDialogBoxService.show(this.getVariMessage("YES_NO_TC_PN"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                this.saveRelationChanges(true);
+                            }
+                        });
+                    } else {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
                 } else {
                     this.domain.relationDataEdited = false;
                     for (var i = 0; i < this.gridData.length;i++) {

@@ -1,4 +1,4 @@
-// LINT_TAG 6B303B9F32BF7D426378021BD73FB3A65EE4A26D344F66BE2FC926BE1F3AE977
+// LINT_TAG 93CBF9A6CD86E8B4DC0C09ECA79FF18C5B85A8C0B744C756BA3BBBC88045A7F5
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -828,9 +828,10 @@ class TcmTransactionInController extends ComponentController {
     }
 
     printSheet(transactionPkList) {
+        let transactionIdList = transactionPkList.map(id => id.toString());
         let params = {
             "businessUnit":      this.userData.businessUnit,
-            "transactionIdList": transactionPkList,
+            "transactionIdList": transactionIdList,
             "transactionId":     null,
             "rStatus":           null,
         };

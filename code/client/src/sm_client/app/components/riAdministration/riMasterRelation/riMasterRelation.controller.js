@@ -1,4 +1,4 @@
-// LINT_TAG 15841AFA9512A0CFA3204E2C1D698B818BDEF6887154A7135CACFA6FD26753F5
+// LINT_TAG 26F80065BD152E49D133893181708F08AFB741E307BA3B0CB4ACD73E5B2D0C6F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -10,14 +10,16 @@ import { openPartFamilyFindForm } from '../../common/partFamilyFindForm/partFami
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openManufacturerFindForm } from '../../common/manufacturerFindForm/manufacturerFindForm.controller';
 import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
+import lodash from 'lodash';
 
 class RiMasterRelationController extends ComponentController {
-    constructor ( name, dataService, rimasterrelationdomain, rimasterrelationservice, $state, $stateParams, $q, $scope, $timeout ) {
-        super( name, dataService, $state, $q, $scope );
+    constructor ( name, dataService, rimasterrelationdomain, rimasterrelationservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService ) {
+        super( name, dataService, $state, $q, $scope, messageDialogBoxService );
         this.domain = rimasterrelationdomain;
         this.Scope = $scope.vm;
         this.riMasterRelationScope = $scope;
         this.$state = $state;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.dataService = dataService;
         this.riMasterRelationService = rimasterrelationservice;
         this.userData = this.dataService.getUser().getUserData();
@@ -146,6 +148,16 @@ class RiMasterRelationController extends ComponentController {
         // }
     }
 
+    disablePrev() {
+        let gridSize = lodash.size(this.domain.currentGridResults);
+        return gridSize <= 1 || this.domain.currentRiMasterRelRecordIndex == 0 || this.domain.recordCreationInProcess || this.domain.dataChanged;
+    }
+
+    disableNext() {
+        let gridSize = lodash.size(this.domain.currentGridResults);
+        return gridSize == 0 || gridSize - 1 == this.domain.currentRiMasterRelRecordIndex || this.domain.recordCreationInProcess || this.domain.dataChanged;
+    }
+
     deleteWarning() {
         this.warningYesNoMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         angular.element( "#riMasterRelationYesNoParentWarningModal" ).modal( "show" );
@@ -154,6 +166,17 @@ class RiMasterRelationController extends ComponentController {
 
     deleteRecord() {
         this.saveDataToDb(true, false);
+    }
+
+    reactivate() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].RI_MASTER_RELATION);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.saveDataToDb(false, true);
+                }
+            });
     }
 
     saveDataToDb (isDeleting, isReactivating) {

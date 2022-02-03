@@ -1,15 +1,16 @@
-// LINT_TAG FF8787838807862B9F250BE92F5EB62433C8077D39A0E5B541CDAD6DA47CFA20
+// LINT_TAG C40E9B1FEE2003EC7EB09BC4A4ED9A1C0AD22319F5C66EA99105831A58138052
 'use strict';
 import $log from 'hlog';
 import AmPassFailCodeController from '../amPassFailCode.controller';
 import GridController from '../../../grid/grid.controller';
-import { getGridInstance, gridDoubleClick } from '../../../grid/grid.controller';
+import { getGridInstance, gridDoubleClick, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
 
 class AmPassFailCodeListController extends AmPassFailCodeController {
     constructor(amPassFailCodeListService, dataService, $state, ampassfailcodedomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super('amPassFailCodeList', dataService, ampassfailcodedomain, amPassFailCodeListService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         // super.activate();
-        this.ampfListGridContainer = 'ampfListGridContainer';
+        this.ampfListGridContainer = this.enums.AM_PASS_FAIL_CODE_GRID_CONTAINER;
+        this.ampfListGridGenericName = this.enums.AM_PASS_FAIL_CODE_GENERIC_NAME;
         this.dataService = dataService;
         this.amPassFailCodeListService = amPassFailCodeListService;
 
@@ -31,6 +32,7 @@ class AmPassFailCodeListController extends AmPassFailCodeController {
             let dataGrid = getGridInstance(self.ampfListGridContainer);
             dataGrid.refresh();
         });
+        this.firstLoad = true;
     }
 
     getGridConfig() {
@@ -53,6 +55,13 @@ class AmPassFailCodeListController extends AmPassFailCodeController {
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
             $log.info('onContentReady', e);
+            if (this.firstLoad) {
+                this.firstLoad = false;
+                if (!this.objectIsEmpty(this.domain.gridSettings)) {
+                    this.domain.gridSettings.selectedRowKeys = [];
+                    e.component.state(this.domain.gridSettings);
+                }
+            }
             let dataGrid = getGridInstance(self.ampfListGridContainer);
             let filter = dataGrid.getCombinedFilter();
             let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
@@ -79,6 +88,7 @@ class AmPassFailCodeListController extends AmPassFailCodeController {
             } else {
                 self.domain.currentRecordIndex = self.domain.amPfMapList.indexOf(self.domain.origAmPfRecord);
             }
+            this.domain.gridSettings = e.component.state();
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
@@ -99,6 +109,10 @@ class AmPassFailCodeListController extends AmPassFailCodeController {
                     self.$state.go('app.ampassfailcode.ampassfailcodeform', {}, { "reload": 'app.ampassfailcode.ampassfailcodeform' });
                 }
             }
+        };
+        gridConfig.stateStoring = initGridStateStoring( this, this.ampfListGridContainer, this.ampfListGridGenericName );
+        gridConfig.onToolbarPreparing = ( e ) => {
+            getToolBarConfig( e, this, this.ampfListGridContainer, this.ampfListGridGenericName, this.gridConfigList, this.vari[0] );
         };
         return gridConfig;
     }

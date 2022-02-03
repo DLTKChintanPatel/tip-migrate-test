@@ -1,4 +1,4 @@
-// LINT_TAG EFF2A02A0223F1509CF453C5A3E2875882608EEEFDA713940CBC8CD7CA3A5123
+// LINT_TAG 405CF6398DC8DE03FEE057807D07AEB91563A4C97048ED9E9397EAA822B1F37E
 'use strict';
 import {
     cloneDeep,
@@ -629,7 +629,9 @@ class NotificationTemplateFindFormController {
                 { 'displayKey': 'Record Link', 'displayValue': 'Record Link' },
                 { 'displayKey': 'Task Code', 'displayValue': 'Task Code' },
                 { 'displayKey': 'Task Description', 'displayValue': 'Task Description' },
-                { 'displayKey': 'Task Due Date', 'displayValue': 'Task Due Date' }
+                { 'displayKey': 'Task Due Date', 'displayValue': 'Task Due Date' },
+                { 'displayKey': 'Business Unit', 'displayValue': 'Business Unit' },
+                { 'displayKey': 'CM Summary', 'displayValue': 'CM Summary' }
             ];
         }
 

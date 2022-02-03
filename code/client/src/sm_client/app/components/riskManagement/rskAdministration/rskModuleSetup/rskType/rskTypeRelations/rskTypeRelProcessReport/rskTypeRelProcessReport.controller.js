@@ -1,4 +1,4 @@
-// LINT_TAG BFA3D2A4CCD7B284AC3D84DFB86E7324E1F7DDDBE9A849F8AB7382B0A88A33C9
+// LINT_TAG C6BE2B3767B44930AB46B17D5EAE5B96DF89A7671377B1FEC1DC6AE046B85CB6
 'use strict';
 
 import $log from 'hlog';
@@ -215,6 +215,10 @@ class RskTypeRelProcessReportController extends RskTypeController {
                     self.domain.relationDataEdited = true;
                 };
             }
+        };
+        
+        gridConfig.onRowUpdating = ( e ) => {
+            self.domain.relationDataEdited = true;
         };
 
         gridConfig.stateStoring = initGridStateStoring(self, self.gridContainer, self.rskTypeRelProcessReportListGenericName);

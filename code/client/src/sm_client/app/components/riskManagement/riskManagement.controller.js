@@ -1,4 +1,4 @@
-// LINT_TAG 5D71DC776D7E4D64D8ACCB629B17C390E9CB4A8FD8AED2A6F91D01B6B119898B
+// LINT_TAG 7468E947FBB98CEF2D6BDCED067DB59E47FE84C65F09620E915F19A2F4A61EA0
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -30,7 +30,8 @@ class RiskManagementController extends ComponentController {
             "RSK_RECORD_CHANGED":    'RSK_RECORD_CHANGED',
             "MAKE_SCREEN_VIEW_ONLY": "MAKE_SCREEN_VIEW_ONLY"
         };
-        this.domain.userHasEditAccess = this.userData.menuAccessMap.RSKfrmRskProcess1114.accessType == 'E';
+
+        this.domain.userHasEditAccess = lodash.get(this, 'userData.menuAccessMap.RSKfrmRskProcess1114.accessType') == 'E';
         this.findFormLoaded = {};
         this.getRskAuxiliaryData();
         if (this.domain.rskData && this.domain.rskData.rskType) {
@@ -349,6 +350,7 @@ class RiskManagementController extends ComponentController {
             this.taskPlanningDisable = true;
             this.processReport.includeTaskPlanning = false;
             this.processReport.reportType = null;
+            this.processReport.printRelatedAttachments = false;
         } else {
             this.reportTypeDisable = false;
             this.printRelAttachDisable = false;
@@ -534,7 +536,7 @@ class RiskManagementController extends ComponentController {
                 if ( data.data.message ) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.potentialAreasOfImpactList = data.data.potentialAreasOfImpactList;
+                    this.domain.potentialAreasOfImpactList = lodash.sortBy(data.data.potentialAreasOfImpactList, [ 'potAreaOfImpactName' ]);
                 }
             } );
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 238FAE68172689EC0B1EF3CAD029DA2616C0F208B45FF65AF2921B6D2493E74C
+// LINT_TAG BB5629553D6646373CCECC75CB96DDBECDE6FE9B647C8CF6E897CADFCDD37AF9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -49,7 +49,6 @@ class ShopFloorExecutionController extends ComponentController {
         this.dataService = dataService;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
-
         this.sendWoMaterialTransactToOracle = this.userData.businessUnitObj.materialTransaction === "T";
 
         this.shopFloorExecutionService = shopfloorexecutionservice;
@@ -625,11 +624,13 @@ class ShopFloorExecutionController extends ComponentController {
         switch (eventType) {
             case "stateChange": {
                 const goingToState = super.getGoingToState();
+                const goingToStateParams = super.getGoingToStateParams();
                 if (!goingToState.startsWith('app.shopfloorexecution')) {
                     this.domain.clockMode = null;
                     if (!this.domain.sfeClockWarningShownOnStateChange
                         && !(this.sfeEntryStateParams && this.sfeEntryStateParams.fromState == "app.testinspect.testinspectcreate")) {
                         this.domain.stateChangeGoingState = goingToState;
+                        this.domain.stateChangeParam = goingToStateParams;
                         this.domain.sfeClockWarningShownOnStateChange = true;
                         event.preventDefault();
                         this.takeActionOnClockSelection(true);
@@ -1443,11 +1444,11 @@ class ShopFloorExecutionController extends ComponentController {
         self.domain.stepsToColor = [];
 
         this.domain.sfeViewOnly = this.hasViewOnlyAccess();
-        self.domain.disableWOButtons = (this.hasViewOnlyAccess() ||
-                    (rowData && rowData.planApprovalStatus != null && rowData.planApprovalStatus != 'APPROVED' && this.isNullOrEmpty(rowData.holdStepOrder) && this.isNullOrEmpty(rowData.holdStepOrderSub)) ||
-                    (self.domain.selectedWorkOrderData && self.domain.selectedWorkOrderData.planApprovalStatus != null && self.domain.selectedWorkOrderData.planApprovalStatus != 'APPROVED' && this.isNullOrEmpty(self.domain.selectedWorkOrderData.holdStepOrder) && this.isNullOrEmpty(self.domain.selectedWorkOrderData.holdStepOrderSub)) ||
-                    (rowData && rowData.launchExternalType && rowData.launchExternalType == "P")
-        );
+        self.disableTraceabilityAndShopData = (rowData && rowData.planApprovalStatus != null && rowData.planApprovalStatus != 'APPROVED' && this.isNullOrEmpty(rowData.holdStepOrder) && this.isNullOrEmpty(rowData.holdStepOrderSub)) ||
+                (self.domain.selectedWorkOrderData && self.domain.selectedWorkOrderData.planApprovalStatus != null && self.domain.selectedWorkOrderData.planApprovalStatus != 'APPROVED' && this.isNullOrEmpty(self.domain.selectedWorkOrderData.holdStepOrder) && this.isNullOrEmpty(self.domain.selectedWorkOrderData.holdStepOrderSub)) ||
+                (rowData && rowData.launchExternalType && rowData.launchExternalType == "P") ||
+                (self.domain.selectedWorkOrderData && (self.domain.selectedWorkOrderData.workOrderStatus === 'CLS' || self.woIsViewOnly()));
+        self.domain.disableWOButtons = (this.hasViewOnlyAccess() || self.disableTraceabilityAndShopData);
         if (rowData) {
             let promise1 = self.doCheckItemMasterControl(self, showItemHoldWarning);
             let promise2 = self.loadWoOperationsList(self.domain.selectedWorkOrderData, self, fromNotification);
@@ -1469,6 +1470,7 @@ class ShopFloorExecutionController extends ComponentController {
             });
         } else {
             self.domain.disableWOButtons = true;
+            self.disableTraceabilityAndShopData = true;
             deferred.resolve();
         }
         return deferred.promise;
@@ -3709,7 +3711,9 @@ class ShopFloorExecutionController extends ComponentController {
         $log.info('New Tool entered. ', newTool);
         //Save to database
         return this.saveTool(newTool).then(result => {
-            if (result.sfeToolUsageDTO) {
+            if (result.message) {
+                this.domain.messageDialogBoxService.show(this.getVariMessage(result.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (result.sfeToolUsageDTO) {
                 shopToolsGridData.push(result.sfeToolUsageDTO);
                 this.reqToolSatisfied();
             }
@@ -6301,7 +6305,7 @@ class ShopFloorExecutionController extends ComponentController {
                     this.customDataCaptureView[i].isRequired = (!this.isNullOrEmpty(this.customDataCaptureView[i].isRequired) && (this.customDataCaptureView[i].isRequired === "T"
                     || this.customDataCaptureView[i].isRequired == true)) ? true : false;
                     this.customDataCaptureView[i].mruCapable = this.customDataCaptureView[i].mruCapable === "T" ? true : false;
-                    if (this.domain.sfeViewOnly || this.recordIsViewOnly) {
+                    if (this.domain.sfeViewOnly || this.recordIsViewOnly || this.priorStepIncomplete()) {
                         this.customDataCaptureView[i].isReadOnly = true;
                     } else {
                         this.customDataCaptureView[i].isReadOnly = false;
@@ -9979,6 +9983,11 @@ class ShopFloorExecutionController extends ComponentController {
         return this.domain.selectedWorkOrderData.orderQty == 1 && failedOpList && failedOpList.length > 0;
     }
 
+    priorStepIncomplete() {
+        let failedOpList = this.getIncompleteOperationsList(null, true);
+        return failedOpList && failedOpList.length > 0;
+    }
+
     priorStepOrdersIncomplete(groupManagementInfo, completeAll) {
         let failedOpCodeList = this.getIncompleteOperationsList(groupManagementInfo, completeAll);
         if (failedOpCodeList && failedOpCodeList.length > 0) {
@@ -11942,7 +11951,8 @@ class ShopFloorExecutionController extends ComponentController {
             "llComponentBomConfigId": this.currentLowerRecord ? this.currentLowerRecord.llComponentBomConfigId : null,
             "hostOrganization":       upperRecordWorkOrder.hostOrganization,
             "workOrder":              this.currentLowerRecord ? this.currentLowerRecord.ulWorkOrder : upperRecordWorkOrder.workOrder,
-            "serialnum":              filter.serialnum
+            "serialnum":              filter.serialnum,
+            "llCustCode":             this.currentLowerRecord ? this.currentLowerRecord.llCustCode : null,
         };
         return this.shopFloorExecutionService.getLowerLevelTransactMaterialGridData(params).then(result => {
             if (result.message) {
@@ -12370,6 +12380,7 @@ class ShopFloorExecutionController extends ComponentController {
             "transactionTypeId":       this.currentLowerLevelTransactionType.hostTransactionTypeId,
             "transactionQuantity":     this.transactMaterialPartQuantity,
             "transactionType":         this.currentLowerLevelTransactionType.transactionType,
+            "hostMrpType":             this.currentSelectedTransactionModalRecord.hostMrpType,
             "transactionMaterialList": transactionMaterialList.map(item => {
                 item = angular.copy(item);
                 item.expirationDate = this.frmtDateToDate(item.expirationDate);
@@ -14272,7 +14283,8 @@ class ShopFloorExecutionController extends ComponentController {
 
     disableSaveDataCollection() {
         return this.domain.sfeViewOnly || this.objectIsEmpty(this.domain.currentSelectedBatch) || (!this.isCustomElementEdited
-            && !this.domain.isBatchRecordEdited) || this.domain.currentSelectedBatch.status == 'C' || this.domain.batchLockedByOther;
+            && !this.domain.isBatchRecordEdited) || this.domain.currentSelectedBatch.status == 'C' || this.domain.batchLockedByOther
+            || this.priorStepIncomplete();
     }
 
     disableSelectSerialOp() {
@@ -19072,7 +19084,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     sfeClockMultiOpCheckOverMethod(fromMutliOpClocModal) {
         if (this.isNullOrEmpty(this.domain.clockMode) && fromMutliOpClocModal) {
-            this.$state.go(this.domain.stateChangeGoingState);
+            this.$state.go(this.domain.stateChangeGoingState, this.domain.stateChangeParam);
         } else if (this.domain.clockMode == "multiOn") {
             this.performMultiClock();
         } else if (this.domain.clockMode == "on") {
@@ -19085,7 +19097,7 @@ class ShopFloorExecutionController extends ComponentController {
     preventPriorCheckOnCustomElement() {
         let self = this;
         this.timeout(() => {
-            if (self.priorStepOrdersIncomplete() && self.isCustomElementEdited) {
+            if (self.priorStepOrdersIncomplete(null, true) && self.isCustomElementEdited) {
                 self.cancelCustomElementsData();
             }
         }, 300);

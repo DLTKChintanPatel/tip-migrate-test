@@ -1,4 +1,4 @@
-// LINT_TAG 7AB7CC830429A18B765688380AC3585B469602ECCEA9607575AA672CFA391BEA
+// LINT_TAG 824A007799115D102C292272B9EF889FB5CC5D4A7C68B91DD765090409BE605
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -56,7 +56,7 @@ class IpInspectController extends ComponentController {
         this.savingNewIpRecord = false;
         this.findFormLoaded = {};
         this.scope = $scope;
-        this.domain.IPAccess = (this.domain.externalDomain && this.domain.externalDomain.sfeViewOnly) ? 'V' : this.userData.menuAccessMap.IPfrmIpInspect4.accessType;
+        this.domain.IPAccess = (this.domain.externalDomain && this.domain.externalDomain.sfeViewOnly) ? 'V' : lodash.get(this, 'userData.menuAccessMap.IPfrmIpInspect4.accessType');
         this.disableIncludeInspectionCriteria = false;
         this.disableIncludeDetailedManagementResult = false;
         this.disableMeasurements = false;

@@ -1,4 +1,4 @@
-// LINT_TAG 9C8B4128F0D47D68E145845A3D203C19697736247F3E968F572B795C7BB140FA
+// LINT_TAG B2876A8EB43B6121A200F2635A4323D586F4E6FE875BB9564A6880171F598E44
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller';
@@ -63,6 +63,7 @@ class CustomerMasterGeneralController extends CustomerMasterController {
                 "RStatus":         "A",
             };
             self.domain.newRecord = true;
+            self.screenViewOnly =  self.accessType != 'E' || self.domain.viewOnly;
         }
 
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
@@ -77,6 +78,11 @@ class CustomerMasterGeneralController extends CustomerMasterController {
 
         $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
             self.generalDataObj = angular.copy(self.copyGeneralData);
+            let isReadOnlyScreen =  self.accessType != 'E' || self.domain.viewOnly ;
+            if (!isReadOnlyScreen && self.domain.saveDataDisable && self.domain.currentSelectedRecord) {
+                isReadOnlyScreen =  ( self.domain.currentSelectedRecord.businessUnit === self.userData.businessUnit ? false : true );
+            }
+            self.screenViewOnly = isReadOnlyScreen;
         } );
 
         $scope.$on( 'CREATE_DATA', function ( event, arg ) {
@@ -89,6 +95,7 @@ class CustomerMasterGeneralController extends CustomerMasterController {
                 "RStatus":         "A",
             };
             self.domain.newRecord = true;
+            self.screenViewOnly =  self.accessType != 'E' || self.domain.viewOnly ;
         } );
 
         $scope.$on('CUSTOMER_CHANGED', function (event, arg) {
@@ -97,9 +104,11 @@ class CustomerMasterGeneralController extends CustomerMasterController {
             self.domain.recordEdited = false;
             self.screenViewOnly = self.accessType != 'E' || self.domain.viewOnly || (self.domain.currentSelectedRecord && (self.domain.currentSelectedRecord.rstatus === 'I' || (self.userData.businessUnit != self.domain.currentSelectedRecord.businessUnit)));
         });
-        //     $scope.$on( 'DELETE_DATA', function ( event, arg ) {
-        //         self.record = angular.copy(self.domain.currentSelectedRecord);
-        //     } );
+
+        $scope.$on('DELETE_DATA', function (event, arg) {
+            self.generalDataObj = self.domain.currentSelectedRecord;
+            self.copyGeneralData = angular.copy(self.generalDataObj);
+        });
 
         $scope.$on( '$stateChangeStart', function ( event, toState, toParams, fromState, fromParams ) {
             if ( self.domain.recordEdited ) {

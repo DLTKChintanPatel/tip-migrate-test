@@ -1,4 +1,4 @@
-// LINT_TAG 8D8BE0DF86951ABE19893A831E35887EE518F3F58AFB52004216EFD7D558521A
+// LINT_TAG 7411505A058B09FBF2CB7FCFF7C8FEEDD0CAB370F51BFAEDCD18B9D3CE1EE161
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -512,7 +512,7 @@ class CaFollowUpController extends CorrectiveActionController {
                 "isReadOnly":              false,
                 "dataSourceName":          "caRecord",
                 "bindValue":               "pcaEffectivityVerified",
-                "isRequired":              this.caType.effectiveness === 'T' && this.caType.typeStyle === 'T',
+                "isRequired":              this.caType && this.caType.effectiveness === 'T' && this.caType.typeStyle === 'T',
                 "drawRedBorder":           false,
                 "ngChangeEventName":       "setResetPca",
                 "isLockIconVisible":       false,
@@ -622,7 +622,7 @@ class CaFollowUpController extends CorrectiveActionController {
     }
 
     shouldLoadDefaultFollowUpCommentData() {
-        return this.caType.caTypeExt && this.caType.caTypeExt.followUpDesc && !(this.caRecord.attachGrpFlw || this.caRecord.followupText)
+        return this.caType && this.caType.caTypeExt && this.caType.caTypeExt.followUpDesc && !(this.caRecord.attachGrpFlw || this.caRecord.followupText)
             && (this.domain.canLoadFollowUpCommentData || this.caRecord.caStatus == 'NEW' || this.caRecord.caStatus == 'WCA' || this.caRecord.caStatus == 'WA');
     }
 
@@ -1021,7 +1021,7 @@ class CaFollowUpController extends CorrectiveActionController {
                     this.setIsStatusViewOnly(true);
                     this.uiConfigSetup(); //Only for CaType maintenance
                 } else if (this.caRecord) {
-                    if (!this.caRecord.caStatus.match(/^(WFL)$/)) {
+                    if (this.caRecord.caStatus && !this.caRecord.caStatus.match(/^(WFL)$/)) {
                         this.setScreenViewOnly();
                     }
                     // rjw: following NC pattern as we will be layering in other things like edit without reversing soon

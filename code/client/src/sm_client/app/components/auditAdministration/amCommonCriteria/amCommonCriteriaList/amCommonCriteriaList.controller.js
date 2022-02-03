@@ -1,4 +1,4 @@
-// LINT_TAG C656C7AFF91280DC6714F9C6FAA1834B6BE97F61ECB7388797B58ADFAA763F0D
+// LINT_TAG 4F6467511E164334E9B0E56A811CCD5EC3BC36050E0D37A2C734A12380D2B46F
 'use strict';
 import $log from 'hlog';
 import AmCommonCriteriaController from '../amCommonCriteria.controller';
@@ -70,7 +70,7 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
         this.amCommonCriteriaList = this.domain.criteriaGridData ? this.domain.criteriaGridData : [];
 
         this.mapSource = new DevExpress.data.DataSource( {
-            "store":    this.amCommonCriteriaList,
+            "store":    this.amCommonCriteriaList.slice(),
             "paginate": false
         } );
 
@@ -83,6 +83,7 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
         if (!this.amCommonCriteriaList || this.amCommonCriteriaList.length == 0) {
             this.domain.deleteDisable = true;
         }
+        this.domain.currentGridResults = this.mapSource.store()._array.slice();
     }
 
     listGetGridConfig () {
@@ -121,6 +122,7 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
                     e.component.selectRowsByIndexes( 0 );
                     this.critRowData = e.component.getSelectedRowsData( 0 )[0];
                     this.domain.setSelectedListRow( this.critRowData );
+                    this.domain.deleteDisable = this.domain.selectedListRow.businessUnit !== this.userData.businessUnit;
                     this.domain.currentCritRecordIndex = this.domain.currentGridResults.indexOf( this.critRowData );
                 } else if ( lastSelectedRow ) {
                     this.changeSelectedRow();

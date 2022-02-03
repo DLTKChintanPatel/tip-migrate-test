@@ -1,4 +1,4 @@
-// LINT_TAG 822B39066B6B425BE90FC2A16F2FDAAD6E451FFE640B0EBFB474ED6B5D5C8809
+// LINT_TAG 986AD06D80968CB38E6F8123A8058853B1DE89E08FC00113A1A40BD7166A692E
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -818,7 +818,11 @@ class LoginIdController extends ComponentController {
     }
 
     modifyPasswordOpen() {
-        this.currentLoggedInUserAuthenticated = false;
+        if (window.localStorage.getItem('ssoapproverlogin')  !=  "true") {
+            this.currentLoggedInUserAuthenticated = false;
+        } else {
+            this.currentLoggedInUserAuthenticated = true;
+        }
         this.modifyPassword = {
             "loginId":                 this.userData.loginId,
             "password":                "",

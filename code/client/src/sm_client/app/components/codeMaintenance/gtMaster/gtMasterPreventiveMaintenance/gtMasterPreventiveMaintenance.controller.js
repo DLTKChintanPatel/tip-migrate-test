@@ -1,4 +1,4 @@
-// LINT_TAG 80E241E78823D6C2A486D313F8393601A1ED88E6696836300A6738742F94BDF2
+// LINT_TAG 2A0E696C2EFB184F9FC809C6060DED93ACE264335BE7A533A4ABC5978FC67704
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -22,11 +22,12 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
         this.domain = gtmasterdomain;
         this.oldRecord = {};
         this.findFormLoaded = {};
+        this.tabViewOnly = !this.doesUserHaveEditAccessOnTab("GTtsPreventiveMaintenance232");
         this.preventiveMaintenanceDataEdited = false;
         this.preventiveMaintenanceGridContainer = this.enums.GT_PREVENTIVE_MAINTENANCE_GRID_CONTAINER;
         this.preventiveMaintenanceGridGenericName = this.enums.GT_PREVENTIVE_MAINTENANCE_GENERIC_NAME;
         this.gridPreventiveMaintenanceConfig = this.getPreventiveMaintenanceGridConfigs(this);
-        this.gridCanEdit = !this.domain.viewOnly;
+        this.gridCanEdit = !this.tabViewOnly;
 
         let self = this;
         this.getIntervalTypes();
@@ -82,6 +83,7 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
                                     angular.element('#gtMasterPreventiveMaintenanceWarningModal').modal('show');
                                 } else if (data.isLocked && this.domain.lockedByOther) {
                                     this.domain.viewOnly = true;
+                                    this.tabViewOnly = true;
                                     if (data.lockedBy != this.userData.loginId) {
                                         this.warningMessage = this.generateRecordLockInfoMessage(data);
                                         angular.element('#gtMasterPreventiveMaintenanceWarningModal').modal('show');

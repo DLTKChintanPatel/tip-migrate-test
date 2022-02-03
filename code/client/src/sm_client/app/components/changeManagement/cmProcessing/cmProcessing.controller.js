@@ -1,4 +1,4 @@
-// LINT_TAG B5A6278818A5B723D37D2E1CE5B8C2350AC15E09E7AE506282880EF3D90465FD
+// LINT_TAG 684DF90130960DD1FA717D4AF6194CAF0B7E68B63C29F23EC45ECCE2A750AAE7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -385,6 +385,11 @@ class CmProcessingController extends ChangeManagementController {
         this.populateDefaultFields();
         this.populateStatusFields();
         this.initializeUILayout();
+        this.initializeGridCanEdit();
+    }
+
+    initializeGridCanEdit() {
+        this.gridCanEdit = this.canEditCmProcessingGrid();
     }
 
     populateStatusFields() {
@@ -660,7 +665,7 @@ class CmProcessingController extends ChangeManagementController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DATE_EXTENSION"
+                "helpdoc_key":             "DATE_EXTENDED"
             },
             {
                 "id":                      "owner",
@@ -1204,6 +1209,7 @@ class CmProcessingController extends ChangeManagementController {
                 if (data.data.message) {
                     if (data.data.message.includes("INVALID")) {
                         this.messageDialogBoxService.show(this.getVariMessage('THE_LOGIN_ID_OR_APPROVAL_GROUP_ENTERED_IS_NOT_VALID'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                            this.cmRecord.owner = null;
                             this.timeout(() => {
                                 $("#owner").focus();
                             }, 100);
@@ -1273,7 +1279,8 @@ class CmProcessingController extends ChangeManagementController {
             "allowUpdating": true
         };
         gridConfig.bindingOptions = {
-            "dataSource": 'vm.results'
+            "dataSource":            'vm.results',
+            "editing.allowUpdating": 'vm.gridcanedit'
         };
         gridConfig.height = 400;
 
@@ -1387,7 +1394,7 @@ class CmProcessingController extends ChangeManagementController {
     loadCmProcessingGridList() {
         let elementIdList = this.getElementIdList();
 
-        if (this.cmRecord && this.cmRecord.cmsn && elementIdList.length > 0) {
+        if (this.cmRecord && this.cmRecord.cmsn) {
             let params = {
                 "cmsn":          this.cmRecord.cmsn,
                 "businessUnit":  this.userData.businessUnit,

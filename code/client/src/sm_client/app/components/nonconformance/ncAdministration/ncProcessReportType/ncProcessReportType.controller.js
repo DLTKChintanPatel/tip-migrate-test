@@ -1,4 +1,4 @@
-// LINT_TAG A9C3C9BDD457C79CC0CA295141681A319A48CA24DD2A52FD29418F6688E93938
+// LINT_TAG E3BBDC2E2AFF46BF1F0009D707C370B5E343D5CD58FC7DDF5017F6839D45C8F8
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -294,6 +294,10 @@ class NcProcessReportTypeController extends ComponentController {
             shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);
         }
         return shouldPreventStateChange;
+    }
+
+    isMemoesViewOnly() {
+        return this.domain.viewOnly || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit;
     }
 
     cleanup ( eventType, event ) {

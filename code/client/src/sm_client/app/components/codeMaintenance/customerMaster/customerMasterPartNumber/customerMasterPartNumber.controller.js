@@ -1,4 +1,4 @@
-// LINT_TAG D466750AB63AA5284EC6F9B49A1B76012B24917E8F9C1EEC8CF5B1B704DDD9B3
+// LINT_TAG BA906539319972676E596BB70E271AE60C422B01C0E9AFE64C00E5D1D1F29223
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller';
@@ -32,6 +32,10 @@ class CustomerMasterPartNumberController extends CustomerMasterController {
 
         let self = this;
         $scope.$on('CUSTOMER_CHANGED', function (event, arg) {
+            self.setScreenData();
+        });
+
+        $scope.$on('DELETE_DATA', function (event, arg) {
             self.setScreenData();
         });
 

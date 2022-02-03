@@ -1,10 +1,10 @@
 <div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 100px">
     <div id="CAFollowUpParentId" class="white-bk">
         <div class="tipitem margin-betn-divs">
-            <tipgrid 
-                gridcontainer="vm.caTaskPlanGridContainer" 
-                gridconfig="vm.caTaskPlanGridConfig" 
-                results="vm.caTaskPlanGridData" 
+            <tipgrid
+                gridcontainer="vm.caTaskPlanGridContainer"
+                gridconfig="vm.caTaskPlanGridConfig"
+                results="vm.caTaskPlanGridData"
                 gridcanedit="vm.gridCanEdit"
                 stategenericname="vm.caTaskPlanGridGenericName"
                 selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.caTaskPlanGridContainer]"
@@ -28,14 +28,15 @@
                         <attachmentbar class="dropdown" settings="vm.capaAttachSettings" save-parent="vm.saveCapaAttachments(attachmentGrp)"></attachmentbar>
                     </div>
                 </div>
-                <div class="slimAttachmentBar col-md-6 col-sm-12">
+                <div class="slimAttachmentBar col-md-6 col-sm-12" >
                     <div ng-attr-title="{{vm.vari[0].FOLLOW_UP_COMMENTS}}">
                         <span>
                         <label class="wrap-lablel" style="width:95px">{{vm.vari[0].FOLLOW_UP_COMMENTS}}</label>
+                            <span ng-show="!vm.followElement.isReadOnly && vm.caRecord.caStatus === 'WFL' && vm.caData.caTypes.reqFollowupCommentTask === 'P'" class="required">*</span>
                         <label ng-click="vm.openZoomMemoForm(vm.followElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                         </span>
                         <!-- <textarea id="" class="form-control" rows="6" ng-model="vm.followupText" ng-change="vm.updateFollowupText()" ng-readonly="vm.caRecord.caStatus !== 'WFL' || !vm.canAddFollowupComments"></textarea> -->
-                        <div id="followupTextContainer" dx-html-editor="vm.getEditorConfigForFollowupComments()"></div>
+                        <div id="followupTextContainer" dx-html-editor="vm.getEditorConfigForFollowupComments()" ></div>
                         <attachmentbar class="dropdown" settings="vm.followUpAttachSettings" save-parent="vm.saveFollowUpAttachments(attachmentGrp)"></attachmentbar>
                     </div>
                 </div>

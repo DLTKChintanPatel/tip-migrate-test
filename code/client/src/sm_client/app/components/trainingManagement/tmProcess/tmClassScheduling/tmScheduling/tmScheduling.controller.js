@@ -1,4 +1,4 @@
-// LINT_TAG 7FD72505514075E94C827548325048E76EF54B0BF9D5ECFF75E3128CF610443
+// LINT_TAG 5F8545E6D5897349D5B2F2F5431D170B039BECB77E5D44B16EB85826A3B3779D
 'use strict';
 import $log from 'hlog';
 import { openExpiredSkillSearchForm } from '../../../../common/expiredSkillSearchForm/expiredSkillSearchForm.controller';
@@ -27,6 +27,7 @@ class TmSchedulingController extends TmClassSchedulingController {
         this.findFormLoaded = {};
         console.log(`$compile ${JSON.stringify($compile)}`);
         this.$compile = $compile;
+
         this.loadData();
         let self_ = this;
         $scope.$on( 'LANGUAGE_READY', function ( event, arg ) {
@@ -390,7 +391,11 @@ class TmSchedulingController extends TmClassSchedulingController {
                 if (!this.selectedRelationKey.dateAdded) {
                     this.selectedRelationKey.dateAdded = new Date();
                 }
-                this.domain.currentSelectedRecord.tmSchedulingDTO = this.newlyCreatedTmClassSchedulingListData;
+                if (this.objectIsEmpty(this.newlyCreatedTmClassSchedulingListData)) {
+                    this.domain.currentSelectedRecord.tmSchedulingDTO = [ this.selectedRelationKey ];
+                } else {
+                    this.domain.currentSelectedRecord.tmSchedulingDTO = this.newlyCreatedTmClassSchedulingListData;
+                }
                 this.domain.currentSelectedRecord.numRegistered = this.tmClassSchedulingListData.length;
                 this.domain.currentSelectedRecord.newRelationInserted = this.newRelation;
                 let params = {

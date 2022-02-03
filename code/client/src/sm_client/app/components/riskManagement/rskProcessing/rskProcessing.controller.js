@@ -1,4 +1,4 @@
-// LINT_TAG BA1DA87B9DCF9D835E741FA36472EDD4126291E303DEA3DA6DF656DBC8038F90
+// LINT_TAG 54F6473FEEA9D6EAEC15FF2106A15EA23BBC65D16C9837FCADC8F2F7751E6AA4
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskManagement.controller';
@@ -753,6 +753,13 @@ class RskProcessingController extends RiskManagementController {
 
     openTaskPlanning() {
         this.$state.go('app.riskmanagement.rsktaskplan');
+    }
+
+    disableTaskPlanButton() {
+        if (this.rskRecord == null || this.rskRecord.rskStatus == 'NEW') {
+            return true;
+        }
+        return false;
     }
 }
 

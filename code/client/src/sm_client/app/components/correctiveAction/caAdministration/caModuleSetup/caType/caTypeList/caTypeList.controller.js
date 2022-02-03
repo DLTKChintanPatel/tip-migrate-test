@@ -1,4 +1,4 @@
-// LINT_TAG 7023BA8BADDC86EFE3DFBDB4F69DC009655A56F2A996CCD72BBBE040C4FE86EB
+// LINT_TAG EBE2F3A5219FE254F92E77C2D8C3A1BE3455329907EB246B4037F1945FC464BA
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../caType.controller';
@@ -90,16 +90,12 @@ class CaTypeListController extends CaTypeController {
         }
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.paging = {
-            "enabled":  false,
-            "pageSize": 8
-        };
         gridConfig.export = {
             "enabled": true
         };
-        // gridConfig.scrolling = {
-        //     "mode": 'infinite'
-        // };
+        gridConfig.scrolling = {
+            "mode": 'standard'
+        };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results'
@@ -113,6 +109,7 @@ class CaTypeListController extends CaTypeController {
             if (this.domain.caTypeGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
+                this.domain.firstLoad = false;
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
                 let lastSelectedRow = self.domain.currentSelectedRecord;
                 let keys = dataGrid.getSelectedRowKeys();
@@ -143,11 +140,21 @@ class CaTypeListController extends CaTypeController {
                                     self.domain.currentRecordIndex = 0;
                                     self.setRecord(self.domain.caTypeGridResults[self.domain.currentRecordIndex]);
                                     self.changeSelectedRow();
+                                } else {
+                                    self.domain.currentRecordIndex = newCurrentRecordIndex;
+                                    self.changeSelectedRow();
                                 }
                             } else {
                                 self.domain.firstLoad = false;
                             }
                         });
+                } else {
+                    self.domain.currentRecordIndex = self.domain.caTypeGridResults.indexOf(self.domain.currentSelectedRecord);
+                    if (self.domain.currentRecordIndex === -1 && self.domain.caTypeGridResults.length > 0) {
+                        self.domain.currentRecordIndex = 0;
+                        self.setRecord(self.domain.caTypeGridResults[self.domain.currentRecordIndex]);
+                    }
+                    self.changeSelectedRow();
                 }
             }
         };
@@ -168,6 +175,13 @@ class CaTypeListController extends CaTypeController {
                 }
             }
         };
+        let superOnRowScroll = gridConfig.onRowScroll;
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+            self.domain.currentRecordIndex = self.domain.caTypeGridResults.indexOf(e.selectedRowsData[0]);
+            self.domain.currentSelectedRecord = self.domain.caTypeGridResults[self.domain.currentRecordIndex];
+            superOnRowScroll(e);
+        };
 
         return gridConfig;
     }
@@ -175,18 +189,6 @@ class CaTypeListController extends CaTypeController {
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.caTypeListGridContainer);
         dataGrid.selectRows(this.domain.currentSelectedRecord, false);
-        this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex);
-    }
-
-    // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page
-    scrollToSelectedListRow ( dataGrid, rowIndex ) {
-        if ( rowIndex >= 0 ) {
-            let pgSize = dataGrid.pageSize();
-            let pageIndex = Math.floor( rowIndex / pgSize );
-            if ( pageIndex !== dataGrid.pageIndex() ) {
-                dataGrid.pageIndex( pageIndex );
-            }
-        }
     }
 
     caTypeFilter() {

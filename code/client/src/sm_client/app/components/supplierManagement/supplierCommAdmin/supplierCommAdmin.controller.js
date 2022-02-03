@@ -1,6 +1,7 @@
-// LINT_TAG 75806A0A9456E1B71A6C11A01D6DC0FBCEFAB95DDD219A2ED13F8D6F1AA49984
+// LINT_TAG CDD9047289D9743ECE6D699FDEF3AF86BF7B74D9C7E40F97B466D1F541451127
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import SupplierManagementController from '../supplierManagement.controller';
 import GridController from '../../grid/grid.controller';
 
@@ -20,7 +21,7 @@ class SupplierCommAdminController extends SupplierManagementController {
         });
     }
     getIsScreenReadOnly() {
-        return this.dataService.getUser().getUserData().menuAccessMap.SRfrmSrLetterText468.accessType != 'E';
+        return lodash.get(this.dataService, 'getUser().getUserData().menuAccessMap.SRfrmSrLetterText468.accessType') != 'E';
     }
 
     updateField() {

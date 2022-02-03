@@ -24,12 +24,22 @@
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_CREATED}}">{{vm.vari[0].DATE_CREATED}}</label>
             </div>
             <div class="col-md-6">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_FROM}}">{{vm.vari[0].DATE_FROM}}</label>
-                <input id="from" type="date" class="form-control" ng-model="vm.fromDate" ng-focus="vm.helpModalListener(vm.vari[0].DATE_FROM, 'Date_From')" name="none" autocomplete="off">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_FROM}}">{{vm.vari[0].DATE_FROM}}</label> 
+                <tip-date-field type="date" class-name="form-control" 
+                    ng-model="vm.fromDate"
+                    min="1900-01-01"
+                    max="9999-12-31"
+                    show-message-in-modal="true"
+                ></tip-date-field>
             </div>
             <div class="col-md-6">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_TO}}">{{vm.vari[0].DATE_TO}}</label>
-                <input id="to" type="date" class="form-control" ng-model="vm.toDate" ng-focus="vm.helpModalListener(vm.vari[0].DATE_TO, 'Date_To')" name="none" autocomplete="off">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_TO}}">{{vm.vari[0].DATE_TO}}</label> 
+                <tip-date-field type="date" class-name="form-control" 
+                    ng-model="vm.toDate"
+                    min="1900-01-01"
+                    max="9999-12-31"
+                    show-message-in-modal="true"
+                ></tip-date-field>
             </div>
         </div>
         <div class="col-md-4 col-sm-6 col-xs-12 form-group has-feedback">
@@ -57,7 +67,7 @@
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CH_NUMBER}}">{{vm.vari[0].CH_NUMBER}}</label>
                 </div>
                 <div class="col-md-12">
-                    <input id="chNumber" type="text" class="form-control" capitalize="true" list="chNumberMRUValues" ng-model="vm.chNumber" ng-focus="vm.helpModalListener(vm.vari[0].CH_NUMBER, 'CH_Number')" ng-blur="vm.validateChNumber()" capitalize="true" name="none" autocomplete="off">
+                    <input id="chNumber" type="text" class="form-control" capitalize="true" list="chNumberMRUValues" ng-model="vm.chNumber" ng-focus="vm.helpModalListener(vm.vari[0].CH_NUMBER, 'CH_Number')" capitalize="true" name="none" autocomplete="off">
                     <datalist id="chNumberMRUValues">
                         <option ng-repeat="mruData in vm.chNumberMRUValues" value="{{mruData}}"></option>
                     </datalist>

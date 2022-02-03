@@ -1,5 +1,5 @@
 'use strict';
-// LINT_TAG 74A684FF5DB95797AF0081118D57F5AA5ACA1D5A69AE996D76F1F34F4F565F89
+// LINT_TAG D6D54C7DF3F6ABEDBD1AAFC0423AEBF06E3170681BE31A3E64217AA99566D0E
 'use strict';
 import $log from 'hlog';
 import GridController from './../../../grid/grid.controller';
@@ -176,6 +176,7 @@ class MdManufacturingPlanListController extends MdManufacturingPlanController {
                     self.domain.currentSelectedRecordOriginalData = e.data;
                     self.domain.currentSelectedRecord = angular.copy(self.domain.currentSelectedRecordOriginalData);
                     self.domain.currentRecordIndex = self.domain.manufacturingPlanListGridDataResult.indexOf(e.data);
+                    this.getManufacturingPlanRouteCodeData();
                 }
             }
         };

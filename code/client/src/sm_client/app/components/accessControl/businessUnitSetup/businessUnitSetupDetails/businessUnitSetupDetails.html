@@ -44,7 +44,7 @@
                         <label style="float:right">{{vm.vari[0].TIMEZONE}}</label>
                     </div>
                     <div class="col-md-5 col-sm-6">
-                        <select ng-model="vm.domain.currentBuRecord.timeZoneInfo" style="height:inherit" ng-change="vm.dataModified()"
+                        <select ng-model="vm.domain.currentBuRecord.timeZoneInfo" ng-disabled="vm.screenIsViewOnly" style="height:inherit" ng-change="vm.dataModified()"
                                 class="form-control" ng-options="x.label for x in vm.domain.allTimeZoneList"></select>
                     </div>
                 </div>

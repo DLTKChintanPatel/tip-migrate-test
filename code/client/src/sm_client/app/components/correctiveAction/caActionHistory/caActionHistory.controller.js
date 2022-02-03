@@ -1,6 +1,7 @@
-// LINT_TAG 2001FC0C6958860E88D39DFB3B2F66566F9029FB8E9979DDB626A838FAD02FFC
+// LINT_TAG D4FE1CB29EAEB76AE923E2E9CE68AA36A2D112F20827A98CAA7A64D209BFE668
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import CorrectiveActionController from '../correctiveAction.controller';
 import GridController from '../../grid/grid.controller';
 import { getToolBarConfig, initGridStateStoring, getGridInstance } from '../../grid/grid.controller';
@@ -45,6 +46,8 @@ class CaActionHistoryController extends CorrectiveActionController {
             });
         }
 
+        this.getActionHistoryAttachmentSetting(null);
+        this.applyMenuItemAccess();
         this.loadData();
         if (this.domain.selectedListRow && this.domain.selectedListRow.casn > 0) {
             //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
@@ -76,6 +79,15 @@ class CaActionHistoryController extends CorrectiveActionController {
             self.$state.go( self.stateName, {}, { "reload": self.stateName } );
         } );
 
+        $scope.$on('CA_RECORD_SAVE', () => {
+            self.saveActionHistoryRecord();
+        });
+
+        $scope.$on('CANCEL_DATA_ACTION_HISTORY', () => {
+            self.selectedActionHistory = lodash.cloneDeep(self.latestActionHistoryRecord);
+            self.loadComments(self.selectedActionHistory);
+        });
+
         $scope.$on('tip:logout', () => {
             $log.info("caActionHistory tip:logout");
             self.removeOrAddListeners(false);
@@ -89,6 +101,13 @@ class CaActionHistoryController extends CorrectiveActionController {
                 self.springlogout();
             }
         });
+    }
+
+    applyMenuItemAccess () {
+        this.domain.userHasEditAccess = false;
+        if (super.getUserHasEditAccess(this, this.userData.menuAccessMap.CAfrmCaProcess1)) {
+            this.domain.userHasEditAccess = true;
+        }
     }
 
     loadData () {
@@ -106,6 +125,7 @@ class CaActionHistoryController extends CorrectiveActionController {
                 } else {
                     if ( data.caActionHistoryList ) {
                         this.caActionHistoryData = data.caActionHistoryList;
+                        this.setLatestActionHistoryRecord(data.caActionHistoryList);
                     } else {
                         this.caActionHistoryData = [];
                     }
@@ -141,21 +161,76 @@ class CaActionHistoryController extends CorrectiveActionController {
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results',
         };
+        gridConfig.editing = {
+            "mode": 'cell',
+        };
         gridConfig.paging = {
             "enabled": false
         };
         gridConfig.scrolling = {
             "mode": "virtual"
         };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady(e);
+            let keys = e.component.getSelectedRowKeys();
+            if ( !keys.length ) {
+                e.component.selectRowsByIndexes( 0 );
+                let selKey = e.component.getSelectedRowKeys()[0];
+                self.selectedActionHistory = selKey;
+                self.loadComments(selKey);
+            }
+        };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && !self.domain.getIsCaUpdating()) {
                 let params = {
                     "mtsn":         e.data.agingMtsn,
-                    "businessUnit": this.userData.businessUnit
+                    "businessUnit": e.data.businessUnit
                 };
-                this.getActionHistoryComments( params );
-                this.getActionHistoryAttachmentSetting(e.data);
+                self.selectedActionHistory = e.data;
+                self.getActionHistoryComments( params );
+                self.getActionHistoryAttachmentSetting(e.data);
+            }
+        };
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+            if (self.domain.getIsCaUpdating()) {
+                let visibleRows = e.component.getVisibleRows();
+                let index = visibleRows.findIndex(row => row.data.caAgingPk == self.selectedActionHistory.caAgingPk);
+                if (index != -1) {
+                    e.component.selectRowsByIndexes(index);
+                }
+            }
+        };
+        gridConfig.onKeyDown = ( e ) => {
+            $log.info( 'onEditorPreparing', e );
+            if (e.event.keyCode == 38 || e.event.keyCode == 40) {
+                let selKey = e.component.getSelectedRowKeys();
+                if (selKey.length && !self.domain.getIsCaUpdating()) {
+                    let currentKey = selKey[0];
+                    let index = e.component.getRowIndexByKey(currentKey);
+                    if (e.event.keyCode == 38) {
+                        index--;
+                        if (index >= 0) {
+                            e.component.selectRowsByIndexes([ index ]);
+                            selKey = e.component.getSelectedRowKeys()[0];
+                            self.selectedActionHistory = selKey;
+                            self.loadComments(selKey);
+                        }
+                    } else if (e.event.keyCode == 40 ) {
+                        index++;
+                        if (index < self.caActionHistoryData.length) {
+                            e.component.selectRowsByIndexes([ index ]);
+                            selKey = e.component.getSelectedRowKeys()[0];
+                            self.selectedActionHistory = selKey;
+                            self.loadComments(selKey);
+                        }
+                    }
+                }
+                e.event.preventDefault();
+                e.event.stopPropagation();
             }
         };
 
@@ -181,7 +256,7 @@ class CaActionHistoryController extends CorrectiveActionController {
 
     getActionHistoryAttachmentSetting(record) {
         this.commentsAttachSettings = {
-            "isViewOnly":          true,
+            "isViewOnly":          !this.canEditActionHistory(),
             "moduleType":          "CA",
             "canInsertAttachment": false,
             "maxAttachmentSize":   0,
@@ -191,6 +266,7 @@ class CaActionHistoryController extends CorrectiveActionController {
             "attachmentGrp":       record && record.attachmentGrp ? record.attachmentGrp : 0,
             "viewingDoc":          false
         };
+        this.setupAttachBars(this.commentsAttachSettings);
     }
 
     drilldownAfterResp(index) {
@@ -219,11 +295,19 @@ class CaActionHistoryController extends CorrectiveActionController {
         }
     }
 
-    cleanup ( eventType ) {
+    cleanup ( eventType, event ) {
         $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         switch ( eventType ) {
             case "stateChange":
+                if (this.domain.getIsCaUpdating()) {
+                    this.messageDialogBoxService.show(this.getVariMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    if (event) {
+                        event.preventDefault();
+                    }
+                    doLogout = false;
+                    break;
+                }
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
                 // this.saveData();
@@ -251,17 +335,77 @@ class CaActionHistoryController extends CorrectiveActionController {
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
         editorConfig.height = 350;
-        // editorConfig.readOnly = 'true';
-        editorConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
-        };
-        editorConfig.readOnly = 'true';
         editorConfig.bindingOptions = {
             "value":    'vm.currentActionHistoryComments',
-            "readOnly": 'true',
+            "readOnly": '!vm.canEditActionHistory()',
             "disabled": 'false'
         };
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.domain.setIsCaUpdating(true);
+                }
+            });
+        };
+
         return editorConfig;
+    }
+
+    loadComments(selKey) {
+        this.currentActionHistoryComments = '';
+        if (selKey && selKey.agingMtsn) {
+            let params = {
+                "mtsn":         selKey.agingMtsn,
+                "businessUnit": selKey.businessUnit
+            };
+            this.getActionHistoryComments( params );
+        }
+        this.getActionHistoryAttachmentSetting(selKey);
+    }
+
+    setLatestActionHistoryRecord(actionHistoryList) {
+        actionHistoryList.sort((a, b) => (a.caAgingPk > b.caAgingPk) ? -1 : 1);
+        this.latestActionHistoryRecord = actionHistoryList.length > 0 ? lodash.cloneDeep(actionHistoryList[0]) : null;
+    }
+
+    commentAttachmentSaveEvent(attachmentGrp) {
+        if (this.selectedActionHistory) {
+            this.selectedActionHistory.attachmentGrp = attachmentGrp;
+            this.domain.setIsCaUpdating(true);
+        }
+    }
+
+    canEditActionHistory() {
+        return (this.domain.userHasEditAccess
+            && this.selectedActionHistory
+            && this.domain.selectedListRow
+            && this.latestActionHistoryRecord
+            && this.domain.selectedListRow.caStatus != 'CLS'
+            && this.latestActionHistoryRecord.afterResp == this.userData.loginId
+            && this.latestActionHistoryRecord.caAgingPk == this.selectedActionHistory.caAgingPk);
+    }
+
+    saveActionHistoryRecord() {
+        let params = {
+            "caAging":               this.selectedActionHistory,
+            "businessUnit":          this.userData.businessUnit,
+            "actionHistoryComments": this.currentActionHistoryComments,
+        };
+        this.caActionHistoryService.updateActionHistory(params).then(data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.setIsCaUpdating(false);
+                this.latestActionHistoryRecord = lodash.cloneDeep(data.caAging);
+                this.selectedActionHistory.agingMtsn = data.caAging.agingMtsn;
+
+                // Updating the Action History list.
+                let index = this.caActionHistoryData.filter(row => row.caAgingPk == data.caAging.caAgingPk);
+                this.caActionHistoryData[index] = lodash.cloneDeep(data.caAging);
+            }
+        });
     }
 }
 

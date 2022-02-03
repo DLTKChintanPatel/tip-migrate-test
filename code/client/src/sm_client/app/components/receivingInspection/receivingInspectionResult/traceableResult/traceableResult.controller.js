@@ -1,4 +1,4 @@
-// LINT_TAG FC733E566824D1B9E3C8837433BE897612B11A670FE00360288F5576A3D43CBC
+// LINT_TAG FC6BCA43999449A60D7537B051F16C4D5E38F3203194EBFA1EB6EF379C024A19
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -595,6 +595,10 @@ class TraceableResultController extends RIResultController {
                     element.labelEditEnabled = this.userData.isWebAdmin && !this.riParametersDomain.recordIsEdited;
                 }
             });
+            if (this.riParametersDomain.isScreenReadOnly) {
+                this.disableValidationIcons(this.quantityView);
+                this.disableValidationIcons(this.criticalView);
+            }
         }
 
         this.inspectionRemarksLabelElement = this.createTipUiElementForNonUiConfigLabel("INSPECTORS_REMARKS");
@@ -992,14 +996,14 @@ class TraceableResultController extends RIResultController {
     canCreateConfiguration(selectedRows) {
         let canUpdate = false;
         let canCreate = false;
-        if (!(this.domain.riPwAdmin && this.domain.riSetup && this.snPwadmin && this.snSetup)) {
+        if (!(this.domain.riPwAdmin && this.domain.riSetup && this.snSetup)) {
             return false;
         }
         if (selectedRows.length >= 1) {
-            canCreate = (!this.inspectionViewOnly && this.hasAllSerialsWithoutConfiguration(selectedRows) && this.domain.riPwAdmin.allowConfigCreate === 'T' && this.snPwadmin.allowConfigCreate === 'T') ? true : false;
+            canCreate = (!this.inspectionViewOnly && this.hasAllSerialsWithoutConfiguration(selectedRows) && this.domain.riPwAdmin.allowConfigCreate === 'T') ? true : false;
         }
         if (selectedRows.length == 1) {
-            canUpdate = (selectedRows[0].configCreated === 'T' && this.domain.riPwAdmin.allowConfigUpdate === 'T' && this.domain.riSetup.enableConfigUpdate == 'T' && this.snPwadmin.allowConfigUpdate === 'T' && this.snSetup.enableConfigUpdate === 'T') ? true : false;
+            canUpdate = (selectedRows[0].configCreated === 'T' && this.domain.riPwAdmin.allowConfigUpdate === 'T' && this.domain.riSetup.enableConfigUpdate == 'T') ? true : false;
         }
         return canCreate || canUpdate;
     }
@@ -1139,7 +1143,7 @@ class TraceableResultController extends RIResultController {
                     angular.element('#noTcBomWarningMessYesNo').modal('show');
                 } else if (data.message == "SINGLE_TC_BOM_FOUND") {
                     this.partRevWarningMessage = this.vari[0].SINGLE_TC_BOM_FIND_WANT_TO_YES_NO;
-                    this.partRevWarningMessage = partRevWarningMessage.replace("%1%", this.configurationPartRev);
+                    this.partRevWarningMessage = this.partRevWarningMessage.replace("%1%", this.configurationPartRev);
                     angular.element('#singleTcBomWarningMessYesNo').modal('show');
                 } else if (data.message == "MULTIPLE_TC_BOM_FOUND") {
                     this.snBOMUpperList = data.snBOMUpperList;
@@ -1639,7 +1643,7 @@ class TraceableResultController extends RIResultController {
                 this.updating = false;
             }
         };
-        if (this.userData.isWebAdmin == false || !this.isFromRiUIConfig || this.riParametersDomain.recordIsEdited) {
+        if (this.userData.isWebAdmin == false || !this.isFromRiUIConfig || this.riParametersDomain.recordIsEdited || (this.isFromRiUIConfig && this.riParametersDomain.isScreenReadOnly)) {
             this.sortableOptionsRIDrawer = {
                 "disabled": true,
             };

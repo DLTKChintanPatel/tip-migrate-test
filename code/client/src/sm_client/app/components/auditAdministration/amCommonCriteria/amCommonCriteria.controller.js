@@ -1,4 +1,4 @@
-// LINT_TAG 56FC0D21F78688AADBDBC94F185196CB2B611F078B0123A8942DFEF9242A550F
+// LINT_TAG 2178DB529D1751B681C5C2576235E1502BDD0C0419B1B052EE2C83655286B63C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -52,6 +52,7 @@ class AmCommonCriteriaController extends ComponentController {
         //this.updateButtons();
         this.updateHeaderInfo( record );
         this.updateTextRevision();
+        this.domain.deleteDisable = this.domain.selectedListRow.businessUnit !== this.userData.businessUnit;
         this.domain.isScreenReadOnly = this.domain.accessType !== "E" || (this.domain.selectedListRow && this.domain.selectedListRow.businessUnit != this.userData.businessUnit);
         this.critCodeScope.$broadcast( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
     }
@@ -199,13 +200,24 @@ class AmCommonCriteriaController extends ComponentController {
                             this.domain.currentGridResults.splice( rowIndex, 1 );
                         }
                     }
-                    this.domain.selectedListRow = null;
-                    this.domain.modifiedCritRecord = null;
-                    this.updateHeaderInfo();
+                    this.changeSelectionAfterRemovingRecord();
                     console.log( "GOING TO LIST!" );
                     this.$state.go( 'app.amcommoncriteria.amcommoncriterialist' );
                 }
             } );
+        }
+    }
+
+    changeSelectionAfterRemovingRecord() {
+        if (this.domain.currentGridResults.length > 0) {
+            this.domain.currentCritRecordIndex = this.domain.currentCritRecordIndex < this.domain.currentGridResults.length ?
+                this.domain.currentCritRecordIndex : this.domain.currentCritRecordIndex - 1;
+            this.setRecord(this.domain.currentGridResults[this.domain.currentCritRecordIndex]);
+        } else {
+            this.domain.selectedListRow = null;
+            this.domain.deleteDisable = true;
+            this.domain.modifiedCritRecord = null;
+            this.updateHeaderInfo();
         }
     }
 
@@ -389,9 +401,7 @@ class AmCommonCriteriaController extends ComponentController {
                             this.domain.currentGridResults.splice( rowIndex, 1 );
                         }
                     }
-                    this.domain.selectedListRow = null;
-                    this.domain.modifiedCritRecord = null;
-                    this.updateHeaderInfo();
+                    this.changeSelectionAfterRemovingRecord();
                     this.$state.go( 'app.amcommoncriteria.amcommoncriterialist' );
                 }
             }

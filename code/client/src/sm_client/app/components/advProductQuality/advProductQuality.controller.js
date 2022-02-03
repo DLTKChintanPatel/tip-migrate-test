@@ -1,4 +1,4 @@
-// LINT_TAG 2D3B95A091BAE3515D683FE6E2553995E489D2D8EB3E1AF2F4DBF1EE8EF467EF
+// LINT_TAG D068D292199542EA688161A256AE3AA21DC8E1D981F43A4FA243AE8BD3013572
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -32,7 +32,7 @@ class AdvProductQualityController extends ComponentController {
             "APQ_RECORD_CHANGED":    'APQ_RECORD_CHANGED',
             "MAKE_SCREEN_VIEW_ONLY": "MAKE_SCREEN_VIEW_ONLY"
         };
-        this.domain.userHasEditAccess = this.userData.menuAccessMap.APQfrmApqProcess1075.accessType == 'E';
+        this.domain.userHasEditAccess = lodash.get(this, 'userData.menuAccessMap.APQfrmApqProcess1075.accessType') == 'E';
         this.findFormLoaded = {};
         this.getApqAuxiliaryData();
         this.subscribeForRecordLockNotification();
@@ -1013,6 +1013,9 @@ class AdvProductQualityController extends ComponentController {
     }
 
     saveDataCompleted(apqData, apqListRow, insertNewRecord, unlock = true) {
+        if (unlock) {
+            this.unlockApq(this.domain.getApqRecord().apqsn, true);
+        }
         this.resetEditFlags();
         if (!this.objectIsEmpty(apqData)) {
             this.setApqDataInScreen(apqData);
@@ -1022,9 +1025,6 @@ class AdvProductQualityController extends ComponentController {
                 this.insertRecordIntoGrid(apqListRow);
             }
             this.updateSelectedListRow(apqListRow);
-        }
-        if (unlock) {
-            this.unlockApq(this.domain.getApqRecord().apqsn, true);
         }
     }
 

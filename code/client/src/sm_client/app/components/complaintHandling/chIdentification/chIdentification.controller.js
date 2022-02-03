@@ -1,4 +1,4 @@
-// LINT_TAG 779102F9C113AC7D316916EF0E57857DD3B241E7C4DEF0F041C1A809CBEF21E2
+// LINT_TAG B6537F00B91047E4222784D6A06AA7306F793FFB4895D6200E90863F3F6841BD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -544,12 +544,12 @@ class ChIdentificationController extends ComplaintHandlingController {
             if (chRecordParams.chRecord.chDateCreat) {
                 chRecordParams.chRecord.chDateCreat = this.dateToFrmtDateDetailed(chRecordParams.chRecord.chDateCreat);
             } else {
-                chRecordParams.chRecord.chDateCreat = $('#chDateCreat').val() ? $('#chDateCreat').val() : null;
+                chRecordParams.chRecord.chDateCreat = $('#chDateCreat').val() ? this.dateToFrmtDateDetailed($('#chDateCreat').val()) : null;
             }
             if (chRecordParams.chRecord.chDateAware) {
                 chRecordParams.chRecord.chDateAware = this.dateToFrmtDateDetailed(chRecordParams.chRecord.chDateAware);
             } else {
-                chRecordParams.chRecord.chDateAware = $('#chDateAware').val() ? $('#chDateAware').val() : null;
+                chRecordParams.chRecord.chDateAware = $('#chDateAware').val() ? this.dateToFrmtDateDetailed($('#chDateAware').val()) : null;
             }
             this.chRecord.processDateWcl =  this.chRecord.processDateWcl ?  this.dateToFrmtDateDetailed( this.chRecord.processDateWcl) : null;
 
@@ -563,7 +563,7 @@ class ChIdentificationController extends ComplaintHandlingController {
                 chRecordParams.paComments = this.paUpdatedComments;
             }
             chRecordParams.chsn = this.chRecord.chsn ? this.chRecord.chsn : 0;
-            if (this.domain.isChCreating) {
+            if (this.domain.isChCreating || this.domain.serialsAddedToCh) {
                 chRecordParams.isSerialized = false;
                 if (this.isTraceBySerial == true || this.isTraceBySerial == 'T') {
                     chRecordParams.isSerialized = true;
@@ -572,6 +572,7 @@ class ChIdentificationController extends ComplaintHandlingController {
                 if (this.isTraceByLotDateHeat == true || this.isTraceByLotDateHeat == 'T') {
                     chRecordParams.isLotControlled = true;
                 }
+                chRecordParams.serialsAddedAfterCreation = this.domain.serialsAddedToCh;
             }
             chRecordParams.userAcceptedAllWarnings = this.userAcceptedAllWarnings;
             chRecordParams.serialMaster = this.serialMasterList;
@@ -955,9 +956,11 @@ class ChIdentificationController extends ComplaintHandlingController {
 
     traceBySerialOk() {
         // validation
-        if (!this.disSerial) {
+        if (!this.disSerial || this.traceBySerialGridData.length > 0) {
             this.domain.isChUpdating = true;
             this.isChUpdating = true;
+            this.isTraceBySerial = true;
+            this.domain.serialsAddedToCh = true;
         }
         if (this.isSerialRemoved) {
             if (this.traceBySerialGridData.length == 0) {
@@ -1277,7 +1280,8 @@ class ChIdentificationController extends ComplaintHandlingController {
             this.setIsStatusViewOnly(true);
         } else {
             let userCanEdit = (this.domain.userHasEditAccess && this.chRecord && this.chRecord.chStatus &&
-                    (this.domain.isChCreating || !this.chData.recordAlreadyLocked) && this.domain.relatedChTypeAllowsEdit);
+                    (this.domain.isChCreating || (this.chData && !this.chData.recordAlreadyLocked)) && this.domain.relatedChTypeAllowsEdit &&
+                    (this.chRecord.businessUnit && this.chRecord.businessUnit == this.userData.businessUnit));
             this.canEditWithoutReverse = false;
             this.canEditThisStatus = false;
             if (userCanEdit) {
@@ -2183,9 +2187,10 @@ class ChIdentificationController extends ComplaintHandlingController {
     bindDataToScreen() {
         this.chRecord = this.chData.chRecord ? this.chData.chRecord : this.chRecord;
         this.populateCodes();
+        this.chRecord.businessUnit = this.chRecord.businessUnit ? this.chRecord.businessUnit : this.userData.businessUnit;
         // getDefaultContacts
         if (this.userData.restrictSupplier) {
-            this.chRecord.businessUnit = this.userData.businessUnit;
+            //this.chRecord.businessUnit = this.userData.businessUnit;
             this.getDefaultContacts();
         }
         if (this.domain.isChCreating) {

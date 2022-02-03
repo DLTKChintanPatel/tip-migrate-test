@@ -1,9 +1,10 @@
-// LINT_TAG 9A878683672F153965516D1AB83268EF99CA422053C2C875550C6CC7C2D322BB
+// LINT_TAG 744665E70F34CA0C163A8244EA6F54107BBF4570FB12BCF277667267295910A7
 'use strict';
 import $log from 'hlog';
 import DocumentViewerController from '../documentViewer.controller';
 import GridController from '../../grid/grid.controller';
 import moment from 'moment';
+import lodash from 'lodash';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../grid/grid.controller';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -57,6 +58,7 @@ class DocumentViewerQueryController extends DocumentViewerController {
             this.dmNumberMRUValues = this.dataService.getMRUList("dmNumberMRU");
             this.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU");
         }
+        this.getDmTypeListForDMViewerQuery();
     }
 
     initMiscProperties() {
@@ -72,9 +74,6 @@ class DocumentViewerQueryController extends DocumentViewerController {
         } else {
             this.getPwadmin();
         }
-        if (!this.userData) {
-            this.getAllBusinessUnitList();
-        }
     }
 
     queryButtonClick(lang) {
@@ -87,7 +86,7 @@ class DocumentViewerQueryController extends DocumentViewerController {
 
     openBusinessUnitModal() {
         this.dmViewerBusinessUnitListGridConfig = this.getBusinessUnitGridConfig();
-        angular.element( '#dmViewerBusinessUnitModal' ).modal( 'show' );
+        this.getBusinessUnitList();
     }
 
     businessUnitModalClickOk() {
@@ -102,16 +101,17 @@ class DocumentViewerQueryController extends DocumentViewerController {
 
     queryApply(lang) {
         var self = this;
-        if (this.dataObject.partNumber) {
-            this.dataService.addMRUEntry('partNumberMRU', this.dataObject.partNumber);
+        if (this.userData) {
+            if (this.dataObject.partNumber) {
+                this.dataService.addMRUEntry('partNumberMRU', this.dataObject.partNumber);
+            }
+            if (this.dataObject.dmDocumentNumber) {
+                this.dataService.addMRUEntry('dmNumberMRU', this.dataObject.dmDocumentNumber);
+            }
+            if (this.dataObject.customer) {
+                this.dataService.addMRUEntry('customerNumberMRU', this.dataObject.customer);
+            }
         }
-        if (this.dataObject.dmDocumentNumber) {
-            this.dataService.addMRUEntry('dmNumberMRU', this.dataObject.dmDocumentNumber);
-        }
-        if (this.dataObject.customer) {
-            this.dataService.addMRUEntry('customerNumberMRU', this.dataObject.customer);
-        }
-
         let params = this.setBaseParams();
         this.service.retriveDMDocuments(params).then(dmDocRtn => {
             $log.info( 'DMViewerQueryResult Received: ', dmDocRtn.data );
@@ -352,7 +352,7 @@ class DocumentViewerQueryController extends DocumentViewerController {
             "documentIdentifier": this.dataObject.identifier ? this.dataObject.identifier : null,
             "docTitle":           this.dataObject.title ? this.dataObject.title : null,
             "dmReferenceDoc":     this.dataObject.referenceDocument ? this.dataObject.referenceDocument : null,
-            "dmTypeCode":         this.dataObject.dmType ? this.dataObject.dmType : null,
+            "dmTypeCode":         this.userData ? (this.dataObject.dmType ? this.dataObject.dmType : null) : (this.dataObject.dmType ? this.dataObject.dmType.code : null),
             "dmCategory":         this.dataObject.dmCategoryCode ? this.dataObject.dmCategoryCode : null,
             "deptNumber":         this.dataObject.departmentNumber ? this.dataObject.departmentNumber : null,
             "customerNumber":     this.dataObject.customer ? this.dataObject.customer : null,
@@ -425,18 +425,26 @@ class DocumentViewerQueryController extends DocumentViewerController {
         this.dataObject.docReviewDateTo = undefined;
     }
 
-    getAllBusinessUnitList() {
-        if (!this.domain.businessUnitList || this.domain.businessUnitList.length == 0) {
-            this.service.getAllBusinessUnitList()
-                .then(data => {
-                    if (data.data.message) {
-                        this.warningMessage = data.message;
-                        angular.element( '#warningMess' ).modal( 'show' );
+    getBusinessUnitList() {
+        let self = this;
+        let params = this.setBaseParams();
+        this.service.getDmViewerBusinessUnitObjList(params)
+            .then(data => {
+                if (data.data.message) {
+                    self.warningMessage = self.getVariMessage(data.data.message)
+                    angular.element( '#warningMess' ).modal( 'show' );
+                } else {
+                    self.domain.businessUnitList = data.data.businessUnitList;
+                    if(data.data.businessUnitList.length == 1) {
+                        self.domain.dmViewerListGridData = data.data.resultList;
+                        self.$state.go(self.userData ?  "app.documentviewer.documentviewerlist" : "app.unauthorizeddocumentviewer.unauthorizeddocumentviewerlist");
+            
                     } else {
-                        this.domain.businessUnitList = data.data.businessUnitList;
+                        angular.element( '#dmViewerBusinessUnitModal' ).modal( 'show' );
                     }
-                });
-        }
+                    
+                }
+            });
     }
 
     getBusinessUnitGridConfig() {
@@ -462,7 +470,14 @@ class DocumentViewerQueryController extends DocumentViewerController {
             if (businessUnitGridData.length > 0) {
                 let keys = e.component.getSelectedRowKeys();
                 if (keys.length == 0) {
-                    e.component.selectRowsByIndexes(0);
+                    let indexes = [0];
+                    if (this.dataObject.dmType) {
+                        let idx = e.component.getVisibleRows().findIndex(row => row.data.businessUnit == this.dataObject.dmType.businessUnit);
+                        if (idx != -1) {
+                            indexes.push(idx);
+                        }
+                    }
+                    e.component.selectRowsByIndexes(indexes);
                 }
             }
         };
@@ -475,6 +490,30 @@ class DocumentViewerQueryController extends DocumentViewerController {
             }
         };
         return gridConfig;
+    }
+
+    getDmTypeListForDMViewerQuery() {
+        if (!this.userData && lodash.isEmpty(this.domain.dmTypes)) {
+            let params = {
+                "forDmViewerQuery": true
+            };
+            this.service.getDmTypeList(params).then(data => {
+                if (data.message) {
+                    this.warningMessage = this.getVariMessage(data.message);
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    this.domain.dmTypes = lodash.map(data.dmTypeList, (row) => {
+                        return {
+                            "id":   {
+                                "code":         row.dmTypeCode,
+                                "businessUnit": row.businessUnit
+                            },
+                            "name": row.dmTypeCode + " - " + row.businessUnit
+                        };
+                    });
+                }
+            });
+        }
     }
 }
 export default DocumentViewerQueryController;

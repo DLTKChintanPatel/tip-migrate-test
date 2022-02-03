@@ -1069,7 +1069,7 @@
                     <div class="col-md-6">
                         <select id="stockRoomLocation" ng-model="vm.shelfLifeUpdateModalData.stockRoomLocation"
                                 class="form-control"
-                                ng-class="{'required-field': vm.tcmSetup.stockRoomLocationValidate === 'V'}"
+                                ng-class="{'required-field': vm.imSetup.stockRoomLocationValidate === 'V'}"
                                 ng-options="temp.location as (temp.location  + (temp.locationDesc ?  ' - '  + temp.locationDesc : '')) for temp in vm.gtLocationList"></select>
                     </div>
                 </div>

@@ -1,4 +1,4 @@
-// LINT_TAG 7F39D85EBA9C01465107DFF7BBA2805AF9CCAECA9AE2225E1B31B6B8294DE5D
+// LINT_TAG 1ECC13C01272E76FC7882419EDBE7A01E775001E0550DDCBC9487DC5EDDF6127
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -72,7 +72,7 @@ class TmClassController extends TmClassSchedulingController {
         } );
 
         $scope.$on( '$stateChangeStart', function ( event ) {
-            if ( self.domain.recordEdited && !self.domain.newRecord) {
+            if ( self.domain.recordEdited) {
                 event.preventDefault();
                 self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
                 angular.element('#warningMessTmClass').modal('show');

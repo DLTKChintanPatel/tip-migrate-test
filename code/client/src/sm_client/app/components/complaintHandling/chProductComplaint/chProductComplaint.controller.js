@@ -1,4 +1,4 @@
-// LINT_TAG 9BA28DDBD11EDCC8F724CAF54827C323FFF2DD05C7376B03DE4869B9D58E28F
+// LINT_TAG 97C1476C170299E5D85EE1BD74F0F76237B5BC6E9A9685FE479227A8E41073EE
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -2282,7 +2282,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
     }
 
     canDeleteLetter () {
-        return this.canEditThisStatus && this.scope.currentNumber > -1 /**&& !this.hasDependency*/;
+        return !this.isStatusViewOnly && this.scope.currentNumber > -1 /**&& !this.hasDependency*/;
     }
 
     addLine () {
@@ -2780,6 +2780,14 @@ class ChProductComplaintController extends ComplaintHandlingController {
 
                 if (!this.canEditThisRecord(this.chRecord)) {
                     this.setScreenViewOnly();
+                }
+
+                if (!this.userCanEditProductTab()) {
+                    this.setProductTabViewOnly();
+                }
+
+                if (!this.userCanEditComplaintTab()) {
+                    this.setComplaintTabViewOnly();
                 }
 
                 if (this.chRecord && this.chRecord.chsn > 0) {
@@ -3470,6 +3478,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
         angular.element('#partNumberQuery').modal('hide');
         this.chProductComplaint.product.partNumber = selectedRow[0].partNumber;
         this.chProductComplaint.product.partDescription = selectedRow[0].partDesc;
+        this.loadPartNumberDetails();
         this.dataModified();
     }
 
@@ -3815,6 +3824,37 @@ class ChProductComplaintController extends ComplaintHandlingController {
         if (chProductComplaint && chProductComplaint.complaint) {
             this.parentScope.dateComplaint = this.dateToFrmtDate(chProductComplaint.complaint.dateOfIncident);
         }
+    }
+
+    userCanEditCurrentTab() {
+        return this.complaintVisible ? this.userCanEditComplaintTab() : this.userCanEditProductTab();
+    }
+
+    userCanEditProductTab() {
+        return this.userData.menuAccessMap.CHtsProduct503 && this.userData.menuAccessMap.CHtsProduct503.accessType == 'E';
+    }
+
+    userCanEditComplaintTab() {
+        return this.userData.menuAccessMap.CHtsComplaint503 && this.userData.menuAccessMap.CHtsComplaint503.accessType == 'E';
+    }
+
+    productComplaintTabChanged(complaintVisible) {
+        this.complaintVisible = complaintVisible;
+    }
+
+    setProductTabViewOnly() {
+        this.setIsStatusViewOnly(true);
+        $('#commentsText').attr('contenteditable', false);
+        this.commentAttachSettings.isViewOnly = true;
+        let combinedArrayOfAllSection = [ this.productInfoView, this.productCommentView ];
+        super.setScreenViewOnly(combinedArrayOfAllSection);
+    }
+
+    setComplaintTabViewOnly() {
+        $('#eventProblemDescription').attr('contenteditable', false);
+        this.problemAttachSettings.isViewOnly = true;
+        let combinedArrayOfAllSection = [ this.complaintView, this.problemDescriptionView ];
+        super.setScreenViewOnly(combinedArrayOfAllSection);
     }
 }
 

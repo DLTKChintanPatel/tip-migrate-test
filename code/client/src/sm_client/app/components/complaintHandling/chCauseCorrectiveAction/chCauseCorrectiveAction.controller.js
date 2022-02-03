@@ -1,4 +1,4 @@
-// LINT_TAG C1D026443CC2D16F15838045CD2B505683BB985BF0A46861623B67484BE81250
+// LINT_TAG D173150DD6CD9571CA86ADE9FC422F7B73E874494F6F3ECCEB98E042EC7D7342
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -247,7 +247,7 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
     drilldownRevisedBy() {
         this.domain.findFormLoaded.tipinfodrilldownform = true;
         this.timeout(() => {
-            this.viewInfoDrilldown(this.chLineItem.loginid, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            this.viewInfoDrilldown(this.chLineItem.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
         }, 0);
     }
 
@@ -965,16 +965,17 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
     // /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout () {
         this.defaultUiFields();
+        let self = this;
         let loadCustomElementPromise = this.loadCustomElements();
         Promise.all( [ loadCustomElementPromise ] ).then( () => {
-            let chType = this.chType.chType;
-            let typeRev = this.chType.typeRev;
+            let chType = self.chType.chType;
+            let typeRev = self.chType.typeRev;
             let params = {
-                "loginId":      this.userData.loginId,
-                "screenName":   this.name,
+                "loginId":      self.userData.loginId,
+                "screenName":   self.name,
                 "typeCode":     chType,
                 "typeRev":      typeRev,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": self.userData.businessUnit
             };
             super.loadUILayout( params ).then( result => {
                 if ( result && angular.isString( result.layoutObject ) ) {
@@ -982,12 +983,12 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
                     if ( uiLayoutObj ) {
                         $log.info( "Loading custom layout from server" );
                         let allSavedElements = super.createAndLoadLookUpMap( [ uiLayoutObj.generalView, uiLayoutObj.adminDrawerView ] );
-                        let allDefaultElements = super.createAndLoadLookUpMap( [ this.generalView, this.CHDrawerView ] );
+                        let allDefaultElements = super.createAndLoadLookUpMap( [ self.generalView, self.CHDrawerView ] );
                         if ( uiLayoutObj.adminDrawerView ) {
-                            this.CHDrawerView = this.mergeUiLayout( uiLayoutObj.adminDrawerView, this.CHDrawerView, allSavedElements, allDefaultElements );
+                            self.CHDrawerView = self.mergeUiLayout( uiLayoutObj.adminDrawerView, self.CHDrawerView, allSavedElements, allDefaultElements );
                         }
                         if ( uiLayoutObj.generalView ) {
-                            this.generalView = this.mergeUiLayout( uiLayoutObj.generalView, this.generalView, allSavedElements, allDefaultElements );
+                            self.generalView = self.mergeUiLayout( uiLayoutObj.generalView, self.generalView, allSavedElements, allDefaultElements );
                         }
                     }
                 } else {
@@ -996,68 +997,69 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
                         $log.warn( "Error from server on uiLoad: ", result.message );
                     }
                 }
-                this.assignViewDataSources( this.generalView, this.CHDrawerView );
-                let combinedArrayOfAllSection = [ this.generalView, this.CHDrawerView ];
-                this.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
-                super.setHeaderInfo( this.chRecord, this.parentScope );
-                this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
-                if ( this.isFromChUIConfig ) {
-                    this.setIsStatusViewOnly( true );
-                    this.scope.letterHighest = '';
+                self.assignViewDataSources( self.generalView, self.CHDrawerView );
+                let combinedArrayOfAllSection = [ self.generalView, self.CHDrawerView ];
+                self.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
+                super.setHeaderInfo( self.chRecord, self.parentScope );
+                self.domain.allAttachmentBarSettings = self.getAllAttachmentBarSettings();
+                if ( self.isFromChUIConfig ) {
+                    self.setIsStatusViewOnly( true );
+                    self.scope.letterHighest = '';
                 } else {
-                    let userCanEdit = ( this.domain.userHasEditAccess && this.chRecord && this.chRecord.chStatus && !this.chData.recordAlreadyLocked
-                                            && this.domain.relatedChTypeAllowsEdit );
-                    this.canEditWithoutReverse = false;
-                    this.canEditThisStatus = false;
+                    let userCanEdit = ( self.domain.userHasEditAccess && self.userCanEditCauseCorrective() && self.chRecord
+                                            && self.chRecord.chStatus && !self.chData.recordAlreadyLocked
+                                            && self.domain.relatedChTypeAllowsEdit );
+                    self.canEditWithoutReverse = false;
+                    self.canEditThisStatus = false;
                     if ( userCanEdit ) {
-                        this.canEditThisStatus = ( this.chRecord.chStatus == "WCA" );
-                        if ( !this.canEditThisStatus ) {
-                            switch ( this.chRecord.chStatus ) {
+                        self.canEditThisStatus = ( self.chRecord.chStatus == "WCA" );
+                        if ( !self.canEditThisStatus ) {
+                            switch ( self.chRecord.chStatus ) {
                                 case "VD":
-                                    this.canEditWithoutReverse = false;
+                                    self.canEditWithoutReverse = false;
                                     break;
                                 default:
-                                    this.canEditWithoutReverse = ( this.chPwAdmin.alwEditWoRev == 'T' ) ? true : false;
+                                    self.canEditWithoutReverse = ( self.chPwAdmin.alwEditWoRev == 'T' ) ? true : false;
                             }
                         }
                     }
-                    if ( !userCanEdit || !this.canEditThisStatus || ( this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.chRecord.chWhoResp, this.enums.MODULE_NAME.CH ) ) ) {
-                        this.setScreenViewOnly();
+                    if ( !userCanEdit || !self.canEditThisStatus || ( self.userData.restrictSupplier && !self.isSameLoginIdOrValidApprGrpMember( self.userData.loginId, self.chRecord.chWhoResp, self.enums.MODULE_NAME.CH ) ) ) {
+                        self.setScreenViewOnly();
                     }
                 }
 
-                if (!this.canEditThisRecord(this.chRecord)) {
-                    this.setScreenViewOnly();
+                if (!self.canEditThisRecord(self.chRecord)) {
+                    self.setScreenViewOnly();
                 }
 
-                if (this.chRecord && this.chRecord.chsn > 0) {
-                    this.checkRecordLockStatus(this.chRecord.chsn).then( data => {
-                        if (!this.objectIsEmpty(data)) {
+                if (self.chRecord && self.chRecord.chsn > 0) {
+                    self.checkRecordLockStatus(self.chRecord.chsn).then( data => {
+                        if (!self.objectIsEmpty(data)) {
                             if (data.message) {
-                                this.warningMessage = this.getVariMessage(data.message);
+                                self.warningMessage = self.getVariMessage(data.message);
                                 angular.element('#warningMessChCause').modal('show');
-                            } else if ( data.isLocked && this.domain.lockedByOther) {
-                                this.setScreenViewOnly();
-                                if (data.lockedBy != this.userData.loginId) {
-                                    this.warningMessage = this.generateRecordLockInfoMessage(data);
+                            } else if ( data.isLocked && self.domain.lockedByOther) {
+                                self.setScreenViewOnly();
+                                if (data.lockedBy != self.userData.loginId) {
+                                    self.warningMessage = self.generateRecordLockInfoMessage(data);
                                     angular.element('#warningMessChCause').modal('show');
                                 }
                             } else {
-                                this.subscribeRecordLockUpdate(this.chRecord);
+                                self.subscribeRecordLockUpdate(self.chRecord);
                             }
                         }
                     });
                 }
-                this.enableDisableFields();
-                $('#causeDescription').attr('contenteditable', !this.lookUpUIElementById["causeDescription"].isReadOnly);
-                $('#correctiveActionDescription').attr('contenteditable', !this.lookUpUIElementById["correctiveActionDescription"].isReadOnly);
-                $('#preventiveActionDescription').attr('contenteditable', !this.lookUpUIElementById["preventiveActionDescription"].isReadOnly);
-                if ( this.isFromChUIConfig ) {
-                    this.uiConfigSetup(); //Only for ChType maintenance
+                self.enableDisableFields();
+                $('#causeDescription').attr('contenteditable', !self.lookUpUIElementById["causeDescription"].isReadOnly);
+                $('#correctiveActionDescription').attr('contenteditable', !self.lookUpUIElementById["correctiveActionDescription"].isReadOnly);
+                $('#preventiveActionDescription').attr('contenteditable', !self.lookUpUIElementById["preventiveActionDescription"].isReadOnly);
+                if ( self.isFromChUIConfig ) {
+                    self.uiConfigSetup(); //Only for ChType maintenance
                 } else {
-                    this.loadCustomElementsData( this.chLineItem.chLetter );
+                    self.loadCustomElementsData( self.chLineItem.chLetter );
                 }
-                // this.updateViews();
+                // self.updateViews();
             } );
         });
     }
@@ -1413,6 +1415,10 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
             }
             this.updatePreventiveActionDescription();
         }
+    }
+
+    userCanEditCauseCorrective() {
+        return this.userData.menuAccessMap.CHtsCause503 && this.userData.menuAccessMap.CHtsCause503.accessType == 'E';
     }
 }
 

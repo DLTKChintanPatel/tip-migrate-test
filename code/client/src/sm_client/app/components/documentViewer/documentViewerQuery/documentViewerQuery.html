@@ -28,7 +28,8 @@
                 <input class="form-control   input-sm" maxlength="30" ng-model="vm.dataObject.referenceDocument">
                 <div class="has-feedback">
                     <label for="dmType">{{vm.vari[0].DM_TYPE}}</label>
-                    <input class="form-control   input-sm" ng-model="vm.dataObject.dmType" maxlength="30" capitalize="true">
+                    <select ng-if="!vm.userData" ng-model="vm.dataObject.dmType" class="form-control current-query" ng-options="temp.id as temp.name for temp in vm.domain.dmTypes"></select>
+                    <input ng-if="vm.userData" class="form-control   input-sm" ng-model="vm.dataObject.dmType" maxlength="30" capitalize="true">
                     <span ng-if="vm.userData" ng-click="vm.openDmTypeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="has-feedback">
@@ -210,6 +211,7 @@
                 </div>
             </div>
             <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" >{{vm.vari[0].CANCEL}}</button>
                 <button type="button" class="btn btn-primary" ng-click="vm.businessUnitModalClickOk(vm.vari[0])">{{vm.vari[0].OK}}</button>
             </div>
         </div>

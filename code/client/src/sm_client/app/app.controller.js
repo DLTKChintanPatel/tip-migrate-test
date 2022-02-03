@@ -1,4 +1,4 @@
-// LINT_TAG 683DCE6CF1CA3AE08071B9A41DF465C53FCF6FD6C0F5B9891C819A985DF60AAA
+// LINT_TAG 6B3C62759B9445933313E0A34F45F885C322C9CE9CE28D0A553817E6253D805F
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2332,7 +2332,8 @@ class AppController extends ComponentController {
                                         "name":       lang.OPERATION_CODE,
                                         "url":        "app.operationcode.operationcodequery",
                                         "parentName": "app.operationcode",
-                                        "accessType": this.userData && this.userData.menuAccessMap.SFEfrmGOperation828 ? this.userData.menuAccessMap.SFEfrmGOperation828.accessType : "N"
+                                        "accessType": this.userData && this.userData.menuAccessMap.SFEfrmGOperation828 ? this.userData.menuAccessMap.SFEfrmGOperation828.accessType : "N",
+                                        "module":     "SFE"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('SFEfrmSnSpecInstruct828'),
@@ -2421,7 +2422,8 @@ class AppController extends ComponentController {
                                         "name":       lang.WORK_ORDER,
                                         "url":        "app.masterdata.mdworkorder.woquery",
                                         "parentName": "app.masterdata.mdworkorder",
-                                        "accessType": this.userData && this.userData.menuAccessMap.SFEfrmGWorkOrders822 ? this.userData.menuAccessMap.SFEfrmGWorkOrders822.accessType : "N"
+                                        "accessType": this.userData && this.userData.menuAccessMap.SFEfrmGWorkOrders822 ? this.userData.menuAccessMap.SFEfrmGWorkOrders822.accessType : "N",
+                                        "module":     "SFE"
                                     }
                                 ]
                             }
@@ -2919,7 +2921,7 @@ class AppController extends ComponentController {
                                     "name":       lang.VIEW_ALLOCATIONS,
                                     "url":        "app.viewallocations.viewallocationslist",
                                     "parentName": "app.viewallocations",
-                                    "accessType": this.userData && this.userData.menuAccessMap.TCMfrmViewAllocations998 ? this.userData.menuAccessMap.TCMfrmMaterialAllocation998.accessType : "N"
+                                    "accessType": this.getUserAccessTypeValue('TCMfrmViewAllocations998')
                                 },
                                 {
                                     "isVisible":  this.userCanViewPage('TCMfrmViewTransactions998'),
@@ -5804,7 +5806,8 @@ class AppController extends ComponentController {
                                         "name":       lang.OPERATION_CODE,
                                         "url":        "app.operationcode.operationcodequery",
                                         "parentName": "app.operationcode",
-                                        "accessType": this.userData && this.userData.menuAccessMap.MDfrmOperation953 ? this.userData.menuAccessMap.MDfrmOperation953.accessType : "N"
+                                        "accessType": this.userData && this.userData.menuAccessMap.MDfrmOperation953 ? this.userData.menuAccessMap.MDfrmOperation953.accessType : "N",
+                                        "module":     "MD"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('MDfrmProject953'),
@@ -5853,7 +5856,8 @@ class AppController extends ComponentController {
                                         "name":       lang.WORK_ORDER,
                                         "url":        "app.masterdata.mdworkorder.woquery",
                                         "parentName": "app.masterdata.mdworkorder",
-                                        "accessType": this.userData && this.userData.menuAccessMap.MDfrmWorkOrder953 ? this.userData.menuAccessMap.MDfrmWorkOrder953.accessType : "N"
+                                        "accessType": this.userData && this.userData.menuAccessMap.MDfrmWorkOrder953 ? this.userData.menuAccessMap.MDfrmWorkOrder953.accessType : "N",
+                                        "module":     "MD"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('MDfrmWorkOrderType953'),

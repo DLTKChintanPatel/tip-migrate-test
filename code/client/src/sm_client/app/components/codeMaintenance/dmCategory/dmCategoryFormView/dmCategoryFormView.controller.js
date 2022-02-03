@@ -1,4 +1,4 @@
-// LINT_TAG 25E56D2DB1B411EFE5890683428E8AC3AEAB4787AA67D9D780EA0D9AC199B6A5
+// LINT_TAG DAD8D010DD501A384F9D5F63AEC46E3F4C057C493F6C2AA6A3FE33324FA74BC4
 'use strict';
 import $log from 'hlog';
 import DMCategoryController from './../dmCategory.controller';
@@ -503,6 +503,8 @@ class DMCategoryFormViewController extends DMCategoryController {
             //Focus current row
             this.currentRecordIndex = e.rowIndex;
             self.selectRow(e.data);
+            self.customEditField.approvalGroup = e.data.approvalGroup;
+            self.oldDataForCancel = angular.copy(e.data);
 
             //On double click enable, editing, check if its eligible to edit
             if (self.isReadOnly(self.domain.currentSelectedRecord)) {
@@ -580,7 +582,17 @@ class DMCategoryFormViewController extends DMCategoryController {
             this.setApprovalsEditModeBtnState();
         }, 0);
         let datagrid = getGridInstance(this.gridParameters.containerName);
-        datagrid.addRow();
+        const row = {
+            "dmCategory":        null,
+            "businessUnit":      null,
+            "dmCatToAprovalsPk": null,
+            "approvalGroup":     null,
+            "asmntOrder":        null,
+            "approvals":         'T',
+            "notification":      'T'
+        };
+        // datagrid.addRow();
+        this.gridData.push(row);
     }
 
     cancelChange() {
@@ -620,6 +632,8 @@ class DMCategoryFormViewController extends DMCategoryController {
                     .fail(() => {
                         datagrid.editRow(this.currentRecordIndex);
                     });
+            } else {
+                that.saveAprovalRecord(this.customEditField);
             }
         });
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 7D5F36C734B085E188BB7019BF8AC854EE52CB9A1AFECE5EF79FD48F49A3A435
+// LINT_TAG D656A007C3C52AC188F934FC86B722FB6A788F2098D6E040F5CA18FF3E8ABA3D
 'use strict';
 import $log from 'hlog';
 import chReportsController from '../chReports.controller';
@@ -132,8 +132,13 @@ class chParetoController extends chReportsController {
     triggerReport() {
         let res = this.validate();
         if (res.success) {
-            this.updateMRUs();
-            this.doReportDownload();
+            this.validateChNumber()
+                .then(pass => {
+                    if (pass) {
+                        this.updateMRUs();
+                        this.doReportDownload();
+                    }
+                });
         } else {
             let warningMessage = res.messages.join("\n");
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -170,24 +175,29 @@ class chParetoController extends chReportsController {
             let params = {};
             params.chnumber = this.chNumber;
             params.businessUnit = this.userData.businessUnit;
-            this.chParetoService.checkChIdentification(params).then( data => {
+            return this.chParetoService.checkChIdentification(params).then( data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
                 } else {
                     if (!data.success) {
                         let message = this.vari[0].CH_NUMBER_NOT_VALID;
                         message = message.replace("%1%", this.chNumber);
                         this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         this.chNumber = null;
+                        return false;
                     } else {
                         this.showChNumberRead = false;
+                        return true;
                     }
                 }
             });
         }
+        return Promise.resolve(true);
     }
 
     doReportDownload() {
+        this.populateDateFromAndTo();
         let params = {};
         params.reportOption = this.reportOption;
         params.chTypeList = this.chType;
@@ -203,6 +213,11 @@ class chParetoController extends chReportsController {
         params.statusList = this.status;
         params.showSql = this.showSql;
         downloadFileFromServer('PUT', 'ch/getParetoReport', params);
+    }
+
+    populateDateFromAndTo() {
+        this.fromDate = this.fromDate ? this.fromDate : this.toDate;
+        this.toDate = this.toDate ? this.toDate : this.fromDate;
     }
 
     updateMRUs () {

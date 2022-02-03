@@ -1,4 +1,4 @@
-// LINT_TAG 566B4FF2EC49C9F2A11910FEF053C4EC31D75F19817E29505BA3993A8EC42DC1
+// LINT_TAG 7492C910D0BA3C653F9584A78AE76B77A359F6BF95ECD20EDF529790674BEF7C
 'use strict';
 import $log from 'hlog';
 import chReportsController from '../chReports.controller';
@@ -131,8 +131,13 @@ class chListingController extends chReportsController {
     triggerReport() {
         let res = this.validate();
         if (res.success) {
-            this.updateMRUs();
-            this.doReportDownload();
+            this.validateChNumber()
+                .then(pass => {
+                    if (pass) {
+                        this.updateMRUs();
+                        this.doReportDownload();
+                    }
+                });
         } else {
             let warningMessage = res.messages.join("\n");
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -169,24 +174,29 @@ class chListingController extends chReportsController {
             let params = {};
             params.chnumber = this.chNumber;
             params.businessUnit = this.userData.businessUnit;
-            this.chListingService.checkChIdentification(params).then( data => {
+            return this.chListingService.checkChIdentification(params).then( data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
                 } else {
                     if (!data.success) {
                         let message = this.vari[0].CH_NUMBER_NOT_VALID;
                         message = message.replace("%1%", this.chNumber);
                         this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         this.chNumber = null;
+                        return false;
                     } else {
                         this.showChNumberRead = false;
+                        return true;
                     }
                 }
             });
         }
+        return Promise.resolve(true);
     }
 
     doReportDownload() {
+        this.populateDateFromAndTo();
         let params = {};
         params.chTypeList = this.chType;
         params.groupBy = this.groupBy;
@@ -201,6 +211,10 @@ class chListingController extends chReportsController {
         params.statusList = this.status;
         params.showSql = this.showSql;
         downloadFileFromServer('PUT', 'ch/getListingReport', params);
+    }
+    populateDateFromAndTo() {
+        this.fromDate = this.fromDate ? this.fromDate : this.toDate;
+        this.toDate = this.toDate ? this.toDate : this.fromDate;
     }
 
     updateMRUs () {

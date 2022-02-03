@@ -1,4 +1,4 @@
-// LINT_TAG 8E6F4C436D3C3EE935E43CE7DCBA9DE8D7A07B829E9DF634464D8D3ED04CE3D3
+// LINT_TAG 9A25346F7BA05B734D683A57C9A88A86BE99B054FCDDD12F727919550ED9F008
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -52,6 +52,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         $scope.$on( 'CANCEL_DATA', function () {
             self.cancelChanges();
         } );
+
         $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
             if (!self.domain.saveDataDisable) {
                 event.preventDefault();
@@ -212,8 +213,6 @@ class OperationCustomDataCaptureController extends OperationCodeController {
     saveOperationData() {
         if (this.operationRecord && this.operationRecord.operationCode) {
             if (!this.objectIsEmpty(this.domain.currentSelectedOperationRecord) && !!this.domain.currentSelectedOperationRecord.businessUnit) {
-                this.operationRecord.commonOperation = this.operationRecord.commonOperation == false ? "F" : "T";
-                this.operationRecord.cloneAssociatedSpecInst = this.operationRecord.cloneAssociatedSpecInst == false ? "F" : "T";
                 this.operationRecord.reqSfeWitness = this.operationRecord.reqSfeWitness ? this.operationRecord.reqSfeWitness : "N";
                 this.operationRecord.allowEditPieceLevelData = this.operationRecord.allowEditPieceLevelData == true ? "T" : "F";
                 this.operationRecord.operationCode = this.operationRecord.operationCode.toUpperCase();
@@ -234,8 +233,6 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                         angular.element("#operationCustomDataCaptureWarningModal").modal("show");
                     } else {
                         this.operationRecord = data.operationRecord;
-                        this.operationRecord.commonOperation = data.operationRecord.commonOperation == 'T' ? true : false;
-                        this.operationRecord.cloneAssociatedSpecInst = data.operationRecord.cloneAssociatedSpecInst == 'T' ? true : false;
                         this.operationRecord.allowEditPieceLevelData = data.operationRecord.allowEditPieceLevelData == 'T' ? true : false;
                         this.dateModified = this.operationRecord.dateModified ? this.dateToFrmtDateDetailedWithoutAmPm(this.operationRecord.dateModified) : null;
                         this.requiredToolsList = data.requiredToolsList;

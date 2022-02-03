@@ -1,4 +1,4 @@
-// LINT_TAG F8B769580826EFA55C3C0F29626ED33426B56B47F5AA5CE87B152A728D9FDED2
+// LINT_TAG D2E2BE93321376352CFDF1D7D08636EF3BC6D56358DD91A5198999BEB74F587C
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -75,8 +75,8 @@ class DataSegmentQueryController extends DataSegmentController {
         this.domain.deleteDisable = true;
         this.domain.createNewDisable = false;
         this.domain.saveDataDisable = true;
-        this.domain.active = this.domain.active == false ? false : true;
-        this.domain.usingChildren = this.domain.usingChildren == true ? true : false;
+        this.domain.active = true;
+        this.domain.usingChildren = false;
     }
 
     filterSegmentTypeList() {

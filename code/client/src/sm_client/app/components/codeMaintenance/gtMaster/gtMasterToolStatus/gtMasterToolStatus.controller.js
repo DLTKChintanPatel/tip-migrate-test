@@ -1,4 +1,4 @@
-// LINT_TAG E4966742846DF5A2A1B4B11660355CC9FA45A0656F1ED46B67886E737301BA1A
+// LINT_TAG 247FF1DBFA88559F70E3EAD640623874EB6187F03F696799096BF94F749BB636
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -27,6 +27,7 @@ class GTMasterToolStatusController extends GTMasterController {
         this.priorityList = [ 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 ];
         this.findFormLoaded = {};
         this.currentScreenName = 'gtMasterToolStatus';
+        this.tabViewOnly = !this.doesUserHaveEditAccessOnTab("GTtsToolStatus232");
         let self = this;
 
         if (this.$state.current.name.includes('gttypeuiconfig')) {
@@ -512,7 +513,7 @@ class GTMasterToolStatusController extends GTMasterController {
             //this.setIsStatusViewOnly(true);
             this.setScreenViewOnly();
         } else {
-            if (this.domain.viewOnly || this.domain.isGtMasterRecReadOnly) {
+            if (this.tabViewOnly || this.domain.isGtMasterRecReadOnly) {
                 this.setScreenViewOnly();
             }
         }
@@ -523,7 +524,7 @@ class GTMasterToolStatusController extends GTMasterController {
         if (readOnlyValue == 'T' || this.getIsStatusViewOnly()) {
             this.lookUpUIElementById[element].isReadOnly = true;
         } else {
-            this.lookUpUIElementById[element].isReadOnly = this.domain.viewOnly;
+            this.lookUpUIElementById[element].isReadOnly = this.tabViewOnly;
         }
         this.lookUpUIElementById[element].validationType = validateValue;
         this.lookUpUIElementById[element].isLocked = readOnlyValue == 'T' ? true : false;

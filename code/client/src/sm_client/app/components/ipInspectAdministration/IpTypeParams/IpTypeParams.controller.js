@@ -1,4 +1,4 @@
-// LINT_TAG D5C9FA4B7870D9D3E75EA96BEA240D90167F30C3C551C30D6286F9DFFB052B37
+// LINT_TAG E7902F795E6162F30EA0A10FD3CC41CE9D7EFD1815BC2DEB62FC49C11DB4B8F2
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -131,6 +131,14 @@ class IpTypeParamsController extends ComponentController {
         cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             this.resetFlags();
             this.domain.selectedListRow = angular.copy(this.domain.originalRecord);
+            let rowIndex = this.domain.currentGridResults.findIndex(row => row.ipTypePk == this.domain.selectedListRow.ipTypePk);
+            if (rowIndex > -1) {
+                this.domain.currentGridResults[rowIndex] = this.domain.selectedListRow;
+            }
+            rowIndex = this.domain.ipTypeParamsGridData.findIndex(row => row.ipTypePk == this.domain.selectedListRow.ipTypePk);
+            if (rowIndex > -1) {
+                this.domain.ipTypeParamsGridData[rowIndex] = this.domain.selectedListRow;
+            }
             this.domain.localizationService.cancelChanges();
             this.ipTypeParamsScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
             this.ipTypeParamsScope.$broadcast( 'RECORD_CHANGED_CHILD' );
@@ -525,6 +533,14 @@ class IpTypeParamsController extends ComponentController {
 
     showWarningMessage(msg) {
         return this.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
+
+    allowPrev() {
+        return this.domain.currentGridResults && this.domain.currentGridResults.length && this.domain.currentIpTypeParamsRecordIndex > 0;
+    }
+
+    allowNext() {
+        return this.domain.currentGridResults && this.domain.currentGridResults.length && this.domain.currentIpTypeParamsRecordIndex < this.domain.currentGridResults.length - 1;
     }
 }
 

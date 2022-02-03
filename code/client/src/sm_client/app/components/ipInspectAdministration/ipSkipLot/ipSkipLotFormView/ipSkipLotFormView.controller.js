@@ -1,4 +1,4 @@
-// LINT_TAG 9EBE25327241F26A836A59092B3A7BA3A29838E99FE37D811934267559A1AD37
+// LINT_TAG CDC3F6CCFDFE917A8F85CAF61EB1878701E5B6A72F669BEB213CEA2CC07BBA18
 'use strict';
 import $log from 'hlog';
 import IpSkipLotController from '../IpSkipLot.controller';
@@ -93,7 +93,7 @@ class IpSkipLotFormViewController extends IpSkipLotController {
         let message = '';
 
         if (record) {
-            if (this.isNullOrEmpty(record.partNumber) && this.isNullOrEmpty(record.partGroup)) {
+            if ((this.isNullOrEmpty(record.partNumber) || this.isNullOrEmpty(record.operationCode)) && this.isNullOrEmpty(record.partGroup)) {
                 message = this.getVariMessage('YOU_MUST_ENTER_PART_NUMBER_PART_REVISION_OPERATION_OR_PART_GROUP_TO_CONTINUE');
                 valid = false;
             } else if (this.isNullOrUndefined(record.lotsSkipped)) {

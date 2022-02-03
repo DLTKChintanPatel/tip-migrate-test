@@ -1,4 +1,4 @@
-// LINT_TAG 1544A2B676F8BD5D452D8D5557B0253B5314986C9EC21FE38BC6B71DE27A228C
+// LINT_TAG 5122343D708422B20A2F8334287B7421EDEA00A5413B018F81E104891900B336
 'use strict';
 import $log from 'hlog';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller';
@@ -240,7 +240,7 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
                     "paginate": false,
                     "pageSize": 8
                 });
-                this.domain.currentGridResults = this.domain.mapSource.store()._array.slice();
+                this.domain.currentGridResults = this.mapSource.store()._array.slice();
                 this.timeout(() => {
                     this.loadPivotGrid = true;
                     this.setPivotGridConfig();

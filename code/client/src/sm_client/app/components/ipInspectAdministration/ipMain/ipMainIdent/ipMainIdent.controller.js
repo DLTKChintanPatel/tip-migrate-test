@@ -1,4 +1,4 @@
-// LINT_TAG 486D6CA68CA2BA6610EBC96B405B170E7A037649C4F0F99BB6A733EA825240EC
+// LINT_TAG 4265C7A8DDA5DC510535705C57171A92CA03C3E67A64E5872C6FA0D3BCA4490
 'use strict';
 
 import $log from 'hlog';
@@ -694,19 +694,18 @@ class IpMainIdentController extends IpMainController {
             return;
         }
 
-        this.domain.inspectDetails.ipRec.orderDate = this.dateToFrmtDate(this.domain.inspectDetails.ipRec.orderDate);
-        this.domain.inspectDetails.ipRec.dueDate = this.dateToFrmtDate(this.domain.inspectDetails.ipRec.dueDate);
-        this.domain.inspectDetails.ipRec.dateInsp = this.dateToFrmtDate(this.domain.inspectDetails.ipRec.dateInsp);
-        this.domain.inspectDetails.ipRec.dateCompleted = this.dateToFrmtDate(this.domain.inspectDetails.ipRec.dateCompleted);
-
         let params = {
-            "ipRec":           this.domain.inspectDetails.ipRec,
-            "serialList":      this.domain.inspectDetails.serialList,
-            "processCodeList": this.domain.inspectDetails.processCodeRel.map(obj => obj.processCode),
-            "updateComment":   (this.domain.createIP || this.domain.origDetails.ipRec.comments != this.domain.inspectDetails.ipRec.comments),
+            "ipRec":                this.domain.inspectDetails.ipRec,
+            "serialList":           this.domain.inspectDetails.serialList,
+            "processCodeList":      this.domain.inspectDetails.processCodeRel.map(obj => obj.processCode),
+            "updateComment":        (this.domain.createIP || this.domain.origDetails.ipRec.comments != this.domain.inspectDetails.ipRec.comments),
             "userAcceptedWarnings": this.domain.inspectDetails.userAcceptedWarnings,
             "isFromIpMaintainance": true
         };
+        params.ipRec.orderDate = this.dateToFrmtDate(this.domain.inspectDetails.ipRec.orderDate);
+        params.ipRec.dueDate = this.dateToFrmtDate(this.domain.inspectDetails.ipRec.dueDate);
+        params.ipRec.dateInsp = this.dateToFrmtDate(this.domain.inspectDetails.ipRec.dateInsp);
+        params.ipRec.dateCompleted = this.dateToFrmtDate(this.domain.inspectDetails.ipRec.dateCompleted);
         this.ipIdentService.saveIpIdent(params, this.domain.createIP).then(data => {
             if (data.message) {
                 if (data.message == "DUPLICATE_WARNING") {
@@ -739,6 +738,10 @@ class IpMainIdentController extends IpMainController {
                 }
             } else {
                 this.domain.inspectDetails = data;
+                this.domain.inspectDetails.ipRec.orderDate = this.frmtDateToDate(this.domain.inspectDetails.ipRec.orderDate);
+                this.domain.inspectDetails.ipRec.dueDate = this.frmtDateToDate(this.domain.inspectDetails.ipRec.dueDate);
+                this.domain.inspectDetails.ipRec.dateInsp = this.frmtDateToDate(this.domain.inspectDetails.ipRec.dateInsp);
+                this.domain.inspectDetails.ipRec.dateCompleted = this.frmtDateToDate(this.domain.inspectDetails.ipRec.dateCompleted);
                 angular.copy(this.domain.inspectDetails, this.domain.origDetails);
                 if (this.domain.createIP) {
                     this.updateOrAddInGrid();
@@ -838,7 +841,7 @@ class IpMainIdentController extends IpMainController {
                 "elementType":       "input",
                 "displayLabelID":    "PART_DESCRIPTION",
                 "isVisible":         true,
-                "isReadOnly":        false,
+                "isReadOnly":        true,
                 "isRequired":        false,
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.inspectDetails.ipRec",
@@ -1237,7 +1240,7 @@ class IpMainIdentController extends IpMainController {
             },
             {
                 "id":                "stepOrder",
-                "elementType":       "input",
+                "elementType":       "number",
                 "displayLabelID":    "STEP_ORDER",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -1246,11 +1249,13 @@ class IpMainIdentController extends IpMainController {
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "stepOrder",
                 "ngChangeEventName": "valChanged",
-                "helpdoc_key":       "STEP_ORDER_SUB_STEP_ORDER"
+                "helpdoc_key":       "STEP_ORDER_SUB_STEP_ORDER",
+                "numMaxValue":       9999999999,
+                "numMinValue":       -9999999999
             },
             {
                 "id":                "stepOrderSub",
-                "elementType":       "input",
+                "elementType":       "number",
                 "displayLabelID":    "SUB_STEP_ORDER",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -1259,7 +1264,9 @@ class IpMainIdentController extends IpMainController {
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "stepOrderSub",
                 "ngChangeEventName": "valChanged",
-                "helpdoc_key":       "STEP_ORDER_SUB_STEP_ORDER"
+                "helpdoc_key":       "STEP_ORDER_SUB_STEP_ORDER",
+                "numMaxValue":       9999999999,
+                "numMinValue":       -9999999999
             },
             {
                 "id":                "programCode",
@@ -1652,8 +1659,6 @@ class IpMainIdentController extends IpMainController {
             this.myType = this.getIPType(this.domain.inspectDetails.ipRec.typeCode);
             if (this.myType && this.myType.defaultManProcRefToWo === 'T') {
                 this.domain.inspectDetails.ipRec.mfgProcessRef = this.domain.inspectDetails.ipRec.workOrder;
-            } else {
-                this.domain.inspectDetails.ipRec.mfgProcessRef = "";
             }
         }
     }
@@ -1661,7 +1666,7 @@ class IpMainIdentController extends IpMainController {
     setLookupObj(val) {
         this.domain.lookupObj = val;
     }
-    
+
     workOrderChanged() {
         this.workOrderModified = true;
         this.domain.recordEdited = true;
@@ -1672,7 +1677,7 @@ class IpMainIdentController extends IpMainController {
         let ipType = this.getIPType(this.domain.inspectDetails.ipRec.typeCode);
         if (this.domain.inspectDetails.ipRec.workOrder && this.workOrderModified) {
             let params = {
-                "workOrder": this.domain.inspectDetails.ipRec.workOrder,
+                "workOrder":    this.domain.inspectDetails.ipRec.workOrder,
                 "businessUnit": this.userData.businessUnit
             };
             this.dataService.getWorkOrder(params).then(data => {

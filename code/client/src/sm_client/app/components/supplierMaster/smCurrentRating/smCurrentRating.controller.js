@@ -1,4 +1,4 @@
-// LINT_TAG 90C83A0311701627504F93027D560D16D64E331BA49C61E7CCAF33B348C4444A
+// LINT_TAG 9A9FB73B94538C89526FB3321F442DA2A7483EB2BA907B786E435C6F84544DB7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -743,7 +743,8 @@ class SmCurrentRatingController extends SupplierMasterController {
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if (this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V") {
+        let accessType = lodash.get(this, 'userData.menuAccessMap.SRfrmSupplier3.accessType');
+        if (accessType == "V") {
             this.setScreenViewOnly();
         }
     }

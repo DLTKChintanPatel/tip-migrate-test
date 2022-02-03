@@ -1,7 +1,7 @@
 // LINT_TAG D3DABC7B82E72C83B2610BDE054487335D8AC2760CFD2FB889164A277316BD2B
 'use strict';
 import $log from 'hlog';
-import ComponentController from '../../components.controller';
+import ComponentController, {registerEventToFocusBackModalOnceFrontModalHide} from '../../components.controller';
 import GridController from '../../grid/grid.controller';
 import { getGridInstance, gridDoubleClick } from '../../grid/grid.controller';
 import { openProjectFindForm } from '../projectFindForm/projectFindForm.controller';
@@ -554,6 +554,10 @@ export function openWorkOrderFindForm ( pageScope, context, traceMethod, forcedP
     woff.fromScreen = fromScreen;
     angular.element( '#WorkOrderFind' ).modal('show');
     angular.element( '#fwoQueryTab' ).trigger( 'click' );
+}
+
+export function focusBackModalWhenWorkOrderFindFormHide() {
+    registerEventToFocusBackModalOnceFrontModalHide("#WorkOrderFind");
 }
 
 export default WorkOrderFindFormController;

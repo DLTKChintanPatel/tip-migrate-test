@@ -1,8 +1,9 @@
-// LINT_TAG AAF9040E5D41ADA1310510ED990D681F8D4394F9C7CA7F1A7D148CCC213BC832
+// LINT_TAG 4B30A36EB845621D9564BCD979E85B3586B0DCA730FE05B397AD85D307DA2C57
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
+import lodash from 'lodash';
 
 class AmTypeController extends ComponentController {
     constructor(name, amTypeService, dataService, $state, amTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -19,12 +20,7 @@ class AmTypeController extends ComponentController {
         }
 
         this.domain.allAttachmentBarSettings = [];
-
-        if (this.userData && this.userData.menuAccessMap && this.userData.menuAccessMap.AMfrmAmType472 && this.userData.menuAccessMap.AMfrmAmType472.accessType && this.domain.currentSelectedRecord && (this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit)) {
-            this.isScreenReadOnly = this.userData.menuAccessMap.AMfrmAmType472.accessType == 'E' ? false : true;
-        } else {
-            this.isScreenReadOnly = true;
-        }
+        this.setScreenAccess();
         this.domain.isScreenReadOnly = this.isScreenReadOnly;
 
         let self = this;
@@ -57,10 +53,12 @@ class AmTypeController extends ComponentController {
     }
 
     setScreenAccess() {
-        if (this.userData && this.userData.menuAccessMap && this.userData.menuAccessMap.AMfrmAmType472 && this.userData.menuAccessMap.AMfrmAmType472.accessType && this.domain.currentSelectedRecord && (this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit)) {
-            this.isScreenReadOnly = this.userData.menuAccessMap.AMfrmAmType472.accessType == 'E' ? false : true;
-        } else {
+        let menuItemAccess = lodash.get(this, "userData.menuAccessMap.AMfrmAmType472.accessType", "N");
+        let currentSelectedRecordBu = lodash.get(this, "domain.currentSelectedRecord.businessUnit", null);
+        if (menuItemAccess != "E" || this.domain.showHistory || (currentSelectedRecordBu && currentSelectedRecordBu != this.userData.businessUnit)) {
             this.isScreenReadOnly = true;
+        } else {
+            this.isScreenReadOnly = false;
         }
     }
 
@@ -102,14 +100,27 @@ class AmTypeController extends ComponentController {
         }
     }
 
-    updateSaveAmTypeRecord() {
+    validateAmTypeRecordUpdate() {
+        let auditTypeCode = lodash.get(this, "domain.currentSelectedRecord.auditTypeCode", null);
+        if (this.isNullOrEmpty(auditTypeCode)) {
+            this.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_AN_AUDIT_TYPE_CODE_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+        return true;
+    }
+
+    updateSaveAmTypeRecord(useHist) {
+        if (!this.validateAmTypeRecordUpdate()) {
+            return;
+        }
         saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             const params = {
                 "amType":         this.domain.currentSelectedRecord,
                 "isDeleting":     false,
                 "businessUnit":   this.userData.businessUnit,
                 "memoText":       this.domain.memoText,
-                "memoTextEdited": this.domain.memoTextEdited
+                "memoTextEdited": this.domain.memoTextEdited,
+                "histReactivate": useHist
             };
 
             return this.amTypeService
@@ -127,19 +138,18 @@ class AmTypeController extends ComponentController {
                         if (this.domain.newRecord) {
                             this.domain.amTypeGridData = this.domain.amTypeGridData.filter(row => row.amTypePk > 0);
                             this.domain.amTypeGridData.push(data.amType);
-                            this.domain.amTypeGridOriginalData = angular.copy(this.amTypeGridData);
+                            this.domain.amTypeGridOriginalData = lodash.cloneDeep(this.domain.amTypeGridData);
                             this.domain.amTypeGridResults.push(data.amType);
                             this.domain.currentRecordIndex = this.domain.amTypeGridResults.length - 1;
-                            this.domain.currentSelectedRecord = data.amType;
                         } else {
                             let index = this.domain.amTypeGridData.indexOf(this.domain.currentSelectedRecord);
                             if (index != -1) {
                                 this.domain.amTypeGridData[index] = data.amType;
                             }
                             this.domain.amTypeGridResults[this.domain.currentRecordIndex] = data.amType;
-                            this.domain.amTypeGridOriginalData = angular.copy(this.amTypeGridData);
-                            this.domain.currentSelectedRecord = data.amType;
+                            this.domain.amTypeGridOriginalData = lodash.cloneDeep(this.domain.amTypeGridData);
                         }
+                        this.setRecord(data.amType);
                         this.Scope.$broadcast('SAVE_CONFIGURATION');
                         this.domain.clearFlags();
                     }
@@ -160,7 +170,7 @@ class AmTypeController extends ComponentController {
                 this.deleteAmTypeRecord();
                 break;
             case this.vari[0].USE_AM_TYPE_HISTORY:
-                this.reactivateAmTypeRecord();
+                this.updateSaveAmTypeRecord("true");
                 break;
         }
     }
@@ -185,7 +195,7 @@ class AmTypeController extends ComponentController {
                     this.domain.amTypeGridResults.splice(this.domain.amTypeGridResults.indexOf(this.domain.currentSelectedRecord), 1);
                     if (this.domain.amTypeGridResults.length) {
                         this.domain.currentRecordIndex = 0;
-                        this.domain.currentSelectedRecord = this.domain.amTypeGridResults[0];
+                        this.setRecord(this.domain.amTypeGridResults[0]);
                     }
                     this.domain.clearFlags();
                     this.$state.go('app.amtype.amtypelist');
@@ -193,34 +203,9 @@ class AmTypeController extends ComponentController {
             });
     }
 
-    reactivateAmTypeRecord() {
-        const params = {
-            "amType":         this.domain.currentSelectedRecord,
-            "histReactivate": true,
-            "businessUnit":   this.userData.businessUnit,
-            "memoText":       this.domain.memoText,
-            "memoTextEdited": this.domain.memoTextEdited
-        };
-
-        return this.amTypeService
-            .updateSaveAmTypeRecord(params)
-            .then(data => {
-                if (data.message) {
-                    this.warningMessage = this.vari[0][data.message] || data.message;
-                    angular.element('#amTypeWarningModal').modal('show');
-                } else {
-                    this.domain.amTypeGridData.push(data.amType);
-                    this.domain.amTypeGridOriginalData = angular.copy(this.amTypeGridData);
-                    this.domain.amTypeGridResults.push(data.amType);
-                    this.domain.currentRecordIndex = this.domain.amTypeGridResults.length - 1;
-                    this.domain.currentSelectedRecord = data.amType;
-                    this.domain.clearFlags();
-                }
-            });
-    }
-
     cancelChanges() {
         cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.domain.currentRecordIndex = this.domain.newRecord ? this.domain.previouslySelectedRecordIndex : this.domain.currentRecordIndex;
             this.domain.clearFlags();
             this.domain.amTypeGridData = angular.copy(this.domain.amTypeGridOriginalData);
             this.domain.localizationService.cancelChanges();
@@ -298,9 +283,13 @@ class AmTypeController extends ComponentController {
 
         this.domain.amTypeGridData.push(newAuditType);
         this.domain.currentSelectedRecord = newAuditType;
+        this.domain.previouslySelectedRecordIndex = this.domain.currentRecordIndex;
         this.domain.currentRecordIndex = this.domain.amTypeGridData.length - 1;
+        this.setScreenAccess();
+        this.domain.isScreenReadOnly = this.isScreenReadOnly;
         this.dataChanged();
         this.$state.go('app.amtype.amtypeactivation');
+        this.domain.isScreenReadOnly = false;
     }
 
     dataChanged() {
@@ -310,6 +299,8 @@ class AmTypeController extends ComponentController {
 
     toggleHistory() {
         this.domain.showHistory = !this.domain.showHistory;
+        this.setScreenAccess();
+        this.domain.isScreenReadOnly = this.isScreenReadOnly;
         this.loadAuditTypeListGridData().then(() => {
             this.Scope.$broadcast('AM_SHOW_HISTORY_CHANGED');
         });
@@ -325,7 +316,7 @@ class AmTypeController extends ComponentController {
         } else {
             const params = {
                 "auditTypeCode": this.domain.currentSelectedRecord.auditTypeCode,
-                "businessUnit":  this.userData.businessUnit
+                "businessUnit":  this.domain.currentSelectedRecord.businessUnit
             };
             dataPromise = this.amTypeService.getAuditTypeHistory(params);
         }
@@ -337,14 +328,15 @@ class AmTypeController extends ComponentController {
             } else {
                 if (data.amTypes && data.amTypes.length > 0) {
                     this.domain.amTypeGridData = data.amTypes;
-                    this.domain.currentSelectedRecord = this.domain.amTypeGridData[0];
                     this.domain.currentRecordIndex = 0;
+                    this.setRecord(this.domain.amTypeGridData[0]);
                 } else {
                     this.domain.amTypeGridData = [];
                     this.domain.currentSelectedRecord = {};
                     this.domain.currentRecordIndex = -1;
                 }
-                this.domain.amTypeGridOriginalData = angular.copy(this.domain.amTypeGridData);
+                this.domain.amTypeGridOriginalData = lodash.cloneDeep(this.domain.amTypeGridData);
+                this.domain.amTypeGridResults = lodash.cloneDeep(this.domain.amTypeGridData);
                 this.domain.firstLoad = true;
             }
         });
@@ -366,7 +358,7 @@ class AmTypeController extends ComponentController {
                         this.domain.saveDataWarningModalActive = true;
                         this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK)
                             .then(() => this.domain.saveDataWarningModalActive = false);
-                }
+                    }
                 }
                 doLogout = false;
 
@@ -387,10 +379,28 @@ class AmTypeController extends ComponentController {
 
     isLanguageEdited() {
         return this.domain.localizationService.edited;
-}
+    }
 
     showWarningMessage(msg) {
         return this.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
+
+    disablePrevRecord() {
+        return this.domain.currentRecordIndex == 0 || this.domain.amTypeGridResults.length == 0;
+    }
+
+    disableNextRecord() {
+        return this.domain.currentRecordIndex == this.domain.amTypeGridResults.length - 1 || this.domain.amTypeGridResults.length == 0;
+    }
+
+    softWarningMessageClickNo() {
+        switch ( this.warningYesNoMessage ) {
+            case this.vari[0].USE_AM_TYPE_HISTORY:
+                this.updateSaveAmTypeRecord("false");
+                break;
+            default:
+                break;
+        }
     }
 }
 

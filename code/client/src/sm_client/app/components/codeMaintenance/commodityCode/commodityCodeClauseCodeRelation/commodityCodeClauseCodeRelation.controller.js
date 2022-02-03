@@ -1,10 +1,10 @@
-// LINT_TAG 90B72021A257CD3150EF3BFB7D985E6370CE8F312402F82057415698EC88AE9E
+// LINT_TAG C84D8ABD1B25EC632BDD4228A3610C7D174BBABF7240E188E6416B9CE9FAD493
 'use strict';
 import $log from 'hlog';
 import CommodityCodeController from '../commodityCode.controller';
 import GridController from '../../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring, gridGetRowIndexByKey, gridDeleteRow } from '../../../grid/grid.controller';
-
+import lodash from 'lodash';
 class CommodityCodeClauseCodeRelationController extends CommodityCodeController {
     constructor(commodityCodeClauseCodeRelationService, dataService, $state, commoditycodedomain, $stateParams, $q, $scope, $compile, $location, $timeout, commoditycodeservice, messageDialogBoxService) {
         super(commodityCodeClauseCodeRelationService, dataService, $state, commoditycodedomain, $stateParams, $q, $scope, $compile, messageDialogBoxService);
@@ -176,11 +176,21 @@ class CommodityCodeClauseCodeRelationController extends CommodityCodeController 
                 self.domain.recordIsEdited();
             }
             e.newData.clauseCode = e.newData.clauseCode ? e.newData.clauseCode.toUpperCase() : null;
+            let clause = lodash.get(this.clauseListMap, `[${e.newData.clauseCode}]`, {});
+            e.newData.origBusinessUnit = clause.businessUnit;
+            e.newData.clauseMtsn = clause.clauseMtsn;
+            e.newData.attachmentGrp = clause.attachmentGrp;
+            this.loadMemoAndAttachment(clause.clauseMtsn, clause.attachmentGrp, clause.businessUnit);
             self.clauseCode = e.newData.clauseCode;
+            self.gcommCodeToClauseRelPk = e.oldData.gcommCodeToClauseRelPk;
         };
         gridConfig.onCellClick = (e) => {
             $log.info('onCellClick', e);
-            e.component.selectRowsByIndexes(e.rowIndex);
+            if (self.domain.recordEdited) {
+                e.cancel = true;
+            } else {
+                e.component.selectRowsByIndexes(e.rowIndex);
+            }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
@@ -189,24 +199,11 @@ class CommodityCodeClauseCodeRelationController extends CommodityCodeController 
                     self.selectedRelationKey = e.selectedRowKeys[0];
                     self.clauseCode = e.selectedRowsData[0].clauseCode;
                     self.gcommCodeToClauseRelPk = e.selectedRowsData[0].gcommCodeToClauseRelPk;
+                } else if (self.selectedRelationKey) {
+                    e.component.selectRows(self.selectedRelationKey, false);
                 }
                 e.component.byKey(e.selectedRowKeys[0]).then(keyData => {
-                    let memoRequestDto = {
-                        "moduleType":   "RI",
-                        "rStatus":      "A",
-                        "mtsn":         keyData.clauseMtsn,
-                        "businessUnit": keyData.businessUnit
-                    };
-                    if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
-                        this.dataService.getMemo(memoRequestDto)
-                            .then(data => {
-                                this.clauseCodeCommentsModel = data.data.memoHtml;
-                            });
-                    } else {
-                        this.clauseCodeCommentsModel = "";
-                    }
-                    this.clauseCodeAttachmentSettings.attachmentGrp = keyData.attachmentGrp;
-                    this.setupAttachBars(this.clauseCodeAttachmentSettings);
+                    this.loadMemoAndAttachment(keyData.clauseMtsn, keyData.attachmentGrp, keyData.origBusinessUnit);
                 });
             } else {
                 if (!self.domain.recordEdited) {
@@ -232,6 +229,26 @@ class CommodityCodeClauseCodeRelationController extends CommodityCodeController 
             getToolBarConfig( e, self, self.commodityCodeClauseCodeRelationListGridContainer, self.commodityCodeClauseCodeRelationListGenericName, self.commodityCodeClauseCodeRelationListGridConfig, self.vari[0], self.qyeryButton );
         };
         return gridConfig;
+    }
+
+    loadMemoAndAttachment(mtsn, attachmentGrp, businessUnit) {
+        let memoRequestDto = {
+            "moduleType":   "RI",
+            "rStatus":      "A",
+            "mtsn":         mtsn,
+            "businessUnit": businessUnit
+        };
+        if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
+            this.dataService.getMemo(memoRequestDto)
+                .then(data => {
+                    this.clauseCodeCommentsModel = data.data.memoHtml;
+                });
+        } else {
+            this.clauseCodeCommentsModel = "";
+        }
+        this.clauseCodeAttachmentSettings.attachmentGrp = attachmentGrp;
+        this.clauseCodeAttachmentSettings.businessUnit = businessUnit;
+        this.setupAttachBars(this.clauseCodeAttachmentSettings);
     }
 
     loadCommodityCodeClauseCodeRelationList () {
@@ -275,6 +292,8 @@ class CommodityCodeClauseCodeRelationController extends CommodityCodeController 
             this.newRelation = true;
             this.clauseCode = null;
             this.gcommCodeToClauseRelPk = 0;
+            let dataGrid = getGridInstance(this.commodityCodeClauseCodeRelationListGridContainer);
+            dataGrid.selectRows(entry, false);
             this.domain.recordIsEdited();
         }
     }
@@ -343,7 +362,7 @@ class CommodityCodeClauseCodeRelationController extends CommodityCodeController 
                 "gcommCodeToClauseRelPk": this.gcommCodeToClauseRelPk,
                 "clauseCode":             this.clauseCode,
                 "businessUnit":           this.userData.businessUnit,
-                "origBusinessUnit":       origBusinessUnit
+                "origBusinessUnit":       origBusinessUnit ? origBusinessUnit : this.selectedRelationKey.origBusinessUnit
             };
             this.saveUpdateCommodityCodeClauseCodeRelation(params).then(data => {
                 if (data.message) {
@@ -412,14 +431,11 @@ class CommodityCodeClauseCodeRelationController extends CommodityCodeController 
     // }
 
     getClauseList() {
-        let userData = this.dataService.getUser().getUserData();
         let params = {
-            "loginId":            userData.loginId,
-            "businessUnit":       userData.businessUnit,
-            "masterBusinessUnit": userData.masterBusinessUnit,
-            "rStatus":            'A'
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit,
+            "rStatus":      'A'
         };
-        return this.dataService.getPurchasingDetailClauseList(params).then(data => {
+        return this.listClauseCodes(params).then(data => {
             let message = data.message;
             if (message) {
                 if (message.indexOf("exception") >= 0) {
@@ -429,7 +445,13 @@ class CommodityCodeClauseCodeRelationController extends CommodityCodeController 
                 }
                 angular.element('#commodityCodeClauseCodeRelationWarningModal').modal('show');
             } else {
-                this.clauseList = data.data;
+                this.clauseList = data.clauseCodeList;
+                this.clauseListMap = {};
+                if (this.clauseList) {
+                    this.clauseList.forEach(clause => {
+                        this.clauseListMap[clause.clauseCode] = clause;
+                    });
+                }
             }
         });
     }

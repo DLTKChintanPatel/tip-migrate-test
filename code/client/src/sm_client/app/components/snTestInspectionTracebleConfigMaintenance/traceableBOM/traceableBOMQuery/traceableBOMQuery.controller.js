@@ -1,4 +1,4 @@
-// LINT_TAG 5A0CD17ED5387B782C246AE80A6962ED1A7F14504E7EB1A5DD5E2078980FBC34
+// LINT_TAG 4EA35B5295E2F918B9765EDE5756A578BBD02AF74187928E0D79B51A3B6D1D87
 'use strict';
 import $log from 'hlog';
 import TraceableBOMController from '../traceableBOM.controller';
@@ -84,6 +84,8 @@ class TraceableBOMQueryController extends TraceableBOMController {
                     this.domain.currentSelectedRecord = {};
                     this.domain.currentSelectedRecordOriginalData = {};
                 }
+                this.domain.ulCommentsAttachSettings.attachmentGrp = 0;
+                this.domain.ulCommentsAttachSettings.isViewOnly = this.upperCommentsDisabled();
                 this.domain.lowerLevelGridSettings = {};
                 this.$state.go('app.traceablebom.traceablebomupperlist');
                 this.loadTraceableConfiguration();

@@ -1,4 +1,4 @@
-// LINT_TAG D428B69DA1576EA11D2D28730140928EFC2BB94249C78BED340A56C5CA7761E6
+// LINT_TAG 546107E748EB972C1EAA0ABAE25F8E34B5925E78BF61D3CECBCB1B43D5038D49
 'use strict';
 import $log from 'hlog';
 
@@ -21,7 +21,6 @@ class PartGroupDomain {
     }
 
     createRecord() {
-        this.recordEdited = true;
         this.newRecord = true;
         this.saveDataDisable = false;
     }

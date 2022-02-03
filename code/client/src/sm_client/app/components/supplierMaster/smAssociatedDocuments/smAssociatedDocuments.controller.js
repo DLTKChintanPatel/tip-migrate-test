@@ -1,4 +1,4 @@
-// LINT_TAG A7A9A898BAA724438238807A026B2781D3AFF2749415E4ED2DE0B0C3B75AEE7
+// LINT_TAG D593EF192307C7E5753849DD761537E100FC0CFF52F1AA1C8F4FFD5D540E06D9
 'use strict';
 import $log from 'hlog';
 import 'angular-ui';
@@ -12,7 +12,7 @@ import { openPoNumberFindForm } from '../../common/poNumberFindForm/poNumberFind
 import { openDmDocumentFindForm } from '../../common/dmDocumentFindForm/dmDocumentFindForm.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 import { downloadFileFromServer } from '../../common/downloadFile/downloadFile.controller';
-
+import lodash from 'lodash';
 class SmAssociatedDocumentsController extends SupplierMasterController {
     constructor ( smAssociatedDocumentsService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $compile, $location, restService, $http, messageDialogBoxService, $timeout) {
         super( 'smAssociatedDocuments', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location );
@@ -723,8 +723,8 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
         /*If user is restrictSupplier, they have no permission to edit docs regardless of menu security*/
-
-        if (this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V" ) {
+        let accessType = lodash.get(this, 'userData.menuAccessMap.SRfrmSupplier3.accessType');
+        if (accessType == "V" ) {
             this.setScreenViewOnly();
         }
     }

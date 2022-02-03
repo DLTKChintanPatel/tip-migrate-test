@@ -12,20 +12,20 @@ class DownloadFileController {
         this.scope = $scope;
         this.messageDialogBoxService = messageDialogBoxService;
         this.$http = $http;
-        // this.vari = this.dataService.returnLanguage();
-        // this.activateSecuredFileSystemAccess = this.vari && this.vari[0] && this.vari[0].ACTIVATE_SECURED_FILE_SYSTEM_ACCESS == 'TRUE';
-        // $scope.$on( 'UPDATE_LANG', (event, arg) => {
-        //     this.vari = this.dataService.returnLanguage();
-        //     this.activateSecuredFileSystemAccess = this.vari && this.vari[0] && this.vari[0].ACTIVATE_SECURED_FILE_SYSTEM_ACCESS == 'TRUE';
-        // });
+        this.vari = this.dataService.returnLanguage();
+        this.activateSecuredFileSystemAccess = (this.vari && this.vari[0] && this.vari[0].ACTIVATE_SECURED_FILE_SYSTEM_ACCESS == 'TRUE');
+        $scope.$on( 'UPDATE_LANG', (event, arg) => {
+             this.vari = this.dataService.returnLanguage();
+             this.activateSecuredFileSystemAccess = (this.vari && this.vari[0] && this.vari[0].ACTIVATE_SECURED_FILE_SYSTEM_ACCESS == 'TRUE');
+         });
         this.enums = new Enums();
         controller = this;
     }
 
     isActivated () {
-        return true;
-        // let vari = this.dataService.returnLanguage();
-        // return vari && vari[0] && vari[0].ACTIVATE_SECURED_FILE_SYSTEM_ACCESS == 'TRUE';
+        //return true;
+        let vari = this.dataService.returnLanguage();
+        return (vari && vari[0] && vari[0].ACTIVATE_SECURED_FILE_SYSTEM_ACCESS == 'TRUE');
     }
 
     downloadFileFromServer (method, name, fields, overrideFilename, preserveOnLogout) {

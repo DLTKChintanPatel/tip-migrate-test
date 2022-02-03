@@ -1,4 +1,4 @@
-// LINT_TAG 8C4E529DF4D832281BA5F686BB18587B1883B2D7780CD8B47826034D957C6D04
+// LINT_TAG 782FA9E935E81DA5A285E5DBF5CF6281BB92984A6138B7B3B120A2DB99EA9573
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -99,11 +99,11 @@ class MDTaskCodeController extends CodeMaintenanceController {
     }
 
     disableNext() {
-        return this.domain.recordEdited || !this.domain.originalGridData.length || this.domain.currentRecordIndex == this.domain.originalGridData.length - 1 || this.domain.disableNavigation;
+        return this.domain.recordEdited || !this.domain.originalGridDataResults.length || this.domain.currentRecordIndex == this.domain.originalGridDataResults.length - 1 || this.domain.disableNavigation;
     }
 
     disablePrev() {
-        return this.domain.recordEdited || !this.domain.originalGridData.length || !this.domain.currentRecordIndex || this.domain.disableNavigation;
+        return this.domain.recordEdited || !this.domain.originalGridDataResults.length || !this.domain.currentRecordIndex || this.domain.disableNavigation;
     }
 
     disableAdd() {

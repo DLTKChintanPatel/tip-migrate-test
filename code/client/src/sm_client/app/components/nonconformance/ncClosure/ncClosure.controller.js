@@ -1,4 +1,4 @@
-// LINT_TAG C6132FCE0224822D15E124F68A52CF8AFFD5428E4410EC031ADF2121FC36B852
+// LINT_TAG 6C05E3EA762F3F1C554761C9829E8A15FE3CD508A8D57EEDD6CE21F7D191D583
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -179,6 +179,8 @@ class ncClosureController extends NonconformanceController {
     updateNcType(scope) {
         let self = scope;
         self.updateCustomElementValidations(self);
+        self.nctypesetupdomain.createNewDisable = true;
+        self.nctypesetupdomain.deleteDisable = true;
         self.nctypesetupdomain.saveDataDisable = false;
     }
 
@@ -687,10 +689,11 @@ class ncClosureController extends NonconformanceController {
         for ( let i = 0; i < this.ncData.nclinesCls.length; i++ ) {
             physicalQty = physicalQty + this.ncData.nclinesCls[i].physicalQty;
         }
-        if (physicalQty > this.ncRecord.ncQtyNc) {
+        if (this.compareDecimalGreater(physicalQty, this.ncRecord.ncQtyNc)) {
             return true;
+        } else {
+            return false;
         }
-        return false;
     }
 
     checkFromState () {
@@ -1075,7 +1078,7 @@ class ncClosureController extends NonconformanceController {
                 }
                 super.setHeaderInfo( this.ncRecord, this.parentScope );
                 if ( this.isFromNcUIConfig ) {
-                    this.setIsStatusViewOnly( true );
+                    this.setScreenViewOnly( true );
                 } else if ( !this.userData.restrictSupplier ) {
                     if ( this.ncRecord && this.ncRecord.ncStatus ) {
                         if ( !this.domain.userHasEditAccess || !this.screenPerm || this.ncRecord.ncStatus != 'WCL' ||

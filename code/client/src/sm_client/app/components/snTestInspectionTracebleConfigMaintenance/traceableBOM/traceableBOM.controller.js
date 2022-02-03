@@ -1,4 +1,4 @@
-// LINT_TAG C3A126563D22A09347F45768F44B7BE3F0D2C788E3D9756BD92B9EB1673EBF83
+// LINT_TAG DBCA62CA498CDF078AE719E6D65C5922D28BA25FBB3549EE63246F80F948C37C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -151,7 +151,7 @@ class TraceableBOMController extends ComponentController {
 
     initAttachmentBars () {
         this.domain.ulCommentsAttachSettings = {
-            "isViewOnly":          this.domain.isScreenReadOnly,
+            "isViewOnly":          this.upperCommentsDisabled(),
             "moduleType":          "SN",
             "canInsertAttachment": false,
             "maxAttachmentSize":   0,
@@ -463,7 +463,7 @@ class TraceableBOMController extends ComponentController {
                     });
                 }
 
-                let updateMRU = this.domain.newRecord || this.domain.modKeyData || this.domain.copyUlsn; 
+                let updateMRU = this.domain.newRecord || this.domain.modKeyData || this.domain.copyUlsn;
                 if (this.domain.currentSelectedRecord.workOrder && updateMRU) {
                     this.dataService.addMRUEntry('workOrderMRU', this.domain.currentSelectedRecord.workOrder);
                 }
@@ -549,6 +549,17 @@ class TraceableBOMController extends ComponentController {
                 return this.$q.resolve([]);
             }
         });
+    }
+
+    reactivate() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].TRACEABLE_BOM);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.toggleUpperLevelRecordStatus('A');
+                }
+            });
     }
 
     toggleUpperLevelRecordStatus(status) {
@@ -735,6 +746,7 @@ class TraceableBOMController extends ComponentController {
                     this.domain.lowerRelDataEdited = false;
                     this.loadUlMemoText('#ulCommentsMemo');
                     this.domain.ulCommentsAttachSettings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
+                    this.domain.ulCommentsAttachSettings.isViewOnly = this.upperCommentsDisabled();
                     this.Scope.$broadcast('TRACEABLE_BOM_LOWER_CHANGED');
                 }
             });
@@ -765,10 +777,10 @@ class TraceableBOMController extends ComponentController {
                 }
             });
         };
-        editorConfig.readOnly = 'vm.domain.isScreenReadOnly || !vm.domain.currentSelectedRecord';
+        editorConfig.readOnly = 'vm.upperCommentsDisabled()';
         editorConfig.bindingOptions = {
             "value":    'vm.domain.memoText',
-            "readOnly": 'vm.domain.isScreenReadOnly || !vm.domain.currentSelectedRecord',
+            "readOnly": 'vm.upperCommentsDisabled()',
             "disabled": 'false'
         };
         return editorConfig;
@@ -778,10 +790,10 @@ class TraceableBOMController extends ComponentController {
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
-        editorConfig.readOnly = 'vm.domain.isScreenReadOnly || !vm.domain.currentSelectedRecord';
+        editorConfig.readOnly = 'vm.upperCommentsDisabled()';
         editorConfig.bindingOptions = {
             "value":    'vm.domain.memoText',
-            "readOnly": 'vm.domain.isScreenReadOnly || !vm.domain.currentSelectedRecord',
+            "readOnly": 'vm.upperCommentsDisabled()',
             "disabled": 'false'
         };
         return editorConfig;
@@ -831,6 +843,10 @@ class TraceableBOMController extends ComponentController {
             "store":    this.domain.traceableBOMUpperListGridData.slice(),
             "paginate": false
         });
+    }
+
+    upperCommentsDisabled() {
+        return this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRecord) || !this.domain.currentSelectedRecord.ulsn;
     }
 }
 

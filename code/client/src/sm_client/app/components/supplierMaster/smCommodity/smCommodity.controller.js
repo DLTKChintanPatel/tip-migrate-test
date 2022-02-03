@@ -1,10 +1,11 @@
-// LINT_TAG 24BA2115E967297F4A4B7FCEE50494892410448FC086E0D226CA0E947134666A
+// LINT_TAG 3BF5D025CBA5F33D0D4D30F1A38E5091807CACC48135B07574D9E8258E275C6C
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring, gridGetRowIndexByKey, gridDeleteRow, gridSaveEditData  } from '../../grid/grid.controller';
 import ComponentController from '../../components.controller';
+import lodash from 'lodash';
 
 class SmCommodityController extends SupplierMasterController {
     constructor(smCommodityService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService) {
@@ -657,7 +658,8 @@ class SmCommodityController extends SupplierMasterController {
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if (this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V") {
+        let accessType = lodash.get(this, 'userData.menuAccessMap.SRfrmSupplier3.accessType');
+        if (accessType == "V") {
             this.setScreenViewOnly();
         }
     }

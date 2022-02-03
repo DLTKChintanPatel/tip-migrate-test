@@ -1,4 +1,4 @@
-// LINT_TAG A35A0009EDFA77D8E712C849D7A547EE5D93C37615EB8E94E99153ABBBDD1F6C
+// LINT_TAG 523D04199F237170DE29479E4A45723E988EFF5FAD17E56797BD5543F3534242
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -821,7 +821,8 @@ class ComplaintHandlingController extends ComponentController {
                 (this.domain.chData.chRecord.chStatus == 'WE' || this.domain.chData.chRecord.chStatus == 'WCA') &&
                 this.domain.chData.chProductComplaint && this.domain.chData.chProductComplaint.length > 0 &&
                 (this.domain.sName == 'chcausecorrectiveaction' || this.domain.sName == 'chclosure' || this.domain.sName == 'chevaluation' || this.domain.sName == 'chproductcomplaint') &&
-                this.domain.relatedChTypeAllowsEdit) {
+                this.domain.relatedChTypeAllowsEdit
+                && this.userData.businessUnitObj.buIsMasterBu == 'F') {
             result = true;
         }
         return result;
@@ -942,7 +943,7 @@ class ComplaintHandlingController extends ComponentController {
         });
     }
 
-    setRecord(record, scope) {
+    setRecord(record, scope, skipBroadcast) {
         if (record) {
             this.domain.relatedChTypeAllowsEdit = this.getChTypeAllowEdit(this);
             this.domain.setSelectedListRow(record);
@@ -950,7 +951,7 @@ class ComplaintHandlingController extends ComponentController {
 
             let request = {
                 "loginId":        this.userData.loginId,
-                "businessUnit":   this.userData.businessUnit,
+                "businessUnit":   record.businessUnit,
                 "chsn":           record.chsn,
                 "chnumber":       record.chNumber,
                 "securityGroups": this.userData.securityGroups,
@@ -965,7 +966,9 @@ class ComplaintHandlingController extends ComponentController {
                         this.setHeaderInfo(data.data.chRecord, scope);
                         this.domain.setChType(data.data.chRecord.chType);
                         this.domain.chTypeObject = data.data.chTypeObject;
-                        this.chscope.$broadcast('CH_RECORD_CHANGED');
+                        if (!skipBroadcast) {
+                            this.chscope.$broadcast('CH_RECORD_CHANGED');
+                        }
                     }
                 });
         }
@@ -1122,63 +1125,38 @@ class ComplaintHandlingController extends ComponentController {
     updateWithChRecord(chRecord) {
         if (chRecord) {
             this.setHeaderInfo(chRecord, this.chscope.$parent.vm);
-            let row = {
-                "chsn":          chRecord.chsn,
-                "businessUnit":  chRecord.businessUnit,
-                "chSupplier":    chRecord.chSupplier,
-                "siteCode":      chRecord.siteCode,
-                "chnumber":      chRecord.chnumber,
-                "chType":        chRecord.chType,
-                "chStatus":      chRecord.chStatus,
-                "chPartNumber":  chRecord.chPn,
-                "chDateCreated": chRecord.chDateCreat ? this.frmtDateToDate(chRecord.chDateCreat) : null,
-                "chDateClosed":  chRecord.chDateCls ? this.frmtDateToDate(chRecord.chDateCls) : null,
-                "chSummary":     chRecord.chSummary,
-                "chPo":          chRecord.chPo,
-                "chLn":          chRecord.chLn,
-                "releaseNum":    chRecord.releaseNum,
-                "chRev":         chRecord.chRev,
-                "isChViewOnly":  false
-            };
             let chList = this.domain.getChList();
-            let index = chList.indexOf(this.domain.getSelectedListRow());
+            let index = chList.findIndex(ch => ch.chIdentificationPk === chRecord.chIdentificationPk);
+            let updatedChRecord = {};
             if (index != -1) {
-                chList[index] = row;
+                updatedChRecord = lodash.merge(chList[index], chRecord);
+                chList[index] = updatedChRecord;
             }
             this.domain.setChList(chList);
-            // this.domain.currentGridResults[this.domain.currentChRecordIndex] = row;
-            this.domain.setSelectedListRow(row);
+
+            let currentChList = this.domain.getCurrentGridResults();
+            index = currentChList.findIndex(ch => ch.chIdentificationPk === chRecord.chIdentificationPk);
+            if (index != -1) {
+                currentChList[index] = updatedChRecord;
+            }
+            this.domain.setCurrentGridResults(currentChList);
+
+            this.domain.setSelectedListRow(updatedChRecord);
         }
     }
 
     addNewChRecord(chRecord) {
         if (chRecord) {
             this.setHeaderInfo(chRecord, this.chscope.$parent.vm);
-            let row = {
-                "chsn":          chRecord.chsn,
-                "businessUnit":  chRecord.businessUnit,
-                "chSupplier":    chRecord.chSupplier,
-                "siteCode":      chRecord.siteCode,
-                "chnumber":      chRecord.chnumber,
-                "chType":        chRecord.chType,
-                "chStatus":      chRecord.chStatus,
-                "chPartNumber":  chRecord.chPn,
-                "chDateCreated": chRecord.chDateCreat ? this.frmtDateToDate(chRecord.chDateCreat) : null,
-                "chDateClosed":  chRecord.chDateCls ? this.frmtDateToDate(chRecord.chDateCls) : null,
-                "chSummary":     chRecord.chSummary,
-                "chPo":          chRecord.chPo,
-                "chLn":          chRecord.chLn,
-                "releaseNum":    chRecord.releaseNum,
-                "chRev":         chRecord.chRev,
-                "isChViewOnly":  false
-            };
             let chList = this.domain.getChList();
-            chList.push(row);
+            chList.push(chRecord);
             this.domain.setChList(chList);
-            this.domain.currentGridResults.push(row);
+            let currentChList = this.domain.getCurrentGridResults();
+            currentChList.push(chRecord);
+            this.domain.setCurrentGridResults(currentChList);
             // this.domain.currentGridResults.push(row);    //duplicate CH records are being added after new CH creation
             this.domain.currentChRecordIndex = this.domain.currentGridResults.length - 1;
-            this.domain.setSelectedListRow(row);
+            this.domain.setSelectedListRow(chRecord);
         }
     }
 
@@ -1381,6 +1359,7 @@ class ComplaintHandlingController extends ComponentController {
         if (this.domain.externalDomain) {
             this.domain.externalDomain.refreshData = true;
         }
+        this.domain.serialsAddedToCh = false;
     }
 
     fullScreenModal() {
@@ -1528,8 +1507,7 @@ class ComplaintHandlingController extends ComponentController {
                         e.editorOptions.disabled = true;
                     }
                 } else if (e.dataField === 'subscriptionIdent') {
-                    if (this.domain.getPwadmin().allowSubscribeOwnLogin !== 'T' &&
-                        this.domain.getPwadmin().allowSubscribeAllLogin !== 'T') {
+                    if (!this.isAllowedToEditSubscriptionIdent(e)) {
                         e.editorOptions.disabled = true;
                     } else {
                         e.editorElement.addClass('uppercase');
@@ -1577,7 +1555,7 @@ class ComplaintHandlingController extends ComponentController {
                                 });
                             if (self.gridCanEdit) {
                                 let template = "";
-                                template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                                template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
                                    style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openLoginIdFindForm(${options.rowIndex})">`;
                                 template += `</i>`;
                                 cellElement.append(self.$compile(template)(self.scope));
@@ -3138,6 +3116,12 @@ class ComplaintHandlingController extends ComponentController {
                 this.scope.$broadcast('CUSTOM_DATE_TIME_MODIFIED');
             }
         }
+    }
+
+    isAllowedToEditSubscriptionIdent(e) {
+        let loginId = lodash.get(e, 'row.data.loginId');
+        return this.domain.getPwadmin().allowSubscribeAllLogin == 'T' ||
+            (this.domain.getPwadmin().allowSubscribeOwnLogin == 'T' && loginId == this.userData.loginId);
     }
 }
 

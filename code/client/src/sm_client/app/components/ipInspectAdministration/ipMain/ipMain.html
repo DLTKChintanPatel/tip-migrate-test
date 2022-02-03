@@ -33,7 +33,10 @@
                 ng-click="vm.reverseIP()">
                 {{ vm.vari[0].REVERSE }}
             </button>
-            <button class="btn btn-primary" ng-disabled="vm.domain.inspectDetails.ipRec.ipsn == null" ng-hide="!vm.domain.inactiveList" ng-click="vm.deleteOrReactivateIP()">{{vm.vari[0].REACTIVATE}}</button>               
+            <button class="btn btn-primary" ng-disabled="vm.domain.readOnly ||
+                vm.domain.inspectDetails.ipRec.ipsn == null" ng-hide="!vm.domain.inactiveList"
+                    ng-click="vm.deleteOrReactivateIP()">{{vm.vari[0].REACTIVATE}}
+            </button>
         </div>
     </h4>
 </div>

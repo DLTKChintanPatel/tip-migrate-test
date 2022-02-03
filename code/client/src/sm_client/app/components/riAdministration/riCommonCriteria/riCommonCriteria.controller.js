@@ -1,4 +1,4 @@
-// LINT_TAG E78B644A688BEEACA07234694A786A69D2E716AC89B85D423DC577267D827FB6
+// LINT_TAG 25F26ECF75D0FED9087FAAA23A452E38BA4D8E6B7F7125E8255BF8B9912B71A0
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -66,6 +66,7 @@ class RiCommonCriteriaController extends ComponentController {
         this.domain.deleteDisable = this.domain.accessType != "E" ? true : false;
         this.domain.createNewDisable = this.domain.accessType != "E" ? true : false;
         this.domain.headerDisable = this.domain.accessType != "E" ? true : false;
+        this.domain.customDataEdited = false;
         this.checkCustomTolerance(false);
         this.critCodeScope.$broadcast( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
     }

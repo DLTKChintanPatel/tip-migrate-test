@@ -6,6 +6,7 @@ import { getGridInstance, gridDoubleClick } from '../../grid/grid.controller';
 var parentScope = {};
 var singleSelect = false;
 var pnff;
+import {registerEventToFocusBackModalOnceFrontModalHide} from "../../components.controller";
 
 class PartNumberFindFormController {
     constructor ( $stateParams, $state, $q, $scope, $timeout, dataService ) {
@@ -368,6 +369,10 @@ export function openPartNumberFindForm ( pageScope, selectionModeSingle, params)
         angular.element( '#partNumberQuery' ).modal( 'hide' );
         angular.element("#partNumberQueryPrevent").modal('show');
     }
+}
+
+export function focusBackModalWhenPartNumberFindFormHide() {
+    registerEventToFocusBackModalOnceFrontModalHide("#partNumberQuery");
 }
 
 // export default PartNumberFindFormController;

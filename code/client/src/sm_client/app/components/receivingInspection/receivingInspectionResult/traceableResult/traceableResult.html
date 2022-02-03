@@ -1,7 +1,7 @@
 <div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 100px">
     <div id="RIInspectResultTraceable" class="white-bk" style="padding:20px">
         <div class="row">
-            <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isFromRiUIConfig || !vm.userData.isWebAdmin"
+            <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isFromRiUIConfig || !vm.userData.isWebAdmin" ng-disabled="vm.isFromRiUIConfig && vm.riParametersDomain.isScreenReadOnly"
                     ng-click="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
         </div>
         <div class="row">

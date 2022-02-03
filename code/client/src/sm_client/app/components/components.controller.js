@@ -1,4 +1,4 @@
-// LINT_TAG 4B63FE28F79F38B7B32528B0FA94D09A3CC1D3B6AFC9C63B565680CF8EB60A46
+// LINT_TAG 25058587116158524FC5A68937608F740D6D37BB57596B768B7937D955813BD0
 /**
  * Base controller class
  */
@@ -1506,7 +1506,7 @@ class ComponentController {
     }
 
     isNullOrEmpty(field) {
-        return (field == null || field == '' || field == 0);
+        return (field == null || field == '' || (field == 0 && typeof field !== "string"));
     }
 
     isNullOrEmptyString(field) {
@@ -2359,8 +2359,20 @@ class ComponentController {
     }
 
     //https://dev.to/alldanielscott/how-to-compare-numbers-correctly-in-javascript-1l4i
-    compareDecimalEqual(a, b, delta = Number.EPSILON) {
+    compareDecimalEqual(a, b, delta = 0.000001) {
         return Math.abs(a - b) < delta;
+    }
+
+    /**
+     * Returns TRUE only if a > b.
+     * Accounts for 6 digit decimal tolerance
+     * @param {*} a
+     * @param {*} b
+     * @param {*} delta
+     * @returns
+     */
+    compareDecimalGreater(a, b, delta = 0.000001) {
+        return Math.abs(a - b) > delta;
     }
 
     lastDotName(text) {
@@ -2435,12 +2447,30 @@ class ComponentController {
         }
     }
 
+    navigateToUnAuthorizedState(errorMsg) {
+        let message = errorMsg ? this.getVariMessage(errorMsg) : this.vari[0].NOT_AUTHORIZED;
+        this.$state.go('error', { "data": message });
+    }
+
+    // Some screens are common in multiple module, e.g Operation Code, DM Task Plan Template,
+    // if user visits the screen by url, then it is not possible to determine the exact menu item access
+    // in this case, if user does not have access to none of the menu items, then the application will mark that as unauthorized
+    // if the user has access to either of the menu, then user should still see the screen
+    // Reference: TWJ-1047
+    validateUnAuthorizedAccessForMultipleMenuItems(menuItems, errorMsg) {
+        let unAuthorizedMenus = menuItems.filter(key => lodash.get(this, `userData.menuAccessMap[${key}].accessType`, 'N') == 'N');
+        if (unAuthorizedMenus.length == menuItems.length) {
+            this.navigateToUnAuthorizedState(errorMsg);
+            return false;
+        }
+        return true;
+    }
+
     validateUnAuthorizedAccess(menuItem, errorMsg) {
         let accessType = this.userData && this.userData.menuAccessMap[menuItem]
             ? this.userData.menuAccessMap[menuItem].accessType : "N";
         if (accessType == "N") {
-            let message = errorMsg ? this.getVariMessage(errorMsg) : this.vari[0].NOT_AUTHORIZED;
-            this.$state.go('error', { "data": message });
+            this.navigateToUnAuthorizedState(errorMsg);
             return false;
         }
         return true;
@@ -2450,8 +2480,7 @@ class ComponentController {
     validateUnAuthorizedMBUAccess(menuItem, errorMsg) {
         let buIsMasterBu = this.userData.businessUnitObj.buIsMasterBu == 'T';
         if (buIsMasterBu) {
-            let message = errorMsg ? this.getVariMessage(errorMsg) : this.vari[0].NOT_AUTHORIZED;
-            this.$state.go('error', { "data": message });
+            this.navigateToUnAuthorizedState(errorMsg);
             return false;
         }
         return this.validateUnAuthorizedAccess(menuItem, errorMsg);
@@ -3020,3 +3049,14 @@ export function getDefaultHtmlEditorConfig() {
 
 //ComponentController.controller.$inject = [$timeout];
 export default ComponentController;
+
+export function registerEventToFocusBackModalOnceFrontModalHide(modalSelector) {
+    $(modalSelector).on('hide.bs.modal', () => {
+        $(modalSelector).off('hide.bs.modal');
+        setTimeout(() => {
+            if ($('.modal').hasClass('in')) {
+                $('body').addClass('modal-open');
+            }
+        }, 100);
+    });
+}

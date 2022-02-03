@@ -1,4 +1,4 @@
-// LINT_TAG D5D51D4B51C3ED966BC50EE1D1E0C845EE084358D42182E613E725CA311511D0
+// LINT_TAG C25B3B497BB25CF55A1A47A3363D79461D619F029F215EFCC8D75B1872F74877
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -19,12 +19,13 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.domain = gtmasterdomain;
         this.findFormLoaded = {};
+        this.tabViewOnly = !this.doesUserHaveEditAccessOnTab("GTtsStandardToolNumber232");
 
         this.gridStandardListContainer = this.enums.GT_MASTER_STANDARD_GRID_CONTAINER;
         this.gridListGenericName = this.enums.GT_MASTER_STANDARD_GENERIC_NAME;
         this.gridStandardListConfig = this.getListGridConfigs(this);
         this.gridDataCopyBeforeInserting = [];
-        this.gridCanEdit = !this.domain.viewOnly;
+        this.gridCanEdit = !this.tabViewOnly;
         this.oldRecord = {};
 
         let self = this;
@@ -97,6 +98,7 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
                                     angular.element('#gtMasterStandardToolWarningModal').modal('show');
                                 } else if (data.isLocked && this.domain.lockedByOther) {
                                     this.domain.viewOnly = true;
+                                    this.tabViewOnly = true;
                                     if (data.lockedBy != this.userData.loginId) {
                                         this.warningMessage = this.generateRecordLockInfoMessage(data);
                                         angular.element('#gtMasterStandardToolWarningModal').modal('show');

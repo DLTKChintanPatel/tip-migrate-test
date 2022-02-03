@@ -1,4 +1,4 @@
-// LINT_TAG A42E7BDF6F94FDD9D1634DD17898700188AEE690ABDBD6B4F0106348E9D5E6FD
+// LINT_TAG 433DE4F8BA8146CD7FD14AD4812FE3E6D077EB179D21174247DF05C18D197CB3
 'use strict';
 
 import GTMasterController from "../gtMaster.controller";
@@ -154,7 +154,14 @@ class GTMasterStockRoomLocationController extends GTMasterController {
         angular.element( '#stockRoomFamilyQuery' ).modal( 'hide' );
         if (this.isMultiSelect) {
             this.isNewRecord = true;
-            this.saveChangesInDb(data);
+            let validate = this.validateStockRoomRelation(data);
+            if (!validate) {
+                this.messageDialogBoxService.show(this.getVariMessage("A_DUPLICATE_RECORD_ALREADY_EXISTS_IN_THE_DATABASE_PLEASE_REENTER"),
+                    this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.cancelModification();
+            } else {
+                this.saveChangesInDb(data);
+            }
         } else if (data && data.length > 0) {
             this.populateDataInGrid(data[0]);
             this.dataModified();
@@ -186,7 +193,7 @@ class GTMasterStockRoomLocationController extends GTMasterController {
                     } else {
                         container.append(`${""} `);
                     }
-                    if (options.data.businessUnit === self.userData.businessUnit && !self.domain.isGtMasterRecReadOnly && self.gridCanEdit) {
+                    if (!self.domain.isGtMasterRecReadOnly && self.gridCanEdit) {
                         container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openStockRoomLocationFindForm(${options.rowIndex}, false)"></i>`)(self.scope));
                     }
                 },
@@ -206,7 +213,7 @@ class GTMasterStockRoomLocationController extends GTMasterController {
                                 }
                             }
                         });
-                    if (options.data.businessUnit === self.userData.businessUnit && !self.domain.isGtMasterRecReadOnly && self.gridCanEdit) {
+                    if (!self.domain.isGtMasterRecReadOnly && self.gridCanEdit) {
                         let template = "";
                         template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width:10px;" ng-click = "vm.openStockRoomLocationFindForm(${options.rowIndex}, false)">`;
@@ -319,16 +326,12 @@ class GTMasterStockRoomLocationController extends GTMasterController {
                 }
                 let dataGrid = getGridInstance(self.assetToStockRoomLocationGridContainer);
                 dataGrid.selectRows(self.currentStockLocationSelectedRecord, false);
-                if ((self.currentStockLocationSelectedRecord.businessUnit != self.userData.businessUnit)) {
-                    self.disableDeleteButton = true;
-                } else {
-                    self.disableDeleteButton = false;
-                }
+                self.disableDeleteButton = false;
             }
         };
 
         gridConfig.onCellClick = (e) => {
-            if ((e.data && e.data.businessUnit != self.userData.businessUnit) || !this.gridCanEdit || this.domain.isGtMasterRecReadOnly) {
+            if (!this.gridCanEdit || this.domain.isGtMasterRecReadOnly) {
                 self.disableDeleteButton = true;
                 e.component.columnOption("location", "allowEditing", false);
             } else {
@@ -429,12 +432,18 @@ class GTMasterStockRoomLocationController extends GTMasterController {
 
     saveStockRoomLocationRel() {
         let data = [];
-        if (this.deletedRow && this.deletedIndex) {
+        if (this.deletedRow && !this.isNullOrEmptyZeroAsNotNull(this.deletedIndex) && this.deletedIndex >= 0) {
             data.push(this.deletedRow);
         } else {
             data.push(this.currentStockLocationSelectedRecord);
         }
         this.saveChangesInDb(data);
+    }
+
+    validateStockRoomRelation(relationRecords) {
+        let alreadyExistLocations = this.originalGridData.map(row => row.location);
+        let duplicatedRelations = relationRecords.filter(row => alreadyExistLocations.includes(row.location));
+        return duplicatedRelations.length === 0;
     }
 
     saveChangesInDb(relationRecords) {
@@ -485,6 +494,9 @@ class GTMasterStockRoomLocationController extends GTMasterController {
             this.currentStockLocationSelectedRecord = this.gtAssetToStockRoomLocationGridData[this.currentRecordIndex];
             let dataGrid = getGridInstance(this.assetToStockRoomLocationGridContainer);
             dataGrid.selectRows(this.currentStockLocationSelectedRecord, false);
+        } else {
+            this.currentRecordIndex = -1;
+            this.currentStockLocationSelectedRecord = null;
         }
     }
 
@@ -494,6 +506,7 @@ class GTMasterStockRoomLocationController extends GTMasterController {
         this.isDeleting = false;
         this.deletedRow = null;
         this.deletedIndex = null;
+        this.isMultiSelect = false;
     }
 
     rowCancelChanges() {

@@ -1,4 +1,4 @@
-// LINT_TAG BC2B9D3AB59F8D7777F0E90493DC1C3625C53298B07F9EB23DADB1D176E24284
+// LINT_TAG 50C774BE22AD08CA112CEC665D0C75E0B5508CC51DD067917BF79621F0CCBA3A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -55,6 +55,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
         $scope.$on('TRACEABLE_BOM_LOWER_CHANGED', () => {
             this.isFilteredOrSorted = true;
             this.loadMapSource();
+            this.initAttachmentBars();
             getGridInstance(this.traceableBOMLowerRelGridContainer).refresh();
         });
         this.initAttachmentBars();
@@ -68,6 +69,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
     }
 
     loadMapSource() {
+        this.domain.currentSelectedLowerRecord = null;
         this.mapSource = new DevExpress.data.DataSource({
             "store":    this.domain.traceableBOMLowerRelGridData ? this.domain.traceableBOMLowerRelGridData.slice() : [],
             "paginate": false
@@ -195,7 +197,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             // saveAttachmentBars(this.domain.lowerAttachmentBarSettings).then(() => {
-            if (this.domain.lowerRelSaveDeleteEnabled) {
+            if (this.domain.lowerRelSaveDeleteEnabled && e.selectedRowsData[0]) {
                 this.domain.currentSelectedLowerRecord = e.selectedRowsData[0];
                 this.domain.currentRecordLowerIndex = this.domain.traceableBOMLowerGridResults.indexOf(this.domain.currentSelectedLowerRecord);
                 this.orgSelectRowStatus = angular.copy(e.selectedRowsData[0]);
@@ -204,7 +206,9 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
                 } else if (this.commentsAttachSettings) {
                     this.commentsAttachSettings.attachmentGrp = 0;
                 }
-            } else {
+                this.commentsAttachSettings.isViewOnly = this.lowerCommentsDisabled();
+                this.loadLlMemoText();
+            } else if (!this.objectIsEmpty(this.domain.currentSelectedLowerRecord)) {
                 e.component.selectRows(this.domain.currentSelectedLowerRecord, false);
             }
             // e.component.repaint();
@@ -411,7 +415,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
 
     initAttachmentBars() {
         this.commentsAttachSettings = {
-            "isViewOnly":          this.domain.isScreenReadOnly,
+            "isViewOnly":          this.lowerCommentsDisabled(),
             "moduleType":          "SN",
             "canInsertAttachment": false,
             "maxAttachmentSize":   0,
@@ -635,36 +639,30 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
         this.dataChanged();
     }
 
-    loadUlMemoText() {
-        var deferred = this.$q.defer();
-        // crit instruction
-        let memoTextReqDto = {
-            "moduleType":   "SN",
-            "rStatus":      "A",
-            "mtsn":         this.domain.currentSelectedRecord ? this.domain.currentSelectedRecord.llCustMtsn : 0,
-            "businessUnit": this.userData.businessUnit
-        };
+    loadLlMemoText() {
+        if (this.domain.currentSelectedLowerRecord) {
+            let memoTextReqDto = {
+                "moduleType":   "SN",
+                "rStatus":      "A",
+                "mtsn":         this.domain.currentSelectedLowerRecord ? this.domain.currentSelectedLowerRecord.llCustMtsn : 0,
+                "businessUnit": this.userData.businessUnit
+            };
 
-        if (memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
-            return this.traceableBOMService.getMemoText(memoTextReqDto)
-                .then(data => {
-                    if (data && data.memoHtml !== null && data.memoHtml !== "") {
-                        this.domain.memoText = data.memoHtml;
-                        this.domain.currentSelectedLowerRecord.memoText = data.memoHtml;
-                    } else {
-                        this.domain.memoText = '';
-                        this.domain.currentSelectedLowerRecord.memoText = "";
-                    }
-                    this.dataLoading = false;
-                    deferred.resolve();
-                });
-        } else {
-            this.domain.currentSelectedLowerRecord.memoText = '';
-            this.domain.currentSelectedLowerRecord.memoTextEdited = false;
-            deferred.resolve();
+            if (memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
+                return this.traceableBOMService.getMemoText(memoTextReqDto)
+                    .then(data => {
+                        if (data && data.memoHtml !== null && data.memoHtml !== "") {
+                            this.domain.currentSelectedLowerRecord.memoText = data.memoHtml;
+                        } else {
+                            this.domain.currentSelectedLowerRecord.memoText = "";
+                        }
+                        this.domain.currentSelectedLowerRecord.memoTextEdited = false;
+                    });
+            } else {
+                this.domain.currentSelectedLowerRecord.memoText = '';
+                this.domain.currentSelectedLowerRecord.memoTextEdited = false;
+            }
         }
-
-        return deferred.promise;
     }
 
     getEditorConfig() {
@@ -681,10 +679,10 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
                 }
             });
         };
-        editorConfig.readOnly = 'vm.domain.isScreenReadOnly';
+        editorConfig.readOnly = 'vm.lowerCommentsDisabled()';
         editorConfig.bindingOptions = {
             "value":    'vm.domain.currentSelectedLowerRecord.memoText',
-            "readOnly": 'vm.domain.isScreenReadOnly',
+            "readOnly": 'vm.lowerCommentsDisabled()',
             "disabled": 'false'
         };
         return editorConfig;
@@ -740,6 +738,10 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
                 break;
         }
         return doLogout;
+    }
+
+    lowerCommentsDisabled() {
+        return this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedLowerRecord) || !this.domain.currentSelectedLowerRecord.llsn;
     }
 }
 

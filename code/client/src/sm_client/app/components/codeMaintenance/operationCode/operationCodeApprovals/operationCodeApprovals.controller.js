@@ -1,4 +1,4 @@
-// LINT_TAG 6019CB6212EEBB90489C6AF28751E58A3FCEFC91A88ABF15AE109429E592228A
+// LINT_TAG BF88693152831D303FA436A2F84EB33986CF42416220E4C03A7C00B94F351596
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -20,6 +20,7 @@ class OperationCodeApprovalsController extends OperationCodeController {
             }, 0);
             this.viewOnlyCheck();
         });
+
         this.viewOnlyCheck();
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 7784FB3F5084B14837F06BC2BDF10001BAD7824468284978F94997E4368FBBD0
+// LINT_TAG 7FDFF05528676F1B8755AFE528BD6881FB8A3C12EE75984A3A8D870FB22475F9
 'use strict';
 import masterDataController from '../masterData.controller';
 import GridController from '../../grid/grid.controller';
@@ -18,6 +18,7 @@ class mdRoutingController extends masterDataController {
         this.vari = this.dataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
         this.selectFirstRouteHistory = false;
+        this.$stateParams = $stateParams;
 
         this.continueModelGen = [];
 
@@ -45,15 +46,23 @@ class mdRoutingController extends masterDataController {
                 self.springlogout();
             }
         } );
-
         this.validateUnAuthorizedAccess("MDfrmRouting953", "NOT_AUTHORIZED_ROUTING");
-        if ( this.userData.menuAccessMap.MDfrmRouting953.accessType == "V") {
+
+        this.getAccessTypeForCurrentModule();
+        if ( this.domain.accessType == "V") {
             this.domain.screenIsViewOnly = true;
         }
 
         if (!this.$state.previousState.name.includes("app.masterdata.mdrouting")) {
             this.domain.recordEdited = false;
             this.domain.newRecord = false;
+        }
+    }
+
+    getAccessTypeForCurrentModule() {
+        this.domain.screenIsViewOnly = false;
+        if (this.$stateParams && this.$stateParams.accessType) {
+            this.domain.accessType = this.$stateParams.accessType;
         }
     }
 
@@ -79,7 +88,7 @@ class mdRoutingController extends masterDataController {
                         angular.element('#generalRoutingWarningModal').modal('show');
                     } else {
                         this.domain.routingData = data.data;
-                        if (this.userData.menuAccessMap.MDfrmRouting953.accessType == "V" || (this.domain.routingData && this.domain.routingData.routeCode && this.domain.routingData.routeCode.businessUnit != this.userData.businessUnit)) {
+                        if (this.domain.accessType == "V" || (this.domain.routingData && this.domain.routingData.routeCode && this.domain.routingData.routeCode.businessUnit != this.userData.businessUnit)) {
                             this.domain.screenIsViewOnly = true;
                         } else {
                             this.domain.screenIsViewOnly = false;
@@ -178,8 +187,7 @@ class mdRoutingController extends masterDataController {
 
     allowCreate() {
         let result = true;
-        if (!this.userData.menuAccessMap.MDfrmRouting953
-            || this.userData.menuAccessMap.MDfrmRouting953.accessType != "E"
+        if (this.domain.accessType != "E"
             || this.domain.recordEdited == true
             || this.domain.active == false) {
             result = false;

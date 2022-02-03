@@ -1,4 +1,4 @@
-// LINT_TAG DE7D1CF5F502F528E9BA6C2E84146219BA823FECE50EEAA825EF3D0B3B1B5BF6
+// LINT_TAG F3418489460A0E6D08C96D16392FDC18D1A9FA9C5A9F69F2194A2EAE07527854
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
@@ -136,7 +136,7 @@ class FmeIdentificationController extends FailureModeEffectsController {
     }
 
     isIdentificationViewOnly() {
-        return this.isFromUIConfig || this.isScreenReadOnly();
+        return this.isFromUIConfig || this.isScreenReadOnly() || this.fmeRecord.fmeStatus != 'NEW';
     }
 
     getFmeRecordForIdentification() {
@@ -594,6 +594,7 @@ class FmeIdentificationController extends FailureModeEffectsController {
 
     partInfoFromItemMaster(rec) {
         if (this.fmeRecord) {
+            this.isPrevDrawNumSameToCurDrawNum(this.fmeRecord.fmeDrawNum, rec.drawingNumber);
             this.fmeRecord.fmePn = rec.partNumber;
             this.fmeRecord.partDescription = rec.partDesc;
             this.fmeRecord.fmePnRev = rec.partRevision;
@@ -601,11 +602,17 @@ class FmeIdentificationController extends FailureModeEffectsController {
             this.fmeRecord.fmeModelNumber = rec.modelNumber;
             this.fmeRecord.fmePartCriticality = rec.partCriticalityCode;
             this.fmeRecord.fmeMslLevel = rec.mslLevel;
-            this.fmeRecord.productGroup = rec.partGroup;
+            this.fmeRecord.productGroup = rec.prodGroup;
             this.fmeRecord.productSubgroup = rec.productSubgroup;
             this.fmeRecord.fmeDrawNum = rec.drawingNumber;
             this.fmeRecord.planner = rec.partPlanner;
             this.fmeRecord.fmeBuyer = rec.partBuyer;
+        }
+    }
+
+    isPrevDrawNumSameToCurDrawNum(prevFmeDrawNum, curFmeDrawNum) {
+        if (prevFmeDrawNum !== curFmeDrawNum) {
+            this.fmeRecord.fmeDrawRev = "";
         }
     }
 
@@ -803,6 +810,9 @@ class FmeIdentificationController extends FailureModeEffectsController {
                         this.showWarningMessage(data.message);
                     } else  if (data.itemMaster) {
                         this.partInfoFromItemMaster(data.itemMaster);
+                    } else {
+                        //Clear the part number associated fields when there is no valid pn record for the corresponding part number input
+                        this.partInfoFromItemMaster({});
                     }
                     this.dataModified();
                 });

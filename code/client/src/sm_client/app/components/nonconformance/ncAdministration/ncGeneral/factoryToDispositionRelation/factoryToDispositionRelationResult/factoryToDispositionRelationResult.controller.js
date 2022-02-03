@@ -1,4 +1,4 @@
-// LINT_TAG 3B4283ABDC8F9D3A5BD3D59FAEB8D26F34D9E66AB7FF1F054779B8D790B5DC77
+// LINT_TAG 3C37237BD8CEF95B3A922CD59C8A8EBF94B05A76B161BD1BAD0BAC11DBC4A814
 'use strict';
 import $log from 'hlog';
 import factoryToDispositionRelationController from '../factoryToDispositionRelation.controller';
@@ -311,7 +311,7 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
+                        if (self.domain.selectedFactory.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openGridStandardDispositionFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
@@ -325,7 +325,7 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
                                     self.relationDataEdited = true;
                                 }
                             });
-                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
+                        if (self.domain.selectedFactory.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridStandardDispositionFindForm(${options.rowIndex})">`;

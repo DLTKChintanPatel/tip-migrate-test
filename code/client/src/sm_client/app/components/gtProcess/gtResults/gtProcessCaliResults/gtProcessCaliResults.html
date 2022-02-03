@@ -18,7 +18,7 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].STANDARD_TOOL_NUMBERS}}">{{vm.vari[0].STANDARD_TOOL_NUMBERS}}</legend>
                 <div class="row">
                     <div class="col-md-12">
-                        <button class="btn btn-md btn-default" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" ng-click="vm.openStdToolNumAuditTrail()" ng-disabled = "vm.isReadOnlyOrNoEditClsAccess()|| !vm.domain.gtSelectRow.businessUnit">{{vm.vari[0].AUDIT_TRAIL}}</button>
+                        <button class="btn btn-md btn-default" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" ng-click="vm.openStdToolNumAuditTrail()" ng-disabled = "!vm.domain.gtSelectRow || !vm.domain.gtSelectRow.businessUnit">{{vm.vari[0].AUDIT_TRAIL}}</button>
                         <button class="btn btn-md btn-default" ng-click="vm.openAssetNumberFindFormModalMutiple()" ng-disabled="vm.isReadOnlyOrNoEditClsAccess()">{{vm.vari[0].INSERT_MULTIPLE}}</button>
                         <div class="pull-right">
                             <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.isReadOnlyOrNoEditClsAccess()" ng-click="vm.addSingleToolRecord()">

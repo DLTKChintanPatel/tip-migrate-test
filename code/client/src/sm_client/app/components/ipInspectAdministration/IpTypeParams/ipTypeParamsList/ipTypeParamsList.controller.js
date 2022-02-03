@@ -1,9 +1,9 @@
-// LINT_TAG F83F0E21D1CD3BAFA44025FAC5D4F313CDE642D95211FA9E8E05DA7DA17B8AEE
+// LINT_TAG 242375204B9C8BC10E8BAAD25CCE79B43A56726F7978B9014CF8A21A16AE9230
 'use strict';
 import $log from 'hlog';
 import IpTypeParamsController from '../ipTypeParams.controller';
 import GridController from '../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from '../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick, getAllSortOptions } from '../../../grid/grid.controller';
 
 class IpTypeParamsListController extends IpTypeParamsController {
     constructor(ipTypeParamsListService, dataService, $state, iptypeparamsdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
@@ -28,8 +28,6 @@ class IpTypeParamsListController extends IpTypeParamsController {
         this.ipTypeParamsList = [];
         this.gridCanEdit = false;
         this.qyeryButton = false;
-        this.repaintGrid = false;
-        this.firstLoad = true;
 
         var self = this;
 
@@ -70,9 +68,10 @@ class IpTypeParamsListController extends IpTypeParamsController {
     }
 
     loadListData() {
+        this.firstLoad = true;
         if (this.domain.ipTypeParamsGridData && this.domain.ipTypeParamsGridData.length > 0 && this.$state.previousState.name.includes("iptypeparams")) {
             this.ipTypeParamsList = this.domain.ipTypeParamsGridData ? this.domain.ipTypeParamsGridData : [];
-            this.resetGridSettings();
+            this.createMapSource();
         } else {
             this.ipTypeParamsListService.getIPTypeList().then(data =>{
                 if (data.message) {
@@ -87,24 +86,28 @@ class IpTypeParamsListController extends IpTypeParamsController {
                     }
                     this.domain.ipTypeParamsGridData = data.types;
                     this.ipTypeParamsList = this.domain.ipTypeParamsGridData;
-                    this.resetGridSettings();
+                    this.createMapSource();
                 }
             });
         }
     }
 
-    resetGridSettings() {
+    createMapSource() {
         let self_ = this;
-        this.mapSource = new DevExpress.data.DataSource( {
-            "store":    self_.ipTypeParamsList,
+        this.domain.mapSource = new DevExpress.data.DataSource( {
+            "store":    self_.ipTypeParamsList.slice(),
             "paginate": false
         } );
+
+        //unreachable block
         if (this.domain.newQueryExecuted) {
             this.firstLoad = true;
-            this.repaintGrid = true;
             this.domain.newQueryExecuted = false;
             this.domain.currentRecordIndex = 0;
         }
+        this.domain.currentGridResults = this.domain.mapSource.store()._array.slice();
+        this.sortOptions = null;
+        this.filter = null;
     }
 
     listGetGridConfig ( self ) {
@@ -122,7 +125,10 @@ class IpTypeParamsListController extends IpTypeParamsController {
             "mode": "virtual"
         };
         gridConfig.height = 500;
-        gridConfig.pageSize = 10;
+        gridConfig.paging = {
+            "enabled":  true,
+            "pageSize": 8
+        };
         gridConfig.bindingOptions = {
             'dataSource':            'vm.results',
             'editing.allowUpdating': false,
@@ -132,62 +138,53 @@ class IpTypeParamsListController extends IpTypeParamsController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            e.component.beginUpdate();
             superOnContentReady(e);
 
-            if ( self.domain.ipTypeParamsGridData && self.domain.ipTypeParamsGridData.length > 0) {
+            if (self.domain.ipTypeParamsGridData && self.domain.ipTypeParamsGridData.length > 0) {
                 if (self.firstLoad) {
-                    self.domain.setCurrentGridResults( self.mapSource.store()._array );
+                    self.firstLoad = false;
+                    if (!angular.equals(self.domain.gridSettings, {})) {
+                        self.domain.gridSettings.selectedRowKeys = [];
+                        e.component.state(self.domain.gridSettings);
+                    }
 
-                    let lastSelectedRow = self.domain.getSelectedListRow();
-                    if (lastSelectedRow == null ) {
-                        e.component.selectRowsByIndexes( 0 );
-                        self.ipGlobalRowData = e.component.getSelectedRowsData( 0 )[0];
-                        self.domain.setSelectedListRow( self.ipGlobalRowData );
-                        self.domain.currentIpTypeParamsRecordIndex = self.domain.currentGridResults.indexOf( self.ipGlobalRowData );
-                        // self.updateHeaderInfo(self.ipGlobalRowData);
-                    } else if ( lastSelectedRow ) {
+                    let selectedKeys = e.component.getSelectedRowKeys();
+                    if (!self.domain.dataChanged) {
+                        if (selectedKeys.length === 0 && self.domain.selectedListRow == null) {
+                            self.domain.setSelectedListRow(self.domain.currentGridResults[0]);
+                        }
+                        self.domain.currentIpTypeParamsRecordIndex = self.domain.currentGridResults.findIndex(row => row.ipTypePk == self.domain.selectedListRow.ipTypePk);
+                        self.domain.setSelectedListRow(self.domain.currentGridResults[self.domain.currentIpTypeParamsRecordIndex]);
+                    }
+
+                    if (self.domain.currentIpTypeParamsRecordIndex >= 0) {
                         self.changeSelectedRow();
                     }
                 }
 
-                self.firstLoad = false;
+                let newFilter = e.component.getCombinedFilter();
+                let newSortOptions = getAllSortOptions(e.component);
 
-                var dataGrid = getGridInstance( self.ipTypeParamsListGridContainer );
-                let filter = dataGrid.getCombinedFilter();
-                $log.info( 'filter', filter );
-                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
+                let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.filter, newFilter, self.sortOptions, newSortOptions);
 
-                self.mapSource.filter( filter ? filter : null );
-                self.mapSource.sort( sortOptions ? sortOptions : null );
+                if (isFilterOrSortChanged) {
+                    self.filter = newFilter;
+                    self.sortOptions = newSortOptions;
+                    self.domain.mapSource.filter(self.filter ? self.filter : null);
+                    self.domain.mapSource.sort(self.sortOptions ? self.sortOptions : null);
 
-                let self_ = self;
-                if ( filter || sortOptions ) {
-                    self_.mapSource.load()
-                        .done( function ( items ) {
-                            $log.info( 'My filtered datasource', items );
-                            self_.domain.setCurrentGridResults( items );
-                            if ( !self_.firstLoad ) {
-                                self_.domain.currentIpTypeParamsRecordIndex = 0;
-                                self_.setRecord( ( self.domain.getCurrentGridResults()[self_.domain.currentIpTypeParamsRecordIndex] ), self.parentScope );
-                                self_.changeSelectedRow();
-                                self_.domain.createNewDisable = true;
-                            // } else {
-                            //     self_.firstLoad = false;
-                            }
-                        } );
-                // } else {
-                //     self_.firstLoad = false;
-                }
-
-                // if ( Object.keys( self.domain.getNcData() ).length == 0 ) {
-                //     self.loadSelectedListRow( self.domain.selectedListRow );
-                // }
-
-                if ( self.repaintGrid ) { // grid isn't always loading showing all data
-                    self.repaintGrid = false;
-                    dataGrid.repaint();
+                    self.domain.mapSource.load().done((items) => {
+                        $log.info('My filtered datasource', items);
+                        self.domain.currentGridResults = items;
+                        if (!self.domain.dataChanged) {
+                            self.setRecordAfterSortOrFilterChanged();
+                        }
+                    });
                 }
             }
+            self.domain.gridSettings = e.component.state();
+            e.component.endUpdate();
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
@@ -239,6 +236,29 @@ class IpTypeParamsListController extends IpTypeParamsController {
 
     navigateToActivationPage() {
         this.$state.go( 'app.iptypeparams.iptypeparamsactivation' );
+    }
+
+    clearGridSelection() {
+        this.domain.currentIpTypeParamsRecordIndex = -1;
+        this.domain.setSelectedListRow(null);
+        let dataGrid = getGridInstance(this.ipTypeParamsListGridContainer);
+        if (dataGrid) {
+            let selectedKeys = dataGrid.getSelectedRowKeys();
+            dataGrid.deselectRows(selectedKeys);
+        }
+    }
+
+    setRecordAfterSortOrFilterChanged() {
+        this.domain.currentIpTypeParamsRecordIndex = this.domain.currentGridResults.indexOf(this.domain.selectedListRow);
+        if (this.domain.currentIpTypeParamsRecordIndex == -1) {
+            if (this.domain.currentGridResults.length > 0) {
+                this.domain.currentIpTypeParamsRecordIndex = 0;
+                this.domain.setSelectedListRow(this.domain.currentGridResults[0]);
+            } else {
+                this.clearGridSelection();
+            }
+        }
+        this.changeSelectedRow();
     }
 }
 

@@ -1,9 +1,10 @@
-// LINT_TAG 7367EFDBD3B2C1BC97718A2B3EBA188B5D1FE4813606B5DF418FC3E7C76DF137
+// LINT_TAG 9711A0AB6ECE4B4156DFE7AE0B82DC1E54163BA510D7096D7FD61050310BC1CE
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
+import lodash from 'lodash';
 
 class SmRatingHistoryController extends SupplierMasterController {
     constructor(smRatingHistoryService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location) {
@@ -1079,7 +1080,8 @@ class SmRatingHistoryController extends SupplierMasterController {
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if (this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V") {
+        let accessType = lodash.get(this, 'userData.menuAccessMap.SRfrmSupplier3.accessType');
+        if (accessType == "V") {
             this.setScreenViewOnly();
         }
     }

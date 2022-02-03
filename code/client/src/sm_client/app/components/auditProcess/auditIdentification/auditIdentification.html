@@ -2,7 +2,7 @@
     <div id="auditIdentificationParentId" class="white-bk">
         <div class="row" style="margin-left: 0px;margin-right: 0px">
             <div class="pull-right">
-                <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isFromAmUIConfig || vm.userData.menuAccessMap.AMfrmAmType472.accessType != 'E' || (vm.domain.amType && (vm.domain.amType.businessUnit != vm.userData.businessUnit)) || !vm.userData.isWebAdmin" ng-click="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
+                <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isFromAmUIConfig || vm.amTypeDomain.isScreenReadOnly || !vm.userData.isWebAdmin" ng-click="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
             </div>
         </div>
         <tipadminuidrawer ng-show="vm.domain.isFromUIConfiguration && vm.userData.isWebAdmin"  sortable-obptions="vm.sortableOptionsAdminDrawer" elements-array="vm.adminDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
@@ -261,7 +261,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-md btn-default" data-dismiss="modal" ng-mousedown="vm.cancelSetAuditParameters(vm.isFromPreview)">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-md btn-default" data-dismiss="modal" ng-click="vm.cancelSetAuditParameters(vm.isFromPreview)">{{vm.vari[0].CANCEL}}</button>
                 <button type="button" class="btn btn-md btn-primary" data-dismiss="modal" ng-click="vm.clickOkSetAuditParameters(vm.isFromPreview)">{{vm.vari[0].OK}}</button>
             </div>
         </div>

@@ -75,7 +75,7 @@
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PRIMARY_CONTACT}}">{{vm.vari[0].PRIMARY_CONTACT}}</label>
                     
-                                <input type="text" class="form-control" ng-model="vm.record.primaryGtLocationContact"
+                                <input type="text" class="form-control" ng-model="vm.record.primaryGtLocationContact" maxlength="8"
                                     tolowercase="true" ng-disabled="vm.domain.viewOnly" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off"
                                     ng-focus="vm.helpModalListener(vm.vari[0].PRIMARY_CONTACT, 'Stock_Room_Contact', '71b6e400659ecba38303765ea230892b9aa38051ceb70131979fda42a196cee9:4')" >
                                     <span ng-click="vm.openLoginIdFindForm('primary')" ng-if="!vm.domain.viewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
@@ -86,7 +86,7 @@
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SECONDARY_CONTACT}}">{{vm.vari[0].SECONDARY_CONTACT}}</label>
                     
-                                <input type="text" class="form-control" ng-model="vm.record.secondaryGtLocationContact"
+                                <input type="text" class="form-control" ng-model="vm.record.secondaryGtLocationContact" maxlength="8"
                                     tolowercase="true" id="secondaryGtLocationContact" ng-change="vm.domain.recordIsEdited()" ng-disabled="vm.domain.viewOnly"
                                     name="secondaryGtLocationContact" autocomplete="off"
                                     ng-focus="vm.helpModalListener(vm.vari[0].SECONDARY_CONTACT, 'Stock_Room_Contact', '71b6e400659ecba38303765ea230892b9aa38051ceb70131979fda42a196cee9:6')" >
@@ -99,7 +99,7 @@
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ALTERNATE_CONTACT}}">{{vm.vari[0].ALTERNATE_CONTACT}}</label>
                     
-                                <input type="text" class="form-control" ng-model="vm.record.alternateGtLocationContact"
+                                <input type="text" class="form-control" ng-model="vm.record.alternateGtLocationContact" maxlength="8"
                                     tolowercase="true" ng-disabled="vm.domain.viewOnly" id="alternateGtLocationContact" ng-change="vm.domain.recordIsEdited()"
                                     name="alternateGtLocationContact" autocomplete="off"
                                     ng-focus="vm.helpModalListener(vm.vari[0].ALTERNATE_CONTACT, 'Stock_Room_Contact', '71b6e400659ecba38303765ea230892b9aa38051ceb70131979fda42a196cee9:8')" >

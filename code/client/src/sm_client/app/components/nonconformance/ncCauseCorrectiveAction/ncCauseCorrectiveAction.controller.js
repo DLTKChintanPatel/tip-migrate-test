@@ -1,4 +1,4 @@
-// LINT_TAG 677B3476074000307C64676449D0B8EA88A20C072D5BB458604182D7BC55F9C0
+// LINT_TAG 806A9CD94412D35B22369A2DA87B6B676CD0A66E2D9231BC34279DA6BE3ACBEE
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1136,7 +1136,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 this.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
                 super.setHeaderInfo( this.ncRecord, this.parentScope );
                 if ( this.isFromNcUIConfig ) {
-                    this.setIsStatusViewOnly( true );
+                    this.setScreenViewOnly( true );
                     this.scope.letterHighest = '';
                 } else {
                     let userCanEdit = ( this.domain.userHasEditAccess && this.ncRecord && this.ncRecord.ncStatus
@@ -1253,7 +1253,8 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         let self = scope;
         self.updateCustomElementValidations(self);
         self.ncType.subtierSupplierValidate = self.lookUpUIElementById.subtierSupplier.validationType;
-
+        self.nctypesetupdomain.createNewDisable = true;
+        self.nctypesetupdomain.deleteDisable = true;
         self.nctypesetupdomain.saveDataDisable = false;
     }
 

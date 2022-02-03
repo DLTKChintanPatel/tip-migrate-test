@@ -1,4 +1,4 @@
-// LINT_TAG D7B6782B6962E11519D889273FE74AF591AD4541B90E9F8213159E0F2FD6266C
+// LINT_TAG EC8793957C8615FD5CCD386B6B6FBE3F3E32A8C59C80AAD1A4237120C444F410
 'use strict';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
 import { openNotificationTemplateFindForm } from '../../../../common/notificationTemplateFindForm/notificationTemplateFindForm.controller';
@@ -8,6 +8,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
     constructor(dataService, businessUnitSetupDomain, businessUnitGeneralInterfaceService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super('businessUnitGeneralInterface', dataService, businessUnitSetupDomain, businessUnitGeneralInterfaceService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.interfaceDBType = [ "Oracle", "MSSQL" ];
+        this.authModes = [ "Password", "JWT Token" ];
         this.queryData = {};
         this.userData = this.dataService.getUser().getUserData();
         this.interfaceProfiles = [];
@@ -38,13 +39,13 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
         this.loadAllTimeZoneList();
         this.activate();
         this.authTypes = {
-            bearerSamlToken: "BEARER_SAML_TOKEN",
-            basicAuth:       "BASIC_AUTH"
+            "bearerSamlToken": "BEARER_SAML_TOKEN",
+            "basicAuth":       "BASIC_AUTH"
         };
         this.samlProviders = {
-            okta:  "OKTA",
-            azure: "AZURE",
-            other: "OTHER_SAML"
+            "okta":  "OKTA",
+            "azure": "AZURE",
+            "other": "OTHER_SAML"
         };
     }
 
@@ -161,7 +162,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
                 this.warningMessage = data.data.message;
             } else {
                 this.mrpVersions = data.data.mrpVersions;
-                this.mrpVersions.push("Finance & Operations");  //TODO-NJP - remove this. It should come from db
+                //this.mrpVersions.push("Finance & Operations");  //TODO-NJP - remove this. It should come from db
                 // angular.element("#interfaceProfileModal").modal("hide");
                 // angular.element("#interfaceProfileModal").modal("show");
             }
@@ -293,6 +294,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
             if (params.timeZoneInfo) {
                 params.timeZoneId = params.timeZoneInfo.zoneId;
             }
+            params.notifiTemplt = this.enums.DEFAULT_ERROR_NOTIFICATION_TEMPLATE_FOR_INTERFACE;
             this.dataService.saveInterFaceProfile(params).then(data => {
                 if (data.data.message) {
                     this.warningMessage = this.getVariMessage(data.data.message);
@@ -313,12 +315,14 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
     removeQuery(query) {
         let message = this.vari[0].DELETE_INTERFACE_PROFILE_WARN_MSG;
         message = message.replace('%1%', query.profileName);
+        let profileToDelete = this.getSelectedInterfaceProfile(query.profileName);
         this.showDeleteWarningMessage(message).then( confirm => {
             if (confirm == 'Yes') {
                 let params = {
                     "businessUnit":  query.businessUnit,
                     "profileName":   query.profileName,
-                    "deleteProfile": true
+                    "deleteProfile": true,
+                    ...profileToDelete
                 };
                 this.dataService.deleteInterFaceProfile(params).then(data => {
                     if (data.data.message) {
@@ -329,6 +333,14 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
                         this.getInterfaceProfile();
                     }
                 });
+            }
+        });
+    }
+
+    getSelectedInterfaceProfile(profileName) {
+        return this.interfaceProfiles.find(item => {
+            if (item.profileName == profileName) {
+                return item;
             }
         });
     }
@@ -448,6 +460,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
             "WebServiceURL":              "",
             "WSTokenUsername":            "",
             "WSTokenPassword":            "",
+            "WSTokenType":                "Password",
             "DeltekSystem":               "",
             "CompanyID":                  "",
             "DefaultPIDForAutoRI":        "",
@@ -476,8 +489,13 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
                 options.WebServiceURL;
             this.deltekWebServiceConfigObject.WSTokenUsername =
                 options.WSTokenUsername;
-            this.deltekWebServiceConfigObject.WSTokenPassword =
-                options.WSTokenPassword;
+            this.deltekWebServiceConfigObject.WSTokenType =
+                options.WSTokenType ? options.WSTokenType : "Password";
+            if (options.WSTokenType == 'JWT Token' && options.WSTokenPassword) {
+                this.deltekWebServiceConfigObject.WSTokenPassword = window.atob(options.WSTokenPassword);  //decode private key before load
+            } else {
+                this.deltekWebServiceConfigObject.WSTokenPassword = options.WSTokenPassword;
+            }
             this.deltekWebServiceConfigObject.DeltekSystem =
                 options.DeltekSystem;
             this.deltekWebServiceConfigObject.CompanyID =
@@ -524,7 +542,13 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
                     ];
             agentOption.WebServiceURL = this.deltekWebServiceConfigObject.WebServiceURL;
             agentOption.WSTokenUsername = this.deltekWebServiceConfigObject.WSTokenUsername;
-            agentOption.WSTokenPassword = this.deltekWebServiceConfigObject.WSTokenPassword;
+            agentOption.WSTokenType = this.deltekWebServiceConfigObject.WSTokenType;
+            if (agentOption.WSTokenType == 'JWT Token' && this.deltekWebServiceConfigObject.WSTokenPassword) {
+                agentOption.WSTokenPassword = window.btoa(this.deltekWebServiceConfigObject.WSTokenPassword); //encode private key before save
+            } else {
+                agentOption.WSTokenPassword = this.deltekWebServiceConfigObject.WSTokenPassword;
+            }
+
             agentOption.DeltekSystem = this.deltekWebServiceConfigObject.DeltekSystem;
             agentOption.DefaultPIDForAutoRI = this.deltekWebServiceConfigObject.DefaultPIDForAutoRI;
 
@@ -575,17 +599,23 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
         this.deltekWebServiceMethodObject.soapMethodRequest = "";
         this.deltekWebServiceMethodObject.soapMethodResponse = "";
         if (this.queryData) {
-            const params = {
+            let params = {
                 "mrpType":         this.queryData.mrpType,
                 "businessUnit":    this.queryData.businessUnit,
                 "agentType":       "VendorApproval",
                 "systemName":      this.deltekWebServiceMethodObject.DeltekSystem, /* "DELTEKCP" */
                 "companyId":       this.deltekWebServiceMethodObject.CompanyID,  /* "1" */
                 "wsTokenUserName": this.deltekWebServiceMethodObject.WSTokenUsername,
-                "wsTokenPassword": this.deltekWebServiceMethodObject.WSTokenPassword,
+                "wsTokenType":     this.deltekWebServiceMethodObject.WSTokenType,
                 "vendorId":        "TESTVENDOR",
                 "soapMethodXml":   this.deltekWebServiceMethodObject.soapMethodXml,
             };
+
+            if (params.wsTokenType == 'JWT Token' && this.deltekWebServiceMethodObject.WSTokenPassword) {
+                params.wsTokenPassword = window.btoa(this.deltekWebServiceMethodObject.WSTokenPassword); //encode private key before test
+            } else {
+                params.wsTokenPassword = this.deltekWebServiceMethodObject.WSTokenPassword;
+            }
 
             this.dataService.testSoapMethod(params).then(data => {
                 if (data.data) {
@@ -612,6 +642,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
             "WebServiceURL":      "",
             "WSTokenUsername":    "",
             "WSTokenPassword":    "",
+            "WSTokenType":        "Password",
             "DeltekSystem":       "",
             "CompanyID":          "",
             "method":             "test vendor",
@@ -648,6 +679,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
             this.deltekWebServiceMethodObject.WebServiceURL = this.deltekWebServiceConfigObject.WebServiceURL;
             this.deltekWebServiceMethodObject.WSTokenUsername = this.deltekWebServiceConfigObject.WSTokenUsername;
             this.deltekWebServiceMethodObject.WSTokenPassword = this.deltekWebServiceConfigObject.WSTokenPassword;
+            this.deltekWebServiceMethodObject.WSTokenType = this.deltekWebServiceConfigObject.WSTokenType;
             this.deltekWebServiceMethodObject.DeltekSystem = this.deltekWebServiceConfigObject.DeltekSystem;
             this.deltekWebServiceMethodObject.CompanyID = this.deltekWebServiceConfigObject.CompanyID;
         }

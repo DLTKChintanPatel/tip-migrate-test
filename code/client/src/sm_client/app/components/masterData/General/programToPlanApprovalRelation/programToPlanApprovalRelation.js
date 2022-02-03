@@ -1,4 +1,4 @@
-// LINT_TAG 3598E47BE95144A7C872C0646F7DAAF2C96FDFBC7FA5C776BC506BDB8908E8B
+// LINT_TAG B5C7234D85F8948B1FCAE4090663D18EEDE8DF03FC7B48560DDE18FB5294921E
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -12,6 +12,8 @@ import programToPlanApprovalRelationQuery from './programToPlanApprovalRelationQ
 import programToPlanApprovalRelationList from './programToPlanApprovalRelationList/programToPlanApprovalRelationList';
 import programToPlanApprovalRelationFormView from './programToPlanApprovalRelationFormView/programToPlanApprovalRelationFormView';
 import messageDialogboxService from '../../../../components/messageDialogBox/messageDialogBox';
+import loginIdFindForm from '../../../common/loginIdFindForm/loginIdFindForm';
+import programFindForm from '../../../common/programFindForm/programFindForm';
 
 let programToPlanApprovalRelation = angular.module( 'app.programtoplanapprovalrelation', [
     'ui.router',
@@ -19,7 +21,9 @@ let programToPlanApprovalRelation = angular.module( 'app.programtoplanapprovalre
     programToPlanApprovalRelationQuery.name,
     programToPlanApprovalRelationList.name,
     programToPlanApprovalRelationFormView.name,
-    messageDialogboxService.name
+    messageDialogboxService.name,
+    loginIdFindForm.name,
+    programFindForm.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

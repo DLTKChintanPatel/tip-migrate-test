@@ -1,4 +1,4 @@
-// LINT_TAG 649694169EAE7490C0C1402510DCAB4AA93DE9EC5C9B7243F8A7E3E02AB571D0
+// LINT_TAG A03999C43679EB3CF39CD20652A3BE258C21A02195972C78E05FD8DDDBF791CC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -34,8 +34,6 @@ class DMTypeController extends ComponentController {
         if (!this.vari) {
             this.initLanguage($timeout);
         }
-
-        this.validateUnAuthorizedAccess("DMfrmDmType651", "NOT_AUTHORIZED");
 
         $scope.$on('tip:logout', () => {
             $log.info(" tip:logout");
@@ -128,6 +126,8 @@ class DMTypeController extends ComponentController {
                         this.domain.dmTypeOriginal = angular.copy(this.domain.dmType);
                         if (!this.newDMType) {
                             this.domain.dmTypeListGridData[this.domain.currentRecordIndex] = data.data.dmType;
+                            let index = this.domain.originalGridData.findIndex(x => x.dmTypePk === this.domain.dmTypeOriginal.dmTypePk);
+                            this.domain.originalGridData[index] = data.data.dmType;
                         } else {
                             this.domain.dmTypeListGridData.push(data.data.dmType);
                             this.domain.currentRecordIndex = this.domain.dmTypeListGridData.length - 1;
@@ -190,7 +190,21 @@ class DMTypeController extends ComponentController {
                     if (rowIndex > -1) {
                         this.domain.dmTypeListGridData.splice(rowIndex, 1);
                     }
-                    this.domain.dmType = null;
+                    let index = this.domain.originalGridData.findIndex(x => x.dmTypePk === this.domain.dmType.dmTypePk);
+                    if (index > -1) {
+                        this.domain.originalGridData.splice(index, 1);
+                    }
+                    if (this.domain.originalGridData.length) {
+                        if (this.domain.currentRecordIndex > 0) {
+                            this.domain.currentRecordIndex--;
+                        } else {
+                            this.domain.currentRecordIndex = 0;
+                        }
+                        this.domain.setDMType(this.domain.dmTypeListGridData[this.domain.currentRecordIndex]);
+                        this.changeSelectedRow();
+                    } else {
+                        this.domain.dmType = null;
+                    }
                     this.$state.go('app.dmtype.dmtypelist', {}, { "reload": 'app.dmtype.dmtypelist' });
                 }
             }
@@ -276,10 +290,23 @@ class DMTypeController extends ComponentController {
             } else {
                 this.domain.dmType = data.data.dmTypeHistList ? data.data.dmTypeHistList[0] : [];
                 this.domain.dmType.revision = this.domain.dmType.revision + 1;
+                if (data.data.dmTypeExtHistList.length > 0) {
+                    this.domain.dmType.dmTypeExt = data.data.dmTypeExtHistList[0];
+                } else {
+                    this.domain.dmType.dmTypeExt = {
+                        "useEmailForDm":        userData.businessUnitObj.useEmailForDm,
+                        "notiTempltWarnUser":   'Default DM Escalation Template',
+                        "notiTempltEscalation": 'Default DM Escalation Template',
+                        "notiTempltReassigned": 'Default DM Notification Template',
+                        "requireCompleteCm":    'F'
+                    };
+                }
+
                 delete this.domain.dmType.dmTypeHistPk;
-                this.domain.createNewDisable = true;
-                this.domain.deleteDisable = true;
-                this.domain.saveDataDisable = false;
+                // this.domain.createNewDisable = true;
+                // this.domain.deleteDisable = true;
+                // this.domain.saveDataDisable = false;
+                this.saveData();
                 // this.domain.dmTypeListGridData.push(this.domain.dmType);
                 // this.domain.currentRecordIndex = this.domain.dmTypeListGridData.length - 1;
             }

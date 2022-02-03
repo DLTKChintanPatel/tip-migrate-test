@@ -1,4 +1,4 @@
-// LINT_TAG B3E933F8D994392BD34BA11224A84C079CC091F78A609602CAB40729D05B93FB
+// LINT_TAG 6C9BC5D8E9F5A44372FE1116855E7B0C89136613C0ED3C5CB34B4087B46B4C23
 'use strict';
 import $log from 'hlog';
 import projectToNcrApprovalRelationController from '../projectToNcrApprovalRelation.controller';
@@ -285,7 +285,7 @@ class projectToNcrApprovalRelationResultController extends projectToNcrApprovalR
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
+                        if (self.domain.selectedProject.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openGridloginIdFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
@@ -303,7 +303,7 @@ class projectToNcrApprovalRelationResultController extends projectToNcrApprovalR
                                     self.relationDataEdited = true;
                                 }
                             });
-                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
+                        if (self.domain.selectedProject.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridloginIdFindForm(${options.rowIndex})">`;

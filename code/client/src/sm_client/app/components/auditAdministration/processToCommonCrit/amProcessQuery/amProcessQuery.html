@@ -5,9 +5,9 @@
                 <label>Process Code</label>    
             </div> 
             <div class="col-md-4 co-md-6">
-                <input type="text" class="form-control uppercase" ng-model="vm.processCode" capitalize="true" name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener('Process Code', 'Process_Code', 'f3df861647268ebce04615e5b55c4545866cba7921fa899931eab6b02f9cb7da:0')" >    
-            </div> 
+                <input type="text" class="form-control uppercase" ng-model="vm.processCode" capitalize="true" name="none" autocomplete="off" maxlength="20"
+                ng-focus="vm.helpModalListener('Process Code', 'Process_Code', 'f3df861647268ebce04615e5b55c4545866cba7921fa899931eab6b02f9cb7da:0')" >
+            </div>
             <div class="col-md-offset-3 col-md-3 co-md-4">
                 <span ng-if="vm.showChildBUCheckBox()">
                     <input type="checkbox" ng-model="vm.domain.usingChildren"
@@ -23,10 +23,10 @@
                 <label>Description</label>    
             </div> 
             <div class="col-md-4 co-md-8">
-                <input type="text" class="form-control uppercase" ng-model="vm.description" name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener('Description', 'Description', 'f3df861647268ebce04615e5b55c4545866cba7921fa899931eab6b02f9cb7da:2')">    
-            </div>   
-        </div> 
+                <input type="text" class="form-control uppercase" ng-model="vm.description" name="none" autocomplete="off" maxlength="80"
+                ng-focus="vm.helpModalListener('Description', 'Description', 'f3df861647268ebce04615e5b55c4545866cba7921fa899931eab6b02f9cb7da:2')" >
+            </div>
+        </div>
     </div>
 </div>
 

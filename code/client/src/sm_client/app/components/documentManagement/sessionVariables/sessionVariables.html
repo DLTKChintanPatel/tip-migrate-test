@@ -42,7 +42,7 @@
                             ng-focus="vm.helpModalListener(vm.vari[0].SET_THE_INITIAL_DM_REVISION_TO, 'Set_Initial_DM_Revision', '71bec19f8a55b8e88be4f4d53f77467c080414ee577c1ed32d26bdda471d294c:2')" >
                         </div>
                         <div class="col-sm-3 col-md-3" style="padding-left: 0;">
-                            <input type="text" maxlength="5" class="form-control" ng-disabled="vm.sessionVar.enableRev == 'F'" ng-model="vm.sessionVar.initalRev" maxlength="5" name="none" autocomplete="off"
+                            <input type="text" maxlength="5" class="form-control" ng-disabled="vm.sessionVar.enableRev == 'F' || !vm.canEdit" ng-model="vm.sessionVar.initalRev" maxlength="5" name="none" autocomplete="off"
                             ng-focus="vm.helpModalListener(vm.vari[0].ACCEPTABLE_ENTRY_EXAMPLE, 'Set_Initial_DM_Revision', '71bec19f8a55b8e88be4f4d53f77467c080414ee577c1ed32d26bdda471d294c:3')" >
                         </div>
                     </div>

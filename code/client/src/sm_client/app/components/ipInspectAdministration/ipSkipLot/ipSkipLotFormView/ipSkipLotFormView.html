@@ -87,19 +87,19 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NUMBER_OF_LOTS_TO_SKIP}}">{{vm.vari[0].NUMBER_OF_LOTS_TO_SKIP}}</label>
-                                <input type="number" class="form-control uppercase" ng-model="vm.record.lotsSkipped" name="none" autocomplete="off" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rStatus == 'I'" ng-change="vm.domain.recordIsEdited()" ng-focus="vm.helpModalListener(vm.vari[0].NUMBER_OF_LOTS_TO_SKIP, 'Number_Of_Lots_To_Skip')" />
+                                <input type="number" class="form-control uppercase" ng-model="vm.record.lotsSkipped" name="none" autocomplete="off" ng-disabled="vm.domain.isScreenReadOnly || vm.record.rStatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit" ng-change="vm.domain.recordIsEdited()" ng-focus="vm.helpModalListener(vm.vari[0].NUMBER_OF_LOTS_TO_SKIP, 'Number_Of_Lots_To_Skip')" />
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].QUALIFYING_LOTS_REQUESTED}}">{{vm.vari[0].QUALIFYING_LOTS_REQUESTED}}</label>
-                                <input type="number" class="form-control uppercase" ng-model="vm.record.qualLotsReq" name="none" autocomplete="off" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rStatus == 'I'" ng-change="vm.domain.recordIsEdited()" ng-focus="vm.helpModalListener(vm.vari[0].QUALIFYING_LOTS_REQUESTED, 'Qualifying_Lots_Rqstd')" />
+                                <input type="number" class="form-control uppercase" ng-model="vm.record.qualLotsReq" name="none" autocomplete="off" ng-disabled="vm.domain.isScreenReadOnly || vm.record.rStatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit" ng-change="vm.domain.recordIsEdited()" ng-focus="vm.helpModalListener(vm.vari[0].QUALIFYING_LOTS_REQUESTED, 'Qualifying_Lots_Rqstd')" />
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OVERRIDE_NUMBER_OF_DAYS}}">{{vm.vari[0].OVERRIDE_NUMBER_OF_DAYS}}</label>
-                                <input type="number" class="form-control uppercase" ng-model="vm.record.overrideDays" name="none" autocomplete="off" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rStatus == 'I'" ng-change="vm.domain.recordIsEdited()" ng-focus="vm.helpModalListener(vm.vari[0].OVERRIDE_NUMBER_OF_DAYS, 'Override_Num_Days')" />
+                                <input type="number" class="form-control uppercase" ng-model="vm.record.overrideDays" name="none" autocomplete="off" ng-disabled="vm.domain.isScreenReadOnly || vm.record.rStatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit" ng-change="vm.domain.recordIsEdited()" ng-focus="vm.helpModalListener(vm.vari[0].OVERRIDE_NUMBER_OF_DAYS, 'Override_Num_Days')" />
                             </div>
                         </div>
                     </fieldset>

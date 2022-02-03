@@ -1,4 +1,4 @@
-// LINT_TAG 60E5D7FB13D2069AC10B5E5266227372F50A5EB4DFD708CB9E10B2C1F0D0FAB5
+// LINT_TAG 6EEBA0D2BD69479A307DC7FE1AC2649E9ECA78FE91E85B738B46D3E7FF1B04FF
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -37,7 +37,8 @@ class ChangeManagementController extends ComponentController {
             "MAKE_SCREEN_VIEW_ONLY": "MAKE_SCREEN_VIEW_ONLY",
             "CM_TYPE_RECORD_EDITED": "CM_TYPE_RECORD_EDITED"
         };
-        this.domain.userHasEditAccess = this.userData.menuAccessMap.CMfrmCmProcess1130.accessType == 'E';
+
+        this.domain.userHasEditAccess = lodash.get(this, 'userData.menuAccessMap.CMfrmCmProcess1130.accessType') == 'E';
         this.findFormLoaded = {};
         if (this.isHeaderScreen()) {
             this.getCmAuxiliaryData(this.isComingFromDifferentScreen());

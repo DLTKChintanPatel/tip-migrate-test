@@ -1,4 +1,4 @@
-// LINT_TAG 8B02B886F67774C6B60F285BC9AC020DE57CD13F3400B0CCD0E0028A742113
+// LINT_TAG ABDE529D74E9B320EE9FF1D1ADD9307DED90276F6B4B05D97C66CB77E8E93DBD
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -393,7 +393,6 @@ class IpInspectInspectController extends IpInspectController {
             self.gridInstance = e.component;
             var keys = self.gridInstance.getSelectedRowKeys();
             if (keys.length == 0 || this.selectedRowIndex < 0) {
-                this.selectedRowIndex = -1;
                 this.selectedRowIndex = (this.selectedRowIndex && this.selectedRowIndex > 0) ? this.selectedRowIndex : 0;
                 if (this.selectedRowIndex >= this.ipInspectInspectionGridData.length) {
                     this.selectedRowIndex = this.ipInspectInspectionGridData.length > 0 ? 0 : -1;
@@ -2077,6 +2076,7 @@ class IpInspectInspectController extends IpInspectController {
                         }
                     }
                     this.domain.setFlagChange(false);
+                    this.unlockIP( false );
                     this.resetSaveChecks();
                     super.ipDataWasSaved();
                     this.isInAutoAcceptMode = false;
@@ -3461,7 +3461,7 @@ class IpInspectInspectController extends IpInspectController {
     calculateCellValueForDefectCode(defectCode, businessUnit) {
         if (!this.isNullOrUndefined(this.inspectionData.defectCodeList)) {
             let defectCodeData = this.inspectionData.defectCodeList.filter(item => item.defectCode == defectCode);
-            return defectCodeData[0] ? (defectCodeData[0].defectCode + " - " + defectCodeData[0].defLongDesc) : '';
+            return defectCodeData[0] ? (defectCodeData[0].defectCode + (defectCodeData[0].defLongDesc ? ' - ' + defectCodeData[0].defLongDesc : '')) : '';
         }
     }
 

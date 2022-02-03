@@ -1,4 +1,4 @@
-// LINT_TAG 61CD451597018EF266EA181B6C6317F3107CBDC70BB2634DC8C95D24BFDDB4C4
+// LINT_TAG B660DF26DF45AB1320D79E74CBD2EC5D0A1E00C745C40D4D6FD247A41D7C297D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -735,8 +735,10 @@ class QueryBuilderController extends ComponentController {
                             this.currentQuery = this.defaultQuery;
                             this.currentQueryId = newq.id;
                             this.isDefault = 'T';
-                            this.selectQueryId = newq.id;
-                            this.updateCheckBoxValues(newq.details);
+                            if (this.qbContext.autoLoad) {
+                                this.selectQueryId = newq.id;
+                                this.updateCheckBoxValues(newq.details);
+                            }
                         }
                     }
                 }

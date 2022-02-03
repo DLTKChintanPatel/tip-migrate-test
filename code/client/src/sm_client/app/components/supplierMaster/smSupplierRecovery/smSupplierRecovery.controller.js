@@ -1,4 +1,4 @@
-// LINT_TAG B0E17D7F59E4C867E55F94CF1E77C3E67474F8196D7742B68359FD97ABD7F8B3
+// LINT_TAG 176FD3FDAFB519750C12109EFA7C795B0A66DCBF9745343FB2F8B4AA7B50C663
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -26,7 +26,6 @@ class SmListController extends SupplierMasterController {
         }
         this.isSmSuppRecoveryViewOnly = false;
         this.smSupplierRecoverygridCanEdit = true;
-
         if (this.domain.getSMList().length > 0) {
             this.smSupplierRecoveryGridData = this.domain.getSMList();
         } else {

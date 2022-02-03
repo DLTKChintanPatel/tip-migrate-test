@@ -1,4 +1,4 @@
-// LINT_TAG 4FDC3C8276C520094168A460283435F0812C4C01BEF85A9E29A96B6AAB94472D
+// LINT_TAG AE07A7EF4BF6E5675DF0184336A6264D8D38C5C1F2E5439A1295045BDA20DDE6
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -119,7 +119,7 @@ class SmListController extends SupplierMasterController {
 
     initAttachmentBars() {
         this.commentAttachSettings = {
-            "isViewOnly":          false,
+            "isViewOnly":          true,
             "moduleType":          "G",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -522,7 +522,8 @@ class SmListController extends SupplierMasterController {
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if (this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V") {
+        let accessType = lodash.get(this, 'userData.menuAccessMap.SRfrmSupplier3.accessType');
+        if (accessType == "V") {
             this.setScreenViewOnly();
         }
     }

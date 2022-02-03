@@ -1,4 +1,4 @@
-// LINT_TAG 32E0B20919CAD603203906E4784BA9B19F35D1477AE690AD8BC327188B2E313A
+// LINT_TAG A98F5B039C162238E8557721F1E270D533D83400B171FD445D585BD2E585551B
 'use strict';
 import $log from 'hlog';
 import defectLocationToDefectRelationController from '../defectLocationToDefectRelation.controller';
@@ -7,8 +7,8 @@ import GridController from '../../../../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../../../../grid/grid.controller';
 
 class defectLocationToDefectRelationDefectCodeController extends defectLocationToDefectRelationController {
-    constructor(defectLocationToDefectRelationDefectCodeService, dataService, $state, defectlocationtodefectrelationdomain, $stateParams, $q, $scope, $compile, $timeout) {
-        super('defectLocationToDefectRelationDefectCode', dataService, defectlocationtodefectrelationdomain, defectLocationToDefectRelationDefectCodeService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(defectLocationToDefectRelationDefectCodeService, dataService, $state, defectlocationtodefectrelationdomain, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService) {
+        super('defectLocationToDefectRelationDefectCode', dataService, defectlocationtodefectrelationdomain, defectLocationToDefectRelationDefectCodeService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
 
         this.dataService = dataService;
         this.scope = $scope;
@@ -74,28 +74,13 @@ class defectLocationToDefectRelationDefectCodeController extends defectLocationT
     }
 
     loadDefectLocationToDefectData() {
-        let params = {
-            "businessUnit":   this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.selectedDefectLocation.businessUnit : this.userData.businessUnit,
-            "defectLocation": this.domain.selectedDefectLocation.defectLocation,
-            "queryLbu":       this.domain.usingChildren
-        };
-        this.dataService.getDefectLocationDefectData(params)
-            .then(data => {
-                $log.info('defectLocationDefectData: ', data);
-                if (data.data.message) {
-                    this.warningMessage = data.data.message;
-                    angular.element('#defectLocationToDefectRelWarningModal').modal('show');
-                } else {
-                    if (data.data.defectLocationDefectData) {
-                        this.domain.defectLocationDefectData = data.data.defectLocationDefectData;
-                    } else {
-                        this.domain.defectLocationDefectData = [];
-                    }
-                    this.defectLocationToDefectRelationGridData = this.domain.defectLocationDefectData;
-                    this.selectedRelation = this.defectLocationToDefectRelationGridData[0] ? this.defectLocationToDefectRelationGridData[0] : {};
-                    getGridInstance(this.gridListContainer).refresh();
-                }
-            });
+        this.fetchDefectLocationToDefectRelationDataFromDb(this.domain.selectedDefectLocation).then(success => {
+            if (success) {
+                this.defectLocationToDefectRelationGridData = this.domain.defectLocationDefectData;
+                this.selectedRelation = this.defectLocationToDefectRelationGridData[0] ? this.defectLocationToDefectRelationGridData[0] : {};
+                getGridInstance(this.gridListContainer).refresh();
+            }
+        });
     }
 
     addDefectCodeRelation() {
@@ -134,7 +119,8 @@ class defectLocationToDefectRelationDefectCodeController extends defectLocationT
                 this.warningMessage = data.data.message;
                 angular.element('#defectLocationToDefectRelWarningModal').modal('show');
             } else {
-                this.defectLocationToDefectRelationGridData = data.data.defectLocationDefectData;
+                this.domain.defectLocationDefectData = data.data.defectLocationDefectData;
+                this.defectLocationToDefectRelationGridData = this.domain.defectLocationDefectData;
                 this.selectedRelation = this.defectLocationToDefectRelationGridData[0] ? this.defectLocationToDefectRelationGridData[0] : {};
                 getGridInstance(this.gridListContainer).refresh();
             }
@@ -146,7 +132,7 @@ class defectLocationToDefectRelationDefectCodeController extends defectLocationT
         let param = {
             "gdefectLocRelPk": 0,
             "defectCode":      this.selectedRelation.defectCode ? this.selectedRelation.defectCode.toUpperCase() : null,
-            "businessUnit":    this.selectedRelation.businessUnit
+            "businessUnit":    this.selectedRelation.origBusinessUnit
         };
         data.push(param);
         if (!this.multiSelectDefectCodeFindForm) {
@@ -360,7 +346,7 @@ class defectLocationToDefectRelationDefectCodeController extends defectLocationT
             this.DefectGridkey.defLongDesc = data[0].defLongDesc;
             this.DefectGridkey.whoModified = this.userData.loginId;
             this.DefectGridkey.dateModified = this.getCurrentDate();
-            this.DefectGridkey.businessUnit = data[0].businessUnit;
+            this.DefectGridkey.businessUnit = this.userData.businessUnit;
             this.DefectGridkey.origBusinessUnit = data[0].businessUnit;
             this.relationDataEdited = true;
         }
@@ -398,7 +384,7 @@ class defectLocationToDefectRelationDefectCodeController extends defectLocationT
                         "defectCode":       data[i].defectCode,
                         "whoModified":      this.userData.loginId,
                         "dateModified":     this.getCurrentDate(),
-                        "businessUnit":     data[i].businessUnit,
+                        "businessUnit":     this.userData.businessUnit,
                         "origBusinessUnit": data[i].businessUnit,
                     };
                     params.gDefectLocationDefectRel.push(defectLocationProgramRel);

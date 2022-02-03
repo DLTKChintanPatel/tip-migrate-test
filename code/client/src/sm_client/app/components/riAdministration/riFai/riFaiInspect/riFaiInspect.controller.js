@@ -1,4 +1,4 @@
-// LINT_TAG 882B7EB2A8EB36C9D819945391A6266CACB237FF31A1A29DBE4C90C12032A749
+// LINT_TAG D68114633D13291175E9E0F583D4369956D4185C19B3869981904DA3DFA9F264
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../grid/grid.controller';
@@ -147,6 +147,7 @@ class RiFaiInspectController extends RiFaiController {
         }
         this.noReview = this.domain.currentRecord.faiComplete == 'T' ? false : true;
         self.initAttachmentBars();
+        this.domain.setCurrentModified();
     }
 
     initAttachmentBars () {
@@ -510,6 +511,7 @@ class RiFaiInspectController extends RiFaiController {
     changeState () {
         this.domain.currentModified = false;
         angular.element( '#warnOnUnSavedData' ).modal( 'hide' );
+        this.$scope.$broadcast('FAI_RECORD_CHANGED');
         if ( this.goingToStateWithoutSaving ) {
             this.$state.go( this.goingToStateWithoutSaving, {} );
         }
@@ -530,12 +532,14 @@ class RiFaiInspectController extends RiFaiController {
     clearReview () {
         this.domain.currentRecord.reviewedBy = null;
         this.domain.currentRecord.reviewDate = null;
+        this.valChanged();
     }
 
     setReview () {
         this.domain.currentRecord.reviewedBy = this.userData.loginId;
         this.dataService.getCurrentDBTime().then( result => {
             this.domain.currentRecord.reviewDate = new Date( result.data.currentDate );
+            this.valChanged();
         } );
     }
 

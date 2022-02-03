@@ -50,7 +50,7 @@
         <div class="col-sm-12 col-md-4 col-lg-4">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_ORDER_PRIORITY}}">{{vm.vari[0].WORK_ORDER_PRIORITY}}</label>
-                <input type="text"  maxlength="20" class="form-control" ng-disabled="!vm.getCurrentSelectedWorkOrder()" ng-change="vm.dataChangedForWO()" ng-model="vm.workOrderData.woPriority" capitalize="true"/>
+                <input type="text"  maxlength="20" class="form-control" ng-disabled="!vm.getCurrentSelectedWorkOrder() || vm.isEditable()" ng-change="vm.dataChangedForWO()" ng-model="vm.workOrderData.woPriority" capitalize="true"/>
             </div>
         </div>
     </div>

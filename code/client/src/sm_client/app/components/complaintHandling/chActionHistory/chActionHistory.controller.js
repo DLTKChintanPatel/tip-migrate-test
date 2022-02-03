@@ -1,4 +1,4 @@
-// LINT_TAG DB96E460292E15F2013D8B2996308BFBAB62F54B5DCE659FB6A05423DC474BB1
+// LINT_TAG 2E09543D8DEBBD111778F51C68DC793330C0478F92B073B5A96ABC373845EE04
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -62,24 +62,29 @@ class ChActionHistoryController extends ComplaintHandlingController {
 
     loadData () {
         this.screenIsViewOnly = true;
-        this.checkRecordLockStatus(this.domain.selectedListRow.chsn);
-        if ( this.domain.selectedListRow ) {
-            let params = {
-                "chsn":         this.domain.selectedListRow.chsn,
-                "businessUnit": this.userData.businessUnit
-            };
-            this.chActionHistoryService.getActionHistoryList( params ).then( data =>{
-                if ( data.message ) {
-                    this.warningMessage = data.message;
-                    angular.element( "#warningMessChAction" ).modal( "show" );
-                } else {
-                    if ( data.chActionHistoryList ) {
-                        this.chActionHistoryData = data.chActionHistoryList;
+        if(this.domain && this.domain.selectedListRow && this.domain.selectedListRow.chsn) {
+            this.checkRecordLockStatus(this.domain.selectedListRow.chsn);
+            this.getActionHistoryAttachmentSetting();
+            if ( this.domain.selectedListRow ) {
+                let params = {
+                    "chsn":         this.domain.selectedListRow.chsn,
+                    "businessUnit": this.userData.businessUnit
+                };
+                this.chActionHistoryService.getActionHistoryList( params ).then( data =>{
+                    if ( data.message ) {
+                        this.warningMessage = data.message;
+                        angular.element( "#warningMessChAction" ).modal( "show" );
                     } else {
-                        this.chActionHistoryData = [];
+                        if ( data.chActionHistoryList ) {
+                            this.chActionHistoryData = data.chActionHistoryList;
+                        } else {
+                            this.chActionHistoryData = [];
+                        }
                     }
-                }
-            } );
+                } );
+            }
+        } else {
+            this.chActionHistoryData = [];
         }
     }
 

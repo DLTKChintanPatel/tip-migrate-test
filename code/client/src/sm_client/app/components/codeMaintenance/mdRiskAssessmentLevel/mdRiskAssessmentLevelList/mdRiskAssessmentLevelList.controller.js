@@ -1,4 +1,4 @@
-// LINT_TAG 773007F382D75E2638310E6C04E47133D866B4608D3C3347046A612473F878B6
+// LINT_TAG 569F89F6DA74112729616C876854B6E30B573E86337649C4C919E39F1C8B1BCC
 'use strict';
 import $log from 'hlog';
 import MDRiskAssessmentLevelController from '../mdRiskAssessmentLevel.controller';
@@ -129,6 +129,7 @@ class MDRiskAssessmentLevelListController extends MDRiskAssessmentLevelControlle
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                    this.domain.deleteDisable = this.domain.currentSelectedRecord.businessUnit !== this.userData.businessUnit;
                 }
             }
         };

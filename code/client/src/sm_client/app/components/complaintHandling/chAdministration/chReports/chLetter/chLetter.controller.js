@@ -1,4 +1,4 @@
-// LINT_TAG 7CE4166D247E8F18C3E3DCE33EDA10A39EBFD1C44378719F818163A5AAEE36D9
+// LINT_TAG 6F7D176910F1301BCDADCC3082B5ADB15C8A3A662A740E09F6B8A757E957C527
 'use strict';
 import $log from 'hlog';
 import chReportsController from '../chReports.controller';
@@ -54,8 +54,13 @@ class chLetterController extends chReportsController {
     triggerReport() {
         let res = this.validate();
         if (res.success) {
-            this.updateMRUs();
-            this.doReportDownload();
+            this.validateChNumber()
+                .then(pass => {
+                    if (pass) {
+                        this.updateMRUs();
+                        this.doReportDownload();
+                    }
+                });
         } else {
             let warningMessage = res.messages.join("\n");
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -87,10 +92,11 @@ class chLetterController extends chReportsController {
         let params = {};
         params.chnumber = this.chNumber;
         params.businessUnit = this.userData.businessUnit;
-        this.chLetterService.checkChIdentification(params).then( data => {
+        return this.chLetterService.checkChIdentification(params).then( data => {
             $log.info("validateChNumber data: ", data);
             if (data.message) {
                 this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                return false;
             } else {
                 if (!data.success) {
                     this.showChNumberRed = true;
@@ -98,8 +104,10 @@ class chLetterController extends chReportsController {
                     warn = warn.replace("%1%", this.chNumber);
                     this.messageDialogBoxService.show(warn, this.enums.MESSAGE_DIALOG_BOX.OK);
                     this.chNumber = null;
+                    return false;
                 } else {
                     this.showChNumberRead = false;
+                    return true;
                 }
             }
         });

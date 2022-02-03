@@ -1,4 +1,4 @@
-// LINT_TAG 1ECABD6017859FFFCF57EC1206EEAEE71EC9CA7DFB6912D8A1A4E1BCFD3A7FBC
+// LINT_TAG A8A546002214305A4C1F5E46C362ECF1243C32F6864515DC702029C4DC059531
 'use strict';
 import $log from 'hlog';
 import ImSetupController from '../imSetup.controller';
@@ -14,8 +14,8 @@ class ValidationController extends ImSetupController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.imSetupService = imSetupService;
         this.messageDialogBoxService = messageDialogBoxService;
-
-        let self = this;
+        this.stockRoomLocationValidate =
+        this.domain.currentSelectedRecord.stockRoomLocationValidate = this.domain.currentSelectedRecord.stockRoomLocationValidate || "O";
         this.olnvOptions = [ 'O', 'L', 'N', 'V' ];
     }
 

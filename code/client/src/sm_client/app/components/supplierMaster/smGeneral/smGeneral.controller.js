@@ -1,4 +1,4 @@
-// LINT_TAG E2ACE2CCD047AAF563211731F12D5275C9A197F63626C30EB71253E00D94F673
+// LINT_TAG 1B90E551D83890B50E280419D36FD35A4B7756D04A3AD596AC96BEEF3EC29B6C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -31,6 +31,7 @@ class SmGeneralController extends SupplierMasterController {
             this.supplierCategoryDomain = suppliercategorydomain;
             this.domain.setSupplierReadOnly(true);
             this.setScreenViewOnly();
+            this.initAttachmentBars();
             this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
             this.setLanguageFromUiConfiguration();
         }
@@ -359,7 +360,7 @@ class SmGeneralController extends SupplierMasterController {
     initAttachmentBars() {
         $log.info("initAttachmentBars");
         this.commentsAttachSettings = {
-            "isViewOnly":          false,
+            "isViewOnly":          this.isFromSupplierCategoryUIConfig,
             "moduleType":          "SR",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,

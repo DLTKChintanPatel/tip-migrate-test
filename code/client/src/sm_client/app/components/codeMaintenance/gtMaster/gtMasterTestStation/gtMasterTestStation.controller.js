@@ -1,4 +1,4 @@
-// LINT_TAG 88EB587A1A1F6E26B6B7E68BB7BEE74D2E581B1C49272D65B7CB3E27BB58361
+// LINT_TAG FDE8B50725F594C5E8CB317769EA3A065C3F9A1E7890E580380FDB30871DBAE4
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -21,7 +21,8 @@ class GTMasterTestStationController extends GTMasterController {
         this.oldRecord = {};
         this.gridDataCopyBeforeInserting = [];
         this.relationDataEdited = false;
-        this.gridCanEdit = !this.domain.viewOnly;
+        this.tabViewOnly = !this.doesUserHaveEditAccessOnTab("GTtsTestStation232");
+        this.gridCanEdit = !this.tabViewOnly;
         this.findFormLoaded = {};
 
         this.gridTestStationListContainer = this.enums.GT_MASTER_TEST_LIST_GRID_CONTAINER;
@@ -115,6 +116,7 @@ class GTMasterTestStationController extends GTMasterController {
                                         angular.element('#gtMastertestStationWarningModal').modal('show');
                                     } else if (data.isLocked && this.domain.lockedByOther) {
                                         this.domain.viewOnly = true;
+                                        this.tabViewOnly = true;
                                         if (data.lockedBy != this.userData.loginId) {
                                             this.warningMessage = this.generateRecordLockInfoMessage(data);
                                             angular.element('#gtMastertestStationWarningModal').modal('show');
@@ -816,7 +818,7 @@ class GTMasterTestStationController extends GTMasterController {
     }
 
     disableDeleteBtn() {
-        return this.domain.recordEdited || this.domain.viewOnly || this.domain.isGtMasterRecReadOnly || !this.useAsTestStation || this.relationDataEdited == true;
+        return this.domain.recordEdited || this.tabViewOnly || this.domain.isGtMasterRecReadOnly || !this.useAsTestStation || this.relationDataEdited == true;
     }
 
     cleanup(eventType, event) {

@@ -1,4 +1,4 @@
-// LINT_TAG 81C2122D4EBBAE73815C99722556FFAF484EA90A2DFEB2EBB6B0143F523B4391
+// LINT_TAG AAF72A888247419B15441D2ADFD1B7EB49C8354980C83A61E129CCB1BBF0FD27
 'use strict';
 import $log from 'hlog';
 import ncProcessReportTypeController from '../ncProcessReportType.controller';
@@ -55,7 +55,7 @@ class ncProcessReportTypeIntroductionController extends ncProcessReportTypeContr
             this.domain.currentSelectedRecord.headerEdited = true;
             this.domain.recordIsEdited();
         };
-    
+
         this.introductionMemoEdit = () => {
             this.domain.currentSelectedRecord.introductionEdited = true;
             this.domain.recordIsEdited();
@@ -150,10 +150,10 @@ class ncProcessReportTypeIntroductionController extends ncProcessReportTypeContr
                 }
             });
         };
-        editorConfig.readOnly = 'vm.isMemoesReadOnly()';
+        editorConfig.readOnly = 'vm.isMemoesViewOnly()';
         editorConfig.bindingOptions = {
             "value":    'vm.domain.currentSelectedRecord.reportMemoText',
-            "readOnly": 'vm.isMemoesReadOnly()',
+            "readOnly": 'vm.isMemoesViewOnly()',
             "disabled": 'false'
         };
         return editorConfig;
@@ -173,23 +173,19 @@ class ncProcessReportTypeIntroductionController extends ncProcessReportTypeContr
                 }
             });
         };
-        editorConfig.readOnly = 'vm.isMemoesReadOnly()';
+        editorConfig.readOnly = 'vm.isMemoesViewOnly()';
         editorConfig.bindingOptions = {
             "value":    'vm.domain.currentSelectedRecord.introductionMemoText',
-            "readOnly": 'vm.isMemoesReadOnly()',
+            "readOnly": 'vm.isMemoesViewOnly()',
             "disabled": 'false'
         };
         return editorConfig;
     }
 
-    isMemoesReadOnly() {
-        return this.domain.viewOnly || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit;
-    }
-
     openZoomMemo( ) {
         this.reportMemoTextElement = {
             "id":            "reportMemoText",
-            "isReadOnly":    this.domain.isScreenReadOnly,
+            "isReadOnly":    this.isMemoesViewOnly(),
             "dataSource":    this.domain.currentSelectedRecord,
             "bindValue":     'reportMemoText',
             "ngChangeEvent": this.reportMemoEdit,
@@ -203,7 +199,7 @@ class ncProcessReportTypeIntroductionController extends ncProcessReportTypeContr
     openZoomMemo1( ) {
         this.introductionMemoTextElement = {
             "id":            "introductionMemoText",
-            "isReadOnly":    this.domain.isScreenReadOnly,
+            "isReadOnly":    this.isMemoesViewOnly(),
             "dataSource":    this.domain.currentSelectedRecord,
             "bindValue":     'introductionMemoText',
             "ngChangeEvent": this.introductionMemoEdit,
@@ -213,7 +209,6 @@ class ncProcessReportTypeIntroductionController extends ncProcessReportTypeContr
         angular.element( "#zoomMemo" ).modal( "show" );
         openZoomMemoForm( this );
     }
-
 }
 
 export default ncProcessReportTypeIntroductionController;

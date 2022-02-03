@@ -1,4 +1,4 @@
-// LINT_TAG 733988E1D977EBA95AB071CDB2D49327D8E3EA43B5894E430D883A57BBE9D3FE
+// LINT_TAG DB2261A2E804B1540FBC554E207F460DF3174F346DD64F44B2F56D9C77D25C17
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -888,30 +888,26 @@ class ncDiscrepancyController extends NonconformanceController {
 
     loadDefectCodeBasedOnFactoryCode() {
         let ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
-        if ( ncType ) {
-            if ( ncType.useFactoryToDef == "T" ) {
-                this.ncData.ncDefectCodes = [];
-                this.ncLineItem.ncDefectCodes = this.ncData.ncDefectCodes;
-                if (!this.isNullOrEmpty(this.ncRecord.ncFactoryCode)) {
-                    let req = {
-                        "businessUnit": this.userData.businessUnit,
-                        "factoryCode":  this.ncRecord.ncFactoryCode
-                    };
-                    this.dataService.getDefectCodeBasedOnFactoryForNc( req )
-                        .then( data =>{
-                            if ( data.data.message ) {
-                                this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
-                                    this.doFocus();
-                                });
-                            } else if (data.data.defectCodeList && data.data.defectCodeList.length > 0) {
-                                this.ncData.ncDefectCodes = data.data.defectCodeList;
-                                this.ncLineItem.ncDefectCodes = this.ncData.ncDefectCodes;
-                                if (this.ncLineItem && this.ncLineItem.ncDefectCodes) {
-                                    this.ncLineItem.ncDefectCodes.sort((a, b) => (a.defectCode > b.defectCode) ? 1 : -1);
-                                }
+        if (ncType) {
+            if (ncType.useFactoryToDef == "T" && this.ncRecord.ncFactoryCode) {
+                let req = {
+                    "businessUnit": this.userData.businessUnit,
+                    "factoryCode":  this.ncRecord.ncFactoryCode
+                };
+                this.dataService.getDefectCodeBasedOnFactoryForNc(req)
+                    .then(data => {
+                        if (data.data.message) {
+                            this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                                this.doFocus();
+                            });
+                        } else if (data.data.defectCodeList && data.data.defectCodeList.length > 0) {
+                            this.ncData.ncDefectCodes = data.data.defectCodeList;
+                            this.ncLineItem.ncDefectCodes = this.ncData.ncDefectCodes;
+                            if (this.ncLineItem && this.ncLineItem.ncDefectCodes) {
+                                this.ncLineItem.ncDefectCodes.sort((a, b) => (a.defectCode > b.defectCode) ? 1 : -1);
                             }
-                        } );
-                }
+                        }
+                    });
             }
         }
     }
@@ -1267,6 +1263,8 @@ class ncDiscrepancyController extends NonconformanceController {
         self.ncType.lockDispSnFld = self.lookUpUIElementById.dispPnSn.isLocked ? "T" : "F";
         self.ncType.dispRefDesigValidate = self.lookUpUIElementById.referenceDesignator.validationType;
         self.ncType.forceReferenceDesig = self.lookUpUIElementById.referenceDesignator.forceRequired ? "T" : "F";
+        self.nctypesetupdomain.createNewDisable = true;
+        self.nctypesetupdomain.deleteDisable = true;
         self.nctypesetupdomain.saveDataDisable = false;
     }
 
@@ -2830,7 +2828,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 this.resetMemoTextFlags();
                 super.setHeaderInfo( this.ncRecord, this.parentScope );
                 if ( this.isFromNcUIConfig ) {
-                    this.setIsStatusViewOnly( true );
+                    this.setScreenViewOnly( true );
                     this.scope.letterHighest = '';
                     this.isPopup75ModalReadOnly =  true;
                 } else {

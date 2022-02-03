@@ -1,4 +1,4 @@
-// LINT_TAG A27A118DE562B95B06B8E80C039CCF95F9623636E79556B1377221BA455FCD06
+// LINT_TAG 37CC666466BBC455C0E02D68603291EF8FB102E431AB2934EA5A4291177686
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -25,7 +25,7 @@ import { openAuditFindForm } from '../../../../common/auditFindForm/auditFindFor
 import { openReceiverFindForm } from '../../../../common/receiverFindForm/receiverFindForm.controller';
 import { openPoNumberFindForm } from '../../../../common/poNumberFindForm/poNumberFindForm.controller';
 import { openReassignModal } from '../../../../common/reassigneeFindForm/reassigneeFindForm.controller';
-import TreeListController from '../../../../treeList/treeList.controller';
+import TreeListController, { getTreeListInstance } from '../../../../treeList/treeList.controller';
 import NodeViewController from '../../../../nodeView/nodeView.controller';
 import { openLinkedNcCreationPrompt } from '../../../../common/linkedNcCreationPrompt/linkedNcCreationPrompt.controller';
 import { openFracasIdentifierFindForm } from '../../../../common/fracasIdentifierFindForm/fracasIdentifierFindForm.controller';
@@ -1071,8 +1071,8 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     useSecuredFileSystemAccess () {
-        return true;
-        // return this.vari[0].ACTIVATE_SECURED_FILE_SYSTEM_ACCESS == 'TRUE';
+        //return true;
+        return (this.vari[0].ACTIVATE_SECURED_FILE_SYSTEM_ACCESS === 'TRUE');
     }
 
     checkInLegacy(fileSelected) {
@@ -1680,7 +1680,8 @@ class DmParentDocumentController extends dmEvaluationController {
 
     allowPrintReportHeader() {
         return (this.domain && this.domain.dmData && this.domain.dmData.dmRecord &&
-                this.domain.getPwadmin().alwProcessRptPrint == "T");
+                this.domain.getPwadmin().alwProcessRptPrint == "T" &&
+                (this.domain.dmData.dmRecord.revSupersedesPreRev == 'F' || (this.domain.dmData.dmRecord.revSupersedesPreRev == 'T' && this.domain.getPwadmin().alwSupersededDocPrint == 'T')));
     }
 
     viewDocFamily() {
@@ -1698,7 +1699,10 @@ class DmParentDocumentController extends dmEvaluationController {
                 } else {
                     this.dmTreeGridList = data.data.documentFamilyTreeView;
                     if (this.dmTreeGridList.length > 0) {
-                        this.parentDmNumber = this.dmTreeGridList[0].dmsn;
+                        let index = this.dmTreeGridList.findIndex(dm => dm.parentId === 0);
+                        this.parentDmNumber = this.dmTreeGridList[index].dmsn;
+                        let treegrid = getTreeListInstance(this.treeViewListGridContainer);
+                        treegrid.selectRowsByIndexes(0);
                     }
                     this.dmNodeView = data.data.documentFamilyNodeView;
                     this.treeListOptions = this.getTreeListGridConfig();
@@ -1730,13 +1734,6 @@ class DmParentDocumentController extends dmEvaluationController {
             var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
-            }
-        };
-        gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
-            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                let dmsn = e.data.dmsn;
-                this.parentDmNumber = dmsn;
             }
         };
 
