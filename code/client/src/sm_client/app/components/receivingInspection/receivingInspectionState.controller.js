@@ -1,4 +1,4 @@
-// LINT_TAG EE1D0676805BD82642C42596E8DA40F321F48E26EAB7977AF50EB53E60E48884
+// LINT_TAG 6B3ADEAEAE1FF7A4634DDFF1A0189F055918BFDD5B4E624291B99A4F2757FF86
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -162,6 +162,9 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                 params.riRecord.dateInsp = self.dateToFrmtDateDetailed(new Date(params.riRecord.dateInsp));
                 params.riRecord.dateCreated = self.dateToFrmtDateDetailed(new Date(params.riRecord.dateCreated));
                 params.calculatedShelfLifeExpirationDate = self.dateToFrmtDate(params.calculatedShelfLifeExpirationDate);
+                _.forEach(params.transactList, item => {
+                    item.shelfLifeExpire = this.dateToFrmtDate(item.shelfLifeExpire);
+                });
                 let promise = self.$q((resolve, reject) => {
                     self.receivingInspectionService.updateRiIdentificationRecord(params).then(data => {
                         if (data.message) {
