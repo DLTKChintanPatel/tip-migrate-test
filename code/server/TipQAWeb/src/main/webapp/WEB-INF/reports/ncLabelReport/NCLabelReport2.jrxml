@@ -75,7 +75,7 @@
 				<text><![CDATA[NC Qty:]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement style="Detail" x="37" y="77" width="38" height="12" uuid="0d6e06a8-fb00-49fb-a9df-2fee9f205dfd">
+				<reportElement style="Detail" x="37" y="77" width="68" height="12" uuid="0d6e06a8-fb00-49fb-a9df-2fee9f205dfd">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
@@ -84,17 +84,17 @@
 				<textFieldExpression><![CDATA[$F{ncQty}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement style="Column header" x="77" y="77" width="62" height="12" forecolor="#000000" uuid="1aa22dd9-c1b5-44fd-bd29-6d856b47be39">
+				<reportElement style="Column header" x="107" y="77" width="41" height="12" forecolor="#000000" uuid="1aa22dd9-c1b5-44fd-bd29-6d856b47be39">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font size="9" isBold="false"/>
 				</textElement>
-				<text><![CDATA[Date Created:]]></text>
+				<text><![CDATA[Created:]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement style="Detail" x="139" y="77" width="62" height="12" uuid="0acae5eb-82ca-4fc0-8bbb-6d644d401e91">
+				<reportElement style="Detail" x="148" y="77" width="53" height="12" uuid="0acae5eb-82ca-4fc0-8bbb-6d644d401e91">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">

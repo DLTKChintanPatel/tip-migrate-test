@@ -698,6 +698,11 @@
                 <comment>Allow an user to clock on multiple operation at the same time</comment>
             </column>
         </property>
+        <property name="hostMatConsumption" type="string">
+            <column length="1" name="HOST_MAT_CONSUMPTION" >
+                <comment>Allow an user to select either traceable or project in host material consumption</comment>
+            </column>
+        </property>
         <one-to-one name="gBusinessUnitExt" cascade="all"/>
      </class>
 

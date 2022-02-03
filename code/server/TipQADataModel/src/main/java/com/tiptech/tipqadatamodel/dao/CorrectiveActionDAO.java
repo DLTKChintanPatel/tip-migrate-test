@@ -1,4 +1,4 @@
-// LINT_TAG DD637A894D63FE474F32B53E69CF28E34F6DCF262D0B68E49177E6E6BC8417C
+// LINT_TAG 2109FA91F50A3A90674C203D60EBC2CA0E80FD9A76454D1D6289F7F6EC868258
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1613,7 +1613,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         return dtoList;
     }
     
-    public CaLetterDTO getCaLetter(String configName, List<String> businessUnitList) {
+    public CaLetterDTO getCaLetter(String configName, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<CaLetter> criteria = builder.createQuery(CaLetter.class);
@@ -1624,20 +1624,10 @@ public class CorrectiveActionDAO extends BaseDAO {
         if(!isNullorEmpty(configName)) {
             predicates.add(builder.like(root.get("configName"), configName));
         }
-        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
         /** Build Predicate List Ends */
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<CaLetter> recordList = session.createQuery(criteria).getResultList();
-
-        if(businessUnitList.size() > 1) {
-            List<CaLetter> oldRecordList = recordList;
-            recordList = new ArrayList<>();
-            for(CaLetter dto : oldRecordList) {
-                if(!"DEFAULT".equals(dto.getConfigName()) || !businessUnitList.get(1).equals(dto.getBusinessUnit())) {
-                    recordList.add(dto);
-                }
-            }
-        }
 
         if(isNull(recordList) || recordList.isEmpty()) {
             return null;

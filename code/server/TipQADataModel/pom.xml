@@ -171,8 +171,7 @@
         <dependency>
             <groupId>net.sf.jasperreports</groupId>
             <artifactId>jasperreports</artifactId>
-            <version>6.18.1</version>
-            <type>jar</type>
+            <version>6.18.2-SNAPSHOT</version>
         </dependency>
         <dependency>
             <groupId>com.unifont</groupId>
