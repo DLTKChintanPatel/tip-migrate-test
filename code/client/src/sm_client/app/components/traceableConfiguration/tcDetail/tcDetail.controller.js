@@ -1,4 +1,4 @@
-// LINT_TAG 934AED82E7C552DED1DC499BEBB7B8DCE6EF059D557DBD836427F4F1A984FF5C
+// LINT_TAG 2FE257E996A3196D8C594507A4EC834BE3A9D5C73E824098F94AFB9BADF0D221
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -3790,6 +3790,9 @@ class TcDetailController extends TraceableConfigurationController {
         this.newTcRecord.workOrder = serialNumber.workOrder;
         if (this.newTcRecord.workOrder) {
             this.getWorkOrder(false, true);
+        } else {
+            this.newTcRecord.ulPartNumber = serialNumber.partNumber;
+            this.newTcRecord.quantity = 1;
         }
     }
 
