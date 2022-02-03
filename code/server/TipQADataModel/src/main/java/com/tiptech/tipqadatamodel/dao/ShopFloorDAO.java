@@ -1,4 +1,4 @@
-// LINT_TAG DADFD2FD73EEF7595838EE0CC1F791A00A007B0AA26BD7A375362B2B7EB9CBFC
+// LINT_TAG 744E9C47EA2EBC1EDD935F7CF2219336FBA8CAF226532FD463129F3247129150
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2311,6 +2311,15 @@ public class ShopFloorDAO extends BaseDAO {
                     builder.isNull(root.get("taskId"))));
         }
 
+        if( requestObject.getCheckCustomerCode() == true ) {
+            if(isNullorEmpty(requestObject.getLlCustCode())) {
+                predicates.add(builder.isNull(root.get("invAbbr")));
+            }
+            else {
+                predicates.add(builder.equal(root.get("invAbbr"), requestObject.getLlCustCode()));
+            }
+        }
+        
         conditions.add(andPred);
         predicates.add(builder.or(conditions.toArray(new Predicate[conditions.size()])));
 
@@ -2362,6 +2371,16 @@ public class ShopFloorDAO extends BaseDAO {
             andPred = builder.and(andPred, builder.or(builder.equal(root.get("taskId"), requestObject.getTaskId()),
                     builder.isNull(root.get("taskId"))));
         }
+
+        if( requestObject.getCheckCustomerCode() == true ) {
+            if(isNullorEmpty(requestObject.getLlCustCode())) {
+                 predicates.add(builder.isNull(root.get("invAbbr")));
+            }
+            else {
+                predicates.add(builder.equal(root.get("invAbbr"), requestObject.getLlCustCode()));
+            }
+        }
+
 
         conditions.add(andPred);
         predicates.add(builder.or(conditions.toArray(new Predicate[conditions.size()])));
