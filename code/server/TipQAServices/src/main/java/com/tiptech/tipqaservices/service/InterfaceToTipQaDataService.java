@@ -6792,7 +6792,7 @@ public class InterfaceToTipQaDataService {
                 srReceiver.setQtyOpen(riRecord.getQtyOpen());
                 srReceiver.setCommRefNum(riRecord.getCommRefNum());
                 srReceiver.setCombined(isCombined ? "T" : "F");
-                srReceiver.setReceiverNum(stgReceiver.getReceiverNum());
+                srReceiver.setReceiverNum(riRecord.getReceiverNum());
 
 
                 String receiptNumParam = stgReceiver.getReceiptNum();
