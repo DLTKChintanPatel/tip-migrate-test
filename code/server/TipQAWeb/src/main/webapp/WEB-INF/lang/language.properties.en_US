@@ -11317,3 +11317,7 @@ PLEASE_ENTER_AN_AUDIT_TYPE_CODE_BEFORE_CONTINUING = Please enter an Audit Type C
 ############################### ALL NEW OR UPDATED PROPERTIES TO BE ADDED BELOW #########################
 
 DM_VIEWER_NO_RECORDS_FOUND = Warning: No records were found, or you may not have the necessary permission to view a particular document, without first logging into the system.
+AUTO_ASSIGN_USING_WORK_ORDER_NUMBER=Auto-Assign Using Work Order Number
+AUTO_ASSIGN_SERIAL_NUMBERS_AS_WORK_ORDER_NUMBER=Auto-Assign Serial Number(s) as Work Order Number
+DASH_NUMBER_SUFFIX_PATTERN_FOR_QUANTITY=Dash Number Suffix Pattern For Quantity >1
+ENTER_VALID_WO_DASH_NUMBER=Please enter a Dash Number Suffix Pattern For Quantity >1 following standard SN Pattern formatting that include at least 3 ### characters

@@ -1,4 +1,4 @@
-// LINT_TAG 1AADA9BF0BEF3AF67DDABE7EB5C47B2680A2F4E8AFC5564210B7B5F39619DF3F
+// LINT_TAG F7F782DDD04F89DA3F0D99581CB254DE9C28F11A5E2BB99767FAB7730B6BA63E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -501,7 +501,7 @@ public class ItemMasterService {
                 response.setMessage("ENTER_SN_FORMAT");
             }
         }
-        if(isValid && !isNullorEmpty(gItemMaster.getPatternNumber())){
+        if(isValid && !isNullorEmpty(gItemMaster.getPatternNumber()) && !"T".equals(gItemMaster.getAutoGenSnWorkOrder())){
             if(!isNullorEmpty(gItemMaster.getStartingSerialNumber())){
                isValid = serialNumberRangeService.serialPatternMatch(gItemMaster.getPatternNumber(), gItemMaster.getStartingSerialNumber());
                if(!isValid){
@@ -521,6 +521,11 @@ public class ItemMasterService {
                 if(!isValid){
                    response.setMessage("SN_MATCH_PATTERN_END_SN");
                }
+            }
+        } else if (isValid && "T".equals(gItemMaster.getAutoGenSnWorkOrder())) {
+            isValid = serialNumberRangeService.validateWoSnPattern(gItemMaster.getWoSnSuffPattern());
+            if(!isValid){
+                response.setMessage("ENTER_VALID_WO_DASH_NUMBER");
             }
         }
         return isValid;
