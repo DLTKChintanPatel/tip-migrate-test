@@ -1,4 +1,4 @@
-// LINT_TAG 795907E6646BB5F430C3A03269C761ED5297337DAD70866CEF5BCF4F3363E601
+// LINT_TAG E1F31430EB3F7D2148DE57486E411EDC9D91C15A62026EB3220D5864DA6BDB96
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -188,6 +188,7 @@ public class BusinessUnitDTO{
     private String mrpDispositionCode;
     private Long purgeDbRecordsOlderThan;
     private String allowClockMultipleOp;
+    private String hostMatConsumption;
 
     private GBusinessUnitExt gBusinessUnitExt;
      
@@ -1536,6 +1537,10 @@ public class BusinessUnitDTO{
     public void setAllowClockMultipleOp(String allowClockMultipleOp) {
         this.allowClockMultipleOp = allowClockMultipleOp;
     }
+
+    public String getHostMatConsumption() { return hostMatConsumption; }
+
+    public void setHostMatConsumption(String hostMatConsumption) { this.hostMatConsumption = hostMatConsumption; }
 
     public GBusinessUnitExt getgBusinessUnitExt() {
         return gBusinessUnitExt;
