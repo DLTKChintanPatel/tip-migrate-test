@@ -1,4 +1,4 @@
-// LINT_TAG 10C4F9FAB866C5899263E646369A5AA3556A84926518C193E7C2C4BD4B0A1B51
+// LINT_TAG 7276CA6998EB2D4C51D73B6EA9395611B2B7C0A3DFDE69481268F894BA24DC09
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1719,7 +1719,7 @@ class IpInspectController extends ComponentController {
             this.domain.ipDto.isInitiating = this.isInitiating;
             this.domain.ipDto.ipRec.typeRev = this.domain.ipDto.ipRec.typeRev ? this.domain.ipDto.ipRec.typeRev : this.myType.typeRev;//for auto creation
             this.domain.ipDto.autoCreateIp = this.domain.ipDto.ipRec.autoCreateIp;//for auto creation
-            this.saveFunc = this.saveNewIpRecord;
+            this.saveFunc = this.continueSaveNewIpRecord;
             if ( this.localCreateValidate() ) {
                 this.domain.isSkipDone = this.domain.ipSetup.skipactive == 'F' ? true : this.domain.isSkipDone;
                 if (this.domain.isSkipDone) {
@@ -1952,7 +1952,6 @@ class IpInspectController extends ComponentController {
                     this.domain.savedDataWarningMsgs.splice( index, 1 );
                     this.domain.ipDto.userAcceptedWarnings.push( this.domain.focusId );
                 }
-                this.saveFunc = this.continueSaveNewIpRecord;
                 this.showNextWarningMessage();
                 break;
             }
