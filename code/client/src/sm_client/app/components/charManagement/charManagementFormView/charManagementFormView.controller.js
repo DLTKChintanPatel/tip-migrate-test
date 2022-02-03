@@ -1,4 +1,4 @@
-// LINT_TAG A0F0760BF5142753D8DAF62008FF9976D0548567C38679FEB5F3F4ACDAB59A84
+// LINT_TAG ADAF45E5D7BDB7F140B82AFA6D074E560DBFB1EA2CA9BB67E8B25539ADDFB974
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -796,7 +796,7 @@ class CharManagementFormViewController extends CharManagementController {
             return;
         }
         for (let seg of segments) {
-            if (seg.height >= 12) {
+            if (seg.height >= 12 && seg.height < 100) {
                 let newSeg = {
                     "x":             seg.x1 - 3,
                     "y":             seg.y1 - 3,
@@ -1706,11 +1706,12 @@ class CharManagementFormViewController extends CharManagementController {
         let textRows = text.split('\n');
         let charDimList = [];
         let critRecordList = [];
-        textRows.forEach(row => {
+        textRows.forEach(textRow => {
+            let row = textRow.replaceAll(/\s/g, '');
             if (row.length > 0) {
                 let datum = this.parseDatum(row);
                 let propertyRow = {
-                    "rowText":            row,
+                    "rowText":            textRow,
                     "critCode":           "",
                     "characteristic":     this.parseCharacteristics(row),
                     "toleranceType":      this.checkMultipleNumeric(row) ? null : "T",
@@ -1885,9 +1886,9 @@ class CharManagementFormViewController extends CharManagementController {
     //Example: "x2 +-123.113" will return 123.113
     //Example: "ABC 12X 10+-.12" will return .12
     parseTolerance(text) {
-        let matches = text.match(/¶\.?\d+/g);
+        let matches = text.match(/¶(\d*\.?\d+|\d+)/g);
         if (matches && matches.length > 0) {
-            return matches[0].match(/\.?\d+/g)[0];
+            return this.getNumericMatches(matches[0])[0];
         }
         return "";
     }
@@ -1934,9 +1935,9 @@ class CharManagementFormViewController extends CharManagementController {
         let result = [];
         if (matches) {
             for (let match of matches) {
-                let index = text.indexOf(matches);
+                let index = text.indexOf(match);
                 if (!this.checkPrecedingChar(text, "X", index - 1)
-                    && !this.checkFollowingChar(text, "X", index + match.length + 1)
+                    && !this.checkFollowingChar(text, "X", index + match.length)
                     && (!filterTol || !this.checkPrecedingChar(text, "¶", index - 1)) ) {
                     result.push(match);
                 }
@@ -1961,6 +1962,7 @@ class CharManagementFormViewController extends CharManagementController {
 
     parseFromUpdatedText(self, text) {
         self.currentBubbleRow.rowText = text;
+        text = text.replaceAll(/\s/g, '');
         self.currentBubbleRow.characteristic = self.parseCharecteristics(text);
         self.currentBubbleRow.multi = self.parseMulti(text);
         self.currentBubbleRow.critInstruction = self.parseNotes(text);
@@ -2487,6 +2489,7 @@ class CharManagementFormViewController extends CharManagementController {
     stopAutoScan(forced) {
         if (forced || this.currentPage == this.totalPage) {
             this.autoScanOngoing = false;
+            this.autoScans = [];
             this.updateAutoScanUi(this.autoScanStopColor, this.autoScanActiveLabel);
         } else {
             this.nextPage();
