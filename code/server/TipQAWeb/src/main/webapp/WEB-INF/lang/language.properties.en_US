@@ -11316,7 +11316,7 @@ PLEASE_ENTER_AN_AUDIT_TYPE_CODE_BEFORE_CONTINUING = Please enter an Audit Type C
 
 ############################### ALL NEW OR UPDATED PROPERTIES TO BE ADDED BELOW #########################
 
-VENDOR_ALREADY_EXIST= A duplicate Supplier Number already exists in the Local Business Unit or Master Business Unit. Please re-enter
+DM_VIEWER_NO_RECORDS_FOUND = Warning: No records were found, or you may not have the necessary permission to view a particular document, without first logging into the system.
 HOST_MATERIAL_CONSUMPTION = Host Material Consumption
 HOST_MATERIAL_PROJECT = Project
 HOST_MATERIAL_TRACEABLE = Traceable

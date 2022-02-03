@@ -1,11 +1,11 @@
 /*
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
-    mods by: Enosis
-       date: 12/06/2021
+   mods by: Enosis
+   date: 03/02/2022
    versions: 10.0.0.16
-      issue: TWJ-6284
-       desc: Added 5 new columns(BLD_INVT_ABBRV, BLD_PROJ_ABBRV, SASY_INVT_ABBRV, RM_INVT_ABBRV, CS_INVT_ABBRV) to STG_WORK_ORDER and G_WORK_ORDERS.
+   issue: TWJ-6358
+   desc: Added new column HOST_MAT_CONSUMPTION in G_BUSINESS_UNIT
 */
 
 
@@ -15,7 +15,7 @@ DECLARE
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o220131a';
+  filename := 'o220203a';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
@@ -36,7 +36,6 @@ BEGIN
 		NULL;
 	END;
 	
-
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------

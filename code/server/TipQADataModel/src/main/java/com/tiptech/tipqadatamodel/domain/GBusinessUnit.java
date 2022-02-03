@@ -1,4 +1,4 @@
-// LINT_TAG A006402C16C2B3AA74D75F3F81CC387C3BECE43870B50EF82AA887B99CC2CA0E
+// LINT_TAG 7EDFBF8AA747E60648CA392192AF84BF433A445A275E4C098150CE89F4E753DA
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -1445,6 +1445,7 @@ public class GBusinessUnit  extends DomainBase {
     }
 
     public String getHostMatConsumption() { return hostMatConsumption; }
+
     public void setHostMatConsumption(String hostMatConsumption) {
         this.hostMatConsumption = hostMatConsumption;
     }

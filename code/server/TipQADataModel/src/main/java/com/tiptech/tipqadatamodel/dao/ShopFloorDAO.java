@@ -1,4 +1,4 @@
-// LINT_TAG 37911A06A71CC8AED01DF31F0061E168EEEF7C42738C05FBD9DEA570E9205DD2
+// LINT_TAG 744E9C47EA2EBC1EDD935F7CF2219336FBA8CAF226532FD463129F3247129150
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2311,8 +2311,7 @@ public class ShopFloorDAO extends BaseDAO {
                     builder.isNull(root.get("taskId"))));
         }
 
-        if( requestObject.getCheckCustomerCode() == true )
-        {
+        if( requestObject.getCheckCustomerCode() == true ) {
             if(isNullorEmpty(requestObject.getLlCustCode())) {
                 predicates.add(builder.isNull(root.get("invAbbr")));
             }
@@ -2373,8 +2372,7 @@ public class ShopFloorDAO extends BaseDAO {
                     builder.isNull(root.get("taskId"))));
         }
 
-        if( requestObject.getCheckCustomerCode() == true )
-        {
+        if( requestObject.getCheckCustomerCode() == true ) {
             if(isNullorEmpty(requestObject.getLlCustCode())) {
                  predicates.add(builder.isNull(root.get("invAbbr")));
             }
