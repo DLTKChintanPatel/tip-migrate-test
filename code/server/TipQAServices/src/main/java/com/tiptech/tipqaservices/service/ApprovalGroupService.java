@@ -1,4 +1,4 @@
-// LINT_TAG 54794B9A32FB0A69E07BDD26317A31159EEA5671935A23AA2AF1D92B0892FA70
+// LINT_TAG 260DCFB1E8C1680BCA21923E352752C316729FA3437BED952F170699DC70E1DC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -633,7 +633,8 @@ public class ApprovalGroupService {
         for (int i = 0; i < req.getRelations().size(); i++) {
             AcIds loginIdObj = accessControlDao.getLoginId(req.getRelations().get(i).getLoginid());
             if (!isNull(loginIdObj)) {
-                if(isNullorEmpty(loginIdObj.getEmail()) || ("F".equals(this.canLoginIdReceiveEmail(req.getAppliesToModule(), loginIdObj)) && !req.getAppliesToModule().equals(EnumTypes.MODULE_NAME.SFE.toString()))) {
+                if(isNullorEmpty(loginIdObj.getEmail()) || ("F".equals(this.canLoginIdReceiveEmail(req.getAppliesToModule(), loginIdObj))
+                        && !req.getAppliesToModule().equals(EnumTypes.MODULE_NAME.SFE.toString()))) {
                     invalidLoginIds.add(loginIdObj.getLoginid());
                     response.setMessage("LOGIN_ID_NOT_CONFIGURED");
                 } else {

@@ -27,8 +27,11 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 	
-	INSERT INTO G_NOTIFICATION_TEMPLATE (DESCRIPTION, BUSINESS_UNIT, MODULE_TYPE, SUBJECT, FROM_EMAIL, CONTENT) SELECT 'SFE Action Item Notification', BUSINESS_UNIT, 'SFE', 'TIPQA Alert - Inspection Required for the following:  Work Order <Work Order> Step <Step Order> Operation <Operation Code>', 'SMTP_USERNAME', '<p>Work Order &lt;Work Order&gt; Step &lt;Step Order&gt; Operation for Part Number &lt;Part Number&gt; Action Item &lt;Action Item Number&gt; has been assigned to you for Action.
-&lt;Action Item Summary&gt;</p>' FROM G_BUSINESS_UNIT WHERE R_STATUS = 'A' AND BUSINESS_UNIT NOT IN (SELECT BUSINESS_UNIT FROM G_NOTIFICATION_TEMPLATE WHERE DESCRIPTION = 'SFE Action Item Notification' and MODULE_TYPE = 'SFE');
+	INSERT INTO G_NOTIFICATION_TEMPLATE (DESCRIPTION, BUSINESS_UNIT, MODULE_TYPE, SUBJECT, FROM_EMAIL, CONTENT) 
+	SELECT 'SFE Action Item Notification', BUSINESS_UNIT, 'SFE', 'TIPQA Alert - Inspection Required for the following:  Work Order <Work Order> Step <Step Order> Operation <Operation Code>', 'SMTP_USERNAME', '<p>Work Order &lt;Work Order&gt; Step &lt;Step Order&gt; Operation for Part Number &lt;Part Number&gt; Action Item &lt;Action Item Number&gt; has been assigned to you for Action.
+	&lt;Action Item Summary&gt;</p>' 
+	FROM G_BUSINESS_UNIT WHERE R_STATUS = 'A' 
+	AND BUSINESS_UNIT NOT IN (SELECT BUSINESS_UNIT FROM G_NOTIFICATION_TEMPLATE WHERE DESCRIPTION = 'SFE Action Item Notification' and MODULE_TYPE = 'SFE');
 	
 	set @ex = dbo.columnExists('G_BUSINESS_UNIT_EXT', 'SFE_ACTION_ITEM_EMAIL_TEMPLT');
 	if @ex < 1
