@@ -1,4 +1,4 @@
-// LINT_TAG 5B3350B31039731EE190E3CA55F2492EA9C302AC2D60D8FB0FCC139BED704C95
+// LINT_TAG 2A53B13F1C7CC2442F0223A2E3B0E20DCAFFB210B687D873124B537F6A621B97
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -84,6 +84,7 @@ import javax.annotation.PreDestroy;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.sql.Blob;
+import java.sql.Clob;
 import java.sql.SQLException;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
@@ -3418,7 +3419,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
     String getClauseTextStr(Object shortText,Object longText) throws Exception{
             String clauseTextStr =  shortText == null ? "" : shortText.toString();
-            clauseTextStr += (longText == null ? "" : longText.toString());
+            clauseTextStr += (longText == null ? "" : StringHelper.clobToString((Clob) longText)); //longText is Clob in TIPQA_QUALITY_CLAUSE_V
             return clauseTextStr;
     }
 
@@ -3723,7 +3724,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                         headerText.append("<br/><br/>");
                                     }
                                     if (!isNull(QR[22])) {
-                                        headerText.append(QR[22].toString());
+                                        headerText.append(stgPoLineItem.clobToString((Clob) QR[22]));
                                         headerText.append("<br/><br/>");
                                     }
 
@@ -3733,7 +3734,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                         purchaseText.append("<br/><br/>");
                                     }
                                     if (!isNull(QR[22])) {
-                                        purchaseText.append(QR[22].toString());
+                                        purchaseText.append(stgPoLineItem.clobToString((Clob) QR[22]));
                                         purchaseText.append("<br/><br/>");
                                     }
                                 }

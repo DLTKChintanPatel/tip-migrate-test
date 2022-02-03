@@ -32,6 +32,26 @@
                 <comment>Parameter to check whether to send labor charging data externally.</comment>
             </column>
         </property>
+        <property name="sftUsername" type="string">
+            <column name="SFT_USERNAME" length="64" not-null="false">
+                <comment>Username of external Time recording system</comment>
+            </column>
+        </property>
+        <property name="sftPassword" type="string">
+            <column name="SFT_PASSWORD" length="255" not-null="false">
+                <comment>Password of external Time recording system</comment>
+            </column>
+        </property>
+        <property name="sftApiBaseUrl" type="string">
+            <column name="SFT_API_BASE_URL" length="255" not-null="false">
+                <comment>Base API URL of external Time recording system</comment>
+            </column>
+        </property>
+        <property name="sftApiKey" type="string">
+            <column name="SFT_API_KEY" length="255" not-null="false">
+                <comment>Base API URL of external Time recording system</comment>
+            </column>
+        </property>
     </class>
 
     <database-object>

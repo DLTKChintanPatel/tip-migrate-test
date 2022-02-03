@@ -1,4 +1,4 @@
-// LINT_TAG A4C7975E0AC10D86C5EF9DF7799E72FC4E250467827638019E6D39D65D7788B4
+// LINT_TAG 7FDD1A4B118D79BF3E9CE784A563486B0930E4D6313B4F544A39DC1F9A1C2BB6
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -616,10 +616,8 @@ public class AccessControlService {
                 }
             }
 
-            Transaction tx = null;
-            Session session = sessionFactory.openSession();
+            Session session = sessionFactory.getCurrentSession(); // since the method is already transactional, we can use current session, opening another session and transaction will cause ambiguity
             try{
-                tx = session.beginTransaction();
 
                 if(isValid && request.getCreatePersonnelRecord()) {
                     TmPersonnelMasterSaveUpdateDTO tmPersonnelMasterSaveRequestDTO = preparePersonnelMasterDTOFromLoginIdInfo(request);
@@ -753,15 +751,11 @@ public class AccessControlService {
                         response.setCurrentBusinessUnit(currentBusinessUnitDTO);
                     }
 
-                    tx.commit();
                 } else {
                     response.setMessage(errorMessage);
                 }
             } catch (Exception ex) {
-                tx.rollback();
                 throw ex;
-            } finally {
-                session.close();
             }
 
         }
@@ -1590,13 +1584,17 @@ public class AccessControlService {
                         PropertyHelper.copyProperties(source, newRec, exclude);
                         newRec.setSecurityGroup(req.getTargetGroup());
                         newRec.setBusinessUnit(req.getTargetBusUnit());
-                        if("GT".equals(newRec.getModuleType()) && !isNullorEmpty(source.getGtype()) && !isNullorEmpty(source.getStockRoom())){
-                            AcGtAccess gtAcc = gtStockRoomDAO.getGtAccess(session, newRec.getSecurityGroup(), source.getStockRoom(), source.getGtype(), newRec.getBusinessUnit());
-                            if(!isNull(gtAcc)) {
-                                newRec.setAcGtsn(gtAcc.getAcGtsn());
+                        if("GT".equals(newRec.getModuleType())) {
+                            if (!isNullorEmpty(source.getGtype()) && !isNullorEmpty(source.getStockRoom())) {
+                                AcGtAccess gtAcc = gtStockRoomDAO.getGtAccess(session, newRec.getSecurityGroup(), source.getStockRoom(), source.getGtype(), newRec.getBusinessUnit());
+                                if (!isNull(gtAcc)) {
+                                    newRec.setAcGtsn(gtAcc.getAcGtsn());
+                                    session.saveOrUpdate(newRec);
+                                }
                             }
+                        } else {
+                            session.saveOrUpdate(newRec);
                         }
-                        session.saveOrUpdate(newRec);
                         sidx++;
                     } else if (relate == 0) {
                         target.setAccessType(source.getAccessType());

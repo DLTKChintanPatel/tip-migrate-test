@@ -1,4 +1,4 @@
-// LINT_TAG DE996B1BA1A063BD7A431BDA131B628E41DCFBD0C5D3C80A46783B38BD3F226C
+// LINT_TAG EE7445E850C998C1FBAD875D3834E64E1605326D535AD61F4B6B7B5DB1FD90DB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -998,11 +998,12 @@ public class CustomDataCaptureService {
     
     public void saveElement(Session session, CustomElementCreateRequestDTO request, CustomElementCreateResponseDTO response) throws SQLException, IOException {
         if(request.getGUiElementsPk() == 0){//Create
+            List <String> businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
             List<GUiElements> customElements = customElementDao.findCustomElements(
                     session, 
                     request.getLabel(), 
-                    null, 
-                    request.getBusinessUnit(), 
+                    null,
+                    businessUnits,
                     null, 
                     null, 
                     null, 
@@ -1023,10 +1024,11 @@ public class CustomDataCaptureService {
                     false,
                     null,
                     null,
+                    null,
                     null);
             
             if(!customElements.isEmpty()) {
-                response.setMessage("DUPLICATE_DATA_SEGMENT_ALREADY_EXIST");
+                response.setMessage("DUPLICATE_ACTIVE_INACTIVE_DATA_SEGMENT_ALREADY_EXIST");
             } else {
                 this.createNewElement(session, request, response);
             }

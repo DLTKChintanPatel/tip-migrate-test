@@ -33,7 +33,7 @@
 				<textFieldExpression><![CDATA[$F{toolNum}]]></textFieldExpression>
 			</textField>
 			<textField pattern="MM/dd/yyyy" isBlankWhenNull="true">
-				<reportElement x="64" y="4" width="56" height="20" uuid="286956b9-4538-4506-b2b0-d754a2848815"/>
+				<reportElement x="61" y="4" width="59" height="20" uuid="286956b9-4538-4506-b2b0-d754a2848815"/>
 				<box>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>

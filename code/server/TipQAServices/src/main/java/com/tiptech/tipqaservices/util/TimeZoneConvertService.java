@@ -28,6 +28,7 @@ import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.domain.IpRecord;
 import com.tiptech.tipqadatamodel.domain.NcAging;
 import com.tiptech.tipqadatamodel.domain.NcAppr;
+import com.tiptech.tipqadatamodel.domain.NcHoldRel;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RskAging;
@@ -85,7 +86,7 @@ public class TimeZoneConvertService {
     }
 
     public String getBusinessUnitTimeZoneID(String businessUnit) {
-        return businessUnitDAO.getGBusinessUnit(businessUnit).getgBusinessUnitExt().getTimeZoneId();
+        return businessUnitDAO.getBuTimeZone(businessUnit);
     }
 
     public void convertTimeZoneForApqListResultDTO(ApqListResultDTO record) throws Exception {
@@ -600,6 +601,15 @@ public class TimeZoneConvertService {
         String targetTimeZone = getBusinessUnitTimeZoneID();
         String [] fields = {"actionDate", "prevActionDate"};
         RskAging updatedRecord = new RskAging();
+        BeanUtils.copyProperties(record, updatedRecord);
+        convertToBuTimeZoneForObject(updatedRecord, fields, targetTimeZone);
+        return updatedRecord;
+    }
+
+    public NcHoldRel convertTimeZoneForNcHoldRel(NcHoldRel record) throws Exception {
+        String targetTimeZone = getBusinessUnitTimeZoneID();
+        String [] fields = {"dateModified"};
+        NcHoldRel updatedRecord = new NcHoldRel();
         BeanUtils.copyProperties(record, updatedRecord);
         convertToBuTimeZoneForObject(updatedRecord, fields, targetTimeZone);
         return updatedRecord;

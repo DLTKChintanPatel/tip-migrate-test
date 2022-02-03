@@ -1,4 +1,4 @@
-// LINT_TAG 7A6205943431E178FB51D1B712523DACF40C51F502ECA39B324FF30EAA5AB832
+// LINT_TAG 5B6E49F9C2A269EF1015B0D636C561D50F59D9FE6DE04BDB4CA7C9EA2532A055
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,6 +26,7 @@ public class ChCreateAndUpdateRequestDTO extends ChBaseDTO {
     private List<ChProduct> chProducts;
     private List<ChComplaint> chComplaints;
     private List<ChSerialMaster> serialMaster;
+    private boolean serialsAddedAfterCreation;
 
     public boolean isIsChCreating() {
         return isChCreating;
@@ -105,6 +106,14 @@ public class ChCreateAndUpdateRequestDTO extends ChBaseDTO {
 
     public void setSerialMaster(List<ChSerialMaster> serialMaster) {
         this.serialMaster = serialMaster;
-    }  
+    }
+
+    public boolean isSerialsAddedAfterCreation() {
+        return serialsAddedAfterCreation;
+    }
+
+    public void setSerialsAddedAfterCreation(boolean serialsAddedAfterCreation) {
+        this.serialsAddedAfterCreation = serialsAddedAfterCreation;
+    }
 
 }

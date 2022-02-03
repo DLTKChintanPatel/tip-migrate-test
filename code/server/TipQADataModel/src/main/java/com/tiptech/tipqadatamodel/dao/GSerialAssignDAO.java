@@ -1,4 +1,4 @@
-// LINT_TAG D999B64206A0C9F772CA22FCFDFB1C7D5664D59F16122B2048A86CACE950339C
+// LINT_TAG CAC6F5C0ADC5BC706BC340652E0E8346C6D3F24375B81FCF1DFDBCF85EC27299
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,14 +15,13 @@ import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDT
 import com.tiptech.tipqadatamodel.dto.FindFormSerialAssignRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InternalCustSerialNumRelQueryResponseObj;
 import com.tiptech.tipqadatamodel.dto.InternalCustSerialNumRelQueryResultListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.MaterialAllocationWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.SerialNumberAssignmentsQueryResultListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SerialNumberAssignmentsQueryResultObj;
 import com.tiptech.tipqadatamodel.dto.TraceElemTransactionsQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TraceElemTransactionsQueryResponseObj;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
-import com.tiptech.tipqadatamodel.dto.MaterialAllocationWorkOrderDTO;
-import java.util.Collections;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -42,6 +41,7 @@ import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.Date;
 import java.util.List;
@@ -710,12 +710,7 @@ public class GSerialAssignDAO extends BaseDAO {
             }
         }
         if(!isNullorEmpty(assetNumber)){
-            if(assetNumber.contains("%") || assetNumber.contains("_")){
-                sql.append(" AND (G_SERIAL_ASSIGN.ASSET_NUMBER like :assetNumber) \n");
-            }
-            else{
-                sql.append(" AND (G_SERIAL_ASSIGN.ASSET_NUMBER = :assetNumber) \n");
-            }
+            sql.append(" AND (G_SERIAL_ASSIGN.ASSET_NUMBER = :assetNumber) \n");
         }
         if(!isNullorEmpty(contract)){
             if(contract.contains("%") || contract.contains("_")){
@@ -823,7 +818,7 @@ public class GSerialAssignDAO extends BaseDAO {
             query.setParameter("assetIdentifier", assetIdentifier);
         }
         if(!isNullorEmpty(assetNumber)){
-            query.setParameter("assetNumber", assetNumber);
+            query.setParameter("assetNumber", Long.valueOf(assetNumber));
         }
         if(!isNullorEmpty(contract)){
             query.setParameter("contract", contract);

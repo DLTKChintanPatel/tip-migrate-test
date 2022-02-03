@@ -23,10 +23,12 @@ call mvn antrun:run
 cd ..
 
 copy /B TipQAWeb\target\TipQAWeb.war ..\product\TipQAWeb.war
-copy /B TipQAWeb\target\TipQAWeb_obf.war ..\sqm_installer\sm_installation_root\TipQAWeb.war
+copy /B TipQAWeb\target\TipQAWeb_obf.war ..\product\TipQAWeb_obf.war
+copy TipQAWeb\target\obfuscateusage.txt ..\product\obfuscateusage.txt
+copy TipQAWeb\target\mappingfile.txt ..\product\mappingfile.txt
+REM copy /B TipQAWeb\target\TipQAWeb_obf.war ..\sqm_installer\sm_installation_root\TipQAWeb.war
+copy /B TipQAWeb\target\TipQAWeb.war ..\sqm_installer\sm_installation_root\TipQAWeb.war
 
-Rem this is necessary because ant is not invoked.
-REM copy /B TipQAWeb\target\TipQAWeb.war ..\sqm_installer\sm_installation_root\TipQAWeb.war
 
 MKDIR ..\product\TipQAWeb\WEB-INF\database_scripts
 xcopy /s TipQAWeb\target\TipQAWeb\WEB-INF\database_scripts ..\product\TipQAWeb\WEB-INF\database_scripts
@@ -60,7 +62,7 @@ copy /B SQLViewUtiltyApplication\target\SQLViewUtility.jar ..\sqm_installer\sm_i
 
 cd ..
 cd sqm_installer
-call builder-cli build TIPQA.xml --setvars project.outputDirectory=../product/ project.version="10.0.0-TIPWEB.16Dev"
+call builder-cli build TIPQA.xml --setvars project.outputDirectory=../product/ project.version="10.0.0-TIPWEB.16"
 cd ..
 REM md .\product\DBscripts
 REM xcopy /s .\database_scripts\Done .\product\DBscripts

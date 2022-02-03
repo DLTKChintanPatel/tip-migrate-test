@@ -1,4 +1,4 @@
-// LINT_TAG E31BD93E6B0CA5D9FAD9A80B5810DE4F5F5107A77C64AD87B988031705C10DD
+// LINT_TAG 602C22C6F163741A6D7C30E03110865DDD5E062B68DBF0643BAF1329F26BF60A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3992,7 +3992,7 @@ public class NonconformanceDAO extends BaseDAO {
     
     public List<NcParetoListDTO> ncParetoNonconformList(NcParetoRequestDTO req, String group, String groupTable, String groupDesc, String joinNc, String joinGroup, List<String> businessUnitList){
         List<NcParetoListDTO> response = new ArrayList<>();
-        String buTimeZoneId = businessUnitDAO.getGBusinessUnit(businessUnitList.get(0)).getgBusinessUnitExt().getTimeZoneId();
+        String buTimeZoneId = businessUnitDAO.getBuTimeZone(businessUnitList.get(0));
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder( 2048 );
 
@@ -4112,7 +4112,7 @@ public class NonconformanceDAO extends BaseDAO {
     }
     
     public List<NcToChRelationDTO> ncToChRelationList(NCToCHRelationRequestDTO req){
-        String buTimeZoneId = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit()).getgBusinessUnitExt().getTimeZoneId();
+        String buTimeZoneId = businessUnitDAO.getBuTimeZone(req.getBusinessUnit());
         List<NcToChRelationDTO> response = new ArrayList<>();
         Session session = sessionFactory.getCurrentSession();
         
@@ -5213,7 +5213,7 @@ public class NonconformanceDAO extends BaseDAO {
     }
     
     public void fillNcToCaRelationDataSource(List<NcToCaRelDataSourceDTO> dataSource, NcToCaReportRequestDTO request){
-        String buTimeZoneID = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit()).getgBusinessUnitExt().getTimeZoneId();
+        String buTimeZoneID = businessUnitDAO.getBuTimeZone(request.getBusinessUnit());
         StringBuilder sb = new StringBuilder(1024);
         
         sb.append("Select DISTINCT ncn.NCSN, ncn.NCNUMBER, ncn.NC_TYPE, cor.CANUMBER, cor.CA_STATUS,");
@@ -5701,7 +5701,7 @@ public class NonconformanceDAO extends BaseDAO {
     public List<NcHistoryReportPrintDTO> ncHistoryListForReport(NcHistoryReportRequestDTO req, String loginId, String businessUnit, List<String> businessUnits) {
         
         String sql = getNcHistoryReportSql(req, loginId, businessUnit);
-        String buTimeZoneId = businessUnitDAO.getGBusinessUnit(businessUnit).getgBusinessUnitExt().getTimeZoneId();
+        String buTimeZoneId = businessUnitDAO.getBuTimeZone(businessUnit);
 
 
         Session session = sessionFactory.getCurrentSession();

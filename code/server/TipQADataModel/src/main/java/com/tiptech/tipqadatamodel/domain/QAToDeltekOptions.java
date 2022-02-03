@@ -1,4 +1,4 @@
-// LINT_TAG 88EC2B41873398942E0AB9E3A4DAAD487B58E29D2E32FEA3633F2CEA88681D54
+// LINT_TAG CCD99DE44E4D22DABA3A1606BBCCFD79545619BC5729D3066C53E64BBB37F7F0
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -13,6 +13,9 @@ public class QAToDeltekOptions {
     
     @JsonProperty("WSTokenPassword")
     public String wSTokenPassword;
+
+    @JsonProperty("WSTokenType")
+    public String wSTokenType;
     
     @JsonProperty("DeltekSystem")
     public String deltekSystem;
@@ -76,6 +79,6 @@ public class QAToDeltekOptions {
 
     @Override
     public String toString() {
-        return "QAToDeltekOptions{" + "webServiceURL=" + webServiceURL + ", wSTokenUsername=" + wSTokenUsername + ", wSTokenPassword=" + wSTokenPassword + ", deltekSystem=" + deltekSystem + ", orderPmtDispCode=" + orderPmtDispCode + ", defaultPIDForAutoRI=" + defaultPIDForAutoRI + ", hostProfileName=" + hostProfileName + ", companyID=" + companyID + ", overwriteSettings=" + overwriteSettings + ", scheduleInterval=" + scheduleInterval + ", scheduleType=" + scheduleType + ", logFileSize=" + logFileSize + ", adminLoginId=" + adminLoginId + ", errorLoggingName=" + errorLoggingName + '}';
+        return "QAToDeltekOptions{" + "webServiceURL=" + webServiceURL + ", wSTokenUsername=" + wSTokenUsername  + ", wSTokenPassword=" + wSTokenPassword + ", wSTokenType=" + wSTokenType + ", deltekSystem=" + deltekSystem + ", orderPmtDispCode=" + orderPmtDispCode + ", defaultPIDForAutoRI=" + defaultPIDForAutoRI + ", hostProfileName=" + hostProfileName + ", companyID=" + companyID + ", overwriteSettings=" + overwriteSettings + ", scheduleInterval=" + scheduleInterval + ", scheduleType=" + scheduleType + ", logFileSize=" + logFileSize + ", adminLoginId=" + adminLoginId + ", errorLoggingName=" + errorLoggingName + '}';
     }
 }

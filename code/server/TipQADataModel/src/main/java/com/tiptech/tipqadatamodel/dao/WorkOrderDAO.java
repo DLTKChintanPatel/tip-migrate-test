@@ -1,4 +1,4 @@
-// LINT_TAG 7D477EF9EAA046F1768F73961E4857E106CFD5712B25CF72D2385DAF92F71500
+// LINT_TAG CFB58723EB451AA5787D79917D4E446EBE677212158FA6304BAC1BFD286F659C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -3261,10 +3261,11 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append(" (  SELECT MAX (STEP_SN) \n ");
         sb.append(" FROM G_WORK_ORDER_OPERATION_STEPS \n ");
         sb.append(" WHERE     WORK_ORDER = :workOrder \n ");
-        sb.append(" AND BUSINESS_UNIT = :businessUnit \n ");
+        sb.append(" AND BUSINESS_UNIT IN (:businessUnitList) \n ");
         sb.append(" AND ROUTE_REV <= :routeRev \n ");
         sb.append(" GROUP BY GROUP_ID) \n ");
-        sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = :businessUnit) \n ");
+        sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = :workOrder) \n");
+        sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT IN (:businessUnitList)) \n ");
         sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.R_STATUS = 'A') \n ");
         if (!isNull(launchExternalTypeList) && launchExternalTypeList.size() > 0) {
             sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.LAUNCH_EXTERNAL_TYPE IN (:launchExternalTypeList))  \n ");
@@ -3278,8 +3279,7 @@ public class WorkOrderDAO extends BaseDAO {
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql);
-        //query.setParameterList("businessUnitList", businessUnitList);
-        query.setParameter("businessUnit", businessUnit);
+        query.setParameterList("businessUnitList", businessUnitList);
         query.setParameter("workOrder", workOrder);
         query.setParameter("routeRev", routeRev == null ? 0L : routeRev);
         if (!isNull(launchExternalTypeList) && launchExternalTypeList.size() > 0) {

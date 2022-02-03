@@ -1,4 +1,4 @@
-// LINT_TAG A0F4D5A9A0A76E45E71913FF0A8C2EFBD6A3DE8D42391902345CC5DC2E9A9136
+// LINT_TAG 5DCE5DF45ACE3BE6129F62420F482F6F0856559DD5C1C7B2F995C67457277AB9
 
 package com.tiptech.tipqadatamodel.dto;
 
@@ -16,7 +16,7 @@ public class SFELowerLevelTransactMaterialGridDataRequestDTO extends BaseRequest
     private Long serialNum;
     private String matlAllocProjectValidate;
     private String serialnum;
-
+    private String llCustCode;
 
     public void setProjectId(Long projectId) {
         this.projectId = projectId;
@@ -112,6 +112,14 @@ public class SFELowerLevelTransactMaterialGridDataRequestDTO extends BaseRequest
 
     public void setSerialnum(String serialnum) {
         this.serialnum = serialnum;
+    }
+
+    public String getLlCustCode() {
+        return llCustCode;
+    }
+
+    public void setLlCustCode(String llCustCode) {
+        this.llCustCode = llCustCode;
     }
 
     @Override

@@ -1,4 +1,4 @@
-// LINT_TAG AF044B9581A8276699A057E55EAF9F0EE6C2CE9541A6D245F35838B4678C487D
+// LINT_TAG 34B156D68963321051426B5E238AAA19F1CFE5F954B34914F385212F608C0812
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -951,7 +951,7 @@ public class BusinessUnitHelperDAO {
             {"ORACLE", "V11.0"}, {"ORACLE", "V11.5.2"}, 
             {"ORACLE", "V11.5.9"}, {"ORACLE", "R12"}, {"ORACLE", "R12.2.5"}, 
             {"DELTEK", "V7.0"}, {"DELTEK", "V7.1"}, 
-            {"DELTEK", "V7.1.1.42"},
+            {"DELTEK", "V7.1.1.42"}, {"DELTEK", "V8.0"},
             {"SAP", "S/4 HANA - 1909 Cloud"}, {"SAP", "ECC6.0-EhP7"},
             {"MSDAX", "R2CU7"}            
         };
@@ -1719,7 +1719,7 @@ public class BusinessUnitHelperDAO {
         long interfaceOptionsPk = this.insertAgentOptions(session, EnumTypes.INTERFACE_TYPE.QATODELTEK.getValue(), conn, creationDate);
         
         String[] agentType= 
-        {"Operation", "VendorApproval", "ReceiverOut", "ASLOut", "Manufacturing", "SNAssignOut", "MaterialTransactions"};
+        {"Operation", "VendorApproval", "ReceiverOut", "ASLOut", "SNAssignOut", "MaterialTransactions"};
         
         sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
                     "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
@@ -2358,7 +2358,7 @@ public class BusinessUnitHelperDAO {
                 agentOptions = "{\"TDeltekToQAOptions.Data\":{\"AllowOrgIdFilteringWorkCenter\":true,\"StartDate\":\"\",\"RevisionControl\":false,\"UnitOfMeasureControl\":false,\"SiteCodeUFR\":\"\",\"SubstitutePartNumber\":\"\",\"POLineTypes\":\"\",\"ActivateWorkOrderSNAssign\":false,\"ActivateWOCustomer\":false,\"ActivateWORouting\":false,\"ActivateWOBOM\":false,\"ActivateWorkOrderPickList\":false,\"Organizations\":[],\"NLCharsForOrgFilter\":0,\"Warehouses\":[],\"ActivateLoginCP\":false,\"ActivateCPADMIN\":false,\"ActivateSecurityGroup\":false,\"LoginIDLength\":0,\"HostProfileName\":\"\",\"CompanyID\":\"\",\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
                 break;
             case "qatodeltek":
-                agentOptions = "{\"TQAToDeltekOptions.Data\":{\"WebServiceURL\":\"\",\"WSTokenUsername\":\"\",\"WSTokenPassword\":\"\",\"DeltekSystem\":\"\",\"OrderPmtDispCode\":\"\",\"DefaultPIDForAutoRI\":\"\",\"HostProfileName\":\"\",\"CompanyID\":\"\",\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                agentOptions = "{\"TQAToDeltekOptions.Data\":{\"WebServiceURL\":\"\",\"WSTokenUsername\":\"\",\"WSTokenPassword\":\"\",\"WSTokenType\":\"\",\"DeltekSystem\":\"\",\"OrderPmtDispCode\":\"\",\"DefaultPIDForAutoRI\":\"\",\"HostProfileName\":\"\",\"CompanyID\":\"\",\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
                 break;
             case "msdaxtoqa":
                 agentOptions = "{\"TMSDAXToQAOptions.Data\":{\"StartDate\":\"\",\"PurgeIntTables\":false,\"NoOfDaysToPurge\":0,\"HostProfileName\":\"\",\"CompanyID\":\"\",\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";

@@ -1,4 +1,4 @@
-// LINT_TAG 7CD5CD355B7A3BDAE5B256EBEF41F7FDFE117C9A707802FDEF4805072BAE7CBF
+// LINT_TAG 66A7CFDD155E685BA2D853EEAD9CB7FA558318879F903A7EC223B37AA0C3F4C0
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AcIdsDAO;
@@ -73,6 +73,11 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
             Date lastRan = hostDateObj.getDateModified();
             Date currentDate = null;
             Date hostLastImportDate = dateUtils.getCurrentUTCDate();
+            if(hostToQAOptions.activeDirectoryConfigurationObj == null) {
+                agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        "Unable to create LDAP Connection. Please provide connection information.");
+                return;
+            }
             String emptyConfigurationFieldsString = getActiveDirEmptyConfigFieldList(hostToQAOptions.activeDirectoryConfigurationObj);
             if (!isNullorEmpty(emptyConfigurationFieldsString)) {
                 agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,

@@ -1,4 +1,4 @@
-// LINT_TAG 73C1D553674B02D01EB2C507450A7664101A2308B9C1EA1682BC98743ADF2DE5
+// LINT_TAG 8A4D112885B912DCA9CCCFC41A26F9EFB0EA0FEE938F102E01DDDB896A484AD5
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
@@ -199,7 +199,7 @@ public class NonconformanceGeneralService extends BaseDAO {
 
         for (int i = 0; i < contractLocationData.size(); i++) {
             ContractLocationRelDTO obj = new ContractLocationRelDTO();
-            GLocationCodes locationCodeData = nonconformanceGeneralDAO.getLocationCodeData(contractLocationData.get(i).getLocateCode(), contractLocationData.get(i).getBusinessUnit());
+            GLocationCodes locationCodeData = nonconformanceGeneralDAO.getLocationCodeData(contractLocationData.get(i).getLocateCode(), contractLocationData.get(i).getOrigBusinessUnit());
             PropertyHelper.copyProperties(contractLocationData.get(i), obj);
             obj.setLocateCodeDesc(locationCodeData.getLocateCodeDesc());
             res.add(obj);
@@ -218,7 +218,7 @@ public class NonconformanceGeneralService extends BaseDAO {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             for(GContractLocationRel locRel : request.getgContractLocationRel()) {
-                GLocationCodes locationCodeData = nonconformanceGeneralDAO.getLocationCodeData(session, locRel.getLocateCode(),locRel.getBusinessUnit());
+                GLocationCodes locationCodeData = nonconformanceGeneralDAO.getLocationCodeData(session, locRel.getLocateCode(),locRel.getOrigBusinessUnit());
                 if (!isNull(locationCodeData)) {
                     // need to check for existing relation
                     List<GContractLocationRel> duplicateCheck =  nonconformanceGeneralDAO.validateContractLocationData(session, locRel.getContract(), locRel.getLocateCode(), locRel.getGContractLocationRelPk(), businessUnitService.getAllChildrenOrParentBusinessUnits(session, locRel.getBusinessUnit()));
@@ -381,7 +381,7 @@ public class NonconformanceGeneralService extends BaseDAO {
 
         for (int i = 0; i < defectLocationDefectData.size(); i++) {
             DefectLocationDefectRelDTO obj = new DefectLocationDefectRelDTO();
-            GDefectCodes defectCodeData = nonconformanceGeneralDAO.getDefectCodeData(defectLocationDefectData.get(i).getDefectCode(), defectLocationDefectData.get(i).getBusinessUnit());
+            GDefectCodes defectCodeData = nonconformanceGeneralDAO.getDefectCodeData(defectLocationDefectData.get(i).getDefectCode(), defectLocationDefectData.get(i).getOrigBusinessUnit());
             PropertyHelper.copyProperties(defectLocationDefectData.get(i), obj);
             obj.setDefLongDesc(defectCodeData.getDefLongDesc());
             res.add(obj);
@@ -399,7 +399,7 @@ public class NonconformanceGeneralService extends BaseDAO {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             for(GDefectLocRel defectRel : request.getgDefectLocationDefectRel()) {
-                GDefectCodes defectCodeData = nonconformanceGeneralDAO.getDefectCodeData(session, defectRel.getDefectCode(),defectRel.getBusinessUnit());
+                GDefectCodes defectCodeData = nonconformanceGeneralDAO.getDefectCodeData(session, defectRel.getDefectCode(),defectRel.getOrigBusinessUnit());
                 if (!isNull(defectCodeData)) {
                     // need to check for existing relation
                     List<GDefectLocRel> duplicateCheck =  nonconformanceGeneralDAO.validateDefectLocationData(session, defectRel.getDefectCode(), defectRel.getDefectLocation(), defectRel.getGDefectLocRelPk(), businessUnitService.getAllChildrenOrParentBusinessUnits(session, defectRel.getBusinessUnit()));

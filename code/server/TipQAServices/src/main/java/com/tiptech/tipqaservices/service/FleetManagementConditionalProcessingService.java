@@ -1,4 +1,4 @@
-// LINT_TAG FEF24FBCF730D2C170429A8D5A99AFC008C0564FCEBC88345BFEE737E684D5
+// LINT_TAG 3ADFE7F9665D101C041E08A444B8CEED5DCD84EED8B35DD8164F61DB69A3A799
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -58,10 +58,10 @@ public class FleetManagementConditionalProcessingService extends ConditionalForm
         String result = "";
         switch (columnValueString) {
             case "controlType":
-                result = processMatchControlType(operationValueString, criteriaValueString, qOptions, counter);
+                result = processMatchControlType(operationValueString, criteriaValueNode, qOptions, counter);
                 break;
             case "eventType":
-                result = processMatchEventType(operationValueString, criteriaValueString, qOptions, counter);
+                result = processMatchEventType(operationValueString, criteriaValueNode, qOptions, counter);
                 break;
             case "intervalHours":
                 result = processMatchInterval("HOURS", operationValueString, criteriaValueString.asLong(), qOptions, counter);
@@ -88,7 +88,7 @@ public class FleetManagementConditionalProcessingService extends ConditionalForm
                 result = processMatchLifeLimitWarn("USE", operationValueString, criteriaValueString.asLong(), qOptions, counter);
                 break;
             case "segmentType":
-                result = processMatchFmSegmentType(operationValueString, criteriaValueString, qOptions, counter);
+                result = processMatchFmSegmentType(operationValueString, criteriaValueNode, qOptions, counter);
                 break;
             case "segmentName":
                 result = processMatchText("G_UI_ELEMENTS.LABEL", operationValueString, criteriaValueNode, qOptions, counter);

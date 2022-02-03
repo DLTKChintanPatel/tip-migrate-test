@@ -1,4 +1,4 @@
-// LINT_TAG 2C2C3B25FFFF4FE4AFC8CA4D83FD7CCA27D69665A67AC70745AB6FAFF285E256
+// LINT_TAG E2AC40419516B42F01EF94FBC7AAF56FBE3DB3EE409D6CDA88394EBA4D4A4916
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -428,6 +428,19 @@ public class DMTypeDAO extends BaseDAO{
         }
         return resList;
     }
+
+    public List<DmTypeExtHist> getDmTypeExtHistoryList ( String businessUnit, Long dmTypePk ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria( DmTypeExtHist.class );
+        ca.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        ca.add( Restrictions.eq( "dmTypePk", dmTypePk ) );
+        ca.addOrder(Order.desc("dmTypeHistPk"));
+        List<DmTypeExtHist> resList = (List<DmTypeExtHist>) ca.list();
+        if ( resList == null ) {
+            resList = new ArrayList<>();
+        }
+        return resList;
+    }
      
     public DmTypeHist getLatestDmTypeHist(String dmTypeCode, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
@@ -544,5 +557,14 @@ public class DMTypeDAO extends BaseDAO{
         } finally {
             session.close();
         }
+    }
+
+    public List<DmType> getDmTypeListForDMViewerQuery(List<String> businessUnitList, boolean userNotLoggedIn) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        if (userNotLoggedIn) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToDmViewer", "T"));
+        }
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(DmType.class, conditions);
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 346A62D5102B67630A7691DAAC48437717D40CC8FA02C4576B9E129250072DC5
+// LINT_TAG A58F2ACB35D12BF5B22CA37681099CE8D3CA7424DBDC50680BFF774FFF6659FD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2288,7 +2288,7 @@ public class CommonCodeMaintService {
     public PartGroupUpdateResponseDTO updateSavePartGroup(PartGroupUpdateRequestDTO request) throws Exception {
         PartGroupUpdateResponseDTO response = new PartGroupUpdateResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        List<GPartGroup> partGroups = gPartGroupDAO.getPartGroupForPartGroupQuery(businessUnits, request.getPartGroupRecord().getPartGroup(), null);
+        List<GPartGroup> partGroups = gPartGroupDAO.getPartGroupForSaveOrUpdate(businessUnits, request.getPartGroupRecord().getPartGroup());
         if(!partGroups.isEmpty() && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_PART_GROUP");
         } else {
@@ -2653,8 +2653,8 @@ public class CommonCodeMaintService {
     public ProgramCodeUpdateResponseDTO updateSaveProgramCode(ProgramCodeUpdateRequestDTO request) throws Exception {
         ProgramCodeUpdateResponseDTO response = new ProgramCodeUpdateResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        GProgramCode programCode = programDAO.getProgram(request.getProgramRecord().getProgramCode(), businessUnits);
-        if(programCode != null && request.isIsNew() == true) {
+        List<GProgramCode> programCodeList = programDAO.getProgramCodeListForSaveUpdate(request.getProgramRecord().getProgramCode(), businessUnits);
+        if(!programCodeList.isEmpty() && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_PROGRAM_CODE");
         } else {
             if(request.getProgramRecord() != null) {
@@ -2683,32 +2683,16 @@ public class CommonCodeMaintService {
         } else {
             businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         }
-        response.setProcessCodeList(processDAO.getProcessCodeList(
-                request.getProcessCode(),
-                request.getProcessDesc(),
-                request.getAppliesToAm(),
-                request.getAppliesToCa(),
-                request.getAppliesToIp(),
-                request.getAppliesToNcCreate(),
-                request.getAppliesToNcIdent(),
-                request.getAppliesToSr(),
-                request.getCustomerApproval(),
-                request.getProcessCategory(),
-                request.getProcessIntS(),
-                request.getProcessIntSRev(),
-                request.getProcessSRev(),
-                request.getProcessSpec(),
-                request.getSpecialProcess(),
-                request.getrStatus(),
-                businessUnits));
+        response.setProcessCodeList(processDAO.getProcessCodeList(request, businessUnits));
         return response;
     }
 
     public ProcessCodeUpdateResponseDTO updateSaveProcessCode(ProcessCodeUpdateRequestDTO request) throws Exception {
         ProcessCodeUpdateResponseDTO response = new ProcessCodeUpdateResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        GProcessCodes processCode = processDAO.getProcess(request.getProcessRecord().getProcessCode(), businessUnits);
-        if(processCode != null && request.isIsNew() == true) {
+        List<GProcessCodes> processCodeList = processDAO.getProcessCodeListForSaveUpdate(request.getProcessRecord().getProcessCode(), businessUnits);
+
+        if(!processCodeList.isEmpty() && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_PROCESS_CODE");
         } else {
             if(request.getProcessRecord() != null) {
@@ -3547,12 +3531,11 @@ public class CommonCodeMaintService {
 
     public GtLocationResponseDTO deleteStockRoomLocation(GtLocationRequestDTO req) throws Exception {
         GtLocationResponseDTO response = new GtLocationResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         GtLocation gtLocation = null;
         if("I".equals(req.getStatus())) {
-            gtLocation = gtLocationDAO.getStockRoomLocation(req.getLocation(), "A", businessUnits);
+            gtLocation = gtLocationDAO.getStockRoomLocation(req, "A");
         } else if("A".equals(req.getStatus())) {
-            gtLocation = gtLocationDAO.getStockRoomLocation(req.getLocation(), "I", businessUnits);
+            gtLocation = gtLocationDAO.getStockRoomLocation(req, "I");
         }
 
         if(gtLocation != null) {
@@ -3777,6 +3760,7 @@ public class CommonCodeMaintService {
             response.setAppliesToPm(gtCommCode.getAppliesToPm());
             response.setRevisedBy(gtCommCode.getRevisedBy());
             response.setDateRevised(gtCommCode.getDateRevised());
+            response.setBusinessUnit(gtCommCode.getBusinessUnit());
         }
         return response;
     }
@@ -5192,7 +5176,8 @@ public class CommonCodeMaintService {
             sb.append(temp);
         }
 
-        List<GtProcessItemDTO> tlist = gtProcessDAO.queryGtProcessList(buList, qOptions, sb.toString(), req.getStatus(), req.getRadioChoice(), req, maxplus);
+        List<GtProcessItemDTO> tlist = gtProcessDAO.queryGtProcessList(buList, qOptions, sb.toString(), req.getStatus(),
+                req.getRadioChoice(), req, maxplus, req.getrStatus());
         for(GtProcessItemDTO item : tlist) {
             item.setInspStatus(req.getStatus());
             if ("P".equals(req.getRadioChoice())) {
@@ -6017,11 +6002,11 @@ public class CommonCodeMaintService {
                 response.setMessage("RECORD_NOT_FOUND");
                 return response;
             }
-            gtAssetToStockRoomRel = new GtAssetToStockRoomRel();
-            copyProperties(gtAssetToStockRoom, gtAssetToStockRoomRel);
             if(request.isDeleting()) {
                 gtAssetToStockRoomRelDAO.deleteObject(gtAssetToStockRoomRel);
             } else {
+                gtAssetToStockRoomRel = new GtAssetToStockRoomRel();
+                copyProperties(gtAssetToStockRoom, gtAssetToStockRoomRel);
                 gtAssetToStockRoomRel.setToolNum(request.getToolNum());
                 gtAssetToStockRoomRelDAO.saveUpdateGtAssetToStockRoomRel(gtAssetToStockRoomRel);
             }
@@ -6564,7 +6549,7 @@ public class CommonCodeMaintService {
         GetInspToLotQtyListResponseDTO response = new GetInspToLotQtyListResponseDTO();
         //List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         List<GSampleLettersDTO> sampleLettersList = new ArrayList<>();
-        List<GSampleLetters> letterList = gSampleLettersDAO.getGSampleLettersList(request.getBusinessUnit(), request.getInspectionLevel());
+        List<GSampleLetters> letterList = gSampleLettersDAO.getGSampleLettersList(Arrays.asList(request.getBusinessUnit()), request.getInspectionLevel());
         for(GSampleLetters temp : letterList) {
             GSampleLettersDTO mergedRecord = new GSampleLettersDTO();
             BeanUtils.copyProperties(temp, mergedRecord);
@@ -7354,8 +7339,8 @@ public class CommonCodeMaintService {
     public SaveUpdateGPlanningApprovalTypeResponseDTO saveUpdateGPlanningApprovalType(SaveUpdateGPlanningApprovalTypeRequestDTO request) throws SQLException {
         SaveUpdateGPlanningApprovalTypeResponseDTO response = new SaveUpdateGPlanningApprovalTypeResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        GPlanningApprovalType gPlanningApprovalType = planningApprovalTypeDAO.getGPlanningApprovalType(request.getApprovalType().getPlanningApprovalType(), businessUnitList);
-        if(gPlanningApprovalType != null && request.isIsNew()){
+        List<GPlanningApprovalType> gPlanningApprovalTypeList = planningApprovalTypeDAO.getGPlanningApprovalTypeList(request.getApprovalType().getPlanningApprovalType(), businessUnitList);
+        if(!gPlanningApprovalTypeList.isEmpty() && request.isIsNew()){
             response.setMessage("DUPLICATE_RECORD");
         } else {
             request.getApprovalType().setDateModified(dateUtils.getCurrentUTCDate());

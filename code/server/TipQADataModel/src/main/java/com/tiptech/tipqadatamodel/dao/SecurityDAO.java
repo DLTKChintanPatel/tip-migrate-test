@@ -1,4 +1,4 @@
-// LINT_TAG FEC604102DDBA5D081C7C09F3F84F3514167D5D94B18FAD94A887F9B52139D23
+// LINT_TAG 7C86422FF2593D16D7402F4B8F9CC86D298141BBB623B7573D369249210188D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -1728,4 +1728,20 @@ public class SecurityDAO extends BaseDAO {
         
         return response;
 }
+
+    public boolean securityGrpAndAppGrpRelAlreadyExist(String securityGroup, String approvalGroup, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GSecToApprGrp> criteria = builder.createQuery(GSecToApprGrp.class);
+        Root<GSecToApprGrp> root = criteria.from(GSecToApprGrp.class);
+
+        final List<Predicate> predicates = new ArrayList<>(3);
+        predicates.add(builder.in(root.get("securityGroup")).value(securityGroup));
+        predicates.add(builder.equal(root.get("approvalGroup"), approvalGroup));
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        List<GSecToApprGrp> securityGroups = session.createQuery(criteria).getResultList();
+        return securityGroups != null && securityGroups.size() > 0;
+    }
 }

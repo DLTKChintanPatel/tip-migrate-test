@@ -1,4 +1,4 @@
-// LINT_TAG A37F7D27BAB1F9ECDB63138446ECD5F2EC3BFB3DCFF2303B9F6CE7363A22B016
+// LINT_TAG CA7B39F7D17E2934813A660CA976AF67306F37297F8790289881BAF0BD335C0B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1058,11 +1058,12 @@ public class TrainingManagementService {
 
     private void applyModule(StringBuilder sql, QuerySpecificDTO curr) {
         List<String> values = curr.getValues();
-        boolean first = true;
+        boolean isFirstIteration = true;
         for( String val : values) {
-            if( !first ) {
+            if( !isFirstIteration ) {
                 sql.append("OR ");
-                first = false;
+            } else {
+                isFirstIteration = false;
             }
             switch(val) {
                 case "AM":
@@ -1510,10 +1511,12 @@ public class TrainingManagementService {
             response.setMessage("DUPLICATE_COURSE_ID");
             return response;
         }
-        TmCourseTemplates tmCourseTemplate = tmCourseTemplates.stream().filter(item -> item.getBusinessUnit().equals(request.getTmCourseTemplate().getBusinessUnit()))
-                .collect(Collectors.toList())
-                .get(0);
-
+        TmCourseTemplates tmCourseTemplate = null;
+        if(tmCourseTemplates != null && !tmCourseTemplates.isEmpty()) {
+            tmCourseTemplate = tmCourseTemplates.stream().filter(item -> item.getBusinessUnit().equals(request.getTmCourseTemplate().getBusinessUnit()))
+                    .collect(Collectors.toList())
+                    .get(0);
+        }
         boolean rstatusChanged = false;
 
         if(tmCourseTemplate != null) {

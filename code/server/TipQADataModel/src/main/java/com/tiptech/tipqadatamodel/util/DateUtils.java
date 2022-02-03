@@ -786,8 +786,7 @@ public class DateUtils {
     }
 
     public Date getCurrentBuTimeZoneDate(String businessUnit) {
-        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(businessUnit);
-        return convertToBuTimeZone(getCurrentUTCDate(), gBusinessUnit.getgBusinessUnitExt().getTimeZoneId());
+        return convertToBuTimeZone(getCurrentUTCDate(), businessUnitDAO.getBuTimeZone(businessUnit));
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 5ABB9133A03B659D7E141A72816A745BEE7359D79ED90CBB5BE0F9E97FC7F41E
+// LINT_TAG 1E756F98DE6833FA8F325026746B829D20FF57990DC2C59F5BB053F676285904
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -389,9 +389,15 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append( " t.alw_view_exp_review_date_doc, \n" );
         sql.append( " r.document_stored_as, \n" );
         sql.append( " d.is_fill_in_template, \n");
-        sql.append( " dd.dm_status as latest_dm_status \n");
+        sql.append( " dd.dm_status as latest_dm_status, \n");
+        sql.append( " dd.parent_document, \n");
+        sql.append( " COALESCE(dcd.owned_by_parent, 'F') as OWNED_BY_PARENT, \n");
+        sql.append( " dimr.part_number, \n");
+        sql.append( " gim.country_code, \n");
+        sql.append( " gim.proprietary \n");
         sql.append( "FROM DM_DOCUMENT_HIST d \n");
         sql.append( "inner join dm_document dd on dd.business_unit = d.business_unit and dd.dmsn = d.dmsn \n");
+        sql.append( "left join DM_CHILD_DOCS dcd on dcd.business_unit = d.business_unit and dcd.child_dmsn = d.dmsn and dcd.owned_by_parent = 'T'\n");
         if(req.isAuthenticated()) {
             sql.append("inner join dm_type t on t.dm_type_code = d.dm_type_code and (t.business_unit = d.business_unit OR t.BUSINESS_UNIT IN ( :businessUnitList )) \n");
         } else {
@@ -405,6 +411,8 @@ public class DMDocumentDAO extends BaseDAO {
         } else {
             sql.append("left join dm_released r on r.dmsn = d.dmsn and r.business_unit = d.business_unit and r.doc_rev = d.doc_rev \n");
         }
+        sql.append( " left join G_DM_ITEM_MASTER_REL dimr on dimr.dmsn = d.dmsn and dimr.business_unit = d.business_unit\n");
+        sql.append( " left join G_ITEM_MASTER gim on dimr.part_number = gim.part_number and gim.business_unit = dimr.business_unit\n");
         sql.append( " WHERE d.revision = (SELECT MAX (revision) \n" );
         sql.append( "     FROM dm_document_hist x \n" );
         sql.append( "     WHERE     ((r.doc_rev IS NOT NULL AND x.doc_rev = r.doc_rev) OR (r.doc_rev IS NULL AND x.doc_rev = dd.doc_rev)) \n" );
@@ -745,7 +753,11 @@ public class DMDocumentDAO extends BaseDAO {
             record.setDocumentStoredAs( (String) element[35] );
             record.setIsFillInTemplate( (String) element[36] );
             record.setLatestDmStatus( (String) element[37] );
-
+            record.setParentDocument(StringHelper.getStringValueFromQueryResult(element[38]));
+            record.setOwnedByParent(StringHelper.getStringValueFromQueryResult(element[39]));
+            record.setPartNumber(StringHelper.getStringValueFromQueryResult(element[40]));
+            record.setCountryCode(StringHelper.getStringValueFromQueryResult(element[41]));
+            record.setProprietary(StringHelper.getStringValueFromQueryResult(element[42]));
             response.add( record );
         }
         return response;
@@ -2498,20 +2510,31 @@ public class DMDocumentDAO extends BaseDAO {
     public List<DmItemDTO> getDmItemList(long dmsn, List<String> businessUnitList) {
 
         StringBuilder sql = new StringBuilder(2048);
-        sql.append(" SELECT R.DMSN, R.PART_NUMBER, R.BUSINESS_UNIT, R.WHO_MODIFIED, R.DATE_MODIFIED, R.DMSN_BUSINESS_UNIT, R.G_DM_ITEM_MASTER_REL_PK, \n"
-                + " ITEM.PART_DESC, \n"
-                + " ITEM.DESIGN_AUTHORITY, \n"
-                + " ITEM.PART_CRITICALITY_CODE, \n"
-                + " ITEM.PART_GROUP, \n"
-                + " ITEM.PART_BUYER, \n"
-                + " ITEM.PART_PLANNER, \n"
-                + " ITEM.COMM_REF_NUM \n"
-                + " FROM G_DM_ITEM_MASTER_REL R, G_ITEM_MASTER ITEM \n"
-                + " WHERE     (R.PART_NUMBER = ITEM.PART_NUMBER) \n"
-                + " AND (ITEM.BUSINESS_UNIT IN (:businessUnitList)) \n"
-                + " AND (R.DMSN = :dmsn) \n"
-                + " AND (R.BUSINESS_UNIT IN (:businessUnitList)) \n"
-                + " ORDER BY R.PART_NUMBER ");
+        sql.append(" SELECT \n");
+        sql.append(" 	R.DMSN, \n");
+        sql.append(" 	R.PART_NUMBER, \n");
+        sql.append(" 	R.BUSINESS_UNIT, \n");
+        sql.append(" 	R.WHO_MODIFIED, \n");
+        sql.append(" 	R.DATE_MODIFIED, \n");
+        sql.append(" 	R.DMSN_BUSINESS_UNIT, \n");
+        sql.append(" 	R.G_DM_ITEM_MASTER_REL_PK, \n");
+        sql.append(" 	ITEM.PART_DESC, \n");
+        sql.append(" 	ITEM.DESIGN_AUTHORITY, \n");
+        sql.append(" 	ITEM.PART_CRITICALITY_CODE, \n");
+        sql.append(" 	ITEM.PART_GROUP, \n");
+        sql.append(" 	ITEM.PART_BUYER, \n");
+        sql.append(" 	ITEM.PART_PLANNER, \n");
+        sql.append(" 	ITEM.COMM_REF_NUM \n");
+        sql.append(" FROM \n");
+        sql.append(" 	G_DM_ITEM_MASTER_REL R \n");
+        sql.append(" LEFT JOIN G_ITEM_MASTER ITEM ON \n");
+        sql.append(" 	ITEM.PART_NUMBER = R.PART_NUMBER \n");
+        sql.append(" 	AND ITEM.BUSINESS_UNIT IN (:businessUnitList) \n");
+        sql.append(" WHERE \n");
+        sql.append(" 	R.DMSN = :dmsn \n");
+        sql.append(" 	AND R.BUSINESS_UNIT IN (:businessUnitList) \n");
+        sql.append(" ORDER BY \n");
+        sql.append(" 	R.PART_NUMBER \n");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -2879,5 +2902,22 @@ public class DMDocumentDAO extends BaseDAO {
 
         int result = query.executeUpdate();
         return result;
+    }
+
+    public List<DmChildDocs> getDmOwningParentDocumentList(Session session, long childDmsn, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "childDmsn", childDmsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ownedByParent", "T"));
+        return queryList(DmChildDocs.class, conditions, session);
+    }
+
+    public boolean saveOrUpdateDmChildDocumentList(Session session, List <DmChildDocs> childDocs) throws Exception {
+        if (!isNull(childDocs) && !childDocs.isEmpty()) {
+            for (DmChildDocs childDoc : childDocs) {
+                saveOrUpdateDmChildDocument(session, childDoc);
+            }
+        }
+        return true;
     }
 }

@@ -37,7 +37,7 @@ public class SkillRelationRecord extends GSkillsToEmp{
         this.dateSkillObtained = (Date)element[3];
         this.dateSkillExpires = (Date)element[4];
         this.RStatus = (String)element[5];
-        this.revision = element[6] != null ? ((Number)element[6]).longValue(): 0;
+        this.revision = element[6] != null ? ((Number)element[6]).longValue(): 0L;
         this.dateExtended = (Date)element[7];
         this.reasonModified = (String)element[8];
         this.dateModified = (Date)element[9];
@@ -46,7 +46,7 @@ public class SkillRelationRecord extends GSkillsToEmp{
         this.dateTested = (Date)element[12];
         this.testResult = (String)element[13];
         this.skillRelMtsn = element[14] != null ? ((Number)element[14]).longValue(): null;
-        this.attachmentGrp = element[15] != null ? ((Number)element[15]).longValue(): 0;
+        this.attachmentGrp = element[15] != null ? ((Number)element[15]).longValue(): 0L;
         this.nextEscDate = (Date)element[16];
         this.lastEscLoginid = (String)element[17];
         this.pisn = element[18] != null ? ((Number)element[18]).longValue(): null;

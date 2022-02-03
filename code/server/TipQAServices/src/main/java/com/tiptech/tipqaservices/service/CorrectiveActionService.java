@@ -1,4 +1,4 @@
-// LINT_TAG 5FBFED1ADF813429A5FDAD18755E9746FA89483EB24DAFA964EB6D992B952BE7
+// LINT_TAG 262A6CB69D4A4E0C854CE926A3E3E2E37E599461A0032A63C943E5C84592A97F
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -179,6 +179,7 @@ import com.tiptech.tipqaservices.dto.ApprovalGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.CASortApprovalRequestDTO;
 import com.tiptech.tipqaservices.dto.CASortApprovalResponseDTO;
 import com.tiptech.tipqaservices.dto.CaActionHistoryListResponseDTO;
+import com.tiptech.tipqaservices.dto.CaActionHistoryRequestDTO;
 import com.tiptech.tipqaservices.dto.CaApprovalsListRequestDTO;
 import com.tiptech.tipqaservices.dto.CaApprovalsListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaCodeListRequestDTO;
@@ -3321,7 +3322,7 @@ public class CorrectiveActionService extends BaseDAO {
 
     public ResultDTO saveUpdateCaHumanFactoryCategoryData(CAHumanFactoryCategorySaveUpdateRequestDTO request) throws Exception {
         ResultDTO response = new ResultDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         //Save or Update
         if (request.getCaHumanFactorCategoryPk() == 0) {
             CaHumanFactorCategory caHumanFactorCategory = caHumanFactorCategoryDAO.getCaHumanFactorCategory(request.getHumanFactorCategory(), businessUnitList);
@@ -3575,7 +3576,7 @@ public class CorrectiveActionService extends BaseDAO {
         }
         temp = req.getWorkOrder();
         if (org.apache.commons.lang.StringUtils.isNotEmpty(temp)) {
-            crit.put("WORK_ORDER", temp);
+            crit.put("CORRECT.WORK_ORDER", temp);
         }
         List<String> ncs = req.getCaStatus();
         if (ncs != null && !ncs.isEmpty()) {
@@ -4477,14 +4478,38 @@ public class CorrectiveActionService extends BaseDAO {
     }
 
     private CaLinkedDocuments prepareAndSaveCaLinkedDocuments(Correct caRecord, String modLinkFrom, long modLinkSn, String modLinkNum) {
-        CaLinkedDocuments linkedDocument = new CaLinkedDocuments();
-        linkedDocument.setBusinessUnit(caRecord.getBusinessUnit());
-        linkedDocument.setModLinkSn(modLinkSn);
-        linkedDocument.setModLinkFrom(modLinkFrom);
-        linkedDocument.setModLinkNum(modLinkNum);
-        linkedDocument.setCasn(caRecord.getCasn());
-        linkedDocument.setIsmaster("T");
-        correctiveActionDAO.updateSaveCaLinkedDocument(linkedDocument);
-        return linkedDocument;
+        CaLinkedDocuments linkedDocument = caLinkedDocumentsDAO.getCaLinkedDocument(
+                caRecord.getCasn(),
+                modLinkFrom,
+                modLinkSn,
+                caRecord.getBusinessUnit()
+        );
+        if (isNull(linkedDocument)) {
+            linkedDocument = new CaLinkedDocuments();
+            linkedDocument.setBusinessUnit(caRecord.getBusinessUnit());
+            linkedDocument.setModLinkSn(modLinkSn);
+            linkedDocument.setModLinkFrom(modLinkFrom);
+            linkedDocument.setModLinkNum(modLinkNum);
+            linkedDocument.setCasn(caRecord.getCasn());
+            linkedDocument.setIsmaster("T");
+            correctiveActionDAO.updateSaveCaLinkedDocument(linkedDocument);
+            return linkedDocument;
+        } else {
+            return linkedDocument;
+        }
+    }
+
+    public CaActionHistoryListResponseDTO updateActionHistory(CaActionHistoryRequestDTO request) {
+        CaActionHistoryListResponseDTO response = new CaActionHistoryListResponseDTO();
+        CaAging caAging = request.getCaAging();
+        caAging.setAgingMtsn(memosDAO.updateMemo(
+                "CA",
+                request.getActionHistoryComments(),
+                request.getBusinessUnit(),
+                caAging.getAgingMtsn()));
+
+        correctiveActionDAO.saveOrUpdate(caAging);
+        response.setCaAging(caAging);
+        return response;
     }
 }

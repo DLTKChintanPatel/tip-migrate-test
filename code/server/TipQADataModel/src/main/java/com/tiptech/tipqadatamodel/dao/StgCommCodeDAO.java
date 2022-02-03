@@ -132,16 +132,16 @@ public class StgCommCodeDAO {
         commCode.validateAllStringColumns(validationDto);
     }
     
-    public GCommCode getCommodityCode(String businessUnit, String commodityCode){
+    public GCommCode getCommodityCode(List<String> businessUnits, String commodityCode){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GCommCode.class);
         cr.add(Restrictions.eq("commRefNum", commodityCode));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
         GCommCode commCode = (GCommCode) cr.uniqueResult();   
         if (Objects.isNull(commCode)) {
             commCode = new GCommCode();
             commCode.setCommRefNum(commodityCode);
-            commCode.setBusinessUnit(businessUnit);
+            //commCode.setBusinessUnit(businessUnit);
             
             //defaults for new record
             commCode.setRStatus("A");

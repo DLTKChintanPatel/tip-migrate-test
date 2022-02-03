@@ -1,4 +1,4 @@
-// LINT_TAG 460FD50EAC4D296408086733D8405077E9C3E9B16768F6EBFCAEC46EB0853532
+// LINT_TAG 441E49EFE59909584002C2E426AFB894F8D5B55FBC179DC4B17EF4FE5DCA8AA
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GtIntervalResult;
@@ -82,6 +82,14 @@ public class ToolDAO extends BaseDAO {
         cr.add(Restrictions.eq("defaultStockRoom", stockRoom));
         GtType gtType = (GtType) cr.uniqueResult();
         return gtType; 
+    }
+
+    public List<GtType> getGtTypeList(String gtype, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "gtype", gtype));
+
+        return queryList(GtType.class, conditions);
     }
 
     public GtMaster getGtMaster(String toolNum, String businessUnit, String toolType, String stockRoom) {

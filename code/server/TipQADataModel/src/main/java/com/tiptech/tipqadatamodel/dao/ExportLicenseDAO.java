@@ -1,4 +1,4 @@
-// LINT_TAG B5A1B5B38CEECB57AAB2F5ACF1FF5D3F3FBB12354516E4F50669F1E4B7460DC5
+// LINT_TAG 74A1B2A1E0624737CCAD3E295A19C0D8C48185B5A5538FF7500CAF604B6CD11F
 package com.tiptech.tipqadatamodel.dao;
 
 import static com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO.logger;
@@ -42,63 +42,26 @@ public class ExportLicenseDAO extends BaseDAO {
     
     @Autowired
     private UtilDAO utilDAO;
-    
-    public List<String> doesExportLicenseRelationExist(String loginId, List<String> businessUnits) {
-//
-//        Session session = sessionFactory.getCurrentSession();
-//        CriteriaBuilder builder = session.getCriteriaBuilder();
-//        CriteriaQuery<AcExportLicenseDetail> criteria = builder.createQuery(AcExportLicenseDetail.class);
-//        Root<AcExportLicenseDetail> root = criteria.from(AcExportLicenseDetail.class);
-//        Join<AcExportLicenseDetail, AcExportLicense> detailToLicenseJoin = root.join("AC_EXPORT_LICENSE");
-//        /**
-//         * Build Predicate List Begins
-//         */
-//        final List<Predicate> predicates = new ArrayList<>();
-//        predicates.add(builder.equal(root.get("permission"), "T"));
-//        predicates.add(builder.in(root.get("businessUnit")).value(businessUnits));
-//
-//        predicates.add(builder.equal(detailToLicenseJoin.get("RStatus"), "A"));
-//
-//        predicates.add(builder.equal(root.get("elsn"), detailToLicenseJoin.get("elsn")));
-//        predicates.add(builder.equal(root.get("businessUnit"), detailToLicenseJoin.get("businessUnit")));
-//
-//        predicates.add(builder.or(
-//                builder.and(builder.equal(root.get("recordType"), "L"),
-//                        builder.equal(root.get("loginid"), loginId)),
-//                builder.and(builder.equal(root.get("recordType"), "C"),
-//                        builder.equal(root.get("countryCode"), countryCode)),
-//                builder.equal(root.get("partNumber"), partNumber)));
-//
-//        predicates.add(builder.or(
-//                builder.isNull(detailToLicenseJoin.get("isLicenseDeleted")),
-//                builder.equal(detailToLicenseJoin.get("isLicenseDeleted"), "F")));
-//        predicates.add(builder.or(
-//                builder.isNull(detailToLicenseJoin.<Date>get("exportDateValid")),
-//                builder.greaterThanOrEqualTo(detailToLicenseJoin.<Date>get("exportDateValid"), utilDAO.getCurrentUTCDate())));
-//        /**
-//         * Build Predicate List Ends
-//         */
-//
-//        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
-//        List<AcExportLicenseDetail> queryResultsList = session.createQuery(criteria).getResultList();
-//        isExportLicenseRelationExist = (queryResultsList != null && queryResultsList.size() > 0);
+
+    public List<String> doesExportLicenseRelationExistForLoginId(String loginId, List<String> countryCodeList,
+                                                                 List<String> businessUnits) {
 
         StringBuilder sql = new StringBuilder(512);
-        sql.append(exportLicenseString());  
-        sql.append(" AND (AC_EXPORT_LICENSE_DETAIL.RECORD_TYPE = 'L' AND AC_EXPORT_LICENSE_DETAIL.LOGINID = :loginId ) \n");      
-        
-        
-        
+        sql.append(exportLicenseString());
+        sql.append(" AND ((AC_EXPORT_LICENSE_DETAIL.RECORD_TYPE = 'L'  \n");
+        sql.append("        AND AC_EXPORT_LICENSE_DETAIL.LOGINID = :loginId )\n");
+        sql.append("    OR (AC_EXPORT_LICENSE_DETAIL.RECORD_TYPE = 'C'  \n");
+        sql.append("        AND AC_EXPORT_LICENSE_DETAIL.COUNTRY_CODE in :countryCodeList )) \n");
+
+
+
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("loginId", loginId);
         query.setParameterList("businessUnitList", businessUnits);
+        query.setParameterList("countryCodeList", countryCodeList);
         query.setParameter("dateValid", utilDAO.getCurrentUTCDate());
-  //      List<String> result = new ArrayList<>();
         List<String> qryResult = query.list();
-//        for(Object[] tmp : qryResult) {
-//            result.add((String) tmp[0]);
-//        }
 
         return qryResult;
     }

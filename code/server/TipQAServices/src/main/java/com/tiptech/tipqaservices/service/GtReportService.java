@@ -1,4 +1,4 @@
-// LINT_TAG 9A26B60F3C598F02DEF072C1361C1A9DD8EB33A1C3A386A029D42F6ACC2C434A
+// LINT_TAG D5413C700C9191DCBD73017EFDDF2201BE0A96C6E9728351A54C8C783CD8E701
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -910,7 +910,13 @@ public class GtReportService {
         parameters.put("toolTypeDesc", ((gtType != null && gtType.getGtypeDesc() != null) ? gtType.getGtypeDesc() : ""));
 
         
-        GtStockRoom stockRoom = gtStockRoomDAO.duplicateStockRoom(gtMaster.getStockRoom(), buList);
+        GtStockRoom stockRoom = null;
+        List<GtStockRoom> stockRoomlist = gtStockRoomDAO.duplicateStockRoomList(gtMaster.getStockRoom(), buList);
+        if(!stockRoomlist.isEmpty() && stockRoomlist.size() > 1) {
+            stockRoom = stockRoomlist.stream().filter( x -> x.getBusinessUnit().equals(request.getBusinessUnit())).findFirst().orElse(null);
+        } else if (!stockRoomlist.isEmpty() && stockRoomlist.size() == 1) {
+            stockRoom = stockRoomlist.get(0);
+        }
         parameters.put("stockRoom", ((gtMaster.getStockRoom() != null) ? gtMaster.getStockRoom() : ""));
         parameters.put("StockRoomDesc", ((stockRoom != null && stockRoom.getStockRoomDesc() != null) ? stockRoom.getStockRoomDesc() : ""));
         if(stockRoom != null) {
@@ -962,7 +968,7 @@ public class GtReportService {
         parameters.put("preventMaintData", gtPreventMaintDataSource);
 
         // Asset Status
-        List<GtMasterReportToolsStatusDTO> toolStatusList = gageAndToolService.getGtMasterToolsStatus(gtMaster, request.getBusinessUnit());
+        List<GtMasterReportToolsStatusDTO> toolStatusList = gageAndToolService.getGtMasterToolsStatus(gtMaster);
         toolStatusList = toolStatusList != null ? toolStatusList : new ArrayList<>();
         parameters.put("AssetStatusData", new JRBeanCollectionDataSource(toolStatusList));
         parameters.put("displayCheckOutMemo", gtMaster.getTransOutDisplayMessage() != null ? gtMaster.getTransOutDisplayMessage() : "");

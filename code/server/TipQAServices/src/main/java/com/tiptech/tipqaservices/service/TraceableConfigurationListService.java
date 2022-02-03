@@ -1,4 +1,4 @@
-// LINT_TAG 647F17EE6D25EE560C8EA81C03D3FF36AFE9372228D86D9EADCC4CEC0FFFD06D
+// LINT_TAG 7FBA92B4C72810C84F23B3525EC9DDC36C43337643949F66B9D8F32813937834
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -1412,16 +1412,18 @@ public class TraceableConfigurationListService {
                 }
 
                 // Updataing Lower Level Custom data
-                for (Map.Entry<Long, TraceableCustomData> entry : lowerConfigurationDTO.getCustomElementDataMap().entrySet()) {
-                    TraceableCustomData customData = entry.getValue();
-                    customData.setTraceableCustomDataPk(0);
-                    customData.setUlRev(newSnLowerLevel.getUlRev());
-                    customData.setLlsn(newSnLowerLevel.getLlsn());
-                    customData.setUlsn(newSnLowerLevel.getLlUlsn());
-                    customData.setWhoModified(userInfo.getLoginId());
-                    customData.setDateModified(dateUtils.getCurrentUTCDate());
-                    customData.setBusinessUnit(userInfo.getBusinessUnit());
-                    customElementDAO.saveOrUpdate(customData);
+                if (!isNull(lowerConfigurationDTO.getCustomElementDataMap())) {
+                    for (Map.Entry<Long, TraceableCustomData> entry : lowerConfigurationDTO.getCustomElementDataMap().entrySet()) {
+                        TraceableCustomData customData = entry.getValue();
+                        customData.setTraceableCustomDataPk(0);
+                        customData.setUlRev(newSnLowerLevel.getUlRev());
+                        customData.setLlsn(newSnLowerLevel.getLlsn());
+                        customData.setUlsn(newSnLowerLevel.getLlUlsn());
+                        customData.setWhoModified(userInfo.getLoginId());
+                        customData.setDateModified(dateUtils.getCurrentUTCDate());
+                        customData.setBusinessUnit(userInfo.getBusinessUnit());
+                        customElementDAO.saveOrUpdate(customData);
+                    }
                 }
             }
 
@@ -3214,6 +3216,16 @@ public class TraceableConfigurationListService {
                     snLowerLevel.setQaConfirmed("F");
                     snLowerLevel.setTotalQuantity(snLowerLevel.getLlQuantity().multiply(snUpperLevel.getUlQuantity()));
                     snLowerLevel.setWorkOrder(null);
+                    //TCS-1470 OR TWJ-6751
+                    if("T".equals(requestDTO.getUsePickList())) {
+                        List<GWorkOrdersPickList> pickList = itemDAO.getPickListValues(workOrder, bomLower.getLlPartNumber(), bomLower.getLlComponentBomConfigId() , buList);
+                        if (pickList != null && pickList.size() > 0 ){
+                            snLowerLevel.setHeatCode(pickList.get(0).getHeatCode());
+                            snLowerLevel.setDateCode(pickList.get(0).getDateCode());
+                            snLowerLevel.setLotCode(pickList.get(0).getBatchLotCode());
+                            snLowerLevel.setReceiverNumber(pickList.get(0).getReceiverNumber());
+                        }
+                    }
                     snLowerLevelExt.setSnLowerLevelPk(snLowerLevel.getSnLowerLevelPk());
                     snLowerLevel.setSnLowerLevelExt(snLowerLevelExt);
                     snLowerLevelExt.setSnLowerLevel(snLowerLevel);

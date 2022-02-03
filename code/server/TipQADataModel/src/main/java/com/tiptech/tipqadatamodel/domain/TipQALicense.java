@@ -154,7 +154,7 @@ public class TipQALicense {
     @JsonProperty("Supplier")
     public boolean supplierlicense;
 
-    @JsonProperty("FleetManagement")
+    @JsonProperty("fleetManagement")
     public boolean fleetManagement;
     
     //Additional 7.7 properties and constructor:

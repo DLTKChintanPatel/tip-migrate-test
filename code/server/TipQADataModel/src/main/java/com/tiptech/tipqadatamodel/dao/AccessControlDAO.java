@@ -54,6 +54,7 @@ import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Criterion;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
@@ -805,10 +806,23 @@ public class AccessControlDAO extends BaseDAO {
     public AcIds getLoginId(String loginid, String loginidAlias) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AcIds.class);
-        cr.add(Restrictions.or(
-                Restrictions.eq("loginid", loginid),
-                Restrictions.eq("loginidAlias", loginidAlias))
-               );
+        Criterion rest1= null;
+        Criterion rest2= null;
+
+        if (loginid != null && loginid.trim().length() > 0) {
+            rest1 = Restrictions.eq("loginid", loginid);
+        }
+        if (loginidAlias != null && loginidAlias.trim().length() > 0) {
+            rest2 = Restrictions.eq("loginidAlias", loginidAlias);
+        }
+        if (rest1 != null && rest2 != null) {
+            cr.add(Restrictions.or(rest1, rest2));
+        } else if (rest1 != null) {
+            cr.add(rest1);
+        } else if (rest2 != null) {
+            cr.add(rest2);
+        }
+
         AcIds acIds = (AcIds) cr.uniqueResult();
         return acIds;
     }

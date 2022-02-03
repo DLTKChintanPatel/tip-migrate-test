@@ -718,7 +718,8 @@ public class MainWindowController {
     private void populateMrpVersion(String interfaceType) {
         if (Enums.INTERFACE_TYPE.DELTEK.equals(interfaceType)) {
             String mrpVersions[] = {
-                    Enums.MRP_VERSION.V7p1p1p42.getValue()
+                    Enums.MRP_VERSION.V7p1p1p42.getValue(),
+                    Enums.MRP_VERSION.V8px.getValue()
             };
             mrpVersionComboBox.setItems(FXCollections.observableArrayList(mrpVersions));
         } else if (Enums.INTERFACE_TYPE.ORACLE.equals(interfaceType)) {

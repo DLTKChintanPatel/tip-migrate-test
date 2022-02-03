@@ -1,4 +1,4 @@
-// LINT_TAG BCAFF562950A200865E12FA4319DAA0AC0C975CC4DB57C13761D7611D51A20E7
+// LINT_TAG 220BD14DFB30565E484E25A1079188108F38961E10FDC8387DE38B106F0D3116
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.AcMenuItemListResponseDTO;
@@ -486,7 +486,7 @@ public class AccessController {
     }
 
     @RequestMapping(value = "/getAllowedModules", method = RequestMethod.PUT)
-    AllowedModulesResponseDTO getAllowedModules(@RequestBody AllowedModulesRequestDTO request) {
+    public AllowedModulesResponseDTO getAllowedModules(@RequestBody AllowedModulesRequestDTO request) {
         AllowedModulesResponseDTO response = null;
 
         try {

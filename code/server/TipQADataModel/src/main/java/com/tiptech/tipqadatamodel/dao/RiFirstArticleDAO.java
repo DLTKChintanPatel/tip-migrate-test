@@ -252,7 +252,7 @@ public class RiFirstArticleDAO extends BaseDAO {
             }
         }
         if(req.getReviewDate() != null){
-            Date reviewDate = DateUtils.truncate(req.getFirstDate());
+            Date reviewDate = DateUtils.truncate(req.getReviewDate());
             cr.add( Restrictions.ge( "reviewDate", reviewDate) );
             cr.add( Restrictions.lt( "reviewDate", dateUtils.addDay(reviewDate, 1) ) );
         }
