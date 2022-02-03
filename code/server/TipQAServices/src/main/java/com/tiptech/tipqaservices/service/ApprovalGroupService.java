@@ -1,4 +1,4 @@
-// LINT_TAG 4FC4F4AD84D401E8D64A2BE7702AE82732652677143303363C23F89F0A450753
+// LINT_TAG 54794B9A32FB0A69E07BDD26317A31159EEA5671935A23AA2AF1D92B0892FA70
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -427,6 +427,7 @@ public class ApprovalGroupService {
         List<GApprGroupsToLoginRel> approvalGroupsToLoginIdRelation = gApprGroupsToLoginRelDAO.getGApprGroupsToLoginRelByLoginId( loginId, businessUnitService.getBusinessUnitList( businessUnit ) );
         for ( GApprGroupsToLoginRel approvalGrpToLoginIdRel : approvalGroupsToLoginIdRelation ) {
             Set<String> approvalGrps = approvalGrpByModule.get( approvalGrpToLoginIdRel.getAppliesToModule() );
+            approvalGrps.add( approvalGrpToLoginIdRel.getApprovalGroup() );
             approvalGrpByModule.put( approvalGrpToLoginIdRel.getAppliesToModule(), approvalGrps );
         }
         return approvalGrpByModule;
@@ -446,6 +447,7 @@ public class ApprovalGroupService {
         approvalGrpByModule.put( EnumTypes.MODULE_NAME.FME.toString(), new HashSet<>() );;
         approvalGrpByModule.put( EnumTypes.MODULE_NAME.RSK.toString(), new HashSet<>() );
         approvalGrpByModule.put( EnumTypes.MODULE_NAME.CM.toString(), new HashSet<>() );
+        approvalGrpByModule.put( EnumTypes.MODULE_NAME.SFE.toString(), new HashSet<>() );
     }
 
     public List<String> getApprovalGroupsModulePrimaryUsers ( String group, String businessUnit, String module ) {

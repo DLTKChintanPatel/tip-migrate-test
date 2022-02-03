@@ -1,4 +1,4 @@
-// LINT_TAG CAD192F6B6B44274B4C8324A8CBD2FA324C5D856EEDFE47D7528167B16E76AE6
+// LINT_TAG 2C36BD6B6E2885DE6D6D897FC602EE8933B9D1674FDF7C2A053EF7790033B84F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -45,6 +45,7 @@ import com.tiptech.tipqadatamodel.domain.NcAging;
 import com.tiptech.tipqadatamodel.domain.NcAppr;
 import com.tiptech.tipqadatamodel.domain.NcCostPopup;
 import com.tiptech.tipqadatamodel.domain.NcCustomData;
+import com.tiptech.tipqadatamodel.domain.NcHoldRel;
 import com.tiptech.tipqadatamodel.domain.NcProcessReport;
 import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlan;
@@ -675,6 +676,14 @@ public class NonconformanceReportService {
         ArrayList<NcTaskPlanReportDTO> ncTaskPlanData = new ArrayList<>();
         fillTaskPlanData(ncTaskPlanData, ncRecord);
         JRBeanCollectionDataSource ncTaskPlanDataSource = !ncTaskPlanData.isEmpty() ? new JRBeanCollectionDataSource(ncTaskPlanData) : null;
+
+        // get NcHoldRel
+        NcHoldRel ncHoldRel = nonconformanceDAO.getHoldRelNc(request.getNcsn(), request.getBusinessUnit());
+        boolean isNcOnHold = false;
+        if (ncHoldRel != null && "T".equals(ncHoldRel.getIsOnHold())) {
+            isNcOnHold = true;
+            ncHoldRel = timeZoneConvertService.convertTimeZoneForNcHoldRel(ncHoldRel);
+        }
         
         Map parameters = new HashMap();
         byte dearr[] = userInfo.getReportHeaderImage();
@@ -757,6 +766,12 @@ public class NonconformanceReportService {
         }
         else {
             parameters.put("sqlQuery", null);
+        }
+        parameters.put("isNcOnHold", isNcOnHold);
+        if (isNcOnHold) {
+            String ncHeldDate = new SimpleDateFormat("MM/dd/yyyy hh:mm:ss aa").format(ncHoldRel.getDateModified());
+            String ncHoldInfoText = "NC on Hold. Hold by: " + ncHoldRel.getWhoModified() + " Date: " + ncHeldDate;
+            parameters.put("ncHoldInfoText", ncHoldInfoText);
         }
         ncProcessReportTypeDataSource.add(ncProcessReport);
         JRBeanCollectionDataSource ncProcessReportTypeDataSourceForReport = new JRBeanCollectionDataSource(ncProcessReportTypeDataSource);
