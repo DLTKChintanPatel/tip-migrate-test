@@ -1,4 +1,4 @@
-// LINT_TAG A46B756D4DE82368B227DA0E9E9DF3CEBD250C9A45848A80974659E1E610C440
+// LINT_TAG A006402C16C2B3AA74D75F3F81CC387C3BECE43870B50EF82AA887B99CC2CA0E
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -197,6 +197,7 @@ public class GBusinessUnit  extends DomainBase {
     private String mrpDispositionCode;
     private Long purgeDbRecordsOlderThan;
     private String allowClockMultipleOp;
+    private String hostMatConsumption;
      
      //Non DB
      private String isCommentRevised;
@@ -1442,4 +1443,10 @@ public class GBusinessUnit  extends DomainBase {
     public void setgBusinessUnitExt(GBusinessUnitExt gBusinessUnitExt) {
         this.gBusinessUnitExt = gBusinessUnitExt;
     }
+
+    public String getHostMatConsumption() { return hostMatConsumption; }
+    public void setHostMatConsumption(String hostMatConsumption) {
+        this.hostMatConsumption = hostMatConsumption;
+    }
+
 }
