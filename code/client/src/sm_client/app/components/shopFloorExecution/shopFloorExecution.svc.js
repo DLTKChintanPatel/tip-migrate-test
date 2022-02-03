@@ -1,4 +1,4 @@
-// LINT_TAG 2306991F6EE7F71366DDACD53ED5A5AC6EDF309E78F7B6464A64544D3824DEA8
+// LINT_TAG 2FF0993CB649D413115E773667C952052C0515C39CE40D8F6743DBE81E172DEE
 'use strict';
 import $log from 'hlog';
 
@@ -109,6 +109,14 @@ class ShopFloorExecutionService {
 
     getSavedCustomDataForAllRevision(params) {
         return this.dataService.getSavedCustomDataForAllRevision(params).then(result => result.data);
+    }
+
+    getGCategoryList(params) {
+        return this.dataService.getGCategoryList(params).then(result => result.data);
+    }
+
+    saveOrUpdateActionItem(params) {
+        return this.dataService.saveOrUpdateActionItem(params).then(result => result.data);
     }
 
     getWitnessHistListGridColumns(lang) {
