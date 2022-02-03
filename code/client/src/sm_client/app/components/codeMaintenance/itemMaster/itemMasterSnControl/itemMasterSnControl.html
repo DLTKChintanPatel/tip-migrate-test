@@ -145,7 +145,7 @@
                         <div class="col-md-12 col-sm-12">
                             <label>{{vm.vari[0].DASH_NUMBER_SUFFIX_PATTERN_FOR_QUANTITY }} </label>
                             <span>
-                                <input type="text" id="dashNumSuff" class="form-control" ng-class="{'required-field': vm.itemMasterRecord.autoGenSnWorkOrder == 'T' }"
+                                <input type="text" maxlength="20" id="dashNumSuff" class="form-control" ng-class="{'required-field': vm.itemMasterRecord.autoGenSnWorkOrder == 'T' }"
                                 ng-disabled="vm.isScreenReadOnly || vm.itemMasterRecord.autoGenSnWorkOrder != 'T'" ng-change="vm.dataChanged()"
                                 ng-model="vm.itemMasterRecord.woSnSuffPattern" class="form-control margin-btn-rows" capitalize="true">
                             </span>
