@@ -3,7 +3,7 @@
    Copyright (C) TIP Technologies, Inc. 1989-2021
    mods by: Enosis
    date: 02/03/2022
-   versions: 10.0.0.16
+   versions: 10.0.0.17
    issue: TWJ-6358
    desc: Added new column HOST_MAT_CONSUMPTION in G_BUSINESS_UNIT
 */
