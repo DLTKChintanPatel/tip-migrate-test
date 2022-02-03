@@ -1,4 +1,4 @@
-// LINT_TAG 60E736AA6AE5D2581BA865FCF74F7FA94602528F3279FD7F73F85019D0E5E83
+// LINT_TAG 550E932CB072F21988BBC8482381C2AA3F3228199AAC891719FB8FFFE0D53D56
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -12791,19 +12791,19 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     selectInventoryItemNumber () {
-        if (this.isNullOrEmpty(this.selectedInventoryItemNumber)) {
-            this.domain.messageDialogBoxService.show(this.getVariMessage('PLEASE_ENTER_A_VALID_INVENTORY_ITEM_NUMBER_BEFORE_CONTINUING'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                angular.element('#inventoryItemNumberPrompt').modal('show');
-            });
-            return;
-        }
-
         if (this.isNullOrEmpty(this.selectedInventoryItemNumber) && this.userData.businessUnitObj.materialTransaction == 'T' && this.userData.businessUnitObj.hostMatConsumption == 'P') {
             this.domain.messageDialogBoxService.show(this.vari[0].AN_INVENTORY_NUMBER_IS_REQUIRED_TO_BE_ENTERED, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.openInventoryItemNumberPrompt();
                 this.focusId = "selectedInventoryItemNumber";
                 this.doFocus();
             });
+        }
+
+        if (this.isNullOrEmpty(this.selectedInventoryItemNumber)) {
+            this.domain.messageDialogBoxService.show(this.getVariMessage('PLEASE_ENTER_A_VALID_INVENTORY_ITEM_NUMBER_BEFORE_CONTINUING'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                angular.element('#inventoryItemNumberPrompt').modal('show');
+            });
+            return;
         }
 
         let params = {
