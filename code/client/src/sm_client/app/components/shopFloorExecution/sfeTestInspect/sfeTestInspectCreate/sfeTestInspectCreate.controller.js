@@ -1,4 +1,4 @@
-// LINT_TAG 7CF02D5831925B5DFE9D74E84BC66D055CB409779357BCC92E83F3B4F5E674D3
+// LINT_TAG 6249ACA4280CC697502712A2D7843E17B2C4ADAE209A92AB7A9CE69265FD4151
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1334,7 +1334,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                     } else { //This TI is a single defect or has finished the multiple defects, so clear the domain data and go back to the list view.
                         this.checkClockOff();
                     }
-                    this.$scope.$emit('UPDATE_STEP_NC_STATUS');
+                    this.$scope.$emit('UPDATED_INSPECTION_FOR_OPERATION');
                 }
             });
             // this.$scope.$emit('UPDATE_OP_STATUS');
