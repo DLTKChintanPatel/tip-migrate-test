@@ -1,4 +1,4 @@
-// LINT_TAG 824A007799115D102C292272B9EF889FB5CC5D4A7C68B91DD765090409BE605
+// LINT_TAG 10C4F9FAB866C5899263E646369A5AA3556A84926518C193E7C2C4BD4B0A1B51
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1952,6 +1952,7 @@ class IpInspectController extends ComponentController {
                     this.domain.savedDataWarningMsgs.splice( index, 1 );
                     this.domain.ipDto.userAcceptedWarnings.push( this.domain.focusId );
                 }
+                this.saveFunc = this.continueSaveNewIpRecord;
                 this.showNextWarningMessage();
                 break;
             }
