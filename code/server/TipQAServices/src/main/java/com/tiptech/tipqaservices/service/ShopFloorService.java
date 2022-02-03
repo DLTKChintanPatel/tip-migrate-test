@@ -1,4 +1,4 @@
-// LINT_TAG 384C40283C9E2117B19C0BB3106421C9983A3A2F98BF5F435A4800275FDC55CA
+// LINT_TAG A90B4D1D7F346A9E31EB6BD20E02F9F779257F6592F97B5FB31C477D82A23B6C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7621,6 +7621,8 @@ public class ShopFloorService {
             actionItem.setAuthor(userInfo.getLoginId());
             actionItem.setBusinessUnit(userInfo.getBusinessUnit());
             actionItem.setActionItemNumber(shopFloorDAO.getNext("ACTION_ITEM", request.getBusinessUnit(), "ACTION_ITEM_NUMBER").getNextId());
+        } else {
+            actionItem.setActionItemPk(0);
         }
         actionItem.setDateRevised(now);
         actionItem.setRevisedBy(userInfo.getLoginId());
@@ -7629,10 +7631,10 @@ public class ShopFloorService {
             actionItem.setDateResolved(now);
         }
         if (request.getActionItemUpdated()) {
-            actionItem.setActionItemMtsn(memoService.saveMemo("SFE", actionItem.getBusinessUnit(), actionItem.getActionItemText(), actionItem.getActionItemMtsn()));
+            actionItem.setActionItemMtsn(memoService.saveMemo("SN", actionItem.getBusinessUnit(), actionItem.getActionItemText(), actionItem.getActionItemMtsn()));
         }
         if (request.getResolutionUpdated()) {
-            actionItem.setResolutionMtsn(memoService.saveMemo("SFE", actionItem.getBusinessUnit(), actionItem.getResolutionText(), actionItem.getResolutionMtsn()));
+            actionItem.setResolutionMtsn(memoService.saveMemo("SN", actionItem.getBusinessUnit(), actionItem.getResolutionText(), actionItem.getResolutionMtsn()));
         }
         shopFloorDAO.saveOrUpdateActionItem(actionItem);
         response.setActionItem(actionItem);

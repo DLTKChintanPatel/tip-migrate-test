@@ -1,4 +1,4 @@
-// LINT_TAG 27C25F0152DBE3F8649C28AE919E4431FDF047AB79979923A93DED59F8CDC25A
+// LINT_TAG 9B3132DE954039BE81DC751F73AF817273560220B7F2CA720961A098367B706A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3489,14 +3489,16 @@ public class ShopFloorDAO extends BaseDAO {
         query.setParameter("businessUnit", businessUnit);
         List<ActionItem> actionItemList = query.getResultList();
         for (ActionItem actionItem : actionItemList) {
-            actionItem.setSummaryText(actionItem.getSummary().getSubString(1, (int) actionItem.getSummary().length()));
+            if (!isNull(actionItem.getSummary())) {
+                actionItem.setSummaryText(actionItem.getSummary().getSubString(1, (int) actionItem.getSummary().length()));
+            }
         }
         return actionItemList;
     }
 
     public ActionItem saveOrUpdateActionItem(ActionItem actionItem) {
         Session session = sessionFactory.getCurrentSession();
-        if (!isNullorEmpty(actionItem.getSummaryText())) {
+        if (!isNull(actionItem.getSummaryText())) {
             Clob clob = org.hibernate.Hibernate.getLobCreator(session).createClob(actionItem.getSummaryText());
             actionItem.setSummary(clob);
         }

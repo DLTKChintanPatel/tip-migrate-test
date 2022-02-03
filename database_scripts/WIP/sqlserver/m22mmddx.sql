@@ -12,7 +12,7 @@ DECLARE @filename varchar(10)
 DECLARE @res int
 select @filename = 'm22mmddx'
 
-execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.17';
 if @res = 1
 Begin
   PRINT 'skipped ' + @filename 
@@ -27,7 +27,7 @@ Begin
 	
     if Not exists (select * from sysobjects where name = 'ACTION_ITEM')
         CREATE TABLE ACTION_ITEM (
-            ACTION_ITEM_PK NUMERIC(10,0) NOT NULL,
+            ACTION_ITEM_PK NUMERIC(10,0) IDENTITY(1,1) NOT NULL,
             ACTION_ITEM_NUMBER NUMERIC(10, 0) NOT NULL,
             OPERATION_CODE NVARCHAR(15) NOT NULL,
             STEP_ORDER_SUB NUMERIC(10, 0) NOT NULL,
