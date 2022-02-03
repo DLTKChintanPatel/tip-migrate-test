@@ -1,4 +1,4 @@
-// LINT_TAG 5C58AE3B435CBF9AB1AAB356E5668138E4C25983D10E4E6178B20D6571100CFB
+// LINT_TAG 3E9211CD07D10EAC0B130468270C10FD20E587F3E27E4B4517F785CD20657FE0
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -1315,6 +1315,10 @@ class TcDetailController extends TraceableConfigurationController {
                         } else {
                             container.append(`${""} `);
                         }
+                        if (options.data.traceByReceiverNumber != 'F') {
+                            container.addClass('tip-required-traceability-blue-background');
+                        } 
+
                         if (self.gridCanEdit) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click = "vm.openReceiverFindModlaFromGrid(${options.rowIndex})">`;

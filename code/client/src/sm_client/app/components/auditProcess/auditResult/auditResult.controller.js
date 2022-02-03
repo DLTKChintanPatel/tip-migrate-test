@@ -1,4 +1,4 @@
-// LINT_TAG D676C87E7022A7CF0611EBF50835E66659DF52B9B1050B6AEF7472DCB2E0B6F1
+// LINT_TAG DD0648154A5ED6B9F658A55DBC3DDD6182EE84C83B5FF38961FE64C472EC9872
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -279,9 +279,9 @@ class AuditResultController extends AuditProcessController {
             "dataSource":            'vm.results',
             'editing.allowUpdating': 'vm.gridcanedit',
         };
-        this.gridConfig.sorting = {
-            "mode": 'none'
-        };
+        // this.gridConfig.sorting = {
+        //     "mode": 'none'
+        // };
         this.gridConfig.headerFilter = {
             "visible":     false,
             "allowSearch": false
@@ -833,9 +833,10 @@ class AuditResultController extends AuditProcessController {
         this.clearRecordChanged();
 
         let params1 = {
-            "amRecord":        angular.copy(this.domain.amRecord),
-            "isAuditCreating": false,
-            "isAuditUpdating": true
+            "amRecord":                angular.copy(this.domain.amRecord),
+            "isAuditCreating":         false,
+            "isAuditUpdating":         true,
+            "userAcceptedAllWarnings": true
         };
         params1.amRecord.attachmentGrp = this.auditorsRemarksAttachSettings.attachmentGrp || 0;
         params1.amRecord.isAuditRemarkTextRevised = "F";
@@ -1473,13 +1474,14 @@ class AuditResultController extends AuditProcessController {
                             self.unlockAudit();
                         } else {
                             let params1 = {
-                                "amRecord":             data.amRecord,
-                                "isAuditUpdating":      true,
-                                "isAuditCreating":      false,
-                                "amAuditToCommList":    data.amAuditToCommCodeTabDTO,
-                                "amAuditToPnList":      data.amAuditToPartNumTabDTO,
-                                "amAuditToPartGrp":     data.amAuditToPgrpTabDTO,
-                                "amAuditToProcessCode": data.amAuditToProcTabDTO
+                                "amRecord":                data.amRecord,
+                                "isAuditUpdating":         true,
+                                "isAuditCreating":         false,
+                                "amAuditToCommList":       data.amAuditToCommCodeTabDTO,
+                                "amAuditToPnList":         data.amAuditToPartNumTabDTO,
+                                "amAuditToPartGrp":        data.amAuditToPgrpTabDTO,
+                                "amAuditToProcessCode":    data.amAuditToProcTabDTO,
+                                "userAcceptedAllWarnings": true
                             };
                             self.updateAmRecordOnSave(params1.amRecord);
                             self.updateAmRecordOnComplete(params1.amRecord);
@@ -1675,13 +1677,14 @@ class AuditResultController extends AuditProcessController {
             row.dateModified = this.dateToFrmtDate(new Date(currentDate));
         }
         let params = {
-            "amRecord":             newAmRecord,
-            "isAuditUpdating":      false,
-            "isAuditCreating":      true,
-            "amAuditToCommList":    amAuditToCommCodeTabDTO,
-            "amAuditToPnList":      amAuditToPartNumTabDTO,
-            "amAuditToPartGrp":     amAuditToPgrpTabDTO,
-            "amAuditToProcessCode": amAuditToProcTabDTO
+            "amRecord":                newAmRecord,
+            "isAuditUpdating":         false,
+            "isAuditCreating":         true,
+            "amAuditToCommList":       amAuditToCommCodeTabDTO,
+            "amAuditToPnList":         amAuditToPartNumTabDTO,
+            "amAuditToPartGrp":        amAuditToPgrpTabDTO,
+            "amAuditToProcessCode":    amAuditToProcTabDTO,
+            "userAcceptedAllWarnings": true
         };
         this.dataService.createOrUpdateAudit(params).then(response => {
             let data = response.data;
