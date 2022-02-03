@@ -10,8 +10,8 @@ class documentViewerQueryService {
         return this.dataService.retriveDMDocuments(params);
     }
 
-    getAllBusinessUnitList() {
-        return this.dataService.getAllBusinessUnitList().then(data=>data);
+    getDmViewerBusinessUnitObjList(params) {
+        return this.dataService.getDmViewerBusinessUnitObjList(params).then(data=>data);
     }
 
     getDmTypeList(params) {

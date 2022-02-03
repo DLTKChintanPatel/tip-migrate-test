@@ -1,4 +1,4 @@
-// LINT_TAG FEF7014E48ECA2101C90EDC69951F7E0D6867A8CE69730CFA508FE98D8693DBB
+// LINT_TAG 10EAB43EFAD727723D58D0132E4625BD25190519CE6F2B5B2A8DCA3B704C03B2
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -974,8 +974,6 @@ class TcDetailController extends TraceableConfigurationController {
                     } else {
                         self.uidLowerEnabled = false;
                     }
-                } else if ( lastSelectedRow ) {
-                    this.changeSelectedRow();
                 }
 
                 self.mapSource.filter( filter ? filter : null );
@@ -1106,6 +1104,9 @@ class TcDetailController extends TraceableConfigurationController {
         };
 
         gridConfig.onEditingStart = (e) => {
+            if (self.haveChangesBeenMade == true || e.component.hasEditData()) {
+                e.cancel = true;
+            }
             if (e.column && e.column.dataField == 'llSerialNumber' && self.isTraceabilityReadOnly(e.data)) {
                 e.cancel = true;
             }
@@ -1137,12 +1138,15 @@ class TcDetailController extends TraceableConfigurationController {
 
         gridConfig.onCellClick = (e) => {
             if (self.haveChangesBeenMade == false && !e.component.hasEditData()) {
-                self.newRec = self.tcLowerLevelList.indexOf(e.data);
-                e.component.selectRowsByIndexes(self.newRec, false);
-                self.customEditField = e.data;
-                self.oldDataForCancel = angular.copy(e.data);
-            } else {
-                e.cancel = true;
+                if (e.rowType != "header") {
+                    self.newRec = self.tcLowerLevelList.indexOf(e.data);
+                    if (e.column && e.column.type != "selection" && self.newRec >= 0) {
+                        e.component.selectRowsByIndexes(self.newRec, false);
+                        self.currentLowerRecord = self.tcLowerLevelList[self.newRec];
+                    }
+                    self.customEditField = e.data;
+                    self.oldDataForCancel = angular.copy(e.data);
+                }
             }
         };
 
