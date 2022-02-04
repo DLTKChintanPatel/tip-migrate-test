@@ -1,4 +1,4 @@
-// LINT_TAG 52B05119ED1439EBF6B502153590E9E67480F0E95F7C9CCEF5D9CAAC975AFD4A
+// LINT_TAG 36D712942B6D557523E621E2A810D9126114C416E6E351B1F97A84B566D432AD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -196,6 +196,7 @@ import com.tiptech.tipqaservices.dto.SupplierSiteCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierStatusListResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierStatusUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidateGVendorsResponseDTO;
+import com.tiptech.tipqaservices.dto.VendorContactInfoRequestDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import net.sf.jasperreports.engine.JREmptyDataSource;
@@ -2876,5 +2877,9 @@ public class SupplierMasterService {
             response.addHistoryRecord(hist);
         }
         return response;
+    }
+
+    public VendorContactDTO getVendorContactInfo(VendorContactInfoRequestDTO req) {
+        return getReportEmail(req.getSupplier(), req.getSiteCode(), req.getBusinessUnit(), req.getContactType());
     }
 }
