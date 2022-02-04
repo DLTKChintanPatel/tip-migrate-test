@@ -1,4 +1,4 @@
-// LINT_TAG 1644A609DA118A022DF3924B212B99F21F3FDCA85201C7FA3D565D190550829E
+// LINT_TAG FCEF8F54B742511E74B55E1FFF6959B4B670BDD66330507E105E3AFA09369F55
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -2115,7 +2115,11 @@ public class ItemDAO extends BaseDAO {
         cnt++;
         sql.append("G_ITEM_MASTER_EXT.MAT_HANDLING_LIFE_MINUTES, \n");
         cnt++;
-        sql.append("G_ITEM_MASTER_EXT.MAT_HANDLING_LIFE_WARN_MINUTES \n");
+        sql.append("G_ITEM_MASTER_EXT.MAT_HANDLING_LIFE_WARN_MINUTES, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER_EXT.AUTO_GEN_SN_WORK_ORDER, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER_EXT.WO_SN_SUFF_PATTERN \n");
         cnt++;
         return cnt;
     }

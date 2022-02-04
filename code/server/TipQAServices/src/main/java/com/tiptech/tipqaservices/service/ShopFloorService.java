@@ -1,4 +1,4 @@
-// LINT_TAG A90B4D1D7F346A9E31EB6BD20E02F9F779257F6592F97B5FB31C477D82A23B6C
+// LINT_TAG D6D38E434F47FF7FF438F1ADF8A740389A4CA888E05FB8520EC24C3E493780E4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2868,6 +2868,7 @@ public class ShopFloorService {
 
         String serialPattern = "";
         String startingSerial = "";
+        String endingSerial = "";
         boolean removeStarting = false;
         boolean custRemoveStarting = false;
 
@@ -2882,15 +2883,26 @@ public class ShopFloorService {
         }
 
         if (!isNull(gItemMaster)) {
-            serialPattern = gItemMaster.getPatternNumber();
-            if (!isNullorEmpty(gItemMaster.getLastSerialNumberUsed())) {
-                startingSerial = gItemMaster.getLastSerialNumberUsed();
-                removeStarting = true;
-            } else if (!isNullorEmpty(gItemMaster.getStartingSerialNumber())) {
-                startingSerial = gItemMaster.getStartingSerialNumber();
-            }
-            if (isNullorEmpty(serialPattern) || isNullorEmpty(startingSerial)) {
-                result.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            GItemMasterExt gItemMasterExt = itemDAO.getItemMasterExt(gItemMaster.getPartNumber(), gItemMaster.getBusinessUnit());
+            if(gItemMasterExt != null && "T".equals(gItemMasterExt.getAutoGenSnWorkOrder())) {
+                if(request.getLotQuantity().intValue() == 1) {
+                    serialPattern = request.getWorkOrder();
+                    endingSerial = request.getWorkOrder();
+                } else if(request.getLotQuantity().intValue() > 1){
+                    serialPattern = request.getWorkOrder() + "-" + gItemMasterExt.getWoSnSuffPattern();
+                    startingSerial = request.getWorkOrder() + "-" + serialNumberRangeService.getWoFirstSn(gItemMasterExt.getWoSnSuffPattern());
+                }
+            } else {
+                serialPattern = gItemMaster.getPatternNumber();
+                if (!isNullorEmpty(gItemMaster.getLastSerialNumberUsed())) {
+                    startingSerial = gItemMaster.getLastSerialNumberUsed();
+                    removeStarting = true;
+                } else if (!isNullorEmpty(gItemMaster.getStartingSerialNumber())) {
+                    startingSerial = gItemMaster.getStartingSerialNumber();
+                }
+                if (isNullorEmpty(serialPattern) || isNullorEmpty(startingSerial)) {
+                    result.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                }
             }
         }
 
@@ -2972,10 +2984,11 @@ public class ShopFloorService {
         rangeDTO.setPartNumber(request.getPartNumber());
         rangeDTO.setBusinessUnit(request.getBusinessUnit());
         rangeDTO.setRemoveStarting(removeStarting);
+        rangeDTO.setEndingSerial(endingSerial);
 
         if (removeStarting) {
             rangeDTO.setQuantity(request.getLotQuantity().intValue() + 1);
-        } else {
+        }  else {
             rangeDTO.setQuantity(request.getLotQuantity().intValue());
         }
 
