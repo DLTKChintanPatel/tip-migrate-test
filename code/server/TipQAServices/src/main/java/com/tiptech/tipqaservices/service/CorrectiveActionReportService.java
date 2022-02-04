@@ -1,4 +1,4 @@
-// LINT_TAG 445DF4BE9873CDE97AD94BC208FA1629D34C7AF4B95B12C6A8226E6E7EEAC0B7
+// LINT_TAG 746FFCFA1A4E79FF2F72E713FC0E0B67BE6FF20B704C59BC14B8100D82AFB721
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1582,10 +1582,8 @@ public class CorrectiveActionReportService {
 
     public CaLetterUpdateSaveResponseDTO updateSaveCaLetterRecord(CaLetterUpdateSaveRequestDTO request) {
         CaLetterUpdateSaveResponseDTO response = new CaLetterUpdateSaveResponseDTO();
-        List<String> businessUnits = new ArrayList<>();
-        businessUnits.add(request.getBusinessUnit());
         CaLetterDTO caLetterRecord = correctiveActionDAO.getCaLetter(request.getCaLetterRecord().getConfigName(),
-                businessUnits);
+                request.getBusinessUnit());
         CaLetter newCaLetterRecord = new CaLetter();
         if (request.isIsNew()) {
             if (!isNull(caLetterRecord)) {
@@ -1614,16 +1612,14 @@ public class CorrectiveActionReportService {
                     request.getCaLetterRecord().getCloseText(), 0L));
         }
         correctiveActionDAO.updateSaveCaLetterRecord(newCaLetterRecord, request.isIsNew());
-        caLetterRecord = correctiveActionDAO.getCaLetter(request.getCaLetterRecord().getConfigName(), businessUnits);
+        caLetterRecord = correctiveActionDAO.getCaLetter(request.getCaLetterRecord().getConfigName(), request.getBusinessUnit());
         response.setCaLetterRecord(caLetterRecord);
         return response;
     }
 
     public BaseDTO deleteCaLetterRecord(CaLetterRequestDTO request) throws Exception {
         BaseDTO response = new BaseDTO();
-        List<String> businessUnits = new ArrayList<>();
-        businessUnits.add(request.getBusinessUnit());
-        CaLetterDTO caLetterRecord = correctiveActionDAO.getCaLetter(request.getConfigName(), businessUnits);
+        CaLetterDTO caLetterRecord = correctiveActionDAO.getCaLetter(request.getConfigName(), request.getBusinessUnit());
         if (!isNull(caLetterRecord)) {
             correctiveActionDAO.deleteCaLetterRecord(caLetterRecord.getConfigName(), caLetterRecord.getBusinessUnit());
         } else {
@@ -1911,10 +1907,8 @@ public class CorrectiveActionReportService {
 
     public ReportResponseDTO fillLateLetter(String compiledReportFilePath,
                                             CaLateLetterRequestDTO request) throws Exception {
-        List<String> businessUnits = new ArrayList<>();
-        businessUnits.add(request.getBusinessUnit());
         CaLetterDTO caLetter = correctiveActionDAO.getCaLetter(request.isActionLetter() ? "LTACTION" : "LTRESPONSE",
-                businessUnits);
+                request.getBusinessUnit());
 
         if (caLetter == null) {
             ReportResponseDTO response = new ReportResponseDTO();
