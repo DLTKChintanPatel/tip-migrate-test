@@ -1,4 +1,4 @@
-// LINT_TAG 789661488340E0DAF80532A9E09C0CA479474C51E757D48B849FF8706C346D85
+// LINT_TAG 5D980A982D6C018B418311FA723BD6B59472BF649E486B63935E540161F9A96
 'use strict';
 import ComponentController from '../components.controller';
 import lodash from 'lodash';
@@ -67,8 +67,8 @@ class CharManagementController extends ComponentController {
         (async () => {
             this.showLoadPanel();
             await self.domain.tesseractWorker.load();
-            await self.domain.tesseractWorker.loadLanguage('gdt_model_16');
-            await self.domain.tesseractWorker.initialize('gdt_model_16');
+            await self.domain.tesseractWorker.loadLanguage('gdt_model_17');
+            await self.domain.tesseractWorker.initialize('gdt_model_17');
             this.hideLoadPanel();
         })();
     }
