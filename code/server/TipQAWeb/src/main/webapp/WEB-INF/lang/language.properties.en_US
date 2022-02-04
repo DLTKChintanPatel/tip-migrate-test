@@ -11327,3 +11327,6 @@ AUTO_ASSIGN_USING_WORK_ORDER_NUMBER=Auto-Assign Using Work Order Number
 AUTO_ASSIGN_SERIAL_NUMBERS_AS_WORK_ORDER_NUMBER=Auto-Assign Serial Number(s) as Work Order Number
 DASH_NUMBER_SUFFIX_PATTERN_FOR_QUANTITY=Dash Number Suffix Pattern For Quantity >1
 ENTER_VALID_WO_DASH_NUMBER=Please enter a Dash Number Suffix Pattern For Quantity >1 following standard SN Pattern formatting that include at least 3 ### characters
+DUPLICATE_JON_CODE_IN_SAME_BU = A Duplicate active/inactive Job Code already exists in your Business Unit. \n \n Please re-enter.
+DUPLICATE_JOB_CODE_IN_OTHER_BU = A Duplicate Job Code already exists in database.\n \n If you are logged into a Local Business Unit, then the entered value exists in Master Business Unit. If you are logged into a Master Business Unit, then the value exists in Local Business Unit. \n \n Please re-enter.
+DUPLICATE_ACTIVE_JOB_CODE = Duplicate Job Code is active in other Business Unit. \n \n If you are logged into a Local Business Unit, then the record is active in Master Business Unit. If you are logged into a Master Business Unit, then the record is active in Local Business Unit.
