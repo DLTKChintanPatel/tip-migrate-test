@@ -1,4 +1,4 @@
-// LINT_TAG 12A8ABC6BE2B02D2ADBF572F796B835621EA48EAC06B379CA01C44DA414DB69D
+// LINT_TAG 57EF6E71B1771F2BFAEA66A8C512FD057A2E0621BA7B4B7630A270FD54122AFD
 /*
  */
 package com.tiptech.tipqadatamodel.dto;
@@ -142,6 +142,8 @@ public class ItemMasterDTO {
     private String availableForMtbfReporting;
     private Long matHandlingLifeMinutes;
     private Long matHandlingLifeWarnMinutes;
+    private String autoGenSnWorkOrder;
+    private String woSnSuffPattern;
 
     // non-db fields
     private boolean itemMakeBoolean;
@@ -1106,4 +1108,19 @@ public class ItemMasterDTO {
         this.matHandlingLifeWarnMinutes = matHandlingLifeWarnMinutes;
     }
 
+    public String getAutoGenSnWorkOrder() {
+        return autoGenSnWorkOrder;
+    }
+
+    public void setAutoGenSnWorkOrder(String autoGenSnWorkOrder) {
+        this.autoGenSnWorkOrder = autoGenSnWorkOrder;
+    }
+
+    public String getWoSnSuffPattern() {
+        return woSnSuffPattern;
+    }
+
+    public void setWoSnSuffPattern(String woSnSuffPattern) {
+        this.woSnSuffPattern = woSnSuffPattern;
+    }
 }
