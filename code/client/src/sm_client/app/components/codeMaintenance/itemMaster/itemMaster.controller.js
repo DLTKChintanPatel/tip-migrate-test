@@ -1,4 +1,4 @@
-// LINT_TAG 5B579DC404E4BA29C1DD2696561EB7D36D2F70F928621B8CD38F9DB89036C81B
+// LINT_TAG D38BE1DDF7ECF376FD6DF8A83A2D7944900A98E67875763871E40A1676E73632
 
 'use strict';
 import $log from 'hlog';
@@ -273,6 +273,10 @@ class ItemMasterController extends ComponentController {
                                 this.itemMasterScope.$broadcast( 'ERROR_ON_SAVE', data.data.message );
                             });
                         } else if ( data.data.message.includes("ENTER_SN_FORMAT") ) {
+                            this.messageDialogBoxService.show(this.vari[0][data.data.message], this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                                this.itemMasterScope.$broadcast( 'ERROR_ON_SAVE', data.data.message );
+                            });
+                        } else if ( data.data.message.includes("ENTER_VALID_WO_DASH_NUMBER") ) {
                             this.messageDialogBoxService.show(this.vari[0][data.data.message], this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                                 this.itemMasterScope.$broadcast( 'ERROR_ON_SAVE', data.data.message );
                             });
@@ -553,7 +557,7 @@ class ItemMasterController extends ComponentController {
                 this.itemMasterScope.$broadcast( 'ERROR_ON_SAVE', "ENTER_PART_FAMILY" );
             });
             error = true;
-        } else if (this.userData.businessUnitObj.activateSnSpecialChars == "T" && record.allowSnSpecialChars == "F") {
+        } else if (this.userData.businessUnitObj.activateSnSpecialChars == "T" && record.allowSnSpecialChars == "F" && record.autoGenSnWorkOrder != 'T') {
             let specialCharArray = this.userData.businessUnitObj.specialCharacters.split(',');
             for (let i = 0;i < specialCharArray.length && !error ;i++) {
                 if (this.checkSpecialCharsInSerialNumber("startingSerialNumber", specialCharArray[i], record)) {
@@ -584,13 +588,13 @@ class ItemMasterController extends ComponentController {
                     this.itemMasterScope.$broadcast('ERROR_ON_SAVE', "ENTER_VALID_STARTING_SERIAL_NUMBER");
                 });
             }
-        } else if (record.autoGenSerialNumber && record.autoGenSerialNumber != "O" && !record.patternNumber) {
+        } else if (record.autoGenSerialNumber && record.autoGenSerialNumber != "O" && !record.patternNumber && record.autoGenSnWorkOrder != 'T') {
             error = true;
             this.messageDialogBoxService.show(this.getVariMessage("ENTER_SERIAL_NUMBER_PATTERN"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.itemMasterScope.$broadcast('ERROR_ON_SAVE', "ENTER_SERIAL_NUMBER_PATTERN");
             });
         } else if (record.autoGenSerialNumber && record.autoGenSerialNumber != "O" && !record.startingSerialNumber &&
-                    record.serialNumberUniqueness != "F") {
+                    record.serialNumberUniqueness != "F" && record.autoGenSnWorkOrder != 'T') {
             error = true;
             this.messageDialogBoxService.show(this.getVariMessage("ENTER_VALID_SERIAL_NUMBER"), this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                 this.itemMasterScope.$broadcast( 'ERROR_ON_SAVE', "ENTER_VALID_SERIAL_NUMBER" );
@@ -1413,6 +1417,15 @@ class ItemMasterController extends ComponentController {
             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                 setTimeout( function () {
                     angular.element("#maxAllowedSn").trigger('focus');
+                }, 0);
+            });
+        }
+        if (record.autoGenSnWorkOrder == 'T' && this.isNullOrEmpty(record.woSnSuffPattern)) {
+            error = true;
+            let message = this.getVariMessage("ENTER_VALID_WO_DASH_NUMBER");
+            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                setTimeout( function () {
+                    angular.element("#dashNumSuff").trigger('focus');
                 }, 0);
             });
         }

@@ -833,7 +833,7 @@
                                     <label >{{ vm.vari[0].LOT_CODE}}</label>
                                 </div>
                                 <div class="col-md-3 col-sm-6 col-xs-6">    
-                                    <input class="form-control" ng-disabled="vm.userData.businessUnitObj.workOrderAsLotCode == 'T'" ng-model="vm.newTcRecord.ulLotCode" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByLotCode == 'T' }]" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LOT_CODE, 'Lot_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:49')">
+                                    <input class="form-control" ng-model="vm.newTcRecord.ulLotCode" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByLotCode == 'T' }]" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LOT_CODE, 'Lot_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:49')">
                                 </div>
                                 <div class="col-md-3 col-sm-6 col-xs-6">    
                                     <label >{{ vm.vari[0].QUANTITY}}</label>
@@ -871,7 +871,7 @@
                                     <label >{{ vm.vari[0].WORK_ORDER}}</label>
                                 </div>
                                 <div class="col-md-7 col-sm-6 col-xs-6 has-feedback">    
-                                    <input class="form-control uppercase" list="workOrderMRUList" ng-model="vm.newTcRecord.workOrder" ng-blur="vm.getWorkOrder()" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByWorkOrder == 'T' }]" ng-blur="vm.getWorkOrderSerialNumber()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:54')">
+                                    <input class="form-control uppercase" list="workOrderMRUList" ng-model="vm.newTcRecord.workOrder" ng-blur="vm.getWorkOrder()" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByWorkOrder == 'T' }]" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:54')">
                                     <datalist id="workOrderMRUList">
                                         <option ng-repeat="mruData in vm.workOrderMRUValues" value="{{mruData}}"></option>
                                     </datalist>

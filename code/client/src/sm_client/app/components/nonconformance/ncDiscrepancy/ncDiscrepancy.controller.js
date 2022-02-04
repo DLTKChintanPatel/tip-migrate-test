@@ -1,4 +1,4 @@
-// LINT_TAG DB2261A2E804B1540FBC554E207F460DF3174F346DD64F44B2F56D9C77D25C17
+// LINT_TAG 4E08BC3C76F85395AC7A92496E536A6B1671D0DD44FABF075C32FFD6D68713BE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1168,7 +1168,9 @@ class ncDiscrepancyController extends NonconformanceController {
                 this.lookUpUIElementById.lineQty.isRequired = true;
 
                 let validate = "O";
-                validate = (this.ncType.activateDis == 'T' || this.ncType.activateDispositionManager == 'T') ? "O" : "D";
+                validate = (this.ncType.activateDis == 'T'
+                    || (this.domain.ncType.activateTaskPlanningDis == "T" && this.ncRecord.ncStatus == 'WPD')
+                    || this.ncType.activateDispositionManager == 'T') ? "O" : "D";
                 if (this.ncRecord.ncStatus == "WD") {
                     this.setElementState("detailTaskPlanReq", (this.ncPwAdmin.allowEditTaskPlanReq == 'F') ? "T" : "F", "D", "F");
                 } else {
