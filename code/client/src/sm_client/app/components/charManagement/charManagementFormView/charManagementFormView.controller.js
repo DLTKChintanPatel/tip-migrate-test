@@ -1,4 +1,4 @@
-// LINT_TAG A0F0760BF5142753D8DAF62008FF9976D0548567C38679FEB5F3F4ACDAB59A84
+// LINT_TAG DEC57F71ED15170FD38C80EBF06DACFF25AAA1B0E3DFCAAF4771E49A92BDD0BB
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -488,7 +488,7 @@ class CharManagementFormViewController extends CharManagementController {
             "greyScaleParam":        100
         };
         this.nameplateDetectionParams = {
-            "whiteSpaceParam":       20,
+            "whiteSpaceParam":       25,
             "maxFontLineWidthParam": 20,
             "minTextWidthParam":     20,
             "greyScaleParam":        100
@@ -571,7 +571,8 @@ class CharManagementFormViewController extends CharManagementController {
             y = scan.y;
             height = scan.height;
             width = scan.width;
-        } else if (!x) {
+        }
+        if (!x) {
             this.stopAutoScan(false);
             this.scopeApply();
             return;
@@ -796,7 +797,7 @@ class CharManagementFormViewController extends CharManagementController {
             return;
         }
         for (let seg of segments) {
-            if (seg.height >= 12) {
+            if (seg.height >= 12 && seg.height < 100) {
                 let newSeg = {
                     "x":             seg.x1 - 3,
                     "y":             seg.y1 - 3,
@@ -1706,11 +1707,12 @@ class CharManagementFormViewController extends CharManagementController {
         let textRows = text.split('\n');
         let charDimList = [];
         let critRecordList = [];
-        textRows.forEach(row => {
+        textRows.forEach(textRow => {
+            let row = textRow.replaceAll(/\s/g, '');
             if (row.length > 0) {
                 let datum = this.parseDatum(row);
                 let propertyRow = {
-                    "rowText":            row,
+                    "rowText":            textRow,
                     "critCode":           "",
                     "characteristic":     this.parseCharacteristics(row),
                     "toleranceType":      this.checkMultipleNumeric(row) ? null : "T",
@@ -1885,9 +1887,9 @@ class CharManagementFormViewController extends CharManagementController {
     //Example: "x2 +-123.113" will return 123.113
     //Example: "ABC 12X 10+-.12" will return .12
     parseTolerance(text) {
-        let matches = text.match(/¶\.?\d+/g);
+        let matches = text.match(/¶(\d*\.?\d+|\d+)/g);
         if (matches && matches.length > 0) {
-            return matches[0].match(/\.?\d+/g)[0];
+            return this.getNumericMatches(matches[0])[0];
         }
         return "";
     }
@@ -1934,9 +1936,9 @@ class CharManagementFormViewController extends CharManagementController {
         let result = [];
         if (matches) {
             for (let match of matches) {
-                let index = text.indexOf(matches);
+                let index = text.indexOf(match);
                 if (!this.checkPrecedingChar(text, "X", index - 1)
-                    && !this.checkFollowingChar(text, "X", index + match.length + 1)
+                    && !this.checkFollowingChar(text, "X", index + match.length)
                     && (!filterTol || !this.checkPrecedingChar(text, "¶", index - 1)) ) {
                     result.push(match);
                 }
@@ -1961,6 +1963,7 @@ class CharManagementFormViewController extends CharManagementController {
 
     parseFromUpdatedText(self, text) {
         self.currentBubbleRow.rowText = text;
+        text = text.replaceAll(/\s/g, '');
         self.currentBubbleRow.characteristic = self.parseCharecteristics(text);
         self.currentBubbleRow.multi = self.parseMulti(text);
         self.currentBubbleRow.critInstruction = self.parseNotes(text);
@@ -2487,6 +2490,7 @@ class CharManagementFormViewController extends CharManagementController {
     stopAutoScan(forced) {
         if (forced || this.currentPage == this.totalPage) {
             this.autoScanOngoing = false;
+            this.autoScans = [];
             this.updateAutoScanUi(this.autoScanStopColor, this.autoScanActiveLabel);
         } else {
             this.nextPage();
@@ -2693,8 +2697,8 @@ class CharManagementFormViewController extends CharManagementController {
             let y = this.originalCanvas.height - yAxisSegArea;
             let width = this.originalCanvas.width - x;
             let height = this.originalCanvas.height - y;
-            this.namePlateCanvas.width = width * 2.5;
-            this.namePlateCanvas.height = height * 2.5;
+            this.namePlateCanvas.width = width * this.namePlateScale;
+            this.namePlateCanvas.height = height * this.namePlateScale;
             namePlateContext.drawImage(this.originalCanvas, x, y,
                 width, height, 0, 0, this.namePlateCanvas.width, this.namePlateCanvas.height);
             this.imageToAutoScan.load(this.namePlateCanvas.toDataURL('image/png'), function() {
@@ -2761,14 +2765,12 @@ class CharManagementFormViewController extends CharManagementController {
 
     checkToleranceText(text) {
         if (this.detectionParams.fromNamePlate) {
-            if (text.includes("°")) {
-                this.charManagementRecord.angleTol = this.parseTolerance(text) ? this.parseTolerance(text) : this.parseTarget(text);
-            } else if (text.includes("XXX")) {
-                this.charManagementRecord.decimalTolXXX = this.parseTolerance(text) ? this.parseTolerance(text) : this.parseTarget(text);
-            } else if (text.includes("XX")) {
-                this.charManagementRecord.decimalTolXX = this.parseTolerance(text) ? this.parseTolerance(text) : this.parseTarget(text);
-            } else if (text.includes("X")) {
-                this.charManagementRecord.decimalTolX = this.parseTolerance(text) ? this.parseTolerance(text) : this.parseTarget(text);
+            text = text.replaceAll(/\s/g, '');
+            let tolerance = this.parseTolerance(text);
+            if (!this.isNullOrEmptyString(tolerance)) {
+                let decPlace = tolerance.toString().indexOf(".");
+                let decCnt = tolerance.toString().length - decPlace - 1;
+                this.populateGlobalTolerance(text, tolerance, decCnt);
             }
         }
     }
@@ -3095,8 +3097,8 @@ class CharManagementFormViewController extends CharManagementController {
     initInspectionType() {
         this.inspectionTypeRi = !this.domain.newRecord && this.charManagementRecord.inspectionType == "RI";
         this.inspectionTypeIp = !this.domain.newRecord && this.charManagementRecord.inspectionType == "IP";
-        if(!this.inspectionTypeRi && !this.inspectionTypeIp) {
-            if(this.fromModule === "IP") {
+        if (!this.inspectionTypeRi && !this.inspectionTypeIp) {
+            if (this.fromModule === "IP") {
                 this.inspectionTypeIp = true;
                 this.inspectionTypeRi = false;
                 this.charManagementRecord.inspectionType = "IP";
@@ -3106,7 +3108,6 @@ class CharManagementFormViewController extends CharManagementController {
                 this.charManagementRecord.inspectionType = "RI";
             }
         }
-       
     }
 
     inspectionTypeChanged(type) {
@@ -3273,6 +3274,31 @@ class CharManagementFormViewController extends CharManagementController {
 
     getCharDimensionTextId(index) {
         return 'charDimText' + index;
+    }
+
+    populateGlobalTolerance(text, tolerance, decCnt) {
+        if (text.includes("°")) {
+            if (decCnt == 1) {
+                this.charManagementRecord.angleTolX = tolerance;
+            } else {
+                this.charManagementRecord.angleTol = tolerance;
+            }
+        } else {
+            switch (decCnt) {
+                case 0:
+                    this.charManagementRecord.decimalTol = tolerance;
+                    break;
+                case 1:
+                    this.charManagementRecord.decimalTolX = tolerance;
+                    break;
+                case 2:
+                    this.charManagementRecord.decimalTolXX = tolerance;
+                    break;
+                case 3:
+                    this.charManagementRecord.decimalTolXXX = tolerance;
+                    break;
+            }
+        }
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 10EAB43EFAD727723D58D0132E4625BD25190519CE6F2B5B2A8DCA3B704C03B2
+// LINT_TAG 2FE257E996A3196D8C594507A4EC834BE3A9D5C73E824098F94AFB9BADF0D221
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -3693,6 +3693,7 @@ class TcDetailController extends TraceableConfigurationController {
             } else if (!this.forModifyKeyData) {
                 this.newTcRecord.ulPartNumber = selectedRows[0].partNumber;
                 this.newTcRecord.ulPartRevision = selectedRows[0].partRevision;
+                this.itemMasterRec = selectedRows[0];
                 if (this.lowerLevelToSet && this.lowerLevelToSet.llPartNumber != selectedRows[0].partNumber) {
                     let dataGrid = getGridInstance(this.tcLowerLevelGridContainer);
                     dataGrid.saveEditData().then(() => {
@@ -3780,9 +3781,17 @@ class TcDetailController extends TraceableConfigurationController {
 
     serialAssignFindFormGridClickOK(selectedRow) {
         if (selectedRow && selectedRow.serialnum) {
-            this.newTcRecord.ulSerialNumber = selectedRow.serialnum;
-            this.newTcRecord.workOrder = selectedRow.workOrder;
-            this.newTcRecord.ulPartNumber = selectedRow.partNumber;
+            this.populateSerialNumberForNewTCRecord(selectedRow);
+        }
+    }
+
+    populateSerialNumberForNewTCRecord(serialNumber) {
+        this.newTcRecord.ulSerialNumber = serialNumber.serialnum;
+        this.newTcRecord.workOrder = serialNumber.workOrder;
+        if (this.newTcRecord.workOrder) {
+            this.getWorkOrder(false, true);
+        } else {
+            this.newTcRecord.ulPartNumber = serialNumber.partNumber;
             this.newTcRecord.quantity = 1;
         }
     }
@@ -3804,10 +3813,7 @@ class TcDetailController extends TraceableConfigurationController {
                     angular.element('#warningMessageTcDetail').modal('show');
                 } else {
                     if (data.data.serialAssignList.length > 0) {
-                        this.newTcRecord.ulSerialNumber = data.data.serialAssignList[0].serialnum;
-                        this.newTcRecord.workOrder = data.data.serialAssignList[0].workOrder;
-                        this.newTcRecord.ulPartNumber = data.data.serialAssignList[0].partNumber;
-                        this.newTcRecord.quantity = 1;
+                        this.populateSerialNumberForNewTCRecord(data.data.serialAssignList[0]);
                     }
                 }
             });
@@ -3898,15 +3904,8 @@ class TcDetailController extends TraceableConfigurationController {
                 this.performSnUpperLevelRevValidation();
             } else if (!this.forModifyKeyData) {
                 this.newTcRecord.workOrder = selectedRow.workOrder;
-                this.newTcRecord.ulPartNumber = selectedRow.partNumber;
-                this.newTcRecord.quantity = selectedRow.orderQty;
-                this.newTcRecord.ulPartRevision = selectedRow.partRevision;
-                if (this.domain.snSetup.revFromBomRecv == "R") {
-                    this.newTcRecord.traceBomPartRev = selectedRow.partRevision;
-                } else {
-                    this.newTcRecord.traceBomPartRev = null;
-                }
-                this.getWorkOrderSerialNumber();
+                this.newTcRecord.ulSerialNumber = null;
+                this.populateWorkOrderForNewTCRecord(selectedRow);
             } else {
                 this.modifyTcRecord.workOrder = selectedRow.workOrder;
             }
@@ -3914,7 +3913,27 @@ class TcDetailController extends TraceableConfigurationController {
         angular.element("#WorkOrderFind").modal("hide");
     }
 
-    getWorkOrder (forModifyKeyData = false) {
+    populateWorkOrderForNewTCRecord(workOrder) {
+        this.newTcRecord.ulPartNumber = workOrder.partNumber;
+        this.newTcRecord.quantity = workOrder.orderQty;
+        this.newTcRecord.ulPartRevision = workOrder.partRevision;
+        this.newTcRecord.ulLotCode = workOrder.lotCode ? workOrder.lotCode
+            : this.userData.businessUnitObj.workOrderAsLotCode == "T" ? this.newTcRecord.workOrder : null;
+        if (this.domain.snSetup.revFromBomRecv == "R") {
+            this.newTcRecord.traceBomPartRev = workOrder.partRevision;
+        } else {
+            this.newTcRecord.traceBomPartRev = null;
+        }
+        this.getItemMasterRecordData();
+
+        if (!this.newTcRecord.ulSerialNumber) {
+            this.getWorkOrderSerialNumber();
+        } else {
+            this.newTcRecord.quantity = 1;
+        }
+    }
+
+    getWorkOrder (forModifyKeyData = false, isSnPopulated = false) {
         if (this.newTcRecord.workOrder) {
             let params = {
                 "workOrder":    this.newTcRecord.workOrder,
@@ -3923,25 +3942,26 @@ class TcDetailController extends TraceableConfigurationController {
             this.tcDetailService.getWorkOrder(params).then(data => {
                 if (data.workOrder) {
                     if (!forModifyKeyData) {
-                        this.newTcRecord.ulPartNumber = data.workOrder.partNumber;
-                        this.newTcRecord.quantity = data.workOrder.orderQty;
-                        this.newTcRecord.ulPartRevision = data.workOrder.partRevision;
-                        if (this.domain.snSetup.revFromBomRecv == "R") {
-                            this.newTcRecord.traceBomPartRev = data.workOrder.partRevision;
-                        } else {
-                            this.newTcRecord.traceBomPartRev = null;
+                        if (!isSnPopulated) {
+                            this.newTcRecord.ulSerialNumber = null;
                         }
-                        this.getWorkOrderSerialNumber();
+                        this.populateWorkOrderForNewTCRecord(data.workOrder);
                     } else {
                         this.modifyTcRecord.ulPartNumber = data.workOrder.partNumber;
                     }
                 } else {
-                    this.newTcRecord.ulSerialNumber = null;
+                    this.clearWorkOrderDetails();
                 }
             });
         } else {
-            this.newTcRecord.ulSerialNumber = null;
+            this.clearWorkOrderDetails();
         }
+    }
+
+    clearWorkOrderDetails() {
+        this.newTcRecord.ulSerialNumber = null;
+        this.newTcRecord.ulLotCode = null;
+        this.newTcRecord.quantity = 1;
     }
 
     getWorkOrderSerialNumber() {
@@ -3954,8 +3974,11 @@ class TcDetailController extends TraceableConfigurationController {
                 if (data.message) {
                     this.warningMessage = data.message;
                     angular.element("#warningMessageTcDetail").modal("show");
+                } else if (data.serialAssignList && data.serialAssignList.length == 1) {
+                    this.newTcRecord.ulSerialNumber = data.serialAssignList[0].serialnum;
+                    this.newTcRecord.quantity = 1;
                 } else {
-                    this.newTcRecord.ulSerialNumber = data.serialAssignList && data.serialAssignList.length == 1 ? data.serialAssignList[0].serialnum : null;
+                    this.newTcRecord.ulSerialNumber = null;
                 }
             });
         }
