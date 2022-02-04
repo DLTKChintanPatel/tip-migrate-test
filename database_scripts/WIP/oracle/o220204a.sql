@@ -4,9 +4,9 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
    mods by: Enosis
-   date: 09/04/2021
-   versions: 10.0.0.16
-   issue: TWJ-4332
+   date: 02/04/2022
+   versions: 10.0.0.17
+   issue: TWJ-6313
    desc:  Create new table AM_PGRP_TO_CRIT_HIST if not exists
 */
 
@@ -18,8 +18,8 @@ DECLARE
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'm210409a';
-  res := update_begin_step(filename, '10.0.0.16');
+  filename := 'o220204a';
+  res := update_begin_step(filename, '10.0.0.17');
   if res = 1 then
     Begin
       dbms_output.put_line(concat('skipped ', filename));

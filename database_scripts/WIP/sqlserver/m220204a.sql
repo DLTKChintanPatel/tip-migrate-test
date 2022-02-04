@@ -4,18 +4,18 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
    mods by: Enosis
-   date: 09/04/2021
-   versions: 10.0.0.16
-   issue: TWJ-4332
-   desc:  Create new table DAM_PGRP_TO_CRIT_HIST if not exists
+   date: 02/04/2022
+   versions: 10.0.0.17
+   issue: TWJ-6313
+   desc:  Create new table AM_PGRP_TO_CRIT_HIST if not exists
 */
 
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm210409a'
+select @filename = 'm220204a'
 
-execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.17';
 if @res = 1
 Begin
   PRINT 'skipped ' + @filename 
