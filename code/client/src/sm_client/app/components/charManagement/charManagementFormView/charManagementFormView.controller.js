@@ -1,4 +1,4 @@
-// LINT_TAG ADAF45E5D7BDB7F140B82AFA6D074E560DBFB1EA2CA9BB67E8B25539ADDFB974
+// LINT_TAG DEC57F71ED15170FD38C80EBF06DACFF25AAA1B0E3DFCAAF4771E49A92BDD0BB
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -488,7 +488,7 @@ class CharManagementFormViewController extends CharManagementController {
             "greyScaleParam":        100
         };
         this.nameplateDetectionParams = {
-            "whiteSpaceParam":       20,
+            "whiteSpaceParam":       25,
             "maxFontLineWidthParam": 20,
             "minTextWidthParam":     20,
             "greyScaleParam":        100
@@ -571,7 +571,8 @@ class CharManagementFormViewController extends CharManagementController {
             y = scan.y;
             height = scan.height;
             width = scan.width;
-        } else if (!x) {
+        }
+        if (!x) {
             this.stopAutoScan(false);
             this.scopeApply();
             return;
@@ -2696,8 +2697,8 @@ class CharManagementFormViewController extends CharManagementController {
             let y = this.originalCanvas.height - yAxisSegArea;
             let width = this.originalCanvas.width - x;
             let height = this.originalCanvas.height - y;
-            this.namePlateCanvas.width = width * 2.5;
-            this.namePlateCanvas.height = height * 2.5;
+            this.namePlateCanvas.width = width * this.namePlateScale;
+            this.namePlateCanvas.height = height * this.namePlateScale;
             namePlateContext.drawImage(this.originalCanvas, x, y,
                 width, height, 0, 0, this.namePlateCanvas.width, this.namePlateCanvas.height);
             this.imageToAutoScan.load(this.namePlateCanvas.toDataURL('image/png'), function() {
@@ -2764,14 +2765,12 @@ class CharManagementFormViewController extends CharManagementController {
 
     checkToleranceText(text) {
         if (this.detectionParams.fromNamePlate) {
-            if (text.includes("°")) {
-                this.charManagementRecord.angleTol = this.parseTolerance(text) ? this.parseTolerance(text) : this.parseTarget(text);
-            } else if (text.includes("XXX")) {
-                this.charManagementRecord.decimalTolXXX = this.parseTolerance(text) ? this.parseTolerance(text) : this.parseTarget(text);
-            } else if (text.includes("XX")) {
-                this.charManagementRecord.decimalTolXX = this.parseTolerance(text) ? this.parseTolerance(text) : this.parseTarget(text);
-            } else if (text.includes("X")) {
-                this.charManagementRecord.decimalTolX = this.parseTolerance(text) ? this.parseTolerance(text) : this.parseTarget(text);
+            text = text.replaceAll(/\s/g, '');
+            let tolerance = this.parseTolerance(text);
+            if (!this.isNullOrEmptyString(tolerance)) {
+                let decPlace = tolerance.toString().indexOf(".");
+                let decCnt = tolerance.toString().length - decPlace - 1;
+                this.populateGlobalTolerance(text, tolerance, decCnt);
             }
         }
     }
@@ -3098,8 +3097,8 @@ class CharManagementFormViewController extends CharManagementController {
     initInspectionType() {
         this.inspectionTypeRi = !this.domain.newRecord && this.charManagementRecord.inspectionType == "RI";
         this.inspectionTypeIp = !this.domain.newRecord && this.charManagementRecord.inspectionType == "IP";
-        if(!this.inspectionTypeRi && !this.inspectionTypeIp) {
-            if(this.fromModule === "IP") {
+        if (!this.inspectionTypeRi && !this.inspectionTypeIp) {
+            if (this.fromModule === "IP") {
                 this.inspectionTypeIp = true;
                 this.inspectionTypeRi = false;
                 this.charManagementRecord.inspectionType = "IP";
@@ -3109,7 +3108,6 @@ class CharManagementFormViewController extends CharManagementController {
                 this.charManagementRecord.inspectionType = "RI";
             }
         }
-       
     }
 
     inspectionTypeChanged(type) {
@@ -3276,6 +3274,31 @@ class CharManagementFormViewController extends CharManagementController {
 
     getCharDimensionTextId(index) {
         return 'charDimText' + index;
+    }
+
+    populateGlobalTolerance(text, tolerance, decCnt) {
+        if (text.includes("°")) {
+            if (decCnt == 1) {
+                this.charManagementRecord.angleTolX = tolerance;
+            } else {
+                this.charManagementRecord.angleTol = tolerance;
+            }
+        } else {
+            switch (decCnt) {
+                case 0:
+                    this.charManagementRecord.decimalTol = tolerance;
+                    break;
+                case 1:
+                    this.charManagementRecord.decimalTolX = tolerance;
+                    break;
+                case 2:
+                    this.charManagementRecord.decimalTolXX = tolerance;
+                    break;
+                case 3:
+                    this.charManagementRecord.decimalTolXXX = tolerance;
+                    break;
+            }
+        }
     }
 }
 
