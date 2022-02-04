@@ -1,4 +1,4 @@
-// LINT_TAG 15567E659B43082D7DBD2336367B054290C25D5DC999B3B9CC7EE765B552615C
+// LINT_TAG 6DB5AF97883152034B3C1750837D761B65A444BA68FC4C968734DE46EE9EDAD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -59,6 +59,7 @@ import org.springframework.stereotype.Service;
 
 import java.io.IOException;
 import java.security.InvalidParameterException;
+import java.util.Arrays;
 import java.util.List;
 
 //import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -102,20 +103,46 @@ public class TmCodeMaintService {
     public JobTypeUpdateResponseDTO updateSaveJobType(JobTypeUpdateRequestDTO request) throws Exception {
         JobTypeUpdateResponseDTO response = new JobTypeUpdateResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        TmJobCode jobCode = tmCodeMaintDAO.getJobTypeCode(request.getJobTypeRecord().getJobCode(), businessUnits);
-        if (jobCode != null && request.getIsNew() == true) {
-            response.setMessage("DUPLICATE_JOB_TYPE");
-        } else {
+        if (!duplicateExists(request, response, businessUnits)) {
             if(request.getIsNew() == true){
                 request.getJobTypeRecord().setRStatus("A");
             }
             request.getJobTypeRecord().setDateRevised(dateUtils.getCurrentUTCDate());
             request.getJobTypeRecord().setRevisedBy(userInfo.getLoginId());
             tmCodeMaintDAO.saveOrUpdate(request.getJobTypeRecord());
-            response.setJobTypeRecord(tmCodeMaintDAO.getJobTypeCode(request.getJobTypeRecord().getJobCode(), businessUnits));
+            response.setJobTypeRecord(tmCodeMaintDAO.getJobTypeCode(request.getJobTypeRecord().getJobCode(), Arrays.asList(request.getBusinessUnit())));
         }
 
         return response;
+    }
+    
+    public Boolean duplicateExists(JobTypeUpdateRequestDTO request, JobTypeUpdateResponseDTO response, List<String> businessUnits) {
+        Boolean isDuplicate = false;
+        List<TmJobCode> jobCodes = tmCodeMaintDAO.getJobTypeCodes(request.getJobTypeRecord().getJobCode(), null, "", businessUnits);
+        if (jobCodes != null && jobCodes.size() > 0) {
+            if (request.getIsNew() == true) {
+                for (TmJobCode tmJobCode: jobCodes) {
+                    if (tmJobCode.getBusinessUnit().equals(request.getBusinessUnit())) {
+                        response.setMessage("DUPLICATE_CORRECTIVE_ACTION_CODE_IN_SAME_BU");
+                        isDuplicate = true;
+                        break;
+                    } else if (tmJobCode.getRStatus().equals("A")) {
+                        response.setMessage("DUPLICATE_CORRECTIVE_ACTION_CODE_IN_OTHER_BU");
+                        isDuplicate = true;
+                        break;
+                    }
+                }
+            } else if(request.getIsReactivating()) {
+                for (TmJobCode tmJobCode: jobCodes) {
+                    if (tmJobCode.getRStatus().equals("A")) {
+                        response.setMessage("DUPLICATE_ACTIVE_CORRECTIVE_ACTION");
+                        isDuplicate = true;
+                        break;
+                    }
+                }
+            }
+        }
+        return isDuplicate;
     }
 
     public PersonnelClassListResponseDTO getPersonnelClassList(PersonnelClassListRequestDTO request) throws Exception {
