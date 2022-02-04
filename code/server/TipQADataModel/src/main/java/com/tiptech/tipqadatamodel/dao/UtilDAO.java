@@ -1,4 +1,4 @@
-// LINT_TAG 3A2608B75BFE2CB08CAAE08EEA157353BF13D11B2BDAC19C7CB0F5CD943EF3D7
+// LINT_TAG 4E62A980DD4640D9E4CF6A6734E56B1BF2E95967E537D446A2EB6E1C1675E12F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -12,6 +12,9 @@ import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.math.BigDecimal;
@@ -23,6 +26,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+
 
 @Repository(value = "UtilDAO")
 @Transactional
@@ -199,7 +203,7 @@ public class UtilDAO extends BaseDAO {
     }
 
     String getSupplierRestrictSQL(Map<String, Set<String>> supplierSiteCodeMap, String tableName, String supplierColName, String siteCodeColName) {
-        if(supplierSiteCodeMap == null || supplierSiteCodeMap.keySet() == null) {
+        if(supplierSiteCodeMap == null || supplierSiteCodeMap.keySet().size() == 0) {
             return "";
         }
         
@@ -211,7 +215,7 @@ public class UtilDAO extends BaseDAO {
         }
         int count = 0;
         for(String supplier : supplierSiteCodeMap.keySet()){
-            StringBuilder siteCodes = new StringBuilder(2048);
+            StringBuilder siteCodes = new StringBuilder();
             List<String> siteCodesList = new ArrayList<>();
             siteCodesList.addAll(supplierSiteCodeMap.get(supplier));
             for (int i=0; i<siteCodesList.size(); i++){
@@ -234,5 +238,29 @@ public class UtilDAO extends BaseDAO {
         }
         return sql.toString();
     }
-   
+
+    public Predicate getSupplierRestrictPredicates(Root root, CriteriaBuilder criteriaBuilder,
+                                                   Map<String, Set<String>> supplierSiteCodeMap, String supplierColName, String siteCodeColName) {
+        Predicate finalPredicate = null;
+        if(supplierSiteCodeMap == null || supplierSiteCodeMap.keySet().size() == 0) {
+            return null;
+        }
+
+        int count = 0;
+        for(String supplier : supplierSiteCodeMap.keySet()){
+
+            List<String> siteCodesList = new ArrayList<>();
+            siteCodesList.addAll(supplierSiteCodeMap.get(supplier));
+            Predicate singleSupplierPredicate = criteriaBuilder.equal(root.get(supplierColName), supplier);
+            Predicate siteCodeListPredicate = criteriaBuilder.in(root.get(siteCodeColName)).value(siteCodesList);
+            Predicate andPredicateForSupplySite = criteriaBuilder.and(singleSupplierPredicate, siteCodeListPredicate);
+            if(count > 0) {
+                finalPredicate = criteriaBuilder.or(finalPredicate, andPredicateForSupplySite);
+            } else {
+                finalPredicate = andPredicateForSupplySite;
+            }
+            count++;
+        }
+        return finalPredicate;
+    }
 }

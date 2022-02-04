@@ -1,4 +1,4 @@
-// LINT_TAG 85BB26C5559EF16840C4CCF41457F633BD3C54BC9CDC52BF2AF50811F254F580
+// LINT_TAG 6FCDF7700E56F5D8CB206A79AD99CF378C60F7EF0692C3A67FF2C41CE2F26FE3
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -817,7 +817,8 @@ public class AdvProductQualityService extends BaseDAO {
             }
             request.setSelectedAPQType(typeList);
         }
-        List<ApqRecord> getApqListForEscApq = apqEscalationDAO.getApqListForEscApq(request, buList);
+        boolean isSupplierRestricted = utilService.isSupplierRestricted();
+        List<ApqRecord> getApqListForEscApq = apqEscalationDAO.getApqListForEscApq(request, buList, isSupplierRestricted);
         response.setApqList(getApqListForEscApq);
 
         return response;
