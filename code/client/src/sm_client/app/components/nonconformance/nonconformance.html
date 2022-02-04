@@ -441,7 +441,7 @@
                 <div class="modal-title text-right">
                     <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
                     <button type="button" style="margin-left: 10px;" ng-disabled="!vm.reportTypeList || vm.reportTypeList.length == 0" class="btn btn-default" ng-click="vm.emailReport()"><i class="glyphicon glyphicon-envelope noMargin"></i></button></button>
-                    <button type="button" class="btn-sm btn-primary" ng-disabled="!vm.reportTypeList || vm.reportTypeList.length == 0"ng-click="vm.downloadReport('Report')"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                    <button type="button" class="btn-sm btn-primary" ng-disabled="!vm.reportTypeList || vm.reportTypeList.length == 0 || vm.processReport.useEmail"ng-click="vm.downloadReport('Report')"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
                     <!-- <input type="checkbox" ng-model="vm.processReport.showPrinterOptions"/>
                     <label>{{vm.vari[0].SHOW_PRINTER_OPTIONS}}</label> -->
                 </div>

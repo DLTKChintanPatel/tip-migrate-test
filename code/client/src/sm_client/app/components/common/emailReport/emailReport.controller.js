@@ -1,4 +1,4 @@
-// LINT_TAG A0AB246385E6DBD8FB026684C6A686B63F32A86CE7E7A631ACAA5844468C06B1
+// LINT_TAG E99EF12A67D06D7E0E2F5A52853CA801592DF8DE162F58A9C309B24C1CB75ED5
 'use strict';
 import $log from 'hlog';
 var parentScope = {};
@@ -27,8 +27,8 @@ class EmailReportController {
         this.enums = new Enums();
     }
 
-    initialize() {
-        this.emailData = {};
+    initialize(emailData) {
+        this.emailData = emailData ? emailData : {};
     }
 
     isNullOrEmpty(field) {
@@ -133,7 +133,7 @@ class EmailReportController {
     }
 }
 
-export function openEmailReport(pageScope, params, eClass) {
+export function openEmailReport(pageScope, params, eClass, emailData) {
     angular.element('#emailReport').modal('show');
     parentScope = pageScope;
     if (params) {
@@ -147,7 +147,7 @@ export function openEmailReport(pageScope, params, eClass) {
         emailClass = null;
         angular.element('#emailReport').modal('hide');
     }
-    controller.initialize();
+    controller.initialize(emailData);
 }
 
 export function openReportOption(pageScope) {
