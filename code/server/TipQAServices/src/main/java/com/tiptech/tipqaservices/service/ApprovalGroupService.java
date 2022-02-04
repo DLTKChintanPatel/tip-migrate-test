@@ -1,4 +1,4 @@
-// LINT_TAG 260DCFB1E8C1680BCA21923E352752C316729FA3437BED952F170699DC70E1DC
+// LINT_TAG FB0D534078D2C4619A6DDB5C3859A43D08A36D80AC18940F38C3D7B5D7EE31CF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -402,6 +402,11 @@ public class ApprovalGroupService {
                         loginIdToNotify = loginIdToCheckForNotification;
                     }
                     break;
+                case SFE:
+                    if ( "T".equals( acidsRec.getReceiveSfeEmail() ) ) {
+                        loginIdToNotify = loginIdToCheckForNotification;
+                    }
+                    break;
                 default:
                     throw new IllegalStateException( "Unsupported module name :" + moduleName.toString() );
 
@@ -617,6 +622,9 @@ public class ApprovalGroupService {
                 result = "T";   // todo: Need to remove this line and un-comment the line below.
                 //result = loginIdObj.getReceiveCmEmail();
                 break;
+            case "SFE":
+                result = loginIdObj.getReceiveSfeEmail();
+                break;
             default:
                 break;
         }
@@ -633,8 +641,7 @@ public class ApprovalGroupService {
         for (int i = 0; i < req.getRelations().size(); i++) {
             AcIds loginIdObj = accessControlDao.getLoginId(req.getRelations().get(i).getLoginid());
             if (!isNull(loginIdObj)) {
-                if(isNullorEmpty(loginIdObj.getEmail()) || ("F".equals(this.canLoginIdReceiveEmail(req.getAppliesToModule(), loginIdObj))
-                        && !req.getAppliesToModule().equals(EnumTypes.MODULE_NAME.SFE.toString()))) {
+                if(isNullorEmpty(loginIdObj.getEmail()) || "F".equals(this.canLoginIdReceiveEmail(req.getAppliesToModule(), loginIdObj))) {
                     invalidLoginIds.add(loginIdObj.getLoginid());
                     response.setMessage("LOGIN_ID_NOT_CONFIGURED");
                 } else {
