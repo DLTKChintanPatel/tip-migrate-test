@@ -1,4 +1,4 @@
-// LINT_TAG 214DEF91926487FA0882524EF06DBF48B6A0CCD29948E8309109FB41A946AADD
+// LINT_TAG 99B453239394C6D65FBB19363DEB37C3A12C9950C85DE1FF2F719CC38428F0F7
 'use strict';
 import $log from 'hlog';
 import APQVoidController from '../apqVoid.controller';
@@ -52,7 +52,7 @@ class APQVoidQueryController extends APQVoidController {
                 "dataSourceName": "query",
                 "bindValue":      "apqNumber",
                 "maxlength":      10,
-                "helpdoc_key": "APQ_Number"
+                "helpdoc_key":    "APQ_Number"
             },
             {
                 "id":                "apqStatus",
@@ -82,7 +82,7 @@ class APQVoidQueryController extends APQVoidController {
                 "dataSourceName": "query",
                 "maxlength":      20,
                 "bindValue":      "apqPo",
-                "helpdoc_key": "PO_NUMBER"
+                "helpdoc_key":    "PO_NUMBER"
             },
             {
                 "id":             "apqLn",
@@ -96,7 +96,7 @@ class APQVoidQueryController extends APQVoidController {
                 "dataSourceName": "query",
                 "maxlength":      10,
                 "bindValue":      "apqLn",
-                "helpdoc_key": "PO_LINE_NUMBER"
+                "helpdoc_key":    "PO_LINE_NUMBER"
             }
         ];
     }
@@ -108,6 +108,7 @@ class APQVoidQueryController extends APQVoidController {
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
+        params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
 
         var self = this;
         this.apqVoidQueryService.runQuery(params).then(data => {

@@ -1,4 +1,4 @@
-// LINT_TAG 5228FE2F805ADF320D5A7A758B113F1F153DAF08BE3DC6047CB3AB3913420F8B
+// LINT_TAG FF32ABB66FFEC02C052A30DE73AD19EF444FFBCF4DDE7621710219949063B1ED
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -171,7 +171,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 let requiredFieldValue = this.domain.getApqType()[lockAndValidationField.requiredField];
                 let forceRequiredValue = this.domain.getApqType()[lockAndValidationField.forceRequiredField];
 
-                this.setElementState(elementId, lockFieldValue, validateFieldValue, requiredFieldValue, forceRequiredValue);
+                this.setElementState(elementId, lockFieldValue, validateFieldValue, requiredFieldValue, forceRequiredValue); // !:
             });
         }
     }
@@ -191,11 +191,24 @@ class ApqIdentificationController extends AdvProductQualityController {
         if (!uiElement) {
             return;
         }
-        uiElement.isReadOnly = this.isTrueValue(readOnlyValue);
+        uiElement.isReadOnly = this.isTrueValue(readOnlyValue) || this.readOnlyBasedOnSupplier(element);
         uiElement.validationType = validateValue;
         uiElement.isRequired = (validateValue == 'V' || this.isTrueValue(isRequired) || this.isTrueValue(forceRequired));
         uiElement.isLocked = this.isTrueValue(readOnlyValue);
         uiElement.forceRequired = this.isTrueValue(forceRequired);
+    }
+
+    readOnlyBasedOnSupplier(element) {
+        if (!this.domain.supplierRestrictionObj.supplierRestricted) {
+            return false;
+        }
+        let supplierFieldId = [ "apqSupplier" ];
+        let disableWhenSupRestricted = [ "siteCode", "apqContract", "apqProject", "customerNumber" ];
+        if ((supplierFieldId.includes(element) && !this.domain.supplierRestrictionObj.hasMultipleSupplier)
+            || disableWhenSupRestricted.includes(element) ) {
+            return true;
+        }
+        return false;
     }
 
     uiConfigSetup() {
@@ -415,6 +428,10 @@ class ApqIdentificationController extends AdvProductQualityController {
                 });
             this.apqRecord.apqInspector = this.userData.loginId;
             this.apqRecord.releaseNum = 0;
+            if (this.domain.supplierRestrictionObj.supplierRestrictedWithSingleSupplier) {
+                this.apqRecord.apqSupplier = this.domain.supplierRestrictionObj.defaultSupplier;
+                this.apqRecord.siteCode = this.domain.supplierRestrictionObj.defaultSiteCode;
+            }
         }
     }
 

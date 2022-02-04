@@ -1,4 +1,4 @@
-// LINT_TAG D068D292199542EA688161A256AE3AA21DC8E1D981F43A4FA243AE8BD3013572
+// LINT_TAG DEEB5954FD1B9AAA921AEAF1E8747CA1B2483FE417A1C4B43E0C9A68CA6454C2
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -41,6 +41,7 @@ class AdvProductQualityController extends ComponentController {
         this.apqProcessReportTypeList = null;
         this.domain.allAttachmentBarSettings = [];
         let self = this;
+        this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation(self);
 
         $scope.$on( this.BROADCAST_MESSAGES.APQ_RECORD_CHANGED, () => {
             self.updateTaskPlanData();
