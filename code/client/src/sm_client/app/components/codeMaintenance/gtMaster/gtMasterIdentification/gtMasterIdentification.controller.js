@@ -1,4 +1,4 @@
-// LINT_TAG EE1771E45C24DC28F2FAD74FD2D0E7A8F36C0375E829F0C32DA9AEF72FB858A8
+// LINT_TAG 19ABC46E21039CBCEB9DF8ED566247F23AF7E15DCCD04F5FD8EBD8BDCE268C47
 'use strict';
 import GTMasterController from '../gtMaster.controller';
 import $log from 'hlog';
@@ -2152,6 +2152,7 @@ class GTMasterIdentificationController extends GTMasterController {
                 }
                 self.domain.gtMaster.toolNum = self.domain.gtMaster.toolNum + 'NEW';
             }
+            this.domain.createdNewRecord  = true;
             self.domain.gtMaster.gtype = self.userData.gtData.gtype;
             self.domain.gtMaster.stockRoom = self.userData.gtData.stockRoom;
             self.domain.gtMaster.toolNumCost = 0;

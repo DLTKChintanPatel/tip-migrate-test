@@ -1,4 +1,4 @@
-// LINT_TAG 8041C490281DF3BCEF9A574DE2A5DF5BCBE0037B2315C35CC1F3E25EC455A9F4
+// LINT_TAG 9FAA427DA66F5A66758676397B9C59395FD21AD8E15DDE21F212E42C2C21EE9B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -838,6 +838,7 @@ class GTMasterController extends CodeMaintenanceController {
                                 //Reset the flags
                                 this.domain.saveCancel();
                                 this.checkIfSelectedGtMasterHasReadOnlyToolStatus();
+                                this.domain.createdNewRecord = false;
                                 this.segmentScope.$broadcast('RECORD_CHANGED');
                             });
                         }

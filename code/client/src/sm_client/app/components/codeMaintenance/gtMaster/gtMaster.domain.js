@@ -1,4 +1,4 @@
-// LINT_TAG BC7BBE1B79932630788A83EEBB4A0687D8C7556996DD0249576B60B1A18145FF
+// LINT_TAG 6288F24EE882F33E10B20C8B782C1AD4201DA0ED34CD4B5C971D57661C57D56B
 'use strict';
 import $log from 'hlog';
 
@@ -28,6 +28,7 @@ class GTMasterDomain {
         this.gtMaster = {};
         this.allAttachmentBarSettings = [];
         this.initLookUpElement();
+        this.createdNewRecord = false;
     }
 
     createRecord() {
