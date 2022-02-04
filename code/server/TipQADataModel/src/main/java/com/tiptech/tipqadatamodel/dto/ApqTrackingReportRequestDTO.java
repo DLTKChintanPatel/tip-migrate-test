@@ -1,4 +1,4 @@
-// LINT_TAG B48537DFC8CD4812A6B83C838EE71D324E4DC913DFAC6C732528070E808F065E
+// LINT_TAG 81FA7C534F750DF9838A6DE4A112B046E6D4A47250AFB744E16AA2FB8BCB45F2
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -8,6 +8,8 @@ import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 public class ApqTrackingReportRequestDTO {
     private List<String> apqTypeList;
@@ -47,6 +49,7 @@ public class ApqTrackingReportRequestDTO {
     private String includeInactiveTypes;
     private String isReportTypePDF;
     private String businessUnit;
+    private Map<String, Set<String>> supplierSiteCodeMap;
 
     public List<String> getApqTypeList() {
         return apqTypeList;
@@ -278,5 +281,13 @@ public class ApqTrackingReportRequestDTO {
 
     public void setApqDrawNum(String apqDrawNum) {
         this.apqDrawNum = apqDrawNum;
+    }
+
+    public Map<String, Set<String>> getSupplierSiteCodeMap() {
+        return supplierSiteCodeMap;
+    }
+
+    public void setSupplierSiteCodeMap(Map<String, Set<String>> supplierSiteCodeMap) {
+        this.supplierSiteCodeMap = supplierSiteCodeMap;
     }
 }

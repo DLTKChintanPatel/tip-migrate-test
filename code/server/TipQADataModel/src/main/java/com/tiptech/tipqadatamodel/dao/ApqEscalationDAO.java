@@ -1,4 +1,4 @@
-// LINT_TAG 22DCDF229AC7CDB54EA92D23E49E329DCDBCC13F97CE032112102FEB28D2B4F2
+// LINT_TAG 6F20A0301DEA1847298E0817C400F8D177B6E2FCEF788155773204B42ECE400A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,16 +22,23 @@ import static java.util.Objects.isNull;
 @Transactional
 public class ApqEscalationDAO extends BaseDAO {
 
-    public List<ApqType> getApqTypeListForBU(List<String> businessUnitList){
+    public List<ApqType> getApqTypeListForBU(List<String> businessUnitList) {
+        return getApqTypeListForBU( businessUnitList, null);
+    }
+
+    public List<ApqType> getApqTypeListForBU(List<String> businessUnitList, List<String> viewAllowedApqTypeList) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        if(!isNull(viewAllowedApqTypeList) && !viewAllowedApqTypeList.isEmpty()) {
+            conditions.add(new QueryCondition(ConditionType.IN, "type", viewAllowedApqTypeList));
+        }
         List<ApqType> apqTypeList = queryList(ApqType.class, conditions);
 
         return apqTypeList;
     }
 
     public List<ApqRecord> getApqListForEscApq(ApqListEscalationRequestDTO request, List<String> businessUnitList) {
-        List<QueryCondition> conditions = new ArrayList<>();
+        List<QueryCondition> conditions = new ArrayList<>(); // ToDo - Convert into Predicate....
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         if(!StringHelper.isNullorEmpty(request.getApqNumber())){
             if(request.getApqNumber().contains("%") || request.getApqNumber().contains("_")){

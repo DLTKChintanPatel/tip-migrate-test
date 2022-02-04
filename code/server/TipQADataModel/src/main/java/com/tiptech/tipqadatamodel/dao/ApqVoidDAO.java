@@ -1,4 +1,4 @@
-// LINT_TAG 6202EC9421CB034E90FCC5D203617E67E7417FACE0F49E89F0011252A08F2673
+// LINT_TAG C6A48B930ED5210170B6F8E18D220A5F5F46D87833762C59BC6A9F7143480D6D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
 import org.hibernate.query.NativeQuery;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -26,6 +27,9 @@ import java.util.stream.Collectors;
 @Transactional
 public class ApqVoidDAO extends BaseDAO {
     final static Logger logger = LogManager.getLogger(ApqVoidDAO.class);
+
+    @Autowired
+    private UtilDAO utilDAO;
 
     public List<ApqVoidDTO> getApqVoidDataList(List<String> businessUnitList, ApqVoidDataRequestDTO req) {
         StringBuilder sql = new StringBuilder(2048);
@@ -65,6 +69,7 @@ public class ApqVoidDAO extends BaseDAO {
         sql.append(" 	OR (arc.APQ_STATUS   = 'WA'  AND ath.ALW_VD_FROM_WA  = 'T') \n");
         sql.append(" 	OR (arc.APQ_STATUS   = 'WCL' AND ath.ALW_VD_FROM_WCL = 'T') \n");
         sql.append(" 	OR (arc.APQ_STATUS   = 'CLS' AND ath.ALW_VD_FROM_CLS = 'T')) \n");
+        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "arc", "AQP_SUPPLIER", "SITE_CODE"));
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());

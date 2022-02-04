@@ -1,4 +1,4 @@
-// LINT_TAG EF8D8D386415D83C40C093F97941C580B5F5C69749B2DC97766FE73D71057335
+// LINT_TAG 3A2608B75BFE2CB08CAAE08EEA157353BF13D11B2BDAC19C7CB0F5CD943EF3D7
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -22,6 +22,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 
 @Repository(value = "UtilDAO")
 @Transactional
@@ -195,6 +196,43 @@ public class UtilDAO extends BaseDAO {
             return null;
         }
         return inputValue.longValue();
+    }
+
+    String getSupplierRestrictSQL(Map<String, Set<String>> supplierSiteCodeMap, String tableName, String supplierColName, String siteCodeColName) {
+        if(supplierSiteCodeMap == null || supplierSiteCodeMap.keySet() == null) {
+            return "";
+        }
+        
+        StringBuilder sql = new StringBuilder();
+        Set<String> suppliers = supplierSiteCodeMap.keySet();
+
+        if(suppliers.size() > 0){
+            sql.append(" AND( ");
+        }
+        int count = 0;
+        for(String supplier : supplierSiteCodeMap.keySet()){
+            StringBuilder siteCodes = new StringBuilder(2048);
+            List<String> siteCodesList = new ArrayList<>();
+            siteCodesList.addAll(supplierSiteCodeMap.get(supplier));
+            for (int i=0; i<siteCodesList.size(); i++){
+                if (i<siteCodesList.size()-1){
+                    siteCodes.append("'").append(siteCodesList.get(i)).append("', ");
+                } else {
+                    siteCodes.append("'").append(siteCodesList.get(i)).append("'");
+                }
+            }
+
+            if(count > 0){
+                sql.append(" OR ");
+            }
+            sql.append(" (" + tableName + "." + supplierColName + " = '").
+                    append(supplier).append("' and " + tableName + "." + siteCodeColName + " IN ( ").append(siteCodes).append(" )) ");
+            count++;
+        }
+        if(suppliers.size() > 0){
+            sql.append(") ");
+        }
+        return sql.toString();
     }
    
 }
