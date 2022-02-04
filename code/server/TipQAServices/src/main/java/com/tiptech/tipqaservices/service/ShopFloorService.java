@@ -1,4 +1,4 @@
-// LINT_TAG D6D38E434F47FF7FF438F1ADF8A740389A4CA888E05FB8520EC24C3E493780E4
+// LINT_TAG D46D32AE85FF7FD1040BA6CCED1C4DAADCAF9321EA304F5A4743A0836EF40B89
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7640,8 +7640,9 @@ public class ShopFloorService {
         actionItem.setDateRevised(now);
         actionItem.setRevisedBy(userInfo.getLoginId());
         actionItem.setRevision(actionItem.getRevision() + 1);
-        if (!isNullorEmpty(actionItem.getResolvedBy())) {
+        if ("CLS".equals(actionItem.getStatus())) {
             actionItem.setDateResolved(now);
+            actionItem.setResolvedBy(userInfo.getLoginId());
         }
         if (request.getActionItemUpdated()) {
             actionItem.setActionItemMtsn(memoService.saveMemo("SN", actionItem.getBusinessUnit(), actionItem.getActionItemText(), actionItem.getActionItemMtsn()));

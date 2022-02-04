@@ -11347,3 +11347,6 @@ STEP_SUB_STEP_ORDER = Step / Sub Step Order
 RESOLVED_BY = Resolved By
 DATE_RESOLVED = Date Resolved
 RESOLUTION = Resolution
+PLEASE_ENTER_ACTION_ITEM = Please enter an Action Item Statement before continuing
+PLEASE_ENTER_RESOLUTION = Please enter a Resolution Statement before continuing
+ACTION_ITEM_HISTORY = Action Item History
