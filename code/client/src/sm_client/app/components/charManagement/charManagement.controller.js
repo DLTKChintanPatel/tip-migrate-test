@@ -1,4 +1,4 @@
-// LINT_TAG 24112488ABDC256F734AE296E9170B64FBDB9A11AD7196777D15CC14965511A1
+// LINT_TAG 5D980A982D6C018B418311FA723BD6B59472BF649E486B63935E540161F9A96
 'use strict';
 import ComponentController from '../components.controller';
 import lodash from 'lodash';
@@ -57,16 +57,18 @@ class CharManagementController extends ComponentController {
     createTesseractWorker() {
         let self = this;
         self.domain.tesseractWorker = Tesseract.createWorker({
-            "langPath": './scripts',
-            "gzip":     false,
-            "logger":   m => console.log(m)
+            "workerPath": './scripts/worker.min.js',
+            "corePath":   './scripts/tesseract-core.wasm.js',
+            "langPath":   './scripts',
+            "gzip":       false,
+            "logger":     m => console.log(m)
         });
 
         (async () => {
             this.showLoadPanel();
             await self.domain.tesseractWorker.load();
-            await self.domain.tesseractWorker.loadLanguage('gdt_model_16');
-            await self.domain.tesseractWorker.initialize('gdt_model_16');
+            await self.domain.tesseractWorker.loadLanguage('gdt_model_17');
+            await self.domain.tesseractWorker.initialize('gdt_model_17');
             this.hideLoadPanel();
         })();
     }
