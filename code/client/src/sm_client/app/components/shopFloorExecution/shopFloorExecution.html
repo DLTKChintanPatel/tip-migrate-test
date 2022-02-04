@@ -1021,7 +1021,7 @@
                             <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].ASSIGNED_TO}}">{{vm.vari[0].ASSIGNED_TO}} : &nbsp;</div>
                             <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.assignedTo}}">{{vm.selectedActionItem.assignedTo}}</div>
                         </div>
-                        <div class="col-md-8 col-sm-8" style="margin-top: -30px;">
+                        <div class="col-md-4 col-sm-4" style="margin-top: 20px;">
                             <div class="pull-right">
                                 <button class="btn" title="Beginning" ng-disabled="!vm.allowPrevActionItem()" ng-click="vm.firstActionItem()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
                                 <button class="btn" title="Back"      ng-disabled="!vm.allowPrevActionItem()" ng-click="vm.prevActionItem()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
@@ -1038,8 +1038,8 @@
                             <div class="pull-right">
                                 <button class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.canEditActionItem() || vm.recordEditedActionItem" ng-click="">{{vm.vari[0].REASSIGN}}</button>
                                 <button class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.canEditActionItem() || vm.recordEditedActionItem" ng-click="">{{vm.vari[0].REASSIGN_TO_AUTHOR}}</button>
-                                <button class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.canEditActionItem() || vm.recordEditedActionItem" ng-click="">{{vm.vari[0].MARK_AS_RESOLVED}}</button>
-                                <button class="btn btn-md btn-sm btn-primary" ng-disabled="" ng-click="">{{vm.vari[0].OK}}</button>
+                                <button class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.canEditActionItem() || vm.recordEditedActionItem" ng-click="vm.markActionItemResolved()">{{vm.vari[0].MARK_AS_RESOLVED}}</button>
+                                <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.recordEditedActionItem" data-dismiss="modal">{{vm.vari[0].OK}}</button>
                             </div>
                         </div>
                     </div>
@@ -1126,7 +1126,7 @@
                                     <div class="col-md-4">
                                         <div class="equal-margin">
                                             <label>{{vm.vari[0].STEP_SUB_STEP_ORDER}}</label>
-                                            <input type="text" class="form-control input-sm" ng-model="vm.selectedActionItem.stepAndSubStep" readonly/>
+                                            <input type="text" class="form-control input-sm" ng-model="vm.stepAndSubStep" readonly/>
                                         </div>
                                     </div>
                                     <div class="col-md-4">
@@ -1140,13 +1140,23 @@
                                     <div class="col-md-4">
                                         <div class="equal-margin">
                                             <label>{{vm.vari[0].AUTHOR}}</label>
-                                            <input type="text" class="form-control input-sm" ng-model="vm.selectedActionItem.author" readonly/>
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <input type="text" class="form-control input-sm" ng-model="vm.selectedActionItem.author" readonly/>
+                                                    <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.viewInfoDrilldown(vm.selectedActionItem.author, vm.vari[0].AUTHOR, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
                                     <div class="col-md-4">
                                         <div class="equal-margin">
                                             <label>{{vm.vari[0].RESOLVED_BY}}</label>
-                                            <input type="text" class="form-control input-sm" ng-model="vm.selectedActionItem.resolvedBy" readonly/>
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <input type="text" class="form-control input-sm" ng-model="vm.selectedActionItem.resolvedBy" readonly/>
+                                                    <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.viewInfoDrilldown(vm.selectedActionItem.resolvedBy, vm.vari[0].RESOLVED_BY, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
                                     <div class="col-md-4">
@@ -1188,7 +1198,12 @@
                                     <div class="col-md-4">
                                         <div class="equal-margin">
                                             <label>{{vm.vari[0].REVISED_BY}}</label>
-                                            <input type="text" class="form-control input-sm" ng-model="vm.selectedActionItem.revisedBy" readonly/>
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <input type="text" class="form-control input-sm" ng-model="vm.selectedActionItem.revisedBy" readonly/>
+                                                    <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.viewInfoDrilldown(vm.selectedActionItem.revisedBy, vm.vari[0].REVISED_BY, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
                                     <div class="col-md-4">
