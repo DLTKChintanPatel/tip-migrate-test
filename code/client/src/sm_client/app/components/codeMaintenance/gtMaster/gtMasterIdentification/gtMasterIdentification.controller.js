@@ -1,4 +1,4 @@
-// LINT_TAG 19ABC46E21039CBCEB9DF8ED566247F23AF7E15DCCD04F5FD8EBD8BDCE268C47
+// LINT_TAG E3C12BC5C4A2BE39E87B1CA9D55D640CC00B6C4E00D10B45C854AC38B478DD49
 'use strict';
 import GTMasterController from '../gtMaster.controller';
 import $log from 'hlog';
@@ -652,7 +652,7 @@ class GTMasterIdentificationController extends GTMasterController {
                 let combinedArrayOfAllSection = [ self.criticalView, self.poDetailView, self.contractView, self.inventoryView, self.GTDrawerView, self.commentsView, self.revisionHistoryView ];
                 self.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
                 self.setAccess();
-                if (this.domain.gtMaster && this.domain.gtMaster.toolNum) {
+                if (this.domain.gtMaster && this.domain.gtMaster.toolNum && self.domain.newRecord == false) {
                     if (!this.getIsStatusViewOnly()) {
                         //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
                         this.checkRecordLockStatus(this.domain.gtMaster.toolNum).then(data => {
@@ -2152,7 +2152,6 @@ class GTMasterIdentificationController extends GTMasterController {
                 }
                 self.domain.gtMaster.toolNum = self.domain.gtMaster.toolNum + 'NEW';
             }
-            this.domain.createdNewRecord  = true;
             self.domain.gtMaster.gtype = self.userData.gtData.gtype;
             self.domain.gtMaster.stockRoom = self.userData.gtData.stockRoom;
             self.domain.gtMaster.toolNumCost = 0;
