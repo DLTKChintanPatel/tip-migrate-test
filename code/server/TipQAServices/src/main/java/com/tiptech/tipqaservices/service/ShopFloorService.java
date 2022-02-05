@@ -1,4 +1,4 @@
-// LINT_TAG D46D32AE85FF7FD1040BA6CCED1C4DAADCAF9321EA304F5A4743A0836EF40B89
+// LINT_TAG F27075ADA0D2F83DB0E621104BECBBC90BD8AFA962BEF0C42E0CCC0505D35A73
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -182,6 +182,7 @@ import com.tiptech.tipqadatamodel.dto.SfeClockSubDTO;
 import com.tiptech.tipqadatamodel.dto.SfeGroupCreateDTO;
 import com.tiptech.tipqadatamodel.dto.SfeProductIdentDTO;
 import com.tiptech.tipqadatamodel.dto.SfeProductIdentRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SfeWoOpStepNotificationDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransHistParamsFromSfeDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransHistReponseDTO;
@@ -216,6 +217,7 @@ import com.tiptech.tipqadatamodel.dto.snSetupResponseDTO;
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.JsonHelper;
+import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -367,6 +369,7 @@ import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Calendar;
 import java.util.Collections;
 import java.util.Date;
@@ -2215,6 +2218,10 @@ public class ShopFloorService {
     
     public boolean startWorkOrderOperation(UpdateWorkOrderOperationStepsRequestDTO request) throws Exception {
         boolean success = false;
+        GWorkOrders wo = new GWorkOrders();
+        GWorkOrderOperationSteps opStep = new GWorkOrderOperationSteps();
+        boolean workOrderLoaded = false;
+
         if(request.getOperationStatus().equals("W") || request.getOperationStatus().equals("A")) {
             request.setOperationStatus("S");
             boolean isSuccessWoSteps = workOrderDAO.startOperationStep(request, null);
@@ -2224,6 +2231,22 @@ public class ShopFloorService {
                     record.setWorkOrderStatus( "WIP" );
                     success = woStatusDAO.updateWorkOrderStatusRecord( record );
                 }
+                // Load information for sending sfe witness/inspection email
+                workOrderLoaded = true;
+                PropertyHelper.copyProperties(record, wo);
+                opStep = workOrderDAO.getGWorkOrderOperationStep(request.getWorkOrder(), request.getOperationCode(),
+                        String.valueOf(request.getStepOrder()), String.valueOf(request.getStepOrderSub()),request.getBusinessUnit(), "");
+                GOperation operation = operationDAO.getOperation(opStep.getOperationCode(), Arrays.asList(opStep.getBusinessUnit()));
+                SfeWoOpStepNotificationDTO sfeNotificationDTO = new SfeWoOpStepNotificationDTO();
+                PropertyHelper.copyProperties(opStep, sfeNotificationDTO);
+                sfeNotificationDTO.setApprovalGroup(operation.getApprovalGroup());
+                sfeNotificationDTO.setPartNumber(wo.getPartNumber());
+                String recordType = "Work Order + Operation Code";
+                String recordNumber = wo.getWorkOrder() + " + " + operation.getOperationCode();
+                Pair<Boolean,Set<String>> emailSend =
+                        notificationTemplateService.writeEmailRecordForSfeWoOperationSteps(sfeNotificationDTO,
+                                operation.getApprovalGroup(), operation.getWitnessEmailTemplt(),
+                                operation.getBusinessUnit(), "OPERATION_CODE", recordType, recordNumber, false);
             }
         } else {
             success = true;
@@ -2232,8 +2255,11 @@ public class ShopFloorService {
         List<SnTransHist> transHist = shopFloorDAO.getSnIdentHist( request.getPartNumber(), request.getStepOrder(), request.getStepOrderSub(), request.getWorkOrder(), request.getBusinessUnit() );
         if(transHist == null || transHist.isEmpty() || transHist.size() == 0) {
             WoOperationStepCompletionQtyUpdateRequestDTO req = new WoOperationStepCompletionQtyUpdateRequestDTO();
-            GWorkOrders wo = workOrderDAO.getGWorkOrder(request.getWorkOrder(), request.getBusinessUnit());
-            GWorkOrderOperationSteps opStep = workOrderDAO.getGWorkOrderOperationStep(request.getWorkOrder(), request.getOperationCode(), String.valueOf(request.getStepOrder()), String.valueOf(request.getStepOrderSub()),request.getBusinessUnit(), "");
+            if (!workOrderLoaded) {
+                wo = workOrderDAO.getGWorkOrder(request.getWorkOrder(), request.getBusinessUnit());
+                opStep = workOrderDAO.getGWorkOrderOperationStep(request.getWorkOrder(), request.getOperationCode(),
+                        String.valueOf(request.getStepOrder()), String.valueOf(request.getStepOrderSub()),request.getBusinessUnit(), "");
+            }
             WorkOrderOperationsResponseDTO currentStep = new WorkOrderOperationsResponseDTO();
             PropertyHelper.copyProperties( opStep, currentStep );
             req.setCurrentWoOperationStep(currentStep);

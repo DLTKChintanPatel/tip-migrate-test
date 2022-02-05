@@ -1,4 +1,4 @@
-// LINT_TAG 5789D4AF90E5A378444434C63CE25AFB691C1278C30B7F87A71537460DF2B23C
+// LINT_TAG 8134C64D72C7ABAC22E9EB74E8905919324C0851DED28889E8D8062A9C1CF0AF
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -64,6 +64,7 @@ import com.tiptech.tipqadatamodel.dto.NcTypeHistDTO;
 import com.tiptech.tipqadatamodel.dto.RskSubscriptionInfoDTO;
 import com.tiptech.tipqadatamodel.dto.RskTaskPlanDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
+import com.tiptech.tipqadatamodel.dto.SfeWoOpStepNotificationDTO;
 import com.tiptech.tipqadatamodel.dto.SnAllLogEventInfoDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryRecordDTO;
@@ -104,6 +105,7 @@ import java.sql.SQLException;
 import java.text.SimpleDateFormat;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -5626,5 +5628,136 @@ public class NotificationTemplateService {
         }
 
         return emailResponse;
+    }
+
+    public Pair<Boolean,Set<String>> writeEmailRecordForSfeWoOperationSteps(SfeWoOpStepNotificationDTO sfeNotificationDTO, String toId,
+                                                       String templateDescription, String businessUnit, String module,
+                                                       String recordType, String recordNumber, boolean escalation) throws Exception {
+
+        AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(businessUnit, "CRONS", "EMAIL", "CRONS");
+        TEmailOptions emailOptions = new TEmailOptions();
+        if (agentInfo != null && agentInfo.getAgentOptions() != null && agentInfo.getAgentOptions().tEmailOptions != null) {
+            emailOptions = agentInfo.getAgentOptions().tEmailOptions;
+        }
+
+        GNotificationTemplate notificationTemplateDb = notificationTemplateDAO.getNotificationTemplate(
+                templateDescription, module, Arrays.asList(businessUnit));
+        GNotificationTemplate notificationTemplate = new GNotificationTemplate();
+        if (notificationTemplateDb != null) {
+            BeanUtils.copyProperties(notificationTemplateDb, notificationTemplate);
+        } else {
+            notificationTemplate.setBusinessUnit(sfeNotificationDTO.getBusinessUnit());
+            notificationTemplate.setContent("");
+            notificationTemplate.setContentText("");
+            notificationTemplate.setFromEmail("SMTP_USERNAME");
+            notificationTemplate.setModuleType("SFE");
+            notificationTemplate.setSubject(templateDescription);
+            notificationTemplate.setDescription("Template Not Found");
+        }
+
+        populateTemplateFieldsForSfeWoOpSteps(notificationTemplate, sfeNotificationDTO, emailOptions);
+
+        return sendEmailRecordForSfeWoOperationSteps(notificationTemplate, businessUnit, toId, MODULE_NAME.SFE,
+                recordType, recordNumber, emailOptions, escalation);
+    }
+
+    public void populateTemplateFieldsForSfeWoOpSteps(GNotificationTemplate template, SfeWoOpStepNotificationDTO sfeNotificationDTO,
+                                                      TEmailOptions emailOptions) {
+        template.setContentText(populateTemplateFieldsForSfeWoOpSteps(template.getContentText(), sfeNotificationDTO, false));
+        template.setSubject(populateTemplateFieldsForSfeWoOpSteps(template.getSubject(), sfeNotificationDTO, true));
+        if ("SMTP_USERNAME".equals(template.getFromEmail())) {
+            template.setFromEmail(emailOptions.smtpUserName);
+        }
+    }
+
+    public String populateTemplateFieldsForSfeWoOpSteps(String text, SfeWoOpStepNotificationDTO sfeNotificationDTO, boolean forSubject) {
+
+        if (!StringUtils.isBlank(sfeNotificationDTO.getWorkOrder())) {
+            text = text.replace(generateKeyForFields(forSubject, "Work Order"), sanitizeString(sfeNotificationDTO.getWorkOrder()));
+        }
+        if (!StringUtils.isBlank(sfeNotificationDTO.getOperationCode())) {
+            text = text.replace(generateKeyForFields(forSubject, "Operation Code"), sanitizeString(sfeNotificationDTO.getOperationCode()));
+        }
+        if (sfeNotificationDTO.getStepOrder() != 0) {
+            text = text.replace(generateKeyForFields(forSubject, "Step Order"), String.valueOf(sfeNotificationDTO.getStepOrder()));
+        }
+        if (sfeNotificationDTO.getStepOrderSub() != 0) {
+            text = text.replace(generateKeyForFields(forSubject, "Sub Step Order"), String.valueOf(sfeNotificationDTO.getStepOrderSub()));
+        }
+        if (!StringUtils.isBlank(sfeNotificationDTO.getWorkCenter())) {
+            text = text.replace(generateKeyForFields(forSubject, "Work Center"), sanitizeString(sfeNotificationDTO.getWorkCenter()));
+        }
+        if (!StringUtils.isBlank(sfeNotificationDTO.getOperationStatus())) {
+            text = text.replace(generateKeyForFields(forSubject, "Operation Status"), sanitizeString(sfeNotificationDTO.getOperationStatus()));
+        }
+        if (!StringUtils.isBlank(sfeNotificationDTO.getPartNumber())) {
+            text = text.replace(generateKeyForFields(forSubject, "Part Number"), sanitizeString(sfeNotificationDTO.getPartNumber()));
+        }
+        if (!StringUtils.isBlank(sfeNotificationDTO.getApprovalGroup())) {
+            text = text.replace(generateKeyForFields(forSubject, "Approval Group"), sanitizeString(sfeNotificationDTO.getApprovalGroup()));
+        }
+
+        return text;
+    }
+
+    public Pair<Boolean,Set<String>> sendEmailRecordForSfeWoOperationSteps(GNotificationTemplate notificationTemplate,
+                                                                            String businessUnit,
+                                                                            String toId,
+                                                                            MODULE_NAME moduleName,
+                                                                            String recordType,
+                                                                            String recordNumber,
+                                                                            TEmailOptions emailOptions,
+                                                                            boolean escalation) throws  Exception {
+        Pair<Boolean,Set<String>> res = new Pair<>(false, new HashSet<>());
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            res = sendEmailRecordForSfeWoOperationSteps(session, notificationTemplate, businessUnit, toId, moduleName,
+                    recordType, recordNumber, emailOptions, escalation);
+
+            tx.commit();
+        } catch (Exception e) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            e.printStackTrace();
+            throw e;
+        } finally {
+            session.close();
+        }
+        return res;
+    }
+
+    public Pair<Boolean,Set<String>> sendEmailRecordForSfeWoOperationSteps(Session session,
+                                                                            GNotificationTemplate notificationTemplate,
+                                                                            String businessUnit,
+                                                                            String toId,
+                                                                            MODULE_NAME moduleName,
+                                                                            String recordType,
+                                                                            String recordNumber,
+                                                                            TEmailOptions emailOptions,
+                                                                            boolean escalation) throws Exception {
+        boolean result;
+        Pair<Boolean,Set<String>> response = new Pair<>(true, new HashSet<>());
+
+        Map<String, String> emailByLogin = new HashMap<>();
+        Map<String, String> nameByLogin = new HashMap<>();
+        Set<String> primaryLogins = new HashSet<>();
+        Set<String> ccLogins = new HashSet<>();
+        String rType = processRecipientIdForEmail(session, toId, businessUnit,
+                emailByLogin, nameByLogin,
+                primaryLogins, ccLogins,
+                moduleName, false, false);
+
+        result = sendCommonRecordEmail(notificationTemplate, notificationTemplate.getDescription(), primaryLogins,
+                ccLogins, emailByLogin, recordType, toId, rType, recordNumber, emailOptions, escalation);
+
+        response = new Pair<>(result, primaryLogins);
+        session.flush();
+
+        return response;
     }
 }
