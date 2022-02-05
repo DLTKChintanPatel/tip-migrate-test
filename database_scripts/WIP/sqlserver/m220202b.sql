@@ -14,7 +14,7 @@ DECLARE @res int
 DECLARE @ex int
 select @filename = 'm220202b'
 
-execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.17';
 if @res = 1
 Begin
   PRINT 'skipped ' + @filename 
@@ -28,7 +28,7 @@ Begin
 	-- ----------------------------------------------------------------------
 	
 	INSERT INTO G_NOTIFICATION_TEMPLATE (DESCRIPTION, BUSINESS_UNIT, MODULE_TYPE, SUBJECT, FROM_EMAIL, CONTENT) 
-	SELECT 'SFE Action Item Notification', BUSINESS_UNIT, 'SFE', 'TIPQA Alert - Inspection Required for the following:  Work Order <Work Order> Step <Step Order> Operation <Operation Code>', 'SMTP_USERNAME', '<p>Work Order &lt;Work Order&gt; Step &lt;Step Order&gt; Operation for Part Number &lt;Part Number&gt; Action Item &lt;Action Item Number&gt; has been assigned to you for Action.
+	SELECT 'SFE Action Item Notification', BUSINESS_UNIT, 'SFE', 'TIPQA Alert - Inspection Required for the following:  Work Order <Work Order> Step <Step Order> Operation <Operation Code>', 'SMTP_USERNAME', '<p>Work Order &lt;Work Order&gt; Step &lt;Step Order&gt; Operation &lt;Operation Code&gt; for Part Number &lt;Part Number&gt; Action Item &lt;Action Item Number&gt; has been assigned to you for Action.
 	&lt;Action Item Summary&gt;</p>' 
 	FROM G_BUSINESS_UNIT WHERE R_STATUS = 'A' 
 	AND BUSINESS_UNIT NOT IN (SELECT BUSINESS_UNIT FROM G_NOTIFICATION_TEMPLATE WHERE DESCRIPTION = 'SFE Action Item Notification' and MODULE_TYPE = 'SFE');

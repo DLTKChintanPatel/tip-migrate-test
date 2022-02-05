@@ -16,7 +16,7 @@ DECLARE
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o220201b';
-  res := update_begin_step(filename, '10.0.0.16');
+  res := update_begin_step(filename, '10.0.0.17');
   if res = 1 then
     Begin
       dbms_output.put_line(concat('skipped ', filename));
@@ -43,7 +43,7 @@ BEGIN
 		  NULL;
 	  END;
 	  
-	  Execute Immediate 'INSERT INTO G_NOTIFICATION_TEMPLATE (DESCRIPTION, BUSINESS_UNIT, MODULE_TYPE, SUBJECT, FROM_EMAIL, CONTENT) SELECT ''Shop Floor Witness Notification'', BUSINESS_UNIT, ''OPERATION_CODE'', ''TIPQA Alert - Witness Required for the following:  Work Order <Work Order> Step <Step Order> Operation <Operation Code>'', ''SMTP_USERNAME'', ''<p>Work Order &lt;Work Order&gt; Step &lt;Step Order&gt; Operation for Part Number &lt;Part Number&gt; Require a Witness to be performed for the Approval Group &lt;Approval Group&gt;</p>'' FROM G_BUSINESS_UNIT WHERE R_STATUS = ''A'' AND BUSINESS_UNIT NOT IN (SELECT BUSINESS_UNIT FROM G_NOTIFICATION_TEMPLATE WHERE DESCRIPTION = ''Shop Floor Witness Notification'' and MODULE_TYPE = ''OPERATION_CODE'')';
+	  Execute Immediate 'INSERT INTO G_NOTIFICATION_TEMPLATE (DESCRIPTION, BUSINESS_UNIT, MODULE_TYPE, SUBJECT, FROM_EMAIL, CONTENT) SELECT ''Shop Floor Witness Notification'', BUSINESS_UNIT, ''OPERATION_CODE'', ''TIPQA Alert - Witness Required for the following:  Work Order <Work Order> Step <Step Order> Operation <Operation Code>'', ''SMTP_USERNAME'', ''<p>Work Order &lt;Work Order&gt; Step &lt;Step Order&gt; Operation &lt;Operation Code&gt; for Part Number &lt;Part Number&gt; Require a Witness to be performed for the Approval Group &lt;Approval Group&gt;</p>'' FROM G_BUSINESS_UNIT WHERE R_STATUS = ''A'' AND BUSINESS_UNIT NOT IN (SELECT BUSINESS_UNIT FROM G_NOTIFICATION_TEMPLATE WHERE DESCRIPTION = ''Shop Floor Witness Notification'' and MODULE_TYPE = ''OPERATION_CODE'')';
 	  
 	  BEGIN
 		Execute Immediate 'ALTER TABLE G_OPERATION_EXT ADD INSPECT_APPROVAL_GRP VARCHAR2(8)';
@@ -73,7 +73,7 @@ BEGIN
 		  NULL;
 	  END;
 	  
-	  Execute Immediate 'INSERT INTO G_NOTIFICATION_TEMPLATE (DESCRIPTION, BUSINESS_UNIT, MODULE_TYPE, SUBJECT, FROM_EMAIL, CONTENT) SELECT ''Shop Floor Inspection Notification'', BUSINESS_UNIT, ''OPERATION_CODE'', ''TIPQA Alert - Inspection Required for the following:  Work Order <Work Order> Step <Step Order> Operation <Operation Code>'', ''SMTP_USERNAME'', ''<p>Work Order &lt;Work Order&gt; Step &lt;Step Order&gt; Operation for Part Number &lt;Part Number&gt; Require an Inspection to be performed for the Approval Group &lt;Approval Group&gt;</p>''  FROM G_BUSINESS_UNIT WHERE R_STATUS = ''A'' AND BUSINESS_UNIT NOT IN (SELECT BUSINESS_UNIT FROM G_NOTIFICATION_TEMPLATE WHERE DESCRIPTION = ''Shop Floor Inspection Notification'' and MODULE_TYPE = ''OPERATION_CODE'')';
+	  Execute Immediate 'INSERT INTO G_NOTIFICATION_TEMPLATE (DESCRIPTION, BUSINESS_UNIT, MODULE_TYPE, SUBJECT, FROM_EMAIL, CONTENT) SELECT ''Shop Floor Inspection Notification'', BUSINESS_UNIT, ''OPERATION_CODE'', ''TIPQA Alert - Inspection Required for the following:  Work Order <Work Order> Step <Step Order> Operation <Operation Code>'', ''SMTP_USERNAME'', ''<p>Work Order &lt;Work Order&gt; Step &lt;Step Order&gt; Operation &lt;Operation Code&gt; for Part Number &lt;Part Number&gt; Require an Inspection to be performed for the Approval Group &lt;Approval Group&gt;</p>''  FROM G_BUSINESS_UNIT WHERE R_STATUS = ''A'' AND BUSINESS_UNIT NOT IN (SELECT BUSINESS_UNIT FROM G_NOTIFICATION_TEMPLATE WHERE DESCRIPTION = ''Shop Floor Inspection Notification'' and MODULE_TYPE = ''OPERATION_CODE'')';
 	  
 	  BEGIN
 		Execute Immediate 'ALTER TABLE G_OPERATION_EXT ADD AlW_PROC_OPEN_ACTION_ITEM VARCHAR2(1) DEFAULT (''N'')';
