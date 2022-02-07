@@ -1,4 +1,4 @@
-// LINT_TAG 72E3FC09A5AD06BB96C33CA26E4648718C1260B738B3FCE33FAF5EA5BB9D1F1
+// LINT_TAG 4C1411611FDF7B871B2C7E0B9CD04F058639E3805B240263D4DE4516B43A619E
 'use strict';
 import $log from 'hlog';
 import TrainingManagementController from '../../../trainingManagement.controller';
@@ -61,7 +61,11 @@ class TmJobTypeController extends TrainingManagementController {
             .then( data => {
                 $log.info( 'tmjobCode: ', data );
                 if ( data.data.message ) {
-                    this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0][data.data.message]);
+                    let message = this.getVariMessage(data.data.message);
+                    if ( data.data.message.includes("DUPLICATE") ) {
+                        message = message.replace("%1%", this.vari[0].JOB_CODE);
+                    }
+                    this.segmentScope.$emit("SET_WARNING_MESS", message);
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.domain.currentSelectedRecord = data.data.jobTypeRecord;
@@ -165,7 +169,11 @@ class TmJobTypeController extends TrainingManagementController {
                         .then( data => {
                             $log.info( 'tmjobcode: ', data );
                             if ( data.data.message ) {
-                                this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0][data.data.message]);
+                                let message = this.getVariMessage(data.data.message);
+                                if ( data.data.message.includes("DUPLICATE") ) {
+                                    message = message.replace("%1%", this.vari[0].JOB_CODE);
+                                }
+                                this.segmentScope.$emit("SET_WARNING_MESS", message);
                                 angular.element('#warningMess').modal('show');
                             } else {
                                 let index = this.domain.originalGridData.indexOf(this.domain.currentGridResults[this.domain.currentRecordIndex]);
