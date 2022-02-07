@@ -1,4 +1,4 @@
-// LINT_TAG 5789D4AF90E5A378444434C63CE25AFB691C1278C30B7F87A71537460DF2B23C
+// LINT_TAG FA1FC7D20C857BBBC03292346B7769D28EDC686A4BA1470ACEF05BBB98DBF370
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -5064,6 +5064,9 @@ public class NotificationTemplateService {
         text = text.replace(generateKeyForFields(forSubject, "Task Item"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getTaskSequence().toString() : null));
         text = text.replace(generateKeyForFields(forSubject, "Business Unit"), sanitizeString(rskRecord.getBusinessUnit()));
         text = text.replace(generateKeyForFields(forSubject, "RSK Summary"), sanitizeString(rskRecord.getRskSummary()));
+        text = text.replace(generateKeyForFields(forSubject, "Task Description"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getRisk() : null));
+        text = text.replace(generateKeyForFields(forSubject, "Task Plan"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getItem() : null));
+
 
 
         if (!forSubject) {
