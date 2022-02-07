@@ -1,4 +1,4 @@
-// LINT_TAG A58F2ACB35D12BF5B22CA37681099CE8D3CA7424DBDC50680BFF774FFF6659FD
+// LINT_TAG C90870EEDB8FE34B21038986FCC761E449EB0EE1B6216A472C00EA4787DD0F88
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1199,21 +1199,43 @@ public class CommonCodeMaintService {
         response.setBinRecordList(gBinLocationCodesDAO.getBinLocationCodes(request.getBinLocationCode(), request.getBinLocationCodeDesc(), request.getrStatus(), businessUnits));
         return response;
     }
+    
+    boolean binLocationSaveOrUpdateNeeded (BinLocationUpdateRequestDTO request, BinLocationUpdateResponseDTO response) {
+        boolean result = true;
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<GBinLocationCodes> binLocationCodes = gBinLocationCodesDAO.getBinLocationList(request.getBinRecord().getBinLocationCode(), businessUnits);
+        if(!binLocationCodes.isEmpty() && request.getIsNew() == true) {
+            for (GBinLocationCodes gBinLocationCode : binLocationCodes) {
+                if(gBinLocationCode.getBusinessUnit().equals(request.getBusinessUnit())) {
+                    response.setMessage("DUPLICATE_BIN_LOCATION_IN_SAME_BU");
+                    result = false;
+                    break;
+                } else if ("A".equals(gBinLocationCode.getRStatus())) {
+                    response.setMessage("DUPLICATE_BIN_LOCATION_IN_OTHER_BU");
+                    result = false;
+                }
+            }
+        } else if (!binLocationCodes.isEmpty() && request.getReactivating() == true) {
+            binLocationCodes = gBinLocationCodesDAO.getBinLocationCodes(request.getBinRecord().getBinLocationCode(), "", "A", businessUnits);
+            if (!binLocationCodes.isEmpty()) {
+                response.setMessage("DUPLICATE_ACTIVE_BIN_RECORD");
+                result = false;
+            }
+        }
+        return result;
+    }
 
     public BinLocationUpdateResponseDTO updateSaveBinLocation(BinLocationUpdateRequestDTO request) throws Exception {
         BinLocationUpdateResponseDTO response = new BinLocationUpdateResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        GBinLocationCodes binCode = gBinLocationCodesDAO.getBinLocationCode(request.getBinRecord().getBinLocationCode(), businessUnits);
-        if(binCode != null && request.getIsNew() == true) {
-            response.setMessage("DUPLICATE_BIN_LOCATION");
-        } else {
+        
+        if ((request.getIsNew() != true && request.getReactivating() != true) || binLocationSaveOrUpdateNeeded(request, response)) {
             GBinLocationCodes requestBinCode = request.getBinRecord();
             requestBinCode.setDateRevised(dateUtils.getCurrentUTCDate());
             requestBinCode.setRevisedBy(userInfo.getLoginId());
             gBinLocationCodesDAO.updateSaveBinLocation(requestBinCode, request.getIsNew());
-            response.setBinRecord(gBinLocationCodesDAO.getBinLocationCode(request.getBinRecord().getBinLocationCode(), businessUnits));
+            response.setBinRecord(gBinLocationCodesDAO.getBinLocationList(request.getBinRecord().getBinLocationCode(), Arrays.asList(request.getBusinessUnit())).get(0));
         }
-
+        
         return response;
     }
 
