@@ -1,4 +1,4 @@
-// LINT_TAG C90870EEDB8FE34B21038986FCC761E449EB0EE1B6216A472C00EA4787DD0F88
+// LINT_TAG 88F48A91A93E7BD4A396C53654AEE827467434F501CB043F342215375448C81B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1847,18 +1847,41 @@ public class CommonCodeMaintService {
         response.setCauseRecordList(gCauseCodesDAO.getCmCauseCodeList(request.getCauseCodeQuery(), request.getrStatus(), businessUnits));
         return response;
     }
+    
+    public boolean causeCodeSaveOrUpdateNeeded(CauseCodeUpdateRequestDTO request, CauseCodeUpdateResponseDTO response) {
+        boolean saveOrUpdateNeeded = true;
+        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+        List<GCauseCodes> causeCodeList = gCauseCodesDAO.getGCauseCodesList(Arrays.asList(request.getCauseRecord().getCauseCode()), businessUnits, "");
+        if(!causeCodeList.isEmpty() && request.getIsNew() == true) {
+            for (GCauseCodes causeCode : causeCodeList) {
+                if (causeCode.getBusinessUnit().equals(request.getBusinessUnit())) {
+                    response.setMessage("DUPLICATE_CAUSE_CODE_IN_SAME_BU");
+                    saveOrUpdateNeeded = false;
+                    break;
+                } else if ("A".equals(causeCode.getRStatus())) {
+                    response.setMessage("DUPLICATE_CAUSE_CODE_IN_OTHER_BU");
+                    saveOrUpdateNeeded = false;
+                    break;
+                }
+            }
+        } else if (!causeCodeList.isEmpty() && request.getReactivating() == true) {
+            List<GCauseCodes> activeCauseCodeList = gCauseCodesDAO.getGCauseCodesList(Arrays.asList(request.getCauseRecord().getCauseCode()), businessUnits, "A");
+            if (!activeCauseCodeList.isEmpty()) {
+                response.setMessage("DUPLICATE_ACTIVE_CAUSE_CODE");
+                saveOrUpdateNeeded = false;
+            }
+        }
+        return saveOrUpdateNeeded;
+    }
 
     public CauseCodeUpdateResponseDTO updateSaveCauseCode(CauseCodeUpdateRequestDTO request) throws Exception {
         CauseCodeUpdateResponseDTO response = new CauseCodeUpdateResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
-        GCauseCodes causeCode = gCauseCodesDAO.getCauseCode(request.getCauseRecord().getCauseCode(), businessUnits);
-        if(causeCode != null && request.getIsNew() == true) {
-            response.setMessage("DUPLICATE_CAUSE_CODE");
-        } else {
+        
+        if ((request.getIsNew() != true && request.getReactivating() != true) || causeCodeSaveOrUpdateNeeded(request, response) == true) {
             request.getCauseRecord().setDateRevised(dateUtils.getCurrentUTCDate());
             request.getCauseRecord().setRevisedBy(userInfo.getLoginId());
             gCauseCodesDAO.updateSaveCauseCode(request.getCauseRecord(), request.getIsNew());
-            response.setCauseRecord(gCauseCodesDAO.getCauseCode(request.getCauseRecord().getCauseCode(), businessUnits));
+            response.setCauseRecord(gCauseCodesDAO.getGCauseCodesList(Arrays.asList(request.getCauseRecord().getCauseCode()), Arrays.asList(request.getBusinessUnit()), "").get(0));
         }
 
         return response;
