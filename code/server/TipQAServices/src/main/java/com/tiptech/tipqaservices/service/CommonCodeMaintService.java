@@ -1,4 +1,4 @@
-// LINT_TAG 21BA138C849B4DE720BCAFAAB4D5B9824577B898C673EFDDB9929207F41319F6
+// LINT_TAG 749D4D0EFBBB91B3488CE90D901038A375D72C9015EAF3ECBD49B8B94F36245A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6382,22 +6382,44 @@ public class CommonCodeMaintService {
         response.setClassCodeList(gClassCodeDAO.getClassCodeList(request.getClassification(), request.getDescription(), request.getClassCriticalityCode(), request.getrStatus(), businessUnits));
         return response;
     }
+    
+    public boolean classCodeSaveOrUpdateNeeded(ClassCodeUpdateRequestDTO request, ClassCodeUpdateResponseDTO response) {
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<GClassCode> classCodes = gClassCodeDAO.getClassCodeList(request.getClassCode().getClassification(), businessUnits, "");
+        boolean saveOrUpdateNeeded = true;
+        if(!classCodes.isEmpty() && request.isIsNew()) {
+            for (GClassCode classCode : classCodes) {
+                if(classCode.getBusinessUnit().equals(request.getBusinessUnit())) {
+                    response.setMessage("DUPLICATE_RECORD_IN_SAME_BU");
+                    saveOrUpdateNeeded = false;
+                    break;
+                } else if ("A".equals(classCode.getRStatus())) {
+                    response.setMessage("DUPLICATE_RECORD_IN_OTHER_BU");
+                    saveOrUpdateNeeded = false;
+                    break;
+                }
+            }
+        } else if (!classCodes.isEmpty() && request.isIsNew()) {
+            List<GClassCode> activeClassCodes = gClassCodeDAO.getClassCodeList(request.getClassCode().getClassification(), businessUnits, "A");
+            if (!activeClassCodes.isEmpty()) {
+                response.setMessage("DUPLICATE_ACTIVE_RECORD");
+                saveOrUpdateNeeded = false;
+            }
+        }
+        return saveOrUpdateNeeded;
+    }
 
     public ClassCodeUpdateResponseDTO updateSaveClassCode(ClassCodeUpdateRequestDTO request) throws Exception {
         ClassCodeUpdateResponseDTO response = new ClassCodeUpdateResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        GClassCode classCode = gClassCodeDAO.getClassCode(request.getClassCode().getClassification(), businessUnits);
-        if(classCode != null && request.isIsNew()) {
-            response.setMessage("DUPLICATE_CLASSIFICATION_CODE");
-        } else {
+        
+        if ((request.isIsNew() != true && request.isReactivating() != true) || classCodeSaveOrUpdateNeeded(request, response)) {
             gClassCodeDAO.saveOrUpdate(request.getClassCode());
             GClassCodeExt ext = new GClassCodeExt();
-            classCode = gClassCodeDAO.getClassCode(request.getClassCode().getClassification(), businessUnits);
             copyProperties(request.getClassCode(), ext);
             ext.setDateRevised(dateUtils.getCurrentUTCDate());
             ext.setRevisedBy(userInfo.getLoginId());
             gClassCodeDAO.saveOrUpdate(ext);
-            response.setClassCode(gClassCodeDAO.getClassCode(request.getClassCode().getClassification(), businessUnits));
+            response.setClassCode(gClassCodeDAO.getClassCode(request.getClassCode().getClassification(), request.getBusinessUnit()));
             response.getClassCode().setRevisedBy(ext.getRevisedBy());
             response.getClassCode().setDateRevised(ext.getDateRevised());
         }
