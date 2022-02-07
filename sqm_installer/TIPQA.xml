@@ -2573,6 +2573,9 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                         <fileExists>
                             <path>${installDir}\config_backup\web.xml</path>
                         </fileExists>
+                        <fileExists>
+                            <path>${installDir}\apache-tomcat-9.0.44\</path>
+                        </fileExists>
                     </ruleList>
                     <substitutionList>
                         <substitution>
