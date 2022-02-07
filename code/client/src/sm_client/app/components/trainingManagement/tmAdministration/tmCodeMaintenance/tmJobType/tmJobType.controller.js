@@ -1,4 +1,4 @@
-// LINT_TAG 63C05D64A7316185C0C0DB61E7FE2C11C8302C5EFB67745FEED390BCE097FB45
+// LINT_TAG 72E3FC09A5AD06BB96C33CA26E4648718C1260B738B3FCE33FAF5EA5BB9D1F1
 'use strict';
 import $log from 'hlog';
 import TrainingManagementController from '../../../trainingManagement.controller';
@@ -61,13 +61,8 @@ class TmJobTypeController extends TrainingManagementController {
             .then( data => {
                 $log.info( 'tmjobCode: ', data );
                 if ( data.data.message ) {
-                    if ( data.data.message == "DUPLICATE_JOB_TYPE" ) {
-                        this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].DUPLICATE_JOB_CODE_EXIST);
-                        angular.element('#warningMess').modal('show');
-                    } else {
-                        this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
-                        angular.element('#warningMess').modal('show');
-                    }
+                    this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0][data.data.message]);
+                    angular.element('#warningMess').modal('show');
                 } else {
                     this.domain.currentSelectedRecord = data.data.jobTypeRecord;
                     if ( this.domain.newRecord == true ) {
@@ -124,7 +119,7 @@ class TmJobTypeController extends TrainingManagementController {
             .then( data => {
                 $log.info( 'tmJobCode: ', data );
                 if ( data.data.message ) {
-                    this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
+                    this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0][data.data.message]);
                     angular.element('#warningMess').modal('show');
                 } else {
                     let index = this.domain.originalGridData.indexOf(this.domain.currentGridResults[this.domain.currentRecordIndex]);
@@ -159,9 +154,10 @@ class TmJobTypeController extends TrainingManagementController {
                     let record = angular.copy(this.domain.currentSelectedRecord);
                     record.dateRevised = this.dateToFrmtDateDetailed(record.dateRevised);
                     let params = {
-                        "isNew":         false,
-                        "jobTypeRecord": record,
-                        "businessUnit":  this.userData.businessUnit
+                        "isNew":          false,
+                        "jobTypeRecord":  record,
+                        "businessUnit":   this.userData.businessUnit,
+                        "isReactivating": true
                     };
                     params.jobTypeRecord.RStatus = "A";
 
@@ -169,7 +165,7 @@ class TmJobTypeController extends TrainingManagementController {
                         .then( data => {
                             $log.info( 'tmjobcode: ', data );
                             if ( data.data.message ) {
-                                this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
+                                this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0][data.data.message]);
                                 angular.element('#warningMess').modal('show');
                             } else {
                                 let index = this.domain.originalGridData.indexOf(this.domain.currentGridResults[this.domain.currentRecordIndex]);
