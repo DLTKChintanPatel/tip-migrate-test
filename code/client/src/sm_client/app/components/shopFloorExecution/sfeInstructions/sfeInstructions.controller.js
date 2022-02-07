@@ -1,4 +1,4 @@
-// LINT_TAG F91C2A88CDEE71E4CC5D761ECAD136436EA1492FB474A50BA1173A03E7B43B5F
+// LINT_TAG F2694A872354F8FE6965B810E7385E45FB771C4B64A7F0D8FA2D784267CBB3AC
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -441,20 +441,8 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 }
 
                 if (element.elementType == 'recordAsset' && element.assetInputType == 'undefined') {
-                    element.ngBlurEventName = 'assetNumberLostFocus';
-                    element.ngfocusEventName = 'assetNumberGotFocus';
-                    element.maxlength = 32;
-                    element.hasValidInput = true;
-                    let subElements = [];
-                    let elem = angular.copy(element);
-                    elem.required = element.isRequired;
-                    elem.labelOrig = elem.label;
-                    subElements.push(elem);
-                    this.assignUILayoutDataSources(subElements);
-                    element.subElements = subElements;
-                }
-
-                if (element.elementType === 'recordAsset' && element.assetInputType != 'undefined') {
+                    this.buildRecordAssetElementForUndefinedInputType(element);
+                } else if (element.elementType === 'recordAsset') {
                     let getAssetSpecParam = {
                         "GUiCustomRecordsPk": this.customRecordDetail.guiCustomRecordsPk,
                         "GUiElementsId":      element.elementId,

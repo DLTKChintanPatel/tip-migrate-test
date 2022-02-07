@@ -1220,9 +1220,13 @@
 	<br><br>
 	<br>
 	<span ng-repeat="subElement in vm.element.subElements">
+		<span ng-if="vm.element.updateElement && vm.element.assetInputType == 'undefined'" class="req-span">
+			<input type="checkbox" ng-disabled="m.element.isRequiredCheckboxDisabled" ng-model="vm.element.isRequired" />
+			<label>{{vm.lang.REQUIRED}}</label>
+		</span>
 		<span>
-			<label>{{vm.lang[subElement.displayLabelID] || subElement.label}}</label>
-			<input id="{{subElement.id}}" name="{{subElement.bindValue}}" type="text" maxlength="{{subElement.maxlength}}" ng-model="vm.element.dataSource[subElement.bindValue]" ng-click="subElement.ngClickEvent(subElement)" style="width: 200px;" class="customElementInputBox {{subElement.cssClass}}" ng-class="{'required-field': subElement.required}" ng-change="subElement.ngChangeEvent()" ng-blur="subElement.ngBlurEvent(subElement)" ng-readonly="subElement.isReadOnly" capitalize="true" ng-focus="subElement.ngFocusEvent(subElement)"/>
+			<label>{{vm.lang[subElement.displayLabelID] || subElement.label}}</label><span ng-show="subElement.required || (vm.element.assetInputType == 'undefined' && vm.element.isRequired)" class="required">*</span>
+			<input id="{{subElement.id}}" name="{{subElement.bindValue}}" type="text" maxlength="{{subElement.maxlength}}" ng-model="vm.element.dataSource[subElement.bindValue]" ng-click="subElement.ngClickEvent(subElement)" style="width: 200px;" class="customElementInputBox {{subElement.cssClass}}" ng-class="{'required-field': subElement.required || (vm.element.assetInputType == 'undefined' && vm.element.isRequired)}" ng-change="subElement.ngChangeEvent()" ng-blur="subElement.ngBlurEvent(subElement)" ng-readonly="subElement.isReadOnly" capitalize="true" ng-focus="subElement.ngFocusEvent(subElement)"/>
 		</span>
 		<br><br>
 	</span>
