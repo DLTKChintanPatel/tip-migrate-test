@@ -1,4 +1,4 @@
-// LINT_TAG C504F85896233246C13E3E63651EC401125E817B27A73D42E64D8382410A5856
+// LINT_TAG CD82DA2C4DC87BD74BE974200C279F698896BB065CA7D9C4B46752824E1576AD
 'use strict';
 import $log from 'hlog';
 import TrainingManagementController from '../../../trainingManagement.controller';
@@ -61,13 +61,12 @@ class TmSurveyFollowUpFreqController extends TrainingManagementController {
             .then( data => {
                 $log.info( 'saveUpdateTmSurveyFollowUpFreq: ', data );
                 if ( data.data.message ) {
-                    if ( data.data.message == "DUPLICATE_FOLLOW_UP_FREQUENCY" ) {
-                        this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].DUPLICATE_FOLLOW_UP_FREQUENCY);
-                        angular.element('#warningMess').modal('show');
-                    } else {
-                        this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
-                        angular.element('#warningMess').modal('show');
+                    let message = this.getVariMessage(data.data.message);
+                    if ( data.data.message.includes("DUPLICATE") ) {
+                        message = message.replace("%1%", this.vari[0].SURVEY_FOLLOWUP_FREQUENCY);
                     }
+                    this.segmentScope.$emit("SET_WARNING_MESS", message);
+                    angular.element('#warningMess').modal('show');
                 } else {
                     this.domain.currentSelectedRecord = data.data.surveyFollowUpRecord;
                     if ( this.domain.newRecord == true ) {
@@ -161,7 +160,8 @@ class TmSurveyFollowUpFreqController extends TrainingManagementController {
                     let params = {
                         "isNew":                false,
                         "surveyFollowUpRecord": record,
-                        "businessUnit":         this.userData.businessUnit
+                        "businessUnit":         this.userData.businessUnit,
+                        "isReactivating":       true
                     };
                     params.surveyFollowUpRecord.RStatus = "A";
 
@@ -169,7 +169,11 @@ class TmSurveyFollowUpFreqController extends TrainingManagementController {
                         .then( data => {
                             $log.info( 'saveUpdateTmSurveyFollowUpFreq: ', data );
                             if ( data.data.message ) {
-                                this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
+                                let message = this.getVariMessage(data.data.message);
+                                if ( data.data.message.includes("DUPLICATE") ) {
+                                    message = message.replace("%1%", this.vari[0].SURVEY_FOLLOWUP_FREQUENCY);
+                                }
+                                this.segmentScope.$emit("SET_WARNING_MESS", message);
                                 angular.element('#warningMess').modal('show');
                             } else {
                                 let index = this.domain.originalGridData.indexOf(this.domain.currentGridResults[this.domain.currentRecordIndex]);

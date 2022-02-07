@@ -1,4 +1,4 @@
-// LINT_TAG 1F1A81593DBC4D4F19B8EA5E3CA931DD0586085A2F0079979CBC2298BC97C195
+// LINT_TAG 3D08E6232AB76DB0C0ED6DB93037F6F9492DBBD4970792E6B819F966D46E2B38
 'use strict';
 import $log from 'hlog';
 import TrainingManagementController from '../../../trainingManagement.controller';
@@ -61,13 +61,12 @@ class TmPersonnelTypeController extends TrainingManagementController {
             .then( data => {
                 $log.info( 'saveUpdateTmPersonnelType: ', data );
                 if ( data.data.message ) {
-                    if ( data.data.message == "DUPLICATE_PERSONNEL_TYPE" ) {
-                        this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].DUPLICATE_PERSONNEL_TYPE);
-                        angular.element('#warningMess').modal('show');
-                    } else {
-                        this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
-                        angular.element('#warningMess').modal('show');
+                    let message = this.getVariMessage(data.data.message);
+                    if ( data.data.message.includes("DUPLICATE") ) {
+                        message = message.replace("%1%", this.vari[0].PERSONNEL_TYPE);
                     }
+                    this.segmentScope.$emit("SET_WARNING_MESS", message);
+                    angular.element('#warningMess').modal('show');
                 } else {
                     this.domain.currentSelectedRecord = data.data.personnelType;
                     if ( this.domain.newRecord == true ) {
@@ -159,9 +158,10 @@ class TmPersonnelTypeController extends TrainingManagementController {
                     let record = angular.copy(this.domain.currentSelectedRecord);
                     record.dateRevised = this.dateToFrmtDateDetailed(record.dateRevised);
                     let params = {
-                        "isNew":         false,
-                        "personnelType": record,
-                        "businessUnit":  this.userData.businessUnit
+                        "isNew":          false,
+                        "personnelType":  record,
+                        "businessUnit":   this.userData.businessUnit,
+                        "isReactivating": true
                     };
                     params.personnelType.RStatus = "A";
 
@@ -169,7 +169,11 @@ class TmPersonnelTypeController extends TrainingManagementController {
                         .then( data => {
                             $log.info( 'saveUpdateTmPersonnelType: ', data );
                             if ( data.data.message ) {
-                                this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
+                                let message = this.getVariMessage(data.data.message);
+                                if ( data.data.message.includes("DUPLICATE") ) {
+                                    message = message.replace("%1%", this.vari[0].PERSONNEL_TYPE);
+                                }
+                                this.segmentScope.$emit("SET_WARNING_MESS", message);
                                 angular.element('#warningMess').modal('show');
                             } else {
                                 let index = this.domain.originalGridData.indexOf(this.domain.currentGridResults[this.domain.currentRecordIndex]);
