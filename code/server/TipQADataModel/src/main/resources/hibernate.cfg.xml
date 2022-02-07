@@ -994,6 +994,7 @@
 	    <mapping resource="com/tiptech/tipqadatamodel/domain/QSavedQueryAcIdRel.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GtAssetToStockRoomRel.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/ExternalClockData.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/AmPgrpToCritHist.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/ActionItem.hbm.xml"/>
 	</session-factory>
 </hibernate-configuration>
