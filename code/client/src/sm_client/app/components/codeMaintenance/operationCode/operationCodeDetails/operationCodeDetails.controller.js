@@ -1,4 +1,4 @@
-// LINT_TAG AFFAE710EBD663D8AE80957F8E2C9E952A3DD33EBCACA6A19809147275BA0D21
+// LINT_TAG 6D29CE249EAB71B85D30718BF61AA1FD9E2603D016D31F33A7272B78319BDAF4
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -105,7 +105,6 @@ class OperationCodeDetailsController extends OperationCodeController {
         this.requiredToolsList = [];
         this.clonedRequiredToolList = [];
         this.operationRecord = this.domain.currentSelectedOperationRecord ? this.domain.currentSelectedOperationRecord : {};
-        this.templateField = "witnessEmailTemplt";
         this.requiredToolChanged(false);
 
         if (this.operationRecord && this.operationRecord.allowEditPieceLevelData) {
@@ -552,10 +551,12 @@ class OperationCodeDetailsController extends OperationCodeController {
             }
             this.operationRecord.allowGroupOpCompletion = "F";
             this.operationRecord.opControlManufacturing = "F";
-            this.operationRecord.inspectApprovalGrp = "";
         } else {
             this.operationRecord.opControlManufacturing = "T";
             this.operationRecord.opControlInspection = "F";
+        }
+        if (this.operationRecord.launchExternalType == 'N') {
+            this.operationRecord.inspectApprovalGrp = "";
         }
         if (this.operationRecord.launchExternalType == 'I') {
             this.operationRecord.appliesToIp = 'T';
