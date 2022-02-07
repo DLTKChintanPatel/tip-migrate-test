@@ -1,4 +1,4 @@
-// LINT_TAG 91935B1056C126B6D7806EE067C279E92A49FB5C9E32E2B5418FFBABC0F2B52B
+// LINT_TAG C08D829F95ADF9741C311C7D6724F2C9F7E213876CBFA3EA06F8849CCF9FFE8E
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4775,8 +4775,8 @@ public class NonconformanceService {
         if(hastaskPlan(aNonconformance, ncTypeHistObj)){
             List<Ncline> nclineList = nonconformanceDAO.getNclines(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());
             if(nclineList == null || nclineList.isEmpty()){
-                response.setMessage("Nclines do not exist for Nonconformance: "+aNonconformance.getNcnumber());
-                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                response.setMessage("Nclines Detail Type 1 do not exist for Nonconformance: "+aNonconformance.getNcnumber());
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 return aNonconformance;
             } else {
                insertIntoNclineCFromNcline(nclineList, ncCauseCodes, ncTypeHistObj);
