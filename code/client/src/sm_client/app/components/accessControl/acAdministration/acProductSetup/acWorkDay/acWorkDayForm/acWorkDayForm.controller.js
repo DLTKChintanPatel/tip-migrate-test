@@ -1,4 +1,4 @@
-// LINT_TAG 365D977438B33FCD42D800FECE1435FB2DEE017205EFEF845310A24AD69460AA
+// LINT_TAG 9BD58864AB6618275022BA20E7FAF231996F53E85F3029882B3C6F3B8805F158
 'use strict';
 import $log from 'hlog';
 import AcWorkDayController from '../acWorkDay.controller';
@@ -64,7 +64,7 @@ class AcWorkDayFormController extends AcWorkDayController {
     changeSelectedRow() {
         if (this.domain.currentSelectedRecord) {
             this.curRec = angular.copy(this.domain.currentSelectedRecord);
-            let realDate = new Date(this.curRec.calendarDate);
+            let realDate = this.frmtDateToDate(this.curRec.calendarDate);
             this.curRec.calendarDate = realDate;
             this.textDate = realDate.toLocaleString(this.locale, this.dateOptions);
             this.domain.recordEdited = false;
@@ -76,6 +76,7 @@ class AcWorkDayFormController extends AcWorkDayController {
         let params = {
             "workDay": this.curRec
         };
+        params.workDay.calendarDate = this.dateToFrmtDate(params.workDay.calendarDate);
         this.service.saveWorkDay(params).then( data => {
             if (data.message) {
                 let warningMessage = this.getVariMessage(data.message);
