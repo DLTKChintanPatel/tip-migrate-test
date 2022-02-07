@@ -1,4 +1,4 @@
-// LINT_TAG 2109FA91F50A3A90674C203D60EBC2CA0E80FD9A76454D1D6289F7F6EC868258
+// LINT_TAG A5D9FAE1B366F3AD846443E99D9684381C03E877425E3DCFF51BD089D320DB24
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1451,7 +1451,19 @@ public class CorrectiveActionDAO extends BaseDAO {
             }
             cr.addOrder(Order.asc("correctCode"));
             List<GCaCode> response = cr.list();
+            
+            return response;
+        }
         
+        public List<GCaCode> getCorrectiveActionCodeList(String correctiveAction, List<String> businessUnitList, String rStatus) {
+            Session session = sessionFactory.getCurrentSession();
+            Criteria cr = session.createCriteria(GCaCode.class);
+            cr.add(Restrictions.in("businessUnit", businessUnitList));
+            cr.add(Restrictions.eq("correctCode", correctiveAction));
+            if(!isNullorEmpty(rStatus)){
+                cr.add(Restrictions.eq("RStatus", rStatus));
+            }
+            List<GCaCode> response = cr.list();
             return response;
         }
         
@@ -1460,8 +1472,10 @@ public class CorrectiveActionDAO extends BaseDAO {
             Criteria cr = session.createCriteria(GCaCode.class);
             cr.add(Restrictions.in("businessUnit", businessUnitList));
             cr.add(Restrictions.eq("correctCode", correctiveActionCode));
-            GCaCode response = (GCaCode) cr.uniqueResult();   
-            return response;
+            cr.add(Restrictions.eq("RStatus", "A"));
+            List<GCaCode> response = cr.list();
+            GCaCode result = !response.isEmpty() ? response.get(0) : new GCaCode();
+            return result;
         }
         
         public void updateSaveCorrectiveActionCode(GCaCode correctiveActionCode, Boolean isNewRecord) throws Exception{
