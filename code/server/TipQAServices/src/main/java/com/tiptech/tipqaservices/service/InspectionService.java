@@ -1,4 +1,4 @@
-// LINT_TAG A006389781B559E4560254C74DD45EA5538023ACCC9BB8CD4F49A8F8D6CC8EBE
+// LINT_TAG 165B79C4143021C12B3A63267ACC8A4532D99B24AE3B324CE94DFD6F117B04B4
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1330,7 +1330,11 @@ public class InspectionService {
         IpType ipType = inspectionDAO.getIpType( ipRecord.getTypeCode(), ipRecord.getTypeRev(), ipRecord.getBusinessUnit() );
         IpSetup ipSetup = inspectionDAO.getIpSetup( ipRecord.getBusinessUnit() );
 
-        String message = validateIpRecord( ipRecord, ipType, isCreate, req.getUserAcceptedWarnings() );
+        String message = "";
+
+        if (isNullorEmpty(req.getIsFromIpMainSerial()) || !"T".equals(req.getIsFromIpMainSerial())) {
+            message = validateIpRecord( ipRecord, ipType, isCreate, req.getUserAcceptedWarnings() );
+        }
 
         if ( message.length() == 0 ) {
 
