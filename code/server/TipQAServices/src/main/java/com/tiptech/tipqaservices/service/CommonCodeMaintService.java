@@ -1,4 +1,4 @@
-// LINT_TAG 97C86D5B7C0C3741535776A57D9AEB247396454FAF86ACACBE378BE059FF21C
+// LINT_TAG 856685FF385D0F9F5D837C245D88FA2E45676F871ED97629B677F899041F83B5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2191,18 +2191,41 @@ public class CommonCodeMaintService {
         response.setComplaintRecordList(gComplaintCodeDAO.getComplaintCodes(request.getComplaintCode(), request.getComplaintDesc(), request.getrStatus(), businessUnits));
         return response;
     }
+    
+    public boolean complaintSaveOrUpdateNeeded(ComplaintCodeUpdateRequestDTO request, ComplaintCodeUpdateResponseDTO response) {
+        boolean saveOrUpdateNeeded = true;
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<GComplaintCode> complaintCodeList = gComplaintCodeDAO.getGComplaintCodeList(Arrays.asList(request.getComplaintRecord().getComplaintCode()), businessUnits, "");
+        if(!complaintCodeList.isEmpty() && request.isIsNew() == true) {
+            for (GComplaintCode complaintCode : complaintCodeList) {
+                if (complaintCode.getBusinessUnit().equals(request.getBusinessUnit())) {
+                    response.setMessage("DUPLICATE_COMPLAINT_CODE_IN_SAME_BU");
+                    saveOrUpdateNeeded = false;
+                    break;
+                } else if ("A".equals(complaintCode.getRStatus())) {
+                    response.setMessage("DUPLICATE_COMPLAINT_CODE_IN_OTHER_BU");
+                    saveOrUpdateNeeded = false;
+                    break;
+                }
+            }
+        } else if (!complaintCodeList.isEmpty() && request.isReactivating() == true) {
+            List<GComplaintCode> activeComplaintCodeList = gComplaintCodeDAO.getGComplaintCodeList(Arrays.asList(request.getComplaintRecord().getComplaintCode()), businessUnits, "A");
+            if (!activeComplaintCodeList.isEmpty()) {
+                response.setMessage("DUPLICATE_ACTIVE_COMPLAINT_CODE");
+                saveOrUpdateNeeded = false;
+            }
+        }
+        return saveOrUpdateNeeded;
+    }
 
     public ComplaintCodeUpdateResponseDTO updateSaveComplaintCode(ComplaintCodeUpdateRequestDTO request) throws Exception {
         ComplaintCodeUpdateResponseDTO response = new ComplaintCodeUpdateResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        GComplaintCode complaintCode = gComplaintCodeDAO.getComplaintCode(request.getComplaintRecord().getComplaintCode(), businessUnits);
-        if(complaintCode != null && request.isIsNew() == true) {
-            response.setMessage("DUPLICATE_COMPLAINT_CODE");
-        } else {
+        
+        if ((request.isIsNew() != true && request.isReactivating() != true) || complaintSaveOrUpdateNeeded(request, response) == true) {
             request.getComplaintRecord().setDateRevised(dateUtils.getCurrentUTCDate());
             request.getComplaintRecord().setRevisedBy(userInfo.getLoginId());
             gComplaintCodeDAO.updateSaveComplaintCode(request.getComplaintRecord(), request.isIsNew());
-            response.setComplaintRecord(gComplaintCodeDAO.getComplaintCode(request.getComplaintRecord().getComplaintCode(), businessUnits));
+            response.setComplaintRecord(gComplaintCodeDAO.getGComplaintCodeList(Arrays.asList(request.getComplaintRecord().getComplaintCode()), Arrays.asList(request.getBusinessUnit()), "").get(0));
         }
 
         return response;
