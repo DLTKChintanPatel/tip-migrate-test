@@ -1,4 +1,4 @@
-// LINT_TAG 88F48A91A93E7BD4A396C53654AEE827467434F501CB043F342215375448C81B
+// LINT_TAG 54310B1C63F684D70C6231AD9DF41F566C00FAE99A49B5B6A512F62148E6D208
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1898,22 +1898,41 @@ public class CommonCodeMaintService {
         response.setApprRejectList(gApprRejectDAO.getApprRejectList(request.getApprRejectQuery(), request.getrStatus(), businessUnits));
         return response;
     }
+    
+    public boolean apprRejectSaveOrUpdateNeeded(ApprRejectUpdateRequestDTO request, ApprRejectUpdateResponseDTO response) {
+        boolean saveOrUpdateNeeded = true;
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<GApprReject> apprRejectList = gApprRejectDAO.getApprReject(request.getApprReject().getApprRejectReason(), "", businessUnits);
+        if(!apprRejectList.isEmpty() && request.getIsNew() == true) {
+            for (GApprReject gApprReject : apprRejectList) {
+                if(gApprReject.getBusinessUnit().equals(request.getBusinessUnit())) {
+                    response.setMessage("DUPLICATE_APPROVAL_REJECT_IN_SAME_BU");
+                    saveOrUpdateNeeded = false;
+                    break;
+                } else if ("A".equals(gApprReject.getrStatus())) {
+                    response.setMessage("DUPLICATE_APPROVAL_REJECT_IN_OTHER_BU");
+                    saveOrUpdateNeeded = false;
+                    break;
+                }
+            }
+        } else if (!apprRejectList.isEmpty() && request.getReactivating() == true){
+            List<GApprReject> activeApprRejectList = gApprRejectDAO.getApprReject(request.getApprReject().getApprRejectReason(), "A", businessUnits);
+            if (!activeApprRejectList.isEmpty()) {
+                response.setMessage("DUPLICATE_ACTIVE_APPROVAL_REJECT");
+                saveOrUpdateNeeded = false;
+            }
+        }
+        return saveOrUpdateNeeded;
+    }
 
     public ApprRejectUpdateResponseDTO updateSaveApprReject(ApprRejectUpdateRequestDTO request) throws Exception {
         ApprRejectUpdateResponseDTO response = new ApprRejectUpdateResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        GApprReject apprReject = gApprRejectDAO.getApprReject(request.getApprReject().getApprRejectReason(), businessUnits);
-        if(apprReject != null && request.getIsNew() == true) {
-            if("A".equals(apprReject.getrStatus())) {
-                response.setMessage("A_DUPLICATE_APPROVAL_REJECTION_REASON_RECORD_EXISTS");
-            } else {
-                response.setMessage("AN_INACTIVE_APPROVAL_REJECTION_REASON_RECORD_EXISTS");
-            }
-        } else {
+        
+        if ((request.getIsNew() != true && request.getReactivating() != true) || apprRejectSaveOrUpdateNeeded(request, response) == true) {
             request.getApprReject().setDateRevised(dateUtils.getCurrentUTCDate());
             request.getApprReject().setRevisedBy(userInfo.getLoginId());
             gApprRejectDAO.updateSaveApprReject(request.getApprReject(), request.getIsNew());
-            response.setApprReject(gApprRejectDAO.getApprReject(request.getApprReject().getApprRejectReason(), businessUnits));
+            response.setApprReject(gApprRejectDAO.getApprReject(request.getApprReject().getApprRejectReason(), "", Arrays.asList(request.getBusinessUnit())).get(0));
         }
 
         return response;
