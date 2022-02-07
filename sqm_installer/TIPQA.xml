@@ -736,51 +736,130 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                         </fileExists>
                     </ruleList>
                 </createDirectory>
-                <copyFile>
-                    <destination>${installDir}\config_backup\</destination>
-                    <origin>${installDir}\apache-tomcat-9.0.44\webapps\system.properties</origin>
+                <actionGroup>
+                    <explanation>Copy from apache-tomcat-9.0.44</explanation>
+                    <actionList>
+                        <copyFile>
+                            <destination>${installDir}\config_backup\</destination>
+                            <origin>${installDir}\apache-tomcat-9.0.44\webapps\system.properties</origin>
+                            <ruleList>
+                                <fileExists>
+                                    <path>${installDir}\apache-tomcat-9.0.44\webapps\system.properties</path>
+                                </fileExists>
+                            </ruleList>
+                        </copyFile>
+                        <copyFile>
+                            <destination>${installDir}\config_backup</destination>
+                            <origin>${installDir}\apache-tomcat-9.0.44\conf\Catalina\localhost\TipQAWeb.xml</origin>
+                            <ruleList>
+                                <fileExists>
+                                    <path>${installDir}\apache-tomcat-9.0.44\conf\Catalina\localhost\TipQAWeb.xml</path>
+                                </fileExists>
+                            </ruleList>
+                        </copyFile>
+                        <copyFile>
+                            <destination>${installDir}\config_backup</destination>
+                            <origin>${installDir}\apache-tomcat-9.0.44\conf\server.xml</origin>
+                            <ruleList>
+                                <fileExists>
+                                    <path>${installDir}\apache-tomcat-9.0.44\conf\server.xml</path>
+                                </fileExists>
+                            </ruleList>
+                        </copyFile>
+                        <copyFile>
+                            <destination>${installDir}\config_backup</destination>
+                            <origin>${installDir}\apache-tomcat-9.0.44\conf\web.xml</origin>
+                            <ruleList>
+                                <fileExists>
+                                    <path>${installDir}\apache-tomcat-9.0.44\conf\web.xml</path>
+                                </fileExists>
+                            </ruleList>
+                        </copyFile>
+                        <copyFile>
+                            <destination>${installDir}\config_backup</destination>
+                            <origin>${installDir}\apache-tomcat-9.0.44\bin\service.bat</origin>
+                            <ruleList>
+                                <fileExists>
+                                    <path>${installDir}\apache-tomcat-9.0.44\bin\service.bat</path>
+                                </fileExists>
+                            </ruleList>
+                        </copyFile>
+                    </actionList>
                     <ruleList>
                         <fileExists>
-                            <path>${installDir}\apache-tomcat-9.0.44\webapps\system.properties</path>
+                            <path>${installDir}\apache-tomcat-9.0.44\</path>
                         </fileExists>
                     </ruleList>
-                </copyFile>
-                <copyFile>
-                    <destination>${installDir}\config_backup</destination>
-                    <origin>${installDir}\apache-tomcat-9.0.44\conf\Catalina\localhost\TipQAWeb.xml</origin>
+                </actionGroup>
+                <actionGroup>
+                    <explanation>Copy from apache-tomcat</explanation>
+                    <actionList>
+                        <copyFile>
+                            <destination>${installDir}\config_backup\</destination>
+                            <origin>${installDir}\apache-tomcat\webapps\system.properties</origin>
+                            <ruleList>
+                                <fileExists>
+                                    <path>${installDir}\apache-tomcat\webapps\system.properties</path>
+                                </fileExists>
+                            </ruleList>
+                        </copyFile>
+                        <copyFile>
+                            <destination>${installDir}\config_backup</destination>
+                            <origin>${installDir}\apache-tomcat\conf\Catalina\localhost\TipQAWeb.xml</origin>
+                            <ruleList>
+                                <fileExists>
+                                    <path>${installDir}\apache-tomcat\conf\Catalina\localhost\TipQAWeb.xml</path>
+                                </fileExists>
+                            </ruleList>
+                        </copyFile>
+                        <copyFile>
+                            <destination>${installDir}\config_backup</destination>
+                            <origin>${installDir}\apache-tomcat\conf\server.xml</origin>
+                            <ruleList>
+                                <fileExists>
+                                    <path>${installDir}\apache-tomcat\conf\server.xml</path>
+                                </fileExists>
+                            </ruleList>
+                        </copyFile>
+                        <copyFile>
+                            <destination>${installDir}\config_backup</destination>
+                            <origin>${installDir}\apache-tomcat\conf\web.xml</origin>
+                            <ruleList>
+                                <fileExists>
+                                    <path>${installDir}\apache-tomcat\conf\web.xml</path>
+                                </fileExists>
+                            </ruleList>
+                        </copyFile>
+                        <copyFile>
+                            <destination>${installDir}\config_backup</destination>
+                            <origin>${installDir}\apache-tomcat\bin\service.bat</origin>
+                            <ruleList>
+                                <fileExists>
+                                    <path>${installDir}\apache-tomcat\bin\service.bat</path>
+                                </fileExists>
+                            </ruleList>
+                        </copyFile>
+                    </actionList>
                     <ruleList>
                         <fileExists>
-                            <path>${installDir}\apache-tomcat-9.0.44\conf\Catalina\localhost\TipQAWeb.xml</path>
+                            <path>${installDir}\apache-tomcat\</path>
                         </fileExists>
                     </ruleList>
-                </copyFile>
-                <copyFile>
-                    <destination>${installDir}\config_backup</destination>
-                    <origin>${installDir}\apache-tomcat-9.0.44\conf\server.xml</origin>
+                </actionGroup>
+                <setWindowsACL>
+                    <action>allow</action>
+                    <files>${installdir}/*</files>
+                    <recurseContainers>1</recurseContainers>
+                    <recurseObjects>1</recurseObjects>
                     <ruleList>
-                        <fileExists>
-                            <path>${installDir}\apache-tomcat-9.0.44\conf\server.xml</path>
-                        </fileExists>
+                        <isFalse>
+                            <value>${onlyReplaceWarfile}</value>
+                        </isFalse>
                     </ruleList>
-                </copyFile>
-                <copyFile>
-                    <destination>${installDir}\config_backup</destination>
-                    <origin>${installDir}\apache-tomcat-9.0.44\conf\web.xml</origin>
-                    <ruleList>
-                        <fileExists>
-                            <path>${installDir}\apache-tomcat-9.0.44\conf\web.xml</path>
-                        </fileExists>
-                    </ruleList>
-                </copyFile>
-                <copyFile>
-                    <destination>${installDir}\config_backup</destination>
-                    <origin>${installDir}\apache-tomcat-9.0.44\bin\service.bat</origin>
-                    <ruleList>
-                        <fileExists>
-                            <path>${installDir}\apache-tomcat-9.0.44\bin\service.bat</path>
-                        </fileExists>
-                    </ruleList>
-                </copyFile>
+                </setWindowsACL>
+                <deleteFile>
+                    <path>${installDir}\apache-tomcat</path>
+                </deleteFile>
             </actionList>
         </actionGroup>
         <addEnvironmentVariable>
@@ -3081,9 +3160,17 @@ Click "No" to continue for new installation.
                             <value1>complete</value1>
                             <value2>${autoInstall}</value2>
                         </compareValues>
-                        <fileExists>
-                            <path>${installDir}\apache-tomcat-9.0.44\</path>
-                        </fileExists>
+                        <ruleGroup>
+                            <ruleEvaluationLogic>or</ruleEvaluationLogic>
+                            <ruleList>
+                                <fileExists>
+                                    <path>${installDir}\apache-tomcat-9.0.44\</path>
+                                </fileExists>
+                                <fileExists>
+                                    <path>${installDir}\apache-tomcat\</path>
+                                </fileExists>
+                            </ruleList>
+                        </ruleGroup>
                     </ruleList>
                 </showQuestion>
                 <setInstallerVariable>
