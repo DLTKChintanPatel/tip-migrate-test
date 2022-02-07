@@ -1,4 +1,4 @@
-// LINT_TAG 749D4D0EFBBB91B3488CE90D901038A375D72C9015EAF3ECBD49B8B94F36245A
+// LINT_TAG A7530FD4F16CBD0910937D5723258A7575D2F38A6D495B29F2C13A8D168C41F2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7855,28 +7855,48 @@ public class CommonCodeMaintService {
         response.setgCategoryList(gCategoryDAO.getGCategoryList(request, businessUnitList));
         return response;
     }
-
-    public GCategorySaveUpdateResponseDTO saveUpdateGCategory(GCategorySaveUpdateRequestDTO request) {
-        GCategorySaveUpdateResponseDTO response = new GCategorySaveUpdateResponseDTO();
+    
+    public boolean categoryUpdateOrSaveNeeded(GCategorySaveUpdateRequestDTO request, GCategorySaveUpdateResponseDTO response) {
+        boolean saveOrUpdateNeeded = true;
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
-        GCategory gCategory = null;
         if (request.getgCategory().getGCategoryPk() == 0) {
             GCategoryListRequestDTO gCategoryListRequestDTO = new GCategoryListRequestDTO();
             gCategoryListRequestDTO.setCategory(request.getgCategory().getCategory());
-            List<GCategory> categoryList = gCategoryDAO.getGCategoryList(gCategoryListRequestDTO, businessUnitList);
+            List<GCategory> categoryList = gCategoryDAO.getGCategoryByCategory(request.getgCategory().getCategory(), businessUnitList);
             if (!categoryList.isEmpty()) {
-                response.setMessage("DUPLICATE_CATEGORY_CODE");
-                return response;
-            } else {
-                gCategory = request.getgCategory();
+                for (GCategory category : categoryList) {
+                    if(category.getBusinessUnit().equals(request.getBusinessUnit())) {
+                        response.setMessage("DUPLICATE_RECORD_IN_SAME_BU");
+                        saveOrUpdateNeeded = false;
+                        break;
+                    } else if ("A".equals(category.getRStatus())) {
+                        response.setMessage("DUPLICATE_RECORD_IN_OTHER_BU");
+                        saveOrUpdateNeeded = false;
+                        break;
+                    }
+                }
             }
         } else {
-            gCategory = request.getgCategory();
+            List<GCategory> activeCategoryList = gCategoryDAO.getGCategoryList(Arrays.asList(request.getgCategory().getCategory()), businessUnitList, "A");
+            if(!activeCategoryList.isEmpty() && request.getReactivating() == true) {
+                response.setMessage("DUPLICATE_ACTIVE_RECORD");
+                saveOrUpdateNeeded = false;
+            }
         }
-        gCategory.setDateRevised(dateUtils.getCurrentUTCDate());
-        gCategory.setRevisedBy(userInfo.getLoginId());
-        gCategoryDAO.saveOrUpdate(gCategory);
-        response.setgCategory(gCategoryDAO.getGCategoryByCategory(gCategory.getCategory(), Arrays.asList(request.getBusinessUnit())));
+        return saveOrUpdateNeeded;
+    }
+
+    public GCategorySaveUpdateResponseDTO saveUpdateGCategory(GCategorySaveUpdateRequestDTO request) {
+        GCategorySaveUpdateResponseDTO response = new GCategorySaveUpdateResponseDTO();
+        
+        if (categoryUpdateOrSaveNeeded(request, response) == true) {
+            GCategory gCategory = request.getgCategory();
+            gCategory.setDateRevised(dateUtils.getCurrentUTCDate());
+            gCategory.setRevisedBy(userInfo.getLoginId());
+            gCategoryDAO.saveOrUpdate(gCategory);
+            response.setgCategory(gCategoryDAO.getGCategoryByCategory(gCategory.getCategory(), Arrays.asList(request.getBusinessUnit())).get(0));
+        }
+        
         return response;
     }
 

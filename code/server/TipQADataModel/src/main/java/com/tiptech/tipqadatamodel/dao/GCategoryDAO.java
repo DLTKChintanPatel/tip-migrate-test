@@ -1,4 +1,4 @@
-// LINT_TAG 31E7F7C762B6199EC5EB07F2D3DC8240BC4387DD65DB384DA69C524B8DB2050C
+// LINT_TAG 1332578020C60D5C5362902F97E4D10C3CA06AEB2ED5F2D3B6316BCE5C80C39C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GCategory;
@@ -48,11 +48,11 @@ public class GCategoryDAO extends BaseDAO {
         return queryList(GCategory.class, conditions);
     }
 
-    public GCategory getGCategoryByCategory(String category, List<String> businessUnitList) {
+    public List<GCategory> getGCategoryByCategory(String category, List<String> businessUnitList) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "category", category));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
-        return querySingle(GCategory.class, conditions);
+        return queryList(GCategory.class, conditions);
     }
 
     public List<GCategory> getCaCategories (List<String> businessUnitList, String caType, String useCaToCategory){
