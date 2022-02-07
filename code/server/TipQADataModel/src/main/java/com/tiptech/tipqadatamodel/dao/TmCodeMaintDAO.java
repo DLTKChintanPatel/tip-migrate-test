@@ -1,4 +1,4 @@
-// LINT_TAG DAC60ED2CF656CBC0B7255B9BA3E678EE6FD202B0A74ACA807EAE4C66E50F4E
+// LINT_TAG 7CA1A2074948D73B6862603D8E1D2E3D2FFB1C24246DB5964ED5C5B080C7CA7E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -160,6 +160,13 @@ public class TmCodeMaintDAO extends BaseDAO{
         List<TmPersonnelType> tmPersonnelType = cr.list();   
         return tmPersonnelType.size() > 0 ? tmPersonnelType.get(0) : null;        
     }
+
+    public List<TmPersonnelType> getPersonnelTypeList (String value, List<String> businessUnitList){
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "personnelType", value));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(TmPersonnelType.class, conditions);
+    }
     
     public List<TmPersonnelType> getPersonnelTypeList(String personnelType, String personnelTypeDesc, String RStatus, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
@@ -200,6 +207,13 @@ public class TmCodeMaintDAO extends BaseDAO{
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         GInspSkillClass inspSkill = (GInspSkillClass) cr.uniqueResult();   
         return inspSkill;        
+    }
+
+    public List<GInspSkillClass> getSkillClassificationList (String value, List<String> businessUnitList){
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "skillClass", value));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(GInspSkillClass.class, conditions);
     }
     
     public List<GInspSkillClass> getSkillClassificationList(String skillClass, String skillClassDesc, String RStatus, List<String> businessUnitList){
@@ -323,6 +337,13 @@ public class TmCodeMaintDAO extends BaseDAO{
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         TmSurveyFreq followUp = (TmSurveyFreq) cr.uniqueResult();   
         return followUp;        
+    }
+
+    public List<TmSurveyFreq> getSurveyFollowUpList (String value, List<String> businessUnitList){
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "surveyFreq", value));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(TmSurveyFreq.class, conditions);
     }
     
     public List<TmSurveyFreq> getSurveyFollowUpList(String surveyFreq, String surveyFreqDesc, String RStatus, List<String> businessUnitList){

@@ -1,4 +1,4 @@
-// LINT_TAG FCA45B713C1ACF5CE8E243C2BE3D3F24847F360526D2D00503C8F8946A74D56B
+// LINT_TAG D96DAD42465B5AD9D0E5BF59C62C47B8C0B14A4D752360449946DE9E3234BC8F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -103,7 +103,7 @@ public class TmCodeMaintService {
     public JobTypeUpdateResponseDTO updateSaveJobType(JobTypeUpdateRequestDTO request) throws Exception {
         JobTypeUpdateResponseDTO response = new JobTypeUpdateResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        if ((request.getIsNew() || request.getIsReactivating()) && !duplicateExists(request, response, businessUnits)) {
+        if (!duplicateJobCodeExists(request, response, businessUnits)) {
             if(request.getIsNew() == true){
                 request.getJobTypeRecord().setRStatus("A");
             }
@@ -116,25 +116,28 @@ public class TmCodeMaintService {
         return response;
     }
     
-    public Boolean duplicateExists(JobTypeUpdateRequestDTO request, JobTypeUpdateResponseDTO response, List<String> businessUnits) {
+    public Boolean duplicateJobCodeExists(JobTypeUpdateRequestDTO request, JobTypeUpdateResponseDTO response, List<String> businessUnits) {
         Boolean isDuplicate = false;
-        List<TmJobCode> jobCodes = tmCodeMaintDAO.getJobTypeCodes(request.getJobTypeRecord().getJobCode(), null, "", businessUnits);
-        if (jobCodes != null && jobCodes.size() > 0) {
-            if (request.getIsNew() == true) {
-                for (TmJobCode tmJobCode: jobCodes) {
-                    if (tmJobCode.getBusinessUnit().equals(request.getBusinessUnit())) {
+        if (!request.getIsNew() && !request.getIsReactivating()) {
+            return false;
+        }
+        List<TmJobCode> recordList = tmCodeMaintDAO.getJobTypeCodes(request.getJobTypeRecord().getJobCode(), null, "", businessUnits);
+        if (recordList != null && recordList.size() > 0) {
+            if (request.getIsNew()) {
+                for (TmJobCode record: recordList) {
+                    if (record.getBusinessUnit().equals(request.getBusinessUnit())) {
                         response.setMessage("DUPLICATE_RECORD_IN_SAME_BU");
                         isDuplicate = true;
                         break;
-                    } else if (tmJobCode.getRStatus().equals("A")) {
+                    } else if (record.getRStatus().equals("A")) {
                         response.setMessage("DUPLICATE_RECORD_IN_OTHER_BU");
                         isDuplicate = true;
                         break;
                     }
                 }
             } else if(request.getIsReactivating()) {
-                for (TmJobCode tmJobCode: jobCodes) {
-                    if (tmJobCode.getRStatus().equals("A")) {
+                for (TmJobCode record: recordList) {
+                    if (record.getRStatus().equals("A")) {
                         response.setMessage("DUPLICATE_ACTIVE_RECORD");
                         isDuplicate = true;
                         break;
@@ -160,24 +163,49 @@ public class TmCodeMaintService {
     public PersonnelClassUpdateResponseDTO updateSavePersonnelClass(PersonnelClassUpdateRequestDTO request) throws Exception {
         PersonnelClassUpdateResponseDTO response = new PersonnelClassUpdateResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        List<TmPersonnelClass> personnelClassList = tmCodeMaintDAO.getDuplicatePersonnelClass(request.getPersonnelClassRecord().getPersonnelClass(), businessUnits);
-        if (!personnelClassList.isEmpty() && request.getIsNew() == true) {
-            if ("I".equals(personnelClassList.get(0).getRStatus())) {
-                response.setMessage("INACTIVE_PERSONNEL_CLASS");
-            } else {
-                response.setMessage("DUPLICATE_PERSONNEL_CLASS");
-            }
-        } else {
+        if (!duplicatePersonnelClassExists(request, response, businessUnits)) {
             if(request.getIsNew() == true){
                 request.getPersonnelClassRecord().setRStatus("A");
             }
             request.getPersonnelClassRecord().setRevisedBy(userInfo.getLoginId());
             request.getPersonnelClassRecord().setDateRevised(dateUtils.getCurrentUTCDate());
             tmCodeMaintDAO.saveOrUpdate(request.getPersonnelClassRecord());
-            response.setPersonnelClassRecord(tmCodeMaintDAO.getDuplicatePersonnelClassList(request.getPersonnelClassRecord().getPersonnelClass(), businessUnits).get(0));
+            response.setPersonnelClassRecord(tmCodeMaintDAO.getDuplicatePersonnelClassList(request.getPersonnelClassRecord().getPersonnelClass(), Arrays.asList(request.getBusinessUnit())).get(0));
         }
 
         return response;
+    }
+
+    public Boolean duplicatePersonnelClassExists(PersonnelClassUpdateRequestDTO request, PersonnelClassUpdateResponseDTO response, List<String> businessUnits) {
+        Boolean isDuplicate = false;
+        if (!request.getIsNew() && !request.getIsReactivating()) {
+            return false;
+        }
+        List<TmPersonnelClass> recordList = tmCodeMaintDAO.getDuplicatePersonnelClass(request.getPersonnelClassRecord().getPersonnelClass(), businessUnits);
+        if (!recordList.isEmpty()) {
+            if (request.getIsNew()) {
+                for (TmPersonnelClass record: recordList) {
+                    if (record.getBusinessUnit().equals(request.getBusinessUnit())) {
+                        response.setMessage("DUPLICATE_RECORD_IN_SAME_BU");
+                        isDuplicate = true;
+                        break;
+                    } else if (record.getRStatus().equals("A")) {
+                        response.setMessage("DUPLICATE_RECORD_IN_OTHER_BU");
+                        isDuplicate = true;
+                        break;
+                    }
+                }
+            } else if(request.getIsReactivating()) {
+                for (TmPersonnelClass record: recordList) {
+                    if (record.getRStatus().equals("A")) {
+                        response.setMessage("DUPLICATE_ACTIVE_RECORD");
+                        isDuplicate = true;
+                        break;
+                    }
+                }
+            }
+        }
+        return isDuplicate;
     }
     
     public PersonnelTypeListResponseDTO getPersonnelTypeList(PersonnelTypeListRequestDTO request) throws Exception {
@@ -195,20 +223,49 @@ public class TmCodeMaintService {
     public PersonnelTypeUpdateResponseDTO updateSavePersonnelType(PersonnelTypeUpdateRequestDTO request) throws Exception {
         PersonnelTypeUpdateResponseDTO response = new PersonnelTypeUpdateResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        TmPersonnelType personnelType = tmCodeMaintDAO.getPersonnelType(request.getPersonnelType().getPersonnelType(), businessUnits);
-        if (personnelType != null && request.isIsNew()== true) {
-            response.setMessage("DUPLICATE_PERSONNEL_TYPE");
-        } else {
+        if (!duplicatePersonnelTypeExists(request, response, businessUnits)) {
             if(request.isIsNew() == true){
                 request.getPersonnelType().setRStatus("A");
             }
             request.getPersonnelType().setRevisedBy(userInfo.getLoginId());
             request.getPersonnelType().setDateRevised(dateUtils.getCurrentUTCDate());
             tmCodeMaintDAO.saveOrUpdate(request.getPersonnelType());
-            response.setPersonnelType(tmCodeMaintDAO.getPersonnelType(request.getPersonnelType().getPersonnelType(), businessUnits));
+            response.setPersonnelType(tmCodeMaintDAO.getPersonnelType(request.getPersonnelType().getPersonnelType(), Arrays.asList(request.getBusinessUnit())));
         }
 
         return response;
+    }
+
+    public Boolean duplicatePersonnelTypeExists(PersonnelTypeUpdateRequestDTO request, PersonnelTypeUpdateResponseDTO response, List<String> businessUnits) {
+        Boolean isDuplicate = false;
+        if (!request.isIsNew() && !request.getIsReactivating()) {
+            return false;
+        }
+        List<TmPersonnelType> recordList = tmCodeMaintDAO.getPersonnelTypeList(request.getPersonnelType().getPersonnelType(), businessUnits);
+        if (!recordList.isEmpty()) {
+            if (request.isIsNew()) {
+                for (TmPersonnelType record: recordList) {
+                    if (record.getBusinessUnit().equals(request.getBusinessUnit())) {
+                        response.setMessage("DUPLICATE_RECORD_IN_SAME_BU");
+                        isDuplicate = true;
+                        break;
+                    } else if (record.getRStatus().equals("A")) {
+                        response.setMessage("DUPLICATE_RECORD_IN_OTHER_BU");
+                        isDuplicate = true;
+                        break;
+                    }
+                }
+            } else if(request.getIsReactivating()) {
+                for (TmPersonnelType record: recordList) {
+                    if (record.getRStatus().equals("A")) {
+                        response.setMessage("DUPLICATE_ACTIVE_RECORD");
+                        isDuplicate = true;
+                        break;
+                    }
+                }
+            }
+        }
+        return isDuplicate;
     }
     
     public SkillClassificationListResponseDTO getSkillClassificationList(SkillClassificationListRequestDTO request) throws Exception {
@@ -226,20 +283,49 @@ public class TmCodeMaintService {
     public SkillClassificationUpdateResponseDTO updateSaveSkillClassification(SkillClassificationUpdateRequestDTO request) throws Exception {
         SkillClassificationUpdateResponseDTO response = new SkillClassificationUpdateResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        GInspSkillClass skillClass = tmCodeMaintDAO.getSkillClassification(request.getSkillClassificationRecord().getSkillClass(), businessUnits);
-        if (skillClass != null && request.isIsNew()== true) {
-            response.setMessage("DUPLICATE_SKILL_CLASSIFICATION");
-        } else {
+        if (!duplicateSkillClassificationExists(request, response, businessUnits)) {
             if(request.isIsNew()== true){
                 request.getSkillClassificationRecord().setRStatus("A");
             }
             request.getSkillClassificationRecord().setRevisedBy(userInfo.getLoginId());
             request.getSkillClassificationRecord().setDateRevised(dateUtils.getCurrentUTCDate());
             tmCodeMaintDAO.saveOrUpdate(request.getSkillClassificationRecord());
-            response.setSkillClassificationRecord(tmCodeMaintDAO.getSkillClassification(request.getSkillClassificationRecord().getSkillClass(), businessUnits));
+            response.setSkillClassificationRecord(tmCodeMaintDAO.getSkillClassification(request.getSkillClassificationRecord().getSkillClass(), Arrays.asList(request.getBusinessUnit())));
         }
 
         return response;
+    }
+
+    public Boolean duplicateSkillClassificationExists(SkillClassificationUpdateRequestDTO request, SkillClassificationUpdateResponseDTO response, List<String> businessUnits) {
+        Boolean isDuplicate = false;
+        if (!request.isIsNew() && !request.getIsReactivating()) {
+            return false;
+        }
+        List<GInspSkillClass> recordList = tmCodeMaintDAO.getSkillClassificationList(request.getSkillClassificationRecord().getSkillClass(), businessUnits);
+        if (!recordList.isEmpty()) {
+            if (request.isIsNew()) {
+                for (GInspSkillClass record: recordList) {
+                    if (record.getBusinessUnit().equals(request.getBusinessUnit())) {
+                        response.setMessage("DUPLICATE_RECORD_IN_SAME_BU");
+                        isDuplicate = true;
+                        break;
+                    } else if (record.getRStatus().equals("A")) {
+                        response.setMessage("DUPLICATE_RECORD_IN_OTHER_BU");
+                        isDuplicate = true;
+                        break;
+                    }
+                }
+            } else if(request.getIsReactivating()) {
+                for (GInspSkillClass record: recordList) {
+                    if (record.getRStatus().equals("A")) {
+                        response.setMessage("DUPLICATE_ACTIVE_RECORD");
+                        isDuplicate = true;
+                        break;
+                    }
+                }
+            }
+        }
+        return isDuplicate;
     }
     
     public SurveyFollowUpListResponseDTO getSurveyFollowUpList(SurveyFollowUpListRequestDTO request) throws Exception {
@@ -257,20 +343,49 @@ public class TmCodeMaintService {
     public SurveyFollowUpUpdateResponseDTO updateSaveSurveyFollowUp(SurveyFollowUpUpdateRequestDTO request) throws Exception {
         SurveyFollowUpUpdateResponseDTO response = new SurveyFollowUpUpdateResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        TmSurveyFreq surveyFollowUp = tmCodeMaintDAO.getSurveyFollowUp(request.getSurveyFollowUpRecord().getSurveyFreq(), businessUnits);
-        if (surveyFollowUp != null && request.isIsNew()== true) {
-            response.setMessage("DUPLICATE_FOLLOW_UP_FREQUENCY");
-        } else {
+        if (!duplicateSurveyFollowExists(request, response, businessUnits)) {
             if(request.isIsNew()== true){
                 request.getSurveyFollowUpRecord().setRStatus("A");
             }
             request.getSurveyFollowUpRecord().setDateRevised(dateUtils.getCurrentUTCDate());
             request.getSurveyFollowUpRecord().setRevisedBy(userInfo.getLoginId());
             tmCodeMaintDAO.saveOrUpdate(request.getSurveyFollowUpRecord());
-            response.setSurveyFollowUpRecord(tmCodeMaintDAO.getSurveyFollowUp(request.getSurveyFollowUpRecord().getSurveyFreq(), businessUnits));
+            response.setSurveyFollowUpRecord(tmCodeMaintDAO.getSurveyFollowUp(request.getSurveyFollowUpRecord().getSurveyFreq(), Arrays.asList(request.getBusinessUnit())));
         }
 
         return response;
+    }
+
+    public Boolean duplicateSurveyFollowExists(SurveyFollowUpUpdateRequestDTO request, SurveyFollowUpUpdateResponseDTO response, List<String> businessUnits) {
+        Boolean isDuplicate = false;
+        if (!request.isIsNew() && !request.getIsReactivating()) {
+            return false;
+        }
+        List<TmSurveyFreq> recordList = tmCodeMaintDAO.getSurveyFollowUpList(request.getSurveyFollowUpRecord().getSurveyFreq(), businessUnits);
+        if (!recordList.isEmpty()) {
+            if (request.isIsNew()) {
+                for (TmSurveyFreq record: recordList) {
+                    if (record.getBusinessUnit().equals(request.getBusinessUnit())) {
+                        response.setMessage("DUPLICATE_RECORD_IN_SAME_BU");
+                        isDuplicate = true;
+                        break;
+                    } else if (record.getRStatus().equals("A")) {
+                        response.setMessage("DUPLICATE_RECORD_IN_OTHER_BU");
+                        isDuplicate = true;
+                        break;
+                    }
+                }
+            } else if(request.getIsReactivating()) {
+                for (TmSurveyFreq record: recordList) {
+                    if (record.getRStatus().equals("A")) {
+                        response.setMessage("DUPLICATE_ACTIVE_RECORD");
+                        isDuplicate = true;
+                        break;
+                    }
+                }
+            }
+        }
+        return isDuplicate;
     }
     
     public TrainingMethodListResponseDTO getTrainingMethodList(TrainingMethodListRequestDTO request) throws Exception {
