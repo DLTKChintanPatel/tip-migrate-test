@@ -1,4 +1,4 @@
-// LINT_TAG C6A48B930ED5210170B6F8E18D220A5F5F46D87833762C59BC6A9F7143480D6D
+// LINT_TAG 787E2348A6AF006204CF8076B39164014A301CD0340121072D77049E6753CD77
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -69,7 +69,7 @@ public class ApqVoidDAO extends BaseDAO {
         sql.append(" 	OR (arc.APQ_STATUS   = 'WA'  AND ath.ALW_VD_FROM_WA  = 'T') \n");
         sql.append(" 	OR (arc.APQ_STATUS   = 'WCL' AND ath.ALW_VD_FROM_WCL = 'T') \n");
         sql.append(" 	OR (arc.APQ_STATUS   = 'CLS' AND ath.ALW_VD_FROM_CLS = 'T')) \n");
-        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "arc", "AQP_SUPPLIER", "SITE_CODE"));
+        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "arc", "APQ_SUPPLIER", "SITE_CODE"));
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
