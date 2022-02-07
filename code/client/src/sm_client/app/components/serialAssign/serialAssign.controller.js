@@ -1,4 +1,4 @@
-// LINT_TAG A6A6A4AB405D6BBDDFF3256ABF0C8D5249B0A07D8E94A64ED955EEB260126F09
+// LINT_TAG A1CD12C0397C86BF56E3DAEE923C79D654BEC4CE8C62B0464D9A9A58B68609E0
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -2015,7 +2015,7 @@ class SerialAssignController extends ComponentController {
         this.tccData.heatCode = '';
         this.tccData.traceCode = '';
         this.tccData.useTraceBom = 'T';
-        this.tccData.usePickList = 'F';
+        this.tccData.usePickList = 'T';
         this.tccData.ulComments = '';
         this.tccData.operationCode = '';
         this.tccData.serialNumberList = [];
@@ -2079,7 +2079,7 @@ class SerialAssignController extends ComponentController {
             this.lookUpUIElementById.tccReceiverNum.isReadOnly = false;
         }
         this.tccData.useTraceBom = 'T';
-        this.tccData.usePickList = 'F';
+        this.tccData.usePickList = 'T';
         this.tccData.ulComments = '';
         this.getUserPreference().then( () => {
             if ( this.enableDefaultOperationCodeForNewTC && this.promptWhenSNAssignTCCreateIsInited ) {
