@@ -1,4 +1,4 @@
-// LINT_TAG 1A78D9454ED198396441D870D6FB57155B0D8C1F366ECD543C5D1C6395B79D9B
+// LINT_TAG AFFAE710EBD663D8AE80957F8E2C9E952A3DD33EBCACA6A19809147275BA0D21
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -656,9 +656,9 @@ class OperationCodeDetailsController extends OperationCodeController {
         let messageKey = "";
         if (responseMsg.includes("INVALID_APPROVAL_GROUP")) {
             messageKey = "INVALID_APPROVAL_GROUP";
-            if (responseMsg == "INVALID_APPROVAL_GROUP_1") {
+            if (responseMsg == "INVALID_APPROVAL_GROUP_WITNESS_APPROVAL_GROUP") {
                 this.focusKey = 'approvalGroupField';
-            } else if (responseMsg == "INVALID_APPROVAL_GROUP_2") {
+            } else if (responseMsg == "INVALID_APPROVAL_GROUP_INSPECTION_APPROVAL_GROUP") {
                 this.focusKey = 'inspectApprovalGrp';
             }
         } else {
