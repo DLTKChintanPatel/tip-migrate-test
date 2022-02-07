@@ -1,4 +1,4 @@
-// LINT_TAG 339C43F08D7D08479CD3C69F218E1D190C2FC9B3C93802AC78792970E8BC1AF3
+// LINT_TAG D2E5373BE3BD7DB1298EDFB79D4838E73AFC15849CA21F92A2C333BA11D25BD6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1207,18 +1207,18 @@ public class CommonCodeMaintService {
         if(!binLocationCodes.isEmpty() && request.getIsNew() == true) {
             for (GBinLocationCodes gBinLocationCode : binLocationCodes) {
                 if(gBinLocationCode.getBusinessUnit().equals(request.getBusinessUnit())) {
-                    response.setMessage("DUPLICATE_BIN_LOCATION_IN_SAME_BU");
+                    response.setMessage("DUPLICATE_RECORD_IN_SAME_BU");
                     result = false;
                     break;
                 } else if ("A".equals(gBinLocationCode.getRStatus())) {
-                    response.setMessage("DUPLICATE_BIN_LOCATION_IN_OTHER_BU");
+                    response.setMessage("DUPLICATE_RECORD_IN_OTHER_BU");
                     result = false;
                 }
             }
         } else if (!binLocationCodes.isEmpty() && request.getReactivating() == true) {
             binLocationCodes = gBinLocationCodesDAO.getBinLocationCodes(request.getBinRecord().getBinLocationCode(), "", "A", businessUnits);
             if (!binLocationCodes.isEmpty()) {
-                response.setMessage("DUPLICATE_ACTIVE_BIN_RECORD");
+                response.setMessage("DUPLICATE_ACTIVE_RECORD");
                 result = false;
             }
         }
@@ -1855,11 +1855,11 @@ public class CommonCodeMaintService {
         if(!causeCodeList.isEmpty() && request.getIsNew() == true) {
             for (GCauseCodes causeCode : causeCodeList) {
                 if (causeCode.getBusinessUnit().equals(request.getBusinessUnit())) {
-                    response.setMessage("DUPLICATE_CAUSE_CODE_IN_SAME_BU");
+                    response.setMessage("DUPLICATE_RECORD_IN_SAME_BU");
                     saveOrUpdateNeeded = false;
                     break;
                 } else if ("A".equals(causeCode.getRStatus())) {
-                    response.setMessage("DUPLICATE_CAUSE_CODE_IN_OTHER_BU");
+                    response.setMessage("DUPLICATE_RECORD_IN_OTHER_BU");
                     saveOrUpdateNeeded = false;
                     break;
                 }
@@ -1867,7 +1867,7 @@ public class CommonCodeMaintService {
         } else if (!causeCodeList.isEmpty() && request.getReactivating() == true) {
             List<GCauseCodes> activeCauseCodeList = gCauseCodesDAO.getGCauseCodesList(Arrays.asList(request.getCauseRecord().getCauseCode()), businessUnits, "A");
             if (!activeCauseCodeList.isEmpty()) {
-                response.setMessage("DUPLICATE_ACTIVE_CAUSE_CODE");
+                response.setMessage("DUPLICATE_ACTIVE_RECORD");
                 saveOrUpdateNeeded = false;
             }
         }
@@ -1906,11 +1906,11 @@ public class CommonCodeMaintService {
         if(!apprRejectList.isEmpty() && request.getIsNew() == true) {
             for (GApprReject gApprReject : apprRejectList) {
                 if(gApprReject.getBusinessUnit().equals(request.getBusinessUnit())) {
-                    response.setMessage("DUPLICATE_APPROVAL_REJECT_IN_SAME_BU");
+                    response.setMessage("DUPLICATE_RECORD_IN_SAME_BU");
                     saveOrUpdateNeeded = false;
                     break;
                 } else if ("A".equals(gApprReject.getrStatus())) {
-                    response.setMessage("DUPLICATE_APPROVAL_REJECT_IN_OTHER_BU");
+                    response.setMessage("DUPLICATE_RECORD_IN_OTHER_BU");
                     saveOrUpdateNeeded = false;
                     break;
                 }
@@ -1918,7 +1918,7 @@ public class CommonCodeMaintService {
         } else if (!apprRejectList.isEmpty() && request.getReactivating() == true){
             List<GApprReject> activeApprRejectList = gApprRejectDAO.getApprReject(request.getApprReject().getApprRejectReason(), "A", businessUnits);
             if (!activeApprRejectList.isEmpty()) {
-                response.setMessage("DUPLICATE_ACTIVE_APPROVAL_REJECT");
+                response.setMessage("DUPLICATE_ACTIVE_RECORD");
                 saveOrUpdateNeeded = false;
             }
         }
@@ -1957,11 +1957,11 @@ public class CommonCodeMaintService {
         if(!correctiveActionCodes.isEmpty() && request.isIsNew() == true) {
             for (GCaCode correctiveAction : correctiveActionCodes) {
                 if(correctiveAction.getBusinessUnit().equals(request.getBusinessUnit())) {
-                    response.setMessage("DUPLICATE_CORRECTIVE_ACTION_CODE_IN_SAME_BU");
+                    response.setMessage("DUPLICATE_RECORD_IN_SAME_BU");
                     saveOrUpdateNeeded = false;
                     break;
                 } else if ("A".equals(correctiveAction.getRStatus())) {
-                    response.setMessage("DUPLICATE_CORRECTIVE_ACTION_CODE_IN_OTHER_BU");
+                    response.setMessage("DUPLICATE_RECORD_IN_OTHER_BU");
                     saveOrUpdateNeeded = false;
                     break;
                 }
@@ -1969,7 +1969,7 @@ public class CommonCodeMaintService {
         } else if (!correctiveActionCodes.isEmpty() && request.isReactivating() == true) {
             List<GCaCode> activeCorrectiveActions = correctiveActionDAO.getCorrectiveActionCodeList(request.getCorrectiveRecord().getCorrectCode(), businessUnits, "A");
             if (!activeCorrectiveActions.isEmpty()) {
-                response.setMessage("DUPLICATE_ACTIVE_CORRECTIVE_ACTION");
+                response.setMessage("DUPLICATE_ACTIVE_RECORD");
                 saveOrUpdateNeeded = false;
             }
         }
@@ -2199,11 +2199,11 @@ public class CommonCodeMaintService {
         if(!complaintCodeList.isEmpty() && request.isIsNew() == true) {
             for (GComplaintCode complaintCode : complaintCodeList) {
                 if (complaintCode.getBusinessUnit().equals(request.getBusinessUnit())) {
-                    response.setMessage("DUPLICATE_COMPLAINT_CODE_IN_SAME_BU");
+                    response.setMessage("DUPLICATE_RECORD_IN_SAME_BU");
                     saveOrUpdateNeeded = false;
                     break;
                 } else if ("A".equals(complaintCode.getRStatus())) {
-                    response.setMessage("DUPLICATE_COMPLAINT_CODE_IN_OTHER_BU");
+                    response.setMessage("DUPLICATE_RECORD_IN_OTHER_BU");
                     saveOrUpdateNeeded = false;
                     break;
                 }
@@ -2211,7 +2211,7 @@ public class CommonCodeMaintService {
         } else if (!complaintCodeList.isEmpty() && request.isReactivating() == true) {
             List<GComplaintCode> activeComplaintCodeList = gComplaintCodeDAO.getGComplaintCodeList(Arrays.asList(request.getComplaintRecord().getComplaintCode()), businessUnits, "A");
             if (!activeComplaintCodeList.isEmpty()) {
-                response.setMessage("DUPLICATE_ACTIVE_COMPLAINT_CODE");
+                response.setMessage("DUPLICATE_ACTIVE_RECORD");
                 saveOrUpdateNeeded = false;
             }
         }
@@ -2387,11 +2387,11 @@ public class CommonCodeMaintService {
         if(!gCommCodes.isEmpty() && request.isIsNew() == true) {
             for (GCommCode gCommCode : gCommCodes) {
                 if (request.getBusinessUnit().equals(gCommCode.getBusinessUnit())) {
-                    response.setMessage("DUPLICATE_COMM_CODE_IN_SAME_BU");
+                    response.setMessage("DUPLICATE_RECORD_IN_SAME_BU");
                     createOrUpdateneeded = false;
                     break;
                 } else if ("A".equals(gCommCode.getRStatus())) {
-                    response.setMessage("DUPLICATE_COMM_CODE_IN_OTHER_BU");
+                    response.setMessage("DUPLICATE_RECORD_IN_OTHER_BU");
                     createOrUpdateneeded = false;
                     break;
                 }
@@ -2399,7 +2399,7 @@ public class CommonCodeMaintService {
         } else if (!gCommCodes.isEmpty() && request.isReactivating() == true) {
             List<GCommCode> activeCommCode = gCommCodeDAO.getActiveCommodityCodeList(request.getCommRecord().getCommRefNum(), businessUnits);
             if (!activeCommCode.isEmpty()) {
-                response.setMessage("DUPLICATE_COMM_CODE");
+                response.setMessage("DUPLICATE_ACTIVE_RECORD");
                 createOrUpdateneeded = false;
             }
         }
