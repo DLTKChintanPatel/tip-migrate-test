@@ -1,4 +1,4 @@
-// LINT_TAG 6DB5AF97883152034B3C1750837D761B65A444BA68FC4C968734DE46EE9EDAD
+// LINT_TAG FCA45B713C1ACF5CE8E243C2BE3D3F24847F360526D2D00503C8F8946A74D56B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -103,7 +103,7 @@ public class TmCodeMaintService {
     public JobTypeUpdateResponseDTO updateSaveJobType(JobTypeUpdateRequestDTO request) throws Exception {
         JobTypeUpdateResponseDTO response = new JobTypeUpdateResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        if (!duplicateExists(request, response, businessUnits)) {
+        if ((request.getIsNew() || request.getIsReactivating()) && !duplicateExists(request, response, businessUnits)) {
             if(request.getIsNew() == true){
                 request.getJobTypeRecord().setRStatus("A");
             }
@@ -123,11 +123,11 @@ public class TmCodeMaintService {
             if (request.getIsNew() == true) {
                 for (TmJobCode tmJobCode: jobCodes) {
                     if (tmJobCode.getBusinessUnit().equals(request.getBusinessUnit())) {
-                        response.setMessage("DUPLICATE_CORRECTIVE_ACTION_CODE_IN_SAME_BU");
+                        response.setMessage("DUPLICATE_RECORD_IN_SAME_BU");
                         isDuplicate = true;
                         break;
                     } else if (tmJobCode.getRStatus().equals("A")) {
-                        response.setMessage("DUPLICATE_CORRECTIVE_ACTION_CODE_IN_OTHER_BU");
+                        response.setMessage("DUPLICATE_RECORD_IN_OTHER_BU");
                         isDuplicate = true;
                         break;
                     }
@@ -135,7 +135,7 @@ public class TmCodeMaintService {
             } else if(request.getIsReactivating()) {
                 for (TmJobCode tmJobCode: jobCodes) {
                     if (tmJobCode.getRStatus().equals("A")) {
-                        response.setMessage("DUPLICATE_ACTIVE_CORRECTIVE_ACTION");
+                        response.setMessage("DUPLICATE_ACTIVE_RECORD");
                         isDuplicate = true;
                         break;
                     }
