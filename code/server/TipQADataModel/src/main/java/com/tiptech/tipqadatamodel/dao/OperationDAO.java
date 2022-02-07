@@ -1,4 +1,4 @@
-// LINT_TAG 8B7FA2241F5E5CB51A09BA6079EF8A189B402BB5502BA94B22A8C82AC561E4CA
+// LINT_TAG E81B09E3274677BD38FA11CE632DC5BFD634AEBA22EBDDC95091C6BA906D82B6
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -1763,11 +1763,10 @@ public class OperationDAO extends BaseDAO {
             }
         }
 
-        if(!StringHelper.isNullorEmpty(request.getInspectApprovalGrp())) {
-            if(request.getApprovalGroup().contains("%") || request.getApprovalGroup().contains("_")){
+        if (!StringHelper.isNullorEmpty(request.getInspectApprovalGrp())) {
+            if (request.getInspectApprovalGrp().contains("%") || request.getInspectApprovalGrp().contains("_")) {
                 sb.append(" AND gOpExt.INSPECT_APPROVAL_GRP LIKE :inspectApprovalGrp ");
-            }
-            else{
+            } else {
                 sb.append(" AND gOpExt.INSPECT_APPROVAL_GRP = :inspectApprovalGrp ");
             }
         }
