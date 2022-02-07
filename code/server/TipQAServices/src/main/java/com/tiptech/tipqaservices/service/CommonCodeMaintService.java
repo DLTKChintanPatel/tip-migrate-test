@@ -1,4 +1,4 @@
-// LINT_TAG 856685FF385D0F9F5D837C245D88FA2E45676F871ED97629B677F899041F83B5
+// LINT_TAG 21BA138C849B4DE720BCAFAAB4D5B9824577B898C673EFDDB9929207F41319F6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2379,14 +2379,37 @@ public class CommonCodeMaintService {
         }
         return response;
     }
-
-    public CommCodeUpdateResponseDTO updateSaveCommodityCode(CommCodeUpdateRequestDTO request) throws Exception {
-        CommCodeUpdateResponseDTO response = new CommCodeUpdateResponseDTO();
+    
+    public boolean commoditySaveOrUpdateneeded(CommCodeUpdateRequestDTO request, CommCodeUpdateResponseDTO response) {
+        boolean createOrUpdateneeded = true;
         List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         List<GCommCode> gCommCodes = gCommCodeDAO.getCommodityCodeList(request.getCommRecord().getCommRefNum(), businessUnits);
         if(!gCommCodes.isEmpty() && request.isIsNew() == true) {
-            response.setMessage("DUPLICATE_COMM_CODE");
-        } else {
+            for (GCommCode gCommCode : gCommCodes) {
+                if (request.getBusinessUnit().equals(gCommCode.getBusinessUnit())) {
+                    response.setMessage("DUPLICATE_COMM_CODE_IN_SAME_BU");
+                    createOrUpdateneeded = false;
+                    break;
+                } else if ("A".equals(gCommCode.getRStatus())) {
+                    response.setMessage("DUPLICATE_COMM_CODE_IN_OTHER_BU");
+                    createOrUpdateneeded = false;
+                    break;
+                }
+            }
+        } else if (!gCommCodes.isEmpty() && request.isReactivating() == true) {
+            List<GCommCode> activeCommCode = gCommCodeDAO.getActiveCommodityCodeList(request.getCommRecord().getCommRefNum(), businessUnits);
+            if (!activeCommCode.isEmpty()) {
+                response.setMessage("DUPLICATE_COMM_CODE");
+                createOrUpdateneeded = false;
+            }
+        }
+        return createOrUpdateneeded;
+    }
+
+    public CommCodeUpdateResponseDTO updateSaveCommodityCode(CommCodeUpdateRequestDTO request) throws Exception {
+        CommCodeUpdateResponseDTO response = new CommCodeUpdateResponseDTO();
+        
+        if((request.isReactivating() != true && request.isIsNew() != true) || commoditySaveOrUpdateneeded(request, response)) {
             request.getCommRecord().setRevisedBy(userInfo.getLoginId());
             request.getCommRecord().setDateRevised(dateUtils.getCurrentUTCDate());
             gCommCodeDAO.updateSaveCommodityCode(request.getCommRecord(), request.isIsNew());
