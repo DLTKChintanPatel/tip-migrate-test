@@ -1,4 +1,4 @@
-// LINT_TAG 793EE99FA75251C3D2691F9CD87277D15563E5D743CE3E1F61B550866AB64C3A
+// LINT_TAG A4B0E3947922C66B35CC81DC9E62412FF5285920F5FE975867ECD4FFB9DDA8A8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2154,6 +2154,11 @@ public class ShopFloorService {
                             session.update(record);
                             response.setClockedOnOperationWorkOrder(record.getWorkOrder());
                         }
+
+                        // Load information for sending sfe witness/inspection email
+                        GWorkOrderOperationSteps opStep = new GWorkOrderOperationSteps();
+                        PropertyHelper.copyProperties(stepRec, opStep);
+                        writeEmailRecordsForSfeOpSteps(opStep, false, record, null);
                     }
                     tx.commit();
                     if ( !isSuccessWoSteps ) {
@@ -2231,22 +2236,13 @@ public class ShopFloorService {
                     record.setWorkOrderStatus( "WIP" );
                     success = woStatusDAO.updateWorkOrderStatusRecord( record );
                 }
-                // Load information for sending sfe witness/inspection email
+
                 workOrderLoaded = true;
                 PropertyHelper.copyProperties(record, wo);
+                // Load information for sending sfe witness/inspection email
                 opStep = workOrderDAO.getGWorkOrderOperationStep(request.getWorkOrder(), request.getOperationCode(),
                         String.valueOf(request.getStepOrder()), String.valueOf(request.getStepOrderSub()),request.getBusinessUnit(), "");
-                GOperation operation = operationDAO.getOperation(opStep.getOperationCode(), Arrays.asList(opStep.getBusinessUnit()));
-                SfeWoOpStepNotificationDTO sfeNotificationDTO = new SfeWoOpStepNotificationDTO();
-                PropertyHelper.copyProperties(opStep, sfeNotificationDTO);
-                sfeNotificationDTO.setApprovalGroup(operation.getApprovalGroup());
-                sfeNotificationDTO.setPartNumber(wo.getPartNumber());
-                String recordType = "Work Order + Operation Code";
-                String recordNumber = wo.getWorkOrder() + " + " + operation.getOperationCode();
-                Pair<Boolean,Set<String>> emailSend =
-                        notificationTemplateService.writeEmailRecordForSfeWoOperationSteps(sfeNotificationDTO,
-                                operation.getApprovalGroup(), operation.getWitnessEmailTemplt(),
-                                operation.getBusinessUnit(), "OPERATION_CODE", recordType, recordNumber, false);
+                writeEmailRecordsForSfeOpSteps(opStep, false, wo, null);
             }
         } else {
             success = true;
@@ -2275,6 +2271,52 @@ public class ShopFloorService {
             updateSnTransToSpecificInstructionRelation(req);
         }
         return success;
+    }
+
+    public Pair<Boolean,Set<String>> writeEmailRecordsForSfeOpSteps(GWorkOrderOperationSteps opStep,
+                                                                    boolean isOpStepCompleting,
+                                                                    GWorkOrders workOrder,
+                                                                    GOperation operation) throws Exception {
+        boolean shouldSendEmail = false;
+        String templateDescription;
+        Pair<Boolean,Set<String>> emailSend = new Pair<>(false, new HashSet<>());
+
+        if (isNull(operation)) {
+            operation = operationDAO.getOperation(opStep.getOperationCode(), Arrays.asList(opStep.getBusinessUnit()));
+        }
+
+        if (isOpStepCompleting) {
+            shouldSendEmail = !StringHelper.isNullorEmpty(operation.getInspectApprovalGrp());
+            templateDescription = !StringHelper.isNullorEmpty(operation.getWitnessEmailTemplt()) ?
+                    operation.getWitnessEmailTemplt() : "Shop Floor Inspection Notification";
+        } else {
+            shouldSendEmail = !StringHelper.isNullorEmpty(operation.getApprovalGroup())
+                    && !"N".equals(operation.getReqSfeWitness());
+            templateDescription = !StringHelper.isNullorEmpty(operation.getWitnessEmailTemplt()) ?
+                    operation.getWitnessEmailTemplt() : "Shop Floor Witness Notification";
+        }
+
+        if (!shouldSendEmail) {
+            return emailSend;
+        }
+
+        if (isNull(workOrder)) {
+            workOrder = woStatusDAO.getWorkOrderStatusRecord(opStep.getWorkOrder(), opStep.getBusinessUnit());
+        }
+
+        SfeWoOpStepNotificationDTO sfeNotificationDTO = new SfeWoOpStepNotificationDTO();
+        PropertyHelper.copyProperties(opStep, sfeNotificationDTO);
+        sfeNotificationDTO.setApprovalGroup(operation.getApprovalGroup());
+        sfeNotificationDTO.setPartNumber(workOrder.getPartNumber());
+
+        String recordType = "Work Order + Operation Code";
+        String recordNumber = workOrder.getWorkOrder() + " + " + operation.getOperationCode();
+
+        emailSend = notificationTemplateService.writeEmailRecordForSfeWoOperationSteps(sfeNotificationDTO,
+                operation.getApprovalGroup(), templateDescription, operation.getBusinessUnit(), "OPERATION_CODE",
+                recordType, recordNumber, false);
+
+        return emailSend;
     }
 
     public SFEClockDTO getClockState ( SFEClockRequestDTO req ) {
@@ -3846,6 +3888,17 @@ public class ShopFloorService {
                 }else{
                     response.setIsStepComplete(false);
                 }
+
+                if (!request.getCurrentWoOperationStep().getOperationStatus().equals(request.getWorkOrderOperationStep().getOperationStatus())) {
+                    GWorkOrderOperationSteps opStep = new GWorkOrderOperationSteps();
+                    if ("S".equals(request.getWorkOrderOperationStep().getOperationStatus())) {
+                        PropertyHelper.copyProperties(request.getWorkOrderOperationStep(), opStep);
+                        writeEmailRecordsForSfeOpSteps(opStep, false, null, null);
+                    } else if ("C".equals(request.getWorkOrderOperationStep().getOperationStatus())) {
+                        PropertyHelper.copyProperties(request.getNextWoOperationStep(), opStep);
+                        writeEmailRecordsForSfeOpSteps(opStep, true, null, null);
+                    }
+                }
             }
 //            if( ((operation.getOperationCode()).equals(request.getCurrentWoOperationStep().getOperationCode()))
 //                    && (operation.getStepOrder() == request.getCurrentWoOperationStep().getStepOrder())
@@ -3949,6 +4002,9 @@ public class ShopFloorService {
                     parentOperationObject.setOperationStatus("C");
                 } else {
                     parentOperationObject.setOperationStatus("S");
+                    GWorkOrderOperationSteps opStep = new GWorkOrderOperationSteps();
+                    PropertyHelper.copyProperties(parentOperationObject, opStep);
+                    writeEmailRecordsForSfeOpSteps(opStep, false, null, null);
                 }
                 workOrderDAO.updateMfgQtyForWOCompletion(parentOperationObject);
             }
