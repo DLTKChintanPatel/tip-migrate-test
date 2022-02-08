@@ -1,4 +1,4 @@
-// LINT_TAG CCA2547B3F8B2CAD0C2CA55DB1A365FC52057890FF15C21031D0DDB11CE481AC
+// LINT_TAG 6B84D463D33BDA538A8591F184443272EFCF750AA1D402E7513F48D5DBAF6FF7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -51,6 +51,7 @@ public class IPInspectionResponseDTO extends BaseDTO {
     private boolean updateComment;
     private String traceableWarningMessage;
     private IpSkipLot ipSkipLotRecord;
+    private String isFromIpMainSerial;
 
     //added for for grid of processCode's
     private List<IpRecordToProcDTO> processCodeRel;
@@ -270,5 +271,13 @@ public class IPInspectionResponseDTO extends BaseDTO {
 
     public void setAutoCreateIp(boolean autoCreateIp) {
         this.autoCreateIp = autoCreateIp;
+    }
+
+    public String getIsFromIpMainSerial() {
+        return isFromIpMainSerial;
+    }
+
+    public void setIsFromIpMainSerial(String isFromIpMainSerial) {
+        this.isFromIpMainSerial = isFromIpMainSerial;
     }
 }
