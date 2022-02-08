@@ -1,4 +1,4 @@
-// LINT_TAG 9E46CDFD5B38AA4D64B3B37AF06F36130BBAC5B134C58FF09DDB89A1516AA5F7
+// LINT_TAG 6E234E1891085860E9126BDE70C7FEFD331E40FD79D9B0C7BAE180713FD4AFFD
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -217,13 +217,10 @@ public class NonconformanceTaskService {
                 //}
 
                 if (isTaskPlanCompleted(ncTaskPlanDTO)) {
-                    if ("t".equalsIgnoreCase(ncTaskPlanDTO.getTaskPlanType())) {
-                        taskPlanCompleted = !"T".equals(ncTaskPlanOrig.getTaskComplete());
-                    } else if ("i".equalsIgnoreCase(ncTaskPlanDTO.getTaskPlanType())) {
-                        taskPlanCompleted = !"T".equals(ncTaskPlanOrig.getInspectComplete());
-                    } else if ("b".equalsIgnoreCase(ncTaskPlanDTO.getTaskPlanType())) {
-                        taskPlanCompleted = !("T".equals(ncTaskPlanOrig.getInspectComplete()) && "T".equals(ncTaskPlanOrig.getTaskComplete()));
-                    }
+                    NcTaskPlanDTO ncTaskPlanDtoTmp = new NcTaskPlanDTO();
+                    BeanUtils.copyProperties(ncTaskPlanOrig, ncTaskPlanDtoTmp);
+                    ncTaskPlanDtoTmp.setTaskPlanType(ncTaskPlanDTO.getTaskPlanType());
+                    taskPlanCompleted = !isTaskPlanCompleted(ncTaskPlanDtoTmp);
                 }
             }
 
@@ -238,7 +235,7 @@ public class NonconformanceTaskService {
                 isSelectedForEmail = true;
             }
             
-            if (isSelectedForEmail && ncTaskPlanDTO.getAssignTo() != null) { 
+            if (isSelectedForEmail && !isNullorEmpty(ncTaskPlanDTO.getAssignTo())) { 
                 selectedTaskPlansForPriorTaskCompleteEmail.add(ncTaskPlanDTO);
             } 
             
@@ -247,7 +244,7 @@ public class NonconformanceTaskService {
                 ncTaskPlan.setDateModified(dateUtils.getCurrentUTCDate());
                 nonconformanceTaskDAO.saveNcTaskPlan(ncTaskPlan);
 
-                if("T".equals(ncTypeHistObj.getSendTaskEmailAssigned()) && ncTaskPlan.getAssignTo() != null) {
+                if("T".equals(ncTypeHistObj.getSendTaskEmailAssigned()) && !isNullorEmpty(ncTaskPlan.getAssignTo())) {
                     selectedTaskPlansForAssignedEmail.add(ncTaskPlan);
                 }
 
@@ -258,7 +255,7 @@ public class NonconformanceTaskService {
 //                    }
 //                }
             }
-            if (!(isSelectedForEmail && ncTaskPlanDTO.getAssignTo() == null)) {
+            if (!(priorTaskCompleted && isNullorEmpty(ncTaskPlanDTO.getAssignTo()))) {
                 priorTaskCompleted = taskPlanCompleted;
             }
             BeanUtils.copyProperties(ncTaskPlan, ncTaskPlanDTO);
@@ -312,12 +309,7 @@ public class NonconformanceTaskService {
             for (NcTaskPlanDTO ncTaskPlan : ncTaskPlanGroup) {
                 taskCodeList.add(ncTaskPlan.getTaskCode());
             }
-            try {
-                notificationTemplateService.writeEmailRecordForNc(ncRecord, ncTypeHistObj.getNotiTempltTaskCompleted(), null, false,
-                        assignTo, null, false, false, false, taskCodeList);
-            } catch (Exception ex) {
-                Logger.getLogger(NonconformanceService.class.getName()).log(Level.SEVERE, null, ex);
-            }
+            notificationTemplateService.sendSingleTaskPlanEmailForNc(ncRecord, ncTypeHistObj.getNotiTempltTaskCompleted(), assignTo, taskCodeList);
         });
 
         selectedTaskPlansForAssignedEmail.stream().collect(groupingBy(NcTaskPlan::getAssignTo)).forEach((assignTo, ncTaskPlanGroup) -> {
@@ -325,12 +317,7 @@ public class NonconformanceTaskService {
             for (NcTaskPlan ncTaskPlan : ncTaskPlanGroup) {
                 taskCodeList.add(ncTaskPlan.getTaskCode());
             }
-            try {
-                notificationTemplateService.writeEmailRecordForNc(ncRecord, ncTypeHistObj.getNotiTempltAssigned(), null, false,
-                        assignTo, null, false, false, false, taskCodeList);
-            } catch (Exception ex) {
-                Logger.getLogger(NonconformanceService.class.getName()).log(Level.SEVERE, null, ex);
-            }
+            notificationTemplateService.sendSingleTaskPlanEmailForNc(ncRecord, ncTypeHistObj.getNotiTempltAssigned(), assignTo, taskCodeList);
         });
     }
     

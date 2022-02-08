@@ -1,4 +1,4 @@
-// LINT_TAG B4DD7CA3AE457743006D7A577BD2F55574BED0D03FEAFDE047CC86F6AAD97CB0
+// LINT_TAG F5BFA4A359091DB99363E714ED4DD165EC13D58991D5D05607EA8C0A671DB407
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4484,32 +4484,29 @@ public class NonconformanceService {
                 }
             }
 
-            List<NcTaskPlan> ncTaskPlansFromDb = nonconformanceTaskDAO.getNcTaskPlansFromDb(nonconformRes.getBusinessUnit(), nonconformRes.getNcsn(), null, null);
-            initiateAssigneeEmailNotification(ncTaskPlansFromDb, nonconformRes, ncTypeHistObj, finalStatus);
+            if (NonconformanceStatus.WCL.equals(finalStatus)) {
+                List<NcTaskPlan> ncTaskPlansFromDb = nonconformanceTaskDAO.getNcTaskPlansFromDb(nonconformRes.getBusinessUnit(), nonconformRes.getNcsn(), null, null);
+                initiateAssigneeEmailNotification(ncTaskPlansFromDb, nonconformRes, ncTypeHistObj);
+            }
 
             response.setNcRecord(nonconformRes);
         }
         return response;
     }
     
-    private void initiateAssigneeEmailNotification(List<NcTaskPlan> ncTaskPlansFromDb, Nonconform nonconformRes, NcTypeHistDTO ncTypeHistObj, NonconformanceStatus finalStatus) {
-        if (NonconformanceStatus.WCL.equals(finalStatus) && "T".equals(ncTypeHistObj.getSendTaskEmailApproved())) {
+    private void initiateAssigneeEmailNotification(List<NcTaskPlan> ncTaskPlansFromDb, Nonconform nonconformRes, NcTypeHistDTO ncTypeHistObj) {
+        if ("T".equals(ncTypeHistObj.getSendTaskEmailApproved())) {
             ncTaskPlansFromDb.stream().filter(ncTaskPlan -> !isNullorEmpty(ncTaskPlan.getAssignTo()))
                     .collect(groupingBy(NcTaskPlan::getAssignTo)).forEach((assignTo, ncTaskPlanGroup) -> {
                 List<String> taskCodeList = new ArrayList<>();
                 for (NcTaskPlan ncTaskPlan : ncTaskPlanGroup) {
                     taskCodeList.add(ncTaskPlan.getTaskCode());
                 }
-                try {
-                    notificationTemplateService.writeEmailRecordForNc(nonconformRes, ncTypeHistObj.getNotiTempltApproved(), null, false,
-                            assignTo, "", false, false, false, taskCodeList);
-                } catch (Exception ex) {
-                    java.util.logging.Logger.getLogger(NonconformanceService.class.getName()).log(Level.SEVERE, null, ex);
-                }
+                notificationTemplateService.sendSingleTaskPlanEmailForNc(nonconformRes, ncTypeHistObj.getNotiTempltApproved(), assignTo, taskCodeList);
             });
         }
         
-        if (NonconformanceStatus.WCL.equals(finalStatus) && "T".equals(ncTypeHistObj.getSendTaskEmailPrior())) {
+        if ("T".equals(ncTypeHistObj.getSendTaskEmailPrior())) {
             ncTaskPlansFromDb.sort(Comparator.comparing(NcTaskPlan::getTaskSequence));
             NcTaskPlan firstNcTaskPlan = ncTaskPlansFromDb.stream()
                     .filter(ncTaskPlan -> !isNullorEmpty(ncTaskPlan.getAssignTo()))
@@ -4518,12 +4515,7 @@ public class NonconformanceService {
             if (firstNcTaskPlan != null) {
                 List<String> taskCodeList = new ArrayList<>();
                 taskCodeList.add(firstNcTaskPlan.getTaskCode());
-                try {
-                    notificationTemplateService.writeEmailRecordForNc(nonconformRes, ncTypeHistObj.getNotiTempltTaskCompleted(), null, false,
-                            firstNcTaskPlan.getAssignTo(), "", false, false, false, taskCodeList);
-                } catch (Exception ex) {
-                    java.util.logging.Logger.getLogger(NonconformanceService.class.getName()).log(Level.SEVERE, null, ex);
-                }
+                notificationTemplateService.sendSingleTaskPlanEmailForNc(nonconformRes, ncTypeHistObj.getNotiTempltTaskCompleted(), firstNcTaskPlan.getAssignTo(), taskCodeList);
             }
         }
     }

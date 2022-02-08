@@ -1,4 +1,4 @@
-// LINT_TAG 2BB5759262D1CEC03DBE06D36306EF2199D6411060F7977A8AA01BB0140ECD4D
+// LINT_TAG E68477269C6528B018EDE98C0691B02DC7B92B280E13C3AD548429EC0E1579F0
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -111,6 +111,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import java.util.logging.Level;
 import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -636,6 +637,16 @@ public class NotificationTemplateService {
             }
         }
         return res;
+    }
+
+    public void sendSingleTaskPlanEmailForNc(Nonconform ncRecord, String notifiTemplate, String assignTo, List<String> taskCodeList) {
+        try {
+            writeEmailRecordForNc(ncRecord, notifiTemplate, null, false,
+                    assignTo, null, false, false, false, taskCodeList);
+        } catch (Exception ex) {
+            java.util.logging.Logger.getLogger(NotificationTemplateService.class.getName()).log(Level.SEVERE,
+                    String.format("Email not sent: NC record (%s) , Task Codes (%s)", ncRecord.getNcsn(), String.join(",", taskCodeList)), ex);
+        }
     }
 
     public boolean writeEmailRecordForNc(Session session, Nonconform ncRecord, String templateDescription,
