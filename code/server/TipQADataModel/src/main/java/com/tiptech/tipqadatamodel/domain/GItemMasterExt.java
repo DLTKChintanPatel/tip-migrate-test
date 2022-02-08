@@ -1,4 +1,4 @@
-// LINT_TAG EEF01B435D90A373D655B63E0C7D0358681E71C8DFDAC165E2318B4ABD65E44C
+// LINT_TAG E568866307ED9223A9F3E4C3249C161C5F3803A7EC34DB554967EBB66903DCF5
 package com.tiptech.tipqadatamodel.domain;
 
 public class GItemMasterExt extends DomainBase {
@@ -30,6 +30,8 @@ public class GItemMasterExt extends DomainBase {
     private String availableForMtbfReporting;
     private Long matHandlingLifeMinutes;
     private Long matHandlingLifeWarnMinutes;
+    private String autoGenSnWorkOrder;
+    private String woSnSuffPattern;
 
     public String getAvailableForMtbfReporting() {
         return availableForMtbfReporting;
@@ -249,6 +251,22 @@ public class GItemMasterExt extends DomainBase {
 
     public void setMatHandlingLifeWarnMinutes(Long matHandlingLifeWarnMinutes) {
         this.matHandlingLifeWarnMinutes = matHandlingLifeWarnMinutes;
+    }
+
+    public String getAutoGenSnWorkOrder() {
+        return autoGenSnWorkOrder;
+    }
+
+    public void setAutoGenSnWorkOrder(String autoGenSnWorkOrder) {
+        this.autoGenSnWorkOrder = autoGenSnWorkOrder;
+    }
+
+    public String getWoSnSuffPattern() {
+        return woSnSuffPattern;
+    }
+
+    public void setWoSnSuffPattern(String woSnSuffPattern) {
+        this.woSnSuffPattern = woSnSuffPattern;
     }
 
     @Override

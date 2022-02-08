@@ -1,4 +1,4 @@
-// LINT_TAG 1F64FFE5EA0BEE6797B483F50CC2BD4E5CB29DA0BECBC28C10318C9647E206F8
+// LINT_TAG B1813188CF50B06AFA38ACAEEF767BFAA89100C29568B6686EA85E4A184979C8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1357,6 +1357,10 @@ public class InterfaceToTipQaDataService {
                 }
 
                 applyOverwriteSettings(logId, agentInfo, stgBomlower,snBomLower, newLowerRecord, new HashMap<>(), lowerPropertiesToSkip);
+                if (isNullorEmpty(snBomLower.getLlMakeBuy())) {
+                    snBomLower.setLlMakeBuy(stgBomDAO.getMakeBuyValue(itemMasterForBom));
+                }
+
                 boolean explodeCurrentBom = shouldExplodeBom &&
                         (!isNullorEmpty(stgBomlower.getLlRefDesignator()) ||
                         "T".equalsIgnoreCase(snBomLower.getTraceBySerialNumber()));

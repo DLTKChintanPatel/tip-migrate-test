@@ -93,6 +93,16 @@
                 <comment>To calculate expiration for material handling life</comment>
             </column>
         </property>
+        <property name="autoGenSnWorkOrder" type="string">
+            <column name="AUTO_GEN_SN_WORK_ORDER" length="1" default="'F'">
+                <comment>Sn generation based of work order</comment>
+            </column>
+        </property>
+        <property name="woSnSuffPattern" type="string">
+            <column name="WO_SN_SUFF_PATTERN" length="20">
+                <comment>Sn pattern based of work order</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>
