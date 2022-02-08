@@ -1,4 +1,4 @@
-// LINT_TAG 818602D1F1E512E8D14338572B42474DE3C16E5EEBB25B06960FB013ADBF51AD
+// LINT_TAG 9ABA2EBA936361CAA55EC27A6AE55CECFC4DDC7FAECF2BDDF46D821E6009C98C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7143,7 +7143,7 @@ class ShopFloorExecutionController extends ComponentController {
                     break;
                 }
                 case 'recordAsset': {
-                    if(customElement.assetInputType === 'undefined') {
+                    if (customElement.assetInputType === 'undefined') {
                         this.customElementData[customElement.elementId] = dataFromDb.textValue;
                     }
                     if (this.recordAssetSavedData && this.recordAssetSavedData.length > 0) {
@@ -7961,7 +7961,7 @@ class ShopFloorExecutionController extends ComponentController {
                         }
                         case 'recordAsset': {
                             elements[0].addedToCustomDTO = false;
-                            if(element.assetInputType === 'undefined') {
+                            if (element.assetInputType === 'undefined') {
                                 data.textValue = this.customElementData[key];
                             } else if (!this.isNullOrEmpty(fullKey)) {
                                 let recordAssetCustData = {
@@ -14840,7 +14840,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     formKeyForRecordAssetDataSegment(elementId, groupNo, assetInputType) {
-        if(assetInputType === 'undefined') {
+        if (assetInputType === 'undefined') {
             return elementId;
         }
         let key = {
