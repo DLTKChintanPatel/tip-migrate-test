@@ -1,4 +1,4 @@
-// LINT_TAG D2E5373BE3BD7DB1298EDFB79D4838E73AFC15849CA21F92A2C333BA11D25BD6
+// LINT_TAG FB95A3D0170F728F8BD3E20D5922A2CEF630D5A4BD0D0B0A634F8A52665632D7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2018,20 +2018,44 @@ public class CommonCodeMaintService {
 
         return response;
     }
+    
+    public boolean defectSaveOrUpdateNeeded(DefectCodeUpdateRequestDTO request, DefectCodeUpdateResponseDTO response) {
+        boolean saveOrUpdateNeeded = true;
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<GDefectCodes> defectCodes = defectCodesDAO.getDefectCodeList(request.getDefectRecord().getDefectCode(), "", businessUnits);
+        if(!defectCodes.isEmpty() && request.isIsNew() == true) {
+            for (GDefectCodes defectCode : defectCodes) {
+                if (defectCode.getBusinessUnit().equals(request.getBusinessUnit())) {
+                    response.setMessage("DUPLICATE_RECORD_IN_SAME_BU");
+                    saveOrUpdateNeeded = false;
+                    break;
+                } else if ("A".equals(defectCode.getRStatus())) {
+                    response.setMessage("DUPLICATE_RECORD_IN_OTHER_BU");
+                    saveOrUpdateNeeded = false;
+                    break;
+                }
+            }
+        } else if (!defectCodes.isEmpty() && request.isReactivating() == true) {
+            List<GDefectCodes> activeDefectCodes = defectCodesDAO.getDefectCodeList(request.getDefectRecord().getDefectCode(), "A", businessUnits);
+            if (!activeDefectCodes.isEmpty()) {
+                response.setMessage("DUPLICATE_ACTIVE_RECORD");
+                saveOrUpdateNeeded = false; 
+            }
+        }
+        
+        return saveOrUpdateNeeded;
+    }
 
     public DefectCodeUpdateResponseDTO updateSaveDefectCode(DefectCodeUpdateRequestDTO request) throws Exception {
         DefectCodeUpdateResponseDTO response = new DefectCodeUpdateResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        GDefectCodes defectCode = defectCodesDAO.getDefectCode(request.getDefectRecord().getDefectCode(), businessUnits);
-        if(defectCode != null && request.isIsNew() == true) {
-            response.setMessage("DUPLICATE_DEFECT_CODE");
-        } else if (!request.isIsNew() && !"A".equals(request.getDefectRecord().getRStatus()) && "0".equals(request.getDefectRecord().getDefectCode())) {
+        
+        if (!request.isIsNew() && !request.isReactivating() && !"A".equals(request.getDefectRecord().getRStatus()) && "0".equals(request.getDefectRecord().getDefectCode())) {
             response.setMessage("DELETING_DEFECT_CODE_ZERO_IS_NOT_ALLOWED");
-        } else {
+        } else if ((!request.isIsNew() && !request.isReactivating()) || defectSaveOrUpdateNeeded(request, response)) {
             request.getDefectRecord().setDateRevised(dateUtils.getCurrentUTCDate());
             request.getDefectRecord().setRevisedBy(userInfo.getLoginId());
             defectCodesDAO.updateSaveDefectCode(request.getDefectRecord(), request.isIsNew());
-            response.setDefectRecord(defectCodesDAO.getDefectCode(request.getDefectRecord().getDefectCode(), businessUnits));
+            response.setDefectRecord(defectCodesDAO.getDefectCodeList(request.getDefectRecord().getDefectCode(), "", Arrays.asList(request.getBusinessUnit())).get(0));
         }
         return response;
     }
