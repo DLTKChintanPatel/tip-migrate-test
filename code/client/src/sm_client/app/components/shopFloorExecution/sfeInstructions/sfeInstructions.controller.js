@@ -1,4 +1,4 @@
-// LINT_TAG F2694A872354F8FE6965B810E7385E45FB771C4B64A7F0D8FA2D784267CBB3AC
+// LINT_TAG 52036B4EB1E2F917551AA1ADA54E4F1E7BE0018FF794236B5BF95B142EC46306
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -1235,6 +1235,10 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                             break;
                         }
                         case 'recordAsset': {
+                            if (element.assetInputType == 'undefined') {
+                                data.textValue = this.customElementInstData[key];
+                                break;
+                            }
                             if (!this.isNullOrEmpty(fullKey)) {
                                 let recordAssetCustData = {
                                     "groupNo":    fullKey.groupNo,
@@ -1253,8 +1257,6 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                                         correspondingElem.recordAssetData.push(recordAssetCustData);
                                     }
                                 }
-                            } else {
-                                data.textValue = this.customElementInstData[key];
                             }
                             break;
                         }

@@ -1,4 +1,4 @@
-// LINT_TAG F40413DCFE2177B18E6CEF59211AAD4C87CA07FD074A97EDAFB7FFB3DA266762
+// LINT_TAG 39B6D3952247FF53FFA21A2ED8195544C1FE7E3277A498DDD0E19FB23E841060
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -1719,7 +1719,11 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
 
     prepareSubElementsForRecordAsset(elementToView) {
         let subElements = [];
-        if (this.domain.recordAssetGroupsGridData && this.domain.recordAssetGroupsGridData.length > 0) {
+        if (this.segmentRecord.assetInputType == 'undefined') {
+            let elem = angular.copy(elementToView);
+            elem.required = this.segmentRecord.required == 'T';
+            subElements.push(elem);
+        } else if (this.domain.recordAssetGroupsGridData && this.domain.recordAssetGroupsGridData.length > 0) {
             let groupNames = [];
             let groupsToShow = [];
             this.domain.recordAssetGroupsGridData.forEach(record => {
@@ -1742,10 +1746,6 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                 elem.id = elementToView.id + '-' + i;
                 subElements.push(elem);
             }
-        } else if (this.segmentRecord.assetInputType == 'undefined') {
-            let elem = angular.copy(elementToView);
-            elem.required = this.segmentRecord.required == 'T';
-            subElements.push(elem);
         }
         elementToView.subElements = subElements;
     }

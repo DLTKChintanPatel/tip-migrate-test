@@ -1221,7 +1221,7 @@
 	<br>
 	<span ng-repeat="subElement in vm.element.subElements">
 		<span ng-if="vm.element.updateElement && vm.element.assetInputType == 'undefined'" class="req-span">
-			<input type="checkbox" ng-disabled="m.element.isRequiredCheckboxDisabled" ng-model="vm.element.isRequired" />
+			<input type="checkbox" ng-disabled="vm.element.isRequiredCheckboxDisabled" ng-model="vm.element.isRequired" />
 			<label>{{vm.lang.REQUIRED}}</label>
 		</span>
 		<span>
