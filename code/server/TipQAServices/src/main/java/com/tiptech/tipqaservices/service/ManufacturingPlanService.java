@@ -2833,6 +2833,8 @@ public class ManufacturingPlanService {
                         session.saveOrUpdate(newRecord);
                     }
                 } else if("INSTRUCTIONS".equals(request.getPlanItem())) {
+                    SnSpecInstructions snInstruction = snSpecInstDAO.getSpecificInstructionDetails(request.getSpecInstSn(), request.getBusinessUnit(), session);
+                    response.setSnSpecInstructionsResponse(snInstruction);
                     GManufacturingChangeRecord changeRecord = updateChangeEventForAll(
                             session,
                             request.getPlanNumber(),

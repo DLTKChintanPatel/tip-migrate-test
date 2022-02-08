@@ -1,4 +1,4 @@
-// LINT_TAG 496E931D6AD9B54BC8A75152E24D615B750622A573651B49602CCA2959059D77
+// LINT_TAG ECDACB5DA5B3480BA07566829F5A8E683A20486880C391C671F5F7F16A0260BF
 package com.tiptech.tipqadatamodel.dto;
 
 public class BaseReportDTO {
@@ -9,6 +9,7 @@ public class BaseReportDTO {
     private String emailClass;
     private String businessUnit;
     private String messageType;
+    private String emailFrom;
 
     // until we get a way to dynamically create objects import all dtos used by this method
     private AmProcessReportDTO amProcessReport;
@@ -120,5 +121,13 @@ public class BaseReportDTO {
 
     public void setMessageType(String messageType) {
         this.messageType = messageType;
+    }
+
+    public String getEmailFrom() {
+        return emailFrom;
+    }
+
+    public void setEmailFrom(String emailFrom) {
+        this.emailFrom = emailFrom;
     }
 }
