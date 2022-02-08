@@ -1,4 +1,4 @@
-// LINT_TAG 420FCCB1B73BDEA81AB40B949F5A075AE15D8573CC296911E444D2141F3B275E
+// LINT_TAG 3D77F4590BEEFC88D965265D44C7ABDF06F7BAEF9DB072131D20BDAFE45CF79A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6422,36 +6422,56 @@ public class CommonCodeMaintService {
         response.setCriteriaStatusList(gOperationStatusDAO.getCriteriaStatusList(request.getCriteriaStatus(), request.getrStatus(), businessUnits));
         return response;
     }
+    
+    public boolean statusSaveOrUpdateNeeded(CriteriaStatusUpdateRequestDTO request, CriteriaStatusUpdateResponseDTO response) {
+        boolean saveOrUpdateNeeded = true;
+        Session session = sessionFactory.getCurrentSession();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(session, request.getBusinessUnit());
+        List<GOperationStatus> operationStatusList = gOperationStatusDAO.getCriteriaStatusList(session, request.getCriteriaStatus().getStatusCode(), businessUnits, "");
+        if (!operationStatusList.isEmpty()) {
+            for (GOperationStatus operationStatus : operationStatusList) {
+                if (operationStatus.getBusinessUnit().equals(request.getBusinessUnit())) {
+                    response.setMessage("DUPLICATE_RECORD_IN_SAME_BU");
+                    saveOrUpdateNeeded = false;
+                    break;
+                } else if ("A".equals(operationStatus.getRStatus())){
+                    response.setMessage("DUPLICATE_RECORD_IN_OTHER_BU");
+                    saveOrUpdateNeeded = false;
+                    break;
+                }
+            }
+        }
+        
+        return saveOrUpdateNeeded;
+    }
 
     @Transactional
     public CriteriaStatusUpdateResponseDTO updateSaveCriteriaStatus(CriteriaStatusUpdateRequestDTO request) throws Exception {
         CriteriaStatusUpdateResponseDTO response = new CriteriaStatusUpdateResponseDTO();
-
         Session session = sessionFactory.getCurrentSession();
+        
+        if (request.isIsNew() != true || statusSaveOrUpdateNeeded(request, response) == true) {
+            GOperationStatus operationStatus = new GOperationStatus();
+            if(request.isIsNew()) {
+                operationStatus.setRevision(0);
+                operationStatus.setRStatus("A");
+                operationStatus.setBusinessUnit(request.getBusinessUnit());
+            } else {
+                operationStatus = gOperationStatusDAO.getCriteriaStatusList(session, request.getCriteriaStatus().getStatusCode(), Arrays.asList(request.getBusinessUnit()), "").get(0);
+            }
 
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(session, request.getBusinessUnit());
-        GOperationStatus operationStatus = gOperationStatusDAO.getCriteriaStatus(session, request.getCriteriaStatus().getStatusCode(), businessUnits);
-        if(operationStatus != null && request.isIsNew()) {
-            response.setMessage("DUPLICATE_CRITERIA_STATUS");
-            return response;
+            String[] exclude = { "gOperationStatusPk", "revision", "rStatus", "RStatus", "rstatus", "whoModified", "dateModified", "businessUnit" };
+            copyProperties(request.getCriteriaStatus(), operationStatus, exclude);
+
+            operationStatus.setDateModified(utilDAO.getCurrentUTCDate());
+            String whoModified = userInfo.getLoginId();
+            operationStatus.setWhoModified(whoModified);
+            operationStatus.setRevision(operationStatus.getRevision() + 1L);
+
+            gOperationStatusDAO.saveCriteriaStatus(session, operationStatus);
+
+            response.setCriteriaStatus(operationStatus);
         }
-        if(request.isIsNew()) {
-            operationStatus = new GOperationStatus();
-            operationStatus.setRevision(0);
-            operationStatus.setRStatus("A");
-            operationStatus.setBusinessUnit(request.getBusinessUnit());
-        }
-
-        String[] exclude = { "gOperationStatusPk", "revision", "rStatus", "RStatus", "rstatus", "whoModified", "dateModified", "businessUnit" };
-        copyProperties(request.getCriteriaStatus(), operationStatus, exclude);
-
-        operationStatus.setDateModified(utilDAO.getCurrentUTCDate());
-        operationStatus.setWhoModified(userInfo.getLoginId());
-        operationStatus.setRevision(operationStatus.getRevision() + 1L);
-
-        gOperationStatusDAO.saveCriteriaStatus(session, operationStatus);
-
-        response.setCriteriaStatus(operationStatus);
 
         return response;
     }
@@ -6462,10 +6482,43 @@ public class CommonCodeMaintService {
         response.setCriteriaStatusHist(gOperationStatusDAO.getCriteriaStatusHist(req.getStatusCode(), businessUnits));
         return response;
     }
+    
+    public boolean statusReactivateNeeded(CriteriaStatusDeleteOrReactivateRequestDTO request, BaseDTO response, GOperationStatus record) {
+        boolean saveNeeded = true;
 
+        if("A".equals(record.getRStatus())) {
+            record.setRStatus("I");
+        } else {
+            List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+            List<GOperationStatus> operationCodes = gOperationStatusDAO.getCriteriaStatusList(request.getCriteriaStatus().getStatusCode(), businessUnits, "A");
+            if (!operationCodes.isEmpty()) {
+                response.setMessage("DUPLICATE_ACTIVE_RECORD");
+                saveNeeded = false;
+            } else {
+                record.setRStatus("A");
+            }
+        }
+        
+        return saveNeeded;
+    }
+
+    @Transactional
     public BaseDTO deleteOrReactivateCriteriaStatus(CriteriaStatusDeleteOrReactivateRequestDTO request) {
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        return gOperationStatusDAO.deleteOrReactivateCriteriaStatus(request, businessUnits);
+        BaseDTO response = new BaseDTO();
+        Session session = sessionFactory.getCurrentSession();
+        GOperationStatus record = gOperationStatusDAO.getCriteriaStatusList(request.getCriteriaStatus().getStatusCode(), Arrays.asList(request.getBusinessUnit()), "").get(0);
+
+        if (record != null) {
+            if (statusReactivateNeeded(request, response, record) == true) {
+                record.setDateModified(dateUtils.getCurrentUTCDate());
+                record.setWhoModified(userInfo.getLoginId());
+                session.update(record);
+            }
+        } else {
+            response.setMessage("CRITERIA_STATUS_NOT_FOUND");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
     }
 
     public ClassCodeListResponseDTO getClassCodeList(ClassCodeListRequestDTO request) throws Exception {
