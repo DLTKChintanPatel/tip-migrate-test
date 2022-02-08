@@ -1,4 +1,4 @@
-// LINT_TAG 2883AE7F5C832E70B10FC905D1BD2E02948AD5D42B4E1AFB0F8CDE3DA1F37FE8
+// LINT_TAG E123DB5EEB087755BD8BE04ACE70F5618FD7765727C094E9510CCB75F22599F9
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -854,7 +854,7 @@ class SFEClockController extends ComponentController {
         this.loginid = "";
         this.password = "";
         this.loginAuthenticated = "";
-        this.canClockOffAnyUser = this.pagescope.sfePwadmin.allowClockOffOtherUser == 'T';
+        this.canClockOffAnyUser = this.sfeDomain.sfePwAdmin.allowClockOffOtherUser == 'T';
         if (this.isForExternalDataSend) {
             this.populateChargeTypeList();
             let params = {
@@ -903,7 +903,7 @@ class SFEClockController extends ComponentController {
                     "operationCode":             this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationCode,
                     "stepOrder":                 this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrder ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrder : 0,
                     "stepOrderSub":              this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrderSub ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrderSub : null,
-                    "allowViewAllWorkOrderTime": this.pagescope.sfePwadmin.allowViewAllWorkOrderTime,
+                    "allowViewAllWorkOrderTime": this.sfeDomain.sfePwAdmin.allowViewAllWorkOrderTime,
                     "loginId":                   this.userData.loginId
                 };
 
