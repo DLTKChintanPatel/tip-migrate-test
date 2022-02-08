@@ -796,10 +796,10 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                     <actionList>
                         <copyFile>
                             <destination>${installDir}\config_backup\</destination>
-                            <origin>${installDir}\apache-tomcat\webapps\system.properties</origin>
+                            <origin>${installDir}\apache-tomcat\webapps\TipQAWebMisc\</origin>
                             <ruleList>
                                 <fileExists>
-                                    <path>${installDir}\apache-tomcat\webapps\system.properties</path>
+                                    <path>${installDir}\apache-tomcat\webapps\TipQAWebMisc\</path>
                                 </fileExists>
                             </ruleList>
                         </copyFile>
@@ -2531,6 +2531,15 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                     <ruleList>
                         <fileExists>
                             <path>${installDir}\config_backup\system.properties</path>
+                        </fileExists>
+                    </ruleList>
+                </copyFile>
+                <copyFile>
+                    <destination>${installDir}\apache-tomcat\webapps\</destination>
+                    <origin>${installDir}\config_backup\TipQAWebMisc</origin>
+                    <ruleList>
+                        <fileExists>
+                            <path>${installDir}\config_backup\TipQAWebMisc\</path>
                         </fileExists>
                     </ruleList>
                 </copyFile>
