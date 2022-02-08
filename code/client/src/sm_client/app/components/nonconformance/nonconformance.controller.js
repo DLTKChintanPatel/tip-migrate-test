@@ -1,4 +1,4 @@
-// LINT_TAG 27F54A903363191A9AB0B9D6C019B853E83A273B51B248D9E4041BBE74427F4E
+// LINT_TAG F6D2619E43C63688D205E1B90738C86E2A031221C8BA1DDC15E1C9C449F0F212
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -258,14 +258,15 @@ class NonconformanceController extends ComponentController {
 
     canSupEmail() {
         let res = false;
-
-        if (this.domain.pwAdmin && this.domain.pwAdmin.allowMassEmail === 'T' &&
-                this.ncProcessReport && this.ncProcessReport.ncEnableSupEmailDest === 'T' &&
-                this.processReport && this.processReport.reportOption === "selectedNc" &&
-                this.sameSupplierRecordsSelected())  {
-            res = true;
-        } else if (this.processReport) {
-            this.processReport.useEmail = false;
+        if (this.processReport) {
+            if (this.domain.pwAdmin && this.domain.pwAdmin.allowMassEmail === 'T' &&
+                    this.ncProcessReport && this.ncProcessReport.ncEnableSupEmailDest === 'T' &&
+                    this.processReport && this.processReport.reportOption === "selectedNc" &&
+                    this.checkMultipleRecordsWithSameSupplierSelected())  {
+                res = true;
+            } else {
+                this.processReport.useEmail = false;
+            }
         }
         return res;
     }
@@ -5415,7 +5416,7 @@ class NonconformanceController extends ComponentController {
         }
     }
 
-    sameSupplierRecordsSelected() {
+    checkMultipleRecordsWithSameSupplierSelected() {
         return this.domain.allSelectedListRows.length > 1 &&
             !this.domain.allSelectedListRows.some(record =>
                 record.ncSupplier != this.domain.allSelectedListRows[0].ncSupplier

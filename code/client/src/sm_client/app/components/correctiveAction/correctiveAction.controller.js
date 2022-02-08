@@ -1,4 +1,4 @@
-// LINT_TAG 438DC7BA2F670B5EFBBBEFF7A0C0A225226A6247A3CE022E4C216883DDFF0BE7
+// LINT_TAG 58DCE8CA217D75D3ED2BEC3D61BE2DF5EAEF1A07651F429E2C80533E9CDF7B2C
 import * as dx from 'DevExpress/dist/js/dx.all';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -289,13 +289,15 @@ class CorrectiveActionController extends ComponentController {
 
     useSupEmailDisable() {
         let result = true;
-        if (this.domain.caPwadmin && this.domain.caPwadmin.allowMassEmail === 'T' &&
-                this.caProcessReport && this.caProcessReport.caEnableSupEmailDest === 'T' &&
-                this.processReport && this.processReport.reportOption === "selectedCa" &&
-                this.sameSupplierRecordsSelected())  {
-            result = false;
-        } else if (this.processReport) {
-            this.processReport.useEmail = false;
+        if (this.processReport) {
+            if (this.domain.caPwadmin && this.domain.caPwadmin.allowMassEmail === 'T' &&
+                    this.caProcessReport && this.caProcessReport.caEnableSupEmailDest === 'T' &&
+                     this.processReport.reportOption === "selectedCa" &&
+                    this.checkMultipleRecordsWithSameSupplierSelected())  {
+                result = false;
+            } else {
+                this.processReport.useEmail = false;
+            }
         }
         return result;
     }
@@ -2796,7 +2798,7 @@ class CorrectiveActionController extends ComponentController {
         document.body.removeChild(textArea);
     }
 
-    sameSupplierRecordsSelected() {
+    checkMultipleRecordsWithSameSupplierSelected() {
         return this.domain.allSelectedListRows.length > 1 &&
             !this.domain.allSelectedListRows.some(record =>
                 record.caSupplier != this.domain.allSelectedListRows[0].caSupplier
