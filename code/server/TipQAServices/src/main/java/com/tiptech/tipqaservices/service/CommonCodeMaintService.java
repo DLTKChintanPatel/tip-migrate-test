@@ -1,4 +1,4 @@
-// LINT_TAG FB95A3D0170F728F8BD3E20D5922A2CEF630D5A4BD0D0B0A634F8A52665632D7
+// LINT_TAG 420FCCB1B73BDEA81AB40B949F5A075AE15D8573CC296911E444D2141F3B275E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2074,20 +2074,43 @@ public class CommonCodeMaintService {
         }
         return response;
     }
+    
+    public boolean defectLocationSaveOrUpdateNeeded(DefectLocationUpdateRequestDTO request, DefectLocationUpdateResponseDTO response) {
+        boolean saveorUpdateneeded = true;
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<GDefectLocation> defectLocations = defectLocationDAO.getGDefectLocationList(Arrays.asList(request.getDefectRecord().getDefectLocation()), businessUnits, "");
+        if(!defectLocations.isEmpty() && request.isIsNew() == true) {
+            for (GDefectLocation defectLocation : defectLocations) {
+                if (defectLocation.getBusinessUnit().equals(request.getBusinessUnit())) {
+                    response.setMessage("DUPLICATE_RECORD_IN_SAME_BU");
+                    saveorUpdateneeded = false;
+                    break;
+                } else if ("A".equals(defectLocation.getRStatus())) {
+                    response.setMessage("DUPLICATE_RECORD_IN_OTHER_BU");
+                    saveorUpdateneeded = false;
+                    break;
+                }
+            }
+        } else if (!defectLocations.isEmpty() && request.isReactivating() == true) {
+            List<GDefectLocation> activeDefectLocations = defectLocationDAO.getGDefectLocationList(Arrays.asList(request.getDefectRecord().getDefectLocation()), businessUnits, "A");
+            if (!activeDefectLocations.isEmpty()) {
+                response.setMessage("DUPLICATE_ACTIVE_RECORD");
+                saveorUpdateneeded = false;
+            }
+        }
+        
+        return saveorUpdateneeded;
+    }
 
     public DefectLocationUpdateResponseDTO updateSaveDefectLocation(DefectLocationUpdateRequestDTO request) throws Exception {
         DefectLocationUpdateResponseDTO response = new DefectLocationUpdateResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        GDefectLocation defectLocation = defectLocationDAO.getDefectLocation(businessUnits, request.getDefectRecord().getDefectLocation());
-        if(defectLocation != null && request.isIsNew() == true) {
-            response.setMessage("DUPLICATE_DEFECT_LOCATION");
-        } else {
+        if((!request.isIsNew() && !request.isReactivating()) || defectLocationSaveOrUpdateNeeded(request, response) ) {
             if(request.getDefectRecord() != null) {
                 request.getDefectRecord().setDateRevised(dateUtils.getCurrentUTCDate());
                 request.getDefectRecord().setRevisedBy(userInfo.getLoginId());
             }
             defectLocationDAO.updateSaveDefectLocation(request.getDefectRecord(), request.isIsNew());
-            response.setDefectRecord(defectLocationDAO.getDefectLocation(businessUnits, request.getDefectRecord().getDefectLocation()));
+            response.setDefectRecord(defectLocationDAO.getDefectLocation(request.getBusinessUnit(), request.getDefectRecord().getDefectLocation()));
         }
         return response;
     }

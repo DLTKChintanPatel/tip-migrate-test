@@ -1,4 +1,4 @@
-// LINT_TAG B0CB2C68E4227900D2F69D7ED8529743AE1C48DB8578C369D4737881E165E93B
+// LINT_TAG 6CEBF938136845BD315A2815E564C50A34E9286B99EE8C7BDDC51B3B3132DF98
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -76,8 +76,10 @@ public class DefectCodesDAO extends BaseDAO {
         if ("NC".equals(moduleType)) {
             cr.add(Restrictions.eq("appliesToNc", "T"));
         }
+        List<GDefectCodes> defectCodes = cr.list();
+        GDefectCodes result = !defectCodes.isEmpty() ? defectCodes.get(0) : new GDefectCodes();
         
-        return (GDefectCodes) cr.uniqueResult();
+        return result;
     }
     
     @Transactional
@@ -386,7 +388,10 @@ public class DefectCodesDAO extends BaseDAO {
         Criteria cr = session.createCriteria(GDefectCodes.class);
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("defectCode", defectCode));
-        return (GDefectCodes) cr.uniqueResult();
+        cr.add(Restrictions.eq("RStatus", "A"));
+        List<GDefectCodes> defectCodes = cr.list();
+        GDefectCodes result = !defectCodes.isEmpty() ? defectCodes.get(0) : new GDefectCodes();
+        return result;
     }
     
     public void updateSaveDefectCode(GDefectCodes defectCode, Boolean isNewRecord) throws Exception{
@@ -419,6 +424,18 @@ public class DefectCodesDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(BaseDAO.ConditionType.IN, "defectCode", defectCodes));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        List<GDefectCodes> defectCodesList = queryList(GDefectCodes.class, conditions);
+        return defectCodesList;
+    }
+
+    public List<GDefectCodes> getDefectCodeList(String defectCode, String rStatus, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "defectCode", defectCode));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        if(!isNullorEmpty(rStatus)){
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rStatus));
+        }
+        
         List<GDefectCodes> defectCodesList = queryList(GDefectCodes.class, conditions);
         return defectCodesList;
     }
