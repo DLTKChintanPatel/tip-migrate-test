@@ -1,4 +1,4 @@
-// LINT_TAG C20B2AD74ACE35D280F831E64134BDC07D71AF12C7EEFA84DBB1604D9A84C58E
+// LINT_TAG B45885DF202AA7F12F8B0A887B65B33E2F466B1007BCB521E80CE93B6E48B222
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1932,7 +1932,8 @@ public class TCMInventoryMasterService {
         System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
         String split[] = label.getInventoryItemNumber().split("/");
-        reportService.exportToPdf(jasperPrint, response,  split[0] + "_" + split[1] + ".pdf");
+        String fileName = reportService.removeSpecialCharacters(split[0] + "_" + split[1]);
+        reportService.exportToPdf(jasperPrint, response,  fileName + ".pdf");
         return response;
     }
     
@@ -2043,7 +2044,8 @@ public class TCMInventoryMasterService {
         System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
 
         String split[] = inventoryNumber.split("/");
-        reportService.exportToPdf(reportList, response,  split[0] + "_" + split[1] + ".pdf");
+        String fileName = reportService.removeSpecialCharacters(split[0] + "_" + split[1]);
+        reportService.exportToPdf(reportList, response,  fileName + ".pdf");
         return response;
     }
 
