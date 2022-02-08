@@ -1,3 +1,4 @@
+// LINT_TAG 9474DE426DB56DA93139878BA6B2AA8359AE9EB6BC40F4397FD0E47E2FD34394
 
 'use strict';
 
@@ -28,7 +29,7 @@ class SfeLoginIdRelationController extends ApprovalGroupController {
         this.selectedRelationIndex = 0;
         let self = this;
 
-        $scope.$on('RECORD_CHANGED', function(event, arg) {
+        $scope.$on('RECORD_CHANGED', function() {
             if (self.domain.currentSelectedRecord) {
                 self.gridDataCopyBeforeInserting = null;
                 self.loadSfeLoginIdRelationGridData();
@@ -36,7 +37,7 @@ class SfeLoginIdRelationController extends ApprovalGroupController {
             self.relationDataEdited = false;
         });
 
-        $scope.$on('$stateChangeStart', function(event, toState, toParams, fromState, fromParams) {
+        $scope.$on('$stateChangeStart', function(event) {
             if (self.relationDataEdited) {
                 event.preventDefault();
                 self.messageDialogBoxService.show(self.getVariMessage("SAVE_DATA_WARNING"), self.enums.MESSAGE_DIALOG_BOX.OK);
@@ -61,7 +62,9 @@ class SfeLoginIdRelationController extends ApprovalGroupController {
                         this.sfeLoginIdRelationGridData = [];
                     }
                     this.gridDataCopyBeforeInserting = angular.copy(this.sfeLoginIdRelationGridData);
-                    getGridInstance(this.gridListContainer).refresh();
+                    if (getGridInstance(this.gridListContainer)) {
+                        getGridInstance(this.gridListContainer).refresh();
+                    }
                 }
             });
         } else {

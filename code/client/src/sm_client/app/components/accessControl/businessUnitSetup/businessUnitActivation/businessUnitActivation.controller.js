@@ -1,4 +1,4 @@
-// LINT_TAG 3113C4F4503B4A390BA5EDA3BC9F0EB6FBF3403A4EBAECF52EBF441F6D767E2C
+// LINT_TAG BC69DC69920EBEEE7C9AC81FF2AC4B606B7DF3B96F28DCF54F2B67CF5AA088ED
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from '../businessUnitSetup.controller';
@@ -46,10 +46,6 @@ class BusinessUnitActivationController extends BusinessUnitSetupController {
         this.screenIsViewOnly = false;
         if (this.domain.currentBuRecord) {
             this.setScreenAcess();
-            if (!this.isNullOrUndefined(this.domain.currentBuRecord.gBusinessUnitExt)
-            && this.isNullOrEmpty(this.domain.currentBuRecord.gBusinessUnitExt.sfeActionItemEmailTemplate)) {
-                this.domain.currentBuRecord.gBusinessUnitExt.sfeActionItemEmailTemplate = this.enums.SFE_ACTION_ITEM_EMAIL_TEMPLATE;
-            }
         } else {
             this.screenIsViewOnly = true;
         }
