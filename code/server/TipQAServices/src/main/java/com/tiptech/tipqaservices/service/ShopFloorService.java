@@ -1,4 +1,4 @@
-// LINT_TAG D6D38E434F47FF7FF438F1ADF8A740389A4CA888E05FB8520EC24C3E493780E4
+// LINT_TAG 793EE99FA75251C3D2691F9CD87277D15563E5D743CE3E1F61B550866AB64C3A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4911,7 +4911,8 @@ public class ShopFloorService {
                JsonNode attributesJson = mapper.readTree(element.getAttributes());
                if(attributesJson != null) {
                    JsonNode assetInputType = attributesJson.get("assetInputType");
-                   if(!"undefined".equals(assetInputType.toString())) {
+                   EnumTypes.RECORD_ASSET_INPUT_TYPE recAssetInputType = EnumTypes.RECORD_ASSET_INPUT_TYPE.from(assetInputType.toString());
+                   if(!recAssetInputType.equals(EnumTypes.RECORD_ASSET_INPUT_TYPE.UNDEFINED)) {
                        JsonNode recordAssetGroupGrid = attributesJson.get("recordAssetGroupsGrid");
                        List<GUiAssetSpecData> assetSpecDataList = new ArrayList<>();
                        for (int i = 0; i < recordAssetGroupGrid.size(); i++) {
