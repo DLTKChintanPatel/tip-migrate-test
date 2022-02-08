@@ -61,7 +61,7 @@
 			</textField>
 			<componentElement>
 				<reportElement x="122" y="25" width="170" height="20" uuid="1a6a4982-9cd9-4119-9962-4ac893bc9f0b"/>
-				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code39 (Extended)" drawText="false" checksumRequired="false">
+				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code128" drawText="false" checksumRequired="false">
 					<jr:codeExpression><![CDATA[$F{workOrder}]]></jr:codeExpression>
 				</jr:barbecue>
 			</componentElement>
@@ -95,7 +95,7 @@
 			</textField>
 			<componentElement>
 				<reportElement x="345" y="65" width="142" height="20" uuid="eb42fc18-e06a-496f-a8c1-398d6418643e"/>
-				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code39 (Extended)" drawText="false" checksumRequired="false">
+				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code128" drawText="false" checksumRequired="false">
 					<jr:codeExpression><![CDATA[$F{partNumberAndPartRevision}]]></jr:codeExpression>
 				</jr:barbecue>
 			</componentElement>
