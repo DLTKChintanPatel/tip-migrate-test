@@ -1,4 +1,4 @@
-// LINT_TAG 5789D4AF90E5A378444434C63CE25AFB691C1278C30B7F87A71537460DF2B23C
+// LINT_TAG 2BB5759262D1CEC03DBE06D36306EF2199D6411060F7977A8AA01BB0140ECD4D
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -470,7 +470,7 @@ public class NotificationTemplateService {
             toId = ncRecord.getNcWhoResp();
         }
         if (!isNullorEmpty(toId)) {
-            response = writeEmailRecordForNc(ncRecord, templateDescription, comments, escalation, toId, "", isProcessing, false, false);
+            response = writeEmailRecordForNc(ncRecord, templateDescription, comments, escalation, toId, "", isProcessing, false, false, null);
         } else {
             emailResponse.setSupervisorNotFound(true);
             emailResponse.setSentSuccess(true);
@@ -609,14 +609,14 @@ public class NotificationTemplateService {
 
     @Transactional
     public boolean writeEmailRecordForNc(Nonconform ncRecord, String templateDescription, String comments,
-                                         boolean escalation, String toId, String ccLoginId, boolean isProcessing, boolean doNotCcAssignee, boolean forApprovalRow) throws Exception {
-        return writeEmailRecordForNc(ncRecord, templateDescription, comments, escalation, toId, ccLoginId, null, isProcessing, doNotCcAssignee, forApprovalRow);
+                                         boolean escalation, String toId, String ccLoginId, boolean isProcessing, boolean doNotCcAssignee, boolean forApprovalRow, List<String> taskCodeList) throws Exception {
+        return writeEmailRecordForNc(ncRecord, templateDescription, comments, escalation, toId, ccLoginId, null, isProcessing, doNotCcAssignee, forApprovalRow, taskCodeList);
     }
 
     @Transactional
     public boolean writeEmailRecordForNc(Nonconform ncRecord, String templateDescription, String comments,
                                          boolean escalation, String toId, String ccLoginId,
-                                         String ncTaskPlanAssignTo, boolean isProcessing, boolean doNotCcAssignee, boolean forApprovalRow) throws Exception {
+                                         String ncTaskPlanAssignTo, boolean isProcessing, boolean doNotCcAssignee, boolean forApprovalRow, List<String> taskCodeList) throws Exception {
         boolean res = false;
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -625,7 +625,7 @@ public class NotificationTemplateService {
             tx.setTimeout(1000);
 
             res = writeEmailRecordForNc(session, ncRecord, templateDescription, comments, escalation, toId, ccLoginId,
-                    ncTaskPlanAssignTo, isProcessing, doNotCcAssignee, forApprovalRow);
+                    ncTaskPlanAssignTo, isProcessing, doNotCcAssignee, forApprovalRow, taskCodeList);
 
             tx.commit();
         } catch (Exception e) {
@@ -640,14 +640,14 @@ public class NotificationTemplateService {
 
     public boolean writeEmailRecordForNc(Session session, Nonconform ncRecord, String templateDescription,
                                          String comments, boolean escalation, String toId,
-                                         String ccLoginId, boolean isProcessing, boolean doNotCcAssignee, boolean forApprovalRow) throws Exception {
+                                         String ccLoginId, boolean isProcessing, boolean doNotCcAssignee, boolean forApprovalRow, List<String> taskCodeList) throws Exception {
         return writeEmailRecordForNc(session, ncRecord, templateDescription, comments, escalation, toId, ccLoginId,
-                null, isProcessing, doNotCcAssignee, forApprovalRow);
+                null, isProcessing, doNotCcAssignee, forApprovalRow, taskCodeList);
 }
 
     public boolean writeEmailRecordForNc(Session session, Nonconform ncRecord, String templateDescription,
                                          String comments, boolean escalation, String toId, String ccLoginId,
-                                         String ncTaskPlanAssignTo, boolean isProcessing, boolean doNotCcAssignee, boolean forApprovalRow) throws Exception {
+                                         String ncTaskPlanAssignTo, boolean isProcessing, boolean doNotCcAssignee, boolean forApprovalRow, List<String> taskCodeList) throws Exception {
         boolean result = false;
         if (ncRecord != null) {
             if (templateDescription == null || templateDescription.isEmpty()) {
@@ -757,7 +757,7 @@ public class NotificationTemplateService {
             }
 
             result = sendNcEmail(session, notificationTemplate, templateDescription, escalation, ncRecord, emailOptions,
-                    rtype, ncTaskPlanAssignTo, comments, primaryLogins, ccLogins, emailByLogin, nameByLogin);
+                    rtype, ncTaskPlanAssignTo, comments, primaryLogins, ccLogins, emailByLogin, nameByLogin, taskCodeList);
 
             if (!escalation && isProcessing) {
                 GNotificationTemplate subscriberNotificationTemplate = new GNotificationTemplate();
@@ -785,7 +785,7 @@ public class NotificationTemplateService {
                 subscriberLogins.remove(userLogin);
                 result &= sendNcEmail(session, subscriberNotificationTemplate, templateDescription, escalation,
                         ncRecord, emailOptions, rtype, ncTaskPlanAssignTo, comments, subscriberLogins, new HashSet<>(),
-                        subscriberEmailByLogin, subscriberNameByLogin);
+                        subscriberEmailByLogin, subscriberNameByLogin, taskCodeList);
             }
         }
         return result;
@@ -805,7 +805,7 @@ public class NotificationTemplateService {
                                 String templateDescription, boolean escalation, Nonconform ncRecord,
                                 TEmailOptions emailOptions, String rtype, String ncTaskPlanAssignTo, String comments,
                                 Set<String> primaryLogins, Set<String> ccLogins, Map<String, String> emailByLogin,
-                                Map<String, String> nameByLogin) throws SQLException {
+                                Map<String, String> nameByLogin, List<String> taskCodeList) throws SQLException {
         logger.debug(nameByLogin);
         if (!primaryLogins.isEmpty()) {
             //Format assigned to
@@ -827,7 +827,7 @@ public class NotificationTemplateService {
             formattedWhoResp = formatWhoResp(assignedToLogin, assignedToEmailByLogin, assignedNameByLogin);
             //Format assigned to ends
 
-            populateTemplateFieldsForNC(notificationTemplate, ncRecord, comments, emailOptions, formattedWhoResp);
+            populateTemplateFieldsForNC(notificationTemplate, ncRecord, comments, emailOptions, formattedWhoResp, taskCodeList);
             //notificationTemplate.setSubject(populateFieldsForNC(notificationTemplate.getSubject(), ncRecord, true, comments, emailOptions, ncRecord.getNcWhoResp()));
 
             String sep = System.lineSeparator();
@@ -927,13 +927,13 @@ public class NotificationTemplateService {
     }
 
     private void populateTemplateFieldsForNC(GNotificationTemplate template, Nonconform ncRecord, String comments,
-                                             TEmailOptions emailOptions, String whoRespFormatted) {
+                                             TEmailOptions emailOptions, String whoRespFormatted, List<String> taskCodeList) {
         if (template != null) {
             template.setContentText(
                     populateFieldsForNC(template.getContentText(), ncRecord, false, comments, emailOptions,
-                            whoRespFormatted));
+                            whoRespFormatted, taskCodeList));
             template.setSubject(populateFieldsForNC(template.getSubject(), ncRecord, true, comments, emailOptions,
-                    whoRespFormatted));
+                    whoRespFormatted, taskCodeList));
             // to handle default notifications
             if ("SMTP_USERNAME".equals(template.getFromEmail())) {
                 template.setFromEmail(emailOptions.smtpUserName);
@@ -942,7 +942,7 @@ public class NotificationTemplateService {
     }
 
     private String populateFieldsForNC(String text, Nonconform ncRecord, boolean forSubject, String comments,
-                                       TEmailOptions emailOptions, String whoRespFormatted) {
+                                       TEmailOptions emailOptions, String whoRespFormatted, List<String> taskCodeList) {
         if (text.contains(generateKeyForFields("Record Link"))) {
             if (emailOptions.smtpHttpEmailOverrideServer != null && !emailOptions.smtpHttpEmailOverrideServer.isEmpty()) {
                 String recordLink = " <baseUrl>?state=app.nonconformance" +
@@ -974,6 +974,9 @@ public class NotificationTemplateService {
         text = text.replace(generateKeyForFields(forSubject, "Receiver Number"), sanitizeString(ncRecord.getNcRecNum()));
         text = text.replace(generateKeyForFields(forSubject, "PO Number"), sanitizeString(ncRecord.getNcPo()));
         text = text.replace(generateKeyForFields(forSubject, "Project"), sanitizeString(ncRecord.getNcProject()));
+        if (taskCodeList != null && taskCodeList.size() > 0) {
+            text = text.replace(generateKeyForFields(forSubject, "Task Code"), sanitizeString(String.join(",", taskCodeList)));
+        }
         if (!forSubject) {
             // Extra fields to support default Notifications
             text = text.replace(generateKeyForFields("NC_QTY_NC"), "" + ncRecord.getNcQtyNc());
@@ -2155,7 +2158,7 @@ public class NotificationTemplateService {
 
         if (!isNullorEmpty(toId) && !userLogin.equals(toId)) {
             response = writeEmailRecordForNc(ncRecord, templateDescription, comments, escalation, toId, "",
-                    ncTaskPlanAssignTo, false, false, false);
+                    ncTaskPlanAssignTo, false, false, false, null);
             if(toId != null && !TipUtils.isApprovalGroup(toId)) {
                 acIds = businessUnitDAO.getAcIds(toId);
             }

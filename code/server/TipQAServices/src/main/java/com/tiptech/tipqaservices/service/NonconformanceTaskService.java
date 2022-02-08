@@ -1,4 +1,4 @@
-// LINT_TAG 8C7099A4186B1909EDC1D261C1AEC7F1A74C88AB86A92B7DC962D495E25E8615
+// LINT_TAG 9E46CDFD5B38AA4D64B3B37AF06F36130BBAC5B134C58FF09DDB89A1516AA5F7
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -36,6 +36,7 @@ import org.springframework.stereotype.Service;
 
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.Date;
 import java.util.List;
 import java.util.logging.Level;
@@ -43,6 +44,7 @@ import java.util.logging.Logger;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
+import static java.util.stream.Collectors.groupingBy;
 
 @Service(value = "NonconformanceTaskService")
 @Scope("singleton")
@@ -173,7 +175,11 @@ public class NonconformanceTaskService {
                 }
             }
         }
-        boolean priorTaskCompleted = true;  //for 1st row all prior task are completed
+        boolean priorTaskCompleted = false;
+        List<NcTaskPlanDTO> selectedTaskPlansForPriorTaskCompleteEmail = new ArrayList<>();
+        List<NcTaskPlan> selectedTaskPlansForAssignedEmail = new ArrayList<>();
+        ncTaskPlans.sort(Comparator.comparing(NcTaskPlanDTO::getTaskSequence));
+        
         for(NcTaskPlanDTO ncTaskPlanDTO: ncTaskPlans){
             boolean isNew = !ncTaskPlanDTO.isIsExistInDb();
             boolean canSave = false;
@@ -189,9 +195,8 @@ public class NonconformanceTaskService {
                 //if(!isNullorEmpty(ncTaskPlanDTO.getAssignTo())) {
                 //    assignedToNewUser = true;
                 //}
-                if("T".equals(ncTaskPlan.getTaskComplete())) {
-                    taskPlanCompleted = true;
-                }
+
+                taskPlanCompleted = isTaskPlanCompleted(ncTaskPlanDTO);
             }else{
                 NcTaskPlan ncTaskPlanOrig = ncTaskPlansFromDb.get(ncTaskPlanDTO.getIndex());
                 BeanUtils.copyProperties(ncTaskPlanOrig, ncTaskPlan);
@@ -210,31 +215,41 @@ public class NonconformanceTaskService {
                 //        (ncTaskPlanDTO.getAssignTo() != null && isNullorEmpty(ncTaskPlanOrig.getAssignTo()))){
                 //    assignedToNewUser = true;
                 //}
-                if(ncTaskPlanDTO.getTaskComplete().equals("T") && (ncTaskPlanOrig.getTaskComplete().equals("F") )){
-                    taskPlanCompleted = true;
+
+                if (isTaskPlanCompleted(ncTaskPlanDTO)) {
+                    if ("t".equalsIgnoreCase(ncTaskPlanDTO.getTaskPlanType())) {
+                        taskPlanCompleted = !"T".equals(ncTaskPlanOrig.getTaskComplete());
+                    } else if ("i".equalsIgnoreCase(ncTaskPlanDTO.getTaskPlanType())) {
+                        taskPlanCompleted = !"T".equals(ncTaskPlanOrig.getInspectComplete());
+                    } else if ("b".equalsIgnoreCase(ncTaskPlanDTO.getTaskPlanType())) {
+                        taskPlanCompleted = !("T".equals(ncTaskPlanOrig.getInspectComplete()) && "T".equals(ncTaskPlanOrig.getTaskComplete()));
+                    }
                 }
             }
 
             //We need to send this notification regardless of saving
-            boolean sendEmailOnPriorTaskCompletion = false;
-            if ("t".equals(ncTaskPlanDTO.getTaskPlanType().toLowerCase()) && !"T".equals(ncTaskPlanDTO.getTaskComplete())) {
-                sendEmailOnPriorTaskCompletion = true;
-            } else if ("i".equals(ncTaskPlanDTO.getTaskPlanType().toLowerCase()) && !"T".equals(ncTaskPlanDTO.getInspectComplete())) {
-                sendEmailOnPriorTaskCompletion= true;
-            } else if ("b".equals(ncTaskPlanDTO.getTaskPlanType().toLowerCase()) && (!"T".equals(ncTaskPlanDTO.getInspectComplete()) || !"T".equals(ncTaskPlanDTO.getTaskComplete()))) {
-                sendEmailOnPriorTaskCompletion = true;
-            }
+            boolean isSelectedForEmail = false;
+            boolean sendEmailOnPriorTaskCompletion = "T".equals(ncTypeHistObj.getSendTaskEmailPrior()) && priorTaskCompleted && !isTaskPlanCompleted(ncTaskPlanDTO);
+            
             //NC Type - Send Email When Previous Task in Sequence is Completed
-            if(priorTaskCompleted && sendEmailOnPriorTaskCompletion && "T".equals(ncTypeHistObj.getSendTaskEmailPrior()) && "P".equals(ncTypeHistObj.getStatusForTaskEmail()) && !"WCL".equals(ncRecord.getNcStatus())) {
-                notificationTemplateService.writeEmailRecordForNc(ncRecord, ncTypeHistObj.getNotiTempltTaskCompleted(), null, false, ncTaskPlanDTO.getAssignTo(), null, false, false, false);
-            } else if (priorTaskCompleted && sendEmailOnPriorTaskCompletion && "T".equals(ncTypeHistObj.getSendTaskEmailPrior()) && "W".equals(ncTypeHistObj.getStatusForTaskEmail()) && "WCL".equals(ncRecord.getNcStatus())) {
-                notificationTemplateService.writeEmailRecordForNc(ncRecord, ncTypeHistObj.getNotiTempltTaskCompleted(), null, false, ncTaskPlanDTO.getAssignTo(), null, false, false, false);
+            if(sendEmailOnPriorTaskCompletion && "P".equals(ncTypeHistObj.getStatusForTaskEmail()) && !"WCL".equals(ncRecord.getNcStatus())) {
+                isSelectedForEmail = true;
+            } else if (sendEmailOnPriorTaskCompletion && "W".equals(ncTypeHistObj.getStatusForTaskEmail()) && "WCL".equals(ncRecord.getNcStatus())) {
+                isSelectedForEmail = true;
             }
-
+            
+            if (isSelectedForEmail && ncTaskPlanDTO.getAssignTo() != null) { 
+                selectedTaskPlansForPriorTaskCompleteEmail.add(ncTaskPlanDTO);
+            } 
+            
             if (canSave) {
                 ncTaskPlan.setWhoModified(request.getLoginId());
                 ncTaskPlan.setDateModified(dateUtils.getCurrentUTCDate());
                 nonconformanceTaskDAO.saveNcTaskPlan(ncTaskPlan);
+
+                if("T".equals(ncTypeHistObj.getSendTaskEmailAssigned()) && ncTaskPlan.getAssignTo() != null) {
+                    selectedTaskPlansForAssignedEmail.add(ncTaskPlan);
+                }
 
                 //We do not need to do this here since we are already doing it in updateTaskPlan
 //                if("P".equals(ncTypeHistObj.getStatusForTaskEmail()) && !"WCL".equals(ncRecord.getNcStatus())) {
@@ -243,23 +258,19 @@ public class NonconformanceTaskService {
 //                    }
 //                }
             }
-            priorTaskCompleted = taskPlanCompleted;
+            if (!(isSelectedForEmail && ncTaskPlanDTO.getAssignTo() == null)) {
+                priorTaskCompleted = taskPlanCompleted;
+            }
             BeanUtils.copyProperties(ncTaskPlan, ncTaskPlanDTO);
             responseList.add(ncTaskPlanDTO);
             
-            if (!haveWhoResp && "WCL".equals(ncRecord.getNcStatus())) {
-                if ("t".equals(ncTaskPlanDTO.getTaskPlanType().toLowerCase()) && !"T".equals(ncTaskPlanDTO.getTaskComplete())) {
-                    newWhoResp = ncTaskPlanDTO.getAssignTo();
-                    haveWhoResp = true;
-                } else if ("i".equals(ncTaskPlanDTO.getTaskPlanType().toLowerCase()) && !"T".equals(ncTaskPlanDTO.getInspectComplete())) {
-                    newWhoResp = ncTaskPlanDTO.getAssignTo();
-                    haveWhoResp = true;                    
-                } else if ("b".equals(ncTaskPlanDTO.getTaskPlanType().toLowerCase()) && (!"T".equals(ncTaskPlanDTO.getInspectComplete()) || !"T".equals(ncTaskPlanDTO.getTaskComplete()))) {
-                    newWhoResp = ncTaskPlanDTO.getAssignTo();
-                    haveWhoResp = true;                       
-                }
+            if (!haveWhoResp && "WCL".equals(ncRecord.getNcStatus()) && !isTaskPlanCompleted(ncTaskPlanDTO)) {
+                newWhoResp = ncTaskPlanDTO.getAssignTo();
+                haveWhoResp = true;
             }
         }
+
+        initiateAssigneeEmailNotification(selectedTaskPlansForPriorTaskCompleteEmail, selectedTaskPlansForAssignedEmail, ncRecord, ncTypeHistObj);
         
         response.setNcTaskPlans(responseList);
         if (ncRecord != null) {
@@ -279,6 +290,48 @@ public class NonconformanceTaskService {
         }
 
         return response;
+    }
+    
+    private boolean isTaskPlanCompleted(NcTaskPlanDTO ncTaskPlanDTO) {
+        boolean isTaskPlanCompleted = false;
+        if ("t".equalsIgnoreCase(ncTaskPlanDTO.getTaskPlanType()) && "T".equals(ncTaskPlanDTO.getTaskComplete())) {
+            isTaskPlanCompleted = true;
+        } else if ("i".equalsIgnoreCase(ncTaskPlanDTO.getTaskPlanType()) && "T".equals(ncTaskPlanDTO.getInspectComplete())) {
+            isTaskPlanCompleted = true;
+        } else if ("b".equalsIgnoreCase(ncTaskPlanDTO.getTaskPlanType()) && ("T".equals(ncTaskPlanDTO.getInspectComplete()) && "T".equals(ncTaskPlanDTO.getTaskComplete()))) {
+            isTaskPlanCompleted = true;
+        }
+        
+        return isTaskPlanCompleted;
+    }
+
+    private void initiateAssigneeEmailNotification(List<NcTaskPlanDTO> selectedTaskPlansForPriorTaskCompleteEmail, List<NcTaskPlan> selectedTaskPlansForAssignedEmail,
+                                                   Nonconform ncRecord, NcTypeHistDTO ncTypeHistObj) {
+        selectedTaskPlansForPriorTaskCompleteEmail.stream().collect(groupingBy(NcTaskPlanDTO::getAssignTo)).forEach((assignTo, ncTaskPlanGroup) -> {
+            List<String> taskCodeList = new ArrayList<>();
+            for (NcTaskPlanDTO ncTaskPlan : ncTaskPlanGroup) {
+                taskCodeList.add(ncTaskPlan.getTaskCode());
+            }
+            try {
+                notificationTemplateService.writeEmailRecordForNc(ncRecord, ncTypeHistObj.getNotiTempltTaskCompleted(), null, false,
+                        assignTo, null, false, false, false, taskCodeList);
+            } catch (Exception ex) {
+                Logger.getLogger(NonconformanceService.class.getName()).log(Level.SEVERE, null, ex);
+            }
+        });
+
+        selectedTaskPlansForAssignedEmail.stream().collect(groupingBy(NcTaskPlan::getAssignTo)).forEach((assignTo, ncTaskPlanGroup) -> {
+            List<String> taskCodeList = new ArrayList<>();
+            for (NcTaskPlan ncTaskPlan : ncTaskPlanGroup) {
+                taskCodeList.add(ncTaskPlan.getTaskCode());
+            }
+            try {
+                notificationTemplateService.writeEmailRecordForNc(ncRecord, ncTypeHistObj.getNotiTempltAssigned(), null, false,
+                        assignTo, null, false, false, false, taskCodeList);
+            } catch (Exception ex) {
+                Logger.getLogger(NonconformanceService.class.getName()).log(Level.SEVERE, null, ex);
+            }
+        });
     }
     
     private void setNextEscalationDate(NcTaskPlanDTO ncTaskPlan, NcTypeHistDTO ncTypeHist, String businessUnit) throws SQLException{
@@ -477,7 +530,7 @@ public class NonconformanceTaskService {
     
     private void createNcTaskPlanEmail(Nonconform aNonconformance, NcTypeHistDTO ncType, NcTaskPlanDTO ncTaskPlanDTO) throws Exception{
         
-        notificationTemplateService.writeEmailRecordForNc(aNonconformance, ncType.getNotiTempltAssigned(), "", false, ncTaskPlanDTO.getAssignTo(), ncTaskPlanDTO.getLastEscLoginid(), false, false, false);
+        notificationTemplateService.writeEmailRecordForNc(aNonconformance, ncType.getNotiTempltAssigned(), "", false, ncTaskPlanDTO.getAssignTo(), ncTaskPlanDTO.getLastEscLoginid(), false, false, false, null);
         
     }
     
