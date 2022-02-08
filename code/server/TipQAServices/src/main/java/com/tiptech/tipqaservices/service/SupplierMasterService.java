@@ -1,4 +1,4 @@
-// LINT_TAG 36D712942B6D557523E621E2A810D9126114C416E6E351B1F97A84B566D432AD
+// LINT_TAG 918A43053F150F63E44AEE03AC99415FFFD35048728DF253AD2F15623CB3C001
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2627,66 +2627,6 @@ public class SupplierMasterService {
         if(!hasAddress) {
             // Try for report site
             List<VendorContactDTO> vlist = supplierMasterDAO.getVendorContactList(supplier, buList);
-            for(VendorContactDTO dto : vlist) {
-                if("T".equals(dto.getUseForReports())) {
-                    res = dto;
-                    break;
-                }
-            }
-            if(res != null && "Q".equals(type) && StringUtils.isNotBlank(res.getContact2Email())) {
-                hasAddress = true;
-                result = res;
-            }
-            if(res != null && "R".equals(type) && StringUtils.isNotBlank(res.getvQualEmail())) {
-                hasAddress = true;
-                result = res;
-            }
-            if(!hasAddress) {
-                // take first one with valid address of type needed
-                for(VendorContactDTO dto : vlist) {
-                    if(dto != null && "Q".equals(type) && StringUtils.isNotBlank(dto.getContact2Email())) {
-                        hasAddress = true;
-                        result = dto;
-                        break;
-                    }
-                    if(dto != null && "R".equals(type) && StringUtils.isNotBlank(dto.getvQualEmail())) {
-                        hasAddress = true;
-                        result = dto;
-                        break;
-                    }
-                }
-            }
-        }
-        return result;
-   }
-   
-   public VendorContactDTO getReportEmail(Session session, String supplier, String siteCode, String busUnit, String type) {
-        SupplierBySiteCodeDTO buInfo = supplierMasterDAO.getSupplierBySiteCode( session, busUnit );
-        List<String> buList = new ArrayList();
-        buList.add(busUnit);
-        if(StringUtils.isNotBlank(buInfo.getParentBU()) && !busUnit.equals(buInfo.getParentBU())) {
-            buList.add(buInfo.getParentBU());
-        }
-        
-        VendorContactDTO result = null;
-        // try provided site code first
-        boolean hasAddress = false;
-        VendorContactDTO res = null;
-        if(StringUtils.isNotBlank(siteCode)) {
-            
-            res = supplierMasterDAO.getVendorContactInfo(session, supplier, siteCode, buList);
-            if(res != null && "Q".equals(type) && StringUtils.isNotBlank(res.getContact2Email())) {
-                hasAddress = true;
-                result = res;
-            }
-            if(res != null && "R".equals(type) && StringUtils.isNotBlank(res.getvQualEmail())) {
-                hasAddress = true;
-                result = res;
-            }
-        }
-        if(!hasAddress) {
-            // Try for report site
-            List<VendorContactDTO> vlist = supplierMasterDAO.getVendorContactList(session, supplier, buList);
             for(VendorContactDTO dto : vlist) {
                 if("T".equals(dto.getUseForReports())) {
                     res = dto;

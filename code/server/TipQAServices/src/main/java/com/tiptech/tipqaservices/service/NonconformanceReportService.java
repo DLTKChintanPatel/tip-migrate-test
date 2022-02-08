@@ -1,4 +1,4 @@
-// LINT_TAG 2C36BD6B6E2885DE6D6D897FC602EE8933B9D1674FDF7C2A053EF7790033B84F
+// LINT_TAG A1D39CC867771B8BA3E3BA1B574C5F8287320446E218AAA1FF9F695090BE4866
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,7 +20,6 @@ import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorReportSetupDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorSitesDAO;
-import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.NcProcessReportDAO;
 import com.tiptech.tipqadatamodel.dao.NcTracePopupDAO;
@@ -56,8 +55,6 @@ import com.tiptech.tipqadatamodel.domain.NclineC;
 import com.tiptech.tipqadatamodel.domain.NclineCls;
 import com.tiptech.tipqadatamodel.domain.NclineD;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
-import com.tiptech.tipqadatamodel.domain.TEmailOptions;
-import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -90,7 +87,6 @@ import com.tiptech.tipqadatamodel.dto.NcTypeExtDTO;
 import com.tiptech.tipqadatamodel.dto.NcagingGroupDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsResultDTO;
 import com.tiptech.tipqadatamodel.dto.SubassyComponentPartInfoDTO;
-import com.tiptech.tipqadatamodel.dto.VendorContactDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderSpecificRouterDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderSpecificRouterRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -115,10 +111,6 @@ import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.io.FileUtils;
-import org.apache.commons.lang3.StringUtils;
-import org.apache.commons.lang3.tuple.ImmutablePair;
-import org.apache.commons.lang3.tuple.ImmutableTriple;
-import org.apache.commons.lang3.tuple.Pair;
 import org.apache.commons.lang3.tuple.Triple;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -130,9 +122,7 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.activation.DataSource;
 import javax.imageio.ImageIO;
-import javax.mail.util.ByteArrayDataSource;
 import javax.servlet.ServletContext;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
@@ -230,9 +220,6 @@ public class NonconformanceReportService {
     private GVendorDAO gVendorDAO;
     
     @Autowired
-    private InterfaceDAO interfaceDAO;
-    
-    @Autowired
     AttachmentsService attachmentsService;
     
     @Autowired
@@ -243,9 +230,6 @@ public class NonconformanceReportService {
 
     @Autowired 
     private SupplierMasterDAO supplierMasterDAO;
-    
-    @Autowired
-    private SupplierMasterService supplierMasterService;
 
     @Autowired
     private CustomDataCaptureService customDataCaptureService;
@@ -264,93 +248,6 @@ public class NonconformanceReportService {
 
     @Autowired
     private TimeZoneConvertService timeZoneConvertService;
-    
-    private <T> List<Triple<Long, ReportResponseDTO, T>> emailReport(Session session, List<Triple<Long, ReportResponseDTO, T>> reports, String busUnit, String reportType) {
-        List<Triple<Long, ReportResponseDTO, T>> unsent = new ArrayList<>();
-        NcProcessReport pr = ncProcessReportDAO.getNcProcessReportRecordData(session, reportType, busUnit);
-        List<Triple<Nonconform, ReportResponseDTO, T>> reportsNc = new ArrayList<>();
-        for (Triple<Long, ReportResponseDTO, T> triple : reports) {
-            Nonconform nc = nonconformanceDAO.getNonconformance(session, triple.getLeft(), busUnit);
-            if (StringUtils.isBlank(pr.getMassEmailSelection())) {
-                unsent.add(triple);
-            } else if (!isNull(nc) && nc.getNcSupplier() != null && !nc.getNcSupplier().isEmpty()) {
-                reportsNc.add(ImmutableTriple.of(nc, triple.getMiddle(), triple.getRight()));
-            } else {
-                unsent.add(triple);
-            }
-        }
-        Map<Triple<String, String, String>, List<Triple<Nonconform, ReportResponseDTO, T>>> reportMap = new HashMap<>();
-        for (Triple<Nonconform, ReportResponseDTO, T> triple : reportsNc) {
-            Nonconform nc = triple.getLeft();
-            Triple<String, String, String> key = ImmutableTriple.of(nc.getNcSupplier(), nc.getSiteCode(), nc.getBusinessUnit());
-            List<Triple<Nonconform, ReportResponseDTO, T>> reportList = reportMap.get(key);
-            if (isNull(reportList)) {
-                reportList = new ArrayList<>();
-            }
-            reportList.add(triple);
-            reportMap.put(key, reportList);
-        }
-
-        for (Map.Entry<Triple<String, String, String>, List<Triple<Nonconform, ReportResponseDTO, T>>> entry : reportMap.entrySet()) {
-            Triple<String, String, String> key = entry.getKey();
-            VendorContactDTO dto = supplierMasterService.getReportEmail(session, key.getLeft(), key.getMiddle(), busUnit, pr.getMassEmailSelection());
-            String toEmail = null;
-            String toUser = "";
-            if (!isNull(dto)) {
-                if ("Q".equals(pr.getMassEmailSelection())) {
-                    toEmail = dto.getContact2Email();
-                    toUser = dto.getContact2();
-                }
-                if ("R".equals(pr.getMassEmailSelection())) {
-                    toEmail = dto.getvQualEmail();
-                    toUser = StringHelper.getConcatenatedString(dto.getvQualFirst(), dto.getvQualLast());
-                }
-            }
-            if (!StringUtils.isEmpty(toEmail)) {
-                try {
-                    AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(session, key.getRight(), "CRONS", "EMAIL", "CRONS");
-                    TEmailOptions emailOptions = new TEmailOptions();
-                    if (agentInfo != null && agentInfo.getAgentOptions() != null && agentInfo.getAgentOptions().tEmailOptions != null) {
-                        emailOptions = agentInfo.getAgentOptions().tEmailOptions;
-                    }
-
-                    List<Pair<DataSource, String>> attachments = new ArrayList<>();
-                    for (Triple<Nonconform, ReportResponseDTO, T> triple : entry.getValue()) {
-                        ReportResponseDTO pdf = triple.getMiddle();
-                        attachments.add(ImmutablePair.of(new ByteArrayDataSource(pdf.getAttachment(), "application/pdf"), pdf.getFilename()));
-                    }
-
-                    String body = pr.getNcHeaderMessage();
-
-                    Date today = dateUtils.getCurrentUTCDate();
-
-                    javax.mail.Session msession
-                            = NotificationService.createEmailSession(
-                                    emailOptions.smtpServer,
-                                    emailOptions.smtpPort == null ? "" : emailOptions.smtpPort.toString(),
-                                    emailOptions.smtpUserName,
-                                    !isNull(emailOptions.smtpPwd) ? emailOptions.decryptPassword(emailOptions.smtpPwd) : null,
-                                    Boolean.parseBoolean(emailOptions.smtpUserAuth),
-                                    Boolean.parseBoolean(emailOptions.smtpUseTLS)
-                            );
-
-                    //sendMultiPart(Session session, String fromEmail, String userName, String toEmail, String subject, String body, Date sentDate, DataSource source, String fileName)
-                    NotificationService.sendMultiPart(msession, pr.getNcHeaderFrom(), "", toEmail, toUser, pr.getNcHeaderSubject(), body, today, attachments);
-                } catch (Exception e) {
-                    e.printStackTrace();
-                    logger.error(e);
-                    for (Triple<Nonconform, ReportResponseDTO, T> triple : entry.getValue()) {
-                        unsent.add(ImmutableTriple.of(triple.getLeft().getNcsn(), triple.getMiddle(), triple.getRight()));
-                    }
-                }
-            } else {
-                for (Triple<Nonconform, ReportResponseDTO, T> triple : entry.getValue()) {
-                    unsent.add(ImmutableTriple.of(triple.getLeft().getNcsn(), triple.getMiddle(), triple.getRight()));
-                }
-            }
-        }
-        return unsent;
-    }
     
     @Transactional
     public ReportResponseDTO generateNcReportFromUI(NcReportRequestDTO request) throws JRException, IOException, Exception {
@@ -372,7 +269,6 @@ public class NonconformanceReportService {
             if(file.mkdirs() && parentFolder.exists() && parentFolder.canWrite()) {
                 List<Long> ncSnList = request.getNcsnList();
                 List<Triple<Long, ReportResponseDTO, List<Long>>> reports = new ArrayList<>();
-                List<Triple<Long, ReportResponseDTO, List<Long>>> unsent;
                 for(Long ncsn : ncSnList) {
                     List <Long> attachmentList = new ArrayList<>();
                     NcReportRequestDTO req = new NcReportRequestDTO();
@@ -381,12 +277,8 @@ public class NonconformanceReportService {
                     ReportResponseDTO responsePdf =  this.fillJasperReportFromUI(session, compiledReportFilePath, req, attachmentList);
                     reports.add(Triple.of(ncsn, responsePdf, attachmentList));
                 }
-                if(request.isUseEmail()) {
-                    unsent = emailReport(session, reports, request.getBusinessUnit(), request.getReportType());
-                } else {
-                    unsent = reports;
-                }
-                for(Triple<Long, ReportResponseDTO, List<Long>> triple : unsent) {
+
+                for(Triple<Long, ReportResponseDTO, List<Long>> triple : reports) {
                     ReportResponseDTO responsePdf = triple.getMiddle();
                     List<Long> attachmentList = triple.getRight();
                     if (ncSnList.size() == 1 && (!request.isPrintRelatedAttachments() || (request.isPrintRelatedAttachments() && attachmentList.isEmpty()))) {
@@ -429,7 +321,7 @@ public class NonconformanceReportService {
                     }
                 }
 
-                if(!unsent.isEmpty()) {
+                if(!reports.isEmpty()) {
                     ZipOutputStream reportZip = new ZipOutputStream(new FileOutputStream(actualfolderPath+".zip"));
                     reportService.convertToZipIncludingSubFolders(file, reportZip, actualfolderPath);
                     reportZip.close();
@@ -443,9 +335,7 @@ public class NonconformanceReportService {
                     if (zipFile.exists()) {
                         FileUtils.forceDelete(zipFile);
                     }
-                } else if(request.isUseEmail()){
-                    response.setFilename("AllSent.pdf");            
-                } else {
+                }  else {
 //                    response = responsePdf;
                   // TODO: no selection found.
                     response.setFilename("No selection found.pdf");
