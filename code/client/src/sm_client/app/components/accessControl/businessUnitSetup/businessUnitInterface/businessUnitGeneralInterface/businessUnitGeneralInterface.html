@@ -166,7 +166,7 @@
                 </div>
             </fieldset>
         </div>
-        <div class="col-md-12 col-sm-12">
+        <div class="col-md-6 col-sm-12">
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].HOST_ORGANIZATION_ASL}}">{{vm.vari[0].HOST_ORGANIZATION_ASL}}</legend>
                 <div class="row margin-btn-rows">
@@ -204,6 +204,34 @@
                     </div>
                 </div>
             </fieldset>
+        </div>
+        <div class="col-md-6 col-sm-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].HOST_MATERIAL_CONSUMPTION}}">{{vm.vari[0].HOST_MATERIAL_CONSUMPTION}}</legend>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <label>
+                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()"
+                                   ng-model="vm.domain.currentBuRecord.materialTransaction" ng-true-value="'T'"
+                                   ng-false-value="'F'"/>
+                            {{vm.vari[0].SEND_WORK_ORDER_MATERIAL_TRANSACTIONS_TO_HOST}}
+                        </label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <input type="radio" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.hostMatConsumption" value="P" ng-disabled="vm.screenIsViewOnly || vm.domain.currentBuRecord.materialTransaction === 'F' || vm.domain.hasDeltekInterfaceProfile == 0" />
+                        <label>{{vm.vari[0].HOST_MATERIAL_PROJECT}}</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <input type="radio" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.hostMatConsumption" value="T" ng-disabled="vm.screenIsViewOnly || vm.domain.currentBuRecord.materialTransaction === 'F' || vm.domain.hasDeltekInterfaceProfile == 0" />
+                        <label>{{vm.vari[0].HOST_MATERIAL_TRACEABLE}}</label>
+                    </div>
+                </div>
+            </fieldset>
+
         </div>
     </div>
 </div>

@@ -9,7 +9,7 @@
                         <div class="col-md-4 col-sm-4">
                             <label>
                                 <span>
-                                    <input type="radio" value="O" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.autoGenSerialNumber"
+                                    <input type="radio" value="O" ng-change="vm.dataChanged(); vm.itemMasterRecord.autoGenSnWorkOrder = 'F';" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.autoGenSerialNumber"
                                     ng-focus="vm.helpModalListener(vm.vari[0].OFF, 'Auto_Generate_Serial_Numbers', 'ca48afba6d33a7e4fabade58233469aa4f2c04ca2b7ba283cd2c55c9c6c38bf4:0')" >
                                     {{vm.vari[0].OFF}}
                                 </span>
@@ -61,7 +61,7 @@
                         <div class="col-md-4 col-sm-4">
                             <label>
                                 <span>
-                                    <input type="radio" value="F" ng-change="vm.dataChanged(); vm.itemMasterRecord.serialNumberUniqueness !='F'? (itemMasterRecord.partFamily = ''):'' "
+                                    <input type="radio" value="F" ng-change="vm.dataChanged(); vm.itemMasterRecord.autoGenSnWorkOrder = 'F'; vm.itemMasterRecord.serialNumberUniqueness !='F'? (itemMasterRecord.partFamily = ''):'' "
                                     ng-disabled="vm.isScreenReadOnly || vm.itemmasterdomain.snSetupObj.snUniqueOrSnPn == 'S' || vm.disableForPartFamily()"
                                     ng-model="vm.itemMasterRecord.serialNumberUniqueness" ng-focus="vm.helpModalListener(vm.vari[0].PART_FAMILY, 'Serial_Number_Unqns', 'ca48afba6d33a7e4fabade58233469aa4f2c04ca2b7ba283cd2c55c9c6c38bf4:5')" >
                                     {{vm.vari[0].PART_FAMILY}}
@@ -79,7 +79,7 @@
                         <label>{{vm.vari[0].STARTING_SERIAL_NUMBER}} </label>
                         <span>
                             <input type="text" maxlength="40" id="startSn" class="form-control" ng-change="vm.dataChanged()"
-                            ng-disabled="vm.isScreenReadOnly || vm.disableForPartFamily()" ng-model="vm.itemMasterRecord.startingSerialNumber" capitalize="true" name="startSn"
+                            ng-disabled="vm.isScreenReadOnly || vm.disableForPartFamily() || vm.itemMasterRecord.autoGenSnWorkOrder == 'T'" ng-model="vm.itemMasterRecord.startingSerialNumber" capitalize="true" name="startSn"
                             autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].STARTING_SERIAL_NUMBER, 'Starting_Serial_Number', 'ca48afba6d33a7e4fabade58233469aa4f2c04ca2b7ba283cd2c55c9c6c38bf4:6')" >
                         </span>
                     </div>
@@ -89,7 +89,7 @@
                         <label>{{vm.vari[0].LAST_SERIAL_NUMBER_USED}} </label>
                         <span>
                             <input type="text" maxlength="40" id="lastSn" class="form-control" ng-change="vm.dataChanged()"
-                            ng-disabled="vm.isScreenReadOnly || vm.disableForPartFamily()"  ng-model="vm.itemMasterRecord.lastSerialNumberUsed" capitalize="true" name="lastSn"
+                            ng-disabled="vm.isScreenReadOnly || vm.disableForPartFamily() || vm.itemMasterRecord.autoGenSnWorkOrder == 'T'"  ng-model="vm.itemMasterRecord.lastSerialNumberUsed" capitalize="true" name="lastSn"
                             autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LAST_SERIAL_NUMBER_USED, 'Last_Serial_Number', 'ca48afba6d33a7e4fabade58233469aa4f2c04ca2b7ba283cd2c55c9c6c38bf4:7')">
                         </span>
                     </div>
@@ -99,7 +99,7 @@
                         <label>{{vm.vari[0].ENDING_SERIAL_NUMBER}} </label>
                         <span>
                             <input type="text" maxlength="40" id="endSn" class="form-control" ng-change="vm.dataChanged()"
-                            ng-disabled="vm.isScreenReadOnly || vm.disableForPartFamily()"  ng-model="vm.itemMasterRecord.endingSerialNumber" capitalize="true" name="endSn"
+                            ng-disabled="vm.isScreenReadOnly || vm.disableForPartFamily() || vm.itemMasterRecord.autoGenSnWorkOrder == 'T'"  ng-model="vm.itemMasterRecord.endingSerialNumber" capitalize="true" name="endSn"
                             autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].ENDING_SERIAL_NUMBER, 'Ending_Serial_Number', 'ca48afba6d33a7e4fabade58233469aa4f2c04ca2b7ba283cd2c55c9c6c38bf4:8')" >
                         </span>
                     </div>
@@ -119,10 +119,37 @@
                     <div class="col-md-12 col-sm-12">
                         <label>{{vm.vari[0].SN_PATTERN_FORMAT}} </label>
                         <span>
-                            <input type="text" id="snPattern" maxlength="40" class="form-control" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.disableForPartFamily()"
+                            <input type="text" id="snPattern" maxlength="40" class="form-control" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.disableForPartFamily() || vm.itemMasterRecord.autoGenSnWorkOrder == 'T'"
                             ng-model="vm.itemMasterRecord.patternNumber" name="none" capitalize="true" autocomplete="off"
                             ng-focus="vm.helpModalListener(vm.vari[0].SN_PATTERN_FORMAT, 'SN_Pattern_Format', 'ca48afba6d33a7e4fabade58233469aa4f2c04ca2b7ba283cd2c55c9c6c38bf4:10')">
                         </span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-sm-12">
+                <div class="margin-betn-divs">
+                    <span style="padding:0 !important">{{vm.vari[0].AUTO_ASSIGN_USING_WORK_ORDER_NUMBER}}</span>
+                    <div class="row">
+                        <div class="col-md-12 col-sm-12">
+                            <label>
+                                <span>
+                                    <input type="checkbox" ng-change="vm.dataChanged(); vm.autoAssignToggle()" 
+                                    ng-disabled="vm.isScreenReadOnly || vm.itemMasterRecord.autoGenSerialNumber == 'O' || vm.itemMasterRecord.serialNumberUniqueness == 'F'" 
+                                    ng-model="vm.itemMasterRecord.autoGenSnWorkOrder" ng-true-value="'T'" ng-false-value="'F'" >
+                                    {{vm.vari[0].AUTO_ASSIGN_SERIAL_NUMBERS_AS_WORK_ORDER_NUMBER}}
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12 col-sm-12">
+                            <label>{{vm.vari[0].DASH_NUMBER_SUFFIX_PATTERN_FOR_QUANTITY }} </label>
+                            <span>
+                                <input type="text" maxlength="20" id="dashNumSuff" class="form-control" ng-class="{'required-field': vm.itemMasterRecord.autoGenSnWorkOrder == 'T' }"
+                                ng-disabled="vm.isScreenReadOnly || vm.itemMasterRecord.autoGenSnWorkOrder != 'T'" ng-change="vm.dataChanged()"
+                                ng-model="vm.itemMasterRecord.woSnSuffPattern" class="form-control margin-btn-rows" capitalize="true">
+                            </span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -171,7 +198,7 @@
                 <div class="col-md-7 col-sm-7">
                     <label>
                         <span>
-                            <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.allowSnSpecialChars" ng-true-value="'T'"
+                            <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.itemMasterRecord.autoGenSnWorkOrder == 'T'" ng-model="vm.itemMasterRecord.allowSnSpecialChars" ng-true-value="'T'"
                             ng-false-value="'F'" ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_SPECIAL_CHARACTER_SC_TO_BE_EMBEDDED_IN_A_SERIAL_NUMBER, 'Allow_Special_Character_in_a_Serial_Number', 'ca48afba6d33a7e4fabade58233469aa4f2c04ca2b7ba283cd2c55c9c6c38bf4:15')">
                             {{vm.vari[0].ALLOW_SPECIAL_CHARACTER_SC_TO_BE_EMBEDDED_IN_A_SERIAL_NUMBER}}
                         </span>

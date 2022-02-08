@@ -1,4 +1,4 @@
-// LINT_TAG 9ABA2EBA936361CAA55EC27A6AE55CECFC4DDC7FAECF2BDDF46D821E6009C98C
+// LINT_TAG 550E932CB072F21988BBC8482381C2AA3F3228199AAC891719FB8FFFE0D53D56
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11943,6 +11943,7 @@ class ShopFloorExecutionController extends ComponentController {
             "workOrder":              this.currentLowerRecord ? this.currentLowerRecord.ulWorkOrder : upperRecordWorkOrder.workOrder,
             "serialnum":              filter.serialnum,
             "llCustCode":             this.currentLowerRecord ? this.currentLowerRecord.llCustCode : null,
+            "checkCustomerCode":      this.userData.businessUnitObj.hostMatConsumption === "P" & this.userData.businessUnitObj.materialTransaction === "T" ? true : false
         };
         return this.shopFloorExecutionService.getLowerLevelTransactMaterialGridData(params).then(result => {
             if (result.message) {
@@ -12797,6 +12798,14 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     selectInventoryItemNumber () {
+        if (this.isNullOrEmpty(this.selectedInventoryItemNumber) && this.userData.businessUnitObj.materialTransaction == 'T' && this.userData.businessUnitObj.hostMatConsumption == 'P') {
+            this.domain.messageDialogBoxService.show(this.vari[0].AN_INVENTORY_NUMBER_IS_REQUIRED_TO_BE_ENTERED, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.openInventoryItemNumberPrompt();
+                this.focusId = "selectedInventoryItemNumber";
+                this.doFocus();
+            });
+        }
+
         if (this.isNullOrEmpty(this.selectedInventoryItemNumber)) {
             this.domain.messageDialogBoxService.show(this.getVariMessage('PLEASE_ENTER_A_VALID_INVENTORY_ITEM_NUMBER_BEFORE_CONTINUING'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 angular.element('#inventoryItemNumberPrompt').modal('show');
@@ -12941,6 +12950,14 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     selectTransactMaterialLotCode () {
+        if (this.isNullOrEmpty(this.selectedLotCode) && this.userData.businessUnitObj.materialTransaction == 'T' && this.userData.businessUnitObj.hostMatConsumption == 'P') {
+            this.domain.messageDialogBoxService.show(this.vari[0].A_LOT_CODE_IS_REQUIRED_TO_BE_ENTERED, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.openTransactMaterialLotCodePrompt();
+                this.focusId = "selectedTransactMaterialLotCode";
+                this.doFocus();
+            });
+            return;
+        }
         this.appliedThroughInventoryItemNumber = false;
         this.actualOpenTransactMaterialModal(this.selectedLotCode);
     }
@@ -13024,6 +13041,15 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     selectTransactMaterialSerialLotCode () {
+        if (this.isNullOrEmpty(this.selectedSerialNumber) && this.userData.businessUnitObj.materialTransaction == 'T' && this.userData.businessUnitObj.hostMatConsumption == 'P') {
+            this.domain.messageDialogBoxService.show(this.vari[0].A_SERIAL_NUMBER_IS_REQUIRED_TO_BE_ENTERED, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.openTransactMaterialSerialLotCodePrompt();
+                this.focusId = "selectedTransactMaterialSerialNumber";
+                this.doFocus();
+            });
+            return;
+        }
+
         if (this.warnMultipleLl) {
             this.domain.messageDialogBoxService.show(this.getVariMessage("PART_NUMBER_SERIAL_NUMBER_EXISTS_IN_MULTIPLE_LOWER_LEVEL_CONFIGURATIONS"), this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
