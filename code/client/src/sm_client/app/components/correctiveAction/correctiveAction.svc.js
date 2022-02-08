@@ -1,4 +1,4 @@
-// LINT_TAG 3050B97DDB520F457B54F3C6A1409DE29E0A04B63B4A388EA5F127F06F55B31B
+// LINT_TAG E9C89AD9E7FCC2E660E0255C85447385BC961A1CBB5A56B81B2BBC1812085A8F
 'use strict';
 
 class CorrectiveActionService {
@@ -55,6 +55,10 @@ class CorrectiveActionService {
 
     getSubscriptionIdentifierList(params) {
         return this.dataService.getSubscriptionIdentsForCodeMaintenance(params).then(result => result.data);
+    }
+
+    getVendorContactInfoForMassEmail(request) {
+        return this.dataService.getVendorContactInfo(request).then(result => result.data);
     }
 
     getCaSubscriptionGridColumns ( lang ) {
