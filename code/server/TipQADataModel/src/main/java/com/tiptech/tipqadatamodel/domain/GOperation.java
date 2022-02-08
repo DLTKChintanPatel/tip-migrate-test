@@ -1,4 +1,4 @@
-// LINT_TAG 4A550948011048924B895AE5B3CA2A34A97C8FA26B28874E765ACB62F07B7B6F
+// LINT_TAG 2AF07F336F730EC7371F8C21149389ADCB3DB200E7B9D41234F64C5FE30FBD12
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -61,6 +61,10 @@ public class GOperation  extends DomainBase {
      private Long customPopupRevision;
      private String reworkStep;
      private String useForFaiProcessing;
+     private String witnessEmailTemplt;
+     private String inspectApprovalGrp;
+     private String inspectEmailTemplt;
+     private String alwProcOpenActionItem;
      //extension table parameters
      
      private String reqSfeWitness; // default "N"
@@ -82,10 +86,6 @@ public class GOperation  extends DomainBase {
      private Long GOperationHistPk;
      private String allowEditPieceLevelData;
      private String approvalGroup;
-     private String witnessEmailTemplt;
-     private String inspectApprovalGrp;
-     private String inspectEmailTemplt;
-     private String alwProcOpenActionItem;
 
     public String getAppliesToTc() {
         return appliesToTc;
