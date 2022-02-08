@@ -1,4 +1,4 @@
-// LINT_TAG 602C22C6F163741A6D7C30E03110865DDD5E062B68DBF0643BAF1329F26BF60A
+// LINT_TAG 7DF780A545CCB5A067BE7AF8FD441C9B5587876ED6448FCB859E9CE4852A7663
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3870,64 +3870,74 @@ public class NonconformanceDAO extends BaseDAO {
     public List<Nonconform> getOpenNcOverToDate(NCDailyActivityLogRequestDTO request, Date fromDate) {
         Session session = sessionFactory.getCurrentSession();
 
-        Criteria cr = session.createCriteria(Nonconform.class);
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<Nonconform> criteria = builder.createQuery(Nonconform.class);
+        Root<Nonconform> root = criteria.from(Nonconform.class);
+        final List<Predicate> predicates = new ArrayList<>(11);
 
-        cr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
-        cr.add(Restrictions.ne("ncStatus", "VD"));
-        cr.add(Restrictions.lt("ncDateCreat", fromDate));
-        cr.add(Restrictions.in("ncType", request.getSelectedNcType()));
+        predicates.add(builder.equal(root.get("businessUnit"), request.getBusinessUnit()));
+        predicates.add(builder.notEqual(root.get("ncStatus"), "VD"));
+        predicates.add(builder.lessThan(root.get("ncDateCreat"), fromDate));
+        predicates.add(builder.in(root.get("ncType")).value(request.getSelectedNcType()));
 
         if (!StringHelper.isNullorEmpty(request.getNcLocation())) {
             if (request.getNcLocation().contains("%") || request.getNcLocation().contains("_")) {
-                cr.add(Restrictions.like("ncLocation", request.getNcLocation()));
+                predicates.add(builder.like(root.get("ncLocation"), request.getNcLocation()));
             } else {
-                cr.add(Restrictions.eq("ncLocation", request.getNcLocation()));
+                predicates.add(builder.equal(root.get("ncLocation"),request.getNcLocation()));
             }
         }
         if (!StringHelper.isNullorEmpty(request.getNcPn())) {
             if (request.getNcPn().contains("%") || request.getNcPn().contains("_")) {
-                cr.add(Restrictions.like("ncPn", request.getNcPn()));
+                predicates.add(builder.like(root.get("ncPn"), request.getNcPn()));
             } else {
-                cr.add(Restrictions.eq("ncPn", request.getNcPn()));
+                predicates.add(builder.equal(root.get("ncPn"),request.getNcPn()));
             }
         }
         if (!StringHelper.isNullorEmpty(request.getNcProgramcode())) {
             if (request.getNcProgramcode().contains("%") || request.getNcProgramcode().contains("_")) {
-                cr.add(Restrictions.like("ncProgramcode", request.getNcProgramcode()));
+                predicates.add(builder.like(root.get("ncProgramcode"),request.getNcProgramcode()));
             } else {
-                cr.add(Restrictions.eq("ncProgramcode", request.getNcProgramcode()));
+                predicates.add(builder.equal(root.get("ncProgramcode"),request.getNcProgramcode()));
             }
         }
         if (!StringHelper.isNullorEmpty(request.getNcFactoryCode())) {
             if (request.getNcFactoryCode().contains("%") || request.getNcFactoryCode().contains("_")) {
-                cr.add(Restrictions.like("ncFactoryCode", request.getNcFactoryCode()));
+                predicates.add(builder.like(root.get("ncFactoryCode"),request.getNcFactoryCode()));
             } else {
-                cr.add(Restrictions.eq("ncFactoryCode", request.getNcFactoryCode()));
+                predicates.add(builder.equal(root.get("ncFactoryCode"),request.getNcFactoryCode()));
             }
         }
         if (!StringHelper.isNullorEmpty(request.getNcProject())) {
             if (request.getNcProject().contains("%") || request.getNcProject().contains("_")) {
-                cr.add(Restrictions.like("ncProject", request.getNcProject()));
+                predicates.add(builder.like(root.get("ncProject"),request.getNcProject()));
             } else {
-                cr.add(Restrictions.eq("ncProject", request.getNcProject()));
+                predicates.add(builder.equal(root.get("ncProject"),request.getNcProject()));
             }
         }
         if (!StringHelper.isNullorEmpty(request.getNcContract())) {
             if (request.getNcContract().contains("%") || request.getNcContract().contains("_")) {
-                cr.add(Restrictions.like("ncContract", request.getNcContract()));
+                predicates.add(builder.like(root.get("ncContract"),request.getNcContract()));
             } else {
-                cr.add(Restrictions.eq("ncContract", request.getNcContract()));
+                predicates.add(builder.equal(root.get("ncContract"),request.getNcContract()));
             }
         }
         if (!StringHelper.isNullorEmpty(request.getNcWhoResp())) {
             if (request.getNcWhoResp().contains("%") || request.getNcWhoResp().contains("_")) {
-                cr.add(Restrictions.like("ncWhoResp", request.getNcWhoResp()));
+                predicates.add(builder.like(root.get("ncWhoResp"),request.getNcWhoResp()));
             } else {
-                cr.add(Restrictions.eq("ncWhoResp", request.getNcWhoResp()));
+                predicates.add(builder.equal(root.get("ncWhoResp"),request.getNcWhoResp()));
             }
         }
 
-        List<Nonconform> nonconform = cr.list();
+        Predicate additionalPredicate = utilDAO.getSupplierRestrictPredicates(root, builder,
+                request.getSupplierSiteCodeMap(), "ncSupplier", "siteCode");
+        if(!isNull(additionalPredicate)) {
+            predicates.add(additionalPredicate);
+        }
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<Nonconform> nonconform = session.createQuery(criteria).getResultList();
 
         return nonconform;
     }
@@ -3960,6 +3970,9 @@ public class NonconformanceDAO extends BaseDAO {
         
         //add in query fields for lineD items
         sb.append(ncParetoNclineDSelectSql(req));
+
+        sb.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "nc", "NC_SUPPLIER", "SITE_CODE" ));
+
         
         sb.append(" GROUP BY " + joinNc + ", de." + groupDesc + " \n" 
                 + " HAVING COUNT( * ) > :minPareto \n" 
@@ -4716,6 +4729,7 @@ public class NonconformanceDAO extends BaseDAO {
                sb.append(" AND nc.WORK_CENTER = (:workCenter) \n");
             }
         }
+        sb.append(utilDAO.getSupplierRestrictSQL(request.getSupplierSiteCodeMap(), "nc", "NC_SUPPLIER", "SITE_CODE" ));
         
         sb.append(" GROUP BY aging.BEFORE_STAT, aging.AFTER_STAT "+ joiNc);
         if(showGroupInfo) {
@@ -5240,6 +5254,8 @@ public class NonconformanceDAO extends BaseDAO {
         if(!StringHelper.isNullorEmpty(request.getProcessCode())) {
             sb.append("AND ncn.PROCESS_CODE = :processCode ");
         }
+
+        sb.append(utilDAO.getSupplierRestrictSQL(request.getSupplierSiteCodeMap(), "ncn", "NC_SUPPLIER", "SITE_CODE" ));
         
         StringBuilder relationDataQuery = new StringBuilder(1024);
         relationDataQuery.append(sb);
@@ -5573,7 +5589,8 @@ public class NonconformanceDAO extends BaseDAO {
         
         query.append("AND NONCONFORM.NC_TYPE in (:ncTypes) ");
         query.append("AND NONCONFORM.NC_STATUS in (:ncStatuses) ");
-        
+        query.append(utilDAO.getSupplierRestrictSQL(request.getSupplierSiteCodeMap(), "nc", "NC_SUPPLIER", "SITE_CODE" ));
+
         query.append("ORDER BY " + groupMap.get(("joinNc")));
         if(request.getGroupBy().equals("supplier")){
             query.append(",NONCONFORM.NCNUMBER,NONCONFORM.DUE_DATE \n");
@@ -5678,7 +5695,8 @@ public class NonconformanceDAO extends BaseDAO {
         if(!StringHelper.isNullorEmpty(cond)) {
             sql.append(cond); 
         }
-        
+
+        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "NONCONFORM", "NC_SUPPLIER", "SITE_CODE" ));
         if ("partNumber".equals(req.getGroupBy())) {
             sql.append(" ORDER BY NONCONFORM.NC_PN ASC, NONCONFORM.NC_STATUS ASC ");
         }          

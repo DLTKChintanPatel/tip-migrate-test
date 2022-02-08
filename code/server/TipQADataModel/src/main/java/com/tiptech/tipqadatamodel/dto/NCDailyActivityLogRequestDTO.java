@@ -1,4 +1,4 @@
-// LINT_TAG 83A606B2EF684BF1B2C1FF735D73F860A9E6F31329D188D1D75246B5072FA624
+// LINT_TAG 879127C186ECE3CE5435CB67ECB8F05F1890954BEE19699A7B57BACF5ACC63B
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -7,6 +7,8 @@ import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 /**
  *
@@ -28,6 +30,7 @@ public class NCDailyActivityLogRequestDTO {
     private String ncProject;
     private String ncContract;
     private String ncWhoResp;
+    Map<String, Set<String>> supplierSiteCodeMap;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -117,4 +120,11 @@ public class NCDailyActivityLogRequestDTO {
         this.ncWhoResp = ncWhoResp;
     }
 
+    public Map<String, Set<String>> getSupplierSiteCodeMap() {
+        return supplierSiteCodeMap;
+    }
+
+    public void setSupplierSiteCodeMap(Map<String, Set<String>> supplierSiteCodeMap) {
+        this.supplierSiteCodeMap = supplierSiteCodeMap;
+    }
 }

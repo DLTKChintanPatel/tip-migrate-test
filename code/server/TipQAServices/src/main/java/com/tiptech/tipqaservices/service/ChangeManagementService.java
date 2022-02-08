@@ -1,4 +1,4 @@
-// LINT_TAG 8EDB073DD9012700BA551507BC14492F37D26163643889896BDFCB2D8715E750
+// LINT_TAG 3680D6F8C2871B48F1E48CF3BCCDCF2161C3C59C52D8EA42D5EF68A8FCB8DD7A
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -125,7 +125,6 @@ import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.InputStream;
 import java.math.BigDecimal;
-import java.sql.Array;
 import java.sql.SQLException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -256,6 +255,9 @@ public class ChangeManagementService {
 
     @Autowired
     private ReportService reportService;
+
+    @Autowired
+    private UtilService utilService;
     
     
     public CmListResponseDTO queryCmList(QueryRequestDTO request) throws Throwable {
@@ -278,7 +280,7 @@ public class ChangeManagementService {
         List<String> cmTypesToView = allowDenyMap.get("CMTypesView");
         List<String> cmTypesToEdit = allowDenyMap.get("CMTypesEdit");
 
-        List<CmListResultDTO> cmRecords = changeManagementDAO.getCmList(userInfo.getSuppliers(),
+        List<CmListResultDTO> cmRecords = changeManagementDAO.getCmList(request.getSupplierSiteCodeMap(),
                 userInfo.getRestrictCustomer(), userInfo.getBusinessUnit(), businessUnitList, cmTypesToView, qOptions,
                 maxplus, request.getShowDetail());
         if (!cmRecords.isEmpty() && max > 0 && cmRecords.size() > max) {
@@ -1570,7 +1572,11 @@ public class ChangeManagementService {
     public CmTypeListResponseDTO getCmTypeListForEscCm(BaseRequestDTO request) {
         CmTypeListResponseDTO responseDTO = new CmTypeListResponseDTO();
         List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        responseDTO.setCmTypeList(cmEscalationDAO.getCmTypeListForBU(buList));
+        List<String> viewAllowedCMTypes = null;
+        if(utilService.isSupplierRestricted()) {
+            viewAllowedCMTypes = utilService.getViewAllowedTypeList("CMTypesView");
+        }
+        responseDTO.setCmTypeList(cmEscalationDAO.getCmTypeListForBU(buList, viewAllowedCMTypes));
         return responseDTO;
     }
 

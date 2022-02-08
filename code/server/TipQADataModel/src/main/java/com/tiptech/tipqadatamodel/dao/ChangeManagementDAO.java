@@ -1,4 +1,4 @@
-// LINT_TAG DB4F2F83874B5BD3C14310B2ED5B4CFA517C2F635DA575C15230E7564E736AE
+// LINT_TAG 137A28747A0E018EC807ECBD2E34D70054FD35890A7AB3CFE5754C9921A32BC9
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.CmAging;
@@ -32,6 +32,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
@@ -85,14 +86,14 @@ public class ChangeManagementDAO extends BaseDAO{
         return paddedCmsn;
     }
 
-    public List<CmListResultDTO> getCmList(List<String> suppliers, String customer, String businessUnit,
-                                             List<String> buList, List<String> cmTypes, QueryOptionsDTO qOptions,
-                                             int limit, boolean showDetail) {
-        return getCmList(null, suppliers, customer, businessUnit, buList, cmTypes, qOptions, limit, 0,
+    public List<CmListResultDTO> getCmList(Map<String, Set<String>> supplierSiteCodeMap, String customer, String businessUnit,
+                                           List<String> buList, List<String> cmTypes, QueryOptionsDTO qOptions,
+                                           int limit, boolean showDetail) {
+        return getCmList(null, supplierSiteCodeMap, customer, businessUnit, buList, cmTypes, qOptions, limit, 0,
                 null, showDetail);
     }
 
-    public List<CmListResultDTO> getCmList(Session session, List<String> suppliers, String customer, String businessUnit,
+    public List<CmListResultDTO> getCmList(Session session, Map<String, Set<String>> supplierSiteCodeMap, String customer, String businessUnit,
                                              List<String> buList, List<String> cmTypes, QueryOptionsDTO qOptions, int limit,
                                              long cmsn, List<Long> cmsnList, boolean showDetail) {
         List<CmListResultDTO> response = new ArrayList<>();
@@ -220,9 +221,8 @@ public class ChangeManagementDAO extends BaseDAO{
                         !StringHelper.stringListHasSubstring(qOptions.getCriteria(), "CM_RECORD.CMNUMBER =")) {
                     sql.append("AND (CM_RECORD.CM_STATUS <> 'VD') \n");
                 }
-                if (suppliers != null && !suppliers.isEmpty()) {
-                    sql.append("AND (CM_RECORD.CM_SUPPLIER IN (:cmSupplier)) \n");
-                }
+
+                sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "CM_RECORD", "CM_SUPPLIER", "SITE_CODE" ));
                 if (!isNull(customer) && !customer.isEmpty()) {
                     sql.append("AND (CM_RECORD.CUSTOMER_NUMBER = :customer) \n");
                 }
@@ -250,9 +250,6 @@ public class ChangeManagementDAO extends BaseDAO{
             if (getRecordWithOnlyCmsnCondition) {
                 query.setParameter("cmsn", cmsn);
             } else {
-                if (suppliers != null && !suppliers.isEmpty()) {
-                    query.setParameterList("cmSupplier", suppliers);
-                }
 
                 if (!isNull(customer) && !customer.isEmpty()) {
                     query.setParameter("customer", customer);
@@ -487,6 +484,8 @@ public class ChangeManagementDAO extends BaseDAO{
         if (!isNull(cmTypes) && !cmTypes.isEmpty()) {
             sql.append("AND cmr.CM_TYPE IN (:cmTypes) \n");
         }
+
+        utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "cmr", "CM_SUPPLIER", "SITE_CODE");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -829,6 +828,8 @@ public class ChangeManagementDAO extends BaseDAO{
         if (StringUtils.isNotEmpty(req.getChangePriority())) {
             sql.append("AND CM_RECORD.CHANGE_PRIORITY = :changePriority \n");
         }
+
+        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "CM_RECORD", "CM_SUPPLIER", "SITE_CODE"));
 
     }
 
