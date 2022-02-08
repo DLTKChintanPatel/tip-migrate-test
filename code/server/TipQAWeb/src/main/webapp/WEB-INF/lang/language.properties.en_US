@@ -11327,3 +11327,5 @@ AUTO_ASSIGN_USING_WORK_ORDER_NUMBER=Auto-Assign Using Work Order Number
 AUTO_ASSIGN_SERIAL_NUMBERS_AS_WORK_ORDER_NUMBER=Auto-Assign Serial Number(s) as Work Order Number
 DASH_NUMBER_SUFFIX_PATTERN_FOR_QUANTITY=Dash Number Suffix Pattern For Quantity >1
 ENTER_VALID_WO_DASH_NUMBER=Please enter a Dash Number Suffix Pattern For Quantity >1 following standard SN Pattern formatting that include at least 3 ### characters
+RECORD_CONTROL=Record Control
+ACTIVATE_AC_BY_PROGRAM_CODE=Activate Access Control by Program Code for Document Management Records
