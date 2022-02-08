@@ -1,4 +1,4 @@
-// LINT_TAG 20C486494C60681398D2B6C51885B130C501AE17506FE65939A54FA334327095
+// LINT_TAG D60E6EAD16D5747E30178754BFE283046CDB83F3DB6BFFD54AE1176E43A6D74C
 import $log from 'hlog';
 
 const OC = new WeakMap();
@@ -217,6 +217,7 @@ class BusinessUnitSetupDomain {
             "mrpDispositionCode":          'Accept',
             "purgeDbRecordsOlderThan":     0,
             "timeZoneInfo":                record.timeZoneInfo,
+            "activateAcByProgCode":        "F",
             "gBusinessUnitExt":            {
                 "sendLaborChargingDataExt": 'F'
             }
