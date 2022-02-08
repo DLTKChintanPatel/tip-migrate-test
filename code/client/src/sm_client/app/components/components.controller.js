@@ -1,4 +1,4 @@
-// LINT_TAG 84CB9D9639C2B310290F0761F372D15013F764B35AF9387A36674283289C7EFA
+// LINT_TAG 798BFC4D0F92C8B45F753B4D29088FA3A6EB9AD1672CB3DF6D499ECE644697F1
 /**
  * Base controller class
  */
@@ -2996,6 +2996,7 @@ class ComponentController {
             self = this;
         }
         self.supplierRestrictionObj = {};
+        self.supplierRestrictionObj.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
         self.supplierRestrictionObj.supplierRestricted = (!self.isNullOrEmptyZeroAsNotNull(self.userData.restrictSupplier) ? true : false);
         self.supplierRestrictionObj.hasMultipleSupplier = self.supplierRestrictionObj.supplierRestricted ? self.doesMultipleSupplierExist(self) : false;
         if (self.supplierRestrictionObj.supplierRestricted && !self.supplierRestrictionObj.hasMultipleSupplier) {

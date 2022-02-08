@@ -1,4 +1,4 @@
-// LINT_TAG F6D2619E43C63688D205E1B90738C86E2A031221C8BA1DDC15E1C9C449F0F212
+// LINT_TAG 8415E0F3B66CDF4B19C5834C89A330698129D11CF23710654E7525E352280B08
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -100,6 +100,7 @@ class NonconformanceController extends ComponentController {
         this.domain.userHasViewAccessNcType = this.getUserHasViewAccess(this);
         this.domain.relatedNcTypeAllowsEdit = this.getNcTypeAllowEdit(this);
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation(this);
 
         // this.setReassignButton();
         this.splitGridContainer = 'splitGridContainer';

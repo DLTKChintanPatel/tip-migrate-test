@@ -1,4 +1,4 @@
-// LINT_TAG 254618E4C0F92B00A77648D13D083B710250E1A62786A130A7A5DFC017C3DD88
+// LINT_TAG C303A0F33E9498683C986131F2DF581189E290A1E7FC458CE1AD08D7BCBA225E
 'use strict';
 import $log from 'hlog';
 import ncReportsController from '../ncReports.controller';
@@ -189,6 +189,7 @@ class ncReportsParetoController extends ncReportsController {
             "groupBy":             this.record.groupBy,
             "showBlank":           this.record.showBlank,
             "businessUnit":        this.userData.businessUnit,
+            "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
         };
 
         return params;

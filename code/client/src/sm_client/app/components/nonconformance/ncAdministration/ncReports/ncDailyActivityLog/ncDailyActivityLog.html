@@ -69,13 +69,13 @@
                 </div>
                 <div class="col-md-8 has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROJECT}}">{{vm.vari[0].PROJECT}}</label>
-                    <input type="text" maxlength="50" class="form-control" ng-model="vm.record.project" name="none" autocomplete="off"
+                    <input type="text" maxlength="50" class="form-control" ng-model="vm.record.project" ng-disabled = "vm.supplierRestricted" name="none" autocomplete="off"
                     ng-focus="vm.helpModalListener(vm.vari[0].PROJECT, 'Project_Number', '38992545c3cf0b4a3a1411e4b070481a4837fa5e71877af5066b0547725985cb:7')" >
                     <span ng-click="vm.openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="col-md-8 has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CONTRACT}}">{{vm.vari[0].CONTRACT}}</label>
-                    <input type="text" maxlength="130" class="form-control" ng-model="vm.record.contract" name="none" autocomplete="off"
+                    <input type="text" maxlength="130" class="form-control" ng-model="vm.record.contract" ng-disabled = "vm.supplierRestricted" name="none" autocomplete="off"
                     ng-focus="vm.helpModalListener(vm.vari[0].CONTRACT, 'Contract', '38992545c3cf0b4a3a1411e4b070481a4837fa5e71877af5066b0547725985cb:8')" >
                     <span ng-click="vm.openContractFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>

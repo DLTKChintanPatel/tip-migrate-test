@@ -1,4 +1,4 @@
-// LINT_TAG 95286FC5402979B9CA5A0944BB1CD8314A7E32E8F6B5968AAF9BBC73CF0A6422
+// LINT_TAG 150082D01C451F7D259A0894E22730A22947A8C2E53931038867A8A03704C3B6
 'use strict';
 import $log from 'hlog';
 import ChangeManagementController from '../changeManagement.controller';
@@ -199,18 +199,30 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
         if (!uiElement) {
             return;
         }
-        uiElement.isReadOnly = this.isTrueValue(readOnlyValue);
+        uiElement.isReadOnly = this.isTrueValue(readOnlyValue) || this.readOnlyBasedOnSupplier(element);
         uiElement.validationType = validateValue;
         uiElement.isRequired = (validateValue == 'V' || this.isTrueValue(isRequired) || this.isTrueValue(forceRequired));
         uiElement.isLocked = this.isTrueValue(readOnlyValue);
         uiElement.forceRequired = this.isTrueValue(forceRequired);
-        this.setElementReadOnlyBasedOnOtherFactors(uiElement);
     }
 
     setElementReadOnlyBasedOnOtherFactors(uiElement) {
         if (uiElement.id == "cmSupplier" || uiElement.id == "siteCode") {
             uiElement.isReadOnly = this.userData.restrictSupplier ? true : uiElement.isReadOnly;
         }
+    }
+
+    readOnlyBasedOnSupplier(element) {
+        if (!this.domain.supplierRestrictionObj.supplierRestricted) {
+            return false;
+        }
+        let supplierFieldId = [ "cmSupplier" ];
+        let disableWhenSupRestricted = [ "siteCode", "cmContract", "cmProject", "customerNumber" ];
+        if ((supplierFieldId.includes(element) && !this.domain.supplierRestrictionObj.hasMultipleSupplier)
+            || disableWhenSupRestricted.includes(element) ) {
+            return true;
+        }
+        return false;
     }
 
     uiConfigSetup() {

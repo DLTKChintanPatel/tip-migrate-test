@@ -1,4 +1,4 @@
-// LINT_TAG 97A3E3551900D76DCC8903C87FE0A76581952DC1823E3D13E74509779A0B57CC
+// LINT_TAG E58C9653741E9F5AC86E87864D4EFD58AAA5276AB93C5A6C3E1602E3E0F4BE12
 'use strict';
 import $log from 'hlog';
 import ncReportsController from '../ncReports.controller';
@@ -119,6 +119,7 @@ class ncDailyActivityLogController extends ncReportsController {
         params.ncProject = this.record.project ? this.record.project : "";
         params.ncContract = this.record.contract ? this.record.contract : "";
         params.ncWhoResp = this.record.assignedTo ? this.record.assignedTo : "";
+        params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
 
         return params;
     }
