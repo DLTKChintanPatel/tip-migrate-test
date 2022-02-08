@@ -1,4 +1,4 @@
-// LINT_TAG E99EF12A67D06D7E0E2F5A52853CA801592DF8DE162F58A9C309B24C1CB75ED5
+// LINT_TAG 397106F2524B3834162DB7BF6BEA1AE2D7EF335A8D6E586113D357FE899876F0
 'use strict';
 import $log from 'hlog';
 var parentScope = {};
@@ -81,8 +81,9 @@ class EmailReportController {
             "emailTo":      this.emailData.emailTo,
             "emailCc":      this.emailData.emailCc,
             "emailSubject": this.emailData.emailSubject,
-            "emailBody":    this.emailData.emailBody,
+            "emailBody":    this.emailData.bodyHeader ? this.appendBodyHeader() : this.emailData.emailBody,
             "businessUnit": this.userData.businessUnit,
+            "emailFrom":    this.emailData.emailFrom ? this.emailData.emailFrom : null
 
         };
         params.emailClass = emailClass;
@@ -130,6 +131,10 @@ class EmailReportController {
 
     cancelReportSelect() {
         angular.element('#emailReportOption').modal('hide');
+    }
+
+    appendBodyHeader() {
+        return this.emailData.bodyHeader + "\n\n" + this.emailData.emailBody;
     }
 }
 

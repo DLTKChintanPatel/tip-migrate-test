@@ -1,4 +1,4 @@
-// LINT_TAG 5127397FC1C6A6B936FCC3435C98910AABD52F32AA577EFBB84A0E242F4EB432
+// LINT_TAG 438DC7BA2F670B5EFBBBEFF7A0C0A225226A6247A3CE022E4C216883DDFF0BE7
 import * as dx from 'DevExpress/dist/js/dx.all';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2818,7 +2818,9 @@ class CorrectiveActionController extends ComponentController {
                 } else {
                     let emailData = {
                         "emailTo":      this.caProcessReport.massEmailSelection == "R" ? data.vQualEmail : data.contact2Email,
-                        "emailSubject": this.caProcessReport.caHeaderSubject
+                        "emailSubject": this.caProcessReport.caHeaderSubject,
+                        "bodyHeader":   this.caProcessReport.caHeaderMessage,
+                        "emailFrom":    this.caProcessReport.caHeaderFrom
                     };
                     openEmailReport(this, this.prepParamsForReport(), 'CaReportRequestDTO', emailData);
                 }

@@ -1,4 +1,4 @@
-// LINT_TAG E46C2355B2D51AC87F2F955958EAB2AA235A324165B2011A1BD219F529CD28C3
+// LINT_TAG 27F54A903363191A9AB0B9D6C019B853E83A273B51B248D9E4041BBE74427F4E
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -5437,7 +5437,9 @@ class NonconformanceController extends ComponentController {
                 } else {
                     let emailData = {
                         "emailTo":      this.ncProcessReport.massEmailSelection == "R" ? data.vQualEmail : data.contact2Email,
-                        "emailSubject": this.ncProcessReport.ncHeaderSubject
+                        "emailSubject": this.ncProcessReport.ncHeaderSubject,
+                        "bodyHeader":   this.ncProcessReport.ncHeaderMessage,
+                        "emailFrom":    this.ncProcessReport.ncHeaderFrom
                     };
                     openEmailReport(this, this.prepParamsForReport(), 'NcReportRequestDTO', emailData);
                 }
