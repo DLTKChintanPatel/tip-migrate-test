@@ -15,7 +15,7 @@ DECLARE
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o220204a';
-  res := update_begin_step(filename, '10.0.0.16');
+  res := update_begin_step(filename, '10.0.0.17');
   if res = 1 then
     Begin
       dbms_output.put_line(concat('skipped ', filename));

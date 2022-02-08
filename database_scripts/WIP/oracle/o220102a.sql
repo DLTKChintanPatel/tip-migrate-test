@@ -3,7 +3,7 @@
    Copyright (C) TIP Technologies, Inc. 1989-2022
     mods by: Enosis
        date: 02/01/2022
-   versions: 10.0.0.16
+   versions: 10.0.0.17
       issue: TWJ-6079
        desc: New column APPLIES_TO_SFE in Table G_MOTD_EXT and G_CATEGORY
 */
@@ -15,7 +15,7 @@ DECLARE
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o220102a';
-  res := update_begin_step(filename, '10.0.0.16');
+  res := update_begin_step(filename, '10.0.0.17');
   if res = 1 then
     Begin
       dbms_output.put_line(concat('skipped ', filename));

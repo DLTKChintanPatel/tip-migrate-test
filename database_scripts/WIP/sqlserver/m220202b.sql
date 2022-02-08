@@ -3,7 +3,7 @@
    Copyright (C) TIP Technologies, Inc. 1989-2022
 		mods by: Enosis
 		   date: 02/02/2022
-	   versions: 10.0.0.16
+	   versions: 10.0.0.17
 		  issue: TWJ-6079
 		   desc: Add new field to G_BUSINESS_UNIT_EXT add default SFE Action Item Notification template in G_NOTIFICATION_TEMPLATE
 	 new field: SFE_ACTION_ITEM_EMAIL_TEMPLT
