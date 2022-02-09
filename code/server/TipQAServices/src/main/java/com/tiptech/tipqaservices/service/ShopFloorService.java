@@ -1,4 +1,4 @@
-// LINT_TAG 2568372E3B8D358AD5752526DDF982D96DD9B91F02A50111251AB722236C6719
+// LINT_TAG 3A4C69A25F2820E95F6C9BDE6B1F8FB5E63F2356F4C546BDA344533AB557A6FB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2290,8 +2290,8 @@ public class ShopFloorService {
 
         if (isOpStepCompleting) {
             shouldSendEmail = !StringHelper.isNullorEmpty(operation.getInspectApprovalGrp());
-            templateDescription = !StringHelper.isNullorEmpty(operation.getWitnessEmailTemplt()) ?
-                    operation.getWitnessEmailTemplt() : "Shop Floor Inspection Notification";
+            templateDescription = !StringHelper.isNullorEmpty(operation.getInspectApprovalGrp()) ?
+                    operation.getInspectApprovalGrp() : "Shop Floor Inspection Notification";
             approvalGrp = operation.getApprovalGroup();
         } else {
             shouldSendEmail = !StringHelper.isNullorEmpty(operation.getApprovalGroup())
