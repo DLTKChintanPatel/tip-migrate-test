@@ -1,4 +1,4 @@
-// LINT_TAG BA81E41768F59DDABAA96C92C5A9FAB53D88313C2011BE4C601AE27B709ABF12
+// LINT_TAG F367C5F444C2840AC0C5419113D0AFF34711104A84C22355E1A5F4D459B1CE05
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -53,16 +53,19 @@ class ApprRejectController extends CodeMaintenanceController {
 
     saveData(record) {
         let params = {
-            "isNew":        this.domain.newRecord,
-            "apprReject":   record,
-            "businessUnit": this.userData.businessUnit
+            "isNew":          this.domain.newRecord,
+            "apprReject":     record,
+            "businessUnit":   this.userData.businessUnit,
+            "isReactivating": false
         };
 
         this.dataService.updateSaveApprReject( params )
             .then( data => {
                 $log.info( 'apprReject: ', data );
                 if ( data.data.message ) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    let warningMessage = this.getVariMessage(data.data.message);
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].APPROVAL_REJECTION_REASON);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if ( this.domain.newRecord == true ) {
                         this.domain.originalGridData.push( data.data.apprReject );
@@ -113,9 +116,10 @@ class ApprRejectController extends CodeMaintenanceController {
 
     deleteSegment() {
         let params = {
-            "isNew":        false,
-            "apprReject":   this.domain.currentSelectedRecord,
-            "businessUnit": this.userData.businessUnit
+            "isNew":          false,
+            "apprReject":     this.domain.currentSelectedRecord,
+            "businessUnit":   this.userData.businessUnit,
+            "isReactivating": false
         };
         params.apprReject.rStatus = "I";
 
@@ -123,7 +127,9 @@ class ApprRejectController extends CodeMaintenanceController {
             .then( data => {
                 $log.info( 'apprReject: ', data );
                 if ( data.data.message ) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    let warningMessage = this.getVariMessage(data.data.message);
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].APPROVAL_REJECTION_REASON);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
                     if (index > -1) {
@@ -155,9 +161,10 @@ class ApprRejectController extends CodeMaintenanceController {
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params = {
-                        "isNew":        false,
-                        "apprReject":   this.domain.currentSelectedRecord,
-                        "businessUnit": this.userData.businessUnit
+                        "isNew":          false,
+                        "apprReject":     this.domain.currentSelectedRecord,
+                        "businessUnit":   this.userData.businessUnit,
+                        "isReactivating": true
                     };
                     params.apprReject.rStatus = "A";
 
@@ -165,7 +172,10 @@ class ApprRejectController extends CodeMaintenanceController {
                         .then( data => {
                             $log.info( 'apprReject: ', data );
                             if ( data.data.message ) {
-                                this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                                let warningMessage = this.getVariMessage(data.data.message);
+                                warningMessage = warningMessage.replace("%1%", this.vari[0].APPROVAL_REJECTION_REASON);
+                                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                                this.domain.currentSelectedRecord.rStatus = "I";
                             } else {
                                 let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
                                 if (index > -1) {

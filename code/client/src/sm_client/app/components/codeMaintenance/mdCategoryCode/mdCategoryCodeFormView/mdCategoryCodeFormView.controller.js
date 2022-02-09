@@ -1,4 +1,4 @@
-// LINT_TAG D7F39A582543E4BFB814FB6686B1782608E71DACDA11DD26CE6B639720684031
+// LINT_TAG 1E5C85AA16B51B5F8F4C24886A642B83B68B49F6AEF1FF78B7A0F5A22D0DAB5B
 'use strict';
 
 import $log from 'hlog';
@@ -61,7 +61,7 @@ class MDCategoryCodeFormViewController extends MDCategoryCodeController {
         if (this.segmentRecord && !this.isNullOrEmpty(this.segmentRecord.category)) {
             this.domain.createNewDisable = false;
             this.domain.deleteDisable = this.domain.screenIsViewOnly ? true : false;
-            this.viewOnly = this.segmentRecord.RStatus == 'I' | this.domain.screenIsViewOnly;
+            this.viewOnly = this.segmentRecord.rstatus == 'I' | this.domain.screenIsViewOnly;
         } else {
             this.domain.deleteDisable = true;
             if (this.domain.isNew) {

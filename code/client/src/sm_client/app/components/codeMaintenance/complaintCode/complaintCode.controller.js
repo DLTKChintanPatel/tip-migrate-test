@@ -1,4 +1,4 @@
-// LINT_TAG 8E54B186B441505330135A4D3CFFC381CEB27905E8F302461932E256ABB54FCC
+// LINT_TAG 855F6574D051B2BE0C03C891FCCB4EF645D545AC8AC7F7EAC60F744FEF7B2BC
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -55,20 +55,18 @@ class ComplaintCodeController extends CodeMaintenanceController {
         let params = {
             "isNew":           this.domain.newRecord,
             "complaintRecord": record,
-            "businessUnit":    this.userData.businessUnit
+            "businessUnit":    this.userData.businessUnit,
+            "isReactivating":  false
         };
 
         this.dataService.saveUpdateComplaintCode( params )
             .then( data => {
                 $log.info( 'saveUpdateComplaintCode: ', data );
                 if ( data.data.message ) {
-                    if ( data.data.message == "DUPLICATE_COMPLAINT_CODE" ) {
-                        this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].DUPLICATE_COMPLAINT_CODE);
-                        angular.element('#warningMess').modal('show');
-                    } else {
-                        this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
-                        angular.element('#warningMess').modal('show');
-                    }
+                    let warningMessage = this.vari[0][data.data.message];
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].COMPLAINT_CODE);
+                    this.segmentScope.$emit("SET_WARNING_MESS", warningMessage);
+                    angular.element('#warningMess').modal('show');
                 } else {
                     let complaintRecord = data.data.complaintRecord;
                     if (this.domain.newRecord) {
@@ -119,7 +117,8 @@ class ComplaintCodeController extends CodeMaintenanceController {
         let params = {
             "isNew":           false,
             "complaintRecord": this.domain.currentSelectedRecord,
-            "businessUnit":    this.userData.businessUnit
+            "businessUnit":    this.userData.businessUnit,
+            "isReactivating":  false
         };
         params.complaintRecord.RStatus = "I";
 
@@ -127,7 +126,9 @@ class ComplaintCodeController extends CodeMaintenanceController {
             .then( data => {
                 $log.info( 'saveUpdateComplaintCode: ', data );
                 if ( data.data.message ) {
-                    this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
+                    let warningMessage = this.vari[0][data.data.message];
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].COMPLAINT_CODE);
+                    this.segmentScope.$emit("SET_WARNING_MESS", warningMessage);
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.removeFromGrid();
@@ -144,7 +145,8 @@ class ComplaintCodeController extends CodeMaintenanceController {
                     let params = {
                         "isNew":           false,
                         "complaintRecord": this.domain.currentSelectedRecord,
-                        "businessUnit":    this.userData.businessUnit
+                        "businessUnit":    this.userData.businessUnit,
+                        "isReactivating":  true
                     };
                     params.complaintRecord.RStatus = "A";
 
@@ -152,7 +154,10 @@ class ComplaintCodeController extends CodeMaintenanceController {
                         .then( data => {
                             $log.info( 'saveUpdateComplaintCode: ', data );
                             if ( data.data.message ) {
-                                this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
+                                params.complaintRecord.RStatus = "I";
+                                let warningMessage = this.vari[0][data.data.message];
+                                warningMessage = warningMessage.replace("%1%", this.vari[0].COMPLAINT_CODE);
+                                this.segmentScope.$emit("SET_WARNING_MESS", warningMessage);
                                 angular.element('#warningMess').modal('show');
                             } else {
                                 this.removeFromGrid();

@@ -1,4 +1,4 @@
-// LINT_TAG 18AC1DE3E001B4F87EE612EF1131A4B997E53837F76D5133B792955015F6D7F8
+// LINT_TAG DF7D1555E7FC7332DFBED427AEDCC70A28B81FD1ACEF5CBA0F1F142AD26D6934
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -45,7 +45,7 @@ class ActionController extends CodeMaintenanceController {
 
     setAccess() {
         this.validateUnAuthorizedAccess("MDfrmAction953", "NOT_AUTHORIZED");
-        if (this.userData.menuAccessMap.MDfrmAction953 && this.userData.menuAccessMap.MDfrmAction953.accessType == 'E' && this.domain.currentSelectedRecord && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
+        if (this.userData.menuAccessMap.MDfrmAction953 && this.userData.menuAccessMap.MDfrmAction953.accessType == 'E' && this.domain.currentSelectedRecord && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit && this.domain.currentSelectedRecord.rstatus != 'I') {
             this.domain.isScreenReadOnly = false;
         } else {
             this.domain.isScreenReadOnly = true;
@@ -109,7 +109,8 @@ class ActionController extends CodeMaintenanceController {
 
                     this.actionService.deleteOrReactivateActionCode(params).then(data => {
                         if (data.message) {
-                            let warningMessage = data.message;
+                            let warningMessage = this.vari[0][data.message];
+                            warningMessage = warningMessage.replace("%1%", this.vari[0].ACTION);
                             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
                             this.removeFromGrid();
