@@ -1,4 +1,4 @@
-// LINT_TAG BD52C0AE0BBF2FAEF25342C8F92FB877C4F5D0AE572E3D7AAE772A8E8FE94EA8
+// LINT_TAG 1F0F1A65C97CD3169FD2F8D134234F78341157C8CECB223448670442779A0C2D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcExportClassification;
@@ -40,6 +40,8 @@ import com.tiptech.tipqadatamodel.dto.LoginIdSupplierAccessHistoryDTO;
 import com.tiptech.tipqadatamodel.dto.MassDocReassignQueryRespObj;
 import com.tiptech.tipqadatamodel.dto.MassDocReassignQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MotdLastReadResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ProgramCodeAccessBusinessUnitDTO;
+import com.tiptech.tipqadatamodel.dto.ProgramCodeAccessLoginIdDTO;
 import com.tiptech.tipqadatamodel.dto.ProjectAccessBusinessUnitDTO;
 import com.tiptech.tipqadatamodel.dto.ProjectAccessLoginIdDTO;
 import com.tiptech.tipqadatamodel.dto.SaveLoginIdSecurityGroupDTO;
@@ -1401,7 +1403,68 @@ public class AccessControlDAO extends BaseDAO {
         return result;
     }
 
+    public List<ProgramCodeAccessLoginIdDTO> getLoginIdProgramCodeAccess
+            (String loginid, String businessUnit, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder();
+
+        sql.append(" SELECT P.G_PROJECT_ID_REL_PK, P.PROJECT, C.CONTRACT, ");
+        sql.append(" P.WHO_MODIFIED, P.DATE_MODIFIED, C.PRIORITY_RATING, C.R_STATUS ");
+        sql.append(" FROM G_PROJECT_ID_REL P ");
+        sql.append(" LEFT JOIN G_PROJECT C ON (P.PROJECT = C.PROJECT) ");
+        sql.append(" AND (C.BUSINESS_UNIT IN (:businessUnitList)) ");
+        sql.append(" WHERE P.LOGINID = :loginid ");
+        sql.append(" AND P.BUSINESS_UNIT = :businessUnit");
+        sql.append(" ORDER BY P.PROJECT ASC ");
+
+        Session session = sessionFactory.getCurrentSession();
+
+        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        query.setParameter("loginid", loginid);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("businessUnitList", businessUnitList);
+
+        List<Object[]> resultList = query.list();
+
+        List<ProgramCodeAccessLoginIdDTO> result = resultList
+                .stream()
+                .map(row -> new ProgramCodeAccessLoginIdDTO(row))
+                .collect(Collectors.toList());
+
+        return result;
+    }
+
     public List<GProjectIdRelAudit> getLoginIdProjectAccessHistory(String loginid, String businessUnit, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder();
+
+        sql.append(" SELECT P.G_PROJECT_ID_REL_AUDIT_PK, P.PROJECT, C.CONTRACT, ");
+        sql.append(" P.WHO_MODIFIED, P.DATE_MODIFIED, C.PRIORITY_RATING, P.RECORD_STATUS ");
+        sql.append(" FROM G_PROJECT_ID_REL_AUDIT P ");
+        sql.append(" LEFT JOIN G_PROJECT C ON (P.PROJECT = C.PROJECT) ");
+        sql.append(" AND (C.BUSINESS_UNIT IN (:businessUnitList)) ");
+        sql.append(" WHERE P.LOGINID = :loginid ");
+        sql.append(" AND P.BUSINESS_UNIT = :businessUnit");
+        sql.append(" ORDER BY P.PROJECT ASC ");
+
+        Session session = sessionFactory.getCurrentSession();
+
+        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        query.setParameter("loginid", loginid);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("businessUnitList", businessUnitList);
+
+        List<Object[]> resultList = query.list();
+
+        List<GProjectIdRelAudit> result = resultList
+                .stream()
+                .map(row -> new GProjectIdRelAudit(row))
+                .collect(Collectors.toList());
+
+        return result;
+    }
+
+    public List<GProjectIdRelAudit> getLoginIdProgramCodeAccessHistory(String loginid, String businessUnit, List<String> businessUnitList) {
         StringBuilder sql = new StringBuilder();
 
         sql.append(" SELECT P.G_PROJECT_ID_REL_AUDIT_PK, P.PROJECT, C.CONTRACT, ");
@@ -1462,7 +1525,63 @@ public class AccessControlDAO extends BaseDAO {
         return result;
     }
 
+    public List<ProgramCodeAccessBusinessUnitDTO> getLoginIdProgramCodeAccessAllBusinessUnits(String loginid, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder();
+
+        sql.append(" SELECT P.BUSINESS_UNIT, BUM.PROJECT_ACCESS, P.PROJECT, ");
+        sql.append(" C.CONTRACT, C.PRIORITY_RATING ");
+        sql.append(" FROM G_PROJECT_ID_REL P, G_PROJECT C, AC_IDS_BUM BUM ");
+        sql.append(" WHERE (P.LOGINID = :loginid) ");
+        sql.append(" AND (P.PROJECT = C.PROJECT) ");
+        sql.append(" AND (P.BUSINESS_UNIT = C.BUSINESS_UNIT) ");
+        sql.append(" AND (BUM.LOGINID = :loginid) ");
+        sql.append(" AND (BUM.BUSINESS_UNIT = P.BUSINESS_UNIT) ");
+//        sql.append(" AND (P.BUSINESS_UNIT IN (:businessUnitList))");
+        sql.append(" ORDER BY P.PROJECT ");
+
+        Session session = sessionFactory.getCurrentSession();
+
+        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        query.setParameter("loginid", loginid);
+//        query.setParameterList("businessUnitList", businessUnitList);
+
+        List<Object[]> resultList = query.list();
+
+        List<ProgramCodeAccessBusinessUnitDTO> result = resultList
+                .stream()
+                .map(row -> new ProgramCodeAccessBusinessUnitDTO(row))
+                .collect(Collectors.toList());
+
+        return result;
+    }
+
     public void deleteLoginIdProjectAccess(Long gProjectIdRelPk, String whoModified) throws Exception {
+        GProjectIdRel gProjectIdRel = getGProjectIdRelByPk(gProjectIdRelPk);
+        GProjectIdRelAudit gProjectIdRelAudit = new GProjectIdRelAudit(gProjectIdRel);
+
+        gProjectIdRelAudit.setRecordStatus(RECORD_STATUS.REMOVED);
+        gProjectIdRelAudit.setWhoModified(whoModified);
+        gProjectIdRelAudit.setDateModified(dateUtils.getCurrentUTCDate());
+
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.delete(gProjectIdRel);
+            session.saveOrUpdate(gProjectIdRelAudit);
+            tx.commit();
+        } catch (IllegalArgumentException e) {
+            tx.rollback();
+            Exception exception = new Exception(e);
+            throw exception;
+        } finally {
+            session.close();
+        }
+    }
+
+    public void deleteLoginIdProgramCodeAccess(Long gProjectIdRelPk, String whoModified) throws Exception {
         GProjectIdRel gProjectIdRel = getGProjectIdRelByPk(gProjectIdRelPk);
         GProjectIdRelAudit gProjectIdRelAudit = new GProjectIdRelAudit(gProjectIdRel);
 
@@ -1495,6 +1614,36 @@ public class AccessControlDAO extends BaseDAO {
     }
 
     public void saveLoginIdProjectAccess
+            (String loginid, String businessUnit, String project, String whoModified) throws Exception {
+        GProjectIdRel gProjectIdRel = new GProjectIdRel();
+
+        gProjectIdRel.setLoginid(loginid);
+        gProjectIdRel.setBusinessUnit(businessUnit);
+        gProjectIdRel.setProject(project);
+        gProjectIdRel.setWhoModified(whoModified);
+        gProjectIdRel.setDateModified(dateUtils.getCurrentUTCDate());
+        gProjectIdRel.setRecordStatus(RECORD_STATUS.ADDED);
+
+        GProjectIdRelAudit gProjectIdRelAudit = new GProjectIdRelAudit(gProjectIdRel);
+
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.saveOrUpdate(gProjectIdRel);
+            session.saveOrUpdate(gProjectIdRelAudit);
+            tx.commit();
+        } catch (IllegalArgumentException e) {
+            tx.rollback();
+            Exception exception = new Exception(e);
+            throw exception;
+        } finally {
+            session.close();
+        }
+    }
+
+    public void saveLoginIdProgramCodeAccess
             (String loginid, String businessUnit, String project, String whoModified) throws Exception {
         GProjectIdRel gProjectIdRel = new GProjectIdRel();
 

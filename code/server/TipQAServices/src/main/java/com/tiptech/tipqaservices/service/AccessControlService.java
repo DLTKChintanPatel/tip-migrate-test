@@ -1,4 +1,4 @@
-// LINT_TAG 7FDD1A4B118D79BF3E9CE784A563486B0930E4D6313B4F544A39DC1F9A1C2BB6
+// LINT_TAG 94E0A765CEC459E22A5E58EE8586A9707FB1BCA0369FFA3186D22427D3420433
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -62,6 +62,7 @@ import com.tiptech.tipqadatamodel.dto.CurrentBusinessUnitDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdExportLicenseDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdMassUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.LoginIdProgramCodeAccessHistoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdRequestDTO;
@@ -77,6 +78,7 @@ import com.tiptech.tipqadatamodel.dto.MotdQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.MotdQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcTypeHistDTO;
 import com.tiptech.tipqadatamodel.dto.PersonnelIdFindFormResponseListDTO;
+import com.tiptech.tipqadatamodel.dto.ProgramCodeAccessLoginIdDTO;
 import com.tiptech.tipqadatamodel.dto.ProjectAccessBusinessUnitDTO;
 import com.tiptech.tipqadatamodel.dto.ProjectAccessLoginIdDTO;
 import com.tiptech.tipqadatamodel.dto.SaveLoginIdSecurityGroupListResponseDTO;
@@ -98,10 +100,14 @@ import com.tiptech.tipqaservices.dto.AcIdsBumAuditResponseDTO;
 import com.tiptech.tipqaservices.dto.AllBusinessUnitResponseDTO;
 import com.tiptech.tipqaservices.dto.BaseLoginIdRequestDTO;
 import com.tiptech.tipqaservices.dto.CopyMenuItemAccessRequestDTO;
+import com.tiptech.tipqaservices.dto.DeleteLoginIdProgramCodeAccessRequestDTO;
 import com.tiptech.tipqaservices.dto.DeleteLoginIdProjectAccessRequestDTO;
 import com.tiptech.tipqaservices.dto.DeleteLoginIdRequestDTO;
 import com.tiptech.tipqaservices.dto.DeleteLoginIdSupplierAccessRequestDTO;
 import com.tiptech.tipqaservices.dto.LoginIdExportLicenseResponseDTO;
+import com.tiptech.tipqaservices.dto.LoginIdProgramCodeAccessAllBusinessUnitsResponseDTO;
+import com.tiptech.tipqaservices.dto.LoginIdProgramCodeAccessResponseDTO;
+import com.tiptech.tipqaservices.dto.LoginIdProgramCodeAccessSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.LoginIdProjectAccessAllBusinessUnitsResponseDTO;
 import com.tiptech.tipqaservices.dto.LoginIdProjectAccessHistoryResponseDTO;
 import com.tiptech.tipqaservices.dto.LoginIdProjectAccessResponseDTO;
@@ -868,6 +874,19 @@ public class AccessControlService {
         return response;
     }
 
+    public LoginIdProgramCodeAccessResponseDTO getLoginIdProgramCodeAccess(BaseLoginIdRequestDTO request) {
+        String loginId = request.getLoginId();
+        String businessUnit = userInfo.getBusinessUnit();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
+
+        LoginIdProgramCodeAccessResponseDTO response = new LoginIdProgramCodeAccessResponseDTO();
+        List<ProgramCodeAccessLoginIdDTO> programCodeAccessLoginIdDTOList = accessControlDAO
+                .getLoginIdProgramCodeAccess(loginId, businessUnit, businessUnitList);
+
+        response.setProgramCodeAccessLoginIdList(programCodeAccessLoginIdDTOList);
+        return response;
+    }
+
     public LoginIdProjectAccessHistoryResponseDTO getLoginIdProjectAccessHistory(BaseLoginIdRequestDTO request) {
         String loginId = request.getLoginId();
         String businessUnit = userInfo.getBusinessUnit();
@@ -875,6 +894,19 @@ public class AccessControlService {
         LoginIdProjectAccessHistoryResponseDTO response = new LoginIdProjectAccessHistoryResponseDTO();
         List<GProjectIdRelAudit> loginIdSupplierAccessHistoryDTOS = accessControlDAO
                 .getLoginIdProjectAccessHistory(loginId, businessUnit, businessUnitList);
+
+        response.setgProjectIdRelAuditList(loginIdSupplierAccessHistoryDTOS);
+
+        return response;
+    }
+
+    public LoginIdProgramCodeAccessHistoryResponseDTO getLoginIdProgramCodeAccessHistory(BaseLoginIdRequestDTO request) {
+        String loginId = request.getLoginId();
+        String businessUnit = userInfo.getBusinessUnit();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
+        LoginIdProgramCodeAccessHistoryResponseDTO response = new LoginIdProgramCodeAccessHistoryResponseDTO();
+        List<GProjectIdRelAudit> loginIdSupplierAccessHistoryDTOS = accessControlDAO
+                .getLoginIdProgramCodeAccessHistory(loginId, businessUnit, businessUnitList);
 
         response.setgProjectIdRelAuditList(loginIdSupplierAccessHistoryDTOS);
 
@@ -893,11 +925,30 @@ public class AccessControlService {
         return response;
     }
 
+    public LoginIdProgramCodeAccessAllBusinessUnitsResponseDTO getLoginIdProgramCodeAccessAllBusinessUnits(BaseLoginIdRequestDTO request) {
+        String loginId = request.getLoginId();
+        String businessUnit = userInfo.getBusinessUnit();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
+        LoginIdProgramCodeAccessAllBusinessUnitsResponseDTO response = new LoginIdProgramCodeAccessAllBusinessUnitsResponseDTO();
+        List<ProjectAccessBusinessUnitDTO> projectAccessBusinessUnitDTOList = accessControlDAO
+                .getLoginIdProjectAccessAllBusinessUnits(loginId, businessUnitList);
+
+        response.setProjectAccessBusinessUnitList(projectAccessBusinessUnitDTOList);
+        return response;
+    }
+
     public void deleteLoginIdProjectAccess(DeleteLoginIdProjectAccessRequestDTO request) throws Exception {
         Long gProjectIdRelPk = request.getgProjectIdRelPk();
         String whoModified = userInfo.getLoginId();
 
         accessControlDAO.deleteLoginIdProjectAccess(gProjectIdRelPk, whoModified);
+    }
+
+    public void deleteLoginIdProgramCodeAccess(DeleteLoginIdProgramCodeAccessRequestDTO request) throws Exception {
+        Long gProjectIdRelPk = request.getgProjectIdRelPk();
+        String whoModified = userInfo.getLoginId();
+
+        accessControlDAO.deleteLoginIdProgramCodeAccess(gProjectIdRelPk, whoModified);
     }
 
     public void saveLoginIdProjectAccess(LoginIdProjectAccessSaveRequestDTO request) throws Exception {
@@ -907,6 +958,15 @@ public class AccessControlService {
         String whoModified = userInfo.getLoginId();
 
         accessControlDAO.saveLoginIdProjectAccess(loginId, businessUnit, project, whoModified);
+    }
+
+    public void saveLoginIdProgramCodeAccess(LoginIdProgramCodeAccessSaveRequestDTO request) throws Exception {
+        String loginId = request.getLoginId();
+        String businessUnit = userInfo.getBusinessUnit();
+        String project = request.getProject();
+        String whoModified = userInfo.getLoginId();
+
+        accessControlDAO.saveLoginIdProgramCodeAccess(loginId, businessUnit, project, whoModified);
     }
 
 //    public void allowOrDenyProjects(LoginIdProjectAllowOrDenyRequestDTO request) throws Exception {

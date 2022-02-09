@@ -11329,3 +11329,5 @@ DASH_NUMBER_SUFFIX_PATTERN_FOR_QUANTITY=Dash Number Suffix Pattern For Quantity 
 ENTER_VALID_WO_DASH_NUMBER=Please enter a Dash Number Suffix Pattern For Quantity >1 following standard SN Pattern formatting that include at least 3 ### characters
 RECORD_CONTROL=Record Control
 ACTIVATE_AC_BY_PROGRAM_CODE=Activate Access Control by Program Code for Document Management Records
+LOGIN_ID_PROGRAM_CODE_ACCESS=Login ID Program Code Access
+PROGRAM_CODE_ACCESS=Program Code Access
