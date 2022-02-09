@@ -1,4 +1,4 @@
-// LINT_TAG AB53EA74D5D36D58DDB139B1EE7363DD18215354984B9C8EEB0D1338C1337077
+// LINT_TAG 1D88B555622AF1BFAF7DC42251DFF20E938E668C33FA56CD524604B6B5A000C0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1397,6 +1397,7 @@ public class WorkOrderService {
         } else {
             reportName = "Traveler Report.pdf";
         }
+        reportName = reportService.removeSpecialCharacters(reportName);
         reportService.exportToPdf(reportList, response, reportName);
         return response;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG A4B0E3947922C66B35CC81DC9E62412FF5285920F5FE975867ECD4FFB9DDA8A8
+// LINT_TAG 653099FB315964D5A43A5D0DCA037E261637A7CDA427CB83C08E1002FF81BA39
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6994,6 +6994,7 @@ public class ShopFloorService {
                     fileName = "productInfoMatrix";
                 }
                 fileName = fileName + "_" + req.getWorkOrder() + ".pdf";
+                fileName = reportService.removeSpecialCharacters(fileName);
                 reportService.exportToPdf(jasperPrintList, response, fileName);
             } catch (Exception e) {
                 throw e;
@@ -7002,6 +7003,7 @@ public class ShopFloorService {
             try {
                 String webAppContextPath = context.getRealPath("");
                 String topLevelFolderName = req.getWorkOrder();
+                topLevelFolderName = reportService.removeSpecialCharacters(topLevelFolderName);
                 String compiledReportFilePath = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "generatedReports" + File.separator + "workOrderProductInfo";
                 String topLevelTempFolderPath = compiledReportFilePath + File.separator + topLevelFolderName;
                 File file = new File(topLevelTempFolderPath);
@@ -7048,6 +7050,7 @@ public class ShopFloorService {
         if(!isNullorEmpty(serialNumber)) {
             filename = fileName + "_" + serialNumber;
         }
+        filename = reportService.removeSpecialCharacters(fileName);
         JasperPrint jasperPrint = generateProductIdentReportJasperPrint(req, serialNumber);
         reportService.exportToPdf(jasperPrint, response, filename + ".pdf");
 

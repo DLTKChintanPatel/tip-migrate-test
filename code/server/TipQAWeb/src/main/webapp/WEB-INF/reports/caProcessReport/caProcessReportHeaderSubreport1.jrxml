@@ -35,7 +35,7 @@
 				<reportElement positionType="Float" x="-11" y="0" width="140" height="20" isRemoveLineWhenBlank="true" uuid="d50764de-f230-499f-b3f7-ca5d7e9d2d26">
 					<printWhenExpression><![CDATA[new Boolean($F{fieldLabel} == "barcode")]]></printWhenExpression>
 				</reportElement>
-				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code39 (Extended)" drawText="false" checksumRequired="false">
+				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code128" drawText="false" checksumRequired="false">
 					<jr:codeExpression><![CDATA[$F{fieldValue}]]></jr:codeExpression>
 				</jr:barbecue>
 			</componentElement>
