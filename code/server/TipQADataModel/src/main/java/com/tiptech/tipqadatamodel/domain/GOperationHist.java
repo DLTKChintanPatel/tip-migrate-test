@@ -1,4 +1,4 @@
-// LINT_TAG 4173C2D25B2DC961A61E973500D9129B08944D40C5881000DC6EA27BB03EB1A1
+// LINT_TAG E20C1E42B50EAED6065EE8BBB42EFFE76A856922AC007DE7DA29044CD60DE479
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -62,6 +62,8 @@ public class GOperationHist  extends DomainBase {
      private Long planNumber;
      private Long planRevision;
      private String useForFaiProcessing;
+
+     // Non-DB fields
      private String witnessEmailTemplt;
      private String inspectApprovalGrp;
      private String inspectEmailTemplt;

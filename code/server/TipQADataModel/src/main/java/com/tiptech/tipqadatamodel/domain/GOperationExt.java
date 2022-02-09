@@ -1,4 +1,4 @@
-// LINT_TAG 8D08493618F496ED2FA30B0F7CB0AFD55B4B5ABF9DE217C705C7A718B8410905
+// LINT_TAG 60A2CCAE0F2A06E25CAB938E1FCD3D44180E1434C380BA2E627D9696F24DA3C7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,6 +30,10 @@ public class GOperationExt extends DomainBase{
     private String cloneAssociatedSpecInst;
     private String approvalGroup;
     private String allowEditPieceLevelData;
+    private String witnessEmailTemplt;
+    private String inspectApprovalGrp;
+    private String inspectEmailTemplt;
+    private String alwProcOpenActionItem;
 
     public String getAppliesToMfg() {
         return appliesToMfg;
@@ -195,4 +199,35 @@ public class GOperationExt extends DomainBase{
         this.allowEditPieceLevelData = allowEditPieceLevelData;
     }
 
+    public String getWitnessEmailTemplt() {
+        return witnessEmailTemplt;
+    }
+
+    public void setWitnessEmailTemplt(String witnessEmailTemplt) {
+        this.witnessEmailTemplt = witnessEmailTemplt;
+    }
+
+    public String getInspectApprovalGrp() {
+        return inspectApprovalGrp;
+    }
+
+    public void setInspectApprovalGrp(String inspectApprovalGrp) {
+        this.inspectApprovalGrp = inspectApprovalGrp;
+    }
+
+    public String getInspectEmailTemplt() {
+        return inspectEmailTemplt;
+    }
+
+    public void setInspectEmailTemplt(String inspectEmailTemplt) {
+        this.inspectEmailTemplt = inspectEmailTemplt;
+    }
+
+    public String getAlwProcOpenActionItem() {
+        return alwProcOpenActionItem;
+    }
+
+    public void setAlwProcOpenActionItem(String alwProcOpenActionItem) {
+        this.alwProcOpenActionItem = alwProcOpenActionItem;
+    }
 }
