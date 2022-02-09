@@ -1,4 +1,4 @@
-// LINT_TAG 55F2048C1061A489876D33367C3C7894F233C844979893F6059998B9369444B7
+// LINT_TAG DD27A8A5EE55FF72376F69D25AB4CBCA73F060592B0F66F81A4E0BDA3C96A2EA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,6 +24,7 @@ public class ApprGroupsRequestDTO extends RequestDTO {
     private boolean approval;
     private boolean beingUpdatedFromAgent;
     private boolean isCreating;
+    private boolean isReactivating;
     private Boolean queryLbu = false;
 
     public Boolean getQueryLbu() {
@@ -123,5 +124,13 @@ public class ApprGroupsRequestDTO extends RequestDTO {
             message.append(businessUnit);
         }
         return message;
+    }
+
+    public boolean isReactivating() {
+        return isReactivating;
+    }
+
+    public void setIsReactivating(boolean reactivating) {
+        isReactivating = reactivating;
     }
 }

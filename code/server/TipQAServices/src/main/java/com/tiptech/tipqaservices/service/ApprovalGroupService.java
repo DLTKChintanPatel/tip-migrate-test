@@ -1,4 +1,4 @@
-// LINT_TAG 54794B9A32FB0A69E07BDD26317A31159EEA5671935A23AA2AF1D92B0892FA70
+// LINT_TAG 28CAD9A073F460C2FED8D5180DFA368E275EA0CD4A46DBB09F53B3799A8E6593
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -47,6 +47,7 @@ import com.tiptech.tipqaservices.dto.ValidateApprovedGrpResponseDTO;
 import com.tiptech.tipqaservices.dto.ValidatePermissionToDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidatePermissionToDeleteResponseDTO;
 import com.tiptech.tipqaservices.dto.removeApprGroupRelRequestDTO;
+import com.tiptech.tipqaservices.util.CodeMaintenanceUtil;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
@@ -56,6 +57,7 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -113,6 +115,9 @@ public class ApprovalGroupService {
 
     @Autowired
     private ProjectDAO projectDAO;
+    
+    @Autowired
+    private CodeMaintenanceUtil codeMaintenanceUtil;
 
     public ValidateApprovedGrpResponseDTO validateApprovedGrp ( ValidateApprovedGrpRequestDTO req ) throws Throwable {
         ValidateApprovedGrpResponseDTO response = new ValidateApprovedGrpResponseDTO();
@@ -512,16 +517,24 @@ public class ApprovalGroupService {
 
     public ResultDTO updateApprovalGroup(ApprGroupsRequestDTO req) throws Exception {
         ResultDTO response = new ResultDTO();
-
-        List<String> buList = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
-        boolean isNew = false;
-        GApprGroups group = gApprovalGroupsDAO.getGApprovalGroups(buList, req.getApprovalGroup(), null);
-        if (group == null) {
+        if (req.isIsCreating() || req.isReactivating()) {
+            String duplicateCodeFoundMessage = codeMaintenanceUtil.isDuplicateCodeFound(GApprGroups.class,
+                    "approvalGroup", req.getApprovalGroup(), req.getBusinessUnit(), req.isIsCreating(), req.isReactivating());
+            if (!isNullorEmpty(duplicateCodeFoundMessage)) {
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                response.setMessage(duplicateCodeFoundMessage);
+                return response;
+            }
+        }
+        
+        GApprGroups group = null;
+        if (req.isIsCreating()) {
             group = new GApprGroups();
             PropertyHelper.copyProperties(req, group);
-            isNew = true;
         } else {
-            if(req.getBeingUpdatedFromAgent() || req.isIsCreating()) {
+            List<String> buList = Arrays.asList(req.getBusinessUnit());
+            group = gApprovalGroupsDAO.getGApprovalGroups(buList, req.getApprovalGroup(), null);
+            if(req.getBeingUpdatedFromAgent()) {
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 response.setMessage("Duplicate Approval Group Already Exists.");
                 return response;
@@ -534,7 +547,7 @@ public class ApprovalGroupService {
                 group.setSendReminderEmail(req.getSendReminderEmail());
             }
         }
-        if(req.getRStatus() == null || isNew) {
+        if(req.getRStatus() == null || req.isIsCreating()) {
             group.setRStatus("A");
         } else if(req.getRStatus() != null) {
             group.setRStatus(req.getRStatus());
@@ -544,11 +557,11 @@ public class ApprovalGroupService {
                 response.setMessage("CANNOT_FORCE_LOGINID_TO_BE_USED");
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             } else {
-                boolean res = gApprovalGroupsDAO.saveGAppGroups(group, isNew);
+                boolean res = gApprovalGroupsDAO.saveGAppGroups(group, req.isIsCreating());
                 response.setSuccess(res);
             }
         } else {
-            boolean res = gApprovalGroupsDAO.saveGAppGroups(group, isNew);
+            boolean res = gApprovalGroupsDAO.saveGAppGroups(group, req.isIsCreating());
             response.setSuccess(res);
         }
         return response;
