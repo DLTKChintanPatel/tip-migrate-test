@@ -1,4 +1,4 @@
-// LINT_TAG DCEC016C29CECA8CBFCDE92F21F60CDE39FAA79E94A29BBC5B4D3448CA96848E
+// LINT_TAG 2568372E3B8D358AD5752526DDF982D96DD9B91F02A50111251AB722236C6719
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2281,6 +2281,7 @@ public class ShopFloorService {
                                                                     GOperation operation) throws Exception {
         boolean shouldSendEmail = false;
         String templateDescription;
+        String approvalGrp;
         Pair<Boolean,Set<String>> emailSend = new Pair<>(false, new HashSet<>());
 
         if (isNull(operation)) {
@@ -2291,11 +2292,13 @@ public class ShopFloorService {
             shouldSendEmail = !StringHelper.isNullorEmpty(operation.getInspectApprovalGrp());
             templateDescription = !StringHelper.isNullorEmpty(operation.getWitnessEmailTemplt()) ?
                     operation.getWitnessEmailTemplt() : "Shop Floor Inspection Notification";
+            approvalGrp = operation.getApprovalGroup();
         } else {
             shouldSendEmail = !StringHelper.isNullorEmpty(operation.getApprovalGroup())
                     && !"N".equals(operation.getReqSfeWitness());
             templateDescription = !StringHelper.isNullorEmpty(operation.getWitnessEmailTemplt()) ?
                     operation.getWitnessEmailTemplt() : "Shop Floor Witness Notification";
+            approvalGrp = operation.getInspectApprovalGrp();
         }
 
         if (!shouldSendEmail) {
@@ -2308,7 +2311,7 @@ public class ShopFloorService {
 
         SfeWoOpStepNotificationDTO sfeNotificationDTO = new SfeWoOpStepNotificationDTO();
         PropertyHelper.copyProperties(opStep, sfeNotificationDTO);
-        sfeNotificationDTO.setApprovalGroup(operation.getApprovalGroup());
+        sfeNotificationDTO.setApprovalGroup(approvalGrp);
         sfeNotificationDTO.setPartNumber(workOrder.getPartNumber());
 
         String recordType = "Work Order + Operation Code";
