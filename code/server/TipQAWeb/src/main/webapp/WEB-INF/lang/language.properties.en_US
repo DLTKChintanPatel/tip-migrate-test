@@ -11352,3 +11352,4 @@ PLEASE_ENTER_RESOLUTION = Please enter a Resolution Statement before continuing
 ACTION_ITEM_HISTORY = Action Item History
 PLEASE_CLOSE_ACTION_ITEMS = Please close all associated Action Item Records before continuing
 ONE_OR_MORE_ACTION_ITEMS_NOT_CLOSED = One or more Action Item Records are not Closed. Do you wish to continue?
+ACTION_ITEM_LOCK_INFO_MESSAGE = The Action Item is currently locked by %1% (%2%) on %3%.
