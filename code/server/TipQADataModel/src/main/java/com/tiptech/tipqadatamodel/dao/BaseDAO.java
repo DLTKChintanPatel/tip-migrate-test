@@ -1,4 +1,4 @@
-// LINT_TAG 3D9FB785B98DC98A3CB8FA49568A6F6685D6C56FA25B47121A91F9F72B5D1269
+// LINT_TAG 2E7533FD9CEAE73964ADF6820A72A49502D0C1E2192CA30B32F503B77DA39753
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ZNextId;
@@ -525,5 +525,15 @@ public class BaseDAO {
     private boolean isComparisonSymbol(String symbol) {
         final List<String> compSymbols = Arrays.asList(">", ">=", "=>", "<", "<=", "=<", "=");
         return compSymbols.contains(symbol);
+    }
+
+    @Transactional
+    public <T> List<T> queryCode(Class<T> domain, List<String> businessUnitList, String propertyName, String value) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, propertyName, value));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        List<T> result = queryList(domain, conditions);
+        return result;
     }
 }

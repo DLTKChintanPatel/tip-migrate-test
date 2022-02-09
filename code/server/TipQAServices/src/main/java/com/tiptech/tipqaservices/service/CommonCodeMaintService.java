@@ -1,4 +1,4 @@
-// LINT_TAG 3D77F4590BEEFC88D965265D44C7ABDF06F7BAEF9DB072131D20BDAFE45CF79A
+// LINT_TAG 4E4D3A06C6CDCD787A84F4965C1EC95E03D1E93311B29A0DB8748E897A28CB4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -746,6 +746,8 @@ import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.BeanUtils;
+import org.springframework.beans.BeanWrapper;
+import org.springframework.beans.BeanWrapperImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -2970,6 +2972,31 @@ public class CommonCodeMaintService {
             response.setDepartmentRecord(departmentRecord);
         }
         return response;
+    }
+
+    public <T> boolean canModifyCode(Class<T> classType, List<String> businessUnitList, String propertyName, String propertyValue, String currentBusinessUnit, BaseDTO responseDTO) {
+        boolean canUpdate = true;
+        List<T> list = departmentDAO.queryCode(classType, businessUnitList, propertyName, propertyValue);
+
+        if(!list.isEmpty()) {
+            for(T item : list) {
+                BeanWrapper domainObj = new BeanWrapperImpl(item);
+                java.beans.PropertyDescriptor pd = domainObj.getPropertyDescriptor("businessUnit");
+                Object businessUnit = domainObj.getPropertyValue(pd.getName());
+
+                if(businessUnit.equals(currentBusinessUnit)) {
+                    responseDTO.setMessage("DUPLICATE_RECORD_IN_SAME_BU");
+                    canUpdate = false;
+                    break;
+                }
+            }
+            if(canUpdate) {
+                responseDTO.setMessage("DUPLICATE_RECORD_IN_OTHER_BU");
+                canUpdate = false;
+            }
+        }
+
+        return canUpdate;
     }
 
     public CodeMaintenanceSubscriptionIdentifierResponseDTO getSubscriptionIdents(CodeMaintenanceSubscriptionIdentifierRequestDTO request) {
