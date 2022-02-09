@@ -1,4 +1,4 @@
-// LINT_TAG 7E914E2D991960799DDB160750EDDB243E7A1CB2DF2B0AA5DDBD73C6642FC01C
+// LINT_TAG 32405B12E547DFC2AE47B63699C02346C253CE01373578F5E6BC8222BBDB11F9
 'use strict';
 
 class genericNotificationTemplateService {
@@ -77,7 +77,8 @@ class genericNotificationTemplateService {
                 { 'displayKey': 'NONCONFORM.NC_TOOL_NUM', 'displayValue': 'Asset Number' },
                 { 'displayKey': 'NONCONFORM.FRACAS_IDENTIFIER', 'displayValue': 'Fracas Identifier' },
                 { 'displayKey': 'NONCONFORM.CUSTOMER_NCNUMBER', 'displayValue': 'Customer NC Number' },
-                { 'displayKey': 'NONCONFORM.WORK_CENTER', 'displayValue': 'Work Center' }
+                { 'displayKey': 'NONCONFORM.WORK_CENTER', 'displayValue': 'Work Center' },
+                { 'displayKey': 'Task Code', 'displayValue': 'Task Code' }
             ];
         } else if (moduleType == 'DM') {
             return [

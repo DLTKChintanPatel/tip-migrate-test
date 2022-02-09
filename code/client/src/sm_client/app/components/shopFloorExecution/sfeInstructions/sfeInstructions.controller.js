@@ -1,4 +1,4 @@
-// LINT_TAG F38D1FB935489AEFDE837DEB6E21237B272D339044E399CD085AEB7AA23EE34A
+// LINT_TAG 52036B4EB1E2F917551AA1ADA54E4F1E7BE0018FF794236B5BF95B142EC46306
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -439,7 +439,10 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                     this.customDataCalculationElements.push(element);
                     this.elementIdtoCustomElement[element.id] = this.customDataCalculationElements.length - 1;
                 }
-                if (element.elementType === 'recordAsset') {
+
+                if (element.elementType == 'recordAsset' && element.assetInputType == 'undefined') {
+                    this.buildRecordAssetElementForUndefinedInputType(element);
+                } else if (element.elementType === 'recordAsset') {
                     let getAssetSpecParam = {
                         "GUiCustomRecordsPk": this.customRecordDetail.guiCustomRecordsPk,
                         "GUiElementsId":      element.elementId,
@@ -494,7 +497,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                                     elem.hasValidInput = true;
                                     elem.labelOrig = elem.label;
                                     elem.groupNo = groupsToShow[j].groupNo;
-                                    elem.bindValue = this.formKeyForRecordAssetDataSegment(element.elementId, groupsToShow[j].groupNo);
+                                    elem.bindValue = this.formKeyForRecordAssetDataSegment(element.elementId, groupsToShow[j].groupNo, element.assetInputType);
                                     subElements.push(elem);
                                 }
                             } else {
@@ -1232,6 +1235,10 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                             break;
                         }
                         case 'recordAsset': {
+                            if (element.assetInputType == 'undefined') {
+                                data.textValue = this.customElementInstData[key];
+                                break;
+                            }
                             if (!this.isNullOrEmpty(fullKey)) {
                                 let recordAssetCustData = {
                                     "groupNo":    fullKey.groupNo,
@@ -1259,7 +1266,8 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                     }
                     if (data) {
                         data.screenName = "specificInstructions";
-                        if (element.elementType != "recordAsset") {
+                        let skipCustomDataDto =  (element.elementType == "recordAsset" && element.assetInputType != 'undefined');
+                        if (!skipCustomDataDto) {
                             customElementDataDTO.push(data);
                         }
                     }
@@ -1426,6 +1434,10 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                                 break;
                             }
                             case 'recordAsset': {
+                                if (this.customDataCaptureInstView[j].assetInputType == 'undefined') {
+                                    this.customElementInstData[dataFromDb[i].elementId] = dataFromDb[i].textValue;
+                                    break;
+                                }
                                 if (this.domain.recordAssetSavedData && this.domain.recordAssetSavedData.length > 0) {
                                     let recordAssetSavedData = this.domain.recordAssetSavedData.filter(record => record.snCustomDataPk == dataFromDb[i].snCustomDataPk);
                                     if (recordAssetSavedData) {

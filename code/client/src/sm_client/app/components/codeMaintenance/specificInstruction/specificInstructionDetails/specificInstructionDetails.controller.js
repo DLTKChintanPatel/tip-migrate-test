@@ -863,7 +863,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                     let elementSpecData = {};
                     elementSpecData.elementId = elementId;
                     elementSpecData.isRequired = element.isRequired ? "T" : "F";
-                    if (element.elementType == "recordAsset") {
+                    if (element.elementType == "recordAsset" && this.segmentRecord.assetInputType != "undefined") {
                         elementSpecData.recordAssetGroupsGrid = element.recordAssetGroupsGrid;
                         elementSpecData.recordAssetGroupsGrid.forEach(item => {
                             item.screenName = "specificInstructions";
@@ -1326,7 +1326,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             } else if (elementAttributes.assetInputType === 'assetFamily') {
                 label = this.vari[0].RECORD_ASSET_FAMILY_WHEN_USED.replace('%1%', elementToView.assetFamily || elementAttributes.assetNumber || '');
             } else {
-                label = '""';
+                label = elementToView.label;
             }
             elementToView.label = label;
         }
@@ -1360,11 +1360,13 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         let newElementToAdd = angular.copy( row[0] );
         if (newElementToAdd.elementType === 'recordAsset') {
             this.processRecordAssetGroupInfo(newElementToAdd);
-            let showAssetTypeDataSegmentModal = this.domain.recordAssetGroupsGridData.some(item => this.isNullOrEmpty(item.assetValue));
-            if (showAssetTypeDataSegmentModal) {
-                this.setAssetSegmentPromptInputLabel();
-                angular.element('#assetTypeDataSegmentModal').modal('show');
-                return;
+            if (this.segmentRecord != "undefined") {
+                let showAssetTypeDataSegmentModal = this.domain.recordAssetGroupsGridData.some(item => this.isNullOrEmpty(item.assetValue));
+                if (showAssetTypeDataSegmentModal) {
+                    this.setAssetSegmentPromptInputLabel();
+                    angular.element('#assetTypeDataSegmentModal').modal('show');
+                    return;
+                }
             }
         }
         if (newElementToAdd.elementType === 'timeLapseEvent') {
@@ -2211,8 +2213,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         } else if (this.segmentRecord.assetInputType == 'undefined') {
             let elem = angular.copy(elementToView);
             elem.required = this.segmentRecord.required == 'T';
-            elem.label = '""';
-            subElements.push(elementToView);
+            subElements.push(elem);
         }
         elementToView.subElements = subElements;
     }

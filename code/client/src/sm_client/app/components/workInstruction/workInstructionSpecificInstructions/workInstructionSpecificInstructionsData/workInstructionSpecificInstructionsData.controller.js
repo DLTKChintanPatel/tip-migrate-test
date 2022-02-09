@@ -1,4 +1,4 @@
-// LINT_TAG BB32F6B9E8FFC092A68D39FE077B075C3D160D05CC960D81AE00D05BEEB1C0ED
+// LINT_TAG 39B6D3952247FF53FFA21A2ED8195544C1FE7E3277A498DDD0E19FB23E841060
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -588,7 +588,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
             } else if (elementAttributes.assetInputType === 'assetFamily') {
                 label = this.vari[0].RECORD_ASSET_FAMILY_WHEN_USED.replace('%1%', elementToView.assetFamily || elementAttributes.assetNumber || '');
             } else {
-                label = '""';
+                label = elementToView.label;
             }
             elementToView.label = label;
         }
@@ -916,11 +916,13 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
         let newElementToAdd = angular.copy( row[0] );
         if (newElementToAdd.elementType === 'recordAsset') {
             this.processRecordAssetGroupInfo(newElementToAdd);
-            let showAssetTypeDataSegmentModal = this.domain.recordAssetGroupsGridData.some(item => this.isNullOrEmpty(item.assetValue));
-            if (showAssetTypeDataSegmentModal) {
-                this.setAssetSegmentPromptInputLabel();
-                angular.element('#workInstructionAssetTypeDataSegmentModal').modal('show');
-                return;
+            if (this.segmentRecord.assetInputType != "undefined") {
+                let showAssetTypeDataSegmentModal = this.domain.recordAssetGroupsGridData.some(item => this.isNullOrEmpty(item.assetValue));
+                if (showAssetTypeDataSegmentModal) {
+                    this.setAssetSegmentPromptInputLabel();
+                    angular.element('#workInstructionAssetTypeDataSegmentModal').modal('show');
+                    return;
+                }
             }
         }
         if (newElementToAdd.elementType === 'timeLapseEvent') {
@@ -1062,7 +1064,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                     let elementSpecData = {};
                     elementSpecData.elementId = elementId;
                     elementSpecData.isRequired = element.isRequired ? "T" : "F";
-                    if (element.elementType == "recordAsset") {
+                    if (element.elementType == "recordAsset" && this.segmentRecord.assetInputType != "undefined") {
                         elementSpecData.recordAssetGroupsGrid = element.recordAssetGroupsGrid;
                         elementSpecData.recordAssetGroupsGrid.forEach(item => {
                             item.screenName = "specificInstructions";
@@ -1717,7 +1719,11 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
 
     prepareSubElementsForRecordAsset(elementToView) {
         let subElements = [];
-        if (this.domain.recordAssetGroupsGridData && this.domain.recordAssetGroupsGridData.length > 0) {
+        if (this.segmentRecord.assetInputType == 'undefined') {
+            let elem = angular.copy(elementToView);
+            elem.required = this.segmentRecord.required == 'T';
+            subElements.push(elem);
+        } else if (this.domain.recordAssetGroupsGridData && this.domain.recordAssetGroupsGridData.length > 0) {
             let groupNames = [];
             let groupsToShow = [];
             this.domain.recordAssetGroupsGridData.forEach(record => {
@@ -1740,11 +1746,6 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                 elem.id = elementToView.id + '-' + i;
                 subElements.push(elem);
             }
-        } else if (this.segmentRecord.assetInputType == 'undefined') {
-            let elem = angular.copy(elementToView);
-            elem.required = this.segmentRecord.required == 'T';
-            elem.label = '""';
-            subElements.push(elementToView);
         }
         elementToView.subElements = subElements;
     }
