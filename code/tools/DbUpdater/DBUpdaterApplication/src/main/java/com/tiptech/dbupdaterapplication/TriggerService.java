@@ -1,4 +1,4 @@
-// LINT_TAG 65C0D435CB64099D67CF2F9632519B694AE8B50A7EEFAE982E4D66B3EBC8211B
+// LINT_TAG CCCB6DD0E82AFE5C3CB9DBF030A920F98BE340C44303A8AC5E0B88341CBD7903
 package com.tiptech.dbupdaterapplication;
 
 import com.tiptech.dbupdaterapplication.entities.TriggerDTO;
@@ -153,7 +153,8 @@ public class TriggerService {
             String triggerName = sqlResult.getString(1);
             String tableName = sqlResult.getString(2);
             if (connectionSettings.getDatabaseType().equals(Enums.DATABASE_TYPE.MSSQL.getValue()) && tableName == null) {
-                tableName = "DATABASE".equals(sqlResult.getString( 3)) ? "DATABASE" : "ALL SERVER";
+                String triggerParentType = sqlResult.getString(3);
+                tableName = "DATABASE".equals(triggerParentType) ? "DATABASE" : "ALL SERVER";
             }
             databaseTriggers.add(new TriggerDTO(triggerName, tableName));
         }
