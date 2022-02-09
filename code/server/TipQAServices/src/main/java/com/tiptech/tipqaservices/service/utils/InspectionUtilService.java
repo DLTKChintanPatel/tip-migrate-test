@@ -1,4 +1,4 @@
-// LINT_TAG 570069432360EBB9466A7F9C7E75F62B3F76D4D082AB59448FC76FC54727B635
+// LINT_TAG F4BAE2225B7C3D46377CC749E337346B35D531C45167E927989FC7E49F6BAD10
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -193,19 +193,11 @@ public class InspectionUtilService {
         if ("S".equals(newStatus)) {
             shopFloorService.writeEmailRecordsForSfeOpSteps(gWorkOrderOperationSteps, false, null, null);
         } else if ("C".equals(newStatus)) {
-            List<GWorkOrderOperationSteps> operationList = workOrderDAO.getGWorkOrderOperationStepsWithoutFilteringAltOperation(
-                    gWorkOrderOperationSteps.getWorkOrder(), gWorkOrderOperationSteps.getBusinessUnit(), gWorkOrderOperationSteps.getRouteRev());
-            boolean shouldSendEmail = false;
-            for(GWorkOrderOperationSteps opStep: operationList) {
-                if (opStep.getStepOrder() == gWorkOrderOperationSteps.getStepOrder()
-                        && opStep.getStepOrderSub() == gWorkOrderOperationSteps.getStepOrderSub()) {
-                    shouldSendEmail = true;
-                    continue;
-                }
-                if (shouldSendEmail) {
-                    emailSend = shopFloorService.writeEmailRecordsForSfeOpSteps(opStep, true, null, null);
-                    break;
-                }
+            GWorkOrderOperationSteps nextOpStep = shopFloorService.getNextOperationStep(gWorkOrderOperationSteps.getWorkOrder(), gWorkOrderOperationSteps.getBusinessUnit(),
+                    gWorkOrderOperationSteps.getRouteRev(), gWorkOrderOperationSteps.getOperationCode(), gWorkOrderOperationSteps.getStepOrder(),
+                    gWorkOrderOperationSteps.getStepOrderSub(), true);
+            if (!isNull(nextOpStep)) {
+                shopFloorService.writeEmailRecordsForSfeOpSteps(nextOpStep, true, null, null);
             }
         }
         return emailSend;

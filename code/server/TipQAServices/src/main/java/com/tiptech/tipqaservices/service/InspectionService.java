@@ -1,4 +1,4 @@
-// LINT_TAG 96362978D32F61A4686069F5A73E5F491A1CFE91CA62B648418DC0B36DEDE1E8
+// LINT_TAG CFE181EE49AFF373476A3B5FC3763922657F83DB72D75B6D18A836B3C71941C2
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -7050,6 +7050,9 @@ public class InspectionService {
                         createdIp.getOperationCode(), (createdIp.getStepOrder() != null ? Long.toString(createdIp.getStepOrder()) : "0"),
                         (createdIp.getStepOrderSub() != null ? Long.toString(createdIp.getStepOrderSub()) : "0"), createdIp.getBusinessUnit(), "");
                 if(gWorkOrderOperationSteps != null){
+                    GWorkOrderOperationSteps opStep = null;
+                    boolean isOpStepCompleting = false;
+
                     if("REL".equals(gWorkOrders.getWorkOrderStatus())){
                         gWorkOrders.setWorkOrderStatus("WIP");
                         if(gWorkOrders.getRouteRev() == null) {
@@ -7064,10 +7067,19 @@ public class InspectionService {
                     gWorkOrderOperationSteps.setQtyAccepted(createdIp.getLotQty());
                     if (createdIp.getLotQty().longValue() < gWorkOrders.getOrderQty().longValue()) {
                         gWorkOrderOperationSteps.setOperationStatus("S");
+                        copyProperties(gWorkOrderOperationSteps, opStep);
                     } else {
                         gWorkOrderOperationSteps.setOperationStatus("C");
+                        isOpStepCompleting = true;
+                        opStep = shopFloorService.getNextOperationStep(gWorkOrderOperationSteps.getWorkOrder(),
+                                gWorkOrderOperationSteps.getBusinessUnit(), gWorkOrderOperationSteps.getRouteRev(),
+                                gWorkOrderOperationSteps.getOperationCode(), gWorkOrderOperationSteps.getStepOrder(),
+                                gWorkOrderOperationSteps.getStepOrderSub(), true);
                     }
                     workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
+                    if (!isNull(opStep)) {
+                        shopFloorService.writeEmailRecordsForSfeOpSteps(opStep, isOpStepCompleting, gWorkOrders, null);
+                    }
                 }
             }
         }

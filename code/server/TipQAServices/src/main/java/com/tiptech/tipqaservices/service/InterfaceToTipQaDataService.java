@@ -1,4 +1,4 @@
-// LINT_TAG B1813188CF50B06AFA38ACAEEF767BFAA89100C29568B6686EA85E4A184979C8
+// LINT_TAG 14E2855ADC3DB0761D3517A8456CBCA036702668439B03CB5F9554133ED31066
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -783,6 +783,9 @@ public class InterfaceToTipQaDataService {
 
     @Autowired
     private StgSerialAssignDAO stgSerialAssignDAO;
+
+    @Autowired
+    private ShopFloorService shopFloorService;
 
     private Map<Class, Map<String, Boolean> > timezoneConversionFieldMap = new HashMap();
 
@@ -4382,6 +4385,16 @@ public class InterfaceToTipQaDataService {
                         woOpStep.setWhoModifiedStep("system");
                         woOpStep.setDateModifiedStep(dateUtils.getCurrentUTCDate());
                         workOrderDAO.saveGWorkOrderOperationSteps(woOpStep, false);
+
+                        // Send Email for Inspection Operation Step
+                        GWorkOrderOperationSteps opStep = shopFloorService.getNextOperationStep(woOpStep.getWorkOrder(), woOpStep.getBusinessUnit(),
+                                woOpStep.getRouteRev(), woOpStep.getOperationCode(), woOpStep.getStepOrder(),
+                                woOpStep.getStepOrderSub(), true);
+
+                        if (!isNull(opStep)) {
+                            shopFloorService.writeEmailRecordsForSfeOpSteps(opStep, true, null, null);
+                        }
+
                         UpdateWorkOrderOperationStepsRequestDTO mrbUploadReq = new UpdateWorkOrderOperationStepsRequestDTO();
                         mrbUploadReq.setBusinessUnit(businessUnit);
                         mrbUploadReq.setWorkOrder(stgWorkOrder.getWorkOrder());
