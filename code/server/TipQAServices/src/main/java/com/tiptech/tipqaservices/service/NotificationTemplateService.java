@@ -1,4 +1,4 @@
-// LINT_TAG E68477269C6528B018EDE98C0691B02DC7B92B280E13C3AD548429EC0E1579F0
+// LINT_TAG 304558855776C1A3CA1AB1733C6C699BE9765A817B3BD126A93628B4A2F62F5E
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -18,6 +18,7 @@ import com.tiptech.tipqadatamodel.dao.TrainingManagementDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdAssociation;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
+import com.tiptech.tipqadatamodel.domain.ActionItem;
 import com.tiptech.tipqadatamodel.domain.AmRecord;
 import com.tiptech.tipqadatamodel.domain.ApqRecord;
 import com.tiptech.tipqadatamodel.domain.ApqTaskPlan;
@@ -76,6 +77,7 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MODULE_NAME;
 import com.tiptech.tipqadatamodel.util.Pair;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.EmailNotificationSuccessOrErrorMessageDTO;
@@ -5710,6 +5712,15 @@ public class NotificationTemplateService {
         if (!StringUtils.isBlank(sfeNotificationDTO.getApprovalGroup())) {
             text = text.replace(generateKeyForFields(forSubject, "Approval Group"), sanitizeString(sfeNotificationDTO.getApprovalGroup()));
         }
+        if (sfeNotificationDTO.getActionItemNumber() > 0) {
+            text = text.replace(generateKeyForFields(forSubject, "Action Item Number"), String.valueOf(sfeNotificationDTO.getActionItemNumber()));
+        }
+        if (!isNullorEmpty(sfeNotificationDTO.getSummaryText())) {
+            text = text.replace(generateKeyForFields(forSubject, "Action Item Summary"), sanitizeString(sfeNotificationDTO.getApprovalGroup()));
+        }
+        if (!isNullorEmpty(sfeNotificationDTO.getActionItemText())) {
+            text = text.replace(generateKeyForFields(forSubject, "Action Item Text"), sanitizeString(sfeNotificationDTO.getApprovalGroup()));
+        }
 
         return text;
     }
@@ -5773,5 +5784,28 @@ public class NotificationTemplateService {
         session.flush();
 
         return response;
+    }
+
+    public void sendActionItemReassignmentEmail(ActionItem actionItem) throws Exception {
+        GBusinessUnit businessUnitObj = businessUnitDAO.getGBusinessUnit(userInfo.getBusinessUnit());
+        String templateDescription = businessUnitObj.getgBusinessUnitExt().getSfeActionItemEmailTemplate();
+        if (isNullorEmpty(templateDescription)) {
+            templateDescription = "SFE Action Item Notification";
+        }
+        String recordType = "Work Order + Operation Code";
+        String recordNumber = actionItem.getWorkOrder() + " + " + actionItem.getOperationCode()
+                            + " + " + actionItem.getStepOrder() + "/" + actionItem.getStepOrderSub();
+
+        SfeWoOpStepNotificationDTO sfeNotificationDTO = new SfeWoOpStepNotificationDTO();
+        PropertyHelper.copyProperties(actionItem, sfeNotificationDTO);
+
+        writeEmailRecordForSfeWoOperationSteps(
+                sfeNotificationDTO,
+                actionItem.getAssignedTo(),
+                templateDescription,
+                businessUnitObj.getBusinessUnit(),
+                EnumTypes.MODULE_NAME.SFE.toString(),
+                recordType, recordNumber, false
+        );
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 653099FB315964D5A43A5D0DCA037E261637A7CDA427CB83C08E1002FF81BA39
+// LINT_TAG DCEC016C29CECA8CBFCDE92F21F60CDE39FAA79E94A29BBC5B4D3448CA96848E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -51,6 +51,8 @@ import com.tiptech.tipqadatamodel.domain.AcIdAssociation;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.ActionItem;
+import com.tiptech.tipqadatamodel.domain.ActionItemHistoryRequestDTO;
+import com.tiptech.tipqadatamodel.domain.ActionItemHistoryResponseDTO;
 import com.tiptech.tipqadatamodel.domain.DataSegmentSupOverride;
 import com.tiptech.tipqadatamodel.domain.ExternalClockData;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
@@ -7731,7 +7733,7 @@ public class ShopFloorService {
         }
     }
 
-    public ActionItemSaveUpdateResponseDTO saveOrUpdateActionItem(ActionItemSaveUpdateRequestDTO request) {
+    public ActionItemSaveUpdateResponseDTO saveOrUpdateActionItem(ActionItemSaveUpdateRequestDTO request) throws Exception {
         ActionItemSaveUpdateResponseDTO response = new ActionItemSaveUpdateResponseDTO();
         ActionItem actionItem = request.getActionItem();
         Date now = dateUtils.getCurrentUTCDate();
@@ -7757,7 +7759,17 @@ public class ShopFloorService {
             actionItem.setResolutionMtsn(memoService.saveMemo("SN", actionItem.getBusinessUnit(), actionItem.getResolutionText(), actionItem.getResolutionMtsn()));
         }
         shopFloorDAO.saveOrUpdateActionItem(actionItem);
+        if (request.getActionItemReassigned()) {
+            notificationTemplateService.sendActionItemReassignmentEmail(actionItem);
+        }
         response.setActionItem(actionItem);
+        return response;
+    }
+
+    public ActionItemHistoryResponseDTO getActionItemHistory(ActionItemHistoryRequestDTO request) throws SQLException {
+        ActionItemHistoryResponseDTO response = new ActionItemHistoryResponseDTO();
+        List<ActionItem> actionItemHistory = shopFloorDAO.getActionItemHistory(request.getActionItemNumber(), request.getBusinessUnit());
+        response.setActionItemHistory(actionItemHistory);
         return response;
     }
 }

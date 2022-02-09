@@ -1,4 +1,4 @@
-// LINT_TAG 744E9C47EA2EBC1EDD935F7CF2219336FBA8CAF226532FD463129F3247129150
+// LINT_TAG 8E0681E39EC9E23997C5FF5679776F876B163A3959DBBEBCEBDDF8C498306A22
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3523,5 +3523,14 @@ public class ShopFloorDAO extends BaseDAO {
         }
         session.saveOrUpdate(actionItem);
         return actionItem;
+    }
+
+    public List<ActionItem> getActionItemHistory(long actionItemNumber, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "actionItemNumber", actionItemNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        List<OrderCondition> orders = new ArrayList<>();
+        orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "revision"));
+        return queryList(ActionItem.class, conditions, orders);
     }
 }

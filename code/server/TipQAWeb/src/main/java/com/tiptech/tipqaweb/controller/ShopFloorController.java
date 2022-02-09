@@ -1,4 +1,4 @@
-// LINT_TAG F79BFC005F59B87266D1EEE6EE43A53203D9FD23651FE3B5A619986A650CE7AA
+// LINT_TAG 46D6F9C785A2EA45F0DA087CF2B95B871445FEDE355605E3B12D9C65EB64C470
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,8 @@
  */
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.domain.ActionItemHistoryRequestDTO;
+import com.tiptech.tipqadatamodel.domain.ActionItemHistoryResponseDTO;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.dto.ActionItemSaveUpdateRequestDTO;
@@ -1664,6 +1666,21 @@ public class ShopFloorController {
             }
         } catch (Exception e) {
             response = new ActionItemSaveUpdateResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sf/getActionItemHistory", method = RequestMethod.PUT)
+    public ActionItemHistoryResponseDTO getActionItemHistory(@RequestBody ActionItemHistoryRequestDTO request) {
+        ActionItemHistoryResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = shopFloorService.getActionItemHistory(request);
+            }
+        } catch (Exception e) {
+            response = new ActionItemHistoryResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
