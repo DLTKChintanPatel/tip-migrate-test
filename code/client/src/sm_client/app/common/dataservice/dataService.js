@@ -1,4 +1,4 @@
-// LINT_TAG D645A1BCA2D55BE80888BC4A450533F46CCF6A42372C0A9E83804E729B8DDD7D
+// LINT_TAG ED9DFB47F9E6DF7ECEC892431E1D96E05BBA36B696EC460DE3B009FF31874687
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11022,6 +11022,10 @@ class DataService {
         return this.doPut('ca/updateActionHistory', params);
     }
 
+    getVendorContactInfo(params) {
+        return this.doPut('sm/getVendorContactInfo', params);
+    }
+    
     saveOrUpdateActionItem(params) {
         return this.doPut('sf/saveOrUpdateActionItem', params);
     }

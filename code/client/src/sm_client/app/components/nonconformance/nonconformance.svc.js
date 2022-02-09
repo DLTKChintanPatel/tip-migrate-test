@@ -1,4 +1,4 @@
-// LINT_TAG C18F271DD61A814A356A2EEF4C5C7239F5A93559BE735DA2F5ACF1A79A6F9663
+// LINT_TAG 76873D6F16569462E56C00551834ECD0B15D539B2093911124DFFB9A45461C47
 'use strict';
 
 class NonconformanceService {
@@ -74,6 +74,10 @@ class NonconformanceService {
 
     saveLabelData(request) {
         return this.dataService.saveLabelData(request).then(result => result.data);
+    }
+
+    getVendorContactInfoForMassEmail(request) {
+        return this.dataService.getVendorContactInfo(request).then(result => result.data);
     }
 
     getNcSubscriptionGridColumns ( lang ) {
