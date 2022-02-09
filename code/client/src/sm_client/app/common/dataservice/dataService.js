@@ -1,4 +1,4 @@
-// LINT_TAG D645A1BCA2D55BE80888BC4A450533F46CCF6A42372C0A9E83804E729B8DDD7D
+// LINT_TAG C3228388C72681BF3F3805AB6EED920C66F2D343E4244FEEE6951F6CAB48192B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11024,6 +11024,10 @@ class DataService {
 
     saveOrUpdateActionItem(params) {
         return this.doPut('sf/saveOrUpdateActionItem', params);
+    }
+
+    getActionItemHistory(params) {
+        return this.doPut('sf/getActionItemHistory', params);
     }
 
     static factory($q, $http, restService) {

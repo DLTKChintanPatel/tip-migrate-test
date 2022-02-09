@@ -1,4 +1,4 @@
-// LINT_TAG D8ED6698ABED0C90256F7D8B51D5CA0B2A626F4C4F0B879B2C19C9858FEBFC3
+// LINT_TAG 76B01D3DFF76D59C71A22E32FB647593AF71A0B99127D9B3FC2810EB4A8AE3C2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -20,6 +20,7 @@ import { openNcWorkflowHoldStatusPrompt } from './../common/ncWorkflowHoldStatus
 import { openRiTraceSelect } from '../common/riTraceSelect/riTraceSelect.controller';
 import { downloadFileFromServer } from '../common/downloadFile/downloadFile.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../attachmentBar/attachmentBar';
+import { openPersonApprovalGroupModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
 const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 class ShopFloorExecutionController extends ComponentController {
     constructor(name, dataService, shopfloorexecutiondomain, shopfloorexecutionservice, $state, $stateParams, $q, $scope, $timeout, tcDetailService, notificationService, $compile) {
@@ -185,6 +186,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.productIdentReport = {};
         this.issuedQuantityMap = new Map();
         this.domain.sfeClockWarningShownOnStateChange = false;
+        this.ignoreActionItemValidationWhenCompleting = false;
 
         if (this.vari) {
             if (this.domain.QEChoices.length == 0) {
@@ -4341,6 +4343,26 @@ class ShopFloorExecutionController extends ComponentController {
         // if(this.priorStepOrdersIncomplete()) {
         //     return;
         // }
+
+        if (!this.ignoreActionItemValidationWhenCompleting) {
+            let actionItem = this.getAnyOpenActionItem();
+            if (actionItem) {
+                if (this.domain.currentOperationInfo.operation.alwProcOpenActionItem == 'P') {
+                    this.domain.messageDialogBoxService.show(this.getVariMessage("PLEASE_CLOSE_ACTION_ITEMS"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return;
+                } else if (this.domain.currentOperationInfo.operation.alwProcOpenActionItem == 'M') {
+                    this.domain.messageDialogBoxService.show(this.getVariMessage("ONE_OR_MORE_ACTION_ITEMS_NOT_CLOSED"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.ignoreActionItemValidationWhenCompleting = true;
+                            this.completions(completeAll, ignoreReqToolValidation, groupManagementInfo);
+                        }
+                    });
+                    return;
+                }
+            }
+        } else {
+            this.ignoreActionItemValidationWhenCompleting = false;
+        }
 
         if (!ignoreReqToolValidation) {
             this.validateRequiredTools(completeAll);
@@ -19472,13 +19494,7 @@ class ShopFloorExecutionController extends ComponentController {
     //////////////////////////// ACTION ITEM CODE
 
     addRedBorderToShopDataButton() {
-        let found = lodash.find(this.domain.workOrderActionItemList, (record) => {
-            return record.status !== 'CLS' && 
-                   record.stepOrder === this.domain.currentOperationInfo.woOperationStepRecord.stepOrder && 
-                   record.stepOrderSub === this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub &&
-                   record.operationCode === this.domain.currentOperationInfo.woOperationStepRecord.operationCode;
-                   
-        });
+        let found = this.getAnyOpenActionItem();
         if (found) {
             angular.element('#shopDataButton').addClass("red-border-for-button");
         }
@@ -19665,6 +19681,11 @@ class ShopFloorExecutionController extends ComponentController {
                 "alignment": 'center',
                 "dataField": 'revision',
                 "caption":   lang.REVISION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'assignedTo',
+                "caption":   lang.ASSIGNED_TO
             }
         ];
         return columns;
@@ -19762,22 +19783,22 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     initActionItemAttachmentBars() {
-        this.actionItemAttachSettings = this.getActionItemAttachSettings("actionItemAttachmentGrp", "SN");
-        this.resolutionAttachSettings = this.getActionItemAttachSettings("resolutionAttachmentGrp", "SN");
+        this.actionItemAttachSettings = this.getActionItemAttachSettings("actionItemAttachmentGrp", "SN", this.selectedActionItem, false);
+        this.resolutionAttachSettings = this.getActionItemAttachSettings("resolutionAttachmentGrp", "SN", this.selectedActionItem, false);
         this.setupAttachBars(this.actionItemAttachSettings);
         this.setupAttachBars(this.resolutionAttachSettings);
     }
 
-    getActionItemAttachSettings(param, module) {
+    getActionItemAttachSettings(param, module, record, isAuditTrail) {
         return {
-            "isViewOnly":          !this.canEditActionItem(),
+            "isViewOnly":          isAuditTrail || !this.canEditActionItem(),
             "moduleType":          module,
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
             "canShowProprietary":  false,
-            "businessUnit":        lodash.get(this.selectedActionItem, 'businessUnit'),
-            "attachmentGrp":       lodash.get(this.selectedActionItem, param),
+            "businessUnit":        lodash.get(record, 'businessUnit'),
+            "attachmentGrp":       lodash.get(record, param),
             "viewingDoc":          false
         };
     }
@@ -19952,15 +19973,122 @@ class ShopFloorExecutionController extends ComponentController {
                         this.actionItemResultList = lodash.remove(this.actionItemResultList, record => {
                             return record.actionItemNumber !== this.selectedActionItem.actionItemNumber;
                         });
-                        this.currentActionItemIndex--;
-                        this.setActionItemRecord(this.currentActionItemIndex !== -1 ? this.actionItemResultList[this.currentActionItemIndex] : null);
-                        if (this.selectedActionItem) {
+                        if (this.actionItemResultList.length > 0) {
+                            if (this.currentActionItemIndex > 0) {
+                                this.currentActionItemIndex--;
+                            }
+                            this.setActionItemRecord(this.actionItemResultList[this.currentActionItemIndex]);
                             this.changeActionItemSelectedRow();
+                        } else {
+                            this.setActionItemRecord(null);
                         }
                     }
                 });
             }
         });
+    }
+
+    showActionItemAuditTrail() {
+        if (lodash.get(this.selectedActionItem, 'actionItemNumber')) {
+            let params = {
+                "actionItemNumber": this.selectedActionItem.actionItemNumber,
+                "businessUnit":     this.selectedActionItem.businessUnit
+            };
+            this.shopFloorExecutionService.getActionItemHistory(params).then(data => {
+                if (data.message) {
+                    this.domain.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.actionItemHistoryList = data.actionItemHistory || [];
+                    this.actionItemHistoryListGridContainer = this.enums.ACTION_ITEMS_HISTORY_GRID_CONTAINER;
+                    this.actionItemHistoryListGridGenericName = this.enums.ACTION_ITEMS_HISTORY_GRID_GENERIC_NAME;
+                    this.actionItemHistoryListGridConfig = this.getActionItemHistoryGridConfig();
+                    angular.element("#actionItemAuditTrailModal").modal("show");
+                }
+            });
+        }
+    }
+
+    getActionItemHistoryGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = this.getActionItemsGridColumns(this.vari[0]);
+        gridConfig.height = 300;
+        gridConfig.pageSize = 10;
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
+            superOnContentReady(e);
+            let dataGrid = getGridInstance(this.actionItemHistoryListGridContainer);
+            let keys = dataGrid.getSelectedRowKeys();
+            if (lodash.size(this.actionItemHistoryList) > 0 && (keys.length == 0 || keys[0].actionItemNumber !== this.selectedActionItem.actionItemNumber)) {
+                e.component.selectRowsByIndexes(0);
+                let rowData = e.component.getSelectedRowsData(0)[0];
+                if (rowData) {
+                    this.loadHistoryTextAndAttachments(rowData);
+                }
+            }
+        };
+        gridConfig.onRowClick = (e) => {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.loadHistoryTextAndAttachments(e.data);
+            }
+        };
+        gridConfig.stateStoring = initGridStateStoring(this, this.actionItemHistoryListGridContainer, this.actionItemHistoryListGridGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, this, this.actionItemHistoryListGridContainer, this.actionItemHistoryListGridGenericName, this.gridConfigList, this.vari[0], false);
+        };
+        return gridConfig;
+    }
+
+    loadHistoryTextAndAttachments(record) {
+        this.getMemoTextByMtsnAndModuleType(lodash.get(record, 'actionItemMtsn'), 'SN').then(data => {
+            this.actionItemHistText = data.memoHtml || "";
+        });
+        this.getMemoTextByMtsnAndModuleType(lodash.get(record, 'resolutionMtsn'), 'SN').then(data => {
+            this.resolutionHistText = data.memoHtml || "";
+        });
+        this.actionItemHistAttachSettings = this.getActionItemAttachSettings("actionItemAttachmentGrp", "SN", record, true);
+        this.resolutionHistAttachSettings = this.getActionItemAttachSettings("resolutionAttachmentGrp", "SN", record, true);
+        this.setupAttachBars(this.actionItemHistAttachSettings);
+        this.setupAttachBars(this.resolutionHistAttachSettings);
+    }
+
+    getAnyOpenActionItem() {
+        return lodash.find(this.domain.workOrderActionItemList, (record) => {
+            return record.status !== 'CLS' &&
+                record.stepOrder === this.domain.currentOperationInfo.woOperationStepRecord.stepOrder &&
+                record.stepOrderSub === this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub &&
+                record.operationCode === this.domain.currentOperationInfo.woOperationStepRecord.operationCode;
+        });
+    }
+
+    openPersonApprovalGroupModal() {
+        this.timeout(() => {
+            openPersonApprovalGroupModal(this, "SINGLE_LOGIN_OR_APPROVAL_GROUP", false, false);
+        }, 0);
+    }
+
+    approvalGroupFindFormGridClickOK(approvalOrLoginId) {
+        this.reassignActionItem(approvalOrLoginId);
+    }
+
+    reassignActionItem(approvalOrLoginId) {
+        if (!this.isNullOrEmptyString(approvalOrLoginId)) {
+            let params = {
+                "actionItem": {
+                    ...this.selectedActionItem,
+                    "assignedTo": approvalOrLoginId
+                },
+                "actionItemReassigned": true,
+                "businessUnit":         this.userData.businessUnit
+            };
+            this.shopFloorExecutionService.saveOrUpdateActionItem(params).then(data => {
+                if (data.message) {
+                    this.domain.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.updateActionItemLists(data.actionItem);
+                }
+            });
+        }
     }
 }
 
