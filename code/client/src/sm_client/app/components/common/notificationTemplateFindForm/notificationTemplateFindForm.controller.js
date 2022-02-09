@@ -1,4 +1,4 @@
-// LINT_TAG 405CF6398DC8DE03FEE057807D07AEB91563A4C97048ED9E9397EAA822B1F37E
+// LINT_TAG 22E18A79D79BB176448FF5E453370A8678F9B8970EEEFFB81327C2075EDE6001
 'use strict';
 import {
     cloneDeep,
@@ -410,7 +410,8 @@ class NotificationTemplateFindFormController {
                 { 'displayKey': 'NONCONFORM.NC_TOOL_NUM', 'displayValue': 'Asset Number' },
                 { 'displayKey': 'NONCONFORM.FRACAS_IDENTIFIER', 'displayValue': 'Fracas Identifier' },
                 { 'displayKey': 'NONCONFORM.CUSTOMER_NCNUMBER', 'displayValue': 'Customer NC Number' },
-                { 'displayKey': 'NONCONFORM.WORK_CENTER', 'displayValue': 'Work Center' }
+                { 'displayKey': 'NONCONFORM.WORK_CENTER', 'displayValue': 'Work Center' },
+                { 'displayKey': 'Task Code', 'displayValue': 'Task Code' },
 
             ];
         } else if (moduleType == 'DM') {
