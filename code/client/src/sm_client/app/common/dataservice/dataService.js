@@ -1,4 +1,4 @@
-// LINT_TAG ED9DFB47F9E6DF7ECEC892431E1D96E05BBA36B696EC460DE3B009FF31874687
+// LINT_TAG DDD27258E4755BE28CEB609DBF84AAEA302FA8239B2F468B7F73F1AADA936898
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4935,6 +4935,28 @@ class DataService {
 
     deleteLoginIdProjectAccess(params) {
         return this.doPut('deleteLoginIdProjectAccess', params);
+    }
+
+    // Program Code Access
+
+    getLoginIdProgramCodeAccess(params) {
+        return this.doPut('getLoginIdProgramCodeAccess', params);
+    }
+
+    getLoginIdProgramCodeAccessAuditTrail(params) {
+        return this.doPut('getLoginIdProgramCodeAccessAuditTrail', params);
+    }
+
+    getLoginIdProgramCodeAccessAllBusinessUnits(params) {
+        return this.doPut('getLoginIdProgramCodeAccessAllBusinessUnits', params);
+    }
+
+    addLoginIdProgramCodeAccess(params) {
+        return this.doPut('saveOrUpdateLoginIdProgramCodeAccess', params);
+    }
+
+    deleteLoginIdProgramCodeAccess(params) {
+        return this.doPut('deleteLoginIdProgramCodeAccess', params);
     }
 
     allowOrDenyProjects(params) {
