@@ -1,4 +1,4 @@
-// LINT_TAG 91935B1056C126B6D7806EE067C279E92A49FB5C9E32E2B5418FFBABC0F2B52B
+// LINT_TAG F5BFA4A359091DB99363E714ED4DD165EC13D58991D5D05607EA8C0A671DB407
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -307,6 +307,7 @@ import static com.tiptech.tipqadatamodel.util.StringHelper.booleanToSimpleString
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
 import static java.util.Objects.nonNull;
+import static java.util.stream.Collectors.groupingBy;
 
 @Service(value = "NonconformanceService")
 @Scope("singleton")
@@ -1075,7 +1076,7 @@ public class NonconformanceService {
 
 //        createNcEmail(nonconformance, null, null, null, "");
         if ( "T".equals(ncType.getUseEmailForNc()) ) {
-            notificationTemplateService.writeEmailRecordForNc(nonconformance, ncType.getNotiTempltAssigned(), "", false, "", "", false, false, false);
+            notificationTemplateService.writeEmailRecordForNc(nonconformance, ncType.getNotiTempltAssigned(), "", false, "", "", false, false, false, null);
         }
 
 //        aRequest.setNcsn(nonconformance.getNcsn());
@@ -1218,7 +1219,7 @@ public class NonconformanceService {
                         default:
                             break;
                     }
-                    notificationTemplateService.writeEmailRecordForNc(fetched, notiDesc, "", false, "", "", false, false, false);
+                    notificationTemplateService.writeEmailRecordForNc(fetched, notiDesc, "", false, "", "", false, false, false, null);
                 }
             }
         }
@@ -3221,7 +3222,7 @@ public class NonconformanceService {
             ncType.setUseEmailForNc(gBusinessUnit.getUseEmailForNc());
         }
         if ( "T".equals(ncType.getUseEmailForNc()) ) {
-            notificationTemplateService.writeEmailRecordForNc(fetched, "", req.getComments(), false, "", "", true, false, false);
+            notificationTemplateService.writeEmailRecordForNc(fetched, "", req.getComments(), false, "", "", true, false, false, null);
 //        createNcEmail(fetched, req.getComments(), previousStatus, "REVERSE", "");
         }
 
@@ -4478,23 +4479,45 @@ public class NonconformanceService {
                             "",
                             false,
                             true,
-                            false);
+                            false,
+                            null);
                 }
             }
 
-            // NC Type - Send Email when NC Approved
-            if (NonconformanceStatus.WA.equals(originalStatus) && !NonconformanceStatus.WA.equals(finalStatus) && "T".equals(ncTypeHistObj.getSendTaskEmailApproved())) {
+            if (NonconformanceStatus.WCL.equals(finalStatus)) {
                 List<NcTaskPlan> ncTaskPlansFromDb = nonconformanceTaskDAO.getNcTaskPlansFromDb(nonconformRes.getBusinessUnit(), nonconformRes.getNcsn(), null, null);
-                for(NcTaskPlan ncTaskPlan : ncTaskPlansFromDb) {
-                    if(!isNullorEmpty(ncTaskPlan.getAssignTo())) {
-                        notificationTemplateService.writeEmailRecordForNc(nonconformRes, ncTypeHistObj.getNotiTempltApproved(), null, false, ncTaskPlan.getAssignTo(), "", false, false, false);
-                    }
-                }
+                initiateAssigneeEmailNotification(ncTaskPlansFromDb, nonconformRes, ncTypeHistObj);
             }
 
             response.setNcRecord(nonconformRes);
         }
         return response;
+    }
+    
+    private void initiateAssigneeEmailNotification(List<NcTaskPlan> ncTaskPlansFromDb, Nonconform nonconformRes, NcTypeHistDTO ncTypeHistObj) {
+        if ("T".equals(ncTypeHistObj.getSendTaskEmailApproved())) {
+            ncTaskPlansFromDb.stream().filter(ncTaskPlan -> !isNullorEmpty(ncTaskPlan.getAssignTo()))
+                    .collect(groupingBy(NcTaskPlan::getAssignTo)).forEach((assignTo, ncTaskPlanGroup) -> {
+                List<String> taskCodeList = new ArrayList<>();
+                for (NcTaskPlan ncTaskPlan : ncTaskPlanGroup) {
+                    taskCodeList.add(ncTaskPlan.getTaskCode());
+                }
+                notificationTemplateService.sendSingleTaskPlanEmailForNc(nonconformRes, ncTypeHistObj.getNotiTempltApproved(), assignTo, taskCodeList);
+            });
+        }
+        
+        if ("T".equals(ncTypeHistObj.getSendTaskEmailPrior())) {
+            ncTaskPlansFromDb.sort(Comparator.comparing(NcTaskPlan::getTaskSequence));
+            NcTaskPlan firstNcTaskPlan = ncTaskPlansFromDb.stream()
+                    .filter(ncTaskPlan -> !isNullorEmpty(ncTaskPlan.getAssignTo()))
+                    .findFirst().orElse(null);
+
+            if (firstNcTaskPlan != null) {
+                List<String> taskCodeList = new ArrayList<>();
+                taskCodeList.add(firstNcTaskPlan.getTaskCode());
+                notificationTemplateService.sendSingleTaskPlanEmailForNc(nonconformRes, ncTypeHistObj.getNotiTempltTaskCompleted(), firstNcTaskPlan.getAssignTo(), taskCodeList);
+            }
+        }
     }
     
     private void performClosingRitualsForLinkedRecords(NcProcessToNextStatusRequestDTO req, Nonconform ncRec, NcProcessToNextStatusResponseDTO response, List<String> businessUnitList, boolean isFromInterface) throws Exception{
@@ -4674,7 +4697,7 @@ public class NonconformanceService {
                         break;
                 }
             
-                notificationTemplateService.writeEmailRecordForNc(session, fetched, notificationDesc, "", false, "", ccLoginId, isProcessing, false, false);
+                notificationTemplateService.writeEmailRecordForNc(session, fetched, notificationDesc, "", false, "", ccLoginId, isProcessing, false, false, null);
             }
         }
         return fetched;
@@ -4741,7 +4764,7 @@ public class NonconformanceService {
                         break;
                 }
             
-                notificationTemplateService.writeEmailRecordForNc(fetched, notificationDesc, "", false, "", ccLoginId, isProcessing, false, false);
+                notificationTemplateService.writeEmailRecordForNc(fetched, notificationDesc, "", false, "", ccLoginId, isProcessing, false, false, null);
             }
         }
         return fetched;
@@ -5032,7 +5055,7 @@ public class NonconformanceService {
                                     found = true;
                                 }
                                 if ( i != 0 && ncTypeHistObj.getActivateParallelEmails().equals("T") && "T".equals(ncTypeHistObj.getUseEmailForNc())) {
-                                    notificationTemplateService.writeEmailRecordForNc(aNonconformance, ncTypeHistObj.getNotiTempltReassigned(), null, false, approvalGroups.get(i).getApprovalGroup(), "", false, true, true);
+                                    notificationTemplateService.writeEmailRecordForNc(aNonconformance, ncTypeHistObj.getNotiTempltReassigned(), null, false, approvalGroups.get(i).getApprovalGroup(), "", false, true, true, null);
                                 }
                                 NcAppr ncAppr = new NcAppr();
                                 ncAppr.setNcsn(aNonconformance.getNcsn());
@@ -6425,7 +6448,7 @@ public class NonconformanceService {
             ncTypeObj.setUseEmailForNc(gBusinessUnit.getUseEmailForNc());
         }
         if("T".equals(ncTypeObj.getUseEmailForNc())) {
-            notificationTemplateService.writeEmailRecordForNc(session, nonconform, ncTypeObj.getNotiTempltReassigned(), req.getReassignComntText(), false, null, req.getCcLoginId(), false, false, false);
+            notificationTemplateService.writeEmailRecordForNc(session, nonconform, ncTypeObj.getNotiTempltReassigned(), req.getReassignComntText(), false, null, req.getCcLoginId(), false, false, false, null);
         }
         return response;
 
@@ -6499,9 +6522,9 @@ public class NonconformanceService {
         }
         if ( "T".equals(ncTypeObj.getUseEmailForNc()) ) {
             if (session == null) {
-                notificationTemplateService.writeEmailRecordForNc(nonconformance, ncTypeObj.getNotiTempltReassigned(), reassignComment, false, "", "", isProcessing, false, false);
+                notificationTemplateService.writeEmailRecordForNc(nonconformance, ncTypeObj.getNotiTempltReassigned(), reassignComment, false, "", "", isProcessing, false, false, null);
             } else {
-                notificationTemplateService.writeEmailRecordForNc(session, nonconformance, ncTypeObj.getNotiTempltReassigned(), reassignComment, false, "", "", isProcessing, false, false);
+                notificationTemplateService.writeEmailRecordForNc(session, nonconformance, ncTypeObj.getNotiTempltReassigned(), reassignComment, false, "", "", isProcessing, false, false, null);
             }
         }
     }
@@ -6898,7 +6921,7 @@ public class NonconformanceService {
         }
         
         if(isUpdate){
-            assignToNextApproval(req, nonconform, req.getBusinessUnit(), ncAppr);
+            assignToNextApproval(req, nonconform, ncAppr);
             if (isNullorEmpty(req.getApprGroup())) {
                 List<String> buList = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
                 GApprGroups gApprGroupsRecord = gApprovalGroupsDAO.getGApprovalGroups(buList, nonconform.getNcWhoResp());
@@ -6910,7 +6933,7 @@ public class NonconformanceService {
                 }  
                 nonconformanceDAO.saveNcAppr(ncAppr);
                 //nonconform.setNcWhoResp(req.getApprGroup());
-                this.updateNc(nonconform, "", true, "REASSIGN", "", false, false);
+                this.updateNc(nonconform, "", true, "REASSIGN", "", true, false);
             }else if(!isNullorEmpty(req.getApprGroup())) {
                 nonconformanceDAO.saveNcAppr(ncAppr);
                 nonconform.setNcWhoResp(req.getApprGroup());
@@ -6958,12 +6981,13 @@ public class NonconformanceService {
         return response;
     }
 
-    private void assignToNextApproval(NcProcessToNextStatusRequestDTO request, Nonconform ncRecord, String businessUnit, NcAppr appr) throws Exception {
+    private void assignToNextApproval(NcProcessToNextStatusRequestDTO request, Nonconform ncRecord, NcAppr appr) throws Exception {
         List<NcAppr> approvalGroups = nonconformanceDAO.getNcApprovals(request.getNcsn(), request.getBusinessUnit());
-        NcTypeHistDTO ncTypeObj = ncTypeDAO.getNcTypeHistForBu(ncRecord.getNcType(), ncRecord.getNcTypeRev(), businessUnit);
+        //NcTypeHistDTO ncTypeObj = ncTypeDAO.getNcTypeHistForBu(ncRecord.getNcType(), ncRecord.getNcTypeRev(), businessUnit);
         for(NcAppr apprList : approvalGroups){
             if(apprList.getDatetimeAppr() == null && apprList.getRevision().equals(ncRecord.getNcRev()) && (appr.getNcApprPk() != apprList.getNcApprPk() || "REJ".equals(request.getApprovalStatus()))){
-                reassignNc(null, ncRecord, request.getBusinessUnit(), ncTypeObj, apprList.getPresp(), null, false);
+                //reassignNc(null, ncRecord, request.getBusinessUnit(), ncTypeObj, apprList.getPresp(), null, false);
+                ncRecord.setNcWhoResp(apprList.getPresp());
                 break;
             }
         }

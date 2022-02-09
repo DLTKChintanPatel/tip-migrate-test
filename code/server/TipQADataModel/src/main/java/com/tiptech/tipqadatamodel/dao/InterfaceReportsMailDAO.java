@@ -1,4 +1,4 @@
-// LINT_TAG 3A3A122E35ECCAA491C5EE45BE5F34F0A931858F4A5E10F932A9EC27323DE232
+// LINT_TAG 4513D093D4A9811B9C9942A639C75D7ACA3B3D97231A9CDE9FBF2F4444CC4977
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.TEmailOptions;
@@ -111,7 +111,9 @@ public class InterfaceReportsMailDAO {
         return fromEmail;
     }
 
-    public static boolean sendMail(byte[] bytearray, String title, String emailRecipients, String ccRecipients, Date currentDate, TEmailOptions emailOptions, String bodyText, String businessUnit, String subject) throws MessagingException, JRException {
+    public static boolean sendMail(byte[] bytearray, String title, String emailRecipients, String ccRecipients,
+                                   Date currentDate, TEmailOptions emailOptions, String bodyText, String businessUnit,
+                                   String subject, String fromEmail) throws MessagingException, JRException {
         //byte[] bytearray = exportReportToByteArray(attachment);
         // Create a multipar message
         Multipart multipart = new MimeMultipart();
@@ -137,7 +139,8 @@ public class InterfaceReportsMailDAO {
             MimeMessage msg = new MimeMessage(session);
             msg.addHeader("format", "flowed");
             //        msg.addHeader("Content-Transfer-Encoding", "8bit");
-            msg.setFrom(getUpdatedFromEmail(!isNullorEmpty(emailOptions.smtpUserName) ? emailOptions.smtpUserName : defaultFrom));
+            fromEmail = getUpdatedFromEmail(!isNullorEmpty(fromEmail) ? fromEmail : emailOptions.smtpUserName);
+            msg.setFrom(new InternetAddress(fromEmail, fromEmail));
             msg.setSubject(subject, "UTF-8");
 
             // Set the complete message parts

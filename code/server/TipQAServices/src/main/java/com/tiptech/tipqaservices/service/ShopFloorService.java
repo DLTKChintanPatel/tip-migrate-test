@@ -1,4 +1,4 @@
-// LINT_TAG D6D38E434F47FF7FF438F1ADF8A740389A4CA888E05FB8520EC24C3E493780E4
+// LINT_TAG 653099FB315964D5A43A5D0DCA037E261637A7CDA427CB83C08E1002FF81BA39
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4910,21 +4910,25 @@ public class ShopFloorService {
            if("recordAsset".equals(element.getElementType()) && element.getAttributes() != null) {
                JsonNode attributesJson = mapper.readTree(element.getAttributes());
                if(attributesJson != null) {
-                   JsonNode recordAssetGroupGrid = attributesJson.get("recordAssetGroupsGrid");
-                   List<GUiAssetSpecData> assetSpecDataList = new ArrayList<>();
-                   for(int i = 0; i < recordAssetGroupGrid.size(); i++) {
-                       JsonNode gridRow = recordAssetGroupGrid.get(i);
-                       GUiAssetSpecData assetSpecData = new GUiAssetSpecData();
-                       assetSpecData.setGroupNo(gridRow.get("groupNo") != null ? gridRow.get("groupNo").asLong(): 0L);
-                       assetSpecData.setRowId(gridRow.get("rowId") != null ? gridRow.get("rowId").asLong() : 0L);
-                       assetSpecData.setGroupName(gridRow.get("groupName") != null ? gridRow.get("groupName").asText() : "");
-                       assetSpecData.setAssetValue(gridRow.get("assetValue") != null ? gridRow.get("assetValue").asText() : null);
-                       assetSpecData.setIsRequired(gridRow.get("isRequired") != null ? gridRow.get("isRequired").asText() : "F");
-                       assetSpecData.setGUiElementsId(element.getElementId());
-                       assetSpecData.setScreenName("specificInstructions");
-                       assetSpecDataList.add(assetSpecData);
+                   JsonNode assetInputType = attributesJson.get("assetInputType");
+                   EnumTypes.RECORD_ASSET_INPUT_TYPE recAssetInputType = EnumTypes.RECORD_ASSET_INPUT_TYPE.from(assetInputType.toString());
+                   if(!recAssetInputType.equals(EnumTypes.RECORD_ASSET_INPUT_TYPE.UNDEFINED)) {
+                       JsonNode recordAssetGroupGrid = attributesJson.get("recordAssetGroupsGrid");
+                       List<GUiAssetSpecData> assetSpecDataList = new ArrayList<>();
+                       for (int i = 0; i < recordAssetGroupGrid.size(); i++) {
+                           JsonNode gridRow = recordAssetGroupGrid.get(i);
+                           GUiAssetSpecData assetSpecData = new GUiAssetSpecData();
+                           assetSpecData.setGroupNo(gridRow.get("groupNo") != null ? gridRow.get("groupNo").asLong() : 0L);
+                           assetSpecData.setRowId(gridRow.get("rowId") != null ? gridRow.get("rowId").asLong() : 0L);
+                           assetSpecData.setGroupName(gridRow.get("groupName") != null ? gridRow.get("groupName").asText() : "");
+                           assetSpecData.setAssetValue(gridRow.get("assetValue") != null ? gridRow.get("assetValue").asText() : null);
+                           assetSpecData.setIsRequired(gridRow.get("isRequired") != null ? gridRow.get("isRequired").asText() : "F");
+                           assetSpecData.setGUiElementsId(element.getElementId());
+                           assetSpecData.setScreenName("specificInstructions");
+                           assetSpecDataList.add(assetSpecData);
+                       }
+                       elementSpec.setRecordAssetGroupsGrid(assetSpecDataList);
                    }
-                   elementSpec.setRecordAssetGroupsGrid(assetSpecDataList);
                }
            }
            elementSpecData.add(elementSpec);
@@ -6081,7 +6085,24 @@ public class ShopFloorService {
         for (SnCustomData elementData : request.getCustomElementsData()) {
             GUiElements element = customElementDao.getGUiElementOfSpecificRevision(elementData.getElementId(), elementData.getRevision());
             if (element != null && "recordAsset".equals(element.getElementType())) {
-                List<SnAssetCustomData> assetCustomData = shopFloorDAO.getSnAssetCustomDataBySnCustomDataPk(elementData.getSnCustomDataPk());
+                List<SnAssetCustomData> assetCustomData = new ArrayList<>();
+                ObjectMapper mapper = new ObjectMapper();
+                String assetInputType = "assetNumber";
+                if(element.getAttributes() != null) {
+                    Clob clobObject = element.getAttributes();
+                    String clobString = clobObject.getSubString(1, (int) clobObject.length());
+                    JsonNode attributesJson = mapper.readTree(clobString);
+                    if (attributesJson != null) {
+                        assetInputType = attributesJson.get("assetInputType").toString();
+                    }
+                }
+                if(!"undefined".equals(assetInputType)) {
+                    SnAssetCustomData customData = new SnAssetCustomData();
+                    customData.setAssetValue(elementData.getTextValue());
+                    assetCustomData.add(customData);
+                } else {
+                    assetCustomData = shopFloorDAO.getSnAssetCustomDataBySnCustomDataPk(elementData.getSnCustomDataPk());
+                }
                 if(assetCustomData != null && assetCustomData.size() > 0) {
                     assetCustomData = assetCustomData.stream().filter(record -> record.getAssetValue() != null).collect(Collectors.toList());
                     if(assetCustomData.size() > 0) {
@@ -6888,6 +6909,7 @@ public class ShopFloorService {
                     fileName = "productInfoMatrix";
                 }
                 fileName = fileName + "_" + req.getWorkOrder() + ".pdf";
+                fileName = reportService.removeSpecialCharacters(fileName);
                 reportService.exportToPdf(jasperPrintList, response, fileName);
             } catch (Exception e) {
                 throw e;
@@ -6896,6 +6918,7 @@ public class ShopFloorService {
             try {
                 String webAppContextPath = context.getRealPath("");
                 String topLevelFolderName = req.getWorkOrder();
+                topLevelFolderName = reportService.removeSpecialCharacters(topLevelFolderName);
                 String compiledReportFilePath = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "generatedReports" + File.separator + "workOrderProductInfo";
                 String topLevelTempFolderPath = compiledReportFilePath + File.separator + topLevelFolderName;
                 File file = new File(topLevelTempFolderPath);
@@ -6942,6 +6965,7 @@ public class ShopFloorService {
         if(!isNullorEmpty(serialNumber)) {
             filename = fileName + "_" + serialNumber;
         }
+        filename = reportService.removeSpecialCharacters(fileName);
         JasperPrint jasperPrint = generateProductIdentReportJasperPrint(req, serialNumber);
         reportService.exportToPdf(jasperPrint, response, filename + ".pdf");
 

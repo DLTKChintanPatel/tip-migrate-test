@@ -1,7 +1,12 @@
-// LINT_TAG AC3C289BF5045559357A2DE5765533D1852D9D654B4138AF77DFFB406128E9B6
+// LINT_TAG 74C73E1CB66A63D92D1C5117FFF825A8CCF2C196FFA237056D944B4C4C40959E
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 
 import java.util.Date;
 
@@ -12,6 +17,8 @@ public class GWorkDays  extends DomainBase {
 
 
      private long GWorkDaysPk;
+     @JsonSerialize(using= JsonDateSerializer.class)
+     @JsonDeserialize(using= JsonDateDeserializer.class)
      private Date calendarDate;
      private String workDay;
      private String businessUnit;
