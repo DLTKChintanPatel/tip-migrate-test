@@ -1023,6 +1023,8 @@
                         </div>
                         <div class="col-md-4 col-sm-4" style="margin-top: 20px;">
                             <div class="pull-right">
+                                <button class="btn btn-primary" ng-attr-title="{{vm.actionItemLockStatusMessage}}" ng-hide="!vm.actionItemlockedByOther && vm.actionItemLockedNum == 0" ng-disabled="vm.isNullOrEmpty(vm.selectedActionItem)"><i class="fa fa-lock fa-lg"></i></button>
+                                <button class="btn" ng-attr-title="{{vm.vari[0].RECORD_IS_NOT_LOCKED}}" ng-hide="vm.actionItemLockedNum != 0 || vm.actionItemlockedByOther" ng-disabled="vm.isNullOrEmpty(vm.selectedActionItem)"><i class="fa fa-unlock fa-lg"></i></button>
                                 <button class="btn" title="Beginning" ng-disabled="!vm.allowPrevActionItem()" ng-click="vm.firstActionItem()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
                                 <button class="btn" title="Back"      ng-disabled="!vm.allowPrevActionItem()" ng-click="vm.prevActionItem()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
                                 <button class="btn" title="Forward"   ng-disabled="!vm.allowNextActionitem()" ng-click="vm.nextActionItem()"><i class="glyphicon glyphicon-forward noMargin"></i></button>

@@ -1,4 +1,4 @@
-// LINT_TAG 76B01D3DFF76D59C71A22E32FB647593AF71A0B99127D9B3FC2810EB4A8AE3C2
+// LINT_TAG 4ED7CA61F5FA0937FBE972B66D16D8AE8A7445993B7E7276064347CFE199C142
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -19512,11 +19512,17 @@ class ShopFloorExecutionController extends ComponentController {
         this.setActionItemRecord(null);
         this.getCategoryCodeList();
         this.initActionItemAttachmentBars();
+        this.updateActionItemLockStatus(0, false);
     }
 
     clickOnActionItems() {
-        document.getElementById('actionItemListViewTab').click();
-        this.filterActionItemRecords();
+        if (this.recordEditedActionItem) {
+            document.getElementById('actionItemFormViewTab').click();
+            this.domain.messageDialogBoxService.show(this.getVariMessage("WARN_ON_NAVIGATION"), this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
+            document.getElementById('actionItemListViewTab').click();
+            this.filterActionItemRecords();
+        }
     }
 
     getActionItemsGridConfig() {
@@ -19581,9 +19587,6 @@ class ShopFloorExecutionController extends ComponentController {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     document.getElementById('actionItemFormViewTab').click();
-                } else {
-                    this.setActionItemRecord(e.data);
-                    this.currentActionItemIndex = this.actionItemResultList.indexOf(e.data);
                 }
             }
         };
@@ -19780,6 +19783,9 @@ class ShopFloorExecutionController extends ComponentController {
         }
         this.initActionItemAttachmentBars();
         this.loadTextFromMtsn();
+        if (this.selectedActionItem) {
+            this.checkActionItemLockStatus(this.selectedActionItem.actionItemNumber);
+        }
     }
 
     initActionItemAttachmentBars() {
@@ -19813,7 +19819,8 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     canEditActionItem() {
-        return !this.isNullOrUndefined(this.selectedActionItem) && this.selectedActionItem.status !== 'CLS' && !this.domain.sfeViewOnly;
+        return !this.isNullOrUndefined(this.selectedActionItem) && this.selectedActionItem.status !== 'CLS' && !this.domain.sfeViewOnly &&
+                (this.selectedActionItem.actionItemNumber !== this.actionItemLockedNum || !this.actionItemlockedByOther);
     }
 
     actionItemEdited(textUpdated) {
@@ -19821,6 +19828,7 @@ class ShopFloorExecutionController extends ComponentController {
         if (textUpdated) {
             this[textUpdated] = true;
         }
+        this.lockActionItem(this.selectedActionItem.actionItemNumber);
     }
 
     getCategoryCodeList() {
@@ -20086,6 +20094,89 @@ class ShopFloorExecutionController extends ComponentController {
                     this.domain.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.updateActionItemLists(data.actionItem);
+                }
+            });
+        }
+    }
+
+    checkActionItemLockStatus(actionItemNumber) {
+        this.actionItemLockedNum = 0;
+        this.actionItemlockedByOther = false;
+        this.actionItemLockStatusMessage = "";
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "lockSN":       actionItemNumber,
+            "moduleCode":   "SNA"
+        };
+        return this.shopFloorExecutionService.recordLockStatus(params).then(data => {
+            if (data.isLocked) {
+                data.recordLockMessage = "ACTION_ITEM_LOCK_INFO_MESSAGE";
+                if (data.lockedBy != this.userData.loginId) {
+                    this.actionItemLockStatusMessage = this.generateRecordLockInfoMessage(data);
+                    this.updateActionItemLockStatus(0, true);
+                } else {
+                    this.actionItemLockStatusMessage = this.generateRecordLockInfoMessage(data);
+                    if (data.lockedInOtherSession === 'T') {
+                        return this.domain.messageDialogBoxService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                return this.updateRecordLockWithNewSession("SNA", actionItemNumber, {
+                                    "messageDialogBoxService": this.domain.messageDialogBoxService,
+                                    "updateMethod":            (result) => {
+                                        this.updateActionItemLockStatus(result.recordLock.lockSn, false);
+                                    }
+                                });
+                            } else {
+                                this.updateActionItemLockStatus(0, true);
+                            }
+                        });
+                    } else {
+                        this.updateActionItemLockStatus(actionItemNumber, false);
+                    }
+                }
+            } else {
+                this.updateActionItemLockStatus(0, false);
+            }
+        });
+    }
+
+    updateActionItemLockStatus(lockSn, lockByOther) {
+        this.actionItemLockedNum = lockSn;
+        this.actionItemlockedByOther = lockByOther;
+    }
+
+    lockActionItem(actionItemNumber) {
+        if (actionItemNumber && actionItemNumber !== this.actionItemLockedNum) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "loginId":      this.userData.loginId,
+                "lockSN":       actionItemNumber,
+                "moduleCode":   "SNA"
+            };
+            this.shopFloorExecutionService.lockRecord(params).then(data => {
+                if (data.lockStatus) {
+                    data.lockStatus.recordLockMessage = "ACTION_ITEM_LOCK_INFO_MESSAGE";
+                    this.actionItemLockStatusMessage = this.generateRecordLockInfoMessage(data.lockStatus);
+                    if (data.lockStatus.lockedBy == this.userData.loginId) {
+                        if (data.lockStatus.lockedInOtherSession === 'T') {
+                            this.domain.messageDialogBoxService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                    this.updateRecordLockWithNewSession("SNA", actionItemNumber, {
+                                        "messageDialogBoxService": this.domain.messageDialogBoxService,
+                                        "updateMethod":            (result) => {
+                                            this.updateActionItemLockStatus(result.recordLock.lockSn, false);
+                                        }
+                                    });
+                                } else {
+                                    this.updateActionItemLockStatus(0, true);
+                                }
+                            });
+                        } else {
+                            this.updateActionItemLockStatus(actionItemNumber, false);
+                        }
+                    } else {
+                        this.updateActionItemLockStatus(0, true);
+                    }
                 }
             });
         }
