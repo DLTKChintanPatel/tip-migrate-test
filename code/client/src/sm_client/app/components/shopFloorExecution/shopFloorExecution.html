@@ -634,7 +634,7 @@
 </div>
 
 <!-- Shop Data Modal -->
-<div class="modal" id="shopDataModal" tabindex="-1" role="dialog" data-backdrop="static" style="overflow-y:auto;">
+<div class="modal" id="shopDataModal" tabindex="-1" role="dialog" data-backdrop="static" style="overflow: auto;">
     <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px; width:70%;">
         <div class="modal-content">
             <div class="modal-header">
@@ -1006,7 +1006,7 @@
                         </div>
                     </div>
                 </div>
-                <div id="actionItems" class="shopDataTabContent tabcontent" style="display: block;">
+                <div id="actionItems" class="shopDataTabContent tabcontent" style="display: none;">
                     <div class="row margin-btn-rows">
                         <div class="col-md-4 col-sm-4" style="padding-top: 20px;">
                             <h4>{{vm.vari[0].ACTION_ITEM}}</h4>
@@ -1036,8 +1036,8 @@
                         </div>
                         <div class="col-md-8 col-sm-8 pull-right" style="padding-right: 5px; padding-top: 10px;">
                             <div class="pull-right">
-                                <button class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.canEditActionItem() || vm.recordEditedActionItem" ng-click="">{{vm.vari[0].REASSIGN}}</button>
-                                <button class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.canEditActionItem() || vm.recordEditedActionItem" ng-click="">{{vm.vari[0].REASSIGN_TO_AUTHOR}}</button>
+                                <button class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.canEditActionItem() || vm.recordEditedActionItem" ng-click="vm.openPersonApprovalGroupModal()">{{vm.vari[0].REASSIGN}}</button>
+                                <button class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.canEditActionItem() || vm.recordEditedActionItem" ng-click="vm.reassignActionItem(vm.selectedActionItem.author)">{{vm.vari[0].REASSIGN_TO_AUTHOR}}</button>
                                 <button class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.canEditActionItem() || vm.recordEditedActionItem" ng-click="vm.markActionItemResolved()">{{vm.vari[0].MARK_AS_RESOLVED}}</button>
                                 <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.recordEditedActionItem" data-dismiss="modal">{{vm.vari[0].OK}}</button>
                             </div>
@@ -1056,7 +1056,7 @@
                                 </a>
                             </li>
                         </ul>
-                        <div id="actionItemList" class="actionItemTabContent tabcontent white-bk" style="display: block;" ng-keyup="">
+                        <div id="actionItemList" class="actionItemTabContent tabcontent white-bk" style="display: none;">
                             <div class="pull-right" style="padding-right: 15px;">
                                 <label style="margin-left: 8px;">{{vm.vari[0].CURRENT_STEP_ORDER_ONLY}}</label>
                                 <label class="switch">
@@ -1222,6 +1222,62 @@
                 <button type="button" class="btn btn-sm btn-primary" ng-click="vm.deleteTool()" ng-disabled="vm.recordIsViewOnly || vm.domain.sfeViewOnly">{{vm.vari[0].DELETE_SELECTED_TOOLS}}</button>
                 <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
             </div> -->
+        </div>
+    </div>
+</div>
+
+
+<!-- Action Item Audit Trail Modal -->
+<div class="modal" id="actionItemAuditTrailModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].ACTION_ITEM_HISTORY}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">   
+                    <div class="col-md-12 col-sm-12 col-xs-12">
+                        <tipgrid 
+                            gridcontainer="vm.actionItemHistoryListGridContainer" 
+                            gridconfig="vm.actionItemHistoryListGridConfig" 
+                            results="vm.actionItemHistoryList" 
+                            gridcanedit="false"
+                            stategenericname="vm.actionItemHistoryListGenericName"
+                            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.actionItemHistoryListGridContainer]" 
+                            lang="vm.vari[0]"
+                            securitygroups="vm.securityGroups"
+                            savestate="vm.saveGridConfigOkClick"
+                            deletestate="vm.onGridConfigDeleteClick"
+                            pagescope="vm">
+                        </tipgrid>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].ACTION_ITEM}}</label>
+                        <div ng-model="vm.actionItemHistText" class="form-control" style="height:83px; overflow: auto" contenteditable="false" ng-disabled="true"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12" style="height:24px;">
+                        <attachmentbar class="dropdown" settings="vm.actionItemHistAttachSettings"></attachmentbar>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].RESOLUTION}}</label>
+                        <div ng-model="vm.resolutionHistText" class="form-control" style="height:83px; overflow: auto" contenteditable="false" ng-disabled="true"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12" style="height:24px;">
+                        <attachmentbar class="dropdown" settings="vm.resolutionHistAttachSettings"></attachmentbar>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
         </div>
     </div>
 </div>
@@ -3393,3 +3449,4 @@
 
 <tipncworkflowholdstatusprompt lang="vm.vari[0]" pagescope="vm" ng-if="vm.formLoaded.ncWorkFlowHoldStatus"></tipncworkflowholdstatusprompt>
 <tipritraceselect lang="vm.vari[0]" pagescope="vm"></tipritraceselect> <!-- Note: no formLoaded because this has to be able to be opened from within Traceable Configuration-->
+<tipreassigneefindform lang='vm.vari[0]' pagescope='vm'></tipreassigneefindform>

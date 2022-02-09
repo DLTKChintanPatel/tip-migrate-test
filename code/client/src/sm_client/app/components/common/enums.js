@@ -1,4 +1,4 @@
-// LINT_TAG 559A40C3C00227932319B5F5A71DDF3A6C8531568D9A59E06CB410AA414A08C6
+// LINT_TAG 4559F4972577C73DD3CB317D2092B23C75E775CE4162B7D0B014D633B4C9FAAD
 'use strict';
 
 class Enums {
@@ -2170,6 +2170,10 @@ class Enums {
         this.ACTION_ITEMS_GRID_CONTAINER = "actionItemsGridContainer";
         this.ACTION_ITEMS_GRID_GENERIC_NAME = "actionItemsGridGenericName";
         this.SFE_ACTION_ITEM_EMAIL_TEMPLATE = "SFE Action Item Notification";
+
+        // SFE Action Items History List
+        this.ACTION_ITEMS_HISTORY_GRID_CONTAINER = "actionItemHistoryListGridContainer";
+        this.ACTION_ITEMS_HISTORY_GRID_GENERIC_NAME = "actionItemHistoryListGridGenericName";
     }
 }
 
