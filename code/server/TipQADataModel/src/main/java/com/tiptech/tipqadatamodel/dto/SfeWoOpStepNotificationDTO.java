@@ -1,4 +1,4 @@
-// LINT_TAG AE227A02369678CFEF83E6B86627208AE4CB2EB563A3E93C899A99AAF39AAB3A
+// LINT_TAG 81B0F16E35D19B6AB8547F078D89ACA40C031F69C664E67844408B5A7FD00AF0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,6 +20,9 @@ public class SfeWoOpStepNotificationDTO extends BaseRequestDTO{
     private String operationStatus;
     private String partNumber;
     private String approvalGroup;
+    private long actionItemNumber;
+    private String summaryText;
+    private String actionItemText;
 
     public String getWorkOrder() {
         return workOrder;
@@ -83,5 +86,29 @@ public class SfeWoOpStepNotificationDTO extends BaseRequestDTO{
 
     public void setApprovalGroup(String approvalGroup) {
         this.approvalGroup = approvalGroup;
+    }
+
+    public long getActionItemNumber() {
+        return actionItemNumber;
+    }
+
+    public void setActionItemNumber(long actionItemNumber) {
+        this.actionItemNumber = actionItemNumber;
+    }
+
+    public String getSummaryText() {
+        return summaryText;
+    }
+
+    public void setSummaryText(String summaryText) {
+        this.summaryText = summaryText;
+    }
+
+    public String getActionItemText() {
+        return actionItemText;
+    }
+
+    public void setActionItemText(String actionItemText) {
+        this.actionItemText = actionItemText;
     }
 }

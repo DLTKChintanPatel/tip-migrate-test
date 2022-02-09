@@ -1,4 +1,4 @@
-// LINT_TAG 7A54458DE5CA086C3498D905F10E25D2D909353B0E374EBA827AD0A5969726C4
+// LINT_TAG A70EB14184C9E8BCCAE23B75ADA6D01A822679CF1073AC1BD0A6E6FA541053EE
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.ActionItem;
@@ -7,6 +7,7 @@ public class ActionItemSaveUpdateRequestDTO extends BaseRequestDTO {
     private ActionItem actionItem;
     private boolean actionItemUpdated;
     private boolean resolutionUpdated;
+    private boolean actionItemReassigned;
 
     public ActionItem getActionItem() {
         return actionItem;
@@ -30,5 +31,13 @@ public class ActionItemSaveUpdateRequestDTO extends BaseRequestDTO {
 
     public void setResolutionUpdated(boolean resolutionUpdated) {
         this.resolutionUpdated = resolutionUpdated;
+    }
+
+    public boolean getActionItemReassigned() {
+        return actionItemReassigned;
+    }
+
+    public void setActionItemReassigned(boolean actionItemReassigned) {
+       this.actionItemReassigned = actionItemReassigned;
     }
 }
