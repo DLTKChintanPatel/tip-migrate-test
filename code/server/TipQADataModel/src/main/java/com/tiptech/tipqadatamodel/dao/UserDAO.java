@@ -1,7 +1,14 @@
-// LINT_TAG 82E55347C51E0DFE698C90400FC61D3343819281801E1D054E360D721C00871B
+// LINT_TAG A53498A0153121A5760F9E7CE3E4231F941404C4BDFA84CD83569D33E0E777A5
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.*;
+
+import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
+import com.tiptech.tipqadatamodel.domain.AcIds;
+import com.tiptech.tipqadatamodel.domain.AcIdsAudit;
+import com.tiptech.tipqadatamodel.domain.GSecToApprGrp;
+import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
+import com.tiptech.tipqadatamodel.domain.GUserSettings;
+import com.tiptech.tipqadatamodel.domain.TmPersonnel;
 import com.tiptech.tipqadatamodel.dto.AcIdsPwAndSaltDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormLoginIdDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormLoginIdRequestDTO;
@@ -22,13 +29,15 @@ import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaUpdate;
-import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import java.security.SecureRandom;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+
+import static java.util.Objects.isNull;
+
 
 @Repository(value = "UserDAO")
 @Transactional
@@ -463,18 +472,36 @@ public class UserDAO extends BaseDAO {
                    " FROM AC_IDS AC LEFT JOIN AC_IDS_BUM AB ON (AB.LOGINID = AC.LOGINID)\n" +
                    " LEFT JOIN AC_ID_COUNTRY_CODE_REL CC ON (CC.LOGINID = AC.LOGINID)\n" +
                    " LEFT JOIN G_DEPARTMENTS DEPT ON (AB.DEPT_NUM  = DEPT.DEPT_NUMBER)\n" +
-                   " LEFT JOIN AC_ID_SECGRP_REL SG ON (SG.BUSINESS_UNIT = AB.BUSINESS_UNIT)"+
+                   " LEFT JOIN AC_ID_SECGRP_REL SG ON (SG.BUSINESS_UNIT = AB.BUSINESS_UNIT) ");
+
+        if(req.getIncludeInternalContact()) {
+            sql.append(" LEFT JOIN G_VENDOR_SITES VS ON (AC.LOGINID = VS.DEFAULT_INTERNAL_CONTACT1 OR AC.LOGINID = VS.DEFAULT_INTERNAL_CONTACT2) ");
+        }
+        if(!StringHelper.isNullorEmpty(req.getSupplier())
+                || (!isNull(req.getSupplierSiteCodeMap()) && req.getSupplierSiteCodeMap().keySet().size() > 0)) {
+            sql.append(" LEFT JOIN AC_ID_SUPPLIER_REL SUP on (AC.LOGINID = SUP.LOGINID) ");
+        }
+        sql.append(
                    " WHERE (AB.LOGINID = AC.LOGINID) "+
                    " AND (AC.LOGINID IS NOT NULL)"+
                    " AND (AB.BUSINESS_UNIT in (:businessUnits))"+
                    " AND AC.R_STATUS = 'A'"+
                    " AND AB.ALLOW_BU_ACCESS = 'T'");
+
+        if(req.getIncludeInternalContact()) {
+            sql.append(" AND ((SUP.SITE_CODE = :siteCode and SUP.SUPPLIER_NUMBER = :supplierNumber) OR (VS.SITE_CODE = :siteCode and VS.V_NUMBER = :supplierNumber) ) ");
+        } else if(!StringHelper.isNullorEmpty(req.getSupplier())) {
+            sql.append(" AND ( SUP.SITE_CODE = :siteCode and SUP.SUPPLIER_NUMBER = :supplierNumber) ");
+        }
         if(!StringHelper.isNullorEmpty(req.getLoginId())){
             if(req.getLoginId().contains("%") || req.getLoginId().contains("_")){
                 sql.append(" AND AC.LOGINID LIKE :loginId");
               }else{
                 sql.append(" AND AC.LOGINID = :loginId");
             } 
+        }
+        if((!isNull(req.getSupplierSiteCodeMap()) && req.getSupplierSiteCodeMap().keySet().size() > 0)) {
+            sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "SUP", "SUPPLIER_NUMBER", "SITE_CODE"));
         }
         if(!StringHelper.isNullorEmpty(req.getDepartmentNumber())){
            if(req.getDepartmentNumber().contains("%") || req.getDepartmentNumber().contains("_")){
@@ -537,6 +564,11 @@ public class UserDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery(sql.toString());
         
         query.setParameterList("businessUnits", businessUnitList);
+
+        if(!StringHelper.isNullorEmpty(req.getSupplier())) {
+            query.setParameter("supplierNumber", req.getSupplier());
+            query.setParameter("siteCode", req.getSiteCode());
+        }
         
         if(!StringHelper.isNullorEmpty(req.getLoginId())){
            query.setParameter("loginId", req.getLoginId());

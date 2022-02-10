@@ -1,4 +1,4 @@
-// LINT_TAG 2DF4BF8627DA5BBC5FF6B0FEBDBCE520E039A7AD02B23247B3809631F38367DA
+// LINT_TAG E7006892BC8C22CADA97FA144E693FE2060A8972B51EAE4B4AF932B5DCE642
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1636,8 +1636,8 @@ public class NonconformanceController {
         return response;
     }
     
-    @RequestMapping(value = "/nc/pareto", consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
-    public ResponseEntity<byte[]> downloadParetoReport(@ModelAttribute NcParetoRequestDTO req) {
+    @RequestMapping(value = "/nc/pareto", method = RequestMethod.PUT)
+    public ResponseEntity<byte[]> downloadParetoReport(@RequestBody NcParetoRequestDTO req) {
         ResponseEntity<byte[]> response = null;
         try {
             if (req != null && req.validate()) {

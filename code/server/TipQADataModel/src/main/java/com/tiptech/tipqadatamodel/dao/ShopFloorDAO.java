@@ -1,4 +1,4 @@
-// LINT_TAG 744E9C47EA2EBC1EDD935F7CF2219336FBA8CAF226532FD463129F3247129150
+// LINT_TAG EDC3F779B646C7F38964395DFEB8D144C28B760D9D1876555122193E13DAB89
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -87,6 +87,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -1261,7 +1262,8 @@ public class ShopFloorDAO extends BaseDAO {
         return response;
     }
 
-    public List<SFEWorkOrderDTO> findWorkOrderList ( String bu, String customer, List<String> criteria, List<String> joins, Map<String, Date> dates, int maxRecCnt ) {
+    public List<SFEWorkOrderDTO> findWorkOrderList (String bu, String customer, List<String> criteria, List<String> joins,
+                                                    Map<String, Date> dates, int maxRecCnt, boolean isSupplierRestricted, Map<String, Set<String>> supplierSiteCodeMap) {
         List<SFEWorkOrderDTO> response = new ArrayList<>();
 
         StringBuilder sb = new StringBuilder( 4092 );
@@ -1347,6 +1349,9 @@ public class ShopFloorDAO extends BaseDAO {
             sb.append( "AND " );
             sb.append( line );
             sb.append( " \n" );
+        }
+        if(isSupplierRestricted) {
+            sb.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "RI", "SUPPLIER", "SITE_CODE"));
         }
         sb.append( "ORDER BY G_WORK_ORDERS.WORK_ORDER \n" );
 

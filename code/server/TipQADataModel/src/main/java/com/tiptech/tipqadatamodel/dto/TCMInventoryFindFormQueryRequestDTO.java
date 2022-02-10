@@ -1,4 +1,4 @@
-// LINT_TAG 6E92A5A6F8608A03704EA49C0E9026368305A897B8AF829AC8B6E1181AA6D59D
+// LINT_TAG FA99A47B9A91083C174BEBD70FC514A046A5FF3BADF66FA73CFDAEC011A2EC18
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,8 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import java.util.Date;
+import java.util.Map;
+import java.util.Set;
 
 public class TCMInventoryFindFormQueryRequestDTO extends RequestDTO {
     private String inventoryItemNumber;
@@ -19,6 +21,7 @@ public class TCMInventoryFindFormQueryRequestDTO extends RequestDTO {
     private String workOrder;
     private String receiverNumber;
     private String partNumber;
+    Map<String, Set<String>> supplierSiteCodeMap;
     
     public TCMInventoryFindFormQueryRequestDTO() {
     
@@ -102,6 +105,14 @@ public class TCMInventoryFindFormQueryRequestDTO extends RequestDTO {
 
     public void setPartNumber(String partNumber) {
         this.partNumber = partNumber;
+    }
+
+    public Map<String, Set<String>> getSupplierSiteCodeMap() {
+        return supplierSiteCodeMap;
+    }
+
+    public void setSupplierSiteCodeMap(Map<String, Set<String>> supplierSiteCodeMap) {
+        this.supplierSiteCodeMap = supplierSiteCodeMap;
     }
 
     @Override

@@ -1,4 +1,4 @@
-// LINT_TAG 468C5E84B8F12C4BA2B50B9B53247DCEB3F1D39C2E045D423F60347BD678FB11
+// LINT_TAG 322F914F8D608571C8ABC6F71F2E22B8B17DB884FBD470059E1F937BC5B4D87E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3208,6 +3208,7 @@ public class ShopFloorService {
         Integer dcnt = 0;
         
         GSetup gSetup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+        boolean isSupplierRestricted = utilService.isSupplierRestricted();
         int maxCnt = (int) gSetup.getMaxRecordCount();
 
         String customer = userInfo.getRestrictCustomer();
@@ -3391,6 +3392,10 @@ public class ShopFloorService {
             criteria.add(" GWOOS.WORK_ORDER IS NULL ");
         }
 
+        if(isSupplierRestricted) {
+            joins.add(utilDAO.joinWihPoLineOnPartNumber("G_WORK_ORDERS").toString());
+        }
+
         if (req.getExcludingWorkOrders() != null && !req.getExcludingWorkOrders().isEmpty()) {
             String concatenatedWorkOrders = req.getExcludingWorkOrders()
                     .stream()
@@ -3444,7 +3449,7 @@ public class ShopFloorService {
             criteria.add("G_WORK_ORDERS.PLAN_REVISION = '" + req.getPlanRevision() + "'");
         }
 
-        List<SFEWorkOrderDTO> temp = shopFloorDAO.findWorkOrderList( bu, customer, criteria, joins, dates, maxCnt );
+        List<SFEWorkOrderDTO> temp = shopFloorDAO.findWorkOrderList( bu, customer, criteria, joins, dates, maxCnt , isSupplierRestricted, req.getSupplierSiteCodeMap());
         if(temp != null && maxCnt > 0 && temp.size() > maxCnt) {
             response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);

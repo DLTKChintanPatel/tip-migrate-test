@@ -1,10 +1,13 @@
-// LINT_TAG 8FD354EECC4386A5F2220E915C4EF5F1321EE6E12A803468801876DE3679AF81
+// LINT_TAG 400F2183979CCD6A907BAF8EF8EC650512F0A33702223F787BF37414D60CD406
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqadatamodel.dto;
+
+import java.util.Map;
+import java.util.Set;
 
 /**
  *
@@ -20,7 +23,10 @@ public class FindFormLoginIdRequestDTO extends BaseRequestDTO{
     private String supervisor;
     private String securityGroup;
     private boolean includeMBURecord;
-
+    private String supplier;
+    private String siteCode;
+    private boolean includeInternalContact;
+    Map<String, Set<String>> supplierSiteCodeMap;
     public FindFormLoginIdRequestDTO() {
     }
 
@@ -95,7 +101,41 @@ public class FindFormLoginIdRequestDTO extends BaseRequestDTO{
     public boolean isIncludeMBURecord() {
         return includeMBURecord;
     }
-    
+
+    public String getSupplier() {
+        return supplier;
+    }
+
+    public void setSupplier(String supplier) {
+        this.supplier = supplier;
+    }
+
+    public String getSiteCode() {
+        return siteCode;
+    }
+
+    public void setSiteCode(String siteCode) {
+        this.siteCode = siteCode;
+    }
+
+    public boolean getIncludeInternalContact() {
+        return includeInternalContact;
+    }
+
+    public void setIncludeInternalContact(boolean includeInternalContact) {
+        this.includeInternalContact = includeInternalContact;
+    }
+
+    @Override
+    public Map<String, Set<String>> getSupplierSiteCodeMap() {
+        return supplierSiteCodeMap;
+    }
+
+    @Override
+    public void setSupplierSiteCodeMap(Map<String, Set<String>> supplierSiteCodeMap) {
+        this.supplierSiteCodeMap = supplierSiteCodeMap;
+    }
+
     @Override
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.

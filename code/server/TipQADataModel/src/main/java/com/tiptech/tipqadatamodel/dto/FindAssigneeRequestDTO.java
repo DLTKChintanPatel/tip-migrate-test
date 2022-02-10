@@ -1,4 +1,4 @@
-// LINT_TAG 31FFB30289C70C47368B66FC1924566FF6CCEFC7BB71FBA9983B05433C8F3F22
+// LINT_TAG 11EBCAB5C5F0F21F68A65C8C5632002C91650E81E4B8E781A6A3DE065F3A0B57
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,6 +30,9 @@ public class FindAssigneeRequestDTO {
     private String buyer;
     private String planner;
     private String supervisor;
+    private String supplier;
+    private String siteCode;
+    private boolean includeInternalContact;
 
     public boolean isIsSearchByPerson() {
         return isSearchByPerson;
@@ -174,7 +177,31 @@ public class FindAssigneeRequestDTO {
     public void setIsSearchByApprGrp(boolean isSearchByApprGrp) {
         this.isSearchByApprGrp = isSearchByApprGrp;
     }
-    
+
+    public String getSupplier() {
+        return supplier;
+    }
+
+    public void setSupplier(String supplier) {
+        this.supplier = supplier;
+    }
+
+    public String getSiteCode() {
+        return siteCode;
+    }
+
+    public void setSiteCode(String siteCode) {
+        this.siteCode = siteCode;
+    }
+
+    public boolean getIncludeInternalContact() {
+        return includeInternalContact;
+    }
+
+    public void setIncludeInternalContact(boolean includeInternalContact) {
+        this.includeInternalContact = includeInternalContact;
+    }
+
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
         if (this.getBusinessUnit() == null) {

@@ -1,4 +1,4 @@
-// LINT_TAG 8975A0AA8CABF371569C9C1B7C6DF515AD407EF319819EB2F17C1A1013D61401
+// LINT_TAG 76174DB51D68B75B58928168498932D3E3D52E12C3356FABDEC8BE254BD8ED60
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,8 @@ package com.tiptech.tipqaservices.dto;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 /**
  *
@@ -56,6 +58,7 @@ public class SFEFindWorkOrderRequestDTO {
     private Long planNumber;
     private Long planRevision;
     private String fromScreen;
+    Map<String, Set<String>> supplierSiteCodeMap;
 
     public SFEFindWorkOrderRequestDTO () {
     }
@@ -386,5 +389,13 @@ public class SFEFindWorkOrderRequestDTO {
 
     public void setPlanRevision(Long planRevision) {
         this.planRevision = planRevision;
+    }
+
+    public Map<String, Set<String>> getSupplierSiteCodeMap() {
+        return supplierSiteCodeMap;
+    }
+
+    public void setSupplierSiteCodeMap(Map<String, Set<String>> supplierSiteCodeMap) {
+        this.supplierSiteCodeMap = supplierSiteCodeMap;
     }
 }

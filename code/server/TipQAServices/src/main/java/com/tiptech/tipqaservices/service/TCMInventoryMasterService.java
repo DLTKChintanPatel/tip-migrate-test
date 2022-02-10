@@ -1,4 +1,4 @@
-// LINT_TAG EF0608AD26BDEE0BF6478452CE3EDB69C2A3D6C246E716D4988177D7BBD2FFD7
+// LINT_TAG A88DCDC66224C8D1F8D9DEEA908158AC54B15FAB9B41DC363B4A042FD63B48E5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -304,7 +304,7 @@ public class TCMInventoryMasterService {
         if (max > 0) {
             maxplus = max + 1;
         }
-        List<TCMInventoryRecordDTO> tList = tcmInventoryDAO.queryTcmInventoryList(buList, qOptions, req.getBusinessUnit(), req.getrStatus(), req.getContainerOpened(), maxplus);
+        List<TCMInventoryRecordDTO> tList = tcmInventoryDAO.queryTcmInventoryList(buList, qOptions, req.getBusinessUnit(), req.getrStatus(), req.getContainerOpened(), maxplus, req.getSupplierSiteCodeMap());
         if (tList != null && max > 0 && tList.size() > max) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
@@ -317,7 +317,12 @@ public class TCMInventoryMasterService {
     public TCMInventoryListFindFormResponseDTO queryTcmInventoryListFindForm(TCMInventoryFindFormQueryRequestDTO req) throws Throwable {
         TCMInventoryListFindFormResponseDTO response = new TCMInventoryListFindFormResponseDTO();
         List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
-        List<TCMInventoryListFindFormRecordDTO> tList = tcmInventoryDAO.queryTcmInventoryFindFormList(buList, req);
+        List<TCMInventoryListFindFormRecordDTO> tList = null;
+        if (!isNull(req.getSupplierSiteCodeMap()) && req.getSupplierSiteCodeMap().keySet().size() > 0 ) {
+            tList = tcmInventoryDAO.queryTcmInventoryFindFormListSupRestricted(buList, req);
+        } else {
+            tList = tcmInventoryDAO.queryTcmInventoryFindFormList(buList, req);
+        }
         response.setInventoryList(tList);
         return response;
     }

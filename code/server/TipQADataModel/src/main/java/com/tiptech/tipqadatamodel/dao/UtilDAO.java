@@ -1,4 +1,4 @@
-// LINT_TAG 4E62A980DD4640D9E4CF6A6734E56B1BF2E95967E537D446A2EB6E1C1675E12F
+// LINT_TAG 7D944A0B7D4F32097389FBC623E8A46FCAA495932332E3404386B4A577B47136
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -263,4 +263,13 @@ public class UtilDAO extends BaseDAO {
         }
         return finalPredicate;
     }
+
+    public StringBuilder joinWihPoLineOnPartNumber(String tablePrefix) {
+        StringBuilder joinQuery = new StringBuilder();
+        joinQuery.append(" JOIN RI_PO_LINE_ITEM RI ON ");
+        joinQuery.append( tablePrefix + ".PART_NUMBER = RI.PART_NUMBER ");
+        joinQuery.append( tablePrefix + ".BUSINESS_UNIT = RI.BUSINESS_UNIT ");
+        return joinQuery;
+    }
+
 }

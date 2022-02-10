@@ -1,4 +1,4 @@
-// LINT_TAG 7DF780A545CCB5A067BE7AF8FD441C9B5587876ED6448FCB859E9CE4852A7663
+// LINT_TAG 2A0E47A135EBFABD1B35227CDE2861C875ED4721BD05BBE37A9FC0BFFCC7EBA2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5589,7 +5589,7 @@ public class NonconformanceDAO extends BaseDAO {
         
         query.append("AND NONCONFORM.NC_TYPE in (:ncTypes) ");
         query.append("AND NONCONFORM.NC_STATUS in (:ncStatuses) ");
-        query.append(utilDAO.getSupplierRestrictSQL(request.getSupplierSiteCodeMap(), "nc", "NC_SUPPLIER", "SITE_CODE" ));
+        query.append(utilDAO.getSupplierRestrictSQL(request.getSupplierSiteCodeMap(), "NONCONFORM", "NC_SUPPLIER", "SITE_CODE" ));
 
         query.append("ORDER BY " + groupMap.get(("joinNc")));
         if(request.getGroupBy().equals("supplier")){
