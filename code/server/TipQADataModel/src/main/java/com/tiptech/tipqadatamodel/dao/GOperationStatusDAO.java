@@ -1,4 +1,4 @@
-// LINT_TAG 5D9374A49B5D8C509A15C135721AA6EA6CF8B7F363B1549B7406769AFD0A3B84
+// LINT_TAG 29D98660B03AAEAC710E7FA023BCE013788F87CC9BEB206FD31A5841760CC294
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -227,26 +227,23 @@ public class GOperationStatusDAO extends BaseDAO {
     }
 
     @Transactional
-    public List<GOperationStatus> getCriteriaStatusList(String criteriaStatus, List<String> businessUnitList, String rStatus) {
+    public GOperationStatus getCriteriaStatus(String criteriaStatus, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        return getCriteriaStatusList(session, criteriaStatus, businessUnitList, rStatus);
+        return getCriteriaStatus(session, criteriaStatus, businessUnit);
     }
 
-    public List<GOperationStatus> getCriteriaStatusList(Session session, String criteriaStatus, List<String> businessUnitList, String rStatus) {
+    public GOperationStatus getCriteriaStatus(Session session, String criteriaStatus, String businessUnit) {
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<GOperationStatus> criteria = builder.createQuery(GOperationStatus.class);
         Root<GOperationStatus> root = criteria.from(GOperationStatus.class);
 
         List<Predicate> predicates = new ArrayList<>(2);
-        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
         predicates.add(builder.equal(root.get("statusCode"), criteriaStatus));
-        if(!StringHelper.isNullorEmpty(rStatus)){
-            predicates.add(builder.equal(root.get("rStatus"), rStatus));
-        }
 
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
 
-        List<GOperationStatus> response = session.createQuery(criteria).getResultList();
+        GOperationStatus response = session.createQuery(criteria).uniqueResult();
         
         return response;
     }
