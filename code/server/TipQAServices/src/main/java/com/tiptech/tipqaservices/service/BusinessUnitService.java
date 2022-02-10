@@ -1,4 +1,4 @@
-// LINT_TAG E52B145F45C840F6C93AE81A279CB0982AC022D02773A11E0AE678A6CCF2C715
+// LINT_TAG 65497A408F46E4E62E8DD9B82731562DFE72E074A77B32E8F6D92843F465A2D7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.dao.BusinessUnitHelperDAO;
 import com.tiptech.tipqadatamodel.dao.GtStockRoomDAO;
 import com.tiptech.tipqadatamodel.dao.GtTypeDOA;
 import com.tiptech.tipqadatamodel.dao.NotificationTemplateDAO;
+import com.tiptech.tipqadatamodel.dao.ToolDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
 import com.tiptech.tipqadatamodel.domain.AcModuleAccess;
@@ -80,6 +81,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
@@ -125,6 +127,9 @@ public class BusinessUnitService {
     
     @Autowired
     private SupplierSiteMigrationService supplierSiteMigrationService;
+
+    @Autowired
+    private ToolDAO toolDAO;
 
     /* If current BU is MBU then return MBU. If current BU is CBU then return CBU and its MBU*/
     @Transactional
@@ -749,21 +754,49 @@ public class BusinessUnitService {
         businessUnitHelperDao.saveOrUpdateObjectInDb(samplePlan4, session);
         businessUnitHelperDao.saveOrUpdateObjectInDb(samplePlan5, session);
     }
-    
-    private void handleGtCriteriaData(GBusinessUnit businessUnitObj, Session session) throws SQLException, Exception{
-        Date currDate =  dateUtils.getCurrentUTCDate();
-        GtStatus gtStatus1 = new GtStatus(0, "I", "Inactive Tool", "T", businessUnitObj.getBusinessUnit(), "T", "F", "F", "F", "A", "F", "system", currDate, "F");
-        GtStatus gtStatus2 = new GtStatus(0, "IC", "Checked In from Customer", "F",businessUnitObj.getBusinessUnit(), "F", "F", "F", "F", "A", "F", "system", currDate, "F");
-        GtStatus gtStatus3 = new GtStatus(0, "IE", "Checked in by Employee", "F", businessUnitObj.getBusinessUnit(), "F", "F", "F", "F", "A", "F", "system", currDate, "F");
-        GtStatus gtStatus4 = new GtStatus(0, "IS", "Checked in from Supplier", "F", businessUnitObj.getBusinessUnit(), "F", "F", "F", "F", "A", "F", "system", currDate, "F");
-        GtStatus gtStatus5 = new GtStatus(0, "L", "Lost Equipment", "T", businessUnitObj.getBusinessUnit(), "T", "F", "F", "F", "A", "F", "system", currDate, "F");
-        GtStatus gtStatus6 = new GtStatus(0, "NEW", "New Tool", "F", businessUnitObj.getBusinessUnit(), "F", "F", "F", "F", "A", "F", "system", currDate, "F");
-        GtStatus gtStatus7 = new GtStatus(0, "OC", "Checked Out To Customer", "F", businessUnitObj.getBusinessUnit(), "T", "F", "F", "F", "A", "F", "system", currDate, "F");
-        GtStatus gtStatus8 = new GtStatus(0, "OE", "Checked out by Employee", "F", businessUnitObj.getBusinessUnit(), "T", "F", "F", "F", "A", "F", "system", currDate, "F");
-        GtStatus gtStatus9 = new GtStatus(0, "OS", "Checked out to Supplier", "F", businessUnitObj.getBusinessUnit(), "T", "F", "F", "F", "A", "F", "system", currDate, "F");
-        GtStatus gtStatus10 = new GtStatus(0, "TI", "Transferred In", "F", businessUnitObj.getBusinessUnit(), "F", "F", "F", "F", "A", "F", "system", currDate, "F");
-        GtStatus gtStatus11 = new GtStatus(0, "TO", "Transferred Out", "F", businessUnitObj.getBusinessUnit(), "T", "F", "F", "F", "A", "F", "system", currDate, "F");
+    public List<GtStatus> getDefaultGtStatusListForCreatingANewBu(String businessUnit, Date currDate) {
+        List<GtStatus> defaultGtStatuses = new ArrayList<>();
+        defaultGtStatuses.add(new GtStatus(0, "I", "Inactive Tool", "T", businessUnit, "T", "F", "F", "F", "A", "F", "system", currDate, "F"));
+        defaultGtStatuses.add(new GtStatus(0, "IC", "Checked In from Customer", "F",businessUnit, "F", "F", "F", "F", "A", "F", "system", currDate, "F"));
+        defaultGtStatuses.add(new GtStatus(0, "IE", "Checked in by Employee", "F", businessUnit, "F", "F", "F", "F", "A", "F", "system", currDate, "F"));
+        defaultGtStatuses.add(new GtStatus(0, "IS", "Checked in from Supplier", "F", businessUnit, "F", "F", "F", "F", "A", "F", "system", currDate, "F"));
+        defaultGtStatuses.add(new GtStatus(0, "L", "Lost Equipment", "T", businessUnit, "T", "F", "F", "F", "A", "F", "system", currDate, "F"));
+        defaultGtStatuses.add(new GtStatus(0, "NEW", "New Tool", "F", businessUnit, "F", "F", "F", "F", "A", "F", "system", currDate, "F"));
+        defaultGtStatuses.add(new GtStatus(0, "OC", "Checked Out To Customer", "F", businessUnit, "T", "F", "F", "F", "A", "F", "system", currDate, "F"));
+        defaultGtStatuses.add(new GtStatus(0, "OE", "Checked out by Employee", "F", businessUnit, "T", "F", "F", "F", "A", "F", "system", currDate, "F"));
+        defaultGtStatuses.add(new GtStatus(0, "OS", "Checked out to Supplier", "F", businessUnit, "T", "F", "F", "F", "A", "F", "system", currDate, "F"));
+        defaultGtStatuses.add(new GtStatus(0, "TI", "Transferred In", "F", businessUnit, "F", "F", "F", "F", "A", "F", "system", currDate, "F"));
+        defaultGtStatuses.add(new GtStatus(0, "TO", "Transferred Out", "F", businessUnit, "T", "F", "F", "F", "A", "F", "system", currDate, "F"));
+        return defaultGtStatuses;
+    }
 
+    private void createDefaultGtStatus(List<GtStatus> defaultGtStatuses, Session session) throws Exception {
+        for(GtStatus gtStatus : defaultGtStatuses) {
+            businessUnitHelperDao.saveOrUpdateObjectInDb(gtStatus, session);
+        }
+    }
+
+    public synchronized void handleDefaultGtStatusesForChildBusinessUnit(GBusinessUnit businessUnitObj, Date currDate, Session session) throws Exception {
+        String parentBusinessUnit = businessUnitObj.getParentBu();
+        List<GtStatus> defaultGtStatusesToCreate = getDefaultGtStatusListForCreatingANewBu(businessUnitObj.getBusinessUnit(), currDate);
+        List<String> defaultStatusCodes = defaultGtStatusesToCreate.stream().map(GtStatus :: getGtStatusCode).collect(Collectors.toList());
+        List<GtStatus> defaultGtStatusesFromParentBu = toolDAO.getGtStatuses(parentBusinessUnit, defaultStatusCodes);
+
+        if(defaultGtStatusesFromParentBu == null || defaultGtStatusesFromParentBu.isEmpty()) {
+            createDefaultGtStatus(defaultGtStatusesToCreate, session);
+        } else if(defaultStatusCodes.size() != defaultGtStatusesFromParentBu.size()) {
+            //If some default statuses are missing in mbu, then creating those for mbu as mbu should have the default status records
+            List<String> statusCodesFromParentBu = defaultGtStatusesFromParentBu.stream().map(GtStatus :: getGtStatusCode).collect(Collectors.toList());
+            List<GtStatus> missedDefaultStatusesInParent = defaultGtStatusesToCreate.stream().filter(record -> !statusCodesFromParentBu.contains(record.getGtStatusCode())).collect(Collectors.toList());
+            for(GtStatus missedGtStatusFromParent : missedDefaultStatusesInParent) {
+                missedGtStatusFromParent.setBusinessUnit(parentBusinessUnit);
+            }
+            createDefaultGtStatus(missedDefaultStatusesInParent, session);
+        }
+    }
+    
+    private void handleGtCriteriaData(GBusinessUnit businessUnitObj, Session session) throws Exception{
+        Date currDate =  dateUtils.getCurrentUTCDate();
 //        GtCalCriteriahist gtCritHist =  new GtCalCriteriahist
         if (!"T".equals(businessUnitObj.getBuIsMasterBu())) {
             String businessUnit = businessUnitObj.getBusinessUnit();
@@ -775,19 +808,10 @@ public class BusinessUnitService {
                                                                     "F", "A", "T", "1", 0, "F", Long.valueOf(0), "F", "F", "F", "F");
             businessUnitHelperDao.saveOrUpdateObjectInDb(zNextIdForGtCrit, session);
             businessUnitHelperDao.saveOrUpdateObjectInDb(gtCrit, session);
+            handleDefaultGtStatusesForChildBusinessUnit(businessUnitObj, currDate, session);
+        } else {
+            createDefaultGtStatus(getDefaultGtStatusListForCreatingANewBu(businessUnitObj.getBusinessUnit(), currDate), session);
         }
-
-        businessUnitHelperDao.saveOrUpdateObjectInDb(gtStatus1, session);
-        businessUnitHelperDao.saveOrUpdateObjectInDb(gtStatus2, session);
-        businessUnitHelperDao.saveOrUpdateObjectInDb(gtStatus3, session);
-        businessUnitHelperDao.saveOrUpdateObjectInDb(gtStatus4, session);
-        businessUnitHelperDao.saveOrUpdateObjectInDb(gtStatus5, session);
-        businessUnitHelperDao.saveOrUpdateObjectInDb(gtStatus6, session);
-        businessUnitHelperDao.saveOrUpdateObjectInDb(gtStatus7, session);
-        businessUnitHelperDao.saveOrUpdateObjectInDb(gtStatus8, session);
-        businessUnitHelperDao.saveOrUpdateObjectInDb(gtStatus9, session);
-        businessUnitHelperDao.saveOrUpdateObjectInDb(gtStatus10, session);
-        businessUnitHelperDao.saveOrUpdateObjectInDb(gtStatus11, session);
     }
 
     private void handleTcmModuleDefaultData(GBusinessUnit businessUnitObj, Session session) throws Exception {
