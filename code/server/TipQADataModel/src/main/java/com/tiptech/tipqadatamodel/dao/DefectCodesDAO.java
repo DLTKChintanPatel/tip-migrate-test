@@ -1,4 +1,4 @@
-// LINT_TAG 6CEBF938136845BD315A2815E564C50A34E9286B99EE8C7BDDC51B3B3132DF98
+// LINT_TAG 962905C78A66A71F2064A645B84F5FE0376086D118466CDEB48DE4109C126537
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -428,15 +428,12 @@ public class DefectCodesDAO extends BaseDAO {
         return defectCodesList;
     }
 
-    public List<GDefectCodes> getDefectCodeList(String defectCode, String rStatus, List<String> businessUnitList) {
+    public GDefectCodes getDefectCode(String defectCode, String businessUnit) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "defectCode", defectCode));
-        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
-        if(!isNullorEmpty(rStatus)){
-            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rStatus));
-        }
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         
-        List<GDefectCodes> defectCodesList = queryList(GDefectCodes.class, conditions);
+        GDefectCodes defectCodesList = querySingle(GDefectCodes.class, conditions);
         return defectCodesList;
     }
 }

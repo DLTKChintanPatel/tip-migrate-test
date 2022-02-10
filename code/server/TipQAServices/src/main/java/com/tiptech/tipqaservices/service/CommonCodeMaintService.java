@@ -1,4 +1,4 @@
-// LINT_TAG E59C9D59C9F0282B3D7515C831DAE6583C85633AF3A0C5EFDCBE4A8EEA50B2B2
+// LINT_TAG 47C1145B4D5917E42466E7350E337B8BADD43C4C3880B418482AE95BB066A391
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1973,44 +1973,33 @@ public class CommonCodeMaintService {
         return response;
     }
     
-    public boolean defectSaveOrUpdateNeeded(DefectCodeUpdateRequestDTO request, DefectCodeUpdateResponseDTO response) {
-        boolean saveOrUpdateNeeded = true;
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        List<GDefectCodes> defectCodes = defectCodesDAO.getDefectCodeList(request.getDefectRecord().getDefectCode(), "", businessUnits);
-        if(!defectCodes.isEmpty() && request.isIsNew() == true) {
-            for (GDefectCodes defectCode : defectCodes) {
-                if (defectCode.getBusinessUnit().equals(request.getBusinessUnit())) {
-                    response.setMessage("DUPLICATE_RECORD_IN_SAME_BU");
-                    saveOrUpdateNeeded = false;
-                    break;
-                } else if ("A".equals(defectCode.getRStatus())) {
-                    response.setMessage("DUPLICATE_RECORD_IN_OTHER_BU");
-                    saveOrUpdateNeeded = false;
-                    break;
-                }
-            }
-        } else if (!defectCodes.isEmpty() && request.isReactivating() == true) {
-            List<GDefectCodes> activeDefectCodes = defectCodesDAO.getDefectCodeList(request.getDefectRecord().getDefectCode(), "A", businessUnits);
-            if (!activeDefectCodes.isEmpty()) {
-                response.setMessage("DUPLICATE_ACTIVE_RECORD");
-                saveOrUpdateNeeded = false; 
-            }
-        }
-        
-        return saveOrUpdateNeeded;
-    }
-
     public DefectCodeUpdateResponseDTO updateSaveDefectCode(DefectCodeUpdateRequestDTO request) throws Exception {
         DefectCodeUpdateResponseDTO response = new DefectCodeUpdateResponseDTO();
         
         if (!request.isIsNew() && !request.isReactivating() && !"A".equals(request.getDefectRecord().getRStatus()) && "0".equals(request.getDefectRecord().getDefectCode())) {
             response.setMessage("DELETING_DEFECT_CODE_ZERO_IS_NOT_ALLOWED");
-        } else if ((!request.isIsNew() && !request.isReactivating()) || defectSaveOrUpdateNeeded(request, response)) {
-            request.getDefectRecord().setDateRevised(dateUtils.getCurrentUTCDate());
-            request.getDefectRecord().setRevisedBy(userInfo.getLoginId());
-            defectCodesDAO.updateSaveDefectCode(request.getDefectRecord(), request.isIsNew());
-            response.setDefectRecord(defectCodesDAO.getDefectCodeList(request.getDefectRecord().getDefectCode(), "", Arrays.asList(request.getBusinessUnit())).get(0));
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
+        } else if (request.isIsNew() || request.isReactivating()) {
+            String duplicateMessage = codeMaintenanceUtil.isDuplicateCodeFound(
+                    GDefectCodes.class,
+                    "defectCode",
+                    request.getDefectRecord().getDefectCode(),
+                    request.getBusinessUnit(),
+                    request.isIsNew(),
+                    request.isReactivating()
+            );
+
+            if (duplicateMessage != null) {
+                response.setMessage(duplicateMessage);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
         }
+        request.getDefectRecord().setDateRevised(dateUtils.getCurrentUTCDate());
+        request.getDefectRecord().setRevisedBy(userInfo.getLoginId());
+        defectCodesDAO.updateSaveDefectCode(request.getDefectRecord(), request.isIsNew());
+        response.setDefectRecord(defectCodesDAO.getDefectCode(request.getDefectRecord().getDefectCode(), request.getBusinessUnit()));
         return response;
     }
 
