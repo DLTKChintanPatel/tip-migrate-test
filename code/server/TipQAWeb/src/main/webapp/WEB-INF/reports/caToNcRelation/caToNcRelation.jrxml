@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncToChRelation" pageWidth="595" pageHeight="792" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" isTitleNewPage="true" whenResourceMissingType="Error" uuid="12002686-2a82-4cbc-b936-0627f7374671">
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="caToNcRelation" pageWidth="595" pageHeight="792" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" isTitleNewPage="true" whenResourceMissingType="Error" uuid="12002686-2a82-4cbc-b936-0627f7374671">
 	<property name="ireport.zoom" value="1.0"/>
 	<property name="ireport.x" value="0"/>
 	<property name="ireport.y" value="0"/>
@@ -15,9 +15,12 @@
 	<group name="byCanumber">
 		<groupExpression><![CDATA[$F{canumber}]]></groupExpression>
 		<groupHeader>
-			<band height="68">
-				<textField isBlankWhenNull="true">
-					<reportElement positionType="Float" x="343" y="43" width="70" height="20" uuid="9a0e6f24-5e57-406d-b32b-38afb0bda1ad"/>
+			<band height="80">
+				<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+					<reportElement positionType="Float" x="343" y="58" width="70" height="20" uuid="9a0e6f24-5e57-406d-b32b-38afb0bda1ad">
+						<property name="net.sf.jasperreports.export.xls.auto.fit.row" value="true"/>
+						<property name="net.sf.jasperreports.export.xls.auto.fit.column" value="true"/>
+					</reportElement>
 					<box>
 						<bottomPen lineWidth="1.0"/>
 					</box>
@@ -26,8 +29,11 @@
 					</textElement>
 					<textFieldExpression><![CDATA["Assigned To"]]></textFieldExpression>
 				</textField>
-				<textField>
-					<reportElement positionType="Float" x="90" y="43" width="70" height="20" uuid="8c6dcbed-9107-4335-8f00-675b36fbde27"/>
+				<textField textAdjust="StretchHeight">
+					<reportElement positionType="Float" x="90" y="58" width="70" height="20" uuid="8c6dcbed-9107-4335-8f00-675b36fbde27">
+						<property name="net.sf.jasperreports.export.xls.auto.fit.row" value="true"/>
+						<property name="net.sf.jasperreports.export.xls.auto.fit.column" value="true"/>
+					</reportElement>
 					<box>
 						<bottomPen lineWidth="1.0"/>
 					</box>
@@ -36,8 +42,11 @@
 					</textElement>
 					<textFieldExpression><![CDATA["NC Status"]]></textFieldExpression>
 				</textField>
-				<textField pattern="M/d/yy">
-					<reportElement positionType="Float" x="260" y="43" width="80" height="20" uuid="624bf091-e823-4c4b-8994-173331913448"/>
+				<textField textAdjust="StretchHeight" pattern="M/d/yy">
+					<reportElement positionType="Float" x="260" y="58" width="80" height="20" uuid="624bf091-e823-4c4b-8994-173331913448">
+						<property name="net.sf.jasperreports.export.xls.auto.fit.row" value="true"/>
+						<property name="net.sf.jasperreports.export.xls.auto.fit.column" value="true"/>
+					</reportElement>
 					<box>
 						<bottomPen lineWidth="1.0"/>
 					</box>
@@ -46,8 +55,10 @@
 					</textElement>
 					<textFieldExpression><![CDATA["Date Created"]]></textFieldExpression>
 				</textField>
-				<textField pattern="M/d/yy">
-					<reportElement positionType="Float" x="170" y="33" width="85" height="30" uuid="65763a72-36e1-4df4-bf3b-95fab2bd950e">
+				<textField textAdjust="StretchHeight" pattern="M/d/yy">
+					<reportElement positionType="Float" x="160" y="30" width="98" height="48" uuid="65763a72-36e1-4df4-bf3b-95fab2bd950e">
+						<property name="net.sf.jasperreports.export.xls.auto.fit.row" value="true"/>
+						<property name="net.sf.jasperreports.export.xls.auto.fit.column" value="true"/>
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
@@ -59,8 +70,11 @@
 					</textElement>
 					<textFieldExpression><![CDATA["Quantity Nonconforming"]]></textFieldExpression>
 				</textField>
-				<textField>
-					<reportElement positionType="Float" x="10" y="43" width="80" height="20" uuid="45296151-26aa-4e5b-9892-964a5a3f984a"/>
+				<textField textAdjust="StretchHeight">
+					<reportElement positionType="Float" x="10" y="58" width="80" height="20" uuid="45296151-26aa-4e5b-9892-964a5a3f984a">
+						<property name="net.sf.jasperreports.export.xls.auto.fit.row" value="true"/>
+						<property name="net.sf.jasperreports.export.xls.auto.fit.column" value="true"/>
+					</reportElement>
 					<box>
 						<bottomPen lineWidth="1.0"/>
 					</box>
@@ -86,8 +100,8 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$F{canumber}]]></textFieldExpression>
 				</textField>
-				<textField isBlankWhenNull="true">
-					<reportElement positionType="Float" x="420" y="43" width="150" height="20" uuid="c92c8cd7-9e25-4d13-9b5e-cf199cfad62e"/>
+				<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+					<reportElement positionType="Float" x="420" y="58" width="150" height="20" uuid="c92c8cd7-9e25-4d13-9b5e-cf199cfad62e"/>
 					<box>
 						<bottomPen lineWidth="1.0"/>
 					</box>
@@ -109,7 +123,7 @@
 				<textElement textAlignment="Center">
 					<font size="14" isBold="true"/>
 				</textElement>
-				<text><![CDATA[CA TO NC Relation]]></text>
+				<text><![CDATA[CA To NC Relation]]></text>
 			</staticText>
 			<line>
 				<reportElement x="57" y="60" width="436" height="1" uuid="7f566188-c976-40f0-8f62-a0815dcdbeeb"/>
@@ -118,36 +132,42 @@
 	</pageHeader>
 	<detail>
 		<band height="30" splitType="Stretch">
-			<textField isBlankWhenNull="true">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement positionType="Float" x="90" y="10" width="70" height="19" uuid="be62a960-b52b-47e5-9110-74221bf952e6"/>
 				<textElement textAlignment="Center">
 					<font size="12"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{ncStatus}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" x="10" y="10" width="80" height="19" uuid="aec9cf48-d0f6-4c95-a1af-d14b7c93a93b"/>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="10" y="10" width="80" height="19" uuid="aec9cf48-d0f6-4c95-a1af-d14b7c93a93b">
+					<property name="net.sf.jasperreports.export.xls.auto.fit.row" value="true"/>
+					<property name="net.sf.jasperreports.export.xls.auto.fit.column" value="true"/>
+				</reportElement>
 				<textElement textAlignment="Center">
 					<font size="12"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{ncnumber}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement positionType="Float" x="343" y="10" width="70" height="19" uuid="7a3c23c3-4313-4eb4-82c2-e2e069c120c8"/>
 				<textElement textAlignment="Center">
 					<font size="12"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{ncWhoResp}]]></textFieldExpression>
 			</textField>
-			<textField pattern="M/d/yy h:mm a" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="260" y="10" width="80" height="19" uuid="86f9dffd-0690-429a-bdd6-3bea058e2537"/>
+			<textField textAdjust="StretchHeight" pattern="M/d/yy h:mm a" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="258" y="10" width="84" height="19" uuid="86f9dffd-0690-429a-bdd6-3bea058e2537">
+					<property name="net.sf.jasperreports.export.xls.auto.fit.row" value="true"/>
+					<property name="net.sf.jasperreports.export.xls.auto.fit.column" value="true"/>
+				</reportElement>
 				<textElement textAlignment="Center">
 					<font size="12"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{ncDateCreat}]]></textFieldExpression>
 			</textField>
-			<textField pattern="###0.###;(###0.###-)" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="170" y="10" width="85" height="19" uuid="23567dc8-55ca-470a-aa64-24b58af51109">
+			<textField textAdjust="StretchHeight" pattern="###0.###;(###0.###-)" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="169" y="10" width="85" height="19" uuid="23567dc8-55ca-470a-aa64-24b58af51109">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center">
@@ -155,8 +175,11 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{ncQtyNc}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" x="420" y="10" width="150" height="19" uuid="f0e2032b-cb55-486f-a7ff-0fa0752c828f"/>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="420" y="10" width="150" height="19" uuid="f0e2032b-cb55-486f-a7ff-0fa0752c828f">
+					<property name="net.sf.jasperreports.export.xls.auto.fit.row" value="true"/>
+					<property name="net.sf.jasperreports.export.xls.auto.fit.column" value="true"/>
+				</reportElement>
 				<textElement textAlignment="Center">
 					<font size="12"/>
 				</textElement>
@@ -190,10 +213,10 @@
 		</band>
 	</pageFooter>
 	<summary>
-		<band height="186">
+		<band height="232">
 			<printWhenExpression><![CDATA[new Boolean($P{sqlString} != "" && $P{sqlString} != null)]]></printWhenExpression>
 			<rectangle>
-				<reportElement x="10" y="44" width="540" height="142" uuid="cdbc76ce-8b52-41a1-bddf-1dd47b2dda71"/>
+				<reportElement x="10" y="44" width="540" height="186" uuid="cdbc76ce-8b52-41a1-bddf-1dd47b2dda71"/>
 			</rectangle>
 			<staticText>
 				<reportElement x="15" y="44" width="68" height="26" uuid="18459a67-5bcd-4f17-b095-d48b4cbcbe41">
@@ -205,7 +228,7 @@
 				<text><![CDATA[Query]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="10" y="67" width="540" height="116" uuid="e1e4f55a-e5d6-4147-a84d-c40c13a083af"/>
+				<reportElement x="10" y="72" width="540" height="153" uuid="e1e4f55a-e5d6-4147-a84d-c40c13a083af"/>
 				<textElement>
 					<font size="10"/>
 				</textElement>
