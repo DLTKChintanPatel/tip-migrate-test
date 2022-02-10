@@ -1,4 +1,4 @@
-// LINT_TAG E54F42793C3A1220AF0FA1B38BC3F39CD4C24A7033AA41D2E5BDCC7BECCA5E66
+// LINT_TAG A4AAC890922231980E02C6BFDC714672F49925570ACFB8E06D53D8C815982B44
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -952,7 +952,8 @@ public class TemperatureControlledMaterialService {
         System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
         String split[] = bondingMaterialInfo.getInventoryItemNumber().split("/");
-        reportService.exportToPdf(jasperPrint, response,  split[0] + "_" + split[1] + ".pdf");
+        String fileName = reportService.removeSpecialCharacters(split[0] + "_" + split[1]);
+        reportService.exportToPdf(jasperPrint, response,  fileName + ".pdf");
         return response;
     }
     

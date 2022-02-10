@@ -1,4 +1,4 @@
-// LINT_TAG 7FBA92B4C72810C84F23B3525EC9DDC36C43337643949F66B9D8F32813937834
+// LINT_TAG 82F15785B9D0A92CF6247DB4A30438C866685457053352DD588DD1388DEE3BEE
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -4155,6 +4155,7 @@ public class TraceableConfigurationListService {
                 List<Nonconform> ncList = nonconformanceDAO.getNcList(partNumber, serialNumber, lotCode, heatCode, dateCode, businessUnit);
                 for (Nonconform nc : ncList) {
                     String filePath = printableItem.getRight() + File.separator + nc.getNcPn() + "_" + "NC" + "_" + nc.getNcnumber();
+                    filePath = reportService.removeSpecialCharacters(filePath);
                     NcKeyDataDTO ncReq = new NcKeyDataDTO();
                     ncReq.setNcsn(nc.getNcsn());
                     ncReq.setNcType(nc.getNcType());
@@ -4269,7 +4270,7 @@ public class TraceableConfigurationListService {
         travelerReportRequest.setIncludeTimeCharges(includeTimeCharges);
         
         String filePath = printableItem.getRight()  + File.separator + workOrder + "_" + "Traveler report";
-
+        filePath = reportService.removeSpecialCharacters(filePath);
         if(travelerReportMap.containsKey(workOrder)){
             writePdf(filePath + ".pdf", travelerReportMap.get(workOrder).getAttachment());
         }else if(!isNullorEmpty(workOrder)){

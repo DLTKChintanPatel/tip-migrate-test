@@ -1,4 +1,4 @@
-// LINT_TAG 778301482C15DC40F106353946744A372490F226E1C80829D727C271C97483A
+// LINT_TAG 3F845876D040F43CA9190529DEB2A7A3743ABC9A209B37EC479E5690804CEE5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -651,7 +651,8 @@ public class ReportService {
         if (StringHelper.isNullorEmpty(fileName)) {
             return null;
         }
-        String []specialCharecters = {"/", "\\", ":", "*", "?", "<", ">", "|"};
+        // reserved characters for filename: https://en.wikipedia.org/wiki/Filename#Reserved_characters_and_words
+        String []specialCharecters = {"/", "\\", ":", "*", "?", "<", ">", "|", ";", ",", "="};
         for (String specialCharecter : specialCharecters) {
             fileName = fileName.replace(specialCharecter, "-");
         }
