@@ -1,4 +1,4 @@
-// LINT_TAG EBE287B7034A17B543AA51D6AF35C008094632018B50A807DE9365940A10ADA2
+// LINT_TAG 991678611BDAC86E6AD70CEF1E827B8B3E17CDCB6F00A2E1CFA6B62BB2FD2283
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,7 +27,7 @@ import java.util.stream.Collectors;
 public class FmeVoidDAO extends BaseDAO {
     final static Logger logger = LogManager.getLogger(FmeVoidDAO.class);
 
-    public List<FmeVoidDTO> getFmeVoidDataList(List<String> businessUnitList, FmeVoidDataRequestDTO req) {
+    public List<FmeVoidDTO> getFmeVoidDataList(List<String> businessUnitList, FmeVoidDataRequestDTO req, boolean isSupplierRestricted) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append(" SELECT \n");
         sql.append(" 	arc.FMESN, \n");
@@ -69,6 +69,9 @@ public class FmeVoidDAO extends BaseDAO {
         sql.append(" 	OR (arc.FME_STATUS   = 'WCL' AND ath.ALW_VD_FROM_WCL = 'T') \n");
         sql.append(" 	OR (arc.FME_STATUS   = 'CLS' AND ath.ALW_VD_FROM_CLS = 'T')) \n");
 
+        if (isSupplierRestricted) {
+            sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap() , "arc", "FME_SUPPLIER", "SITE_CODE"));
+        }
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
 

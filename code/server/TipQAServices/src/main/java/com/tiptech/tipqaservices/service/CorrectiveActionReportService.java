@@ -1,4 +1,4 @@
-// LINT_TAG BE63567A2121FE0F32B5114BAB2AE94DBF763ED7F525A1CB06A58293E2ADEAEA
+// LINT_TAG F7A62FD382867EC98706F262CD20B25B0D6F6D8B5461D885A5F1F3598693F6D1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1619,7 +1619,8 @@ public class CorrectiveActionReportService {
             req.setCustomerNumber(userInfo.getRestrictCustomer());
         }
         List<CaParetoDTO> groupedList = correctiveActionDAO.caParetoGroupList(req, groupMap.get("groupTable"),
-                groupMap.get("groupDesc"), groupMap.get("joinCa"), groupMap.get("joinGroup"), businessUnits);
+                groupMap.get("groupDesc"), groupMap.get("joinCa"), groupMap.get("joinGroup"), businessUnits,
+                utilService.isSupplierRestricted());
         for (CaParetoDTO listItem : groupedList) {
 //           if(req.getReportOption().equals("D")){
 //                listItem.setCaParetoList(caParetoCorrectList(req, listItem.getHeaderValue2(), groupMap.get
@@ -1784,7 +1785,7 @@ public class CorrectiveActionReportService {
 
 //        businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
 
-        List<Correct> correctData = correctiveActionDAO.getCaLateLetter(request, request.getBusinessUnit());
+        List<Correct> correctData = correctiveActionDAO.getCaLateLetter(request, request.getBusinessUnit(), utilService.isSupplierRestricted());
         timeZoneConvertService.convertTimeZoneForCorrect(correctData);
         List<Correct> correctFilteredList = filterCaRecordsListByReportType(
                 request.isActionLetter() ? "LTACTION" : "LTRESPONSE", correctData);
@@ -1889,7 +1890,8 @@ public class CorrectiveActionReportService {
         if (request.getDateOfActionTo() != null) {
             request.setDateOfActionTo(DateUtils.getLastTimeOfDate(request.getDateOfActionTo()));
         }
-        List<CaAgingGroupDTO> agingGroupData = correctiveActionDAO.getCaAging(request, businessUnits, groupByMap);
+        boolean isSupplierRestricted = utilService.isSupplierRestricted();
+        List<CaAgingGroupDTO> agingGroupData = correctiveActionDAO.getCaAging(request, businessUnits, groupByMap, isSupplierRestricted);
         JRBeanCollectionDataSource caAgingGroupDataSource = new JRBeanCollectionDataSource(agingGroupData);
 
         Map parameters = new HashMap();
@@ -1901,7 +1903,7 @@ public class CorrectiveActionReportService {
         parameters.put("advisoryNote", "Note: Average Days Delay is Calculated Based on an 8 hr Day");
         parameters.put("caAgingGroupDataSource", caAgingGroupDataSource);
         if (request.isShowSqlQueryOnReport()) {
-            parameters.put("query", correctiveActionDAO.getCaAgingSqlString(groupByMap, request));
+            parameters.put("query", correctiveActionDAO.getCaAgingSqlString(groupByMap, request, isSupplierRestricted));
         }
 
         long start = System.currentTimeMillis();
@@ -1988,7 +1990,8 @@ public class CorrectiveActionReportService {
         if (request.getCaDateCreatTo() != null) {
             request.setCaDateCreatTo(DateUtils.getLastTimeOfDate(request.getCaDateCreatTo()));
         }
-        List<CaListingCaTypeDTO> listingData = correctiveActionDAO.getCaListing(request, businessUnits);
+        boolean isSupplierRestricted = utilService.isSupplierRestricted();
+        List<CaListingCaTypeDTO> listingData = correctiveActionDAO.getCaListing(request, businessUnits, isSupplierRestricted);
         JRBeanCollectionDataSource caListingGroupDataSource = new JRBeanCollectionDataSource(listingData);
 
         Map parameters = new HashMap();
@@ -2001,7 +2004,7 @@ public class CorrectiveActionReportService {
             request.setCustomerNumber(userInfo.getRestrictCustomer());
         }
         if (request.isShowSqlQueryOnReport()) {
-            String queryString = correctiveActionDAO.getCaListingSql(request);
+            String queryString = correctiveActionDAO.getCaListingSql(request, isSupplierRestricted);
             parameters.put("query", queryString);
         }
         long start = System.currentTimeMillis();
@@ -2051,11 +2054,11 @@ public class CorrectiveActionReportService {
     public ReportResponseDTO fillCaToChRelationReport(String compiledReportFilePath,
                                                       CAToCHRelationRequestDTO request) throws Exception {
         List<String> caTypes = getCaTypeStringListByBU(request.getBusinessUnit());
-
-        List<CaToChRelationDTO> caToChRelationDto = correctiveActionDAO.caToChRelationList(request, caTypes);
+        boolean isSupplierRestricted = utilService.isSupplierRestricted();
+        List<CaToChRelationDTO> caToChRelationDto = correctiveActionDAO.caToChRelationList(request, caTypes, isSupplierRestricted);
 
         JRBeanCollectionDataSource caToChRelationDataSource = new JRBeanCollectionDataSource(caToChRelationDto);
-        String sqlString = correctiveActionDAO.getCaToChRelationListSql(request);
+        String sqlString = correctiveActionDAO.getCaToChRelationListSql(request, isSupplierRestricted);
         Map parameters = new HashMap();
         parameters.put("reportHeader", "CA to CH Relation");
         if (request.isShowSqlQuery()) {
@@ -2090,9 +2093,10 @@ public class CorrectiveActionReportService {
             IllegalArgumentException {
         List<String> caTypes = getCaTypeStringListByBU(request.getBusinessUnit());
         ArrayList<CAtoNCRelationDTO> caToNcRelation = new ArrayList<>();
-        caToNcRelation.addAll(correctiveActionDAO.cAtoNCRelationList(request, caTypes));
+        boolean isSupplierRestricted = utilService.isSupplierRestricted();
+        caToNcRelation.addAll(correctiveActionDAO.cAtoNCRelationList(request, caTypes, isSupplierRestricted));
         JRBeanCollectionDataSource caDailyNctivityDataSource = new JRBeanCollectionDataSource(caToNcRelation);
-        String sqlString = correctiveActionDAO.getCaToNcRelationListSql(request);
+        String sqlString = correctiveActionDAO.getCaToNcRelationListSql(request, isSupplierRestricted);
 
         Map parameters = new HashMap();
         parameters.put("reportHeader", "CA to NC Relation");
@@ -2127,12 +2131,13 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
  IllegalArgumentException {
         ArrayList<CaHistoryReportPrintDTO> caHistoryList = new ArrayList<>();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        boolean isSupplierRestricted = utilService.isSupplierRestricted();
         caHistoryList.addAll(
                 correctiveActionDAO.caHistoryListForReport(request, userInfo.getLoginId(), userInfo.getBusinessUnit(),
-                        businessUnits));
+                        businessUnits, isSupplierRestricted));
         JRBeanCollectionDataSource caHistoryDataSource = new JRBeanCollectionDataSource(caHistoryList);
         String sqlString = correctiveActionDAO.getCaHistoryReportSql(request, userInfo.getLoginId(),
-                userInfo.getBusinessUnit());
+                userInfo.getBusinessUnit(), isSupplierRestricted);
         Map parameters = new HashMap();
         parameters.put("reportHeader", "CA History");
         parameters.put("groupBy", request.getGroupBy());
@@ -2161,10 +2166,11 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
     public ReportResponseDTO fillCaToAmRelationReport(String compiledReportFilePath,
                                                       CAToAMRelationRequestDTO request) throws Exception {
         List<String> caTypes = getCaTypeStringListByBU(request.getBusinessUnit());
-        List<CaToAmRelationDTO> caToAmRelationDto = correctiveActionDAO.caToAmRelationList(request, caTypes);
+        boolean isSupplierRestricted = utilService.isSupplierRestricted();
+        List<CaToAmRelationDTO> caToAmRelationDto = correctiveActionDAO.caToAmRelationList(request, caTypes, isSupplierRestricted);
 
         JRBeanCollectionDataSource ncDailyActivityDataSource = new JRBeanCollectionDataSource(caToAmRelationDto);
-        String sqlString = correctiveActionDAO.getCaToAmRelationListSql(request);
+        String sqlString = correctiveActionDAO.getCaToAmRelationListSql(request, isSupplierRestricted);
         Map parameters = new HashMap();
         parameters.put("reportHeader", "CA to AM Relation");
         if (request.isShowSqlQuery()) {
@@ -2215,7 +2221,8 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
         if (request.getDateCreatedTo() != null) {
             request.setDateCreatedTo(DateUtils.getLastTimeOfDate(request.getDateCreatedTo()));
         }
-        caResponsePendingReport.addAll(correctiveActionDAO.getCaResponsePending(request));
+        boolean isSupplierRestricted = utilService.isSupplierRestricted();
+        caResponsePendingReport.addAll(correctiveActionDAO.getCaResponsePending(request, isSupplierRestricted));
         JRBeanCollectionDataSource caResponsePendingDataSource = new JRBeanCollectionDataSource(
                 caResponsePendingReport);
 
@@ -2225,7 +2232,7 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
         parameters.put("reportHeader",
                 "CA " + (request.isReportOptionResponse() ? "" : "Overdue ") + "Response Pending");
         if (request.isShowSqlQuery()) {
-            String sqlString = correctiveActionDAO.getCaResponsePendingSql(request);
+            String sqlString = correctiveActionDAO.getCaResponsePendingSql(request, isSupplierRestricted);
             sqlString += "\n";
             parameters.put("sqlString", sqlString);
         }
@@ -2285,12 +2292,13 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
         ArrayList<CaActionPendingReportPrintDTO> caActionPendingList = new ArrayList<>();
         //List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         List<String> businessUnits = Arrays.asList(request.getBusinessUnit());
+        boolean isSupplierRestricted = utilService.isSupplierRestricted();
         caActionPendingList.addAll(correctiveActionDAO.getCaActionPendingListForReport(request, userInfo.getLoginId(),
-                userInfo.getBusinessUnit(), businessUnits));
+                userInfo.getBusinessUnit(), businessUnits, isSupplierRestricted));
         JRBeanCollectionDataSource caActionPendingReportDataSource = new JRBeanCollectionDataSource(
                 caActionPendingList);
         String sqlString = correctiveActionDAO.generateSqlForCaActionPending(request, userInfo.getLoginId(),
-                userInfo.getBusinessUnit());
+                userInfo.getBusinessUnit(), isSupplierRestricted);
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
         String dateTo = df.format(request.getDateCreatedTo());
         String dateFrom = df.format(request.getDateCreatedFrom());

@@ -1,4 +1,4 @@
-// LINT_TAG D981A09D2D049B72326B6DBBF1FCE86E5C04E2C0AA5198BA4424F34A8E141039
+// LINT_TAG B8B752658EC4C0E66A6E1F2A81CEC44CF6A0900B5062AF17A54FF164E2B98A03
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RskAging;
@@ -34,6 +34,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -47,13 +48,16 @@ public class RiskManagementDAO extends BaseDAO {
     @Autowired
     private SessionFactory sessionFactory;
 
-    public List<RskListResultDTO> getRskList(List<String> suppliers, String customer, String businessUnit, List<String> buList, List<String> rskTypes, QueryOptionsDTO qOptions, int limit) {
-        return getRskList(null, suppliers, customer, businessUnit, buList, rskTypes, qOptions, limit, 0, null);
-    }
-
     public List<RskListResultDTO> getRskList(Session session, List<String> suppliers, String customer, String businessUnit,
                                              List<String> buList, List<String> rskTypes, QueryOptionsDTO qOptions, int limit,
                                              long rsksn, List<Long> rsksnList) {
+        return getRskList(session, suppliers, customer, businessUnit, buList, rskTypes, qOptions, limit, rsksn,
+                rsksnList, null, false);
+    }
+    public List<RskListResultDTO> getRskList(Session session, List<String> suppliers, String customer, String businessUnit,
+                                             List<String> buList, List<String> rskTypes, QueryOptionsDTO qOptions, int limit,
+                                             long rsksn, List<Long> rsksnList, Map<String, Set<String>> supplierSiteCodeMap,
+                                             boolean isSupplierRestricted) {
 
         List<RskListResultDTO> response = new ArrayList<>();
         if(qOptions == null) {
@@ -220,6 +224,9 @@ public class RiskManagementDAO extends BaseDAO {
                 }
             }
             sql.append("AND (RSK_RECORD.BUSINESS_UNIT = :businessUnit) \n");
+            if (isSupplierRestricted) {
+                sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "RSK_RECORD", "RSK_SUPPLIER", "SITE_CODE"));
+            }
             sql.append("ORDER BY RSK_RECORD.RSKSN \n");
             logger.debug("getRSKList: " + sql.toString());
 
@@ -338,7 +345,8 @@ public class RiskManagementDAO extends BaseDAO {
         return paddedRsksn;
     }
 
-    public List<RskTrackingReportResultDTO> getRskRecordsForTrackingReport(List<String> buList, RskTrackingReportRequestDTO req) {
+    public List<RskTrackingReportResultDTO> getRskRecordsForTrackingReport(List<String> buList, RskTrackingReportRequestDTO req,
+                                                                           boolean isSupplierRestricted) {
         StringBuilder sql = new StringBuilder(512);
 
         sql.append("SELECT RSK_RECORD.RSKNUMBER, \n");
@@ -525,6 +533,10 @@ public class RiskManagementDAO extends BaseDAO {
             } else {
                 sql.append("AND RSK_RECORD.RSK_DRAW_NUM = :rskDrawNum \n");
             }
+        }
+
+        if (isSupplierRestricted) {
+            sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "RSK_RECORD", "RSK_SUPPLIER", "SITE_CODE"));
         }
 
         String groupBy = req.getGroupBy();

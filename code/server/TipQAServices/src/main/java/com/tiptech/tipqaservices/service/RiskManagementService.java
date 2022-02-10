@@ -1,4 +1,4 @@
-// LINT_TAG CC1CCAEF5A16DD81A564CEF32AF2FF2C913415D5C74425385EA3AA5E8E5BC117
+// LINT_TAG 3EB4A6EBE261EFC45EDE90E7F5B00813899976C69591B338D82021D170736FC3
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -220,6 +220,9 @@ public class RiskManagementService extends BaseDAO {
     @Autowired
     private CorrectiveActionDAO correctiveActionDAO;
 
+    @Autowired
+    private UtilService utilService;
+
     public RskListResponseDTO queryRskList(QueryRequestDTO request) throws Throwable {
         RskListResponseDTO response = new RskListResponseDTO();
 
@@ -240,7 +243,9 @@ public class RiskManagementService extends BaseDAO {
         List<String> rskTypesToView = allowDenyMap.get("RSKTypesView");
         List<String> rskTypesToEdit = allowDenyMap.get("RSKTypesEdit");
 
-        List<RskListResultDTO> rskRecords = riskManagementDAO.getRskList(userInfo.getSuppliers(), userInfo.getRestrictCustomer(), userInfo.getBusinessUnit(), businessUnitList, rskTypesToView, qOptions, maxplus);
+        List<RskListResultDTO> rskRecords = riskManagementDAO.getRskList(null, userInfo.getSuppliers(), userInfo.getRestrictCustomer(),
+                userInfo.getBusinessUnit(), businessUnitList, rskTypesToView, qOptions, maxplus,0, null,
+                request.getSupplierSiteCodeMap(), utilService.isSupplierRestricted());
         if (!rskRecords.isEmpty() && max > 0 && rskRecords.size() > max) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
@@ -717,7 +722,7 @@ public class RiskManagementService extends BaseDAO {
 
     public RskVoidDataResponseDTO getRskVoidData(RskVoidDataRequestDTO req) {
         RskVoidDataResponseDTO response = new RskVoidDataResponseDTO();
-        List<RskVoidDTO> list = rskVoidDAO.getRskVoidDataList(userInfo.getBusinessUnit(), req);
+        List<RskVoidDTO> list = rskVoidDAO.getRskVoidDataList(userInfo.getBusinessUnit(), req, utilService.isSupplierRestricted());
         response.setList(list);
 
         return response;
@@ -829,7 +834,7 @@ public class RiskManagementService extends BaseDAO {
             parameters.put("companyLogo", image);
         }
 
-        List<RskTrackingReportResultDTO> rskRecordList = riskManagementDAO.getRskRecordsForTrackingReport(buList, req);
+        List<RskTrackingReportResultDTO> rskRecordList = riskManagementDAO.getRskRecordsForTrackingReport(buList, req, utilService.isSupplierRestricted());
         JRBeanCollectionDataSource rskRecord = new JRBeanCollectionDataSource(rskRecordList);
 
         long start = System.currentTimeMillis();
@@ -850,7 +855,7 @@ public class RiskManagementService extends BaseDAO {
             }
             request.setSelectedRSKType(typeList);
         }
-        List<RskRecord> getRskListForEscRsk = rskEscalationDAO.getRskListForEscRsk(request, buList);
+        List<RskRecord> getRskListForEscRsk = rskEscalationDAO.getRskListForEscRsk(request, buList, utilService.isSupplierRestricted());
         response.setRskList(getRskListForEscRsk);
 
         return response;

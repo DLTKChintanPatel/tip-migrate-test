@@ -1,4 +1,4 @@
-// LINT_TAG 74D8B40756110A7FD94807F4CBF2C7ACFB08987B730AF67C213A47B94EF69414
+// LINT_TAG 70796AD04A9C280CC48E1FF64129527F8F0584C86F49F924CF135EB59BF2728B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -912,7 +912,9 @@ public class AuditService {
         String cond = projectAccess.createProjectSQL("AM_RECORD.PROJECT", userInfo.getLoginId(), userInfo.getBusinessUnit(), true);
         qOptions.getCriteria().add(cond);
 
-        List<AuditListResultDTO> tempList = auditDAO.getAuditList(userInfo.getSuppliers(), userInfo.getBusinessUnit(), auditTypesToView, qOptions, req.getrStatus(), userInfo.getRestrictCustomer(), maxplus);
+        List<AuditListResultDTO> tempList = auditDAO.getAuditList(userInfo.getSuppliers(), userInfo.getBusinessUnit(),
+                auditTypesToView, qOptions, req.getrStatus(), userInfo.getRestrictCustomer(), maxplus,
+                req.getSupplierSiteCodeMap(), utilService.isSupplierRestricted());
         if (!tempList.isEmpty() && max > 0 && tempList.size() > max) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
@@ -3795,7 +3797,8 @@ public class AuditService {
         
         GSetup gSetup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
         
-        List<AmEscalationDTO> result = auditDAO.getEscalationList(req.getBusinessUnit(), req.getAuditType(), req.getAmsn(), req.getFromDate(), req.getToDate());
+        List<AmEscalationDTO> result = auditDAO.getEscalationList(req.getBusinessUnit(), req.getAuditType(), req.getAmsn(),
+                req.getFromDate(), req.getToDate(), req.getSupplierSiteCodeMap(), utilService.isSupplierRestricted());
         
         int max = (int)gSetup.getMaxRecordCount();
         if(max > 0 && result.size() > max) {

@@ -1,4 +1,4 @@
-// LINT_TAG 69643FCD904238BE2373BDD818ABBC48381909A2D915BC8102773FD39167EE5C
+// LINT_TAG 1D6885A78A4A651BCE3C1281516FD8115857A41E073E5F152CAEBD01FF1F0F81
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,8 +7,11 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.RequestDTO;
-import java.util.Date;
 import org.apache.commons.lang3.StringUtils;
+
+import java.util.Date;
+import java.util.Map;
+import java.util.Set;
 
 /**
  *
@@ -21,6 +24,7 @@ public class AmEscalationListRequestDTO extends RequestDTO {
     private Long amsn;
     private Date fromDate;
     private Date toDate;
+    private Map<String, Set<String>> supplierSiteCodeMap;
 
     public AmEscalationListRequestDTO() {
     }
@@ -63,6 +67,14 @@ public class AmEscalationListRequestDTO extends RequestDTO {
 
     public void setToDate(Date toDate) {
         this.toDate = toDate;
+    }
+
+    public Map<String, Set<String>> getSupplierSiteCodeMap() {
+        return supplierSiteCodeMap;
+    }
+
+    public void setSupplierSiteCodeMap(Map<String, Set<String>> supplierSiteCodeMap) {
+        this.supplierSiteCodeMap = supplierSiteCodeMap;
     }
 
     @Override

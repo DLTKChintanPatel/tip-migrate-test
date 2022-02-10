@@ -1,4 +1,4 @@
-// LINT_TAG 60B919165FDC7E29DA3619AA2F58E18BBAF610CD361D88D252326A729501281B
+// LINT_TAG E94AEE5ACA0CA53992B9F49DA2C0473F9898DB3B8924FE1C3E3AE1EE93595A8A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,8 @@ import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 /**
  *
@@ -47,7 +49,8 @@ public class CaParetoRequestDTO extends BaseRequestDTO{
     private String caProgramcode;
     private String workCenter;
     private List<String> caStatus;
-    
+    private Map<String, Set<String>> supplierSiteCodeMap;
+
     private Long minPareto;
     
     //report options
@@ -281,5 +284,13 @@ public class CaParetoRequestDTO extends BaseRequestDTO{
 
     public void setDateFrom(String dateFrom) {
         this.dateFrom = dateFrom;
+    }
+
+    public Map<String, Set<String>> getSupplierSiteCodeMap() {
+        return supplierSiteCodeMap;
+    }
+
+    public void setSupplierSiteCodeMap(Map<String, Set<String>> supplierSiteCodeMap) {
+        this.supplierSiteCodeMap = supplierSiteCodeMap;
     }
 }

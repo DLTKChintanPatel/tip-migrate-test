@@ -1,4 +1,4 @@
-// LINT_TAG 6D9A910FE9F9FEEFBF631219209836E0E3D4C34ABDF32582EED3EB186F3D344A
+// LINT_TAG 293D4F0DA87400FBB5DFE0A86CADAFFE6762A56CDFB3394291C89F27BC753072
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,9 +10,12 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 /**
  *
@@ -44,7 +47,8 @@ public class CaAgingReportRequestDTO extends BaseRequestDTO{
     private String caProject;
     private String caPriority;
     private String caProgramcode;
-    private String workCenter; 
+    private String workCenter;
+    private Map<String, Set<String>> supplierSiteCodeMap;
     
     private String groupBy;
     private boolean showInactiveCaTypes;
@@ -249,5 +253,13 @@ public class CaAgingReportRequestDTO extends BaseRequestDTO{
 
     public void setShowInactiveCaTypes(boolean showInactiveCaTypes) {
         this.showInactiveCaTypes = showInactiveCaTypes;
+    }
+
+    public Map<String, Set<String>> getSupplierSiteCodeMap() {
+        return supplierSiteCodeMap;
+    }
+
+    public void setSupplierSiteCodeMap(Map<String, Set<String>> supplierSiteCodeMap) {
+        this.supplierSiteCodeMap = supplierSiteCodeMap;
     }
 }

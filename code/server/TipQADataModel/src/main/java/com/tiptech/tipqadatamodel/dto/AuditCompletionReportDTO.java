@@ -1,4 +1,4 @@
-// LINT_TAG 210023BF1A5DD30E07A40E4EC8E5D36C95101FB08C20E6F631DEBB17D63770E
+// LINT_TAG AE1CB1755CDBB50773802D2C74CC9E79003F1F3ACF8B9E13446C487431CC1878
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,8 +10,11 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 /**
  *
@@ -44,6 +47,8 @@ public class AuditCompletionReportDTO extends BaseRequestDTO{
 
     private String dateTo;
     private String dateFrom;
+
+    private Map<String, Set<String>> supplierSiteCodeMap;
     
     public Long getAmSn() {
         return amSn;
@@ -196,6 +201,12 @@ public class AuditCompletionReportDTO extends BaseRequestDTO{
     public void setDateFrom(String dateFrom) {
         this.dateFrom = dateFrom;
     }
-    
-    
+
+    public Map<String, Set<String>> getSupplierSiteCodeMap() {
+        return supplierSiteCodeMap;
+    }
+
+    public void setSupplierSiteCodeMap(Map<String, Set<String>> supplierSiteCodeMap) {
+        this.supplierSiteCodeMap = supplierSiteCodeMap;
+    }
 }

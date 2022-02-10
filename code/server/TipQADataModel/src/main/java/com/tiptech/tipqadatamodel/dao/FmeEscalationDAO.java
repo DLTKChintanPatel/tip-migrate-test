@@ -1,4 +1,4 @@
-// LINT_TAG 8DDDEA5C8738069A876CDF5452E723C8CC5E45F197D7C279181001B51698F214
+// LINT_TAG 98BCEA48058E28DE782C324F4BD2C444C79730C023A2D3C97D9C531DEDE2BF01
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,9 +10,14 @@ import com.tiptech.tipqadatamodel.domain.FmeRecord;
 import com.tiptech.tipqadatamodel.domain.FmeType;
 import com.tiptech.tipqadatamodel.dto.FmeListEscalationRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import org.hibernate.Session;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -30,29 +35,50 @@ public class FmeEscalationDAO extends BaseDAO {
         return fmeTypeList;
     }
 
-    public List<FmeRecord> getFmeListForEscFme(FmeListEscalationRequestDTO request, List<String> businessUnitList) {
-        List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+    public List<FmeRecord> getFmeListForEscFme(FmeListEscalationRequestDTO request, List<String> businessUnitList, boolean isSupplierRestricted) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<FmeRecord> criteria = builder.createQuery(FmeRecord.class);
+        Root<FmeRecord> root = criteria.from(FmeRecord.class);
+
+        List<Predicate> predicates = new ArrayList<>();
+
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+        //conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+
         if(!StringHelper.isNullorEmpty(request.getFmeNumber())){
             if(request.getFmeNumber().contains("%") || request.getFmeNumber().contains("_")){
-                conditions.add(new QueryCondition(ConditionType.LIKE, "fmenumber", request.getFmeNumber()));
+                //conditions.add(new QueryCondition(ConditionType.LIKE, "fmenumber", request.getFmeNumber()));
+                predicates.add(builder.like(root.get("fmenumber"), request.getFmeNumber()));
             }else{
-                conditions.add(new QueryCondition(ConditionType.EQ, "fmenumber", request.getFmeNumber()));
+                //conditions.add(new QueryCondition(ConditionType.EQ, "fmenumber", request.getFmeNumber()));
+                predicates.add(builder.equal(root.get("fmenumber"), request.getFmeNumber()));
             }
         }
         if ( request.getSelectedFMEStatus() != null && !request.getSelectedFMEStatus().isEmpty() ) {
-            conditions.add(new QueryCondition(ConditionType.IN, "fmeStatus", request.getSelectedFMEStatus()));
+            //conditions.add(new QueryCondition(ConditionType.IN, "fmeStatus", request.getSelectedFMEStatus()));
+            predicates.add(builder.in(root.get("fmeStatus")).value(request.getSelectedFMEStatus()));
         }
         if ( request.getSelectedFMEType() != null && !request.getSelectedFMEType().isEmpty() ) {
-            conditions.add(new QueryCondition(ConditionType.IN, "fmeType", request.getSelectedFMEType()));
+            //conditions.add(new QueryCondition(ConditionType.IN, "fmeType", request.getSelectedFMEType()));
+            predicates.add(builder.in(root.get("fmeType")).value(request.getSelectedFMEType()));
         }
 
         if (!isNull(request.getNextEscDate())) {
-            conditions.add(new QueryCondition(ConditionType.GE, "nextEscDate", request.getNextEscDate()));
-            conditions.add(new QueryCondition(ConditionType.LE, "nextEscDate", dateUtils.addDay(request.getNextEscDate(), 1)));
+            //conditions.add(new QueryCondition(ConditionType.GE, "nextEscDate", request.getNextEscDate()));
+            //conditions.add(new QueryCondition(ConditionType.LE, "nextEscDate", dateUtils.addDay(request.getNextEscDate(), 1)));
+            predicates.add(builder.greaterThanOrEqualTo(root.get("nextEscDate"), request.getNextEscDate()));
+            predicates.add(builder.lessThan(root.get("nextEscDate"), dateUtils.addDay(request.getNextEscDate(), 1)));
         }
-
-        List<FmeRecord> fmeRecordList = queryList(FmeRecord.class, conditions);
+        if(isSupplierRestricted) {
+            Predicate additionalPredicate = utilDAO.getSupplierRestrictPredicates(root, builder,
+                    request.getSupplierSiteCodeMap(), "fmeSupplier", "siteCode");
+            if(!isNull(additionalPredicate)) {
+                predicates.add(additionalPredicate);
+            }
+        }
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<FmeRecord> fmeRecordList = session.createQuery(criteria).getResultList();
 
         return fmeRecordList;
     }

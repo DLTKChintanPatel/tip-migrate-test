@@ -1,4 +1,4 @@
-// LINT_TAG 6492BAE56A67113A300345A2D83D08AFA8455AFBE034FD68BD101616993FF17C
+// LINT_TAG 11FAE74A325107A0B5A9EC667711F5186E1870A3837026B73A340F6B841BBF8B
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -9,6 +9,8 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 public class CaReportsActionPendingRequestDTO extends BaseRequestDTO {
     private String caNumber;
@@ -41,6 +43,7 @@ public class CaReportsActionPendingRequestDTO extends BaseRequestDTO {
     private List<String> caTypes;
     private List<String> caStatus;
     private boolean isReportTypePDF;
+    private Map<String, Set<String>> supplierSiteCodeMap;
 
     public List<String> getCaTypes() {
         return caTypes;
@@ -248,5 +251,13 @@ public class CaReportsActionPendingRequestDTO extends BaseRequestDTO {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public Map<String, Set<String>> getSupplierSiteCodeMap() {
+        return supplierSiteCodeMap;
+    }
+
+    public void setSupplierSiteCodeMap(Map<String, Set<String>> supplierSiteCodeMap) {
+        this.supplierSiteCodeMap = supplierSiteCodeMap;
     }
 }
