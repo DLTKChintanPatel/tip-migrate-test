@@ -1,4 +1,4 @@
-// LINT_TAG B29A0BF9553BDAC5973060841279BD02A6BA69EA47A9B7047487C90FD74ECAA
+// LINT_TAG 898D7626E12AD19D17C17921DF183333B3665E9E73AAB01D335ABBE396D913C4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -19789,10 +19789,11 @@ class ShopFloorExecutionController extends ComponentController {
         } else {
             this.stepAndSubStep = null;
         }
-        this.initActionItemAttachmentBars();
-        this.loadTextFromMtsn();
         if (this.selectedActionItem) {
-            this.checkActionItemLockStatus(this.selectedActionItem.actionItemNumber);
+            this.checkActionItemLockStatus(this.selectedActionItem.actionItemNumber).then(() => {
+                this.initActionItemAttachmentBars();
+                this.loadTextFromMtsn();
+            });
         }
     }
 
@@ -19879,6 +19880,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.stepAndSubStep = this.selectedActionItem.stepOrder + " / " + this.selectedActionItem.stepOrderSub;
         this.actionItemEdited();
         this.initActionItemAttachmentBars();
+        this.updateActionItemLockStatus(0, false);
         document.getElementById('actionItemFormViewTab').click();
     }
 
@@ -20142,7 +20144,7 @@ class ShopFloorExecutionController extends ComponentController {
                                     }
                                 });
                             } else {
-                                this.updateActionItemLockStatus(0, true);
+                                this.updateActionItemLockStatus(actionItemNumber, true);
                             }
                         });
                     } else {
@@ -20183,7 +20185,7 @@ class ShopFloorExecutionController extends ComponentController {
                                         }
                                     });
                                 } else {
-                                    this.updateActionItemLockStatus(0, true);
+                                    this.updateActionItemLockStatus(actionItemNumber, true);
                                 }
                             });
                         } else {
