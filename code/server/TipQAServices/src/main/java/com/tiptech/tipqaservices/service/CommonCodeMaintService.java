@@ -1,4 +1,4 @@
-// LINT_TAG B7AA596599A7E76DD5111B1C63133EEF2BC9D126E5DFB39C43C6FD90C8D9D62
+// LINT_TAG D5DEF32EA0B5AF77C778E1B3CECD63380032EF013602FCAB095A20A83BB0564
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6450,46 +6450,35 @@ public class CommonCodeMaintService {
         return response;
     }
     
-    public boolean classCodeSaveOrUpdateNeeded(ClassCodeUpdateRequestDTO request, ClassCodeUpdateResponseDTO response) {
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        List<GClassCode> classCodes = gClassCodeDAO.getClassCodeList(request.getClassCode().getClassification(), businessUnits, "");
-        boolean saveOrUpdateNeeded = true;
-        if(!classCodes.isEmpty() && request.isIsNew()) {
-            for (GClassCode classCode : classCodes) {
-                if(classCode.getBusinessUnit().equals(request.getBusinessUnit())) {
-                    response.setMessage("DUPLICATE_RECORD_IN_SAME_BU");
-                    saveOrUpdateNeeded = false;
-                    break;
-                } else if ("A".equals(classCode.getRStatus())) {
-                    response.setMessage("DUPLICATE_RECORD_IN_OTHER_BU");
-                    saveOrUpdateNeeded = false;
-                    break;
-                }
-            }
-        } else if (!classCodes.isEmpty() && request.isIsNew()) {
-            List<GClassCode> activeClassCodes = gClassCodeDAO.getClassCodeList(request.getClassCode().getClassification(), businessUnits, "A");
-            if (!activeClassCodes.isEmpty()) {
-                response.setMessage("DUPLICATE_ACTIVE_RECORD");
-                saveOrUpdateNeeded = false;
-            }
-        }
-        return saveOrUpdateNeeded;
-    }
-
     public ClassCodeUpdateResponseDTO updateSaveClassCode(ClassCodeUpdateRequestDTO request) throws Exception {
         ClassCodeUpdateResponseDTO response = new ClassCodeUpdateResponseDTO();
-        
-        if ((request.isIsNew() != true && request.isReactivating() != true) || classCodeSaveOrUpdateNeeded(request, response)) {
-            gClassCodeDAO.saveOrUpdate(request.getClassCode());
-            GClassCodeExt ext = new GClassCodeExt();
-            copyProperties(request.getClassCode(), ext);
-            ext.setDateRevised(dateUtils.getCurrentUTCDate());
-            ext.setRevisedBy(userInfo.getLoginId());
-            gClassCodeDAO.saveOrUpdate(ext);
-            response.setClassCode(gClassCodeDAO.getClassCode(request.getClassCode().getClassification(), request.getBusinessUnit()));
-            response.getClassCode().setRevisedBy(ext.getRevisedBy());
-            response.getClassCode().setDateRevised(ext.getDateRevised());
+
+        if (request.isIsNew() == true || request.isReactivating() == true) {
+            String duplicateMessage = codeMaintenanceUtil.isDuplicateCodeFound(
+                    GClassCode.class,
+                    "classification",
+                    request.getClassCode().getClassification(),
+                    request.getBusinessUnit(),
+                    request.isIsNew(),
+                    request.isReactivating()
+            );
+
+            if (duplicateMessage != null) {
+                response.setMessage(duplicateMessage);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
         }
+        
+        gClassCodeDAO.saveOrUpdate(request.getClassCode());
+        GClassCodeExt ext = new GClassCodeExt();
+        copyProperties(request.getClassCode(), ext);
+        ext.setDateRevised(dateUtils.getCurrentUTCDate());
+        ext.setRevisedBy(userInfo.getLoginId());
+        gClassCodeDAO.saveOrUpdate(ext);
+        response.setClassCode(gClassCodeDAO.getClassCode(request.getClassCode().getClassification(), request.getBusinessUnit()));
+        response.getClassCode().setRevisedBy(ext.getRevisedBy());
+        response.getClassCode().setDateRevised(ext.getDateRevised());
 
         return response;
     }
