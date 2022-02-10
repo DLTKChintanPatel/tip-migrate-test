@@ -1,4 +1,4 @@
-// LINT_TAG 82AD8083B716C65004086AB47BEAB00C8C0D8906B009E60F0E74C8CD58006636
+// LINT_TAG 2893A0A49C6423B484BB885B0EB7DAAADC5EF1329242A8805B144588C7020D3B
 'use strict';
 import $log from 'hlog';
 import auditAdministrationController from '../auditAdministration.controller';
@@ -36,6 +36,7 @@ class auditScheduleReportController extends auditAdministrationController {
         this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
         this.activate();
         this.messageDialogBoxService = messageDialogBoxService;
+        this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation(this);
         $scope.$on( 'tip:logout', () => {
             $log.info( "auditScheduleReport tip:logout" );
             this.removeOrAddListeners( false );
@@ -106,7 +107,7 @@ class auditScheduleReportController extends auditAdministrationController {
     }
 
     downloadReport () {
-        downloadFileFromServer('POST', 'audit/auditScheduleReport', this.prepParamsForReport());
+        downloadFileFromServer('PUT', 'audit/auditScheduleReport', this.prepParamsForReport());
     }
 
     // constructDownloadForm () {
@@ -148,27 +149,28 @@ class auditScheduleReportController extends auditAdministrationController {
         }
 
         let params = {
-            "auditType":       type,
-            "amSn":            this.record.amsn != null && this.record.amsn != undefined ? this.record.amsn : "",
-            "supplier":        this.record.supplier ? this.record.supplier : "",
-            "siteCode":        this.record.siteCode ? this.record.siteCode : "",
-            "location":        this.record.location ? this.record.location : "",
-            "project":         this.record.project ? this.record.project : "",
-            "factoryCode":     this.record.factoryCode ? this.record.factoryCode : "",
-            "assignedTo":      this.record.assignedTo ? this.record.assignedTo : "",
-            "toBeAudited":     this.record.toBeAudited ? this.record.toBeAudited : "",
-            "partNumber":      this.record.partNumber ? this.record.partNumber : "",
-            "processCode":     this.record.processCode ? this.record.processCode : "",
-            "programCode":     this.record.programCode ? this.record.programCode : "",
-            "toDate":          this.record.dateCreatedTo,
-            "fromDate":        this.record.dateCreatedFrom,
-            "waitingAudit":    this.record.waitingAudit,
-            "startedAudit":    this.record.startedAudit,
-            "completedAudit":  this.record.completedAudit,
-            "showInactive":    this.record.showInactive,
-            "businessUnit":    this.userData.businessUnit,
-            "excludeSupplier": this.isNullOrUndefined(this.record.excludeSupplier) ? "" : this.record.excludeSupplier,
-            "groupBy":         this.record.groupBy,
+            "auditType":           type,
+            "amSn":                this.record.amsn != null && this.record.amsn != undefined ? this.record.amsn : "",
+            "supplier":            this.record.supplier ? this.record.supplier : "",
+            "siteCode":            this.record.siteCode ? this.record.siteCode : "",
+            "location":            this.record.location ? this.record.location : "",
+            "project":             this.record.project ? this.record.project : "",
+            "factoryCode":         this.record.factoryCode ? this.record.factoryCode : "",
+            "assignedTo":          this.record.assignedTo ? this.record.assignedTo : "",
+            "toBeAudited":         this.record.toBeAudited ? this.record.toBeAudited : "",
+            "partNumber":          this.record.partNumber ? this.record.partNumber : "",
+            "processCode":         this.record.processCode ? this.record.processCode : "",
+            "programCode":         this.record.programCode ? this.record.programCode : "",
+            "toDate":              this.record.dateCreatedTo,
+            "fromDate":            this.record.dateCreatedFrom,
+            "waitingAudit":        this.record.waitingAudit,
+            "startedAudit":        this.record.startedAudit,
+            "completedAudit":      this.record.completedAudit,
+            "showInactive":        this.record.showInactive,
+            "businessUnit":        this.userData.businessUnit,
+            "excludeSupplier":     this.isNullOrUndefined(this.record.excludeSupplier) ? "" : this.record.excludeSupplier,
+            "groupBy":             this.record.groupBy,
+            "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
         };
 
         return params;

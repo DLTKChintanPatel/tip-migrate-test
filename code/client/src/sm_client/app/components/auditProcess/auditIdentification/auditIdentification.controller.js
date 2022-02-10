@@ -1,4 +1,4 @@
-// LINT_TAG 45FEB267C3575C910D077C5EB5DE0870E61534D1108300F87FB8E474A9EAD5A8
+// LINT_TAG 327120CB3421116910072AE20765B4EA6F36115A9DFA5542E8040000A40D322F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2780,7 +2780,8 @@ class AuditIdentificationController extends AuditProcessController {
         if ( readOnlyValue == 'T' || this.getIsStatusViewOnly() ) {
             this.lookUpUIElementById[element].isReadOnly = true;
         } else {
-            this.lookUpUIElementById[element].isReadOnly = !( this.domain.isAuditReadOnly || ( editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse ) );
+            this.lookUpUIElementById[element].isReadOnly = this.readOnlyBasedOnSupplier(element) || !( this.domain.isAuditReadOnly ||
+                ( editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse ) );
         }
         this.lookUpUIElementById[element].validationType = validateValue;
         this.lookUpUIElementById[element].isLocked = readOnlyValue == 'T' ? true : false;
@@ -2814,6 +2815,19 @@ class AuditIdentificationController extends AuditProcessController {
                 this.lookUpUIElementById[elmentToMove.id] = elmentToMove;
             }
         }
+    }
+
+    readOnlyBasedOnSupplier(element) {
+        if (!this.domain.supplierRestrictionObj.supplierRestricted) {
+            return false;
+        }
+        let supplierFieldId = [ "supplier" ];
+        let disableWhenSupRestricted = [ "siteCode", "project", "customerNumber" ];
+        if ((supplierFieldId.includes(element) && !this.domain.supplierRestrictionObj.hasMultipleSupplier)
+            || disableWhenSupRestricted.includes(element) ) {
+            return true;
+        }
+        return false;
     }
 
     enableDisableTypeFields () {

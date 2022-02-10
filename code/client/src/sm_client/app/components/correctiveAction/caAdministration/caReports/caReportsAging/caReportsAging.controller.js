@@ -1,4 +1,4 @@
-// LINT_TAG 45909F1C2E1158D1289087CB9DEB06CD6D6D6C3D2588E295EA188DF410E1C30
+// LINT_TAG D1292E931C261537E4019957EE04FF7EFF739D4E5099D49342BDEE349E22E601
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -79,7 +79,7 @@ class caReportsAgingController extends caReportsController {
 
     performDownloadReport () {
         angular.element('#downloadCommentsModel').modal('hide');
-        downloadFileFromServer('POST', 'ca/agingReport', this.prepParamsForReport());
+        downloadFileFromServer('PUT', 'ca/agingReport', this.prepParamsForReport());
         this.domain.downloadReportScope = undefined;
     }
 
@@ -198,7 +198,8 @@ class caReportsAgingController extends caReportsController {
             "includeInactive":      this.record.includeInactive,
             "showSqlQueryOnReport": this.record.showSqlQueryOnReport,
             "businessUnit":         this.userData.businessUnit,
-            "exportType":           this.domain.reportType.value
+            "exportType":           this.domain.reportType.value,
+            "supplierSiteCodeMap":  this.userData.supplierSiteCodeMap
         };
 
         if (this.record.caLn != undefined && this.record.caLn != null) {

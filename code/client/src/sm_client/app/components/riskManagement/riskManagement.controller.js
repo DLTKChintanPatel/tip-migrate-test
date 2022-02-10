@@ -1,4 +1,4 @@
-// LINT_TAG 7468E947FBB98CEF2D6BDCED067DB59E47FE84C65F09620E915F19A2F4A61EA0
+// LINT_TAG C78A076A527F3F96EF708F9C7AEDF80EC8039CE092C9D0BE0F40482BAAD56A13
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -43,6 +43,7 @@ class RiskManagementController extends ComponentController {
         this.rskProcessReportTypeList = null;
         this.domain.allAttachmentBarSettings = [];
         let self = this;
+        this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation(self);
 
         $scope.$on( this.BROADCAST_MESSAGES.RSK_RECORD_CHANGED, () => {
             self.updateTaskPlanData();

@@ -1,4 +1,4 @@
-// LINT_TAG BB1D40548DA37EE2DE42F9FB0C64A37290854B17C8573211B15B7685A3408D43
+// LINT_TAG 3096BC0079CBCF2FC842A144A882E0633C8539A869C11CD2B194BEF06C19E2A5
 'use strict';
 import $log from 'hlog';
 import fmeEscalationController from '../fmeEscalation.controller';
@@ -59,11 +59,12 @@ class fmeEscalationQueryController extends fmeEscalationController {
         if (this.queryData.selectedStatus) {
             this.domain.queriedData = this.queryData;
             let params = {
-                "selectedFMEType":   this.queryData.fmeType ? this.queryData.fmeType : null,
-                "fmeNumber":         this.queryData.fmeNumber ? this.queryData.fmeNumber : null,
-                "nextEscDate":       this.queryData.nextEscDate ? this.dateToFrmtDate(this.queryData.nextEscDate) : null,
-                "businessUnit":      this.userData.businessUnit,
-                "selectedFMEStatus": this.queryData.selectedStatus
+                "selectedFMEType":     this.queryData.fmeType ? this.queryData.fmeType : null,
+                "fmeNumber":           this.queryData.fmeNumber ? this.queryData.fmeNumber : null,
+                "nextEscDate":         this.queryData.nextEscDate ? this.dateToFrmtDate(this.queryData.nextEscDate) : null,
+                "businessUnit":        this.userData.businessUnit,
+                "selectedFMEStatus":   this.queryData.selectedStatus,
+                "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
             };
             this.fmeEscalationQueryService.getFmeListForEscFme(params)
                 .then(data => {

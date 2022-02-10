@@ -1,4 +1,4 @@
-// LINT_TAG 2CB6B2902892FC98E14DAE4B4B1AB9879671B324C97B12965E58FFB6674E58C
+// LINT_TAG 5552306A43DD5DA6EB4DBB1C1A31F75D71FB72847D6DDD472E8764818EC54D2B
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskManagement.controller';
@@ -212,11 +212,24 @@ class RskIdentificationController extends RiskManagementController {
         if (!uiElement) {
             return;
         }
-        uiElement.isReadOnly = this.isTrueValue(readOnlyValue);
+        uiElement.isReadOnly = this.isTrueValue(readOnlyValue) || this.readOnlyBasedOnSupplier(element);
         uiElement.validationType = validateValue;
         uiElement.isRequired = (validateValue == 'V' || this.isTrueValue(isRequired) || this.isTrueValue(forceRequired));
         uiElement.isLocked = this.isTrueValue(readOnlyValue);
         uiElement.forceRequired = this.isTrueValue(forceRequired);
+    }
+
+    readOnlyBasedOnSupplier(element) {
+        if (!this.domain.supplierRestrictionObj.supplierRestricted) {
+            return false;
+        }
+        let supplierFieldId = [ "rskSupplier" ];
+        let disableWhenSupRestricted = [ "siteCode", "rskContract", "rskProject", "customerNumber" ];
+        if ((supplierFieldId.includes(element) && !this.domain.supplierRestrictionObj.hasMultipleSupplier)
+            || disableWhenSupRestricted.includes(element) ) {
+            return true;
+        }
+        return false;
     }
 
     uiConfigSetup() {

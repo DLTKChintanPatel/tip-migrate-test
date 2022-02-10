@@ -1,4 +1,4 @@
-// LINT_TAG 375D6F511B5B401E3F60E4DAB795B4EC43C391F26EB650DABC5D5B3AD821B5AF
+// LINT_TAG 6D15C185BBCD626D33B1C709016E0EDBECAE41453FA7617791E69AD43DA2CC8B
 'use strict';
 import $log from 'hlog';
 import auditAdministrationController from '../auditAdministration.controller';
@@ -33,6 +33,7 @@ class auditCompletionReportController extends auditAdministrationController {
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
         this.activate();
+        this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation(this);
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "auditCompletionReport tip:logout" );
@@ -101,7 +102,7 @@ class auditCompletionReportController extends auditAdministrationController {
     }
 
     downloadReport () {
-        downloadFileFromServer('POST', 'audit/auditCompletionReport', this.prepParamsForReport());
+        downloadFileFromServer('PUT', 'audit/auditCompletionReport', this.prepParamsForReport());
     }
 
     // constructDownloadForm () {
@@ -143,24 +144,25 @@ class auditCompletionReportController extends auditAdministrationController {
         }
 
         let params = {
-            "auditType":    type,
-            "amSn":         this.record.amsn != null && this.record.amsn != undefined ? this.record.amsn : "",
-            "supplier":     this.record.supplier ? this.record.supplier : "",
-            "siteCode":     this.record.siteCode ? this.record.siteCode : "",
-            "location":     this.record.location ? this.record.location : "",
-            "project":      this.record.project ? this.record.project : "",
-            "factoryCode":  this.record.factoryCode ? this.record.factoryCode : "",
-            "assignedTo":   this.record.assignedTo ? this.record.assignedTo : "",
-            "toBeAudited":  this.record.toBeAudited ? this.record.toBeAudited : "",
-            "partNumber":   this.record.partNumber ? this.record.partNumber : "",
-            "processCode":  this.record.processCode ? this.record.processCode : "",
-            "programCode":  this.record.programCode ? this.record.programCode : "",
-            "toDate":       this.record.dateCreatedTo,
-            "fromDate":     this.record.dateCreatedFrom,
-            "reportOption": this.record.reportOption,
-            "showInactive": this.record.showInactive,
-            "businessUnit": this.userData.businessUnit,
-            "groupBy":      this.record.groupBy,
+            "auditType":           type,
+            "amSn":                this.record.amsn != null && this.record.amsn != undefined ? this.record.amsn : "",
+            "supplier":            this.record.supplier ? this.record.supplier : "",
+            "siteCode":            this.record.siteCode ? this.record.siteCode : "",
+            "location":            this.record.location ? this.record.location : "",
+            "project":             this.record.project ? this.record.project : "",
+            "factoryCode":         this.record.factoryCode ? this.record.factoryCode : "",
+            "assignedTo":          this.record.assignedTo ? this.record.assignedTo : "",
+            "toBeAudited":         this.record.toBeAudited ? this.record.toBeAudited : "",
+            "partNumber":          this.record.partNumber ? this.record.partNumber : "",
+            "processCode":         this.record.processCode ? this.record.processCode : "",
+            "programCode":         this.record.programCode ? this.record.programCode : "",
+            "toDate":              this.record.dateCreatedTo,
+            "fromDate":            this.record.dateCreatedFrom,
+            "reportOption":        this.record.reportOption,
+            "showInactive":        this.record.showInactive,
+            "businessUnit":        this.userData.businessUnit,
+            "groupBy":             this.record.groupBy,
+            "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
         };
 
         return params;

@@ -1,4 +1,4 @@
-// LINT_TAG 5501F3367B8120A812D7EA95190B8B533E4A3D948AF43645D1D5368304E5904F
+// LINT_TAG 531948AC886638CB3C5555C6241CBE2344F36B1291EAA39B7067953AF320903B
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -51,7 +51,7 @@ class FailureModeEffectsController extends ComponentController {
         this.getFmeAuxiliaryData();
         this.subscribeForRecordLockNotification();
         this.nextTaskAfterApprovalGroupFindFormClickOk = ""; // this property defines the next task to be done after createFmeApprovalGroup method called in this class
-
+        this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation(this);
         $scope.$on(this.BROADCAST_MESSAGES.HANDLE_PROCESS_VALIDATION_ERRORS, (event, args) => {
             if (this.name != 'failuremodeeffects') {
                 this.handleProcessValidationErrors(args.approvalOrLoginId, args.message);

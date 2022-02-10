@@ -1,4 +1,4 @@
-// LINT_TAG F3418489460A0E6D08C96D16392FDC18D1A9FA9C5A9F69F2194A2EAE07527854
+// LINT_TAG FE1BBD3D4AF643A6B4262F4E320463886E9D54898024AFE8B510F8E891BFA489
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
@@ -180,11 +180,23 @@ class FmeIdentificationController extends FailureModeEffectsController {
         if (!uiElement) {
             return;
         }
-        uiElement.isReadOnly = this.isTrueValue(readOnlyValue);
+        uiElement.isReadOnly = this.isTrueValue(readOnlyValue) || this.readOnlyBasedOnSupplier(element);
         uiElement.validationType = validateValue;
         uiElement.isRequired = (validateValue == 'V' || this.isTrueValue(isRequired) || this.isTrueValue(forceRequired));
         uiElement.isLocked = this.isTrueValue(readOnlyValue);
         uiElement.forceRequired = this.isTrueValue(forceRequired);
+    }
+    readOnlyBasedOnSupplier(element) {
+        if (!this.domain.supplierRestrictionObj.supplierRestricted) {
+            return false;
+        }
+        let supplierFieldId = [ "fmeSupplier" ];
+        let disableWhenSupRestricted = [ "siteCode", "fmeContract", "fmeProject", "customerNumber" ];
+        if ((supplierFieldId.includes(element) && !this.domain.supplierRestrictionObj.hasMultipleSupplier)
+            || disableWhenSupRestricted.includes(element) ) {
+            return true;
+        }
+        return false;
     }
 
     uiConfigSetup() {

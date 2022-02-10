@@ -1,4 +1,4 @@
-// LINT_TAG 664BA98A293593D7B59A8A886825C999B8235974A8B3B39B8662626DAF5A1592
+// LINT_TAG 788B21E836138A3D96E37641095BCE7BD11F31533273E94878877FF0ABC269B4
 'use strict';
 import $log from 'hlog';
 import AmEscalationController from '../amEscalation.controller';
@@ -129,6 +129,7 @@ class AmEscalationListController extends AmEscalationController {
         params.amsn = this.domain.sequenceQuery;
         params.fromDate = this.domain.fromQuery;
         params.toDate = this.domain.toQuery;
+        params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
 
         var self = this;
         this.amEscalationListService.getAmEscalations(params).then(data => {

@@ -1,4 +1,4 @@
-// LINT_TAG C4126E3B2DC650F7AA195BE66FEFF0141B04F8E7D6EEEB02C9900CB3F9BA4A36
+// LINT_TAG CE230FE1AC850FC31C5535BBF59F8867BE495E763414A30C0BECC4905F016F2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2331,6 +2331,10 @@ class CaIdentificationController extends CorrectiveActionController {
                     this.disableValidationIcons(this.standardView);
                     this.disableValidationIcons(this.popupView);
                 }
+                // if (this.domain.supplierRestrictionObj.supplierRestrictedWithSingleSupplier) {
+                //     this.caRecord.caSupplier = this.domain.supplierRestrictionObj.defaultSupplier;
+                //     this.caRecord.siteCode = this.domain.supplierRestrictionObj.defaultSiteCode;
+                // }
                 if (this.caRecord && this.caRecord.casn > 0) {
                     //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
                     this.checkRecordLockStatus(this.caRecord.casn).then( data => {
@@ -2378,7 +2382,9 @@ class CaIdentificationController extends CorrectiveActionController {
         if (readOnlyValue == 'T' || this.getIsStatusViewOnly()) {
             uiElement.isReadOnly = true;
         } else {
-            uiElement.isReadOnly = !( (this.canEditThisStatus && this.caRecord.caStatus.match(/^(NEW|NA)$/) ) || (editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse));
+            uiElement.isReadOnly = this.readOnlyBasedOnSupplier(element) ||
+                !( (this.canEditThisStatus && this.caRecord.caStatus.match(/^(NEW|NA)$/) ) ||
+                    (editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse));
         }
         uiElement.validationType = validateValue;
         uiElement.isLocked = readOnlyValue == 'T' ? true : false;
@@ -2422,6 +2428,18 @@ class CaIdentificationController extends CorrectiveActionController {
                 this.lookUpUIElementById[elmentToMove.id] = elmentToMove;
             }
         }
+    }
+    readOnlyBasedOnSupplier(element) {
+        if (!this.domain.supplierRestrictionObj.supplierRestricted) {
+            return false;
+        }
+        let supplierFieldId = [ "caSupplier" ];
+        let disableWhenSupRestricted = [ "siteCode", "caContract", "caProject", "customerNumber" ];
+        if ((supplierFieldId.includes(element) && !this.domain.supplierRestrictionObj.hasMultipleSupplier)
+            || disableWhenSupRestricted.includes(element) ) {
+            return true;
+        }
+        return false;
     }
 
     enableDisableFields() {
