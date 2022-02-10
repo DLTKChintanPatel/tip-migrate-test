@@ -656,7 +656,7 @@
                             {{vm.vari[0].SFE_OPERATION_NOTES}}
                         </a>
                     </li>
-                    <li id="actionItemsTab" role="presentation" class="shopDataTabLink tablinks" onclick="openTab(event, 'actionItems', 'shopDataTabContent', 'shopDataTabLink')" ng-click="vm.clickOnActionItems()">
+                    <li id="actionItemsTab" role="presentation" class="shopDataTabLink tablinks" onclick="openTab(event, 'actionItems', 'shopDataTabContent', 'shopDataTabLink')" ng-click="vm.clickActionItemListViewTab()">
                         <a id="mtffactionitem" ng-attr-title="{{vm.vari[0].ACTION_ITEMS}}" class="inner_tab wrap-lablel">
                             {{vm.vari[0].ACTION_ITEMS}}
                         </a>
@@ -1047,12 +1047,12 @@
                     </div>
                     <div>
                         <ul class="nav nav-tabs" role="tablist">
-                            <li id="actionItemListViewTab" role="presentation" class="actionItemTabLink tablinks active" onclick="openTab(event, 'actionItemList', 'actionItemTabContent', 'actionItemTabLink')" ng-click="vm.clickOnActionItems()">
+                            <li id="actionItemListViewTab" role="presentation" class="actionItemTabLink tablinks active" onclick="openTab(event, 'actionItemList', 'actionItemTabContent', 'actionItemTabLink')" ng-click="vm.clickActionItemListViewTab()">
                                 <a ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel">
                                     {{vm.vari[0].LIST}}
                                 </a>
                             </li>
-                            <li id="actionItemFormViewTab" role="presentation" class="actionItemTabLink tablinks" onclick="openTab(event, 'actionItemFormView', 'actionItemTabContent', 'actionItemTabLink')">
+                            <li id="actionItemFormViewTab" role="presentation" class="actionItemTabLink tablinks" onclick="openTab(event, 'actionItemFormView', 'actionItemTabContent', 'actionItemTabLink')" ng-click="vm.clickActionItemFormViewTab()">
                                 <a ng-attr-title="{{vm.vari[0].ACTION_ITEM}}" class="inner_tab wrap-lablel">
                                     {{vm.vari[0].ACTION_ITEM}}
                                 </a>

@@ -1,4 +1,4 @@
-// LINT_TAG 4ED7CA61F5FA0937FBE972B66D16D8AE8A7445993B7E7276064347CFE199C142
+// LINT_TAG B29A0BF9553BDAC5973060841279BD02A6BA69EA47A9B7047487C90FD74ECAA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -19515,14 +19515,22 @@ class ShopFloorExecutionController extends ComponentController {
         this.updateActionItemLockStatus(0, false);
     }
 
-    clickOnActionItems() {
+    clickActionItemListViewTab() {
         if (this.recordEditedActionItem) {
             document.getElementById('actionItemFormViewTab').click();
             this.domain.messageDialogBoxService.show(this.getVariMessage("WARN_ON_NAVIGATION"), this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else if (this.fromReassignFindFormExit) {
+            this.fromReassignFindFormExit = false;
+            document.getElementById(this.actionItemCurrentTab).click();
         } else {
-            document.getElementById('actionItemListViewTab').click();
+            this.actionItemCurrentTab = "actionItemListViewTab";
+            document.getElementById(this.actionItemCurrentTab).click();
             this.filterActionItemRecords();
         }
+    }
+
+    clickActionItemFormViewTab() {
+        this.actionItemCurrentTab = "actionItemFormViewTab";
     }
 
     getActionItemsGridConfig() {
@@ -19877,6 +19885,7 @@ class ShopFloorExecutionController extends ComponentController {
     cancelActionItemChanges() {
         this.setActionItemRecord(this.originalActionItem);
         this.recordEditedActionItem = false;
+        this.unlockActionItem(this.selectedActionItem.actionItemNumber);
     }
 
     loadTextFromMtsn() {
@@ -19916,6 +19925,7 @@ class ShopFloorExecutionController extends ComponentController {
                 } else {
                     this.updateActionItemLists(data.actionItem);
                 }
+                this.unlockActionItem(this.selectedActionItem.actionItemNumber);
                 this.recordEditedActionItem = false;
             });
         }
@@ -20070,13 +20080,18 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     openPersonApprovalGroupModal() {
-        this.timeout(() => {
-            openPersonApprovalGroupModal(this, "SINGLE_LOGIN_OR_APPROVAL_GROUP", false, false);
-        }, 0);
+        openPersonApprovalGroupModal(this, "SINGLE_LOGIN_OR_APPROVAL_GROUP", false, false);
     }
 
     approvalGroupFindFormGridClickOK(approvalOrLoginId) {
+        this.fromReassignFindFormExit = true;
+        document.getElementById('actionItemsTab').click();
         this.reassignActionItem(approvalOrLoginId);
+    }
+
+    approvalGroupFindFormGridClickCancel() {
+        this.fromReassignFindFormExit = true;
+        document.getElementById('actionItemsTab').click();
     }
 
     reassignActionItem(approvalOrLoginId) {
@@ -20114,7 +20129,7 @@ class ShopFloorExecutionController extends ComponentController {
                 data.recordLockMessage = "ACTION_ITEM_LOCK_INFO_MESSAGE";
                 if (data.lockedBy != this.userData.loginId) {
                     this.actionItemLockStatusMessage = this.generateRecordLockInfoMessage(data);
-                    this.updateActionItemLockStatus(0, true);
+                    this.updateActionItemLockStatus(actionItemNumber, true);
                 } else {
                     this.actionItemLockStatusMessage = this.generateRecordLockInfoMessage(data);
                     if (data.lockedInOtherSession === 'T') {
@@ -20179,6 +20194,26 @@ class ShopFloorExecutionController extends ComponentController {
                     }
                 }
             });
+        }
+    }
+
+    unlockActionItem(actionItemNumber) {
+        if (!this.isNullOrEmpty(actionItemNumber)) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "loginId":      this.userData.loginId,
+                "lockSN":       actionItemNumber,
+                "moduleCode":   "SNA"
+            };
+            this.shopFloorExecutionService.unLockRecord(params).then(data => {
+                if (data.data.message != "Lock has been removed") {
+                    this.domain.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.updateActionItemLockStatus(0, false);
+                }
+            });
+        } else {
+            this.updateActionItemLockStatus(0, false);
         }
     }
 }
