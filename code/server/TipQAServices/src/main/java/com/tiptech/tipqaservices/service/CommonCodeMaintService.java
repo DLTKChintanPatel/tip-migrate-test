@@ -1,4 +1,4 @@
-// LINT_TAG 18FF822D37A5E656ECD4179AE56C14E84EB36D9E7EAAB8E9E2B8EFE89F3C5FA1
+// LINT_TAG B7AA596599A7E76DD5111B1C63133EEF2BC9D126E5DFB39C43C6FD90C8D9D62
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1916,42 +1916,30 @@ public class CommonCodeMaintService {
         return response;
     }
     
-    public boolean correctiveActionSaveOrUpdateNeeded(CorrectiveActionCodeUpdateRequestDTO request, CorrectiveActionCodeUpdateResponseDTO response) {
-        boolean saveOrUpdateNeeded = true;
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        List<GCaCode> correctiveActionCodes = correctiveActionDAO.getCorrectiveActionCodeList(request.getCorrectiveRecord().getCorrectCode(), businessUnits, "");
-        if(!correctiveActionCodes.isEmpty() && request.isIsNew() == true) {
-            for (GCaCode correctiveAction : correctiveActionCodes) {
-                if(correctiveAction.getBusinessUnit().equals(request.getBusinessUnit())) {
-                    response.setMessage("DUPLICATE_RECORD_IN_SAME_BU");
-                    saveOrUpdateNeeded = false;
-                    break;
-                } else if ("A".equals(correctiveAction.getRStatus())) {
-                    response.setMessage("DUPLICATE_RECORD_IN_OTHER_BU");
-                    saveOrUpdateNeeded = false;
-                    break;
-                }
-            }
-        } else if (!correctiveActionCodes.isEmpty() && request.isReactivating() == true) {
-            List<GCaCode> activeCorrectiveActions = correctiveActionDAO.getCorrectiveActionCodeList(request.getCorrectiveRecord().getCorrectCode(), businessUnits, "A");
-            if (!activeCorrectiveActions.isEmpty()) {
-                response.setMessage("DUPLICATE_ACTIVE_RECORD");
-                saveOrUpdateNeeded = false;
-            }
-        }
-        return saveOrUpdateNeeded;
-    }
-
     public CorrectiveActionCodeUpdateResponseDTO updateSaveCorrectiveActionCode(CorrectiveActionCodeUpdateRequestDTO request) throws Exception {
         CorrectiveActionCodeUpdateResponseDTO response = new CorrectiveActionCodeUpdateResponseDTO();
-        
-        if ((request.isIsNew() != true && request.isReactivating() != true) || correctiveActionSaveOrUpdateNeeded(request, response)) {
-            request.getCorrectiveRecord().setDateRevised(dateUtils.getCurrentUTCDate());
-            request.getCorrectiveRecord().setRevisedBy(userInfo.getLoginId());
-            correctiveActionDAO.updateSaveCorrectiveActionCode(request.getCorrectiveRecord(), request.isIsNew());
-            response.setCorrectiveRecord(correctiveActionDAO.getCorrectiveActionCode(request.getCorrectiveRecord().getCorrectCode(), Arrays.asList(request.getBusinessUnit())));
-        }
 
+        if (request.isIsNew() == true || request.isReactivating() == true) {
+            String duplicateMessage = codeMaintenanceUtil.isDuplicateCodeFound(
+                    GCaCode.class,
+                    "correctCode",
+                    request.getCorrectiveRecord().getCorrectCode(),
+                    request.getBusinessUnit(),
+                    request.isIsNew(),
+                    request.isReactivating()
+            );
+
+            if (duplicateMessage != null) {
+                response.setMessage(duplicateMessage);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
+        }
+        request.getCorrectiveRecord().setDateRevised(dateUtils.getCurrentUTCDate());
+        request.getCorrectiveRecord().setRevisedBy(userInfo.getLoginId());
+        correctiveActionDAO.updateSaveCorrectiveActionCode(request.getCorrectiveRecord(), request.isIsNew());
+        response.setCorrectiveRecord(correctiveActionDAO.getCorrectiveActionCode(request.getCorrectiveRecord().getCorrectCode(), Arrays.asList(request.getBusinessUnit())));
+        
         return response;
     }
 
