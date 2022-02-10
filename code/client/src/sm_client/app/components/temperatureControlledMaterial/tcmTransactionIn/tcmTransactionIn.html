@@ -24,7 +24,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label><input type="radio" ng-model="vm.currentRecord.transactionType" value="Inventory"
-                                    ng-disabled="vm.transactionGridData.length"
+                                    ng-disabled="vm.transactionGridData.length || vm.domain.supplierRestricted"
                                     ng-change="vm.valueChanged($event,'transactionType')" ng-focus="vm.helpModalListener(vm.vari[0].INVENTORY, 'Transaction_Type_TCM', 'a7cb55c1796e440a57288d86ad98436b5eb4ffd9187b0e68fa564420bd65e5ff:0')"/>
                                 {{vm.vari[0].INVENTORY}}</label>
                             </div>
@@ -32,7 +32,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label><input type="radio" ng-model="vm.currentRecord.transactionType" value="WorkOrder"
-                                    ng-disabled="vm.transactionGridData.length"
+                                    ng-disabled="vm.transactionGridData.length || vm.domain.supplierRestricted"
                                     ng-change="vm.valueChanged($event,'transactionType')" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', 'a7cb55c1796e440a57288d86ad98436b5eb4ffd9187b0e68fa564420bd65e5ff:1')"/>
                                 {{vm.vari[0].WORK_ORDER}}</label>
                             </div>
@@ -51,7 +51,7 @@
                         maxlength="60"
                         ng-keydown="vm.keydown($event, 'inventoryItemNumber')"
 						ng-blur="vm.loadPn()"
-                        ng-disabled="vm.currentRecord.transactionType == 'WorkOrder' || vm.screenReadOnly" name="tcm-itemnumber" autocomplete="off"
+                        ng-disabled="vm.currentRecord.transactionType == 'WorkOrder' || vm.screenReadOnly || vm.domain.supplierRestricted" name="tcm-itemnumber" autocomplete="off"
                         ng-focus="vm.helpModalListener(vm.vari[0].INVENTORY_ITEM_NUMBER, 'Inventory_Item_Number', 'a7cb55c1796e440a57288d86ad98436b5eb4ffd9187b0e68fa564420bd65e5ff:2')"/>
                     <span class="input-group-btn">
                         <button type="button" ng-click="vm.openInventoryItemNumberFindForm()"

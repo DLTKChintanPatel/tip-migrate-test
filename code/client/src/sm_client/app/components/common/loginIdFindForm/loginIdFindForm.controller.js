@@ -1,4 +1,4 @@
-// LINT_TAG 1F8ED70D56A446426F84F215887D1D18B4BF29CDB2C97096A45D0AE1E58586B3
+// LINT_TAG 8C87A85CB616868E605103DADC4726D1BFFACD92C8530E2FF3762000267D42AC
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -54,16 +54,20 @@ class LoginIdFindFormController {
         }, 200);
         this.loginIdListGridData = [];
         let params = {
-            "loginId":          this.findForm.loginId,
-            "departmentNumber": this.findForm.departmentNumber,
-            "firstName":        this.findForm.firstName,
-            "lastName":         this.findForm.lastName,
-            "inspectionStamp":  this.findForm.inspectionStamp,
-            "countryCode":      this.findForm.countryCode,
-            "supervisor":       this.findForm.supervisor,
-            "securityGroup":    this.findForm.securityGroup,
-            "businessUnit":     this.userData.businessUnit,
-            "includeMBURecord": additionalParams.includeMBURecord
+            "loginId":                this.findForm.loginId,
+            "departmentNumber":       this.findForm.departmentNumber,
+            "firstName":              this.findForm.firstName,
+            "lastName":               this.findForm.lastName,
+            "inspectionStamp":        this.findForm.inspectionStamp,
+            "countryCode":            this.findForm.countryCode,
+            "supervisor":             this.findForm.supervisor,
+            "securityGroup":          this.findForm.securityGroup,
+            "businessUnit":           this.userData.businessUnit,
+            "includeMBURecord":       additionalParams.includeMBURecord,
+            "supplier":               additionalParams.supplier,
+            "siteCode":               additionalParams.siteCode,
+            "includeInternalContact": additionalParams.includeInternalContact,
+            "supplierSiteCodeMap":    additionalParams.supplierSiteCodeMap
         };
         this.dataService.getLoginIdList(params).then(data =>{
             if (data.data.message) {

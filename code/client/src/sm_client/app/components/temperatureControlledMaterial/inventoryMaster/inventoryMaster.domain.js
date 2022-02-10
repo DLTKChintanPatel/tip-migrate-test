@@ -1,4 +1,4 @@
-// LINT_TAG 3A22340D5C0B19D672860AABEF0961DB40402709E99E13E6C9A44BC3A77F97D1
+// LINT_TAG BC21C25936931ABF5CFDB2C6D0CA1F4C2B7AD32BE641CBFD1EB287A4C2692891
 'use strict';
 
 const AP = new WeakMap();
@@ -22,6 +22,7 @@ class InventoryMasterDomain {
         this.statusListForChangeStatus = [];
         this.defaultForNewStatus = "";
         this.gtLocations = [];
+        this.firstLoad = false;
 
         // List Tab
         this.inventoryMasterListGridData = [];
