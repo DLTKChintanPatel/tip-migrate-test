@@ -1,4 +1,4 @@
-// LINT_TAG 6BFF76745D945B6211CE884049DBBD5C16C90C76AA4FD6124505FD7376F7AFBD
+// LINT_TAG BD0E702D276D03C3F4F47C993DCB43D87ECAA3BDBB77E2871A512B04C28AAA1A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2659,86 +2659,71 @@ public class CommonCodeMaintService {
         return response;
     }
     
-    public boolean actionCodeSaveOrUpdateneeded(ActionCodeUpdateRequestDTO request, ActionCodeUpdateResponseDTO response) {
-        boolean saveOrUpdateNeeded = true;
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        ActionCodeListRequestDTO listRequest = new ActionCodeListRequestDTO();
-        listRequest.setBusinessUnit(request.getActionCode().getBusinessUnit());
-        listRequest.setActionCode(request.getActionCode().getActionCode());
-        List<GActionCodes> clauseCodes = gActionCodeDAO.listActionCodes(businessUnits, listRequest);
-        if(!clauseCodes.isEmpty() && request.isIsNew()) {
-            for (GActionCodes actionCode : clauseCodes) {
-                if (actionCode.getBusinessUnit().equals(request.getBusinessUnit())) {
-                    response.setMessage("DUPLICATE_RECORD_IN_SAME_BU");
-                    saveOrUpdateNeeded = false;
-                    break;
-                } else if ("A".equals(actionCode.getRStatus())) {
-                    response.setMessage("DUPLICATE_RECORD_IN_OTHER_BU");
-                    saveOrUpdateNeeded = false;
-                    break;
-                }
-            }
-        } else {
-            if(!clauseCodes.isEmpty() && !request.isIsNew()) {
-                GActionCodes gActionCode = gActionCodeDAO.getActionCode(listRequest.getActionCode(), listRequest.getBusinessUnit());
-                request.getActionCode().setGActionCodesPk(gActionCode.getGActionCodesPk());
-            }
-        }
-        return saveOrUpdateNeeded;
-    }
 
     public ActionCodeUpdateResponseDTO updateSaveActionCode(ActionCodeUpdateRequestDTO request) throws Exception {
         ActionCodeUpdateResponseDTO response = new ActionCodeUpdateResponseDTO();
         ActionCodeListRequestDTO listRequest = new ActionCodeListRequestDTO();
         if(!isNullorEmpty(request.getActionCode().getActionCode()) && !request.getActionCode().getActionCode().trim().isEmpty()) {
-            if(request.isIsNew() != true || actionCodeSaveOrUpdateneeded(request, response)) {
-                request.getActionCode().setDateRevised(dateUtils.getCurrentUTCDate());
-                request.getActionCode().setRevisedBy(userInfo.getLoginId());
-                gActionCodeDAO.updateSaveActionCode(request.getActionCode(), request.isIsNew());
-                listRequest = new ActionCodeListRequestDTO();
-                listRequest.setBusinessUnit(request.getActionCode().getBusinessUnit());
-                listRequest.setActionCode(request.getActionCode().getActionCode());
-                response.setActionCode(gActionCodeDAO.getActionCode(listRequest.getActionCode(), listRequest.getBusinessUnit()));
+            if (request.isIsNew() == true) {
+                String duplicateMessage = codeMaintenanceUtil.isDuplicateCodeFound(
+                        GActionCodes.class,
+                        "actionCode",
+                        request.getActionCode().getActionCode(),
+                        request.getBusinessUnit(),
+                        request.isIsNew(),
+                        false
+                );
+                
+                if (duplicateMessage != null) {
+                    response.setMessage(duplicateMessage);
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                    return response;
+                }
             }
+            request.getActionCode().setDateRevised(dateUtils.getCurrentUTCDate());
+            request.getActionCode().setRevisedBy(userInfo.getLoginId());
+            gActionCodeDAO.updateSaveActionCode(request.getActionCode(), request.isIsNew());
+            listRequest = new ActionCodeListRequestDTO();
+            listRequest.setBusinessUnit(request.getActionCode().getBusinessUnit());
+            listRequest.setActionCode(request.getActionCode().getActionCode());
+            response.setActionCode(gActionCodeDAO.getActionCode(listRequest.getActionCode(), listRequest.getBusinessUnit()));
         } else {
             response.setMessage("MISSING_ACTION_CODE");
         }
         return response;
     }
-    
-    public boolean actionDeleteReactivateneeded(ActionCodeDeleteOrReactivateRequestDTO request, BaseDTO response, GActionCodes record) {
-        boolean reactivateNeeded = true;
-        
-        if("A".equals(record.getRStatus())) {
-            record.setRStatus("I");
-        } else {
-            List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-            ActionCodeListRequestDTO req = new ActionCodeListRequestDTO();
-            req.setActionCode(request.getActionCode());
-            req.setRStatus("A");
-            List<GActionCodes> gActionCodes = gActionCodeDAO.listActionCodes(businessUnits, req);
-            if (!gActionCodes.isEmpty()) {
-                response.setMessage("DUPLICATE_ACTIVE_RECORD");
-                reactivateNeeded = false;
-            } else {
-                record.setRStatus("A");
-            }
-        }
-        
-        return reactivateNeeded;
-    }
 
-    public BaseDTO deleteOrReactivateActionCode(ActionCodeDeleteOrReactivateRequestDTO request) throws SQLException {
+    public BaseDTO deleteOrReactivateActionCode(ActionCodeDeleteOrReactivateRequestDTO request) throws SQLException, NoSuchFieldException, IllegalAccessException {
         BaseDTO response = new BaseDTO();
         request.setDateRevised(dateUtils.getCurrentUTCDate());
         request.setRevisedBy(userInfo.getLoginId());
         GActionCodes record = gActionCodeDAO.getActionCode(request.getActionCode(), request.getBusinessUnit());
         if(record != null) {
-            if (actionDeleteReactivateneeded(request, response, record) == true) {
-                record.setDateRevised(request.getDateRevised());
-                record.setRevisedBy(request.getRevisedBy());
-                gActionCodeDAO.updateSaveActionCode(record, false);
+            if ("I".equals(record.getRStatus())) {
+                String duplicateMessage = codeMaintenanceUtil.isDuplicateCodeFound(
+                        GActionCodes.class,
+                        "actionCode",
+                        request.getActionCode(),
+                        request.getBusinessUnit(),
+                        false,
+                        true
+                );
+                
+                if (duplicateMessage != null) {
+                    response.setMessage(duplicateMessage);
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                    return response;
+                }
             }
+            
+            if("A".equals(record.getRStatus())) {
+                record.setRStatus("I");
+            } else {
+                record.setRStatus("A");
+            }
+            record.setDateRevised(request.getDateRevised());
+            record.setRevisedBy(request.getRevisedBy());
+            gActionCodeDAO.updateSaveActionCode(record, false);
         } else {
             response.setMessage("ACTION_CODE_NOT_FOUND");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
