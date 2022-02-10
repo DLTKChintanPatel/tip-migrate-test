@@ -104,6 +104,8 @@
 				<textField pattern="M/d/yy">
 					<reportElement positionType="Float" x="170" y="9" width="90" height="39" uuid="624bf091-e823-4c4b-8994-173331913448">
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="net.sf.jasperreports.export.xls.auto.fit.row" value="true"/>
+						<property name="net.sf.jasperreports.export.xls.auto.fit.column" value="true"/>
 					</reportElement>
 					<box>
 						<bottomPen lineWidth="1.0"/>
@@ -169,7 +171,9 @@
 				<reportElement x="70" y="26" width="419" height="18" uuid="b04d3b61-7480-40e4-99c9-c1156682f2ed"/>
 			</rectangle>
 			<staticText>
-				<reportElement x="320" y="28" width="70" height="21" uuid="09acb3b7-5a2e-472e-b70e-fd62a67a7df9">
+				<reportElement x="320" y="27" width="70" height="21" uuid="09acb3b7-5a2e-472e-b70e-fd62a67a7df9">
+					<property name="net.sf.jasperreports.export.xls.auto.fit.row" value="true"/>
+					<property name="net.sf.jasperreports.export.xls.auto.fit.column" value="true"/>
 					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER}.intValue() == 1)]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Right">
@@ -178,7 +182,9 @@
 				<text><![CDATA[Group By: ]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement x="147" y="27" width="179" height="21" uuid="2de99bc0-8fd4-4271-a09c-cf257b421d58">
+				<reportElement x="147" y="27" width="173" height="21" uuid="2de99bc0-8fd4-4271-a09c-cf257b421d58">
+					<property name="net.sf.jasperreports.export.xls.auto.fit.row" value="true"/>
+					<property name="net.sf.jasperreports.export.xls.auto.fit.column" value="true"/>
 					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER}.intValue() == 1)]]></printWhenExpression>
 				</reportElement>
 				<textElement>
@@ -193,17 +199,19 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$P{reportHeader}]]></textFieldExpression>
 			</textField>
-			<staticText>
-				<reportElement x="85" y="27" width="65" height="22" uuid="a5c88cc8-2068-4241-8fcf-ec1746b9c8c3">
+			<textField textAdjust="StretchHeight">
+				<reportElement x="72" y="27" width="72" height="22" uuid="dc5887cf-bd16-4d2b-9dac-2593405f70fd">
+					<property name="net.sf.jasperreports.export.xls.auto.fit.row" value="true"/>
+					<property name="net.sf.jasperreports.export.xls.auto.fit.column" value="true"/>
 					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER}.intValue() == 1)]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Left">
 					<font size="12" isBold="true"/>
 				</textElement>
-				<text><![CDATA[Date Range: ]]></text>
-			</staticText>
+				<textFieldExpression><![CDATA["Date Range: "]]></textFieldExpression>
+			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="390" y="28" width="96" height="21" uuid="4894db92-1a44-4589-8e35-c3d7b3788ca2">
+				<reportElement x="390" y="27" width="96" height="21" uuid="4894db92-1a44-4589-8e35-c3d7b3788ca2">
 					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER}.intValue() == 1)]]></printWhenExpression>
 				</reportElement>
 				<textElement>
@@ -231,7 +239,10 @@
 				<textFieldExpression><![CDATA[$F{ncnumber}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" x="340" y="10" width="103" height="15" uuid="7a3c23c3-4313-4eb4-82c2-e2e069c120c8"/>
+				<reportElement positionType="Float" x="340" y="10" width="103" height="15" uuid="7a3c23c3-4313-4eb4-82c2-e2e069c120c8">
+					<property name="net.sf.jasperreports.export.xls.auto.fit.row" value="true"/>
+					<property name="net.sf.jasperreports.export.xls.auto.fit.column" value="true"/>
+				</reportElement>
 				<textElement textAlignment="Center">
 					<font size="11"/>
 				</textElement>
@@ -286,10 +297,10 @@
 		</band>
 	</pageFooter>
 	<summary>
-		<band height="136">
+		<band height="169">
 			<printWhenExpression><![CDATA[new Boolean($P{sqlString} != "" && $P{sqlString} != null)]]></printWhenExpression>
 			<rectangle>
-				<reportElement stretchType="RelativeToBandHeight" x="11" y="11" width="540" height="109" uuid="cdbc76ce-8b52-41a1-bddf-1dd47b2dda71"/>
+				<reportElement stretchType="RelativeToBandHeight" x="11" y="11" width="540" height="158" uuid="cdbc76ce-8b52-41a1-bddf-1dd47b2dda71"/>
 			</rectangle>
 			<staticText>
 				<reportElement x="11" y="11" width="68" height="19" uuid="18459a67-5bcd-4f17-b095-d48b4cbcbe41">
@@ -301,7 +312,7 @@
 				<text><![CDATA[Query]]></text>
 			</staticText>
 			<textField textAdjust="StretchHeight">
-				<reportElement x="11" y="27" width="540" height="93" uuid="e1e4f55a-e5d6-4147-a84d-c40c13a083af"/>
+				<reportElement x="11" y="31" width="540" height="138" uuid="e1e4f55a-e5d6-4147-a84d-c40c13a083af"/>
 				<textElement>
 					<font size="10"/>
 				</textElement>
