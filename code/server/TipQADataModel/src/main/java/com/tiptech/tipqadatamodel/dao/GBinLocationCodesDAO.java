@@ -1,4 +1,4 @@
-// LINT_TAG DA01FD57FB4CAFF6710DD0F5FE915673AD522052FC7801886978605F6D77145C
+// LINT_TAG 4F7D436F6956BE01B82A9636F1F152478023FBE07F85360B1D12EE7CB1336AB8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GBinLocationCodes;
@@ -37,14 +37,14 @@ public class GBinLocationCodesDAO extends BaseDAO{
         return binLocationCode;
     }
     
-    public List<GBinLocationCodes> getBinLocationList(String binLocation, List<String> businessUnitList) {
+    public GBinLocationCodes getBinLocation(String binLocation, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GBinLocationCodes.class);
         cr.add(Restrictions.eq("binLocationCode", binLocation));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
 
-        List<GBinLocationCodes> gBinLocationCodes = cr.list();
-        return gBinLocationCodes;
+        GBinLocationCodes gBinLocationCode = (GBinLocationCodes) cr.uniqueResult();
+        return gBinLocationCode;
     }
     
     public List<GBinLocationCodes> getBinLocationCodes(String binLocationCode, String binLocationCodeDesc, String RStatus, List<String> businessUnitList){
