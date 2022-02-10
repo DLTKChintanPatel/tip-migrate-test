@@ -1,4 +1,4 @@
-// LINT_TAG 73D7B72C1879870E71DC18248EE8C89F63655C97656CAF07165324CB7810B853
+// LINT_TAG 287212A5F055A551354AA5DFEFF4205849F7EA39413BE944CC858D9CB087830E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7957,47 +7957,32 @@ public class CommonCodeMaintService {
         return response;
     }
     
-    public boolean categoryUpdateOrSaveNeeded(GCategorySaveUpdateRequestDTO request, GCategorySaveUpdateResponseDTO response) {
-        boolean saveOrUpdateNeeded = true;
-        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
-        if (request.getgCategory().getGCategoryPk() == 0) {
-            GCategoryListRequestDTO gCategoryListRequestDTO = new GCategoryListRequestDTO();
-            gCategoryListRequestDTO.setCategory(request.getgCategory().getCategory());
-            List<GCategory> categoryList = gCategoryDAO.getGCategoryByCategory(request.getgCategory().getCategory(), businessUnitList);
-            if (!categoryList.isEmpty()) {
-                for (GCategory category : categoryList) {
-                    if(category.getBusinessUnit().equals(request.getBusinessUnit())) {
-                        response.setMessage("DUPLICATE_RECORD_IN_SAME_BU");
-                        saveOrUpdateNeeded = false;
-                        break;
-                    } else if ("A".equals(category.getRStatus())) {
-                        response.setMessage("DUPLICATE_RECORD_IN_OTHER_BU");
-                        saveOrUpdateNeeded = false;
-                        break;
-                    }
-                }
-            }
-        } else {
-            List<GCategory> activeCategoryList = gCategoryDAO.getGCategoryList(Arrays.asList(request.getgCategory().getCategory()), businessUnitList, "A");
-            if(!activeCategoryList.isEmpty() && request.getReactivating() == true) {
-                response.setMessage("DUPLICATE_ACTIVE_RECORD");
-                saveOrUpdateNeeded = false;
-            }
-        }
-        return saveOrUpdateNeeded;
-    }
-
-    public GCategorySaveUpdateResponseDTO saveUpdateGCategory(GCategorySaveUpdateRequestDTO request) {
+    public GCategorySaveUpdateResponseDTO saveUpdateGCategory(GCategorySaveUpdateRequestDTO request) throws NoSuchFieldException, IllegalAccessException {
         GCategorySaveUpdateResponseDTO response = new GCategorySaveUpdateResponseDTO();
-        
-        if (categoryUpdateOrSaveNeeded(request, response) == true) {
-            GCategory gCategory = request.getgCategory();
-            gCategory.setDateRevised(dateUtils.getCurrentUTCDate());
-            gCategory.setRevisedBy(userInfo.getLoginId());
-            gCategoryDAO.saveOrUpdate(gCategory);
-            response.setgCategory(gCategoryDAO.getGCategoryByCategory(gCategory.getCategory(), Arrays.asList(request.getBusinessUnit())).get(0));
+
+        if (request.getgCategory().getGCategoryPk() == 0 || request.getReactivating() == true) {
+            String duplicateMessage = codeMaintenanceUtil.isDuplicateCodeFound(
+                    GCategory.class,
+                    "category",
+                    request.getgCategory().getCategory(),
+                    request.getBusinessUnit(),
+                    request.getgCategory().getGCategoryPk() == 0 ? true : false,
+                    request.getReactivating()
+            );
+
+            if (duplicateMessage != null) {
+                response.setMessage(duplicateMessage);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
         }
-        
+
+        GCategory gCategory = request.getgCategory();
+        gCategory.setDateRevised(dateUtils.getCurrentUTCDate());
+        gCategory.setRevisedBy(userInfo.getLoginId());
+        gCategoryDAO.saveOrUpdate(gCategory);
+        response.setgCategory(gCategoryDAO.getGCategoryByCategory(gCategory.getCategory(), request.getBusinessUnit()));
+
         return response;
     }
 
