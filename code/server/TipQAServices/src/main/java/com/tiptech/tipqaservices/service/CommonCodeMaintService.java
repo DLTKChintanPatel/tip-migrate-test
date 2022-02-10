@@ -1,4 +1,4 @@
-// LINT_TAG BD0E702D276D03C3F4F47C993DCB43D87ECAA3BDBB77E2871A512B04C28AAA1A
+// LINT_TAG 70655DEAF327726139BCDDB46AAB94FF6BCB88358004E853761C693F4EA9B057
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1889,41 +1889,29 @@ public class CommonCodeMaintService {
         return response;
     }
     
-    public boolean apprRejectSaveOrUpdateNeeded(ApprRejectUpdateRequestDTO request, ApprRejectUpdateResponseDTO response) {
-        boolean saveOrUpdateNeeded = true;
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        List<GApprReject> apprRejectList = gApprRejectDAO.getApprReject(request.getApprReject().getApprRejectReason(), "", businessUnits);
-        if(!apprRejectList.isEmpty() && request.getIsNew() == true) {
-            for (GApprReject gApprReject : apprRejectList) {
-                if(gApprReject.getBusinessUnit().equals(request.getBusinessUnit())) {
-                    response.setMessage("DUPLICATE_RECORD_IN_SAME_BU");
-                    saveOrUpdateNeeded = false;
-                    break;
-                } else if ("A".equals(gApprReject.getrStatus())) {
-                    response.setMessage("DUPLICATE_RECORD_IN_OTHER_BU");
-                    saveOrUpdateNeeded = false;
-                    break;
-                }
-            }
-        } else if (!apprRejectList.isEmpty() && request.getReactivating() == true){
-            List<GApprReject> activeApprRejectList = gApprRejectDAO.getApprReject(request.getApprReject().getApprRejectReason(), "A", businessUnits);
-            if (!activeApprRejectList.isEmpty()) {
-                response.setMessage("DUPLICATE_ACTIVE_RECORD");
-                saveOrUpdateNeeded = false;
-            }
-        }
-        return saveOrUpdateNeeded;
-    }
-
     public ApprRejectUpdateResponseDTO updateSaveApprReject(ApprRejectUpdateRequestDTO request) throws Exception {
         ApprRejectUpdateResponseDTO response = new ApprRejectUpdateResponseDTO();
-        
-        if ((request.getIsNew() != true && request.getReactivating() != true) || apprRejectSaveOrUpdateNeeded(request, response) == true) {
-            request.getApprReject().setDateRevised(dateUtils.getCurrentUTCDate());
-            request.getApprReject().setRevisedBy(userInfo.getLoginId());
-            gApprRejectDAO.updateSaveApprReject(request.getApprReject(), request.getIsNew());
-            response.setApprReject(gApprRejectDAO.getApprReject(request.getApprReject().getApprRejectReason(), "", Arrays.asList(request.getBusinessUnit())).get(0));
+
+        if (request.getIsNew() == true || request.getReactivating() == true) {
+            String duplicateMessage = codeMaintenanceUtil.isDuplicateCodeFound(
+                    GApprReject.class,
+                    "apprRejectReason",
+                    request.getApprReject().getApprRejectReason(),
+                    request.getBusinessUnit(),
+                    request.getIsNew(),
+                    request.getReactivating()
+            );
+            
+            if (duplicateMessage != null) {
+                response.setMessage(duplicateMessage);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
         }
+        request.getApprReject().setDateRevised(dateUtils.getCurrentUTCDate());
+        request.getApprReject().setRevisedBy(userInfo.getLoginId());
+        gApprRejectDAO.updateSaveApprReject(request.getApprReject(), request.getIsNew());
+        response.setApprReject(gApprRejectDAO.getApprReject(request.getApprReject().getApprRejectReason(), request.getBusinessUnit()));
 
         return response;
     }

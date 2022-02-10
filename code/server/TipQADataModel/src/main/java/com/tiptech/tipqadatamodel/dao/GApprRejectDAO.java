@@ -1,4 +1,4 @@
-// LINT_TAG 7BC38498B688B43B9CD1B29D2ED80CF9053468F0CEF60AB39A876924312576A0
+// LINT_TAG BF37308D7C59E4FF7285616E2BE4CB90ADAFDB36ED61FBFDE063AD4F03CF0994
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -33,21 +33,18 @@ public class GApprRejectDAO extends BaseDAO {
     private SessionFactory sessionFactory;
 
     @Transactional
-    public List<GApprReject> getApprReject(String apprRejectReason, String rStatus, List<String> businessUnitList) {
-        return getApprReject(sessionFactory.getCurrentSession(), apprRejectReason, rStatus, businessUnitList);
+    public GApprReject getApprReject(String apprRejectReason, String businessUnit) {
+        return getApprReject(sessionFactory.getCurrentSession(), apprRejectReason, businessUnit);
     }
 
-    public List<GApprReject> getApprReject(Session session, String apprRejectReason, String rStatus, List<String> businessUnitList) {
+    public GApprReject getApprReject(Session session, String apprRejectReason, String businessUnit) {
         Criteria cr = session.createCriteria(GApprReject.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("apprRejectReason", apprRejectReason));
-        if(!StringHelper.isNullorEmpty(rStatus)){
-            cr.add(Restrictions.eq("rStatus", rStatus));
-        }
         cr.addOrder(Order.asc("gApprRejectPk"));
         cr.setMaxResults(1);
-        List<GApprReject> apprRejectList = cr.list();
-        return apprRejectList;
+        GApprReject apprReject = (GApprReject) cr.uniqueResult();
+        return apprReject;
     }
 
     @Transactional
