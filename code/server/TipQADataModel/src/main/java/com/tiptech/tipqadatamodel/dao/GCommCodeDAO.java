@@ -1,4 +1,4 @@
-// LINT_TAG BC0BC5AA1691227387982D0081E1FBE4018A9070834FD89E7697BA42D1EFE3F0
+// LINT_TAG 5CB031D6F02D016D46E65340ED075759F1FDCCBC0B7A09FB7A7F1F4F302DE6E5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -111,14 +111,13 @@ public class GCommCodeDAO extends BaseDAO {
         return result;
     }
 
-    public List<GCommCode> getActiveCommodityCodeList(String commodityCode, List<String> businessUnitList){
+    public GCommCode getCommodityCode(String commodityCode, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GCommCode.class);
         cr.add(Restrictions.eq("commRefNum", commodityCode));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        List<GCommCode> commCodes = cr.list();
-        return commCodes;
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        GCommCode commCode = (GCommCode) cr.uniqueResult();
+        return commCode;
     }
     
     public List<CommCodeLoginIdRelationDTO> getCommodityCodeToLoginIdRelationRecords(
