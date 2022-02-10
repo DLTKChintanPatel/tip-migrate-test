@@ -1,4 +1,4 @@
-// LINT_TAG 47C1145B4D5917E42466E7350E337B8BADD43C4C3880B418482AE95BB066A391
+// LINT_TAG C0A5B0A7626C7E35A0E652F73818BE01E6F5380BB127022E61049F193EBD010
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2047,14 +2047,30 @@ public class CommonCodeMaintService {
 
     public DefectLocationUpdateResponseDTO updateSaveDefectLocation(DefectLocationUpdateRequestDTO request) throws Exception {
         DefectLocationUpdateResponseDTO response = new DefectLocationUpdateResponseDTO();
-        if((!request.isIsNew() && !request.isReactivating()) || defectLocationSaveOrUpdateNeeded(request, response) ) {
-            if(request.getDefectRecord() != null) {
-                request.getDefectRecord().setDateRevised(dateUtils.getCurrentUTCDate());
-                request.getDefectRecord().setRevisedBy(userInfo.getLoginId());
+
+        if (request.isIsNew() == true || request.isReactivating() == true) {
+            String duplicateMessage = codeMaintenanceUtil.isDuplicateCodeFound(
+                    GDefectLocation.class,
+                    "defectLocation",
+                    request.getDefectRecord().getDefectLocation(),
+                    request.getBusinessUnit(),
+                    request.isIsNew(),
+                    request.isReactivating()
+            );
+
+            if (duplicateMessage != null) {
+                response.setMessage(duplicateMessage);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
             }
-            defectLocationDAO.updateSaveDefectLocation(request.getDefectRecord(), request.isIsNew());
-            response.setDefectRecord(defectLocationDAO.getDefectLocation(request.getBusinessUnit(), request.getDefectRecord().getDefectLocation()));
         }
+        if(request.getDefectRecord() != null) {
+            request.getDefectRecord().setDateRevised(dateUtils.getCurrentUTCDate());
+            request.getDefectRecord().setRevisedBy(userInfo.getLoginId());
+        }
+        defectLocationDAO.updateSaveDefectLocation(request.getDefectRecord(), request.isIsNew());
+        response.setDefectRecord(defectLocationDAO.getDefectLocation(request.getBusinessUnit(), request.getDefectRecord().getDefectLocation()));
+        
         return response;
     }
 
