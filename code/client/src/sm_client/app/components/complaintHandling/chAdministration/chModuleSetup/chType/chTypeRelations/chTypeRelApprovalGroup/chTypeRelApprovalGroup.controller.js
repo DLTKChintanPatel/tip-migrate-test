@@ -1,4 +1,4 @@
-// LINT_TAG 7ADA0736653F27EF09357F625BF01FC22A32EF9B7DD7329E299601D66450B2B8
+// LINT_TAG F794A0EAFFAB8FB63FAE34E2D322FA558A8AA093B819A6E1CB724554439E90DD
 'use strict';
 import $log from 'hlog';
 import ChTypeController from '../../chType.controller';
@@ -43,7 +43,7 @@ class ChTypeRelApprovalGroupController extends ChTypeController {
     }
 
     setRelationTabAccess() {
-        if (this.userData.menuAccessMap.CHfrmChType506 && this.userData.menuAccessMap.CHfrmChType506.accessType == 'E' && !this.domain.showHistory && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
+        if (this.userData.menuAccessMap.CHfrmChType506 && this.userData.menuAccessMap.CHfrmChType506.accessType == 'E' && !this.domain.showHistory) {
             this.relationIsScreenReadOnly = false;
         } else {
             this.relationIsScreenReadOnly = true;
@@ -55,7 +55,7 @@ class ChTypeRelApprovalGroupController extends ChTypeController {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.chType) {
             let params = {
                 "chType":       this.domain.currentSelectedRecord.chType,
-                "businessUnit": this.domain.currentSelectedRecord.businessUnit
+                "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit
             };
 
             this.chTypeRelApprovalGroupService.getChTypeToApprovalGroupList(params).then(data => {
@@ -174,7 +174,8 @@ class ChTypeRelApprovalGroupController extends ChTypeController {
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value ? e.value.toUpperCase() : '');
                                     self.domain.relationDataEdited = true;
-                                }
+                                },
+                                "maxLength": 8
                             });
                         if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
                             let template = "";

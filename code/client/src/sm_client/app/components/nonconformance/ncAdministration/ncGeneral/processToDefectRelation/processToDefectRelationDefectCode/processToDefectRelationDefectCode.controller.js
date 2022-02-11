@@ -1,4 +1,4 @@
-// LINT_TAG F907BE1AAADBBC9C91BE1DDA5DC16DE8A154D5406522AF0C9825BE90424A1BEC
+// LINT_TAG D9AE6ABEC9F4E129E28565E4AA0C7CCC527F201ED2D613F3ADFA6339428397F4
 'use strict';
 import $log from 'hlog';
 import processToDefectRelationController from '../processToDefectRelation.controller';
@@ -192,7 +192,7 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
         }
 
         this.relationDataEdited = false;
-        this.domain.recordEdited = true;
+        this.domain.recordEdited = false;
         this.relationNewRecord = false;
     }
 
@@ -374,7 +374,7 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
             this.LocationGridkey.defLongDesc = data[0].defLongDesc;
             this.LocationGridkey.whoModified = this.userData.loginId;
             this.LocationGridkey.dateModified = this.getCurrentDate();
-            this.LocationGridkey.businessUnit = data[0].businessUnit;
+            this.LocationGridkey.businessUnit = this.userData.businessUnit;
             this.LocationGridkey.origBusinessUnit = data[0].businessUnit;
             this.relationDataEdited = true;
             this.domain.recordEdited = true;
@@ -417,7 +417,7 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
                         "defectCode":            data[i].defectCode,
                         "whoModified":           this.userData.loginId,
                         "dateModified":          this.getCurrentDate(),
-                        "businessUnit":          data[i].businessUnit,
+                        "businessUnit":          this.userData.businessUnit,
                         "origBusinessUnit":      data[i].businessUnit,
                     };
                     params.gProcessToDefectRel.push(ContractLocationRel);
@@ -463,6 +463,8 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
                         this.relationDataEdited = false;
                         this.relationNewRecord = false;
                         this.multiSelectDefectFindForm = false;
+                    } else {
+                        this.domain.recordEdited = false;
                     }
                     this.processToDefectRelationGridData = result.data.processDefectData;
                     getGridInstance(this.gridListContainer).refresh();

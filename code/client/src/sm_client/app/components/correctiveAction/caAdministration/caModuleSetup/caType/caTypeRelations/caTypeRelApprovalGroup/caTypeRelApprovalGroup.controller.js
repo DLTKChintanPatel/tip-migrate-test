@@ -1,4 +1,4 @@
-// LINT_TAG E320B072D8E858E3DDB88CF0729A5A49B249A5308D4923B8DD874E862FAAA025
+// LINT_TAG D59FB251F13AD581E9AD11833D3B71378D3DC81C465605AF82FE200BE0E398EB
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -46,7 +46,7 @@ class CaTypeRelApprovalGroupController extends CaTypeController {
 
     setEditingAccess() {
         if (this.userData.menuAccessMap.CAtsApprovalGroupRelations182 && this.userData.menuAccessMap.CAtsApprovalGroupRelations182.accessType == 'E') {
-            if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit) {
+            if (this.domain.currentSelectedRecord) {
                 this.relationIsScreenReadOnly = this.domain.showHistory;
             } else {
                 this.relationIsScreenReadOnly = true;
@@ -61,7 +61,7 @@ class CaTypeRelApprovalGroupController extends CaTypeController {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
             let params = {
                 "type":         this.domain.currentSelectedRecord.type,
-                "businessUnit": this.domain.currentSelectedRecord.businessUnit
+                "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit
             };
 
             this.caTypeRelApprovalGroupService.getCaTypeApprGroupRelList(params).then(data => {
@@ -193,9 +193,10 @@ class CaTypeRelApprovalGroupController extends CaTypeController {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
                                     self.domain.relationDataEdited = true;
-                                }
+                                },
+                                "maxLength": 8
                             });
                         if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
                             let template = "";
