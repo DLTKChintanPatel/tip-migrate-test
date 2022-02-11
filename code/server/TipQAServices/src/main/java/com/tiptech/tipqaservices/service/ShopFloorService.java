@@ -1,4 +1,4 @@
-// LINT_TAG 244831FF3EA6509365EBD42197536887023DAFEE18B169DCE1658F996C47A25E
+// LINT_TAG E2D745A005746A18FAEBFE911908342C13B16373C1BB9CA388ECC1057206D618
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3883,8 +3883,17 @@ public class ShopFloorService {
 
         boolean allOperationsComplete = true;
         boolean performMrbUpload = true;
+        boolean isUsingDeltekInterface = interfaceService.isMrpTypePresent(userInfo.getBusinessUnit(), EnumTypes.MRP_TYPE.DELTEK);
+        boolean hasIncompleteNonHostOperationForSameStepOrderAsOfReq = false;
+        if (isUsingDeltekInterface) {
+            hasIncompleteNonHostOperationForSameStepOrderAsOfReq = operationList.stream().anyMatch(operation -> operation.getStepOrder() == request.getCurrentWoOperationStep().getStepOrder()
+                    && "F".equals(operation.getFromHost()) && !"C".equals(operation.getOperationStatus()));
+        }
+
         UpdateWorkOrderOperationStepsRequestDTO mrpObject = new UpdateWorkOrderOperationStepsRequestDTO();
         for(WorkOrderOperationsResponseDTO operation : operationList){
+            boolean isSameStepOrderAsOfRequest = operation.getStepOrder() == request.getCurrentWoOperationStep().getStepOrder();
+            boolean isSameSubStepOrderAsOfRequest = operation.getStepOrderSub() == request.getCurrentWoOperationStep().getStepOrderSub();
             if(!operation.getOperationStatus().equals("C")) {
                 if ("Y".equals(operation.getAltOperation()) && operation.getAlternateGrp() == null) {
                     //consider it as complete
@@ -3895,7 +3904,7 @@ public class ShopFloorService {
                     //break;
                 }
             }
-            if(operation.getStepOrder() == request.getCurrentWoOperationStep().getStepOrder() && operation.getStepOrderSub() == request.getCurrentWoOperationStep().getStepOrderSub()){
+            if(isSameStepOrderAsOfRequest && isSameSubStepOrderAsOfRequest){
                 //if(operation.getQtyMfg() == operation.getWorkOrderQty()){
                 if(operation.getQtyMfg().compareTo(operation.getWorkOrderQty()) == 0){
                     response.setIsStepComplete(true);
@@ -3921,30 +3930,19 @@ public class ShopFloorService {
 //                    && !operation.getOperationStatus().equals("C")){
 //                performMrbUpload = false;
 //            }
-            if(operation.getFromHost().equals("T") && operation.getStepOrder() == request.getCurrentWoOperationStep().getStepOrder() && lastSubStep && ("N".equals(operation.getLaunchExternalType()) || "P".equals(operation.getLaunchExternalType())) && ((request.isSerializedWorkOrder() && !request.getSerialNumbers().isEmpty()) || !request.isSerializedWorkOrder())){
-                mrpObject.setWorkOrder(operation.getWorkOrder());
-                mrpObject.setOperationCode(operation.getOperationCode());
-                mrpObject.setOperationStatus(operation.getOperationStatus());
-                mrpObject.setWhoModifiedStep(operation.getWhoModifiedStep());
-                mrpObject.setStepOrder(operation.getStepOrder());
-                mrpObject.setStepOrderSub(operation.getStepOrderSub());
-                mrpObject.setBusinessUnit(operation.getBusinessUnit());
-                mrpObject.setRouteRev(operation.getRouteRev());
-               // mrpObject.setMfgQty(operation.getQtyMfg().longValue());
-                mrpObject.setMfgQty(request.getWorkOrderOperationStep().getMfgQty() - request.getCurrentWoOperationStep().getQtyMfg().longValue() );
-                mrpObject.setPartNumber(request.getWorkOrderOperationStep().getPartNumber());
-                mrpObject.setPartRevision(request.getWorkOrderOperationStep().getPartRevision());
-                mrpObject.setDateCodeQuantity(request.getWorkOrderOperationStep().getDateCodeQuantity());
-                mrpObject.setHostOrganization(request.getWorkOrderOperationStep().getHostOrganization());
-                mrpObject.setStoredUID(request.getWorkOrderOperationStep().getStoredUID());
-                mrpObject.setConcatenatedUID(request.getWorkOrderOperationStep().getConcatenatedUID());
-                mrpObject.setHeatCode(request.getWorkOrderOperationStep().getHeatCode());
-                mrpObject.setDateCode(request.getWorkOrderOperationStep().getDateCode());
-                mrpObject.setLotCode(request.getWorkOrderOperationStep().getLotCode());
-                mrpObject.setTraceCode(request.getWorkOrderOperationStep().getTraceCode());
-                mrpObject.setOverrideBy(request.getWorkOrderOperationStep().getOverrideBy());
-                mrpObject.setOverrideComment(request.getWorkOrderOperationStep().getOverrideComment());
-                mrpObject.setOverrideAttachmentGrp(request.getWorkOrderOperationStep().getOverrideAttachmentGrp());
+
+            if (checkCommonEligibilityToPerformMrbUpload(operation) && isSameStepOrderAsOfRequest
+                    && lastSubStep && !isUsingDeltekInterface && hasSerialsOrNonSerializedWo(request.getSerialNumbers(), request.isSerializedWorkOrder())) {
+                setMrpObject(mrpObject, operation, request);
+            } else if (isUsingDeltekInterface && isSameStepOrderAsOfRequest && isSameSubStepOrderAsOfRequest) {
+                if (checkCommonEligibilityToPerformMrbUpload(operation)
+                        && (operation.getStepOrderSub() == 1 || !hasIncompleteNonHostOperationForSameStepOrderAsOfReq)
+                        && hasSerialsOrNonSerializedWo(request.getSerialNumbers(), request.isSerializedWorkOrder())) {
+                    setMrpObject(mrpObject, operation, request);
+                } else if ("F".equals(operation.getFromHost())
+                        && !hasIncompleteNonHostOperationForSameStepOrderAsOfReq) {
+                    processPerviouslySuppressedStepsToPerformMrbUpload(request, operationList);
+                }
             }
 //            if(operation.getStepOrder() == request.getCurrentWoOperationStep().getStepOrder() && !operation.getOperationStatus().equals("C")) {
 //                performMrbUpload = false;
@@ -7784,6 +7782,66 @@ public class ShopFloorService {
         }
     }
 
+    private void setMrpObject(UpdateWorkOrderOperationStepsRequestDTO mrpObject,
+                              WorkOrderOperationsResponseDTO operation, WoOperationStepCompletionQtyUpdateRequestDTO request) {
+        mrpObject.setWorkOrder(operation.getWorkOrder());
+        mrpObject.setOperationCode(operation.getOperationCode());
+        mrpObject.setOperationStatus(operation.getOperationStatus());
+        mrpObject.setWhoModifiedStep(operation.getWhoModifiedStep());
+        mrpObject.setStepOrder(operation.getStepOrder());
+        mrpObject.setStepOrderSub(operation.getStepOrderSub());
+        mrpObject.setBusinessUnit(operation.getBusinessUnit());
+        mrpObject.setRouteRev(operation.getRouteRev());
+        // mrpObject.setMfgQty(operation.getQtyMfg().longValue());
+        mrpObject.setMfgQty(request.getWorkOrderOperationStep().getMfgQty() - request.getCurrentWoOperationStep().getQtyMfg().longValue() );
+        mrpObject.setPartNumber(request.getWorkOrderOperationStep().getPartNumber());
+        mrpObject.setPartRevision(request.getWorkOrderOperationStep().getPartRevision());
+        mrpObject.setDateCodeQuantity(request.getWorkOrderOperationStep().getDateCodeQuantity());
+        mrpObject.setHostOrganization(request.getWorkOrderOperationStep().getHostOrganization());
+        mrpObject.setStoredUID(request.getWorkOrderOperationStep().getStoredUID());
+        mrpObject.setConcatenatedUID(request.getWorkOrderOperationStep().getConcatenatedUID());
+        mrpObject.setHeatCode(request.getWorkOrderOperationStep().getHeatCode());
+        mrpObject.setDateCode(request.getWorkOrderOperationStep().getDateCode());
+        mrpObject.setLotCode(request.getWorkOrderOperationStep().getLotCode());
+        mrpObject.setTraceCode(request.getWorkOrderOperationStep().getTraceCode());
+        mrpObject.setOverrideBy(request.getWorkOrderOperationStep().getOverrideBy());
+        mrpObject.setOverrideComment(request.getWorkOrderOperationStep().getOverrideComment());
+        mrpObject.setOverrideAttachmentGrp(request.getWorkOrderOperationStep().getOverrideAttachmentGrp());
+    }
+
+    private boolean checkCommonEligibilityToPerformMrbUpload(WorkOrderOperationsResponseDTO operation) {
+        return "T".equals(operation.getFromHost()) && ("N".equals(operation.getLaunchExternalType()) || "P".equals(operation.getLaunchExternalType()));
+    }
+
+    private boolean hasSerialsOrNonSerializedWo(List<String> serialNumbers, boolean isSerializedWo) {
+        return !serialNumbers.isEmpty() || !isSerializedWo;
+    }
+
+    private void processPerviouslySuppressedStepsToPerformMrbUpload(WoOperationStepCompletionQtyUpdateRequestDTO request,
+                                                                    List <WorkOrderOperationsResponseDTO> operationList) throws Exception {
+        for (WorkOrderOperationsResponseDTO operation : operationList) {
+            boolean isSameStepOrderAsOfRequest = operation.getStepOrder() == request.getCurrentWoOperationStep().getStepOrder();
+            if (checkCommonEligibilityToPerformMrbUpload(operation)
+                    && isSameStepOrderAsOfRequest
+                    && operation.getStepOrderSub() > 1 && "C".equals(operation.getOperationStatus()) ) {
+                UpdateWorkOrderOperationStepsRequestDTO mrpObject = new UpdateWorkOrderOperationStepsRequestDTO();
+                List<String> serialNumbers = new ArrayList<>();
+                if (request.isSerializedWorkOrder()) {
+                    List<SnTransHist> transactionList = shopFloorDAO.getSnTransHistListForAOpStep(operation.getWorkOrder(), operation.getOperationCode(),
+                            operation.getStepOrder(), operation.getStepOrderSub(), userInfo.getBusinessUnit());
+                    serialNumbers = transactionList.stream()
+                            .map(SnTransHist::getSerialnum)
+                            .filter(serialNum -> !isNullorEmpty(serialNum))
+                            .distinct().collect(Collectors.toList());
+                }
+                if (hasSerialsOrNonSerializedWo(serialNumbers, request.isSerializedWorkOrder())) {
+                    setMrpObject(mrpObject, operation, request);
+                    doMrbUploadCreate(mrpObject, serialNumbers);
+                }
+            }
+        }
+    }
+    
     public ActionItemSaveUpdateResponseDTO saveOrUpdateActionItem(ActionItemSaveUpdateRequestDTO request) throws Exception {
         ActionItemSaveUpdateResponseDTO response = new ActionItemSaveUpdateResponseDTO();
         ActionItem actionItem = request.getActionItem();

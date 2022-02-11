@@ -1,4 +1,4 @@
-// LINT_TAG 2109FA91F50A3A90674C203D60EBC2CA0E80FD9A76454D1D6289F7F6EC868258
+// LINT_TAG B503F0A75FC3F45A26B0F4A56AF9A8239B15895AE8FD57983BE4D6EE146C0786
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2804,6 +2804,25 @@ public class CorrectiveActionDAO extends BaseDAO {
         Criteria cr = session.createCriteria(GCaCode.class);
         cr.add(Restrictions.eq("correctCode", correctCode));
         cr.add(Restrictions.in("businessUnit", buList));
+        GCaCode gCaCode = (GCaCode) cr.uniqueResult();
+        return gCaCode;
+    }
+
+    public GCaCode getCaCodeDataByModuleName(String correctCode, List<String> buList, String moduleType) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GCaCode.class);
+        cr.add(Restrictions.eq("correctCode", correctCode));
+        cr.add(Restrictions.in("businessUnit", buList));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        if(!isNullorEmpty(moduleType)) {
+            switch (moduleType) {
+                case "CA":
+                    cr.add(Restrictions.eq("caTrace", "T"));
+                    break;
+                default:
+                    break;
+            }
+        }
         GCaCode gCaCode = (GCaCode) cr.uniqueResult();
         return gCaCode;
     }

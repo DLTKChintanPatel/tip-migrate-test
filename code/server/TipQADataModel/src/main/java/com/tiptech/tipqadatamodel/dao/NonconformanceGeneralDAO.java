@@ -1,4 +1,4 @@
-// LINT_TAG 2B1140184265479D61660F83B592E7A471A55BD750B66727E79252D8EF28E6B5
+// LINT_TAG ED5F5EE18DDFDCE7F7F22AD1534267274713367965B4DA0D286837F3466F5A5A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAgeHours;
@@ -132,6 +132,15 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         return contractLocationData;
     }
 
+    public GLocationCodes getActiveLocationCodeData(Session session, String locateCode, List<String> businessUnits) {
+        Criteria cr = session.createCriteria(GLocationCodes.class);
+        cr.add(Restrictions.eq("locateCode", locateCode));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        GLocationCodes contractLocationData = (GLocationCodes) cr.uniqueResult();
+        return contractLocationData;
+    }
+
     public Boolean deleteContractLocationData(Long gContractLocationRelPk) {
         Session session = sessionFactory.getCurrentSession();
 
@@ -185,6 +194,15 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         Criteria cr = session.createCriteria(GProgramCode.class);
         cr.add(Restrictions.eq("programCode", programCode));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
+        GProgramCode programData = (GProgramCode) cr.uniqueResult();
+        return programData;
+    }
+
+    public GProgramCode getActiveProgramCodeData(Session session, String programCode, List<String> businessUnits) {
+        Criteria cr = session.createCriteria(GProgramCode.class);
+        cr.add(Restrictions.eq("programCode", programCode));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("RStatus", "A"));
         GProgramCode programData = (GProgramCode) cr.uniqueResult();
         return programData;
     }
@@ -297,6 +315,15 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         Criteria cr = session.createCriteria(GDefectCodes.class);
         cr.add(Restrictions.eq("defectCode", defectCode));
         cr.add(Restrictions.in("businessUnit", businessUnit));
+        GDefectCodes gDefectCodes = (GDefectCodes) cr.uniqueResult();
+        return gDefectCodes;
+    }
+
+    public GDefectCodes getActiveDefectCodeData(Session session, String defectCode, List<String> businessUnits) {
+        Criteria cr = session.createCriteria(GDefectCodes.class);
+        cr.add(Restrictions.eq("defectCode", defectCode));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("RStatus", "A"));
         GDefectCodes gDefectCodes = (GDefectCodes) cr.uniqueResult();
         return gDefectCodes;
     }
@@ -551,6 +578,15 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         return defectFactoryData;
     }
 
+    public GFactoryCode getActiveFactoryCodeData(Session session, String factoryCode, List<String> businessUnits) {
+        Criteria cr = session.createCriteria(GFactoryCode.class);
+        cr.add(Restrictions.eq("factoryCode", factoryCode));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        GFactoryCode defectFactoryData = (GFactoryCode) cr.uniqueResult();
+        return defectFactoryData;
+    }
+
     public Boolean deleteDefectToFactoryCode(Long getGFctryDfctRelPk) {
         Session session = sessionFactory.getCurrentSession();
 
@@ -663,6 +699,15 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         return factoryDefectData;
     }
 
+    public GDefectCodes getActiveDefectData(Session session, String defectCode, List<String> businessUnits) {
+        Criteria cr = session.createCriteria(GDefectCodes.class);
+        cr.add(Restrictions.eq("defectCode", defectCode));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        GDefectCodes factoryDefectData = (GDefectCodes) cr.uniqueResult();
+        return factoryDefectData;
+    }
+
     public List<GFactoryOperationRel> getFactoryOperationData(String factoryCode, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GFactoryOperationRel.class);
@@ -685,6 +730,17 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         cr.add(Restrictions.eq("planNumber", 0L));
         cr.add(Restrictions.eq("planRevision", 0L));
         cr.add(Restrictions.in("businessUnit", businessUnit));
+        GOperation factoryOperationData = (GOperation) cr.uniqueResult();
+        return factoryOperationData;
+    }
+
+    public GOperation getActiveOperationCodeData(Session session, String operationCode, List<String> businessUnits) {
+        Criteria cr = session.createCriteria(GOperation.class);
+        cr.add(Restrictions.eq("operationCode", operationCode));
+        cr.add(Restrictions.eq("planNumber", 0L));
+        cr.add(Restrictions.eq("planRevision", 0L));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("RStatus", "A"));
         GOperation factoryOperationData = (GOperation) cr.uniqueResult();
         return factoryOperationData;
     }
@@ -907,6 +963,15 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         Criteria cr = session.createCriteria(GProject.class);
         cr.add(Restrictions.eq("project", project));
         cr.add(Restrictions.in("businessUnit", businessUnit));
+        GProject projectData = (GProject) cr.uniqueResult();
+        return projectData;
+    }
+
+    public GProject getActiveProjectCodeData(Session session, String project, List<String> businessUnits) {
+        Criteria cr = session.createCriteria(GProject.class);
+        cr.add(Restrictions.eq("project", project));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("rStatus", "A"));
         GProject projectData = (GProject) cr.uniqueResult();
         return projectData;
     }
@@ -1206,10 +1271,20 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         return dispCommentData;
     }
 
-    public List<NcStdDspToFct> validateFactoryDspData(Session session, String factoryCode, long uniquesn, long ncStdDspToFctPk, List<String> businessUnits) {
+    public GStandardDisp getActiveDispCommentDataByShortDesc(Session session, String shortDesc, List<String> businessUnits) {
+        Criteria cr = session.createCriteria(GStandardDisp.class);
+        cr.add(Restrictions.eq("shortDesc", shortDesc));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        GStandardDisp dispCommentData = (GStandardDisp) cr.uniqueResult();
+        return dispCommentData;
+    }
+
+    public List<NcStdDspToFct> validateFactoryDspData(Session session, String factoryCode, long uniquesn, long ncStdDspToFctPk, String businessUnit, String origBusinessUnit) {
         Criteria cr = session.createCriteria(NcStdDspToFct.class);
         cr.add(Restrictions.eq("factoryCode", factoryCode));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("origBusinessUnit", origBusinessUnit));
         cr.add(Restrictions.eq("uniquesn", uniquesn));
         cr.add(Restrictions.ne("ncStdDspToFctPk", ncStdDspToFctPk));
         List<NcStdDspToFct> result = cr.list();
