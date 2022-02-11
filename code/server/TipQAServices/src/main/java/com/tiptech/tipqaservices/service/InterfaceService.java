@@ -1,4 +1,4 @@
-// LINT_TAG DE1CA39EC65A79666884F625C69DCDC4E367D0FC006EBB7DBBFC5889B6678E0E
+// LINT_TAG 307EA2DE198554AE0C36A98619922636FB09F4A18F2368C68DF884BC866D6EFF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -300,12 +300,13 @@ public class InterfaceService {
             if (dbConnUrl.toLowerCase().contains("oracle")) {
                 Class.forName("oracle.jdbc.driver.OracleDriver");
                 foundDriver = true;
-            }
-            else if (dbConnUrl.toLowerCase().contains("sqlserver")) {
+            } else if (dbConnUrl.toLowerCase().contains("sqlserver")) {
                 Class.forName("com.microsoft.sqlserver.jdbc.SQLServerDriver");
                 foundDriver = true;
-            }
-            else {
+            } else if (dbConnUrl.toLowerCase().contains("ddhybrid")) {
+                Class.forName("com.ddtek.jdbc.ddhybrid.DDHybridDriver");
+                foundDriver = true;
+            } else {
                 logger.error("Unsupported database. DB Connection Url : " + dbConnUrl);
             }
             if (foundDriver) {
