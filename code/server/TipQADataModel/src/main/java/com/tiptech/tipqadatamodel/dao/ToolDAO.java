@@ -1,4 +1,4 @@
-// LINT_TAG 441E49EFE59909584002C2E426AFB894F8D5B55FBC179DC4B17EF4FE5DCA8AA
+// LINT_TAG 46EEEEE2CB77BD890D69396BD2581720B891607D038E70B0D551A36D97A7A206
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GtIntervalResult;
@@ -405,6 +405,14 @@ public class ToolDAO extends BaseDAO {
         
         List<GtStatus> gtStatuses = cr.list();
         return gtStatuses;     
+    }
+
+
+    public List<GtStatus> getGtStatuses(String businessUnit, List<String> gtStatusCodes) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.IN, "gtStatusCode", gtStatusCodes));
+        return queryList(GtStatus.class, conditions);
     }
 
     // This method returns the list of GT Tool Criticalities for the drop-down in Asset Management screens.

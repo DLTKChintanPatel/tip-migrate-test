@@ -1,4 +1,4 @@
-// LINT_TAG A9C1F0D42327013ADA918B568B24280B2C905152D7DFD4B7CC0C437B9C9FA835
+// LINT_TAG A5632F3CE8A0DE14FA8B3AD0444FDBE49689874395025CBAE9F7739DB8D6B617
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -43,6 +43,15 @@ public class NcProcessReportDAO extends BaseDAO {
     }
 
     public NcProcessReport getNcProcessReportRecordData(Session session, String ncRptType, String businessUnit) {
+        Criteria cr = session.createCriteria(NcProcessReport.class);
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("ncRptType", ncRptType));
+
+        NcProcessReport ncProcessReportRecord = (NcProcessReport) cr.uniqueResult();
+        return ncProcessReportRecord;
+    }
+
+    public NcProcessReport getNcProcessReportRecordData(Session session, String ncRptType, List<String> businessUnit) {
         Criteria cr = session.createCriteria(NcProcessReport.class);
         cr.add(Restrictions.in("businessUnit", businessUnit));
         cr.add(Restrictions.eq("ncRptType", ncRptType));

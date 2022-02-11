@@ -123,7 +123,10 @@
 					<textFieldExpression><![CDATA["Status"]]></textFieldExpression>
 				</textField>
 				<textField>
-					<reportElement positionType="Float" x="-4" y="40" width="69" height="20" uuid="45296151-26aa-4e5b-9892-964a5a3f984a"/>
+					<reportElement positionType="Float" x="-4" y="40" width="69" height="20" uuid="45296151-26aa-4e5b-9892-964a5a3f984a">
+						<property name="net.sf.jasperreports.export.xls.auto.fit.row" value="true"/>
+						<property name="net.sf.jasperreports.export.xls.auto.fit.column" value="true"/>
+					</reportElement>
 					<box>
 						<bottomPen lineWidth="1.0"/>
 					</box>
@@ -134,6 +137,8 @@
 				</textField>
 				<textField pattern="M/d/yy">
 					<reportElement positionType="Float" x="135" y="30" width="90" height="29" uuid="624bf091-e823-4c4b-8994-173331913448">
+						<property name="net.sf.jasperreports.export.xls.auto.fit.row" value="true"/>
+						<property name="net.sf.jasperreports.export.xls.auto.fit.column" value="true"/>
 						<property name="com.jaspersoft.studio.unit.y" value="px"/>
 						<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					</reportElement>
@@ -192,7 +197,9 @@
 				<reportElement x="70" y="26" width="419" height="18" uuid="b04d3b61-7480-40e4-99c9-c1156682f2ed"/>
 			</rectangle>
 			<staticText>
-				<reportElement x="326" y="27" width="70" height="22" uuid="09acb3b7-5a2e-472e-b70e-fd62a67a7df9">
+				<reportElement x="326" y="26" width="70" height="22" uuid="09acb3b7-5a2e-472e-b70e-fd62a67a7df9">
+					<property name="net.sf.jasperreports.export.xls.auto.fit.row" value="true"/>
+					<property name="net.sf.jasperreports.export.xls.auto.fit.column" value="true"/>
 					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1)]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Right">
@@ -201,7 +208,9 @@
 				<text><![CDATA[Group By: ]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement x="148" y="26" width="180" height="22" uuid="2de99bc0-8fd4-4271-a09c-cf257b421d58">
+				<reportElement x="150" y="26" width="176" height="22" uuid="2de99bc0-8fd4-4271-a09c-cf257b421d58">
+					<property name="net.sf.jasperreports.export.xls.auto.fit.row" value="true"/>
+					<property name="net.sf.jasperreports.export.xls.auto.fit.column" value="true"/>
 					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1)]]></printWhenExpression>
 				</reportElement>
 				<textElement>
@@ -217,7 +226,9 @@
 				<textFieldExpression><![CDATA[$P{reportHeader}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="78" y="27" width="78" height="23" uuid="a5c88cc8-2068-4241-8fcf-ec1746b9c8c3">
+				<reportElement x="72" y="26" width="78" height="23" uuid="a5c88cc8-2068-4241-8fcf-ec1746b9c8c3">
+					<property name="net.sf.jasperreports.export.xls.auto.fit.row" value="true"/>
+					<property name="net.sf.jasperreports.export.xls.auto.fit.column" value="true"/>
 					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1)]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Left">
@@ -226,7 +237,7 @@
 				<text><![CDATA[Date Range: ]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement x="396" y="27" width="96" height="22" uuid="4894db92-1a44-4589-8e35-c3d7b3788ca2">
+				<reportElement x="396" y="26" width="96" height="22" uuid="4894db92-1a44-4589-8e35-c3d7b3788ca2">
 					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1)]]></printWhenExpression>
 				</reportElement>
 				<textElement>
@@ -404,7 +415,10 @@
 				<text><![CDATA[Query]]></text>
 			</staticText>
 			<textField textAdjust="StretchHeight">
-				<reportElement stretchType="RelativeToTallestObject" x="6" y="27" width="548" height="29" uuid="e1e4f55a-e5d6-4147-a84d-c40c13a083af"/>
+				<reportElement stretchType="RelativeToTallestObject" x="6" y="27" width="548" height="29" uuid="e1e4f55a-e5d6-4147-a84d-c40c13a083af">
+					<property name="net.sf.jasperreports.export.xls.auto.fit.row" value="true"/>
+					<property name="net.sf.jasperreports.export.xls.auto.fit.column" value="true"/>
+				</reportElement>
 				<textElement textAlignment="Left">
 					<font size="10"/>
 				</textElement>

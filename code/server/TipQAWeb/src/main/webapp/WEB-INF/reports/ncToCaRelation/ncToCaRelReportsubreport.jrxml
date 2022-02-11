@@ -19,7 +19,10 @@
 				<textFieldExpression><![CDATA["CA Summary"]]></textFieldExpression>
 			</textField>
 			<textField pattern="M/d/yy">
-				<reportElement positionType="Float" x="261" y="31" width="47" height="36" uuid="f9b23940-a769-4a21-9c55-598018b2e18e"/>
+				<reportElement positionType="Float" x="261" y="31" width="47" height="36" uuid="f9b23940-a769-4a21-9c55-598018b2e18e">
+					<property name="net.sf.jasperreports.export.xls.auto.fit.row" value="true"/>
+					<property name="net.sf.jasperreports.export.xls.auto.fit.column" value="true"/>
+				</reportElement>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
@@ -32,7 +35,10 @@
 				<reportElement x="10" y="0" width="170" height="26" backcolor="#CCCCCC" uuid="95e7e318-6cbe-4995-a655-4374b5b26426"/>
 			</rectangle>
 			<textField pattern="M/d/yy">
-				<reportElement positionType="Float" x="169" y="31" width="86" height="36" uuid="facb83c1-40bc-4242-9edf-e86ac19dd4e2"/>
+				<reportElement positionType="Float" x="169" y="31" width="86" height="36" uuid="facb83c1-40bc-4242-9edf-e86ac19dd4e2">
+					<property name="net.sf.jasperreports.export.xls.auto.fit.row" value="true"/>
+					<property name="net.sf.jasperreports.export.xls.auto.fit.column" value="true"/>
+				</reportElement>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
@@ -42,7 +48,10 @@
 				<textFieldExpression><![CDATA["Quantity Nonconforming"]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="10" y="0" width="80" height="25" uuid="101d8641-dff5-4fb2-9eca-6974f2da6787"/>
+				<reportElement x="10" y="0" width="80" height="25" uuid="101d8641-dff5-4fb2-9eca-6974f2da6787">
+					<property name="net.sf.jasperreports.export.xls.auto.fit.row" value="true"/>
+					<property name="net.sf.jasperreports.export.xls.auto.fit.column" value="true"/>
+				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="13" isBold="true" isItalic="false"/>
 				</textElement>
