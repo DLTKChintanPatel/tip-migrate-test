@@ -1,4 +1,4 @@
-// LINT_TAG F7A62FD382867EC98706F262CD20B25B0D6F6D8B5461D885A5F1F3598693F6D1
+// LINT_TAG F482064A34865BC6DE33B1520AE5DB99F94F64FEBA3F37CBBEFBE9D6E3817061
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -438,8 +438,8 @@ public class CorrectiveActionReportService {
                                          CaProcessReportFullDTO reportType,
                                          AttachmentManager attachMgr) throws Exception {
         String buTimeZoneId = timeZoneConvertService.getBusinessUnitTimeZoneID();
-        List<String> businessUnitList = new ArrayList<>();
-        businessUnitList.add(request.getCaBusinessUnit());
+        // still need to check bu list for CA type that could be in MBU
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getCaBusinessUnit());
         Correct caRecord = correctiveActionDAO.getCaRecords(session, request.getCaBusinessUnit(), request.getCasn());
         caRecord = timeZoneConvertService.convertTimeZoneForCorrect(caRecord);
         CaType caType = caTypeDAO.getCaType(caRecord.getCaType(), caRecord.getTypeRev(), businessUnitList);

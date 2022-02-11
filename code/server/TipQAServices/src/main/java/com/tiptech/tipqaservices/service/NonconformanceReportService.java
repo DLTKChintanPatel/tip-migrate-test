@@ -1,4 +1,4 @@
-// LINT_TAG A1D39CC867771B8BA3E3BA1B574C5F8287320446E218AAA1FF9F695090BE4866
+// LINT_TAG E7AD6BA3A6E6687B7857990566E11680FC3475FB6B5CB05972AD7A004575DF83
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -394,7 +394,7 @@ public class NonconformanceReportService {
             ncType = ncTypeDAO.getNcType(ncRecord.getNcType(), ncRecord.getNcTypeRev(), ncRecord.getBusinessUnit());
         }
         //Using a default ncProcessReportType. Will use type from request DTO after that is completed.
-        NcProcessReport ncProcessReport = ncProcessReportDAO.getNcProcessReportRecordData(session, request.getReportType(), request.getBusinessUnit()); 
+        NcProcessReport ncProcessReport = ncProcessReportDAO.getNcProcessReportRecordData(session, request.getReportType(), businessUnitService.getBusinessUnitList(request.getBusinessUnit()));
         List<String> selectedLetters = null;
         if(request.isIncludeSerials() && request.getSelectedLetters() != null && !request.getSelectedLetters().isEmpty()) {
             selectedLetters = request.getSelectedLetters();

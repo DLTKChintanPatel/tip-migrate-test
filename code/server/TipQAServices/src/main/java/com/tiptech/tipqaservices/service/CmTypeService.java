@@ -1,4 +1,4 @@
-// LINT_TAG 9F9C253A6DC793C9C0E484C26550405DCBD2B45678D7BC3DC565E6818A69C4EE
+// LINT_TAG D4E4B414EABE856B46EBC1391B5E44AD9A4AB09C71AE8E7A8DAD732E60F1340B
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.CmProcessReportDAO;
@@ -231,6 +231,7 @@ public class CmTypeService {
             response.setMessage("DUPLICATE_CM_TYPE_TO_APPR_GROUP_REL");
             return response;
         }
+        approvalRecord.setOrigBusinessUnit(gApprGroups.getBusinessUnit());
         Date now = dateUtils.getCurrentUTCDate();
         approvalRecord.setDateModified(now);
         approvalRecord.setWhoModified(utilService.getCurrentLoginId());

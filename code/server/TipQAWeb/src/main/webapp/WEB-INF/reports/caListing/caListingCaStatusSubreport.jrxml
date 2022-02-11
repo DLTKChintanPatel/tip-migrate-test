@@ -21,7 +21,7 @@
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{caList})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["caListingCaSubreport.jasper"]]></subreportExpression>
 			</subreport>
-			<textField>
+			<textField textAdjust="StretchHeight">
 				<reportElement x="0" y="37" width="70" height="43" uuid="af7304b8-e6af-4a23-916b-4a3605070240"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
@@ -31,7 +31,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA["CA Number"]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField textAdjust="StretchHeight">
 				<reportElement x="80" y="37" width="90" height="43" uuid="db7a3577-e84f-4215-93fb-642804a496a5"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
@@ -41,8 +41,11 @@
 				</textElement>
 				<textFieldExpression><![CDATA["Part Number"]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="180" y="37" width="80" height="43" uuid="24908c17-082c-495a-9306-7deeccbc4af3"/>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="180" y="37" width="80" height="43" uuid="24908c17-082c-495a-9306-7deeccbc4af3">
+					<property name="net.sf.jasperreports.export.xls.auto.fit.row" value="true"/>
+					<property name="net.sf.jasperreports.export.xls.auto.fit.column" value="true"/>
+				</reportElement>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
@@ -51,7 +54,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA["Quantity Nonconforming"]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField textAdjust="StretchHeight">
 				<reportElement x="270" y="37" width="100" height="43" uuid="fa0a3f30-8e38-48af-93cb-70915edb52f2"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
@@ -61,8 +64,11 @@
 				</textElement>
 				<textFieldExpression><![CDATA["CA Summary"]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="380" y="37" width="50" height="43" uuid="d5503b71-c255-464a-8b29-83f0eb0f197c"/>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="380" y="37" width="50" height="43" uuid="d5503b71-c255-464a-8b29-83f0eb0f197c">
+					<property name="net.sf.jasperreports.export.xls.auto.fit.row" value="true"/>
+					<property name="net.sf.jasperreports.export.xls.auto.fit.column" value="true"/>
+				</reportElement>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
@@ -88,8 +94,11 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{caStatus}]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="440" y="37" width="50" height="43" uuid="41c8299e-d6b3-4979-95b2-0e52ed6774f5"/>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="440" y="37" width="50" height="43" uuid="41c8299e-d6b3-4979-95b2-0e52ed6774f5">
+					<property name="net.sf.jasperreports.export.xls.auto.fit.row" value="true"/>
+					<property name="net.sf.jasperreports.export.xls.auto.fit.column" value="true"/>
+				</reportElement>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
@@ -98,8 +107,11 @@
 				</textElement>
 				<textFieldExpression><![CDATA["Date Response Due"]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="500" y="37" width="50" height="43" uuid="2c51809e-130f-4ca3-8378-558b08c209db"/>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="500" y="37" width="50" height="43" uuid="2c51809e-130f-4ca3-8378-558b08c209db">
+					<property name="net.sf.jasperreports.export.xls.auto.fit.row" value="true"/>
+					<property name="net.sf.jasperreports.export.xls.auto.fit.column" value="true"/>
+				</reportElement>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
