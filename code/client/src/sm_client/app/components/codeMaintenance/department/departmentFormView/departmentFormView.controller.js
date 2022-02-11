@@ -1,4 +1,4 @@
-// LINT_TAG 50F4F37A28E07CB3A5D71909C7648AF6B2CC29E05FB6DB3EF3D3E9B05753B6A5
+// LINT_TAG 61BBD05BE6CC0EDA74C09636E0F1CA8AC093D59405C0845AE7B4EC107CAE77A7
 'use strict';
 import $log from 'hlog';
 import DepartmentController from '../department.controller';
@@ -108,6 +108,7 @@ class DepartmentFormViewController extends DepartmentController {
             if (data.message) {
                 let message = data.message;
                 let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                warningMessage = warningMessage.replace("%1%", this.vari[0].DEPARTMENT);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (data.departmentRecord) {
                 if (!params.isNew) {
