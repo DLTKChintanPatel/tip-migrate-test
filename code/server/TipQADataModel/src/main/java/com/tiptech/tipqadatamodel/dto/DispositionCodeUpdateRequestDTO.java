@@ -1,4 +1,4 @@
-// LINT_TAG 39F28E179378E4E536A24C4987FDAE103C90E08EBBC7413EEA9B6C70DD12766C
+// LINT_TAG 7A6F7F02F5E80F45995178A426B1D4C646FA0D7AA362CE49A1B2A6FFC26D60A4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.domain.GDispCodes;
 public class DispositionCodeUpdateRequestDTO extends BaseRequestDTO{
     private GDispCodes dispositionRecord;
     private boolean isNew;
+    private boolean isReactivating;
 
     public GDispCodes getDispositionRecord() {
         return dispositionRecord;
@@ -31,5 +32,9 @@ public class DispositionCodeUpdateRequestDTO extends BaseRequestDTO{
     public void setIsNew(boolean isNew) {
         this.isNew = isNew;
     }
+
+    public boolean isIsReactivating() { return isReactivating;}
+
+    public void setIsReactivating(boolean reactivating) { isReactivating = reactivating;}
     
 }
