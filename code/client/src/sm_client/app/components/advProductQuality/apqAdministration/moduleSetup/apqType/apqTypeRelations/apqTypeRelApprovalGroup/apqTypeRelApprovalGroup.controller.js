@@ -1,4 +1,4 @@
-// LINT_TAG C0CFF4E087C71F682CE03960067FFA3DAF0852340BE2F8C29AEEF6F7ECD3B0C5
+// LINT_TAG 884E7B769BABBB7057ACD9EAB5B20EBDD3018A6E684D77595EA67761050B2D0F
 'use strict';
 
 import $log from 'hlog';
@@ -21,14 +21,26 @@ class ApqTypeRelApprovalGroupController extends ApqTypeController {
         this.isAddingApprovalGroupRelation = true;
         this.gridContainer = this.enums.APQ_TYPE_REL_APPROVAL_GROUP_LIST_GRID_CONTAINER;
         this.gridContainerGenericName = this.enums.APQ_TYPE_REL_APPROVAL_GROUP_LIST_GRID_GENERIC_NAME;
-        this.relationIsScreenReadOnly = this.domain.isScreenReadOnly;
+        this.setEditingAccess();
         this.loadGridData();
         let self = this;
 
         this.scope.$on('APQ_TYPE_RECORD_CHANGED', (event, arg) => {
             self.loadGridData.call(self);
-            self.relationIsScreenReadOnly = self.domain.isScreenReadOnly;
+            self.setEditingAccess();
         });
+    }
+
+    setEditingAccess() {
+        if (this.userData.menuAccessMap.APQfrmApqType1080 && this.userData.menuAccessMap.APQfrmApqType1080.accessType == 'E') {
+            if (this.domain.currentSelectedRecord) {
+                this.relationIsScreenReadOnly = this.domain.showHistory;
+            } else {
+                this.relationIsScreenReadOnly = true;
+            }
+        } else {
+            this.relationIsScreenReadOnly = true;
+        }
     }
 
     loadGridData() {
@@ -36,7 +48,7 @@ class ApqTypeRelApprovalGroupController extends ApqTypeController {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
             let params = {
                 "type":         this.domain.currentSelectedRecord.type,
-                "businessUnit": this.domain.currentSelectedRecord.businessUnit
+                "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit
             };
             this.apqTypeRelApprovalGroupService.getApqTypeApprGroupRelList(params).then(data => {
                 if (data.message) {
@@ -166,9 +178,10 @@ class ApqTypeRelApprovalGroupController extends ApqTypeController {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
                                     self.domain.relationDataEdited = true;
-                                }
+                                },
+                                "maxLength": 8
                             });
                         if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
                             let template = "";

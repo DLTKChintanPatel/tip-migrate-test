@@ -1,4 +1,4 @@
-// LINT_TAG B2E31391918ABA2AAB4D42D6F8B3C540704C0D1D3D014B074F9517180A4DBCDF
+// LINT_TAG 25B311BED7156862CA44F3338DF6A55C6D5C5AE912D4906C4CA6D48251AB9484
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -490,11 +490,6 @@ class GTMasterGridViewController extends GTMasterController {
                 "alignment": 'center',
                 "dataField": 'calIntOrExt',
                 "caption":   lang.CALIBRATE_INTERNAL_EXTERNAL
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'category',
-                "caption":   lang.STANDARD_TOOL_NUMBER
             },
             {
                 "alignment": 'center',
