@@ -1,4 +1,4 @@
-// LINT_TAG 9D48428F6C801E77E72E9D9A7EAC706D23767E72B3B0A63040EF4EAE576D47B3
+// LINT_TAG DE1CA39EC65A79666884F625C69DCDC4E367D0FC006EBB7DBBFC5889B6678E0E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1824,6 +1824,7 @@ public class InterfaceService {
                     FilterOptionsDTO bomUpperFilter = new FilterOptionsDTO("workOrder", "=", "string");
                     List<String> filterValues = new ArrayList<>();
                     filterValues.add("N/A");
+                    filterValues.add(null);
                     bomUpperFilter.setStringValues(filterValues);
                     if (Objects.isNull(bomUpperGridDataQueryDTO.getFilterOptions())) {
                         List<FilterOptionsDTO> bomUpperFilterOptions = new ArrayList<>();
