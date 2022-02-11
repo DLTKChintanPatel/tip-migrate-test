@@ -1,4 +1,4 @@
-// LINT_TAG 3BEFE92F5FAF30E3F7BEF0B5877780996B8C2EEC98AB8856A34FB1CC5B840184
+// LINT_TAG 30C4C10749D6D0B9F0F7BD2C9189046112863922428B038DEF19B4F78B79CA7
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -45,7 +45,7 @@ class CaTypeRelFactoryCodeController extends CaTypeController {
 
     setEditingAccess() {
         if (this.userData.menuAccessMap.CAtsFactoryCodeRelations182 && this.userData.menuAccessMap.CAtsFactoryCodeRelations182.accessType == 'E') {
-            if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit) {
+            if (this.domain.currentSelectedRecord) {
                 this.relationIsScreenReadOnly = this.domain.showHistory;
             } else {
                 this.relationIsScreenReadOnly = true;
@@ -60,7 +60,7 @@ class CaTypeRelFactoryCodeController extends CaTypeController {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
             let params = {
                 "type":         this.domain.currentSelectedRecord.type,
-                "businessUnit": this.domain.currentSelectedRecord.businessUnit
+                "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit
             };
 
             this.caTypeRelFactoryCodeService.getCaTypeFactoryCdRelList(params).then(data => {
