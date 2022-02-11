@@ -1,4 +1,4 @@
-// LINT_TAG 7D5552C132C7874028909A2254827A7BF4B141E1094A9E2B1C5C109AF80EDFC4
+// LINT_TAG E78F8C3187D16C16D59107A9528C0092E33AEF8DDAE568C951D857F0F7EBCFE5
 'use strict';
 import $log from 'hlog';
 import ChTypeController from '../../chType.controller';
@@ -42,7 +42,7 @@ class ChTypeRelSourceCodeController extends ChTypeController {
     }
 
     setRelationTabAccess() {
-        if (this.userData.menuAccessMap.CHfrmChType506 && this.userData.menuAccessMap.CHfrmChType506.accessType == 'E' && !this.domain.showHistory && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
+        if (this.userData.menuAccessMap.CHfrmChType506 && this.userData.menuAccessMap.CHfrmChType506.accessType == 'E' && !this.domain.showHistory) {
             this.relationIsScreenReadOnly = false;
         } else {
             this.relationIsScreenReadOnly = true;
@@ -54,7 +54,7 @@ class ChTypeRelSourceCodeController extends ChTypeController {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.chType) {
             let params = {
                 "chType":       this.domain.currentSelectedRecord.chType,
-                "businessUnit": this.domain.currentSelectedRecord.businessUnit
+                "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit
             };
 
             this.chTypeRelSourceCodeService.getChTypeToSourceList(params).then(data => {

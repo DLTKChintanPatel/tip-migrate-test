@@ -1,4 +1,4 @@
-// LINT_TAG 43D15F0680474FADDCB57921BF8A2B01FFCD01D799C2FF14BBBBEC25E5AB91FF
+// LINT_TAG 9A401D594F9126D7B48CAF01BFC8708C471F7D58271DB4E644351E53F07CC601
 'use strict';
 import $log from 'hlog';
 import defectToFactoryRelationController from '../defectToFactoryRelation.controller';
@@ -363,7 +363,7 @@ class defectToFactoryRelationFactoryCodeController extends defectToFactoryRelati
             this.LocationGridkey.factoryDesc = data[0].factoryDesc;
             this.LocationGridkey.whoModified = this.userData.loginId;
             this.LocationGridkey.dateModified = this.getCurrentDate();
-            this.LocationGridkey.businessUnit = data[0].businessUnit;
+            this.LocationGridkey.businessUnit = this.userData.businessUnit;
             this.LocationGridkey.origBusinessUnit = data[0].businessUnit;
             this.domain.recordEdited = true;
             this.relationNewRecord = true;
@@ -404,7 +404,7 @@ class defectToFactoryRelationFactoryCodeController extends defectToFactoryRelati
                         "factoryCode":      data[i].factoryCode,
                         "whoModified":      this.userData.loginId,
                         "dateModified":     this.getCurrentDate(),
-                        "businessUnit":     data[i].businessUnit,
+                        "businessUnit":     this.userData.businessUnit,
                         "origBusinessUnit": data[i].businessUnit,
                     };
                     params.gFctryDfctRel.push(DefectFactoryRel);

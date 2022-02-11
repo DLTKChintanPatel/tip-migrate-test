@@ -1,4 +1,4 @@
-// LINT_TAG 51888B2A10392BAF4FFA146B1B1F87D6AE71C553DF38E7FFB475F5CC93D561AE
+// LINT_TAG 5E98D3F097BEFA85003910EC4E13ED0C43675BDF4E9EB86604F298E2281C2DD0
 'use strict';
 
 import $log from 'hlog';
@@ -24,14 +24,26 @@ class RskTypeRelApprovalGroupController extends RskTypeController {
         this.isAddingApprovalGroupRelation = true;
         this.gridContainer = this.enums.RSK_TYPE_REL_APPROVAL_GROUP_LIST_GRID_CONTAINER;
         this.gridContainerGenericName = this.enums.RSK_TYPE_REL_APPROVAL_GROUP_LIST_GRID_GENERIC_NAME;
-        this.relationIsScreenReadOnly = this.domain.isScreenReadOnly || !this.domain.currentSelectedRecord || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit;
+        this.setEditingAccess();
         this.createMapSource();
         this.loadGridData();
 
         this.scope.$on('RSK_TYPE_RECORD_CHANGED', (event, arg) => {
-            this.relationIsScreenReadOnly = this.domain.isScreenReadOnly || !this.domain.currentSelectedRecord || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit;
+            this.setEditingAccess();
             this.loadGridData();
         });
+    }
+
+    setEditingAccess() {
+        if (this.userData.menuAccessMap.RSKfrmRskType1124 && this.userData.menuAccessMap.RSKfrmRskType1124.accessType == 'E') {
+            if (this.domain.currentSelectedRecord) {
+                this.relationIsScreenReadOnly = this.domain.showHistory;
+            } else {
+                this.relationIsScreenReadOnly = true;
+            }
+        } else {
+            this.relationIsScreenReadOnly = true;
+        }
     }
 
     loadGridData() {
@@ -43,7 +55,7 @@ class RskTypeRelApprovalGroupController extends RskTypeController {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
             let params = {
                 "type":         this.domain.currentSelectedRecord.type,
-                "businessUnit": this.domain.currentSelectedRecord.businessUnit
+                "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit
             };
             this.rskTypeRelApprovalGroupService.getRskTypeApprGroupRelList(params).then(data => {
                 if (data.message) {
@@ -218,7 +230,7 @@ class RskTypeRelApprovalGroupController extends RskTypeController {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value.toUpperCase());
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
                                     self.domain.relationDataEdited = true;
                                 },
                                 "maxLength": 8
