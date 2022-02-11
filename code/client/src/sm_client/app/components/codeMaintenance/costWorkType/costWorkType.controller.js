@@ -1,4 +1,4 @@
-// LINT_TAG D85FBA4535B1E6932C2ABC58A3F11BF7A1911DDDD2C0CDD3947743F7F4FD29B1
+// LINT_TAG 6AAAE69EAA3C4B4B1E8EF6A7E5C8C446D38B9311D3FCF345820B1537D6F7526C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -137,13 +137,18 @@ class CostWorkTypeController extends ComponentController {
                 "rstatus": rStatus
             },
             "businessUnit": this.userData.businessUnit,
-            "isNew":        false
+            "isNew":        false,
         };
+        if (rStatus == "A") {
+            params.isReactivating = true;
+        }
 
         this.costWorkTypeService.updateSaveCostWorkType(params).then(data => {
             if (data.message) {
-                let warningMessage = data.message;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                let message = data.message;
+                this.warningMessage = this.getVariMessage(message);
+                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].COST_WORK_TYPE);
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromGrid();
             }

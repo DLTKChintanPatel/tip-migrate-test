@@ -1,4 +1,4 @@
-// LINT_TAG 1869C89CFE60024F14E9A08CD1105602C4E32450B4731D25B4706D1BFC52D359
+// LINT_TAG 8A81EBA57DB2DA7F9C35DAA75413368C15A2E17E074AB141C1E295E861E10391
 'use strict';
 import $log from 'hlog';
 import EventLocationController from '../eventLocation.controller';
@@ -98,6 +98,7 @@ class EventLocationFormViewController extends EventLocationController {
             if (data.message) {
                 let message = data.message;
                 this.warningMessage = this.getVariMessage(message);
+                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].EVENT_LOCATION);
                 angular.element('#warningEventLocationForm').modal('show');
             } else if (data.eventLocation) {
                 if (!params.isNew) {

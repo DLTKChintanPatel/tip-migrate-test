@@ -1,4 +1,4 @@
-// LINT_TAG AFA5A81B6100696249FE0DF43E5903BFD212F46265EE4EEEF4543DB5DC8C573C
+// LINT_TAG AC6BFA823882DE352E2224743A1CC044AFA895D145546DF691792EFF7EEADF45
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -146,11 +146,16 @@ class CustomerTypeController extends ComponentController {
             "businessUnit": this.userData.businessUnit,
             "isNew":        false
         };
+        if (rStatus == "A") {
+            params.isReactivating = true;
+        }
 
         this.customerTypeService.updateSaveCustomerType(params).then(data => {
             if (data.message) {
-                let warningMessage = data.message;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                let message = data.message;
+                this.warningMessage = this.getVariMessage(message);
+                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].CUSTOMER_TYPE);
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromGrid();
             }

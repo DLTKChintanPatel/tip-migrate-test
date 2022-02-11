@@ -1,4 +1,4 @@
-// LINT_TAG C6A9537021FB61A884094DE1E0134EFF6D2BD9CCB230BF664B1559775166C79E
+// LINT_TAG 90B09C177157A7BDCC79E81C2AF68354840AB1B3522BF5053A0F4A47A80F3493
 'use strict';
 import $log from 'hlog';
 import ManufacturerSiteController from '../manufacturerSite.controller';
@@ -104,6 +104,7 @@ class ManufacturerSiteFormViewController extends ManufacturerSiteController {
             if (data.message) {
                 let message = data.message;
                 this.warningMessage = this.getVariMessage(message);
+                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].MANUFACTURER_SITE);
                 angular.element('#warningManufacturerSiteForm').modal('show');
             } else if (data.manufacturerSite) {
                 if (!params.isNew) {
