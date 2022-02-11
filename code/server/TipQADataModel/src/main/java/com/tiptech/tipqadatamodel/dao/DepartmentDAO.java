@@ -1,4 +1,4 @@
-// LINT_TAG CDAA1E3144C6288D2AEF98E998D8228C40FF3A603F17C9912E0B866F2A4280E8
+// LINT_TAG 10B9D5AB9166E1DF704DC9CFAFD5F8E52AEF9EB7C4E41321EFBFA476D0F39ECE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -70,18 +70,6 @@ public class DepartmentDAO extends BaseDAO {
         return departmentCodes;
     }
     
-    public GDepartments getDepartmentByDeptNumber(List<String> businessUnitList, String deptNumber){
-        Session session = sessionFactory.getCurrentSession();
-        
-        Criteria cr = session.createCriteria(GDepartments.class);
-        
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("deptNumber", deptNumber));
-        
-        GDepartments department = (GDepartments) cr.uniqueResult();
-        
-        return department;
-    }
     public List<GDepartments> getDepartmentList(List<String> businessUnitList, CodeMaintenanceDepartmentListRequestDTO req){
         Session session = sessionFactory.getCurrentSession();
         

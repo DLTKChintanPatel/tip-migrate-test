@@ -1,4 +1,4 @@
-// LINT_TAG 6BFF76745D945B6211CE884049DBBD5C16C90C76AA4FD6124505FD7376F7AFBD
+// LINT_TAG DD82522FC9853C947E1FF40F5532F205437582966EFA5C891F83AE137BB6AA00
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2942,23 +2942,23 @@ public class CommonCodeMaintService {
 
     public SaveCodeMaintenanceDepartmentListResponseDTO saveOrUpdateDepartmentRecord(SaveCodeMaintenanceDepartmentListRequestDTO request) throws Exception {
         SaveCodeMaintenanceDepartmentListResponseDTO response = new SaveCodeMaintenanceDepartmentListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getDepartmentRecord().getBusinessUnit());
-        GDepartments departmentForDeptCode = departmentDAO.getDepartmentByDeptNumber(businessUnits, request.getDepartmentRecord().getDeptNumber());
-        if(departmentForDeptCode != null && request.isIsNew() == true) {
-            if(departmentForDeptCode.getRStatus().equals("I")) {
-                response.setMessage("DUPLICATE_INACTIVE_RECORD_EXIST");
-            } else {
-                response.setMessage("DUPLICATE_RECORD");
+        if (request.isIsNew() || request.isReactivating()) {
+            String duplicateCodeFoundMessage = codeMaintenanceUtil.isDuplicateCodeFound(GDepartments.class, "deptNumber", request.getDepartmentRecord().getDeptNumber(),
+                    request.getDepartmentRecord().getBusinessUnit(), request.isIsNew(), request.isReactivating());
+            if (!isNullorEmpty(duplicateCodeFoundMessage)) {
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                response.setMessage(duplicateCodeFoundMessage);
+                return response;
             }
-        } else {
-            request.getDepartmentRecord().setRevisedBy(userInfo.getLoginId());
-            request.getDepartmentRecord().setDateRevised(dateUtils.getCurrentUTCDate());
-            GDepartments departmentRecord = departmentDAO.saveOrUpdateDepartmentRecord(request.getDepartmentRecord(), request.isIsNew());
+        }
+        
+        request.getDepartmentRecord().setRevisedBy(userInfo.getLoginId());
+        request.getDepartmentRecord().setDateRevised(dateUtils.getCurrentUTCDate());
+        GDepartments departmentRecord = departmentDAO.saveOrUpdateDepartmentRecord(request.getDepartmentRecord(), request.isIsNew());
 //            if(request.isIsNew()) {
 //                departmentRecord.setGdepartmentsPk(departmentRecord.getGdepartmentsPk() );
 //            }
-            response.setDepartmentRecord(departmentRecord);
-        }
+        response.setDepartmentRecord(departmentRecord);
         return response;
     }
 
