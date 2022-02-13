@@ -1,4 +1,4 @@
-// LINT_TAG 829EB4C6C561805CDE40431C449531410F60231719F341195BDD431021A8164A
+// LINT_TAG 55366D392AE3D7163D6BC35AF0D01582B8DA45391C3D62AB0E7913197D61883E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -63,6 +63,29 @@ public class ProductGroupDAO extends BaseDAO{
     }
 
     @Transactional
+    public ChProductGroup getActiveProductGroup(String productGroup, List<String> buList) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ChProductGroup> criteria = builder.createQuery(ChProductGroup.class);
+        Root<ChProductGroup> root = criteria.from(ChProductGroup.class);
+
+        final List<Predicate> predicates = new ArrayList<>(2);
+
+        predicates.add(builder.equal(root.get("productGroup"), productGroup));
+        predicates.add(builder.in(root.get("businessUnit")).value(buList));
+        predicates.add(builder.equal(root.get("RStatus"), "A"));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        List<ChProductGroup> rlist = session.createQuery(criteria).getResultList();
+        ChProductGroup result = null;
+        if (!rlist.isEmpty()) {
+            result = rlist.get(0);
+        }
+        return result;
+    }
+
+    @Transactional
     public ChProductSubgroup getProductSubgroup(String subGroup, List<String> buList) {
         Session session = sessionFactory.getCurrentSession();
         return getProductSubgroup(session, subGroup, buList);
@@ -77,6 +100,29 @@ public class ProductGroupDAO extends BaseDAO{
 
         predicates.add(builder.equal(root.get("productSubgroup"), subGroup));
         predicates.add(builder.in(root.get("businessUnit")).value(buList));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        List<ChProductSubgroup> rlist = session.createQuery(criteria).getResultList();
+        ChProductSubgroup result = null;
+        if (!rlist.isEmpty()) {
+            result = rlist.get(0);
+        }
+        return result;
+    }
+
+    @Transactional
+    public ChProductSubgroup getActiveProductSubgroup(String subGroup, List<String> buList) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ChProductSubgroup> criteria = builder.createQuery(ChProductSubgroup.class);
+        Root<ChProductSubgroup> root = criteria.from(ChProductSubgroup.class);
+
+        final List<Predicate> predicates = new ArrayList<>(2);
+
+        predicates.add(builder.equal(root.get("productSubgroup"), subGroup));
+        predicates.add(builder.in(root.get("businessUnit")).value(buList));
+        predicates.add(builder.equal(root.get("RStatus"), "A"));
 
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
 
