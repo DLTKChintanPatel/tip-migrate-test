@@ -1,4 +1,4 @@
-// LINT_TAG 14E2855ADC3DB0761D3517A8456CBCA036702668439B03CB5F9554133ED31066
+// LINT_TAG CEA6472208FC1970655CD000B084CC9B33167340AC7B20F339445A384B31A133
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1024,7 +1024,7 @@ public class InterfaceToTipQaDataService {
 
         try {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started " + agentRecordType, logs);
-
+            SnSetup snSetup = stgWorkOrderDAO.getSnSetup(businessUnit);
             List<StgBomUpper> stgBomUppers = stgBomDAO.getBomUppers(businessUnit);
             if(stgBomUppers != null) {
                 agentRecordProcessCount = stgBomUppers.size();
@@ -1041,7 +1041,11 @@ public class InterfaceToTipQaDataService {
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, uniqueIdentifier, logs);
                     String errorMessage = null;
 
-                    SnBomUpper snBomUpper = itemDAO.getsnBomUpper(stgBomUpper.getUlPartNumber(), stgBomUpper.getUlPartRev(), stgBomUpper.getWorkOrder(), stgBomUpper.getBomConfigId(), businessUnit);
+                    String workOrderForSnBomUpper = stgBomUpper.getWorkOrder();
+                    if (!isWOSubAgent && isNullorEmpty(workOrderForSnBomUpper)) {
+                        workOrderForSnBomUpper = snSetup.getSubstWorkOrder() != null ? snSetup.getSubstWorkOrder() : "N/A";
+                    }
+                    SnBomUpper snBomUpper = itemDAO.getsnBomUpper(stgBomUpper.getUlPartNumber(), stgBomUpper.getUlPartRev(), workOrderForSnBomUpper, stgBomUpper.getBomConfigId(), businessUnit);
 
                     Boolean newRecord = !(snBomUpper.getSnBomUpperPk() > 0L);
 
@@ -1086,7 +1090,9 @@ public class InterfaceToTipQaDataService {
                         snBomUpper.setUlRev(previousUlRev);
                         snBomUpper.setAttachmentGrp(0);
                         snBomUpper.setBomRevision(1L);
-
+                        if (!isWOSubAgent && isNullorEmpty(stgBomUpper.getWorkOrder())) {
+                            snBomUpper.setWorkOrder(workOrderForSnBomUpper);
+                        }
                     } else {
                         previousUlRev = snBomUpper.getUlRev();
                         // deactivate the existing revision
