@@ -1,4 +1,4 @@
-// LINT_TAG 9D1A59D07A60B19F20F1BC047F69221A2CB9CAF1D352FFDE859CF5D4005B7F32
+// LINT_TAG FF9F3083C0EC05856E8CDDAF9BB3B2C3DC0302BFB490A9BBF13C4F00304D3267
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -44,11 +44,11 @@ public class QueryRequestDTO extends RequestDTO {
     private Boolean scheduledAssetsOnly;
     private Boolean showTaskPlanningDetail;
     private Boolean showDetail;
-    private Boolean isFromDashboard;
+    private boolean isFromDashboard;
     private String loginId;
     private String approvalGroup;
-    private Boolean isWitnessQuery;
-    private Boolean isInspectionQuery;
+    private boolean isWitnessQuery;
+    private boolean isInspectionQuery;
 
     public QueryRequestDTO() {
         this.ignoreSupplierRestriction = false;
@@ -283,11 +283,11 @@ public class QueryRequestDTO extends RequestDTO {
         this.showDetail = showDetail;
     }
 
-    public Boolean getIsFromDashboard() {
+    public boolean getIsFromDashboard() {
         return isFromDashboard;
     }
 
-    public void setIsFromDashboard(Boolean isFromDashboard) {
+    public void setIsFromDashboard(boolean isFromDashboard) {
         this.isFromDashboard = isFromDashboard;
     }
 
@@ -307,19 +307,19 @@ public class QueryRequestDTO extends RequestDTO {
         this.approvalGroup = approvalGroup;
     }
 
-    public Boolean getIsWitnessQuery() {
+    public boolean getIsWitnessQuery() {
         return isWitnessQuery;
     }
 
-    public void setIsWitnessQuery(Boolean isWitnessQuery) {
+    public void setIsWitnessQuery(boolean isWitnessQuery) {
         this.isWitnessQuery = isWitnessQuery;
     }
 
-    public Boolean getIsInspectionQuery() {
+    public boolean getIsInspectionQuery() {
         return isInspectionQuery;
     }
 
-    public void setIsInspectionQuery(Boolean isInspectionQuery) {
+    public void setIsInspectionQuery(boolean isInspectionQuery) {
         this.isInspectionQuery = isInspectionQuery;
     }
 

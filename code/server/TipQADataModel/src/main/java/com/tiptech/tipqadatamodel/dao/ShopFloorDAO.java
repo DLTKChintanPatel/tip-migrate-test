@@ -154,8 +154,8 @@ public class ShopFloorDAO extends BaseDAO {
 
     public List<SFEWorkOrderDTO> getWorkOrderListForDashboardQuery ( String loginId, List<String> businessUnitList,
                                                                      String customer, String rStatus, int limit,
-                                                                     String approvalGroup, Boolean isWitnessQuery,
-                                                                     Boolean isInspectionQuery ) {
+                                                                     String approvalGroup, boolean isWitnessQuery,
+                                                                     boolean isInspectionQuery) {
         List<SFEWorkOrderDTO> response = new ArrayList<>();
         String projectsql = null;
         if (!isNullorEmpty(loginId)) {
@@ -164,16 +164,27 @@ public class ShopFloorDAO extends BaseDAO {
 
         StringBuilder sb = new StringBuilder( 4092 );
         prepareWorkOrderListQuery(sb);
+        if (isWitnessQuery) {
+            addSfeWorkOrderDashboardJoinsForWitness(sb, loginId, approvalGroup, isWitnessQuery, isInspectionQuery);
+        } else {
+            // TODO:
+        }
         addCommonQueryConditionsAndJoins(sb, rStatus, customer, projectsql);
         if (isWitnessQuery) {
-            addSfeWorkOrderDashboardConditionsAndJoinsForWitness(sb, loginId, approvalGroup, isWitnessQuery, isInspectionQuery);
+            addSfeWorkOrderDashboardConditionsForWitness(sb, loginId, approvalGroup, isWitnessQuery, isInspectionQuery);
+        } else {
+            // TODO:
         }
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery( sb.toString() );
 
         setCommonWorkOrderQueryParameters(query, loginId, businessUnitList, customer, rStatus, limit, projectsql);
-        setSfeWorkOrderDashboardParameters(query, loginId, approvalGroup, isWitnessQuery, isInspectionQuery);
+        if (isWitnessQuery) {
+            addSfeWorkOrderDashboardConditionsForWitness(sb, loginId, approvalGroup, isWitnessQuery, isInspectionQuery);
+        } else {
+
+        }
 
         List<Object[]> qlist = query.list();
         response = covertWorkOrderListRawQueryResult(qlist);
@@ -312,7 +323,7 @@ public class ShopFloorDAO extends BaseDAO {
         }
     }
 
-    private void addSfeWorkOrderDashboardConditionsAndJoinsForWitness(StringBuilder sb, String approvalGroup, String loginId,
+    private void addSfeWorkOrderDashboardJoinsForWitness(StringBuilder sb, String approvalGroup, String loginId,
                                                                       Boolean isWitnessQuery, Boolean isInspectionQuery) {
         sb.append("LEFT JOIN G_WORK_ORDER_OPERATION_STEPS  \n" +
                 "ON G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER  \n" +
@@ -334,7 +345,10 @@ public class ShopFloorDAO extends BaseDAO {
                 "FROM ACTION_ITEM ai \n" +
                 "WHERE ACTION_ITEM.ACTION_ITEM_NUMBER = ai.ACTION_ITEM_NUMBER \n" +
                 "AND ACTION_ITEM.BUSINESS_UNIT = ai.BUSINESS_UNIT) \n");
+    }
 
+    private void addSfeWorkOrderDashboardConditionsForWitness(StringBuilder sb, String loginId, String approvalGroup,
+                                                              Boolean isWitnessQuery, Boolean isInspectionQuery) {
         sb.append( "AND ACTION_ITEM.ACTION_ITEM_NUMBER is NOT NULL \n" +
                 "AND ACTION_ITEM.STATUS <> 'CLS'\n" +
                 "AND ACTION_ITEM.R_STATUS = 'A' \n");
