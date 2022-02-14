@@ -1,4 +1,4 @@
-// LINT_TAG C0A5B0A7626C7E35A0E652F73818BE01E6F5380BB127022E61049F193EBD010
+// LINT_TAG 68BC0E91BFD2B12973527B6FAB232182A66AF7E55DFACD7F0DE8BA9327964677
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6669,16 +6669,25 @@ public class CommonCodeMaintService {
 
     public CostWorkTypeUpdateResponseDTO updateSaveCostWorkType(CostWorkTypeUpdateRequestDTO request) throws Exception {
         CostWorkTypeUpdateResponseDTO response = new CostWorkTypeUpdateResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        ChCostWorkType costWorkType = chCostWorkTypeDAO.getCostWorkType(request.getCostWorkType().getCostWorkType(), businessUnits);
-        if(costWorkType != null && request.isIsNew()) {
-            response.setMessage("DUPLICATE_COST_WORK_TYPE");
-        } else {
-            request.getCostWorkType().setRevisedBy(userInfo.getLoginId());
-            request.getCostWorkType().setDateRevised(dateUtils.getCurrentUTCDate());
-            chCostWorkTypeDAO.saveOrUpdate(request.getCostWorkType());
-            response.setCostWorkType(chCostWorkTypeDAO.getCostWorkType(request.getCostWorkType().getCostWorkType(), businessUnits));
+
+        if(request.isIsReactivating()  || request.isIsNew() ) {
+            String duplicateCodeFoundMessage = codeMaintenanceUtil.isDuplicateCodeFound(ChCostWorkType.class,
+                    "costWorkType", request.getCostWorkType().getCostWorkType(), request.getBusinessUnit(),
+                    request.isIsNew(), request.isIsReactivating());
+            if (!isNullorEmpty(duplicateCodeFoundMessage)) {
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                response.setMessage(duplicateCodeFoundMessage);
+                return response;
+            }
         }
+        request.getCostWorkType().setRevisedBy(userInfo.getLoginId());
+        request.getCostWorkType().setDateRevised(dateUtils.getCurrentUTCDate());
+        chCostWorkTypeDAO.saveOrUpdate(request.getCostWorkType());
+        List<String> currentBusinessUnit = new ArrayList<String>();
+        currentBusinessUnit.add(request.getBusinessUnit());
+        List<ChCostWorkType> currentCostWorkType = chCostWorkTypeDAO.getCostWorkTypeList(request.getCostWorkType(),
+                currentBusinessUnit, request.getCostWorkType().getRStatus());
+        response.setCostWorkType(currentCostWorkType.get(0));
         return response;
     }
 
@@ -7028,16 +7037,24 @@ public class CommonCodeMaintService {
 
     public CustomerTypeUpdateResponseDTO updateSaveCustomerType(CustomerTypeUpdateRequestDTO request) throws Exception {
         CustomerTypeUpdateResponseDTO response = new CustomerTypeUpdateResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        ChCustomerType customerType = customerTypeDAO.getCustomerType(request.getCustomerType().getCustomerType(), businessUnitList);
-        if(customerType != null && request.isIsNew()) {
-            response.setMessage("DUPLICATE_CUSTOMER_TYPE");
-        } else {
-            request.getCustomerType().setDateRevised(dateUtils.getCurrentUTCDate());
-            request.getCustomerType().setRevisedBy(userInfo.getLoginId());
-            customerTypeDAO.saveOrUpdate(request.getCustomerType());
-            response.setCustomerType(customerTypeDAO.getCustomerType(request.getCustomerType().getCustomerType(), businessUnitList));
+        if(request.isIsReactivating()  || request.isIsNew() ) {
+            String duplicateCodeFoundMessage = codeMaintenanceUtil.isDuplicateCodeFound(ChCustomerType.class,
+                    "customerType", request.getCustomerType().getCustomerType(), request.getBusinessUnit(),
+                    request.isIsNew(), request.isIsReactivating());
+            if (!isNullorEmpty(duplicateCodeFoundMessage)) {
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                response.setMessage(duplicateCodeFoundMessage);
+                return response;
+            }
         }
+        request.getCustomerType().setDateRevised(dateUtils.getCurrentUTCDate());
+        request.getCustomerType().setRevisedBy(userInfo.getLoginId());
+        customerTypeDAO.saveOrUpdate(request.getCustomerType());
+        List<String> currentBusinessUnit = new ArrayList<String>();
+        currentBusinessUnit.add(request.getBusinessUnit());
+        List<ChCustomerType> currentCustomerType = customerTypeDAO.getCustomerTypeList(request.getCustomerType().getCustomerType(),
+                null, request.getCustomerType().getRStatus(),currentBusinessUnit);
+        response.setCustomerType(currentCustomerType.get(0));
         return response;
     }
 
@@ -7055,16 +7072,24 @@ public class CommonCodeMaintService {
 
     public EnvironmentUpdateResponseDTO updateSaveEnvironment(EnvironmentUpdateRequestDTO request) throws Exception {
         EnvironmentUpdateResponseDTO response = new EnvironmentUpdateResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        ChEnvironment environment = chEnvironmentDAO.getEnvironment(request.getEnvironment().getEnvironment(), businessUnitList);
-        if(environment != null && request.isIsNew()) {
-            response.setMessage("DUPLICATE_ENVIRONMENT");
-        } else {
-            request.getEnvironment().setRevisedBy(userInfo.getLoginId());
-            request.getEnvironment().setDateRevised(dateUtils.getCurrentUTCDate());
-            chEnvironmentDAO.saveOrUpdate(request.getEnvironment());
-            response.setEnvironment(chEnvironmentDAO.getEnvironment(request.getEnvironment().getEnvironment(), businessUnitList));
+        if(request.isIsReactivating()  || request.isIsNew() )  {
+            String duplicateCodeFoundMessage = codeMaintenanceUtil.isDuplicateCodeFound(ChEnvironment.class,
+                    "environment", request.getEnvironment().getEnvironment(), request.getBusinessUnit(),
+                    request.isIsNew(), request.isIsReactivating());
+            if (!isNullorEmpty(duplicateCodeFoundMessage)) {
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                response.setMessage(duplicateCodeFoundMessage);
+                return response;
+            }
         }
+        request.getEnvironment().setRevisedBy(userInfo.getLoginId());
+        request.getEnvironment().setDateRevised(dateUtils.getCurrentUTCDate());
+        chEnvironmentDAO.saveOrUpdate(request.getEnvironment());
+        List<String> currentBusinessUnit = new ArrayList<String>();
+        currentBusinessUnit.add(request.getBusinessUnit());
+        List<ChEnvironment> currentEnvironmentRecord = chEnvironmentDAO.getEnvironmentList(request.getEnvironment().getEnvironment(),
+                null, request.getEnvironment().getRStatus(),currentBusinessUnit);
+        response.setEnvironment(currentEnvironmentRecord.get(0));
         return response;
     }
 
@@ -7082,17 +7107,26 @@ public class CommonCodeMaintService {
 
     public EventLocationUpdateResponseDTO updateSaveEventLocation(EventLocationUpdateRequestDTO request) throws Exception {
         EventLocationUpdateResponseDTO response = new EventLocationUpdateResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        ChEventLocation eventLocation = chEventLocationDAO.getEventLocation(request.getEventLocation().getEventLocation(), businessUnitList);
-        if(eventLocation != null && request.isIsNew()) {
-            response.setMessage("DUPLICATE_EVENT_LOCATION");
-        } else {
-            request.getEventLocation().setDateRevised(dateUtils.getCurrentUTCDate());
-            request.getEventLocation().setRevisedBy(userInfo.getLoginId());
-            chEventLocationDAO.saveOrUpdate(request.getEventLocation());
-            response.setEventLocation(chEventLocationDAO.getEventLocation(request.getEventLocation().getEventLocation(), businessUnitList));
+
+        if(request.isIsReactivating()  || request.isIsNew() ) {
+            String duplicateCodeFoundMessage = codeMaintenanceUtil.isDuplicateCodeFound(ChEventLocation.class,
+                    "eventLocation", request.getEventLocation().getEventLocation(), request.getBusinessUnit(),
+                    request.isIsNew(), request.isIsReactivating());
+            if (!isNullorEmpty(duplicateCodeFoundMessage)) {
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                response.setMessage(duplicateCodeFoundMessage);
+                return response;
+            }
         }
-        return response;
+        request.getEventLocation().setDateRevised(dateUtils.getCurrentUTCDate());
+        request.getEventLocation().setRevisedBy(userInfo.getLoginId());
+        chEventLocationDAO.saveOrUpdate(request.getEventLocation());
+        List<String> currentBusinessUnit = new ArrayList<String>();
+        currentBusinessUnit.add(request.getBusinessUnit());
+        List<ChEventLocation> currentEventLocation =chEventLocationDAO.getEventLocationList(request.getEventLocation().getEventLocation(),
+                null, request.getEventLocation().getRStatus(),currentBusinessUnit);
+        response.setEventLocation(currentEventLocation.get(0));
+       return response;
     }
 
     public SourceCodeListResponseDTO getSourceCodeList(SourceCodeListRequestDTO request) {
@@ -7109,16 +7143,24 @@ public class CommonCodeMaintService {
 
     public SourceCodeUpdateResponseDTO updateSaveSourceCode(SourceCodeUpdateRequestDTO request) throws Exception {
         SourceCodeUpdateResponseDTO response = new SourceCodeUpdateResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        ChSource chSource = chSourceDAO.getSourceCode(request.getSource().getSourceCode(), businessUnitList);
-        if(chSource != null && request.isIsNew()) {
-            response.setMessage("DUPLICATE_SOURCE_CODE");
-        } else {
-            request.getSource().setDateRevised(dateUtils.getCurrentUTCDate());
-            request.getSource().setRevisedBy(userInfo.getLoginId());
-            chSourceDAO.saveOrUpdate(request.getSource());
-            response.setSource(chSourceDAO.getSourceCode(request.getSource().getSourceCode(), businessUnitList));
+
+        if(request.isIsReactivating()  || request.isIsNew() ) {
+            String duplicateCodeFoundMessage = codeMaintenanceUtil.isDuplicateCodeFound(ChSource.class,
+                    "sourceCode", request.getSource().getSourceCode(), request.getBusinessUnit(), request.isIsNew(), request.isIsReactivating());
+            if (!isNullorEmpty(duplicateCodeFoundMessage)) {
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                response.setMessage(duplicateCodeFoundMessage);
+                return response;
+            }
         }
+        request.getSource().setDateRevised(dateUtils.getCurrentUTCDate());
+        request.getSource().setRevisedBy(userInfo.getLoginId());
+        chSourceDAO.saveOrUpdate(request.getSource());
+        List<String> currentBusinessUnit = new ArrayList<String>();
+        currentBusinessUnit.add(request.getBusinessUnit());
+        List<ChSource> currentSourceCode = chSourceDAO.getSourceCodeList(request.getSource().getSourceCode(), null,
+                request.getSource().getRStatus() ,currentBusinessUnit);
+        response.setSource(currentSourceCode.get(0));
         return response;
     }
 
@@ -7134,20 +7176,29 @@ public class CommonCodeMaintService {
         return response;
     }
 
-    public ManufacturerSiteUpdateResponseDTO updateSaveManufacturerSite(ManufacturerSiteUpdateRequestDTO request) throws SQLException {
+    public ManufacturerSiteUpdateResponseDTO updateSaveManufacturerSite(ManufacturerSiteUpdateRequestDTO request) throws SQLException, NoSuchFieldException, IllegalAccessException {
         ManufacturerSiteUpdateResponseDTO response = new ManufacturerSiteUpdateResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        ChManufacturerSite manufacturerSite = chManufacturerSiteDAO.getManufacturerSite(request.getManufacturerSite().getManufactureSite(), businessUnitList);
-        if(manufacturerSite != null && request.isIsNew()) {
-            response.setMessage("DUPLICATE_MANUFACTURER_SITE");
-        } else {
-            if(request.getManufacturerSite() != null) {
-                request.getManufacturerSite().setDateRevised(dateUtils.getCurrentUTCDate());
-                request.getManufacturerSite().setRevisedBy(userInfo.getLoginId());
+
+        if(request.isIsReactivating()  || request.isIsNew() ) {
+            String duplicateCodeFoundMessage = codeMaintenanceUtil.isDuplicateCodeFound(ChManufacturerSite.class,
+                    "manufactureSite", request.getManufacturerSite().getManufactureSite(), request.getBusinessUnit(),
+                    request.isIsNew(), request.isIsReactivating());
+            if (!isNullorEmpty(duplicateCodeFoundMessage)) {
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                response.setMessage(duplicateCodeFoundMessage);
+                return response;
             }
-            chManufacturerSiteDAO.saveOrUpdate(request.getManufacturerSite());
-            response.setManufacturerSite(chManufacturerSiteDAO.getManufacturerSite(request.getManufacturerSite().getManufactureSite(), businessUnitList));
         }
+        if(request.getManufacturerSite() != null) {
+            request.getManufacturerSite().setDateRevised(dateUtils.getCurrentUTCDate());
+            request.getManufacturerSite().setRevisedBy(userInfo.getLoginId());
+        }
+        chManufacturerSiteDAO.saveOrUpdate(request.getManufacturerSite());
+        List<String> currentBusinessUnit = new ArrayList<String>();
+        currentBusinessUnit.add(request.getBusinessUnit());
+        List<ChManufacturerSite> currentManufacturerSite = chManufacturerSiteDAO.getManufacturerSiteList(request.getManufacturerSite().getManufactureSite(),
+                null,request.getManufacturerSite().getRStatus() ,currentBusinessUnit);
+        response.setManufacturerSite(currentManufacturerSite.get(0));
         return response;
     }
 
