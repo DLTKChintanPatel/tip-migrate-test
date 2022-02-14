@@ -28,6 +28,7 @@ class CorrectiveActionDomain {
         this.queryArg = {};
         this.allSelectedListRows = [];
         this.allAttachmentBarSettings = [];
+        this.caProcessTypeList = [];
     }
 
     clear () {
