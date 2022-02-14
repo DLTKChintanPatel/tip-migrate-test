@@ -1,4 +1,4 @@
-// LINT_TAG CC94A3B54CFD4FB2FDABDA969F91D6F065AA35EA051161EC9B60905DFB29E93
+// LINT_TAG D04DD5FE75934A46A56C8B2718ECD05B91C7D44DDAFE9180F340A28F92E0FCD1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,6 +23,8 @@ import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.dto.ExportItemDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.ExportLicenseAuditTrailListResponseDTO;
 import com.tiptech.tipqaservices.dto.ExportLicenseGetRequestDTO;
@@ -31,7 +33,6 @@ import com.tiptech.tipqaservices.dto.ExportLicenseListDTO;
 import com.tiptech.tipqaservices.dto.ExportLicenseQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.ExportLicenseUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ExportLicenseUpdateResponseDTO;
-import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
@@ -41,6 +42,7 @@ import static java.util.Objects.isNull;
 import java.util.WeakHashMap;
 import java.util.function.Function;
 import java.util.stream.Collectors;
+import com.tiptech.tipqaservices.util.CodeMaintenanceUtil;
 import org.apache.commons.lang3.StringUtils;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -92,6 +94,9 @@ public class ExportLicenseService {
     
     @Autowired
     private AccessControlDAO accessControlDAO;
+
+    @Autowired
+    private CodeMaintenanceUtil codeMaintenanceUtil;
     
     private long elsn = 0L;
     private boolean hasParts = false;
@@ -563,24 +568,24 @@ public class ExportLicenseService {
         return response;
     }
     
-    public ExportLicenseUpdateResponseDTO updateExportLicense(ExportLicenseUpdateRequestDTO request ) throws SQLException {
+    public ExportLicenseUpdateResponseDTO updateExportLicense(ExportLicenseUpdateRequestDTO request ) throws Exception {
         ExportLicenseUpdateResponseDTO response = new ExportLicenseUpdateResponseDTO();
+        if (request.isIsNew() || request.isIsReactivate()) {
+            String duplicateCodeFoundMessage = codeMaintenanceUtil.isDuplicateCodeFound(AcExportLicense.class,
+                    "exportLicense", request.getExportLicenseRecord().getExportLicense(),
+                    request.getExportLicenseRecord().getBusinessUnit(), request.isIsNew(), request.isIsReactivate());
+            if (!isNullorEmpty(duplicateCodeFoundMessage)) {
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                response.setMessage(duplicateCodeFoundMessage);
+                return response;
+            }
+        }
+        
         Date now = dateUtils.getCurrentUTCDate();
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getExportLicenseRecord().getBusinessUnit());
 
-        AcExportLicense exportLicense = null;
-        if(request.isIsNew()) {
-            exportLicense = exportLicenseDAO.getExportLicenseRecordByName(request.getExportLicenseRecord().getExportLicense(), businessUnitList);
-            if(isNull(exportLicense)){
-                exportLicense = new AcExportLicense();
-            }
-            else{
-                response.setSuccess(false);
-                response.setMessage("DUPLICATE_EXPORT_LICENSE_EXIST");
-                return response;
-            }
-            
-        } else {
+        AcExportLicense exportLicense = new AcExportLicense();
+        if(!request.isIsNew()) {
             exportLicense = exportLicenseDAO.getExportLicenseRecord(request.getExportLicenseRecord().getElsn(), request.getExportLicenseRecord().getBusinessUnit());
             if(exportLicense == null) {
                 response.setSuccess(false);

@@ -1,4 +1,4 @@
-// LINT_TAG BD52C0AE0BBF2FAEF25342C8F92FB877C4F5D0AE572E3D7AAE772A8E8FE94EA8
+// LINT_TAG 5D5553E7DF07247BD18381C95A7BCE03EAA9D095238FF1462B4D4494AB98C1EF
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcExportClassification;
@@ -1282,16 +1282,7 @@ public class AccessControlDAO extends BaseDAO {
         List<TmWorkShift> tmWorkShifts = cr.list();
         return tmWorkShifts;
     }
-    
-    public AcExportClassification getExportClassification(String exportClassification, List<String> businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(AcExportClassification.class);
-        cr.add(Restrictions.eq("exportClassification", exportClassification));
-        cr.add(Restrictions.in("businessUnit", businessUnit));
-        AcExportClassification exportClassificationRecord = (AcExportClassification) cr.uniqueResult();
-        return exportClassificationRecord;
-    }
-    
+
     public List<AcExportClassification> getExportClassifications(String exportClassification, String exportClassificationDesc, String rStatus, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AcExportClassification.class);

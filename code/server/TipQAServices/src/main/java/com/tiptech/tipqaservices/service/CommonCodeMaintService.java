@@ -1,4 +1,4 @@
-// LINT_TAG 68BC0E91BFD2B12973527B6FAB232182A66AF7E55DFACD7F0DE8BA9327964677
+// LINT_TAG 7181A5EB9DFC021B49A50B63996B84ED80FA403901A88DC17F1F7CDF7EFA4794
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2640,7 +2640,7 @@ public class CommonCodeMaintService {
         return response;
     }
 
-    public BaseDTO deleteOrReactivateActionCode(ActionCodeDeleteOrReactivateRequestDTO request) throws SQLException, NoSuchFieldException, IllegalAccessException {
+    public BaseDTO deleteOrReactivateActionCode(ActionCodeDeleteOrReactivateRequestDTO request) throws Exception {
         BaseDTO response = new BaseDTO();
         request.setDateRevised(dateUtils.getCurrentUTCDate());
         request.setRevisedBy(userInfo.getLoginId());
@@ -2911,23 +2911,24 @@ public class CommonCodeMaintService {
 
     public SaveCodeMaintenanceSubscriptionIdentResponseDTO saveOrUpdateSubscriptionIdentRecord(SaveCodeMaintenanceSubscriptionIdentRequestDTO request) throws Exception {
         SaveCodeMaintenanceSubscriptionIdentResponseDTO response = new SaveCodeMaintenanceSubscriptionIdentResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getSubscriptionIdentifierRecord().getBusinessUnit());
-        GSubscriptionIdent subscriptionIdentForIdent = subscriptionDAO.getSubscriptionIdentifierBySubscriptionIdent(businessUnits, request.getSubscriptionIdentifierRecord().getSubscriptionIdent());
-        if(subscriptionIdentForIdent != null && request.isIsNew() == true) {
-            if(subscriptionIdentForIdent.getRStatus().equals("I")) {
-                response.setMessage("DUPLICATE_INACTIVE_RECORD_EXIST");
-            } else {
-                response.setMessage("DUPLICATE_RECORD");
+        if (request.isIsNew() || request.isReactivating()) {
+            String duplicateCodeFoundMessage = codeMaintenanceUtil.isDuplicateCodeFound(GSubscriptionIdent.class,
+                    "subscriptionIdent", request.getSubscriptionIdentifierRecord().getSubscriptionIdent(),
+                    request.getSubscriptionIdentifierRecord().getBusinessUnit(), request.isIsNew(), request.isReactivating());
+            if (!isNullorEmpty(duplicateCodeFoundMessage)) {
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                response.setMessage(duplicateCodeFoundMessage);
+                return response;
             }
-        } else {
-            request.getSubscriptionIdentifierRecord().setDateRevised(dateUtils.getCurrentUTCDate());
-            request.getSubscriptionIdentifierRecord().setRevisedBy(userInfo.getLoginId());
-            GSubscriptionIdent subscriptionIdentifierRecord = subscriptionDAO.saveOrUpdateSubscriptionIdentRecord(request.getSubscriptionIdentifierRecord(), request.isIsNew());
-            if(request.isIsNew()) {
-                subscriptionIdentifierRecord.setGSubscriptionIdentPk(subscriptionIdentifierRecord.getGSubscriptionIdentPk());
-            }
-            response.setSubscriptionIdentifierRecord(subscriptionIdentifierRecord);
         }
+        
+        request.getSubscriptionIdentifierRecord().setDateRevised(dateUtils.getCurrentUTCDate());
+        request.getSubscriptionIdentifierRecord().setRevisedBy(userInfo.getLoginId());
+        GSubscriptionIdent subscriptionIdentifierRecord = subscriptionDAO.saveOrUpdateSubscriptionIdentRecord(request.getSubscriptionIdentifierRecord(), request.isIsNew());
+        if(request.isIsNew()) {
+            subscriptionIdentifierRecord.setGSubscriptionIdentPk(subscriptionIdentifierRecord.getGSubscriptionIdentPk());
+        }
+        response.setSubscriptionIdentifierRecord(subscriptionIdentifierRecord);
         return response;
     }
 
@@ -6399,7 +6400,7 @@ public class CommonCodeMaintService {
     }
     
     @Transactional
-    public BaseDTO deleteOrReactivateCriteriaStatus(CriteriaStatusDeleteOrReactivateRequestDTO request) throws NoSuchFieldException, IllegalAccessException {
+    public BaseDTO deleteOrReactivateCriteriaStatus(CriteriaStatusDeleteOrReactivateRequestDTO request) throws Exception {
         BaseDTO response = new BaseDTO();
         Session session = sessionFactory.getCurrentSession();
         GOperationStatus record = gOperationStatusDAO.getCriteriaStatus(request.getCriteriaStatus().getStatusCode(), request.getBusinessUnit());
@@ -7176,7 +7177,7 @@ public class CommonCodeMaintService {
         return response;
     }
 
-    public ManufacturerSiteUpdateResponseDTO updateSaveManufacturerSite(ManufacturerSiteUpdateRequestDTO request) throws SQLException, NoSuchFieldException, IllegalAccessException {
+    public ManufacturerSiteUpdateResponseDTO updateSaveManufacturerSite(ManufacturerSiteUpdateRequestDTO request) throws Exception {
         ManufacturerSiteUpdateResponseDTO response = new ManufacturerSiteUpdateResponseDTO();
 
         if(request.isIsReactivating()  || request.isIsNew() ) {
@@ -7567,20 +7568,21 @@ public class CommonCodeMaintService {
 
     public AcExportClassificationSaveResponeDTO saveOrUpdateExportClassificationRecord(AcExportClassificationSaveRequestDTO request) throws Exception {
         AcExportClassificationSaveResponeDTO response = new AcExportClassificationSaveResponeDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getExportClassificationRecord().getBusinessUnit());
-        AcExportClassification exportClassification = accessControlDAO.getExportClassification(request.getExportClassificationRecord().getExportClassification(), businessUnits);
-        if(exportClassification != null && request.isIsNew() == true) {
-            if(exportClassification.getRStatus().equals("I")) {
-                response.setMessage("DUPLICATE_INACTIVE_RECORD_EXIST");
-            } else {
-                response.setMessage("DUPLICATE_RECORD");
+        if (request.isIsNew() || request.isReactivating()) {
+            String duplicateCodeFoundMessage = codeMaintenanceUtil.isDuplicateCodeFoundWithCompositeKeyField(AcExportClassification.class, 
+                    "exportClassification", request.getExportClassificationRecord().getExportClassification(),
+                    request.getExportClassificationRecord().getBusinessUnit(), request.isIsNew(), request.isReactivating());
+            if (!isNullorEmpty(duplicateCodeFoundMessage)) {
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                response.setMessage(duplicateCodeFoundMessage);
+                return response;
             }
-        } else {
-            request.getExportClassificationRecord().setRevisedBy(userInfo.getLoginId());
-            request.getExportClassificationRecord().setDateRevised(dateUtils.getCurrentUTCDate());
-            AcExportClassification exportClassificationRecord = accessControlDAO.saveOrUpdateExportClassificationRecord(request.getExportClassificationRecord(), request.isIsNew());
-            response.setExportClassificationRecord(exportClassificationRecord);
         }
+        
+        request.getExportClassificationRecord().setRevisedBy(userInfo.getLoginId());
+        request.getExportClassificationRecord().setDateRevised(dateUtils.getCurrentUTCDate());
+        AcExportClassification exportClassificationRecord = accessControlDAO.saveOrUpdateExportClassificationRecord(request.getExportClassificationRecord(), request.isIsNew());
+        response.setExportClassificationRecord(exportClassificationRecord);
         return response;
     }
 
@@ -7962,7 +7964,7 @@ public class CommonCodeMaintService {
         return response;
     }
     
-    public GCategorySaveUpdateResponseDTO saveUpdateGCategory(GCategorySaveUpdateRequestDTO request) throws NoSuchFieldException, IllegalAccessException {
+    public GCategorySaveUpdateResponseDTO saveUpdateGCategory(GCategorySaveUpdateRequestDTO request) throws Exception {
         GCategorySaveUpdateResponseDTO response = new GCategorySaveUpdateResponseDTO();
 
         if (request.getgCategory().getGCategoryPk() == 0 || request.getReactivating() == true) {
