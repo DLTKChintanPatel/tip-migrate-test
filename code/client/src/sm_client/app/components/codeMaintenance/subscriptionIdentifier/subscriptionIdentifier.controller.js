@@ -1,4 +1,4 @@
-// LINT_TAG 4AB6710570DE9DCEC7AB6667014B4C4D2205D32CC3624E54D6469D63A72C76D6
+// LINT_TAG EC02FEC2BD29455A3AF1FEAF443B93C076950CFF2E32BC4A93F333F305DD07D1
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -110,13 +110,15 @@ class SubscriptionIdentifierController extends ComponentController {
                             "tipDefault": this.domain.currentSelectedRecord.tipDefault_ ? 'T' : 'F',
                             "rstatus":    'A'
                         },
-                        "isNew": false
+                        "isNew":          false,
+                        "isReactivating": true
                     };
 
                     this.subscriptionIdentifierService.deleteOrReactivateSubscriptionIdentifierRecord(params).then(data => {
                         if (data.message) {
                             let message = data.message;
                             let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                            warningMessage = warningMessage.replace("%1%", this.vari[0].SUBSCRIPTION_IDENTIFIER);
                             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
                             this.removeFromGrid();

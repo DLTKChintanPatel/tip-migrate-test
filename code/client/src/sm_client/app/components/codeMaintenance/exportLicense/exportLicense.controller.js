@@ -1,4 +1,4 @@
-// LINT_TAG 7A92CE9D5D40F1A17390DF66E0CABA9135731378A22BB4EBD1FBE295DDFE7315
+// LINT_TAG 17E3D52A46BECEF2D683545289D345A427560946E7C2F179BA1A71AEB9861099
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -128,6 +128,10 @@ class ExportLicenseController extends ComponentController {
                             } else if (data.data.message == "INVALID_EXPORT_CLASSIFICATION_UK") {
                                 this.warningMessage = this.vari[0].INVALID_EXPORT_CLASSIFICATION_UK;
                                 this.warningMessage = this.getReplacedWarningMessage(this.warningMessage, "%1%", data.data.invalidData);
+                                angular.element('#elWarningModal').modal('show');
+                            } else if (data.data.message.includes("DUPLICATE")) {
+                                this.warningMessage = this.getVariMessage(data.data.message);
+                                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].EXPORT_LICENSE);
                                 angular.element('#elWarningModal').modal('show');
                             } else {
                                 this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;

@@ -1,4 +1,4 @@
-// LINT_TAG F06695AFA1441C9416CC28BD9929C37FBFB17BF54AEBB358A20ED0ECF9ABA880
+// LINT_TAG EFCB2F8C39AE86D112E4C867A2628E9DE42344DF535643451977E38E8FF4A7EA
 'use strict';
 import $log from 'hlog';
 import ExportClassificationController from '../exportClassification.controller';
@@ -95,6 +95,7 @@ class ExportClassificationFormViewController extends ExportClassificationControl
             if (data.message) {
                 let message = data.message;
                 let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                warningMessage = warningMessage.replace("%1%", this.vari[0].EXPORT_CLASSIFICATION);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (data.exportClassificationRecord) {
                 if (!params.isNew) {
