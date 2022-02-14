@@ -1,4 +1,4 @@
-// LINT_TAG F2C8F37D55A2ECB3C91F334E779CDC85A6435130B248ADBBDA8915BC35CF593A
+// LINT_TAG 323B3C55871738DB8309226775AB5A982E2FECBDB5EE1B64B3BE07C35A97DB9E
 package com.tiptech.tipqaservices.util;
 
 import com.tiptech.tipqadatamodel.util.CodeMaintenanceUtilDAO;
@@ -20,7 +20,10 @@ public class CodeMaintenanceUtil {
     @Autowired
     private CodeMaintenanceUtilDAO codeMaintenanceUtilDAO;
 
-    
+    /**
+     * Before call this util method, we need to make sure that the provided domain class contains the property 'RStatus' and 'businessUnit'
+     * @return If duplicate found returns the message-code else null
+     */
     public <T> String isDuplicateCodeFound(Class<T> domain, String propertyName, String propertyValue, String requestBusinessUnit, 
                          Boolean isNewRecord, Boolean isReactivating) throws NoSuchFieldException, IllegalAccessException {
         String message = null;
