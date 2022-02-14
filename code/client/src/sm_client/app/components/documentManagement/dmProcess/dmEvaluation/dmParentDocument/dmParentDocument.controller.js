@@ -1,4 +1,4 @@
-// LINT_TAG 37CC666466BBC455C0E02D68603291EF8FB102E431AB2934EA5A4291177686
+// LINT_TAG 4EDF5AA7FB21A4180B97C906E5E69895CC0CDFF85584FA5DCA1D29A5224DA18
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -836,6 +836,11 @@ class DmParentDocumentController extends dmEvaluationController {
                 .then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.showNextWarningMessage(savedDataWarningMsgs);
+                    } else {
+                        if (fieldName == "programCode") {
+                            this.focusId = "programCode";
+                            this.doFocus();
+                        }
                     }
                 });
         } else {
@@ -2310,6 +2315,10 @@ class DmParentDocumentController extends dmEvaluationController {
                 self.dmtypedomain.dmType.projectValidate = self.lookUpUIElementById["project"].validationType;
                 self.dmtypedomain.dmType.lockProjectFld = self.lookUpUIElementById["project"].isLocked ? "T" : "F";
             }
+            if (self.lookUpUIElementById["programCode"]) {
+                self.dmtypedomain.dmType.dmTypeExt.programValidate = self.lookUpUIElementById["programCode"].validationType;
+                self.dmtypedomain.dmType.dmTypeExt.lockProgramFld = self.lookUpUIElementById["programCode"].isLocked ? "T" : "F";
+            }
             if (self.lookUpUIElementById["dmCategory"]) {
                 self.dmtypedomain.dmType.categoryValidate = self.lookUpUIElementById["dmCategory"].validationType;
             }
@@ -2491,6 +2500,9 @@ class DmParentDocumentController extends dmEvaluationController {
             if (this.domain.dmData.dmRecord) {
                 this.lookUpUIElementById["checkedOutLocation"].isReadOnly = this.useSecuredFileSystemAccess() && this.domain.dmData.dmRecord.dateCheckedout && !this.screenIsViewOnly ? false :  true;
             }
+            if (this.domain.dmData.dmType.dmTypeExt.lockProgramFld && this.domain.dmData.dmType.dmTypeExt.programValidate) {
+                this.setElementState("programCode", this.domain.dmData.dmType.dmTypeExt.lockProgramFld, this.domain.dmData.dmType.programValidate, "F");
+            }
         }
     }
 
@@ -2509,6 +2521,9 @@ class DmParentDocumentController extends dmEvaluationController {
         }
         if (bindValue == "dmCategory") {
             return this.lookUpUIElementById["dmCategory"];
+        }
+        if (bindValue == "programCode") {
+            return this.lookUpUIElementById["programCode"];
         }
         return {};
     }
@@ -2563,6 +2578,12 @@ class DmParentDocumentController extends dmEvaluationController {
                 this.lookUpUIElementById["project"].isRequired = false;
                 if (this.domain.dmData.dmType.projectValidate === "V") {
                     this.lookUpUIElementById["project"].isRequired = true;
+                }
+            }
+            if (this.lookUpUIElementById["programCode"]) {
+                this.lookUpUIElementById["programCode"].isRequired = false;
+                if (this.domain.dmData.dmType.dmTypeExt.programValidate === "V") {
+                    this.lookUpUIElementById["programCode"].isRequired = true;
                 }
             }
         }
@@ -2687,8 +2708,19 @@ class DmParentDocumentController extends dmEvaluationController {
                     } else {
                         this.lookUpUIElementById["project"].drawRedBorder = false;
                     }
+                    if (this.lookUpUIElementById["programCode"].isRequired && this.isNullOrEmpty(this.domain.dmData.dmRecord.programCode)) {
+                        str = this.vari[0].ENTER_VALID_VARIABLE;
+                        errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById["programCode"].displayLabelID]) + '\n';
+                        this.lookUpUIElementById["programCode"].drawRedBorder = true;
+                        isValid = false;
+                        this.focusId = "programCode";
+                    } else {
+                        this.lookUpUIElementById["programCode"].drawRedBorder = false;
+                    }
                     if (!isValid) {
-                        this.messageDialogBoxService.show(this.getVariMessage(errorMsg), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.messageDialogBoxService.show(this.getVariMessage(errorMsg), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                            this.warningClickOk();
+                        });
                     }
                     resolve(isValid);
                 });
@@ -3119,11 +3151,11 @@ class DmParentDocumentController extends dmEvaluationController {
                 "bindValue":               "programCode",
                 "ngChangeEventName":       "dataUpdated",
                 "ngClickEventName":        "openProgramFindForm",
-                "isLockIconVisible":       false,
+                "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
-                "isValidationIconVisible": false,
+                "isLookupIconVisible":     true,
+                "isNullIconVisible":       true,
+                "isValidationIconVisible": true,
                 "maxlength":               20,
                 "helpdoc_key":             "PROGRAM_CODE"
             },

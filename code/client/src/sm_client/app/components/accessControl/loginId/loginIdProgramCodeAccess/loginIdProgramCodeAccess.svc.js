@@ -1,4 +1,4 @@
-// LINT_TAG 86B1EC65BC2AD598802A4F7BA889F7738F1D0F1FEAB8ACB97D1F5C835E5A8F2E
+// LINT_TAG 3C78D7373DDEC8222A8A3DB97DF93DECB2D4B4CFCDFB531241CBD74C90A02E9E
 'use strict';
 
 class loginIdProgramCodeAccessService {
@@ -10,35 +10,53 @@ class loginIdProgramCodeAccessService {
         let self = this;
         let columns = [
             {
-                "alignment":    'center',
-                "dataField":    'project',
-                "caption":      lang.PROJECT,
-                "allowEditing": false
+                "alignment": 'center',
+                "dataField": 'programCode',
+                "caption":   lang.PROGRAM_CODE
             },
             {
-                "alignment":    'center',
-                "dataField":    'contract',
-                "caption":      lang.CONTRACT,
-                "allowEditing": false
+                "alignment": 'center',
+                "dataField": 'programDesc',
+                "caption":   lang.DESCRIPTION
             },
             {
-                "alignment":    'center',
-                "dataField":    'priorityRating',
-                "caption":      lang.PRIORITY,
-                "allowEditing": false
+                "alignment":          'center',
+                "dataField":          'appliesToFracas',
+                "caption":            lang.APPLIES_TO_FRACAS,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.appliesToFracas == 'T' || data.appliesToFracas == true) ? true : false;
+                    return cellvalue;
+                },
             },
             {
-                "alignment":    'center',
-                "dataField":    'whoModified',
-                "caption":      lang.REVISED_BY,
-                "allowEditing": false
+                "alignment":          'center',
+                "dataField":          'useAutogenTraceInRi',
+                "caption":            lang.AUTO_GENERATED_TRACE_CODES_WILL_BE_APPLIED_TO_RECEIVERS,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.useAutogenTraceInRi == 'T' || data.useAutogenTraceInRi == true) ? true : false;
+                    return cellvalue;
+                },
             },
             {
-                "alignment":    'center',
-                "dataField":    'dateModified',
-                "caption":      lang.DATE_REVISED,
-                "allowEditing": false,
-                "dataType":     'datetime'
+                "alignment":          'center',
+                "dataField":          'useProgramMrbAppr',
+                "caption":            lang.USE_PROGRAM_TO_NCR_OR_PLAN_RELATION_FOR_APPROVING_THIS_PROGRAM,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.useProgramMrbAppr == 'T' || data.useProgramMrbAppr == true) ? true : false;
+                    return cellvalue;
+                },
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "caption":   lang.REVISED_BY
+            },
+            {
+                "alignment": 'center',
+                "dataType":  'date',
+                "dataField": 'dateRevised',
+                "format":    'MM/dd/yyyy HH:mm:ss',
+                "caption":   lang.DATE_REVISED
             }
         ];
         return columns;
@@ -60,18 +78,13 @@ class loginIdProgramCodeAccessService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'project',
-                "caption":   lang.PROJECT
+                "dataField": 'programCode',
+                "caption":   lang.PROGRAM_CODE
             },
             {
                 "alignment": 'center',
-                "dataField": 'contract',
-                "caption":   lang.CONTRACT
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'priority',
-                "caption":   lang.PRIORITY
+                "dataField": 'programDesc',
+                "caption":   lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
@@ -92,23 +105,18 @@ class loginIdProgramCodeAccessService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'projectAccess',
-                "caption":   lang.PROJECT_ACCESS
+                "dataField": 'programCodeAccess',
+                "caption":   lang.PROGRAM_CODE_ACCESS
             },
             {
                 "alignment": 'center',
-                "dataField": 'project',
-                "caption":   lang.PROJECT
+                "dataField": 'programCode',
+                "caption":   lang.PROGRAM_CODE
             },
             {
                 "alignment": 'center',
-                "dataField": 'contract',
-                "caption":   lang.CONTRACT
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'priorityRating',
-                "caption":   lang.PRIORITY
+                "dataField": 'programDesc',
+                "caption":   lang.DESCRIPTION
             }
         ];
 
@@ -134,11 +142,10 @@ class loginIdProgramCodeAccessService {
     }
 
     addLoginIdProgramCodeAccess(newProgramCodeAccessList) {
-        const promises = newProgramCodeAccessList.map(programCodeAccess => {
+        let promises = newProgramCodeAccessList.map(programCodeAccess => {
             return this.dataService.addLoginIdProgramCodeAccess({
-                "loginId":      programCodeAccess.loginId,
-                "businessUnit": programCodeAccess.businessUnit,
-                "project":      programCodeAccess.project
+                "loginId":     programCodeAccess.loginId,
+                "programCode": programCodeAccess.programCode
             });
         });
 
@@ -146,19 +153,14 @@ class loginIdProgramCodeAccessService {
     }
 
     deleteLoginIdProgramCodeAccess(deletedProgramCodeAccessList) {
-        const promises = deletedProgramCodeAccessList.map(programCodeAccess => {
+        let promises = deletedProgramCodeAccessList.map(programCodeAccess => {
             return this.dataService.deleteLoginIdProgramCodeAccess({
-                "gProjectIdRelPk": programCodeAccess.gProjectIdRelPk
+                "gProgramCodeRelPk": programCodeAccess.gProgramCodeRelPk,
             });
         });
 
         return Promise.all(promises);
     }
-
-    // allowOrDenyProjects(params) {
-    //     return this.dataService.allowOrDenyProjects(params);
-    // }
-
     static factory ( dataService ) {
         return new loginIdProgramCodeAccessService( dataService );
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 986AD06D80968CB38E6F8123A8058853B1DE89E08FC00113A1A40BD7166A692E
+// LINT_TAG AB1692F8B1FFD588F382CD8565DC07E6F93DC6A320B2B526693899D5342F382E
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -277,7 +277,8 @@ class LoginIdController extends ComponentController {
             "apqAccessValue":        false,
             "fmeAccessValue":        false,
             "dmViewerOnlyValue":     false,
-            "rskAccessValue":        false
+            "rskAccessValue":        false,
+            "programCodeAccess":     'D'
         };
     }
 

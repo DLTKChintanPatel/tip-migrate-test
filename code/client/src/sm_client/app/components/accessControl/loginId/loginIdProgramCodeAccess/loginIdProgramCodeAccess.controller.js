@@ -1,9 +1,9 @@
-// LINT_TAG EBA6100965B3B62CF31A210AE670C410416E8115A87E5F83C67E4A47A5C877CD
+// LINT_TAG 19DD3421C7CF6140239675DE199E8D04881943B4C577096B5CE7BC95A837B2D6
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
 import GridController from '../../../grid/grid.controller';
-import { openProjectFindForm } from '../../../common/projectFindForm/projectFindForm.controller';
+import { openProgramFindForm } from '../../../common/programFindForm/programFindForm.controller';
 import {
     gridGetSelectedRowKeys,
     getGridInstance,
@@ -12,33 +12,33 @@ import {
     getToolBarConfig,
     initGridStateStoring
 } from '../../../grid/grid.controller';
+import lodash from "lodash";
 
-class loginIdProjectAccessController extends LoginIdController {
-    constructor(loginIdProjectAccessService, dataService, $state, loginIdDomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
-        super('loginidprojectaccess', dataService, loginIdDomain, loginIdProjectAccessService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+class loginIdProgramCodeAccessController extends LoginIdController {
+    constructor(loginIdProgramCodeAccessService, dataService, $state, loginIdDomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
+        super('loginidprogramcodeaccess', dataService, loginIdDomain, loginIdProgramCodeAccessService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.fromState = $stateParams.fromState;
-        this.loginIdProjectAccessService = loginIdProjectAccessService;
+        this.loginIdProgramCodeAccessService = loginIdProgramCodeAccessService;
         this.parentScope = $scope.$parent.$parent;
-        this.loginIdProjectAccessGridContainer = this.enums.LOGIN_ID_SUPPLIER_ACCESS_GRID_CONTAINER;
-        this.loginIdProjectAccessGenericName = this.enums.LOGIN_ID_SUPPLIER_ACCESS_GENERIC_NAME;
-        this.loginIdProjectAccessGridData = [];
-        this.projectHistoryGridContainer = this.enums.LOGIN_ID_SUPPLIER_HISTORY_GRID_CONTAINER;
-        this.projectHistoryGenericName = this.enums.LOGIN_ID_SUPPLIER_HISTORY_GENERIC_NAME;
-        this.projectHistoryData = [];
-        this.domain.defaultProject = {};
-        this.allBusinessUnitsGridContainer = this.enums.LOGIN_ID_PROJECT_ALL_BUSINESS_UNITS_GRID_CONTAINER;
-        this.allBusinessUnitsGenericName = this.enums.LOGIN_ID_PROJECT_ALL_BUSINESS_UNITS_GENERIC_NAME;
+        this.loginIdProgramCodeAccessGridContainer = this.enums.LOGIN_ID_PROGRAM_CODE_ACCESS_GRID_CONTAINER;
+        this.loginIdProgramCodeAccessGenericName = this.enums.LOGIN_ID_PROGRAM_CODE_ACCESS_GENERIC_NAME;
+        this.loginIdProgramCodeAccessGridData = [];
+        this.programCodeHistoryGridContainer = this.enums.LOGIN_ID_PROGRAM_CODE_HISTORY_GRID_CONTAINER;
+        this.programCodeHistoryGenericName = this.enums.LOGIN_ID_PROGRAM_CODE_HISTORY_GENERIC_NAM;
+        this.programCodeHistoryData = [];
+        this.domain.defaultProgramCode = {};
+        this.allBusinessUnitsGridContainer = this.enums.LOGIN_ID_PROGRAM_CODE_ALL_BUSINESS_UNITS_GRID_CONTAINER;
+        this.allBusinessUnitsGenericName = this.enums.LOGIN_ID_PROGRAM_CODE_ALL_BUSINESS_UNITS_GENERIC_NAME;
         this.allBusinessUnitsData = [];
-        this.globalConfigList = {};
         this.loadData();
-        this.setMenuItemAccess("ACtsProjAccess319");
+        this.setMenuItemAccess("ACtsProgAccess319");
         var self = this;
-        this.loginIdProjectAccessGridCanEdit = false;
+        this.loginIdProgramCodeAccessGridCanEdit = false;
         self.result = {};
         $scope.$on('tip:logout', () => {
-            $log.info("loginIdProjectAccess tip:logout");
+            $log.info("loginIdProgramCodeAccess tip:logout");
             self.removeOrAddListeners(false);
             var doLogout = self.cleanup("tip:logout");
             if (angular.isUndefined(doLogout)) {
@@ -58,20 +58,20 @@ class loginIdProjectAccessController extends LoginIdController {
         $scope.$on('CANCEL_EDIT_MODE', this.cancelEditMode.bind(this));
 
         this.mapSource = new DevExpress.data.DataSource({
-            "store":    this.loginIdProjectAccessGridData.slice(),
+            "store":    this.loginIdProgramCodeAccessGridData.slice(),
             "paginate": false
         });
     }
 
     loadData() {
-        this.loadLoginIdProjectAccess();
-        this.loginIdProjectAccessGridConfig = this.listGetGridConfig(this);
+        this.loadLoginIdProgramCodeAccess();
+        this.loginIdProgramCodeAccessGridConfig = this.listGetGridConfig(this);
     }
 
     listGetGridConfig(self) {
         //Load default config from Grid Component
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = self.loginIdProjectAccessService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = self.loginIdProgramCodeAccessService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -90,20 +90,21 @@ class loginIdProjectAccessController extends LoginIdController {
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
             superOnContentReady(e);
-            let dataGrid = getGridInstance(self.loginIdProjectAccessGridContainer);
+            let dataGrid = getGridInstance(self.loginIdProgramCodeAccessGridContainer);
 
-            if (this.loginIdProjectAccessGridData.length > 0) {
+            if (this.loginIdProgramCodeAccessGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
-                let lastSelectedRow = self.domain.currentSelectedProjectAccessRecord;
+                let lastSelectedRow = self.domain.currentSelectedProgramCodeAccessRecord;
                 let keys = dataGrid.getSelectedRowKeys();
                 if (keys.length == 0 || !lastSelectedRow) {
                     e.component.selectRowsByIndexes(0);
-                    self.projectAccessRowData = e.component.getSelectedRowsData(0)[0];
-                    if (self.projectAccessRowData) {
-                        this.domain.currentSelectedProjectAccessRecord = self.projectAccessRowData;
+                    self.programCodeAccessRowData = e.component.getSelectedRowsData(0)[0];
+                    if (self.programCodeAccessRowData) {
+                        this.domain.currentSelectedProgramCodeAccessRecord = self.programCodeAccessRowData;
+                        this.domain.currentSelectedProgramCodeAccessRecordIndex = 0;
                     }
                 } else {
                     this.changeSelectedRow();
@@ -120,7 +121,8 @@ class loginIdProjectAccessController extends LoginIdController {
                             $log.info('My filtered datasource', items);
                             self.domain.loginIdSupplierAccessGridData = items;
                             if (!self.domain.firstLoad) {
-                                self.currentSelectedProjectAccessRecord = self.loginIdProjectAccessGridData[0];
+                                self.domain.currentSelectedProgramCodeAccessRecord = self.loginIdProgramCodeAccessGridData[0];
+                                self.domain.currentSelectedProgramCodeAccessRecordIndex = 0;
                                 self.changeSelectedRow();
                             } else {
                                 self.domain.firstLoad = false;
@@ -130,48 +132,47 @@ class loginIdProjectAccessController extends LoginIdController {
             }
         };
 
-        gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
-        };
-
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                this.domain.currentSelectedProjectAccessRecord = e.data;
+                this.domain.currentSelectedProgramCodeAccessRecord = e.data;
+                this.domain.currentSelectedProgramCodeAccessRecordIndex =
+                this.loginIdProgramCodeAccessGridData.findIndex(element => element.programCode === this.domain.currentSelectedProgramCodeAccessRecord.programCode);
                 this.changeSelectedRow();
             }
         };
 
-        gridConfig.stateStoring = initGridStateStoring(self, self.loginIdProjectAccessGridContainer, self.loginIdProjectAccessGenericName);
+        gridConfig.stateStoring = initGridStateStoring(self, self.loginIdProgramCodeAccessGridContainer, self.loginIdProgramCodeAccessGenericName);
         gridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(e, self, self.loginIdProjectAccessGridContainer, self.loginIdProjectAccessGenericName, self.gridConfigList, self.vari[0], self.qyeryButton);
+            getToolBarConfig(e, self, self.loginIdProgramCodeAccessGridContainer, self.loginIdProgramCodeAccessGenericName, self.gridConfigList, self.vari[0], self.qyeryButton);
         };
 
         return gridConfig;
     }
 
-    loadLoginIdProjectAccess() {
+    loadLoginIdProgramCodeAccess() {
         if (this.domain.currentSelectedLoginIdRecord && this.domain.currentSelectedLoginIdRecord.loginid) {
             const params = {
                 "loginId":      this.domain.currentSelectedLoginIdRecord.loginid,
                 "businessUnit": this.domain.currentSelectedLoginIdRecord.businessUnit
             };
 
-            this.loginIdProjectAccessService.getLoginIdProjectAccess(params)
+            this.loginIdProgramCodeAccessService.getLoginIdProgramCodeAccess(params)
                 .then(data => {
                     if (data.message) {
                         let warningMessage = data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        if (data.projectAccessLoginIdList && data.projectAccessLoginIdList.length) {
-                            this.loginIdProjectAccessGridData = data.projectAccessLoginIdList;
-                            // const uniqueRStatusList = Array.from(new Set(data.projectAccessLoginIdList.map(item => item.rStatus)));
-                            // this.allowOrDeny = uniqueRStatusList.length === 1
-                            //     ? uniqueRStatusList[0]
-                            //     : undefined;
+                        if (data.programCodeAccessLoginIdList && data.programCodeAccessLoginIdList.length) {
+                            this.loginIdProgramCodeAccessGridData = data.programCodeAccessLoginIdList;
+                            if (this.domain.currentSelectedProgramCodeAccessRecordIndex == -1 || this.domain.currentSelectedProgramCodeAccessRecordIndex >= this.loginIdProgramCodeAccessGridData.length) {
+                                this.domain.currentSelectedProgramCodeAccessRecordIndex = 0;
+                                this.domain.currentSelectedProgramCodeAccessRecord = this.loginIdProgramCodeAccessGridData[0];
+                            } else {
+                                this.domain.currentSelectedProgramCodeAccessRecord = this.loginIdProgramCodeAccessGridData[this.domain.currentSelectedProgramCodeAccessRecordIndex];
+                            }
                         } else {
-                            this.loginIdProjectAccessGridData = [];
-                            // this.allowOrDeny = 'I';
+                            this.loginIdProgramCodeAccessGridData = [];
                         }
                     }
                 });
@@ -181,107 +182,82 @@ class loginIdProjectAccessController extends LoginIdController {
     }
 
     changeSelectedRow() {
-        let dataGrid = getGridInstance(this.loginIdProjectAccessGridContainer);
-        dataGrid.selectRows(this.domain.currentSelectedProjectAccessRecord, false);
+        let dataGrid = getGridInstance(this.loginIdProgramCodeAccessGridContainer);
+        dataGrid.selectRows(this.domain.currentSelectedProgramCodeAccessRecord, false);
     }
 
-    addProjectAccess() {
-        // Show the project find form
-        angular.element('#projectQuery').modal('show');
-        openProjectFindForm(this, null, false, true);
+    addProgramCodeAccess() {
+        angular.element('#programQuery').modal('show');
+        openProgramFindForm(this, null, true);
     }
 
-    deleteProjectAccess() {
-        const deletedProjectAccess = this.domain.currentSelectedProjectAccessRecord;
-
-        if (this.deleteProjectAccess.isDefault) {
-            return;
-        }
-
-        if (!deletedProjectAccess.new) {
-            if (Array.isArray(this.domain.deletedProjectAccessList)) {
-                this.domain.deletedProjectAccessList.push(deletedProjectAccess);
-            } else {
-                this.domain.deletedProjectAccessList = [ deletedProjectAccess ];
-            }
-        }
-
-        const deletedRowIndex = this.loginIdProjectAccessGridData.indexOf(deletedProjectAccess);
-        this.loginIdProjectAccessGridData.splice(deletedRowIndex, 1);
-
-        if (Array.isArray(this.domain.newProjectAccessList)) {
-            const deletedNewProjectIndex = this.domain.newProjectAccessList.indexOf(deletedProjectAccess);
-            if (deletedNewProjectIndex !== -1) {
-                this.domain.newProjectAccessList.splice(deletedNewProjectIndex, 1);
-            }
-        }
-
-        if (this.loginIdProjectAccessGridData.length) {
-            this.domain.currentSelectedProjectAccessRecord = this.loginIdProjectAccessGridData[0];
-            this.changeSelectedRow();
-        }
-
-        this.dataModified();
-    }
-
-    projectFindFormGridClickOK([ data ]) {
+    programFindFormGridClickOK(data) {
         this.dataService.getCurrentDBTime().then(result => {
-            const isDuplicate = this.loginIdProjectAccessGridData &&
-                this.loginIdProjectAccessGridData.some(row => row.project === data.project);
-            const isFirst = this.loginIdProjectAccessGridData && this.loginIdProjectAccessGridData.length;
-
+            let isDuplicate = false;
+            lodash.forEach(data, (element) => {
+                isDuplicate = isDuplicate || (this.loginIdProgramCodeAccessGridData &&
+                    this.loginIdProgramCodeAccessGridData.find(row => row.programCode === element.programCode));
+            });
             if (isDuplicate) {
-                angular.element('#projectQuery').modal('hide');
-                let warningMessage = this.vari[0].DUPLICATE_PROJECT_FOR_LOGIN ? this.vari[0].DUPLICATE_PROJECT_FOR_LOGIN : 'DUPLICATE_PROJECT_FOR_LOGIN';
+                let warningMessage = this.getVariMessage("DUPLICATE_PROGRAM_CODE_FOR_LOGIN");
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                const newProjectAccess = {
-                    "project":        data.project,
-                    "contract":       data.contract,
-                    "whoModified":    this.dataService.getUser().getUserData().loginId,
-                    "dateModified":   result.data.currentDate,
-                    "priorityRating": data.priorityRating,
-                    "new":            true,
-                    "rStatus":        this.domain.currentBusinessUnitDetail.projectAccess == "D" ? "I" : "A",
-                    "loginId":        this.domain.currentSelectedLoginIdRecord.loginid,
-                    "businessUnit":   this.domain.currentSelectedLoginIdRecord.businessUnit
-                };
-
-                if (Array.isArray(this.domain.newProjectAccessList)) {
-                    this.domain.newProjectAccessList.push(newProjectAccess);
-                } else {
-                    this.domain.newProjectAccessList = [ newProjectAccess ];
-                }
-
-                // if (!this.loginIdProjectAccessGridData.length) {
-                //     this.allowOrDeny = newProjectAccess.rStatus;
-                // } else if (this.allowOrDeny !== newProjectAccess.rStatus) {
-                //     this.allowOrDeny = undefined;
-                // }
-
-                this.loginIdProjectAccessGridData.push(newProjectAccess);
-
-                if (isFirst) {
-                    this.changeSelectedRow(newProjectAccess);
-                }
-
-                angular.element('#projectQuery').modal('hide');
+                lodash.forEach(data, (element) => {
+                    let newElement = {
+                        "programCode":         element.programCode,
+                        "programDesc":         element.programDesc,
+                        "appliesToFracas":     element.appliesToFracas,
+                        "useAutogenTraceInRi": element.useAutogenTraceInRi,
+                        "useProgramMrbAppr":   element.useProgramMrbAppr,
+                        "revisedBy":           this.dataService.getUser().getUserData().loginId,
+                        "dateRevised":         result.data.currentDate
+                    };
+                    this.loginIdProgramCodeAccessGridData.push(newElement);
+                    this.domain.currentSelectedProgramCodeAccessRecordIndex = this.loginIdProgramCodeAccessGridData.length - 1;
+                    this.domain.currentSelectedProgramCodeAccessRecord = newElement;
+                    let newProgramCodeAccess = {
+                        "programCode": element.programCode,
+                        "loginId":     this.domain.currentSelectedLoginIdRecord.loginid,
+                    };
+                    this.domain.newProgramCodeAccessList.push(newProgramCodeAccess);
+                });
                 this.dataModified();
             }
         });
     }
 
+    deleteProgramCodeAccess() {
+        let warningMessage = this.getVariMessage("DELETE_REC_YES_NO");
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    let deletedProgramCodeAccess = {
+                        "gProgramCodeRelPk": this.domain.currentSelectedProgramCodeAccessRecord.gProgramCodeRelPk,
+                    };
+                    this.domain.deletedProgramCodeAccessList.push(deletedProgramCodeAccess);
+                    this.loginIdProgramCodeAccessGridData.splice(this.domain.currentSelectedProgramCodeAccessRecordIndex, 1);
+                    if (this.domain.currentSelectedProgramCodeAccessRecordIndex === this.loginIdProgramCodeAccessGridData.length) {
+                        this.domain.currentSelectedProgramCodeAccessRecordIndex--;
+                    }
+                    this.domain.currentSelectedProgramCodeAccessRecord = (this.domain.currentSelectedProgramCodeAccessRecordIndex >= 0)
+                        ? this.loginIdProgramCodeAccessGridData[this.domain.currentSelectedProgramCodeAccessRecordIndex]
+                        : null;
+                    this.dataModified();
+                }
+            });
+    }
+
     getAuditTrailGridConfig() {
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.loginIdProjectAccessService.getHistoryGridColumns(this.vari[0]);
+        gridConfig.columns = this.loginIdProgramCodeAccessService.getHistoryGridColumns(this.vari[0]);
         gridConfig.height = 350;
-        gridConfig.stateStoring = initGridStateStoring(self, self.projectHistoryGridContainer, self.projectHistoryGridGenericName);
+        gridConfig.stateStoring = initGridStateStoring(self, self.programCodetHistoryGridContainer, self.programCodetHistoryGridGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e,
                 self,
-                self.projectHistoryGridContainer,
-                self.projectHistoryGenericName,
+                self.programCodetHistoryGridContainer,
+                self.programCodetHistoryGenericName,
                 self.gridConfigList,
                 self.vari[0]);
         };
@@ -289,28 +265,28 @@ class loginIdProjectAccessController extends LoginIdController {
     }
 
     openAuditTrailModal() {
-        this.projectHistoryGridConfig = this.getAuditTrailGridConfig();
+        this.programCodeHistoryGridConfig = this.getAuditTrailGridConfig();
         const params = {
             "loginId":      this.domain.currentSelectedLoginIdRecord.loginid,
             "businessUnit": this.domain.currentSelectedLoginIdRecord.businessUnit
         };
-        this.projectHistoryData = [];
-        this.loginIdProjectAccessService.getLoginIdProjectAccessAuditTrail(params).then(data => {
+        this.programCodeHistoryData = [];
+        this.loginIdProgramCodeAccessService.getLoginIdProgramCodeAccessAuditTrail(params).then(data => {
             let message = data.message;
             if (message) {
                 this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                if (data.gProjectIdRelAuditList) {
-                    this.projectHistoryData = data.gProjectIdRelAuditList;
+                if (data.programCodeAccessHistoryData) {
+                    this.programCodeHistoryData = data.programCodeAccessHistoryData;
                 }
+                angular.element("#programCodeAccessAuditTrail").modal('show');
             }
         });
-        angular.element("#projectAccessAuditTrail").modal('show');
     }
 
     getAllBusinessUnitsGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.loginIdProjectAccessService.getAllBusinessUnitsGridColumns(this.vari[0]);
+        gridConfig.columns = this.loginIdProgramCodeAccessService.getAllBusinessUnitsGridColumns(this.vari[0]);
         gridConfig.height = 350;
         gridConfig.stateStoring = initGridStateStoring(this,
             this.allBusinessUnitsGridContainer,
@@ -332,72 +308,54 @@ class loginIdProjectAccessController extends LoginIdController {
             "loginId": this.domain.currentSelectedLoginIdRecord.loginid
         };
         this.allBusinessUnitsData = [];
-        this.loginIdProjectAccessService.getLoginIdProjectAccessAllBusinessUnits(params).then(data => {
+        this.loginIdProgramCodeAccessService.getLoginIdProgramCodeAccessAllBusinessUnits(params).then(data => {
             let message = data.message;
             if (message) {
                 this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                if (data.projectAccessBusinessUnitList) {
-                    this.allBusinessUnitsData = data.projectAccessBusinessUnitList;
+                if (data.programCodeAccessBusinessUnitList) {
+                    this.allBusinessUnitsData = data.programCodeAccessBusinessUnitList;
                 }
+                angular.element("#programCodeAccessAllBusinessUnits").modal('show');
             }
         });
-        angular.element("#projectAccessAllBusinessUnits").modal('show');
     }
 
     handleChanges() {
-        const projectAccessPromises = [];
+        let programCodeAccessPromises = [];
 
-        if (this.domain.newProjectAccessList && this.domain.newProjectAccessList.length) {
-            const projectAccessSavePromise = this.loginIdProjectAccessService.addProjectAccess(this.domain.newProjectAccessList);
-            projectAccessPromises.push(projectAccessSavePromise);
+        if (this.domain.newProgramCodeAccessList && this.domain.newProgramCodeAccessList.length) {
+            let programCodeAccessSavePromise = this.loginIdProgramCodeAccessService.addLoginIdProgramCodeAccess(this.domain.newProgramCodeAccessList);
+            programCodeAccessPromises.push(programCodeAccessSavePromise);
         }
 
-        if (this.domain.deletedProjectAccessList && this.domain.deletedProjectAccessList.length) {
-            const projectAccessDeletePromise = this.loginIdProjectAccessService.deleteProjectAccess(this.domain.deletedProjectAccessList);
-            projectAccessPromises.push(projectAccessDeletePromise);
+        if (this.domain.deletedProgramCodeAccessList && this.domain.deletedProgramCodeAccessList.length) {
+            let programCodeAccessDeletePromise = this.loginIdProgramCodeAccessService.deleteLoginIdProgramCodeAccess(this.domain.deletedProgramCodeAccessList);
+            programCodeAccessPromises.push(programCodeAccessDeletePromise);
         }
 
-        // let accessType = this.domain.currentBusinessUnitDetail.projectAccess == "D"? "I" :"A";
-
-        // if (this.domain.currentBusinessUnitDetail.projectAccess) {
-        //     const allProjectsForUpdate = this.loginIdProjectAccessGridData
-        //         .filter(row => row.rStatus !== accessType)
-        //         .map(row => row.project);
-
-        //     const uniqueProjectsForUpdate = [...new Set(allProjectsForUpdate)];
-        //     const allowOrDenyProjectPromise = this.loginIdProjectAccessService.allowOrDenyProjects({
-        //         projects: uniqueProjectsForUpdate,
-        //         allowOrDeny: accessType
-        //     });
-        //     projectAccessPromises.push(allowOrDenyProjectPromise);
-        // }
-
-        this.domain.newProjectAccessList = [];
-        this.domain.deletedProjectAccessList = [];
-        // this.allowOrDeny = undefined;
+        this.domain.newProgramCodeAccessList = [];
+        this.domain.deletedProgramCodeAccessList = [];
 
         return Promise
-            .all(projectAccessPromises)
+            .all(programCodeAccessPromises)
             .then(() => {
                 this.domain.isEditMode = false;
-                this.loadLoginIdProjectAccess();
+                this.loadLoginIdProgramCodeAccess();
             });
     }
 
     cancelEditMode() {
-        this.domain.newProjectAccessList = [];
-        this.domain.deletedProjectAccessList = [];
-        // this.allowOrDeny = undefined;
+        this.domain.newProgramCodeAccessList = [];
+        this.domain.deletedProgramCodeAccessList = [];
         this.domain.isEditMode = false;
-
-        this.loadLoginIdProjectAccess();
+        this.loadLoginIdProgramCodeAccess();
     }
 
-    projectAccessChanged() {
+    programCodeAccessChanged() {
         this.domain.currentBusinessUnitDataModified = true;
         this.dataModified();
     }
 }
 
-export default loginIdProjectAccessController;
+export default loginIdProgramCodeAccessController;
