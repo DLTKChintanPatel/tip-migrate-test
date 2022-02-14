@@ -1,4 +1,4 @@
-// LINT_TAG 898D7626E12AD19D17C17921DF183333B3665E9E73AAB01D335ABBE396D913C4
+// LINT_TAG D97C30D9512F789F9D91581D2753085AA23AC8FFF2B5F6E86F7EBE9308807602
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -870,22 +870,25 @@ class ShopFloorExecutionController extends ComponentController {
             });
     }
 
-    qeQueryBegin() {
+    qeQueryBegin(fromDashboard, dashboardParams) {
         $log.info("qeQueryBegin");
         this.setQuickQueryEntry(true);
         this.domain.selectedWorkOrderData = {};
         this.domain.clearRevisionChangeWarningData();
         this.QEValue = this.QEValue.toUpperCase().trim();
+        this.domain.current.showRouteOperations = fromDashboard ? true : this.domain.current.showRouteOperation;
         //clearing originalOperationGridData list to fix a bug.
         //operations list would not clear when selecting a query with no operations
         this.domain.originalOperationGridData = [];
-        if (this.QEValue) {
+        if (this.QEValue || fromDashboard) {
             // add item to the MRU list
             this.addQEMRUEntry(this.QEValue);
 
             // TODO what do we do when querying?
             let params = {
-                "rStatus": 'A'
+                "rStatus":         'A',
+                "isFromDashboard": fromDashboard,
+                ...dashboardParams
             };
             let tempCondition = {};
             let crit = [ tempCondition ];
