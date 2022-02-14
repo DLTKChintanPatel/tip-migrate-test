@@ -1,4 +1,4 @@
-// LINT_TAG 74F039702F37FA20E960518D5F17D8CA423D14C7D705D64475E33E090CF96988
+// LINT_TAG D9767B136BDBC2FBBE8472F209F2E53C3ED1E97584EED88EC973833E01A78C09
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -160,6 +160,7 @@ class SfeListController extends ShopFloorExecutionController {
 
         if ($stateParams.data) {
             let params = $stateParams.data.params;
+            this.domain.QEChoice = "SN";
             this.qeQueryBegin(true, params);
         }
     }
