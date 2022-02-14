@@ -1,4 +1,4 @@
-// LINT_TAG 6DD1285EDB5F946CBBE1A8589C59379ADF090D82CC59F681985760D9EA2FC151
+// LINT_TAG DF7D411F4EAA68AC329415FFAF307550E233961444374CB8E6D0F6CDA4F7C67A
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -45,7 +45,7 @@ class CaTypeRelCategoryCodeController extends CaTypeController {
 
     setEditingAccess() {
         if (this.userData.menuAccessMap.CAtsCategoryCodeRelations182 && this.userData.menuAccessMap.CAtsCategoryCodeRelations182.accessType == 'E') {
-            if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit) {
+            if (this.domain.currentSelectedRecord) {
                 this.relationIsScreenReadOnly = this.domain.showHistory;
             } else {
                 this.relationIsScreenReadOnly = true;
@@ -60,7 +60,7 @@ class CaTypeRelCategoryCodeController extends CaTypeController {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
             let params = {
                 "type":         this.domain.currentSelectedRecord.type,
-                "businessUnit": this.domain.currentSelectedRecord.businessUnit
+                "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit
             };
 
             this.caTypeRelCategoryCodeService.getCaTypeCategoryCdRelList(params).then(data => {

@@ -1,4 +1,4 @@
-// LINT_TAG 5182EAD3CD8D8E1575B8B4FC1B427E172183A612B2B7255F527D27A02D4D1003
+// LINT_TAG 3736564FC0584E18ADADC73ABFFF878A51415879950B1ACD4E51817416DC6A8A
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -45,7 +45,7 @@ class CaTypeRelStandardTextController extends CaTypeController {
 
     setEditingAccess() {
         if (this.userData.menuAccessMap.CAtsStandardTextRelations182 && this.userData.menuAccessMap.CAtsStandardTextRelations182.accessType == 'E') {
-            if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit) {
+            if (this.domain.currentSelectedRecord) {
                 this.relationIsScreenReadOnly = this.domain.showHistory;
             } else {
                 this.relationIsScreenReadOnly = true;
@@ -60,7 +60,7 @@ class CaTypeRelStandardTextController extends CaTypeController {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
             let params = {
                 "type":         this.domain.currentSelectedRecord.type,
-                "businessUnit": this.domain.currentSelectedRecord.businessUnit
+                "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit
             };
 
             this.caTypeRelStandardTextService.getCaTypeStdLnRelList(params).then(data => {
@@ -271,7 +271,7 @@ class CaTypeRelStandardTextController extends CaTypeController {
     caStdTextsFindFormGridClickOK(selectedRow) {
         if (selectedRow && selectedRow.messagenum) {
             this.selectedRelation.messagenum = selectedRow.messagenum;
-            this.selectedRelation.origBusinessUni = selectedRow.businessUnit,
+            this.selectedRelation.origBusinessUnit = selectedRow.businessUnit,
             this.domain.relationDataEdited = true;
         }
     }

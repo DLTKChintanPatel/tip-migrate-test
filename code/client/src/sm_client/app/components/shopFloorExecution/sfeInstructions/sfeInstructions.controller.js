@@ -1,4 +1,4 @@
-// LINT_TAG 52036B4EB1E2F917551AA1ADA54E4F1E7BE0018FF794236B5BF95B142EC46306
+// LINT_TAG F27CDC03CC2BF441A564134951CB346F51888B4FE793764153376622A689FF43
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -1590,7 +1590,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         });
     }
 
-    stampClickEvent(element) {
+    stampClickEvent(element, groupManagement, manualEntry) {
         if (this.priorStepIncompleteForSingleQtyWO()) {
             this.priorStepOrdersIncomplete();
             return;
@@ -1616,47 +1616,50 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 this.customElementInstData[element.id] = null;
                 this.setTimeLapseGridDuration(this.timeLapseInfoGridDataCollection[element.elementId], this.customElementInstData[element.id], element.dateTimeRow.completionDate);
             }
-        } else if ((!element.dataSource[element.bindValue2] && element.elementType == "timeControlled") || (!element.dataSource[element.bindValue] && element.elementType == "datetime")) {
-            //Stemp
+        } else if (!manualEntry && (!element.dataSource[element.bindValue2] && element.elementType == "timeControlled") || (!element.dataSource[element.bindValue] && element.elementType == "datetime")) {
+            //Stamp
             this.dataService.getCurrentDBTime().then(result => {
                 if (element.elementType == "timeControlled") {
                     element.dataSource[element.bindValue2] = this.frmtDateToDate(result.data.currentDate, true);
                 } else if ( element.elementType == "datetime") {
                     element.dataSource[element.bindValue] = this.frmtDateToDate(result.data.currentDate, true);
                 }
-
-                // this.startOperationIfNotStarted();
-                // if (this.checkForOvenAutoclave(element)) {
-                //     this.initiateInventoryGrid(element, true);
-                // }
             });
         } else {
-            //Un-Stemp
             if (element.elementType == "timeControlled") {
-                element.dataSource[element.bindValue2] = "";
+                //won't clear if manually populated
+                if (!manualEntry || !element.dataSource[element.bindValue2]) {
+                    //Un-Stamp or manually removed
+                    element.dataSource[element.bindValue2] = "";
+                }
                 this.updateTimeDurationFields(element);
-            } else if (element.elementType == "datetime") {
+            } else if (element.elementType == "datetime" &&
+                        (!manualEntry || !element.dataSource[element.bindValue])) {
+                //Un-Stamp or manually removed
                 element.dataSource[element.bindValue] = "";
             }
         }
         this.customeElementDataInstUpdated();
     }
 
-    stopStampEvent(element) {
+    stopStampEvent(element, manualEntry) {
         //stamp click on stop
         if (this.priorStepIncompleteForSingleQtyWO()) {
             this.priorStepOrdersIncomplete();
             return;
-        } else if (!element.dataSource[element.bindValue3]) {
-            //Stemp
+        } else if (!manualEntry && !element.dataSource[element.bindValue3]) {
+            //Stamp
             this.dataService.getCurrentDBTime().then(result => {
                 element.dataSource[element.bindValue3] = this.frmtDateToDate(result.data.currentDate, true);
                 this.updateTimeDurationFields(element);
                 // this.cureMaterialAllocationRecords(element);
             });
         } else {
-            //Un-Stemp
-            element.dataSource[element.bindValue3] = "";
+            //won't clear if manually populated
+            if (!manualEntry || !element.dataSource[element.bindValue3]) {
+                //Un-Stamp or manually removed
+                element.dataSource[element.bindValue3] = "";
+            }
             this.updateTimeDurationFields(element);
         }
         this.customeElementDataInstUpdated();
