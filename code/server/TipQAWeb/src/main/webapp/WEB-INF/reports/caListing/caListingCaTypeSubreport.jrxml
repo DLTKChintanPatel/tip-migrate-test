@@ -26,7 +26,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA["CA Type"]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement x="80" y="11" width="60" height="18" uuid="6ebab01b-834c-456d-9728-341720110855"/>
 				<textElement>
 					<font size="12" isBold="false"/>

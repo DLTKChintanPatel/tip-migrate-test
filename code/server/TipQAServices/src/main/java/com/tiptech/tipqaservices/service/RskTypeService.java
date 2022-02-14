@@ -1,4 +1,4 @@
-// LINT_TAG 9791F797C4A0A49B6E02230370F8430470840CEC3330B8F88A2A0E5EB0763440
+// LINT_TAG 6E4652337B16524AEB2FC697776C8AF84EF813508962DFBBF0433CE9C47BD017
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -254,6 +254,7 @@ public class RskTypeService {
             response.setMessage("PLEASE_ENTER_VALID_APPROVAL_GROUP");
             return response;
         }
+        approvalRecord.setOrigBusinessUnit(gApprGroups.getBusinessUnit());
         Date now = dateUtils.getCurrentUTCDate();
         approvalRecord.setDateModified(now);
         approvalRecord.setWhoModified(userInfo.getLoginId());
