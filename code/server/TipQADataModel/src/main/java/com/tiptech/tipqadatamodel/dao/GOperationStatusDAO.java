@@ -1,4 +1,4 @@
-// LINT_TAG 29D98660B03AAEAC710E7FA023BCE013788F87CC9BEB206FD31A5841760CC294
+// LINT_TAG C7C60D9DC769D9AB894881E1220D4104D762CCC47AC62DBFBF78556CE95696D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -69,7 +69,7 @@ public class GOperationStatusDAO extends BaseDAO {
 
         List<Predicate> predicates = new ArrayList<>(3);
         predicates.add(builder.in(root.get("businessUnit")).value(buList));
-        predicates.add(builder.equal(root.get("rStatus"), "A"));
+        predicates.add(builder.equal(root.get("RStatus"), "A"));
         switch (applyToModule) {
             case "IP":
                 predicates.add(builder.equal(root.get("appliesToIp"), "T"));
@@ -107,9 +107,9 @@ public class GOperationStatusDAO extends BaseDAO {
         predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
 
         if(!StringHelper.isNullorEmpty(RStatus)){
-            predicates.add(builder.equal(root.get("rStatus"), RStatus));
+            predicates.add(builder.equal(root.get("RStatus"), RStatus));
         }else{
-            predicates.add(builder.equal(root.get("rStatus"), "A"));
+            predicates.add(builder.equal(root.get("RStatus"), "A"));
         }
   
         if(!StringHelper.isNullorEmpty(operationStatus.getStatusCode())){
@@ -213,7 +213,7 @@ public class GOperationStatusDAO extends BaseDAO {
         List<Predicate> predicates = new ArrayList<>(2);
         predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
         predicates.add(builder.equal(root.get("statusCode"), criteriaStatus));
-        predicates.add(builder.equal(root.get("rStatus"), "A"));
+        predicates.add(builder.equal(root.get("RStatus"), "A"));
         
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         

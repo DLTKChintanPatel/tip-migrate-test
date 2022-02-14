@@ -1,4 +1,4 @@
-// LINT_TAG A5D9FAE1B366F3AD846443E99D9684381C03E877425E3DCFF51BD089D320DB24
+// LINT_TAG FDD757DF38F94BD801BDA0618B4D54C065958120C5FB741D6729FBE3A38D9E2F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2818,7 +2818,9 @@ public class CorrectiveActionDAO extends BaseDAO {
         Criteria cr = session.createCriteria(GCaCode.class);
         cr.add(Restrictions.eq("correctCode", correctCode));
         cr.add(Restrictions.in("businessUnit", buList));
-        GCaCode gCaCode = (GCaCode) cr.uniqueResult();
+        cr.add(Restrictions.eq("RStatus", "A"));
+        List<GCaCode> gCaCodes = cr.list();
+        GCaCode gCaCode = !gCaCodes.isEmpty() ? gCaCodes.get(0) : new GCaCode();
         return gCaCode;
     }
 

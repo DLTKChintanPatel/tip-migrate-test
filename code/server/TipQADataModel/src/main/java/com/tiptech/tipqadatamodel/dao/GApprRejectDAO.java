@@ -1,4 +1,4 @@
-// LINT_TAG BF37308D7C59E4FF7285616E2BE4CB90ADAFDB36ED61FBFDE063AD4F03CF0994
+// LINT_TAG F674D75C6EAC917D2CBE1DA1CD925A1F909425D3A4AE8AA129D3F5C38B428434
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -55,7 +55,7 @@ public class GApprRejectDAO extends BaseDAO {
     public List<GApprReject> getApprRejectList(Session session, List<String> businessUnitList, String apprRejectReason, String apprRejectDesc, String moduleType){
         Criteria cr = session.createCriteria(GApprReject.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("rStatus", "A"));
+        cr.add(Restrictions.eq("RStatus", "A"));
         if(!StringHelper.isNullorEmpty(moduleType)){
            switch (moduleType){
                case "CA":
@@ -101,9 +101,9 @@ public class GApprRejectDAO extends BaseDAO {
         Criteria cr = session.createCriteria(GApprReject.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         if(!StringHelper.isNullorEmpty(rStatus)){
-            cr.add(Restrictions.eq("rStatus", rStatus));
+            cr.add(Restrictions.eq("RStatus", rStatus));
         }else{
-            cr.add(Restrictions.eq("rStatus", "A"));
+            cr.add(Restrictions.eq("RStatus", "A"));
         }
  
         if(!StringHelper.isNullorEmpty(apprReject.getApprRejectReason())){
@@ -150,7 +150,7 @@ public class GApprRejectDAO extends BaseDAO {
             tx.setTimeout(1000);
 
             if(isNew){
-                apprReject.setrStatus("A");
+                apprReject.setRStatus("A");
                 session.save(apprReject);
             }
             else{
