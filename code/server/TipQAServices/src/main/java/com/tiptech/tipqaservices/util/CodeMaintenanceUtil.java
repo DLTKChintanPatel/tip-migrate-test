@@ -1,4 +1,4 @@
-// LINT_TAG 323B3C55871738DB8309226775AB5A982E2FECBDB5EE1B64B3BE07C35A97DB9E
+// LINT_TAG 8B502722A386543A922C1974A4231F18342BE58E928049A11913B4EB3CA7E121
 package com.tiptech.tipqaservices.util;
 
 import com.tiptech.tipqadatamodel.util.CodeMaintenanceUtilDAO;
@@ -21,16 +21,45 @@ public class CodeMaintenanceUtil {
     private CodeMaintenanceUtilDAO codeMaintenanceUtilDAO;
 
     /**
-     * Before call this util method, we need to make sure that the provided domain class contains the property 'RStatus' and 'businessUnit'
+     * Before call this util method, we need to make sure that the 
+     *      provided domain class contains the property 'RStatus' and 'businessUnit' with exact spelling
+     *      'RStatus' or 'businessUnit' is not under <composite-id> in the <hibernate-mapping> file
+     *      
      * @return If duplicate found returns the message-code else null
      */
-    public <T> String isDuplicateCodeFound(Class<T> domain, String propertyName, String propertyValue, String requestBusinessUnit, 
-                         Boolean isNewRecord, Boolean isReactivating) throws NoSuchFieldException, IllegalAccessException {
-        String message = null;
+    public <T> String isDuplicateCodeFound(Class<T> domain, String propertyName, Object propertyValue, String requestBusinessUnit, 
+                         Boolean isNewRecord, Boolean isReactivating) throws Exception {
         
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(requestBusinessUnit);
+        List<String> businessUnits = getBusinessUnits(requestBusinessUnit);
         List<T> items = codeMaintenanceUtilDAO.queryCode(domain, propertyName, propertyValue, businessUnits);
 
+        return checkIsDuplicate(domain, items, requestBusinessUnit, isNewRecord, isReactivating);
+    }
+
+    /**
+     * Before call this util method, we need to make sure that the 
+     *      provided domain class contains the property 'RStatus' and 'businessUnit' with exact spelling
+     *      'RStatus' or 'businessUnit' is under <composite-id> in the <hibernate-mapping> file
+     *
+     * @return If duplicate found returns the message-code else null
+     */
+    public <T> String isDuplicateCodeFoundWithCompositeKeyField(Class<T> domain, String propertyName, Object propertyValue, String requestBusinessUnit,
+                                           Boolean isNewRecord, Boolean isReactivating) throws Exception {
+
+        List<String> businessUnits = getBusinessUnits(requestBusinessUnit);
+        List<T> items = codeMaintenanceUtilDAO.queryCodeWithCompositeKeyField(domain, propertyName, propertyValue, businessUnits);
+
+        return checkIsDuplicate(domain, items, requestBusinessUnit, isNewRecord, isReactivating);
+    }
+    
+    private List<String> getBusinessUnits(String requestBusinessUnit) {
+        return businessUnitService.getChildrenOrParentBusinessUnits(requestBusinessUnit);
+    }
+    
+    private <T> String checkIsDuplicate(Class<T> domain, List<T> items, String requestBusinessUnit,
+                                        Boolean isNewRecord, Boolean isReactivating) throws NoSuchFieldException, IllegalAccessException {
+        String message = null;
+        
         Field rStatusField = domain.getDeclaredField("RStatus");
         rStatusField.setAccessible(true);
 
