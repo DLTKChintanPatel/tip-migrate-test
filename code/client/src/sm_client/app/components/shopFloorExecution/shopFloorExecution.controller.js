@@ -1,4 +1,4 @@
-// LINT_TAG D97C30D9512F789F9D91581D2753085AA23AC8FFF2B5F6E86F7EBE9308807602
+// LINT_TAG 8B21D6A4B2BAD5D260E70ABBE3A23B759E16D38634EFA2E02124EDE665B7FB9A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -886,10 +886,14 @@ class ShopFloorExecutionController extends ComponentController {
 
             // TODO what do we do when querying?
             let params = {
-                "rStatus":         'A',
-                "isFromDashboard": fromDashboard,
-                ...dashboardParams
+                "rStatus": 'A'
             };
+            if (fromDashboard) {
+                params = {
+                    ...params,
+                    ...dashboardParams
+                };
+            }
             let tempCondition = {};
             let crit = [ tempCondition ];
             let op = "2";

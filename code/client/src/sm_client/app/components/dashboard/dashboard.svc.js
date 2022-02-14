@@ -1,4 +1,4 @@
-// LINT_TAG 1F80A1EE05FD490A49BA040C64491A231C5014439D0833061BB41C05F7F90C89
+// LINT_TAG 7084AEDA34355AB1E91911B8FE6E05801F13DCC4CEB8E03A61B165EEFEFB26B7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2361,6 +2361,7 @@ class DashboardService {
                                 let params = {
                                     "approvalGroup":     options.data.approvalGroup,
                                     "isInspectionQuery": true,
+                                    "isFromDashboard":   true
                                 };
                                 let navigateToState = 'app.shopfloorexecution.sfelist';
                                 params.menuAccessMap = 'SFEfrmSfeProcess822';
