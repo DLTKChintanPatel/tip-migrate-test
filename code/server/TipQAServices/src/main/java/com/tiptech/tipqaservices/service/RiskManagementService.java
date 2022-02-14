@@ -1,4 +1,4 @@
-// LINT_TAG CC1CCAEF5A16DD81A564CEF32AF2FF2C913415D5C74425385EA3AA5E8E5BC117
+// LINT_TAG 6804B9491C2580EE90D49642BB5512BA4F0D6C7E8F665073E7975616703DB315
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -299,7 +299,7 @@ public class RiskManagementService extends BaseDAO {
     }
 
     private void validateRskRecordIdentification(Session session, RskRecord rskRecord, RskTypeHist rskTypeHist, boolean userAcceptAllWarning,
-                                                 Map<String, String> fails, List<String> businessUnitList) {
+                                                 Map<String, String> fails, List<String> businessUnitList) throws SQLException {
 
         String businessUnit = rskRecord.getBusinessUnit();
         ResultAndMessage resultPair;
@@ -395,7 +395,7 @@ public class RiskManagementService extends BaseDAO {
     }
 
     private String validateRskRecord(Session session, RskRecord rskRecord, RskTypeHist rskTypeHist,
-                                     boolean userAcceptAllWarning, boolean fromIdentification) throws JsonProcessingException {
+                                     boolean userAcceptAllWarning, boolean fromIdentification) throws JsonProcessingException, SQLException {
         Map<String, String> fails = new HashMap();
         String businessUnit = rskRecord.getBusinessUnit();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);

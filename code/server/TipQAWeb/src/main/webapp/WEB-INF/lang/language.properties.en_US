@@ -11332,3 +11332,6 @@ RECORD_CONTROL=Record Control
 ACTIVATE_AC_BY_PROGRAM_CODE=Activate Access Control by Program Code for Document Management Records
 LOGIN_ID_PROGRAM_CODE_ACCESS=Login ID Program Code Access
 PROGRAM_CODE_ACCESS=Program Code Access
+ALLOW_ACCESS_TO_ONLY_THESE_PROGRAM_CODES=Allow Access to Only These Program Codes
+DENY_ACCESS_TO_THESE_PROGRAM_CODES=Deny Access to These Program Codes
+DUPLICATE_PROGRAM_CODE_FOR_LOGIN=A duplication Program Code record exists.

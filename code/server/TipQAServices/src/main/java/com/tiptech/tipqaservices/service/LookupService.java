@@ -1,4 +1,4 @@
-// LINT_TAG 8409E4A55950D3165F9AAD59727AD840040710628EF4D42813A94707CF08D01
+// LINT_TAG 9ECD432E1CDE0DCC3BA2F373A36E0F3776EA8BAA434F5D8543AE18CE46A44B6B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -250,6 +250,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -695,10 +696,12 @@ public class LookupService {
         return response;
     }
 
-    public ProgramCodeListResponseDTO getProgramCodesPerModule(FindFormProgramListRequestDTO req) {
+    public ProgramCodeListResponseDTO getProgramCodesPerModule(FindFormProgramListRequestDTO req) throws SQLException {
         ProgramCodeListResponseDTO response = new ProgramCodeListResponseDTO();
+        GBusinessUnit busUnit = businessUnitDAO.getGBusinessUnit( req.getBusinessUnit() );
+        AcIdsBum aRecord = businessUnitDAO.getAcIdsBumByBusinessUnitAndLoginId(userInfo.getBusinessUnit(),userInfo.getLoginId(), busUnit.getRevisedBy());
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<GProgramCode> programCodes = programDAO.getProgramCodesBasedOnModule(businessUnits, req);
+        List<GProgramCode> programCodes = programDAO.getProgramCodesBasedOnModule(businessUnits, req, userInfo.getLoginId(),aRecord.getProgramCodeAccess(), busUnit);
         response.setProgramCodes(programCodes);
         return response;
     }

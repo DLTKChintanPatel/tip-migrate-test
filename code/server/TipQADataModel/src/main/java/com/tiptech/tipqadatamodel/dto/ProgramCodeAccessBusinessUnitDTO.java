@@ -1,20 +1,18 @@
-// LINT_TAG 5F106E05639F186C665BCEF8DBEBB1D012780E4BBCCE991DCD84425A6F643F3D
+// LINT_TAG 42F03B88B3ACC06BE4768BDD24C2D6AE9798AB639F007FF7D4BB0E92595D25D2
 package com.tiptech.tipqadatamodel.dto;
 
 public class ProgramCodeAccessBusinessUnitDTO {
     private String businessUnit;
-    private String projectAccess;
-    private String project;
-    private String contract;
-    private String priorityRating;
+    private String programCodeAccess;
+    private String programCode;
+    private String programDesc;
     public ProgramCodeAccessBusinessUnitDTO() {}
 
     public ProgramCodeAccessBusinessUnitDTO(Object[] row) {
         this.businessUnit = (String) row[0];
-        this.projectAccess = (String) row[1];
-        this.project = (String) row[2];
-        this.contract = (String) row[3];
-        this.priorityRating = (String) row[4];
+        this.programCodeAccess = (String) row[1];
+        this.programCode = (String) row[2];
+        this.programDesc = (String) row[3];
     }
 
     public String getBusinessUnit() {
@@ -25,35 +23,27 @@ public class ProgramCodeAccessBusinessUnitDTO {
         this.businessUnit = businessUnit;
     }
 
-    public String getProjectAccess() {
-        return projectAccess;
+    public String getProgramCodeAccess() {
+        return programCodeAccess;
     }
 
-    public void setProjectAccess(String projectAccess) {
-        this.projectAccess = projectAccess;
+    public void setProgramCodeAccess(String programCodeAccess) {
+        this.programCodeAccess = programCodeAccess;
     }
 
-    public String getProject() {
-        return project;
+    public String getProgramCode() {
+        return programCode;
     }
 
-    public void setProject(String project) {
-        this.project = project;
+    public void setProgramCode(String programCode) {
+        this.programCode = programCode;
     }
 
-    public String getContract() {
-        return contract;
+    public String getProgramDesc() {
+        return programDesc;
     }
 
-    public void setContract(String contract) {
-        this.contract = contract;
-    }
-
-    public String getPriorityRating() {
-        return priorityRating;
-    }
-
-    public void setPriorityRating(String priorityRating) {
-        this.priorityRating = priorityRating;
+    public void setProgramDesc(String programDesc) {
+        this.programDesc = programDesc;
     }
 }

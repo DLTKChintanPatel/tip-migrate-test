@@ -1,4 +1,4 @@
-// LINT_TAG D7F424C6AC2C2FFDD9F2D98C12B2EC59B47B65D6F697EF325BB9546F51215F42
+// LINT_TAG 8033B8EBC08030C82895128F476C3115A4A90D2C4AA51DC364DE92AA907E2E1A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1558,6 +1558,12 @@ public class DMDocumentService {
          if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
              fails.add(new ValidationResponse("project", validation.getText(), null));
          }
+
+        validation = ValidationType.fromString(dmType.getDmTypeExt().getProgramValidate());
+        resultPair = validationService.validateProgram(req.getProgramCode(), req.getBusinessUnit(), validation, "F", null,null,null);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.add(new ValidationResponse("programCode", validation.getText(), null));
+        }
 
          validation = ValidationType.fromString(dmType.getContractValidate());
         resultPair = validationService.validateContract(req.getContract(), req.getBusinessUnit(), businessUnits,

@@ -1,4 +1,4 @@
-// LINT_TAG 134B590B5DBB226B74F45B09CEC81CA3A20201EB53EFB5613206CCEF49D63098
+// LINT_TAG 8E2810C5144368A96D688CC94380EAF9C24029B0CF0AF9416C06470DE7365AD3
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -10,79 +10,89 @@ import java.math.BigDecimal;
 import java.util.Date;
 
 public class ProgramCodeAccessLoginIdDTO {
-    private long gProjectIdRelPk;
-    private String project;
-    private String whoModified;
-    @JsonSerialize(using= UTCDateSerializer.class)
-    @JsonDeserialize(using= UTCDateDeserializer.class)
-    private Date dateModified;
-    private String contract;
-    private String priorityRating;
-    private String rStatus;
+    private long gProgramCodeRelPk;
+    private String programCode;
+    private String programDesc;
+    private String appliesToFracas;
+    private String useAutogenTraceInRi;
+    private String useProgramMrbAppr;
+    private String revisedBy;
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
+    private Date dateRevised;
 
     public ProgramCodeAccessLoginIdDTO(Object[] row) {
-        this.gProjectIdRelPk = ((BigDecimal) row[0]).longValue();
-        this.project = (String) row[1];
-        this.contract = (String) row[2];
-        this.whoModified = (String) row[3];
-        this.dateModified = (Date) row[4];
-        this.priorityRating = (String) row[5];
-        this.rStatus = (String) row[6];
+        this.gProgramCodeRelPk = ((BigDecimal) row[0]).longValue();
+        this.programCode = (String) row[1];
+        this.programDesc = (String) row[2];
+        this.appliesToFracas = (String) row[3];
+        this.useAutogenTraceInRi = (String) row[4];
+        this.useProgramMrbAppr = (String) row[5];
+        this.revisedBy = (String) row[6];
+        this.dateRevised = (Date) row[7];
     }
 
-    public long getgProjectIdRelPk() {
-        return gProjectIdRelPk;
+    public long getgProgramCodeRelPk() {
+        return gProgramCodeRelPk;
     }
 
-    public void setgProjectIdRelPk(long gProjectIdRelPk) {
-        this.gProjectIdRelPk = gProjectIdRelPk;
+    public void setgProgramCodeRelPk(long gProgramCodeRelPk) {
+        this.gProgramCodeRelPk = gProgramCodeRelPk;
     }
 
-    public String getProject() {
-        return project;
+    public String getProgramCode() {
+        return programCode;
     }
 
-    public void setProject(String project) {
-        this.project = project;
+    public void setProgramCode(String programCode) {
+        this.programCode = programCode;
     }
 
-    public String getWhoModified() {
-        return whoModified;
+    public String getProgramDesc() {
+        return programDesc;
     }
 
-    public void setWhoModified(String whoModified) {
-        this.whoModified = whoModified;
+    public void setProgramDesc(String programDesc) {
+        this.programDesc = programDesc;
     }
 
-    public Date getDateModified() {
-        return dateModified;
+    public String getAppliesToFracas() {
+        return appliesToFracas;
     }
 
-    public void setDateModified(Date dateModified) {
-        this.dateModified = dateModified;
+    public void setAppliesToFracas(String appliesToFracas) {
+        this.appliesToFracas = appliesToFracas;
     }
 
-    public String getContract() {
-        return contract;
+    public String getUseAutogenTraceInRi() {
+        return useAutogenTraceInRi;
     }
 
-    public void setContract(String contract) {
-        this.contract = contract;
+    public void setUseAutogenTraceInRi(String useAutogenTraceInRi) {
+        this.useAutogenTraceInRi = useAutogenTraceInRi;
     }
 
-    public String getPriorityRating() {
-        return priorityRating;
+    public String getUseProgramMrbAppr() {
+        return useProgramMrbAppr;
     }
 
-    public void setPriorityRating(String priorityRating) {
-        this.priorityRating = priorityRating;
+    public void setUseProgramMrbAppr(String useProgramMrbAppr) {
+        this.useProgramMrbAppr = useProgramMrbAppr;
     }
 
-    public String getrStatus() {
-        return rStatus;
+    public String getRevisedBy() {
+        return revisedBy;
     }
 
-    public void setrStatus(String rStatus) {
-        this.rStatus = rStatus;
+    public void setRevisedBy(String revisedBy) {
+        this.revisedBy = revisedBy;
+    }
+
+    public Date getDateRevised() {
+        return dateRevised;
+    }
+
+    public void setDateRevised(Date dateRevised) {
+        this.dateRevised = dateRevised;
     }
 }

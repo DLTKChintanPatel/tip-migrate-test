@@ -1,9 +1,9 @@
-// LINT_TAG A32776D5AF4C7BF3FA1494B389E801B24C468F7179D1ED802942010D472F2F1E
+// LINT_TAG 70527FF27463882AF664CD63EB46A5BB3CD2EE3965DE0B4A4A60128A03BC4FFA
 package com.tiptech.tipqaservices.dto;
 
 public class LoginIdProgramCodeAccessSaveRequestDTO {
     private String loginId;
-    private String project;
+    private String programCode;
     private String accessType;
 
     public String getLoginId() {
@@ -14,12 +14,12 @@ public class LoginIdProgramCodeAccessSaveRequestDTO {
         this.loginId = loginId;
     }
 
-    public String getProject() {
-        return project;
+    public String getProgramCode() {
+        return programCode;
     }
 
-    public void setProject(String project) {
-        this.project = project;
+    public void setProgramCode(String programCode) {
+        this.programCode = programCode;
     }
 
     public String getAccessType() {

@@ -1,4 +1,4 @@
-// LINT_TAG D53981F5CAD7E26ACF28E212D982F8091D58903611BB2BFD4D367901C4FDF92D
+// LINT_TAG 387A05565592269F7EC470CBA9E1E7B913DA4659EEABAF8AB271EBF0F0EAEF8D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -614,7 +614,7 @@ public class AuditService {
         return req;
     }
     
-    private String isValidated(AmRecord amRecord, AmType amType, List<String> businessUnits, boolean userAcceptedWarnings) throws JsonProcessingException {
+    private String isValidated(AmRecord amRecord, AmType amType, List<String> businessUnits, boolean userAcceptedWarnings) throws JsonProcessingException, SQLException {
         ResultAndMessage resultPair;
         List<ValidationResponse> fails = new ArrayList<>();
         String businessUnit = amRecord.getBusinessUnit();

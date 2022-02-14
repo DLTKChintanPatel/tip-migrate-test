@@ -1,4 +1,4 @@
-// LINT_TAG 8EDB073DD9012700BA551507BC14492F37D26163643889896BDFCB2D8715E750
+// LINT_TAG D835A7A30EB7C07119D9C9A80E2CC80FE05DAF6D9FE759B400E057FD2D2EE8D8
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -125,7 +125,6 @@ import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.InputStream;
 import java.math.BigDecimal;
-import java.sql.Array;
 import java.sql.SQLException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -339,7 +338,7 @@ public class ChangeManagementService {
     }
 
     private void validateCmRecordIdentification(Session session, CmRecord cmRecord, CmTypeHist cmTypeHist, boolean userAcceptAllWarning,
-                                                Map<String, String> fails, List<String> businessUnitList) {
+                                                Map<String, String> fails, List<String> businessUnitList) throws SQLException {
 
         String businessUnit = cmRecord.getBusinessUnit();
         ResultAndMessage resultPair;
@@ -411,7 +410,7 @@ public class ChangeManagementService {
     }
 
     private String validateCmRecord(Session session, CmRecord cmRecord, CmTypeHist cmTypeHist,
-                                    boolean userAcceptAllWarning, boolean fromIdentification, boolean fromProcessing) throws JsonProcessingException {
+                                    boolean userAcceptAllWarning, boolean fromIdentification, boolean fromProcessing) throws JsonProcessingException, SQLException {
         Map<String, String> fails = new HashMap<>();
         String businessUnit = cmRecord.getBusinessUnit();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);

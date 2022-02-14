@@ -1,4 +1,4 @@
-// LINT_TAG 1F0F1A65C97CD3169FD2F8D134234F78341157C8CECB223448670442779A0C2D
+// LINT_TAG 6F6BCBA1A4BC9D435B7CAC398E6009EB97FCEDC5F05FE03C3628BF86590A9082
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcExportClassification;
@@ -23,6 +23,8 @@ import com.tiptech.tipqadatamodel.domain.GCountryCode;
 import com.tiptech.tipqadatamodel.domain.GDepartments;
 import com.tiptech.tipqadatamodel.domain.GMotd;
 import com.tiptech.tipqadatamodel.domain.GMotdLastRead;
+import com.tiptech.tipqadatamodel.domain.GProgramCodeRel;
+import com.tiptech.tipqadatamodel.domain.GProgramCodeRelAudit;
 import com.tiptech.tipqadatamodel.domain.GProjectIdRel;
 import com.tiptech.tipqadatamodel.domain.GProjectIdRelAudit;
 import com.tiptech.tipqadatamodel.domain.TmWorkShift;
@@ -41,6 +43,7 @@ import com.tiptech.tipqadatamodel.dto.MassDocReassignQueryRespObj;
 import com.tiptech.tipqadatamodel.dto.MassDocReassignQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MotdLastReadResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeAccessBusinessUnitDTO;
+import com.tiptech.tipqadatamodel.dto.ProgramCodeAccessHistoryDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeAccessLoginIdDTO;
 import com.tiptech.tipqadatamodel.dto.ProjectAccessBusinessUnitDTO;
 import com.tiptech.tipqadatamodel.dto.ProjectAccessLoginIdDTO;
@@ -874,6 +877,7 @@ public class AccessControlDAO extends BaseDAO {
             acIdsBum.setFmeAccess(acIdsBumExt.getFmeAccess());
             acIdsBum.setCmAccess(acIdsBumExt.getCmAccess());
             acIdsBum.setDmViewerOnly(acIdsBumExt.getDmViewerOnly());
+            acIdsBum.setProgramCodeAccess(acIdsBumExt.getProgramCodeAccess());
         }
 
         return acIdsBum;
@@ -1035,6 +1039,7 @@ public class AccessControlDAO extends BaseDAO {
             acIdsBumExt.setFmeAccess(login.getFmeAccess());
             acIdsBumExt.setCmAccess(login.getCmAccess());
             acIdsBumExt.setDmViewerOnly(login.getDmViewerOnly());
+            acIdsBumExt.setProgramCodeAccess(login.getProgramCodeAccess());
             session.update(acIdsBumExt);
         } else {
             acIdsBumExt = new AcIdsBumExt();
@@ -1047,6 +1052,7 @@ public class AccessControlDAO extends BaseDAO {
             acIdsBumExt.setFmeAccess(login.getFmeAccess());
             acIdsBumExt.setCmAccess(login.getCmAccess());
             acIdsBumExt.setDmViewerOnly(login.getDmViewerOnly());
+            acIdsBumExt.setProgramCodeAccess(login.getProgramCodeAccess());
             session.save(acIdsBumExt);
         }
     }
@@ -1063,6 +1069,7 @@ public class AccessControlDAO extends BaseDAO {
         bumAuditExt.setCmAccess(acIdsBumAudit.getCmAccess());
         bumAuditExt.setDmViewerOnly(acIdsBumAudit.getDmViewerOnly());
         bumAuditExt.setRevision(acIdsBumAudit.getRevision());
+        bumAuditExt.setProgramCodeAccess(acIdsBumAudit.getProgramCodeAccess());
         session.save(bumAuditExt);
     }
 
@@ -1090,7 +1097,8 @@ public class AccessControlDAO extends BaseDAO {
 
                 session.update(acIdsBum);
                 session.save(acIdsBumAudit);
-                if(acIdsBum.getMdAccess() != null || acIdsBum.getTcmAccess() != null || acIdsBum.getApqAccess() != null || acIdsBum.getFmeAccess() != null || acIdsBum.getCmAccess() != null) {
+                if(acIdsBum.getMdAccess() != null || acIdsBum.getTcmAccess() != null || acIdsBum.getApqAccess() != null
+                        || acIdsBum.getFmeAccess() != null || acIdsBum.getCmAccess() != null || acIdsBum.getProgramCodeAccess() != null) {
                     saveOrUpdateAcIdsBumExtTable(session, acIdsBum);
                     saveAcIdsBumAuditExtTable(session, acIdsBumAudit);
                 }
@@ -1367,6 +1375,7 @@ public class AccessControlDAO extends BaseDAO {
                 acIdsBumAudit.setApqAccess(acIdsBumAuditExt.getApqAccess());
                 acIdsBumAudit.setFmeAccess(acIdsBumAuditExt.getFmeAccess());
                 acIdsBumAudit.setCmAccess(acIdsBumAuditExt.getCmAccess());
+                acIdsBumAudit.setProgramCodeAccess(acIdsBumAuditExt.getProgramCodeAccess());
             }
         }
         return response;
@@ -1407,14 +1416,15 @@ public class AccessControlDAO extends BaseDAO {
             (String loginid, String businessUnit, List<String> businessUnitList) {
         StringBuilder sql = new StringBuilder();
 
-        sql.append(" SELECT P.G_PROJECT_ID_REL_PK, P.PROJECT, C.CONTRACT, ");
-        sql.append(" P.WHO_MODIFIED, P.DATE_MODIFIED, C.PRIORITY_RATING, C.R_STATUS ");
-        sql.append(" FROM G_PROJECT_ID_REL P ");
-        sql.append(" LEFT JOIN G_PROJECT C ON (P.PROJECT = C.PROJECT) ");
-        sql.append(" AND (C.BUSINESS_UNIT IN (:businessUnitList)) ");
-        sql.append(" WHERE P.LOGINID = :loginid ");
-        sql.append(" AND P.BUSINESS_UNIT = :businessUnit");
-        sql.append(" ORDER BY P.PROJECT ASC ");
+        sql.append(" SELECT P.G_PROGRAM_CODE_REL_PK, P.PROGRAM_CODE, C.PROGRAM_DESC, C.APPLIES_TO_FRACAS, \n");
+        sql.append(" C.USE_AUTOGEN_TRACE_IN_RI, C.USE_PROGRAM_MRB_APPR, \n");
+        sql.append(" P.WHO_MODIFIED, P.DATE_MODIFIED \n");
+        sql.append(" FROM G_PROGRAM_CODE_REL P \n");
+        sql.append(" LEFT JOIN G_PROGRAM_CODE C ON (P.PROGRAM_CODE = C.PROGRAM_CODE) \n");
+        sql.append(" AND (C.BUSINESS_UNIT IN (:businessUnitList)) \n");
+        sql.append(" WHERE P.LOGINID = :loginid \n");
+        sql.append(" AND P.BUSINESS_UNIT = :businessUnit \n");
+        sql.append(" ORDER BY P.PROGRAM_CODE ASC \n");
 
         Session session = sessionFactory.getCurrentSession();
 
@@ -1464,17 +1474,16 @@ public class AccessControlDAO extends BaseDAO {
         return result;
     }
 
-    public List<GProjectIdRelAudit> getLoginIdProgramCodeAccessHistory(String loginid, String businessUnit, List<String> businessUnitList) {
+    public List<ProgramCodeAccessHistoryDTO> getLoginIdProgramCodeAccessHistory(String loginid, String businessUnit, List<String> businessUnitList) {
         StringBuilder sql = new StringBuilder();
 
-        sql.append(" SELECT P.G_PROJECT_ID_REL_AUDIT_PK, P.PROJECT, C.CONTRACT, ");
-        sql.append(" P.WHO_MODIFIED, P.DATE_MODIFIED, C.PRIORITY_RATING, P.RECORD_STATUS ");
-        sql.append(" FROM G_PROJECT_ID_REL_AUDIT P ");
-        sql.append(" LEFT JOIN G_PROJECT C ON (P.PROJECT = C.PROJECT) ");
-        sql.append(" AND (C.BUSINESS_UNIT IN (:businessUnitList)) ");
-        sql.append(" WHERE P.LOGINID = :loginid ");
-        sql.append(" AND P.BUSINESS_UNIT = :businessUnit");
-        sql.append(" ORDER BY P.PROJECT ASC ");
+        sql.append(" SELECT P.PROGRAM_CODE, G.PROGRAM_DESC, P.RECORD_STATUS, P.WHO_MODIFIED, P.DATE_MODIFIED \n");
+        sql.append(" FROM G_PROGRAM_CODE_REL_AUDIT P \n");
+        sql.append(" LEFT JOIN G_PROGRAM_CODE G ON (P.PROGRAM_CODE = G.PROGRAM_CODE) \n");
+        sql.append(" AND (G.BUSINESS_UNIT IN (:businessUnitList)) \n");
+        sql.append(" WHERE P.LOGINID = :loginid \n");
+        sql.append(" AND P.BUSINESS_UNIT = :businessUnit \n");
+        sql.append(" ORDER BY P.PROGRAM_CODE ASC \n");
 
         Session session = sessionFactory.getCurrentSession();
 
@@ -1486,9 +1495,9 @@ public class AccessControlDAO extends BaseDAO {
 
         List<Object[]> resultList = query.list();
 
-        List<GProjectIdRelAudit> result = resultList
+        List<ProgramCodeAccessHistoryDTO> result = resultList
                 .stream()
-                .map(row -> new GProjectIdRelAudit(row))
+                .map(row -> new ProgramCodeAccessHistoryDTO(row))
                 .collect(Collectors.toList());
 
         return result;
@@ -1528,16 +1537,14 @@ public class AccessControlDAO extends BaseDAO {
     public List<ProgramCodeAccessBusinessUnitDTO> getLoginIdProgramCodeAccessAllBusinessUnits(String loginid, List<String> businessUnitList) {
         StringBuilder sql = new StringBuilder();
 
-        sql.append(" SELECT P.BUSINESS_UNIT, BUM.PROJECT_ACCESS, P.PROJECT, ");
-        sql.append(" C.CONTRACT, C.PRIORITY_RATING ");
-        sql.append(" FROM G_PROJECT_ID_REL P, G_PROJECT C, AC_IDS_BUM BUM ");
-        sql.append(" WHERE (P.LOGINID = :loginid) ");
-        sql.append(" AND (P.PROJECT = C.PROJECT) ");
-        sql.append(" AND (P.BUSINESS_UNIT = C.BUSINESS_UNIT) ");
-        sql.append(" AND (BUM.LOGINID = :loginid) ");
-        sql.append(" AND (BUM.BUSINESS_UNIT = P.BUSINESS_UNIT) ");
-//        sql.append(" AND (P.BUSINESS_UNIT IN (:businessUnitList))");
-        sql.append(" ORDER BY P.PROJECT ");
+        sql.append(" SELECT P.BUSINESS_UNIT, BUM.PROGRAM_CODE_ACCESS, P.PROGRAM_CODE, C.PROGRAM_DESC \n");
+        sql.append(" FROM G_PROGRAM_CODE_REL P, G_PROGRAM_CODE C, AC_IDS_BUM_EXT BUM \n");
+        sql.append(" WHERE (P.LOGINID = :loginid) \n");
+        sql.append(" AND (P.PROGRAM_CODE = C.PROGRAM_CODE) \n");
+        sql.append(" AND (P.BUSINESS_UNIT = C.BUSINESS_UNIT) \n");
+        sql.append(" AND (BUM.LOGINID = :loginid) \n");
+        sql.append(" AND (BUM.BUSINESS_UNIT = P.BUSINESS_UNIT) \n");
+        sql.append(" ORDER BY P.PROGRAM_CODE \n");
 
         Session session = sessionFactory.getCurrentSession();
 
@@ -1581,21 +1588,22 @@ public class AccessControlDAO extends BaseDAO {
         }
     }
 
-    public void deleteLoginIdProgramCodeAccess(Long gProjectIdRelPk, String whoModified) throws Exception {
-        GProjectIdRel gProjectIdRel = getGProjectIdRelByPk(gProjectIdRelPk);
-        GProjectIdRelAudit gProjectIdRelAudit = new GProjectIdRelAudit(gProjectIdRel);
+    public void deleteLoginIdProgramCodeAccess(long gProgramCodeRelPk, String whoModified) throws Exception {
 
-        gProjectIdRelAudit.setRecordStatus(RECORD_STATUS.REMOVED);
-        gProjectIdRelAudit.setWhoModified(whoModified);
-        gProjectIdRelAudit.setDateModified(dateUtils.getCurrentUTCDate());
+        GProgramCodeRel gProgramCodeRel = getGProgramCodeByPkByPk(gProgramCodeRelPk);
+        GProgramCodeRelAudit gProgramCodeRelAudit= new GProgramCodeRelAudit(gProgramCodeRel);
+
+        gProgramCodeRelAudit.setRecordStatus(RECORD_STATUS.REMOVED);
+        gProgramCodeRelAudit.setWhoModified(whoModified);
+        gProgramCodeRelAudit.setDateModified(dateUtils.getCurrentUTCDate());
 
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
-            session.delete(gProjectIdRel);
-            session.saveOrUpdate(gProjectIdRelAudit);
+            session.delete(gProgramCodeRel);
+            session.saveOrUpdate(gProgramCodeRelAudit);
             tx.commit();
         } catch (IllegalArgumentException e) {
             tx.rollback();
@@ -1611,6 +1619,12 @@ public class AccessControlDAO extends BaseDAO {
         criteria.add(Restrictions.eq("GProjectIdRelPk", gProjectIdRelPk));
 
         return (GProjectIdRel) criteria.list().get(0);
+    }
+
+    private GProgramCodeRel getGProgramCodeByPkByPk(Long gProgramCodeRelPk) {
+        List<QueryCondition> criteriaList = new ArrayList<>();
+        criteriaList.add(new QueryCondition(ConditionType.EQ, "GProgramCodeRelPk", gProgramCodeRelPk));
+        return querySingle(GProgramCodeRel.class, criteriaList);
     }
 
     public void saveLoginIdProjectAccess
@@ -1644,25 +1658,25 @@ public class AccessControlDAO extends BaseDAO {
     }
 
     public void saveLoginIdProgramCodeAccess
-            (String loginid, String businessUnit, String project, String whoModified) throws Exception {
-        GProjectIdRel gProjectIdRel = new GProjectIdRel();
+            (String loginid, String businessUnit, String programCode, String whoModified) throws Exception {
+        GProgramCodeRel gProgramCodeRel = new GProgramCodeRel();
 
-        gProjectIdRel.setLoginid(loginid);
-        gProjectIdRel.setBusinessUnit(businessUnit);
-        gProjectIdRel.setProject(project);
-        gProjectIdRel.setWhoModified(whoModified);
-        gProjectIdRel.setDateModified(dateUtils.getCurrentUTCDate());
-        gProjectIdRel.setRecordStatus(RECORD_STATUS.ADDED);
+        gProgramCodeRel.setLoginid(loginid);
+        gProgramCodeRel.setBusinessUnit(businessUnit);
+        gProgramCodeRel.setProgramCode(programCode);
+        gProgramCodeRel.setWhoModified(whoModified);
+        gProgramCodeRel.setDateModified(dateUtils.getCurrentUTCDate());
+        gProgramCodeRel.setRecordStatus(RECORD_STATUS.ADDED);
 
-        GProjectIdRelAudit gProjectIdRelAudit = new GProjectIdRelAudit(gProjectIdRel);
+        GProgramCodeRelAudit gProgramCodeRelAudit = new GProgramCodeRelAudit(gProgramCodeRel);
 
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
-            session.saveOrUpdate(gProjectIdRel);
-            session.saveOrUpdate(gProjectIdRelAudit);
+            session.saveOrUpdate(gProgramCodeRel);
+            session.saveOrUpdate(gProgramCodeRelAudit);
             tx.commit();
         } catch (IllegalArgumentException e) {
             tx.rollback();
@@ -2589,5 +2603,13 @@ public class AccessControlDAO extends BaseDAO {
         cr.add(Restrictions.eq("loginid", loginID));
         List<AcIdAssociationAudit> response = cr.list();
         return response;
+    }
+
+    public GProgramCodeRel getGProgramCodeRelRecord(String loginid, String ProgramCode, String businessUnit) {
+        List<QueryCondition> criteriaList = new ArrayList<>();
+        criteriaList.add(new QueryCondition(ConditionType.EQ, "loginid", loginid));
+        criteriaList.add(new QueryCondition(ConditionType.EQ, "programCode", ProgramCode));
+        criteriaList.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return querySingle(GProgramCodeRel.class, criteriaList);
     }
 }

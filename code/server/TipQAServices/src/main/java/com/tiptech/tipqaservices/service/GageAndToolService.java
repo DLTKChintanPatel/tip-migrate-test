@@ -1,4 +1,4 @@
-// LINT_TAG 301B94587C87C29B09047717728A6329E40A96D7DDFE9A1F88D60BE5E733F50
+// LINT_TAG CDA31A68AD5F55156C20753313C520DFF3F3BB9724C04716689600432A9A8548
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1591,7 +1591,7 @@ public class GageAndToolService {
     }
 
     private Map<String, String> validateTransactionOutByEmployee(GtType gtType, List<String> warningAccepted,
-        List<String> businessUnitList, CheckOutByEmpScreenInfoObj commonData, String businessUnit, List<String> transactionToolList) {
+        List<String> businessUnitList, CheckOutByEmpScreenInfoObj commonData, String businessUnit, List<String> transactionToolList) throws SQLException {
         Map<String, String> fails = new HashMap();
         ResultAndMessage resultPair;
         ValidationType validation;

@@ -11,10 +11,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
-  already_exists exception;
-  pragma exception_init(already_exists, -955);
-  column_exists EXCEPTION;
-  PRAGMA EXCEPTION_INIT(column_exists, -1430);
+  object_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(object_exists, -955);
 BEGIN
   filename := 'o220209c';
   res := update_begin_step(filename, '10.0.0.17');
@@ -95,13 +93,6 @@ BEGIN
 		END;
 
 
-
-
-
-
-
-
-
 	BEGIN
 		execute immediate 
 		'CREATE TABLE G_PROGRAM_CODE_REL_AUDIT (
@@ -129,7 +120,7 @@ BEGIN
 		
 		BEGIN
 			execute immediate 
-      'CREATE UNIQUE INDEX G_PROGRAM_CODE_REL_AUDIT001 ON G_PROGRAM_CODE_REL_AUDIT (BUSINESS_UNIT, LOGINID, PROGRAM_CODE)';
+      'CREATE INDEX G_PROGRAM_CODE_REL_AUDIT001 ON G_PROGRAM_CODE_REL_AUDIT (BUSINESS_UNIT, LOGINID, PROGRAM_CODE)';
 		EXCEPTION
 		  WHEN object_exists THEN
 			NULL;

@@ -1,4 +1,4 @@
-// LINT_TAG 1C005A6269F8F638994A753C3FA07773DDC638F1314E1A5823A8329E620DE6F
+// LINT_TAG 7A46B4B7FEC616D15AE7948C5D9F8B7D6659472490FC9835E59571DF735226C7
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -289,7 +289,7 @@ public class AdvProductQualityService extends BaseDAO {
     }
 
     private void validateApqRecordIdentification(Session session, ApqRecord apqRecord, ApqTypeHist apqTypeHist, boolean userAcceptAllWarning,
-                                                 Map<String, String> fails, List<String> businessUnitList) {
+                                                 Map<String, String> fails, List<String> businessUnitList) throws SQLException {
 
         String businessUnit = apqRecord.getBusinessUnit();
         ResultAndMessage resultPair;
@@ -390,7 +390,7 @@ public class AdvProductQualityService extends BaseDAO {
     }
 
     private String validateApqRecord(Session session, ApqRecord apqRecord, ApqTypeHist apqTypeHist,
-                                     boolean userAcceptAllWarning, boolean fromIdentification) throws JsonProcessingException {
+                                     boolean userAcceptAllWarning, boolean fromIdentification) throws JsonProcessingException, SQLException {
         Map<String, String> fails = new HashMap();
         String businessUnit = apqRecord.getBusinessUnit();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);

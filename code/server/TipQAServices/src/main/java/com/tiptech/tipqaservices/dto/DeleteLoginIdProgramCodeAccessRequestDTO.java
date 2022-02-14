@@ -1,14 +1,14 @@
-// LINT_TAG 2E08D66F85830FF4A84213C90F821B9056621312A495ACAA315D9E207AAECD52
+// LINT_TAG 54541E22F86795DE80786BBAB4765A5D66D239615291BB2C99895A7284BBD022
 package com.tiptech.tipqaservices.dto;
 
 public class DeleteLoginIdProgramCodeAccessRequestDTO {
-    private long gProjectIdRelPk;
+    long gProgramCodeRelPk;
 
-    public long getgProjectIdRelPk() {
-        return gProjectIdRelPk;
+    public long getgProgramCodeRelPk() {
+        return gProgramCodeRelPk;
     }
 
-    public void setgProjectIdRelPk(long gProjectIdRelPk) {
-        this.gProjectIdRelPk = gProjectIdRelPk;
+    public void setgProgramCodeRelPk(long gProgramCodeRelPk) {
+        this.gProgramCodeRelPk = gProgramCodeRelPk;
     }
 }
