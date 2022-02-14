@@ -11356,3 +11356,4 @@ ONE_OR_MORE_ACTION_ITEMS_NOT_CLOSED = One or more Action Item Records are not Cl
 ACTION_ITEM_LOCK_INFO_MESSAGE = The Action Item is currently locked by %1% (%2%) on %3%.
 SFE_ACTION_ITEM = SFE Action Item
 SFE_WITNESS = SFE Witness
+SFE_INSPECTION = SFE Inspection

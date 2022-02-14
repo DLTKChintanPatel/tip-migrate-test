@@ -1,4 +1,4 @@
-// LINT_TAG CD36B9BE848A6E4E181DA1F22694F85204067CBD5849F4FBD2C7B2C37E99302D
+// LINT_TAG 5BC4F7FCD130C623FC02B634C15C7FC6D6D1AD8A58298E94F19E2EC9344CF83B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1290,6 +1290,18 @@ public class DashboardService {
                         for (String log : userMap.keySet()) {
                             DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
                             dto.setRskTaskCount(userMap.get(log));
+                        }
+                    }
+                }
+
+                List<String> buList = businessUnitService.getBusinessUnitList(session, user.getBusinessUnit()); // MBU's Operation Code can be added to CBU's Work Order Operation Steps
+                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupSfeInspectionCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), buList);
+                if (!mapMap.isEmpty()) {
+                    for (String bu : mapMap.keySet()) {
+                        userMap = mapMap.get(bu);
+                        for (String log : userMap.keySet()) {
+                            DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
+                            dto.setSfeInspectionCount(userMap.get(log));
                         }
                     }
                 }

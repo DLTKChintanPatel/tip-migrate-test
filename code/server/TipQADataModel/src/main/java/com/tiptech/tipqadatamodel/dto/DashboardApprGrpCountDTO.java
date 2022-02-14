@@ -1,4 +1,4 @@
-// LINT_TAG 52D6B6E9E92AC5DCA6B9195A1714CEACF9C9ECF0825EAF0A1AA759C3EAF6F60B
+// LINT_TAG F8B2D98CBEBD2F820DB7F733AEFBAAE2D28CB8820F917F397D038D82241500B9
 package com.tiptech.tipqadatamodel.dto;
 
 public class DashboardApprGrpCountDTO {
@@ -31,6 +31,7 @@ public class DashboardApprGrpCountDTO {
     private int cmAssignedCount;
     private int cmApprCount;
     private int cmTaskCount;
+    private int sfeInspectionCount;
     private int manufacturingPlanCount;
     private int workOrderCount;
     private String approvalGroup;
@@ -298,6 +299,14 @@ public class DashboardApprGrpCountDTO {
 
     public void setGroupName(String groupName) {
         this.groupName = groupName;
+    }
+
+    public int getSfeInspectionCount() {
+        return sfeInspectionCount;
+    }
+
+    public void setSfeInspectionCount(int sfeInspectionCount) {
+        this.sfeInspectionCount = sfeInspectionCount;
     }
 
     public DashboardApprGrpCountDTO() {

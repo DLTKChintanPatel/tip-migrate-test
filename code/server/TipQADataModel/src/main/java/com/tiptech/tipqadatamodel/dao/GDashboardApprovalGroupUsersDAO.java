@@ -1,4 +1,4 @@
-// LINT_TAG 35710495EF72D430296BF7F1FC27D6432E053D5A86904F43DBE380FF87B03BF0
+// LINT_TAG 53D0EF0D6AB5C0CF33C1B49D5D427FD088FE094411BAD533B0388B702810D102
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -1052,6 +1052,36 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
 
         List<Object[]> queryResult = query.list();
         Map<String, Map<String, Integer>> result = objListToMap(queryResult);
+        return result;
+    }
+
+    public Map<String, Map<String, Integer>> getApprovalGroupSfeInspectionCounts(Session session, List<String> approvalGroupList,
+                                                                                 String businessUnit, List<String> businessUnitList) {
+        Map<String, Map<String, Integer>> result = new HashMap<>();
+        StringBuilder sql = new StringBuilder(1024);
+        // This SQL query will need modification if history table is introduced for G_OPERATION_EXT table
+        sql.append(" SELECT \n");
+        sql.append(" 	goe.BUSINESS_UNIT, goe.INSPECT_APPROVAL_GRP, COUNT(1) AS TOTCNT \n");
+        sql.append(" FROM \n");
+        sql.append(" 	G_WORK_ORDER_OPERATION_STEPS gwoos \n");
+        sql.append(" INNER JOIN G_OPERATION_EXT goe ON \n");
+        sql.append(" 	goe.OPERATION_CODE = gwoos.OPERATION_CODE \n");
+        sql.append(" 	AND goe.BUSINESS_UNIT IN (:businessUnitList) \n");
+        sql.append(" 	AND goe.REVISION = gwoos.OPCODE_REVISION \n");
+        sql.append(" WHERE \n");
+        sql.append(" 	goe.INSPECT_EMAIL_TEMPLT IS NOT NULL \n");
+        sql.append(" 	AND goe.INSPECT_APPROVAL_GRP IN (:approvalGroupList) \n");
+        sql.append(" 	AND gwoos.OPERATION_STATUS <> 'C' \n");
+        sql.append(" 	AND gwoos.BUSINESS_UNIT = :businessUnit \n");
+        sql.append(" GROUP BY \n");
+        sql.append(" 	goe.BUSINESS_UNIT, goe.INSPECT_APPROVAL_GRP \n");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("approvalGroupList", approvalGroupList);
+        query.setParameterList("businessUnitList", businessUnitList);
+        query.setParameter("businessUnit", businessUnit);
+        List<Object[]> queryResult = query.list();
+        result = objListToMap(queryResult);
         return result;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 8E0681E39EC9E23997C5FF5679776F876B163A3959DBBEBCEBDDF8C498306A22
+// LINT_TAG 3043B93E21CFF874D332C7AFCFCBF13E9A04C86E1C2A2F9E333C43CD6AF7C7AD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -139,6 +139,7 @@ public class ShopFloorDAO extends BaseDAO {
         StringBuilder sb = new StringBuilder( 4092 );
         prepareWorkOrderListQuery(sb);
         addSfeWorkOrderQueryConditionsAndJoins(sb, rStatus, customer, projectsql, qOptions);
+        sb.append("ORDER BY G_WORK_ORDERS.WORK_ORDER \n");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery( sb.toString() );
@@ -167,14 +168,15 @@ public class ShopFloorDAO extends BaseDAO {
         if (isWitnessQuery) {
             addSfeWorkOrderDashboardJoinsForWitness(sb);
         } else {
-            // TODO:
+            addSfeWorkOrderDashboardJoinsForInspection(sb);
         }
         addCommonQueryConditionsAndJoins(sb, rStatus, customer, projectsql);
         if (isWitnessQuery) {
             addSfeWorkOrderDashboardConditionsForWitness(sb, loginId, approvalGroup, isWitnessQuery, isInspectionQuery);
         } else {
-            // TODO:
+            addSfeWorkOrderDashboardConditionsForInspection(sb);
         }
+        sb.append("ORDER BY G_WORK_ORDERS.WORK_ORDER \n");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery( sb.toString() );
@@ -183,7 +185,7 @@ public class ShopFloorDAO extends BaseDAO {
         if (isWitnessQuery) {
             setSfeWorkOrderDashboardParameters(query, loginId, approvalGroup, isWitnessQuery, isInspectionQuery);
         } else {
-            // TODO:
+            query.setParameter("approvalGroup", approvalGroup);
         }
 
         List<Object[]> qlist = query.list();
@@ -321,6 +323,24 @@ public class ShopFloorDAO extends BaseDAO {
             sb.append( crit );
             sb.append( "\n" );
         }
+    }
+
+    private void addSfeWorkOrderDashboardJoinsForInspection(StringBuilder sql) {
+        sql.append(" LEFT JOIN G_WORK_ORDER_OPERATION_STEPS gwoos ON \n");
+        sql.append(" 	gwoos.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER \n");
+        sql.append(" 	AND gwoos.ROUTE_REV = G_WORK_ORDERS.ROUTE_REV  \n");
+        sql.append(" 	AND gwoos.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
+        sql.append(" LEFT JOIN G_OPERATION_EXT goe ON \n");
+        sql.append(" 	goe.OPERATION_CODE = gwoos.OPERATION_CODE \n");
+        sql.append(" 	AND goe.BUSINESS_UNIT IN (:buList) \n");
+        sql.append(" 	AND goe.REVISION = gwoos.OPCODE_REVISION \n");
+    }
+
+    private void addSfeWorkOrderDashboardConditionsForInspection(StringBuilder sql) {
+        sql.append(" 	AND goe.INSPECT_EMAIL_TEMPLT IS NOT NULL \n");
+        sql.append(" 	AND goe.INSPECT_APPROVAL_GRP = :approvalGroup \n");
+        sql.append(" 	AND gwoos.OPERATION_STATUS <> 'C' \n");
+        sql.append(" 	AND gwoos.BUSINESS_UNIT IN (:buList) \n");
     }
 
     private void addSfeWorkOrderDashboardJoinsForWitness(StringBuilder sb) {
