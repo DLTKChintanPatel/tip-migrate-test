@@ -56,11 +56,11 @@ BEGIN
 			DECLARE gt_status_exists_in_cbu number := 0;
 			gt_status_exists_in_mbu number := 0;
 			BEGIN
-			   SELECT COUNT(*) INTO gt_status_exists_in_cbu FROM GT_STATUS WHERE BUSINESS_UNIT = BusinessUnit AND GT_STATUS_CODE = GtStatus;
-			   SELECT COUNT(*) INTO gt_status_exists_in_mbu FROM GT_STATUS WHERE BUSINESS_UNIT = ParentBusinessUnit AND GT_STATUS_CODE = GtStatus;
+			   SELECT COUNT(*) INTO gt_status_exists_in_cbu FROM GT_STATUS WHERE BUSINESS_UNIT = BusinessUnit AND GT_STATUS_CODE = GtStatus AND R_STATUS = 'A';
+			   SELECT COUNT(*) INTO gt_status_exists_in_mbu FROM GT_STATUS WHERE BUSINESS_UNIT = ParentBusinessUnit AND GT_STATUS_CODE = GtStatus AND R_STATUS = 'A';
 			IF (gt_status_exists_in_cbu = 1 AND gt_status_exists_in_mbu = 1) THEN	
 			
-		      DELETE FROM GT_STATUS WHERE BUSINESS_UNIT = BusinessUnit AND GT_STATUS_CODE = GtStatus;
+		      DELETE FROM GT_STATUS WHERE BUSINESS_UNIT = BusinessUnit AND GT_STATUS_CODE = GtStatus AND R_STATUS = 'A'; 
 			  
 			END IF;
 			END;
