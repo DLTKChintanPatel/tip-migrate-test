@@ -48,6 +48,17 @@ public class GComplaintCodeDAO extends BaseDAO {
         GComplaintCode complaintCode = !complaintCodes.isEmpty() ? complaintCodes.get(0) : new GComplaintCode();
         return complaintCode;
     }
+
+    public GComplaintCode getActiveComplaintCode (String value, List<String> businessUnitList){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GComplaintCode.class);
+        cr.add(Restrictions.eq("complaintCode", value));
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("RStatus", "A"));
+
+        GComplaintCode complaintCodes = (GComplaintCode) cr.uniqueResult();
+        return complaintCodes;
+    }
     
     public List<GComplaintCode> getComplaintCodeBasedOnChType(List<String> businessUnits, String chType){
         Session session = sessionFactory.getCurrentSession();

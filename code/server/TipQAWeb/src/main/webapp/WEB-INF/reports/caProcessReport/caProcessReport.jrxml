@@ -302,7 +302,7 @@
 					<subreportParameterExpression><![CDATA["CauseCorrectiveAction"]]></subreportParameterExpression>
 				</subreportParameter>
 				<subreportParameter name="descriptionLabel2">
-					<subreportParameterExpression><![CDATA["Cause Description/Root Cuase Analysis"]]></subreportParameterExpression>
+					<subreportParameterExpression><![CDATA["Cause Description/Root Cause Analysis"]]></subreportParameterExpression>
 				</subreportParameter>
 				<subreportParameter name="attachmentLabel1">
 					<subreportParameterExpression><![CDATA[""]]></subreportParameterExpression>

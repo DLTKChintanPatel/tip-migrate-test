@@ -1,4 +1,4 @@
-// LINT_TAG BE63567A2121FE0F32B5114BAB2AE94DBF763ED7F525A1CB06A58293E2ADEAEA
+// LINT_TAG 4927B11FFA3B473B5C845E94E319C700E9E1CB8C8C74A8B7A69F8F9D8F3E3D4D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -205,8 +205,7 @@ public class CorrectiveActionReportService {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(session,
                 request.getCaBusinessUnit());
         //get report header dto
-        List<String> reportBusinessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(session,
-                request.getReportBusinessUnit());
+        List<String> reportBusinessUnitList = Arrays.asList(request.getReportBusinessUnit());
         CaProcessReportFullDTO reportType = correctiveActionDAO.getCaProcessReport(session, request.getReportType(),
                 reportBusinessUnitList);
         if ("T".equals(reportType.getAddPageHeader())) {
@@ -438,8 +437,8 @@ public class CorrectiveActionReportService {
                                          CaProcessReportFullDTO reportType,
                                          AttachmentManager attachMgr) throws Exception {
         String buTimeZoneId = timeZoneConvertService.getBusinessUnitTimeZoneID();
-        List<String> businessUnitList = new ArrayList<>();
-        businessUnitList.add(request.getCaBusinessUnit());
+        // still need to check bu list for CA type that could be in MBU
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getCaBusinessUnit());
         Correct caRecord = correctiveActionDAO.getCaRecords(session, request.getCaBusinessUnit(), request.getCasn());
         caRecord = timeZoneConvertService.convertTimeZoneForCorrect(caRecord);
         CaType caType = caTypeDAO.getCaType(caRecord.getCaType(), caRecord.getTypeRev(), businessUnitList);
@@ -1362,7 +1361,12 @@ public class CorrectiveActionReportService {
 //        Reverting TEJ-1195 changes for 42834
 //        List<String> businessUnitList = new ArrayList<>();
 //        businessUnitList.add(request.getBusinessUnit());
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnitList = new ArrayList<>();
+        if(request.getQueryLbu()) {
+            businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         List<CaProcessReportFullDTO> caProcessReportList = correctiveActionDAO.getCaProcessReportList(
                 request.getCaRptType(), businessUnitList);
         response.setCaProcessReportList(caProcessReportList);

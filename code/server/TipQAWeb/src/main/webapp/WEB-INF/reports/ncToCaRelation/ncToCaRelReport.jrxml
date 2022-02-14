@@ -46,6 +46,8 @@
 			</staticText>
 			<textField>
 				<reportElement positionType="Float" x="0" y="97" width="554" height="122" uuid="23f834b4-8485-4417-b328-b2d9bc2dc21a">
+					<property name="net.sf.jasperreports.export.xls.auto.fit.row" value="true"/>
+					<property name="net.sf.jasperreports.export.xls.auto.fit.column" value="true"/>
 					<printWhenExpression><![CDATA[new Boolean($F{showQuery} == true)]]></printWhenExpression>
 				</reportElement>
 				<textElement>

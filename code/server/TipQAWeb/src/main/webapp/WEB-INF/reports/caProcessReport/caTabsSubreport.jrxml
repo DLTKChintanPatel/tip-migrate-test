@@ -136,7 +136,7 @@
 			<textField isBlankWhenNull="true">
 				<reportElement positionType="Float" mode="Opaque" x="1" y="3" width="539" height="15" backcolor="#CCCCCC" uuid="15219698-aa7e-4102-85ae-42831bec8882">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<printWhenExpression><![CDATA[new Boolean($P{sectionHeading2} != null && $F{contents2}.isEmpty() == false)]]></printWhenExpression>
+					<printWhenExpression><![CDATA[new Boolean($P{sectionHeading2} != null )]]></printWhenExpression>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
 					<font size="11" isBold="true" pdfFontName="Helvetica-Bold"/>
@@ -158,7 +158,7 @@
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement positionType="Float" mode="Opaque" x="0" y="3" width="540" height="15" isRemoveLineWhenBlank="true" backcolor="#F0F0F0" uuid="4e1933ed-f332-4746-bd75-e78888a47b7c">
-					<printWhenExpression><![CDATA[new Boolean($F{contents2} != null && $F{contents2}.isEmpty() == false)]]></printWhenExpression>
+					<printWhenExpression><![CDATA[new Boolean($F{contents2} != null)]]></printWhenExpression>
 				</reportElement>
 				<textElement>
 					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>

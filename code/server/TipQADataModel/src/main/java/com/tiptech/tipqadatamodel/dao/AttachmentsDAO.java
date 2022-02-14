@@ -1,4 +1,4 @@
-// LINT_TAG F5ECB40CEE0042CA82361FEFAD219CCBF814F2BF169606846C4A4B8529BA8F44
+// LINT_TAG DF2047DE2B2A242F2713802AEA91B2B8F2A1684E41947DBE750B16D0889BBF33
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcCritAttach;
@@ -309,6 +309,13 @@ public class AttachmentsDAO extends BaseDAO {
             responseDTO.setDocViewed((String) attachment[11]);
             responseDTO.setCritAttachPk((BigDecimal) attachment[12]);
             responseDTO.setPage(!isNull(attachment[13]) ? ((Number)attachment[13]).longValue() : null);
+            GSetup gSetup = gSetupDAO.getGSetup(session, TipUtils.TIPWEB_IDENTIFIER);
+            if(shouldFetchAttachmentFromFileStorage(gSetup, responseDTO)) {
+                boolean isSuccess = loadAttachmentFromFile(gSetup.getFileStoragePath(), getCritToAttachTableNameForModule(aRequest.getModuleType()), responseDTO);
+                if(!isSuccess) {
+                    responseDTO.setMessage("Failure: Attachment not found in file storage");
+                }
+            }
             responseList.add( responseDTO );
         }
         return responseList;

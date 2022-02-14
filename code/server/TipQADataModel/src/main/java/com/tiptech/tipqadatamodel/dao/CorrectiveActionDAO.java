@@ -2822,6 +2822,25 @@ public class CorrectiveActionDAO extends BaseDAO {
         return gCaCode;
     }
 
+    public GCaCode getCaCodeDataByModuleName(String correctCode, List<String> buList, String moduleType) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GCaCode.class);
+        cr.add(Restrictions.eq("correctCode", correctCode));
+        cr.add(Restrictions.in("businessUnit", buList));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        if(!isNullorEmpty(moduleType)) {
+            switch (moduleType) {
+                case "CA":
+                    cr.add(Restrictions.eq("caTrace", "T"));
+                    break;
+                default:
+                    break;
+            }
+        }
+        GCaCode gCaCode = (GCaCode) cr.uniqueResult();
+        return gCaCode;
+    }
+
     public List<CaTaskPlanTemplateLower> getCaTaskPlanTemplateLowerData(long templateUlsn, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(CaTaskPlanTemplateLower.class);

@@ -1,4 +1,4 @@
-// LINT_TAG 675141D3DBB407DBDB3DEDDBBF9FCF704B6C5172D417215ED5A1B8BF8EA47263
+// LINT_TAG DB1BFBF884D0C14E85B73B55B5D4DBD4F839E66F8A139BFF82D45D4AD9C8ABC7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4227,11 +4227,15 @@ public class ComplaintHandlingService {
         
         if(validCauseCodeKeyList.containsAll(causeCodeList)) {
             for (ChTypeToCause chTypeToCause: chTypeToCauseList) {
+                GCauseCodes causeCodeRecord = gCauseCodesDAO.getCauseCodeByModuleName(chTypeToCause.getCauseCode(), businessUnitList, "CH");
+                if(!isNull(causeCodeRecord)){
+                    chTypeToCause.setOrigBusinessUnit(causeCodeRecord.getBusinessUnit());
+                }
                 chTypeToCause.setBusinessUnit(businessUnit);
             }
             complaintHandlingDAO.saveUpdateChTypeToCauseCode(chTypeToCauseList);
-        response.setChTypeToCauseList(complaintHandlingDAO.getChTypeToCauseCodeList(
-                chTypeToCauseList.get(0).getChType(), causeCodeList, businessUnitList));
+            response.setChTypeToCauseList(complaintHandlingDAO.getChTypeToCauseCodeList(
+                    chTypeToCauseList.get(0).getChType(), causeCodeList, businessUnitList));
         } else {
             response.setMessage("PLEASE_ENTER_VALID_CAUSE_CODE_BEFORE_CONTINUING");
         }
@@ -4279,12 +4283,16 @@ public class ComplaintHandlingService {
                 .collect(Collectors.toList());
         
         if(validApprovalGroupKeyList.containsAll(approvalGroupList)) {
-        for (ChApprovals chTypeToApproval: chTypeToApprovalList) {
-            chTypeToApproval.setBusinessUnit(businessUnit);
-        }
-        complaintHandlingDAO.saveUpdateChTypeToApprovalGroup(chTypeToApprovalList);
-        List<ChTypeToApprovalGroupDTO> chTypeToApprovalGroupList = complaintHandlingDAO.getChTypeToApprovalGroupList(
-                chTypeToApprovalList.get(0).getChType(), approvalGroupList, businessUnitList);
+            for (ChApprovals chTypeToApproval: chTypeToApprovalList) {
+                GApprGroups gApprGroups = gApprovalGroupsDAO.getGApprovalGroups(businessUnitList, chTypeToApproval.getGroupId());
+                if (!isNull(gApprGroups)) {
+                    chTypeToApproval.setOrigBusinessUnit(gApprGroups.getBusinessUnit());
+                }
+                chTypeToApproval.setBusinessUnit(businessUnit);
+            }
+            complaintHandlingDAO.saveUpdateChTypeToApprovalGroup(chTypeToApprovalList);
+            List<ChTypeToApprovalGroupDTO> chTypeToApprovalGroupList = complaintHandlingDAO.getChTypeToApprovalGroupList(
+                    chTypeToApprovalList.get(0).getChType(), approvalGroupList, businessUnitList);
             response.setChTypeToApprovalGroupList(chTypeToApprovalGroupList);
         } else {
             response.setMessage("PLEASE_ENTER_VALID_APPROVAL_GROUP_BEFORE_CONTINUING");
@@ -4333,6 +4341,10 @@ public class ComplaintHandlingService {
 
         if(validComplaintCodeKeyList.containsAll(complaintCodeList)) {
             for (ChTypeToComplaint chTypeToComplaint: chTypeToComplaintList) {
+                GComplaintCode gComplaintCode = complaintCodeDao.getActiveComplaintCode(chTypeToComplaint.getComplaintCode(), businessUnitList);
+                if (!isNull(gComplaintCode)) {
+                    chTypeToComplaint.setOrigBusinessUnit(gComplaintCode.getBusinessUnit());
+                }
                 chTypeToComplaint.setBusinessUnit(businessUnit);
             }
             complaintHandlingDAO.saveUpdateChTypeToComplaint(chTypeToComplaintList);
@@ -4383,6 +4395,10 @@ public class ComplaintHandlingService {
 
         if(validSourceCodeKeyList.containsAll(sourceCodeList)) {
             for (ChTypeToSource chTypeToSource: chTypeToSourceList) {
+                ChSource chSource = chSourceDao.getActiveChSource(chTypeToSource.getSourceCode(), businessUnitList);
+                if (!isNull(chSource)) {
+                    chTypeToSource.setOrigBusinessUnit(chSource.getBusinessUnit());
+                }
                 chTypeToSource.setBusinessUnit(businessUnit);
             }
             complaintHandlingDAO.saveUpdateChTypeToSource(chTypeToSourceList);
@@ -4433,6 +4449,10 @@ public class ComplaintHandlingService {
         
         if(validProgramCodeKeyList.containsAll(programCodeList)) {
             for (ChTypeToProgramCode chTypeToProgram: chTypeToProgramList) {
+                GProgramCode gProgramCode = programDAO.getProgram(chTypeToProgram.getProgramCode(), businessUnitList);
+                if (!isNull(gProgramCode)) {
+                    chTypeToProgram.setOrigBusinessUnit(gProgramCode.getBusinessUnit());
+                }
                 chTypeToProgram.setBusinessUnit(businessUnit);
             }
             complaintHandlingDAO.saveUpdateChTypeToProgram(chTypeToProgramList);
@@ -4483,6 +4503,10 @@ public class ComplaintHandlingService {
         
         if(validProductGroupKeyList.containsAll(productGroupList)) {
             for (ChTypeToProductGroup chTypeToProductGroup: chTypeToProductGroupList) {
+                ChProductGroup chProductGroup = productGroupDAO.getActiveProductGroup(chTypeToProductGroup.getProductGroup(), businessUnitList);
+                if (!isNull(chProductGroup)) {
+                    chTypeToProductGroup.setOrigBusinessUnit(chProductGroup.getBusinessUnit());
+                }
                 chTypeToProductGroup.setBusinessUnit(businessUnit);
             }
             complaintHandlingDAO.saveUpdateChTypeToProductGroup(chTypeToProductGroupList);
@@ -4533,6 +4557,10 @@ public class ComplaintHandlingService {
         
         if(validProductSubGroupKeyList.containsAll(productSubgroupList)) {
             for (ChTypeToProductSubgroup chTypeToProductSubgroup: chTypeToProductSubgroupList) {
+                ChProductSubgroup productSubgroup = productGroupDAO.getActiveProductSubgroup(chTypeToProductSubgroup.getProductSubgroup(), businessUnitList);
+                if (!isNull(productSubgroup)) {
+                    chTypeToProductSubgroup.setOrigBusinessUnit(productSubgroup.getBusinessUnit());
+                }
                 chTypeToProductSubgroup.setBusinessUnit(businessUnit);
             }
             complaintHandlingDAO.saveUpdateChTypeToProductSubgroup(chTypeToProductSubgroupList);

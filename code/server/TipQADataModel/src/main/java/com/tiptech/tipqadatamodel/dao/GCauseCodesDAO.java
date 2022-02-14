@@ -102,6 +102,28 @@ public class GCauseCodesDAO extends BaseDAO {
         GCauseCodes result = !response.isEmpty() ? response.get(0) : new GCauseCodes();
         return result;
     }
+
+    public GCauseCodes getCauseCodeByModuleName(String causeCode, List<String> businessUnitList, String moduleType){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GCauseCodes.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("causeCode", causeCode));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        if(!StringHelper.isNullorEmpty(moduleType)) {
+            switch (moduleType) {
+                case "CA":
+                    cr.add(Restrictions.eq("caTrace", "T"));
+                    break;
+                case "CH":
+                    cr.add(Restrictions.eq("chTrace", "T"));
+                    break;
+                default:
+                    break;
+            }
+        }
+        GCauseCodes response = (GCauseCodes) cr.uniqueResult();
+        return response;
+    }
      
      public List<GCauseCodes> getCauseCodeList(List<String> businessUnitList, String causeCode, String causeLongDesc, String moduleType){
         Session session = sessionFactory.getCurrentSession();

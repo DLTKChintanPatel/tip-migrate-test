@@ -1,4 +1,4 @@
-// LINT_TAG 6417025A54621D29389FD4C6135986B81A0B5C2614607243011C36337F3EC598
+// LINT_TAG 5D4AED6B3AA5F32B54D3359B2C9CDFCB0F66C22D342B309642E8A9C0BF6F55B4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -47,6 +47,26 @@ public class FactoryDAO extends BaseDAO {
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("RStatus", "A"));
         
+        GFactoryCode gFactoryCode = (GFactoryCode) cr.uniqueResult();
+        return gFactoryCode;
+    }
+
+    public GFactoryCode getFactoryByModuleName(String aFactory, List<String> businessUnits, String moduleType) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GFactoryCode.class);
+        cr.add(Restrictions.eq("factoryCode", aFactory));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        if(!StringHelper.isNullorEmpty(moduleType)) {
+            switch (moduleType) {
+                case "CA":
+                    cr.add(Restrictions.eq("appliesToCa", "T"));
+                    break;
+                default:
+                    break;
+            }
+        }
+
         GFactoryCode gFactoryCode = (GFactoryCode) cr.uniqueResult();
         return gFactoryCode;
     }

@@ -89,7 +89,7 @@
 		<band height="198">
 			<printWhenExpression><![CDATA[new Boolean($P{sqlString} != "" && $P{sqlString} != null)]]></printWhenExpression>
 			<rectangle>
-				<reportElement stretchType="RelativeToTallestObject" x="10" y="14" width="540" height="45" uuid="cdbc76ce-8b52-41a1-bddf-1dd47b2dda71"/>
+				<reportElement stretchType="RelativeToTallestObject" x="10" y="14" width="540" height="156" uuid="cdbc76ce-8b52-41a1-bddf-1dd47b2dda71"/>
 			</rectangle>
 			<staticText>
 				<reportElement x="21" y="14" width="68" height="26" uuid="18459a67-5bcd-4f17-b095-d48b4cbcbe41">
@@ -101,7 +101,7 @@
 				<text><![CDATA[Query]]></text>
 			</staticText>
 			<textField textAdjust="StretchHeight">
-				<reportElement x="21" y="32" width="517" height="20" uuid="cc79d464-9e47-48c2-b434-c3b37db43f2c"/>
+				<reportElement x="21" y="41" width="517" height="118" uuid="cc79d464-9e47-48c2-b434-c3b37db43f2c"/>
 				<textElement textAlignment="Center">
 					<font size="12"/>
 				</textElement>

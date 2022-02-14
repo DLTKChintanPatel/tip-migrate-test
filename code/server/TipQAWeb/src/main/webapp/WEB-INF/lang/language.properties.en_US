@@ -11330,3 +11330,4 @@ ENTER_VALID_WO_DASH_NUMBER=Please enter a Dash Number Suffix Pattern For Quantit
 DUPLICATE_RECORD_IN_SAME_BU = A Duplicate active/inactive %1% already exists in your Business Unit. \n \n Please re-enter.
 DUPLICATE_RECORD_IN_OTHER_BU = A Duplicate %1% already exists in database.\n \n If you are logged into a Local Business Unit, then the entered value exists in Master Business Unit. If you are logged into a Master Business Unit, then the value exists in Local Business Unit. \n \n Please re-enter.
 DUPLICATE_ACTIVE_RECORD = Duplicate %1% is active in other Business Unit. \n \n If you are logged into a Local Business Unit, then the record is active in Master Business Unit. If you are logged into a Master Business Unit, then the record is active in Local Business Unit.
+STANDARD_TOOL_NUMBER_WITH_PARENTHESIS = (Standard) Asset Number
