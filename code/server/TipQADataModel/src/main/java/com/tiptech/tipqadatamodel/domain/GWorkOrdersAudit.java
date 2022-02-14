@@ -1,4 +1,4 @@
-// LINT_TAG A923A46E5D88ED63336B8A7F91242B27F6AA0A1481B6782CD63FFAF2F95F0F36
+// LINT_TAG E298A326AD20C78E775789D6E59966353F38C1A645D42B7D7CD4A1DA5C1653CC
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -92,6 +92,8 @@ public class GWorkOrdersAudit extends DomainBase{
     private Long hostWorkOrderPriority;
     private Long holdStepOrder;
     private Long holdStepOrderSub;
+    private Long approvalMtsn;
+    private Long attachGrpAppr;
     
     public GWorkOrdersAudit() {
         super();
@@ -631,6 +633,22 @@ public class GWorkOrdersAudit extends DomainBase{
 
     public void setHoldStepOrderSub(Long holdStepOrderSub) {
         this.holdStepOrderSub = holdStepOrderSub;
+    }
+
+    public Long getApprovalMtsn() {
+        return approvalMtsn;
+    }
+
+    public void setApprovalMtsn(Long approvalMtsn) {
+        this.approvalMtsn = approvalMtsn;
+    }
+
+    public Long getAttachGrpAppr() {
+        return attachGrpAppr;
+    }
+
+    public void setAttachGrpAppr(Long attachGrpAppr) {
+        this.attachGrpAppr = attachGrpAppr;
     }
 
     @Override
