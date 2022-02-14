@@ -1,4 +1,4 @@
-// LINT_TAG E2D745A005746A18FAEBFE911908342C13B16373C1BB9CA388ECC1057206D618
+// LINT_TAG 4F11F34E9EE58C74F3D0BD0DE69E8AC765F1C637420D93DFA31D8B7D15C3E25B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -617,9 +617,15 @@ public class ShopFloorService {
         if(max > 0) {
             maxplus = max + 1;
         }
-        QueryOptionsDTO qOptions = queryService.processQuery( req.getQueryType(), req.getConditions() );
+        List<SFEWorkOrderDTO> res = null;
 
-        List<SFEWorkOrderDTO> res = shopFloorDAO.getWorkOrderList( userInfo.getLoginId(), buList, customer, qOptions, req.getrStatus(), maxplus );
+        if (req.getIsFromDashboard()) {
+            res = shopFloorDAO.getWorkOrderListForDashboardQuery(req.getLoginId(), buList, customer, req.getrStatus(), maxplus,
+                    req.getApprovalGroup(), req.getIsWitnessQuery(), req.getIsInspectionQuery());
+        } else {
+            QueryOptionsDTO qOptions = queryService.processQuery( req.getQueryType(), req.getConditions() );
+            res = shopFloorDAO.getWorkOrderList( userInfo.getLoginId(), buList, customer, qOptions, req.getrStatus(), maxplus );
+        }
 
         SFEWorkOrderListResponseDTO response = new SFEWorkOrderListResponseDTO();
         if (res != null && max > 0 && res.size() > max) {

@@ -1,4 +1,4 @@
-// LINT_TAG DCDA9BC6E1C38D296B2D2F067A980CE67EDDA16C7A29237507758A2C1CA31BFA
+// LINT_TAG 9D1A59D07A60B19F20F1BC047F69221A2CB9CAF1D352FFDE859CF5D4005B7F32
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -44,6 +44,11 @@ public class QueryRequestDTO extends RequestDTO {
     private Boolean scheduledAssetsOnly;
     private Boolean showTaskPlanningDetail;
     private Boolean showDetail;
+    private Boolean isFromDashboard;
+    private String loginId;
+    private String approvalGroup;
+    private Boolean isWitnessQuery;
+    private Boolean isInspectionQuery;
 
     public QueryRequestDTO() {
         this.ignoreSupplierRestriction = false;
@@ -276,6 +281,46 @@ public class QueryRequestDTO extends RequestDTO {
 
     public void setShowDetail(Boolean showDetail) {
         this.showDetail = showDetail;
+    }
+
+    public Boolean getIsFromDashboard() {
+        return isFromDashboard;
+    }
+
+    public void setIsFromDashboard(Boolean isFromDashboard) {
+        this.isFromDashboard = isFromDashboard;
+    }
+
+    public String getLoginId() {
+        return loginId;
+    }
+
+    public void setLoginId(String loginId) {
+        this.loginId = loginId;
+    }
+
+    public String getApprovalGroup() {
+        return approvalGroup;
+    }
+
+    public void setApprovalGroup(String approvalGroup) {
+        this.approvalGroup = approvalGroup;
+    }
+
+    public Boolean getIsWitnessQuery() {
+        return isWitnessQuery;
+    }
+
+    public void setIsWitnessQuery(Boolean isWitnessQuery) {
+        this.isWitnessQuery = isWitnessQuery;
+    }
+
+    public Boolean getIsInspectionQuery() {
+        return isInspectionQuery;
+    }
+
+    public void setIsInspectionQuery(Boolean isInspectionQuery) {
+        this.isInspectionQuery = isInspectionQuery;
     }
 
     @Override
