@@ -1,4 +1,4 @@
-// LINT_TAG BCFF03AEE91F939D19B7A473ED2275EE2F82DED1BFB46DB1D565B4835E51FE82
+// LINT_TAG C83091CC8086A9AD62E33DA1BFEE38B0B293CDFF8060F82845434B0E2725815F
 'use strict';
 import $log from 'hlog';
 import projectToProgramRelationController from '../projectToProgramRelation.controller';
@@ -481,7 +481,7 @@ class projectToProgramRelationProgramCodeController extends projectToProgramRela
                         "programCode":          data[i].programCode,
                         "whoModified":          this.userData.loginId,
                         "dateModified":         this.getCurrentDate(),
-                        "businessUnit":         data[i].businessUnit,
+                        "businessUnit":         this.userData.businessUnit,
                         "origBusinessUnit":     data[i].businessUnit,
                     };
                     params.gProjectProgramRel.push(ProjectProgramRel);

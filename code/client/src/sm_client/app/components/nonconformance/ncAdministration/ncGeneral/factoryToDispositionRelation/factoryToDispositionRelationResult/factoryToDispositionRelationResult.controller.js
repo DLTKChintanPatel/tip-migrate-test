@@ -1,4 +1,4 @@
-// LINT_TAG 3C37237BD8CEF95B3A922CD59C8A8EBF94B05A76B161BD1BAD0BAC11DBC4A814
+// LINT_TAG 8A2D1C60422DBBDEDC8D80A70173FBAFD69D04D9781F33402B0652E638460CAD
 'use strict';
 import $log from 'hlog';
 import factoryToDispositionRelationController from '../factoryToDispositionRelation.controller';
@@ -311,7 +311,7 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
                         } else {
                             container.append(`${""} `);
                         }
-                        if (self.domain.selectedFactory.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openGridStandardDispositionFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
@@ -325,7 +325,7 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
                                     self.relationDataEdited = true;
                                 }
                             });
-                        if (self.domain.selectedFactory.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridStandardDispositionFindForm(${options.rowIndex})">`;
@@ -385,7 +385,7 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
             this.OperationGridkey.shortDesc = data[0].shortDesc;
             this.OperationGridkey.whoModified = this.userData.loginId;
             this.OperationGridkey.dateModified = this.getCurrentDate();
-            this.OperationGridkey.businessUnit = data[0].businessUnit;
+            this.OperationGridkey.businessUnit = this.userData.businessUnit;
             this.OperationGridkey.origBusinessUnit = data[0].businessUnit;
             this.dispCommentNotes = data.memoText;
             this.dispCommentAttachSettings.attachmentGrp = data[0].attachmentGrp;
@@ -429,7 +429,7 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
                         "shortDesc":        data[i].shortDesc,
                         "whoModified":      this.userData.loginId,
                         "dateModified":     this.getCurrentDate(),
-                        "businessUnit":     data[i].businessUnit,
+                        "businessUnit":     this.userData.businessUnit,
                         "origBusinessUnit": data[i].businessUnit,
                         // "attachmentGrp": this.selectedRelation.attachmentGrp,
                         // "memoText": this.dispCommentNotes,
@@ -496,6 +496,7 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
     getDispNotesData(data) {
         if (data) {
             this.dispCommentAttachSettings.attachmentGrp = data.attachmentGrp;
+            this.dispCommentAttachSettings.businessUnit = data.origBusinessUnit;
             this.dispCommentNotes = data.memoText;
         } else {
             this.dispCommentAttachSettings.attachmentGrp = 0;

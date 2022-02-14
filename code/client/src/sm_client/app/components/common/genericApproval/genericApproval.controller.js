@@ -1,4 +1,4 @@
-// LINT_TAG C8A88E3286B1B05E4B66B35A656B06A545759DDA033242271053E1F87E4BAAAF
+// LINT_TAG 326F172E9B3E1C8607E6D6EC1D4012B3EA230A5A729B4D1F0F806C639586A6B0
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../components/grid/grid.controller';
@@ -126,7 +126,7 @@ class GaApprovalsController extends ComponentController {
                 "allowProprietary":    false,
                 "canShowProprietary":  false,
                 "businessUnit":        "",
-                "attachmentGrp":       0,
+                "attachmentGrp":       this.parentObject.attachGrpAppr ? this.parentObject.attachGrpAppr : 0,
                 "viewingDoc":          false
             };
             this.memoText = "";
@@ -650,6 +650,7 @@ class GaApprovalsController extends ComponentController {
                 "snSpecInstructions":  this.planItem == "INSTRUCTIONS" ? this.parentObject : null,
                 "gRouteCode":          this.planItem == "ROUTING" ? this.parentObject : null,
                 "gManufacturingPlan":  this.planItem == "PLAN HEADER" ? this.parentObject : null,
+                "gWorkOrder":          this.planItem == "WORK ORDER" ? this.parentObject : null,
                 "businessUnit":        this.userData.businessUnit
             };
 
@@ -661,6 +662,11 @@ class GaApprovalsController extends ComponentController {
                         angular.element( '#approvalCommentsModel' ).modal( 'hide' );
                         this.$timeout(() => {
                             this.memoText = this.memoTextModal;
+                            let refreshData = {
+                                "gWorkOrderResponse":         data.gWorkOrder,
+                                "snSpecInstructionsResponse": data.snSpecInstructions
+                            };
+                            this.notifyParentToUpdateData(refreshData);
                         }, 0);
                     }
                 } );

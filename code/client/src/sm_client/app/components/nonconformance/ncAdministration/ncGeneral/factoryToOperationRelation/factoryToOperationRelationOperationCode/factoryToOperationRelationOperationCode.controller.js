@@ -1,4 +1,4 @@
-// LINT_TAG A7BAEC20317D4360E3B9AE11EE71175CEBE83C8F35041C0D2D89D8D5C6614A57
+// LINT_TAG A5193A58B20FE40331DD0DBDC3996494F53303B0BD251626FD149A3DB053D0DC
 'use strict';
 import $log from 'hlog';
 import factoryToOperationRelationController from '../factoryToOperationRelation.controller';
@@ -369,7 +369,7 @@ class factoryToOperationRelationOperationCodeController extends factoryToOperati
             this.OperationGridkey.operationDesc = data[0].operationDesc;
             this.OperationGridkey.whoModified = this.userData.loginId;
             this.OperationGridkey.dateModified = this.getCurrentDate();
-            this.OperationGridkey.businessUnit = data[0].businessUnit;
+            this.OperationGridkey.businessUnit = this.userData.businessUnit;
             this.OperationGridkey.origBusinessUnit = data[0].businessUnit;
             this.domain.recordEdited = true;
             this.relationNewRecord = true;
@@ -410,7 +410,7 @@ class factoryToOperationRelationOperationCodeController extends factoryToOperati
                         "operationCode":          data[i].operationCode,
                         "whoModified":            this.userData.loginId,
                         "dateModified":           this.getCurrentDate(),
-                        "businessUnit":           data[i].businessUnit,
+                        "businessUnit":           this.userData.businessUnit,
                         "origBusinessUnit":       data[i].businessUnit,
                     };
                     params.gFactoryOperationRel.push(FactoryOperationRel);
