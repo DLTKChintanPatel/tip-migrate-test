@@ -165,7 +165,7 @@ public class ShopFloorDAO extends BaseDAO {
         StringBuilder sb = new StringBuilder( 4092 );
         prepareWorkOrderListQuery(sb);
         if (isWitnessQuery) {
-            addSfeWorkOrderDashboardJoinsForWitness(sb, loginId, approvalGroup, isWitnessQuery, isInspectionQuery);
+            addSfeWorkOrderDashboardJoinsForWitness(sb);
         } else {
             // TODO:
         }
@@ -181,9 +181,9 @@ public class ShopFloorDAO extends BaseDAO {
 
         setCommonWorkOrderQueryParameters(query, loginId, businessUnitList, customer, rStatus, limit, projectsql);
         if (isWitnessQuery) {
-            addSfeWorkOrderDashboardConditionsForWitness(sb, loginId, approvalGroup, isWitnessQuery, isInspectionQuery);
+            setSfeWorkOrderDashboardParameters(query, loginId, approvalGroup, isWitnessQuery, isInspectionQuery);
         } else {
-
+            // TODO:
         }
 
         List<Object[]> qlist = query.list();
@@ -323,8 +323,7 @@ public class ShopFloorDAO extends BaseDAO {
         }
     }
 
-    private void addSfeWorkOrderDashboardJoinsForWitness(StringBuilder sb, String approvalGroup, String loginId,
-                                                                      Boolean isWitnessQuery, Boolean isInspectionQuery) {
+    private void addSfeWorkOrderDashboardJoinsForWitness(StringBuilder sb) {
         sb.append("LEFT JOIN G_WORK_ORDER_OPERATION_STEPS  \n" +
                 "ON G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER  \n" +
                 "AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n" +
@@ -387,8 +386,8 @@ public class ShopFloorDAO extends BaseDAO {
         }
     }
 
-    private void setSfeWorkOrderDashboardParameters(NativeQuery query,  String approvalGroup, String loginId,
-                                                    Boolean isWitnessQuery, Boolean isInspectionQuery) {
+    private void setSfeWorkOrderDashboardParameters(NativeQuery query,  String loginId, String approvalGroup,
+                                                    boolean isWitnessQuery, boolean isInspectionQuery) {
         if (isWitnessQuery && !isNullorEmpty(loginId)) {
             query.setParameter( "loginId", loginId );
         }

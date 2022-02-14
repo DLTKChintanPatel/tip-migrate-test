@@ -1,4 +1,4 @@
-// LINT_TAG 4F11F34E9EE58C74F3D0BD0DE69E8AC765F1C637420D93DFA31D8B7D15C3E25B
+// LINT_TAG 70B9592AD45C06B6B90FD5F15FC97F94CDD627741495918C2C3D122B07E0BC60
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -620,7 +620,7 @@ public class ShopFloorService {
         List<SFEWorkOrderDTO> res = null;
 
         if (req.getIsFromDashboard()) {
-            res = shopFloorDAO.getWorkOrderListForDashboardQuery(req.getLoginId(), buList, customer, req.getrStatus(), maxplus,
+            res = shopFloorDAO.getWorkOrderListForDashboardQuery(userInfo.getLoginId(), buList, customer, req.getrStatus(), maxplus,
                     req.getApprovalGroup(), req.getIsWitnessQuery(), req.getIsInspectionQuery());
         } else {
             QueryOptionsDTO qOptions = queryService.processQuery( req.getQueryType(), req.getConditions() );
