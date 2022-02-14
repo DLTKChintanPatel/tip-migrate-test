@@ -1,4 +1,4 @@
-// LINT_TAG EEB3A231CF72F32D57DDF3582E20E83BBE0067E1F2EB4B0487CCA0B0959E6639
+// LINT_TAG 6CEC3DA4548724C453A64C0FEA10A0D2837DDCD374502C955A5A855F6EC3D902
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -994,7 +994,14 @@ public class ReceivingInspectionService {
                         sampleSize = new BigDecimal(autoLevel.getPercentQty());
                         break;
                     default:
-                        sampleSize = BigDecimal.ZERO;
+                        currentLevel = autoLevel.getPlanCode();
+                        letter = getSampleLetter(session, businessUnit, inspectLevel, lotQty);
+                        if(session != null) {
+                            gas = gAqlSampleDAO.getGAqlSample(session, businessUnit, aql, currentLevel, letter, null);
+                        } else {
+                            gas = gAqlSampleDAO.getGAqlSample(businessUnit, aql, currentLevel, letter, null);
+                        }
+                        sampleSize = (gas != null ? BigDecimal.valueOf(gas.getSampleSize()) : BigDecimal.ZERO);
                         break;
                 }
                 break;
