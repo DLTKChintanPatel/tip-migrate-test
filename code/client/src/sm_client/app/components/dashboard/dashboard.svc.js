@@ -1,4 +1,4 @@
-// LINT_TAG 7F1B2A75D6EC1BBCF323F6B747A1182155C0154BFA1C80E2CB13685BAB3ADB0C
+// LINT_TAG 66FC87B03273A7460A3E5989499C9ED7A2F982ECAD2F934015926B491797BA5D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2365,6 +2365,30 @@ class DashboardService {
                                 params.conditions = JSON.stringify(cond);
                                 let navigateToState = 'app.changemanagement.cmlist';
                                 params.menuAccessMap = 'CMfrmCmProcess1130';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
+                            })
+                            .appendTo(container);
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'sfeWitnessCount',
+                "caption":      lang.SFE_WITNESS,
+                "cellTemplate": (container, options) => {
+                    container.append(options.data.sfeWitnessCount);
+                    if (options.data.sfeWitnessCount > 0) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(function () {
+                                let params = {
+                                    "approvalGroup":   options.data.approvalGroup,
+                                    "isWitnessQuery":  true,
+                                    "isFromDashboard": true
+                                };
+                                let navigateToState = 'app.shopfloorexecution.sfelist';
+                                params.menuAccessMap = 'SFEfrmSfeProcess822';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
