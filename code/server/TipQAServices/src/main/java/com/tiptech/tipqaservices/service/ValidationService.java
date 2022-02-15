@@ -1,4 +1,4 @@
-// LINT_TAG 19ADBE8D1B61680A66E73916ACC6A203119977D9CE4CFAD14B0D3773CA899991
+// LINT_TAG 26D9AEB5B4DDF43589E194C40BA98862BFED638894B3A8520FD78FC72D0CDD4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -707,13 +707,13 @@ public class ValidationService {
             req.setUseProjectToProgram(useProjectToProgram);
             req.setProject(project);
             req.setBusinessUnit(aBusinessUnit);
-            GBusinessUnit busUnit = businessUnitDAO.getGBusinessUnit( aBusinessUnit );
-            AcIdsBum aRecord = businessUnitDAO.getAcIdsBumByBusinessUnitAndLoginId(userInfo.getBusinessUnit(),userInfo.getLoginId(), busUnit.getRevisedBy());
             List<GProgramCode> programCodes;
             if(session == null) {
-                programCodes = programDAO.getProgramCodesBasedOnModule(businessUnits, req, userInfo.getLoginId(),aRecord.getProgramCodeAccess(),busUnit);
+                programCodes = programDAO.getProgramCodesBasedOnModule(businessUnits, req, userInfo.getLoginId(),
+                        aBusinessUnit);
             } else {
-                programCodes = programDAO.getProgramCodesBasedOnModule(session, businessUnits, req,userInfo.getLoginId(),aRecord.getProgramCodeAccess(),busUnit);
+                programCodes = programDAO.getProgramCodesBasedOnModule(session, businessUnits, req,userInfo.getLoginId(),
+                        aBusinessUnit);
             }
 
             resultPair.isSuccessful = (!programCodes.isEmpty());
