@@ -1,4 +1,4 @@
-// LINT_TAG F9F94FD9E2770C0343C4219C96EBD734EA3884571A72BE3097EDB4B00B0DE95
+// LINT_TAG E230888FC12942C4DC402EF6A232E96913709F7EDBD2DA86D4631481283F7494
 'use strict';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -770,7 +770,7 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
         this.domain.currentSelectedRecord.routeNumberOfRouteCode = routeCodeObj.routeNumber;
         this.domain.currentSelectedRecordOriginalData.routeCode = routeCodeObj.routeCode;
         this.domain.currentSelectedRecordOriginalData.routeNumberOfRouteCode = routeCodeObj.routeNumber;
-        if(updatedPlan) {
+        if (updatedPlan) {
             this.domain.currentSelectedRecord.routeNumber = updatedPlan.routeNumber;
             this.domain.currentSelectedRecordOriginalData.routeNumber = updatedPlan.routeNumber;
         }

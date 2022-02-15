@@ -1,4 +1,4 @@
-// LINT_TAG C856D9B4F3D188781211A2C03B855F12F4A93E8CCAED7048C5202DC64AF7622F
+// LINT_TAG 8572D72C9B0498509AB8FC87BCF0E5755E1FAEA78043547ABE299991E7F33691
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -997,11 +997,11 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
     }
 
     convertToRouteTemplateFromPlan(plan) {
-        if(plan) {
+        if (plan) {
             return {
                 ...plan,
-                routeNumber: plan.routeNumberOfRouteCode
-            }
+                "routeNumber": plan.routeNumberOfRouteCode
+            };
         }
         return plan;
     }

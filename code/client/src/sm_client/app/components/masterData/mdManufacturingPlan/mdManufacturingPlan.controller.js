@@ -1,4 +1,4 @@
-// LINT_TAG AB0D43E6B03F3C8FF70E7BCBDD1560C13B93A455F9866F768629853D6BC71157
+// LINT_TAG A28B13A2F08FAFEAE38C52A225D205E4B9BB5AA21761794DCCAD1CB2DC246CC2
 'use strict';
 
 import masterDataController from '../masterData.controller';
@@ -219,7 +219,7 @@ class MdManufacturingPlanController extends masterDataController {
             "priorPlanOnHoldValue": true,
             "planningType":         this.domain.defaultPlanningType,
             "mrpRouteRev":          "NEW",
-            "routeNumber":        '1'
+            "routeNumber":          '1'
 
         };
     }
@@ -462,8 +462,8 @@ class MdManufacturingPlanController extends masterDataController {
             "partRevision":        this.domain.currentSelectedRecord.partRevision,
             "disablePartRevision": true,
             "alternate":           this.domain.currentSelectedRecord.alternate,
-            "disableRouteNumber": true,
-            "routeNumber":           this.domain.currentSelectedRecord.routeNumber,
+            "disableRouteNumber":  true,
+            "routeNumber":         this.domain.currentSelectedRecord.routeNumber,
         };
         openWorkOrderFindForm(this, null, null, null, true, findForm, true);
         angular.element('#WorkOrderFind').modal('show');

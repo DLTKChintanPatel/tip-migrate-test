@@ -1,4 +1,4 @@
-// LINT_TAG 4776B3F03BE46A2FA023BD9AA68899B4F5DA94B3504AF45D2058FE80E5614F11
+// LINT_TAG 2CF71A836E41BAB7ACAA1BD44BE082DEB57918B04C5B69A37B01E6F555B1DA5D
 'use strict';
 import $log from 'hlog';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -539,7 +539,7 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
                         if (approval.planItem == this.planItem &&
                             approval.itemValue == this.itemValue &&
                             approval.planApprovalStatus == "APPROVED") {
-                                approved = true;
+                            approved = true;
                         }
                     });
                     if (approved && data.workOrderList && data.workOrderList.length) {
