@@ -1,4 +1,4 @@
-// LINT_TAG 83285511F04C351F616F183CCF9291F5B319AB0493F1A2FDCF41A83C06F8A62F
+// LINT_TAG E199BF5218E83FCBE5C5296F3C687DD37C455B17711930006D6F5C5AAE0EAEE5
 'use strict';
 import $log from 'hlog';
 
@@ -274,6 +274,11 @@ class NonconformanceDomain {
             flg = !this.objectIsEmpty(this.ncTypeObject) && this.ncTypeObject.activateCls == "F";
         }
         return flg;
+    }
+
+    clearProcessReportTypeLists() {
+        this.ncProcessTypeList = null;
+        this.ncTypeToNcProcessReportList = null;
     }
 
     static factory () {
