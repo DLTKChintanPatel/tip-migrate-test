@@ -1,4 +1,4 @@
-// LINT_TAG E298A326AD20C78E775789D6E59966353F38C1A645D42B7D7CD4A1DA5C1653CC
+// LINT_TAG C8BC0F5B5FF080B488BED4573060D9B96B38C9E5A5BCF3A9CBC10CEFC1E12831
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -94,10 +94,17 @@ public class GWorkOrdersAudit extends DomainBase{
     private Long holdStepOrderSub;
     private Long approvalMtsn;
     private Long attachGrpAppr;
+    private long routeNumber;
     
     public GWorkOrdersAudit() {
         super();
+        setDefaultValues();
     }
+
+    private void setDefaultValues() {
+        this.routeNumber = 0;
+    }
+
 
     public void setgWorkOrdersAuditPk(long gWorkOrdersAuditPk) {
         this.gWorkOrdersAuditPk = gWorkOrdersAuditPk;
@@ -649,6 +656,14 @@ public class GWorkOrdersAudit extends DomainBase{
 
     public void setAttachGrpAppr(Long attachGrpAppr) {
         this.attachGrpAppr = attachGrpAppr;
+    }
+
+    public long getRouteNumber() {
+        return routeNumber;
+    }
+
+    public void setRouteNumber(long routeNumber) {
+        this.routeNumber = routeNumber;
     }
 
     @Override

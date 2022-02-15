@@ -1,4 +1,4 @@
-// LINT_TAG 50E5029D2558E4A34FD1A8208ACEED624562C40D394C6F9280481A25E2151826
+// LINT_TAG A7FCD1D8C63B73EC5747B454E0ECC821D6C6075585F42D875D3044CFE8031D4D
 package com.tiptech.tipqadatamodel.dto;
 
 public class WorkOrderAssociatedPlanRequestDTO extends BaseRequestDTO {
@@ -6,6 +6,7 @@ public class WorkOrderAssociatedPlanRequestDTO extends BaseRequestDTO {
     private String partRevision;
     private String alternate;
     private String mrpRouteRev;
+    private long routeNumber;
 
     public String getPartNumber() {
         return partNumber;
@@ -37,5 +38,13 @@ public class WorkOrderAssociatedPlanRequestDTO extends BaseRequestDTO {
 
     public void setMrpRouteRev(String mrpRouteRev) {
         this.mrpRouteRev = mrpRouteRev;
+    }
+
+    public long getRouteNumber() {
+        return routeNumber;
+    }
+
+    public void setRouteNumber(long routeNumber) {
+        this.routeNumber = routeNumber;
     }
 }

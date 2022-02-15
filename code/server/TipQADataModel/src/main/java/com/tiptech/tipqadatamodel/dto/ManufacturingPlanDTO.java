@@ -1,12 +1,14 @@
-// LINT_TAG 71F13D882E9D5528C8F4072DC67B5195D73BB2F191AFAB8A1946ED5340C4C16
+// LINT_TAG F86C3C27009FC7693651DEB561839185572A6AFFA08328A3CC82511BB1B18452
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+import org.springframework.beans.BeanUtils;
 
 import java.math.BigDecimal;
 import java.util.Date;
@@ -42,7 +44,8 @@ public class ManufacturingPlanDTO {
     private Long shopFloorHeaderMtsn;
     private long shopFloorHeaderAttachGrp;
     private String shopFloorHeaderEnable;
-    
+    private long routeNumber;
+
     //G_ITEM_MASTER
     private String partDesc;
     private String partPlanner;
@@ -51,10 +54,10 @@ public class ManufacturingPlanDTO {
     private String modelNumber;
     private String commRefNum;
     private String msdsNumber;
-    
+
     //G_ROUTE_CODE
     private String routeCode;
-    private long routeNumber;
+    private long routeNumberOfRouteCode;
 
     //CM_RECORD
     private String cmNumber;
@@ -65,12 +68,16 @@ public class ManufacturingPlanDTO {
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date cmDateClosed;
-    
-    
+
+
     public ManufacturingPlanDTO() {
-        
+
     }
     
+    public ManufacturingPlanDTO(GManufacturingPlan plan) {
+        BeanUtils.copyProperties(plan, this);
+    }
+
     public ManufacturingPlanDTO(Object[] element) {
         int i = 0;
         this.gManufacturingPlanPk = ((BigDecimal)element[i++]).longValue();
@@ -111,7 +118,7 @@ public class ManufacturingPlanDTO {
         this.commRefNum = (String)element[i++];
         this.msdsNumber = (String)element[i++];
         this.routeCode = (String)element[i++];
-        this.routeNumber = element[i] == null ? 0 : ((BigDecimal)element[i]).longValue();
+        this.routeNumberOfRouteCode = element[i] == null ? 0 : ((BigDecimal)element[i]).longValue();
         i++;
         this.cmRecordPk = element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
         i++;
@@ -123,7 +130,8 @@ public class ManufacturingPlanDTO {
         i++;
         this.shopFloorHeaderAttachGrp = element[i] == null ? 0 : ((BigDecimal)element[i]).longValue();
         i++;
-        this.shopFloorHeaderEnable =  StringHelper.getStringValueFromQueryResult(element[i]);
+        this.shopFloorHeaderEnable =  StringHelper.getStringValueFromQueryResult(element[i++]);
+        this.routeNumber = element[i] == null ? 0 : ((BigDecimal)element[i]).longValue();
     }
 
     public void setgManufacturingPlanPk(long gManufacturingPlanPk) {
@@ -428,5 +436,13 @@ public class ManufacturingPlanDTO {
 
     public void setShopFloorHeaderEnable(String shopFloorHeaderEnable) {
         this.shopFloorHeaderEnable = shopFloorHeaderEnable;
+    }
+
+    public long getRouteNumberOfRouteCode() {
+        return routeNumberOfRouteCode;
+    }
+
+    public void setRouteNumberOfRouteCode(long routeNumberOfRouteCode) {
+        this.routeNumberOfRouteCode = routeNumberOfRouteCode;
     }
 }
