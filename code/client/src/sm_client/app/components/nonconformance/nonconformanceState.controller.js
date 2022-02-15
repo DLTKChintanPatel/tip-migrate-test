@@ -1,4 +1,4 @@
-// LINT_TAG F55C60AF16AF60D9A9268838DBD8D399D173ACAFA0A5A6C649059D18BA4D05D
+// LINT_TAG 7A56C30675AA503272A8BB53BDCA7BF60779E5DDFF3E1F317615DEC894281A53
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from './nonconformance.controller';
@@ -18,6 +18,12 @@ class NonconformanceStateController extends NonconformanceController {
         // Use case: When user does not click Done button and move to another screen and then navigating to nonconformance screen
         if (!$stateParams.stateToReturn) {
             this.domain.stateToReturn = null;
+        }
+
+        //Clearing process report type lists so that they are freshly fetched when visiting from different screen.
+        if (!this.$state.previousState.name.includes("app.shopfloorexecution.sfenonconformance")
+                && !this.$state.previousState.name.includes("app.nonconformance")) {
+            this.domain.clearProcessReportTypeLists();
         }
     }
     activate() {
