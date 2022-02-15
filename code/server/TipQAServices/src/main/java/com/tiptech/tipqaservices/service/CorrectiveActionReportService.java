@@ -1,4 +1,4 @@
-// LINT_TAG F482064A34865BC6DE33B1520AE5DB99F94F64FEBA3F37CBBEFBE9D6E3817061
+// LINT_TAG E38CFE00EE389334A9194B46705AE972635AC71E4B6B8C1E53FB371F48EE08F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -205,8 +205,7 @@ public class CorrectiveActionReportService {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(session,
                 request.getCaBusinessUnit());
         //get report header dto
-        List<String> reportBusinessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(session,
-                request.getReportBusinessUnit());
+        List<String> reportBusinessUnitList = Arrays.asList(request.getReportBusinessUnit());
         CaProcessReportFullDTO reportType = correctiveActionDAO.getCaProcessReport(session, request.getReportType(),
                 reportBusinessUnitList);
         if ("T".equals(reportType.getAddPageHeader())) {
@@ -1362,7 +1361,12 @@ public class CorrectiveActionReportService {
 //        Reverting TEJ-1195 changes for 42834
 //        List<String> businessUnitList = new ArrayList<>();
 //        businessUnitList.add(request.getBusinessUnit());
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnitList = new ArrayList<>();
+        if(request.getQueryLbu()) {
+            businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         List<CaProcessReportFullDTO> caProcessReportList = correctiveActionDAO.getCaProcessReportList(
                 request.getCaRptType(), businessUnitList);
         response.setCaProcessReportList(caProcessReportList);
@@ -1439,7 +1443,8 @@ public class CorrectiveActionReportService {
 
     public CaLetterListResponseDTO getCaLetterList(CaLetterRequestDTO request) {
         CaLetterListResponseDTO response = new CaLetterListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnitList = new ArrayList<>();
+        businessUnitList.add(request.getBusinessUnit());
         List<CaLetterDTO> caLetterList = correctiveActionDAO.getCaLetterList(request.getConfigName(), businessUnitList);
         response.setCaLetterList(caLetterList);
         return response;

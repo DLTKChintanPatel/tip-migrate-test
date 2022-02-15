@@ -1,4 +1,4 @@
-// LINT_TAG D6D00721B74FBB1BE859F1634054782D60884C78E57F763135782E9CC885CE7
+// LINT_TAG 42B977BC842512873BC68B1E388AC32D982667CA456A3735E190CC1C6E652268
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -2531,7 +2531,7 @@ public class ManufacturingPlanService {
         return req;
     }
     
-    public SavePlanApprovalCommentsRequestDTO saveUpdateApprovalComments(SavePlanApprovalCommentsRequestDTO request) throws SQLException{
+    public SavePlanApprovalCommentsRequestDTO saveUpdateApprovalComments(SavePlanApprovalCommentsRequestDTO request) throws Exception {
         SavePlanApprovalCommentsRequestDTO response = new SavePlanApprovalCommentsRequestDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         if( ("OPERATION CODE").equals(request.getPlanItem()) && request.getgOperation() != null){
@@ -2586,6 +2586,17 @@ public class ManufacturingPlanService {
             objectsToSave.add(plan);
             objectsToSave.add(hist);
             manufacturingPlanDAO.saveOrUpdateObjects(objectsToSave);
+            response.setgManufacturingPlan(plan);
+        } else if ("WORK ORDER".equals(request.getPlanItem()) && !isNull(request.getgWorkOrder())) {
+            GWorkOrders workOrder = workOrderDAO.getGWorkOrder(request.getgWorkOrder().getWorkOrder(), request.getgWorkOrder().getBusinessUnit());
+            workOrder.setWhoModifiedRouting(userInfo.getLoginId());
+            workOrder.setDateModifiedRouting(dateUtils.getCurrentUTCDate());
+            workOrder.setWorkOrderRevision(workOrder.getWorkOrderRevision() + 1);
+            workOrder.setApprovalMtsn(memoService.saveMemo("G", request.getBusinessUnit(), request.getApprovalDescription(), workOrder.getApprovalMtsn()));
+            workOrder.setAttachGrpAppr(request.getgWorkOrder().getAttachGrpAppr());
+            workOrderDAO.saveGWorkOrders(workOrder);
+            BeanUtils.copyProperties(workOrder, request.getgWorkOrder());
+            response.setgWorkOrder(request.getgWorkOrder());
         }
         
         return response;
