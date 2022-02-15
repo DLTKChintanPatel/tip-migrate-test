@@ -1,4 +1,4 @@
-// LINT_TAG F794A0EAFFAB8FB63FAE34E2D322FA558A8AA093B819A6E1CB724554439E90DD
+// LINT_TAG 8087DF6AB7512F9B790D11CD2E1F8B3F36D0B29DA90ACCA23277EDCEC3AA07A0
 'use strict';
 import $log from 'hlog';
 import ChTypeController from '../../chType.controller';
@@ -43,7 +43,7 @@ class ChTypeRelApprovalGroupController extends ChTypeController {
     }
 
     setRelationTabAccess() {
-        if (this.userData.menuAccessMap.CHfrmChType506 && this.userData.menuAccessMap.CHfrmChType506.accessType == 'E' && !this.domain.showHistory) {
+        if (this.userData.menuAccessMap.CHfrmChType506 && this.userData.menuAccessMap.CHfrmChType506.accessType == 'E' && !this.domain.showHistory && !(this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit && this.userData.businessUnit == this.userData.masterBusinessUnit)) {
             this.relationIsScreenReadOnly = false;
         } else {
             this.relationIsScreenReadOnly = true;

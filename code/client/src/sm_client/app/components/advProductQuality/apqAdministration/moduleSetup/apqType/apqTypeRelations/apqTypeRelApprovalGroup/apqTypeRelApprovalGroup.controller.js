@@ -1,4 +1,4 @@
-// LINT_TAG 884E7B769BABBB7057ACD9EAB5B20EBDD3018A6E684D77595EA67761050B2D0F
+// LINT_TAG 4D2A125474AAE63BDCCBE8088D488E641BAD8F23F864CA88F8C2167D028B74B
 'use strict';
 
 import $log from 'hlog';
@@ -34,7 +34,7 @@ class ApqTypeRelApprovalGroupController extends ApqTypeController {
     setEditingAccess() {
         if (this.userData.menuAccessMap.APQfrmApqType1080 && this.userData.menuAccessMap.APQfrmApqType1080.accessType == 'E') {
             if (this.domain.currentSelectedRecord) {
-                this.relationIsScreenReadOnly = this.domain.showHistory;
+                this.relationIsScreenReadOnly = this.domain.showHistory || (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit && this.userData.businessUnit == this.userData.masterBusinessUnit);
             } else {
                 this.relationIsScreenReadOnly = true;
             }
