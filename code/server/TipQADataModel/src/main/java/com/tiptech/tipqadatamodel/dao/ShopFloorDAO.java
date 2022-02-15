@@ -1,4 +1,4 @@
-// LINT_TAG BE264A95B6F7D8FEDD6DB46D65FF5566DDE4305E8BB9742C3C66C03E31A1900D
+// LINT_TAG 73C4E305B89F54E6B0A2C38D58928CFD7EBBA147C2C7F5D83A0B0482F735F974
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3631,7 +3631,7 @@ public class ShopFloorDAO extends BaseDAO {
 
     }
 
-    public List<ActionItem> getActionItemList(String workOrder, String businessUnit) throws SQLException {
+    public List<ActionItem> getActionItemList(String workOrder, String operationCode, Long stepOrder, Long stepOrderSub, String businessUnit) throws SQLException {
         StringBuilder sql = new StringBuilder(2048);
         sql.append(" SELECT \n");
         sql.append(" 	a.* \n");
@@ -3653,6 +3653,15 @@ public class ShopFloorDAO extends BaseDAO {
         sql.append(" 	AND b.REVISION = a.REVISION \n");
         sql.append(" WHERE \n");
         sql.append(" 	a.WORK_ORDER = :workOrder \n");
+        if (!isNullorEmpty(operationCode)) {
+            sql.append("  AND a.OPERATION_CODE = :operationCode \n");
+        }
+        if (!isNull(stepOrder)) {
+            sql.append("  AND a.STEP_ORDER = :stepOrder \n");
+        }
+        if (!isNull(stepOrderSub)) {
+            sql.append("  AND a.STEP_ORDER_SUB = :stepOrderSub \n");
+        }
         sql.append(" 	AND a.BUSINESS_UNIT = :businessUnit \n");
         sql.append(" 	AND a.R_STATUS = 'A' \n");
 
@@ -3661,6 +3670,15 @@ public class ShopFloorDAO extends BaseDAO {
         query.addEntity(ActionItem.class);
         query.setParameter("workOrder", workOrder);
         query.setParameter("businessUnit", businessUnit);
+        if (!isNullorEmpty(operationCode)) {
+            query.setParameter("operationCode", operationCode);
+        }
+        if (!isNull(stepOrder)) {
+            query.setParameter("stepOrder", stepOrder);
+        }
+        if (!isNull(stepOrderSub)) {
+            query.setParameter("stepOrderSub", stepOrderSub);
+        }
         List<ActionItem> actionItemList = query.getResultList();
         return actionItemList;
     }
