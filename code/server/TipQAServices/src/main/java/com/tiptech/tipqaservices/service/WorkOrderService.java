@@ -1,4 +1,4 @@
-// LINT_TAG 695B49A8D235F94615BE86E40568A9D0E5F5381C512D88552C3D4E3F9D089A42
+// LINT_TAG B6B81FD3D104174B6BC9EA9A8F10ADCE5A0665E1F0B92B3959E17AF08E995EC8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -33,6 +33,7 @@ import com.tiptech.tipqadatamodel.dao.SnSpecInstDAO;
 import com.tiptech.tipqadatamodel.dao.TransactionDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderOperationStepsDAO;
+import com.tiptech.tipqadatamodel.domain.ActionItem;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
@@ -603,7 +604,7 @@ public class WorkOrderService {
         }
 
         response.setWorkOrderOperationsList(resultList);
-        response.setActionItemList(shopFloorDAO.getActionItemList(request.getWorkOrder(), request.getBusinessUnit()));
+        response.setActionItemList(shopFloorDAO.getActionItemList(request.getWorkOrder(), null, null, null, request.getBusinessUnit()));
 
         return response;
 
@@ -1029,6 +1030,19 @@ public class WorkOrderService {
                         gWorkOrderOperationSteps.setChangeEventNum(workOrderNew.getChangeEventNum());
                         gWorkOrderOperationSteps.setStepSn(0L);
                         workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, true);
+                        if ("I".equals(gWorkOrderOperationSteps.getRStatus())) {
+                            List<ActionItem> actionItemList = shopFloorDAO.getActionItemList(
+                                    gWorkOrderOperationSteps.getWorkOrder(),
+                                    gWorkOrderOperationSteps.getOperationCode(),
+                                    gWorkOrderOperationSteps.getStepOrder(),
+                                    gWorkOrderOperationSteps.getStepOrderSub(),
+                                    gWorkOrderOperationSteps.getBusinessUnit()
+                            );
+                            for (ActionItem actionItem : actionItemList) {
+                                actionItem.setRStatus("I");
+                            }
+                            shopFloorDAO.saveOrUpdateObjects(actionItemList);
+                        }
 
                         // cloning specific instructions
                         if (request.isCloneInstructions()) {
