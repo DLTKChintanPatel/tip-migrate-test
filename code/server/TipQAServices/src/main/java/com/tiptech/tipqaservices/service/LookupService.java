@@ -1,4 +1,4 @@
-// LINT_TAG 8C9B71FBF99BF8998EFE01DC57FB0F5ADFA6FD96E5D9ECC9FE3FF677CEF702FF
+// LINT_TAG F4B21DC8B69131D981EBAC29B74748B01862E73C6FC26FCECEB2C78E577D577F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -922,12 +922,11 @@ public class LookupService {
 
     public FindFormReceiverResponseDTO getReceiverList(FindFormReceiverRequestDTO req) {
         FindFormReceiverResponseDTO response = new FindFormReceiverResponseDTO();
-        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit());
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<RiRecord> receiverList = riRecordDAO.getReceiverList(
-                req,
-                "T".equals(gBusinessUnit.getActivateSupplierBySiteCode()),
-                businessUnits);
+                    req,
+                    utilService.isSupplierRestricted(),
+                    businessUnits);
         response.setReceiverList(receiverList);
         return response;
     }

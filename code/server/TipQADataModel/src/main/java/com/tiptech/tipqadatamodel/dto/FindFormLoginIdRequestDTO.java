@@ -1,13 +1,10 @@
-// LINT_TAG 400F2183979CCD6A907BAF8EF8EC650512F0A33702223F787BF37414D60CD406
+// LINT_TAG CDF243C63B8BBD270AA0CC75E8CFA56A24B76BB57417BFB57A8291A8906F87C3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqadatamodel.dto;
-
-import java.util.Map;
-import java.util.Set;
 
 /**
  *
@@ -26,7 +23,7 @@ public class FindFormLoginIdRequestDTO extends BaseRequestDTO{
     private String supplier;
     private String siteCode;
     private boolean includeInternalContact;
-    Map<String, Set<String>> supplierSiteCodeMap;
+
     public FindFormLoginIdRequestDTO() {
     }
 
@@ -124,16 +121,6 @@ public class FindFormLoginIdRequestDTO extends BaseRequestDTO{
 
     public void setIncludeInternalContact(boolean includeInternalContact) {
         this.includeInternalContact = includeInternalContact;
-    }
-
-    @Override
-    public Map<String, Set<String>> getSupplierSiteCodeMap() {
-        return supplierSiteCodeMap;
-    }
-
-    @Override
-    public void setSupplierSiteCodeMap(Map<String, Set<String>> supplierSiteCodeMap) {
-        this.supplierSiteCodeMap = supplierSiteCodeMap;
     }
 
     @Override

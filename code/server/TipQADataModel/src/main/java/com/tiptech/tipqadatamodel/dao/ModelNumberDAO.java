@@ -1,4 +1,4 @@
-// LINT_TAG 9ED677661E0A4E1765F4265C67D15624987F801C654CB72AA034A18B20ABB3CA
+// LINT_TAG DA70A1A17CF9F84AF091ACA1C02158FBB8516EDFE318658A1F321D9762359570
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,8 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GModelNumber;
 import com.tiptech.tipqadatamodel.domain.GModelToLoginidRel;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -49,23 +51,23 @@ public class ModelNumberDAO extends BaseDAO {
         sql.append(" JOIN G_ITEM_MASTER IM  ON GM.MODEL_NUMBER = IM.MODEL_NUMBER AND GM.BUSINESS_UNIT = IM.BUSINESS_UNIT ");
         sql.append(utilDAO.joinWihPoLineOnPartNumber("IM"));
         sql.append(" WHERE GM.BUSINESS_UNIT IN (:businessUnits) ");
-        sql.append(" AND R_STATUS = 'A' ");
+        sql.append(" AND GM.R_STATUS = 'A' ");
         sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteMap, "RI", "SUPPLIER", "SITE_CODE"));
         if(!StringHelper.isNullorEmpty(modelNumber)){
             if(modelNumber.contains("%") || modelNumber.contains("_")){
-                sql.append(" AND MODEL_NUMBER like :modelNumber ");
+                sql.append(" AND GM.MODEL_NUMBER like :modelNumber ");
             }else{
-                sql.append(" AND MODEL_NUMBER = :modelNumber ");
+                sql.append(" AND GM.MODEL_NUMBER = :modelNumber ");
             }
         }
         if(!StringHelper.isNullorEmpty(modelDesc)){
             if(modelDesc.contains("%") || modelDesc.contains("_")){
-                sql.append(" AND MODEL_DESC like :modelDesc ");
+                sql.append(" AND GM.MODEL_DESC like :modelDesc ");
             }else{
-                sql.append(" AND MODEL_DESC = :modelDesc ");
+                sql.append(" AND GM.MODEL_DESC = :modelDesc ");
             }
         }
-        sql.append(" ORDER BY MODEL_NUMBER ASC ");
+        sql.append(" ORDER BY GM.MODEL_NUMBER ASC ");
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("businessUnits", businessUnits);
@@ -89,9 +91,9 @@ public class ModelNumberDAO extends BaseDAO {
         modelNumber.setBusinessUnit((String) modelNumberObj[1]);
         modelNumber.setRStatus((String) modelNumberObj[2]);
         modelNumber.setModelDesc((String) modelNumberObj[3]);
-        modelNumber.setModelNumberMtsn((long) modelNumberObj[4]);
-        modelNumber.setAttachmentGrp((long) modelNumberObj[5]);
-        modelNumber.setGModelNumberPk((long) modelNumberObj[6]);
+        modelNumber.setModelNumberMtsn( utilDAO.convertBigDecimalToLong((BigDecimal) modelNumberObj[4]) );
+        modelNumber.setAttachmentGrp(utilDAO.convertBigDecimalToLong((BigDecimal) modelNumberObj[5]));
+        modelNumber.setGModelNumberPk(utilDAO.convertBigDecimalToLong((BigDecimal) modelNumberObj[6]));
         modelNumber.setRevisedBy((String) modelNumberObj[7]);
         modelNumber.setDateRevised((Date) modelNumberObj[8]);
         return modelNumber;
@@ -99,15 +101,15 @@ public class ModelNumberDAO extends BaseDAO {
 
     public StringBuilder getModelNumColumnList(String tablePrefix) {
         StringBuilder sb = new StringBuilder();
-        sb.append(tablePrefix + ".MODEL_NUMBER");
-        sb.append(tablePrefix + ".BUSINESS_UNIT");
-        sb.append(tablePrefix + ".R_STATUS");
-        sb.append(tablePrefix + ".MODEL_DESC");
-        sb.append(tablePrefix + ".MODEL_NUMBER_MTSN");
-        sb.append(tablePrefix + ".ATTACHMENT_GRP");
-        sb.append(tablePrefix + ".G_MODEL_NUMBER_PK");
-        sb.append(tablePrefix + ".REVISED_BY");
-        sb.append(tablePrefix + ".DATE_REVISED");
+        sb.append(tablePrefix + ".MODEL_NUMBER, ");
+        sb.append(tablePrefix + ".BUSINESS_UNIT, ");
+        sb.append(tablePrefix + ".R_STATUS, ");
+        sb.append(tablePrefix + ".MODEL_DESC, ");
+        sb.append(tablePrefix + ".MODEL_NUMBER_MTSN, ");
+        sb.append(tablePrefix + ".ATTACHMENT_GRP, ");
+        sb.append(tablePrefix + ".G_MODEL_NUMBER_PK, ");
+        sb.append(tablePrefix + ".REVISED_BY, ");
+        sb.append(tablePrefix + ".DATE_REVISED ");
         return sb;
     }
 

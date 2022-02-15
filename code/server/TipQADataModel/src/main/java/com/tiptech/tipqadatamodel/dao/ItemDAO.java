@@ -1,4 +1,4 @@
-// LINT_TAG 6F770792D7799B73A5EC244F2233009B44F705A08F06D4E4C6DECD609286B3E5
+// LINT_TAG 9677E8F9926692826ED1758DF1C969F860B406A5A2123C274E1564EE88044120
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -834,7 +834,7 @@ public class ItemDAO extends BaseDAO {
                 queryStr.append(" AND ALT.MFG_PART_REV = :mfgPartRev ");
             }
         }
-        queryStr.append(" ORDER BY PART_NUMBER ASC");
+        queryStr.append(" ORDER BY ALT.PART_NUMBER ASC");
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(queryStr.toString());
         query.setParameterList("businessUnits", businessUnits);
@@ -874,30 +874,30 @@ public class ItemDAO extends BaseDAO {
 
     public StringBuilder getAltItemColumnList(String tablePrefix) {
         StringBuilder sb = new StringBuilder();
-        sb.append(tablePrefix + ".PART_NUMBER");
-        sb.append(tablePrefix + ".ALT_PART_SEQ_NO");
-        sb.append(tablePrefix + ".BUSINESS_UNIT");
-        sb.append(tablePrefix + ".R_STATUS");
-        sb.append(tablePrefix + ".PREFERRED_PART");
-        sb.append(tablePrefix + ".SUPPLIER");
-        sb.append(tablePrefix + ".SUPPLIER_PART_NUMBER");
-        sb.append(tablePrefix + ".SUPPLIER_PART_REV");
-        sb.append(tablePrefix + ".MANUFACTURER");
-        sb.append(tablePrefix + ".MFG_PART_NUMBER");
-        sb.append(tablePrefix + ".MFG_PART_REV");
-        sb.append(tablePrefix + ".HOST_ORGANIZATION");
-        sb.append(tablePrefix + ".HOST_LAST_IMPORT_DATE");
-        sb.append(tablePrefix + ".WHO_MODIFIED");
-        sb.append(tablePrefix + ".DATE_MODIFIED");
-        sb.append(tablePrefix + ".HOST_MRP_TYPE");
-        sb.append(tablePrefix + ".G_ALT_ITEM_PK");
+        sb.append(tablePrefix + ".PART_NUMBER, ");
+        sb.append(tablePrefix + ".ALT_PART_SEQ_NO, ");
+        sb.append(tablePrefix + ".BUSINESS_UNIT, ");
+        sb.append(tablePrefix + ".R_STATUS, ");
+        sb.append(tablePrefix + ".PREFERRED_PART, ");
+        sb.append(tablePrefix + ".SUPPLIER, ");
+        sb.append(tablePrefix + ".SUPPLIER_PART_NUMBER, ");
+        sb.append(tablePrefix + ".SUPPLIER_PART_REV, ");
+        sb.append(tablePrefix + ".MANUFACTURER, ");
+        sb.append(tablePrefix + ".MFG_PART_NUMBER, ");
+        sb.append(tablePrefix + ".MFG_PART_REV, ");
+        sb.append(tablePrefix + ".HOST_ORGANIZATION, ");
+        sb.append(tablePrefix + ".HOST_LAST_IMPORT_DATE, ");
+        sb.append(tablePrefix + ".WHO_MODIFIED, ");
+        sb.append(tablePrefix + ".DATE_MODIFIED, ");
+        sb.append(tablePrefix + ".HOST_MRP_TYPE, ");
+        sb.append(tablePrefix + ".G_ALT_ITEM_PK ");
         return sb;
     }
 
     GAltItem getAltItemObject(Object[] altItem) {
         GAltItem gAltItem = new GAltItem();
         gAltItem.setPartNumber((String) altItem[0]);
-        gAltItem.setAltPartSeqNo( altItem[1] == null ? null : (long) altItem[1]);
+        gAltItem.setAltPartSeqNo( altItem[1] == null ? null : utilDAO.convertBigDecimalToLong((BigDecimal) altItem[1]));
         gAltItem.setBusinessUnit((String) altItem[2]);
         gAltItem.setRStatus((String) altItem[3]);
         gAltItem.setPreferredPart((String) altItem[4]);
@@ -912,7 +912,7 @@ public class ItemDAO extends BaseDAO {
         gAltItem.setWhoModified((String) altItem[13]);
         gAltItem.setDateModified((Date) altItem[14]);
         gAltItem.setHostMrpType((String) altItem[15]);
-        gAltItem.setGAltItemPk((long) altItem[16]);
+        gAltItem.setGAltItemPk(utilDAO.convertBigDecimalToLong((BigDecimal) altItem[16]));
 
         return gAltItem;
     }
@@ -1511,7 +1511,7 @@ public class ItemDAO extends BaseDAO {
         sb.append(" SELECT DISTINCT PART_NUMBER  ");
         sb.append(" FROM RI_PO_LINE_ITEM  ");
         sb.append(" WHERE ");
-        sb.append(" AND (BUSINESS_UNIT IN (:businessUnits))  ");
+        sb.append(" (BUSINESS_UNIT IN (:businessUnits))  ");
         sb.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "RI_PO_LINE_ITEM", "SUPPLIER", "SITE_CODE"));
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());

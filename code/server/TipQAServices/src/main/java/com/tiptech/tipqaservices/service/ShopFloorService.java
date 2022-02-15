@@ -1,4 +1,4 @@
-// LINT_TAG E2D745A005746A18FAEBFE911908342C13B16373C1BB9CA388ECC1057206D618
+// LINT_TAG 75A6B5DA86066EAD94B2AA6DD35A4BFF1588C526274922FE8836E4A4F222AAAC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3390,10 +3390,6 @@ public class ShopFloorService {
         if(req.isExcludeWorkOrderOpSteps()) {
             joins.add(" LEFT JOIN G_WORK_ORDER_OPERATION_STEPS GWOOS ON G_WORK_ORDERS.WORK_ORDER = GWOOS.WORK_ORDER AND G_WORK_ORDERS.BUSINESS_UNIT = GWOOS.BUSINESS_UNIT ");
             criteria.add(" GWOOS.WORK_ORDER IS NULL ");
-        }
-
-        if(isSupplierRestricted) {
-            joins.add(utilDAO.joinWihPoLineOnPartNumber("G_WORK_ORDERS").toString());
         }
 
         if (req.getExcludingWorkOrders() != null && !req.getExcludingWorkOrders().isEmpty()) {

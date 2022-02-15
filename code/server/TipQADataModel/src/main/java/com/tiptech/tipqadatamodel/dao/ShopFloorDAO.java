@@ -1,4 +1,4 @@
-// LINT_TAG EDC3F779B646C7F38964395DFEB8D144C28B760D9D1876555122193E13DAB89
+// LINT_TAG ECC3705D49C570C2B553E50A3282F661D1E4D82CCB0F8253DCB0B03E3945856A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1338,6 +1338,9 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append(" LEFT JOIN G_ITEM_MASTER \n");
         sb.append(" ON G_WORK_ORDERS.PART_NUMBER IS NOT NULL AND G_ITEM_MASTER.R_STATUS = 'A' \n");
         sb.append(" AND G_WORK_ORDERS.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER AND G_WORK_ORDERS.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT \n");
+        if(isSupplierRestricted) {
+            sb.append(utilDAO.joinWihPoLineOnPartNumber("G_WORK_ORDERS").toString());
+        }
         
         sb.append( "WHERE G_WORK_ORDERS.R_STATUS = 'A' \n" );
         sb.append( "AND G_WORK_ORDERS.BUSINESS_UNIT = :businessUnit \n" );

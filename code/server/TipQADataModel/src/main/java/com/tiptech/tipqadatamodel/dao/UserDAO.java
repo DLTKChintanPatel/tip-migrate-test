@@ -1,4 +1,4 @@
-// LINT_TAG A53498A0153121A5760F9E7CE3E4231F941404C4BDFA84CD83569D33E0E777A5
+// LINT_TAG D871EDE1749BB86C1D7DDC43AB98C0A35D701D59273C941C73954560E59C0244
 package com.tiptech.tipqadatamodel.dao;
 
 
@@ -489,9 +489,11 @@ public class UserDAO extends BaseDAO {
                    " AND AB.ALLOW_BU_ACCESS = 'T'");
 
         if(req.getIncludeInternalContact()) {
-            sql.append(" AND ((SUP.SITE_CODE = :siteCode and SUP.SUPPLIER_NUMBER = :supplierNumber) OR (VS.SITE_CODE = :siteCode and VS.V_NUMBER = :supplierNumber) ) ");
+            sql.append(" AND ((SUP.SITE_CODE = :siteCode and SUP.SUPPLIER_NUMBER = :supplierNumber) AND (VS.SITE_CODE = :siteCode and VS.V_NUMBER = :supplierNumber) ) ");
         } else if(!StringHelper.isNullorEmpty(req.getSupplier())) {
             sql.append(" AND ( SUP.SITE_CODE = :siteCode and SUP.SUPPLIER_NUMBER = :supplierNumber) ");
+        } else if((!isNull(req.getSupplierSiteCodeMap()) && req.getSupplierSiteCodeMap().keySet().size() > 0)) {
+            sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "SUP", "SUPPLIER_NUMBER", "SITE_CODE"));
         }
         if(!StringHelper.isNullorEmpty(req.getLoginId())){
             if(req.getLoginId().contains("%") || req.getLoginId().contains("_")){
@@ -500,9 +502,7 @@ public class UserDAO extends BaseDAO {
                 sql.append(" AND AC.LOGINID = :loginId");
             } 
         }
-        if((!isNull(req.getSupplierSiteCodeMap()) && req.getSupplierSiteCodeMap().keySet().size() > 0)) {
-            sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "SUP", "SUPPLIER_NUMBER", "SITE_CODE"));
-        }
+
         if(!StringHelper.isNullorEmpty(req.getDepartmentNumber())){
            if(req.getDepartmentNumber().contains("%") || req.getDepartmentNumber().contains("_")){
                sql.append(" AND ab.DEPT_NUM LIKE :deptNum");
@@ -565,7 +565,7 @@ public class UserDAO extends BaseDAO {
         
         query.setParameterList("businessUnits", businessUnitList);
 
-        if(!StringHelper.isNullorEmpty(req.getSupplier())) {
+        if(!StringHelper.isNullorEmpty(req.getSupplier()) || req.getIncludeInternalContact()) {
             query.setParameter("supplierNumber", req.getSupplier());
             query.setParameter("siteCode", req.getSiteCode());
         }
