@@ -1,4 +1,4 @@
-// LINT_TAG 8033B8EBC08030C82895128F476C3115A4A90D2C4AA51DC364DE92AA907E2E1A
+// LINT_TAG EC579CB5DD5ED706596F46CD9F39AE957EF22A600F267840E09809ABBAC7A692
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -126,6 +126,7 @@ import com.tiptech.tipqadatamodel.dto.validationAssignToDataResponseDTO;
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.ProgramAccess;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
@@ -343,6 +344,9 @@ public class DMDocumentService {
 
     @Autowired
     private ApprovalGroupService approvalGroupService;
+
+    @Autowired
+    private ProgramAccess programAccess;
         
 //    @Autowired
 //    private GDepartmentToAprovalsDAO gDepartmentToAprovalsDAO;
@@ -372,7 +376,8 @@ public class DMDocumentService {
             businessUnitList = req.getBusinessUnits();
             limitedTypes = true;
         }
-        List<DmDocumentResultDTO> dmRecordsWithPartNumbers = dmDocumentDAO.getDmDocumentQueryList( req, businessUnitList, dmTypes, dmPwAdmin, limitedTypes);
+        String programCodeAllowDenySql = programAccess.createProgramAllowDenySQL("d.PROGRAM_CODE", userInfo.getLoginId(), userInfo.getBusinessUnit());
+        List<DmDocumentResultDTO> dmRecordsWithPartNumbers = dmDocumentDAO.getDmDocumentQueryList( req, businessUnitList, dmTypes, dmPwAdmin, limitedTypes,programCodeAllowDenySql);
 
         List<ExportItemDTO<DmDocumentResultDTO>> expItems = new ArrayList<>();
         Map<Pair<Long,String>, Integer> dmsnCnt = new HashMap<>();
@@ -2768,6 +2773,10 @@ public class DMDocumentService {
                 userInfo.getBusinessUnit(), true);
         qOptions.getCriteria().add(cond);
 
+        String programCodeAllowDenySql = programAccess.createProgramAllowDenySQL("DM_DOCUMENT.PROGRAM_CODE", userInfo.getLoginId(), userInfo.getBusinessUnit());
+        if (!isNullorEmpty(programCodeAllowDenySql)) {
+            qOptions.getCriteria().add(programCodeAllowDenySql);
+        }
         if("F".equals(dmPwAdmin.getAlwObsoleteDocPrint())) {
             qOptions.getCriteria().add("AND DM_DOCUMENT.DM_STATUS NOT IN ( 'OBS', 'VD' )");
         }

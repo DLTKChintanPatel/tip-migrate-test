@@ -1,4 +1,4 @@
-// LINT_TAG 9ECD432E1CDE0DCC3BA2F373A36E0F3776EA8BAA434F5D8543AE18CE46A44B6B
+// LINT_TAG C732F9FAD71353CA5FC7E5B4897AACCAB2AA8214D870C5BA139717F52BD13B35
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -181,6 +181,7 @@ import com.tiptech.tipqadatamodel.dto.RiPoLineItemDTO;
 import com.tiptech.tipqadatamodel.dto.RouteCodeDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupFindFormRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.ProgramAccess;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.AssigneeRecordDataDTO;
@@ -464,6 +465,9 @@ public class LookupService {
 
     @Autowired
     private GPartGroupDAO gPartGroupDAO;
+
+    @Autowired
+    private ProgramAccess programAccess;
 
     final static Logger logger = LogManager.getLogger(LookupService.class);
 
@@ -1076,10 +1080,11 @@ public class LookupService {
         return response;
     }
 
-    public ListDMDocumentsResponseDTO findDMDocuments(ListDMDocumentsRequestDTO req) {
+    public ListDMDocumentsResponseDTO findDMDocuments(ListDMDocumentsRequestDTO req) throws SQLException {
         ListDMDocumentsResponseDTO response = new ListDMDocumentsResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<DMDocumentDTO> dmDocumentList = attachmentsDAO.listDMDocuments(businessUnits, req);
+        String programCodeAllowDenySql = programAccess.createProgramAllowDenySQL("d.PROGRAM_CODE", userInfo.getLoginId(), userInfo.getBusinessUnit());
+        List<DMDocumentDTO> dmDocumentList = attachmentsDAO.listDMDocuments(businessUnits, req, programCodeAllowDenySql);
         response.setDmDocumentList(dmDocumentList);
         return response;
     }
