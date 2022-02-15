@@ -99,6 +99,7 @@ class WorkOrderController extends MasterDataController {
             this.workOrderData = {};
             this.workOrderData.whoModifiedRouting = this.userData.loginId;
             this.workOrderData.planApprovalStatus = "APPROVED";
+            this.workOrderData.routeNumber = 1;
             let currentDate = new Date();
             currentDate = this.frmtDateDetailedToDate(currentDate);
             this.workOrderData.dateModifiedRouting = currentDate;
@@ -726,6 +727,7 @@ class WorkOrderController extends MasterDataController {
             "partRevision": self.workOrderData.partRevision,
             "alternate":    self.workOrderData.alternate,
             "mrpRouteRev":  self.workOrderData.mrpRouteRev,
+            "routeNumber": lodash.get(self, "workOrderData.routeNumber", 1),
             "businessUnit": self.userData.businessUnit
         };
         self.workOrderService.getWorkOrderAssociatedPlan(params).then(data => {

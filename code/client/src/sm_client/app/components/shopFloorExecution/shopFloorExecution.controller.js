@@ -410,6 +410,8 @@ class ShopFloorExecutionController extends ComponentController {
         this.planRevision = '';
         this.sfHeaderAttachImage = TRANSPARENT_IMAGE;
         this.sfHeaderText = '';
+        this.routeCode = '';
+        this.routeNumber = null;
     }
 
     disableTraceabilityModalDragging() {
@@ -1554,6 +1556,8 @@ class ShopFloorExecutionController extends ComponentController {
             thisScope.headerPartNumber = rowData.partNumber;
             thisScope.planNumber = rowData.planNumber;
             thisScope.planRevision = rowData.planRevision;
+            thisScope.routeNumber = rowData.routeNumber;
+            thisScope.routeCode = rowData.templateRouterCodeUsed;
             if (this.sfePwadmin.allowViewWorkOrderNotes == "T") {
                 this.loadMemoText(rowData, thisScope);
             }

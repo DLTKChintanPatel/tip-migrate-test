@@ -534,17 +534,19 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
             } else {
                 // let approved = false;
                 if (data.approvalList && data.approvalList.length) {
+                    let approved  = false;
                     data.approvalList.forEach(approval => {
                         if (approval.planItem == this.planItem &&
                             approval.itemValue == this.itemValue &&
                             approval.planApprovalStatus == "APPROVED") {
-                            if (data.workOrderList && data.workOrderList.length) {
-                                let message = this.getVariMessage("THE_ROUTING_ASSOCIATED_TO_THIS_MANUFACTURING_PLAN_HAS_BEEN_APPLIED_TO_THE_FOLLOWING_RELEASED_WORK_ORDERS_LIST");
-                                message = message.replace("%1%", data.workOrderList.join(','));
-                                this.showWarningMessage(message);
-                            }
+                                approved = true;
                         }
                     });
+                    if (approved && data.workOrderList && data.workOrderList.length) {
+                        let message = this.getVariMessage("THE_ROUTING_ASSOCIATED_TO_THIS_MANUFACTURING_PLAN_HAS_BEEN_APPLIED_TO_THE_FOLLOWING_RELEASED_WORK_ORDERS_LIST");
+                        message = message.replace("%1%", data.workOrderList.join(','));
+                        this.showWarningMessage(message);
+                    }
                 }
                 this.refreshParentData();
                 this.loadGAApprovalsGrid();

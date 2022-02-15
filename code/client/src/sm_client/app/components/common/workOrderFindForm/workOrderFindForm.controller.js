@@ -143,7 +143,8 @@ class WorkOrderFindFormController extends ComponentController {
             "warehouse":                 this.findForm.warehouse,
             "hostOrganization":          this.findForm.hostOrganization,
             "parametersNeedToBeChecked": this.findForm.parametersNeedToBeChecked ? this.findForm.parametersNeedToBeChecked : [],
-            "fromScreen":                this.fromScreen
+            "fromScreen":                this.fromScreen,
+            "routeNumber":  this.findForm.routeNumber,
         };
         this.dataService.findWorkOrderList( params ).then( data => {
             if ( data.data.message ) {
@@ -211,24 +212,6 @@ class WorkOrderFindFormController extends ComponentController {
                         self.clickWorkOrderOkFunction();
                     }, 0);
                 }
-                // // standard gridDoubleClick doesn't work, as we need both single & double click.
-                // // the only difference is whether or not we navigate to the new page
-                // if (this.clickTimer && this.lastRowCLickedId === e.rowIndex) {
-                //     clearTimeout(this.clickTimer);
-                //     this.clickTimer = null;
-                //     this.lastRowCLickedId = e.rowIndex;
-                //     if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                //         self.workOrderRowData = e.data;
-                //         self.clickWorkOrderOkFunction();
-                //     }
-                // } else {
-                //     this.clickTimer = setTimeout(function () {
-                //         if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                //             self.workOrderRowData = e.data;
-                //         }
-                //     }, 350);
-                // }
-                // this.lastRowCLickedId = e.rowIndex;
             }
         };
         return gridConfig;
@@ -379,6 +362,11 @@ class WorkOrderFindFormController extends ComponentController {
                 "alignment": 'center',
                 "dataField": 'lotCode',
                 "caption":   lang.LOT_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'routeNumber',
+                "caption":   lang.ROUTING_NUMBER
             }
 
         ];

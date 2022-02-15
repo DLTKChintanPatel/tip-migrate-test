@@ -263,7 +263,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             this.specificInstructionRecord.partNumber = this.mdManufacturingPlanDomain.currentSelectedRecord.partNumber;
             this.specificInstructionRecord.partRevision = this.mdManufacturingPlanDomain.currentSelectedRecord.partRevision;
             this.specificInstructionRecord.routeCode = this.mdManufacturingPlanDomain.currentSelectedRecord.routeCode;
-            this.specificInstructionRecord.routeNumber = this.mdManufacturingPlanDomain.currentSelectedRecord.routeNumber;
+            this.specificInstructionRecord.routeNumber = this.mdManufacturingPlanDomain.currentSelectedRecord.routeNumberOfRouteCode;
             if (!this.specificInstructionRecord.routeCode) {
                 this.specificInstructionRecord.routeNumber = "";
             }
@@ -996,12 +996,22 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         });
     }
 
+    convertToRouteTemplateFromPlan(plan) {
+        if(plan) {
+            return {
+                ...plan,
+                routeNumber: plan.routeNumberOfRouteCode
+            }
+        }
+        return plan;
+    }
+
     updateOperationRevisionForTemplates(operationRecord) {
         if (this.isFromMfgPlan && this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber == operationRecord.planNumber
             && this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision == operationRecord.planRevision) {
             if (this.mdManufacturingPlanDomain.currentSelectedRecord.routeCode) {
                 let params = {
-                    "routeCodeTemplateList": [ this.mdManufacturingPlanDomain.currentSelectedRecord ],
+                    "routeCodeTemplateList": [ this.convertToRouteTemplateFromPlan(this.mdManufacturingPlanDomain.currentSelectedRecord) ],
                     "operationRecord":       operationRecord
                 };
                 this.dataService.updateRouteCodeTemplateList( params ).then( data =>{

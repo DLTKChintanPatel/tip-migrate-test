@@ -367,6 +367,39 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
         openPartNumberFindForm(this, true);
     }
 
+    handleMessageOnSaveMfgPlan(data) {
+        let message = data.message;
+        const messageToDiv = new Map();
+        messageToDiv.set('ENTER_VALID_PART_NUMBER', 'partNumber');
+        messageToDiv.set('ENTER_MRP_REVISION', 'mrpRouteRev');
+        messageToDiv.set('DUPLICATE_MANUFACTURING_PLAN', 'partRevisionMfg');
+        messageToDiv.set('PLEASE_ENTER_A_NUMERIC_VALUE_IN_THE_ROUTING_NUMBER_FIELD_BEFORE_CONTINUING', 'mfgRouteNumber');
+        if (messageToDiv.has(message)) {
+            this.showWarningMessage(message, this.enums.MESSAGE_DIALOG_BOX.OK)
+                .then(() => {
+                    $('#' + messageToDiv.get(message)).trigger('focus');
+                });
+        } else if (message == 'MANUFACTURING_PLAN_REQUIRED') {
+            if (!this.domain.currentSelectedRecord.planningApprovalType) {
+                this.showWarningMessage(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.selectedPlanningApprovalType = "";
+                        angular.element("#planningApprovalTypeModal").modal("show");
+                    }
+                });
+            } else {
+                this.showWarningMessage('MANUFACTURING_PLAN_REQUIRED_DO_YOU_WISH_TO_CONTINUE', this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.selectedPlanningApprovalType = this.domain.currentSelectedRecord.planningApprovalType;
+                        this.saveData(true);
+                    }
+                });
+            }
+        } else {
+            this.showWarningMessage(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
+    }
+
     saveData(setManufacturingPlanRequired) {
         this.getStringValueFromBool();
         let params = {
@@ -382,70 +415,35 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
             "shopFloorHeaderTextUpdated":   this.domain.sfHeaderTextEdited
 
         };
-
-        if (isNaN(this.domain.currentSelectedRecord.routingNumber, "") || this.domain.currentSelectedRecord.routingNumber < 1) {
-            $("#routingNum").focus();
-            this.showWarningMessage(this.vari[0].ENTER_NUMERIC_VALUE, this.enums.MESSAGE_DIALOG_BOX.OK);
-        } else {
-            this.mdManufacturingPlanFormViewService.saveUpdateManufacturingPlan(params).then(data => {
-                if (data.message) {
-                    let message = data.message;
-                    if (message == 'ENTER_VALID_PART_NUMBER') {
-                        $("#partNumber").focus();
-                        this.showWarningMessage(message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else if (message == 'ENTER_MRP_REVISION') {
-                        $("#mrpRouteRev").focus();
-                        this.showWarningMessage(message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else if (message == 'MANUFACTURING_PLAN_REQUIRED') {
-                        if (!this.domain.currentSelectedRecord.planningApprovalType) {
-                            this.showWarningMessage(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                    this.selectedPlanningApprovalType = "";
-                                    angular.element("#planningApprovalTypeModal").modal("show");
-                                }
-                            });
-                        } else {
-                            this.showWarningMessage('MANUFACTURING_PLAN_REQUIRED_DO_YOU_WISH_TO_CONTINUE', this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                    this.selectedPlanningApprovalType = this.domain.currentSelectedRecord.planningApprovalType;
-                                    this.saveData(true);
-                                }
-                            });
-                        }
-                    } else if (message == "DUPLICATE_MANUFACTURING_PLAN") {
-                        this.showWarningMessage(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                            $("#partRevisionMfg").focus();
-                        });
-                    } else {
-                        this.showWarningMessage(message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    }
-                } else if (data.manufacturingPlan) {
-                    if (this.isNullOrEmpty(this.domain.currentSelectedRecord.gManufacturingPlanPk)) {
-                        this.dataService.addMRUEntry('partNumberMRU', this.domain.currentSelectedRecord.partNumber);
-                    }
-                    data.manufacturingPlan.priorPlanOnHoldValue = data.manufacturingPlan.priorPlanOnHold === 'T' ? true : false;
-                    this.domain.currentSelectedRecord = data.manufacturingPlan;
-                    let index = this.domain.manufacturingPlanListGridData.findIndex(item => item.gManufacturingPlanPk == this.domain.currentSelectedRecord.gManufacturingPlanPk);
-                    if (index != -1) {
-                        this.domain.manufacturingPlanListGridData[index] = this.domain.currentSelectedRecord;
-                    } else {
-                        this.domain.manufacturingPlanListGridData.push(this.domain.currentSelectedRecord);
-                    }
-
-                    index = this.domain.manufacturingPlanListGridDataResult.findIndex(item => item.gManufacturingPlanPk == this.domain.currentSelectedRecord.gManufacturingPlanPk);
-                    if (index != -1) {
-                        this.domain.manufacturingPlanListGridDataResult[index] = this.domain.currentSelectedRecord;
-                    } else {
-                        this.domain.manufacturingPlanListGridDataResult.push(this.domain.currentSelectedRecord);
-                    }
-                    index = this.domain.manufacturingPlanListGridDataResult.findIndex(item => item.gManufacturingPlanPk == this.domain.currentSelectedRecord.gManufacturingPlanPk);
-                    this.domain.currentRecordIndex = index;
-                    this.setRecord();
-                    this.getSfHeaderEnableState();
-                    this.domain.clearFlags();
+        this.mdManufacturingPlanFormViewService.saveUpdateManufacturingPlan(params).then(data => {
+            if (data.message) {
+                this.handleMessageOnSaveMfgPlan(data);
+            } else if (data.manufacturingPlan) {
+                if (this.isNullOrEmpty(this.domain.currentSelectedRecord.gManufacturingPlanPk)) {
+                    this.dataService.addMRUEntry('partNumberMRU', this.domain.currentSelectedRecord.partNumber);
                 }
-            });
-        }
+                data.manufacturingPlan.priorPlanOnHoldValue = data.manufacturingPlan.priorPlanOnHold === 'T' ? true : false;
+                this.domain.currentSelectedRecord = data.manufacturingPlan;
+                let index = this.domain.manufacturingPlanListGridData.findIndex(item => item.gManufacturingPlanPk == this.domain.currentSelectedRecord.gManufacturingPlanPk);
+                if (index != -1) {
+                    this.domain.manufacturingPlanListGridData[index] = this.domain.currentSelectedRecord;
+                } else {
+                    this.domain.manufacturingPlanListGridData.push(this.domain.currentSelectedRecord);
+                }
+
+                index = this.domain.manufacturingPlanListGridDataResult.findIndex(item => item.gManufacturingPlanPk == this.domain.currentSelectedRecord.gManufacturingPlanPk);
+                if (index != -1) {
+                    this.domain.manufacturingPlanListGridDataResult[index] = this.domain.currentSelectedRecord;
+                } else {
+                    this.domain.manufacturingPlanListGridDataResult.push(this.domain.currentSelectedRecord);
+                }
+                index = this.domain.manufacturingPlanListGridDataResult.findIndex(item => item.gManufacturingPlanPk == this.domain.currentSelectedRecord.gManufacturingPlanPk);
+                this.domain.currentRecordIndex = index;
+                this.setRecord();
+                this.getSfHeaderEnableState();
+                this.domain.clearFlags();
+            }
+        });
     }
 
     planningApprovalTypeSelected() {

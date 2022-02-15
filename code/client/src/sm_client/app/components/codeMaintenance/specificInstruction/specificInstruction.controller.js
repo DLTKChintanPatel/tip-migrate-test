@@ -91,7 +91,6 @@ class SpecificInstructionController extends ComponentController {
     initStateForManufacturingPlan() {
         if (this.isInMfgPlanSpecificInstruction()) {
             this.domain.hideField = {
-                "routingNumber":  true,
                 "planNumber":     false,
                 "approvalStatus": false,
                 "approvalType":   false,
@@ -103,7 +102,6 @@ class SpecificInstructionController extends ComponentController {
             this.urlNavigateToDetails = "app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructiondetails";
         } else {
             this.domain.hideField = {
-                "routingNumber":  false,
                 "planNumber":     true,
                 "approvalStatus": true,
                 "approvalType":   true,

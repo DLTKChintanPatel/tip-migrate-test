@@ -124,7 +124,7 @@ class MdManufacturingPlanRoutingRouteController extends MdManufacturingPlanRouti
                     }
                 } else {
                     if (data.data.routeCode) {
-                        this.populateRouteFieldsOfCurrentSelectedPlan(data.data.routeCode);
+                        this.populateRouteFieldsOfCurrentSelectedPlan(data.data.routeCode, data.data.updatedPlan);
                     }
                     this.domain.routingData.gRouteCode = data.data.routeCode;
                     this.domain.routingData.operationSteps = data.data.operationSteps;

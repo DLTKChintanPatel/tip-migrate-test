@@ -83,6 +83,11 @@ class MdManufacturingPlanFormViewService {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang.BUSINESS_UNIT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'routeNumber',
+                "caption":   lang.ROUTE_NUMBER
             }
         ];
 
