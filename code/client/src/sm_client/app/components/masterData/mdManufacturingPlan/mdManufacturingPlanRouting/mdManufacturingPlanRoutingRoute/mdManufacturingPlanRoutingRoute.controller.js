@@ -1,4 +1,4 @@
-// LINT_TAG 6DE811B19720133ED6682A2937091E9028B3C083E8B11902F362D4C379BF0720
+// LINT_TAG F1EE85B694093671990B31E54D449B88F3FE18DE18B8159906EFA8EF1917FD18
 'use strict';
 import MdManufacturingPlanRoutingController from '../mdManufacturingPlanRouting.controller';
 import $log from 'hlog';
@@ -124,7 +124,7 @@ class MdManufacturingPlanRoutingRouteController extends MdManufacturingPlanRouti
                     }
                 } else {
                     if (data.data.routeCode) {
-                        this.populateRouteFieldsOfCurrentSelectedPlan(data.data.routeCode);
+                        this.populateRouteFieldsOfCurrentSelectedPlan(data.data.routeCode, data.data.updatedPlan);
                     }
                     this.domain.routingData.gRouteCode = data.data.routeCode;
                     this.domain.routingData.operationSteps = data.data.operationSteps;

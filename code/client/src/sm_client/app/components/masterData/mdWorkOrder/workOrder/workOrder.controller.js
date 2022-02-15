@@ -1,4 +1,4 @@
-// LINT_TAG F415EC429F2035EB9825FF03FEDA9B73877A1F08531E4C82F007184F27B491FB
+// LINT_TAG 59980EF1BD99016A30A99808DE4D7728648E5EEC87FB9BAD018B33D71538AD4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -99,6 +99,7 @@ class WorkOrderController extends MasterDataController {
             this.workOrderData = {};
             this.workOrderData.whoModifiedRouting = this.userData.loginId;
             this.workOrderData.planApprovalStatus = "APPROVED";
+            this.workOrderData.routeNumber = 1;
             let currentDate = new Date();
             currentDate = this.frmtDateDetailedToDate(currentDate);
             this.workOrderData.dateModifiedRouting = currentDate;
@@ -726,6 +727,7 @@ class WorkOrderController extends MasterDataController {
             "partRevision": self.workOrderData.partRevision,
             "alternate":    self.workOrderData.alternate,
             "mrpRouteRev":  self.workOrderData.mrpRouteRev,
+            "routeNumber":  lodash.get(self, "workOrderData.routeNumber", 1),
             "businessUnit": self.userData.businessUnit
         };
         self.workOrderService.getWorkOrderAssociatedPlan(params).then(data => {
