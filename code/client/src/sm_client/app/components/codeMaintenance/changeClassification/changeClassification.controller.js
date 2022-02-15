@@ -1,9 +1,9 @@
-// LINT_TAG F228AC148CF95086E3E3AA4AB7A91319101E4185AB19CF9E97271EFA6B50C8AE
+// LINT_TAG E982ACEF8F352898A4BCF5B19B989982931126AEA946ACC36A2693988368103
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 import CodeMaintenanceController from '../codeMaintenance.controller';
-import lodash from "npm:lodash@4.17.21";
+import lodash from 'lodash';
 
 class ChangeClassificationController extends ComponentController {
     constructor(name, changeClassificationService, dataService, $state, changeClassificationDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -73,10 +73,7 @@ class ChangeClassificationController extends ComponentController {
                             this.doFocus("Change_Classification");
                         });
                 } else if ( data.message ) {
-                    let message = data.message;
-                    this.warningMessage = this.getVariMessage(message);
-                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].CHANGE_CLASSIFICATION);
-                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let changeClassificationRecord = data.changeClassificationRecord;
                     if (this.domain.newRecord) {
