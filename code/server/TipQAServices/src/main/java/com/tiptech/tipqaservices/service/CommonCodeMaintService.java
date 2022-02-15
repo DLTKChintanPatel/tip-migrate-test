@@ -1,4 +1,4 @@
-// LINT_TAG DA35EB29DB25E1F4533E11AD4C20E0BA2455D0BF9BB5DCEB24C0F2AA1C188E26
+// LINT_TAG 38068E12C7A64FFE35216A6C49622635331A7647BEFD049772F9125ACAAD84DD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2005,17 +2005,26 @@ public class CommonCodeMaintService {
 
     public DispositionCodeUpdateResponseDTO updateSaveDispositionCode(DispositionCodeUpdateRequestDTO request) throws Exception {
         DispositionCodeUpdateResponseDTO response = new DispositionCodeUpdateResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        GDispCodes dispositionCode = dispositionCodesDAO.getDisposition(request.getDispositionRecord().getDisCode(), businessUnits);
-        if(dispositionCode != null && request.isIsNew() == true) {
-            response.setMessage("DUPLICATE_DISPOSITION_CODE");
-        } else {
+
+        if(request.isIsReactivating()  || request.isIsNew() ) {
+            String duplicateCodeFoundMessage = codeMaintenanceUtil.isDuplicateCodeFound(GDispCodes.class,
+                    "disCode", request.getDispositionRecord().getDisCode(), request.getBusinessUnit(), request.isIsNew(), request.isIsReactivating());
+            if (!isNullorEmpty(duplicateCodeFoundMessage)) {
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                response.setMessage(duplicateCodeFoundMessage);
+                return response;
+            }
+        }
             request.getDispositionRecord().setDateRevised(dateUtils.getCurrentUTCDate());
             request.getDispositionRecord().setRevisedBy(userInfo.getLoginId());
             dispositionCodesDAO.updateSaveDispositionCode(request.getDispositionRecord(), request.isIsNew());
-            response.setDispositionRecord(dispositionCodesDAO.getDisposition(request.getDispositionRecord().getDisCode(), businessUnits));
-        }
-        return response;
+            List<String> currentBusinessUnit = new ArrayList<String>();
+            currentBusinessUnit.add(request.getBusinessUnit());
+            List<GDispCodes> currentdispositionCode = dispositionCodesDAO.getDispositionCodeList(currentBusinessUnit,request.getDispositionRecord().getDisCode(),
+                    null, null, null, null, null, null,
+                    null, null, request.getDispositionRecord().getRStatus());
+            response.setDispositionRecord(currentdispositionCode.get(0));
+            return response;
     }
     
     public boolean defectLocationSaveOrUpdateNeeded(DefectLocationUpdateRequestDTO request, DefectLocationUpdateResponseDTO response) {
@@ -2100,20 +2109,27 @@ public class CommonCodeMaintService {
 
     public StandardClosureUpdateResponseDTO updateSaveStandardClosure(StandardClosureUpdateRequestDTO request) throws Exception {
         StandardClosureUpdateResponseDTO response = new StandardClosureUpdateResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        GStandardClosure standardClosure = standardClosureDAO.getStandardClosure(businessUnits, request.getClosureRecord().getShortDesc());
-        if(standardClosure != null && request.isIsNew() == true) {
-            response.setMessage("DUPLICATE_STANDARD_CLOSURE_DESCRIPTION");
-        } else {
+
+        if(request.isIsReactivating()  || request.isIsNew() ) {
+            String duplicateCodeFoundMessage = codeMaintenanceUtil.isDuplicateCodeFound(GStandardClosure.class,
+                    "shortDesc", request.getClosureRecord().getShortDesc(), request.getBusinessUnit(), request.isIsNew(), request.isIsReactivating());
+            if (!isNullorEmpty(duplicateCodeFoundMessage)) {
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                response.setMessage(duplicateCodeFoundMessage);
+                return response;
+            }
+        }
             if(request.isTextUpdated() == true) {
                 request.getClosureRecord().setStandCloseMtsn(memoService.saveMemoHtml("NC", request.getClosureRecord().getBusinessUnit(), request.getMemoText(), 0L));
             }
             request.getClosureRecord().setLoginid(userInfo.getLoginId());
             request.getClosureRecord().setNdate(dateUtils.getCurrentUTCDate());
-            Long uniquesn = standardClosureDAO.updateSaveStandardClosure(request.getClosureRecord(), request.isIsNew());
-            response.setClosureRecord(standardClosureDAO.getStandardClosure(request.getClosureRecord().getBusinessUnit(), uniquesn));
-        }
-        return response;
+            List<String> currentBusinessUnit = new ArrayList<String>();
+            currentBusinessUnit.add(request.getClosureRecord().getBusinessUnit());
+            List<GStandardClosure> currentstandardClosure = standardClosureDAO.getStandardClosureList(currentBusinessUnit,
+                    request.getClosureRecord().getRStatus(), request.getClosureRecord().getShortDesc());
+            response.setClosureRecord(currentstandardClosure.get(0));
+            return response;
     }
 
     public StandardDispositionListResponseDTO getStandardDispositionList(StandardDispositionListRequestDTO request) throws Exception {
@@ -2240,20 +2256,29 @@ public class CommonCodeMaintService {
 
     public ChangeDispositionUpdateResponseDTO updateSaveChangeDisposition(ChangeDispositionUpdateRequestDTO request) throws Exception {
         ChangeDispositionUpdateResponseDTO response = new ChangeDispositionUpdateResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        CmChangeDisposition changeDisposition = cmChangeDispositionDAO.getChangeDisposition(request.getChangeDispositionRecord().getChangeDisposition(), businessUnits);
-        if(changeDisposition != null && request.isIsNew() == true) {
-            response.setMessage("DUPLICATE_CHANGE_DISPOSITION");
-        } else {
-            request.getChangeDispositionRecord().setDateRevised(dateUtils.getCurrentUTCDate());
-            request.getChangeDispositionRecord().setRevisedBy(utilService.getCurrentLoginId());
-            if(request.isIsNew()) {
-                request.getChangeDispositionRecord().setRStatus("A");
+        if(request.isIsReactivating()  || request.isIsNew() ) {
+            String duplicateCodeFoundMessage = codeMaintenanceUtil.isDuplicateCodeFound(CmChangeDisposition.class,
+                    "changeDisposition",request.getChangeDispositionRecord().getChangeDisposition(), request.getBusinessUnit(), request.isIsNew(), request.isIsReactivating());
+            if (!isNullorEmpty(duplicateCodeFoundMessage)) {
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                response.setMessage(duplicateCodeFoundMessage);
+                return response;
             }
-            cmChangeDispositionDAO.updateSaveChangeDisposition(request.getChangeDispositionRecord(), request.isIsNew());
-            response.setChangeDispositionRecord(cmChangeDispositionDAO.getChangeDisposition(request.getChangeDispositionRecord().getChangeDisposition(), businessUnits));
         }
-
+        request.getChangeDispositionRecord().setDateRevised(dateUtils.getCurrentUTCDate());
+        request.getChangeDispositionRecord().setRevisedBy(utilService.getCurrentLoginId());
+        if(request.isIsNew()) {
+            request.getChangeDispositionRecord().setRStatus("A");
+        }
+        cmChangeDispositionDAO.updateSaveChangeDisposition(request.getChangeDispositionRecord(), request.isIsNew());
+        List<String> currentBusinessUnit = new ArrayList<String>();
+        currentBusinessUnit.add(request.getBusinessUnit());
+        List<CmChangeDisposition> changeDisposition = cmChangeDispositionDAO.getChangeDispositions(
+                request.getChangeDispositionRecord().getChangeDisposition(),
+                null,
+                request.getChangeDispositionRecord().getRStatus(),
+                currentBusinessUnit);
+        response.setChangeDispositionRecord(changeDisposition.get(0));
         return response;
     }
 
@@ -2271,19 +2296,28 @@ public class CommonCodeMaintService {
 
     public ChangeClassificationUpdateResponseDTO updateSaveChangeClassification(ChangeClassificationUpdateRequestDTO request) throws Exception {
         ChangeClassificationUpdateResponseDTO response = new ChangeClassificationUpdateResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        CmChangeClassification changeClassification = cmChangeClassificationDAO.getChangeClassification(request.getChangeClassificationRecord().getChangeClassification(), businessUnits);
-        if(changeClassification != null && request.isIsNew() == true) {
-            response.setMessage("DUPLICATE_CHANGE_CLASSIFICATION");
-        } else {
+
+        if(request.isIsReactivating()  || request.isIsNew() ) {
+            String duplicateCodeFoundMessage = codeMaintenanceUtil.isDuplicateCodeFound(CmChangeClassification.class,
+                    "changeClassification", request.getChangeClassificationRecord().getChangeClassification(),
+                    request.getBusinessUnit(), request.isIsNew(), request.isIsReactivating());
+            if (!isNullorEmpty(duplicateCodeFoundMessage)) {
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                response.setMessage(duplicateCodeFoundMessage);
+                return response;
+            }
+        }
             request.getChangeClassificationRecord().setDateRevised(dateUtils.getCurrentUTCDate());
             request.getChangeClassificationRecord().setRevisedBy(utilService.getCurrentLoginId());
             if (request.isIsNew()) {
                 request.getChangeClassificationRecord().setRStatus("A");
             }
-            cmChangeClassificationDAO.updateSaveChangeClassification(request.getChangeClassificationRecord(), request.isIsNew());
-            response.setChangeClassificationRecord(cmChangeClassificationDAO.getChangeClassification(request.getChangeClassificationRecord().getChangeClassification(), businessUnits));
-        }
+        cmChangeClassificationDAO.updateSaveChangeClassification(request.getChangeClassificationRecord(), request.isIsNew());
+        List<String> currentBusinessUnit = new ArrayList<String>();
+        currentBusinessUnit.add(request.getBusinessUnit());
+        List<CmChangeClassification> changeClassification = cmChangeClassificationDAO.getChangeClassifications(request.getChangeClassificationRecord().getChangeClassification(),
+                null, request.getChangeClassificationRecord().getRStatus(), currentBusinessUnit);
+        response.setChangeClassificationRecord(changeClassification.get(0));
         return response;
     }
 
@@ -2301,19 +2335,31 @@ public class CommonCodeMaintService {
 
     public ChangePriorityUpdateResponseDTO updateSaveChangePriority(ChangePriorityUpdateRequestDTO request) throws Exception {
         ChangePriorityUpdateResponseDTO response = new ChangePriorityUpdateResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        CmChangePriority changePriority = cmChangePriorityDAO.getChangePriority(request.getChangePriorityRecord().getChangePriority(), businessUnits);
-        if(changePriority != null && request.isIsNew() == true) {
-            response.setMessage("DUPLICATE_CHANGE_PRIORITY");
-        } else {
-            request.getChangePriorityRecord().setDateRevised(dateUtils.getCurrentUTCDate());
-            request.getChangePriorityRecord().setRevisedBy(utilService.getCurrentLoginId());
-            if (request.isIsNew()) {
-                request.getChangePriorityRecord().setRStatus("A");
+        if(request.isIsReactivating()  || request.isIsNew() ) {
+            String duplicateCodeFoundMessage = codeMaintenanceUtil.isDuplicateCodeFound(CmChangePriority.class,
+                    "changePriority",
+                    request.getChangePriorityRecord().getChangePriority(),
+                    request.getBusinessUnit(),
+                    request.isIsNew(),
+                    request.isIsReactivating() );
+
+            if (!isNullorEmpty(duplicateCodeFoundMessage)) {
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                response.setMessage(duplicateCodeFoundMessage);
+                return response;
             }
-            cmChangePriorityDAO.updateSaveChangePriority(request.getChangePriorityRecord(), request.isIsNew());
-            response.setChangePriorityRecord(cmChangePriorityDAO.getChangePriority(request.getChangePriorityRecord().getChangePriority(), businessUnits));
         }
+        request.getChangePriorityRecord().setDateRevised(dateUtils.getCurrentUTCDate());
+        request.getChangePriorityRecord().setRevisedBy(utilService.getCurrentLoginId());
+        if (request.isIsNew()) {
+            request.getChangePriorityRecord().setRStatus("A");
+        }
+        cmChangePriorityDAO.updateSaveChangePriority(request.getChangePriorityRecord(), request.isIsNew());
+        List<String> currentBusinessUnit = new ArrayList<String>();
+        currentBusinessUnit.add(request.getBusinessUnit());
+        List<CmChangePriority> changePriority = cmChangePriorityDAO.getChangePrioritys(request.getChangePriorityRecord().getChangePriority(),
+                null, request.getChangePriorityRecord().getRStatus(), currentBusinessUnit);
+        response.setChangePriorityRecord(changePriority.get(0));
         return response;
     }
 
