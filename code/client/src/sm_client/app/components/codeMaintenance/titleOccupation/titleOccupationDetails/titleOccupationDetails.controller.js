@@ -1,4 +1,4 @@
-// LINT_TAG 4FC19599839CF6F8AAEA84BAFBE31B99D4780DF9C5B97B7F20B373F03D2ED6C0
+// LINT_TAG C8EE256A28013D84297F9EC683FB457FBE74D138C80D36AEF35C06A4E2D7F6EB
 'use strict';
 import $log from 'hlog';
 import TitleOccupationController from '../titleOccupation.controller';
@@ -147,14 +147,11 @@ class TitleOccupationDetailsController extends TitleOccupationController {
                 "reactivate":         false
             };
             this.titleOccupationDetailsService.saveOrUpdateTitleOccupationData(params).then(data => {
-                if (data.message == "ACTIVE_RECORD_EXIST") {
-                    let warningMessage = this.vari[0].ACTIVE_TITLE_RECORD_EXIST;
+                if (data.message.includes("DUPLICATE")) {
+                    let warningMessage = this.getVariMessage(data.message);
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].TITLE_OCCUPATION);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else if (data.message == "INACTIVE_RECORD_EXIST") {
-                    let warningMessage = this.vari[0].INACTIVE_TITLE_RECORD_EXIST;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } 
-                else if (data.message) {
+                } else if (data.message) {
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {

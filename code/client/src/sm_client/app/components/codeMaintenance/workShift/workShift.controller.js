@@ -1,4 +1,4 @@
-// LINT_TAG 7F09368638C22488548EA0EA2127DFDC23AE729792C89D0B2044E867CEF0B278
+// LINT_TAG E41FC2901CCEE8E4445B13E02E96698C61A6E2255FBC43F7A6DCC9FB121913E3
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -107,13 +107,15 @@ class WorkShiftController extends ComponentController {
                             ...this.domain.currentSelectedRecord,
                             "rstatus": 'A'
                         },
-                        "isNew": false
+                        "isNew":      false,
+                        "reactivate": true
                     };
 
                     this.workShiftService.deleteOrReactivateWorkShiftRecord(params).then(data => {
                         if (data.message) {
                             let message = data.message;
                             let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                            warningMessage = warningMessage.replace("%1%", this.vari[0].WORK_SHIFT);
                             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
                             this.removeFromGrid();
@@ -129,7 +131,8 @@ class WorkShiftController extends ComponentController {
                 ...this.domain.currentSelectedRecord,
                 "rstatus": 'I'
             },
-            "isNew": false
+            "isNew":      false,
+            "reactivate": false
         };
 
         this.workShiftService.deleteOrReactivateWorkShiftRecord(params).then(data => {
