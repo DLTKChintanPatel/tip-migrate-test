@@ -1,4 +1,4 @@
-// LINT_TAG 75A6B5DA86066EAD94B2AA6DD35A4BFF1588C526274922FE8836E4A4F222AAAC
+// LINT_TAG 5F774DBDFE31F2DF60B3B1059D6445BAC3DFCCE969D14603423ACB5B7B3CE1DF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3216,7 +3216,7 @@ public class ShopFloorService {
         List<String> criteria = new ArrayList<>();
         List<String> joins = new ArrayList<>();
         Map<String, Date> dates = new HashMap<>();
-        
+
         String str = likeOrEqual("G_WORK_ORDERS.WORK_ORDER", req.getWorkOrder());
         if (!str.isEmpty()) {
             criteria.add( str );
@@ -3370,16 +3370,20 @@ public class ShopFloorService {
         
         if(req.isCheckAlternate()) {
             if (req.getAlternate() != null) {
-                criteria.add( " G_WORK_ORDERS.ALTERNATE = '"+ req.getAlternate() + "' " );
+                criteria.add( " G_WORK_ORDERS.ALTERNATE = "+ StringHelper.stringToSQLString(req.getAlternate()) + " " );
             } else {
                 criteria.add( " G_WORK_ORDERS.ALTERNATE IS NULL " );
             }
         }
 
         if(!isNullorEmpty(req.getMrpRouteRev())) {
-            criteria.add( " G_WORK_ORDERS.MRP_ROUTE_REV = '"+ req.getMrpRouteRev() + "' " );
+            criteria.add( " G_WORK_ORDERS.MRP_ROUTE_REV = "+ StringHelper.stringToSQLString(req.getMrpRouteRev()) + " " );
         } else if (req.isCheckMrpRouteRev()) {
             criteria.add( " (G_WORK_ORDERS.MRP_ROUTE_REV IS NULL OR G_WORK_ORDERS.MRP_ROUTE_REV = '')" );
+        }
+
+        if(req.getRouteNumber() != null) {
+            criteria.add( " G_WORK_ORDERS.ROUTE_NUMBER = " + req.getRouteNumber() + " " );
         }
         
         if ("S".equals(req.getTraceMethod())) {
@@ -3418,19 +3422,19 @@ public class ShopFloorService {
         }
 
         if(!isNullorEmpty(req.getPlanningGroup())) {
-            criteria.add("G_WORK_ORDERS.PLANNING_GROUP = '"+req.getPlanningGroup()+"'");
+            criteria.add("G_WORK_ORDERS.PLANNING_GROUP = " + StringHelper.stringToSQLString(req.getPlanningGroup()) + " ");
         } else if(req.getParametersNeedToBeChecked() != null && req.getParametersNeedToBeChecked().contains("planningGroup")) {
             criteria.add("(G_WORK_ORDERS.PLANNING_GROUP IS NULL OR G_WORK_ORDERS.PLANNING_GROUP = '')");
         }
 
         if(!isNullorEmpty(req.getWarehouse())) {
-            criteria.add("G_WORK_ORDERS.WAREHOUSE = '"+req.getWarehouse()+"'");
+            criteria.add("G_WORK_ORDERS.WAREHOUSE = " + StringHelper.stringToSQLString(req.getWarehouse()) + " ");
         } else if(req.getParametersNeedToBeChecked() != null && req.getParametersNeedToBeChecked().contains("warehouse")) {
             criteria.add("(G_WORK_ORDERS.WAREHOUSE IS NULL OR G_WORK_ORDERS.WAREHOUSE = '')");
         }
 
         if(!isNullorEmpty(req.getHostOrganization())) {
-            criteria.add("G_WORK_ORDERS.HOST_ORGANIZATION = '"+req.getHostOrganization()+"'");
+            criteria.add("G_WORK_ORDERS.HOST_ORGANIZATION = " + StringHelper.stringToSQLString(req.getHostOrganization()) + " ");
         } else if(req.getParametersNeedToBeChecked() != null && req.getParametersNeedToBeChecked().contains("hostOrganization")) {
             criteria.add("(G_WORK_ORDERS.HOST_ORGANIZATION IS NULL OR G_WORK_ORDERS.HOST_ORGANIZATION = '')");
         }
@@ -4848,8 +4852,16 @@ public class ShopFloorService {
 
         if (!instructionList.isEmpty()) {
             GWorkOrders workOrder = workOrderDAO.getGWorkOrder(req.getWorkOrder(), businessUnitList);
-            List<SnSpecInstructions> filteredSnSpecInstructions = filterSpecInstByPlan(req.getPlanNumber(), req.getPlanRevision(), operationCode, instructionList, businessUnitList);
-            if (!isNull(workOrder) && filteredSnSpecInstructions.isEmpty()) {
+            List<SnSpecInstructions> filteredSnSpecInstructions = new ArrayList<>();
+            boolean queriedForWorkOrderPlanNumber = false;
+            if(workOrder != null && workOrder.getPlanNumber() > 0 && req.getPlanNumber() == 0) {
+                filteredSnSpecInstructions = filterSpecInstByPlan(workOrder.getPlanNumber(), workOrder.getPlanRevision(), operationCode, instructionList, businessUnitList);
+                queriedForWorkOrderPlanNumber = true;
+            }
+            if (filteredSnSpecInstructions.isEmpty()) {
+                filteredSnSpecInstructions = filterSpecInstByPlan(req.getPlanNumber(), req.getPlanRevision(), operationCode, instructionList, businessUnitList);
+            }
+            if (!isNull(workOrder) && filteredSnSpecInstructions.isEmpty() && !queriedForWorkOrderPlanNumber) {
                 filteredSnSpecInstructions = filterSpecInstByPlan(workOrder.getPlanNumber(), workOrder.getPlanRevision(), operationCode, instructionList, businessUnitList);
             }
             instructionList = filteredSnSpecInstructions;

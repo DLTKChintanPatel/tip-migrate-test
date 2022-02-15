@@ -4807,8 +4807,8 @@ public class NonconformanceService {
         if(hastaskPlan(aNonconformance, ncTypeHistObj)){
             List<Ncline> nclineList = nonconformanceDAO.getNclines(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());
             if(nclineList == null || nclineList.isEmpty()){
-                response.setMessage("Nclines do not exist for Nonconformance: "+aNonconformance.getNcnumber());
-                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                response.setMessage("Nclines Detail Type 1 do not exist for Nonconformance: "+aNonconformance.getNcnumber());
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 return aNonconformance;
             } else {
                insertIntoNclineCFromNcline(nclineList, ncCauseCodes, ncTypeHistObj);

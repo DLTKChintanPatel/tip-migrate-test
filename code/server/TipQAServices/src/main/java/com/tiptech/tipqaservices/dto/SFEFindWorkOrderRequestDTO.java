@@ -1,4 +1,4 @@
-// LINT_TAG 76174DB51D68B75B58928168498932D3E3D52E12C3356FABDEC8BE254BD8ED60
+// LINT_TAG 516B56B4D17F0525F2BC7127DD24C4DFDD1BD36CADF95EBFB18E6938D3501141
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -58,7 +58,7 @@ public class SFEFindWorkOrderRequestDTO {
     private Long planNumber;
     private Long planRevision;
     private String fromScreen;
-    Map<String, Set<String>> supplierSiteCodeMap;
+    private Long routeNumber;
 
     public SFEFindWorkOrderRequestDTO () {
     }
@@ -391,6 +391,14 @@ public class SFEFindWorkOrderRequestDTO {
         this.planRevision = planRevision;
     }
 
+    public Long getRouteNumber() {
+        return routeNumber;
+    }
+
+    public void setRouteNumber(Long routeNumber) {
+        this.routeNumber = routeNumber;
+    }
+
     public Map<String, Set<String>> getSupplierSiteCodeMap() {
         return supplierSiteCodeMap;
     }
@@ -398,4 +406,5 @@ public class SFEFindWorkOrderRequestDTO {
     public void setSupplierSiteCodeMap(Map<String, Set<String>> supplierSiteCodeMap) {
         this.supplierSiteCodeMap = supplierSiteCodeMap;
     }
+
 }
