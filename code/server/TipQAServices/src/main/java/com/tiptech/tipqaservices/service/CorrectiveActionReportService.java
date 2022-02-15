@@ -1,4 +1,4 @@
-// LINT_TAG 4927B11FFA3B473B5C845E94E319C700E9E1CB8C8C74A8B7A69F8F9D8F3E3D4D
+// LINT_TAG E38CFE00EE389334A9194B46705AE972635AC71E4B6B8C1E53FB371F48EE08F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1443,7 +1443,8 @@ public class CorrectiveActionReportService {
 
     public CaLetterListResponseDTO getCaLetterList(CaLetterRequestDTO request) {
         CaLetterListResponseDTO response = new CaLetterListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnitList = new ArrayList<>();
+        businessUnitList.add(request.getBusinessUnit());
         List<CaLetterDTO> caLetterList = correctiveActionDAO.getCaLetterList(request.getConfigName(), businessUnitList);
         response.setCaLetterList(caLetterList);
         return response;

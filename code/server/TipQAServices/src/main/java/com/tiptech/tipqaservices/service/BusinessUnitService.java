@@ -1,4 +1,4 @@
-// LINT_TAG 65497A408F46E4E62E8DD9B82731562DFE72E074A77B32E8F6D92843F465A2D7
+// LINT_TAG 7D7A7271D9122B6B4A0A2DAFB865C8AF3F4DB28157EB341DE112E0AF9CE4DDEE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -782,15 +782,10 @@ public class BusinessUnitService {
         List<String> defaultStatusCodes = defaultGtStatusesToCreate.stream().map(GtStatus :: getGtStatusCode).collect(Collectors.toList());
         List<GtStatus> defaultGtStatusesFromParentBu = toolDAO.getGtStatuses(parentBusinessUnit, defaultStatusCodes);
 
-        if(defaultGtStatusesFromParentBu == null || defaultGtStatusesFromParentBu.isEmpty()) {
-            createDefaultGtStatus(defaultGtStatusesToCreate, session);
-        } else if(defaultStatusCodes.size() != defaultGtStatusesFromParentBu.size()) {
-            //If some default statuses are missing in mbu, then creating those for mbu as mbu should have the default status records
-            List<String> statusCodesFromParentBu = defaultGtStatusesFromParentBu.stream().map(GtStatus :: getGtStatusCode).collect(Collectors.toList());
-            List<GtStatus> missedDefaultStatusesInParent = defaultGtStatusesToCreate.stream().filter(record -> !statusCodesFromParentBu.contains(record.getGtStatusCode())).collect(Collectors.toList());
-            for(GtStatus missedGtStatusFromParent : missedDefaultStatusesInParent) {
-                missedGtStatusFromParent.setBusinessUnit(parentBusinessUnit);
-            }
+
+        List<String> statusCodesFromParentBu = defaultGtStatusesFromParentBu.stream().map(GtStatus :: getGtStatusCode).collect(Collectors.toList());
+        List<GtStatus> missedDefaultStatusesInParent = defaultGtStatusesToCreate.stream().filter(record -> !statusCodesFromParentBu.contains(record.getGtStatusCode())).collect(Collectors.toList());
+        if(!missedDefaultStatusesInParent.isEmpty()) {
             createDefaultGtStatus(missedDefaultStatusesInParent, session);
         }
     }
