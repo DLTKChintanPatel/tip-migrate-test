@@ -11328,3 +11328,4 @@ AUTO_ASSIGN_SERIAL_NUMBERS_AS_WORK_ORDER_NUMBER=Auto-Assign Serial Number(s) as 
 DASH_NUMBER_SUFFIX_PATTERN_FOR_QUANTITY=Dash Number Suffix Pattern For Quantity >1
 ENTER_VALID_WO_DASH_NUMBER=Please enter a Dash Number Suffix Pattern For Quantity >1 following standard SN Pattern formatting that include at least 3 ### characters
 STANDARD_TOOL_NUMBER_WITH_PARENTHESIS = (Standard) Asset Number
+PROJECT_NOT_ASSOCIATED_WTIH_CONTRACT = Project is not Associated with the existing Contract. Do you wish to clear the Contract?
