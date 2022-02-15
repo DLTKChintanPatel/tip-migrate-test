@@ -181,6 +181,7 @@ import com.tiptech.tipqadatamodel.dto.RiPoLineItemDTO;
 import com.tiptech.tipqadatamodel.dto.RouteCodeDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupFindFormRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.ProgramAccess;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.AssigneeRecordDataDTO;
@@ -464,6 +465,9 @@ public class LookupService {
 
     @Autowired
     private GPartGroupDAO gPartGroupDAO;
+
+    @Autowired
+    private ProgramAccess programAccess;
 
     final static Logger logger = LogManager.getLogger(LookupService.class);
 
@@ -1075,10 +1079,11 @@ public class LookupService {
         return response;
     }
 
-    public ListDMDocumentsResponseDTO findDMDocuments(ListDMDocumentsRequestDTO req) {
+    public ListDMDocumentsResponseDTO findDMDocuments(ListDMDocumentsRequestDTO req) throws SQLException {
         ListDMDocumentsResponseDTO response = new ListDMDocumentsResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<DMDocumentDTO> dmDocumentList = attachmentsDAO.listDMDocuments(businessUnits, req);
+        String programCodeAllowDenySql = programAccess.createProgramAllowDenySQL("d.PROGRAM_CODE", userInfo.getLoginId(), userInfo.getBusinessUnit());
+        List<DMDocumentDTO> dmDocumentList = attachmentsDAO.listDMDocuments(businessUnits, req, programCodeAllowDenySql);
         response.setDmDocumentList(dmDocumentList);
         return response;
     }

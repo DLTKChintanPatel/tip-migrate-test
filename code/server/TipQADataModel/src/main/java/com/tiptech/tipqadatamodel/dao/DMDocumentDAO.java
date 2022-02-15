@@ -1,4 +1,4 @@
-// LINT_TAG 8D3E847AEA172F71FB5D4A3D41C385F060208C02E3AC4AAE36D8A7950F16068
+// LINT_TAG 51FDC4C928958AD3C6538AE868BFC0935E6356A59DE84CA52B4E653CE521ACCB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -359,7 +359,8 @@ public class DMDocumentDAO extends BaseDAO {
         return sb.toString();
     }
 
-    public List<DmDocumentResultDTO> getDmDocumentQueryList ( DMDocumentQueryRequestDTO req, List<String> businessUnits, List<String> allowedTypes, DmPwadmin dmPwAdmin, boolean limitedTypes ) {
+    public List<DmDocumentResultDTO> getDmDocumentQueryList ( DMDocumentQueryRequestDTO req, List<String> businessUnits,
+                                                              List<String> allowedTypes, DmPwadmin dmPwAdmin, boolean limitedTypes,String programCodeAllowDenySql ) {
         StringBuilder sql = new StringBuilder( 512 );
         sql.append( "SELECT DISTINCT d.dmsn, \n" );
         sql.append( " d.doc_title, \n" );
@@ -671,6 +672,9 @@ public class DMDocumentDAO extends BaseDAO {
             sql.append(equalOrLike("SITE_CODE", req.getSiteCode()));
             sql.append(" \n" );
             sql.append( " AND business_unit = d.business_unit) \n" );
+        }
+        if (!StringHelper.isNullorEmpty(programCodeAllowDenySql)) {
+            sql.append(programCodeAllowDenySql);
         }
         sql.append( "order by d.dmsn ASC" );
 
