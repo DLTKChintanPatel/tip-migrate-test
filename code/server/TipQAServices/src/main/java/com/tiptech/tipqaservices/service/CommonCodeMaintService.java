@@ -1,4 +1,4 @@
-// LINT_TAG 7E0A06F7BC67407409C4CC21090A73A5AC3D48AB4738B36252B91988FD71B7AD
+// LINT_TAG 799EE67C5675A62BBF870FFD8B9EBB82428EEADDA8E5341C5BEA9B06591EDF95
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2733,26 +2733,32 @@ public class CommonCodeMaintService {
     public FindingCodeUpdateResponseDTO updateSaveFindingCode(FindingCodeUpdateRequestDTO request) throws Exception {
         FindingCodeUpdateResponseDTO response = new FindingCodeUpdateResponseDTO();
         if(!isNullorEmpty(request.getFindingCode().getFindingCode()) && !request.getFindingCode().getFindingCode().trim().isEmpty()) {
-            List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-            FindingCodeListRequestDTO listRequest = new FindingCodeListRequestDTO();
-            listRequest.setBusinessUnit(request.getFindingCode().getBusinessUnit());
-            listRequest.setFindingCode(request.getFindingCode().getFindingCode());
-            List<GFindingCodes> findingCodes = gFindingCodeDAO.listFindingCodes(businessUnits, listRequest);
-            if(!findingCodes.isEmpty() && request.isIsNew()) {
-                response.setMessage("DUPLICATE_FINDING_CODE");
-            } else {
-                if(!findingCodes.isEmpty() && !request.isIsNew()) {
-                    request.getFindingCode().setGFindingCodesPk(findingCodes.get(0).getGFindingCodesPk());
+            if (request.isIsNew()) {
+                String duplicateMessage = codeMaintenanceUtil.isDuplicateCodeFound(
+                        GFindingCodes.class,
+                        "findingCode",
+                        request.getFindingCode().getFindingCode(),
+                        request.getBusinessUnit(),
+                        request.isIsNew(),
+                        false
+                );
+
+                if (duplicateMessage != null) {
+                    response.setMessage(duplicateMessage);
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                    return response;
                 }
-                request.getFindingCode().setRevisedBy(userInfo.getLoginId());
-                gFindingCodeDAO.updateSaveFindingCode(request.getFindingCode(), request.isIsNew());
-                listRequest = new FindingCodeListRequestDTO();
-                listRequest.setBusinessUnit(request.getFindingCode().getBusinessUnit());
-                listRequest.setFindingCode(request.getFindingCode().getFindingCode());
-                findingCodes = gFindingCodeDAO.listFindingCodes(businessUnits, listRequest);
-                if(!findingCodes.isEmpty()) {
-                    response.setFindingCode(findingCodes.get(0));
-                }
+            }
+            GFindingCodes findingCode = gFindingCodeDAO.getFindingCode(request.getBusinessUnit(), request.getFindingCode().getFindingCode());
+            if(findingCode != null && !request.isIsNew()) {
+                request.getFindingCode().setGFindingCodesPk(findingCode.getGFindingCodesPk());
+            }
+            request.getFindingCode().setRevisedBy(userInfo.getLoginId());
+            request.getFindingCode().setDateRevised(dateUtils.getCurrentUTCDate());
+            gFindingCodeDAO.updateSaveFindingCode(request.getFindingCode(), request.isIsNew());
+            findingCode = gFindingCodeDAO.getFindingCode(request.getBusinessUnit(), request.getFindingCode().getFindingCode());
+            if(findingCode != null) {
+                response.setFindingCode(findingCode);
             }
         } else {
             response.setMessage("MISSING_FINDING_CODE");
@@ -2760,8 +2766,40 @@ public class CommonCodeMaintService {
         return response;
     }
 
-    public BaseDTO deleteOrReactivateFindingCode(FindingCodeDeleteOrReactivateRequestDTO request) throws SQLException {
-        return gFindingCodeDAO.deleteOrReactivateFindingCode(request, userInfo.getLoginId());
+    public BaseDTO deleteOrReactivateFindingCode(FindingCodeDeleteOrReactivateRequestDTO request) throws Exception {
+        BaseDTO response = new BaseDTO();
+        GFindingCodes record = gFindingCodeDAO.getFindingCode(request.getBusinessUnit(), request.getFindingCode());
+        if(record != null) {
+            if ("I".equals(record.getRStatus())) {
+                String duplicateMessage = codeMaintenanceUtil.isDuplicateCodeFound(
+                        GFindingCodes.class,
+                        "findingCode",
+                        request.getFindingCode(),
+                        request.getBusinessUnit(),
+                        false,
+                        true
+                );
+
+                if (duplicateMessage != null) {
+                    response.setMessage(duplicateMessage);
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                    return response;
+                }
+            }
+
+            if("A".equals(record.getRStatus())) {
+                record.setRStatus("I");
+            } else {
+                record.setRStatus("A");
+            }
+            record.setDateRevised(dateUtils.getCurrentUTCDate());
+            record.setRevisedBy(userInfo.getLoginId());
+            gFindingCodeDAO.updateSaveFindingCode(record, false);
+        } else {
+            response.setMessage("FINDING_CODE_NOT_FOUND");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
     }
 
     public PartCriticalityListResponseDTO listPartCriticalities(PartCriticalityListRequestDTO req) {
