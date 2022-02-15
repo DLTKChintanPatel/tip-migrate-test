@@ -1,4 +1,4 @@
-// LINT_TAG CEA6472208FC1970655CD000B084CC9B33167340AC7B20F339445A384B31A133
+// LINT_TAG A0D14EB8522D79E3B2436B3BBC4BEA0EB49C641F223D570B88199F0E798D11DE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9553,8 +9553,12 @@ stgSpecificCriteria.getSiteCode() : null,
                     long ncsn = nonconform.getNcsn();
                     boolean shouldProcessToNext = true;
                     if (maxProcess > 0) {
-                        nonconform = processNcToNextStatus(businessUnit, ncsn, logId, agentInfo, logs);
-                        shouldProcessToNext = nonconform != null;
+                        NcProcessToNextStatusResponseDTO statusChangeResponse = processNcToNextStatus(businessUnit, ncsn);
+                        if(EnumTypes.MESSAGE_TYPE.ERROR.equals(statusChangeResponse.getMessageType())) {
+                            setErrorLogAndStatus(stgNcHeader, statusChangeResponse.getMessage(), logId, logs, agentInfo, stgNcDetails, serials);
+                            continue;
+                        }
+                        shouldProcessToNext = getShouldProcessToNext(statusChangeResponse, nonconform, agentInfo, logs, logId);
                     }
 
                     if ("T".equals(ncType.getActivateNca())) {
@@ -9562,8 +9566,12 @@ stgSpecificCriteria.getSiteCode() : null,
                             insertNclineC(businessUnit, ncsn, nclineCList);
                         }
                         if (shouldProcessToNext && maxProcess > 1) {
-                            nonconform = processNcToNextStatus(businessUnit, ncsn, logId, agentInfo, logs);
-                            shouldProcessToNext = nonconform != null;
+                            NcProcessToNextStatusResponseDTO statusChangeResponse = processNcToNextStatus(businessUnit, ncsn);
+                            if(EnumTypes.MESSAGE_TYPE.ERROR.equals(statusChangeResponse.getMessageType())) {
+                                setErrorLogAndStatus(stgNcHeader, statusChangeResponse.getMessage(), logId, logs, agentInfo, stgNcDetails, serials);
+                                continue;
+                            }
+                            shouldProcessToNext = getShouldProcessToNext(statusChangeResponse, nonconform, agentInfo, logs, logId);
                         }
                     } else {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
@@ -9576,8 +9584,12 @@ stgSpecificCriteria.getSiteCode() : null,
                             insertNclineD(businessUnit, ncsn, nclineDList);
                         }
                         if (shouldProcessToNext && maxProcess > 2) {
-                            nonconform = processNcToNextStatus(businessUnit, ncsn, logId, agentInfo, logs);
-                            shouldProcessToNext = nonconform != null;
+                            NcProcessToNextStatusResponseDTO statusChangeResponse = processNcToNextStatus(businessUnit, ncsn);
+                            if(EnumTypes.MESSAGE_TYPE.ERROR.equals(statusChangeResponse.getMessageType())) {
+                                setErrorLogAndStatus(stgNcHeader, statusChangeResponse.getMessage(), logId, logs, agentInfo, stgNcDetails, serials);
+                                continue;
+                            }
+                            shouldProcessToNext = getShouldProcessToNext(statusChangeResponse, nonconform, agentInfo, logs, logId);
                         }
                     } else {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
@@ -9590,8 +9602,12 @@ stgSpecificCriteria.getSiteCode() : null,
                             insertNclineCls(businessUnit, ncsn, nclineClsList);
                         }
                         if (shouldProcessToNext && maxProcess > 3) {
-                            nonconform = processNcToNextStatus(businessUnit, ncsn, logId, agentInfo, logs);
-                            shouldProcessToNext = nonconform != null;
+                            NcProcessToNextStatusResponseDTO statusChangeResponse = processNcToNextStatus(businessUnit, ncsn);
+                            if(EnumTypes.MESSAGE_TYPE.ERROR.equals(statusChangeResponse.getMessageType())) {
+                                setErrorLogAndStatus(stgNcHeader, statusChangeResponse.getMessage(), logId, logs, agentInfo, stgNcDetails, serials);
+                                continue;
+                            }
+                            shouldProcessToNext = getShouldProcessToNext(statusChangeResponse, nonconform, agentInfo, logs, logId);
                         }
                     } else {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
@@ -9618,8 +9634,27 @@ stgSpecificCriteria.getSiteCode() : null,
         return response;
     }
 
-    private Nonconform processNcToNextStatus(String businessUnit, long ncsn, long logId, AgentInfoDTO agentInfo,
-                                             List<AgentLogDTO> logs) throws Exception {
+    private void setErrorLogAndStatus(StgNcHeader stgNcHeader, String message, long logId,  List<AgentLogDTO> logs, AgentInfoDTO agentInfo, List<StgNcDetail> stgNcDetails, List<StgNcSerial> serials) throws SQLException, IOException {
+        String errorMsg = PropertyUtil.getString(message);
+        processErrorInAgentOperation(errorMsg, null, "processAgentNonconformance", agentInfo, logs,
+                logId);
+        stgNonconformDAO.setStatusAndSaveStgNc(stgNcHeader, "E", logId, logs, agentInfo, errorMsg,
+                "InterfaceToTipQaDAO.processNonconformance Exception: ", stgNcDetails, serials);
+    }
+
+    private boolean getShouldProcessToNext(NcProcessToNextStatusResponseDTO statusChangeResponse, Nonconform nonconform, AgentInfoDTO agentInfo, List<AgentLogDTO>logs, long logId) {
+        if(!isNullorEmpty(statusChangeResponse.getMessage())) {
+            String errorMsg = PropertyUtil.getString(statusChangeResponse.getMessage());
+            processErrorInAgentOperation(errorMsg, null, "processAgentNonconformance", agentInfo, logs,
+                    logId);
+            nonconform = statusChangeResponse.getNcRecord();
+        } else {
+            nonconform = null;
+        }
+        return nonconform != null;
+    }
+
+    private NcProcessToNextStatusResponseDTO processNcToNextStatus(String businessUnit, long ncsn) throws Exception {
         NcProcessToNextStatusRequestDTO nextStateDto = new NcProcessToNextStatusRequestDTO();
         nextStateDto.setNcsn(ncsn);
         nextStateDto.setBusinessUnit(businessUnit);
@@ -9629,13 +9664,7 @@ stgSpecificCriteria.getSiteCode() : null,
         nextStateDto.setFromInterface(true);
         NcProcessToNextStatusResponseDTO statusChangeResponse = nonconformanceService.processToNextNcState(
                 nextStateDto, true);
-        if (isNullorEmpty(statusChangeResponse.getMessage())) {
-            return statusChangeResponse.getNcRecord();
-        } else {
-            String errorMsg = PropertyUtil.getString(statusChangeResponse.getMessage());
-            processErrorInAgentOperation(errorMsg, null, "processNcToNextStatus", agentInfo, logs, logId);
-            return null;
-        }
+        return statusChangeResponse;
     }
 
     private NcCreateAndUpdateRequestDTO getNcCreateRequest(StgNcHeader stgNcHeader, String businessUnit, long logId,
