@@ -1,4 +1,4 @@
-// LINT_TAG FDD757DF38F94BD801BDA0618B4D54C065958120C5FB741D6729FBE3A38D9E2F
+// LINT_TAG 5DDC520C16E76611C754F9548429EC70517F9B6E9A0A76889D3419658C43BF64
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1473,8 +1473,8 @@ public class CorrectiveActionDAO extends BaseDAO {
             cr.add(Restrictions.in("businessUnit", businessUnitList));
             cr.add(Restrictions.eq("correctCode", correctiveActionCode));
             cr.add(Restrictions.eq("RStatus", "A"));
-            List<GCaCode> response = cr.list();
-            GCaCode result = !response.isEmpty() ? response.get(0) : new GCaCode();
+            
+            GCaCode result = (GCaCode) cr.uniqueResult();
             return result;
         }
         
@@ -2819,9 +2819,9 @@ public class CorrectiveActionDAO extends BaseDAO {
         cr.add(Restrictions.eq("correctCode", correctCode));
         cr.add(Restrictions.in("businessUnit", buList));
         cr.add(Restrictions.eq("RStatus", "A"));
-        List<GCaCode> gCaCodes = cr.list();
-        GCaCode gCaCode = !gCaCodes.isEmpty() ? gCaCodes.get(0) : new GCaCode();
-        return gCaCode;
+        
+        GCaCode caCode = (GCaCode) cr.uniqueResult();
+        return caCode;
     }
 
     public GCaCode getCaCodeDataByModuleName(String correctCode, List<String> buList, String moduleType) {

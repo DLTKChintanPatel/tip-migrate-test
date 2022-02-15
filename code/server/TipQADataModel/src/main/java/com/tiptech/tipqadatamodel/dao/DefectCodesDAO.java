@@ -1,4 +1,4 @@
-// LINT_TAG 962905C78A66A71F2064A645B84F5FE0376086D118466CDEB48DE4109C126537
+// LINT_TAG DF2E07370361368F8B9CBB010FF792BA2CCD9C26F0DCE76066711C2CA4D7781C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -76,9 +76,8 @@ public class DefectCodesDAO extends BaseDAO {
         if ("NC".equals(moduleType)) {
             cr.add(Restrictions.eq("appliesToNc", "T"));
         }
-        List<GDefectCodes> defectCodes = cr.list();
-        GDefectCodes result = !defectCodes.isEmpty() ? defectCodes.get(0) : new GDefectCodes();
         
+        GDefectCodes result = (GDefectCodes) cr.uniqueResult();
         return result;
     }
     
@@ -389,8 +388,8 @@ public class DefectCodesDAO extends BaseDAO {
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("defectCode", defectCode));
         cr.add(Restrictions.eq("RStatus", "A"));
-        List<GDefectCodes> defectCodes = cr.list();
-        GDefectCodes result = !defectCodes.isEmpty() ? defectCodes.get(0) : new GDefectCodes();
+        
+        GDefectCodes result = (GDefectCodes) cr.uniqueResult();
         return result;
     }
     

@@ -1,4 +1,4 @@
-// LINT_TAG 5CB031D6F02D016D46E65340ED075759F1FDCCBC0B7A09FB7A7F1F4F302DE6E5
+// LINT_TAG 9106D10614B9B86E1D551448B986DC9D2F5E1CEFBA2AEA7EE5B36F98BC3EBE9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -106,8 +106,8 @@ public class GCommCodeDAO extends BaseDAO {
         cr.add(Restrictions.eq("commRefNum", commodityCode));
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         cr.add(Restrictions.eq("RStatus", "A"));
-        List<GCommCode> commCodes = cr.list();
-        GCommCode result = !commCodes.isEmpty() ? commCodes.get(0) : new GCommCode();
+        
+        GCommCode result = (GCommCode) cr.uniqueResult();
         return result;
     }
 

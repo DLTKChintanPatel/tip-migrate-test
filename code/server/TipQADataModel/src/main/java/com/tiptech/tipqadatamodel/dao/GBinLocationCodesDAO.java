@@ -1,4 +1,4 @@
-// LINT_TAG 4F7D436F6956BE01B82A9636F1F152478023FBE07F85360B1D12EE7CB1336AB8
+// LINT_TAG 3F9D1E15E44A7EA70A486BFCF09093BC2EA60EEF34BCD748874DAA26076CA40D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GBinLocationCodes;
@@ -31,9 +31,8 @@ public class GBinLocationCodesDAO extends BaseDAO{
         cr.add(Restrictions.eq("binLocationCode", value));
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         cr.add(Restrictions.eq("RStatus", "A"));
-
-        List<GBinLocationCodes> gBinLocationCodes = cr.list();
-        GBinLocationCodes binLocationCode = !gBinLocationCodes.isEmpty() ? gBinLocationCodes.get(0) : new GBinLocationCodes();
+        
+        GBinLocationCodes binLocationCode = (GBinLocationCodes) cr.uniqueResult();
         return binLocationCode;
     }
     

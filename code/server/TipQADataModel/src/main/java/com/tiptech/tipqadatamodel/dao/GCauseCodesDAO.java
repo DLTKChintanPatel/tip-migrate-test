@@ -1,4 +1,4 @@
-// LINT_TAG F1C3A926A51670D62F1EB2C38E3B32FF141E8E229AB3ED8913051F278B9D632A
+// LINT_TAG 48BF9A4E62BD0E2B809DD14600B5644D51AFA3CFE8D68EFA01C1DD859CC9F8BE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -98,8 +98,8 @@ public class GCauseCodesDAO extends BaseDAO {
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         cr.add(Restrictions.eq("causeCode", causeCode));
         cr.add(Restrictions.eq("RStatus", "A"));
-        List<GCauseCodes> response = cr.list();
-        GCauseCodes result = !response.isEmpty() ? response.get(0) : new GCauseCodes();
+        
+        GCauseCodes result = (GCauseCodes) cr.uniqueResult();
         return result;
     }
 

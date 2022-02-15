@@ -1,4 +1,4 @@
-// LINT_TAG 337CF00F4AB913E4B8D68FE082F29DC31CB20735CEA420C50815E5CADE293B03
+// LINT_TAG 131B89C8B17C82D37F6895A4065EADD60DD7C950299EB98BD38AC1776B7E6527
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -43,9 +43,8 @@ public class GComplaintCodeDAO extends BaseDAO {
         cr.add(Restrictions.eq("complaintCode", value));
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         cr.add(Restrictions.eq("RStatus", "A"));
-
-        List<GComplaintCode> complaintCodes = cr.list(); 
-        GComplaintCode complaintCode = !complaintCodes.isEmpty() ? complaintCodes.get(0) : new GComplaintCode();
+        
+        GComplaintCode complaintCode = (GComplaintCode) cr.uniqueResult();
         return complaintCode;
     }
 

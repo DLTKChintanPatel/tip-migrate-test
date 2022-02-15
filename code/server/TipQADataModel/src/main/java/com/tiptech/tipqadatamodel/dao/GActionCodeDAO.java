@@ -1,4 +1,4 @@
-// LINT_TAG 967494E6C6ADCBA7DFE58938F7FC47CE0661AC2B6AE5C960DA6EDBCA3A40947C
+// LINT_TAG FD89BE6CA1A44192C95AF4B6662D792DF53C5DDD041A8D7F4BE7CDE688B59C3A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,7 +31,7 @@ import static java.util.Objects.isNull;
 
 @Repository(value = "GActionDAO")
 @Transactional
-public class GActionCodeDAO {
+public class GActionCodeDAO extends BaseDAO{
     @Autowired
     private SessionFactory sessionFactory;    
     
@@ -79,17 +79,10 @@ public class GActionCodeDAO {
     }
     
     public GActionCodes getActionCode(String actionCode, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        CriteriaBuilder builder = session.getCriteriaBuilder();
-        CriteriaQuery<GActionCodes> criteria = builder.createQuery(GActionCodes.class);
-        Root<GActionCodes> root = criteria.from(GActionCodes.class);
-        final List<Predicate> predicates = new ArrayList<>(5);
-        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
-        
-        predicates.add(builder.equal(root.get("actionCode"), actionCode));
-
-        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
-        return session.createQuery(criteria).uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "actionCode", actionCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return querySingle(GActionCodes.class, conditions);
     }
     
     public void updateSaveActionCode(GActionCodes actionCode, boolean isNew) {
