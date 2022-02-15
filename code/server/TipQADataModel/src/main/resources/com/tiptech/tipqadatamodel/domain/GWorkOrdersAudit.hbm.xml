@@ -267,6 +267,16 @@
                 <comment>If Hold step order and hold step order sub both populated, then all the approved steps greater than or equal to the hold step combination will not be editable in Shop Floor Execution</comment>
             </column>
         </property>
+        <property name="approvalMtsn" type="java.lang.Long">
+            <column name="APPROVAL_MTSN" precision="10" scale="0">
+                <comment>Stores the mapping to Comments in Work Order Approval.</comment>
+            </column>
+        </property>
+        <property name="attachGrpAppr" type="java.lang.Long">
+            <column name="ATTACH_GRP_APPR" precision="10" scale="0">
+                <comment>Stores the mapping to attachment files in Work Order Approval.</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>

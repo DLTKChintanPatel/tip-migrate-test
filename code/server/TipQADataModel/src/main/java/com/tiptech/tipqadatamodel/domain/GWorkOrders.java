@@ -1,4 +1,4 @@
-// LINT_TAG 1656940CDE17A83766BE00A153EEF06C8A57583CD738FD6F44166C8BA6954A5E
+// LINT_TAG 28828AD9FF98B23386111ABBA758E4C9CE0049956078887660EEB99865DB146B
  // LINT_TAG BB9805E9ED60236DFDCD76A0A7DE13BD06DAB5DEA3ED945BB2290D065BEB86BD
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
@@ -116,6 +116,9 @@ public class GWorkOrders  extends DomainBase {
     private String sasyInvtAbbrv;
     private String rmInvtAbbrv;
     private String csInvtAbbrv;
+    private Long approvalMtsn;
+    private Long attachGrpAppr;
+
 
     public GWorkOrders() {
         super();
@@ -714,6 +717,22 @@ public class GWorkOrders  extends DomainBase {
 
     public void setCsInvtAbbrv(String csInvtAbbrv) {
         this.csInvtAbbrv = csInvtAbbrv;
+    }
+
+    public Long getApprovalMtsn() {
+        return approvalMtsn;
+    }
+
+    public void setApprovalMtsn(Long approvalMtsn) {
+        this.approvalMtsn = approvalMtsn;
+    }
+
+    public Long getAttachGrpAppr() {
+        return attachGrpAppr;
+    }
+
+    public void setAttachGrpAppr(Long attachGrpAppr) {
+        this.attachGrpAppr = attachGrpAppr;
     }
 
     @Override
