@@ -1,4 +1,4 @@
-// LINT_TAG 73C4E305B89F54E6B0A2C38D58928CFD7EBBA147C2C7F5D83A0B0482F735F974
+// LINT_TAG 2F431D85DA6B5E97EB5B81F794C0554E8D646DB8988A3AEF34DA866A14E96F5A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -167,7 +167,7 @@ public class ShopFloorDAO extends BaseDAO {
         if (isActionItemQuery) {
             addSfeWorkOrderDashboardJoinsForActionItem(sb);
         } else if (isWitnessQuery) {
-            // TODO
+            addSfeWorkOrderDashboardJoinsForWitness(sb);
         } else {
             addSfeWorkOrderDashboardJoinsForInspection(sb);
         }
@@ -177,7 +177,7 @@ public class ShopFloorDAO extends BaseDAO {
         if (isActionItemQuery) {
             addSfeWorkOrderDashboardConditionsForActionItem(sb);
         } else if (isWitnessQuery) {
-            // TODO
+            addSfeWorkOrderDashboardConditionsForWitness(sb);
         } else {
             addSfeWorkOrderDashboardConditionsForInspection(sb);
         }
@@ -190,10 +190,9 @@ public class ShopFloorDAO extends BaseDAO {
 
         if (isActionItemQuery) {
             query.setParameter( "loginId", loginId );
-        } else if (isWitnessQuery) {
-            // TODO
         } else {
             query.setParameter("approvalGroup", approvalGroup);
+            query.setParameter("businessUnit", businessUnitList.get(0));
         }
 
         List<Object[]> qlist = query.list();
@@ -348,7 +347,7 @@ public class ShopFloorDAO extends BaseDAO {
         sql.append(" 	AND goe.INSPECT_EMAIL_TEMPLT IS NOT NULL \n");
         sql.append(" 	AND goe.INSPECT_APPROVAL_GRP = :approvalGroup \n");
         sql.append(" 	AND gwoos.OPERATION_STATUS <> 'C' \n");
-        sql.append(" 	AND gwoos.BUSINESS_UNIT IN (:buList) \n");
+        sql.append(" 	AND gwoos.BUSINESS_UNIT = :businessUnit \n");
     }
 
     private void addSfeWorkOrderDashboardJoinsForActionItem(StringBuilder sb) {
@@ -379,6 +378,32 @@ public class ShopFloorDAO extends BaseDAO {
                 "AND ACTION_ITEM.STATUS <> 'CLS'\n" +
                 "AND ACTION_ITEM.R_STATUS = 'A' \n" +
                 "AND ACTION_ITEM.ASSIGNED_TO = :loginId \n");
+    }
+
+    private void addSfeWorkOrderDashboardJoinsForWitness(StringBuilder sql) {
+        sql.append(" LEFT JOIN G_WORK_ORDER_OPERATION_STEPS gwoos ON \n");
+        sql.append(" 	gwoos.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER \n");
+        sql.append(" 	AND gwoos.ROUTE_REV = G_WORK_ORDERS.ROUTE_REV  \n");
+        sql.append(" 	AND gwoos.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
+        sql.append(" LEFT JOIN G_OPERATION_EXT goe ON \n");
+        sql.append(" 	goe.OPERATION_CODE = gwoos.OPERATION_CODE \n");
+        sql.append(" 	AND goe.BUSINESS_UNIT IN (:buList) \n");
+        sql.append(" 	AND goe.REVISION = gwoos.OPCODE_REVISION \n");
+        sql.append(" LEFT JOIN SFE_WITNESS_TRANS swt ON \n");
+        sql.append(" 	gwoos.WORK_ORDER = swt.WORK_ORDER \n");
+        sql.append(" 	AND gwoos.BUSINESS_UNIT= swt.BUSINESS_UNIT \n");
+        sql.append(" 	AND gwoos.OPERATION_CODE= swt.OPERATION_CODE \n");
+        sql.append(" 	AND gwoos.STEP_ORDER= swt.STEP_ORDER \n");
+        sql.append(" 	AND gwoos.STEP_ORDER_SUB= swt.STEP_ORDER_SUB \n");
+
+    }
+
+    private void addSfeWorkOrderDashboardConditionsForWitness(StringBuilder sql) {
+        sql.append(" 	AND goe.REQ_SFE_WITNESS <> 'N' \n");
+        sql.append(" 	AND goe.APPROVAL_GROUP = :approvalGroup \n");
+        sql.append(" 	AND gwoos.OPERATION_STATUS = 'S' \n");
+        sql.append(" 	AND gwoos.BUSINESS_UNIT = :businessUnit \n");
+        sql.append(" 	AND swt.WHO_WITNESSED IS NULL \n");
     }
 
     private void setCommonWorkOrderQueryParameters(NativeQuery query, String loginId, List<String> businessUnitList, String customer,

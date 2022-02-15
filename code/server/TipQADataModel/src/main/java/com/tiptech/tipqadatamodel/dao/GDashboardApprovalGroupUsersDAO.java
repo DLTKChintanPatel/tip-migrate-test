@@ -1,4 +1,4 @@
-// LINT_TAG 53D0EF0D6AB5C0CF33C1B49D5D427FD088FE094411BAD533B0388B702810D102
+// LINT_TAG 67829EB0C93C56A790AB31C35853B1C8B0D788F1970FCAED5893A2FCEB0101A3
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -1075,6 +1075,43 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
         sql.append(" 	AND gwoos.BUSINESS_UNIT = :businessUnit \n");
         sql.append(" GROUP BY \n");
         sql.append(" 	goe.BUSINESS_UNIT, goe.INSPECT_APPROVAL_GRP \n");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("approvalGroupList", approvalGroupList);
+        query.setParameterList("businessUnitList", businessUnitList);
+        query.setParameter("businessUnit", businessUnit);
+        List<Object[]> queryResult = query.list();
+        result = objListToMap(queryResult);
+        return result;
+    }
+
+    public Map<String, Map<String, Integer>> getApprovalGroupSfeWitnessCounts(Session session, List<String> approvalGroupList,
+                                                                                 String businessUnit, List<String> businessUnitList) {
+        Map<String, Map<String, Integer>> result = new HashMap<>();
+        StringBuilder sql = new StringBuilder(1024);
+        // This SQL query will need modification if history table is introduced for G_OPERATION_EXT table
+        sql.append(" SELECT \n");
+        sql.append(" 	goe.BUSINESS_UNIT, goe.APPROVAL_GROUP, COUNT(1) AS TOTCNT \n");
+        sql.append(" FROM \n");
+        sql.append(" 	G_WORK_ORDER_OPERATION_STEPS gwoos \n");
+        sql.append(" INNER JOIN G_OPERATION_EXT goe ON \n");
+        sql.append(" 	goe.OPERATION_CODE = gwoos.OPERATION_CODE \n");
+        sql.append(" 	AND goe.BUSINESS_UNIT IN (:businessUnitList) \n");
+        sql.append(" 	AND goe.REVISION = gwoos.OPCODE_REVISION \n");
+        sql.append(" LEFT JOIN SFE_WITNESS_TRANS swt ON \n");
+        sql.append(" 	gwoos.WORK_ORDER = swt.WORK_ORDER \n");
+        sql.append(" 	AND gwoos.BUSINESS_UNIT= swt.BUSINESS_UNIT \n");
+        sql.append(" 	AND gwoos.OPERATION_CODE= swt.OPERATION_CODE \n");
+        sql.append(" 	AND gwoos.STEP_ORDER= swt.STEP_ORDER \n");
+        sql.append(" 	AND gwoos.STEP_ORDER_SUB= swt.STEP_ORDER_SUB \n");
+        sql.append(" WHERE \n");
+        sql.append(" 	goe.REQ_SFE_WITNESS <> 'N' \n");
+        sql.append(" 	AND goe.APPROVAL_GROUP IN (:approvalGroupList) \n");
+        sql.append(" 	AND gwoos.OPERATION_STATUS = 'S' \n");
+        sql.append(" 	AND gwoos.BUSINESS_UNIT = :businessUnit \n");
+        sql.append(" 	AND swt.WHO_WITNESSED IS NULL \n");
+        sql.append(" GROUP BY \n");
+        sql.append(" 	goe.BUSINESS_UNIT, goe.APPROVAL_GROUP \n");
 
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("approvalGroupList", approvalGroupList);

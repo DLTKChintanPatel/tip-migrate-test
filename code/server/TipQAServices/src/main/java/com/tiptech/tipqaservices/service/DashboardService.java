@@ -1,4 +1,4 @@
-// LINT_TAG E8E3E42E8078163B6BA688E9B8CC28493CB1C877861038CB9EA05D8044094A02
+// LINT_TAG 44529087DFBDD359AEB9B69E041FB9E8A87E5597EA90FC78BD7058AEA1F21F8F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1302,6 +1302,17 @@ public class DashboardService {
                         for (String log : userMap.keySet()) {
                             DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
                             dto.setSfeInspectionCount(userMap.get(log));
+                        }
+                    }
+                }
+
+                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupSfeWitnessCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), buList);
+                if (!mapMap.isEmpty()) {
+                    for (String bu : mapMap.keySet()) {
+                        userMap = mapMap.get(bu);
+                        for (String log : userMap.keySet()) {
+                            DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
+                            dto.setSfeWitnessCount(userMap.get(log));
                         }
                     }
                 }
