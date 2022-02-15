@@ -1,4 +1,4 @@
-// LINT_TAG 7084AEDA34355AB1E91911B8FE6E05801F13DCC4CEB8E03A61B165EEFEFB26B7
+// LINT_TAG 7F1B2A75D6EC1BBCF323F6B747A1182155C0154BFA1C80E2CB13685BAB3ADB0C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1220,6 +1220,30 @@ class DashboardService {
                                 params.conditions = JSON.stringify(cond);
                                 let navigateToState = 'app.changemanagement.cmlist';
                                 params.menuAccessMap = 'CMfrmCmProcess1130';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
+                            })
+                            .appendTo(container);
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'sfeActionItemCount',
+                "caption":      lang.SFE_ACTION_ITEM,
+                "cellTemplate": (container, options) => {
+                    container.append(options.data.sfeActionItemCount);
+                    if (options.data.sfeActionItemCount > 0) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(function () {
+                                let params = {
+                                    "loginId":           options.data.loginid,
+                                    "isActionItemQuery": true,
+                                    "isFromDashboard":   true
+                                };
+                                let navigateToState = 'app.shopfloorexecution.sfelist';
+                                params.menuAccessMap = 'SFEfrmSfeProcess822';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
@@ -2520,7 +2544,8 @@ class DashboardService {
             'rskTaskCount',
             'cmAssignedCount',
             'cmApprCount',
-            'cmTaskCount'
+            'cmTaskCount',
+            'sfeActionItemCount'
         ];
         return ara;
     }
