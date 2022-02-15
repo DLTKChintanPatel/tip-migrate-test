@@ -1,4 +1,4 @@
-// LINT_TAG C3F6663B2874E64AB0C59856523E99725A80AAF1A92C51F640BDDDF6FE03CBA8
+// LINT_TAG 7C945A06313BEA8F100C6F005B4B236D9CA0B2E05BE4C68AFE5D5E47FB191AB9
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -3773,7 +3773,7 @@ public class InspectionDAO extends BaseDAO {
         query.executeUpdate();
     }
 
-    public List<as9102DTO> getAs9102InitialData(IpFaiReportRequestDTO req, List<String> buList) {
+    public List<as9102DTO> getAs9102InitialData(IpFaiReportRequestDTO req, List<String> buList, boolean controlInspectionsAtMbu) {
         String buTimeZoneId = businessUnitDAO.getBuTimeZone(req.getBusinessUnit());
         StringBuilder sql = new StringBuilder(2048);
         sql.append("select fr.part_number,  \n");
@@ -3808,7 +3808,14 @@ public class InspectionDAO extends BaseDAO {
         sql.append("left join g_item_master prt on prt.part_number = fr.part_number and prt.BUSINESS_UNIT in ( :buList ) \n");
         sql.append("left join ac_ids usr1 on usr1.LOGINID = fr.COMPLETED_BY \n");
         sql.append("left join ac_ids usr2 on usr2.LOGINID = fr.REVIEWED_BY \n");
-        sql.append("where fr.business_unit = :busUnit \n");
+        sql.append("where fr.business_unit in ( :buList ) \n");
+        
+        if ( controlInspectionsAtMbu ) {
+            sql.append("and prt.business_unit = ( :busUnit ) \n");
+        } else {
+            sql.append("and ( :busUnit ) = ( :busUnit ) \n");
+        }
+        
         if (req.getIpsn() != null && req.getIpsn() > 0) {
             sql.append("and fr.ipsn = :ipsn \n");
         }
