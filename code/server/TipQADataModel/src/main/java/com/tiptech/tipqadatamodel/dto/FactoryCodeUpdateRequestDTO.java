@@ -1,4 +1,4 @@
-// LINT_TAG A985CD5B47ED6AE38C01B3D67F449B169404CEAB4B98307176D7BE6B4C3CD58D
+// LINT_TAG 777408B1E27734FBC21213E57EEB3A9139A7580C583F3154580C5EE6F353D5AF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.tiptech.tipqadatamodel.domain.GFactoryCode;
 
 /**
@@ -15,6 +16,8 @@ import com.tiptech.tipqadatamodel.domain.GFactoryCode;
 public class FactoryCodeUpdateRequestDTO extends BaseRequestDTO{
     private GFactoryCode factoryRecord;
     private boolean isNew;
+    @JsonProperty("isReactivating")
+    private boolean isReactivating;
 
     public GFactoryCode getFactoryRecord() {
         return factoryRecord;
@@ -30,5 +33,13 @@ public class FactoryCodeUpdateRequestDTO extends BaseRequestDTO{
 
     public void setIsNew(boolean isNew) {
         this.isNew = isNew;
+    }
+
+    public boolean isReactivating() {
+        return isReactivating;
+    }
+
+    public void setReactivating(boolean reactivating) {
+        this.isReactivating = reactivating;
     }
 }

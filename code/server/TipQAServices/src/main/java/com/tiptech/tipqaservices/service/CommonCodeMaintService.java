@@ -1,4 +1,4 @@
-// LINT_TAG DB22DE0C386E2FFA6ABB6CCD8C72E1C9422569D00FF271EE48FEED45F94EB285
+// LINT_TAG 7E0A06F7BC67407409C4CC21090A73A5AC3D48AB4738B36252B91988FD71B7AD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -436,7 +436,6 @@ import com.tiptech.tipqadatamodel.dto.InspectionLevelUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionLevelUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ItemMasterRelSegmentDTO;
 import com.tiptech.tipqadatamodel.dto.ListCommCodeRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ListFactoryCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LocCodeBinRelDTO;
 import com.tiptech.tipqadatamodel.dto.LocCodeBinRelListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LocCodeBinRelResponseDTO;
@@ -2387,21 +2386,31 @@ public class CommonCodeMaintService {
 
     public FactoryCodeUpdateResponseDTO updateSaveFactoryCode(FactoryCodeUpdateRequestDTO request) throws Exception {
         FactoryCodeUpdateResponseDTO response = new FactoryCodeUpdateResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        ListFactoryCodeRequestDTO listFactoryCodeRequestDTO = new ListFactoryCodeRequestDTO();
-        listFactoryCodeRequestDTO.setFactoryCode(request.getFactoryRecord().getFactoryCode());
-        listFactoryCodeRequestDTO.setRStatus("A");
-        List<GFactoryCode> gFactoryCodes = factoryDAO.listFactoryCodes(businessUnits, listFactoryCodeRequestDTO);
-        if(!gFactoryCodes.isEmpty() && request.isIsNew() == true) {
-            response.setMessage("DUPLICATE_FACTORY_CODE");
-        } else {
-            if(request.getFactoryRecord() != null) {
-                request.getFactoryRecord().setDateRevised(dateUtils.getCurrentUTCDate());
-                request.getFactoryRecord().setRevisedBy(userInfo.getLoginId());
+
+        if (request.isIsNew() || request.isReactivating()) {
+            String duplicateMessage = codeMaintenanceUtil.isDuplicateCodeFound(
+                    GFactoryCode.class,
+                    "factoryCode",
+                    request.getFactoryRecord().getFactoryCode(),
+                    request.getBusinessUnit(),
+                    request.isIsNew(),
+                    request.isReactivating()
+            );
+
+            if (duplicateMessage != null) {
+                response.setMessage(duplicateMessage);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
             }
-            factoryDAO.updateSaveFactoryCode(request.getFactoryRecord(), request.isIsNew());
-            response.setFactoryRecord(factoryDAO.getFactory(request.getFactoryRecord().getFactoryCode(), Arrays.asList(request.getBusinessUnit())));
         }
+
+        if(request.getFactoryRecord() != null) {
+            request.getFactoryRecord().setDateRevised(dateUtils.getCurrentUTCDate());
+            request.getFactoryRecord().setRevisedBy(userInfo.getLoginId());
+        }
+        factoryDAO.updateSaveFactoryCode(request.getFactoryRecord(), request.isIsNew());
+        response.setFactoryRecord(factoryDAO.getFactoryCode(request.getFactoryRecord().getFactoryCode(), request.getBusinessUnit()));
+        
         return response;
     }
     
