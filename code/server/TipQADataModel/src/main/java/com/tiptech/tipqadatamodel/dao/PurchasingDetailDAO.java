@@ -1,4 +1,4 @@
-// LINT_TAG 5898DF11AADE45E23DF3F8A3E69C9D843413A1F45F2CADD6E7B0EE70BE310C43
+// LINT_TAG 7E8CE7B6B6CA9DED734EB25150DAC6E526DB4B2BC1A3697A54D0DE62CBF497A0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -133,7 +133,7 @@ public class PurchasingDetailDAO extends BaseDAO {
             Set<String> suppliers = supplierSiteCodeMap.keySet();
             
             if(suppliers.size() > 0){
-                sql.append("and(");
+                sql.append(" and(");
             }
             int count = 0;
             for(String supplier : supplierSiteCodeMap.keySet()){
@@ -151,11 +151,8 @@ public class PurchasingDetailDAO extends BaseDAO {
                 if(count > 0){
                     sql.append(" OR ");
                 }
-                if(request.isManageSupplierBySiteCode()){
-                    sql.append("(RI.SUPPLIER = '").append(supplier).append("' and RI.SITE_CODE IN (").append(siteCodes).append("))");
-                }else{
-                    sql.append("(RI.SUPPLIER = '").append(supplier).append("')");
-                }
+
+                sql.append("(RI.SUPPLIER = '").append(supplier).append("' and RI.SITE_CODE IN (").append(siteCodes).append("))");
                 count++;
             }
             if(suppliers.size() > 0){

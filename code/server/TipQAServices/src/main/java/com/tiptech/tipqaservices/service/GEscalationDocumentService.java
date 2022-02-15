@@ -1,4 +1,4 @@
-// LINT_TAG F42702D393A3CCC9F1D47B666420E49AA448572B470F6966F95B4478CC2A734A
+// LINT_TAG 97DB18AC43CB52D509C47F4B7A7403584F7FA669001F682A0C6A0BAE7C81668E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,9 +6,6 @@
  */
 package com.tiptech.tipqaservices.service;
 
-import com.tiptech.tipqadatamodel.dao.*;
-import com.tiptech.tipqadatamodel.domain.*;
-import com.tiptech.tipqadatamodel.dto.*;
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -108,7 +105,7 @@ public class GEscalationDocumentService {
         if(dmTypes == null || dmTypes.isEmpty()) {
             throw new IllegalStateException(PropertyUtil.getString("NO_DOC_TYPE_DEFINED"));        
         }
-        List<DmType> dmTypeList = dmTypeDAO.getDmTypeList( request.getBusinessUnit(), dmTypes );
+        List<DmType> dmTypeList = dmTypeDAO.getDmTypeList( request.getBusinessUnit(), dmTypes, null  );
         DMTypeListResponseDTO response = new DMTypeListResponseDTO();
         response.setDmTypeList( dmTypeList );
         return response;

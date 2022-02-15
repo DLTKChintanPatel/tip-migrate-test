@@ -1,4 +1,4 @@
-// LINT_TAG D7F424C6AC2C2FFDD9F2D98C12B2EC59B47B65D6F697EF325BB9546F51215F42
+// LINT_TAG DF5E1BD6142A430FFF72E2102737038C470366CB926FA862B84E7B92464D0799
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -346,6 +346,9 @@ public class DMDocumentService {
         
 //    @Autowired
 //    private GDepartmentToAprovalsDAO gDepartmentToAprovalsDAO;
+
+    @Autowired
+    private UtilService utilService;
         
     public List<DmDocumentResultDTO> getDmDocumentList ( DMDocumentQueryRequestDTO req ) throws Exception {
         Map<String, List<String>> allowDenyMap = new HashMap<>();
@@ -469,7 +472,10 @@ public class DMDocumentService {
 
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         DMTypeListResponseDTO response = new DMTypeListResponseDTO();
-
+        List<String> viewAllowedTypeList = null;
+        if(utilService.isSupplierRestricted()){
+            viewAllowedTypeList = allowDenyMap.get("DMTypesView");
+        }
         if (request.getForDmViewerQuery()) {
             List<String> businessUnitList = new ArrayList<>();
             if (!isNullorEmpty(request.getBusinessUnit())) {
@@ -478,14 +484,14 @@ public class DMDocumentService {
                 List<GBusinessUnit> allBUs = businessUnitDAO.getAllBusinessUnitList();
                 businessUnitList = allBUs.stream().map(x -> x.getBusinessUnit()).toList();
             }
-            List<DmType> dmTypeList = dmTypeDAO.getDmTypeListForDMViewerQuery(businessUnitList, true);
+            List<DmType> dmTypeList = dmTypeDAO.getDmTypeListForDMViewerQuery(businessUnitList, true, viewAllowedTypeList);
             response.setDmTypeList(dmTypeList);
         } else {
             List<String> dmTypes = allowDenyMap.get("DMTypesCreate");
             if (dmTypes == null || dmTypes.isEmpty()) {
                 throw new IllegalStateException(PropertyUtil.getString("NO_DOCUMENT_TYPES_HAVE_BEEN_CONFIGURED_FOR_DOCUMENT_SUBMITTAL"));
             }
-            List<DmType> dmTypeList = dmTypeDAO.getDmTypeList(request.getBusinessUnit(), dmTypes);
+            List<DmType> dmTypeList = dmTypeDAO.getDmTypeList(request.getBusinessUnit(), dmTypes, viewAllowedTypeList);
             response.setDmTypeList(dmTypeList);
         }
 
@@ -2769,7 +2775,7 @@ public class DMDocumentService {
         List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         
         List<DmDocumentResultDTO> tlist = dmDocumentDAO.getDmDocumentList(buList, dmTypesToView, qOptions,
-                (isNullorEmpty(userInfo.getRestrictSupplier()) ? null: userInfo.getSuppliers()), maxplus);
+                maxplus, req.getSupplierSiteCodeMap());
         if (!tlist.isEmpty() && max > 0 && tlist.size() > max) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
@@ -2824,7 +2830,7 @@ public class DMDocumentService {
             GetDmEscalationListRequestDTO req) throws Exception, Throwable {
         GetDmEscalationListResponseDTO response = new GetDmEscalationListResponseDTO();
         List<String> businessUnitsWithMBU = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        List<DmDocument> tlist = dmDocumentDAO.getDmEscalationList(req.getDmTypeCode(), req.getDmsn(),
+        List<DmDocument> tlist = dmDocumentDAO.getDmEscalationList(req.getSupplierSiteCodeMap(),  req.getDmTypeCode(), req.getDmsn(),
                 req.getNextEscDateFrom(), req.getNextEscDateTo(), req.getDmStatusList(), businessUnitsWithMBU,
                 userInfo.getLoginId(), req.getBusinessUnit());
         

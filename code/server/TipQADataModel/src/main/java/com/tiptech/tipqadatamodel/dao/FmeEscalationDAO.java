@@ -1,4 +1,4 @@
-// LINT_TAG 98BCEA48058E28DE782C324F4BD2C444C79730C023A2D3C97D9C531DEDE2BF01
+// LINT_TAG FF5DEA9C35EEF859FC83F5388E75DE6EE9DCF0B0C4E3D7909FD706ED2B699C7E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,9 +27,12 @@ import static java.util.Objects.isNull;
 @Transactional
 public class FmeEscalationDAO extends BaseDAO {
 
-    public List<FmeType> getFmeTypeListForBU(List<String> businessUnitList){
+    public List<FmeType> getFmeTypeListForBU(List<String> businessUnitList, List<String> viewAllowedFmeTypeList){
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        if(!isNull(viewAllowedFmeTypeList) && !viewAllowedFmeTypeList.isEmpty()) {
+            conditions.add(new QueryCondition(ConditionType.IN, "type", viewAllowedFmeTypeList));
+        }
         List<FmeType> fmeTypeList = queryList(FmeType.class, conditions);
 
         return fmeTypeList;

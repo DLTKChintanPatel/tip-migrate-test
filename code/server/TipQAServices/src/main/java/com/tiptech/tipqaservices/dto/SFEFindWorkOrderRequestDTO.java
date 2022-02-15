@@ -1,4 +1,4 @@
-// LINT_TAG 516B56B4D17F0525F2BC7127DD24C4DFDD1BD36CADF95EBFB18E6938D3501141
+// LINT_TAG BE600F6A95C567239E4DB6E533B90C29B643121039957582BD23DB72932A3FFD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -59,6 +59,7 @@ public class SFEFindWorkOrderRequestDTO {
     private Long planRevision;
     private String fromScreen;
     private Long routeNumber;
+    private Map<String, List<String>> supplierSiteCodeMap;
 
     public SFEFindWorkOrderRequestDTO () {
     }

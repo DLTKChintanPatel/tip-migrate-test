@@ -1,4 +1,4 @@
-// LINT_TAG 7D3B154677588A53A59092BB9D7B6D741BB5DDA53D4B4E6B86A60245EC9C47AF
+// LINT_TAG 2F37404A7ECED9C4AC11BFFF76E1036D75AD971136ECE006EBB0AE1464E16F5B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,9 +6,6 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.CaTypeExt;
-
-import com.tiptech.tipqadatamodel.dto.CaTypeFactoryCdRelDTO;
 import com.tiptech.tipqadatamodel.domain.CaApprovals;
 import com.tiptech.tipqadatamodel.domain.CaProcessReport;
 import com.tiptech.tipqadatamodel.domain.CaType;
@@ -16,37 +13,26 @@ import com.tiptech.tipqadatamodel.domain.CaTypeCaCdRel;
 import com.tiptech.tipqadatamodel.domain.CaTypeCategoryCdRel;
 import com.tiptech.tipqadatamodel.domain.CaTypeCcCdRel;
 import com.tiptech.tipqadatamodel.domain.CaTypeDefectLocationRel;
-import com.tiptech.tipqadatamodel.domain.CaTypeFactoryCodeRel;
-import com.tiptech.tipqadatamodel.dto.CaTypeCategoryCdRelDTO;
-import com.tiptech.tipqadatamodel.domain.CaTypeHist;
+import com.tiptech.tipqadatamodel.domain.CaTypeExt;
 import com.tiptech.tipqadatamodel.domain.CaTypeExtHist;
+import com.tiptech.tipqadatamodel.domain.CaTypeFactoryCodeRel;
+import com.tiptech.tipqadatamodel.domain.CaTypeHist;
 import com.tiptech.tipqadatamodel.domain.CaTypeProcessCdRel;
 import com.tiptech.tipqadatamodel.domain.CaTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.domain.CaTypeStdLnRel;
 import com.tiptech.tipqadatamodel.domain.CaTypeTaskPlanTemplate;
 import com.tiptech.tipqadatamodel.dto.CaTypeApprGroupRelDTO;
+import com.tiptech.tipqadatamodel.dto.CaTypeCategoryCdRelDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeCauseCdRelDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeCorrectCdRelDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeDefectLocRelDTO;
+import com.tiptech.tipqadatamodel.dto.CaTypeFactoryCdRelDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeHistDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeProcessCdRelDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeStdLnRelDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeTaskPlanTempRelDTO;
 import com.tiptech.tipqadatamodel.dto.RecordIdentityInfo;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
-import static java.util.Objects.isNull;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
-
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.commons.lang3.StringUtils;
 import org.hibernate.Criteria;
@@ -61,6 +47,19 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -153,12 +152,18 @@ public class CaTypeDAO extends BaseDAO {
     }
     
     public List<CaType> getCaTypeList(String type, List<String> businessUnitList) {
+        return getCaTypeList(type, businessUnitList, null);
+    }
+    public List<CaType> getCaTypeList(String type, List<String> businessUnitList, List<String> viewAllowedCaTypeList) {
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(CaType.class);
         ca.add(Restrictions.in("businessUnit", businessUnitList));
         ca.addOrder(Order.asc("typeOrder"));
         if(!isNullorEmpty(type)) {
             ca.add(Restrictions.like("type", type));
+        }
+        if(!isNull(viewAllowedCaTypeList) && !viewAllowedCaTypeList.isEmpty()) {
+            ca.add(Restrictions.in("type", viewAllowedCaTypeList));
         }
         List<CaType> caTypes = (List<CaType>)ca.list();
         List<CaType> response = new ArrayList<>();
@@ -169,6 +174,10 @@ public class CaTypeDAO extends BaseDAO {
     }
     
     public List<CaType> getCaTypeListUsingRisk(String type, List<String> businessUnitList, String riskAssesment) {
+        return getCaTypeListUsingRisk (type, businessUnitList, riskAssesment, null);
+    }
+    public List<CaType> getCaTypeListUsingRisk(String type, List<String> businessUnitList, String riskAssesment,
+                                               List<String> viewAllowedCaTypeList) {
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(CaType.class);
         ca.add(Restrictions.in("businessUnit", businessUnitList));
@@ -176,6 +185,9 @@ public class CaTypeDAO extends BaseDAO {
             ca.add(Restrictions.like("type", type));
         }
         ca.add(Restrictions.eq("useRiskAssessment", riskAssesment));
+        if(!isNull(viewAllowedCaTypeList) && !viewAllowedCaTypeList.isEmpty()) {
+            ca.add(Restrictions.in("type", viewAllowedCaTypeList));
+        }
         List<CaType> caTypes = (List<CaType>)ca.list();
         List<CaType> response = new ArrayList<>();
         if(caTypes != null && !caTypes.isEmpty()) {
@@ -257,7 +269,7 @@ public class CaTypeDAO extends BaseDAO {
         }
     }
     
-    public List<CaTypeHist> getCaTypeHistList(String type, List<String> businessUnitList) {
+    public List<CaTypeHist> getCaTypeHistList(String type, List<String> businessUnitList,  List<String> viewAllowedCaTypeList) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<CaTypeHist> criteria = builder.createQuery(CaTypeHist.class);
@@ -267,6 +279,9 @@ public class CaTypeDAO extends BaseDAO {
         final List<Predicate> predicates = new ArrayList<>(2);
         if(!isNull(type) && !type.isEmpty()) {
             predicates.add(builder.equal(root.get("type"), type));
+        }
+        if(!isNull(viewAllowedCaTypeList) && !viewAllowedCaTypeList.isEmpty()) {
+            predicates.add(builder.in(root.get("type")).value(viewAllowedCaTypeList));
         }
 
         if (businessUnitList != null && !businessUnitList.isEmpty()) {

@@ -1,4 +1,4 @@
-// LINT_TAG 3EB4A6EBE261EFC45EDE90E7F5B00813899976C69591B338D82021D170736FC3
+// LINT_TAG 677B340FFCD3EE4552DC82B07E79508DC95590B41250FBCFA3ADB7CF98650FAB
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -848,7 +848,7 @@ public class RiskManagementService extends BaseDAO {
         RskListForEscResponseDTO response = new RskListForEscResponseDTO();
         List<String> buList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         if(request.getSelectedRSKType() == null || request.getSelectedRSKType().isEmpty()) {
-            List<RskType> types = rskEscalationDAO.getRskTypeListForBU(buList);
+            List<RskType> types = rskEscalationDAO.getRskTypeListForBU(buList, null);
             List<String> typeList = new ArrayList<>();
             for (RskType item : types) {
                 typeList.add(item.getType());
@@ -864,7 +864,11 @@ public class RiskManagementService extends BaseDAO {
     public RskTypeListResponseDTO getRskTypeListForEscRsk(BaseRequestDTO request) {
         RskTypeListResponseDTO responseDTO = new RskTypeListResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        responseDTO.setRskTypeList(rskEscalationDAO.getRskTypeListForBU(businessUnitList));
+        List<String> viewAllowedTypeList = null;
+        if(utilService.isSupplierRestricted()){
+            viewAllowedTypeList = utilService.getViewAllowedTypeList("RSKTypesView");
+        }
+        responseDTO.setRskTypeList(rskEscalationDAO.getRskTypeListForBU(businessUnitList, viewAllowedTypeList));
         return responseDTO;
     }
 

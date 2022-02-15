@@ -1,4 +1,4 @@
-// LINT_TAG 57B969B5A71E2E997B50E09265F1DE20CA7D86AF6717F6C6CE5063CB48C28EB6
+// LINT_TAG FB352C8CC063D52651574A07096311D6F2A785B4292596F7F739B7087EF9E86
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormReceiverRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ReceivingInspectionAttachmentReportDTO;
 import com.tiptech.tipqadatamodel.dto.ReceivingInspectionNonconformanceInformationReportDTO;
 import com.tiptech.tipqadatamodel.dto.ReceivingInspectionPurchasingDetailReportDTO;
@@ -63,7 +64,8 @@ public class RiRecordDAO extends BaseDAO{
     @Autowired
     private SessionFactory sessionFactory;
     
-    public  List<RiRecordListDTO> querySiRecords(List<String> suppliers, String businessUnit, String masterBusinessUnit, QueryOptionsDTO qOptions) {
+    public  List<RiRecordListDTO> querySiRecords(QueryRequestDTO request, String businessUnit, String masterBusinessUnit,
+                                                 QueryOptionsDTO qOptions) {
         List<RiRecordListDTO> siRecords = new ArrayList<>();
         
         List<SelectDTO> selects = qOptions.getSelects();
@@ -147,9 +149,8 @@ public class RiRecordDAO extends BaseDAO{
         sb.append("WHERE RI_RECORD.BUSINESS_UNIT = :busUnit \n");
         sb.append("AND RI_RECORD.INSP_ORIGIN = 'S' \n");
         sb.append("AND RI_RECORD.R_STATUS = 'A' \n");
-        if ((suppliers != null) && !suppliers.isEmpty()){
-            sb.append("AND RI_RECORD.SUPPLIER in (:supplier) \n");
-        }
+        sb.append(utilDAO.getSupplierRestrictSQL(request.getSupplierSiteCodeMap(), "RI_RECORD", "SUPPLIER", "SITE_CODE"));
+
         for ( String crit : qOptions.getCriteria() ) {
             sb.append(crit);
             sb.append("\n");
@@ -160,9 +161,7 @@ public class RiRecordDAO extends BaseDAO{
         // set parameters
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
-        if ((suppliers != null) && !suppliers.isEmpty()){
-          query.setParameterList("supplier", suppliers);
-        }
+
         query.setParameter("busUnit", businessUnit);
         query.setParameterList("buList", buList);
         Map<String, List> vars = qOptions.getLists();
