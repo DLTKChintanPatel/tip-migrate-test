@@ -1,4 +1,4 @@
-// LINT_TAG 9D6AD4492A93CA7A509D33C8B0A355882E20498EAA5225E7A7A60AF33C2115F0
+// LINT_TAG FD1D6873B5A2AD8B7D0F047A0CB2166B8C0743B0925935A6ADF4B15ACBC90FD
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -154,12 +154,21 @@ class ReassigneeFindFormController {
             "commodityCode":                   this.assigneeFindForm.commodityCode,
             "title":                           this.assigneeFindForm.title,
             "endUsePartNum":                   this.assigneeFindForm.endUsePartNum,
+            "siteCode":                        this.assigneeFindForm.siteCode,
+            "supplier":                        this.assigneeFindForm.supplier,
+            "includeInternalContact":          this.assigneeFindForm.includeInternalContact,
+            "supplierSiteCodeMap":             this.userData.supplierSiteCodeMap
         };
         this.dataService.findAssigneeList(params).then(data => {
             if (data.data.message) {
                 this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.assigneeListGridData = data.data.assigneeRecordList;
+                if ((!this.assigneeListGridData || this.assigneeListGridData.length == 0) && this.forceCloseOperationWhenNoData) {
+                    angular.element('#findAssigneeModel').modal('hide');
+                    this.messageDialogBoxService.show(this.vari[0].NO_CONTACT_FOR_REASSIGN, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return;
+                }
                 if (fromModuleScreen == "LOGIN_ID" || this.searchBy === 'person' ) {
                     this.assigneeListGridData = this.assigneeListGridData.filter(function (row) {
                         return row.loginId ? true : false;
@@ -1046,7 +1055,7 @@ export function openReassignModal(parentType, pageScope, fromModule, showCCLogin
     }
 }
 
-export function openPersonApprovalGroupModal(pageScope, fromModule, approvalOnly, selectionModeMultiple) {
+export function openPersonApprovalGroupModal(pageScope, fromModule, approvalOnly, selectionModeMultiple, supplierRestObj) {
     parentScope = pageScope;
     fromModuleScreen = fromModule;
     isApproval = true;
@@ -1070,8 +1079,16 @@ export function openPersonApprovalGroupModal(pageScope, fromModule, approvalOnly
         funcModule = fromModule.substring(3, fromModule.length);
     }
     thisScope.searchBy = "person";
+    thisScope.forceCloseOperationWhenNoData = false;
+    thisScope.personOnlyFindForm =  parentScope.userData.restrictSupplier ? true : false;
     thisScope.hideSearchOn = false;
     viewApprovalGroupOnly = approvalOnly;
+    if (supplierRestObj) {
+        thisScope.assigneeFindForm.supplier = supplierRestObj.supplier;
+        thisScope.assigneeFindForm.siteCode = supplierRestObj.siteCode;
+        thisScope.assigneeFindForm.includeInternalContact = supplierRestObj.includeInternalContact;
+        thisScope.forceCloseOperationWhenNoData = supplierRestObj.forceCloseOperationWhenNoData;
+    }
     if (approvalOnly) {
         timeout(()=>{
             thisScope.searchBy = "apprGroup";

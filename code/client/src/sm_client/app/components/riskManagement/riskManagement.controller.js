@@ -1,4 +1,4 @@
-// LINT_TAG C78A076A527F3F96EF708F9C7AEDF80EC8039CE092C9D0BE0F40482BAAD56A13
+// LINT_TAG CF71E5418DAFE6AAB70CD42C6891BDCA4ACC10E9A894B483D3D5705A01111CBD
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -552,7 +552,10 @@ class RiskManagementController extends ComponentController {
             "rsksn":                  this.domain.getRskRecord().rsksn,
             "allowSubscribeOwnLogin": this.domain.rskPwadmin.allowSubscribeOwnLogin,
             "allowSubscribeAllLogin": this.domain.rskPwadmin.allowSubscribeAllLogin,
-            "userHasEditAccess":      this.domain.userHasEditAccess
+            "userHasEditAccess":      this.domain.userHasEditAccess,
+            "supplier":               this.domain.getRskRecord().rskSupplier,
+            "siteCode":               this.domain.getRskRecord().siteCode,
+            "supplierRestricted":     this.domain.supplierRestObj.supplierRestricted
         };
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             openRskSubscriptionPrompt(params);
@@ -1340,7 +1343,8 @@ class RiskManagementController extends ComponentController {
                 this.handleProcessValidationErrors(data.message);
             } else if (data.approvalOrLoginIdRequired) {
                 this.nextTaskAfterApprovalGroupFindFormClickOk = "PROCESS";
-                openPersonApprovalGroupModal(this, "SINGLE_LOGIN_OR_APPROVAL_GROUP", false, false);
+                let supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.domain.getRskRecord().rskSupplier, this.domain.getRskRecord().siteCode, self.domain.supplierRestrictionObj.supplierRestricted, true, true);
+                openPersonApprovalGroupModal( this, "SINGLE_LOGIN_OR_APPROVAL_GROUP", false, false, supplierRestObj);
             } else if (data.message) {
                 this.showWarningMessage(data.message);
             } else {

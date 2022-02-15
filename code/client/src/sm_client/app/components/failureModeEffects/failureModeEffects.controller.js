@@ -1,4 +1,4 @@
-// LINT_TAG 531948AC886638CB3C5555C6241CBE2344F36B1291EAA39B7067953AF320903B
+// LINT_TAG 20E589FCD2420D29271A85DDBF814CB29988FD4B41AE405B2EF3631F13EFF15A
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -569,7 +569,10 @@ class FailureModeEffectsController extends ComponentController {
         let params = {
             "fmesn":                  this.domain.getFmeRecord().fmesn,
             "allowSubscribeOwnLogin": this.domain.fmePwadmin.allowSubscribeOwnLogin,
-            "allowSubscribeAllLogin": this.domain.fmePwadmin.allowSubscribeAllLogin
+            "allowSubscribeAllLogin": this.domain.fmePwadmin.allowSubscribeAllLogin,
+            "supplier":               this.domain.getFmeRecord().fmeSupplier,
+            "siteCode":               this.domain.getFmeRecord().siteCode,
+            "supplierRestricted":     this.domain.supplierRestObj.supplierRestricted
         };
         this.timeout(() => { //Timeout will push the execution until find form is loaded in DOM
             openFmeSubscriptionPrompt(params);
@@ -1374,7 +1377,8 @@ class FailureModeEffectsController extends ComponentController {
                     });
                 } else if (data.approvalOrLoginIdRequired) {
                     this.nextTaskAfterApprovalGroupFindFormClickOk = "PROCESS";
-                    openPersonApprovalGroupModal(this, "SINGLE_LOGIN_OR_APPROVAL_GROUP", false, false);
+                    let supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.domain.getFmeRecord().fmeSupplier, this.domain.getFmeRecord().siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
+                    openPersonApprovalGroupModal( this, "SINGLE_LOGIN_OR_APPROVAL_GROUP", false, false, supplierRestObj);
                 } else if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {

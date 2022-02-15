@@ -1,4 +1,4 @@
-// LINT_TAG 7905558EA9B7AB0E2556785B7CF4AB2A59CEC2790E5F2E80B6D083F4A611E446
+// LINT_TAG F4EE65436280C7BED3E44CC957F0184B38DF11A4F66C5949187C9021133C3570
 import * as dx from 'DevExpress/dist/js/dx.all';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2042,7 +2042,8 @@ class CorrectiveActionController extends ComponentController {
             setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                 this.loginIdRowIndex = rowIndex;
                 angular.element('#loginIdQuery').modal('show');
-                openLoginIdFindForm(this);
+                let supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.domain.caData.caResults.caSupplier, this.domain.caData.caResults.siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
+                openLoginIdFindForm(this, false, supplierRestObj);
             }, 0);
         }
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 99A80E541EE0D75593C7CB45139D469AC83BC35488156B6C123F926D423BC807
+// LINT_TAG 8F8294F394D1BCA8332A8589B4BD7DE5223C1D39695018EB432D93C06600C5C0
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -47,9 +47,10 @@ class ModelNumberFindFormController {
 
         this.modelNumberListGridData = [];
         let params = {
-            "modelNumber":  this.findForm.modelNumber,
-            "modelDesc":    this.findForm.modelDesc,
-            "businessUnit": this.userData.businessUnit
+            "modelNumber":         this.findForm.modelNumber,
+            "modelDesc":           this.findForm.modelDesc,
+            "businessUnit":        this.userData.businessUnit,
+            "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
         };
 
         this.dataService.findModelNumberList(params).then(data =>{

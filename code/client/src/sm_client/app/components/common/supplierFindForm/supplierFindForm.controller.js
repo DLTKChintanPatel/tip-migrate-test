@@ -1,4 +1,4 @@
-// LINT_TAG 5B3EBE484B5B64D6BD8DFE5C1BDAA8EE38C8BF0AD65E51873AF2B099A9C7F775
+// LINT_TAG 2251E9345CB6EB3A46AE75A61D712D4085C17F6FD427D61E1AB2FA7D295BB14B
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -224,6 +224,24 @@ class SupplierFindFormController extends ComponentController {
         this.findForm = {};
         this.supplierRowData = {};
     }
+
+    getSupplierInfo() {
+        let supplierDetails = {};
+        supplierDetails.singleSupplier = !this.doesMultipleSupplierExist();
+        if (supplierDetails.singleSupplier) {
+            supplierDetails.supplier = this.userData.suppliers[0];
+            supplierDetails.siteCode = this.userData.supplierSiteCodeMap[this.userData.suppliers[0]][0];
+        }
+        return supplierDetails;
+    }
+
+    doesMultipleSupplierExist() {
+        if (!this.userData.suppliers || this.userData.suppliers.length == 0) {
+            return false;
+        }
+        return this.userData.suppliers.length > 1 ? true :
+            (this.userData.supplierSiteCodeMap[this.userData.suppliers[0]].length > 1 ? true : false);
+    }
 }
 
 export function openSupplierFindForm(pageScope, params, multi, siteReturn) {
@@ -233,6 +251,7 @@ export function openSupplierFindForm(pageScope, params, multi, siteReturn) {
     currentScope.siteReturn = siteReturn;
     currentScope.findForm.mfgOnly = undefined;
     currentScope.mfgReadOnly = false;
+    currentScope.readOnlySupplierAndSite = false;
     if (params && params.mfgOnly) {
         currentScope.findForm.mfgOnly = true;
         currentScope.mfgReadOnly = true;
@@ -241,6 +260,15 @@ export function openSupplierFindForm(pageScope, params, multi, siteReturn) {
         currentScope.findForm.supplier = params.supplierId;
         currentScope.findSuppliers();
     }
+    if (pageScope.userData.restrictSupplier) {
+        let supplierDetails = currentScope.getSupplierInfo();
+        if (supplierDetails.singleSupplier) {
+            currentScope.readOnlySupplierAndSite = true;
+            currentScope.findForm.supplier = supplierDetails.supplier;
+            currentScope.findForm.siteCode = supplierDetails.siteCode;
+        }
+    }
+
     // console.log(parentScope.getMultiPartObjectFromThis(fieldName));
 }
 

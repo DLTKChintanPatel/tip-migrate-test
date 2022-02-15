@@ -1,4 +1,4 @@
-// LINT_TAG DEEB5954FD1B9AAA921AEAF1E8747CA1B2483FE417A1C4B43E0C9A68CA6454C2
+// LINT_TAG D99553F945A524CB126F2804F8B805B0AE17E12A0DE82E4A732DDA83FFC7EDBD
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -547,7 +547,10 @@ class AdvProductQualityController extends ComponentController {
         let params = {
             "apqsn":                  this.domain.getApqRecord().apqsn,
             "allowSubscribeOwnLogin": this.domain.apqPwadmin.allowSubscribeOwnLogin,
-            "allowSubscribeAllLogin": this.domain.apqPwadmin.allowSubscribeAllLogin
+            "allowSubscribeAllLogin": this.domain.apqPwadmin.allowSubscribeAllLogin,
+            "supplier":               this.domain.getApqRecord().apqSupplier,
+            "siteCode":               this.domain.getApqRecord().siteCode,
+            "supplierRestricted":     this.domain.supplierRestObj.supplierRestricted
         };
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             openApqSubscriptionPrompt(params);
@@ -1337,7 +1340,8 @@ class AdvProductQualityController extends ComponentController {
                     this.handleProcessValidationErrors(data.message);
                 } else if (data.approvalOrLoginIdRequired) {
                     this.nextTaskAfterApprovalGroupFindFormClickOk = "PROCESS";
-                    openPersonApprovalGroupModal(this, "SINGLE_LOGIN_OR_APPROVAL_GROUP", false, false);
+                    let supplierRestObj = self.getRestrictSupplierParamInfoObj(this, this.domain.getApqRecord().apqSupplier, this.domain.getApqRecord().siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
+                    openPersonApprovalGroupModal( this, "SINGLE_LOGIN_OR_APPROVAL_GROUP", false, false, supplierRestObj);
                 } else if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
