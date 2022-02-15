@@ -1,4 +1,4 @@
-// LINT_TAG 799EE67C5675A62BBF870FFD8B9EBB82428EEADDA8E5341C5BEA9B06591EDF95
+// LINT_TAG 5D0D5E091ED884AB93620B0893B850CDB8626A5FE3580B18FE70E5F719B264F8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7926,27 +7926,39 @@ public class CommonCodeMaintService {
         );
         return response;
     }
-
-    public EndUsePartModelUpdateResponseDTO updateSaveEndUsePartModel(EndUsePartModelUpdateRequestDTO request) {
+    
+    public EndUsePartModelUpdateResponseDTO updateSaveEndUsePartModel(EndUsePartModelUpdateRequestDTO request) throws Exception {
         EndUsePartModelUpdateResponseDTO response = new EndUsePartModelUpdateResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         GModelNumber gModelNumber;
-        List<GModelNumber> gModelNumbers = gModelNumberDAO.getModelNumberByModelNumberList(businessUnitList,
-                request.getEndUsePartModel().getModelNumber());
-        if (!gModelNumbers.isEmpty() && request.isIsNew()) {
-            response.setMessage("DUPLICATE_END_USE_PART_MODEL");
-        } else {
-            gModelNumber = request.getEndUsePartModel();
-            if (request.isCommentEdited()) {
-                gModelNumber.setModelNumberMtsn(
-                        memoService.saveMemo("G", gModelNumber.getBusinessUnit(), request.getCommentText(), gModelNumber.getModelNumberMtsn())
-                );
+
+        if (request.isIsNew() || request.isReactivating()) {
+            String duplicateMessage = codeMaintenanceUtil.isDuplicateCodeFound(
+                    GModelNumber.class,
+                    "modelNumber",
+                    request.getEndUsePartModel().getModelNumber(),
+                    request.getBusinessUnit(),
+                    request.isIsNew(),
+                    request.isReactivating()
+            );
+
+            if (duplicateMessage != null) {
+                response.setMessage(duplicateMessage);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
             }
-            gModelNumber.setRevisedBy(userInfo.getLoginId());
-            gModelNumber.setDateRevised(dateUtils.getCurrentUTCDate());
-            gModelNumberDAO.saveOrUpdateModelNumberRecord(gModelNumber, request.isIsNew());
-            response.setEndUsePartModel(gModelNumber);
         }
+        
+        gModelNumber = request.getEndUsePartModel();
+        if (request.isCommentEdited()) {
+            gModelNumber.setModelNumberMtsn(
+                    memoService.saveMemo("G", gModelNumber.getBusinessUnit(), request.getCommentText(), gModelNumber.getModelNumberMtsn())
+            );
+        }
+        gModelNumber.setRevisedBy(userInfo.getLoginId());
+        gModelNumber.setDateRevised(dateUtils.getCurrentUTCDate());
+        gModelNumberDAO.saveOrUpdateModelNumberRecord(gModelNumber, request.isIsNew());
+        response.setEndUsePartModel(gModelNumber);
+        
         return response;
     }
 
@@ -7958,7 +7970,7 @@ public class CommonCodeMaintService {
         if(request.isUpdateRelation()) {
             relation = gModelNumberDAO.getGModelToLoginRel(request.getGModelToLoginidRelPk());
         } else {
-            relation = gModelNumberDAO.getGModelToLoginRelByModelNumberAndLoginId(request.getModelNumber(), request.getLoginId(), businessUnits);
+            relation = gModelNumberDAO.getGModelToLoginRelByModelNumberAndLoginId(request.getModelNumber(), request.getLoginId(), Arrays.asList(request.getBusinessUnit()));
         }
         if(relation != null && request.isNewRelation() == true) {
             response.setMessage("DUPLICATE_LOGIN_ID_RELATION");
@@ -7976,7 +7988,7 @@ public class CommonCodeMaintService {
             relation.setBusinessUnit(request.getBusinessUnit());
             relation.setEmailRecipient(request.getEmailRecipient());
             gModelNumberDAO.saveOrUpdate(relation);
-            response.setRelation(gModelNumberDAO.getGModelToLoginIdRelation(request.getModelNumber(), request.getLoginId(), businessUnits));
+            response.setRelation(gModelNumberDAO.getGModelToLoginIdRelation(request.getModelNumber(), request.getLoginId(), Arrays.asList(request.getBusinessUnit())));
         }
         return response;
     }
@@ -7986,7 +7998,7 @@ public class CommonCodeMaintService {
         endUsePartModelLoginIdRelations.setRelationList(
                 gModelNumberDAO.getGModelToLoginIdRelationList(
                         req.getModelNumber(),
-                        businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit())));
+                        Arrays.asList(req.getBusinessUnit())));
         return endUsePartModelLoginIdRelations;
 
     }
