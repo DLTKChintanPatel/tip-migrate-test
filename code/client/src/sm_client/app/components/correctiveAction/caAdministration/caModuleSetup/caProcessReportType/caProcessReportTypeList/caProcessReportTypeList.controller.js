@@ -35,6 +35,9 @@ class CaProcessReportTypeListController extends CaProcessReportTypeController {
             let params = {
                 "businessUnit": this.userData.businessUnit
             };
+            if(this.showChildBUCheckBox()) {
+                params.queryLbu = true;
+            }
             this.caProcessReportTypeListService.getCaProcessReportList(params).then(data => {
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

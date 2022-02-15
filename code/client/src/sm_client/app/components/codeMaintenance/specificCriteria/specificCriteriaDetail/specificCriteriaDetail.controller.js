@@ -1,4 +1,4 @@
-// LINT_TAG 6E2E7C94AD17C15C7B87BEB7877C209A56DA673F5250DCF513067C9D156C120
+// LINT_TAG C53986F8D4061DC0D81D0DE7701C0CF177C04773F377671E1106958521F92E05
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -447,7 +447,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
 
     enableDisableMeasurmentReq () {
         this.measurementReqDisable = this.critRecord.measurementType == 'A';
-        this.critRecord.measurementReq = this.critRecord.measurementType == 'A' ? "F" : this.critRecord.measurementType;
+        this.critRecord.measurementReq = this.critRecord.measurementType == 'A' ? "F" : this.critRecord.measurementReq;
         this.defaultPreloadDataCaptureInfo();
         this.dataChanged();
     }

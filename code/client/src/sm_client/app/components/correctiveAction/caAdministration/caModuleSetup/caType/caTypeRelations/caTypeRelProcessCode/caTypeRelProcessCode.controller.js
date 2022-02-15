@@ -1,4 +1,4 @@
-// LINT_TAG 5AE9E9FF2F4B959FF30C03D6EDC20E57D152A0BF60E70D670E189F6B1241CBE5
+// LINT_TAG 6A8ECE90FBABB081DB26E17715FB26D83169A47C116E0B43BB8C05CE99C02C8B
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -45,7 +45,7 @@ class CaTypeRelProcessCodeController extends CaTypeController {
 
     setEditingAccess() {
         if (this.userData.menuAccessMap.CAtsProcessCodeRelations182 && this.userData.menuAccessMap.CAtsProcessCodeRelations182.accessType == 'E') {
-            if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit) {
+            if (this.domain.currentSelectedRecord) {
                 this.relationIsScreenReadOnly = this.domain.showHistory;
             } else {
                 this.relationIsScreenReadOnly = true;
@@ -60,7 +60,7 @@ class CaTypeRelProcessCodeController extends CaTypeController {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
             let params = {
                 "type":         this.domain.currentSelectedRecord.type,
-                "businessUnit": this.domain.currentSelectedRecord.businessUnit
+                "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit
             };
 
             this.caTypeRelProcessCodeService.getCaTypeProcessCdRelList(params).then(data => {
