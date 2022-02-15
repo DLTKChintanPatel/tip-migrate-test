@@ -1,4 +1,4 @@
-// LINT_TAG 4DA12973BC45C4451830B1F154DA847D2A3780F154654AC4CF68863A8B1BAEB8
+// LINT_TAG BDD3C5BECEF4F3D7768243CE80045342CEC6E4D821B9BC44EFE50A272013DFAD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -154,7 +154,7 @@ public class DMCategoryDAO extends BaseDAO {
         return dmCategoryRecord;
     }
 
-    public BaseDTO deleteOrReactivateDmCategory(long dmCategoryPk, Date dateRevised, String revisedBy, String rStatus, String businessUnit){
+    public BaseDTO deleteOrReactivateDmCategory(long dmCategoryPk, Date dateRevised, String revisedBy){
         BaseDTO response = new BaseDTO();
         Session session = sessionFactory.getCurrentSession();
 
@@ -163,8 +163,6 @@ public class DMCategoryDAO extends BaseDAO {
         Root<DmCategory> root = criteria.from(DmCategory.class);
         final List<Predicate> predicates = new ArrayList<>(2);
         predicates.add(builder.equal(root.get("dmCategoryPk"), dmCategoryPk));
-        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
-        predicates.add(builder.equal(root.get("RStatus"), rStatus));
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
 
         List<DmCategory> recordList = session.createQuery(criteria).getResultList();

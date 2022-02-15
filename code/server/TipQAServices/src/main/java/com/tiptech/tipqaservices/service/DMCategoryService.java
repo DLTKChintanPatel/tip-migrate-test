@@ -1,4 +1,4 @@
-// LINT_TAG 52679353FF36DCC75849B3BBE54FEB047FCA8FB76FE70DC9AF4BF8D98980650D
+// LINT_TAG 70CFC4F2E53769F918CAB52E0603F5E3FACCD91D6DBEC80815C3AD91FBA3C6A1
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -119,7 +119,7 @@ public class DMCategoryService {
             }
         }
         return dmCategoryDAO.deleteOrReactivateDmCategory(request.getDmCategory().getDmCategoryPk(), dateUtils.getCurrentUTCDate(),
-                userInfo.getLoginId(), request.getDmCategory().getRStatus() , request.getDmCategory().getBusinessUnit());
+                userInfo.getLoginId());
     }
 
     public DmCategoryUpdateResponseDTO updateDMCategory(DMCategoryUpdateRequestDTO request) throws Throwable {
