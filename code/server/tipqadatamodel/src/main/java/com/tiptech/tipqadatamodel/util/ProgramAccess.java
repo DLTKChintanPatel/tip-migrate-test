@@ -49,6 +49,7 @@ public class ProgramAccess {
         StringBuilder programSelect = new StringBuilder(1024);
         StringBuilder programRelSelect = new StringBuilder(1024);;
         String isNotIn = "";
+        String nullAllow = "";
         StringBuilder result = new StringBuilder(1024);
 
 
@@ -58,6 +59,7 @@ public class ProgramAccess {
 
         if ("D".equals(programAccessType)) {
             isNotIn = " NOT";
+            nullAllow = " OR (" + programField + " IS NULL)";
         }
 
         result.append("AND (").append(programSelect).append(isNotIn).append(" IN (SELECT ").append(programRelSelect);
@@ -69,6 +71,7 @@ public class ProgramAccess {
             result.append(":loginId AND BUSINESS_UNIT = :businessUnit)");
         }
 
+        result.append(nullAllow);
         result.append(")");
 
         return result.toString();
