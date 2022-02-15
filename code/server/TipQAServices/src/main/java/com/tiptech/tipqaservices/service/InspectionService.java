@@ -1,4 +1,4 @@
-// LINT_TAG FF6C20E6CC64FA15523EE40D83F29CEBA7EA506201342D1704E8EADAC4B88969
+// LINT_TAG 396B777B72CCB4E292D86257A5D3F97BF4BF601F215519794C96F77433088584
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -7631,7 +7631,7 @@ public class InspectionService {
 
     public ReportResponseDTO getFaiReport(IpFaiReportRequestDTO req) throws Exception {
         GBusinessUnit bu = businessUnitDAO.getGBusinessUnit( req.getBusinessUnit() );
-        boolean controlInspectionsAtMbu = bu.getBuIsMasterBu().equals("T") && bu.getControlInspectionsAtMbu().equals("T");
+        boolean controlInspectionsAtMbu = "T".equals(bu.getBuIsMasterBu()) && "T".equals(bu.getControlInspectionsAtMbu());
         List<String> buList;
         if ( controlInspectionsAtMbu ) {
             buList = businessUnitService.getChildrenOrParentBusinessUnits( req.getBusinessUnit() );
