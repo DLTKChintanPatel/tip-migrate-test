@@ -1,4 +1,4 @@
-// LINT_TAG 234448A153BA50E566B3FBBA52FD1CD355F75F72D156CB38C59EFBF9DDFC2108
+// LINT_TAG 52679353FF36DCC75849B3BBE54FEB047FCA8FB76FE70DC9AF4BF8D98980650D
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -24,6 +24,7 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.DMCategoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.DMCategoryRequestDTO;
 import com.tiptech.tipqaservices.dto.DmCatToApprovalsRequestDTO;
+import com.tiptech.tipqaservices.util.CodeMaintenanceUtil;
 import org.apache.maven.shared.utils.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -71,6 +72,9 @@ public class DMCategoryService {
     @Autowired
     private GApprGroupsToLoginRelDAO gApprGroupsToLoginRelDAO;
 
+    @Autowired
+    private CodeMaintenanceUtil codeMaintenanceUtil;
+
     //#DM CATEGORY CRUDE
     public DMCategoryListResponseDTO getDmCategory(DMCategoryRequestDTO req) {
         DMCategoryListResponseDTO response = new DMCategoryListResponseDTO();
@@ -104,8 +108,18 @@ public class DMCategoryService {
     }
 
     public BaseDTO deleteOrReactivateDmCategory(DmCategoryDeleteOrReactivateRequestDTO request) throws Exception{
-
-        return dmCategoryDAO.deleteOrReactivateDmCategory(request.getDmCategoryPk(), dateUtils.getCurrentUTCDate(), userInfo.getLoginId());
+        BaseDTO response = new BaseDTO();
+        if (request.isIsReactivating()) {
+            String duplicateCodeFoundMessage = codeMaintenanceUtil.isDuplicateCodeFound(DmCategory.class, "dmCategory",
+                    request.getDmCategory().getDmCategory(), request.getBusinessUnit(), request.isIsNew(), request.isIsReactivating());
+            if (!StringHelper.isNullorEmpty(duplicateCodeFoundMessage)) {
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                response.setMessage(duplicateCodeFoundMessage);
+                return response;
+            }
+        }
+        return dmCategoryDAO.deleteOrReactivateDmCategory(request.getDmCategory().getDmCategoryPk(), dateUtils.getCurrentUTCDate(),
+                userInfo.getLoginId(), request.getDmCategory().getRStatus() , request.getDmCategory().getBusinessUnit());
     }
 
     public DmCategoryUpdateResponseDTO updateDMCategory(DMCategoryUpdateRequestDTO request) throws Throwable {
@@ -128,16 +142,13 @@ public class DMCategoryService {
 
         //Prevent duplicate on new
         if (request.isIsNew()) {
-            //Check for duplicate
-            List<DmCategory> dmCategoryRecored = dmCategoryDAO.getDmCategoryList(
-                    businessUnits,
-                    dmCategory.getDmCategory());
-
-            if (dmCategoryRecored != null && !dmCategoryRecored.isEmpty() && request.isIsNew()) {
-                response.setMessage("DUPLICATE_RECORD_EXIST");
-                return response;
-            }
-
+                String duplicateCodeFoundMessage = codeMaintenanceUtil.isDuplicateCodeFound(DmCategory.class, "dmCategory",
+                        request.getDmCategory().getDmCategory(), request.getBusinessUnit(), request.isIsNew(), request.isIsReactivating());
+                if (!StringHelper.isNullorEmpty(duplicateCodeFoundMessage)) {
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                    response.setMessage(duplicateCodeFoundMessage);
+                    return response;
+                }
             dmCategory.setRStatus(rstat);
         }
 
