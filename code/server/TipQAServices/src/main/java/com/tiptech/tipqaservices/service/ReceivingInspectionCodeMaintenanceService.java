@@ -1,4 +1,4 @@
-// LINT_TAG 914724A9D3F4630F6CD583A939267C2F4FCCF0148B4283190141269BCE97A07
+// LINT_TAG 29EB6827EBC9E2111A7A0F6BF43153C5DAABB83CB246EC0817C4226BDB8FEFF1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2091,7 +2091,9 @@ public class ReceivingInspectionCodeMaintenanceService {
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, scheduleDataSource);
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, receiverNu + "_"+ risn+ ".pdf");
+        String fileName = receiverNu + "_" + risn;
+        fileName = reportService.removeSpecialCharacters(fileName);
+        reportService.exportToPdf(jasperPrint, response, fileName + ".pdf");
 
         return response;
 

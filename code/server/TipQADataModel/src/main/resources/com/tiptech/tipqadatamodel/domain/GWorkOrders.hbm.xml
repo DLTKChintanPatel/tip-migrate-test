@@ -283,6 +283,16 @@
         <property name="csInvtAbbrv" type="string">
             <column name="CS_INVT_ABBRV" length="20"/>
         </property>
+        <property name="approvalMtsn" type="java.lang.Long">
+            <column name="APPROVAL_MTSN" precision="10" scale="0">
+                <comment>Stores the mapping to Comments in Work Order Approval.</comment>
+            </column>
+        </property>
+        <property name="attachGrpAppr" type="java.lang.Long">
+            <column name="ATTACH_GRP_APPR" precision="10" scale="0">
+                <comment>Stores the mapping to attachment files in Work Order Approval.</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>
