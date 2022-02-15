@@ -1,9 +1,9 @@
-// LINT_TAG BF67202B2ACC31510CB03B5C386AED785FCFCB90F48185E4428D8569B71B8A1D
+// LINT_TAG 8BCAD7F7C7BFAE2E388B187AD36D47FCFE53EE7B7795B7DF18FF1CCE73E4B15D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 import CodeMaintenanceController from '../codeMaintenance.controller';
-import lodash from "npm:lodash@4.17.21";
+import lodash from 'lodash';
 
 class ChangePriorityController extends ComponentController {
     constructor(name, changePriorityService, dataService, $state, changePriorityDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {

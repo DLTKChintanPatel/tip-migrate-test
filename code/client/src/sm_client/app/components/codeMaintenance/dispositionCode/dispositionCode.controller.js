@@ -1,8 +1,8 @@
-// LINT_TAG B75DDAFC73B684D7009D57F78F6C2281B4CCEE9A6916070305AF7F22E70BD732
+// LINT_TAG 560F565B6607E3D13B5AF020311BE8F5F0A0DD9B92669B41834EB9F99482CC4
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
-import lodash from "npm:lodash@4.17.21";
+import lodash from 'lodash';
 
 class DispositionCodeController extends CodeMaintenanceController {
     constructor(dispositioncodeservice, dataService, $state, dispositioncodedomain, $stateParams, $q, $scope, messageDialogBoxService) {

@@ -1,9 +1,9 @@
-// LINT_TAG FB402490673C9D5067C844E752ACD109D83E2D9944D36A4D4D9B401DB54B4579
+// LINT_TAG EF584800303871141711894A9ED51CB812E0AB20BDAB18BBB33E3E606F213999
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 import CodeMaintenanceController from '../codeMaintenance.controller';
-import lodash from "npm:lodash@4.17.21";
+import lodash from 'lodash';
 
 class ChangeDispositionController extends ComponentController {
     constructor(name, changeDispositionService, dataService, $state, changeDispositionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
