@@ -1,4 +1,4 @@
-// LINT_TAG 543F2D9AF294FE10503679BE26EBF1D005C5177EA6FBC790D631D1D33890CF1E
+// LINT_TAG 517C89F503473F9C4F4B96186686B145D108BA440729EA96B83FAF8D2A354671
 'use strict';
 
 import $log from 'hlog';
@@ -41,13 +41,7 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
         this.domain.documentBean = {
             "parentDocument": this.domain.dmData && this.domain.dmData.dmRecord ? this.domain.dmData.dmRecord.parentDocument : 'F'
         };
-        if (this.userData.menuAccessMap.DMtsEvaluation659 && this.userData.menuAccessMap.DMtsEvaluation659.accessType == 'E' &&
-            this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmStatus === "WE" &&
-            this.domain.screenViewOnly == false && this.hasTypeEditAccess()) {
-            this.relationIsScreenReadOnly = false;
-        } else {
-            this.relationIsScreenReadOnly = true;
-        }
+        this.relationIsScreenReadOnly = !this.isAssociatedChildDocScreenEditable();
         $scope.$on('DM_PROCESS_SAVE', () => {
             this.process();
         });
@@ -99,6 +93,21 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
     //         })
     //     }
     // }
+
+    isAssociatedChildDocScreenEditable() {
+        let accessType = lodash.get(this.userData, 'menuAccessMap.DMtsEvaluation659.accessType');
+        let dmStatus = lodash.get(this.domain, 'dmData.dmRecord.dmStatus');
+        let dmDocBu = lodash.get(this.domain, 'dmData.dmRecord.businessUnit');
+        return accessType == 'E' && this.domain.screenViewOnly == false
+            && this.hasTypeEditAccess() && dmDocBu == this.userData.businessUnit
+            && (dmStatus == "WE" || this.isEditableForDmDocWhereStatusIsNotWE(dmStatus));
+    }
+
+    isEditableForDmDocWhereStatusIsNotWE(dmStatus) {
+        return [ "WA", "WR", "REL" ].includes(dmStatus) && this.pwAdmin.alwEditWoRev == 'T'
+            && lodash.get(this.domain, 'dmData.dmType.editParentdocWoReverse') == 'T'
+            && lodash.get(this.domain, 'dmData.dmType.useAsFillInTemplate') == 'F';
+    }
 
     loadGridData() {
         this.gridConfig = this.getGridConfig();

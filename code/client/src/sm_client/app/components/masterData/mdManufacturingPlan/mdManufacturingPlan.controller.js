@@ -1,4 +1,4 @@
-// LINT_TAG AB0D43E6B03F3C8FF70E7BCBDD1560C13B93A455F9866F768629853D6BC71157
+// LINT_TAG A28B13A2F08FAFEAE38C52A225D205E4B9BB5AA21761794DCCAD1CB2DC246CC2
 'use strict';
 
 import masterDataController from '../masterData.controller';
@@ -218,7 +218,8 @@ class MdManufacturingPlanController extends masterDataController {
             "priorPlanOnHold":      'T',
             "priorPlanOnHoldValue": true,
             "planningType":         this.domain.defaultPlanningType,
-            "mrpRouteRev":          "NEW"
+            "mrpRouteRev":          "NEW",
+            "routeNumber":          '1'
 
         };
     }
@@ -330,7 +331,15 @@ class MdManufacturingPlanController extends masterDataController {
         return this.objectIsEmpty(this.domain.currentSelectedRecord)
             || this.domain.currentSelectedRecord.planRevision < 2 || this.domain.currentSelectedRecord.planApprovalStatus == 'APPROVED'
             || this.objectIsEmpty(this.domain.sfeSetup) || this.domain.sfeSetup.alwRmvHold == 'F' || !this.domain.ifMfgPlanLatest()
-            || this.$state.current.name != 'app.masterdata.mdmanufacturingplan.mdmanufacturingplanformview';
+            || !this.isMfgPlanFormView();
+    }
+
+    disableMfgRoutingNumber() {
+        return this.domain.isScreenReadOnly || this.domain.currentSelectedRecord.planApprovalStatus != 'NEW' || !this.isMfgPlanFormView();
+    }
+
+    isMfgPlanFormView() {
+        return this.$state.current.name == 'app.masterdata.mdmanufacturingplan.mdmanufacturingplanformview';
     }
 
     canUpdatePlan() {
@@ -447,36 +456,17 @@ class MdManufacturingPlanController extends masterDataController {
     }
 
     openWorkOrderFindForm() {
-        let params = {
-            "planNumber":   this.domain.currentSelectedRecord.planNumber,
-            "planRevision": this.domain.currentSelectedRecord.planRevision,
-            "businessUnit": this.userData.businessUnit
+        let findForm = {
+            "partNumber":          this.domain.currentSelectedRecord.partNumber,
+            "disablePartNumber":   true,
+            "partRevision":        this.domain.currentSelectedRecord.partRevision,
+            "disablePartRevision": true,
+            "alternate":           this.domain.currentSelectedRecord.alternate,
+            "disableRouteNumber":  true,
+            "routeNumber":         this.domain.currentSelectedRecord.routeNumber,
         };
-        if (params.planNumber && params.planRevision && params.businessUnit) {
-            this.dataService.getManufacturingPlanRouteCode(params).then(data=> {
-                console.log(data);
-                if (data.data.message) {
-                    this.warningMessage = data.data.message;
-                    this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    if (!data.data) {
-                        data.data = {};
-                    }
-                    let routingData = data.data;
-                    let findForm = {
-                        "partNumber":          this.domain.currentSelectedRecord.partNumber,
-                        "disablePartNumber":   true,
-                        "partRevision":        this.domain.currentSelectedRecord.partRevision,
-                        "disablePartRevision": true,
-                        "alternate":           this.domain.currentSelectedRecord.alternate,
-                        // "templateRouteCodeUsed": routingData.gRouteCode ? routingData.gRouteCode.routeCode : null,
-                        // "disableRouteCodeUsed":  true
-                    };
-                    openWorkOrderFindForm(this, null, null, null, true, findForm, true);
-                    angular.element('#WorkOrderFind').modal('show');
-                }
-            });
-        }
+        openWorkOrderFindForm(this, null, null, null, true, findForm, true);
+        angular.element('#WorkOrderFind').modal('show');
     }
 
     recordChanged() {
