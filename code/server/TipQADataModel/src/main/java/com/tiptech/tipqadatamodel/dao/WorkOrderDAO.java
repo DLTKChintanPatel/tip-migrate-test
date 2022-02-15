@@ -1,4 +1,4 @@
-// LINT_TAG CFB58723EB451AA5787D79917D4E446EBE677212158FA6304BAC1BFD286F659C
+// LINT_TAG E9F1D21B8F65965A449F69EB598FD690182991629388EB9C87CB0D4A65901D56
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -1744,7 +1744,9 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("G_WORK_ORDERS.SASY_INVT_ABBRV, \n");
         sb.append("G_WORK_ORDERS.RM_INVT_ABBRV, \n");
         sb.append("G_WORK_ORDERS.CS_INVT_ABBRV, \n");
-        sb.append("G_WORK_ORDERS.BLD_PROJ_ABBRV \n");
+        sb.append("G_WORK_ORDERS.BLD_PROJ_ABBRV, \n");
+        sb.append("G_WORK_ORDERS.APPROVAL_MTSN, \n");
+        sb.append("G_WORK_ORDERS.ATTACH_GRP_APPR \n");
         sb.append("FROM G_WORK_ORDERS \n ");
         sb.append("LEFT JOIN G_ITEM_MASTER ON (G_WORK_ORDERS.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER) \n ");
         sb.append("      AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :businessUnitList ) \n ");
@@ -2383,6 +2385,8 @@ public class WorkOrderDAO extends BaseDAO {
             record.setRmInvtAbbrv((String) element[76]);
             record.setCsInvtAbbrv((String) element[77]);
             record.setBldProjAbbvr((String) element[78]);
+            record.setApprovalMtsn((element[79] != null) ? ((BigDecimal) element[79]).longValue() : null);
+            record.setAttachGrpAppr((element[80] != null) ? ((BigDecimal) element[80]).longValue() : null);
 			response.add(record);
         }
         return response;
