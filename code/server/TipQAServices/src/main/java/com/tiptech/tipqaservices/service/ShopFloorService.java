@@ -1,4 +1,4 @@
-// LINT_TAG 70B9592AD45C06B6B90FD5F15FC97F94CDD627741495918C2C3D122B07E0BC60
+// LINT_TAG C5D7E2ED22C1016D1F901C08FA8537B520D7F9A3D03E950FD77C0BCDB2152105
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7873,7 +7873,7 @@ public class ShopFloorService {
         if (request.getResolutionUpdated()) {
             actionItem.setResolutionMtsn(memoService.saveMemo("SN", actionItem.getBusinessUnit(), actionItem.getResolutionText(), actionItem.getResolutionMtsn()));
         }
-        shopFloorDAO.saveOrUpdateActionItem(actionItem);
+        shopFloorDAO.saveOrUpdate(actionItem);
         if (request.getActionItemReassigned()) {
             notificationTemplateService.sendActionItemReassignmentEmail(actionItem);
         }

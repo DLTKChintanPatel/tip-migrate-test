@@ -1,8 +1,7 @@
-// LINT_TAG 78F3DB3A4D00B3A30279ED67B29C33188F7FAE43D8004284E71D5D9F1C7600E6
+// LINT_TAG FE615E7ADC656E1EDE2B4231F7D2EB223AB5C0FDACFD00DEA546CBD686DAC32
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.ActionItem;
-import com.tiptech.tipqadatamodel.util.PropertyHelper;
 
 public class ActionItemSaveUpdateResponseDTO extends BaseDTO {
     private ActionItem actionItem;
@@ -12,9 +11,6 @@ public class ActionItemSaveUpdateResponseDTO extends BaseDTO {
     }
 
     public void setActionItem(ActionItem actionItem) {
-        ActionItem copiedActionItem = new ActionItem();
-        PropertyHelper.copyProperties(actionItem, copiedActionItem);
-        this.actionItem = copiedActionItem;
-        this.actionItem.setSummary(null);
+       this.actionItem = actionItem;
     }
 }

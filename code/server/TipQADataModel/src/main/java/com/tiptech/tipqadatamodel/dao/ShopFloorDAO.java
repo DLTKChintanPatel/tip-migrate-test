@@ -3664,22 +3664,7 @@ public class ShopFloorDAO extends BaseDAO {
         query.setParameter("workOrder", workOrder);
         query.setParameter("businessUnit", businessUnit);
         List<ActionItem> actionItemList = query.getResultList();
-        for (ActionItem actionItem : actionItemList) {
-            if (!isNull(actionItem.getSummary())) {
-                actionItem.setSummaryText(actionItem.getSummary().getSubString(1, (int) actionItem.getSummary().length()));
-            }
-        }
         return actionItemList;
-    }
-
-    public ActionItem saveOrUpdateActionItem(ActionItem actionItem) {
-        Session session = sessionFactory.getCurrentSession();
-        if (!isNull(actionItem.getSummaryText())) {
-            Clob clob = org.hibernate.Hibernate.getLobCreator(session).createClob(actionItem.getSummaryText());
-            actionItem.setSummary(clob);
-        }
-        session.saveOrUpdate(actionItem);
-        return actionItem;
     }
 
     public List<ActionItem> getActionItemHistory(long actionItemNumber, String businessUnit) {

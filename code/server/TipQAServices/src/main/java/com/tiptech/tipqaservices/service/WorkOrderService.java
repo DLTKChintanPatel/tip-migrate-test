@@ -1,4 +1,4 @@
-// LINT_TAG 1D88B555622AF1BFAF7DC42251DFF20E938E668C33FA56CD524604B6B5A000C0
+// LINT_TAG 695B49A8D235F94615BE86E40568A9D0E5F5381C512D88552C3D4E3F9D089A42
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -33,7 +33,6 @@ import com.tiptech.tipqadatamodel.dao.SnSpecInstDAO;
 import com.tiptech.tipqadatamodel.dao.TransactionDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderOperationStepsDAO;
-import com.tiptech.tipqadatamodel.domain.ActionItem;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
@@ -604,7 +603,7 @@ public class WorkOrderService {
         }
 
         response.setWorkOrderOperationsList(resultList);
-        response.setActionItemList(getActionItemListForUI(request.getWorkOrder(), request.getBusinessUnit()));
+        response.setActionItemList(shopFloorDAO.getActionItemList(request.getWorkOrder(), request.getBusinessUnit()));
 
         return response;
 
@@ -3177,17 +3176,5 @@ public class WorkOrderService {
         instruction.setDateModified(now);
 
         return instruction;
-    }
-
-    private List<ActionItem> getActionItemListForUI(String workOrder, String businessUnit) throws SQLException {
-        List<ActionItem> copiedList = new ArrayList<>();
-        List<ActionItem> actionItemList = shopFloorDAO.getActionItemList(workOrder, businessUnit);
-        for (ActionItem actionItem : actionItemList) {
-            ActionItem copiedActionItem = new ActionItem();
-            PropertyHelper.copyProperties(actionItem, copiedActionItem);
-            copiedActionItem.setSummary(null);
-            copiedList.add(copiedActionItem);
-        }
-        return copiedList;
     }
 }

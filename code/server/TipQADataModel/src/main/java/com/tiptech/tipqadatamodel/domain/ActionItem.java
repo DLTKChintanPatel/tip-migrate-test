@@ -1,11 +1,17 @@
-// LINT_TAG 1335FEF142209F9F6E8EAE1A1ADFD8E102C17E23234547C5B91B171F8673F03D
+// LINT_TAG 11E470E10EC47A41C1D8204460B8094B9432AC95B47B213A9BC1519AE76E20B1
 package com.tiptech.tipqadatamodel.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
+import javax.persistence.Basic;
+import javax.persistence.Column;
+import javax.persistence.FetchType;
+import javax.persistence.Lob;
 import java.sql.Clob;
 import java.util.Date;
 
@@ -31,6 +37,10 @@ public class ActionItem extends DomainBase {
     private long actionItemAttachmentGrp;
     private Long resolutionMtsn;
     private long resolutionAttachmentGrp;
+    @JsonIgnore
+    @Lob
+    @Basic(fetch = FetchType.EAGER)
+    @Column(name = "SUMMARY", columnDefinition = "CLOB", nullable = true)
     private Clob summary;
     @JsonSerialize(using=UTCDateSerializer.class)
     @JsonDeserialize(using=UTCDateDeserializer.class)
@@ -187,8 +197,9 @@ public class ActionItem extends DomainBase {
         return summary;
     }
 
-    public void setSummary(Clob summary) {
+    public void setSummary(Clob summary) throws Exception {
         this.summary = summary;
+        this.summaryText = StringHelper.clobToString(summary);
     }
 
     public Date getDateResolved() {
@@ -243,8 +254,9 @@ public class ActionItem extends DomainBase {
         return summaryText;
     }
 
-    public void setSummaryText(String summaryText) {
+    public void setSummaryText(String summaryText) throws Exception {
         this.summaryText = summaryText;
+        this.summary = StringHelper.stringToClob(summaryText);
     }
 
     public String getActionItemText() {
