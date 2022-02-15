@@ -1,4 +1,4 @@
-// LINT_TAG 7181A5EB9DFC021B49A50B63996B84ED80FA403901A88DC17F1F7CDF7EFA4794
+// LINT_TAG DA35EB29DB25E1F4533E11AD4C20E0BA2455D0BF9BB5DCEB24C0F2AA1C188E26
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2949,21 +2949,21 @@ public class CommonCodeMaintService {
 
     public SaveCodeMaintenanceWorkShiftResponseDTO saveOrUpdateWorkShiftRecord(SaveCodeMaintenanceWorkShiftRequestDTO request) throws Exception {
         SaveCodeMaintenanceWorkShiftResponseDTO response = new SaveCodeMaintenanceWorkShiftResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getWorkShiftRecord().getBusinessUnit());
-        TmWorkShift workShiftForWorkShiftCode = accessControlDAO.getTmWorkShift(request.getWorkShiftRecord().getWorkShift(), businessUnits);
-        if(workShiftForWorkShiftCode != null && request.isIsNew() == true) {
-            if(workShiftForWorkShiftCode.getRStatus().equals("I")) {
-                response.setMessage("DUPLICATE_INACTIVE_RECORD_EXIST");
-            } else {
-                response.setMessage("DUPLICATE_RECORD");
+        if (request.isIsNew() || request.isReactivate()) {
+            String duplicateCodeFoundMessage = codeMaintenanceUtil.isDuplicateCodeFound(TmWorkShift.class,
+                    "workShift", request.getWorkShiftRecord().getWorkShift(),
+                    request.getWorkShiftRecord().getBusinessUnit(), request.isIsNew(), request.isReactivate());
+            if (!isNullorEmpty(duplicateCodeFoundMessage)) {
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                response.setMessage(duplicateCodeFoundMessage);
+                return response;
             }
-        } else {
-            request.getWorkShiftRecord().setDateRevised(dateUtils.getCurrentUTCDate());
-            request.getWorkShiftRecord().setRevisedBy(userInfo.getLoginId());
-            TmWorkShift workShiftRecord = accessControlDAO.saveOrUpdateWorkShiftRecord(request.getWorkShiftRecord(), request.isIsNew());
-            TmWorkShift savedOrUpdatedWorkShiftRecord = accessControlDAO.getTmWorkShift(workShiftRecord.getWorkShift(), businessUnits);
-            response.setWorkShiftRecord(savedOrUpdatedWorkShiftRecord);
         }
+        
+        request.getWorkShiftRecord().setDateRevised(dateUtils.getCurrentUTCDate());
+        request.getWorkShiftRecord().setRevisedBy(userInfo.getLoginId());
+        TmWorkShift workShiftRecord = accessControlDAO.saveOrUpdateWorkShiftRecord(request.getWorkShiftRecord(), request.isIsNew());
+        response.setWorkShiftRecord(workShiftRecord);
         return response;
     }
 
@@ -2992,16 +2992,15 @@ public class CommonCodeMaintService {
         String personnelTitle = request.getPersonnelTitle();
         String personnelTitleDesc = request.getPersonnelTitleDesc();
         String rStatus = request.getrStatus();
-        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(userInfo.getBusinessUnit());
         String businessUnit = userInfo.getBusinessUnit();
-        if((!("I").equals(rStatus)) && !request.getReactivate() && acPersonnelTitlePk == 0) {
-            List<AcPersonnelTitle> personalTitleRecordListFromDb = accessControlDAO.getPersonnelTitleRecord(businessUnits, personnelTitle);
-            if(!personalTitleRecordListFromDb.isEmpty()) {
-                if(personalTitleRecordListFromDb.get(0).getRStatus().equals("A")) {
-                    response.setMessage("ACTIVE_RECORD_EXIST");
-                } else if(personalTitleRecordListFromDb.get(0).getRStatus().equals("I")) {
-                    response.setMessage("INACTIVE_RECORD_EXIST");
-                }
+
+        if (acPersonnelTitlePk == 0 || request.getReactivate()) {
+            String duplicateCodeFoundMessage = codeMaintenanceUtil.isDuplicateCodeFound(AcPersonnelTitle.class,
+                    "personnelTitle", personnelTitle,
+                    businessUnit, acPersonnelTitlePk == 0, request.getReactivate());
+            if (!isNullorEmpty(duplicateCodeFoundMessage)) {
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                response.setMessage(duplicateCodeFoundMessage);
                 return response;
             }
         }

@@ -1,4 +1,4 @@
-// LINT_TAG 5D5553E7DF07247BD18381C95A7BCE03EAA9D095238FF1462B4D4494AB98C1EF
+// LINT_TAG F62B2D0E1CD539256B7ECCDB7B149F147F2AC9DF8C5A5DF9D7E6601281AED205
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcExportClassification;
@@ -1203,6 +1203,7 @@ public class AccessControlDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AcPersonnelTitle.class);
         cr.add(Restrictions.eq("personnelTitle", personnelTitle));
+        cr.add(Restrictions.eq("RStatus", "A"));
         cr.add(Restrictions.in("businessUnit", businessUnit));
         AcPersonnelTitle acPersonnelTitle = (AcPersonnelTitle) cr.uniqueResult();
         return acPersonnelTitle;
@@ -1249,6 +1250,7 @@ public class AccessControlDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(TmWorkShift.class);
         cr.add(Restrictions.eq("workShift", workShift));
+        cr.add(Restrictions.eq("RStatus", "A"));
         cr.add(Restrictions.in("businessUnit", businessUnit));
         TmWorkShift tmWorkShift = (TmWorkShift) cr.uniqueResult();
         return tmWorkShift;
@@ -1612,14 +1614,6 @@ public class AccessControlDAO extends BaseDAO {
             session.close();
         }
 
-        return acPersonnelTitle;
-    }
-
-    public List<AcPersonnelTitle> getPersonnelTitleRecord(List<String> businessUnits, String personnelTitle) {
-        Criteria criteria = sessionFactory.getCurrentSession().createCriteria(AcPersonnelTitle.class);
-        criteria.add(Restrictions.in("businessUnit", businessUnits));
-        criteria.add(Restrictions.eq("personnelTitle", personnelTitle));
-        List<AcPersonnelTitle> acPersonnelTitle = criteria.list();
         return acPersonnelTitle;
     }
     
