@@ -1,4 +1,4 @@
-// LINT_TAG FF9F3083C0EC05856E8CDDAF9BB3B2C3DC0302BFB490A9BBF13C4F00304D3267
+// LINT_TAG EF205A5995CE288D2CA3B13427402DE240EE0A92D9B7AD7F1DE4104656575D40
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -47,6 +47,7 @@ public class QueryRequestDTO extends RequestDTO {
     private boolean isFromDashboard;
     private String loginId;
     private String approvalGroup;
+    private boolean isActionItemQuery;
     private boolean isWitnessQuery;
     private boolean isInspectionQuery;
 
@@ -305,6 +306,14 @@ public class QueryRequestDTO extends RequestDTO {
 
     public void setApprovalGroup(String approvalGroup) {
         this.approvalGroup = approvalGroup;
+    }
+
+    public boolean getIsActionItemQuery() {
+        return isActionItemQuery;
+    }
+
+    public void setIsActionItemQuery(boolean isActionItemQuery) {
+        this.isActionItemQuery = isActionItemQuery;
     }
 
     public boolean getIsWitnessQuery() {

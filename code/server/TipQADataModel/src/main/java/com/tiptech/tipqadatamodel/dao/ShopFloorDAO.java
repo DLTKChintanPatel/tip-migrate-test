@@ -1,4 +1,4 @@
-// LINT_TAG 3043B93E21CFF874D332C7AFCFCBF13E9A04C86E1C2A2F9E333C43CD6AF7C7AD
+// LINT_TAG BE264A95B6F7D8FEDD6DB46D65FF5566DDE4305E8BB9742C3C66C03E31A1900D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -43,6 +43,7 @@ import com.tiptech.tipqadatamodel.domain.TCMAllocationStatus;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.DataSegmentExportDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFELowerLevelTransactMaterialGridDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFETraceableItemDTO;
@@ -81,7 +82,6 @@ import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import java.math.BigDecimal;
-import java.sql.Clob;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -148,31 +148,36 @@ public class ShopFloorDAO extends BaseDAO {
         setSfeWorkOrderQueryParameters(query, qOptions);
 
         List<Object[]> qlist = query.list();
-        response = covertWorkOrderListRawQueryResult(qlist);
+        response = convertWorkOrderListRawQueryResult(qlist);
 
         return response;
     }
 
     public List<SFEWorkOrderDTO> getWorkOrderListForDashboardQuery ( String loginId, List<String> businessUnitList,
-                                                                     String customer, String rStatus, int limit,
-                                                                     String approvalGroup, boolean isWitnessQuery,
-                                                                     boolean isInspectionQuery) {
+                                                                     String customer, int limit, QueryRequestDTO req) {
         List<SFEWorkOrderDTO> response = new ArrayList<>();
-        String projectsql = null;
-        if (!isNullorEmpty(loginId)) {
-            projectsql = getProjectSql(loginId, businessUnitList );
-        }
+        String rStatus = req.getrStatus();
+        String approvalGroup = req.getApprovalGroup();
+        boolean isActionItemQuery = req.getIsActionItemQuery();
+        boolean isWitnessQuery = req.getIsWitnessQuery();
+        String projectsql = getProjectSql(loginId, businessUnitList );
 
         StringBuilder sb = new StringBuilder( 4092 );
         prepareWorkOrderListQuery(sb);
-        if (isWitnessQuery) {
-            addSfeWorkOrderDashboardJoinsForWitness(sb);
+        if (isActionItemQuery) {
+            addSfeWorkOrderDashboardJoinsForActionItem(sb);
+        } else if (isWitnessQuery) {
+            // TODO
         } else {
             addSfeWorkOrderDashboardJoinsForInspection(sb);
         }
+
         addCommonQueryConditionsAndJoins(sb, rStatus, customer, projectsql);
-        if (isWitnessQuery) {
-            addSfeWorkOrderDashboardConditionsForWitness(sb, loginId, approvalGroup, isWitnessQuery, isInspectionQuery);
+
+        if (isActionItemQuery) {
+            addSfeWorkOrderDashboardConditionsForActionItem(sb);
+        } else if (isWitnessQuery) {
+            // TODO
         } else {
             addSfeWorkOrderDashboardConditionsForInspection(sb);
         }
@@ -182,14 +187,17 @@ public class ShopFloorDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery( sb.toString() );
 
         setCommonWorkOrderQueryParameters(query, loginId, businessUnitList, customer, rStatus, limit, projectsql);
-        if (isWitnessQuery) {
-            setSfeWorkOrderDashboardParameters(query, loginId, approvalGroup, isWitnessQuery, isInspectionQuery);
+
+        if (isActionItemQuery) {
+            query.setParameter( "loginId", loginId );
+        } else if (isWitnessQuery) {
+            // TODO
         } else {
             query.setParameter("approvalGroup", approvalGroup);
         }
 
         List<Object[]> qlist = query.list();
-        response = covertWorkOrderListRawQueryResult(qlist);
+        response = convertWorkOrderListRawQueryResult(qlist);
 
         return response;
     }
@@ -343,11 +351,11 @@ public class ShopFloorDAO extends BaseDAO {
         sql.append(" 	AND gwoos.BUSINESS_UNIT IN (:buList) \n");
     }
 
-    private void addSfeWorkOrderDashboardJoinsForWitness(StringBuilder sb) {
+    private void addSfeWorkOrderDashboardJoinsForActionItem(StringBuilder sb) {
         sb.append("LEFT JOIN G_WORK_ORDER_OPERATION_STEPS  \n" +
                 "ON G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER  \n" +
                 "AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n" +
-                "AND G_WORK_ORDER_OPERATION_STEPS.ROUTE_REV = (SELECT Max(gwoos.ROUTE_REV) \n" +
+                "AND G_WORK_ORDER_OPERATION_STEPS.ROUTE_REV = (SELECT MAX(gwoos.ROUTE_REV) \n" +
                 "FROM G_WORK_ORDER_OPERATION_STEPS gwoos \n" +
                 "WHERE G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = gwoos.WORK_ORDER \n" +
                 "AND G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER = gwoos.STEP_ORDER \n" +
@@ -360,20 +368,17 @@ public class ShopFloorDAO extends BaseDAO {
                 "AND ACTION_ITEM.STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER \n" +
                 "AND ACTION_ITEM.STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB \n" +
                 "AND ACTION_ITEM.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT \n" +
-                "AND ACTION_ITEM.REVISION = (SELECT MAx(ai.REVISION) \n" +
+                "AND ACTION_ITEM.REVISION = (SELECT MAX(ai.REVISION) \n" +
                 "FROM ACTION_ITEM ai \n" +
                 "WHERE ACTION_ITEM.ACTION_ITEM_NUMBER = ai.ACTION_ITEM_NUMBER \n" +
                 "AND ACTION_ITEM.BUSINESS_UNIT = ai.BUSINESS_UNIT) \n");
     }
 
-    private void addSfeWorkOrderDashboardConditionsForWitness(StringBuilder sb, String loginId, String approvalGroup,
-                                                              Boolean isWitnessQuery, Boolean isInspectionQuery) {
+    private void addSfeWorkOrderDashboardConditionsForActionItem(StringBuilder sb) {
         sb.append( "AND ACTION_ITEM.ACTION_ITEM_NUMBER is NOT NULL \n" +
                 "AND ACTION_ITEM.STATUS <> 'CLS'\n" +
-                "AND ACTION_ITEM.R_STATUS = 'A' \n");
-        if (isWitnessQuery && !isNullorEmpty(loginId)) {
-            sb.append("AND ACTION_ITEM.ASSIGNED_TO = :loginId \n");
-        }
+                "AND ACTION_ITEM.R_STATUS = 'A' \n" +
+                "AND ACTION_ITEM.ASSIGNED_TO = :loginId \n");
     }
 
     private void setCommonWorkOrderQueryParameters(NativeQuery query, String loginId, List<String> businessUnitList, String customer,
@@ -406,18 +411,11 @@ public class ShopFloorDAO extends BaseDAO {
         }
     }
 
-    private void setSfeWorkOrderDashboardParameters(NativeQuery query,  String loginId, String approvalGroup,
-                                                    boolean isWitnessQuery, boolean isInspectionQuery) {
-        if (isWitnessQuery && !isNullorEmpty(loginId)) {
-            query.setParameter( "loginId", loginId );
-        }
-    }
-
-    private List<SFEWorkOrderDTO> covertWorkOrderListRawQueryResult(List<Object[]> qlist) {
+    private List<SFEWorkOrderDTO> convertWorkOrderListRawQueryResult(List<Object[]> qlist) {
         List<SFEWorkOrderDTO> response = new ArrayList<>();
         for ( Object item[] : qlist ) {
             int index = 0;
-            com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO dto = new com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO();
+            SFEWorkOrderDTO dto = new SFEWorkOrderDTO();
             dto.setWorkOrder( (String) item[index++] );
             dto.setPartNumber( (String) item[index++] );
             dto.setPartRevision( (String) item[index++] );
