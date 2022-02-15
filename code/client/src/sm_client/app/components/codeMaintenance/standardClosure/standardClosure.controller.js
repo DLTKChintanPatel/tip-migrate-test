@@ -1,8 +1,9 @@
-// LINT_TAG B7933E21EC5BD85098A3F8764BE80181448A01112D7EB89C0DC89B0C308AC37F
+// LINT_TAG 8D276F99E5E5C248C16FBE346B2DDF732716B139B50692073D0D8758C8418CED
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
+import lodash from "npm:lodash@4.17.21";
 
 class StandardClosureController extends CodeMaintenanceController {
     constructor(standardclosureservice, dataService, $state, standardclosuredomain, $stateParams, $q, $scope, messageDialogBoxService) {
@@ -58,8 +59,11 @@ class StandardClosureController extends CodeMaintenanceController {
                 .then( data => {
                     $log.info( 'saveUpdateStandardClosure: ', data );
                     if ( data.data.message ) {
-                        if ( data.data.message == "DUPLICATE_STANDARD_CLOSURE_DESCRIPTION" ) {
-                            this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].DUPLICATE_STANDARD_CLOSURE_DESCRIPTION);
+                        if ( data.data.message == "DUPLICATE_RECORD_IN_SAME_BU" || data.data.message == "DUPLICATE_RECORD_IN_OTHER_BU" ) {
+                            let message = data.data.message;
+                            this.warningMessage = this.getVariMessage(message);
+                            this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].STANDARD_CLOSURE);
+                            this.segmentScope.$emit("SET_WARNING_MESS", this.warningMessage);
                             angular.element('#warningMess').modal('show');
                         } else {
                             this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
@@ -166,9 +170,10 @@ class StandardClosureController extends CodeMaintenanceController {
 
     reactivateSegment() {
         let params = {
-            "isNew":         false,
-            "closureRecord": this.domain.currentSelectedRecord,
-            "businessUnit":  this.userData.businessUnit
+            "isNew":          false,
+            "closureRecord":  lodash.cloneDeep(this.domain.currentSelectedRecord),
+            "businessUnit":   this.userData.businessUnit,
+            "isReactivating": true
         };
         params.closureRecord.RStatus = "A";
 
@@ -176,7 +181,10 @@ class StandardClosureController extends CodeMaintenanceController {
             .then( data => {
                 $log.info( 'saveUpdateStandardClosure: ', data );
                 if ( data.data.message ) {
-                    this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
+                    let message = data.data.message;
+                    this.warningMessage = this.getVariMessage(message);
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].STANDARD_CLOSURE);
+                    this.segmentScope.$emit("SET_WARNING_MESS", this.warningMessage);
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.removeFromGrid();

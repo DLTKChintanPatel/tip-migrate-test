@@ -1,8 +1,9 @@
-// LINT_TAG 62FBA064EB9F5EE5CAE48EE7FDB81E396A29C115C1E785E2897F020F2004DD7F
+// LINT_TAG BF67202B2ACC31510CB03B5C386AED785FCFCB90F48185E4428D8569B71B8A1D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 import CodeMaintenanceController from '../codeMaintenance.controller';
+import lodash from "npm:lodash@4.17.21";
 
 class ChangePriorityController extends ComponentController {
     constructor(name, changePriorityService, dataService, $state, changePriorityDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -63,8 +64,11 @@ class ChangePriorityController extends ComponentController {
         this.changePriorityService.saveUpdateChangePriority( params )
             .then( data => {
                 $log.info( 'saveUpdateChangePriority: ', data );
-                if (data.message == "DUPLICATE_CHANGE_PRIORITY") {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK)
+                if (data.message == "DUPLICATE_RECORD_IN_SAME_BU" || data.message == "DUPLICATE_RECORD_IN_OTHER_BU") {
+                    let message = data.message;
+                    this.warningMessage = this.getVariMessage(message);
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].CHANGE_PRIORITY);
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
                         .then(() => {
                             this.doFocus("Change_Priority");
                         });
@@ -135,11 +139,12 @@ class ChangePriorityController extends ComponentController {
     deleteReactivateSegment(isReactive) {
         let params = {
             "isNew":                false,
-            "changePriorityRecord": this.domain.currentSelectedRecord,
+            "changePriorityRecord": lodash.cloneDeep(this.domain.currentSelectedRecord),
             "businessUnit":         this.userData.businessUnit
         };
         if (isReactive) {
             params.changePriorityRecord.RStatus = "A";
+            params.isReactivating = true;
         } else {
             params.changePriorityRecord.RStatus = "I";
         }
@@ -148,7 +153,10 @@ class ChangePriorityController extends ComponentController {
             .then( data => {
                 $log.info( 'saveUpdateChangePriority: ', data );
                 if ( data.message ) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    let message = data.message;
+                    this.warningMessage = this.getVariMessage(message);
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].CHANGE_PRIORITY);
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.removeFromGrid();
                 }

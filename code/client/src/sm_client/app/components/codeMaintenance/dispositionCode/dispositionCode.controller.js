@@ -1,7 +1,8 @@
-// LINT_TAG 86D1BB33D14064FA9B5B5D3C7910764A8ECF98058CF739A624AE52B3FC95B08D
+// LINT_TAG B75DDAFC73B684D7009D57F78F6C2281B4CCEE9A6916070305AF7F22E70BD732
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
+import lodash from "npm:lodash@4.17.21";
 
 class DispositionCodeController extends CodeMaintenanceController {
     constructor(dispositioncodeservice, dataService, $state, dispositioncodedomain, $stateParams, $q, $scope, messageDialogBoxService) {
@@ -59,8 +60,11 @@ class DispositionCodeController extends CodeMaintenanceController {
             .then( data => {
                 $log.info( 'saveUpdateDispositionCode: ', data );
                 if ( data.data.message ) {
-                    if ( data.data.message == "DUPLICATE_DISPOSITION_CODE" ) {
-                        this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].DUPLICATE_DISPOSITION_CODE);
+                    if ( data.data.message == "DUPLICATE_RECORD_IN_SAME_BU" || data.data.message == "DUPLICATE_RECORD_IN_OTHER_BU" ) {
+                        let message = data.data.message;
+                        this.warningMessage = this.getVariMessage(message);
+                        this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].DISPOSITION_CODE);
+                        this.segmentScope.$emit("SET_WARNING_MESS", this.warningMessage);
                         angular.element('#warningMess').modal('show');
                     } else {
                         this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
@@ -165,8 +169,9 @@ class DispositionCodeController extends CodeMaintenanceController {
     reactivateSegment() {
         let params = {
             "isNew":             false,
-            "dispositionRecord": this.domain.currentSelectedRecord,
-            "businessUnit":      this.userData.businessUnit
+            "dispositionRecord": lodash.cloneDeep(this.domain.currentSelectedRecord),
+            "businessUnit":      this.userData.businessUnit,
+            "isReactivating":    true
         };
         params.dispositionRecord.RStatus = "A";
 
@@ -174,7 +179,10 @@ class DispositionCodeController extends CodeMaintenanceController {
             .then( data => {
                 $log.info( 'saveUpdateDispositionCode: ', data );
                 if ( data.data.message ) {
-                    this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
+                    let message = data.data.message;
+                    this.warningMessage = this.getVariMessage(message);
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].DISPOSITION_CODE);
+                    this.segmentScope.$emit("SET_WARNING_MESS", this.warningMessage);
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.removeFromGrid();

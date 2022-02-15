@@ -1,8 +1,9 @@
-// LINT_TAG A35B0FB99393CF97EB04A1839B2EE8969A0C6EE5F49AE33FF8614350A7FDDC36
+// LINT_TAG F228AC148CF95086E3E3AA4AB7A91319101E4185AB19CF9E97271EFA6B50C8AE
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 import CodeMaintenanceController from '../codeMaintenance.controller';
+import lodash from "npm:lodash@4.17.21";
 
 class ChangeClassificationController extends ComponentController {
     constructor(name, changeClassificationService, dataService, $state, changeClassificationDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -63,13 +64,19 @@ class ChangeClassificationController extends ComponentController {
         this.changeClassificationService.saveUpdateChangeClassification( params )
             .then( data => {
                 $log.info( 'saveUpdateChangeClassification: ', data );
-                if (data.message == "DUPLICATE_CHANGE_CLASSIFICATION") {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK)
+                if (data.message == "DUPLICATE_RECORD_IN_SAME_BU" || data.message == "DUPLICATE_RECORD_IN_OTHER_BU") {
+                    let message = data.message;
+                    this.warningMessage = this.getVariMessage(message);
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].CHANGE_CLASSIFICATION);
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
                         .then(() => {
                             this.doFocus("Change_Classification");
                         });
                 } else if ( data.message ) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    let message = data.message;
+                    this.warningMessage = this.getVariMessage(message);
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].CHANGE_CLASSIFICATION);
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let changeClassificationRecord = data.changeClassificationRecord;
                     if (this.domain.newRecord) {
@@ -135,11 +142,12 @@ class ChangeClassificationController extends ComponentController {
     deleteReactivateSegment(isReactive) {
         let params = {
             "isNew":                      false,
-            "changeClassificationRecord": this.domain.currentSelectedRecord,
+            "changeClassificationRecord": lodash.cloneDeep(this.domain.currentSelectedRecord),
             "businessUnit":               this.userData.businessUnit
         };
         if (isReactive) {
             params.changeClassificationRecord.RStatus = "A";
+            params.isReactivating = true;
         } else {
             params.changeClassificationRecord.RStatus = "I";
         }
@@ -148,7 +156,10 @@ class ChangeClassificationController extends ComponentController {
             .then( data => {
                 $log.info( 'saveUpdateChangeClassification: ', data );
                 if ( data.message ) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    let message = data.message;
+                    this.warningMessage = this.getVariMessage(message);
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].CHANGE_CLASSIFICATION);
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.removeFromGrid();
                 }
