@@ -1,4 +1,4 @@
-// LINT_TAG 38068E12C7A64FFE35216A6C49622635331A7647BEFD049772F9125ACAAD84DD
+// LINT_TAG DB22DE0C386E2FFA6ABB6CCD8C72E1C9422569D00FF271EE48FEED45F94EB285
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1957,18 +1957,29 @@ public class CommonCodeMaintService {
 
     public DesignAuthorityUpdateResponseDTO updateSaveDesignAuthority(DesignAuthorityUpdateRequestDTO request) throws Exception {
         DesignAuthorityUpdateResponseDTO response = new DesignAuthorityUpdateResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        GDesignAuthority designAuthority = designAuthorityDAO.getDesignAuthorityCode(request.getDesignRecord().getDesignAuthority(), businessUnits);
-        if(designAuthority != null && request.isIsNew() == true) {
-            response.setMessage("DUPLICATE_DESIGN_AUTHORITY");
-        } else {
-            if(request.getDesignRecord() != null) {
-                request.getDesignRecord().setDateRevised(dateUtils.getCurrentUTCDate());
-                request.getDesignRecord().setRevisedBy(userInfo.getLoginId());
+
+        if (request.isIsNew() || request.isReacivating()) {
+            String duplicateMessage = codeMaintenanceUtil.isDuplicateCodeFound(
+                    GDesignAuthority.class,
+                    "designAuthority",
+                    request.getDesignRecord().getDesignAuthority(),
+                    request.getBusinessUnit(),
+                    request.isIsNew(),
+                    request.isReacivating()
+            );
+
+            if (duplicateMessage != null) {
+                response.setMessage(duplicateMessage);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
             }
-            designAuthorityDAO.updateSaveDesignAuthority(request.getDesignRecord(), request.isIsNew());
-            response.setDesignRecord(designAuthorityDAO.getDesignAuthorityCode(request.getDesignRecord().getDesignAuthority(), businessUnits));
         }
+        if(request.getDesignRecord() != null) {
+            request.getDesignRecord().setDateRevised(dateUtils.getCurrentUTCDate());
+            request.getDesignRecord().setRevisedBy(userInfo.getLoginId());
+        }
+        designAuthorityDAO.updateSaveDesignAuthority(request.getDesignRecord(), request.isIsNew());
+        response.setDesignRecord(designAuthorityDAO.getDesignAuthorityCode(request.getDesignRecord().getDesignAuthority(), request.getBusinessUnit()));
 
         return response;
     }
@@ -2027,33 +2038,6 @@ public class CommonCodeMaintService {
             return response;
     }
     
-    public boolean defectLocationSaveOrUpdateNeeded(DefectLocationUpdateRequestDTO request, DefectLocationUpdateResponseDTO response) {
-        boolean saveorUpdateneeded = true;
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        List<GDefectLocation> defectLocations = defectLocationDAO.getGDefectLocationList(Arrays.asList(request.getDefectRecord().getDefectLocation()), businessUnits, "");
-        if(!defectLocations.isEmpty() && request.isIsNew() == true) {
-            for (GDefectLocation defectLocation : defectLocations) {
-                if (defectLocation.getBusinessUnit().equals(request.getBusinessUnit())) {
-                    response.setMessage("DUPLICATE_RECORD_IN_SAME_BU");
-                    saveorUpdateneeded = false;
-                    break;
-                } else if ("A".equals(defectLocation.getRStatus())) {
-                    response.setMessage("DUPLICATE_RECORD_IN_OTHER_BU");
-                    saveorUpdateneeded = false;
-                    break;
-                }
-            }
-        } else if (!defectLocations.isEmpty() && request.isReactivating() == true) {
-            List<GDefectLocation> activeDefectLocations = defectLocationDAO.getGDefectLocationList(Arrays.asList(request.getDefectRecord().getDefectLocation()), businessUnits, "A");
-            if (!activeDefectLocations.isEmpty()) {
-                response.setMessage("DUPLICATE_ACTIVE_RECORD");
-                saveorUpdateneeded = false;
-            }
-        }
-        
-        return saveorUpdateneeded;
-    }
-
     public DefectLocationUpdateResponseDTO updateSaveDefectLocation(DefectLocationUpdateRequestDTO request) throws Exception {
         DefectLocationUpdateResponseDTO response = new DefectLocationUpdateResponseDTO();
 
