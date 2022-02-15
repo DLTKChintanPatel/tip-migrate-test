@@ -1,4 +1,4 @@
-// LINT_TAG D222F41C3310907274FCFE239F703618BB4EEF9C9B761B71B57C68C7B6F17B78
+// LINT_TAG 71C69196BC0519D790F5044552056DA36C5FC847E4ADBA9D91FE44CB6E58A43A
 package com.tiptech.tipqadatamodel.dao;
 
 
@@ -1374,14 +1374,14 @@ public class TrainingManagementDAO extends BaseDAO {
                 "TM_PERSONNEL_BUM_JOB.ORIG_BUSINESS_UNIT,"+
                 "TM_PERSONNEL_BUM_JOB.TM_PERSONNEL_BUM_JOB_PK,"+
                 "TM_PERSONNEL_BUM_JOB.JOB_CODE,"+
-            "TM_JOB_CODE.BUSINESS_UNIT,\n" +
+            "TM_PERSONNEL_BUM_JOB.BUSINESS_UNIT,\n" +
             "TM_JOB_CODE.JOB_CODE_DESC,\n" +
             "TM_JOB_CODE.R_STATUS,\n" +
             "TM_JOB_CODE.TM_JOB_CODE_PK\n" );
         sb.append("  FROM TM_PERSONNEL_BUM_JOB TM_PERSONNEL_BUM_JOB\n" +
             " LEFT JOIN TM_JOB_CODE  TM_JOB_CODE\n"); // since invalid values can be inserted based on validation setup
         sb.append(" ON (TM_JOB_CODE.JOB_CODE = TM_PERSONNEL_BUM_JOB.JOB_CODE )\n");
-        sb.append(" AND (TM_JOB_CODE.BUSINESS_UNIT = TM_PERSONNEL_BUM_JOB.BUSINESS_UNIT)\n" );
+        sb.append(" AND (TM_JOB_CODE.BUSINESS_UNIT = TM_PERSONNEL_BUM_JOB.ORIG_BUSINESS_UNIT)\n" );
         sb.append("WHERE  (TM_PERSONNEL_BUM_JOB.PISN = :pisn )\n" +
             "AND (TM_PERSONNEL_BUM_JOB.BUSINESS_UNIT = :businessUnit)\n" +
             "AND TM_PERSONNEL_BUM_JOB.R_STATUS = 'A'\n");
@@ -1443,6 +1443,17 @@ public class TrainingManagementDAO extends BaseDAO {
 
         TmJobCode tmJobCode = (TmJobCode) cr.uniqueResult();   
         return tmJobCode;        
+    }
+
+    public TmJobCode getActiveTmJobCode (String jobCode, List<String> businessUnits){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(TmJobCode.class);
+        cr.add(Restrictions.eq("jobCode", jobCode));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("RStatus", "A"));
+
+        TmJobCode tmJobCode = (TmJobCode) cr.uniqueResult();
+        return tmJobCode;
     }
     
     public TmPersonnelBum getTmPersonalBum (long pisn, String businessUnit){
