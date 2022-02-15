@@ -1,4 +1,4 @@
-// LINT_TAG 1E756F98DE6833FA8F325026746B829D20FF57990DC2C59F5BB053F676285904
+// LINT_TAG 8D3E847AEA172F71FB5D4A3D41C385F060208C02E3AC4AAE36D8A7950F16068
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -43,6 +43,7 @@ import com.tiptech.tipqadatamodel.dto.ProcessAgentEscalationDmDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import com.tiptech.tipqadatamodel.util.ProgramAccess;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
@@ -70,6 +71,7 @@ import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import javax.persistence.criteria.Subquery;
 import java.math.BigDecimal;
+import java.sql.SQLException;
 import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.Date;
@@ -97,6 +99,9 @@ public class DMDocumentDAO extends BaseDAO {
 
     @Autowired
     private SessionFactory sessionFactory;
+
+    @Autowired
+    private ProgramAccess programAccess;
 
     public String majorRev(String docRev) {
         int len = docRev.length();
@@ -150,7 +155,8 @@ public class DMDocumentDAO extends BaseDAO {
         return sql.toString();
     }
     
-    public List<DmDocumentResultDTO> getDmDocumentList ( String businessUnit, String supplier, String siteCode ) {
+    public List<DmDocumentResultDTO> getDmDocumentList (String businessUnit, String supplier, String siteCode,
+                                                         String loginId) throws SQLException {
         StringBuilder sql = new StringBuilder( 1024 );
         sql.append( "SELECT DM_DOCUMENT.DMSN, \n" );
         sql.append( "       DM_DOCUMENT.DOCUMENT_IDENTIFIER, \n" );
@@ -176,8 +182,11 @@ public class DMDocumentDAO extends BaseDAO {
         if(siteCode != null && !siteCode.isEmpty()) {
             sql.append( "AND G_DM_VENDOR_REL.SITE_CODE = :siteCode\n" );
         }
+        String programAllowDenySql = programAccess.createProgramAllowDenySQL("DM_DOCUMENT.PROGRAM_CODE", loginId, businessUnit);
+        sql.append(programAllowDenySql);
         sql.append( "UNION \n" );
         sql.append(getSQLForReleasesDocumentForPortal("businessUnit", null,true));
+        sql.append(programAllowDenySql);
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery( sql.toString() );

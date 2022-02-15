@@ -1,0 +1,83 @@
+// LINT_TAG B383F6D8E03663645A09C64F3F52B271F02EA77F97A6090EFDADC05C3EE3C57C
+
+package com.tiptech.tipqadatamodel.util;
+
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
+import com.tiptech.tipqadatamodel.domain.AcIdsBum;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.hibernate.query.NativeQuery;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Component;
+
+import java.sql.SQLException;
+
+@Component(value = "ProgramAccess")
+@Scope("singleton")
+public class ProgramAccess {
+
+    final static Logger logger = LogManager.getLogger( ProgramAccess.class );
+
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
+
+    public String createProgramAllowDenySQL ( String programField, String loginId, String businessUnit, boolean clean) throws SQLException {
+        GBusinessUnit busUnit = businessUnitDAO.getGBusinessUnit( businessUnit );
+
+        if(busUnit != null && "T".equals(busUnit.getgBusinessUnitExt().getActivateAcByProgCode())) {
+            AcIdsBum userBuInfo = businessUnitDAO.getAcIdsBumByBusinessUnitAndLoginId(businessUnit, loginId, busUnit.getRevisedBy());
+            if ( userBuInfo == null ) {
+                return "";
+            }
+
+            String accessType = userBuInfo.getProgramCodeAccess();
+
+            return createProgramAllowDenySQL(programField, accessType, loginId, businessUnit, clean);
+        } else {
+            return "";
+        }
+    }
+
+    public String createProgramAllowDenySQL( String projectField, String loginId, String businessUnit) throws SQLException {
+        return createProgramAllowDenySQL(projectField, loginId, businessUnit, true);
+    }
+
+    public String createProgramAllowDenySQL(String programField, String programAccessType, String loginId, String businessUnit,
+                                             boolean clean) {
+        StringBuilder programSelect = new StringBuilder(1024);
+        StringBuilder programRelSelect = new StringBuilder(1024);;
+        String isNotIn = "";
+        StringBuilder result = new StringBuilder(1024);
+
+
+        programSelect.append(programField);
+        programRelSelect.append("PROGRAM_CODE");
+
+
+        if ("D".equals(programAccessType)) {
+            isNotIn = " NOT";
+        }
+
+        result.append("AND (").append(programSelect).append(isNotIn).append(" IN (SELECT ").append(programRelSelect);
+        result.append(" FROM G_PROGRAM_CODE_REL WHERE LOGINID = ");
+
+        if (clean) {
+            result.append("'").append(loginId).append("' AND BUSINESS_UNIT = '").append(businessUnit).append("')");
+        } else {
+            result.append(":loginId AND BUSINESS_UNIT = :businessUnit)");
+        }
+
+        result.append(")");
+
+        return result.toString();
+    }
+
+    public NativeQuery ProgAccessDataBind (NativeQuery query, String loginId, String businessUnit ) {
+        query.setParameter( "loginId", loginId );
+        query.setParameter( "businessUnit", businessUnit );
+        return query;
+    }
+
+}
