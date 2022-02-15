@@ -1,4 +1,4 @@
-// LINT_TAG 37CC666466BBC455C0E02D68603291EF8FB102E431AB2934EA5A4291177686
+// LINT_TAG F5AAF1664891E34DC0B000495C8B929F8B5FFCD8C86F68525662F91C1C9C5B88
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -2334,6 +2334,8 @@ class DmParentDocumentController extends dmEvaluationController {
         if (this.lookUpUIElementById[element]) {
             if (readOnlyValue == 'T' || this.screenIsViewOnly == true) {
                 this.lookUpUIElementById[element].isReadOnly = true;
+            } else {
+                this.lookUpUIElementById[element].isReadOnly = this.readOnlyBasedOnSupplier(element);
             }
             this.lookUpUIElementById[element].validationType = validateValue;
             this.lookUpUIElementById[element].isLocked = readOnlyValue == 'T' ? true : false;
@@ -2384,7 +2386,17 @@ class DmParentDocumentController extends dmEvaluationController {
         }
     }
 
-    //
+    readOnlyBasedOnSupplier(element) {
+        if (!this.domain.supplierRestrictionObj.supplierRestricted) {
+            return false;
+        }
+
+        let disableWhenSupRestricted = [ "contract", "project" ];
+        if (disableWhenSupRestricted.includes(element) ) {
+            return true;
+        }
+        return false;
+    }
 
     defaultScreenSetup() {
         this.defaultUiFields();

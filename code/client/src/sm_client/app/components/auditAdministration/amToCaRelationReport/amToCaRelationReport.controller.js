@@ -1,4 +1,4 @@
-// LINT_TAG 457A16D1C3771D91B7F7E0075C7491F7FF51BA162207A86A3E30F8BDC48100D0
+// LINT_TAG 9E004662439D9FA9E8B9E8ED2EACA87546EE034F3626CE07433BA60723DEAF9A
 'use strict';
 import $log from 'hlog';
 import auditAdministrationController from '../auditAdministration.controller';
@@ -145,8 +145,8 @@ class amToCaRelationReportController extends auditAdministrationController {
             "partNumber":          this.record.partNumber ? this.record.partNumber : "",
             "processCode":         this.record.processCode ? this.record.processCode : "",
             "programCode":         this.record.programCode ? this.record.programCode : "",
-            "toDate":              this.record.dateCreatedTo,
-            "fromDate":            this.record.dateCreatedFrom,
+            "toDate":              this.record.dateCreatedTo ? this.dateToFrmtDate(this.record.dateCreatedTo) : null,
+            "fromDate":            this.record.dateCreatedFrom ? this.dateToFrmtDate(this.record.dateCreatedFrom) : null,
             "statusSelection":     this.record.statusSelection,
             "showInactive":        this.record.showInactive,
             "businessUnit":        this.userData.businessUnit,

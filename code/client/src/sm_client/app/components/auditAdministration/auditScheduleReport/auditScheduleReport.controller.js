@@ -1,4 +1,4 @@
-// LINT_TAG 2893A0A49C6423B484BB885B0EB7DAAADC5EF1329242A8805B144588C7020D3B
+// LINT_TAG 8C4B52099B40726DFD7D770C8A651BB86537CB7323D3AF0F2EDF6E05878BE6B7
 'use strict';
 import $log from 'hlog';
 import auditAdministrationController from '../auditAdministration.controller';
@@ -161,8 +161,8 @@ class auditScheduleReportController extends auditAdministrationController {
             "partNumber":          this.record.partNumber ? this.record.partNumber : "",
             "processCode":         this.record.processCode ? this.record.processCode : "",
             "programCode":         this.record.programCode ? this.record.programCode : "",
-            "toDate":              this.record.dateCreatedTo,
-            "fromDate":            this.record.dateCreatedFrom,
+            "toDate":              this.record.dateCreatedTo ? this.dateToFrmtDate(this.record.dateCreatedTo) : null,
+            "fromDate":            this.record.dateCreatedFrom ? this.dateToFrmtDate(this.record.dateCreatedFrom) : null,
             "waitingAudit":        this.record.waitingAudit,
             "startedAudit":        this.record.startedAudit,
             "completedAudit":      this.record.completedAudit,

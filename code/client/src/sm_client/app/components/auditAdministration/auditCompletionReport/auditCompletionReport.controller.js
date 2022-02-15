@@ -1,4 +1,4 @@
-// LINT_TAG 6D15C185BBCD626D33B1C709016E0EDBECAE41453FA7617791E69AD43DA2CC8B
+// LINT_TAG A77CAA1F6F3F027AF346BCBA27E16E73B936FFBF6553201323DD08063B8D1672
 'use strict';
 import $log from 'hlog';
 import auditAdministrationController from '../auditAdministration.controller';
@@ -156,8 +156,8 @@ class auditCompletionReportController extends auditAdministrationController {
             "partNumber":          this.record.partNumber ? this.record.partNumber : "",
             "processCode":         this.record.processCode ? this.record.processCode : "",
             "programCode":         this.record.programCode ? this.record.programCode : "",
-            "toDate":              this.record.dateCreatedTo,
-            "fromDate":            this.record.dateCreatedFrom,
+            "toDate":              this.record.dateCreatedTo ? this.dateToFrmtDate(this.record.dateCreatedTo) : null,
+            "fromDate":            this.record.dateCreatedFrom ? this.dateToFrmtDate(this.record.dateCreatedFrom) : null,
             "reportOption":        this.record.reportOption,
             "showInactive":        this.record.showInactive,
             "businessUnit":        this.userData.businessUnit,

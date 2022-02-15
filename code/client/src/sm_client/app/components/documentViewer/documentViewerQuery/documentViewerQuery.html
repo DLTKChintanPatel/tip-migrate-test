@@ -44,11 +44,13 @@
                 </div>
                 <div class="has-feedback">
                     <label for="customer">{{vm.vari[0].CUSTOMER}}</label>
-                    <input class="form-control input-sm" id="customer" list="customerNumberMRUList" ng-model="vm.dataObject.customer" maxlength="30" capitalize="true">
+                    <input class="form-control input-sm" id="customer" list="customerNumberMRUList" ng-model="vm.dataObject.customer"
+                           maxlength="30" capitalize="true", ng-disabled = "vm.domain.supplierRestrictionObj.supplierRestricted">
                     <datalist id="customerNumberMRUList">
                         <option ng-repeat="customerNumberMRUData in vm.customerNumberMRUValues" value="{{customerNumberMRUData}}"></option>
                     </datalist>
-                    <span ng-if="vm.userData" ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <span ng-if="vm.userData" ng-click="!vm.domain.supplierRestrictionObj.supplierRestricted && vm.openCustomerFindForm()"
+                          style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="has-feedback">
                     <label for="author">{{vm.vari[0].AUTHOR}}</label>
@@ -132,13 +134,15 @@
                 </div>
                 <div class="has-feedback">
                     <label for="contract">{{vm.vari[0].CONTRACT}}</label>
-                    <input class="form-control   input-sm" ng-model="vm.dataObject.contract" maxlength="130" capitalize="true">
-                    <span ng-if="vm.userData"  ng-click="vm.openContractFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input class="form-control   input-sm" ng-model="vm.dataObject.contract" maxlength="130" capitalize="true"
+                           ng-disabled = "vm.domain.supplierRestrictionObj.supplierRestricted">
+                    <span ng-if="vm.userData"  ng-click="!vm.domain.supplierRestrictionObj.supplierRestricted && vm.openContractFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="has-feedback">
                     <label for="project">{{vm.vari[0].PROJECT}}</label>
-                    <input class="form-control   input-sm" id="project" ng-model="vm.dataObject.project" maxlength="50" capitalize="true">
-                    <span ng-if="vm.userData"  ng-click="vm.openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input class="form-control   input-sm" id="project" ng-model="vm.dataObject.project" maxlength="50" capitalize="true"
+                           ng-disabled = "vm.domain.supplierRestrictionObj.supplierRestricted">
+                    <span ng-if="vm.userData"  ng-click="!vm.domain.supplierRestrictionObj.supplierRestricted && vm.openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <label for="priorityRating">{{vm.vari[0].PRIORITY_RATING}}</label>
                 <input class="form-control   input-sm" ng-model="vm.dataObject.priorityRating" maxlength="30" capitalize="true">

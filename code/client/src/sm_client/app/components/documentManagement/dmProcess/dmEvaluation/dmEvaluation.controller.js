@@ -1,4 +1,4 @@
-// LINT_TAG 43765F44C889942DE25C6459D8972B850089F48C8585FC9FF8D341B9ED06D3FA
+// LINT_TAG 25DC2D3823D40111770DE44F874114A3385F6DFD802CAEB83A2A4540CEAE794D
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -40,6 +40,7 @@ class DmEvaluationController extends dmProcessController {
         this.$compile = $compile;
         this.win = $window;
         this.additionalColumns = [];
+        this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation(self);
         this.checkRecordLockStatus(this.domain.dmData.dmRecord.dmsn).then( data => {
             if (!this.objectIsEmpty(data)) {
                 if (data.message) {

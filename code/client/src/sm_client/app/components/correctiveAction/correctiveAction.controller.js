@@ -1,4 +1,4 @@
-// LINT_TAG F4EE65436280C7BED3E44CC957F0184B38DF11A4F66C5949187C9021133C3570
+// LINT_TAG 1EB6413FF73FC165C64386516B08A1D03000A6EBAD464BE8DE03484D00679B50
 import * as dx from 'DevExpress/dist/js/dx.all';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -58,7 +58,7 @@ class CorrectiveActionController extends ComponentController {
         this.domain.userHasViewAccessCaType = this.getUserHasViewAccess(this);
         this.setReassignButton();
         this.setCaTypeAllowEdit(this);
-        this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation(self);
+        this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation(this);
 
         super.activate();
 

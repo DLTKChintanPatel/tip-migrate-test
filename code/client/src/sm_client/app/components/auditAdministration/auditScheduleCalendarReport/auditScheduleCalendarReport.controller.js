@@ -1,4 +1,4 @@
-// LINT_TAG E1F9482FD66272CAABB5CA77A1A382666FB1327A0D1B7A17CE7C2FC829C00A6B
+// LINT_TAG AC756DFEDC528FE8BF071F4598150C991987D204ABE4F7495F2E498F6E97791C
 'use strict';
 import $log from 'hlog';
 import auditAdministrationController from '../auditAdministration.controller';
@@ -165,8 +165,8 @@ class auditScheduleCalendarReportController extends auditAdministrationControlle
             "partNumber":          this.record.partNumber ? this.record.partNumber : "",
             "processCode":         this.record.processCode ? this.record.processCode : "",
             "programCode":         this.record.programCode ? this.record.programCode : "",
-            "toDate":              this.record.dateCreatedTo,
-            "fromDate":            this.record.dateCreatedFrom,
+            "toDate":              this.record.dateCreatedTo ? this.dateToFrmtDate(this.record.dateCreatedTo) : null,
+            "fromDate":            this.record.dateCreatedFrom ? this.dateToFrmtDate(this.record.dateCreatedFrom) : null,
             "waitingAudit":        this.record.waitingAudit,
             "startedAudit":        this.record.startedAudit,
             "completedAudit":      this.record.completedAudit,
