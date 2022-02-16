@@ -1,4 +1,4 @@
-// LINT_TAG 6D9DEC222D318A4089C402F10E1898027F30D9DB3CF57A66A1A630350DE531A
+// LINT_TAG 2E43C9307B3DED2B185D231406E84A45294812225C17F2B8B4DE33BF3F4EE88
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7688,18 +7688,30 @@ public class CommonCodeMaintService {
         return response;
     }
 
-    public SaveUpdateGPlanningApprovalTypeResponseDTO saveUpdateGPlanningApprovalType(SaveUpdateGPlanningApprovalTypeRequestDTO request) throws SQLException {
+    public SaveUpdateGPlanningApprovalTypeResponseDTO saveUpdateGPlanningApprovalType(SaveUpdateGPlanningApprovalTypeRequestDTO request) throws Exception {
         SaveUpdateGPlanningApprovalTypeResponseDTO response = new SaveUpdateGPlanningApprovalTypeResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        List<GPlanningApprovalType> gPlanningApprovalTypeList = planningApprovalTypeDAO.getGPlanningApprovalTypeList(request.getApprovalType().getPlanningApprovalType(), businessUnitList);
-        if(!gPlanningApprovalTypeList.isEmpty() && request.isIsNew()){
-            response.setMessage("DUPLICATE_RECORD");
-        } else {
-            request.getApprovalType().setDateModified(dateUtils.getCurrentUTCDate());
-            request.getApprovalType().setWhoModified(userInfo.getLoginId());
-            planningApprovalTypeDAO.saveOrUpdate(request.getApprovalType());
-            response.setGPlanningApprovalType(planningApprovalTypeDAO.getGPlanningApprovalType(request.getApprovalType().getPlanningApprovalType(), request.getBusinessUnit()));
+
+        if (request.isIsNew()) {
+            String duplicateMessage = codeMaintenanceUtil.isDuplicateCodeFound(
+                    GPlanningApprovalType.class,
+                    "planningApprovalType",
+                    request.getApprovalType().getPlanningApprovalType(),
+                    request.getBusinessUnit(),
+                    request.isIsNew(),
+                    false
+            );
+
+            if (duplicateMessage != null) {
+                response.setMessage(duplicateMessage);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
         }
+        request.getApprovalType().setDateModified(dateUtils.getCurrentUTCDate());
+        request.getApprovalType().setWhoModified(userInfo.getLoginId());
+        planningApprovalTypeDAO.saveOrUpdate(request.getApprovalType());
+        response.setGPlanningApprovalType(planningApprovalTypeDAO.getGPlanningApprovalType(request.getApprovalType().getPlanningApprovalType(), request.getBusinessUnit()));
+        
         return response;
     }
 
@@ -7773,8 +7785,41 @@ public class CommonCodeMaintService {
         return response;
     }
 
-    public BaseDTO deleteOrReactivatePlannApprType(DeleteOrReactivatePlannApprTypeRequestDTO req) {
-        return planningApprovalTypeDAO.deleteOrReactivatePlannApprType(req.getPlannApprTypePk());
+    @Transactional
+    public BaseDTO deleteOrReactivatePlannApprType(DeleteOrReactivatePlannApprTypeRequestDTO req) throws Exception{
+        BaseDTO response = new BaseDTO();
+        Session session = sessionFactory.getCurrentSession();
+        GPlanningApprovalType planningApprovalType = planningApprovalTypeDAO.getGPlanningApprovalType(req.getPlannApprTypePk());
+        if (planningApprovalType != null) {
+            if ("I".equals(planningApprovalType.getRStatus())) {
+                String duplicateMessage = codeMaintenanceUtil.isDuplicateCodeFound(
+                        GPlanningApprovalType.class,
+                        "planningApprovalType",
+                        planningApprovalType.getPlanningApprovalType(),
+                        planningApprovalType.getBusinessUnit(),
+                        false,
+                        true
+                );
+
+                if (duplicateMessage != null) {
+                    response.setMessage(duplicateMessage);
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                    return response;
+                }
+            }
+
+            if("A".equals(planningApprovalType.getRStatus())) {
+                planningApprovalType.setRStatus("I");
+            } else {
+                planningApprovalType.setRStatus("A");
+            }
+            session.update(planningApprovalType);
+        } else {
+            response.setMessage("PLANNING_APPROVAL_TYPE_NOT_FOUND");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        
+        return response;
     }
 
     public MassReassCommNcCaReesponseDTO performMassReassCommForNcCa(MassReassignCommNcCaRequestDTO request) throws Exception {
