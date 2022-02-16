@@ -1,4 +1,4 @@
-// LINT_TAG 93785299E7711FE054765D40EEF00AADE5CEBD8392E9A930BB3D9BB2638A1081
+// LINT_TAG 3C40A4C934537B2CA547774AD4ABED4E1398A597960621DF1F2838C96552DBAB
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -99,7 +99,7 @@ class ApprovalGroupController extends ComponentController {
         let done = false;
         let params = angular.copy(record);
         params.rstatus = newStatus;
-        params.isReactivating = newStatus == "A" ? true : false;
+        params.isReactivating = newStatus == "A";
         this.dataService.updateApprovalGroup(params).then( data => {
             $log.info("updateApprovalGroup:", data);
             if (data.data.message) {

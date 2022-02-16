@@ -1,4 +1,4 @@
-// LINT_TAG CE68096701F8B86D1BD04567302FA714A775134D46B968BC725F9F73719957A8
+// LINT_TAG E033BE626ED1C344F0F00559E0879FD43B1E5207CCC84FEBC59CDCBD3889B1EE
 'use strict';
 import $log from 'hlog';
 import AuditObjectiveCommentsController from '../auditObjectiveComments.controller';
@@ -115,6 +115,8 @@ class AuditObjectiveCommentsFormController extends AuditObjectiveCommentsControl
                 $log.info("saveObjComment result: ", data);
                 if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);
+                    //Duplicate Code Waring
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].AUDIT_OBJECTIVE_COMMENTS);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     data.objectiveComment.dateModified = this.dateToFrmtDateDetailedCorrectHours(data.objectiveComment.dateModified);
@@ -127,8 +129,8 @@ class AuditObjectiveCommentsFormController extends AuditObjectiveCommentsControl
                     }
                     if (this.state.params) {
                         this.state.params.isNew = false;
-                    }  
-                }              
+                    }
+                }
             });
         }
     }

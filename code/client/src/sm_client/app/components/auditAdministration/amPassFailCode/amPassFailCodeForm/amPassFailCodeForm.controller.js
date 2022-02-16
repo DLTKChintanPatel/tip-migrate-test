@@ -1,4 +1,4 @@
-// LINT_TAG C21F2EAB0EA49C75174F22DC4070E6A7EBC3D3052FFF07F547A57FDE00448ACA
+// LINT_TAG 38BAFEEB2808F512D820C56BB20EEB4CAEDA29223EF798F0480BAF91BBCB37F2
 'use strict';
 import $log from 'hlog';
 import AmPassFailCodeController from '../amPassFailCode.controller';
@@ -73,6 +73,8 @@ class AmPassFailCodeFormController extends AmPassFailCodeController {
                 $log.info("saveAmPfCode result: ", data);
                 if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);
+                    //Duplicate Code Waring
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].PASS_OR_FAIL_CODE);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     self.domain.setCurrentAmPf(data.amPfCodesRec, self.userData.businessUnit);

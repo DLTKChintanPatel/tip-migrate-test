@@ -5,7 +5,8 @@
         </div>
         <div class="col-md-8 col-sm-8">
             <div class="pull-right">
-                <button class="btn btn-sm" ng-attr-title="{{vm.vari[0].REACTIVATE}}" ng-disabled="vm.domain.readOnly"
+                <button class="btn btn-sm" ng-attr-title="{{vm.vari[0].REACTIVATE}}" 
+                    ng-disabled="vm.domain.readOnly || vm.domain.currentAmPfRecord.businessUnit != vm.userData.businessUnit"
                     ng-if="vm.domain.currentAmPfRecord && vm.domain.currentAmPfRecord.rStatus == 'I'"
                     ng-click="vm.reactivateAmPfCode()">
                     {{vm.vari[0].REACTIVATE}}
