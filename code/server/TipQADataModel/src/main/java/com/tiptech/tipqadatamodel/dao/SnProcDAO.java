@@ -1,4 +1,4 @@
-// LINT_TAG 774D00BB39B66C741ADEE521B8D2DF1BA62F4EB7D8FCFE17FDDD4499CDF4A574
+// LINT_TAG E8B396B9613B8F8D38A4D7DD467AC1E10DBF13E3C3516C7CE467149EE1845886
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2110,6 +2110,9 @@ public class SnProcDAO extends BaseDAO {
         }else{
             snTransCurr.setNcnumber(aRequest.getNcnumber());
         }
+        snTransCurr.setDateCode(aRequest.getDateCode());
+        snTransCurr.setLotCode(aRequest.getLotCode());
+        snTransCurr.setHeatCode(aRequest.getHeatCode());
         snTransCurr.setStepOrder(aRequest.getStepOrder() == null ? 0 : aRequest.getStepOrder());
         snTransCurr.setStepOrderSub(aRequest.getStepOrderSub() == null ? 0 : aRequest.getStepOrderSub());
 
