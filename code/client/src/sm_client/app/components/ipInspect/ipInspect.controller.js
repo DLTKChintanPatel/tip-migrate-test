@@ -1,4 +1,4 @@
-// LINT_TAG 7276CA6998EB2D4C51D73B6EA9395611B2B7C0A3DFDE69481268F894BA24DC09
+// LINT_TAG 574B4B7B1828ABAAE2680EB05E540EC5F9C046B9AE7DA01294EE5CFDCB8BA210
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2377,6 +2377,7 @@ class IpInspectController extends ComponentController {
                     angular.element( '#ipInspectWarn' ).modal( 'show' );
                 } else {
                     this.domain.part = idata.data.itemMaster;
+                    this.setItemMasterRelatedFieldsInCreateIpModal(this.domain.part);
                 }
             } );
 
@@ -2436,9 +2437,6 @@ class IpInspectController extends ComponentController {
 
             this.newRec.contract = woInfo.contract;
             this.newRec.partNumber = woInfo.partNumber;
-            this.newRec.partDesc = woInfo.partDesc;
-            this.newRec.partRevision = woInfo.partRevision;
-            this.newRec.factoryCode = woInfo.factoryCode;
             this.newRec.warehouse = woInfo.warehouse;
             this.newRec.project = woInfo.project;
             // if (woInfo.businessUnit) {
@@ -2523,15 +2521,25 @@ class IpInspectController extends ComponentController {
                 } else {
                     this.domain.part = idata.data.itemMaster;
                     if (this.newRec) {
-                        this.newRec.partDesc = this.domain.part.partDesc ? this.domain.part.partDesc : null;
-                        this.newRec.partRevision = this.domain.part.partRevision ? this.domain.part.partRevision : null;
-                        this.newRec.partCriticalityCode = this.domain.part.partCriticalityCode ? this.domain.part.partCriticalityCode : null;
+                        this.setItemMasterRelatedFieldsInCreateIpModal(this.domain.part);
                         //Needs to be checked on part number changed and op changed.
                         this.faiCheckAdjust(this);
                     }
                 }
             } );
         }
+    }
+
+    setItemMasterRelatedFieldsInCreateIpModal(itemMasterRecord) {
+        this.newRec.partDesc = itemMasterRecord ? itemMasterRecord.partDesc : null;
+        this.newRec.partRevision = itemMasterRecord ? itemMasterRecord.partRevision : null;
+        this.newRec.commRefNum = itemMasterRecord ? itemMasterRecord.commRefNum : null;
+        this.newRec.drawingNumber = itemMasterRecord ? itemMasterRecord.drawingNumber : null;
+        this.newRec.factoryCode = itemMasterRecord ? itemMasterRecord.factoryCode : null;
+        this.newRec.partGroup = itemMasterRecord ? itemMasterRecord.partGroup : null;
+        this.newRec.productGroup = itemMasterRecord ? itemMasterRecord.prodGroup : null;
+        this.newRec.productSubgroup = itemMasterRecord ? itemMasterRecord.productSubgroup : null;
+        this.newRec.partCriticalityCode = itemMasterRecord ? itemMasterRecord.partCriticalityCode : null;
     }
 
     getOperationCodeData() {
@@ -2621,6 +2629,8 @@ class IpInspectController extends ComponentController {
         this.newRec.lotQty = woRec.orderQty;
         this.newRec.project = woRec.project;
         this.newRec.lotCode = woRec.lotCode;
+        this.newRec.warehouse = woRec.warehouse;
+        this.newRec.contract = woRec.contract;
         // if ( this.isSerialized() ) {
         this.getSerialNumbersData();
         // } else {
