@@ -1,4 +1,4 @@
-// LINT_TAG 574B4B7B1828ABAAE2680EB05E540EC5F9C046B9AE7DA01294EE5CFDCB8BA210
+// LINT_TAG D5FAF43234E58954EF38EB9BD414837F624B625155FDAA6C2CB4FA77EA7166FF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2341,6 +2341,8 @@ class IpInspectController extends ComponentController {
         let step;
         this.domain.processCodeByOperationStep = null;
         this.inspectionProcessCodeGridData = [];
+        this.assigned = [];
+        this.unassigned = [];
         if ( this.domain.locus == 'SFE' ) {
             woInfo = this.domain.woInfo;
             step = this.domain.step;
@@ -2805,6 +2807,9 @@ class IpInspectController extends ComponentController {
     getSerialNums () {
         $log.info( "getSerialNums" );
 
+        if (this.assigned && this.assigned.length > 0) {
+            return this.resP = Promise.resolve();
+        }
         this.unassigned = [];
         this.assigned = [];
 
