@@ -1,4 +1,4 @@
-// LINT_TAG 5F774DBDFE31F2DF60B3B1059D6445BAC3DFCCE969D14603423ACB5B7B3CE1DF
+// LINT_TAG 3A7A5293CC75EDA09CB72A24D6C96436E895B3F3298D266F8CA4C61729D7970E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2295,15 +2295,15 @@ public class ShopFloorService {
 
         if (isOpStepCompleting) {
             shouldSendEmail = !StringHelper.isNullorEmpty(operation.getInspectApprovalGrp());
-            templateDescription = !StringHelper.isNullorEmpty(operation.getInspectApprovalGrp()) ?
-                    operation.getInspectApprovalGrp() : "Shop Floor Inspection Notification";
-            approvalGrp = operation.getApprovalGroup();
+            templateDescription = !StringHelper.isNullorEmpty(operation.getInspectEmailTemplt()) ?
+                    operation.getInspectEmailTemplt() : "Shop Floor Inspection Notification";
+            approvalGrp = operation.getInspectApprovalGrp();
         } else {
             shouldSendEmail = !StringHelper.isNullorEmpty(operation.getApprovalGroup())
                     && !"N".equals(operation.getReqSfeWitness());
             templateDescription = !StringHelper.isNullorEmpty(operation.getWitnessEmailTemplt()) ?
                     operation.getWitnessEmailTemplt() : "Shop Floor Witness Notification";
-            approvalGrp = operation.getInspectApprovalGrp();
+            approvalGrp = operation.getApprovalGroup();
         }
 
         if (!shouldSendEmail) {
@@ -2323,7 +2323,7 @@ public class ShopFloorService {
         String recordNumber = workOrder.getWorkOrder() + " + " + operation.getOperationCode();
 
         emailSend = notificationTemplateService.writeEmailRecordForSfeWoOperationSteps(sfeNotificationDTO,
-                operation.getApprovalGroup(), templateDescription, operation.getBusinessUnit(), "OPERATION_CODE",
+                approvalGrp, templateDescription, operation.getBusinessUnit(), "OPERATION_CODE",
                 recordType, recordNumber, false);
 
         return emailSend;
@@ -4067,12 +4067,14 @@ public class ShopFloorService {
             }
         }
 
-        while (!isNull(nextOpStep) && "P".equals(nextOpStep.getLaunchExternalType()) && idx < operationList.size() - 1) {
-            idx++;
+        boolean hasLookedForNextStepAfterParentStep = false;
+        while (!isNull(nextOpStep) && "P".equals(nextOpStep.getLaunchExternalType()) && idx < operationList.size()) {
             nextOpStep = operationList.get(idx);
+            hasLookedForNextStepAfterParentStep = true;
+            idx++;
         }
 
-        return (shouldSendEmail && idx < operationList.size()) ? nextOpStep : null;
+        return (shouldSendEmail && (!hasLookedForNextStepAfterParentStep || idx < operationList.size())) ? nextOpStep : null;
     }
     
     public WoOperationStepCompletionQtyUpdateResponseDTO performCompletionWorkOrderUpdates(WoOperationStepCompletionQtyUpdateRequestDTO request) throws SQLException, Exception{
@@ -4855,6 +4857,10 @@ public class ShopFloorService {
             if (isSuccess) {
                 response.setOperationStatusChanged(isSuccess);
                 response.setChangedOperationStatus(stepRec.getOperationStatus());
+                // Load information for sending sfe witness/inspection email
+                GWorkOrderOperationSteps opStep = workOrderDAO.getGWorkOrderOperationStep(request.getWorkOrder(), request.getOperationCode(),
+                        String.valueOf(request.getStepOrder()), String.valueOf(request.getStepOrderSub()),request.getBusinessUnit(), "");
+                writeEmailRecordsForSfeOpSteps(opStep, false, null, null);
             }
         }
     }
