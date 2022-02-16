@@ -1,4 +1,4 @@
-// LINT_TAG F55B75B1C4BED65AA7091969852C6808CA9D988435A56194193C984DA8A893F1
+// LINT_TAG 69B525A911D9FB625D7DE1C483F890DDD06581042D1604994B6ED73A3BEDE4B8
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -168,6 +168,7 @@ class TitleOccupationController extends ComponentController {
         this.dataService.saveOrUpdateTitleOccupationData(params).then(data => {
             if (data.data.message) {
                 let warningMessage = this.getVariMessage(data.data.message);
+                //DUPLICATE_RECORD_IN_OTHER_BU
                 warningMessage = warningMessage.replace("%1%", this.vari[0].TITLE_OCCUPATION);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {

@@ -1,4 +1,4 @@
-// LINT_TAG 5947A0B7687BCAC82212EB83ED97F6722ABCCB284B4AED8023198EA0E7DD9AF6
+// LINT_TAG 61857962C9E12EAF6DC808AB741EA64C587137FBE13CC6FE95D11763697E6AAC
 'use strict';
 import $log from 'hlog';
 import SubscriptionIdentifierController from '../subscriptionIdentifier.controller';
@@ -102,6 +102,7 @@ class SubscriptionIdentifierFormViewController extends SubscriptionIdentifierCon
             if (data.message) {
                 let message = data.message;
                 let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                //DUPLICATE_RECORD_IN_OTHER_BU
                 warningMessage = warningMessage.replace("%1%", this.vari[0].SUBSCRIPTION_IDENTIFIER);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (data.subscriptionIdentifierRecord) {

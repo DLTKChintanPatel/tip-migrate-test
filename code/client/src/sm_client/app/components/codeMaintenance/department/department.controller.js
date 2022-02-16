@@ -1,4 +1,4 @@
-// LINT_TAG E11B0B8881299BFE3DA175AF62239B66DBB6E3C39CFFD1BF6DBF2A5CE6BCBFC5
+// LINT_TAG B27C8C99C31789C07032F7FB902016224C6199ED050AA586310DDA7AA75654F4
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -114,6 +114,7 @@ class DepartmentController extends ComponentController {
                         if (data.message) {
                             let message = data.message;
                             let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                            //DUPLICATE_RECORD_IN_OTHER_BU
                             warningMessage = warningMessage.replace("%1%", this.vari[0].DEPARTMENT);
                             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {

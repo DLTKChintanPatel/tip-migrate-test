@@ -1,4 +1,4 @@
-// LINT_TAG E033BE626ED1C344F0F00559E0879FD43B1E5207CCC84FEBC59CDCBD3889B1EE
+// LINT_TAG 1E9D8774A876CD38A34A0ACAA7F47049E97F11F745AD0AA42FC714A664B18AC4
 'use strict';
 import $log from 'hlog';
 import AuditObjectiveCommentsController from '../auditObjectiveComments.controller';
@@ -115,7 +115,7 @@ class AuditObjectiveCommentsFormController extends AuditObjectiveCommentsControl
                 $log.info("saveObjComment result: ", data);
                 if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);
-                    //Duplicate Code Waring
+                    //DUPLICATE_RECORD_IN_OTHER_BU
                     warningMessage = warningMessage.replace("%1%", this.vari[0].AUDIT_OBJECTIVE_COMMENTS);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
