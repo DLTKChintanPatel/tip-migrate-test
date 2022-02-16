@@ -1,4 +1,4 @@
-// LINT_TAG A7392DA1B547E3442D253266363285EF81AF063DDC5EF2B4BE241752468FB7A2
+// LINT_TAG F4E00D62BB3B29357F1AE7F486F5101A628B7C0614ADE37E9A0D1C7EE0869963
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1206,13 +1206,16 @@ public class CommonCodeMaintService {
     public BinLocationUpdateResponseDTO updateSaveBinLocation(BinLocationUpdateRequestDTO request) throws Exception {
         BinLocationUpdateResponseDTO response = new BinLocationUpdateResponseDTO();
         
-        if (request.getIsNew() == true || request.getReactivating() == true) {
-            String duplicateMessage = codeMaintenanceUtil.isDuplicateCodeFound(GBinLocationCodes.class, 
+        if (request.getIsNew() || request.getReactivating()) {
+            String duplicateMessage = codeMaintenanceUtil.isDuplicateCodeFound(
+                    GBinLocationCodes.class, 
                     "binLocationCode", 
                     request.getBinRecord().getBinLocationCode(), 
                     request.getBusinessUnit(), 
                     request.getIsNew(), 
-                    request.getReactivating());
+                    request.getReactivating()
+            );
+            
             if (duplicateMessage != null) {
                 response.setMessage(duplicateMessage);
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
@@ -2477,7 +2480,7 @@ public class CommonCodeMaintService {
         if(request.isIsUpdate()) {
             relation = gCommCodeDAO.getGCommCodeToLoginRel(request.getGCommCodeToLoginRelPk());
         } else {
-            relation = gCommCodeDAO.getGCommCodeToLoginRel(request.getCommRefNum(), request.getLoginId(), businessUnits);
+            relation = gCommCodeDAO.getGCommCodeToLoginRel(request.getCommRefNum(), request.getLoginId(), Arrays.asList(request.getBusinessUnit()));
         }
         if(relation != null && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_LOGIN_ID_RELATION");
@@ -2494,7 +2497,7 @@ public class CommonCodeMaintService {
             relation.setLoginid(request.getLoginId());
             relation.setBusinessUnit(request.getBusinessUnit());
             gCommCodeDAO.updateSaveGCommCodeToLoginRel(relation, request.isIsNew());
-            response.setRelation(gCommCodeDAO.getCommodityCodeLoginIdRelation(request.getCommRefNum(), request.getLoginId(), businessUnits));
+            response.setRelation(gCommCodeDAO.getCommodityCodeLoginIdRelation(request.getCommRefNum(), request.getLoginId(), Arrays.asList(request.getBusinessUnit())));
         }
         return response;
     }
@@ -2521,7 +2524,7 @@ public class CommonCodeMaintService {
         if(request.isIsUpdate()) {
             relation = gCommCodeDAO.getGCommCodeToClauseRel(request.getGCommCodeToClauseRelPk());
         } else {
-            relation = gCommCodeDAO.getGCommCodeToClauseRel(request.getCommRefNum(), request.getClauseCode(), businessUnits);
+            relation = gCommCodeDAO.getGCommCodeToClauseRel(request.getCommRefNum(), request.getClauseCode(), Arrays.asList(request.getBusinessUnit()));
         }
         if(relation != null && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_CLAUSE_CODE_RELATION");
@@ -2538,7 +2541,7 @@ public class CommonCodeMaintService {
             relation.setBusinessUnit(request.getBusinessUnit());
             relation.setOrigBusinessUnit(request.getOrigBusinessUnit());
             gCommCodeDAO.updateSaveGCommCodeToClauseRel(relation, request.isIsNew());
-            response.setRelation(gCommCodeDAO.getCommCodeClauseCodeRelation(request.getCommRefNum(), request.getClauseCode(), businessUnits));
+            response.setRelation(gCommCodeDAO.getCommCodeClauseCodeRelation(request.getCommRefNum(), request.getClauseCode(), Arrays.asList(request.getBusinessUnit())));
         }
         return response;
     }
