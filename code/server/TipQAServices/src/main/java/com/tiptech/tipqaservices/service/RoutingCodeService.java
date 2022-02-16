@@ -1,4 +1,4 @@
-// LINT_TAG 2AB23E034A37D9D2F2D8BB9F57F297596039963704B9D2E0C4EB64EFF5F0CA89
+// LINT_TAG 7DE42C99558AD7038CEACB2AB2010CCEDB9AF3B0CEC8D37BDCEDB3852255FF13
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,10 +8,8 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
-import com.tiptech.tipqadatamodel.dao.ManufacturingPlanDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
-import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
@@ -36,7 +34,6 @@ import com.tiptech.tipqaservices.dto.RoutingOpResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingStepRelationResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RoutingUpdateResponseDTO;
-import com.tiptech.tipqaservices.dto.SaveUpdateManufacturingPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateManufacturingPlanResponseDTO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -75,9 +72,6 @@ public class RoutingCodeService {
     
     @Autowired
     private UserInfo userInfo;
-    
-    @Autowired
-    private ManufacturingPlanDAO manufacturingPlanDAO;
     
     @Autowired
     private ManufacturingPlanService manufacturingPlanService;
@@ -211,18 +205,13 @@ public class RoutingCodeService {
 
             if(StringHelper.isNullorEmpty(response.getMessage())){
                 if(routeNew.getPlanNumber() != 0) {
-                    GManufacturingPlan plan = manufacturingPlanDAO.getManufacturingPlan(routeNew.getPlanNumber(), routeNew.getPlanRevision(), businessUnitList, null);
-                    SaveUpdateManufacturingPlanRequestDTO savePlanReq = new SaveUpdateManufacturingPlanRequestDTO();
-                    plan.setAlternate(routeNew.getAlternate());
-                    savePlanReq.setManufacturingPlan(plan);
-                    savePlanReq.setActivateOrInactivate(false);
-                    SaveUpdateManufacturingPlanResponseDTO savePlanResp = manufacturingPlanService.saveUpdateManufacturingPlan(savePlanReq);
-                    if(savePlanResp.getMessage() != null && !savePlanResp.getMessage().isEmpty()) {
+                    SaveUpdateManufacturingPlanResponseDTO savePlanResp = manufacturingPlanService.updatePlanFromNewRoute(routeNew, businessUnitList);
+                    if (savePlanResp.hasMessage()) {
                         response.setMessage(savePlanResp.getMessage());
+                        return response;
+                    } else {
+                        response.setUpdatedPlan(savePlanResp.getManufacturingPlan());
                     }
-                    routeCodeDAO.saveOrUpdate(
-                            manufacturingPlanService.updateChangeEventForRouting(routeNew, routeNew.getPlanNumber(), routeNew.getPlanRevision(), businessUnitList)
-                    );
                 }
                 routeNew.setDateModified(now);
                 routeNew.setWhoModified(userInfo.getLoginId());
@@ -267,19 +256,13 @@ public class RoutingCodeService {
             }
            
             if (routeOld.getPlanNumber() != 0) {
-               GManufacturingPlan plan = manufacturingPlanDAO.getManufacturingPlan(routeOld.getPlanNumber(), routeOld.getPlanRevision(), businessUnitList, null);
-               SaveUpdateManufacturingPlanRequestDTO savePlanReq = new SaveUpdateManufacturingPlanRequestDTO();
-               plan.setAlternate(routeOld.getAlternate());
-               plan.setMrpRouteRev(routeOld.getMrpRouteRev());
-               savePlanReq.setManufacturingPlan(plan);
-               savePlanReq.setActivateOrInactivate(false);
-               SaveUpdateManufacturingPlanResponseDTO savePlanResp = manufacturingPlanService.saveUpdateManufacturingPlan(savePlanReq);
-               if (savePlanResp.getMessage() != null && !savePlanResp.getMessage().isEmpty()) {
+               SaveUpdateManufacturingPlanResponseDTO savePlanResp = manufacturingPlanService.updatePlanFromUpdatedRoute(routeOld, businessUnitList);
+               if (savePlanResp.hasMessage()) {
                    response.setMessage(savePlanResp.getMessage());
+                   return response;
+               } else {
+                   response.setUpdatedPlan(savePlanResp.getManufacturingPlan());
                }
-               routeCodeDAO.saveOrUpdate(
-                       manufacturingPlanService.updateChangeEventForRouting(routeOld, routeOld.getPlanNumber(), routeOld.getPlanRevision(), businessUnitList)
-               );
            }
            
            routeOld.setRStatus("I");

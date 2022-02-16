@@ -86,22 +86,16 @@
 		<band height="160">
 			<printWhenExpression><![CDATA[new Boolean($P{sqlString} != "" && $P{sqlString} != null)]]></printWhenExpression>
 			<rectangle>
-				<reportElement stretchType="RelativeToTallestObject" x="10" y="27" width="540" height="126" uuid="cdbc76ce-8b52-41a1-bddf-1dd47b2dda71">
+				<reportElement stretchType="RelativeToTallestObject" x="10" y="0" width="540" height="160" uuid="cdbc76ce-8b52-41a1-bddf-1dd47b2dda71">
 					<printWhenExpression><![CDATA[new Boolean($P{hasSqlString} == true)]]></printWhenExpression>
 				</reportElement>
 			</rectangle>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement stretchType="RelativeToTallestObject" x="10" y="27" width="540" height="126" uuid="e1e4f55a-e5d6-4147-a84d-c40c13a083af">
+				<reportElement x="16" y="6" width="530" height="154" uuid="b11df37c-c6fa-4b7a-8d28-7eec30d23560">
 					<printWhenExpression><![CDATA[new Boolean($P{hasSqlString} == true)]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center">
 					<font size="10"/>
-				</textElement>
-			</textField>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement x="10" y="27" width="540" height="126" uuid="b11df37c-c6fa-4b7a-8d28-7eec30d23560"/>
-				<textElement textAlignment="Center">
-					<font size="12"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{sqlString}]]></textFieldExpression>
 			</textField>

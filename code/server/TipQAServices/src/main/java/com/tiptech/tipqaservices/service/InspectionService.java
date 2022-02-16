@@ -1,4 +1,4 @@
-// LINT_TAG A92D3A3EF54F6FC8324F49D3BF308BEF49B8520FBC6354BDEB8C4A90C841999A
+// LINT_TAG EE3992915AB1D097944344E9D730634043216C5724958C94B5AB8BF2B9AACF98
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1077,6 +1077,7 @@ public class InspectionService {
 
         IpType ipType = inspectionDAO.getIpType( reqRec.getTypeCode(), reqRec.getTypeRev(), reqRec.getBusinessUnit() );
 
+        if (!req.getIsFromIpMaintainance()) {
         //traceability validation
         String validationType = isNull(ipType.getIpTypeExt()) ? "P" : ipType.getIpTypeExt().getInvokeTraceabilityControlIp();
         if(!"N".equals(validationType) && !req.getUserAcceptedWarnings().contains("TRACEABLE_WARNING")) {
@@ -1087,6 +1088,7 @@ public class InspectionService {
                 response.setTraceableWarningMessage(ipTraceabilityValidationErrors);
                 return response;
             }
+        }
         }
 
         // Do Defaults for IpRecord

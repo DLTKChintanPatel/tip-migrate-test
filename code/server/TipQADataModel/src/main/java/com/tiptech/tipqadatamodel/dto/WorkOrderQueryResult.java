@@ -1,4 +1,4 @@
-// LINT_TAG 61028200CCC57AE113B69E2CD706923FC7221CC5937858746291FE6D90A89DA3
+// LINT_TAG 8CBB05128A2789257728B824F7C7F961CD31498E164570D495CD390599DB1D6A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -106,6 +106,9 @@ public class WorkOrderQueryResult extends BaseDTO{
     private String sasyInvtAbbrv;
     private String rmInvtAbbrv;
     private String csInvtAbbrv;
+    private Long approvalMtsn;
+    private Long attachGrpAppr;
+    private long routeNumber;
 
     //GItemMaster
     private String proprietary;
@@ -751,5 +754,29 @@ public class WorkOrderQueryResult extends BaseDTO{
 
     public void setCsInvtAbbrv(String csInvtAbbrv) {
         this.csInvtAbbrv = csInvtAbbrv;
+    }
+
+    public Long getApprovalMtsn() {
+        return approvalMtsn;
+    }
+
+    public void setApprovalMtsn(Long approvalMtsn) {
+        this.approvalMtsn = approvalMtsn;
+    }
+
+    public Long getAttachGrpAppr() {
+        return attachGrpAppr;
+    }
+
+    public void setAttachGrpAppr(Long attachGrpAppr) {
+        this.attachGrpAppr = attachGrpAppr;
+    }
+
+    public long getRouteNumber() {
+        return routeNumber;
+    }
+
+    public void setRouteNumber(long routeNumber) {
+        this.routeNumber = routeNumber;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 74D8B40756110A7FD94807F4CBF2C7ACFB08987B730AF67C213A47B94EF69414
+// LINT_TAG D53981F5CAD7E26ACF28E212D982F8091D58903611BB2BFD4D367901C4FDF92D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2107,17 +2107,19 @@ public class AuditService {
             if (!canSave) {
                 continue;
             }
-                amCommToCritUpdate.setDateModified(dateUtils.getCurrentUTCDate());
-                amCommToCritUpdate.setWhoModified(request.getLoginId());
+            amCommToCritUpdate.setDateModified(dateUtils.getCurrentUTCDate());
+            amCommToCritUpdate.setWhoModified(request.getLoginId());
             if (isNew){
-
                 amCommToCritUpdate.setrStatus("A");
-                criteriaDAO.writeAmCommToCrit(amCommToCritUpdate, isNew);
             } else {
                 String[] excludedProperties = {"amCommToCritPk","whoModified","dateModified"};
                 BeanUtils.copyProperties(updatesAmCommToCrit, amCommToCritUpdate, excludedProperties);
-                criteriaDAO.writeAmCommToCrit(amCommToCritUpdate, isNew);
             }
+            amCommToCritUpdate.setOrigBusinessUnit(commCrit.getBusinessUnit());
+            if (isNull(amCommToCritUpdate.getCritCodeOrder()) && !isNull(commCrit.getCritCodeOrder())) {
+                amCommToCritUpdate.setCritCodeOrder(commCrit.getCritCodeOrder());
+            }
+            criteriaDAO.writeAmCommToCrit(amCommToCritUpdate, isNew);
             updatedListOfCommodityToCommonCrit.add(amCommToCritUpdate);
         }
         
@@ -2203,12 +2205,15 @@ public class AuditService {
             amProcessToCritUpdate.setWhoModified(request.getLoginId());
             if (isNew){
                 amProcessToCritUpdate.setrStatus("A");
-                criteriaDAO.writeAmProcessToCrit(amProcessToCritUpdate, isNew);
             } else {
                 String[] excludedProperties = {"amProcessToCritPk","whoModified","dateModified"};
                 BeanUtils.copyProperties(updatesProcessToCrit, amProcessToCritUpdate, excludedProperties);
-                criteriaDAO.writeAmProcessToCrit(amProcessToCritUpdate, isNew);
             }
+            amProcessToCritUpdate.setOrigBusinessUnit(commCrit.getBusinessUnit());
+            if (isNull(amProcessToCritUpdate.getCritCodeOrder()) && !isNull(commCrit.getCritCodeOrder())) {
+                amProcessToCritUpdate.setCritCodeOrder(commCrit.getCritCodeOrder());
+            }
+            criteriaDAO.writeAmProcessToCrit(amProcessToCritUpdate, isNew);
             updatedListOfProcessToCommonCrit.add(amProcessToCritUpdate);
         }
         response.setAuditProcessCodeToCommonCritList(updatedListOfProcessToCommonCrit);
@@ -2287,12 +2292,15 @@ public class AuditService {
             amAuditTypeToCritUpdate.setWhoModified(request.getLoginId());
             if (isNew){
                 amAuditTypeToCritUpdate.setrStatus("A");
-                criteriaDAO.writeAmAuditTypeToCrit(amAuditTypeToCritUpdate, isNew);
             } else {
                 String[] excludedProperties = {"amAuditToCritPk","whoModified","dateModified"};
                 BeanUtils.copyProperties(updatesAuditTypeToCrit, amAuditTypeToCritUpdate, excludedProperties);
-                criteriaDAO.writeAmAuditTypeToCrit(amAuditTypeToCritUpdate, isNew);
             }
+            amAuditTypeToCritUpdate.setOrigBusinessUnit(commCrit.getBusinessUnit());
+            if (isNull(amAuditTypeToCritUpdate.getCritCodeOrder()) && !isNull(commCrit.getCritCodeOrder())) {
+                amAuditTypeToCritUpdate.setCritCodeOrder(commCrit.getCritCodeOrder());
+            }
+            criteriaDAO.writeAmAuditTypeToCrit(amAuditTypeToCritUpdate, isNew);
             updatedListOfAuditTypeToCommonCrit.add(amAuditTypeToCritUpdate);
         }
         response.setAuditTypeToCommonCritList(updatedListOfAuditTypeToCommonCrit);
@@ -2401,12 +2409,15 @@ public class AuditService {
             amPartGroupToCritUpdate.setWhoModified(request.getLoginId());
             if (isNew){
                 amPartGroupToCritUpdate.setrStatus("A");
-                criteriaDAO.writeAmPartGroupToCrit(amPartGroupToCritUpdate, isNew);
             } else {
                 String[] excludedProperties = {"amPgrpToCritPk","whoModified","dateModified"};
                 BeanUtils.copyProperties(updatesPartGroupToCrit, amPartGroupToCritUpdate, excludedProperties);
-                criteriaDAO.writeAmPartGroupToCrit(amPartGroupToCritUpdate, isNew);
             }
+            amPartGroupToCritUpdate.setOrigBusinessUnit(commCrit.getBusinessUnit());
+            if (isNull(amPartGroupToCritUpdate.getCritCodeOrder()) && !isNull(commCrit.getCritCodeOrder())) {
+                amPartGroupToCritUpdate.setCritCodeOrder(commCrit.getCritCodeOrder());
+            }
+            criteriaDAO.writeAmPartGroupToCrit(amPartGroupToCritUpdate, isNew);
             updatedListOfPartGroupToCommonCrit.add(amPartGroupToCritUpdate);
         }
         List<AmPgrpToCrit> resp = criteriaDAO.getAmPartGroupToCritList(request.getPartGroup(), businessUnitList);

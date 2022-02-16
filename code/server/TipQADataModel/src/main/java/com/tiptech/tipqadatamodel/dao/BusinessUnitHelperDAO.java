@@ -953,7 +953,8 @@ public class BusinessUnitHelperDAO {
             {"DELTEK", "V7.0"}, {"DELTEK", "V7.1"}, 
             {"DELTEK", "V7.1.1.42"}, {"DELTEK", "V8.0"},
             {"SAP", "S/4 HANA - 1909 Cloud"}, {"SAP", "ECC6.0-EhP7"},
-            {"MSDAX", "R2CU7"}            
+            {"D365", "Finance & Operations"},
+            {"MSDAX", "R2CU7"}
         };
                 
         sb.append("INSERT INTO G_HOST_INFO (MRP_TYPE, MRP_VERSION, BUSINESS_UNIT) \n" +

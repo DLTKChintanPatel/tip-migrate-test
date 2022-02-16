@@ -1,4 +1,4 @@
-// LINT_TAG 9D48428F6C801E77E72E9D9A7EAC706D23767E72B3B0A63040EF4EAE576D47B3
+// LINT_TAG 307EA2DE198554AE0C36A98619922636FB09F4A18F2368C68DF884BC866D6EFF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -300,12 +300,13 @@ public class InterfaceService {
             if (dbConnUrl.toLowerCase().contains("oracle")) {
                 Class.forName("oracle.jdbc.driver.OracleDriver");
                 foundDriver = true;
-            }
-            else if (dbConnUrl.toLowerCase().contains("sqlserver")) {
+            } else if (dbConnUrl.toLowerCase().contains("sqlserver")) {
                 Class.forName("com.microsoft.sqlserver.jdbc.SQLServerDriver");
                 foundDriver = true;
-            }
-            else {
+            } else if (dbConnUrl.toLowerCase().contains("ddhybrid")) {
+                Class.forName("com.ddtek.jdbc.ddhybrid.DDHybridDriver");
+                foundDriver = true;
+            } else {
                 logger.error("Unsupported database. DB Connection Url : " + dbConnUrl);
             }
             if (foundDriver) {
@@ -1824,6 +1825,7 @@ public class InterfaceService {
                     FilterOptionsDTO bomUpperFilter = new FilterOptionsDTO("workOrder", "=", "string");
                     List<String> filterValues = new ArrayList<>();
                     filterValues.add("N/A");
+                    filterValues.add(null);
                     bomUpperFilter.setStringValues(filterValues);
                     if (Objects.isNull(bomUpperGridDataQueryDTO.getFilterOptions())) {
                         List<FilterOptionsDTO> bomUpperFilterOptions = new ArrayList<>();
