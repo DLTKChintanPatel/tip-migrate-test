@@ -1,5 +1,6 @@
-// LINT_TAG 32E95DC2F1F73E01ABE12BA173AC755E0B7631B36C0480F406E706BC579D7304
+// LINT_TAG 8F044DCB484F528CA260EE25529E2734B2DE938A9BE651872CF7DB7853A3E54D
 'use strict';
+import lodash from 'lodash';
 import MasterDataController from '../../masterData.controller';
 import { openProjectFindForm } from '../../../common/projectFindForm/projectFindForm.controller';
 import { openContractFindForm } from '../../../common/contractFindForm/contractFindForm.controller';
@@ -134,6 +135,7 @@ class WoPriorityController extends  MasterDataController {
                     this.recordEdited = false;
                     this.domain.currentGridResults[this.domain.currentWoRecordIndex].priority = this.sfePriority.priority;
                     this.domain.currentGridResults[this.domain.currentWoRecordIndex].prioritySequence = this.sfePriority.prioritySequence;
+                    this.domain.selectedListRow = lodash.cloneDeep(this.domain.currentGridResults[this.domain.currentWoRecordIndex]);
                 }
             });
     }
@@ -162,6 +164,7 @@ class WoPriorityController extends  MasterDataController {
                         "sfePriority": {}
                     });
                     this.domain.currentGridResults[this.domain.currentWoRecordIndex].priority = null;
+                    this.domain.selectedListRow = lodash.cloneDeep(this.domain.currentGridResults[this.domain.currentWoRecordIndex]);
                 }
             });
     }
@@ -185,6 +188,16 @@ class WoPriorityController extends  MasterDataController {
                 this.workOrderData = angular.copy(data.data.workOrder);
                 this.convertDates(this.workOrderData);
                 this.domain.currentGridResults[this.domain.currentWoRecordIndex] = angular.copy(this.workOrderData);
+                if (this.domain.selectedListRow == null) {
+                    this.domain.selectedListRow = {};
+                }
+                if (data.data.workOrder == null) {
+                    data.data.workOrder = {};
+                }
+                this.domain.selectedListRow = {
+                    ...this.domain.selectedListRow,
+                    ...data.data.workOrder
+                };
                 this.domain.recordEdited = false;
                 this.getProjectData(false);
             }
