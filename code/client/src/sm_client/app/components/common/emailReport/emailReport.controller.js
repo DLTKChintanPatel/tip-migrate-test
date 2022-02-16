@@ -1,4 +1,4 @@
-// LINT_TAG A0AB246385E6DBD8FB026684C6A686B63F32A86CE7E7A631ACAA5844468C06B1
+// LINT_TAG 397106F2524B3834162DB7BF6BEA1AE2D7EF335A8D6E586113D357FE899876F0
 'use strict';
 import $log from 'hlog';
 var parentScope = {};
@@ -27,8 +27,8 @@ class EmailReportController {
         this.enums = new Enums();
     }
 
-    initialize() {
-        this.emailData = {};
+    initialize(emailData) {
+        this.emailData = emailData ? emailData : {};
     }
 
     isNullOrEmpty(field) {
@@ -81,8 +81,9 @@ class EmailReportController {
             "emailTo":      this.emailData.emailTo,
             "emailCc":      this.emailData.emailCc,
             "emailSubject": this.emailData.emailSubject,
-            "emailBody":    this.emailData.emailBody,
+            "emailBody":    this.emailData.bodyHeader ? this.appendBodyHeader() : this.emailData.emailBody,
             "businessUnit": this.userData.businessUnit,
+            "emailFrom":    this.emailData.emailFrom ? this.emailData.emailFrom : null
 
         };
         params.emailClass = emailClass;
@@ -131,9 +132,13 @@ class EmailReportController {
     cancelReportSelect() {
         angular.element('#emailReportOption').modal('hide');
     }
+
+    appendBodyHeader() {
+        return this.emailData.bodyHeader + "\n\n" + this.emailData.emailBody;
+    }
 }
 
-export function openEmailReport(pageScope, params, eClass) {
+export function openEmailReport(pageScope, params, eClass, emailData) {
     angular.element('#emailReport').modal('show');
     parentScope = pageScope;
     if (params) {
@@ -147,7 +152,7 @@ export function openEmailReport(pageScope, params, eClass) {
         emailClass = null;
         angular.element('#emailReport').modal('hide');
     }
-    controller.initialize();
+    controller.initialize(emailData);
 }
 
 export function openReportOption(pageScope) {

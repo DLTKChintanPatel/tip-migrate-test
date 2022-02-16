@@ -1,4 +1,4 @@
-// LINT_TAG C856D9B4F3D188781211A2C03B855F12F4A93E8CCAED7048C5202DC64AF7622F
+// LINT_TAG 8572D72C9B0498509AB8FC87BCF0E5755E1FAEA78043547ABE299991E7F33691
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -263,7 +263,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             this.specificInstructionRecord.partNumber = this.mdManufacturingPlanDomain.currentSelectedRecord.partNumber;
             this.specificInstructionRecord.partRevision = this.mdManufacturingPlanDomain.currentSelectedRecord.partRevision;
             this.specificInstructionRecord.routeCode = this.mdManufacturingPlanDomain.currentSelectedRecord.routeCode;
-            this.specificInstructionRecord.routeNumber = this.mdManufacturingPlanDomain.currentSelectedRecord.routeNumber;
+            this.specificInstructionRecord.routeNumber = this.mdManufacturingPlanDomain.currentSelectedRecord.routeNumberOfRouteCode;
             if (!this.specificInstructionRecord.routeCode) {
                 this.specificInstructionRecord.routeNumber = "";
             }
@@ -863,7 +863,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                     let elementSpecData = {};
                     elementSpecData.elementId = elementId;
                     elementSpecData.isRequired = element.isRequired ? "T" : "F";
-                    if (element.elementType == "recordAsset") {
+                    if (element.elementType == "recordAsset" && this.segmentRecord.assetInputType != "undefined") {
                         elementSpecData.recordAssetGroupsGrid = element.recordAssetGroupsGrid;
                         elementSpecData.recordAssetGroupsGrid.forEach(item => {
                             item.screenName = "specificInstructions";
@@ -996,12 +996,22 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         });
     }
 
+    convertToRouteTemplateFromPlan(plan) {
+        if (plan) {
+            return {
+                ...plan,
+                "routeNumber": plan.routeNumberOfRouteCode
+            };
+        }
+        return plan;
+    }
+
     updateOperationRevisionForTemplates(operationRecord) {
         if (this.isFromMfgPlan && this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber == operationRecord.planNumber
             && this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision == operationRecord.planRevision) {
             if (this.mdManufacturingPlanDomain.currentSelectedRecord.routeCode) {
                 let params = {
-                    "routeCodeTemplateList": [ this.mdManufacturingPlanDomain.currentSelectedRecord ],
+                    "routeCodeTemplateList": [ this.convertToRouteTemplateFromPlan(this.mdManufacturingPlanDomain.currentSelectedRecord) ],
                     "operationRecord":       operationRecord
                 };
                 this.dataService.updateRouteCodeTemplateList( params ).then( data =>{
@@ -1326,7 +1336,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             } else if (elementAttributes.assetInputType === 'assetFamily') {
                 label = this.vari[0].RECORD_ASSET_FAMILY_WHEN_USED.replace('%1%', elementToView.assetFamily || elementAttributes.assetNumber || '');
             } else {
-                label = '""';
+                label = elementToView.label;
             }
             elementToView.label = label;
         }
@@ -1360,11 +1370,13 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         let newElementToAdd = angular.copy( row[0] );
         if (newElementToAdd.elementType === 'recordAsset') {
             this.processRecordAssetGroupInfo(newElementToAdd);
-            let showAssetTypeDataSegmentModal = this.domain.recordAssetGroupsGridData.some(item => this.isNullOrEmpty(item.assetValue));
-            if (showAssetTypeDataSegmentModal) {
-                this.setAssetSegmentPromptInputLabel();
-                angular.element('#assetTypeDataSegmentModal').modal('show');
-                return;
+            if (this.segmentRecord != "undefined") {
+                let showAssetTypeDataSegmentModal = this.domain.recordAssetGroupsGridData.some(item => this.isNullOrEmpty(item.assetValue));
+                if (showAssetTypeDataSegmentModal) {
+                    this.setAssetSegmentPromptInputLabel();
+                    angular.element('#assetTypeDataSegmentModal').modal('show');
+                    return;
+                }
             }
         }
         if (newElementToAdd.elementType === 'timeLapseEvent') {
@@ -2211,8 +2223,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         } else if (this.segmentRecord.assetInputType == 'undefined') {
             let elem = angular.copy(elementToView);
             elem.required = this.segmentRecord.required == 'T';
-            elem.label = '""';
-            subElements.push(elementToView);
+            subElements.push(elem);
         }
         elementToView.subElements = subElements;
     }

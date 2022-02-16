@@ -1,4 +1,4 @@
-// LINT_TAG F9F94FD9E2770C0343C4219C96EBD734EA3884571A72BE3097EDB4B00B0DE95
+// LINT_TAG E230888FC12942C4DC402EF6A232E96913709F7EDBD2DA86D4631481283F7494
 'use strict';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -726,13 +726,13 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
                         .then(data => {
                             if (data.message) {
                                 this.warningMessage = data.message;
-                                if (this.warningMessage == "DUPLICATE_PLAN_EXISTS_WITH_PART_NUMBER_PART_REVISION_ALTERNATE_AND_MRP_REVISION") {
+                                if (this.warningMessage == "DUPLICATE_PLAN_EXISTS_WITH_PART_NUMBER_PART_REVISION_ALTERNATE_MRP_REVISION_AND_ROUTE_NUMBER") {
                                     let msg = this.getVariMessage(this.warningMessage);
                                     if (this.objectIsEmpty(data.duplicatePlanDetails)) {
                                         data.duplicatePlanDetails = {};
                                     }
 
-                                    const messageSubKeys = [ 'planNumber', 'partNumber', 'partRevision', 'alternate', 'mrpRouteRev' ];
+                                    const messageSubKeys = [ 'planNumber', 'partNumber', 'partRevision', 'alternate', 'mrpRouteRev', 'routeNumber' ];
                                     messageSubKeys.forEach(subKey => {
                                         msg = msg.replace(`%${subKey}%`, data.duplicatePlanDetails[subKey] ? data.duplicatePlanDetails[subKey] : 'null');
                                     });
@@ -743,7 +743,7 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
                             } else {
                                 this.domain.oldRouteCode = this.domain.routingData.gRouteCode;
                                 if (data.routeCode) {
-                                    this.populateRouteFieldsOfCurrentSelectedPlan(data.routeCode);
+                                    this.populateRouteFieldsOfCurrentSelectedPlan(data.routeCode, data.updatedPlan);
                                 }
                                 this.domain.routingData.gRouteCode = data.routeCode;
                                 this.domain.clonedRoutingData = angular.copy(this.domain.routingData);
@@ -765,11 +765,15 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
             });
     }
 
-    populateRouteFieldsOfCurrentSelectedPlan(routeCodeObj) {
+    populateRouteFieldsOfCurrentSelectedPlan(routeCodeObj, updatedPlan) {
         this.domain.currentSelectedRecord.routeCode = routeCodeObj.routeCode;
-        this.domain.currentSelectedRecord.routeNumber = routeCodeObj.routeNumber;
+        this.domain.currentSelectedRecord.routeNumberOfRouteCode = routeCodeObj.routeNumber;
         this.domain.currentSelectedRecordOriginalData.routeCode = routeCodeObj.routeCode;
-        this.domain.currentSelectedRecordOriginalData.routeNumber = routeCodeObj.routeNumber;
+        this.domain.currentSelectedRecordOriginalData.routeNumberOfRouteCode = routeCodeObj.routeNumber;
+        if (updatedPlan) {
+            this.domain.currentSelectedRecord.routeNumber = updatedPlan.routeNumber;
+            this.domain.currentSelectedRecordOriginalData.routeNumber = updatedPlan.routeNumber;
+        }
     }
 
     canRemoveRouting() {

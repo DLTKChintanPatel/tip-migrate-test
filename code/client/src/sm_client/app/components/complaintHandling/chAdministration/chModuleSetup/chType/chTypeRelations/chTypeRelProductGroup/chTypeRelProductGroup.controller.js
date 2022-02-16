@@ -1,4 +1,4 @@
-// LINT_TAG 7D5564BF2829304E3D35E364E22BAD8B411D3C1AA3A432548C266AA1377930C8
+// LINT_TAG 5F232C07A7FC31CAF25E3D7F137289B9AAA6C3E394538EC5F78DEB740DFAA813
 'use strict';
 import $log from 'hlog';
 import ChTypeController from '../../chType.controller';
@@ -42,7 +42,7 @@ class ChTypeRelProductGroupController extends ChTypeController {
     }
 
     setRelationTabAccess() {
-        if (this.userData.menuAccessMap.CHfrmChType506 && this.userData.menuAccessMap.CHfrmChType506.accessType == 'E' && !this.domain.showHistory && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
+        if (this.userData.menuAccessMap.CHfrmChType506 && this.userData.menuAccessMap.CHfrmChType506.accessType == 'E' && !this.domain.showHistory && !(this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit && this.userData.businessUnit == this.userData.masterBusinessUnit)) {
             this.relationIsScreenReadOnly = false;
         } else {
             this.relationIsScreenReadOnly = true;
@@ -54,7 +54,7 @@ class ChTypeRelProductGroupController extends ChTypeController {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.chType) {
             let params = {
                 "chType":       this.domain.currentSelectedRecord.chType,
-                "businessUnit": this.domain.currentSelectedRecord.businessUnit
+                "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit
             };
 
             this.chTypeRelProductGroupService.getChTypeToProductGroupList(params).then(data => {

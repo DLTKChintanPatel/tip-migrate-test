@@ -1,4 +1,4 @@
-// LINT_TAG 8993D57A12890EF124198B9FA174BDA05D0E5E56BEE40972C08CD3DF6E2AFB06
+// LINT_TAG F6D2619E43C63688D205E1B90738C86E2A031221C8BA1DDC15E1C9C449F0F212
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -258,15 +258,15 @@ class NonconformanceController extends ComponentController {
 
     canSupEmail() {
         let res = false;
-
-        if (this.domain.pwAdmin && this.domain.pwAdmin.allowMassEmail === 'T' &&
-                this.ncProcessReport && this.ncProcessReport.ncEnableSupEmailDest === 'T' &&
-                this.processReport && this.processReport.reportOption === "selectedNc")  {
-            res = true;
-        }
-
-        if (!res && this.processReport) {
-            this.processReport.useEmail = false;
+        if (this.processReport) {
+            if (this.domain.pwAdmin && this.domain.pwAdmin.allowMassEmail === 'T' &&
+                    this.ncProcessReport && this.ncProcessReport.ncEnableSupEmailDest === 'T' &&
+                    this.processReport && this.processReport.reportOption === "selectedNc" &&
+                    this.checkMultipleRecordsWithSameSupplierSelected())  {
+                res = true;
+            } else {
+                this.processReport.useEmail = false;
+            }
         }
         return res;
     }
@@ -678,7 +678,11 @@ class NonconformanceController extends ComponentController {
     emailReport() {
         this.confirmDownload().then( proceed => {
             if (proceed) {
-                openEmailReport(this, this.prepParamsForReport(), 'NcReportRequestDTO');
+                if (this.processReport.useEmail) {
+                    this.getVendorContactAndSend();
+                } else {
+                    openEmailReport(this, this.prepParamsForReport(), 'NcReportRequestDTO');
+                }
             }
         });
     }
@@ -5410,6 +5414,37 @@ class NonconformanceController extends ComponentController {
             angular.element('#forceReassignModal').modal('hide');
             this.doReverseNc(this.reassignComments, selectedRow.loginid);
         }
+    }
+
+    checkMultipleRecordsWithSameSupplierSelected() {
+        return this.domain.allSelectedListRows.length > 1 &&
+            !this.domain.allSelectedListRows.some(record =>
+                record.ncSupplier != this.domain.allSelectedListRows[0].ncSupplier
+                || record.siteCode != this.domain.allSelectedListRows[0].siteCode);
+    }
+
+    getVendorContactAndSend() {
+        let params = {
+            "supplier":     this.domain.allSelectedListRows[0].ncSupplier,
+            "siteCode":     this.domain.allSelectedListRows[0].siteCode,
+            "contactType":  this.ncProcessReport.massEmailSelection,
+            "businessUnit": this.userData.businessUnit
+        };
+
+        this.nonconformanceservice.getVendorContactInfoForMassEmail(params)
+            .then( data => {
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let emailData = {
+                        "emailTo":      this.ncProcessReport.massEmailSelection == "R" ? data.vQualEmail : data.contact2Email,
+                        "emailSubject": this.ncProcessReport.ncHeaderSubject,
+                        "bodyHeader":   this.ncProcessReport.ncHeaderMessage,
+                        "emailFrom":    this.ncProcessReport.ncHeaderFrom
+                    };
+                    openEmailReport(this, this.prepParamsForReport(), 'NcReportRequestDTO', emailData);
+                }
+            } );
     }
 }
 

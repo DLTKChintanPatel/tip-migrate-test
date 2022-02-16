@@ -1,4 +1,4 @@
-// LINT_TAG 6EC5275963E649150F436B2FE833E1C6669CD0551C741EE5FE183AA0AAB37D0A
+// LINT_TAG 9BB7C653D877796FF7533478E070849ABDF1D06ADF514410EB444FFC28BEEF6B
 'use strict';
 
 import $log from 'hlog';
@@ -355,9 +355,10 @@ class IpMainSerialController extends IpMainController {
         this.domain.inspectDetails.ipRec.dateCompleted = this.dateToFrmtDate(this.domain.inspectDetails.ipRec.dateCompleted);
 
         let params = {
-            "ipRec":           this.domain.inspectDetails.ipRec,
-            "processCodeList": this.domain.inspectDetails.processCodeRel ? this.domain.inspectDetails.processCodeRel.map(obj => obj.processCode) : null,
-            "serialList":      this.domain.inspectDetails.serialList
+            "ipRec":              this.domain.inspectDetails.ipRec,
+            "processCodeList":    this.domain.inspectDetails.processCodeRel ? this.domain.inspectDetails.processCodeRel.map(obj => obj.processCode) : null,
+            "serialList":         this.domain.inspectDetails.serialList,
+            "isFromIpMainSerial": 'T'
         };
         this.ipSerialService.saveIpIdent(params).then(data => {
             if (data.message) {

@@ -1,4 +1,4 @@
-// LINT_TAG C25B3B497BB25CF55A1A47A3363D79461D619F029F215EFCC8D75B1872F74877
+// LINT_TAG F955484EC9696A5FD1108DF8A66281D3EEDDFE88D2696969F6CEC506FCAA37CF
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -329,7 +329,7 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
             {
                 "alignment": 'center',
                 "dataField": 'stdToolNum',
-                "caption":   lang.STANDARD_TOOL_NUMBER,
+                "caption":   lang.STANDARD_TOOL_NUMBER_WITH_PARENTHESIS,
                 "cssClass":  "uppercase"
             },
             {

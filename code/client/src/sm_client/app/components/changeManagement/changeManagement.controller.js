@@ -1,4 +1,4 @@
-// LINT_TAG 6EEBA0D2BD69479A307DC7FE1AC2649E9ECA78FE91E85B738B46D3E7FF1B04FF
+// LINT_TAG B3D12BE39562A5361F9389989F0D2F9A036B98770C268C78E4DB9C1881D6E42D
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -150,12 +150,10 @@ class ChangeManagementController extends ComponentController {
                 this.showWarningMessage(data.message);
             } else {
                 this.cmTypeListGridData = data.cmTypeList;
-                this.generateCmStyleLabelFromValueForCmCreate(this.cmTypeListGridData);
-                if (data.cmTypeList && data.cmTypeList.length > 0) {
-                    this.showCmTypeModal();
-                } else {
-                    this.messageDialogBoxService.show(this.vari[0].NO_VALID_CM_TYPES, this.enums.MESSAGE_DIALOG_BOX.OK);
+                if (lodash.size(this.cmTypeListGridData) > 0) {
+                    this.generateCmStyleLabelFromValueForCmCreate(this.cmTypeListGridData);
                 }
+                this.showCmTypeModal();
             }
         });
     }

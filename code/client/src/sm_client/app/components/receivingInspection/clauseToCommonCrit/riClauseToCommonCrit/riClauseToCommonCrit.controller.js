@@ -1,4 +1,4 @@
-// LINT_TAG 48C9E2D4B321AE193E3C4ED564FB3C1DCF508C1DEFB7A14EE6FBF0A2C7AF1B1E
+// LINT_TAG A02A0CFF4F222AFB90556DC764BCBD75EB1AE8F1454B78D5CDB5D541D7FF0538
 'use strict';
 import $log from 'hlog';
 import ClauseToCommonRelation from '../riClauseToCommonRelation.controller';
@@ -184,7 +184,7 @@ class RiClauseToCommonCritController extends ClauseToCommonRelation {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
                                     self.relationDataEdited = true;
                                 },
                                 "onFocusOut": (e) => {

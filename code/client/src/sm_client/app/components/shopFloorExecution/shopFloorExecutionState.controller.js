@@ -1,4 +1,4 @@
-// LINT_TAG ABBF0C0448D3D586629508821DAC02E6AB41C10875BA7878F8270ADA803F68E5
+// LINT_TAG D4B35FC0FC018EF076AF55D243F6DB15858CC300DACF27B536C26C61AEF95621
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from './shopFloorExecution.controller';
@@ -10,7 +10,12 @@ class ShopFloorExecutionStateController extends ShopFloorExecutionController {
         super('shopfloorexecution', dataService, shopfloorexecutiondomain, shopfloorexecutionservice, $state, $stateParams, $q, $scope, $timeout, tcDetailService, notificationService, $compile);
         this.scope = $scope;
         this.$compile = $compile;
+        this.domain = shopfloorexecutiondomain;
         shopfloorexecutiondomain.messageDialogBoxService = messageDialogBoxService;
+        let self = this;
+        $scope.$on('UPDATED_INSPECTION_FOR_OPERATION', function () {
+            self.loadWoOperationsList(self.domain.selectedWorkOrderData, self);
+        });
         this.activate();
     }
     activate() {
