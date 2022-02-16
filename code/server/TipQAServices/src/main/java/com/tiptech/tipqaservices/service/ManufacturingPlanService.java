@@ -1,4 +1,4 @@
-// LINT_TAG 35905F870BA53CEC3ADA4E503DE515EE0B12DA16567CC0860821962AB68112B8
+// LINT_TAG 58C0C1F211E7D104D8BAE5D8A135DDBEE188007BACF9AB26DCD81AC2AEA3948B
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -145,7 +145,7 @@ import com.tiptech.tipqaservices.dto.SnSpecInstructionsReportDTO;
 import com.tiptech.tipqaservices.dto.UpdateReadyForApprovalStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateReadyForApprovalStatusResponseDTO;
 import com.tiptech.tipqaservices.dto.helper.AttachmentManager;
-import com.tiptech.tipqaservices.util.CodeMaintenanceUtil;
+import com.tiptech.tipqaservices.util.CodeMaintenanceUtilService;
 import com.tiptech.tipqaservices.util.TimeZoneConvertService;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JRException;
@@ -309,7 +309,7 @@ public class ManufacturingPlanService {
     private ChangeManagementDAO changeManagementDAO;
     
     @Autowired
-    private CodeMaintenanceUtil codeMaintenanceUtil;
+    private CodeMaintenanceUtilService codeMaintenanceUtilService;
 
     public GdProgramToLoginListResponseDTO getGdProgramToLoginList(GdProgramToLoginListRequestDTO request) {
         GdProgramToLoginListResponseDTO response = new GdProgramToLoginListResponseDTO();
@@ -388,7 +388,7 @@ public class ManufacturingPlanService {
         GPlanningTypeResponseDTO response = new GPlanningTypeResponseDTO();
 
         if (request.isIsNew() || request.isReactivating()) {
-            String duplicateMessage = codeMaintenanceUtil.isDuplicateCodeFound(
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
                     GPlanningType.class,
                     "planningType",
                     request.getGPlanningType().getPlanningType(),

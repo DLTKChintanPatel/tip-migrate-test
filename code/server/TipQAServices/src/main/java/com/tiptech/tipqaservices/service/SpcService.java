@@ -1,4 +1,4 @@
-// LINT_TAG 77588860BA581E5AD0108C5413619F81A44976E6CCFB0AA0C66B95232BEEC41B
+// LINT_TAG BE0E3BC2FE2171294068400BDC4FBEFA8E3929C2CCB1D2620BCE9572AE81E83
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -61,7 +61,7 @@ import com.tiptech.tipqaservices.dto.SpcSfeCommCritUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SpcSfeCommCritUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcSfeCommCritValidationDTO;
 import com.tiptech.tipqaservices.dto.SpcSubgroupListResponseDTO;
-import com.tiptech.tipqaservices.util.CodeMaintenanceUtil;
+import com.tiptech.tipqaservices.util.CodeMaintenanceUtilService;
 import org.hibernate.Session;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -114,7 +114,7 @@ public class SpcService {
     private GSetupDAO gSetupDAO;
     
     @Autowired
-    private CodeMaintenanceUtil codeMaintenanceUtil;
+    private CodeMaintenanceUtilService codeMaintenanceUtilService;
 
     @Autowired
     private DateUtils dateUtils;
@@ -170,7 +170,7 @@ public class SpcService {
         SpcMachineUpdateResponseDTO response = new SpcMachineUpdateResponseDTO();
         if (!isNullorEmpty(request.getSpcMachine().getMachine()) && !request.getSpcMachine().getMachine().trim().isEmpty()) {
             if (request.isIsNew()) {
-                String duplicateMessage = codeMaintenanceUtil.isDuplicateCodeFound(
+                String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
                         SpcMachines.class,
                         "machine",
                         request.getSpcMachine().getMachine(),
@@ -204,7 +204,7 @@ public class SpcService {
         SpcMachines record = spcMachineDAO.getMachineCode(request.getMachine(), request.getBusinessUnit());
         if(record != null) {
             if ("I".equals(record.getRStatus())) {
-                String duplicateMessage = codeMaintenanceUtil.isDuplicateCodeFound(
+                String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
                         SpcMachines.class,
                         "machine",
                         request.getMachine(),

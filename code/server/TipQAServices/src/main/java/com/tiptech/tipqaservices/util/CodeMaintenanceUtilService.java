@@ -10,9 +10,9 @@ import org.springframework.stereotype.Service;
 import java.lang.reflect.Field;
 import java.util.List;
 
-@Service(value = "CodeMaintenanceUtil")
+@Service(value = "CodeMaintenanceUtilService")
 @Scope("singleton")
-public class CodeMaintenanceUtil {
+public class CodeMaintenanceUtilService {
     
     @Autowired
     private BusinessUnitService businessUnitService;

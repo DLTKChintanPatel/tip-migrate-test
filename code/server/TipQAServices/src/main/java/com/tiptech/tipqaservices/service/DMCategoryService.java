@@ -1,4 +1,4 @@
-// LINT_TAG 70CFC4F2E53769F918CAB52E0603F5E3FACCD91D6DBEC80815C3AD91FBA3C6A1
+// LINT_TAG A3BFCE3311232327444DC41C6A4E05D5CD22150E08CB0AF9B4C7EEB8EF60195B
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -24,7 +24,7 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.DMCategoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.DMCategoryRequestDTO;
 import com.tiptech.tipqaservices.dto.DmCatToApprovalsRequestDTO;
-import com.tiptech.tipqaservices.util.CodeMaintenanceUtil;
+import com.tiptech.tipqaservices.util.CodeMaintenanceUtilService;
 import org.apache.maven.shared.utils.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -73,7 +73,7 @@ public class DMCategoryService {
     private GApprGroupsToLoginRelDAO gApprGroupsToLoginRelDAO;
 
     @Autowired
-    private CodeMaintenanceUtil codeMaintenanceUtil;
+    private CodeMaintenanceUtilService codeMaintenanceUtilService;
 
     //#DM CATEGORY CRUDE
     public DMCategoryListResponseDTO getDmCategory(DMCategoryRequestDTO req) {
@@ -110,7 +110,7 @@ public class DMCategoryService {
     public BaseDTO deleteOrReactivateDmCategory(DmCategoryDeleteOrReactivateRequestDTO request) throws Exception{
         BaseDTO response = new BaseDTO();
         if (request.isIsReactivating()) {
-            String duplicateCodeFoundMessage = codeMaintenanceUtil.isDuplicateCodeFound(DmCategory.class, "dmCategory",
+            String duplicateCodeFoundMessage = codeMaintenanceUtilService.isDuplicateCodeFound(DmCategory.class, "dmCategory",
                     request.getDmCategory().getDmCategory(), request.getBusinessUnit(), request.isIsNew(), request.isIsReactivating());
             if (!StringHelper.isNullorEmpty(duplicateCodeFoundMessage)) {
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
@@ -142,7 +142,7 @@ public class DMCategoryService {
 
         //Prevent duplicate on new
         if (request.isIsNew()) {
-                String duplicateCodeFoundMessage = codeMaintenanceUtil.isDuplicateCodeFound(DmCategory.class, "dmCategory",
+                String duplicateCodeFoundMessage = codeMaintenanceUtilService.isDuplicateCodeFound(DmCategory.class, "dmCategory",
                         request.getDmCategory().getDmCategory(), request.getBusinessUnit(), request.isIsNew(), request.isIsReactivating());
                 if (!StringHelper.isNullorEmpty(duplicateCodeFoundMessage)) {
                     response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);

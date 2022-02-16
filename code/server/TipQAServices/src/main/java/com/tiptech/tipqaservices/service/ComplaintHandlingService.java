@@ -1,4 +1,4 @@
-// LINT_TAG F56989F446D852899E29478C422B80CF36FB57FC53191246B3608C51C0C3DFD5
+// LINT_TAG 215853D01373963BD5E9736CEDCDFD1C7D816FF899EC181EA4366908EE9AE0A7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -225,7 +225,7 @@ import com.tiptech.tipqaservices.dto.ValidationResponse;
 import com.tiptech.tipqaservices.dto.VoidChIdentificationStatusRequestDTO;
 import com.tiptech.tipqaservices.enums.ComplaintHandlingStatus;
 import com.tiptech.tipqaservices.enums.ValidationType;
-import com.tiptech.tipqaservices.util.CodeMaintenanceUtil;
+import com.tiptech.tipqaservices.util.CodeMaintenanceUtilService;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import org.apache.commons.lang.StringUtils;
@@ -394,7 +394,7 @@ public class ComplaintHandlingService {
     private GApprovalGroupsDAO gApprovalGroupsDAO;
     
     @Autowired
-    private CodeMaintenanceUtil codeMaintenanceUtil;
+    private CodeMaintenanceUtilService codeMaintenanceUtilService;
     
     
     public ChCreateAndUpdateRequestDTO createOrUpdateCh(ChCreateAndUpdateRequestDTO req) throws IllegalAccessException, InvocationTargetException, SQLException, Exception{
@@ -661,7 +661,7 @@ public class ComplaintHandlingService {
         ProductGroupUpdateResponseDTO response = new ProductGroupUpdateResponseDTO();
 
         if (req.isIsNew() || req.isReactivating()) {
-            String duplicateMessage = codeMaintenanceUtil.isDuplicateCodeFound(
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
                     ChProductGroup.class,
                     "productGroup",
                     req.getProductGroupRecord().getProductGroup(),
@@ -713,7 +713,7 @@ public class ComplaintHandlingService {
         ProductSubgroupUpdateResponseDTO response = new ProductSubgroupUpdateResponseDTO();
 
         if (req.isIsNew() || req.isReactivating()) {
-            String duplicateMessage = codeMaintenanceUtil.isDuplicateCodeFound(
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
                     ChProductSubgroup.class,
                     "productSubgroup",
                     req.getProductSubgroupRecord().getProductSubgroup(),

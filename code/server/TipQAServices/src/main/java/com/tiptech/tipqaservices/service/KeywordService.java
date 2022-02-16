@@ -1,4 +1,4 @@
-// LINT_TAG D1DEEBB4DE880B80D987C5D9B67E244923E947DF9D641289BB62560357FEF858
+// LINT_TAG 897453A7AFC33D28F7DFCFFEF4AA645C6FBBE72DF5C3DBC3713F332A4DC5A10D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,7 +12,7 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.KeywordRequestDTO;
 import com.tiptech.tipqaservices.dto.KeywordResponseDTO;
-import com.tiptech.tipqaservices.util.CodeMaintenanceUtil;
+import com.tiptech.tipqaservices.util.CodeMaintenanceUtilService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
@@ -47,7 +47,7 @@ public class KeywordService {
     private UserInfo userInfo;
 
     @Autowired
-    private CodeMaintenanceUtil codeMaintenanceUtil;
+    private CodeMaintenanceUtilService codeMaintenanceUtilService;
 
     public KeywordResponseDTO getGKeyword(KeywordRequestDTO req) {
         KeywordResponseDTO response = new KeywordResponseDTO();
@@ -70,7 +70,7 @@ public class KeywordService {
     public KeywordResponseDTO deleteGKeywordRecord(KeywordRequestDTO request) throws Exception {
         KeywordResponseDTO response = new KeywordResponseDTO();
         if(request.isIsReactivating()) {
-            String duplicateCodeFoundMessage = codeMaintenanceUtil.isDuplicateCodeFound(GKeyword.class,
+            String duplicateCodeFoundMessage = codeMaintenanceUtilService.isDuplicateCodeFound(GKeyword.class,
                     "keyword", request.getGKeyword().getKeyword(), request.getBusinessUnit(), request.isIsNew(), request.isIsReactivating());
             if (!isNullorEmpty(duplicateCodeFoundMessage)) {
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
@@ -97,7 +97,7 @@ public class KeywordService {
 
 
         if (request.isIsNew()) {
-            String duplicateCodeFoundMessage = codeMaintenanceUtil.isDuplicateCodeFound(GKeyword.class,
+            String duplicateCodeFoundMessage = codeMaintenanceUtilService.isDuplicateCodeFound(GKeyword.class,
                     "keyword", request.getGKeyword().getKeyword(), request.getBusinessUnit(), request.isIsNew(), request.isIsReactivating());
             if (!isNullorEmpty(duplicateCodeFoundMessage)) {
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);

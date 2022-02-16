@@ -1,4 +1,4 @@
-// LINT_TAG 6570DBC599D4992816DD534B281E6ECCC7E21A4195405F18B546FF4D9CB39BE
+// LINT_TAG 80492F037748E7F1B9B41928724F129BCAC92E7C0A5382E05000914D290537F7
 package com.tiptech.tipqadatamodel.util;
 
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
@@ -19,6 +19,14 @@ public class CodeMaintenanceUtilDAO extends BaseDAO {
     
     @Autowired
     SessionFactory sessionFactory;
+    
+    public <T> T querySingleCode(Class<T> domain, String propertyName, Object propertyValue, Object businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, propertyName, propertyValue));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+
+        return querySingle(domain, conditions);
+    }
     
     public <T> List<T> queryCode(Class<T> domain, String propertyName, Object propertyValue, List<String> businessUnitList) {
         List<QueryCondition> conditions = new ArrayList<>();

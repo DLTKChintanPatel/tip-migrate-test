@@ -1,4 +1,4 @@
-// LINT_TAG A68D6C81392C3161EBB6423AC8AD868D8D76642DFAB44E747B9F4EADB6076D06
+// LINT_TAG 1CB6D840C0DF496D78A5CA8E34BD4A4D79BA470335F30E3171861CC16CA66BDB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -199,7 +199,7 @@ import com.tiptech.tipqaservices.dto.UpdateBlankResultRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidationResponse;
 import com.tiptech.tipqaservices.enums.ValidationType;
-import com.tiptech.tipqaservices.util.CodeMaintenanceUtil;
+import com.tiptech.tipqaservices.util.CodeMaintenanceUtilService;
 import com.tiptech.tipqaservices.util.DebugUtility;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
@@ -375,7 +375,7 @@ public class AuditService {
     private UserService userService;
 
     @Autowired
-    private CodeMaintenanceUtil codeMaintenanceUtil;
+    private CodeMaintenanceUtilService codeMaintenanceUtilService;
 
     public AuditIdentificationResponseDTO getAuditIdentification(AuditIdentificationRequestDTO req) throws Exception{
         return getAuditIdentification(req, false);
@@ -2675,7 +2675,7 @@ public class AuditService {
         }
 
         if (newCode || isReactivate) {
-            String duplicateCodeFoundMessage = codeMaintenanceUtil.isDuplicateCodeFound(AmPfCodes.class,
+            String duplicateCodeFoundMessage = codeMaintenanceUtilService.isDuplicateCodeFound(AmPfCodes.class,
                     "pfCode", req.getPfCode(),
                     req.getBusinessUnit(), newCode, isReactivate);
             if (!isNullorEmpty(duplicateCodeFoundMessage)) {
@@ -2729,7 +2729,7 @@ public class AuditService {
         }
         
         if (newCode || isReactivate) {
-            String duplicateCodeFoundMessage = codeMaintenanceUtil.isDuplicateCodeFound(AmObjComments.class,
+            String duplicateCodeFoundMessage = codeMaintenanceUtilService.isDuplicateCodeFound(AmObjComments.class,
                     "shortDesc", req.getShortDesc(),
                     req.getBusinessUnit(), newCode, isReactivate);
             if (!isNullorEmpty(duplicateCodeFoundMessage)) {

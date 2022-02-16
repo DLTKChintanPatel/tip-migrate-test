@@ -1,4 +1,4 @@
-// LINT_TAG F4E00D62BB3B29357F1AE7F486F5101A628B7C0614ADE37E9A0D1C7EE0869963
+// LINT_TAG D5095D21738905D8A91338FC77B8396D6D658D91A52A075871544A2CD05DA041
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -735,7 +735,7 @@ import com.tiptech.tipqaservices.dto.TitleOccupationQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableIndenturedViewResponseDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
-import com.tiptech.tipqaservices.util.CodeMaintenanceUtil;
+import com.tiptech.tipqaservices.util.CodeMaintenanceUtilService;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import org.apache.commons.collections.map.MultiKeyMap;
 import org.apache.commons.lang3.StringUtils;
@@ -1180,7 +1180,7 @@ public class CommonCodeMaintService {
     private GtAssetToStockRoomRelDAO gtAssetToStockRoomRelDAO;
     
     @Autowired
-    private CodeMaintenanceUtil codeMaintenanceUtil;
+    private CodeMaintenanceUtilService codeMaintenanceUtilService;
 
     @Transactional
     public GtPwadminResponseDTO getGtPwadmin(GtPwadminRequestDTO req) throws Exception {
@@ -1207,7 +1207,7 @@ public class CommonCodeMaintService {
         BinLocationUpdateResponseDTO response = new BinLocationUpdateResponseDTO();
         
         if (request.getIsNew() || request.getReactivating()) {
-            String duplicateMessage = codeMaintenanceUtil.isDuplicateCodeFound(
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
                     GBinLocationCodes.class, 
                     "binLocationCode", 
                     request.getBinRecord().getBinLocationCode(), 
@@ -1844,7 +1844,7 @@ public class CommonCodeMaintService {
         CauseCodeUpdateResponseDTO response = new CauseCodeUpdateResponseDTO();
 
         if (request.getIsNew() == true || request.getReactivating() == true) {
-            String duplicateMessage = codeMaintenanceUtil.isDuplicateCodeFound(
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
                     GCauseCodes.class,
                     "causeCode",
                     request.getCauseRecord().getCauseCode(),
@@ -1883,7 +1883,7 @@ public class CommonCodeMaintService {
         ApprRejectUpdateResponseDTO response = new ApprRejectUpdateResponseDTO();
 
         if (request.getIsNew() == true || request.getReactivating() == true) {
-            String duplicateMessage = codeMaintenanceUtil.isDuplicateCodeFound(
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
                     GApprReject.class,
                     "apprRejectReason",
                     request.getApprReject().getApprRejectReason(),
@@ -1922,7 +1922,7 @@ public class CommonCodeMaintService {
         CorrectiveActionCodeUpdateResponseDTO response = new CorrectiveActionCodeUpdateResponseDTO();
 
         if (request.isIsNew() == true || request.isReactivating() == true) {
-            String duplicateMessage = codeMaintenanceUtil.isDuplicateCodeFound(
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
                     GCaCode.class,
                     "correctCode",
                     request.getCorrectiveRecord().getCorrectCode(),
@@ -1961,7 +1961,7 @@ public class CommonCodeMaintService {
         DesignAuthorityUpdateResponseDTO response = new DesignAuthorityUpdateResponseDTO();
 
         if (request.isIsNew() || request.isReacivating()) {
-            String duplicateMessage = codeMaintenanceUtil.isDuplicateCodeFound(
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
                     GDesignAuthority.class,
                     "designAuthority",
                     request.getDesignRecord().getDesignAuthority(),
@@ -1994,7 +1994,7 @@ public class CommonCodeMaintService {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             return response;
         } else if (request.isIsNew() || request.isReactivating()) {
-            String duplicateMessage = codeMaintenanceUtil.isDuplicateCodeFound(
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
                     GDefectCodes.class,
                     "defectCode",
                     request.getDefectRecord().getDefectCode(),
@@ -2020,7 +2020,7 @@ public class CommonCodeMaintService {
         DispositionCodeUpdateResponseDTO response = new DispositionCodeUpdateResponseDTO();
 
         if(request.isIsReactivating()  || request.isIsNew() ) {
-            String duplicateCodeFoundMessage = codeMaintenanceUtil.isDuplicateCodeFound(GDispCodes.class,
+            String duplicateCodeFoundMessage = codeMaintenanceUtilService.isDuplicateCodeFound(GDispCodes.class,
                     "disCode", request.getDispositionRecord().getDisCode(), request.getBusinessUnit(), request.isIsNew(), request.isIsReactivating());
             if (!isNullorEmpty(duplicateCodeFoundMessage)) {
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
@@ -2044,7 +2044,7 @@ public class CommonCodeMaintService {
         DefectLocationUpdateResponseDTO response = new DefectLocationUpdateResponseDTO();
 
         if (request.isIsNew() == true || request.isReactivating() == true) {
-            String duplicateMessage = codeMaintenanceUtil.isDuplicateCodeFound(
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
                     GDefectLocation.class,
                     "defectLocation",
                     request.getDefectRecord().getDefectLocation(),
@@ -2097,7 +2097,7 @@ public class CommonCodeMaintService {
         StandardClosureUpdateResponseDTO response = new StandardClosureUpdateResponseDTO();
 
         if(request.isIsReactivating()  || request.isIsNew() ) {
-            String duplicateCodeFoundMessage = codeMaintenanceUtil.isDuplicateCodeFound(GStandardClosure.class,
+            String duplicateCodeFoundMessage = codeMaintenanceUtilService.isDuplicateCodeFound(GStandardClosure.class,
                     "shortDesc", request.getClosureRecord().getShortDesc(), request.getBusinessUnit(), request.isIsNew(), request.isIsReactivating());
             if (!isNullorEmpty(duplicateCodeFoundMessage)) {
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
@@ -2204,7 +2204,7 @@ public class CommonCodeMaintService {
         ComplaintCodeUpdateResponseDTO response = new ComplaintCodeUpdateResponseDTO();
 
         if (request.isIsNew() == true || request.isReactivating() == true) {
-            String duplicateMessage = codeMaintenanceUtil.isDuplicateCodeFound(
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
                     GComplaintCode.class,
                     "complaintCode",
                     request.getComplaintRecord().getComplaintCode(),
@@ -2243,7 +2243,7 @@ public class CommonCodeMaintService {
     public ChangeDispositionUpdateResponseDTO updateSaveChangeDisposition(ChangeDispositionUpdateRequestDTO request) throws Exception {
         ChangeDispositionUpdateResponseDTO response = new ChangeDispositionUpdateResponseDTO();
         if(request.isIsReactivating()  || request.isIsNew() ) {
-            String duplicateCodeFoundMessage = codeMaintenanceUtil.isDuplicateCodeFound(CmChangeDisposition.class,
+            String duplicateCodeFoundMessage = codeMaintenanceUtilService.isDuplicateCodeFound(CmChangeDisposition.class,
                     "changeDisposition",request.getChangeDispositionRecord().getChangeDisposition(), request.getBusinessUnit(), request.isIsNew(), request.isIsReactivating());
             if (!isNullorEmpty(duplicateCodeFoundMessage)) {
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
@@ -2284,7 +2284,7 @@ public class CommonCodeMaintService {
         ChangeClassificationUpdateResponseDTO response = new ChangeClassificationUpdateResponseDTO();
 
         if(request.isIsReactivating()  || request.isIsNew() ) {
-            String duplicateCodeFoundMessage = codeMaintenanceUtil.isDuplicateCodeFound(CmChangeClassification.class,
+            String duplicateCodeFoundMessage = codeMaintenanceUtilService.isDuplicateCodeFound(CmChangeClassification.class,
                     "changeClassification", request.getChangeClassificationRecord().getChangeClassification(),
                     request.getBusinessUnit(), request.isIsNew(), request.isIsReactivating());
             if (!isNullorEmpty(duplicateCodeFoundMessage)) {
@@ -2322,7 +2322,7 @@ public class CommonCodeMaintService {
     public ChangePriorityUpdateResponseDTO updateSaveChangePriority(ChangePriorityUpdateRequestDTO request) throws Exception {
         ChangePriorityUpdateResponseDTO response = new ChangePriorityUpdateResponseDTO();
         if(request.isIsReactivating()  || request.isIsNew() ) {
-            String duplicateCodeFoundMessage = codeMaintenanceUtil.isDuplicateCodeFound(CmChangePriority.class,
+            String duplicateCodeFoundMessage = codeMaintenanceUtilService.isDuplicateCodeFound(CmChangePriority.class,
                     "changePriority",
                     request.getChangePriorityRecord().getChangePriority(),
                     request.getBusinessUnit(),
@@ -2391,7 +2391,7 @@ public class CommonCodeMaintService {
         FactoryCodeUpdateResponseDTO response = new FactoryCodeUpdateResponseDTO();
 
         if (request.isIsNew() || request.isReactivating()) {
-            String duplicateMessage = codeMaintenanceUtil.isDuplicateCodeFound(
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
                     GFactoryCode.class,
                     "factoryCode",
                     request.getFactoryRecord().getFactoryCode(),
@@ -2421,7 +2421,7 @@ public class CommonCodeMaintService {
         CommCodeUpdateResponseDTO response = new CommCodeUpdateResponseDTO();
 
         if (request.isIsNew() == true || request.isReactivating() == true) {
-            String duplicateMessage = codeMaintenanceUtil.isDuplicateCodeFound(
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
                     GCommCode.class,
                     "commRefNum",
                     request.getCommRecord().getCommRefNum(),
@@ -2654,7 +2654,7 @@ public class CommonCodeMaintService {
         ActionCodeListRequestDTO listRequest = new ActionCodeListRequestDTO();
         if(!isNullorEmpty(request.getActionCode().getActionCode()) && !request.getActionCode().getActionCode().trim().isEmpty()) {
             if (request.isIsNew() == true) {
-                String duplicateMessage = codeMaintenanceUtil.isDuplicateCodeFound(
+                String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
                         GActionCodes.class,
                         "actionCode",
                         request.getActionCode().getActionCode(),
@@ -2689,7 +2689,7 @@ public class CommonCodeMaintService {
         GActionCodes record = gActionCodeDAO.getActionCode(request.getActionCode(), request.getBusinessUnit());
         if(record != null) {
             if ("I".equals(record.getRStatus())) {
-                String duplicateMessage = codeMaintenanceUtil.isDuplicateCodeFound(
+                String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
                         GActionCodes.class,
                         "actionCode",
                         request.getActionCode(),
@@ -2737,7 +2737,7 @@ public class CommonCodeMaintService {
         FindingCodeUpdateResponseDTO response = new FindingCodeUpdateResponseDTO();
         if(!isNullorEmpty(request.getFindingCode().getFindingCode()) && !request.getFindingCode().getFindingCode().trim().isEmpty()) {
             if (request.isIsNew()) {
-                String duplicateMessage = codeMaintenanceUtil.isDuplicateCodeFound(
+                String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
                         GFindingCodes.class,
                         "findingCode",
                         request.getFindingCode().getFindingCode(),
@@ -2774,7 +2774,7 @@ public class CommonCodeMaintService {
         GFindingCodes record = gFindingCodeDAO.getFindingCode(request.getBusinessUnit(), request.getFindingCode());
         if(record != null) {
             if ("I".equals(record.getRStatus())) {
-                String duplicateMessage = codeMaintenanceUtil.isDuplicateCodeFound(
+                String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
                         GFindingCodes.class,
                         "findingCode",
                         request.getFindingCode(),
@@ -2822,7 +2822,7 @@ public class CommonCodeMaintService {
         PartCriticalityUpdateResponseDTO response = new PartCriticalityUpdateResponseDTO();
         if(!isNullorEmpty(request.getPartCriticality().getPartCriticalityCode()) && !request.getPartCriticality().getPartCriticalityCode().trim().isEmpty()) {
             if (request.isIsNew() || request.isReactivating()) {
-                String duplicateMessage = codeMaintenanceUtil.isDuplicateCodeFound(
+                String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
                         GPartCriticality.class,
                         "partCriticalityCode",
                         request.getPartCriticality().getPartCriticalityCode(),
@@ -2889,7 +2889,7 @@ public class CommonCodeMaintService {
         ProgramCodeUpdateResponseDTO response = new ProgramCodeUpdateResponseDTO();
 
         if (request.isIsNew() || request.isReactivating()) {
-            String duplicateMessage = codeMaintenanceUtil.isDuplicateCodeFound(
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
                     GProgramCode.class,
                     "programCode",
                     request.getProgramRecord().getProgramCode(),
@@ -2938,7 +2938,7 @@ public class CommonCodeMaintService {
         ProcessCodeUpdateResponseDTO response = new ProcessCodeUpdateResponseDTO();
 
         if (request.isIsNew() || request.isReactivating()) {
-            String duplicateMessage = codeMaintenanceUtil.isDuplicateCodeFound(
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
                     GProcessCodes.class,
                     "processCode",
                     request.getProcessRecord().getProcessCode(),
@@ -2981,7 +2981,7 @@ public class CommonCodeMaintService {
     public SaveCodeMaintenanceDepartmentListResponseDTO saveOrUpdateDepartmentRecord(SaveCodeMaintenanceDepartmentListRequestDTO request) throws Exception {
         SaveCodeMaintenanceDepartmentListResponseDTO response = new SaveCodeMaintenanceDepartmentListResponseDTO();
         if (request.isIsNew() || request.isReactivating()) {
-            String duplicateCodeFoundMessage = codeMaintenanceUtil.isDuplicateCodeFound(GDepartments.class, "deptNumber", request.getDepartmentRecord().getDeptNumber(),
+            String duplicateCodeFoundMessage = codeMaintenanceUtilService.isDuplicateCodeFound(GDepartments.class, "deptNumber", request.getDepartmentRecord().getDeptNumber(),
                     request.getDepartmentRecord().getBusinessUnit(), request.isIsNew(), request.isReactivating());
             if (!isNullorEmpty(duplicateCodeFoundMessage)) {
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
@@ -3018,7 +3018,7 @@ public class CommonCodeMaintService {
     public SaveCodeMaintenanceSubscriptionIdentResponseDTO saveOrUpdateSubscriptionIdentRecord(SaveCodeMaintenanceSubscriptionIdentRequestDTO request) throws Exception {
         SaveCodeMaintenanceSubscriptionIdentResponseDTO response = new SaveCodeMaintenanceSubscriptionIdentResponseDTO();
         if (request.isIsNew() || request.isReactivating()) {
-            String duplicateCodeFoundMessage = codeMaintenanceUtil.isDuplicateCodeFound(GSubscriptionIdent.class,
+            String duplicateCodeFoundMessage = codeMaintenanceUtilService.isDuplicateCodeFound(GSubscriptionIdent.class,
                     "subscriptionIdent", request.getSubscriptionIdentifierRecord().getSubscriptionIdent(),
                     request.getSubscriptionIdentifierRecord().getBusinessUnit(), request.isIsNew(), request.isReactivating());
             if (!isNullorEmpty(duplicateCodeFoundMessage)) {
@@ -3056,7 +3056,7 @@ public class CommonCodeMaintService {
     public SaveCodeMaintenanceWorkShiftResponseDTO saveOrUpdateWorkShiftRecord(SaveCodeMaintenanceWorkShiftRequestDTO request) throws Exception {
         SaveCodeMaintenanceWorkShiftResponseDTO response = new SaveCodeMaintenanceWorkShiftResponseDTO();
         if (request.isIsNew() || request.isReactivate()) {
-            String duplicateCodeFoundMessage = codeMaintenanceUtil.isDuplicateCodeFound(TmWorkShift.class,
+            String duplicateCodeFoundMessage = codeMaintenanceUtilService.isDuplicateCodeFound(TmWorkShift.class,
                     "workShift", request.getWorkShiftRecord().getWorkShift(),
                     request.getWorkShiftRecord().getBusinessUnit(), request.isIsNew(), request.isReactivate());
             if (!isNullorEmpty(duplicateCodeFoundMessage)) {
@@ -3101,7 +3101,7 @@ public class CommonCodeMaintService {
         String businessUnit = userInfo.getBusinessUnit();
 
         if (acPersonnelTitlePk == 0 || request.getReactivate()) {
-            String duplicateCodeFoundMessage = codeMaintenanceUtil.isDuplicateCodeFound(AcPersonnelTitle.class,
+            String duplicateCodeFoundMessage = codeMaintenanceUtilService.isDuplicateCodeFound(AcPersonnelTitle.class,
                     "personnelTitle", personnelTitle,
                     businessUnit, acPersonnelTitlePk == 0, request.getReactivate());
             if (!isNullorEmpty(duplicateCodeFoundMessage)) {
@@ -3216,7 +3216,7 @@ public class CommonCodeMaintService {
         SaveLocationCodeResponseDTO response = new SaveLocationCodeResponseDTO();
         
         if (req.isIsNew() || req.isReactivating()) {
-            String duplicateMessage = codeMaintenanceUtil.isDuplicateCodeFound(
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
                     GLocationCodes.class,
                     "locateCode",
                     req.getLocCode().getLocateCode(),
@@ -6470,7 +6470,7 @@ public class CommonCodeMaintService {
         Session session = sessionFactory.getCurrentSession();
 
         if (request.isIsNew() == true) {
-            String duplicateMessage = codeMaintenanceUtil.isDuplicateCodeFound(
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
                     GOperationStatus.class,
                     "statusCode",
                     request.getCriteriaStatus().getStatusCode(),
@@ -6525,7 +6525,7 @@ public class CommonCodeMaintService {
 
         if (record != null) {
             if ("I".equals(record.getRStatus())) {
-                String duplicateMessage = codeMaintenanceUtil.isDuplicateCodeFound(
+                String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
                         GOperationStatus.class,
                         "statusCode",
                         request.getCriteriaStatus().getStatusCode(),
@@ -6572,7 +6572,7 @@ public class CommonCodeMaintService {
         ClassCodeUpdateResponseDTO response = new ClassCodeUpdateResponseDTO();
 
         if (request.isIsNew() == true || request.isReactivating() == true) {
-            String duplicateMessage = codeMaintenanceUtil.isDuplicateCodeFound(
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
                     GClassCode.class,
                     "classification",
                     request.getClassCode().getClassification(),
@@ -6790,7 +6790,7 @@ public class CommonCodeMaintService {
         CostWorkTypeUpdateResponseDTO response = new CostWorkTypeUpdateResponseDTO();
 
         if(request.isIsReactivating()  || request.isIsNew() ) {
-            String duplicateCodeFoundMessage = codeMaintenanceUtil.isDuplicateCodeFound(ChCostWorkType.class,
+            String duplicateCodeFoundMessage = codeMaintenanceUtilService.isDuplicateCodeFound(ChCostWorkType.class,
                     "costWorkType", request.getCostWorkType().getCostWorkType(), request.getBusinessUnit(),
                     request.isIsNew(), request.isIsReactivating());
             if (!isNullorEmpty(duplicateCodeFoundMessage)) {
@@ -7157,7 +7157,7 @@ public class CommonCodeMaintService {
     public CustomerTypeUpdateResponseDTO updateSaveCustomerType(CustomerTypeUpdateRequestDTO request) throws Exception {
         CustomerTypeUpdateResponseDTO response = new CustomerTypeUpdateResponseDTO();
         if(request.isIsReactivating()  || request.isIsNew() ) {
-            String duplicateCodeFoundMessage = codeMaintenanceUtil.isDuplicateCodeFound(ChCustomerType.class,
+            String duplicateCodeFoundMessage = codeMaintenanceUtilService.isDuplicateCodeFound(ChCustomerType.class,
                     "customerType", request.getCustomerType().getCustomerType(), request.getBusinessUnit(),
                     request.isIsNew(), request.isIsReactivating());
             if (!isNullorEmpty(duplicateCodeFoundMessage)) {
@@ -7192,7 +7192,7 @@ public class CommonCodeMaintService {
     public EnvironmentUpdateResponseDTO updateSaveEnvironment(EnvironmentUpdateRequestDTO request) throws Exception {
         EnvironmentUpdateResponseDTO response = new EnvironmentUpdateResponseDTO();
         if(request.isIsReactivating()  || request.isIsNew() )  {
-            String duplicateCodeFoundMessage = codeMaintenanceUtil.isDuplicateCodeFound(ChEnvironment.class,
+            String duplicateCodeFoundMessage = codeMaintenanceUtilService.isDuplicateCodeFound(ChEnvironment.class,
                     "environment", request.getEnvironment().getEnvironment(), request.getBusinessUnit(),
                     request.isIsNew(), request.isIsReactivating());
             if (!isNullorEmpty(duplicateCodeFoundMessage)) {
@@ -7228,7 +7228,7 @@ public class CommonCodeMaintService {
         EventLocationUpdateResponseDTO response = new EventLocationUpdateResponseDTO();
 
         if(request.isIsReactivating()  || request.isIsNew() ) {
-            String duplicateCodeFoundMessage = codeMaintenanceUtil.isDuplicateCodeFound(ChEventLocation.class,
+            String duplicateCodeFoundMessage = codeMaintenanceUtilService.isDuplicateCodeFound(ChEventLocation.class,
                     "eventLocation", request.getEventLocation().getEventLocation(), request.getBusinessUnit(),
                     request.isIsNew(), request.isIsReactivating());
             if (!isNullorEmpty(duplicateCodeFoundMessage)) {
@@ -7264,7 +7264,7 @@ public class CommonCodeMaintService {
         SourceCodeUpdateResponseDTO response = new SourceCodeUpdateResponseDTO();
 
         if(request.isIsReactivating()  || request.isIsNew() ) {
-            String duplicateCodeFoundMessage = codeMaintenanceUtil.isDuplicateCodeFound(ChSource.class,
+            String duplicateCodeFoundMessage = codeMaintenanceUtilService.isDuplicateCodeFound(ChSource.class,
                     "sourceCode", request.getSource().getSourceCode(), request.getBusinessUnit(), request.isIsNew(), request.isIsReactivating());
             if (!isNullorEmpty(duplicateCodeFoundMessage)) {
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
@@ -7299,7 +7299,7 @@ public class CommonCodeMaintService {
         ManufacturerSiteUpdateResponseDTO response = new ManufacturerSiteUpdateResponseDTO();
 
         if(request.isIsReactivating()  || request.isIsNew() ) {
-            String duplicateCodeFoundMessage = codeMaintenanceUtil.isDuplicateCodeFound(ChManufacturerSite.class,
+            String duplicateCodeFoundMessage = codeMaintenanceUtilService.isDuplicateCodeFound(ChManufacturerSite.class,
                     "manufactureSite", request.getManufacturerSite().getManufactureSite(), request.getBusinessUnit(),
                     request.isIsNew(), request.isIsReactivating());
             if (!isNullorEmpty(duplicateCodeFoundMessage)) {
@@ -7687,7 +7687,7 @@ public class CommonCodeMaintService {
     public AcExportClassificationSaveResponeDTO saveOrUpdateExportClassificationRecord(AcExportClassificationSaveRequestDTO request) throws Exception {
         AcExportClassificationSaveResponeDTO response = new AcExportClassificationSaveResponeDTO();
         if (request.isIsNew() || request.isReactivating()) {
-            String duplicateCodeFoundMessage = codeMaintenanceUtil.isDuplicateCodeFoundWithCompositeKeyField(AcExportClassification.class, 
+            String duplicateCodeFoundMessage = codeMaintenanceUtilService.isDuplicateCodeFoundWithCompositeKeyField(AcExportClassification.class, 
                     "exportClassification", request.getExportClassificationRecord().getExportClassification(),
                     request.getExportClassificationRecord().getBusinessUnit(), request.isIsNew(), request.isReactivating());
             if (!isNullorEmpty(duplicateCodeFoundMessage)) {
@@ -7721,7 +7721,7 @@ public class CommonCodeMaintService {
         SaveUpdateGPlanningApprovalTypeResponseDTO response = new SaveUpdateGPlanningApprovalTypeResponseDTO();
 
         if (request.isIsNew()) {
-            String duplicateMessage = codeMaintenanceUtil.isDuplicateCodeFound(
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
                     GPlanningApprovalType.class,
                     "planningApprovalType",
                     request.getApprovalType().getPlanningApprovalType(),
@@ -7821,7 +7821,7 @@ public class CommonCodeMaintService {
         GPlanningApprovalType planningApprovalType = planningApprovalTypeDAO.getGPlanningApprovalType(req.getPlannApprTypePk());
         if (planningApprovalType != null) {
             if ("I".equals(planningApprovalType.getRStatus())) {
-                String duplicateMessage = codeMaintenanceUtil.isDuplicateCodeFound(
+                String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
                         GPlanningApprovalType.class,
                         "planningApprovalType",
                         planningApprovalType.getPlanningApprovalType(),
@@ -8019,7 +8019,7 @@ public class CommonCodeMaintService {
         GModelNumber gModelNumber;
 
         if (request.isIsNew() || request.isReactivating()) {
-            String duplicateMessage = codeMaintenanceUtil.isDuplicateCodeFound(
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
                     GModelNumber.class,
                     "modelNumber",
                     request.getEndUsePartModel().getModelNumber(),
@@ -8143,7 +8143,7 @@ public class CommonCodeMaintService {
         GCategorySaveUpdateResponseDTO response = new GCategorySaveUpdateResponseDTO();
 
         if (request.getgCategory().getGCategoryPk() == 0 || request.getReactivating() == true) {
-            String duplicateMessage = codeMaintenanceUtil.isDuplicateCodeFound(
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
                     GCategory.class,
                     "category",
                     request.getgCategory().getCategory(),

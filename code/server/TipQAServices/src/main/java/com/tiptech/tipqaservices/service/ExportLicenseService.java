@@ -1,4 +1,4 @@
-// LINT_TAG D04DD5FE75934A46A56C8B2718ECD05B91C7D44DDAFE9180F340A28F92E0FCD1
+// LINT_TAG 55AA0F6341B68E063832C394DDA30F2BC8D7409CCB2EE26FF92BEF613284AB66
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -42,7 +42,7 @@ import static java.util.Objects.isNull;
 import java.util.WeakHashMap;
 import java.util.function.Function;
 import java.util.stream.Collectors;
-import com.tiptech.tipqaservices.util.CodeMaintenanceUtil;
+import com.tiptech.tipqaservices.util.CodeMaintenanceUtilService;
 import org.apache.commons.lang3.StringUtils;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -96,7 +96,7 @@ public class ExportLicenseService {
     private AccessControlDAO accessControlDAO;
 
     @Autowired
-    private CodeMaintenanceUtil codeMaintenanceUtil;
+    private CodeMaintenanceUtilService codeMaintenanceUtilService;
     
     private long elsn = 0L;
     private boolean hasParts = false;
@@ -571,7 +571,7 @@ public class ExportLicenseService {
     public ExportLicenseUpdateResponseDTO updateExportLicense(ExportLicenseUpdateRequestDTO request ) throws Exception {
         ExportLicenseUpdateResponseDTO response = new ExportLicenseUpdateResponseDTO();
         if (request.isIsNew() || request.isIsReactivate()) {
-            String duplicateCodeFoundMessage = codeMaintenanceUtil.isDuplicateCodeFound(AcExportLicense.class,
+            String duplicateCodeFoundMessage = codeMaintenanceUtilService.isDuplicateCodeFound(AcExportLicense.class,
                     "exportLicense", request.getExportLicenseRecord().getExportLicense(),
                     request.getExportLicenseRecord().getBusinessUnit(), request.isIsNew(), request.isIsReactivate());
             if (!isNullorEmpty(duplicateCodeFoundMessage)) {

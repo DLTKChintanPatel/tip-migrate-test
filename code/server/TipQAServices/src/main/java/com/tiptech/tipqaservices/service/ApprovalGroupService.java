@@ -1,4 +1,4 @@
-// LINT_TAG 28CAD9A073F460C2FED8D5180DFA368E275EA0CD4A46DBB09F53B3799A8E6593
+// LINT_TAG 69F741D939C898414BFA956A28DB27F8C058727E9B67A799343EEB41319CE01D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -47,7 +47,7 @@ import com.tiptech.tipqaservices.dto.ValidateApprovedGrpResponseDTO;
 import com.tiptech.tipqaservices.dto.ValidatePermissionToDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidatePermissionToDeleteResponseDTO;
 import com.tiptech.tipqaservices.dto.removeApprGroupRelRequestDTO;
-import com.tiptech.tipqaservices.util.CodeMaintenanceUtil;
+import com.tiptech.tipqaservices.util.CodeMaintenanceUtilService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
@@ -117,7 +117,7 @@ public class ApprovalGroupService {
     private ProjectDAO projectDAO;
     
     @Autowired
-    private CodeMaintenanceUtil codeMaintenanceUtil;
+    private CodeMaintenanceUtilService codeMaintenanceUtilService;
 
     public ValidateApprovedGrpResponseDTO validateApprovedGrp ( ValidateApprovedGrpRequestDTO req ) throws Throwable {
         ValidateApprovedGrpResponseDTO response = new ValidateApprovedGrpResponseDTO();
@@ -518,7 +518,7 @@ public class ApprovalGroupService {
     public ResultDTO updateApprovalGroup(ApprGroupsRequestDTO req) throws Exception {
         ResultDTO response = new ResultDTO();
         if (req.isIsCreating() || req.isReactivating()) {
-            String duplicateCodeFoundMessage = codeMaintenanceUtil.isDuplicateCodeFound(GApprGroups.class,
+            String duplicateCodeFoundMessage = codeMaintenanceUtilService.isDuplicateCodeFound(GApprGroups.class,
                     "approvalGroup", req.getApprovalGroup(), req.getBusinessUnit(), req.isIsCreating(), req.isReactivating());
             if (!isNullorEmpty(duplicateCodeFoundMessage)) {
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
