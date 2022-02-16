@@ -1,18 +1,27 @@
-// LINT_TAG B383F6D8E03663645A09C64F3F52B271F02EA77F97A6090EFDADC05C3EE3C57C
+// LINT_TAG 90011802DE0C13578CF0DCA872994E82A0C5D16A2E623D8A9B429BD285E147B0
 
 package com.tiptech.tipqadatamodel.util;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GProgramCodeRel;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.hibernate.Criteria;
+import org.hibernate.criterion.DetachedCriteria;
+import org.hibernate.criterion.Projections;
+import org.hibernate.criterion.Restrictions;
+import org.hibernate.criterion.Subqueries;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
 
 import java.sql.SQLException;
+import java.util.List;
+
+import static java.util.Objects.isNull;
 
 @Component(value = "ProgramAccess")
 @Scope("singleton")
@@ -24,17 +33,11 @@ public class ProgramAccess {
     private BusinessUnitDAO businessUnitDAO;
 
     public String createProgramAllowDenySQL ( String programField, String loginId, String businessUnit, boolean clean) throws SQLException {
-        GBusinessUnit busUnit = businessUnitDAO.getGBusinessUnit( businessUnit );
+        GBusinessUnit busUnit = businessUnitDAO.getGBusinessUnit(businessUnit);
 
         if(busUnit != null && "T".equals(busUnit.getgBusinessUnitExt().getActivateAcByProgCode())) {
-            AcIdsBum userBuInfo = businessUnitDAO.getAcIdsBumByBusinessUnitAndLoginId(businessUnit, loginId, busUnit.getRevisedBy());
-            if ( userBuInfo == null ) {
-                return "";
-            }
-
-            String accessType = userBuInfo.getProgramCodeAccess();
-
-            return createProgramAllowDenySQL(programField, accessType, loginId, businessUnit, clean);
+            String programCodeAccess = getProgramCodeAccess(busUnit, loginId);
+            return StringHelper.isNullorEmpty(programCodeAccess) ? "" : createProgramAllowDenySQL(programField, programCodeAccess, loginId, businessUnit, clean);
         } else {
             return "";
         }
@@ -81,6 +84,35 @@ public class ProgramAccess {
         query.setParameter( "loginId", loginId );
         query.setParameter( "businessUnit", businessUnit );
         return query;
+    }
+
+    public void addProgramAccessCriteriaQuery(Criteria cr, String propertyName, String loginId, String businessUnit,
+                                              List<String> businessUnits) throws SQLException {
+        GBusinessUnit busUnit = businessUnitDAO.getGBusinessUnit(businessUnit);
+        String programCodeAccess = getProgramCodeAccess(busUnit, loginId);
+
+        if (!StringHelper.isNullorEmpty(loginId) && !StringHelper.isNullorEmpty(programCodeAccess) && !isNull(busUnit)
+                && "T".equals(busUnit.getgBusinessUnitExt().getActivateAcByProgCode())) {
+            DetachedCriteria detachedCr = DetachedCriteria.forClass(GProgramCodeRel.class);
+            detachedCr.add(Restrictions.in("businessUnit", businessUnits));
+            detachedCr.add(Restrictions.eq("loginid", loginId));
+
+            detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("programCode")));
+            if ("D".equals(programCodeAccess)) {
+                cr.add(Subqueries.propertyNotIn(propertyName, detachedCr));
+            } else if ("A".equals(programCodeAccess)) {
+                cr.add(Subqueries.propertyIn(propertyName, detachedCr));
+            }
+        }
+    }
+
+    private String getProgramCodeAccess(GBusinessUnit busUnit, String loginId) throws SQLException {
+        AcIdsBum userBuInfo = businessUnitDAO.getAcIdsBumByBusinessUnitAndLoginId(busUnit.getBusinessUnit(), loginId, busUnit.getRevisedBy());
+        if ( userBuInfo == null ) {
+            return "";
+        } else {
+            return userBuInfo.getProgramCodeAccess();
+        }
     }
 
 }

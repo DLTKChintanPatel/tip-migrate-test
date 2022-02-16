@@ -1,4 +1,4 @@
-// LINT_TAG C732F9FAD71353CA5FC7E5B4897AACCAB2AA8214D870C5BA139717F52BD13B35
+// LINT_TAG B134C5D5693072D3ECE654C35B139D203DFBAE4988E6D640A2EF73C1AA012938
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -702,10 +702,9 @@ public class LookupService {
 
     public ProgramCodeListResponseDTO getProgramCodesPerModule(FindFormProgramListRequestDTO req) throws SQLException {
         ProgramCodeListResponseDTO response = new ProgramCodeListResponseDTO();
-        GBusinessUnit busUnit = businessUnitDAO.getGBusinessUnit( req.getBusinessUnit() );
-        AcIdsBum aRecord = businessUnitDAO.getAcIdsBumByBusinessUnitAndLoginId(userInfo.getBusinessUnit(),userInfo.getLoginId(), busUnit.getRevisedBy());
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<GProgramCode> programCodes = programDAO.getProgramCodesBasedOnModule(businessUnits, req, userInfo.getLoginId(),aRecord.getProgramCodeAccess(), busUnit);
+        List<GProgramCode> programCodes = programDAO.getProgramCodesBasedOnModule(businessUnits, req, userInfo.getLoginId(),
+                req.getBusinessUnit());
         response.setProgramCodes(programCodes);
         return response;
     }

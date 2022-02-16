@@ -1,4 +1,4 @@
-// LINT_TAG 9FB63E7F773DA600EF9DFBA4206147924629B83640940D79D067F61966D09E3
+// LINT_TAG CC755BEF42EFD49E8CD1B3C0BE232AE981E2E8A264C3BE7FEE17EF1962049F9F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,12 +7,11 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ChTypeToProgramCode;
-import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GContractProgramRel;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
-import com.tiptech.tipqadatamodel.domain.GProgramCodeRel;
 import com.tiptech.tipqadatamodel.domain.GProjectProgramRel;
 import com.tiptech.tipqadatamodel.dto.FindFormProgramListRequestDTO;
+import com.tiptech.tipqadatamodel.util.ProgramAccess;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -23,13 +22,14 @@ import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
 import org.hibernate.query.NativeQuery;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-import static java.util.Objects.isNull;
 
 /**
  *
@@ -39,6 +39,9 @@ import static java.util.Objects.isNull;
 @Repository(value = "ProgramDAO")
 @Transactional
 public class ProgramDAO extends BaseDAO {
+
+    @Autowired
+    private ProgramAccess programAccess;
     
     @Transactional
     public GProgramCode getProgram(String program, List<String> businessUnits) {
@@ -54,13 +57,13 @@ public class ProgramDAO extends BaseDAO {
     
     @Transactional
     public List<GProgramCode> getProgramCodesBasedOnModule(List<String> businessUnits, FindFormProgramListRequestDTO req,String loginId ,
-                                                           String programCodeAccess, GBusinessUnit busUnit){
+                                                           String busUnit) throws SQLException {
         Session session = sessionFactory.getCurrentSession();
-        return getProgramCodesBasedOnModule(session, businessUnits, req,loginId , programCodeAccess, busUnit);
+        return getProgramCodesBasedOnModule(session, businessUnits, req, loginId, busUnit);
     }
     
     public List<GProgramCode> getProgramCodesBasedOnModule(Session session, List<String> businessUnits, FindFormProgramListRequestDTO req,
-                                                           String loginId, String programCodeAccess, GBusinessUnit busUnit){
+                                                           String loginId, String busUnit) throws SQLException {
         
         
         Criteria cr = session.createCriteria(GProgramCode.class);
@@ -113,19 +116,7 @@ public class ProgramDAO extends BaseDAO {
         if(!StringHelper.isNullorEmpty(req.getAppliesToFracas())){
             cr.add(Restrictions.eq("appliesToFracas", req.getAppliesToFracas()));
         }
-        if (!StringHelper.isNullorEmpty(loginId) && !StringHelper.isNullorEmpty(programCodeAccess) && !isNull(busUnit)
-                && "T".equals(busUnit.getgBusinessUnitExt().getActivateAcByProgCode())) {
-            DetachedCriteria detachedCr = DetachedCriteria.forClass(GProgramCodeRel.class);
-            detachedCr.add(Restrictions.in("businessUnit", businessUnits));
-            detachedCr.add(Restrictions.eq("loginid", loginId));
-
-            detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("programCode")));
-            if ("D".equals(programCodeAccess)) {
-                cr.add(Subqueries.propertyNotIn("programCode", detachedCr));
-            } else if ("A".equals(programCodeAccess)) {
-                cr.add(Subqueries.propertyIn("programCode", detachedCr));
-            }
-        }
+        programAccess.addProgramAccessCriteriaQuery(cr, "programCode", loginId, busUnit, businessUnits);
         cr.addOrder(Order.asc("programCode"));
         List<GProgramCode> programCodes = cr.list();
         
