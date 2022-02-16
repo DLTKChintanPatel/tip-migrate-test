@@ -1,10 +1,11 @@
-// LINT_TAG 879127C186ECE3CE5435CB67ECB8F05F1890954BEE19699A7B57BACF5ACC63B
+// LINT_TAG 1B13B9C46686AAEE7B6ECAD375286293BF57A4BC86AA9BA1E2BE2864690B61DF
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
@@ -17,11 +18,11 @@ import java.util.Set;
 public class NCDailyActivityLogRequestDTO {
     private String businessUnit;
     private List<String> selectedNcType;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateFrom;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateTo;
     private String ncLocation;
     private String ncPn;

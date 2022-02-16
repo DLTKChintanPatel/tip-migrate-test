@@ -1,4 +1,4 @@
-// LINT_TAG 137A28747A0E018EC807ECBD2E34D70054FD35890A7AB3CFE5754C9921A32BC9
+// LINT_TAG BE6431D8473FA09487501032A86646FADA8812A4A3FC4BD176776A23FF44412D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.CmAging;
@@ -485,7 +485,7 @@ public class ChangeManagementDAO extends BaseDAO{
             sql.append("AND cmr.CM_TYPE IN (:cmTypes) \n");
         }
 
-        utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "cmr", "CM_SUPPLIER", "SITE_CODE");
+        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "cmr", "CM_SUPPLIER", "SITE_CODE"));
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());

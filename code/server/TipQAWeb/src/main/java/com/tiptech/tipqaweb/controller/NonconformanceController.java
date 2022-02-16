@@ -1,4 +1,4 @@
-// LINT_TAG E7006892BC8C22CADA97FA144E693FE2060A8972B51EAE4B4AF932B5DCE642
+// LINT_TAG 60F054B57DE64F9CA0E79C18BFCA132CB7FC2FD14F6E8F38556EBF2F741F064B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1519,8 +1519,8 @@ public class NonconformanceController {
         return response;
     }
     
-    @RequestMapping(value = "/nc/dailyActivityLog", consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
-    public ResponseEntity<byte[]> downloadDailyActivityReport(@ModelAttribute NCDailyActivityLogRequestDTO req) {
+    @RequestMapping(value = "/nc/dailyActivityLog", method = RequestMethod.PUT)
+    public ResponseEntity<byte[]> downloadDailyActivityReport(@RequestBody NCDailyActivityLogRequestDTO req) {
         ResponseEntity<byte[]> response = null;
         try {
             if (req.getDateFrom() != null && req.getDateTo() != null) {

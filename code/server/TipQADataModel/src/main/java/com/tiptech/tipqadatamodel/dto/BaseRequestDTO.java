@@ -1,4 +1,4 @@
-// LINT_TAG 68E23C8DFC285C4EC6C37116010ADB916E44C643C4A898897A8C5B71C0D08D3A
+// LINT_TAG 7148F31661BBC107D66637066759EA27618F0E0A278E9C10D20F4EACAD852A38
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,7 +20,7 @@ public class BaseRequestDTO extends BaseDTO {
     private String allowQueryLbu;
     // need to refactor the string object into boolean
     private Boolean queryLbu = false;
-    Map<String, Set<String>> supplierSiteCodeMap;
+    private Map<String, Set<String>> supplierSiteCodeMap;
     
     public String getBusinessUnit() {
         return businessUnit;

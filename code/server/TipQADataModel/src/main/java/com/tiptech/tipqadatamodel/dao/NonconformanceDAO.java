@@ -1,4 +1,4 @@
-// LINT_TAG 2A0E47A135EBFABD1B35227CDE2861C875ED4721BD05BBE37A9FC0BFFCC7EBA2
+// LINT_TAG F5D74E9CEDAD3F759FEB35E8A1CDCC5B36C256208C170D32C04CCC78F26DE278
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4017,6 +4017,7 @@ public class NonconformanceDAO extends BaseDAO {
                 + " WHERE nc.BUSINESS_UNIT in :businessUnitList \n" 
                 + " and nc.NC_TYPE in :ncType \n"
                 + " and nc.NC_STATUS in :ncStatus \n");
+        sb.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "nc", "NC_SUPPLIER", "SITE_CODE"));
         if(group != null){
            sb.append(" and " + joinNc + " = :group \n" );
         } else {
@@ -4118,6 +4119,8 @@ public class NonconformanceDAO extends BaseDAO {
         if(req.getNcLocation() != null && !req.getNcLocation().isEmpty()){           
             sb.append(" AND (NONCONFORM.NC_LOCATION = :ncLocation) \n");
         }
+        
+        sb.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "NONCONFORM", "NC_SUPPLIER", "SITE_CODE"));
         
         sb.append(" ORDER BY NONCONFORM.NCSN ASC \n");
         

@@ -1,4 +1,4 @@
-// LINT_TAG FC733D06322F577F5087B553E39FBBA3525E351F39A2ED7C94F6E20F4D9E7564
+// LINT_TAG E7199AF53B1405CEFE9B2A7262918A50C9D9E9D113376BCDA9111407BBAC2787
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.CmApprovals;
@@ -361,7 +361,7 @@ public class CmTypeDAO extends BaseDAO {
         sql.append("FROM CM_TYPE_HIST \n");
         sql.append("WHERE BUSINESS_UNIT IN (:buList) \n");
         if(!isNull(viewAllowedCMTypes)) {
-            sql.append(" AND TYPE IN (:viewAllowedCMTypes ");
+            sql.append(" AND TYPE IN (:viewAllowedCMTypes) ");
         }
         sql.append("ORDER BY TYPE \n");
 
