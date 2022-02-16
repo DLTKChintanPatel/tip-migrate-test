@@ -1,4 +1,4 @@
-// LINT_TAG 779025DE72271BCB4F6DE3489785A59D4FA74FC51539702D8F323BBBAB31AC55
+// LINT_TAG D1E8A4E6BCFA7D5E38980C5863406EF8F4B87ADFB78AE03F236006332CF9D3A9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,7 +15,7 @@ import com.tiptech.tipqadatamodel.domain.GInspSkillClass;
 public class SkillClassificationUpdateRequestDTO extends BaseRequestDTO{
     private GInspSkillClass skillClassificationRecord;
     private boolean isNew;
-    private boolean isReactivating;
+    private boolean reactivating;
 
     public GInspSkillClass getSkillClassificationRecord() {
         return skillClassificationRecord;
@@ -33,11 +33,11 @@ public class SkillClassificationUpdateRequestDTO extends BaseRequestDTO{
         this.isNew = isNew;
     }
 
-    public boolean getIsReactivating() {
-        return isReactivating;
+    public boolean isReactivating() {
+        return reactivating;
     }
 
-    public void setIsReactivating(boolean reactivating) {
-        isReactivating = reactivating;
+    public void setReactivating(boolean reactivating) {
+        this.reactivating = reactivating;
     }
 }

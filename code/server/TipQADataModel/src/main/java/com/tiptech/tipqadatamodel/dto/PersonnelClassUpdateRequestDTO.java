@@ -1,4 +1,4 @@
-// LINT_TAG C955C27DD753080F7FFD64BE84C71C37FC5AE27C300DE1D568A94B69F4C09465
+// LINT_TAG 6975F21C1317EF3DD5177B0C9F22EDC60A6BBACACB9E99B85ED5AF8C977A9B83
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,7 +15,7 @@ import com.tiptech.tipqadatamodel.domain.TmPersonnelClass;
 public class PersonnelClassUpdateRequestDTO extends BaseRequestDTO{
     private TmPersonnelClass personnelClassRecord;
     private Boolean isNew;
-    private boolean isReactivating;
+    private boolean reactivating;
 
     public TmPersonnelClass getPersonnelClassRecord() {
         return personnelClassRecord;
@@ -33,11 +33,11 @@ public class PersonnelClassUpdateRequestDTO extends BaseRequestDTO{
         this.isNew = isNew;
     }
 
-    public boolean getIsReactivating() {
-        return isReactivating;
+    public boolean isReactivating() {
+        return reactivating;
     }
 
-    public void setIsReactivating(boolean reactivating) {
-        isReactivating = reactivating;
+    public void setReactivating(boolean reactivating) {
+        this.reactivating = reactivating;
     }
 }

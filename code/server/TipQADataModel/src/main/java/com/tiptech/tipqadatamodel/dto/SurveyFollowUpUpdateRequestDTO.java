@@ -1,4 +1,4 @@
-// LINT_TAG 83E8032E2E7604C671F2062592148F5BEFFB4738D76CB3D18B29959BF8DEC2A
+// LINT_TAG 6E0FAB47C4B7473FE2490EF97D5B3CA2641094A378FFAD8F2BB92A8A47E8E5A9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,7 +15,7 @@ import com.tiptech.tipqadatamodel.domain.TmSurveyFreq;
 public class SurveyFollowUpUpdateRequestDTO extends BaseRequestDTO{
     private TmSurveyFreq surveyFollowUpRecord;
     private boolean isNew;
-    private boolean isReactivating;
+    private boolean reactivating;
 
     public TmSurveyFreq getSurveyFollowUpRecord() {
         return surveyFollowUpRecord;
@@ -33,11 +33,11 @@ public class SurveyFollowUpUpdateRequestDTO extends BaseRequestDTO{
         this.isNew = isNew;
     }
 
-    public boolean getIsReactivating() {
-        return isReactivating;
+    public boolean isReactivating() {
+        return reactivating;
     }
 
-    public void setIsReactivating(boolean reactivating) {
-        isReactivating = reactivating;
+    public void setReactivating(boolean reactivating) {
+        this.reactivating = reactivating;
     }
 }

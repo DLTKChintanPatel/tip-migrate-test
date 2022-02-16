@@ -1,4 +1,4 @@
-// LINT_TAG 7CA1A2074948D73B6862603D8E1D2E3D2FFB1C24246DB5964ED5C5B080C7CA7E
+// LINT_TAG A15473F222CFCB5BB418C61A077550F1B627286C84AC042051B4BD27A3CBD032
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -57,8 +57,9 @@ public class TmCodeMaintDAO extends BaseDAO{
         Criteria cr = session.createCriteria(TmJobCode.class);
         cr.add(Restrictions.eq("jobCode", value));
         cr.add(Restrictions.in("businessUnit", businessUnitList));
-        List<TmJobCode> tmJobCode = cr.list();
-        return tmJobCode.size() > 0 ? tmJobCode.get(0) : null;
+        cr.add(Restrictions.eq("RStatus", "A"));
+        TmJobCode tmJobCode = (TmJobCode) cr.uniqueResult();
+        return tmJobCode;
     }
     
     public List<TmJobCode> getJobTypeCodes(String jobCode, String jobCodeDesc, String RStatus, List<String> businessUnitList){
@@ -98,26 +99,9 @@ public class TmCodeMaintDAO extends BaseDAO{
         Criteria cr = session.createCriteria(TmPersonnelClass.class);
         cr.add(Restrictions.eq("personnelClass", value));
         cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("RStatus", "A"));
         TmPersonnelClass tmPersonnelClass = (TmPersonnelClass) cr.uniqueResult();   
         return tmPersonnelClass;        
-    }
-
-    public List<TmPersonnelClass> getDuplicatePersonnelClassList (String value, List<String> businessUnitList){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(TmPersonnelClass.class);
-        cr.add(Restrictions.eq("personnelClass", value));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        List<TmPersonnelClass> tmPersonnelClass = cr.list();
-        return tmPersonnelClass;
-    }
-
-    public List<TmPersonnelClass> getDuplicatePersonnelClass(String value, List<String> businessUnitList){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(TmPersonnelClass.class);
-        cr.add(Restrictions.eq("personnelClass", value));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        List<TmPersonnelClass> tmPersonnelClass = cr.list();
-        return tmPersonnelClass;
     }
     
     public List<TmPersonnelClass> getPersonnelClassList(String personnelClass, String personnelClassDesc, String RStatus, List<String> businessUnitList){
@@ -157,15 +141,9 @@ public class TmCodeMaintDAO extends BaseDAO{
         Criteria cr = session.createCriteria(TmPersonnelType.class);
         cr.add(Restrictions.eq("personnelType", value));
         cr.add(Restrictions.in("businessUnit", businessUnitList));
-        List<TmPersonnelType> tmPersonnelType = cr.list();   
-        return tmPersonnelType.size() > 0 ? tmPersonnelType.get(0) : null;        
-    }
-
-    public List<TmPersonnelType> getPersonnelTypeList (String value, List<String> businessUnitList){
-        List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "personnelType", value));
-        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
-        return queryList(TmPersonnelType.class, conditions);
+        cr.add(Restrictions.eq("RStatus", "A"));
+        TmPersonnelType tmPersonnelType = (TmPersonnelType) cr.uniqueResult();
+        return tmPersonnelType;      
     }
     
     public List<TmPersonnelType> getPersonnelTypeList(String personnelType, String personnelTypeDesc, String RStatus, List<String> businessUnitList){
@@ -205,15 +183,9 @@ public class TmCodeMaintDAO extends BaseDAO{
         Criteria cr = session.createCriteria(GInspSkillClass.class);
         cr.add(Restrictions.eq("skillClass", value));
         cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("RStatus", "A"));
         GInspSkillClass inspSkill = (GInspSkillClass) cr.uniqueResult();   
         return inspSkill;        
-    }
-
-    public List<GInspSkillClass> getSkillClassificationList (String value, List<String> businessUnitList){
-        List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "skillClass", value));
-        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
-        return queryList(GInspSkillClass.class, conditions);
     }
     
     public List<GInspSkillClass> getSkillClassificationList(String skillClass, String skillClassDesc, String RStatus, List<String> businessUnitList){
@@ -335,15 +307,9 @@ public class TmCodeMaintDAO extends BaseDAO{
         Criteria cr = session.createCriteria(TmSurveyFreq.class);
         cr.add(Restrictions.eq("surveyFreq", value));
         cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("RStatus", "A"));
         TmSurveyFreq followUp = (TmSurveyFreq) cr.uniqueResult();   
         return followUp;        
-    }
-
-    public List<TmSurveyFreq> getSurveyFollowUpList (String value, List<String> businessUnitList){
-        List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "surveyFreq", value));
-        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
-        return queryList(TmSurveyFreq.class, conditions);
     }
     
     public List<TmSurveyFreq> getSurveyFollowUpList(String surveyFreq, String surveyFreqDesc, String RStatus, List<String> businessUnitList){
@@ -383,6 +349,7 @@ public class TmCodeMaintDAO extends BaseDAO{
         Criteria cr = session.createCriteria(TmTrainingMethod.class);
         cr.add(Restrictions.eq("trainingMethod", value));
         cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("RStatus", "A"));
         TmTrainingMethod followUp = (TmTrainingMethod) cr.uniqueResult();   
         return followUp;        
     }
@@ -422,6 +389,7 @@ public class TmCodeMaintDAO extends BaseDAO{
         Criteria cr = session.createCriteria(TmRoomSetup.class);
         cr.add(Restrictions.eq("roomSetup", value));
         cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("RStatus", "A"));
         TmRoomSetup roomSetup = (TmRoomSetup) cr.uniqueResult();   
         return roomSetup;        
     }
@@ -461,6 +429,7 @@ public class TmCodeMaintDAO extends BaseDAO{
         Criteria cr = session.createCriteria(TmTrainingType.class);
         cr.add(Restrictions.eq("trainingType", value));
         cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("RStatus", "A"));
         TmTrainingType trainingType = (TmTrainingType) cr.uniqueResult();   
         return trainingType;        
     }
