@@ -1,4 +1,4 @@
-// LINT_TAG 44BB7BC2159A7CAB9EFD7CD8F39902FC20911BC584F8D4BA7E94E993FE6C9072
+// LINT_TAG B1AB5846A499C0332F135453884D64126FAD77C0681BDC961A922E523A48F6C0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -254,13 +254,13 @@ public class ProgramDAO extends BaseDAO {
         return queryList(GProgramCode.class, conditions);
     }
 
-    public List<GProgramCode> getProgramCodeListForSaveUpdate(String program, List<String> businessUnits) {
+    public GProgramCode getProgramCode(String program, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
 
         Criteria cr = session.createCriteria(GProgramCode.class);
         cr.add(Restrictions.eq("programCode", program));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        List<GProgramCode> response = cr.list();
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        GProgramCode response = (GProgramCode) cr.uniqueResult();
 
         return response;
     }

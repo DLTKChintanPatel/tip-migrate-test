@@ -1,4 +1,4 @@
-// LINT_TAG E914F3E9C8557328BAEC9F180B5772C396B0E0D88086F66558B88B63EF64A3B
+// LINT_TAG 43C15A74B22A0737BFC95D01980C6BE3938697FEBC3BD57E9C14329948E06F7A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2884,18 +2884,30 @@ public class CommonCodeMaintService {
 
     public ProgramCodeUpdateResponseDTO updateSaveProgramCode(ProgramCodeUpdateRequestDTO request) throws Exception {
         ProgramCodeUpdateResponseDTO response = new ProgramCodeUpdateResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        List<GProgramCode> programCodeList = programDAO.getProgramCodeListForSaveUpdate(request.getProgramRecord().getProgramCode(), businessUnits);
-        if(!programCodeList.isEmpty() && request.isIsNew() == true) {
-            response.setMessage("DUPLICATE_PROGRAM_CODE");
-        } else {
-            if(request.getProgramRecord() != null) {
-                request.getProgramRecord().setDateRevised(dateUtils.getCurrentUTCDate());
-                request.getProgramRecord().setRevisedBy(userInfo.getLoginId());
+
+        if (request.isIsNew() || request.isReactivating()) {
+            String duplicateMessage = codeMaintenanceUtil.isDuplicateCodeFound(
+                    GProgramCode.class,
+                    "programCode",
+                    request.getProgramRecord().getProgramCode(),
+                    request.getBusinessUnit(),
+                    request.isIsNew(),
+                    request.isReactivating()
+            );
+
+            if (duplicateMessage != null) {
+                response.setMessage(duplicateMessage);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
             }
-            programDAO.updateSaveProgramCode(request.getProgramRecord(), request.isIsNew());
-            response.setProgramRecord(programDAO.getProgram(request.getProgramRecord().getProgramCode(), businessUnits));
         }
+
+        if(request.getProgramRecord() != null) {
+            request.getProgramRecord().setDateRevised(dateUtils.getCurrentUTCDate());
+            request.getProgramRecord().setRevisedBy(userInfo.getLoginId());
+        }
+        programDAO.updateSaveProgramCode(request.getProgramRecord(), request.isIsNew());
+        response.setProgramRecord(programDAO.getProgramCode(request.getProgramRecord().getProgramCode(), request.getBusinessUnit()));
         return response;
     }
 
