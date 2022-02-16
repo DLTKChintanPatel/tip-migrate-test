@@ -699,6 +699,26 @@ class NotificationTemplateFindFormController {
             ];
         }
 
+        if (moduleType == 'RSK') {
+            return [
+                { 'displayKey': 'RSK Number', 'displayValue': 'RSK Number' },
+                { 'displayKey': 'RSK Status', 'displayValue': 'RSK Status' },
+                { 'displayKey': 'Business Unit', 'displayValue': 'Business Unit' },
+                { 'displayKey': 'Assign To', 'displayValue': 'Assign To' },
+                { 'displayKey': 'Assign To Details', 'displayValue': 'Assign To Details' },
+                { 'displayKey': 'Date Modified', 'displayValue': 'Date Modified' },
+                { 'displayKey': 'Revised By', 'displayValue': 'Revised By' },
+                { 'displayKey': 'Revised By Details', 'displayValue': 'Revised By Detail' },
+                { 'displayKey': 'WITH_COMMENTS', 'displayValue': 'Comments' },
+                { 'displayKey': 'RSK Summary', 'displayValue': 'RSK Summary' },
+                { 'displayKey': 'Part Number', 'displayValue': 'Part Number' },
+                { 'displayKey': 'Task Code', 'displayValue': 'Task Code' },
+                { 'displayKey': 'Task_Description', 'displayValue': 'Task Description' },
+                { 'displayKey': 'RSK Date Due', 'displayValue': 'RSK Date Due' },
+                { 'displayKey': 'Task Date Due', 'displayValue': 'Task Date Due' }
+            ];
+        }
+
         return [];
     }
 

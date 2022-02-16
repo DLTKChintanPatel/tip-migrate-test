@@ -1,4 +1,4 @@
-// LINT_TAG 1130B364C505867B5B8815DA1B4EEC4D652F34EF38FC6C4DDFF913152D816385
+// LINT_TAG C04E9A12E72DA06DD886C747BFB7B354E786B42D21D519ABD87F09A3A741FF8D
 'use strict';
 import $log from 'hlog';
 import LocationCodeController from '../locationCode.controller';
@@ -209,7 +209,7 @@ class LocationCodeBinLocationController extends LocationCodeController {
 
     loadLocationCodeBinLocationList () {
         this.screenIsViewOnly = false;
-        if ( !this.domain.currentSelectedRecord || this.domain.currentSelectedRecord.RStatus == "I" || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit ||  this.domain.viewOnly ) {
+        if ( !this.domain.currentSelectedRecord || this.domain.currentSelectedRecord.RStatus == "I" || (this.userData.businessUnit == this.userData.masterBusinessUnit && this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit) ||  this.domain.viewOnly ) {
             this.screenIsViewOnly = true;
             this.domain.deleteDisable = true;
             this.domain.saveDataDisable = true;
@@ -217,7 +217,7 @@ class LocationCodeBinLocationController extends LocationCodeController {
         if ( this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.locateCode ) {
             let params = {
                 "locationCode": this.domain.currentSelectedRecord.locateCode,
-                "businessUnit": this.domain.currentSelectedRecord.businessUnit
+                "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit
             };
             this.listLocationCodeBinLocations( params ).then( data =>{
                 if ( data.message ) {

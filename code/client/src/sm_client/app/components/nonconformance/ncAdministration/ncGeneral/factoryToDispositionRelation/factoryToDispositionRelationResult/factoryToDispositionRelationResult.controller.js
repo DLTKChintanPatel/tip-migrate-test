@@ -1,4 +1,4 @@
-// LINT_TAG 8A2D1C60422DBBDEDC8D80A70173FBAFD69D04D9781F33402B0652E638460CAD
+// LINT_TAG 559ED7932CDCAEBD73AD848E45E60558ECEDB7F41F9A2F707C23C59729A6F9C6
 'use strict';
 import $log from 'hlog';
 import factoryToDispositionRelationController from '../factoryToDispositionRelation.controller';
@@ -271,12 +271,13 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
         };
 
         gridConfig.onCellClick = (e) => {
+            if (e.data) {
+                e.component.columnOption("shortDesc", "allowEditing", false);
+            }
             if ((self.domain.screenIsViewOnly) || (e.data && e.data.businessUnit != self.userData.businessUnit)) {
                 self.disableDeleteButton = true;
-                e.component.columnOption("shortDesc", "allowEditing", false);
             } else {
                 self.disableDeleteButton = false;
-                e.component.columnOption("shortDesc", "allowEditing", true);
             }
             if (self.relationDataEdited == false) {
                 self.newRec = self.factoryToDispositionRelationGridData.indexOf(e.data);
