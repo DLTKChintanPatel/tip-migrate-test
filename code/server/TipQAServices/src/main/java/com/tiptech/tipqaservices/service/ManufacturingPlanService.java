@@ -1,4 +1,4 @@
-// LINT_TAG 42B977BC842512873BC68B1E388AC32D982667CA456A3735E190CC1C6E652268
+// LINT_TAG 35905F870BA53CEC3ADA4E503DE515EE0B12DA16567CC0860821962AB68112B8
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -145,6 +145,7 @@ import com.tiptech.tipqaservices.dto.SnSpecInstructionsReportDTO;
 import com.tiptech.tipqaservices.dto.UpdateReadyForApprovalStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateReadyForApprovalStatusResponseDTO;
 import com.tiptech.tipqaservices.dto.helper.AttachmentManager;
+import com.tiptech.tipqaservices.util.CodeMaintenanceUtil;
 import com.tiptech.tipqaservices.util.TimeZoneConvertService;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JRException;
@@ -306,6 +307,9 @@ public class ManufacturingPlanService {
 
     @Autowired
     private ChangeManagementDAO changeManagementDAO;
+    
+    @Autowired
+    private CodeMaintenanceUtil codeMaintenanceUtil;
 
     public GdProgramToLoginListResponseDTO getGdProgramToLoginList(GdProgramToLoginListRequestDTO request) {
         GdProgramToLoginListResponseDTO response = new GdProgramToLoginListResponseDTO();
@@ -380,29 +384,40 @@ public class ManufacturingPlanService {
         return response;
     }
     
-    public GPlanningTypeResponseDTO saveOrUpdateGPlanningType(GPlanningTypeUpdateRequestDTO request) throws SQLException{
+    public GPlanningTypeResponseDTO saveOrUpdateGPlanningType(GPlanningTypeUpdateRequestDTO request) throws Exception{
         GPlanningTypeResponseDTO response = new GPlanningTypeResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        GPlanningType gPlanningType = gPlanningTypeDAO.getGPlanningType(request.getGPlanningType().getPlanningType(), businessUnitList);
-        if(gPlanningType != null && request.isIsNew()) {
-            response.setMessage("DUPLICATE_RECORD");
-        } else {
-            List<GPlanningType> gPlanningTypes = new ArrayList();
-            if(request.getGPlanningType().getrStatus().equals("A") && request.getGPlanningType().getIsDefault().equals("T")) {
-                GPlanningType defaultPlanningType = gPlanningTypeDAO.getDefaultGPlanningType();
-                if(defaultPlanningType != null && defaultPlanningType.getgPlanningTypePk() != request.getGPlanningType().getgPlanningTypePk()){
-                    defaultPlanningType.setIsDefault("F");
-                    defaultPlanningType.setWhoModified(userInfo.getLoginId());
-                    defaultPlanningType.setDateModified(dateUtils.getCurrentUTCDate());
-                    gPlanningTypes.add(defaultPlanningType);
-                }
+
+        if (request.isIsNew() || request.isReactivating()) {
+            String duplicateMessage = codeMaintenanceUtil.isDuplicateCodeFound(
+                    GPlanningType.class,
+                    "planningType",
+                    request.getGPlanningType().getPlanningType(),
+                    request.getBusinessUnit(),
+                    request.isIsNew(),
+                    request.isReactivating()
+            );
+
+            if (duplicateMessage != null) {
+                response.setMessage(duplicateMessage);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
             }
-            request.getGPlanningType().setWhoModified(userInfo.getLoginId());
-            request.getGPlanningType().setDateModified(dateUtils.getCurrentUTCDate());
-            gPlanningTypes.add(request.getGPlanningType());
-            gPlanningTypeDAO.saveOrUpdateObjects(gPlanningTypes);
-            response.setGPlanningType(gPlanningTypeDAO.getGPlanningType(request.getGPlanningType().getPlanningType(), businessUnitList));
         }
+        List<GPlanningType> gPlanningTypes = new ArrayList();
+        if(request.getGPlanningType().getRStatus().equals("A") && request.getGPlanningType().getIsDefault().equals("T")) {
+            GPlanningType defaultPlanningType = gPlanningTypeDAO.getDefaultGPlanningType();
+            if(defaultPlanningType != null && defaultPlanningType.getgPlanningTypePk() != request.getGPlanningType().getgPlanningTypePk()){
+                defaultPlanningType.setIsDefault("F");
+                defaultPlanningType.setWhoModified(userInfo.getLoginId());
+                defaultPlanningType.setDateModified(dateUtils.getCurrentUTCDate());
+                gPlanningTypes.add(defaultPlanningType);
+            }
+        }
+        request.getGPlanningType().setWhoModified(userInfo.getLoginId());
+        request.getGPlanningType().setDateModified(dateUtils.getCurrentUTCDate());
+        gPlanningTypes.add(request.getGPlanningType());
+        gPlanningTypeDAO.saveOrUpdateObjects(gPlanningTypes);
+        response.setGPlanningType(gPlanningTypeDAO.getGPlanningType(request.getGPlanningType().getPlanningType(), request.getBusinessUnit()));
         return response;
     }
     
