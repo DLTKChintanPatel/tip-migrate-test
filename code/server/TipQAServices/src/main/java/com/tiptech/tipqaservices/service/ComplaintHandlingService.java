@@ -1,4 +1,4 @@
-// LINT_TAG DB1BFBF884D0C14E85B73B55B5D4DBD4F839E66F8A139BFF82D45D4AD9C8ABC7
+// LINT_TAG F56989F446D852899E29478C422B80CF36FB57FC53191246B3608C51C0C3DFD5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -225,6 +225,7 @@ import com.tiptech.tipqaservices.dto.ValidationResponse;
 import com.tiptech.tipqaservices.dto.VoidChIdentificationStatusRequestDTO;
 import com.tiptech.tipqaservices.enums.ComplaintHandlingStatus;
 import com.tiptech.tipqaservices.enums.ValidationType;
+import com.tiptech.tipqaservices.util.CodeMaintenanceUtil;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import org.apache.commons.lang.StringUtils;
@@ -391,6 +392,9 @@ public class ComplaintHandlingService {
 
     @Autowired
     private GApprovalGroupsDAO gApprovalGroupsDAO;
+    
+    @Autowired
+    private CodeMaintenanceUtil codeMaintenanceUtil;
     
     
     public ChCreateAndUpdateRequestDTO createOrUpdateCh(ChCreateAndUpdateRequestDTO req) throws IllegalAccessException, InvocationTargetException, SQLException, Exception{
@@ -652,38 +656,40 @@ public class ComplaintHandlingService {
     }
 
     @Transactional
-    public ProductGroupUpdateResponseDTO saveUpdateProductGroup(ProductGroupUpdateRequestDTO req) throws SQLException {
+    public ProductGroupUpdateResponseDTO saveUpdateProductGroup(ProductGroupUpdateRequestDTO req) throws Exception {
         Session session = sessionFactory.getCurrentSession();
         ProductGroupUpdateResponseDTO response = new ProductGroupUpdateResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
-        List<ChProductGroup> productGroupList = productGroupDAO.getProductGroupList(session, req.getProductGroupRecord().getProductGroup(), null, null, businessUnitList);
 
-        if (!isNull(productGroupList) && !productGroupList.isEmpty() && req.isIsNew()) {
-            if ("A".equals(productGroupList.get(0).getRStatus())) {
-                response.setMessage("DUPLICATE_PRODUCT_GROUP");
-            } else {
-                response.setMessage("REACTIVATE_PRODUCT_GROUP");
-            }
-        } else if ((isNull(productGroupList) || productGroupList.isEmpty()) && !req.isIsNew()) {
-            response.setMessage("RECORD_NOT_FOUND");
-        } else {
-            ChProductGroup productGroup;
-            if (!req.isIsNew()) {
-                productGroup = productGroupList.get(0);
-            } else {
-                productGroup = new ChProductGroup();
-            }
-            PropertyHelper.copyProperties(req.getProductGroupRecord(), productGroup);
-            if(productGroup != null) {
-                productGroup.setDateRevised(dateUtils.getCurrentUTCDate());
-                productGroup.setRevisedBy(userInfo.getLoginId());
-            }
-            productGroupDAO.saveUpdateProductGroup(session, productGroup);
-            productGroupList = productGroupDAO.getProductGroupList(session, req.getProductGroupRecord().getProductGroup(), null, null, businessUnitList);
-            if (!isNull(productGroupList) && !productGroupList.isEmpty()) {
-                response.setProductGroupRecord(productGroupList.get(0));
+        if (req.isIsNew() || req.isReactivating()) {
+            String duplicateMessage = codeMaintenanceUtil.isDuplicateCodeFound(
+                    ChProductGroup.class,
+                    "productGroup",
+                    req.getProductGroupRecord().getProductGroup(),
+                    req.getBusinessUnit(),
+                    req.isIsNew(),
+                    req.isReactivating()
+            );
+
+            if (duplicateMessage != null) {
+                response.setMessage(duplicateMessage);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
             }
         }
+        ChProductGroup productGroup;
+        if (!req.isIsNew()) {
+            productGroup = productGroupDAO.getProductGroup(req.getProductGroupRecord().getProductGroup(), req.getBusinessUnit());
+        } else {
+            productGroup = new ChProductGroup();
+        }
+        
+        PropertyHelper.copyProperties(req.getProductGroupRecord(), productGroup);
+        if(productGroup != null) {
+            productGroup.setDateRevised(dateUtils.getCurrentUTCDate());
+            productGroup.setRevisedBy(userInfo.getLoginId());
+        }
+        productGroupDAO.saveUpdateProductGroup(session, productGroup);
+        response.setProductGroupRecord(productGroupDAO.getProductGroup(req.getProductGroupRecord().getProductGroup(), req.getBusinessUnit()));
 
         return response;
     }
@@ -702,38 +708,40 @@ public class ComplaintHandlingService {
     }
 
     @Transactional
-    public ProductSubgroupUpdateResponseDTO saveUpdateProductSubgroup(ProductSubgroupUpdateRequestDTO req) throws SQLException {
+    public ProductSubgroupUpdateResponseDTO saveUpdateProductSubgroup(ProductSubgroupUpdateRequestDTO req) throws Exception {
         Session session = sessionFactory.getCurrentSession();
         ProductSubgroupUpdateResponseDTO response = new ProductSubgroupUpdateResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        List<ChProductSubgroup> productSubgroupList = productGroupDAO.getProductSubgroupList(session, req.getProductSubgroupRecord().getProductSubgroup(), null, null, businessUnits);
 
-        if (!isNull(productSubgroupList) && !productSubgroupList.isEmpty() && req.isIsNew()) {
-            if ("A".equals(productSubgroupList.get(0).getRStatus())) {
-                response.setMessage("DUPLICATE_PRODUCT_SUBGROUP");
-            } else {
-                response.setMessage("REACTIVATE_PRODUCT_SUBGROUP");
-            }
-        } else if ((isNull(productSubgroupList) || productSubgroupList.isEmpty()) && !req.isIsNew()) {
-            response.setMessage("RECORD_NOT_FOUND");
-        } else {
-            ChProductSubgroup productSubgroup;
-            if (!req.isIsNew()) {
-                productSubgroup = productSubgroupList.get(0);
-            } else {
-                productSubgroup = new ChProductSubgroup();
-            }
-            PropertyHelper.copyProperties(req.getProductSubgroupRecord(), productSubgroup);
-            if(productSubgroup != null) {
-                productSubgroup.setDateRevised(dateUtils.getCurrentUTCDate());
-                productSubgroup.setRevisedBy(userInfo.getLoginId());
-            }
-            productGroupDAO.saveUpdateProductSubgroup(session, productSubgroup);
-            productSubgroupList = productGroupDAO.getProductSubgroupList(session, req.getProductSubgroupRecord().getProductSubgroup(), null, null, businessUnits);
-            if (!isNull(productSubgroupList) && !productSubgroupList.isEmpty()) {
-                response.setProductSubgroupRecord(productSubgroupList.get(0));
+        if (req.isIsNew() || req.isReactivating()) {
+            String duplicateMessage = codeMaintenanceUtil.isDuplicateCodeFound(
+                    ChProductSubgroup.class,
+                    "productSubgroup",
+                    req.getProductSubgroupRecord().getProductSubgroup(),
+                    req.getBusinessUnit(),
+                    req.isIsNew(),
+                    req.isReactivating()
+            );
+
+            if (duplicateMessage != null) {
+                response.setMessage(duplicateMessage);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
             }
         }
+
+        ChProductSubgroup productSubgroup;
+        if (!req.isIsNew()) {
+            productSubgroup = productGroupDAO.getProductSubGroup(req.getProductSubgroupRecord().getProductSubgroup(), req.getBusinessUnit());
+        } else {
+            productSubgroup = new ChProductSubgroup();
+        }
+        PropertyHelper.copyProperties(req.getProductSubgroupRecord(), productSubgroup);
+        if(productSubgroup != null) {
+            productSubgroup.setDateRevised(dateUtils.getCurrentUTCDate());
+            productSubgroup.setRevisedBy(userInfo.getLoginId());
+        }
+        productGroupDAO.saveUpdateProductSubgroup(session, productSubgroup);
+        response.setProductSubgroupRecord(productGroupDAO.getProductSubGroup(req.getProductSubgroupRecord().getProductSubgroup(), req.getBusinessUnit()));
 
         return response;
     }
