@@ -52,6 +52,11 @@
                 <comment>Base API URL of external Time recording system</comment>
             </column>
         </property>
+        <property name="hostMatConsumption" type="string">
+            <column length="1" name="HOST_MAT_CONSUMPTION" default="'T'" not-null="true" >
+                <comment>Allow an user to select either traceable or project in host material consumption</comment>
+            </column>
+        </property>
     </class>
 
     <database-object>
