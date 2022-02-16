@@ -1,4 +1,4 @@
-// LINT_TAG 9F1CC82373C41C9F669CF4FFC724E8E7FF39183469B73FAE455A90DAE95F7151
+// LINT_TAG A92D3A3EF54F6FC8324F49D3BF308BEF49B8520FBC6354BDEB8C4A90C841999A
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -123,6 +123,7 @@ import com.tiptech.tipqadatamodel.dto.IpSpecificCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.IpUpdateDefaultCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LinkedNcDTO;
+import com.tiptech.tipqadatamodel.dto.NCLetterDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessCodeIPCriteriaDTO;
 import com.tiptech.tipqadatamodel.dto.SnProcRequestDTO;
@@ -239,6 +240,7 @@ import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.beanutils.BeanUtils;
+import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.tuple.Triple;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
@@ -3318,10 +3320,11 @@ public class InspectionService {
                         ipTransact = new IpTransact();
                         BeanUtils.copyProperties( ipTransact, ipRecord );
                     }
-
-                    copyProperties(serialNumberSaveDTO, ipTransact, PropertyHelper.getNullPropertyNames(serialNumberSaveDTO));
+                    String[] propertiesToIgnore = PropertyHelper.getNullPropertyNames(serialNumberSaveDTO);
+                    propertiesToIgnore =  (String[]) ArrayUtils.addAll(PropertyHelper.getNullPropertyNames(serialNumberSaveDTO), new String[]{"mrpStatus"});
+                    copyProperties(serialNumberSaveDTO, ipTransact, propertiesToIgnore);
                     ipTransact.setDateTransact( currentDBDate );
-                    ipTransact.setMrpStatus( serialNumberSaveDTO.getMrpStatus() );
+
                     ipTransact.setHeatCode( serialNumberSaveDTO.getHeatCode() );
                     ipTransact.setDateCode( serialNumberSaveDTO.getDateCode() );
                     ipTransact.setLotCode( serialNumberSaveDTO.getLotCode() );
@@ -3332,13 +3335,12 @@ public class InspectionService {
                     ipTransact.setUidConfirmed( !isNullorEmpty(serialNumberSaveDTO.getUidConfirmed()) ? serialNumberSaveDTO.getUidConfirmed() : "F");
                     ipTransact.setWhoConfirmed(serialNumberSaveDTO.getWhoConfirmed());
                     ipTransact.setDateConfirmed(serialNumberSaveDTO.getDateConfirmed());
-                    transactionDAO.saveIpTransact( ipTransact );
                     //mwi 4/26/2016 #32380 - added check to see if the MRP Status is N.  If it is, we will write the 
                     //SnTrans record when the NC is completed.
                     // WR-II-35481-0098.02 - only create if ipType param enabled
-                    boolean isCurrentRecordMrbAccepted = "N".equals( ipTransact.getMrpStatus()) && "F".equals(ipType.getPrvntCmpltOnNcr());
+                    boolean isCurrentRecordMrbAccepted = "N".equals( serialNumberSaveDTO.getMrpStatus()) && "F".equals(ipType.getPrvntCmpltOnNcr());
                     if ( req.isIsCompleting() && "T".equals( ipType.getCreateSnTransRecord() )
-                            && ((!"N".equals( ipTransact.getMrpStatus())) || isCurrentRecordMrbAccepted ) ) {
+                            && ((!"N".equals( serialNumberSaveDTO.getMrpStatus())) || isCurrentRecordMrbAccepted ) ) {
                         logger.log( Level.DEBUG, "saveInspectionRow WriteSnTestInspectRecord" );
                         writeSnTestInspectRecord( ipRecord, ipTransact, isCurrentRecordMrbAccepted);
                         if(isCurrentRecordMrbAccepted) {
@@ -3346,6 +3348,8 @@ public class InspectionService {
                         }
                         writeWoUpdates = true;
                     }
+                    ipTransact.setMrpStatus( serialNumberSaveDTO.getMrpStatus() );
+                    transactionDAO.saveIpTransact( ipTransact );
                 }
             } else {
                 // WR-II-35481-0099.1
@@ -3837,6 +3841,7 @@ public class InspectionService {
         
         BaseDTO response = null;
         String businessUnit = ipRecord.getBusinessUnit();
+        List<String> buList = businessUnitService.getBusinessUnitList(businessUnit);
 //        long ncsn = nonconform.getNcsn();
 
         SnProcRequestDTO snProcRequestDTO = new SnProcRequestDTO();
@@ -3877,25 +3882,32 @@ public class InspectionService {
         snProcRequestDTO.setDateCodeQuantity( ipTransact.getQuantity() );
         snProcRequestDTO.setOperator( ipTransact.getWhoResp() );
         snProcRequestDTO.setOperationCode( ipRecord.getOperationCode() );
+        if ( ipRecord.getOperationCode() != null) {
+            GOperation operation = operationDAO.getOperation(ipRecord.getOperationCode(), buList);
+            snProcRequestDTO.setOpControlInspection(operation.getOpControlInspection() != null ? operation.getOpControlInspection() : null);
+        }
 
 // TODO: rjw - scenerio not valid at this time for GE iFrame project, eventually
 //       this will need to be implemented, if NC's can be created before the IP
 //       IP is closed.
 //
-//        if ("N".equals(ipTransact.getMrpStatus())) {
-//            List<NCLetterDTO> ncLetters = nonconformanceClosureDAO.getNonconformanceLetterInfo(businessUnit, masterBusinessUnit, ncsn);
-//            for (NCLetterDTO ncLetter : ncLetters){
+        if ("N".equals(ipTransact.getMrpStatus())) {
+            List<NCLetterDTO> ncLetters = nonconformanceDAO.getNonconformanceLetterInfo(buList, ipTransact.getChildNcsn());
+            if (ncLetters != null && ncLetters.size() > 0) {
+                for (NCLetterDTO ncLetter : ncLetters) {
 //                snProcRequestDTO.setNcnumber(nonconform.getNcnumber());
-//                snProcRequestDTO.setNcsn(ncsn);
-//                snProcRequestDTO.setNcLetter(ncLetter.getNcLetter());
-//                snProcRequestDTO.setDefectCode(dispCode);
-//                response = snProcService.executeSnProc(snProcRequestDTO);
-//            }
-//        } else {
+                    snProcRequestDTO.setNcsn(ipTransact.getChildNcsn());
+                    snProcRequestDTO.setNcLetter(ncLetter.getNcLetter());
+                    snProcRequestDTO.setDefectCode(ncLetter.getDefectCode());
+                    snProcRequestDTO.setDefectQty(ipTransact.getQuantity());
+                    response = snProcService.executeSnProc(snProcRequestDTO,false);
+                }
+            }
+        } else {
         if ( "S".equals( ipTransact.getMrpStatus() ) ) {
             snProcRequestDTO.setDefectCode( "IPSCRAP" );
         } else {
-            snProcRequestDTO.setDefectCode( "0" );
+                snProcRequestDTO.setDefectCode("0");
         }
         response = snProcService.executeSnProc( snProcRequestDTO, false );
 //        }

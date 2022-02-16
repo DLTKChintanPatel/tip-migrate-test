@@ -1,4 +1,4 @@
-// LINT_TAG 3ADA81D9D3E5C7A4009329CF638738E8132D70DAD842C1AF195DB09E909A9212
+// LINT_TAG 3C21E2E7596989590F778CD2B48624E499A616A8442EF5AB34DA695473B4C539
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -59,6 +59,7 @@ import com.tiptech.tipqadatamodel.dto.FindFormNCRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormTaskCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LinkedNcDTO;
 import com.tiptech.tipqadatamodel.dto.NCDailyActivityLogRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NCLetterDTO;
 import com.tiptech.tipqadatamodel.dto.NCToCHRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcAgingRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcAgingSubGroupDTO;
@@ -6201,6 +6202,69 @@ public class NonconformanceDAO extends BaseDAO {
 
         return session.createQuery(criteria).getResultList();
 
+    }
+
+    public List<NCLetterDTO> getNonconformanceLetterInfo(List<String> businessUnits, Long ncsn) throws Exception{
+        if (businessUnits == null){
+            return null;//Malformed input.
+        }
+        if (ncsn == null){
+            ncsn = (long)0;
+        }
+        //Build the query string:
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT NCL.NC_LETTER, NCL.LINE_QTY, NCL.DEFECT_QTY, NCL.DEFECT_CODE, GDFC.DEF_LONG_DESC, ");
+        sql.append("NCL.PROCESS_CODE, GPC.PROCESS_DESC, NCL.DEFECT_LOCATION, NCD.DISP_PN, NCD.DISP_PN_SN, ");
+        sql.append("NCD.REFERENCE_DESIGNATOR, NCD.CHILD_DOC_NCSN, NCD.LINE_QTY AS NCD_LINE_QTY, NCD.COST_OF_QUALITY, ");
+        sql.append("NCD.DISPOSITION, GDC.DIS_LONG_DESC, NCD.CAUSE_CODE, GCC.CAUSE_LONG_DESC, NCD.DETAIL_TASK_PLAN_REQ, ");
+        sql.append("NCLS.PHYSICAL_QTY, NCD.DISP_MTSN, NCLS.CLOSE_MTSN, NCLS.ATTACHMENT_GRP, NCLS.NCLINE_CLS_PK, ");
+        sql.append("NCLS.LINE_NUMBER, NCL.NCLINE_MTSN, NCL.ATTACHMENT_GRP as NCLINE_ATTACHMENT_GRP, ");
+        sql.append("NCD.ATTACHMENT_GRP as NCLINED_ATTACHMENT_GRP, ");
+        sql.append("(SELECT NC_STATUS FROM NONCONFORM N WHERE N.NCSN = NCD.CHILD_DOC_NCSN AND N.BUSINESS_UNIT = NCD.BUSINESS_UNIT) AS CHILD_STATUS, ");
+        sql.append("NCLS.REVISION \n");
+        sql.append("FROM NCLINE NCL \n");
+        sql.append("LEFT OUTER JOIN G_DEFECT_CODES GDFC \n");
+        sql.append("  ON (GDFC.DEFECT_CODE = NCL.DEFECT_CODE) \n");
+        sql.append("  AND (GDFC.BUSINESS_UNIT IN :businessUnits) \n");
+        sql.append("LEFT OUTER JOIN G_PROCESS_CODES GPC \n");
+        sql.append("  ON (GPC.PROCESS_CODE = NCL.PROCESS_CODE) \n");
+        sql.append("  AND (GPC.BUSINESS_UNIT IN :businessUnits) \n");
+        sql.append("LEFT JOIN NCLINE_D NCD \n");
+        sql.append("  ON (NCD.NCSN = NCL.NCSN) \n");
+        sql.append("  AND (NCD.BUSINESS_UNIT = NCL.BUSINESS_UNIT) \n");
+        sql.append("  AND (NCD.NC_LETTER = NCL.NC_LETTER) \n");
+        sql.append("LEFT OUTER JOIN G_DISP_CODES GDC \n");
+        sql.append("  ON (GDC.DIS_CODE = NCD.DISPOSITION) \n");
+        sql.append("  AND (GDC.BUSINESS_UNIT IN :businessUnits) \n");
+        sql.append("LEFT OUTER JOIN G_CAUSE_CODES GCC \n");
+        sql.append("  ON (GCC.CAUSE_CODE = NCD.CAUSE_CODE) \n");
+        sql.append("  AND (GCC.BUSINESS_UNIT IN :businessUnits) \n");
+        sql.append("  LEFT JOIN NCLINE_CLS NCLS ON (NCLS.NCSN = NCL.NCSN) \n");
+        sql.append("  AND (NCLS.NC_LETTER = NCL.NC_LETTER) \n");
+        sql.append("  AND (NCLS.BUSINESS_UNIT = NCL.BUSINESS_UNIT) \n");
+        sql.append("  AND (NCLS.LINE_NUMBER = NCD.LINE_NUMBER) \n");
+        sql.append("WHERE NCL.NCSN = :ncsn \n");
+        sql.append("AND NCL.BUSINESS_UNIT = :businessUnit \n");
+        sql.append("ORDER BY NCL.NC_LETTER, NCLS.LINE_NUMBER \n");
+
+        //Get current session and create query:
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        //Add parameters in:
+        query.setParameter("businessUnit", businessUnits.get(0));
+        query.setParameterList("businessUnits", businessUnits);
+        query.setParameter("ncsn", ncsn);
+
+        //Execute query and get response:
+        List<Object[]> queryResponseList = query.list();
+
+        //Convert query response to return type:
+        List<NCLetterDTO> response = new ArrayList();
+        for (Object[] queryResponse : queryResponseList) {
+            response.add(new NCLetterDTO(queryResponse));
+        }
+        return response;
     }
 
 }

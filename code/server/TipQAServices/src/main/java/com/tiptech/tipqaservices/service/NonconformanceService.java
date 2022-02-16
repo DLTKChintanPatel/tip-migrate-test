@@ -1,4 +1,4 @@
-// LINT_TAG E54B6F3B58FCD2886E1D0E9DBE6FCC5DFAC7B5898EE4C18FFC493BF0A315FB98
+// LINT_TAG C9B5B112620F5B84CCDBA724D713AE9394200AE6CC87998D44552F88D719343
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -85,6 +85,7 @@ import com.tiptech.tipqadatamodel.domain.GtPreventMaintenance;
 import com.tiptech.tipqadatamodel.domain.IpRecord;
 import com.tiptech.tipqadatamodel.domain.IpResult;
 import com.tiptech.tipqadatamodel.domain.IpTransact;
+import com.tiptech.tipqadatamodel.domain.IpType;
 import com.tiptech.tipqadatamodel.domain.NcAging;
 import com.tiptech.tipqadatamodel.domain.NcAppr;
 import com.tiptech.tipqadatamodel.domain.NcApprovals;
@@ -7743,6 +7744,27 @@ public class NonconformanceService {
                 );
         inspectionRequest.setBusinessUnit(nonconformRec.getBusinessUnit());
         SaveInspectionRowRequestDTO inspectionResponse = inspectionService.saveInspectionRow(inspectionRequest);
+        boolean isSerializedInspection = ( inspectionRequest.getSerialNumbers() != null && !inspectionRequest.getSerialNumbers().isEmpty() );
+        if (isSerializedInspection && inspectionRequest.isIsCompleting()) {
+            IpRecord ipRecord = inspectionDAO.getIpRecord(inspectionRequest.getBusinessUnit(), inspectionRequest.getIpsn() );
+            IpType ipType = inspectionDAO.getIpType( ipRecord.getTypeCode(), ipRecord.getTypeRev(), ipRecord.getBusinessUnit() );
+            if ("T".equals(ipType.getCreateSnTransRecord())) {
+                for ( SerialNumberSaveDTO serialNumberSaveDTO : inspectionRequest.getSerialNumbers() ) {
+                    IpTransact ipTransact = transactionDAO.getIpTransact(inspectionRequest.getBusinessUnit(), serialNumberSaveDTO.getIpTransactSn() );
+                    SnTransHist snTransHist = snProcDAO.getRecentSNTransactionFromHistSerialized(ipRecord.getWorkOrder(), ipRecord.getOperationCode(), ipRecord.getStepOrder(),
+                            ipRecord.getStepOrderSub(), ipTransact.getSerialNum(), ipRecord.getBusinessUnit());
+                    if (snTransHist != null) {
+                        snTransHist.setRetestInsp("T");
+                        snTransHist.setDefectnum("0");
+                        snTransHist.setDefectQty(0L);
+                        snTransHist.setNcsn(0L);
+                        snTransHist.setNcLetter(null);
+                        snProcService.writeSnTestInspectRecord(snTransHist, isFromInterface);
+                    }
+                }
+            }
+        }
+
         if(!isNullorEmpty(inspectionResponse.getMessage())){
             response = "IP_MOD_LINK_CAN_NOT_BE_COMPLETED";
         }

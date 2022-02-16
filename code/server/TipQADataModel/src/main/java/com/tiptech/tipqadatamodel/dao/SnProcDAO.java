@@ -1,4 +1,4 @@
-// LINT_TAG 3DFCD20D0E2B0FCF9A63734EA1F66BBC591DB9E868282D6303CD5D7127F9F996
+// LINT_TAG 774D00BB39B66C741ADEE521B8D2DF1BA62F4EB7D8FCFE17FDDD4499CDF4A574
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2050,7 +2050,7 @@ public class SnProcDAO extends BaseDAO {
                 throw exception;
             }
         }
-        snTransCurr.setOperator(aRequest.getLoginId());
+        snTransCurr.setOperator(aRequest.getOperator());
         snTransCurr.setLastOperation(aRequest.getOperationCode());
         snTransCurr.setNextOperation(nextOp.getOperationCode());
         snTransCurr.setNextOperationStepOrder(nextOp.getOperationCode().equals("NOOP FOUND") ? 0: nextOp.getStepOrder());
@@ -2067,6 +2067,7 @@ public class SnProcDAO extends BaseDAO {
         }
         snTransCurr.setLineQty(aRequest.getNcQtyNc());
         snTransCurr.setNcsn(aRequest.getNcsn() == null ? 0: aRequest.getNcsn());
+        snTransCurr.setNcLetter(aRequest.getNcLetter());
         //mwi 4/27/2016 #32380 - if we set the Ncsn to 0, we need to clear the Ncnumber as well
         if (snTransCurr.getNcsn() == 0){
             snTransCurr.setNcnumber("");
