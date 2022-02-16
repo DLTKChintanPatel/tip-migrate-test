@@ -1,4 +1,4 @@
-// LINT_TAG BCC5F7DFA346DEA05525B5A57E49568889E816EF2941DD0DD34C7EC236C61418
+// LINT_TAG 6EBEE3155C2D34F2683D9FF0C38DBD7DAB6CE48C90C363A09AC66BA4A6BFD367
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -566,7 +566,7 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setShopFloorHeaderAttachGrp(item[index] == null ? 0 : ((BigDecimal)item[index]).longValue());
             index++;
             dto.setShopFloorHeaderEnable(StringHelper.getStringValueFromQueryResult(item[index++]));
-            dto.setRouteNumber(item[75] == null ? 1L : ((BigDecimal)item[75]).longValue());
+            dto.setRouteNumber(item[index] == null ? 1L : ((BigDecimal)item[index]).longValue());
             response.add( dto );
         }
         return response;
