@@ -1,4 +1,4 @@
-// LINT_TAG CA7B39F7D17E2934813A660CA976AF67306F37297F8790289881BAF0BD335C0B
+// LINT_TAG 933173B466DBCC726D3600A0E08A943DCCFB6FFB8D82E7E395E88B43D87AA1D6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,6 +27,7 @@ import com.tiptech.tipqadatamodel.domain.GSkillsToEmpHist;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmpTest;
 import com.tiptech.tipqadatamodel.domain.TmClassSchedule;
 import com.tiptech.tipqadatamodel.domain.TmCourseTemplates;
+import com.tiptech.tipqadatamodel.domain.TmJobCode;
 import com.tiptech.tipqadatamodel.domain.TmJobCodeToSkills;
 import com.tiptech.tipqadatamodel.domain.TmPersonnel;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelAudit;
@@ -629,11 +630,15 @@ public class TrainingManagementService {
                 continue;
             }
 
+            GInspSkillLevel inspSkillLevel = inspSkillLevelDAO.checkActiveSkillLevel(tmSkillToProcUpdate.getPrereqSkill(), businessUnitList);
+
             if (isNew) {
+                tmSkillToProcUpdate.setOrigBusinessUnit(inspSkillLevel.getBusinessUnit());
                 inspSkillLevelDAO.saveOrUpdatePrereqSkillRecord(tmSkillToProcUpdate, true);
             } else {
                 String[] excludedProperties = {"tmSkillToPrereqSkillPk"};
                 BeanUtils.copyProperties(updatesTmSkillToPrereqSkill, tmSkillToProcUpdate, excludedProperties);
+                tmSkillToProcUpdate.setOrigBusinessUnit(inspSkillLevel.getBusinessUnit());
                 inspSkillLevelDAO.saveOrUpdatePrereqSkillRecord(tmSkillToProcUpdate, false);
             }
         }
@@ -1560,7 +1565,7 @@ public class TrainingManagementService {
 
     public TmPersonnelJobListDTO saveOrUpdatePersonnelJobCode(TmPersonnelJobListDTO req) throws Exception {
         TmPersonnelJobListDTO response = new TmPersonnelJobListDTO();
-
+        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
 
         TmSetup tmSetup = tmCodeMaintDAO.getTmSetupRecord(req.getBusinessUnit());
         ValidationType validationType = ValidationType.fromString(tmSetup.getJobCodeValidate());
@@ -1582,6 +1587,10 @@ public class TrainingManagementService {
             if(!req.isIsDeleting()) {
                 TmPersonnelBumJob tmPersonnelBumJob = new TmPersonnelBumJob();
                 BeanUtils.copyProperties(req.getTmpersonnelJobDTO().get(i), tmPersonnelBumJob);
+                TmJobCode jobCodeRecord = trainingManagementDAO.getActiveTmJobCode(req.getTmpersonnelJobDTO().get(i).getJobCode(), buList);
+                if(!isNull(jobCodeRecord)) {
+                    tmPersonnelBumJob.setOrigBusinessUnit(jobCodeRecord.getBusinessUnit());
+                }
                 tmPersonnelBumJob.setRStatus("A");
                 trainingManagementDAO.saveUpdateObject(tmPersonnelBumJob);
             } else {

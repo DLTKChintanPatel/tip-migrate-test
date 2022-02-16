@@ -1,4 +1,4 @@
-// LINT_TAG 473FA038A5F22B60576D2C29335D5CDC73D6EB890FD16FDA9F14C5E34B8B3DB7
+// LINT_TAG F26A43B5249BB718052FC673A33210D3B1A1DC2EDEE9401E71DA898DE125CB16
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -95,6 +95,7 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
     private Long planNumber;
     private Long planRevision;
     private long attachmentGrp;
+    private long routeNumber;
     
     private String planApprovalStatus;
     private String manufacturingPlanRequired;
@@ -775,5 +776,13 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
 
     public void setShopFloorHeaderEnable(String shopFloorHeaderEnable) {
         this.shopFloorHeaderEnable = shopFloorHeaderEnable;
+    }
+
+    public long getRouteNumber() {
+        return routeNumber;
+    }
+
+    public void setRouteNumber(long routeNumber) {
+        this.routeNumber = routeNumber;
     }
 }
