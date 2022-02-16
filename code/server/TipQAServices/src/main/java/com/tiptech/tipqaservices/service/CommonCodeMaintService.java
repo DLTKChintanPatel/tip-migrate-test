@@ -1,4 +1,4 @@
-// LINT_TAG 5D0D5E091ED884AB93620B0893B850CDB8626A5FE3580B18FE70E5F719B264F8
+// LINT_TAG 6D9DEC222D318A4089C402F10E1898027F30D9DB3CF57A66A1A630350DE531A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3185,16 +3185,29 @@ public class CommonCodeMaintService {
 
     public SaveLocationCodeResponseDTO saveOrUpdateLocationCode(SaveLocationCodeRequestDTO req) throws Exception {
         SaveLocationCodeResponseDTO response = new SaveLocationCodeResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        GLocationCodes locationCode = gLocationCodeDAO.getLocationCode(req.getLocCode().getLocateCode(), businessUnits);
-        if(locationCode != null && req.isIsNew()) {
-            response.setMessage("DUPLICATE_LOCATION_CODE");
-        } else {
-            req.getLocCode().setDateRevised(dateUtils.getCurrentUTCDate());
-            req.getLocCode().setRevisedBy(userInfo.getLoginId());
-            gLocationCodeDAO.updateSaveLocationCode(req.getLocCode(), req.isIsNew());
-            response.setLocCode(gLocationCodeDAO.getLocationCode(req.getLocCode().getLocateCode(), businessUnits));
+        
+        if (req.isIsNew() || req.isReactivating()) {
+            String duplicateMessage = codeMaintenanceUtil.isDuplicateCodeFound(
+                    GLocationCodes.class,
+                    "locateCode",
+                    req.getLocCode().getLocateCode(),
+                    req.getBusinessUnit(),
+                    req.isIsNew(),
+                    req.isReactivating()
+            );
+
+            if (duplicateMessage != null) {
+                response.setMessage(duplicateMessage);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
         }
+
+        req.getLocCode().setDateRevised(dateUtils.getCurrentUTCDate());
+        req.getLocCode().setRevisedBy(userInfo.getLoginId());
+        gLocationCodeDAO.updateSaveLocationCode(req.getLocCode(), req.isIsNew());
+        response.setLocCode(gLocationCodeDAO.getGLocationCode(req.getLocCode().getLocateCode(), req.getBusinessUnit()));
+        
         return response;
     }
 

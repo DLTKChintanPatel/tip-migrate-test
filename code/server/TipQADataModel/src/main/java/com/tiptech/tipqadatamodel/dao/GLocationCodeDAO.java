@@ -1,4 +1,4 @@
-// LINT_TAG 41042BC95287C1023A9C503D65D20D9D13CA97EE2F8CD6A04F3BAECDE08B8C06
+// LINT_TAG B4A333393EB709B8CE809BE6EA8821F53D3C4B25990FC31EF969FFEF9C4C0D0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -120,9 +120,18 @@ public class GLocationCodeDAO extends BaseDAO{
         Criteria cr = session.createCriteria(GLocationCodes.class);
         cr.add(Restrictions.eq("locateCode", locateCode));
         cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        
         GLocationCodes response = (GLocationCodes) cr.uniqueResult();
         return response;
      }
+
+    public GLocationCodes getGLocationCode(String code, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "locateCode", code));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return querySingle(GLocationCodes.class, conditions);
+    }
      
     public List<GLocToBinLocRel> getLocationCodeToBinRel(String locateCode, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
