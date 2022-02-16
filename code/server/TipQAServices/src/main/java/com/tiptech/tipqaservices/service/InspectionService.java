@@ -1,4 +1,4 @@
-// LINT_TAG 96362978D32F61A4686069F5A73E5F491A1CFE91CA62B648418DC0B36DEDE1E8
+// LINT_TAG EE3992915AB1D097944344E9D730634043216C5724958C94B5AB8BF2B9AACF98
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1075,15 +1075,17 @@ public class InspectionService {
 
         IpType ipType = inspectionDAO.getIpType( reqRec.getTypeCode(), reqRec.getTypeRev(), reqRec.getBusinessUnit() );
 
-        //traceability validation
-        String validationType = isNull(ipType.getIpTypeExt()) ? "P" : ipType.getIpTypeExt().getInvokeTraceabilityControlIp();
-        if(!"N".equals(validationType) && !req.getUserAcceptedWarnings().contains("TRACEABLE_WARNING")) {
-            String ipTraceabilityValidationErrors = validateIpTraceability(req.getSerialList(), req.getIpRec().getPartNumber(),
-                    req.getIpRec().getBusinessUnit(), validationType);
-            if (!ipTraceabilityValidationErrors.isEmpty()) {
-                response.setMessage("TRACEABLE_WARNING");
-                response.setTraceableWarningMessage(ipTraceabilityValidationErrors);
-                return response;
+        if (!req.getIsFromIpMaintainance()) {
+            //traceability validation
+            String validationType = isNull(ipType.getIpTypeExt()) ? "P" : ipType.getIpTypeExt().getInvokeTraceabilityControlIp();
+            if(!"N".equals(validationType) && !req.getUserAcceptedWarnings().contains("TRACEABLE_WARNING")) {
+                String ipTraceabilityValidationErrors = validateIpTraceability(req.getSerialList(), req.getIpRec().getPartNumber(),
+                        req.getIpRec().getBusinessUnit(), validationType);
+                if (!ipTraceabilityValidationErrors.isEmpty()) {
+                    response.setMessage("TRACEABLE_WARNING");
+                    response.setTraceableWarningMessage(ipTraceabilityValidationErrors);
+                    return response;
+                }
             }
         }
 
