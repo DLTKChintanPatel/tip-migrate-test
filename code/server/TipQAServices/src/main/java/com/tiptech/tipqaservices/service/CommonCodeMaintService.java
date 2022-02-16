@@ -1,4 +1,4 @@
-// LINT_TAG 43C15A74B22A0737BFC95D01980C6BE3938697FEBC3BD57E9C14329948E06F7A
+// LINT_TAG A7392DA1B547E3442D253266363285EF81AF063DDC5EF2B4BE241752468FB7A2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2933,19 +2933,30 @@ public class CommonCodeMaintService {
 
     public ProcessCodeUpdateResponseDTO updateSaveProcessCode(ProcessCodeUpdateRequestDTO request) throws Exception {
         ProcessCodeUpdateResponseDTO response = new ProcessCodeUpdateResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        List<GProcessCodes> processCodeList = processDAO.getProcessCodeListForSaveUpdate(request.getProcessRecord().getProcessCode(), businessUnits);
 
-        if(!processCodeList.isEmpty() && request.isIsNew() == true) {
-            response.setMessage("DUPLICATE_PROCESS_CODE");
-        } else {
-            if(request.getProcessRecord() != null) {
-                request.getProcessRecord().setDateRevised(dateUtils.getCurrentUTCDate());
-                request.getProcessRecord().setRevisedBy(userInfo.getLoginId());
+        if (request.isIsNew() || request.isReactivating()) {
+            String duplicateMessage = codeMaintenanceUtil.isDuplicateCodeFound(
+                    GProcessCodes.class,
+                    "processCode",
+                    request.getProcessRecord().getProcessCode(),
+                    request.getBusinessUnit(),
+                    request.isIsNew(),
+                    request.isReactivating()
+            );
+
+            if (duplicateMessage != null) {
+                response.setMessage(duplicateMessage);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
             }
-            processDAO.updateSaveProcessCode(request.getProcessRecord(), request.isIsNew());
-            response.setProcessRecord(processDAO.getProcess(request.getProcessRecord().getProcessCode(), businessUnits));
         }
+        
+        if(request.getProcessRecord() != null) {
+            request.getProcessRecord().setDateRevised(dateUtils.getCurrentUTCDate());
+            request.getProcessRecord().setRevisedBy(userInfo.getLoginId());
+        }
+        processDAO.updateSaveProcessCode(request.getProcessRecord(), request.isIsNew());
+        response.setProcessRecord(processDAO.getGProcessCode(request.getProcessRecord().getProcessCode(), request.getBusinessUnit()));
         return response;
     }
 
