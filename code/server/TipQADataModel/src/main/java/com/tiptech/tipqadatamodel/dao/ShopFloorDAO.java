@@ -1,4 +1,4 @@
-// LINT_TAG 744E9C47EA2EBC1EDD935F7CF2219336FBA8CAF226532FD463129F3247129150
+// LINT_TAG BCC5F7DFA346DEA05525B5A57E49568889E816EF2941DD0DD34C7EC236C61418
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -214,7 +214,8 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append(" G_WORK_ORDERS.HOLD_STEP_ORDER_SUB, \n ");
         sb.append(" G_MANUFACTURING_PLAN.SHOP_FLOOR_HEADER_MTSN, \n");
         sb.append(" G_MANUFACTURING_PLAN.SHOP_FLOOR_HEADER_ATTACH_GRP, \n");
-        sb.append(" G_MANUFACTURING_PLAN.SHOP_FLOOR_HEADER_ENABLE \n");
+        sb.append(" G_MANUFACTURING_PLAN.SHOP_FLOOR_HEADER_ENABLE, \n");
+        sb.append(" G_WORK_ORDERS.ROUTE_NUMBER \n");
         sb.append( "FROM G_WORK_ORDERS \n" );
 
         sb.append( "LEFT JOIN SFE_PRIORITY ON SFE_PRIORITY.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND SFE_PRIORITY.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n" );
@@ -383,6 +384,7 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setShopFloorHeaderMtsn(item[72] == null ? 0 : ((BigDecimal)item[72]).longValue());
             dto.setShopFloorHeaderAttachGrp(item[73] == null ? 0 : ((BigDecimal)item[73]).longValue());
             dto.setShopFloorHeaderEnable(StringHelper.getStringValueFromQueryResult(item[74]));
+            dto.setRouteNumber(item[75] == null ? 1L : ((BigDecimal)item[75]).longValue());
             response.add( dto );
         }
         return response;
@@ -451,7 +453,8 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( "G_ITEM_MASTER.UNIT_OF_MEASURE, \n" );
         sb.append( "G_WORK_ORDERS.PLAN_NUMBER, \n" );
         sb.append( "G_WORK_ORDERS.PLAN_REVISION, \n" );
-        sb.append( "G_WORK_ORDERS.BUSINESS_UNIT \n" );
+        sb.append( "G_WORK_ORDERS.BUSINESS_UNIT, \n" );
+        sb.append( "G_WORK_ORDERS.ROUTE_NUMBER \n" );
         
         sb.append( "FROM SN_TRANS_CURR \n" );
         sb.append( "INNER JOIN G_WORK_ORDERS ON G_WORK_ORDERS.WORK_ORDER = SN_TRANS_CURR.WORK_ORDER AND G_WORK_ORDERS.BUSINESS_UNIT IN (:buList) \n" );
@@ -586,6 +589,7 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setPlanNumber(isNull(item[50]) ? 0L : ((BigDecimal) item[50]).longValue());
             dto.setPlanRevision(isNull(item[51]) ? 0L : ((BigDecimal) item[51]).longValue());
             dto.setBusinessUnit((String) item[52]);
+            dto.setRouteNumber(isNull(item[53]) ? 1L : ((BigDecimal) item[53]).longValue());
             
             response.add( dto );
         }
@@ -1261,7 +1265,7 @@ public class ShopFloorDAO extends BaseDAO {
         return response;
     }
 
-    public List<SFEWorkOrderDTO> findWorkOrderList ( String bu, String customer, List<String> criteria, List<String> joins, Map<String, Date> dates, int maxRecCnt ) {
+    public List<SFEWorkOrderDTO> findWorkOrderList ( String bu, String customer, List<String> criteria, List<String> joins, Map<String, Date> dates, int maxRecCnt) {
         List<SFEWorkOrderDTO> response = new ArrayList<>();
 
         StringBuilder sb = new StringBuilder( 4092 );
@@ -1322,7 +1326,8 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( " G_WORK_ORDERS.PLANNING_GROUP, ");
         sb.append( " G_WORK_ORDERS.HOST_ORGANIZATION, \n");
         sb.append( " G_WORK_ORDERS.PLAN_NUMBER, \n");
-        sb.append( " G_WORK_ORDERS.PLAN_REVISION \n");
+        sb.append( " G_WORK_ORDERS.PLAN_REVISION, \n");
+        sb.append( " G_WORK_ORDERS.ROUTE_NUMBER \n");
         sb.append( "FROM G_WORK_ORDERS \n" );
         for ( String join : joins ) {
             sb.append( join );
@@ -1426,6 +1431,7 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setHostOrganization((String) item[43]);
             dto.setPlanNumber(item[44] == null ? 0L : ((BigDecimal) item[44]).longValue());
             dto.setPlanRevision(item[45] == null ? 0L : ((BigDecimal) item[45]).longValue());
+            dto.setRouteNumber(item[46] == null ? 0L : ((BigDecimal) item[46]).longValue());
             response.add( dto );
         }
 

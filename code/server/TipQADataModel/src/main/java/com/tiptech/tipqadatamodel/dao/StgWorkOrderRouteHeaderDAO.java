@@ -1,4 +1,4 @@
-// LINT_TAG 5BBB6C7A687DB46F12BEF93A7D95675AC912641B474E4B0C385AB21C7BDA7E46
+// LINT_TAG B177E7E5A9D6CA0D8AD072CC3E4C9FA5A5E3AD63BD8729DDDA3BE7174695798C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -128,11 +128,11 @@ public class StgWorkOrderRouteHeaderDAO extends BaseDAO{
         stgWorkOrderRouteHeader.validateAllStringColumns(validationDto);
     }
     
-    public List<StgWorkOrderRouteHeader> getWorkOrderRouteHeaderList(String workOrder, String rStatus, List<String> businessUnitList){
+    public List<StgWorkOrderRouteHeader> getWorkOrderRouteHeaderList(String workOrder, String rStatus, String businessUnit){
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
         conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", rStatus));
-        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         List<StgWorkOrderRouteHeader> response = queryList(StgWorkOrderRouteHeader.class, conditions);
         return response;
     }
