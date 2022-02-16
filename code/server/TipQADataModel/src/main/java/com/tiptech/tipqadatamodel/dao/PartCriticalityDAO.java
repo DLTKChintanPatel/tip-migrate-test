@@ -1,4 +1,4 @@
-// LINT_TAG 3B5A252B2847C9A43B9B03141E092BC208FC994F33FFCDCE8C70C61051E80F8D
+// LINT_TAG A0EB8350445C592B8951C3158B1CA0DECC52EE21CF0D1302949B6D56293A1CE7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,19 +14,21 @@ import com.tiptech.tipqadatamodel.dto.PartCriticalityDeleteOrReactivateRequestDT
 import com.tiptech.tipqadatamodel.dto.PartCriticalityListRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.util.ArrayList;
-import java.util.List;
-import static java.util.Objects.isNull;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import java.util.ArrayList;
+import java.util.List;
+
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -193,5 +195,12 @@ public class PartCriticalityDAO extends BaseDAO {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
+    }
+    
+    public GPartCriticality getPartCriticality(String partCriticalityCode, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "partCriticalityCode", partCriticalityCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return querySingle(GPartCriticality.class, conditions);
     }
 }

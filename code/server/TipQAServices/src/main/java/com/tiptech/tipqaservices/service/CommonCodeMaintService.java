@@ -1,4 +1,4 @@
-// LINT_TAG 2E43C9307B3DED2B185D231406E84A45294812225C17F2B8B4DE33BF3F4EE88
+// LINT_TAG E914F3E9C8557328BAEC9F180B5772C396B0E0D88086F66558B88B63EF64A3B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2818,30 +2818,33 @@ public class CommonCodeMaintService {
     public PartCriticalityUpdateResponseDTO updateSavePartCriticality(PartCriticalityUpdateRequestDTO request) throws Exception {
         PartCriticalityUpdateResponseDTO response = new PartCriticalityUpdateResponseDTO();
         if(!isNullorEmpty(request.getPartCriticality().getPartCriticalityCode()) && !request.getPartCriticality().getPartCriticalityCode().trim().isEmpty()) {
-            List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-            PartCriticalityListRequestDTO listRequest = new PartCriticalityListRequestDTO();
-            listRequest.setBusinessUnit(request.getPartCriticality().getBusinessUnit());
-            listRequest.setPartCriticalityCode(request.getPartCriticality().getPartCriticalityCode());
-            List<GPartCriticality> partCriticalities = partCriticalityDAO.listPartCriticalities(businessUnits, listRequest);
-            if(!partCriticalities.isEmpty() && request.isIsNew()) {
-                response.setMessage("DUPLICATE_PART_CRITICALITY_CODE");
-            } else {
-                if(!partCriticalities.isEmpty() && !request.isIsNew()) {
-                    request.getPartCriticality().setGPartCriticalityPk(partCriticalities.get(0).getGPartCriticalityPk());
-                }
-                if(request.getPartCriticality() != null) {
-                    request.getPartCriticality().setDateRevised(dateUtils.getCurrentUTCDate());
-                    request.getPartCriticality().setRevisedBy(userInfo.getLoginId());
-                }
-                partCriticalityDAO.updateSavePartCriticality(request.getPartCriticality(), request.isIsNew());
-                listRequest = new PartCriticalityListRequestDTO();
-                listRequest.setBusinessUnit(request.getPartCriticality().getBusinessUnit());
-                listRequest.setPartCriticalityCode(request.getPartCriticality().getPartCriticalityCode());
-                partCriticalities = partCriticalityDAO.listPartCriticalities(businessUnits, listRequest);
-                if(!partCriticalities.isEmpty()) {
-                    response.setPartCriticality(partCriticalities.get(0));
+            if (request.isIsNew() || request.isReactivating()) {
+                String duplicateMessage = codeMaintenanceUtil.isDuplicateCodeFound(
+                        GPartCriticality.class,
+                        "partCriticalityCode",
+                        request.getPartCriticality().getPartCriticalityCode(),
+                        request.getBusinessUnit(),
+                        request.isIsNew(),
+                        request.isReactivating()
+                );
+
+                if (duplicateMessage != null) {
+                    response.setMessage(duplicateMessage);
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                    return response;
                 }
             }
+
+            GPartCriticality partCriticality = partCriticalityDAO.getPartCriticality(request.getPartCriticality().getPartCriticalityCode(), request.getBusinessUnit());
+            if(partCriticality != null && !request.isIsNew()) {
+                request.getPartCriticality().setGPartCriticalityPk(partCriticality.getGPartCriticalityPk());
+            }
+            if(request.getPartCriticality() != null) {
+                request.getPartCriticality().setDateRevised(dateUtils.getCurrentUTCDate());
+                request.getPartCriticality().setRevisedBy(userInfo.getLoginId());
+            }
+            partCriticalityDAO.updateSavePartCriticality(request.getPartCriticality(), request.isIsNew());
+            response.setPartCriticality(partCriticalityDAO.getPartCriticality(request.getPartCriticality().getPartCriticalityCode(), request.getBusinessUnit()));
         } else {
             response.setMessage("MISSING_PART_CRITICALITY_CODE");
         }
