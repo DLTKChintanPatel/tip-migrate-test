@@ -1,4 +1,4 @@
-// LINT_TAG 3AC8A35B9D1A171F3AAF4ECAD74102C69642E3FC33D59E9EF7BD4D6B17501FA5
+// LINT_TAG 144B57CEA00C7C661FEB46B0BB01731988C990B04316964A069725652FB712AF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -821,19 +821,20 @@ public class SecurityGroupService {
                 GDispCodes gDispCodes = nonconformanceGeneralDAO.getDispCode(businessUnits, request.getSecGrpToDispCdRelList().get(i).getDisCode());
                 if (!isNull(gDispCodes)) {
                     request.getSecGrpToDispCdRelList().get(i).setDateModified(dateUtils.getCurrentUTCDate());
+                    request.getSecGrpToDispCdRelList().get(i).setOrigBusinessUnit(gDispCodes.getBusinessUnit());
                     securityDao.saveOrUpdate(request.getSecGrpToDispCdRelList().get(i));
                 } else {
                     response.setMessage("ENTER_VALID_DISP_CD");
                 }
             } else {
                 securityDao.deleteObject(request.getSecGrpToDispCdRelList().get(i));
-            }  
-            if(StringHelper.isNullorEmpty(response.getMessage())) {
-                SecGrpRelListRequestDTO listRequest = new SecGrpRelListRequestDTO();
-                listRequest.setSecurityGroup(request.getSecurityGroup());
-                listRequest.setBusinessUnit(request.getBusinessUnit());
-                response = this.getSecToDispCdRelList(listRequest);
             }
+        }
+        if(StringHelper.isNullorEmpty(response.getMessage())) {
+            SecGrpRelListRequestDTO listRequest = new SecGrpRelListRequestDTO();
+            listRequest.setSecurityGroup(request.getSecurityGroup());
+            listRequest.setBusinessUnit(request.getBusinessUnit());
+            response = this.getSecToDispCdRelList(listRequest);
         }
         return response;
     }

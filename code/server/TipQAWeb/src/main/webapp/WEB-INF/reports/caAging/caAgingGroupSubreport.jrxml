@@ -21,7 +21,7 @@
 		<band splitType="Stretch"/>
 	</background>
 	<detail>
-		<band height="79" splitType="Stretch">
+		<band height="114" splitType="Stretch">
 			<rectangle>
 				<reportElement x="50" y="10" width="410" height="21" backcolor="#BFBFBF" uuid="2c8bf345-daaa-466e-b900-bcc0c5521aab"/>
 			</rectangle>
@@ -40,12 +40,15 @@
 				<textFieldExpression><![CDATA[$F{group}]]></textFieldExpression>
 			</textField>
 			<subreport>
-				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="0" y="60" width="550" height="17" isRemoveLineWhenBlank="true" uuid="278a4acf-bc02-418a-b757-b28b2aec6571"/>
+				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="0" y="94" width="550" height="17" isRemoveLineWhenBlank="true" uuid="278a4acf-bc02-418a-b757-b28b2aec6571"/>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{caAgingList})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["caAgingSubgroupSubreport.jasper"]]></subreportExpression>
 			</subreport>
-			<textField>
-				<reportElement x="0" y="37" width="70" height="23" uuid="af7304b8-e6af-4a23-916b-4a3605070240"/>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="71" width="70" height="23" uuid="af7304b8-e6af-4a23-916b-4a3605070240">
+					<property name="net.sf.jasperreports.export.xls.auto.fit.row" value="true"/>
+					<property name="net.sf.jasperreports.export.xls.auto.fit.column" value="true"/>
+				</reportElement>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
@@ -54,8 +57,10 @@
 				</textElement>
 				<textFieldExpression><![CDATA["Before Status"]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="80" y="37" width="60" height="23" uuid="db7a3577-e84f-4215-93fb-642804a496a5"/>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="80" y="32" width="60" height="62" uuid="db7a3577-e84f-4215-93fb-642804a496a5">
+					<property name="net.sf.jasperreports.export.xls.auto.fit.row" value="true"/>
+				</reportElement>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
@@ -64,8 +69,11 @@
 				</textElement>
 				<textFieldExpression><![CDATA["After Status"]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="150" y="37" width="80" height="23" uuid="24908c17-082c-495a-9306-7deeccbc4af3"/>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="150" y="71" width="80" height="23" uuid="24908c17-082c-495a-9306-7deeccbc4af3">
+					<property name="net.sf.jasperreports.export.xls.auto.fit.row" value="true"/>
+					<property name="net.sf.jasperreports.export.xls.auto.fit.column" value="true"/>
+				</reportElement>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
@@ -74,8 +82,11 @@
 				</textElement>
 				<textFieldExpression><![CDATA["Quantity of CAs"]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="237" y="37" width="73" height="23" uuid="fa0a3f30-8e38-48af-93cb-70915edb52f2"/>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="237" y="32" width="73" height="62" uuid="fa0a3f30-8e38-48af-93cb-70915edb52f2">
+					<property name="net.sf.jasperreports.export.xls.auto.fit.row" value="true"/>
+					<property name="net.sf.jasperreports.export.xls.auto.fit.column" value="true"/>
+				</reportElement>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
@@ -84,8 +95,11 @@
 				</textElement>
 				<textFieldExpression><![CDATA["Delay Time"]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="320" y="37" width="110" height="23" uuid="d5503b71-c255-464a-8b29-83f0eb0f197c"/>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="320" y="71" width="110" height="23" uuid="d5503b71-c255-464a-8b29-83f0eb0f197c">
+					<property name="net.sf.jasperreports.export.xls.auto.fit.row" value="true"/>
+					<property name="net.sf.jasperreports.export.xls.auto.fit.column" value="true"/>
+				</reportElement>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
@@ -94,8 +108,11 @@
 				</textElement>
 				<textFieldExpression><![CDATA["Average Hours Delay"]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="440" y="37" width="110" height="23" uuid="d9b0cced-5ad1-4b74-9065-794fbb922371"/>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="440" y="71" width="110" height="23" uuid="d9b0cced-5ad1-4b74-9065-794fbb922371">
+					<property name="net.sf.jasperreports.export.xls.auto.fit.row" value="true"/>
+					<property name="net.sf.jasperreports.export.xls.auto.fit.column" value="true"/>
+				</reportElement>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>

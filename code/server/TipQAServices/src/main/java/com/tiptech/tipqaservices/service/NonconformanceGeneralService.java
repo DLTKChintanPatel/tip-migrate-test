@@ -1,4 +1,4 @@
-// LINT_TAG 8A4D112885B912DCA9CCCFC41A26F9EFB0EA0FEE938F102E01DDDB896A484AD5
+// LINT_TAG DEFED06D16303262985528F10057E799285D6696F6A8C008F304C03DF11C2548
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
@@ -211,6 +211,7 @@ public class NonconformanceGeneralService extends BaseDAO {
 
     public ContractLocationDataResponseDTO saveUpdateContractLocationData(ContractLocationRelSaveRequestDTO request) {
         ContractLocationDataResponseDTO response = new ContractLocationDataResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -218,7 +219,7 @@ public class NonconformanceGeneralService extends BaseDAO {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             for(GContractLocationRel locRel : request.getgContractLocationRel()) {
-                GLocationCodes locationCodeData = nonconformanceGeneralDAO.getLocationCodeData(session, locRel.getLocateCode(),locRel.getOrigBusinessUnit());
+                GLocationCodes locationCodeData = nonconformanceGeneralDAO.getActiveLocationCodeData(session, locRel.getLocateCode(), businessUnits);
                 if (!isNull(locationCodeData)) {
                     // need to check for existing relation
                     List<GContractLocationRel> duplicateCheck =  nonconformanceGeneralDAO.validateContractLocationData(session, locRel.getContract(), locRel.getLocateCode(), locRel.getGContractLocationRelPk(), businessUnitService.getAllChildrenOrParentBusinessUnits(session, locRel.getBusinessUnit()));
@@ -226,6 +227,7 @@ public class NonconformanceGeneralService extends BaseDAO {
                         response.setMessage("DUPLICATE_CONTRACT_TO_LOCATION_REL_EXIST");
                         break;
                     }
+                    locRel.setOrigBusinessUnit(locationCodeData.getBusinessUnit());
                     nonconformanceGeneralDAO.saveOrUpdate(session, locRel);
                 } else {
                     response.setMessage("ENTER_VALID_LOCATION_CODE");
@@ -282,7 +284,7 @@ public class NonconformanceGeneralService extends BaseDAO {
 
         for (int i = 0; i < contractProgramData.size(); i++) {
             ContractProgramRelDTO obj = new ContractProgramRelDTO();
-            GProgramCode programCodeData = nonconformanceGeneralDAO.getProgramCodeData(contractProgramData.get(i).getProgramCode(), contractProgramData.get(i).getBusinessUnit());
+            GProgramCode programCodeData = nonconformanceGeneralDAO.getProgramCodeData(contractProgramData.get(i).getProgramCode(), contractProgramData.get(i).getOrigBusinessUnit());
             PropertyHelper.copyProperties(contractProgramData.get(i), obj);
             obj.setProgramDesc(programCodeData.getProgramDesc());
             res.add(obj);
@@ -294,6 +296,7 @@ public class NonconformanceGeneralService extends BaseDAO {
 
     public ContractProgramDataResponseDTO saveUpdateContractProgramData(ContractProgramRelSaveRequestDTO request) {
         ContractProgramDataResponseDTO response = new ContractProgramDataResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
 
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -301,7 +304,7 @@ public class NonconformanceGeneralService extends BaseDAO {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             for(GContractProgramRel programRel : request.getgContractProgramRel()) {
-                GProgramCode programCodeData = nonconformanceGeneralDAO.getProgramCodeData(session, programRel.getProgramCode(),programRel.getBusinessUnit());
+                GProgramCode programCodeData = nonconformanceGeneralDAO.getActiveProgramCodeData(session, programRel.getProgramCode(), businessUnits);
                 if (!isNull(programCodeData)) {
                     // need to check for existing relation
                     List<GContractProgramRel> duplicateCheck =  nonconformanceGeneralDAO.validateContractProgramData(session, programRel.getContract(), programRel.getProgramCode(), programRel.getGContractProgramRelPk(), businessUnitService.getAllChildrenOrParentBusinessUnits(session, programRel.getBusinessUnit()));
@@ -309,6 +312,7 @@ public class NonconformanceGeneralService extends BaseDAO {
                         response.setMessage("DUPLICATE_CONTRACT_TO_PROGRAM_REL_EXIST");
                         break;
                     }
+                    programRel.setOrigBusinessUnit(programCodeData.getBusinessUnit());
                     nonconformanceGeneralDAO.saveOrUpdate(session, programRel);
                 } else {
                     response.setMessage("ENTER_VALID_PROGRAM_CODE");
@@ -393,13 +397,15 @@ public class NonconformanceGeneralService extends BaseDAO {
 
     public DefectLocationDefectDataResponseDTO saveUpdateDefectLocationDefectData(DefectLocationDefectRelSaveRequestDTO request) {
         DefectLocationDefectDataResponseDTO response = new DefectLocationDefectDataResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             for(GDefectLocRel defectRel : request.getgDefectLocationDefectRel()) {
-                GDefectCodes defectCodeData = nonconformanceGeneralDAO.getDefectCodeData(session, defectRel.getDefectCode(),defectRel.getOrigBusinessUnit());
+                GDefectCodes defectCodeData = nonconformanceGeneralDAO.getActiveDefectCodeData(session, defectRel.getDefectCode(), businessUnits);
                 if (!isNull(defectCodeData)) {
                     // need to check for existing relation
                     List<GDefectLocRel> duplicateCheck =  nonconformanceGeneralDAO.validateDefectLocationData(session, defectRel.getDefectCode(), defectRel.getDefectLocation(), defectRel.getGDefectLocRelPk(), businessUnitService.getAllChildrenOrParentBusinessUnits(session, defectRel.getBusinessUnit()));
@@ -407,6 +413,7 @@ public class NonconformanceGeneralService extends BaseDAO {
                         response.setMessage("DUPLICATE_DEFECT_LOCATION_TO_PROGRAM_REL_EXIST");
                         break;
                     }
+                    defectRel.setOrigBusinessUnit(defectCodeData.getBusinessUnit());
                     nonconformanceGeneralDAO.saveOrUpdate(session, defectRel);
                 } else {
                     response.setMessage("ENTER_VALID_DEFECT_CODE");
@@ -600,9 +607,9 @@ public class NonconformanceGeneralService extends BaseDAO {
 
         for (int i = 0; i < defectFactoryData.size(); i++) {
             DefectFactoryRelDTO obj = new DefectFactoryRelDTO();
-            GFactoryCode factoryCodeData = nonconformanceGeneralDAO.getFactoryCodeData(defectFactoryData.get(i).getFactoryCode(), defectFactoryData.get(i).getBusinessUnit());
+            GFactoryCode factoryCodeData = nonconformanceGeneralDAO.getFactoryCodeData(defectFactoryData.get(i).getFactoryCode(), defectFactoryData.get(i).getOrigBusinessUnit());
             PropertyHelper.copyProperties(defectFactoryData.get(i), obj);
-            obj.setFactoryDesc(factoryCodeData.getFactoryDesc());
+            obj.setFactoryDesc((factoryCodeData != null) ? factoryCodeData.getFactoryDesc() : "");
             res.add(obj);
         }
         response.setDefectFactoryData(res);
@@ -612,13 +619,14 @@ public class NonconformanceGeneralService extends BaseDAO {
 
     public DefectFactoryDataResponseDTO saveUpdateDefectToFactoryData(DefectFactoryRelSaveRequestDTO request) {
         DefectFactoryDataResponseDTO response = new DefectFactoryDataResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             for(GFctryDfctRel rel : request.getgFctryDfctRel()) {
-                GFactoryCode factoryCodeData = nonconformanceGeneralDAO.getFactoryCodeData(session, rel.getFactoryCode(),rel.getBusinessUnit());
+                GFactoryCode factoryCodeData = nonconformanceGeneralDAO.getActiveFactoryCodeData(session, rel.getFactoryCode(), businessUnits);
                 if (!isNull(factoryCodeData)) {
                     // need to check for existing relation
                     List<GFctryDfctRel> duplicateCheck =  nonconformanceGeneralDAO.validateDefectFactoryData(session, rel.getDefectCode(), rel.getFactoryCode(), rel.getGFctryDfctRelPk(), businessUnitService.getAllChildrenOrParentBusinessUnits(session, rel.getBusinessUnit()));
@@ -626,6 +634,7 @@ public class NonconformanceGeneralService extends BaseDAO {
                         response.setMessage("DUPLICATE_DEFECT_TO_FACTORY_REL_EXIST");
                         break;
                     }
+                    rel.setOrigBusinessUnit(factoryCodeData.getBusinessUnit());
                     nonconformanceGeneralDAO.saveOrUpdate(session, rel);
                 } else {
                     response.setMessage("ENTER_VALID_FACTORY_CODE");
@@ -697,7 +706,7 @@ public class NonconformanceGeneralService extends BaseDAO {
 
         for (int i = 0; i < factoryDefectData.size(); i++) {
             DefectFactoryRelDTO obj = new DefectFactoryRelDTO();
-            GDefectCodes defectCodeData = nonconformanceGeneralDAO.getDefectData(factoryDefectData.get(i).getDefectCode(), factoryDefectData.get(i).getBusinessUnit());
+            GDefectCodes defectCodeData = nonconformanceGeneralDAO.getDefectData(factoryDefectData.get(i).getDefectCode(), factoryDefectData.get(i).getOrigBusinessUnit());
             PropertyHelper.copyProperties(factoryDefectData.get(i), obj);
             obj.setDefLongDesc((defectCodeData != null) ? defectCodeData.getDefLongDesc() : "");
             res.add(obj);
@@ -709,6 +718,7 @@ public class NonconformanceGeneralService extends BaseDAO {
 
     public FactoryDefectDataResponseDTO saveUpdateFactoryToDefect(DefectFactoryRelSaveRequestDTO request) {
         FactoryDefectDataResponseDTO response = new FactoryDefectDataResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
 
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -716,7 +726,7 @@ public class NonconformanceGeneralService extends BaseDAO {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             for(GFctryDfctRel rel : request.getgFctryDfctRel()) {
-                GDefectCodes defectCodeData = nonconformanceGeneralDAO.getDefectData(session, rel.getDefectCode(),rel.getBusinessUnit());
+                GDefectCodes defectCodeData = nonconformanceGeneralDAO.getActiveDefectData(session, rel.getDefectCode(), businessUnits);
                 if (!isNull(defectCodeData)) {
                     // need to check for existing relation
                     List<GFctryDfctRel> duplicateCheck =  nonconformanceGeneralDAO.validateDefectFactoryData(session, rel.getDefectCode(), rel.getFactoryCode(), rel.getGFctryDfctRelPk(), businessUnitService.getAllChildrenOrParentBusinessUnits(session, rel.getBusinessUnit()));
@@ -724,6 +734,7 @@ public class NonconformanceGeneralService extends BaseDAO {
                         response.setMessage("DUPLICATE_FACTORY_TO_DEFECT_REL_EXIST");
                         break;
                     }
+                    rel.setOrigBusinessUnit(defectCodeData.getBusinessUnit());
                     nonconformanceGeneralDAO.saveOrUpdate(session, rel);
                 } else {
                     response.setMessage("ENTER_VALID_DEFECT_CODE");
@@ -782,7 +793,7 @@ public class NonconformanceGeneralService extends BaseDAO {
 
         for (int i = 0; i < factoryOperationData.size(); i++) {
             FactoryOperationRelDTO obj = new FactoryOperationRelDTO();
-            GOperation operationCodeData = nonconformanceGeneralDAO.getOperationCodeData(factoryOperationData.get(i).getOperationCode(), factoryOperationData.get(i).getBusinessUnit());
+            GOperation operationCodeData = nonconformanceGeneralDAO.getOperationCodeData(factoryOperationData.get(i).getOperationCode(), factoryOperationData.get(i).getOrigBusinessUnit());
             PropertyHelper.copyProperties(factoryOperationData.get(i), obj);
             obj.setOperationDesc(operationCodeData.getOperationDesc());
             res.add(obj);
@@ -794,6 +805,7 @@ public class NonconformanceGeneralService extends BaseDAO {
 
     public FactoryOperationDataResponseDTO saveUpdateFactoryToOperation(FactoryOperationRelSaveRequestDTO request) {
         FactoryOperationDataResponseDTO response = new FactoryOperationDataResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
 
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -801,7 +813,7 @@ public class NonconformanceGeneralService extends BaseDAO {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             for(GFactoryOperationRel rel : request.getgFactoryOperationRel()) {
-                GOperation operationCodeData = nonconformanceGeneralDAO.getOperationCodeData(session, rel.getOperationCode(), rel.getBusinessUnit());
+                GOperation operationCodeData = nonconformanceGeneralDAO.getActiveOperationCodeData(session, rel.getOperationCode(), businessUnits);
                 if (!isNull(operationCodeData)) {
                     // need to check for existing relation
                     List<GFactoryOperationRel> duplicateCheck =  nonconformanceGeneralDAO.validateFactoryOperationData(session, rel.getFactoryCode(), rel.getOperationCode(), rel.getGFactoryOperationRelPk(), businessUnitService.getAllChildrenOrParentBusinessUnits(session, rel.getBusinessUnit()));
@@ -809,6 +821,7 @@ public class NonconformanceGeneralService extends BaseDAO {
                         response.setMessage("DUPLICATE_FACTORY_TO_OPERATION_REL_EXIST");
                         break;
                     }
+                    rel.setOrigBusinessUnit(operationCodeData.getBusinessUnit());
                     nonconformanceGeneralDAO.saveOrUpdate(session, rel);
                 } else {
                     response.setMessage("ENTER_VALID_OPERATION_CODE");
@@ -883,7 +896,7 @@ public class NonconformanceGeneralService extends BaseDAO {
 
         for (int i = 0; i < processDefectData.size(); i++) {
             ProcessToDefectRelDTO obj = new ProcessToDefectRelDTO();
-            GDefectCodes defectCodeData = nonconformanceGeneralDAO.getDefectCodeData(processDefectData.get(i).getDefectCode(), processDefectData.get(i).getBusinessUnit());
+            GDefectCodes defectCodeData = nonconformanceGeneralDAO.getDefectCodeData(processDefectData.get(i).getDefectCode(), processDefectData.get(i).getOrigBusinessUnit());
             PropertyHelper.copyProperties(processDefectData.get(i), obj);
             obj.setDefLongDesc(defectCodeData.getDefLongDesc());
             res.add(obj);
@@ -895,6 +908,7 @@ public class NonconformanceGeneralService extends BaseDAO {
 
     public ProcessDefectDataResponseDTO saveUpdateProcessToDefectData(ProcessDefectRelSaveRequestDTO request) {
         ProcessDefectDataResponseDTO response = new ProcessDefectDataResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
 
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -902,7 +916,7 @@ public class NonconformanceGeneralService extends BaseDAO {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             for(GProcessToDefectRel rel : request.getgProcessToDefectRel()) {
-                GDefectCodes defectCodeData = nonconformanceGeneralDAO.getDefectCodeData(session, rel.getDefectCode(), rel.getBusinessUnit());
+                GDefectCodes defectCodeData = nonconformanceGeneralDAO.getActiveDefectCodeData(session, rel.getDefectCode(), businessUnits);
                 if (!isNull(defectCodeData)) {
                     // need to check for existing relation
                     List<GProcessToDefectRel> duplicateCheck =  nonconformanceGeneralDAO.validateProcessDefectData(session, rel.getProcessCode(), rel.getDefectCode(), rel.getGProcessToDefectRelPk(), businessUnitService.getAllChildrenOrParentBusinessUnits(session, rel.getBusinessUnit()));
@@ -910,6 +924,7 @@ public class NonconformanceGeneralService extends BaseDAO {
                         response.setMessage("DUPLICATE_PROCESS_TO_DEFECT_REL_EXIST");
                         break;
                     }
+                    rel.setOrigBusinessUnit(defectCodeData.getBusinessUnit());
                     nonconformanceGeneralDAO.saveOrUpdate(session, rel);
                 } else {
                     response.setMessage("ENTER_VALID_DEFECT_CODE");
@@ -982,7 +997,7 @@ public class NonconformanceGeneralService extends BaseDAO {
 
         for (int i = 0; i < programProjectData.size(); i++) {
             ProgramProjectRelDTO obj = new ProgramProjectRelDTO();
-            GProject projectCodeData = nonconformanceGeneralDAO.getProjectCodeData(programProjectData.get(i).getProject(), programProjectData.get(i).getBusinessUnit());
+            GProject projectCodeData = nonconformanceGeneralDAO.getProjectCodeData(programProjectData.get(i).getProject(), programProjectData.get(i).getOrigBusinessUnit());
             PropertyHelper.copyProperties(programProjectData.get(i), obj);
             obj.setProjectDesc(projectCodeData.getProjectDesc());
             res.add(obj);
@@ -994,6 +1009,7 @@ public class NonconformanceGeneralService extends BaseDAO {
 
     public ProgramProjectDataResponseDTO saveUpdateProgramToProjectData(ProgramProjectRelSaveRequestDTO request) {
         ProgramProjectDataResponseDTO response = new ProgramProjectDataResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
 
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -1001,7 +1017,7 @@ public class NonconformanceGeneralService extends BaseDAO {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             for(GProgramProjectRel rel : request.getgProgramProjectRel()) {
-                GProject projectCodeData = nonconformanceGeneralDAO.getProjectCodeData(session, rel.getProject(), rel.getBusinessUnit());
+                GProject projectCodeData = nonconformanceGeneralDAO.getActiveProjectCodeData(session, rel.getProject(), businessUnits);
                 if (!isNull(projectCodeData)) {
                     // need to check for existing relation
                     List<GProgramProjectRel> duplicateCheck =  nonconformanceGeneralDAO.validateProgramProjData(session, rel.getProgramCode(), rel.getProject(), rel.getGProgramProjectRelPk(), businessUnitService.getAllChildrenOrParentBusinessUnits(session, rel.getBusinessUnit()));
@@ -1009,6 +1025,7 @@ public class NonconformanceGeneralService extends BaseDAO {
                         response.setMessage("DUPLICATE_PROGRAM_TO_PROJECT_REL_EXIST");
                         break;
                     }
+                    rel.setOrigBusinessUnit(projectCodeData.getBusinessUnit());
                     nonconformanceGeneralDAO.saveOrUpdate(session, rel);
                 } else {
                     response.setMessage("ENTER_VALID_PROJECT_CODE");
@@ -1081,7 +1098,7 @@ public class NonconformanceGeneralService extends BaseDAO {
 
         for (int i = 0; i < projectProgramData.size(); i++) {
             ProjectProgramRelDTO obj = new ProjectProgramRelDTO();
-            GProgramCode programCodeData = nonconformanceGeneralDAO.getProgramCodeData(projectProgramData.get(i).getProgramCode(), projectProgramData.get(i).getBusinessUnit());
+            GProgramCode programCodeData = nonconformanceGeneralDAO.getProgramCodeData(projectProgramData.get(i).getProgramCode(), projectProgramData.get(i).getOrigBusinessUnit());
             PropertyHelper.copyProperties(projectProgramData.get(i), obj);
             obj.setProgramDesc(programCodeData.getProgramDesc());
             res.add(obj);
@@ -1092,6 +1109,7 @@ public class NonconformanceGeneralService extends BaseDAO {
 
     public ProjectProgramDataResponseDTO saveUpdateProjectToProgramData(ProjectProgramRelSaveRequestDTO request) {
         ProjectProgramDataResponseDTO response = new ProjectProgramDataResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
 
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -1099,7 +1117,7 @@ public class NonconformanceGeneralService extends BaseDAO {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             for(GProjectProgramRel rel : request.getgProjectProgramRel()) {
-                GProgramCode programCodeData = nonconformanceGeneralDAO.getProgramCodeData(session, rel.getProgramCode(), rel.getBusinessUnit());
+                GProgramCode programCodeData = nonconformanceGeneralDAO.getActiveProgramCodeData(session, rel.getProgramCode(), businessUnits);
                 if (!isNull(programCodeData)) {
                     // need to check for existing relation
                     List<GProjectProgramRel> duplicateCheck =  nonconformanceGeneralDAO.validateProjectProgramData(session, rel.getProgramCode(), rel.getProject(), rel.getGProjectProgramRelPk(), businessUnitService.getAllChildrenOrParentBusinessUnits(session, rel.getBusinessUnit()));
@@ -1107,6 +1125,7 @@ public class NonconformanceGeneralService extends BaseDAO {
                         response.setMessage("DUPLICATE_PROJECT_TO_PROGRAM_REL_EXIST");
                         break;
                     }
+                    rel.setOrigBusinessUnit(programCodeData.getBusinessUnit());
                     nonconformanceGeneralDAO.saveOrUpdate(session, rel);
                 } else {
                     response.setMessage("ENTER_VALID_PROGRAM_CODE");
@@ -1338,7 +1357,7 @@ public class NonconformanceGeneralService extends BaseDAO {
 
         for (int i = 0; i < factoryDispData.size(); i++) {
             FactoryDisposionCommentRelDTO obj = new FactoryDisposionCommentRelDTO();
-            GStandardDisp dispCommentData = nonconformanceGeneralDAO.getDispCommentData(factoryDispData.get(i).getUniquesn(), factoryDispData.get(i).getBusinessUnit());
+            GStandardDisp dispCommentData = nonconformanceGeneralDAO.getDispCommentData(factoryDispData.get(i).getUniquesn(), factoryDispData.get(i).getOrigBusinessUnit());
             PropertyHelper.copyProperties(factoryDispData.get(i), obj);
             obj.setShortDesc(dispCommentData.getShortDesc());
             obj.setStandDispMtsn(dispCommentData.getStandDispMtsn());
@@ -1362,6 +1381,7 @@ public class NonconformanceGeneralService extends BaseDAO {
 
     public FactoryDispositionCommentDataResponseDTO saveUpdateFactoryToDispComment(FactoryDispositionCommentRelSaveRequestDTO request) {
         FactoryDispositionCommentDataResponseDTO response = new FactoryDispositionCommentDataResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
 
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -1369,10 +1389,10 @@ public class NonconformanceGeneralService extends BaseDAO {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             for(FactoryDisposionCommentRelDTO rel : request.getgFactoryDispositionRel()) {
-                GStandardDisp dispCommentData = nonconformanceGeneralDAO.getDispCommentDataByShortDesc(session, rel.getShortDesc(), rel.getBusinessUnit());
+                GStandardDisp dispCommentData = nonconformanceGeneralDAO.getActiveDispCommentDataByShortDesc(session, rel.getShortDesc(), businessUnits);
                 if (!isNull(dispCommentData)) {
                     // need to check for existing relation
-                    List<NcStdDspToFct> duplicateCheck =  nonconformanceGeneralDAO.validateFactoryDspData(session, rel.getFactoryCode(), rel.getUniquesn(), rel.getNcStdDspToFctPk(), businessUnitService.getAllChildrenOrParentBusinessUnits(session, rel.getBusinessUnit()));
+                    List<NcStdDspToFct> duplicateCheck =  nonconformanceGeneralDAO.validateFactoryDspData(session, rel.getFactoryCode(), rel.getUniquesn(), rel.getNcStdDspToFctPk(), rel.getBusinessUnit(), dispCommentData.getBusinessUnit());
                     if(duplicateCheck != null && duplicateCheck.size() > 0){
                         response.setMessage("DUPLICATE_FACTORY_TO_DISP_COMMENT_REL_EXIST");
                         break;
@@ -1380,6 +1400,7 @@ public class NonconformanceGeneralService extends BaseDAO {
                     NcStdDspToFct ncStdDspToFct = new NcStdDspToFct();
                     PropertyHelper.copyProperties(rel, ncStdDspToFct);
                     ncStdDspToFct.setUniquesn(dispCommentData.getUniquesn());
+                    ncStdDspToFct.setOrigBusinessUnit(dispCommentData.getBusinessUnit());
                     nonconformanceGeneralDAO.saveOrUpdate(session, ncStdDspToFct);
                 } else {
                     response.setMessage("ENTER_VALID_DISP_COMMENT");

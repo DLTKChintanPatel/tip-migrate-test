@@ -1,4 +1,4 @@
-// LINT_TAG A58F2ACB35D12BF5B22CA37681099CE8D3CA7424DBDC50680BFF774FFF6659FD
+// LINT_TAG 76FA6293B34AB89921B5741CDB8E3C6D29DAC368609BA4C4C13B1417B2E671CB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,6 +32,7 @@ import com.tiptech.tipqadatamodel.dao.FmeDetectionControlDAO;
 import com.tiptech.tipqadatamodel.dao.FmeFailureModeDAO;
 import com.tiptech.tipqadatamodel.dao.FmePreventionControlDAO;
 import com.tiptech.tipqadatamodel.dao.GActionCodeDAO;
+import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
 import com.tiptech.tipqadatamodel.dao.GApprRejectDAO;
 import com.tiptech.tipqadatamodel.dao.GAqlSampleDAO;
 import com.tiptech.tipqadatamodel.dao.GAutoLevelDAO;
@@ -145,6 +146,7 @@ import com.tiptech.tipqadatamodel.domain.FmeDetectionControl;
 import com.tiptech.tipqadatamodel.domain.FmeFailureMode;
 import com.tiptech.tipqadatamodel.domain.FmePreventionControl;
 import com.tiptech.tipqadatamodel.domain.GActionCodes;
+import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GApprReject;
 import com.tiptech.tipqadatamodel.domain.GAqlSample;
 import com.tiptech.tipqadatamodel.domain.GAqlSampleExt;
@@ -1178,6 +1180,9 @@ public class CommonCodeMaintService {
 
     @Autowired
     private GtAssetToStockRoomRelDAO gtAssetToStockRoomRelDAO;
+
+    @Autowired
+    private GApprovalGroupsDAO gApprovalGroupsDAO;
 
     @Transactional
     public GtPwadminResponseDTO getGtPwadmin(GtPwadminRequestDTO req) throws Exception {
@@ -7394,6 +7399,10 @@ public class CommonCodeMaintService {
                 Date currentDate = dateUtils.getCurrentUTCDate();
                 String loginId = userInfo.getLoginId();
                 for(GPlanApprTypeApprGrp gPlanApprTypeApprGrp : gPlanApprTypeApprGrpList) {
+                    GApprGroups gApprGroups = gApprovalGroupsDAO.getGApprovalGroups(businessUnitList, gPlanApprTypeApprGrp.getApprovalGroup());
+                    if (!isNull(gApprGroups)) {
+                        gPlanApprTypeApprGrp.setOrigBusinessUnit(gApprGroups.getBusinessUnit());
+                    }
                     gPlanApprTypeApprGrp.setWhoModified(loginId);
                     gPlanApprTypeApprGrp.setDateModified(currentDate);
                     saveObjectList.add(gPlanApprTypeApprGrp);

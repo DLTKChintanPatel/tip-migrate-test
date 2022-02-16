@@ -1,4 +1,4 @@
-// LINT_TAG A923A46E5D88ED63336B8A7F91242B27F6AA0A1481B6782CD63FFAF2F95F0F36
+// LINT_TAG C8BC0F5B5FF080B488BED4573060D9B96B38C9E5A5BCF3A9CBC10CEFC1E12831
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -92,10 +92,19 @@ public class GWorkOrdersAudit extends DomainBase{
     private Long hostWorkOrderPriority;
     private Long holdStepOrder;
     private Long holdStepOrderSub;
+    private Long approvalMtsn;
+    private Long attachGrpAppr;
+    private long routeNumber;
     
     public GWorkOrdersAudit() {
         super();
+        setDefaultValues();
     }
+
+    private void setDefaultValues() {
+        this.routeNumber = 0;
+    }
+
 
     public void setgWorkOrdersAuditPk(long gWorkOrdersAuditPk) {
         this.gWorkOrdersAuditPk = gWorkOrdersAuditPk;
@@ -631,6 +640,30 @@ public class GWorkOrdersAudit extends DomainBase{
 
     public void setHoldStepOrderSub(Long holdStepOrderSub) {
         this.holdStepOrderSub = holdStepOrderSub;
+    }
+
+    public Long getApprovalMtsn() {
+        return approvalMtsn;
+    }
+
+    public void setApprovalMtsn(Long approvalMtsn) {
+        this.approvalMtsn = approvalMtsn;
+    }
+
+    public Long getAttachGrpAppr() {
+        return attachGrpAppr;
+    }
+
+    public void setAttachGrpAppr(Long attachGrpAppr) {
+        this.attachGrpAppr = attachGrpAppr;
+    }
+
+    public long getRouteNumber() {
+        return routeNumber;
+    }
+
+    public void setRouteNumber(long routeNumber) {
+        this.routeNumber = routeNumber;
     }
 
     @Override

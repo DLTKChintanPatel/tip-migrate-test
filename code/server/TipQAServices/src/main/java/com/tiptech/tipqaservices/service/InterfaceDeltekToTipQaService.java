@@ -1,4 +1,4 @@
-// LINT_TAG E4AD84A3583F96CA29048B239DB2D28E227D82E3FCAFA520890AAEFFDA101362
+// LINT_TAG D9B75B43C2BFADCA32A9042687B2A73F51228C2563B42D2725AF4467CC076DBE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -41,6 +41,7 @@ import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GClauseCode;
 import com.tiptech.tipqadatamodel.domain.GHostTableDates;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
 import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
@@ -1157,29 +1158,39 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                                 workOrder.getWorkOrder(), workOrder.getPartNumber()));
                 return false;
             }
-            if (StringHelper.isNullorEmpty(itemMasterForGeneration.getStartingSerialNumber())) {
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                        String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The Starting Serial Number is empty for Part %s",
-                                workOrder.getWorkOrder(), workOrder.getPartNumber()));
-                return false;
-            }
-            if (StringHelper.isNullorEmpty(itemMasterForGeneration.getSerialNumberUniqueness())) {
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                        String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The Serial Number Uniqueness Control is not set for Part %s",
-                                workOrder.getWorkOrder(), workOrder.getPartNumber()));
-                return false;
-            }
-            if ("F".equals(itemMasterForGeneration.getSerialNumberUniqueness()) && StringHelper.isNullorEmpty(itemMasterForGeneration.getPartFamily())) {
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                        String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The Serial Number Uniqueness Control is set to Part Family but Part Family is empty for Part %s",
-                                workOrder.getWorkOrder(), workOrder.getPartNumber()));
-                return false;
-            }
-            if (StringHelper.isNullorEmpty(itemMasterForGeneration.getPatternNumber())) {
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                        String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The Serial Number Pattern Format is empty for Part %s",
-                                workOrder.getWorkOrder(), workOrder.getPartNumber()));
-                return false;
+            GItemMasterExt gItemMasterExt = itemDAO.getItemMasterExt(itemMaster.getPartNumber(), itemMaster.getBusinessUnit());
+            if (gItemMasterExt != null && "T".equals(gItemMasterExt.getAutoGenSnWorkOrder())) {
+                if (StringHelper.isNullorEmpty(gItemMasterExt.getWoSnSuffPattern())) {
+                    agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                            String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The Serial Number Pattern Format is empty for Part %s",
+                                    workOrder.getWorkOrder(), workOrder.getPartNumber()));
+                    return false;
+                }
+            } else {
+                if (StringHelper.isNullorEmpty(itemMasterForGeneration.getStartingSerialNumber())) {
+                    agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                            String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The Starting Serial Number is empty for Part %s",
+                                    workOrder.getWorkOrder(), workOrder.getPartNumber()));
+                    return false;
+                }
+                if (StringHelper.isNullorEmpty(itemMasterForGeneration.getSerialNumberUniqueness())) {
+                    agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                            String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The Serial Number Uniqueness Control is not set for Part %s",
+                                    workOrder.getWorkOrder(), workOrder.getPartNumber()));
+                    return false;
+                }
+                if ("F".equals(itemMasterForGeneration.getSerialNumberUniqueness()) && StringHelper.isNullorEmpty(itemMasterForGeneration.getPartFamily())) {
+                    agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                            String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The Serial Number Uniqueness Control is set to Part Family but Part Family is empty for Part %s",
+                                    workOrder.getWorkOrder(), workOrder.getPartNumber()));
+                    return false;
+                }
+                if (StringHelper.isNullorEmpty(itemMasterForGeneration.getPatternNumber())) {
+                    agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                            String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The Serial Number Pattern Format is empty for Part %s",
+                                    workOrder.getWorkOrder(), workOrder.getPartNumber()));
+                    return false;
+                }
             }
         }
         return true;
@@ -3343,24 +3354,38 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         List<String> serialList = new ArrayList<>();
         boolean removeStarting = false;
         String startingSerial = "";
-
-        if (!StringHelper.isNullorEmpty(itemMasterForGeneration.getLastSerialNumberUsed())) {
+        String endingSerial = "";
+        String serialPattern = "";
+        GItemMasterExt gItemMasterExt = itemDAO.getItemMasterExt(itemMasterForGeneration.getPartNumber(), itemMasterForGeneration.getBusinessUnit());
+        if (gItemMasterExt != null && "T".equals(gItemMasterExt.getAutoGenSnWorkOrder())) {
+            if(targetNumberOfSerials == 1) {
+                serialPattern = workOrder;
+                endingSerial = workOrder;
+            } else if(targetNumberOfSerials > 1){
+                serialPattern = workOrder + "-" + gItemMasterExt.getWoSnSuffPattern();
+                startingSerial = workOrder + "-" + serialNumberRangeService.getWoFirstSn(gItemMasterExt.getWoSnSuffPattern());
+            }
+        } else if (!StringHelper.isNullorEmpty(itemMasterForGeneration.getLastSerialNumberUsed())) {
             startingSerial = itemMasterForGeneration.getLastSerialNumberUsed();
             removeStarting = true;
             targetNumberOfSerials += 1;
+            serialPattern = itemMasterForGeneration.getPatternNumber();
         } else if (!StringHelper.isNullorEmpty(itemMasterForGeneration.getStartingSerialNumber())) {
             startingSerial = itemMasterForGeneration.getStartingSerialNumber();
+            serialPattern = itemMasterForGeneration.getPatternNumber();
         }
 
-        if(serialNumberRangeService.serialPatternMatch(itemMasterForGeneration.getPatternNumber(), itemMasterForGeneration.getStartingSerialNumber())){
+        if(serialNumberRangeService.serialPatternMatch(serialPattern, startingSerial) || serialNumberRangeService.serialPatternMatch(serialPattern, endingSerial)){
             SerialNumberRangeRequestDTO serialNumberRangeRequestDTO = new SerialNumberRangeRequestDTO();
             serialNumberRangeRequestDTO.setStartingSerial(startingSerial);
-            if(!StringHelper.isNullorEmpty(itemMasterForGeneration.getEndingSerialNumber())) {
+            if(!StringHelper.isNullorEmpty(itemMasterForGeneration.getEndingSerialNumber()) && StringHelper.isNullorEmpty(endingSerial)) {
                 serialNumberRangeRequestDTO.setEndingSerial(itemMasterForGeneration.getEndingSerialNumber());
+            } else {
+                serialNumberRangeRequestDTO.setEndingSerial(endingSerial);
             }
             serialNumberRangeRequestDTO.setBusinessUnit(itemMasterForGeneration.getBusinessUnit());
             serialNumberRangeRequestDTO.setPartNumber(itemMasterForGeneration.getPartNumber());
-            serialNumberRangeRequestDTO.setSerialPattern(itemMasterForGeneration.getPatternNumber());
+            serialNumberRangeRequestDTO.setSerialPattern(serialPattern);
             serialNumberRangeRequestDTO.setQuantity(targetNumberOfSerials);
             serialNumberRangeRequestDTO.setRemoveStarting(removeStarting);
             serialNumberRangeRequestDTO.setCheckDupPnSn("P");

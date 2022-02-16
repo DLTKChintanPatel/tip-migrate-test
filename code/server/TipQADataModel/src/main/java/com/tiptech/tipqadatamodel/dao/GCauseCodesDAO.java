@@ -1,4 +1,4 @@
-// LINT_TAG D3289E1CDF9D4EA99C6867CC4A238BFA4EF140A7B7C29AF20E37B1A425397EB6
+// LINT_TAG 6B6D4DA235DF8484A2C1B84BB9A176FE6F7308160D0A53D82E6FCAB5CA1A51E7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -98,6 +98,28 @@ public class GCauseCodesDAO extends BaseDAO {
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         cr.add(Restrictions.eq("causeCode", causeCode));
         GCauseCodes response = (GCauseCodes) cr.uniqueResult();   
+        return response;
+    }
+
+    public GCauseCodes getCauseCodeByModuleName(String causeCode, List<String> businessUnitList, String moduleType){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GCauseCodes.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("causeCode", causeCode));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        if(!StringHelper.isNullorEmpty(moduleType)) {
+            switch (moduleType) {
+                case "CA":
+                    cr.add(Restrictions.eq("caTrace", "T"));
+                    break;
+                case "CH":
+                    cr.add(Restrictions.eq("chTrace", "T"));
+                    break;
+                default:
+                    break;
+            }
+        }
+        GCauseCodes response = (GCauseCodes) cr.uniqueResult();
         return response;
     }
      

@@ -3,7 +3,7 @@
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
        date: 02/03/2022
-   versions: 10.0.0.16
+   versions: 10.0.0.17
       issue: TWJ-6975
        desc: Update CA_LETTER from DEFAULT to LTACTION
 */
@@ -17,7 +17,7 @@ DECLARE
 
 BEGIN
 filename := 'o220203b';
-  res := update_begin_step(filename, '10.0.0.16');
+  res := update_begin_step(filename, '10.0.0.17');
   if res = 1 then
     Begin
       dbms_output.put_line(concat('skipped ', filename));

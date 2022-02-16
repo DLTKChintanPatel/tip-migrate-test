@@ -542,7 +542,9 @@
             <column length="1" name="ACTIVATE_ARCHIVE_DATA" not-null="true"/>
         </property>
         <property name="useCode39Extended" type="string">
-            <column length="1" name="USE_CODE39_EXTENDED" not-null="true"/>
+            <column length="1" name="USE_CODE39_EXTENDED" not-null="true">
+                <comment> The functionalities of USE_CODE39_EXTENDED column has been removed from UI</comment>
+            </column>
         </property>
         <property name="uidOutputDirectory" type="string">
             <column length="512" name="UID_OUTPUT_DIRECTORY"/>

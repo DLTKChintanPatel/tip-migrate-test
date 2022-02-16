@@ -1,4 +1,4 @@
-// LINT_TAG 2A9D4BBD7E5369FD784D7A385E8D4FB47203EA299756D2AA973BFA605BA54E97
+// LINT_TAG A7591686706666CD47DC1E2E844897D608078F89E75F4DFCE2414771CF67172B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -98,6 +98,9 @@ public final class HostConnectionUtils {
         if (dbType.equals(EnumTypes.INTERFACE_DB_TYPE.ORACLE.getValue())) {
             dialect = "com.tiptech.tipqadatamodel.util.TipERPOracleDialect";
             driverClass = "oracle.jdbc.driver.OracleDriver";
+            if (connectionUrl.toLowerCase().contains("ddhybrid")) {
+                driverClass = "com.ddtek.jdbc.ddhybrid.DDHybridDriver";
+            }
         } else if (dbType.equals(EnumTypes.INTERFACE_DB_TYPE.MSSQL.getValue())) {
             dialect = "com.tiptech.tipqadatamodel.util.TipSqlServerDialect";
             driverClass = "com.microsoft.sqlserver.jdbc.SQLServerDriver";

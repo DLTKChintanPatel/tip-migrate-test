@@ -38,8 +38,11 @@
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{correctList})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["caResponseSubgroupSubreport.jasper"]]></subreportExpression>
 			</subreport>
-			<textField>
-				<reportElement x="0" y="37" width="70" height="23" uuid="af7304b8-e6af-4a23-916b-4a3605070240"/>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="37" width="70" height="23" uuid="af7304b8-e6af-4a23-916b-4a3605070240">
+					<property name="net.sf.jasperreports.export.xls.auto.fit.row" value="true"/>
+					<property name="net.sf.jasperreports.export.xls.auto.fit.column" value="true"/>
+				</reportElement>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
@@ -48,7 +51,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA["CA Number"]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField textAdjust="StretchHeight">
 				<reportElement x="80" y="37" width="238" height="23" uuid="db7a3577-e84f-4215-93fb-642804a496a5"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
@@ -58,8 +61,11 @@
 				</textElement>
 				<textFieldExpression><![CDATA["Summary"]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="328" y="37" width="73" height="23" uuid="fa0a3f30-8e38-48af-93cb-70915edb52f2"/>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="328" y="37" width="73" height="23" uuid="fa0a3f30-8e38-48af-93cb-70915edb52f2">
+					<property name="net.sf.jasperreports.export.xls.auto.fit.row" value="true"/>
+					<property name="net.sf.jasperreports.export.xls.auto.fit.column" value="true"/>
+				</reportElement>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
@@ -68,7 +74,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA["Assigned To"]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField textAdjust="StretchHeight">
 				<reportElement x="411" y="37" width="62" height="23" uuid="d5503b71-c255-464a-8b29-83f0eb0f197c"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
@@ -78,8 +84,11 @@
 				</textElement>
 				<textFieldExpression><![CDATA["Required"]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="483" y="31" width="67" height="29" uuid="d9b0cced-5ad1-4b74-9065-794fbb922371"/>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="483" y="31" width="67" height="29" uuid="d9b0cced-5ad1-4b74-9065-794fbb922371">
+					<property name="net.sf.jasperreports.export.xls.auto.fit.row" value="true"/>
+					<property name="net.sf.jasperreports.export.xls.auto.fit.column" value="true"/>
+				</reportElement>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
