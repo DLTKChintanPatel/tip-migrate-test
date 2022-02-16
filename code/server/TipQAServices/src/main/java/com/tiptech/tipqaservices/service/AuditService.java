@@ -1,4 +1,4 @@
-// LINT_TAG 8E6C05A1DCD092CC971137DB7380E1AC77860F496E2EFDBAE8EEA8BC72C8139A
+// LINT_TAG A68D6C81392C3161EBB6423AC8AD868D8D76642DFAB44E747B9F4EADB6076D06
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2671,7 +2671,7 @@ public class AuditService {
             // new record
             rec = new AmPfCodes();
             rec.setBusinessUnit(userInfo.getBusinessUnit());
-            rec.setrStatus("A");
+            rec.setRStatus("A");
         }
 
         if (newCode || isReactivate) {
@@ -2685,7 +2685,7 @@ public class AuditService {
         }
 
         if (req.getAmPfCodesPk() > 0) {
-            rec.setrStatus(req.getrStatus());
+            rec.setRStatus(req.getrStatus());
         }
         rec.setPfCode(req.getPfCode());
         rec.setPfCodeDesc(req.getPfCodeDesc());
@@ -2724,7 +2724,7 @@ public class AuditService {
             // new record
             rec = new AmObjComments();
             rec.setBusinessUnit(userInfo.getBusinessUnit());
-            rec.setrStatus("A");
+            rec.setRStatus("A");
             rec.setObjCommentMtsn(0L);
         }
         
@@ -2748,7 +2748,7 @@ public class AuditService {
         }
 
         if (req.getAmObjCommentsPk() > 0) {
-            rec.setrStatus(req.getrStatus());
+            rec.setRStatus(req.getrStatus());
         }
         rec.setShortDesc(req.getShortDesc());
         rec.setWhoModified(userInfo.getLoginId());

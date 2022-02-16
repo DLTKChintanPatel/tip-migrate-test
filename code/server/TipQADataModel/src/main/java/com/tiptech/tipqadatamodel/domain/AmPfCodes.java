@@ -1,4 +1,4 @@
-// LINT_TAG 86EC350FFEBB3E319333CFB83306118DA17F759B9B50CAD5B277C32207DDC41D
+// LINT_TAG 393ADB7330AB78450752F59B2F76A04F3981785EE9FD48332E52E64EFB6766EE
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -72,11 +72,11 @@ public class AmPfCodes  extends DomainBase {
     public void setPfCodeStatus(String pfCodeStatus) {
         this.pfCodeStatus = pfCodeStatus;
     }
-    public String getrStatus() {
+    public String getRStatus() {
         return this.RStatus;
     }
     
-    public void setrStatus(String rStatus) {
+    public void setRStatus(String rStatus) {
         this.RStatus = rStatus;
     }
     public String getBusinessUnit() {

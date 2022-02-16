@@ -1,4 +1,4 @@
-// LINT_TAG 5BA767C89865477C1BD4C538860468014B60B82435A0C135D632C6DAE6549FCF
+// LINT_TAG 27AB9E06A1ACF1FD4C62E09C9CBA680C43D33BF90C1E1B01691CA1900F0AD72A
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -97,11 +97,11 @@ public class AmObjComments  extends DomainBase {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
-    public String getrStatus() {
+    public String getRStatus() {
         return this.RStatus;
     }
     
-    public void setrStatus(String RStatus) {
+    public void setRStatus(String RStatus) {
         this.RStatus = RStatus;
     }
 
