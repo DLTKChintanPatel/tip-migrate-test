@@ -1,4 +1,4 @@
-// LINT_TAG 6EBEE3155C2D34F2683D9FF0C38DBD7DAB6CE48C90C363A09AC66BA4A6BFD367
+// LINT_TAG C5961CBC3F3D1AA8B83699725362C4D92C5E739A433EF631B2F65547FEC58AD1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -352,33 +352,43 @@ public class ShopFloorDAO extends BaseDAO {
     }
 
     private void addSfeWorkOrderDashboardJoinsForActionItem(StringBuilder sb) {
-        sb.append("LEFT JOIN G_WORK_ORDER_OPERATION_STEPS  \n" +
-                "ON G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER  \n" +
-                "AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n" +
-                "AND G_WORK_ORDER_OPERATION_STEPS.ROUTE_REV = (SELECT MAX(gwoos.ROUTE_REV) \n" +
-                "FROM G_WORK_ORDER_OPERATION_STEPS gwoos \n" +
-                "WHERE G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = gwoos.WORK_ORDER \n" +
-                "AND G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER = gwoos.STEP_ORDER \n" +
-                "AND G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB = gwoos.STEP_ORDER_SUB \n" +
-                "AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = gwoos.BUSINESS_UNIT) \n");
+        sb.append("LEFT JOIN G_WORK_ORDER_OPERATION_STEPS  \n");
+        sb.append(" ON G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER  \n");
+        sb.append(" AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
+        sb.append(" AND G_WORK_ORDER_OPERATION_STEPS.ROUTE_REV = G_WORK_ORDERS.ROUTE_REV \n");
 
-        sb.append("LEFT JOIN ACTION_ITEM \n" +
-                "ON ACTION_ITEM.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER \n" +
-                "AND ACTION_ITEM.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE \n" +
-                "AND ACTION_ITEM.STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER \n" +
-                "AND ACTION_ITEM.STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB \n" +
-                "AND ACTION_ITEM.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT \n" +
-                "AND ACTION_ITEM.REVISION = (SELECT MAX(ai.REVISION) \n" +
-                "FROM ACTION_ITEM ai \n" +
-                "WHERE ACTION_ITEM.ACTION_ITEM_NUMBER = ai.ACTION_ITEM_NUMBER \n" +
-                "AND ACTION_ITEM.BUSINESS_UNIT = ai.BUSINESS_UNIT) \n");
+        sb.append(" LEFT JOIN ( \n");
+        sb.append(" SELECT \n");
+        sb.append(" 	a.* \n");
+        sb.append(" FROM \n");
+        sb.append(" 	ACTION_ITEM a \n");
+        sb.append(" INNER JOIN ( \n");
+        sb.append(" 	SELECT \n");
+        sb.append(" 		ACTION_ITEM_NUMBER, \n");
+        sb.append(" 		BUSINESS_UNIT, \n");
+        sb.append(" 		MAX(REVISION) REVISION \n");
+        sb.append(" 	FROM \n");
+        sb.append(" 		ACTION_ITEM \n");
+        sb.append(" 	GROUP BY \n");
+        sb.append(" 		ACTION_ITEM_NUMBER, \n");
+        sb.append(" 		BUSINESS_UNIT \n");
+        sb.append(" ) b ON \n");
+        sb.append(" 	b.ACTION_ITEM_NUMBER = a.ACTION_ITEM_NUMBER \n");
+        sb.append(" 	AND b.BUSINESS_UNIT = a.BUSINESS_UNIT \n");
+        sb.append(" 	AND b.REVISION = a.REVISION \n");
+        sb.append(" ) ai ON \n");
+        sb.append(" ai.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER \n");
+        sb.append(" AND ai.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE \n");
+        sb.append(" AND ai.STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER \n");
+        sb.append(" AND ai.STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB \n");
+        sb.append(" AND ai.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT \n");
     }
 
     private void addSfeWorkOrderDashboardConditionsForActionItem(StringBuilder sb) {
-        sb.append( "AND ACTION_ITEM.ACTION_ITEM_NUMBER is NOT NULL \n" +
-                "AND ACTION_ITEM.STATUS <> 'CLS'\n" +
-                "AND ACTION_ITEM.R_STATUS = 'A' \n" +
-                "AND ACTION_ITEM.ASSIGNED_TO = :loginId \n");
+         sb.append("AND ai.ACTION_ITEM_NUMBER is NOT NULL \n");
+         sb.append("AND ai.STATUS <> 'CLS'\n");
+         sb.append("AND ai.R_STATUS = 'A' \n");
+         sb.append("AND ai.ASSIGNED_TO = :loginId \n");
     }
 
     private void addSfeWorkOrderDashboardJoinsForWitness(StringBuilder sql) {
