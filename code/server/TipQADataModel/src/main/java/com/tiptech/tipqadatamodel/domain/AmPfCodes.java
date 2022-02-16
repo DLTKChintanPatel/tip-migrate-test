@@ -1,4 +1,4 @@
-// LINT_TAG 4311C7AFDC0401D05643615CF5E6F8ABCFE46EFB45FBF184640500BA2CF2BBC6
+// LINT_TAG 86EC350FFEBB3E319333CFB83306118DA17F759B9B50CAD5B277C32207DDC41D
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -18,7 +18,7 @@ public class AmPfCodes  extends DomainBase {
     private String pfCode;
     private String pfCodeDesc;
     private String pfCodeStatus;
-    private String rStatus;
+    private String RStatus;
     private String businessUnit;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using=UTCDateDeserializer.class)
@@ -32,7 +32,7 @@ public class AmPfCodes  extends DomainBase {
     public AmPfCodes(long amPfCodesPk, String pfCode, String rStatus, String businessUnit) {
         this.amPfCodesPk = amPfCodesPk;
         this.pfCode = pfCode;
-        this.rStatus = rStatus;
+        this.RStatus = rStatus;
         this.businessUnit = businessUnit;
     }
     public AmPfCodes(long amPfCodesPk, String pfCode, String pfCodeDesc, String pfCodeStatus, String rStatus, String businessUnit) {
@@ -40,7 +40,7 @@ public class AmPfCodes  extends DomainBase {
        this.pfCode = pfCode;
        this.pfCodeDesc = pfCodeDesc;
        this.pfCodeStatus = pfCodeStatus;
-       this.rStatus = rStatus;
+       this.RStatus = rStatus;
        this.businessUnit = businessUnit;
     }
    
@@ -73,11 +73,11 @@ public class AmPfCodes  extends DomainBase {
         this.pfCodeStatus = pfCodeStatus;
     }
     public String getrStatus() {
-        return this.rStatus;
+        return this.RStatus;
     }
     
     public void setrStatus(String rStatus) {
-        this.rStatus = rStatus;
+        this.RStatus = rStatus;
     }
     public String getBusinessUnit() {
         return this.businessUnit;
