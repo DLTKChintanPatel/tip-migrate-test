@@ -1,4 +1,4 @@
-// LINT_TAG 20E589FCD2420D29271A85DDBF814CB29988FD4B41AE405B2EF3631F13EFF15A
+// LINT_TAG E9424FFCA254BA636889630272A4A421EE2B2847919222D51C4B84BF617DE5F5
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -572,7 +572,7 @@ class FailureModeEffectsController extends ComponentController {
             "allowSubscribeAllLogin": this.domain.fmePwadmin.allowSubscribeAllLogin,
             "supplier":               this.domain.getFmeRecord().fmeSupplier,
             "siteCode":               this.domain.getFmeRecord().siteCode,
-            "supplierRestricted":     this.domain.supplierRestObj.supplierRestricted
+            "supplierRestricted":     this.domain.supplierRestrictionObj.supplierRestricted
         };
         this.timeout(() => { //Timeout will push the execution until find form is loaded in DOM
             openFmeSubscriptionPrompt(params);

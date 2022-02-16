@@ -1,4 +1,4 @@
-// LINT_TAG E58C9653741E9F5AC86E87864D4EFD58AAA5276AB93C5A6C3E1602E3E0F4BE12
+// LINT_TAG 2648CCFBB5B0CD0FC94CEC3FECEAA13C814F7E13BD1AA435D3549F32BC9A04CF
 'use strict';
 import $log from 'hlog';
 import ncReportsController from '../ncReports.controller';
@@ -69,7 +69,7 @@ class ncDailyActivityLogController extends ncReportsController {
             this.messageDialogBoxService.show(this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE, this.enums.MESSAGE_DIALOG_BOX.OK);
             return ;
         }
-        downloadFileFromServer('POST', 'nc/dailyActivityLog', this.prepParamsForReport());
+        downloadFileFromServer('PUT', 'nc/dailyActivityLog', this.prepParamsForReport());
     }
 
     // constructDownloadForm () {

@@ -1,4 +1,4 @@
-// LINT_TAG CF71E5418DAFE6AAB70CD42C6891BDCA4ACC10E9A894B483D3D5705A01111CBD
+// LINT_TAG 57C3DAD2CB446D231CD232B9C7804FD1E14B59F3BA56F92A8B493BCCF98C13D8
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -555,7 +555,7 @@ class RiskManagementController extends ComponentController {
             "userHasEditAccess":      this.domain.userHasEditAccess,
             "supplier":               this.domain.getRskRecord().rskSupplier,
             "siteCode":               this.domain.getRskRecord().siteCode,
-            "supplierRestricted":     this.domain.supplierRestObj.supplierRestricted
+            "supplierRestricted":     this.domain.supplierRestrictionObj.supplierRestricted
         };
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             openRskSubscriptionPrompt(params);

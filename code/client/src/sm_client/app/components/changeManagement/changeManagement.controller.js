@@ -1,4 +1,4 @@
-// LINT_TAG 6E2362F00D34A49CFB6597FFA78323E74E4581CDF1773EA6468007F3983FE872
+// LINT_TAG 1E85C394E30A503E0549D2273BF7A8C6801369E3509DA29414679DE03559C5DD
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -48,6 +48,7 @@ class ChangeManagementController extends ComponentController {
         // this.cmTypeToCmProcessReportList = null;
         // this.cmProcessReportTypeList = null;
         this.domain.allAttachmentBarSettings = [];
+        this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation(this);
     }
 
     isComingFromDifferentScreen() {
@@ -504,7 +505,7 @@ class ChangeManagementController extends ComponentController {
             "allowSubscribeAllLogin": this.domain.cmPwadmin.allowSubscribeAllLogin,
             "supplier":               this.domain.getCmRecord().cmSupplier,
             "siteCode":               this.domain.getCmRecord().siteCode,
-            "supplierRestricted":     this.domain.supplierRestObj.supplierRestricted
+            "supplierRestricted":     this.domain.supplierRestrictionObj.supplierRestricted
         };
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             openCmSubscriptionPrompt(params);

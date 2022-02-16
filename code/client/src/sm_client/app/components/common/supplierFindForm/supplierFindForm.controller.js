@@ -1,4 +1,4 @@
-// LINT_TAG 2251E9345CB6EB3A46AE75A61D712D4085C17F6FD427D61E1AB2FA7D295BB14B
+// LINT_TAG 3A7134C3D343F6526899BE8D877D5C83272149663894827A66A26282CFE1BE48
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -68,7 +68,8 @@ class SupplierFindFormController extends ComponentController {
             "mfgOnly":              this.findForm.mfgOnly == true ? 'T' : (this.findForm.mfgOnly == false ? 'F' : this.findForm.mfgOnly),
             "parentSupplierId":     this.findForm.parentSupplierId,
             "businessUnit":         this.userData.businessUnit,
-            "subtierType":          null
+            "subtierType":          null,
+            "supplierSiteCodeMap":  this.userData.supplierSiteCodeMap
         };
 
         if (parentScope.name == "smAssociatedSubtiers") {
