@@ -1,4 +1,4 @@
-// LINT_TAG B0A9404E8925CE6500B98E7C872ED577FB6B157A6B8F14E8AC3F944D643B34C3
+// LINT_TAG 675E8A2BF384EC9FFAF174E3176A43FE0B5A64940A98E481C4EECF09E10F7B36
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -75,13 +75,10 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
                     "         AND G_WORK_ORDER_OPERATION_STEPS.STEP_SN IN\n" +
                     "                 (  SELECT MAX (STEP_SN)\n" +
                     "                      FROM G_WORK_ORDER_OPERATION_STEPS GWOS \n" +
-                    "                     WHERE     OPERATION_CODE = :operationCode \n" +
-                    "                           AND (BUSINESS_UNIT IN (:businessUnitList))\n" +
-                    "                           AND ROUTE_REV <=\n" +
-                    "                                   (SELECT ROUTE_REV\n" +
-                    "                                      FROM G_WORK_ORDERS\n" +
-                    "                                     WHERE     WORK_ORDER = GWOS.WORK_ORDER\n" +
-                    "                                           AND BUSINESS_UNIT = GWOS.BUSINESS_UNIT)\n" +
+                    "                      INNER JOIN G_WORK_ORDERS gg ON gg.WORK_ORDER = GWOS.WORK_ORDER AND gg.BUSINESS_UNIT = GWOS.BUSINESS_UNIT \n" +
+                    "                      WHERE GWOS.OPERATION_CODE = :operationCode \n" +
+                    "                           AND (GWOS.BUSINESS_UNIT IN (:businessUnitList))\n" +
+                    "                           AND GWOS.ROUTE_REV <= gg.ROUTE_REV\n" +
                     "                  GROUP BY GROUP_ID)\n" +
                     "         AND (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT IN (:businessUnitList))\n" +
                     "         AND G_WORK_ORDER_OPERATION_STEPS.OPERATION_STATUS = 'W'\n" +
