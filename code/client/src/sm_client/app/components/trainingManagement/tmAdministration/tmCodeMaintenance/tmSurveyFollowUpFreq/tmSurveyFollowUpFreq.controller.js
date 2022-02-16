@@ -1,4 +1,4 @@
-// LINT_TAG CD82DA2C4DC87BD74BE974200C279F698896BB065CA7D9C4B46752824E1576AD
+// LINT_TAG 208A46306AF46B31433041F50CA14B740D0CFA158A3F8A503598470E1B359D69
 'use strict';
 import $log from 'hlog';
 import TrainingManagementController from '../../../trainingManagement.controller';
@@ -62,9 +62,8 @@ class TmSurveyFollowUpFreqController extends TrainingManagementController {
                 $log.info( 'saveUpdateTmSurveyFollowUpFreq: ', data );
                 if ( data.data.message ) {
                     let message = this.getVariMessage(data.data.message);
-                    if ( data.data.message.includes("DUPLICATE") ) {
-                        message = message.replace("%1%", this.vari[0].SURVEY_FOLLOWUP_FREQUENCY);
-                    }
+                    // DUPLICATE_RECORD_IN_OTHER_BU
+                    message = message.replace("%1%", this.vari[0].SURVEY_FOLLOWUP_FREQUENCY);
                     this.segmentScope.$emit("SET_WARNING_MESS", message);
                     angular.element('#warningMess').modal('show');
                 } else {
@@ -161,7 +160,7 @@ class TmSurveyFollowUpFreqController extends TrainingManagementController {
                         "isNew":                false,
                         "surveyFollowUpRecord": record,
                         "businessUnit":         this.userData.businessUnit,
-                        "isReactivating":       true
+                        "reactivating":         true
                     };
                     params.surveyFollowUpRecord.RStatus = "A";
 
@@ -170,9 +169,8 @@ class TmSurveyFollowUpFreqController extends TrainingManagementController {
                             $log.info( 'saveUpdateTmSurveyFollowUpFreq: ', data );
                             if ( data.data.message ) {
                                 let message = this.getVariMessage(data.data.message);
-                                if ( data.data.message.includes("DUPLICATE") ) {
-                                    message = message.replace("%1%", this.vari[0].SURVEY_FOLLOWUP_FREQUENCY);
-                                }
+                                // DUPLICATE_RECORD_IN_OTHER_BU
+                                message = message.replace("%1%", this.vari[0].SURVEY_FOLLOWUP_FREQUENCY);
                                 this.segmentScope.$emit("SET_WARNING_MESS", message);
                                 angular.element('#warningMess').modal('show');
                             } else {

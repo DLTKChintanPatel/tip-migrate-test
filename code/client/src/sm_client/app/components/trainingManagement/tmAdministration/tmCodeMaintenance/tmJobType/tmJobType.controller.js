@@ -1,4 +1,4 @@
-// LINT_TAG 4C1411611FDF7B871B2C7E0B9CD04F058639E3805B240263D4DE4516B43A619E
+// LINT_TAG 885D1B5605DE1E7E618ADFEF66C9ED2E010EA1EC55275DCB8A0888CDF10BEB1D
 'use strict';
 import $log from 'hlog';
 import TrainingManagementController from '../../../trainingManagement.controller';
@@ -62,9 +62,8 @@ class TmJobTypeController extends TrainingManagementController {
                 $log.info( 'tmjobCode: ', data );
                 if ( data.data.message ) {
                     let message = this.getVariMessage(data.data.message);
-                    if ( data.data.message.includes("DUPLICATE") ) {
-                        message = message.replace("%1%", this.vari[0].JOB_CODE);
-                    }
+                    // DUPLICATE_RECORD_IN_OTHER_BU
+                    message = message.replace("%1%", this.vari[0].JOB_CODE);
                     this.segmentScope.$emit("SET_WARNING_MESS", message);
                     angular.element('#warningMess').modal('show');
                 } else {
@@ -158,10 +157,10 @@ class TmJobTypeController extends TrainingManagementController {
                     let record = angular.copy(this.domain.currentSelectedRecord);
                     record.dateRevised = this.dateToFrmtDateDetailed(record.dateRevised);
                     let params = {
-                        "isNew":          false,
-                        "jobTypeRecord":  record,
-                        "businessUnit":   this.userData.businessUnit,
-                        "isReactivating": true
+                        "isNew":         false,
+                        "jobTypeRecord": record,
+                        "businessUnit":  this.userData.businessUnit,
+                        "reactivating":  true
                     };
                     params.jobTypeRecord.RStatus = "A";
 
@@ -170,9 +169,8 @@ class TmJobTypeController extends TrainingManagementController {
                             $log.info( 'tmjobcode: ', data );
                             if ( data.data.message ) {
                                 let message = this.getVariMessage(data.data.message);
-                                if ( data.data.message.includes("DUPLICATE") ) {
-                                    message = message.replace("%1%", this.vari[0].JOB_CODE);
-                                }
+                                // DUPLICATE_RECORD_IN_OTHER_BU
+                                message = message.replace("%1%", this.vari[0].JOB_CODE);
                                 this.segmentScope.$emit("SET_WARNING_MESS", message);
                                 angular.element('#warningMess').modal('show');
                             } else {

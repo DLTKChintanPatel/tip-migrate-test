@@ -1,4 +1,4 @@
-// LINT_TAG 429E9D6CF230716145BFD9BB8E09B1316A525FD6169CF1686D7433680DBDE1D1
+// LINT_TAG 61B1054A412181A1EA0D30192D29E004E5AC9ECEE7D09283763777B0008BCE6
 'use strict';
 import $log from 'hlog';
 import TrainingManagementController from '../../../trainingManagement.controller';
@@ -62,9 +62,8 @@ class TmPersonnelClassController extends TrainingManagementController {
                 $log.info( 'saveUpdateTmPersonnelClass: ', data );
                 if ( data.data.message ) {
                     let message = this.getVariMessage(data.data.message);
-                    if ( data.data.message.includes("DUPLICATE") ) {
-                        message = message.replace("%1%", this.vari[0].PERSONNEL_CLASS);
-                    }
+                    // DUPLICATE_RECORD_IN_OTHER_BU
+                    message = message.replace("%1%", this.vari[0].PERSONNEL_CLASS);
                     this.segmentScope.$emit("SET_WARNING_MESS", message);
                     angular.element('#warningMess').modal('show');
                 } else {
@@ -161,7 +160,7 @@ class TmPersonnelClassController extends TrainingManagementController {
                         "isNew":                false,
                         "personnelClassRecord": record,
                         "businessUnit":         this.userData.businessUnit,
-                        "isReactivating":       true
+                        "reactivating":         true
                     };
                     params.personnelClassRecord.RStatus = "A";
 
@@ -170,9 +169,8 @@ class TmPersonnelClassController extends TrainingManagementController {
                             $log.info( 'saveUpdateTmPersonnelClass: ', data );
                             if ( data.data.message ) {
                                 let message = this.getVariMessage(data.data.message);
-                                if ( data.data.message.includes("DUPLICATE") ) {
-                                    message = message.replace("%1%", this.vari[0].PERSONNEL_CLASS);
-                                }
+                                // DUPLICATE_RECORD_IN_OTHER_BU
+                                message = message.replace("%1%", this.vari[0].PERSONNEL_CLASS);
                                 this.segmentScope.$emit("SET_WARNING_MESS", message);
                                 angular.element('#warningMess').modal('show');
                             } else {

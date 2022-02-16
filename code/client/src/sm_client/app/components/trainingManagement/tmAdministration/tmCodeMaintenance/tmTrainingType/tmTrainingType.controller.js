@@ -1,4 +1,4 @@
-// LINT_TAG 5E8A59552C810C646195521D41346D2B034715EA15B5B43DD264C0A26AC329D3
+// LINT_TAG 412BFA8BF8161300C1AE8A1FA10C6CD40D07552CCA93E045C9B5AD3A1194E26F
 'use strict';
 import $log from 'hlog';
 import TrainingManagementController from '../../../trainingManagement.controller';
@@ -61,13 +61,11 @@ class TmTrainingTypeController extends TrainingManagementController {
             .then( data => {
                 $log.info( 'saveUpdateTmTrainingType: ', data );
                 if ( data.data.message ) {
-                    if ( data.data.message == "DUPLICATE_TRAINING_TYPE" ) {
-                        this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].DUPLICATE_TRAINING_TYPE);
-                        angular.element('#warningMess').modal('show');
-                    } else {
-                        this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
-                        angular.element('#warningMess').modal('show');
-                    }
+                    let message = this.getVariMessage(data.data.message);
+                    // DUPLICATE_RECORD_IN_OTHER_BU
+                    message = message.replace("%1%", this.vari[0].TRAINING_TYPE);
+                    this.segmentScope.$emit("SET_WARNING_MESS", message);
+                    angular.element('#warningMess').modal('show');
                 } else {
                     this.domain.currentSelectedRecord = data.data.trainingTypeRecord;
                     if ( this.domain.newRecord == true ) {
@@ -161,7 +159,8 @@ class TmTrainingTypeController extends TrainingManagementController {
                     let params = {
                         "isNew":              false,
                         "trainingTypeRecord": record,
-                        "businessUnit":       this.userData.businessUnit
+                        "businessUnit":       this.userData.businessUnit,
+                        "reactivating":       true
                     };
                     params.trainingTypeRecord.RStatus = "A";
 
@@ -169,7 +168,10 @@ class TmTrainingTypeController extends TrainingManagementController {
                         .then( data => {
                             $log.info( 'saveUpdateTmTrainingType: ', data );
                             if ( data.data.message ) {
-                                this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
+                                let message = this.getVariMessage(data.data.message);
+                                // DUPLICATE_RECORD_IN_OTHER_BU
+                                message = message.replace("%1%", this.vari[0].TRAINING_TYPE);
+                                this.segmentScope.$emit("SET_WARNING_MESS", message);
                                 angular.element('#warningMess').modal('show');
                             } else {
                                 let index = this.domain.originalGridData.indexOf(this.domain.currentGridResults[this.domain.currentRecordIndex]);

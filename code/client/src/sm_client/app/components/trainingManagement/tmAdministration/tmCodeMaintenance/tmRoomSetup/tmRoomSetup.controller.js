@@ -1,4 +1,4 @@
-// LINT_TAG C064EA985FAD9023841B3E166DB60F527B97000E5C0E851CA130FED591DF4144
+// LINT_TAG 190D83E78E5DD4833B03284B3A1E77C46D66AB2624B438C68AE5CE2565287A34
 'use strict';
 import $log from 'hlog';
 import TrainingManagementController from '../../../trainingManagement.controller';
@@ -61,13 +61,11 @@ class TmRoomSetupController extends TrainingManagementController {
             .then( data => {
                 $log.info( 'saveUpdateTmRoomSetup: ', data );
                 if ( data.data.message ) {
-                    if ( data.data.message == "DUPLICATE_ROOM_SETUP" ) {
-                        this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].DUPLICATE_ROOM_SETUP);
-                        angular.element('#warningMess').modal('show');
-                    } else {
-                        this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
-                        angular.element('#warningMess').modal('show');
-                    }
+                    let message = this.getVariMessage(data.data.message);
+                    // DUPLICATE_RECORD_IN_OTHER_BU
+                    message = message.replace("%1%", this.vari[0].TRAINING_ROOM_SETUP);
+                    this.segmentScope.$emit("SET_WARNING_MESS", message);
+                    angular.element('#warningMess').modal('show');
                 } else {
                     this.domain.currentSelectedRecord = data.data.roomSetupRecord;
                     if ( this.domain.newRecord == true ) {
@@ -161,7 +159,8 @@ class TmRoomSetupController extends TrainingManagementController {
                     let params = {
                         "isNew":           false,
                         "roomSetupRecord": record,
-                        "businessUnit":    this.userData.businessUnit
+                        "businessUnit":    this.userData.businessUnit,
+                        "reactivating":    true
                     };
                     params.roomSetupRecord.RStatus = "A";
 
@@ -169,7 +168,10 @@ class TmRoomSetupController extends TrainingManagementController {
                         .then( data => {
                             $log.info( 'saveUpdateTmRoomSetup: ', data );
                             if ( data.data.message ) {
-                                this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
+                                let message = this.getVariMessage(data.data.message);
+                                // DUPLICATE_RECORD_IN_OTHER_BU
+                                message = message.replace("%1%", this.vari[0].TRAINING_ROOM_SETUP);
+                                this.segmentScope.$emit("SET_WARNING_MESS", message);
                                 angular.element('#warningMess').modal('show');
                             } else {
                                 let index = this.domain.originalGridData.indexOf(this.domain.currentGridResults[this.domain.currentRecordIndex]);

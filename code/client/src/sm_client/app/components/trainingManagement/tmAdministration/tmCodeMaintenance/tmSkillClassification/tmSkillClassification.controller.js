@@ -1,4 +1,4 @@
-// LINT_TAG 739C9C7D63121799BD805E767FFB892748C190B0730BD8365A5C6AC21E7A33A
+// LINT_TAG 50A1501666932F5F18D1F18B2B449E4AE7ADE70D8E565D61386D9D46770FA78
 'use strict';
 import $log from 'hlog';
 import TrainingManagementController from '../../../trainingManagement.controller';
@@ -62,9 +62,8 @@ class TmSkillClassificationController extends TrainingManagementController {
                 $log.info( 'saveUpdateTmSkillClassification: ', data );
                 if ( data.data.message ) {
                     let message = this.getVariMessage(data.data.message);
-                    if ( data.data.message.includes("DUPLICATE") ) {
-                        message = message.replace("%1%", this.vari[0].SKILL_CLASSIFICATION);
-                    }
+                    // DUPLICATE_RECORD_IN_OTHER_BU
+                    message = message.replace("%1%", this.vari[0].SKILL_CLASSIFICATION);
                     this.segmentScope.$emit("SET_WARNING_MESS", message);
                     angular.element('#warningMess').modal('show');
                 } else {
@@ -161,7 +160,7 @@ class TmSkillClassificationController extends TrainingManagementController {
                         "isNew":                     false,
                         "skillClassificationRecord": record,
                         "businessUnit":              this.userData.businessUnit,
-                        "isReactivating":            true
+                        "reactivating":              true
                     };
                     params.skillClassificationRecord.RStatus = "A";
 
@@ -170,9 +169,8 @@ class TmSkillClassificationController extends TrainingManagementController {
                             $log.info( 'saveUpdateTmSkillClassification: ', data );
                             if ( data.data.message ) {
                                 let message = this.getVariMessage(data.data.message);
-                                if ( data.data.message.includes("DUPLICATE") ) {
-                                    message = message.replace("%1%", this.vari[0].SKILL_CLASSIFICATION);
-                                }
+                                // DUPLICATE_RECORD_IN_OTHER_BU
+                                message = message.replace("%1%", this.vari[0].SKILL_CLASSIFICATION);
                                 this.segmentScope.$emit("SET_WARNING_MESS", message);
                                 angular.element('#warningMess').modal('show');
                             } else {
