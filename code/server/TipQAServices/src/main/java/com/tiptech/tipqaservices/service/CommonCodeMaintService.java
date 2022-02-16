@@ -1,4 +1,4 @@
-// LINT_TAG A7EC690EFB393986455A1186F9EB53046AC39AB2B7EFDC98E9FE2B37FC10D8DF
+// LINT_TAG F4E00D62BB3B29357F1AE7F486F5101A628B7C0614ADE37E9A0D1C7EE0869963
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1206,13 +1206,16 @@ public class CommonCodeMaintService {
     public BinLocationUpdateResponseDTO updateSaveBinLocation(BinLocationUpdateRequestDTO request) throws Exception {
         BinLocationUpdateResponseDTO response = new BinLocationUpdateResponseDTO();
         
-        if (request.getIsNew() == true || request.getReactivating() == true) {
-            String duplicateMessage = codeMaintenanceUtil.isDuplicateCodeFound(GBinLocationCodes.class, 
+        if (request.getIsNew() || request.getReactivating()) {
+            String duplicateMessage = codeMaintenanceUtil.isDuplicateCodeFound(
+                    GBinLocationCodes.class, 
                     "binLocationCode", 
                     request.getBinRecord().getBinLocationCode(), 
                     request.getBusinessUnit(), 
                     request.getIsNew(), 
-                    request.getReactivating());
+                    request.getReactivating()
+            );
+            
             if (duplicateMessage != null) {
                 response.setMessage(duplicateMessage);
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
