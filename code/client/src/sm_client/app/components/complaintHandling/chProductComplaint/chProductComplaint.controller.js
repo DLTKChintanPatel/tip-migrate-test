@@ -1,4 +1,4 @@
-// LINT_TAG 97C1476C170299E5D85EE1BD74F0F76237B5BC6E9A9685FE479227A8E41073EE
+// LINT_TAG 4E505FF977D4B1A90F042FDB5B2659C4A8DACEA15060708A308FBEC5DF18761A
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -3527,8 +3527,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
     projectFindFormGridClickOK(selectedRow) {
         angular.element('#projectQuery').modal('hide');
         this.chProductComplaint.product.project = selectedRow[0].project;
-        this.chProductComplaint.product.contract = selectedRow[0].contract;
-        this.chProductComplaint.product.priorityRating = selectedRow[0].priorityRating;
+        this.updateProjectOrContractAssociatedFields('project');
     }
 
     openContractFindForm() {
@@ -3544,6 +3543,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
         this.chProductComplaint.product.project = selectedRow[0].project;
         this.chProductComplaint.product.contract = selectedRow[0].contract;
         this.chProductComplaint.product.priorityRating = selectedRow[0].priorityRating;
+        this.focusId = 'contract';
+        this.doFocus('contract');
     }
 
     openSupPartFindForm() {
@@ -3801,22 +3802,28 @@ class ChProductComplaintController extends ComplaintHandlingController {
     }
 
     updateProjectOrContractAssociatedFields(field) {
-        let index;
-
-        if (field == "project") {
-            index = this.projectList.findIndex(row => row.project == this.chProductComplaint.product.project);
-            this.chProductComplaint.product.contract = null;
-        } else {
-            index = this.projectList.findIndex(row => row.contract == this.chProductComplaint.product.contract);
-            this.chProductComplaint.product.project = null;
-        }
-
-        if (index != -1) {
-            this.chProductComplaint.product.project = this.projectList[index].project;
-            this.chProductComplaint.product.contract = this.projectList[index].contract;
-            this.chProductComplaint.product.priorityRating = this.projectList[index].priorityRating;
-        } else {
-            this.chProductComplaint.product.priorityRating = null;
+        if (!this.isNullOrEmptyString(this.chProductComplaint.product[field])) {
+            let index;
+            if (field == "project") {
+                index = this.projectList.findIndex(row => row.project == this.chProductComplaint.product.project);
+            } else {
+                index = this.projectList.findIndex(row => row.contract == this.chProductComplaint.product.contract);
+            }
+            if (index != -1) {
+                this.chProductComplaint.product.project = this.projectList[index].project;
+                if (this.isNullOrEmptyString(this.projectList[index].contract) && !this.isNullOrEmptyString(this.chProductComplaint.product.contract) && field == 'project') {
+                    this.messageDialogBoxService.show(this.getVariMessage("PROJECT_NOT_ASSOCIATED_WTIH_CONTRACT"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.chProductComplaint.product.contract = this.projectList[index].contract;
+                        }
+                    });
+                } else {
+                    this.chProductComplaint.product.contract = this.projectList[index].contract;
+                }
+                this.chProductComplaint.product.priorityRating = this.projectList[index].priorityRating;
+            } else {
+                this.chProductComplaint.product.priorityRating = null;
+            }
         }
     }
 

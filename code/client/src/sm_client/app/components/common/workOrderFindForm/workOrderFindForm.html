@@ -208,6 +208,15 @@
                                 <label for="lotCode">{{vm.vari[0].LOT_CODE}}</label>
                                 <input type="text" class="form-control input-sm" ng-model="vm.findForm.lotCode">
                             </div>
+                            <div class="col-sm-12 col-md-4 col-lg-4">
+                                <label>{{vm.vari[0].ROUTING_NUMBER}}</label>
+                                <input type="text" class="form-control"
+                                ng-model="vm.findForm.routeNumber"
+                                validate-number="true"
+                                data-integer-only="true"
+                                min="1" max="9999999999"
+                                ng-disabled="vm.findForm.disableRouteNumber">
+                            </div>
                         </div>
                     </div>
                 </div>

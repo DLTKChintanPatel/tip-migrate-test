@@ -1,4 +1,4 @@
-// LINT_TAG 3736564FC0584E18ADADC73ABFFF878A51415879950B1ACD4E51817416DC6A8A
+// LINT_TAG 4A68CE5661A6D4AC702A722B88D4FDEAB353E0400A3E3B5AC902F5DD1F0AAB86
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -127,12 +127,13 @@ class CaTypeRelStandardTextController extends CaTypeController {
         };
 
         gridConfig.onCellClick = (e) => {
+            if (e.data) {
+                e.component.columnOption("messagenum", "allowEditing", false);
+            }
             if (self.relationIsScreenReadOnly || (e.data && e.data.businessUnit != self.userData.businessUnit)) {
                 self.disableDeleteButton = true;
-                e.component.columnOption("messagenum", "allowEditing", false);
             } else {
                 self.disableDeleteButton = false;
-                e.component.columnOption("messagenum", "allowEditing", true);
             }
             if (self.domain.relationDataEdited == false) {
                 if (e.data) {

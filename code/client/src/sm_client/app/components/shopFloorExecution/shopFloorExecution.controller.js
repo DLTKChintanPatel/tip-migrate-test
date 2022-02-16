@@ -1,4 +1,4 @@
-// LINT_TAG 550E932CB072F21988BBC8482381C2AA3F3228199AAC891719FB8FFFE0D53D56
+// LINT_TAG 5FB00703BFC1E57AB072DCF491BBB18C7DADE2D791134D92E5B2FBB3FD9BD680
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -410,6 +410,8 @@ class ShopFloorExecutionController extends ComponentController {
         this.planRevision = '';
         this.sfHeaderAttachImage = TRANSPARENT_IMAGE;
         this.sfHeaderText = '';
+        this.routeCode = '';
+        this.routeNumber = null;
     }
 
     disableTraceabilityModalDragging() {
@@ -1554,6 +1556,8 @@ class ShopFloorExecutionController extends ComponentController {
             thisScope.headerPartNumber = rowData.partNumber;
             thisScope.planNumber = rowData.planNumber;
             thisScope.planRevision = rowData.planRevision;
+            thisScope.routeNumber = rowData.routeNumber;
+            thisScope.routeCode = rowData.templateRouterCodeUsed;
             if (this.sfePwadmin.allowViewWorkOrderNotes == "T") {
                 this.loadMemoText(rowData, thisScope);
             }

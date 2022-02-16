@@ -95,10 +95,11 @@
                     ng-readonly="!vm.domain.isCreatingNewSpecificInstruction || vm.domain.snSetupObj.turnOffPartRevSpecInst == 'T'"
                     capitalize="true" ng-focus="vm.helpModalListener(vm.vari[0].PART_REVISION, 'Part_Revision', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:7')" >
                 </div>
-                <div ng-hide="vm.domain.hideField.routingNumber" class="equal-margin has-feedback">
+                <div class="equal-margin has-feedback">
                     <label>{{vm.vari[0].ROUTING_NUMBER}}</label>
                     <input type="text" validate-number max="999999999" min="0" ng-change="vm.domain.dataModified()"
-                    ng-model="vm.domain.currentSelectedSpecificInstructionRecord.routeNumber" class="form-control" ng-readonly="!vm.domain.isCreatingNewSpecificInstruction"
+                    ng-model="vm.domain.currentSelectedSpecificInstructionRecord.routeNumber" class="form-control"
+                    ng-readonly="!vm.domain.isCreatingNewSpecificInstruction || vm.isFromMfgPlan"
                     ng-focus="vm.helpModalListener(vm.vari[0].ROUTING_NUMBER, 'Routing_Number', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:8')" >
                 </div>
                 <div ng-hide="vm.domain.hideField.approvalStatus" class="equal-margin has-feedback" >
