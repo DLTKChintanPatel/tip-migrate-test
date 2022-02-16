@@ -1,4 +1,4 @@
-// LINT_TAG 8EF83A1251E8A1808DEFDF0B1471090D815AFA6D7F27B86F6D2A86D1E3A4FD9F
+// LINT_TAG A8EF3EF314E59804780C2CFA4723F91FF735406A4313C323261381EF5F9D5E88
 'use strict';
 import $log from 'hlog';
 import ChTypeController from '../../chType.controller';
@@ -42,7 +42,7 @@ class ChTypeRelProgramCodeController extends ChTypeController {
     }
 
     setRelationTabAccess() {
-        if (this.userData.menuAccessMap.CHfrmChType506 && this.userData.menuAccessMap.CHfrmChType506.accessType == 'E' && !this.domain.showHistory && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
+        if (this.userData.menuAccessMap.CHfrmChType506 && this.userData.menuAccessMap.CHfrmChType506.accessType == 'E' && !this.domain.showHistory && !(this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit && this.userData.businessUnit == this.userData.masterBusinessUnit)) {
             this.relationIsScreenReadOnly = false;
         } else {
             this.relationIsScreenReadOnly = true;
@@ -54,7 +54,7 @@ class ChTypeRelProgramCodeController extends ChTypeController {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.chType) {
             let params = {
                 "chType":       this.domain.currentSelectedRecord.chType,
-                "businessUnit": this.domain.currentSelectedRecord.businessUnit
+                "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit
             };
 
             this.chTypeRelProgramCodeService.getChTypeToProgramList(params).then(data => {

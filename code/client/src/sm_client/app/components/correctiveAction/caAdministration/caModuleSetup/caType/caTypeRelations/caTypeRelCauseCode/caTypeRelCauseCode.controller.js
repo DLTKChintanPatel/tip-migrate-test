@@ -1,4 +1,4 @@
-// LINT_TAG 7538A729B56824993937B751A00D596F0059D2320124738A9E8E340715ED1C8
+// LINT_TAG B0DDADECB7D9A8C013B53F4B6BAD6EEA9972AFFE1F59C35B0021B6A02014B134
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -45,7 +45,7 @@ class CaTypeRelCauseCodeController extends CaTypeController {
 
     setEditingAccess() {
         if (this.userData.menuAccessMap.CAtsCauseCodeRelations182 && this.userData.menuAccessMap.CAtsCauseCodeRelations182.accessType == 'E') {
-            if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit) {
+            if (this.domain.currentSelectedRecord) {
                 this.relationIsScreenReadOnly = this.domain.showHistory;
             } else {
                 this.relationIsScreenReadOnly = true;
@@ -60,7 +60,7 @@ class CaTypeRelCauseCodeController extends CaTypeController {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
             let params = {
                 "type":         this.domain.currentSelectedRecord.type,
-                "businessUnit": this.domain.currentSelectedRecord.businessUnit
+                "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit
             };
 
             this.caTypeRelCauseCodeService.getCaTypeCauseCdRelList(params).then(data => {

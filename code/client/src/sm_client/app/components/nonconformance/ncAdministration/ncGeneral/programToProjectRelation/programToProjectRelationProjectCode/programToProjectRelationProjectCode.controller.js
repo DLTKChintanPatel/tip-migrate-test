@@ -1,4 +1,4 @@
-// LINT_TAG 687914D5AD9FF1C3B53B96EA0558D12462B13C9C71703458063E8E2B98EA2BD0
+// LINT_TAG B41A9440FB5D971C489029CE032B0708CCBDF75F18F9F9F2E5AA4B452014AAA
 'use strict';
 import $log from 'hlog';
 import programToProjectRelationController from '../programToProjectRelation.controller';
@@ -374,7 +374,7 @@ class programToProjectRelationProjectCodeController extends programToProjectRela
             this.LocationGridkey.projectDesc = data[0].projectDesc;
             this.LocationGridkey.whoModified = this.userData.loginId;
             this.LocationGridkey.dateModified = this.getCurrentDate();
-            this.LocationGridkey.businessUnit = data[0].businessUnit;
+            this.LocationGridkey.businessUnit = this.userData.businessUnit;
             this.LocationGridkey.origBusinessUnit = data[0].businessUnit;
             this.relationDataEdited = true;
             this.domain.recordEdited = true;
@@ -417,7 +417,7 @@ class programToProjectRelationProjectCodeController extends programToProjectRela
                         "project":              data[i].project,
                         "whoModified":          this.userData.loginId,
                         "dateModified":         this.getCurrentDate(),
-                        "businessUnit":         data[i].businessUnit,
+                        "businessUnit":         this.userData.businessUnit,
                         "origBusinessUnit":     data[i].businessUnit,
                     };
                     params.gProgramProjectRel.push(ContractLocationRel);

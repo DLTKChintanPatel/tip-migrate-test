@@ -1,4 +1,4 @@
-// LINT_TAG F38D1FB935489AEFDE837DEB6E21237B272D339044E399CD085AEB7AA23EE34A
+// LINT_TAG F27CDC03CC2BF441A564134951CB346F51888B4FE793764153376622A689FF43
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -439,7 +439,10 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                     this.customDataCalculationElements.push(element);
                     this.elementIdtoCustomElement[element.id] = this.customDataCalculationElements.length - 1;
                 }
-                if (element.elementType === 'recordAsset') {
+
+                if (element.elementType == 'recordAsset' && element.assetInputType == 'undefined') {
+                    this.buildRecordAssetElementForUndefinedInputType(element);
+                } else if (element.elementType === 'recordAsset') {
                     let getAssetSpecParam = {
                         "GUiCustomRecordsPk": this.customRecordDetail.guiCustomRecordsPk,
                         "GUiElementsId":      element.elementId,
@@ -494,7 +497,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                                     elem.hasValidInput = true;
                                     elem.labelOrig = elem.label;
                                     elem.groupNo = groupsToShow[j].groupNo;
-                                    elem.bindValue = this.formKeyForRecordAssetDataSegment(element.elementId, groupsToShow[j].groupNo);
+                                    elem.bindValue = this.formKeyForRecordAssetDataSegment(element.elementId, groupsToShow[j].groupNo, element.assetInputType);
                                     subElements.push(elem);
                                 }
                             } else {
@@ -1232,6 +1235,10 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                             break;
                         }
                         case 'recordAsset': {
+                            if (element.assetInputType == 'undefined') {
+                                data.textValue = this.customElementInstData[key];
+                                break;
+                            }
                             if (!this.isNullOrEmpty(fullKey)) {
                                 let recordAssetCustData = {
                                     "groupNo":    fullKey.groupNo,
@@ -1259,7 +1266,8 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                     }
                     if (data) {
                         data.screenName = "specificInstructions";
-                        if (element.elementType != "recordAsset") {
+                        let skipCustomDataDto =  (element.elementType == "recordAsset" && element.assetInputType != 'undefined');
+                        if (!skipCustomDataDto) {
                             customElementDataDTO.push(data);
                         }
                     }
@@ -1426,6 +1434,10 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                                 break;
                             }
                             case 'recordAsset': {
+                                if (this.customDataCaptureInstView[j].assetInputType == 'undefined') {
+                                    this.customElementInstData[dataFromDb[i].elementId] = dataFromDb[i].textValue;
+                                    break;
+                                }
                                 if (this.domain.recordAssetSavedData && this.domain.recordAssetSavedData.length > 0) {
                                     let recordAssetSavedData = this.domain.recordAssetSavedData.filter(record => record.snCustomDataPk == dataFromDb[i].snCustomDataPk);
                                     if (recordAssetSavedData) {
@@ -1578,7 +1590,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         });
     }
 
-    stampClickEvent(element) {
+    stampClickEvent(element, groupManagement, manualEntry) {
         if (this.priorStepIncompleteForSingleQtyWO()) {
             this.priorStepOrdersIncomplete();
             return;
@@ -1604,47 +1616,50 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 this.customElementInstData[element.id] = null;
                 this.setTimeLapseGridDuration(this.timeLapseInfoGridDataCollection[element.elementId], this.customElementInstData[element.id], element.dateTimeRow.completionDate);
             }
-        } else if ((!element.dataSource[element.bindValue2] && element.elementType == "timeControlled") || (!element.dataSource[element.bindValue] && element.elementType == "datetime")) {
-            //Stemp
+        } else if (!manualEntry && (!element.dataSource[element.bindValue2] && element.elementType == "timeControlled") || (!element.dataSource[element.bindValue] && element.elementType == "datetime")) {
+            //Stamp
             this.dataService.getCurrentDBTime().then(result => {
                 if (element.elementType == "timeControlled") {
                     element.dataSource[element.bindValue2] = this.frmtDateToDate(result.data.currentDate, true);
                 } else if ( element.elementType == "datetime") {
                     element.dataSource[element.bindValue] = this.frmtDateToDate(result.data.currentDate, true);
                 }
-
-                // this.startOperationIfNotStarted();
-                // if (this.checkForOvenAutoclave(element)) {
-                //     this.initiateInventoryGrid(element, true);
-                // }
             });
         } else {
-            //Un-Stemp
             if (element.elementType == "timeControlled") {
-                element.dataSource[element.bindValue2] = "";
+                //won't clear if manually populated
+                if (!manualEntry || !element.dataSource[element.bindValue2]) {
+                    //Un-Stamp or manually removed
+                    element.dataSource[element.bindValue2] = "";
+                }
                 this.updateTimeDurationFields(element);
-            } else if (element.elementType == "datetime") {
+            } else if (element.elementType == "datetime" &&
+                        (!manualEntry || !element.dataSource[element.bindValue])) {
+                //Un-Stamp or manually removed
                 element.dataSource[element.bindValue] = "";
             }
         }
         this.customeElementDataInstUpdated();
     }
 
-    stopStampEvent(element) {
+    stopStampEvent(element, manualEntry) {
         //stamp click on stop
         if (this.priorStepIncompleteForSingleQtyWO()) {
             this.priorStepOrdersIncomplete();
             return;
-        } else if (!element.dataSource[element.bindValue3]) {
-            //Stemp
+        } else if (!manualEntry && !element.dataSource[element.bindValue3]) {
+            //Stamp
             this.dataService.getCurrentDBTime().then(result => {
                 element.dataSource[element.bindValue3] = this.frmtDateToDate(result.data.currentDate, true);
                 this.updateTimeDurationFields(element);
                 // this.cureMaterialAllocationRecords(element);
             });
         } else {
-            //Un-Stemp
-            element.dataSource[element.bindValue3] = "";
+            //won't clear if manually populated
+            if (!manualEntry || !element.dataSource[element.bindValue3]) {
+                //Un-Stamp or manually removed
+                element.dataSource[element.bindValue3] = "";
+            }
             this.updateTimeDurationFields(element);
         }
         this.customeElementDataInstUpdated();

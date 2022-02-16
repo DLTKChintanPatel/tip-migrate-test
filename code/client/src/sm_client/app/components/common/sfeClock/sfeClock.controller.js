@@ -1,4 +1,4 @@
-// LINT_TAG 2883AE7F5C832E70B10FC905D1BD2E02948AD5D42B4E1AFB0F8CDE3DA1F37FE8
+// LINT_TAG 6ABA6F6D157341A88FE67C1350D0A164EEE96B564808219E06E25404BF55277E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -6,6 +6,7 @@ import { openTwoPaneForm } from '../twoPaneForm/twoPaneForm.controller';
 import { openNonconformanceFindForm } from '../nonconformanceFindForm/nonconformanceFindForm.controller';
 import GridController from '../../grid/grid.controller';
 import { getGridInstance, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
+import lodash from 'lodash';
 
 var parentScope = {};
 var scthis;
@@ -854,7 +855,7 @@ class SFEClockController extends ComponentController {
         this.loginid = "";
         this.password = "";
         this.loginAuthenticated = "";
-        this.canClockOffAnyUser = this.pagescope.sfePwadmin.allowClockOffOtherUser == 'T';
+        this.canClockOffAnyUser = lodash.get(this, 'sfeDomain.sfePwAdmin.allowClockOffOtherUser', 'F') == 'T';
         if (this.isForExternalDataSend) {
             this.populateChargeTypeList();
             let params = {
@@ -903,7 +904,7 @@ class SFEClockController extends ComponentController {
                     "operationCode":             this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationCode,
                     "stepOrder":                 this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrder ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrder : 0,
                     "stepOrderSub":              this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrderSub ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrderSub : null,
-                    "allowViewAllWorkOrderTime": this.pagescope.sfePwadmin.allowViewAllWorkOrderTime,
+                    "allowViewAllWorkOrderTime": this.sfeDomain.sfePwAdmin.allowViewAllWorkOrderTime,
                     "loginId":                   this.userData.loginId
                 };
 

@@ -1,4 +1,4 @@
-// LINT_TAG 550E932CB072F21988BBC8482381C2AA3F3228199AAC891719FB8FFFE0D53D56
+// LINT_TAG 5FB00703BFC1E57AB072DCF491BBB18C7DADE2D791134D92E5B2FBB3FD9BD680
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -410,6 +410,8 @@ class ShopFloorExecutionController extends ComponentController {
         this.planRevision = '';
         this.sfHeaderAttachImage = TRANSPARENT_IMAGE;
         this.sfHeaderText = '';
+        this.routeCode = '';
+        this.routeNumber = null;
     }
 
     disableTraceabilityModalDragging() {
@@ -1554,6 +1556,8 @@ class ShopFloorExecutionController extends ComponentController {
             thisScope.headerPartNumber = rowData.partNumber;
             thisScope.planNumber = rowData.planNumber;
             thisScope.planRevision = rowData.planRevision;
+            thisScope.routeNumber = rowData.routeNumber;
+            thisScope.routeCode = rowData.templateRouterCodeUsed;
             if (this.sfePwadmin.allowViewWorkOrderNotes == "T") {
                 this.loadMemoText(rowData, thisScope);
             }
@@ -6401,7 +6405,9 @@ class ShopFloorExecutionController extends ComponentController {
                         this.customDataCaptureView[i].ngBlurEvent = this.numberToleranceValidation;
                     }
 
-                    if (this.customDataCaptureView[i].elementType === 'recordAsset') {
+                    if (this.customDataCaptureView[i].elementType === 'recordAsset' && this.customDataCaptureView[i].assetInputType === "undefined") {
+                        this.buildRecordAssetElementForUndefinedInputType(this.customDataCaptureView[i]);
+                    } else if (this.customDataCaptureView[i].elementType === 'recordAsset') {
                         let getAssetSpecParam = {
                             "GUiCustomRecordsPk": data.customRecordDetail.guiCustomRecordsPk,
                             "GUiElementsId":      this.customDataCaptureView[i].elementId,
@@ -7141,6 +7147,9 @@ class ShopFloorExecutionController extends ComponentController {
                     break;
                 }
                 case 'recordAsset': {
+                    if (customElement.assetInputType === 'undefined') {
+                        this.customElementData[customElement.elementId] = dataFromDb.textValue;
+                    }
                     if (this.recordAssetSavedData && this.recordAssetSavedData.length > 0) {
                         let recordAssetSavedData = this.recordAssetSavedData.filter(record => record.snCustomDataPk == dataFromDb.snCustomDataPk);
                         if (recordAssetSavedData) {
@@ -7956,7 +7965,9 @@ class ShopFloorExecutionController extends ComponentController {
                         }
                         case 'recordAsset': {
                             elements[0].addedToCustomDTO = false;
-                            if (!this.isNullOrEmpty(fullKey)) {
+                            if (element.assetInputType === 'undefined') {
+                                data.textValue = this.customElementData[key];
+                            } else if (!this.isNullOrEmpty(fullKey)) {
                                 let recordAssetCustData = {
                                     "groupNo":    fullKey.groupNo,
                                     "assetValue": this.customElementData[key]
@@ -7983,7 +7994,7 @@ class ShopFloorExecutionController extends ComponentController {
                     }
                     if (data) {
                         data.screenName = fromGroupManagement ? "specificInstructions" : "shopData";
-                        if (element.elementType != "recordAsset") {
+                        if (element.elementType != "recordAsset" || element.assetInputType === 'undefined') {
                             customElementDataDTO.push(data);
                         }
                     }
@@ -14419,7 +14430,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     getParamsForAssetNumberValidation(element) {
-        let allowedAssetNumberOrFamily = this.groupToRequiredAssetValMap ? this.getAllowedAssetNumberOrFamilyForRecordAsset(element) : null;
+        let allowedAssetNumberOrFamily = this.groupToRequiredAssetValMap && element.assetInputType !== 'undefined' ? this.getAllowedAssetNumberOrFamilyForRecordAsset(element) : null;
         let params = {
             'elementId':                  element.elementId,
             'subElementId':               element.id,
@@ -14858,7 +14869,10 @@ class ShopFloorExecutionController extends ComponentController {
         this.setFocusToBarcodeInput("barCodeInput");
     }
 
-    formKeyForRecordAssetDataSegment(elementId, groupNo) {
+    formKeyForRecordAssetDataSegment(elementId, groupNo, assetInputType) {
+        if (assetInputType === 'undefined') {
+            return elementId;
+        }
         let key = {
             "elementId": elementId,
             "groupNo":   groupNo
@@ -16688,7 +16702,10 @@ class ShopFloorExecutionController extends ComponentController {
                     this.customDataCalculationElements.push(element);
                     this.elementIdtoCustomElement[element.id] = this.customDataCalculationElements.length - 1;
                 }
-                if (element.elementType === 'recordAsset') {
+
+                if (element.elementType == 'recordAsset' && element.assetInputType == 'undefined') {
+                    this.buildRecordAssetElementForUndefinedInputType(element);
+                } else if (element.elementType === 'recordAsset') {
                     let getAssetSpecParam = {
                         "GUiCustomRecordsPk": this.customRecordDetail.guiCustomRecordsPk,
                         "GUiElementsId":      element.elementId,
@@ -16764,7 +16781,7 @@ class ShopFloorExecutionController extends ComponentController {
                     });
                 }
 
-                if (!elementTypesThatRequiresToFetchMetaData.includes(element.elementType)) {
+                if (!elementTypesThatRequiresToFetchMetaData.includes(element.elementType) || (element.assetInputType == 'undefined')) {
                     //increment the element counter and resolve if it reaches the last element
                     customElementCounter += 1;
                     if (customElementCounter == this.customDataCaptureInstView.length) {
@@ -16805,6 +16822,20 @@ class ShopFloorExecutionController extends ComponentController {
             }
         }
         return deferred.promise;
+    }
+
+    buildRecordAssetElementForUndefinedInputType(element) {
+        element.ngBlurEventName = 'assetNumberLostFocus';
+        element.ngfocusEventName = 'assetNumberGotFocus';
+        element.maxlength = 32;
+        element.hasValidInput = true;
+        let subElements = [];
+        let elem = angular.copy(element);
+        elem.required = element.isRequired;
+        elem.labelOrig = elem.label;
+        subElements.push(elem);
+        this.assignUILayoutDataSources(subElements);
+        element.subElements = subElements;
     }
 
     extraElementArguments() {
@@ -17107,6 +17138,10 @@ class ShopFloorExecutionController extends ComponentController {
                                 break;
                             }
                             case 'recordAsset': {
+                                if (this.customDataCaptureInstView[j].assetInputType == 'undefined') {
+                                    this.customElementData[dataFromDb[i].elementId] = dataFromDb[i].textValue;
+                                    break;
+                                }
                                 if (this.domain.recordAssetSavedData && this.domain.recordAssetSavedData.length > 0) {
                                     let recordAssetSavedData = this.domain.recordAssetSavedData.filter(record => record.snCustomDataPk == dataFromDb[i].snCustomDataPk);
                                     if (recordAssetSavedData) {

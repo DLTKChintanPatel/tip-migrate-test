@@ -1,7 +1,8 @@
 
-// LINT_TAG 1FBF564A2A3169AA9889484B8E4D02404CFD75E1736CB066C670EEE947499BF6
+// LINT_TAG 7B78E7D085DAE8F753E19D010D1F514285E032FF3FFCFBEF4E0F8990DFCD4E2D
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
+import lodash from 'lodash';
 
 class WorkOrderApprovalController extends WorkInstructionController {
     constructor(dataService, workinstructiondomain, workInstructionStepRelationservice, $state, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService) {
@@ -38,7 +39,7 @@ class WorkOrderApprovalController extends WorkInstructionController {
 
     refreshWorkOrder(updatedWorkOrder, updatedWorkOrderList) {
         if (updatedWorkOrder) {
-            Object.assign( this.domain.workInstructions.selectedWo, updatedWorkOrder );
+            lodash.merge(this.domain.workInstructions.selectedWo, updatedWorkOrder);
             this.domain.workInstructions.selectedWo.woplanningApprovalType = updatedWorkOrder.planningApprovalType;
             this.domain.workInstructions.workOrderList[this.domain.workInstructions.selectedWoIndex] = this.domain.workInstructions.selectedWo;
             this.setHeader();

@@ -1,4 +1,4 @@
-// LINT_TAG 965375BE17943F254206282182770056FC700F6E4172767F78333C9F6F2799FA
+// LINT_TAG 47D6CAEBE5F86049B94B4C20C36C7B7CBC9EB7F7462DE70A0DAA7CB05EEA813
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -319,6 +319,13 @@ class ItemMasterSnControl extends ItemMasterController {
                 break;
         }
         this.okExecute = null;
+    }
+
+    autoAssignToggle() {
+        if (this.itemMasterRecord.autoGenSnWorkOrder == 'T') {
+            this.itemMasterRecord.patternNumber = '';
+            this.itemMasterRecord.allowSnSpecialChars = 'T';
+        } 
     }
 }
 

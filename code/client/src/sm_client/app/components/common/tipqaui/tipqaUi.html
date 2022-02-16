@@ -1124,7 +1124,7 @@
 	<span class="row has-feedback">
 		<span style="margin-bottom: 5px; display: block;">
 			<span>
-				<input id="{{vm.element.id}}+'input1'" type="datetime-local" placeholder="dd/mm/yy mm:ss AM/PM" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue2]" ng-attr-title="{{vm.element.dataSource[vm.element.bindValue2]}}" style="width: 200px;" class="customElementInputBox {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()"/>
+				<input id="{{vm.element.id}}+'input1'" type="datetime-local" placeholder="dd/mm/yy mm:ss AM/PM" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue2]" ng-attr-title="{{vm.element.dataSource[vm.element.bindValue2]}}" style="width: 200px;" class="customElementInputBox {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.startDateFieldChangeEvent(vm.element, true)" ng-readonly="vm.element.isReadOnly" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()"/>
 			</span>
 			<span>
 				<label>{{vm.lang.START_TIME}}</label>
@@ -1146,7 +1146,7 @@
 		</span>
 		<span style="margin-bottom: 5px; display: block;">
 			<span>
-				<input id="{{vm.element.id}}+'input2'" type="datetime-local" placeholder="dd/mm/yy mm:ss AM/PM" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue3]" ng-attr-title="{{vm.element.dataSource[vm.element.bindValue3]}}" style="width: 200px;" class="customElementInputBox {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()"/>
+				<input id="{{vm.element.id}}+'input2'" type="datetime-local" placeholder="dd/mm/yy mm:ss AM/PM" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue3]" ng-attr-title="{{vm.element.dataSource[vm.element.bindValue3]}}" style="width: 200px;" class="customElementInputBox {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.stopDateFieldChangeEvent(vm.element, true)" ng-readonly="vm.element.isReadOnly" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()"/>
 			</span>
 			<span>
 				<label>{{vm.lang.END_TIME}}</label>		
@@ -1220,9 +1220,13 @@
 	<br><br>
 	<br>
 	<span ng-repeat="subElement in vm.element.subElements">
+		<span ng-if="vm.element.updateElement && vm.element.assetInputType == 'undefined'" class="req-span">
+			<input type="checkbox" ng-disabled="vm.element.isRequiredCheckboxDisabled" ng-model="vm.element.isRequired" />
+			<label>{{vm.lang.REQUIRED}}</label>
+		</span>
 		<span>
-			<label>{{vm.lang[subElement.displayLabelID] || subElement.label}}</label>
-			<input id="{{subElement.id}}" name="{{subElement.bindValue}}" type="text" maxlength="{{subElement.maxlength}}" ng-model="vm.element.dataSource[subElement.bindValue]" ng-click="subElement.ngClickEvent(subElement)" style="width: 200px;" class="customElementInputBox {{subElement.cssClass}}" ng-class="{'required-field': subElement.required}" ng-change="subElement.ngChangeEvent()" ng-blur="subElement.ngBlurEvent(subElement)" ng-readonly="subElement.isReadOnly" capitalize="true" ng-focus="subElement.ngFocusEvent(subElement)"/>
+			<label>{{vm.lang[subElement.displayLabelID] || subElement.label}}</label><span ng-show="subElement.required || (vm.element.assetInputType == 'undefined' && vm.element.isRequired)" class="required">*</span>
+			<input id="{{subElement.id}}" name="{{subElement.bindValue}}" type="text" maxlength="{{subElement.maxlength}}" ng-model="vm.element.dataSource[subElement.bindValue]" ng-click="subElement.ngClickEvent(subElement)" style="width: 200px;" class="customElementInputBox {{subElement.cssClass}}" ng-class="{'required-field': subElement.required || (vm.element.assetInputType == 'undefined' && vm.element.isRequired)}" ng-change="subElement.ngChangeEvent()" ng-blur="subElement.ngBlurEvent(subElement)" ng-readonly="subElement.isReadOnly" capitalize="true" ng-focus="subElement.ngFocusEvent(subElement)"/>
 		</span>
 		<br><br>
 	</span>
