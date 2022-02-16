@@ -1,4 +1,4 @@
-// LINT_TAG 61BBD05BE6CC0EDA74C09636E0F1CA8AC093D59405C0845AE7B4EC107CAE77A7
+// LINT_TAG FDAED4FD4535DC2EA13C8E01A0B5AEA9A1B357A0D87AFBC952204118919272C7
 'use strict';
 import $log from 'hlog';
 import DepartmentController from '../department.controller';
@@ -108,6 +108,7 @@ class DepartmentFormViewController extends DepartmentController {
             if (data.message) {
                 let message = data.message;
                 let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                //DUPLICATE_RECORD_IN_OTHER_BU
                 warningMessage = warningMessage.replace("%1%", this.vari[0].DEPARTMENT);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (data.departmentRecord) {

@@ -1,4 +1,4 @@
-// LINT_TAG FA6E864EB7135608AD80197784E5E788A7D900A59A9C7DD3C356E3C023C51EC
+// LINT_TAG 2FE716E4865A0DF2750ED3299CE5041EC19AFA4FED207A835753B4DFB7E11C85
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -114,6 +114,7 @@ class ExportClassificationController extends ComponentController {
                         if (data.message) {
                             let message = data.message;
                             let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                            //DUPLICATE_RECORD_IN_OTHER_BU
                             warningMessage = warningMessage.replace("%1%", this.vari[0].EXPORT_CLASSIFICATION);
                             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {

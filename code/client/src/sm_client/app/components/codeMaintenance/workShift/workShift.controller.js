@@ -1,4 +1,4 @@
-// LINT_TAG E41FC2901CCEE8E4445B13E02E96698C61A6E2255FBC43F7A6DCC9FB121913E3
+// LINT_TAG AC415FE823799909BE8CD485A9A3CF3D54068DEEC4A9822D375462BC409A9503
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -115,6 +115,7 @@ class WorkShiftController extends ComponentController {
                         if (data.message) {
                             let message = data.message;
                             let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                            //DUPLICATE_RECORD_IN_OTHER_BU
                             warningMessage = warningMessage.replace("%1%", this.vari[0].WORK_SHIFT);
                             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {

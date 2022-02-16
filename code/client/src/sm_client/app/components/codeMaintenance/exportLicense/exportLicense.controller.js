@@ -1,4 +1,4 @@
-// LINT_TAG 17E3D52A46BECEF2D683545289D345A427560946E7C2F179BA1A71AEB9861099
+// LINT_TAG 20A8E9CF157D14E486623B5500593E3F31C5658679910FA1F443D6642BC92C92
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -131,6 +131,7 @@ class ExportLicenseController extends ComponentController {
                                 angular.element('#elWarningModal').modal('show');
                             } else if (data.data.message.includes("DUPLICATE")) {
                                 this.warningMessage = this.getVariMessage(data.data.message);
+                                //DUPLICATE_RECORD_IN_OTHER_BU
                                 this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].EXPORT_LICENSE);
                                 angular.element('#elWarningModal').modal('show');
                             } else {
