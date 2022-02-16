@@ -1,4 +1,4 @@
-// LINT_TAG 597EBB852C14B1C18D5F47FFD163FDBB7F3AE51641B8D4807F63B285085A7A94
+// LINT_TAG 37BC490B4FADC9CDB13EDBB4792C723B0A000558426A9B918C6138331022422D
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.ArrayList;
@@ -1127,4 +1127,26 @@ public final class EnumTypes {
             return value;
         }
     }
+
+    public static enum RECORD_ASSET_INPUT_TYPE {
+        ASSET_NUMBER ("assetNumber"),
+        ASSET_FAMILY ("assetFamily"),
+        UNDEFINED ("undefined");
+
+        private final String value;
+        private RECORD_ASSET_INPUT_TYPE(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+
+        public static RECORD_ASSET_INPUT_TYPE from(String value) {
+            return Arrays.stream(RECORD_ASSET_INPUT_TYPE.values())
+                    .filter(r -> r.getValue().equals(value))
+                    .findFirst()
+                    .orElse(null);
+        }
+    };
 }

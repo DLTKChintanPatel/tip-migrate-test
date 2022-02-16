@@ -1,4 +1,4 @@
-// LINT_TAG A006389781B559E4560254C74DD45EA5538023ACCC9BB8CD4F49A8F8D6CC8EBE
+// LINT_TAG EE3992915AB1D097944344E9D730634043216C5724958C94B5AB8BF2B9AACF98
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1075,15 +1075,17 @@ public class InspectionService {
 
         IpType ipType = inspectionDAO.getIpType( reqRec.getTypeCode(), reqRec.getTypeRev(), reqRec.getBusinessUnit() );
 
-        //traceability validation
-        String validationType = isNull(ipType.getIpTypeExt()) ? "P" : ipType.getIpTypeExt().getInvokeTraceabilityControlIp();
-        if(!"N".equals(validationType) && !req.getUserAcceptedWarnings().contains("TRACEABLE_WARNING")) {
-            String ipTraceabilityValidationErrors = validateIpTraceability(req.getSerialList(), req.getIpRec().getPartNumber(),
-                    req.getIpRec().getBusinessUnit(), validationType);
-            if (!ipTraceabilityValidationErrors.isEmpty()) {
-                response.setMessage("TRACEABLE_WARNING");
-                response.setTraceableWarningMessage(ipTraceabilityValidationErrors);
-                return response;
+        if (!req.getIsFromIpMaintainance()) {
+            //traceability validation
+            String validationType = isNull(ipType.getIpTypeExt()) ? "P" : ipType.getIpTypeExt().getInvokeTraceabilityControlIp();
+            if(!"N".equals(validationType) && !req.getUserAcceptedWarnings().contains("TRACEABLE_WARNING")) {
+                String ipTraceabilityValidationErrors = validateIpTraceability(req.getSerialList(), req.getIpRec().getPartNumber(),
+                        req.getIpRec().getBusinessUnit(), validationType);
+                if (!ipTraceabilityValidationErrors.isEmpty()) {
+                    response.setMessage("TRACEABLE_WARNING");
+                    response.setTraceableWarningMessage(ipTraceabilityValidationErrors);
+                    return response;
+                }
             }
         }
 
@@ -1330,7 +1332,11 @@ public class InspectionService {
         IpType ipType = inspectionDAO.getIpType( ipRecord.getTypeCode(), ipRecord.getTypeRev(), ipRecord.getBusinessUnit() );
         IpSetup ipSetup = inspectionDAO.getIpSetup( ipRecord.getBusinessUnit() );
 
-        String message = validateIpRecord( ipRecord, ipType, isCreate, req.getUserAcceptedWarnings() );
+        String message = "";
+
+        if (!"T".equals(req.getIsFromIpMainSerial())) {
+            message = validateIpRecord( ipRecord, ipType, isCreate, req.getUserAcceptedWarnings() );
+        }
 
         if ( message.length() == 0 ) {
 

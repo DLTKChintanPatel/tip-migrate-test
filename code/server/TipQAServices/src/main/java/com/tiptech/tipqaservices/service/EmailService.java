@@ -1,4 +1,4 @@
-// LINT_TAG FBCA1ABAE2EF6DAFBB4C2913714342AD7F33734C9048172E2A1F00D1D86C8AFC
+// LINT_TAG 26685C601457D0AA8BDD668359EDEC8BB48283EEFF77F34204D3746B64CC1E66
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -708,6 +708,10 @@ public class EmailService {
             emailRecord.setSubject(req.getEmailSubject());
         }
 
+        if(!StringHelper.isNullorEmpty(req.getEmailFrom())) {
+            emailRecord.setFromEmail(req.getEmailFrom());
+        }
+
         AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(session, req.getBusinessUnit(), "CRONS", "EMAIL", "CRONS");
         TEmailOptions emailOptions = new TEmailOptions();
         if (agentInfo != null && agentInfo.getAgentOptions() != null && agentInfo.getAgentOptions().tEmailOptions != null) {
@@ -716,7 +720,9 @@ public class EmailService {
             return false;
         }
 
-        boolean emailResult = InterfaceReportsMailDAO.sendMail(reportResponse.getAttachment(), reportResponse.getFilename(), req.getEmailTo(), req.getEmailCc(), dateUtils.getCurrentUTCDate(), emailOptions, req.getEmailBody(), agentInfo.getBusinessUnit(), req.getEmailSubject());
+        boolean emailResult = InterfaceReportsMailDAO.sendMail(reportResponse.getAttachment(), reportResponse.getFilename(),
+                req.getEmailTo(), req.getEmailCc(), dateUtils.getCurrentUTCDate(), emailOptions, req.getEmailBody(),
+                agentInfo.getBusinessUnit(), req.getEmailSubject(), req.getEmailFrom());
         emailRecord.setrStatus("D");
         emailRecord.setSentDate(today);
         emailRecord.setBothMessageText(emailResult ? "Successfully Sent" : "Message Failed");
@@ -757,6 +763,6 @@ public class EmailService {
             return false;
         }
         return  InterfaceReportsMailDAO.sendMail(reportResponse.getAttachment(), reportResponse.getFilename(), req.getEmailTo(), req.getEmailCc(),
-                dateUtils.getCurrentUTCDate(), emailOptions, req.getEmailBody(), agentInfo.getBusinessUnit(), req.getEmailSubject());
+                dateUtils.getCurrentUTCDate(), emailOptions, req.getEmailBody(), agentInfo.getBusinessUnit(), req.getEmailSubject(), null);
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 5DE5BF7CDF4678C553AE6912784F1CC12A2AA5ED7F471DC5C69EEC345E147BE
+// LINT_TAG 678F91638422D9E376AC91ECA1606CE3AC1A331D7A2F0355D39F34F9EEAFF61C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -79,6 +79,7 @@ public class SFETraceableItemDTO {
     private long planNumber;
     private long planRevision;
     private String businessUnit;
+    private long routeNumber;
 
     public SFETraceableItemDTO () {
     }
@@ -513,5 +514,13 @@ public class SFETraceableItemDTO {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public long getRouteNumber() {
+        return routeNumber;
+    }
+
+    public void setRouteNumber(long routeNumber) {
+        this.routeNumber = routeNumber;
     }
 }

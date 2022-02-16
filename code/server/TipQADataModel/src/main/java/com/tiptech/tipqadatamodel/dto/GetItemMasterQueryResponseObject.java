@@ -1,4 +1,4 @@
-// LINT_TAG A745CB8F0AEF341AB55A0E930C3B0C928E4F9EB76A685A3541BB5E84ABA0A483
+// LINT_TAG DAD7DE62243BF2740EA92F91C9584ACC5934260090912131CC8D410D5C6317C1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -141,6 +141,8 @@ public class GetItemMasterQueryResponseObject {
     private String availableForMtbfReporting;
     private Long matHandlingLifeMinutes;
     private Long matHandlingLifeWarnMinutes;
+    private String autoGenSnWorkOrder;
+    private String woSnSuffPattern;
     
      // Non db fields
      private boolean itemMakeBoolean;
@@ -304,6 +306,9 @@ public class GetItemMasterQueryResponseObject {
         this.availableForMtbfReporting = (String)queryResult[111];
         this.matHandlingLifeMinutes = (queryResult[112] != null) ? ((BigDecimal)queryResult[112]).longValue() : null;
         this.matHandlingLifeWarnMinutes = (queryResult[113] != null) ? ((BigDecimal)queryResult[113]).longValue() : null;
+        this.autoGenSnWorkOrder = (String)queryResult[114];
+        this.woSnSuffPattern = (String)queryResult[115];
+
         // non db, fixed value (for now)
         this.modelLoginId = "xxx";
     }
@@ -1239,5 +1244,21 @@ public class GetItemMasterQueryResponseObject {
 
     public void setMatHandlingLifeWarnMinutes(Long matHandlingLifeWarnMinutes) {
         this.matHandlingLifeWarnMinutes = matHandlingLifeWarnMinutes;
+    }
+
+    public String getAutoGenSnWorkOrder() {
+        return autoGenSnWorkOrder;
+    }
+
+    public void setAutoGenSnWorkOrder(String autoGenSnWorkOrder) {
+        this.autoGenSnWorkOrder = autoGenSnWorkOrder;
+    }
+
+    public String getWoSnSuffPattern() {
+        return woSnSuffPattern;
+    }
+
+    public void setWoSnSuffPattern(String woSnSuffPattern) {
+        this.woSnSuffPattern = woSnSuffPattern;
     }
 }

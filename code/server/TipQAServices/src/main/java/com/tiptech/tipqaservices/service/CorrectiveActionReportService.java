@@ -1,4 +1,4 @@
-// LINT_TAG 445DF4BE9873CDE97AD94BC208FA1629D34C7AF4B95B12C6A8226E6E7EEAC0B7
+// LINT_TAG E38CFE00EE389334A9194B46705AE972635AC71E4B6B8C1E53FB371F48EE08F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,7 +15,6 @@ import com.tiptech.tipqadatamodel.dao.CalineDDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
-import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
 import com.tiptech.tipqadatamodel.domain.CAtoNCRelationDTO;
 import com.tiptech.tipqadatamodel.domain.CaAging;
@@ -33,8 +32,6 @@ import com.tiptech.tipqadatamodel.domain.CalineD;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GVendor;
-import com.tiptech.tipqadatamodel.domain.TEmailOptions;
-import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -73,7 +70,6 @@ import com.tiptech.tipqadatamodel.dto.ProcessReportDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessReportExpandDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsResultDTO;
 import com.tiptech.tipqadatamodel.dto.UiElemRecDTO;
-import com.tiptech.tipqadatamodel.dto.VendorContactDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
@@ -100,10 +96,6 @@ import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.io.FileUtils;
-import org.apache.commons.lang3.StringUtils;
-import org.apache.commons.lang3.tuple.ImmutablePair;
-import org.apache.commons.lang3.tuple.ImmutableTriple;
-import org.apache.commons.lang3.tuple.Pair;
 import org.apache.commons.lang3.tuple.Triple;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -113,9 +105,7 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.activation.DataSource;
 import javax.imageio.ImageIO;
-import javax.mail.util.ByteArrayDataSource;
 import javax.servlet.ServletContext;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
@@ -186,9 +176,6 @@ public class CorrectiveActionReportService {
     private CaTypeDAO caTypeDAO;
 
     @Autowired
-    private InterfaceDAO interfaceDAO;
-
-    @Autowired
     private SessionFactory sessionFactory;
 
     @Autowired
@@ -201,9 +188,6 @@ public class CorrectiveActionReportService {
     private SupplierMasterDAO supplierMasterDAO;
 
     @Autowired
-    private SupplierMasterService supplierMasterService;
-
-    @Autowired
     private UiLayoutService uiLayoutService;
 
     @Autowired
@@ -211,100 +195,6 @@ public class CorrectiveActionReportService {
 
     @Autowired
     private TimeZoneConvertService timeZoneConvertService;
-
-    private <T> List<Triple<Long, ReportResponseDTO, T>> emailReport(Session session,
-                                                                     List<Triple<Long, ReportResponseDTO, T>> reports,
-                                                                     String busUnit, String reportType) {
-        List<Triple<Long, ReportResponseDTO, T>> unsent = new ArrayList<>();
-        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(session, busUnit);
-        CaProcessReportFullDTO pr = correctiveActionDAO.getCaProcessReport(session, reportType, buList);
-        List<Triple<Correct, ReportResponseDTO, T>> reportsCa = new ArrayList<>();
-        for (Triple<Long, ReportResponseDTO, T> triple : reports) {
-            Correct ca = correctiveActionDAO.getCaRecords(session, busUnit, triple.getLeft());
-            if (StringUtils.isBlank(pr.getMassEmailSelection())) {
-                unsent.add(triple);
-            } else if (!isNull(ca) && !ca.getCaSupplier().isEmpty()) {
-                reportsCa.add(ImmutableTriple.of(ca, triple.getMiddle(), triple.getRight()));
-            } else {
-                unsent.add(triple);
-            }
-        }
-        Map<Triple<String, String, String>, List<Triple<Correct, ReportResponseDTO, T>>> reportMap = new HashMap<>();
-        for (Triple<Correct, ReportResponseDTO, T> triple : reportsCa) {
-            Correct ca = triple.getLeft();
-            Triple<String, String, String> key = ImmutableTriple.of(ca.getCaSupplier(), ca.getSiteCode(),
-                    ca.getBusinessUnit());
-            List<Triple<Correct, ReportResponseDTO, T>> reportList = reportMap.get(key);
-            if (isNull(reportList)) {
-                reportList = new ArrayList<>();
-            }
-            reportList.add(triple);
-            reportMap.put(key, reportList);
-        }
-        for (Map.Entry<Triple<String, String, String>, List<Triple<Correct, ReportResponseDTO, T>>> entry :
-                reportMap.entrySet()) {
-            Triple<String, String, String> key = entry.getKey();
-            VendorContactDTO dto = supplierMasterService.getReportEmail(session, key.getLeft(), key.getMiddle(),
-                    busUnit, pr.getMassEmailSelection());
-            String toEmail = null;
-            String toUser = "";
-            if (!isNull(dto)) {
-                if ("Q".equals(pr.getMassEmailSelection())) {
-                    toEmail = dto.getContact2Email();
-                    toUser = dto.getContact2();
-                }
-                if ("R".equals(pr.getMassEmailSelection())) {
-                    toEmail = dto.getvQualEmail();
-                    toUser = StringHelper.getConcatenatedString(dto.getvQualFirst(), dto.getvQualLast());
-                }
-            }
-            if (!StringUtils.isEmpty(toEmail)) {
-                try {
-                    AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(session, key.getRight(), "CRONS", "EMAIL",
-                            "CRONS");
-                    TEmailOptions emailOptions = new TEmailOptions();
-                    if (agentInfo != null && agentInfo.getAgentOptions() != null && agentInfo.getAgentOptions().tEmailOptions != null) {
-                        emailOptions = agentInfo.getAgentOptions().tEmailOptions;
-                    }
-
-                    List<Pair<DataSource, String>> attachments = new ArrayList<>();
-                    for (Triple<Correct, ReportResponseDTO, T> triple : entry.getValue()) {
-                        ReportResponseDTO pdf = triple.getMiddle();
-                        attachments.add(
-                                ImmutablePair.of(new ByteArrayDataSource(pdf.getAttachment(), "application/pdf"),
-                                        pdf.getFilename()));
-                    }
-
-                    String body = pr.getCaHeaderMessage();
-
-                    Date today = dateUtils.getCurrentUTCDate();
-
-                    javax.mail.Session msession = NotificationService.createEmailSession(emailOptions.smtpServer,
-                            emailOptions.smtpPort == null ? "" : emailOptions.smtpPort.toString(),
-                            emailOptions.smtpUserName,
-                            !isNull(emailOptions.smtpPwd) ? emailOptions.decryptPassword(emailOptions.smtpPwd) : null,
-                            Boolean.parseBoolean(emailOptions.smtpUserAuth),
-                            Boolean.parseBoolean(emailOptions.smtpUseTLS));
-
-                    //sendMultiPart(Session session, String fromEmail, String userName, String toEmail, String
-                    // subject, String body, Date sentDate, DataSource source, String fileName)
-                    NotificationService.sendMultiPart(msession, pr.getCaHeaderFrom(), "", toEmail, toUser,
-                            pr.getCaHeaderSubject(), body, today, attachments);
-                } catch (Exception e) {
-                    e.printStackTrace();
-                    for (Triple<Correct, ReportResponseDTO, T> triple : entry.getValue()) {
-                        unsent.add(
-                                ImmutableTriple.of(triple.getLeft().getCasn(), triple.getMiddle(), triple.getRight()));
-                    }
-                }
-            } else {
-                for (Triple<Correct, ReportResponseDTO, T> triple : entry.getValue()) {
-                    unsent.add(ImmutableTriple.of(triple.getLeft().getCasn(), triple.getMiddle(), triple.getRight()));
-                }
-            }
-        }
-        return unsent;
-    }
 
     @Transactional
     public ReportResponseDTO generateCorrectiveActionReport(
@@ -315,8 +205,7 @@ public class CorrectiveActionReportService {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(session,
                 request.getCaBusinessUnit());
         //get report header dto
-        List<String> reportBusinessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(session,
-                request.getReportBusinessUnit());
+        List<String> reportBusinessUnitList = Arrays.asList(request.getReportBusinessUnit());
         CaProcessReportFullDTO reportType = correctiveActionDAO.getCaProcessReport(session, request.getReportType(),
                 reportBusinessUnitList);
         if ("T".equals(reportType.getAddPageHeader())) {
@@ -403,25 +292,7 @@ public class CorrectiveActionReportService {
             } else {
                 ReportResponseDTO responsePdf = new ReportResponseDTO();
                 reportService.exportToPdf(jasperPrint, responsePdf, "CA Process Report.pdf");
-                //mail to?
-                List<Triple<Long, ReportResponseDTO, AttachmentManager>> reports = new ArrayList<>();
-                List<Triple<Long, ReportResponseDTO, AttachmentManager>> unsent;
-
-                if (request.isUseEmail()) {
-                    long casn = request.getCasnList().get(0);
-                    reports.add(ImmutableTriple.of(casn, responsePdf, attachMgr));
-                    unsent = emailReport(session, reports, request.getCaBusinessUnit(), request.getReportType());
-                } else {
-                    unsent = reports;
-                }
-                if (!unsent.isEmpty()) {
-                    response = responsePdf;
-                } else if (request.isUseEmail()) {
-                    response.setFilename(
-                            "AllSent.pdf");    //User asked for email and email was sent to all recipients
-                } else {
-                    response = responsePdf;
-                }
+                response = responsePdf;
             }
 
         } else if (request.getReportOption().equals("allCaInCq") || request.getReportOption().equals("selectedCa")) {
@@ -437,7 +308,6 @@ public class CorrectiveActionReportService {
             File file = new File(actualfolderPath);
             if (file.mkdirs() && parentFolder.exists() && parentFolder.canWrite()) {
                 List<Triple<Long, ReportResponseDTO, AttachmentManager>> reports = new ArrayList<>();
-                List<Triple<Long, ReportResponseDTO, AttachmentManager>> unsent;
                 for (Long casn : request.getCasnList()) {
                     request.setCasn(casn);
 //                    Map<String, byte[]> attachmentsList = new HashMap<>();
@@ -449,12 +319,8 @@ public class CorrectiveActionReportService {
                             request.getCaNumber() + "_" + "CA Process Report.pdf");
                     reports.add(Triple.of(casn, responsePdf, attachMgr));
                 }
-                if (request.isUseEmail()) {
-                    unsent = emailReport(session, reports, request.getCaBusinessUnit(), request.getReportType());
-                } else {
-                    unsent = reports;
-                }
-                for (Triple<Long, ReportResponseDTO, AttachmentManager> triple : unsent) {
+
+                for (Triple<Long, ReportResponseDTO, AttachmentManager> triple : reports) {
                     ReportResponseDTO responsePdf = triple.getMiddle();
                     AttachmentManager attachMgr = triple.getRight();
                     String insideFolderName = responsePdf.getFilename().replace(".pdf", "");
@@ -493,7 +359,7 @@ public class CorrectiveActionReportService {
                     }
                 }
 
-                if (!unsent.isEmpty()) {
+                if (!reports.isEmpty()) {
                     ZipOutputStream reportZip = new ZipOutputStream(new FileOutputStream(actualfolderPath + ".zip"));
                     reportService.convertToZipIncludingSubFolders(file, reportZip, actualfolderPath);
                     reportZip.close();
@@ -508,9 +374,7 @@ public class CorrectiveActionReportService {
                         FileUtils.forceDelete(zipFile);
                     }
                 } else {
-//                    FileInputStream allSent = new FileInputStream(allSentFilePath);
-//                    response.setAttachment(allSent.readAllBytes());
-                    response.setFilename("AllSent.pdf");
+                    response.setFilename("No selection found.pdf");
                 }
             }
         } else if (request.getReportOption().equals("listOfAllCa")) {
@@ -573,8 +437,8 @@ public class CorrectiveActionReportService {
                                          CaProcessReportFullDTO reportType,
                                          AttachmentManager attachMgr) throws Exception {
         String buTimeZoneId = timeZoneConvertService.getBusinessUnitTimeZoneID();
-        List<String> businessUnitList = new ArrayList<>();
-        businessUnitList.add(request.getCaBusinessUnit());
+        // still need to check bu list for CA type that could be in MBU
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getCaBusinessUnit());
         Correct caRecord = correctiveActionDAO.getCaRecords(session, request.getCaBusinessUnit(), request.getCasn());
         caRecord = timeZoneConvertService.convertTimeZoneForCorrect(caRecord);
         CaType caType = caTypeDAO.getCaType(caRecord.getCaType(), caRecord.getTypeRev(), businessUnitList);
@@ -1497,7 +1361,12 @@ public class CorrectiveActionReportService {
 //        Reverting TEJ-1195 changes for 42834
 //        List<String> businessUnitList = new ArrayList<>();
 //        businessUnitList.add(request.getBusinessUnit());
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnitList = new ArrayList<>();
+        if(request.getQueryLbu()) {
+            businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         List<CaProcessReportFullDTO> caProcessReportList = correctiveActionDAO.getCaProcessReportList(
                 request.getCaRptType(), businessUnitList);
         response.setCaProcessReportList(caProcessReportList);
@@ -1574,7 +1443,8 @@ public class CorrectiveActionReportService {
 
     public CaLetterListResponseDTO getCaLetterList(CaLetterRequestDTO request) {
         CaLetterListResponseDTO response = new CaLetterListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnitList = new ArrayList<>();
+        businessUnitList.add(request.getBusinessUnit());
         List<CaLetterDTO> caLetterList = correctiveActionDAO.getCaLetterList(request.getConfigName(), businessUnitList);
         response.setCaLetterList(caLetterList);
         return response;
@@ -1582,10 +1452,8 @@ public class CorrectiveActionReportService {
 
     public CaLetterUpdateSaveResponseDTO updateSaveCaLetterRecord(CaLetterUpdateSaveRequestDTO request) {
         CaLetterUpdateSaveResponseDTO response = new CaLetterUpdateSaveResponseDTO();
-        List<String> businessUnits = new ArrayList<>();
-        businessUnits.add(request.getBusinessUnit());
         CaLetterDTO caLetterRecord = correctiveActionDAO.getCaLetter(request.getCaLetterRecord().getConfigName(),
-                businessUnits);
+                request.getBusinessUnit());
         CaLetter newCaLetterRecord = new CaLetter();
         if (request.isIsNew()) {
             if (!isNull(caLetterRecord)) {
@@ -1614,16 +1482,14 @@ public class CorrectiveActionReportService {
                     request.getCaLetterRecord().getCloseText(), 0L));
         }
         correctiveActionDAO.updateSaveCaLetterRecord(newCaLetterRecord, request.isIsNew());
-        caLetterRecord = correctiveActionDAO.getCaLetter(request.getCaLetterRecord().getConfigName(), businessUnits);
+        caLetterRecord = correctiveActionDAO.getCaLetter(request.getCaLetterRecord().getConfigName(), request.getBusinessUnit());
         response.setCaLetterRecord(caLetterRecord);
         return response;
     }
 
     public BaseDTO deleteCaLetterRecord(CaLetterRequestDTO request) throws Exception {
         BaseDTO response = new BaseDTO();
-        List<String> businessUnits = new ArrayList<>();
-        businessUnits.add(request.getBusinessUnit());
-        CaLetterDTO caLetterRecord = correctiveActionDAO.getCaLetter(request.getConfigName(), businessUnits);
+        CaLetterDTO caLetterRecord = correctiveActionDAO.getCaLetter(request.getConfigName(), request.getBusinessUnit());
         if (!isNull(caLetterRecord)) {
             correctiveActionDAO.deleteCaLetterRecord(caLetterRecord.getConfigName(), caLetterRecord.getBusinessUnit());
         } else {
@@ -1911,10 +1777,8 @@ public class CorrectiveActionReportService {
 
     public ReportResponseDTO fillLateLetter(String compiledReportFilePath,
                                             CaLateLetterRequestDTO request) throws Exception {
-        List<String> businessUnits = new ArrayList<>();
-        businessUnits.add(request.getBusinessUnit());
         CaLetterDTO caLetter = correctiveActionDAO.getCaLetter(request.isActionLetter() ? "LTACTION" : "LTRESPONSE",
-                businessUnits);
+                request.getBusinessUnit());
 
         if (caLetter == null) {
             ReportResponseDTO response = new ReportResponseDTO();

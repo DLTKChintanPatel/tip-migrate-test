@@ -121,7 +121,7 @@
 				<reportElement x="51" y="104" width="149" height="19" isRemoveLineWhenBlank="true" uuid="3a2a50a1-ab13-4b8c-95fe-bfd2d83e2eb0">
 					<printWhenExpression><![CDATA[new Boolean($P{printBarcode})]]></printWhenExpression>
 				</reportElement>
-				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="3of9" drawText="true" checksumRequired="false">
+				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code128" drawText="true" checksumRequired="false">
 					<jr:codeExpression><![CDATA[$F{beginningSn}]]></jr:codeExpression>
 				</jr:barbecue>
 			</componentElement>

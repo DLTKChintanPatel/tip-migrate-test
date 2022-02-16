@@ -1,4 +1,4 @@
-// LINT_TAG 592D17C003CD6DB4D639364301DF2C5067E364BACEFA12B86B867719D99CFE7D
+// LINT_TAG 79808ED7D64154D042EDDE576196022ED3D416DD88381CE4293495E8AAD37C59
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -476,7 +476,10 @@ public final class StringHelper {
     public static String nullSafeTrim(String str) {
         return str == null ? null: str.trim();
     }
-    
+
+    /** @deprecated
+     * In jasper report now we use Code128 type for barcode.
+     */
     public static String strToExt39(String inStr) {
         StringBuilder sb = new StringBuilder(64);
         if (ext39Map.isEmpty()) {

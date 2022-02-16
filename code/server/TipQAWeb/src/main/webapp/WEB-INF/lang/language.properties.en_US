@@ -9028,7 +9028,6 @@ WORK_ORDER_SN_ASSIGN=Work Order SN Assign
 PREVIOUSLY_ENTERED_CRITERIA=Previously Entered Criteria
 SELECT_NEW_CA_FROM_RISK=Would you like to select a different CA Type based on this Risk Assessment?
 MATERIAL_ALLOCATION=Material Allocation
-DUPLICATE_PLAN_EXISTS_WITH_PART_NUMBER_PART_REVISION_ALTERNATE_AND_MRP_REVISION=Duplicate plan %planNumber% exists with Part Number\: %partNumber%, Part Revision %partRevision%, Alternate %alternate% and MRP Revision\: %mrpRouteRev%
 CRIT_RMRK_HEADER_TO_NC=Criteria Remarks
 APPLIES_TO_GT=Applies to GT
 THIS_DOCUMENT_CANNOT_BE_CLOSED_AS_RSKP_DOCUMENT_COMPLETE_IS_NOT_CHECKED=This Document cannot be closed as RSKP Document Complete is not checked
@@ -11323,7 +11322,11 @@ HOST_MATERIAL_TRACEABLE = Traceable
 A_LOT_CODE_IS_REQUIRED_TO_BE_ENTERED = A Lot Code is required to be entered
 AN_INVENTORY_NUMBER_IS_REQUIRED_TO_BE_ENTERED = An Inventory Item Number is required to be entered
 A_SERIAL_NUMBER_IS_REQUIRED_TO_BE_ENTERED = A Serial Number is required to be entered
-
-
-
-
+AUTO_ASSIGN_USING_WORK_ORDER_NUMBER=Auto-Assign Using Work Order Number
+AUTO_ASSIGN_SERIAL_NUMBERS_AS_WORK_ORDER_NUMBER=Auto-Assign Serial Number(s) as Work Order Number
+DASH_NUMBER_SUFFIX_PATTERN_FOR_QUANTITY=Dash Number Suffix Pattern For Quantity >1
+ENTER_VALID_WO_DASH_NUMBER=Please enter a Dash Number Suffix Pattern For Quantity >1 following standard SN Pattern formatting that include at least 3 ### characters
+STANDARD_TOOL_NUMBER_WITH_PARENTHESIS = (Standard) Asset Number
+PROJECT_NOT_ASSOCIATED_WTIH_CONTRACT = Project is not Associated with the existing Contract. Do you wish to clear the Contract?
+PLEASE_ENTER_A_NUMERIC_VALUE_IN_THE_ROUTING_NUMBER_FIELD_BEFORE_CONTINUING = Please enter a numeric value in the Routing Number field before continuing.
+DUPLICATE_PLAN_EXISTS_WITH_PART_NUMBER_PART_REVISION_ALTERNATE_MRP_REVISION_AND_ROUTE_NUMBER = Duplicate plan %planNumber% exists with Part Number\: %partNumber%, Part Revision %partRevision%, Alternate %alternate%, MRP Revision\: %mrpRouteRev% and Routing Number\: %routeNumber%

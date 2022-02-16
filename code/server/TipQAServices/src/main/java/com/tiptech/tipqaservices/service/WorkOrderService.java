@@ -1,4 +1,4 @@
-// LINT_TAG F73BCB34C1892432079FB90CB3BF731296ED834B8D26D8645C2AA802A0FCF008
+// LINT_TAG 9EEEFCA31B75929743C1A2E06C297C73E0EA7A515F3D5B21B087E9E6E29F233C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -728,7 +728,10 @@ public class WorkOrderService {
     public SaveWorkOrderResponseDTO saveOrUpdateWorkOrderData(SaveWorkOrderDataRequestDTO request) throws Exception, Throwable {
         SaveWorkOrderResponseDTO response = new SaveWorkOrderResponseDTO();
         GWorkOrders workOrderNew = request.getWorkOrderRecord();
-
+        if(workOrderNew.getRouteNumber() < 1) { 
+            response.setMessage("PLEASE_ENTER_A_NUMERIC_VALUE_IN_THE_ROUTING_NUMBER_FIELD_BEFORE_CONTINUING");
+            return response;
+        }
         //Sending workOrderRevision = -1 from Work Instruction screen so that
         //Work order can be update by latest revision
         if(workOrderNew.getWorkOrderRevision() < 0) {
@@ -902,6 +905,7 @@ public class WorkOrderService {
                             request.getWorkOrderRecord().getPartRevision(), 
                             request.getWorkOrderRecord().getAlternate(), 
                             request.getWorkOrderRecord().getMrpRouteRev(), 
+                            request.getWorkOrderRecord().getRouteNumber(), 
                             businessUnits);
                     if (woManufacturingList.isEmpty()) {
                         response.setWorkOrderManufacturingPlan(new WorkOrderManufacturingDTO("AN_APPROVED_MANUFACTURING_PLAN_REQUIRED_BY_THE_PART_NUMBER_CANNOT_BE_FOUND"));
@@ -1395,6 +1399,7 @@ public class WorkOrderService {
         } else {
             reportName = "Traveler Report.pdf";
         }
+        reportName = reportService.removeSpecialCharacters(reportName);
         reportService.exportToPdf(reportList, response, reportName);
         return response;
     }
@@ -2591,6 +2596,7 @@ public class WorkOrderService {
                 req.getPartRevision(),
                 req.getAlternate(),
                 req.getMrpRouteRev(),
+                req.getRouteNumber(),
                 businessUnits
         );
 

@@ -1,4 +1,4 @@
-// LINT_TAG 34B156D68963321051426B5E238AAA19F1CFE5F954B34914F385212F608C0812
+// LINT_TAG F4C148D3E1C034E546151A0A545EEA1E54126E10B884AB5CE9148AB0631819DC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -903,7 +903,7 @@ public class BusinessUnitHelperDAO {
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.executeUpdate();
         
-        query.setParameter("CONFIG_NAME", "DEFAULT");
+        query.setParameter("CONFIG_NAME", "LTACTION");
         query.setParameter("INTRO_MTSN", new Long(0));
         query.setParameter("CLOSE_MTSN", new Long(0));
         query.setParameter("BUSINESS_UNIT", businessUnit);
@@ -953,7 +953,8 @@ public class BusinessUnitHelperDAO {
             {"DELTEK", "V7.0"}, {"DELTEK", "V7.1"}, 
             {"DELTEK", "V7.1.1.42"}, {"DELTEK", "V8.0"},
             {"SAP", "S/4 HANA - 1909 Cloud"}, {"SAP", "ECC6.0-EhP7"},
-            {"MSDAX", "R2CU7"}            
+            {"D365", "Finance & Operations"},
+            {"MSDAX", "R2CU7"}
         };
                 
         sb.append("INSERT INTO G_HOST_INFO (MRP_TYPE, MRP_VERSION, BUSINESS_UNIT) \n" +
