@@ -1,4 +1,4 @@
-// LINT_TAG 6879C886A0B487DCF2FD44DD1415AF3A85EE689A27DE985B59CCC1DE64A016EB
+// LINT_TAG 1D74FEFE7C96C2DFCF2E5A3D46B7287164FBA609E88B6500F96037173CCB75BB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3697,53 +3697,74 @@ public class CommonCodeMaintService {
 
     public GtCategoryResponseDTO saveOrUpdateAssetCategory(GtCategoryRequestDTO req) throws Exception {
         GtCategoryResponseDTO response = new GtCategoryResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
-        List<GtCategory> gtCategoryList = gtCategoryDAO.duplicateAssetCategory(req.getCategory(), businessUnits);
 
-        if(!gtCategoryList.isEmpty() && req.isIsNew()) {
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            response.setMessage("DUPLICATE_CATEGORY_CODE");
-        } else {
-            GtCategory gtCategory;
-            if(req.isIsNew()) {
-                gtCategory = new GtCategory(0, req.getCategory().trim(), req.getCategoryDesc().trim(),
-                        req.getStatus().trim(), req.getBusinessUnit().trim());
-                gtCategory.setDateRevised(dateUtils.getCurrentUTCDate());
-                gtCategory.setRevisedBy(userInfo.getLoginId());
-                gtCategoryDAO.saveOrUpdateAssetCategory(gtCategory, req.isIsNew());
-            } else {
-                gtCategory = gtCategoryList.get(0);
-                gtCategory.setCategoryDesc(req.getCategoryDesc());
-                gtCategory.setDateRevised(dateUtils.getCurrentUTCDate());
-                gtCategory.setRevisedBy(userInfo.getLoginId());
-                gtCategoryDAO.saveOrUpdateAssetCategory(gtCategory, req.isIsNew());
+        if (req.isIsNew()) {
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
+                    GtCategory.class,
+                    "category",
+                    req.getCategory(),
+                    req.getBusinessUnit(),
+                    req.isIsNew(),
+                    false
+            );
+
+            if (duplicateMessage != null) {
+                response.setMessage(duplicateMessage);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
             }
-            response.setBusinessUnit(gtCategory.getBusinessUnit());
-            response.setStatus(gtCategory.getRStatus());
-            response.setCategory(gtCategory.getCategory());
-            response.setCategoryDesc(gtCategory.getCategoryDesc());
-            response.setRevisedBy(gtCategory.getRevisedBy());
-            response.setDateRevised(gtCategory.getDateRevised());
         }
+
+        GtCategory gtCategory;
+        if(req.isIsNew()) {
+            gtCategory = new GtCategory(0, req.getCategory().trim(), req.getCategoryDesc().trim(),
+                    req.getStatus().trim(), req.getBusinessUnit().trim());
+            gtCategory.setDateRevised(dateUtils.getCurrentUTCDate());
+            gtCategory.setRevisedBy(userInfo.getLoginId());
+            gtCategoryDAO.saveOrUpdateAssetCategory(gtCategory, req.isIsNew());
+        } else {
+            gtCategory = gtCategoryDAO.getCategory(req.getCategory(), req.getBusinessUnit());
+            gtCategory.setCategoryDesc(req.getCategoryDesc());
+            gtCategory.setDateRevised(dateUtils.getCurrentUTCDate());
+            gtCategory.setRevisedBy(userInfo.getLoginId());
+            gtCategoryDAO.saveOrUpdateAssetCategory(gtCategory, req.isIsNew());
+        }
+        response.setBusinessUnit(gtCategory.getBusinessUnit());
+        response.setStatus(gtCategory.getRStatus());
+        response.setCategory(gtCategory.getCategory());
+        response.setCategoryDesc(gtCategory.getCategoryDesc());
+        response.setRevisedBy(gtCategory.getRevisedBy());
+        response.setDateRevised(gtCategory.getDateRevised());
+        
         return response;
     }
 
     public GtCategoryResponseDTO deleteOrReActivateAssetCategory(GtCategoryRequestDTO req) throws Exception {
         GtCategoryResponseDTO response = new GtCategoryResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        GtCategory gtCategory = null;
-        if("I".equals(req.getStatus())) {
-            gtCategory = gtCategoryDAO.getAssetCategory(req.getCategory(), "A", businessUnits);
-        } else if("A".equals(req.getStatus())) {
-            gtCategory = gtCategoryDAO.getAssetCategory(req.getCategory(), "I", businessUnits);
+        
+        if ("A".equals(req.getStatus())) {
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
+                    GtCategory.class,
+                    "category",
+                    req.getCategory(),
+                    req.getBusinessUnit(),
+                    false,
+                    true
+            );
+
+            if (duplicateMessage != null) {
+                response.setMessage(duplicateMessage);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
         }
 
+        GtCategory gtCategory = gtCategoryDAO.getCategory(req.getCategory(), req.getBusinessUnit());
         if(gtCategory != null) {
             gtCategory.setDateRevised(dateUtils.getCurrentUTCDate());
             gtCategory.setRevisedBy(userInfo.getLoginId());
             gtCategory.setRStatus(req.getStatus());
             gtCategoryDAO.saveOrUpdateAssetCategory(gtCategory, false);
-        } else {
         }
         return response;
     }
