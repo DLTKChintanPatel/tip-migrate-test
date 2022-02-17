@@ -1,4 +1,4 @@
-// LINT_TAG 215853D01373963BD5E9736CEDCDFD1C7D816FF899EC181EA4366908EE9AE0A7
+// LINT_TAG 523D7863120C72B9F363FA8D49FD8A7A7D87A3638A757E2367B3A3DBD098BDF1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4443,7 +4443,7 @@ public class ComplaintHandlingService {
         ChTypeToProgramListResponseDTO response = new ChTypeToProgramListResponseDTO();
         List<ChTypeToProgramCode> chTypeToProgramList = request.getChTypeToProgramList();
         String businessUnit = request.getBusinessUnit();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
 
         List<String> programCodeList = chTypeToProgramList
                 .stream()
