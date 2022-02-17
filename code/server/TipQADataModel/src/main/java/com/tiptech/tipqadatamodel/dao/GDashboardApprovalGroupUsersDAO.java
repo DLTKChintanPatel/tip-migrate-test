@@ -1,4 +1,4 @@
-// LINT_TAG 77F820A2B4A9607EA3EA602B9A54A4779BF4D722C0EECA4038A309FB9172DF3D
+// LINT_TAG B121571198D0F9B302302260931F6D4E970F2F7CFBA8D0BB4772EBA79B50C72
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -1068,11 +1068,17 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
         sql.append(" 	goe.OPERATION_CODE = gwoos.OPERATION_CODE \n");
         sql.append(" 	AND goe.BUSINESS_UNIT IN (:businessUnitList) \n");
         sql.append(" 	AND goe.REVISION = gwoos.OPCODE_REVISION \n");
+        sql.append(" INNER JOIN G_WORK_ORDERS gwo ON \n");
+        sql.append(" 	gwo.WORK_ORDER = gwoos.WORK_ORDER \n");
+        sql.append(" 	AND gwo.BUSINESS_UNIT = :businessUnit \n");
+        sql.append(" 	AND gwo.ROUTE_REV = gwoos.ROUTE_REV \n");
         sql.append(" WHERE \n");
         sql.append(" 	goe.INSPECT_EMAIL_TEMPLT IS NOT NULL \n");
         sql.append(" 	AND goe.INSPECT_APPROVAL_GRP IN (:approvalGroupList) \n");
         sql.append(" 	AND gwoos.OPERATION_STATUS <> 'C' \n");
         sql.append(" 	AND gwoos.BUSINESS_UNIT = :businessUnit \n");
+        sql.append(" 	AND gwoos.R_STATUS = 'A' \n");
+        sql.append(" 	AND gwo.R_STATUS = 'A' \n");
         sql.append(" GROUP BY \n");
         sql.append(" 	gwoos.BUSINESS_UNIT, goe.INSPECT_APPROVAL_GRP \n");
 
@@ -1098,18 +1104,43 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
         sql.append(" 	goe.OPERATION_CODE = gwoos.OPERATION_CODE \n");
         sql.append(" 	AND goe.BUSINESS_UNIT IN (:businessUnitList) \n");
         sql.append(" 	AND goe.REVISION = gwoos.OPCODE_REVISION \n");
-        sql.append(" LEFT JOIN SFE_WITNESS_TRANS swt ON \n");
-        sql.append(" 	gwoos.WORK_ORDER = swt.WORK_ORDER \n");
-        sql.append(" 	AND gwoos.BUSINESS_UNIT= swt.BUSINESS_UNIT \n");
-        sql.append(" 	AND gwoos.OPERATION_CODE= swt.OPERATION_CODE \n");
-        sql.append(" 	AND gwoos.STEP_ORDER= swt.STEP_ORDER \n");
-        sql.append(" 	AND gwoos.STEP_ORDER_SUB= swt.STEP_ORDER_SUB \n");
+        sql.append(" INNER JOIN G_WORK_ORDERS gwo ON \n");
+        sql.append("    gwo.WORK_ORDER = gwoos.WORK_ORDER \n");
+        sql.append("    AND gwo.BUSINESS_UNIT = gwoos.BUSINESS_UNIT \n");
+        sql.append("    AND gwo.ROUTE_REV = gwoos.ROUTE_REV \n");
+        sql.append(" LEFT JOIN ( \n");
+        sql.append("    SELECT \n");
+        sql.append("        WORK_ORDER, \n");
+        sql.append("        OPERATION_CODE, \n");
+        sql.append("        STEP_ORDER, \n");
+        sql.append("        STEP_ORDER_SUB, \n");
+        sql.append("        BUSINESS_UNIT, \n");
+        sql.append("        SUM(QUANTITY) SUM_QUANTITY \n");
+        sql.append("    FROM \n");
+        sql.append("        SFE_WITNESS_TRANS \n");
+        sql.append("    WHERE \n");
+        sql.append("        BUSINESS_UNIT = :businessUnit \n");
+        sql.append("    GROUP BY \n");
+        sql.append("        WORK_ORDER, \n");
+        sql.append("        OPERATION_CODE, \n");
+        sql.append("        STEP_ORDER, \n");
+        sql.append("        STEP_ORDER_SUB, \n");
+        sql.append("        BUSINESS_UNIT \n");
+        sql.append("    ) c ON \n");
+        sql.append(" c.WORK_ORDER = gwoos.WORK_ORDER \n");
+        sql.append(" AND c.BUSINESS_UNIT  = gwoos.BUSINESS_UNIT  \n");
+        sql.append(" AND c.OPERATION_CODE   = gwoos.OPERATION_CODE   \n");
+        sql.append(" AND c.STEP_ORDER   = gwoos.STEP_ORDER   \n");
+        sql.append(" AND c.STEP_ORDER_SUB  = gwoos.STEP_ORDER_SUB  \n");
         sql.append(" WHERE \n");
         sql.append(" 	goe.REQ_SFE_WITNESS <> 'N' \n");
         sql.append(" 	AND goe.APPROVAL_GROUP IN (:approvalGroupList) \n");
         sql.append(" 	AND gwoos.OPERATION_STATUS = 'S' \n");
         sql.append(" 	AND gwoos.BUSINESS_UNIT = :businessUnit \n");
-        sql.append(" 	AND swt.WHO_WITNESSED IS NULL \n");
+        sql.append(" 	AND gwoos.R_STATUS = 'A' \n");
+        sql.append(" 	AND gwo.R_STATUS = 'A' \n");
+        sql.append(" 	AND (gwo.ORDER_QTY > c.SUM_QUANTITY \n");
+        sql.append("         OR c.SUM_QUANTITY IS NULL) \n");
         sql.append(" GROUP BY \n");
         sql.append(" 	gwoos.BUSINESS_UNIT, goe.APPROVAL_GROUP \n");
 

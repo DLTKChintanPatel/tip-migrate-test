@@ -1,4 +1,4 @@
-// LINT_TAG C10940BFAC99C820EF90ABB18D10F8BA23FABCCBB6C6292BE0C3B009FE014D1E
+// LINT_TAG 59D64FEF8ECB90F0C1553AE5D50823AAC095FBA62B8123806840830113048337
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -798,22 +798,25 @@ public class GDashboardAssignedUsersDAO extends GDashboardDAO {
         sql.append("SELECT ai.BUSINESS_UNIT, ai.ASSIGNED_TO, COUNT(1) AS TOTCNT \n");
         sql.append("FROM ACTION_ITEM ai \n");
         sql.append("INNER JOIN (\n");
-        sql.append("    SELECT ACTION_ITEM_NUMBER, \n");
+        sql.append("    SELECT WORK_ORDER, \n");
+        sql.append("    ACTION_ITEM_NUMBER, \n");
         sql.append("    BUSINESS_UNIT, \n");
         sql.append("    MAX(REVISION) REVISION\n");
         sql.append("    FROM ACTION_ITEM \n");
         sql.append("    GROUP BY  \n");
+        sql.append("       WORK_ORDER,\n");
         sql.append("       ACTION_ITEM_NUMBER,\n");
         sql.append("          BUSINESS_UNIT \n");
         sql.append("    ) ai2\n");
         sql.append("    ON ai2.ACTION_ITEM_NUMBER = ai.ACTION_ITEM_NUMBER \n");
         sql.append("    AND ai2.BUSINESS_UNIT = ai.BUSINESS_UNIT \n");
         sql.append("    AND ai2.REVISION = ai.REVISION ");
+        sql.append(" INNER JOIN G_WORK_ORDERS gwo ON \n");
+        sql.append(" 	gwo.WORK_ORDER = ai.WORK_ORDER \n");
+        sql.append(" 	AND gwo.BUSINESS_UNIT = ai.BUSINESS_UNIT \n");
         sql.append("WHERE ai.R_STATUS = 'A'\n");
+        sql.append("AND gwo.R_STATUS = 'A'\n");
         sql.append("AND ai.STATUS <> 'CLS'\n");
-        sql.append("AND ai.REVISION = (SELECT MAX(ai2.REVISION) \n");
-        sql.append("FROM ACTION_ITEM ai2 \n");
-        sql.append("WHERE ai2.ACTION_ITEM_NUMBER = ai.ACTION_ITEM_NUMBER)\n");
         sql.append("AND ai.ASSIGNED_TO ");
 
         if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {

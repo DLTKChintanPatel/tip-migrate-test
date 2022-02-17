@@ -1,4 +1,4 @@
-// LINT_TAG 81D19CB8F87670EF242EBA0FD52865B220FDD0CB16C76CDFC851799C073C24A5
+// LINT_TAG BEAE4F450A63C3BB87DF8DFD7490EF1D9BF55278338E45F00DFAA27FE0FDC9D7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -378,11 +378,11 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append(" 	AND b.BUSINESS_UNIT = a.BUSINESS_UNIT \n");
         sb.append(" 	AND b.REVISION = a.REVISION \n");
         sb.append(" ) ai ON \n");
-        sb.append(" ai.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER \n");
-        sb.append(" AND ai.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE \n");
-        sb.append(" AND ai.STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER \n");
-        sb.append(" AND ai.STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB \n");
-        sb.append(" AND ai.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT \n");
+        sb.append(" ai.WORK_ORDER = gwoos.WORK_ORDER \n");
+        sb.append(" AND ai.OPERATION_CODE = gwoos.OPERATION_CODE \n");
+        sb.append(" AND ai.STEP_ORDER = gwoos.STEP_ORDER \n");
+        sb.append(" AND ai.STEP_ORDER_SUB = gwoos.STEP_ORDER_SUB \n");
+        sb.append(" AND ai.BUSINESS_UNIT = gwoos.BUSINESS_UNIT \n");
     }
 
     private void addSfeWorkOrderDashboardConditionsForActionItem(StringBuilder sb) {
@@ -398,13 +398,30 @@ public class ShopFloorDAO extends BaseDAO {
         sql.append(" 	goe.OPERATION_CODE = gwoos.OPERATION_CODE \n");
         sql.append(" 	AND goe.BUSINESS_UNIT IN (:buList) \n");
         sql.append(" 	AND goe.REVISION = gwoos.OPCODE_REVISION \n");
-        sql.append(" LEFT JOIN SFE_WITNESS_TRANS swt ON \n");
-        sql.append(" 	gwoos.WORK_ORDER = swt.WORK_ORDER \n");
-        sql.append(" 	AND gwoos.BUSINESS_UNIT= swt.BUSINESS_UNIT \n");
-        sql.append(" 	AND gwoos.OPERATION_CODE= swt.OPERATION_CODE \n");
-        sql.append(" 	AND gwoos.STEP_ORDER= swt.STEP_ORDER \n");
-        sql.append(" 	AND gwoos.STEP_ORDER_SUB= swt.STEP_ORDER_SUB \n");
-
+        sql.append(" LEFT JOIN ( \n");
+        sql.append("    SELECT \n");
+        sql.append("        WORK_ORDER, \n");
+        sql.append("        OPERATION_CODE, \n");
+        sql.append("        STEP_ORDER, \n");
+        sql.append("        STEP_ORDER_SUB, \n");
+        sql.append("        BUSINESS_UNIT, \n");
+        sql.append("        SUM(QUANTITY) SUM_QUANTITY \n");
+        sql.append("    FROM \n");
+        sql.append("        SFE_WITNESS_TRANS \n");
+        sql.append("    WHERE \n");
+        sql.append("        BUSINESS_UNIT = :businessUnit \n");
+        sql.append("    GROUP BY \n");
+        sql.append("        WORK_ORDER, \n");
+        sql.append("        OPERATION_CODE, \n");
+        sql.append("        STEP_ORDER, \n");
+        sql.append("        STEP_ORDER_SUB, \n");
+        sql.append("        BUSINESS_UNIT \n");
+        sql.append("    ) c ON \n");
+        sql.append(" c.WORK_ORDER = gwoos.WORK_ORDER \n");
+        sql.append(" AND c.BUSINESS_UNIT  = gwoos.BUSINESS_UNIT  \n");
+        sql.append(" AND c.OPERATION_CODE   = gwoos.OPERATION_CODE   \n");
+        sql.append(" AND c.STEP_ORDER   = gwoos.STEP_ORDER   \n");
+        sql.append(" AND c.STEP_ORDER_SUB  = gwoos.STEP_ORDER_SUB  \n");
     }
 
     private void addSfeWorkOrderDashboardConditionsForWitness(StringBuilder sql) {
@@ -412,7 +429,9 @@ public class ShopFloorDAO extends BaseDAO {
         sql.append(" 	AND goe.APPROVAL_GROUP = :approvalGroup \n");
         sql.append(" 	AND gwoos.OPERATION_STATUS = 'S' \n");
         sql.append(" 	AND gwoos.BUSINESS_UNIT = :businessUnit \n");
-        sql.append(" 	AND swt.WHO_WITNESSED IS NULL \n");
+        sql.append(" 	AND gwoos.R_STATUS = 'A' \n");
+        sql.append(" 	AND (G_WORK_ORDERS.ORDER_QTY > c.SUM_QUANTITY \n");
+        sql.append("         OR c.SUM_QUANTITY IS NULL) \n");
     }
 
     private void setCommonWorkOrderQueryParameters(NativeQuery query, String loginId, List<String> businessUnitList, String customer,
