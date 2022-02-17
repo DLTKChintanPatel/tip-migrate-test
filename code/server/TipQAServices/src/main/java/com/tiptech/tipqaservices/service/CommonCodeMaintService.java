@@ -1,4 +1,4 @@
-// LINT_TAG D5095D21738905D8A91338FC77B8396D6D658D91A52A075871544A2CD05DA041
+// LINT_TAG 43C17CCF31D340CBF864D9ABB1ECAEA017595530413061D1A6E324AC3C419996
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2356,14 +2356,26 @@ public class CommonCodeMaintService {
 
     public WorkCenterUpdateResponseDTO updateSaveWorkCenter(WorkCenterUpdateRequestDTO request) throws Exception {
         WorkCenterUpdateResponseDTO response = new WorkCenterUpdateResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        GWorkCenter workCenter = workCenterDAO.getWorkCenterRecord(request.getWorkRecord().getWorkCenter(), businessUnits);
-        if(workCenter != null && request.isIsNew() == true) {
-            response.setMessage("DUPLICATE_WORK_CENTER");
-        } else {
-            workCenterDAO.updateSaveWorkCenter(request.getWorkRecord(), request.isIsNew());
-            response.setWorkRecord(workCenterDAO.getWorkCenterRecord(request.getWorkRecord().getWorkCenter(), businessUnits));
+
+        if (request.isIsNew() || request.isReactivating()) {
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
+                    GWorkCenter.class,
+                    "workCenter",
+                    request.getWorkRecord().getWorkCenter(),
+                    request.getBusinessUnit(),
+                    request.isIsNew(),
+                    request.isReactivating()
+            );
+
+            if (duplicateMessage != null) {
+                response.setMessage(duplicateMessage);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
         }
+        
+        workCenterDAO.updateSaveWorkCenter(request.getWorkRecord(), request.isIsNew());
+        response.setWorkRecord(workCenterDAO.getWorkCenterRecord(request.getWorkRecord().getWorkCenter(), request.getBusinessUnit()));
         return response;
     }
 
