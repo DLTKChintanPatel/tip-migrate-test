@@ -1,4 +1,4 @@
-// LINT_TAG ABDE529D74E9B320EE9FF1D1ADD9307DED90276F6B4B05D97C66CB77E8E93DBD
+// LINT_TAG 23B667A4F160FC0FFCF462CBE8817E889124DB2EBAC7BC7DB56528B26DE2D37E
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -990,7 +990,52 @@ class IpInspectInspectController extends IpInspectController {
         // plist.push(p);
         p = this.duplicateSnCheckValidation( this );
         plist.push(p);
+        p = this.validatePassFailQty(rows);
+        plist.push(p);
         return Promise.all(plist);
+    }
+
+    validatePassFailQty(rows) {
+        if (rows) {
+            // reference: RI validateCriteria logic in server
+            const criteriaGroup = lodash.groupBy(rows, (criteria) => lodash.join([ criteria.critSN, criteria.originatingBusinessUnit, criteria.critCode ], '#'));
+            const ipInspectInspectWarningData = lodash
+                .values(criteriaGroup)
+                .filter(sameCriteriaRows => this.doesCriteriaListExceedLotQty(sameCriteriaRows))
+                .map(sameCriteriaRows => sameCriteriaRows[0].critCode);
+            if (ipInspectInspectWarningData.length) {
+                const message = this.getVariMessage("PASS_FAIL_QTY_GREATER_THAN_LOT_QTY").replace("%1%", ipInspectInspectWarningData);
+                return Promise.reject(message);
+            }
+        }
+        return Promise.resolve();
+    }
+
+    doesCriteriaListExceedLotQty(criteriaList) {
+        if (criteriaList && criteriaList.length) {
+            const firstCriteria = criteriaList[0];
+            let numberRowsPerPiece = lodash.get(firstCriteria, "numberRowsPerPiece", 1);
+            if (numberRowsPerPiece < 0) {
+                numberRowsPerPiece = 1;
+            }
+            const lotQty = numberRowsPerPiece * lodash.get(this, "inspectionData.ipRec.lotQty", 0);
+            const totalQty = criteriaList
+                .filter(criteria => criteria.critType != 'X')
+                .map(criteria => this.getTotalQtyOfCriteriaRow(criteria))
+                .reduce((total, current) => total + current, 0);
+
+            return firstCriteria.critType != 'X' && totalQty > lotQty;
+        }
+        return false;
+    }
+
+    getTotalQtyOfCriteriaRow(criteria) {
+        if (criteria && this.countResultRows(criteria.pk) == 1) {
+            return lodash.get(criteria, "passQty", 0) + lodash.get(criteria, "failQty", 0);
+        }
+        // followed logic in validateCriteriaList for RI
+        // if fail then increase fail qty otherwise increase passQty, to sum up always increase total qty by 1
+        return 1;
     }
 
     forceDefectValidation (self, rows) {
