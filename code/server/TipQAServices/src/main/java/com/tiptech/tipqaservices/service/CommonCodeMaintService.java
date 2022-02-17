@@ -1,4 +1,4 @@
-// LINT_TAG 56E3E967B45B20E333B8BCE26F44533D42064FE14826E8F7C82DBEBE200D1133
+// LINT_TAG F722E8CC234319199D0EF4DB0AE74DD10F72D94A612B698F92A8211F03C222B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1187,6 +1187,9 @@ public class CommonCodeMaintService {
 
     @Autowired
     private GApprovalGroupsDAO gApprovalGroupsDAO;
+    
+    @Autowired
+    private CodeMaintenanceUtilDAO codeMaintenanceUtilDAO;
 
     @Transactional
     public GtPwadminResponseDTO getGtPwadmin(GtPwadminRequestDTO req) throws Exception {
@@ -2462,31 +2465,46 @@ public class CommonCodeMaintService {
         return response;
     }
 
+    @Transactional
     public PartGroupUpdateResponseDTO updateSavePartGroup(PartGroupUpdateRequestDTO request) throws Exception {
         PartGroupUpdateResponseDTO response = new PartGroupUpdateResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        List<GPartGroup> partGroups = gPartGroupDAO.getPartGroupForSaveOrUpdate(businessUnits, request.getPartGroupRecord().getPartGroup());
-        if(!partGroups.isEmpty() && request.isIsNew() == true) {
-            response.setMessage("DUPLICATE_PART_GROUP");
-        } else {
-            GPartGroup updatedGPartGroup;
-            if(!partGroups.isEmpty()) {
-                updatedGPartGroup = partGroups.stream().filter(item -> item.getBusinessUnit().equals(request.getBusinessUnit()))
-                        .collect(Collectors.toList())
-                        .get(0);
-            } else {
-                updatedGPartGroup = new GPartGroup();
-                updatedGPartGroup.setGPartGroupPk(request.getPartGroupRecord().getGPartGroupPk());
-                updatedGPartGroup.setPartGroup(request.getPartGroupRecord().getPartGroup());
+        
+        if (request.isIsNew() || request.isReactivating()) {
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
+                    GPartGroup.class,
+                    "partGroup",
+                    request.getPartGroupRecord().getPartGroup(),
+                    request.getBusinessUnit(),
+                    request.isIsNew(),
+                    request.isReactivating()
+            );
+
+            if (duplicateMessage != null) {
+                response.setMessage(duplicateMessage);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
             }
-            updatedGPartGroup.setPartGroupDesc(request.getPartGroupRecord().getPartGroupDesc());
-            updatedGPartGroup.setRStatus(request.getPartGroupRecord().getRStatus());
-            updatedGPartGroup.setBusinessUnit(request.getPartGroupRecord().getBusinessUnit());
-            updatedGPartGroup.setRevisedBy(userInfo.getLoginId());
-            updatedGPartGroup.setDateRevised(dateUtils.getCurrentUTCDate());
-            gPartGroupDAO.updateSaveGPartGroup(updatedGPartGroup, request.isIsNew());
-            response.setPartGroup(gPartGroupDAO.getPartGroupAsDTO(request.getPartGroupRecord().getPartGroup(), Arrays.asList(request.getBusinessUnit())));
         }
+        GPartGroup updatedGPartGroup = codeMaintenanceUtilDAO.querySingleCode(
+                GPartGroup.class,
+                "partGroup",
+                request.getPartGroupRecord().getPartGroup(),
+                request.getBusinessUnit()
+        );
+        
+        if(updatedGPartGroup == null) {
+            updatedGPartGroup = new GPartGroup();
+            updatedGPartGroup.setGPartGroupPk(request.getPartGroupRecord().getGPartGroupPk());
+            updatedGPartGroup.setPartGroup(request.getPartGroupRecord().getPartGroup());
+        }
+        updatedGPartGroup.setPartGroupDesc(request.getPartGroupRecord().getPartGroupDesc());
+        updatedGPartGroup.setRStatus(request.getPartGroupRecord().getRStatus());
+        updatedGPartGroup.setBusinessUnit(request.getPartGroupRecord().getBusinessUnit());
+        updatedGPartGroup.setRevisedBy(userInfo.getLoginId());
+        updatedGPartGroup.setDateRevised(dateUtils.getCurrentUTCDate());
+        gPartGroupDAO.updateSaveGPartGroup(updatedGPartGroup, request.isIsNew());
+        response.setPartGroup(gPartGroupDAO.getPartGroupAsDTO(request.getPartGroupRecord().getPartGroup(), request.getBusinessUnit()));
+        
         return response;
     }
 
