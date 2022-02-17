@@ -1,4 +1,4 @@
-// LINT_TAG 90A4FFA41A75D457DF3D04CE4783A5D43161E79C1D9E6B50C0B4B0A7BBD1B33A
+// LINT_TAG 78453DB536A15FA01DF86F66D4A01ED4CC56AFB4F8CC4C5FCCCE9B51293FD3DF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2176,11 +2176,9 @@ public class CommonCodeMaintService {
             }
             request.getClosureRecord().setLoginid(userInfo.getLoginId());
             request.getClosureRecord().setNdate(dateUtils.getCurrentUTCDate());
-            List<String> currentBusinessUnit = new ArrayList<String>();
-            currentBusinessUnit.add(request.getClosureRecord().getBusinessUnit());
-            List<GStandardClosure> currentstandardClosure = standardClosureDAO.getStandardClosureList(currentBusinessUnit,
-                    request.getClosureRecord().getRStatus(), request.getClosureRecord().getShortDesc());
-            response.setClosureRecord(currentstandardClosure.get(0));
+            Long uniquesn = standardClosureDAO.updateSaveStandardClosure(request.getClosureRecord(), request.isIsNew());
+           GStandardClosure  gStandardClosure = codeMaintenanceUtilDAO.querySingleCode (GStandardClosure.class,"uniquesn", uniquesn , request.getClosureRecord().getBusinessUnit());
+            response.setClosureRecord(gStandardClosure);
             return response;
     }
 
@@ -2198,20 +2196,27 @@ public class CommonCodeMaintService {
 
     public StandardDispositionUpdateResponseDTO updateSaveStandardDisposition(StandardDispositionUpdateRequestDTO request) throws Exception {
         StandardDispositionUpdateResponseDTO response = new StandardDispositionUpdateResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        GStandardDisp standardDisp = standardDispDAO.getStandardDisposition(businessUnits, request.getDispositionRecord().getShortDesc());
-        if(standardDisp != null && request.isIsNew() == true) {
-            response.setMessage("DUPLICATE_STANDARD_DISPOSITION_DESCRIPTION");
-        } else {
-            if(request.isTextUpdated() == true) {
+
+            if(request.isIsReactivating()  || request.isIsNew() ) {
+                String duplicateCodeFoundMessage = codeMaintenanceUtilService.isDuplicateCodeFound(GStandardDisp.class,
+                        "shortDesc", request.getDispositionRecord().getShortDesc(), request.getBusinessUnit(),
+                        request.isIsNew(), request.isIsReactivating());
+                if (!isNullorEmpty(duplicateCodeFoundMessage)) {
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                    response.setMessage(duplicateCodeFoundMessage);
+                    return response;
+                }
+            }
+
+            if (request.isTextUpdated() == true) {
                 request.getDispositionRecord().setStandDispMtsn(memoService.saveMemoHtml("NC", request.getDispositionRecord().getBusinessUnit(), request.getMemoText(), 0L));
             }
             request.getDispositionRecord().setLoginid(userInfo.getLoginId());
             request.getDispositionRecord().setNdate(dateUtils.getCurrentUTCDate());
             Long uniquesn = standardDispDAO.updateSaveStandardDisposition(request.getDispositionRecord(), request.isIsNew());
-            response.setDispositionRecord(standardDispDAO.getStandardDisposition(request.getDispositionRecord().getBusinessUnit(), uniquesn));
-        }
-        return response;
+            GStandardDisp gStandardDisp = codeMaintenanceUtilDAO.querySingleCode( GStandardDisp.class, "uniquesn" , uniquesn, request.getDispositionRecord().getBusinessUnit() );
+            response.setDispositionRecord(gStandardDisp);
+            return response;
     }
 
     public TaskCodeListResponseDTO getTaskCodeList(TaskCodeListRequestDTO request) throws Exception {
@@ -2230,26 +2235,40 @@ public class CommonCodeMaintService {
         TaskCodeUpdateResponseDTO response = new TaskCodeUpdateResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         NcTaskCode taskCode = nonconformanceTaskDAO.getTaskCode(businessUnits, request.getTaskRecord().getTaskCode());
-        if(taskCode != null && request.isIsNew() == true) {
-            response.setMessage("DUPLICATE_TASK_CODE");
-        } else {
-            boolean canSave = true;
-            if(!isNullorEmpty(request.getTaskRecord().getSkillLevel())) {
-                GInspSkillLevel skill = gInspSkillLevelDAO.checkSkillLevel(request.getTaskRecord().getSkillLevel(), businessUnits);
-                if(skill == null) {
-                    canSave = false;
-                    response.setMessage("ENTER_VALID_SKILL_LEVEL");
-                }
+        if(request.isIsReactivating()  || request.isIsNew() ) {
+            String duplicateCodeFoundMessage = codeMaintenanceUtilService.isDuplicateCodeFoundWithCompositeKeyField(
+                    NcTaskCode.class,
+                    "taskCode",
+                    request.getTaskRecord().getTaskCode(),
+                    request.getBusinessUnit(),
+                    request.isIsNew(),
+                    request.isIsReactivating());
+            if (!isNullorEmpty(duplicateCodeFoundMessage)) {
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                response.setMessage(duplicateCodeFoundMessage);
+                return response;
             }
-            if(canSave == true) {
-                if(request.isTextUpdated() == true) {
-                    request.getTaskRecord().setTaskPlanMtsn(memoService.saveMemoHtml("NC", request.getTaskRecord().getBusinessUnit(), request.getMemoText(), 0L));
-                }
-                request.getTaskRecord().setRevisedBy(userInfo.getLoginId());
-                request.getTaskRecord().setDateRevised(dateUtils.getCurrentUTCDate());
-                nonconformanceTaskDAO.updateSaveTaskCode(request.getTaskRecord(), request.isIsNew());
-                response.setTaskRecord(nonconformanceTaskDAO.getTaskCode(businessUnits, request.getTaskRecord().getTaskCode()));
+
+        }
+        boolean canSave = true;
+        if(!isNullorEmpty(request.getTaskRecord().getSkillLevel())) {
+            GInspSkillLevel skill = gInspSkillLevelDAO.checkSkillLevel(request.getTaskRecord().getSkillLevel(), businessUnits);
+            if(skill == null) {
+                canSave = false;
+                response.setMessage("ENTER_VALID_SKILL_LEVEL");
             }
+        }
+        if(canSave == true) {
+            if(request.isTextUpdated() == true) {
+                request.getTaskRecord().setTaskPlanMtsn(memoService.saveMemoHtml("NC", request.getTaskRecord().getBusinessUnit(), request.getMemoText(), 0L));
+            }
+            request.getTaskRecord().setRevisedBy(userInfo.getLoginId());
+            request.getTaskRecord().setDateRevised(dateUtils.getCurrentUTCDate());
+            nonconformanceTaskDAO.updateSaveTaskCode(request.getTaskRecord(), request.isIsNew());
+            List<String> currentBU =  new ArrayList<String>();
+            currentBU.add(request.getBusinessUnit());
+            List<NcTaskCode> taskCodes = codeMaintenanceUtilDAO.queryCodeWithCompositeKeyField( NcTaskCode.class, "taskCode",request.getTaskRecord().getTaskCode(), currentBU );
+            response.setTaskRecord(taskCodes.get(0));
         }
         return response;
     }
