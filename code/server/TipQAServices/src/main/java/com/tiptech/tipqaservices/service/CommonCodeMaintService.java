@@ -1,4 +1,4 @@
-// LINT_TAG 1D74FEFE7C96C2DFCF2E5A3D46B7287164FBA609E88B6500F96037173CCB75BB
+// LINT_TAG 2402B7927C11C92A03AEED6CEE1E70274C37711910F46B28AC82F0B198F8B4EF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3957,47 +3957,78 @@ public class CommonCodeMaintService {
 
     public GtToolClassResponseDTO saveOrUpdateAssetClassification(GtToolClassRequestDTO req) throws Exception {
         GtToolClassResponseDTO response = new GtToolClassResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
-        List<GtToolClass> gtToolClassList = gtToolClassDAO.duplicateAssetClassification(req.getToolClass(), businessUnits);
 
-        if(!gtToolClassList.isEmpty() && req.isIsNew()) {
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            response.setMessage("DUPLICATE_TOOL_CLASSIFICATION_CODE");
-        } else {
-            GtToolClass gtToolClass;
-            if(req.isIsNew()) {
-                gtToolClass = new GtToolClass(0, req.getToolClass(), req.getToolClassDesc(),
-                        req.getBusinessUnit(), req.getStatus());
-                gtToolClass.setDateRevised(dateUtils.getCurrentUTCDate());
-                gtToolClass.setRevisedBy(userInfo.getLoginId());
-                gtToolClassDAO.saveOrUpdateAssetClassification(gtToolClass, req.isIsNew());
-            } else {
-                gtToolClass = gtToolClassList.get(0);
-                gtToolClass.setDateRevised(dateUtils.getCurrentUTCDate());
-                gtToolClass.setRevisedBy(userInfo.getLoginId());
-                gtToolClass.setToolClassDesc(req.getToolClassDesc());
-                gtToolClassDAO.saveOrUpdateAssetClassification(gtToolClass, req.isIsNew());
+        if (req.isIsNew()) {
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
+                    GtToolClass.class,
+                    "toolClass",
+                    req.getToolClass(),
+                    req.getBusinessUnit(),
+                    req.isIsNew(),
+                    false
+            );
+
+            if (duplicateMessage != null) {
+                response.setMessage(duplicateMessage);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
             }
-            response.setStatus(gtToolClass.getRStatus());
-            response.setBusinessUnit(gtToolClass.getBusinessUnit());
-            response.setToolClass(gtToolClass.getToolClass());
-            response.setToolClassDesc(gtToolClass.getToolClassDesc());
-            response.setRevisedBy(gtToolClass.getRevisedBy());
-            response.setDateRevised(gtToolClass.getDateRevised());
         }
+
+        GtToolClass gtToolClass;
+        if(req.isIsNew()) {
+            gtToolClass = new GtToolClass(0, req.getToolClass(), req.getToolClassDesc(),
+                    req.getBusinessUnit(), req.getStatus());
+            gtToolClass.setDateRevised(dateUtils.getCurrentUTCDate());
+            gtToolClass.setRevisedBy(userInfo.getLoginId());
+            gtToolClassDAO.saveOrUpdateAssetClassification(gtToolClass, req.isIsNew());
+        } else {
+            gtToolClass = codeMaintenanceUtilDAO.querySingleCode(
+                    GtToolClass.class,
+                    "toolClass",
+                    req.getToolClass(),
+                    req.getBusinessUnit() 
+            );
+            gtToolClass.setDateRevised(dateUtils.getCurrentUTCDate());
+            gtToolClass.setRevisedBy(userInfo.getLoginId());
+            gtToolClass.setToolClassDesc(req.getToolClassDesc());
+            gtToolClassDAO.saveOrUpdateAssetClassification(gtToolClass, req.isIsNew());
+        }
+        response.setStatus(gtToolClass.getRStatus());
+        response.setBusinessUnit(gtToolClass.getBusinessUnit());
+        response.setToolClass(gtToolClass.getToolClass());
+        response.setToolClassDesc(gtToolClass.getToolClassDesc());
+        response.setRevisedBy(gtToolClass.getRevisedBy());
+        response.setDateRevised(gtToolClass.getDateRevised());
         return response;
     }
 
     public GtToolClassResponseDTO deleteAssetClassification(GtToolClassRequestDTO req) throws Exception {
         GtToolClassResponseDTO response = new GtToolClassResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        GtToolClass gtToolClass = null;
+        
+        if ("A".equals(req.getStatus())) {
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
+                    GtToolClass.class,
+                    "toolClass",
+                    req.getToolClass(),
+                    req.getBusinessUnit(),
+                    false,
+                    true
+            );
 
-        if("I".equals(req.getStatus())) {
-            gtToolClass = gtToolClassDAO.getAssetClassification(req.getToolClass(), "A", businessUnits);
-        } else if("A".equals(req.getStatus())) {
-            gtToolClass = gtToolClassDAO.getAssetClassification(req.getToolClass(), "I", businessUnits);
+            if (duplicateMessage != null) {
+                response.setMessage(duplicateMessage);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
         }
+        
+        GtToolClass gtToolClass = codeMaintenanceUtilDAO.querySingleCode(
+                GtToolClass.class,
+                "toolClass",
+                req.getToolClass(),
+                req.getBusinessUnit()
+        );
 
         if(gtToolClass != null) {
             gtToolClass.setDateRevised(dateUtils.getCurrentUTCDate());
