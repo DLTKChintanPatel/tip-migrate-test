@@ -1,4 +1,4 @@
-// LINT_TAG 262A6CB69D4A4E0C854CE926A3E3E2E37E599461A0032A63C943E5C84592A97F
+// LINT_TAG E3CD16D6A5B44EE9AD4E13189C14345BC610CE5773E39EDE17774CA71FCEF9BE
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -226,6 +226,7 @@ import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.enums.CorrectiveActionStatus;
 import com.tiptech.tipqaservices.enums.ValidationType;
+import com.tiptech.tipqaservices.util.CodeMaintenanceUtilService;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import org.apache.commons.lang3.ArrayUtils;
@@ -243,7 +244,6 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.sql.SQLException;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -432,6 +432,9 @@ public class CorrectiveActionService extends BaseDAO {
 
     @Autowired
     private ChangeManagementDAO changeManagementDAO;
+    
+    @Autowired
+    private CodeMaintenanceUtilService codeMaintenanceUtil;
     
     public List<PortalCorrectiveActionResponseDTO> getPortalCorrectiveActionRecords(PortalRequestDTO dto) throws Exception {
 //        String businessUnit = null, custNum = null, supplier = null, supplierSite = null, caWhoResp = null;
@@ -3363,19 +3366,27 @@ public class CorrectiveActionService extends BaseDAO {
 
     public RiskAssessmentLevelSaveUpdateRequestDTO saveUpdateRiskAssessmentLevelData(RiskAssessmentLevelSaveUpdateRequestDTO request) throws Exception {
         RiskAssessmentLevelSaveUpdateRequestDTO response = new RiskAssessmentLevelSaveUpdateRequestDTO();
-        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+        
+        if (request.getGRiskAssessmentLevelPk() == 0 || request.isReactivating()) {
+            String duplicateMessage = codeMaintenanceUtil.isDuplicateCodeFound(
+                    GRiskAssessmentLevel.class,
+                    "riskAssessmentLevel",
+                    request.getRiskAssessmentLevel(),
+                    request.getBusinessUnit(),
+                    request.getGRiskAssessmentLevelPk() == 0 ? true : false,
+                    request.isReactivating()
+            );
 
-        //Save or Update
-        if (request.getGRiskAssessmentLevelPk() == 0) {
-            List <GRiskAssessmentLevel> riskAssessmentLevels = gRiskAssessmentLevelDAO.getRiskAssessmentLevelList(request.getRiskAssessmentLevel(), businessUnitList);
-            if (!riskAssessmentLevels.isEmpty()) {
-                response.setMessage("DUPLICATE_RISK_ASSESSMENT_LEVEL_EXISTS");
+            if (duplicateMessage != null) {
+                response.setMessage(duplicateMessage);
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 return response;
             }
         }
+        
         GRiskAssessmentLevel riskAssessmentLevel = new GRiskAssessmentLevel();
-        copyProperties(request, riskAssessmentLevel);
+        String[] excluded = { "reactivating" };
+        copyProperties(request, riskAssessmentLevel, excluded);
         riskAssessmentLevel.setDateRevised(dateUtils.getCurrentUTCDate());
         riskAssessmentLevel.setRevisedBy(userInfo.getLoginId());
         boolean isSuccess = gRiskAssessmentLevelDAO.updateRiskAssessmentLevelRecord(riskAssessmentLevel);
@@ -3384,7 +3395,7 @@ public class CorrectiveActionService extends BaseDAO {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             return response;
         }
-        riskAssessmentLevel = gRiskAssessmentLevelDAO.getRiskAssessmentLevel(request.getRiskAssessmentLevel(), Arrays.asList(request.getBusinessUnit()));
+        riskAssessmentLevel = gRiskAssessmentLevelDAO.getRiskAssessmentLevel(request.getRiskAssessmentLevel(), request.getBusinessUnit());
         if(riskAssessmentLevel == null) {
             response.setMessage("SAVING_UPDATING_RISK_ASSESSMENT_LEVEL_FAILED");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
