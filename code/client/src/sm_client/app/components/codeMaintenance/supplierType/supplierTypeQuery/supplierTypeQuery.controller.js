@@ -1,4 +1,4 @@
-// LINT_TAG 318B7AB008C239C5D9ECE50ED5A0236EE14E663D628E3F946FBA6AE35B2D7963
+// LINT_TAG B6A718598BEE785C28230643894A4DC5CDF6610649C323C08E3812C92382CD2C
 'use strict';
 import $log from 'hlog';
 import SupplierTypeController from '../supplierType.controller';
@@ -34,7 +34,7 @@ class SupplierTypeQueryController extends SupplierTypeController {
         let params = {
             "code":         this.domain.queryData.vendorType,
             "codeDesc":     this.domain.queryData.vendorTypeDesc,
-            "rStatus":      this.domain.active == true ? "A" : "I",
+            "RStatus":      this.domain.active == true ? "A" : "I",
             "businessUnit": this.userData.businessUnit,
             "queryLbu":     this.domain.usingChildren
         };

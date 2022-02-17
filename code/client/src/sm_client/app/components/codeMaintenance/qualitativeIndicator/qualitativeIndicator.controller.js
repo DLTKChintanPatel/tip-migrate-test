@@ -1,4 +1,4 @@
-// LINT_TAG 6A09A7D529FD6A9E345BE98BC95BE79E35A4B84038B398048E3CD8976BA99977
+// LINT_TAG 646CBED78495845C9B40788D405508750FE43F5E0F1E51D03015198DE2AA5972
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -64,13 +64,11 @@ class QualitativeIndicatorController extends CodeMaintenanceController {
                     data = data.data;
                     $log.info('Received: ', data);
                     if (data.message) {
-                        if (data.message == "QIC_NOT_FOUND_FOR_RELATION") {
-                            this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].QIC_NOT_FOUND_FOR_RELATION);
-                            angular.element('#warningMess').modal('show');
-                        } else {
-                            this.segmentScope.$emit("SET_WARNING_MESS", data.message);
-                            angular.element('#warningMess').modal('show');
-                        }
+                        let message = this.getVariMessage(data.message);
+                        // DUPLICATE_RECORD_IN_OTHER_BU
+                        message = message.replace("%1%", this.vari[0].QUALITATIVE_CODE);
+                        this.segmentScope.$emit("SET_WARNING_MESS", message);
+                        angular.element('#warningMess').modal('show');
                     } else {
                         this.domain.currentSelectedRecord = data.srQICCodes;
                         if ( this.domain.newRecord == true ) {
@@ -94,16 +92,11 @@ class QualitativeIndicatorController extends CodeMaintenanceController {
                 data = data.data;
                 $log.info('Received: ', data);
                 if (data.message) {
-                    if (data.message == "DUPLICATE_QIC_CODE") {
-                        this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].DUPLICATE_QIC_CODE);
-                        angular.element('#warningMess').modal('show');
-                    } else if (data.message == "INACTIVE_QUALITY_INDICATOR_CODE_ACCESSED") {
-                        this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].INACTIVE_QUALITY_INDICATOR_CODE_ACCESSED);
-                        angular.element('#warningMess').modal('show');
-                    } else {
-                        this.segmentScope.$emit("SET_WARNING_MESS", data.message);
-                        angular.element('#warningMess').modal('show');
-                    }
+                    let message = this.getVariMessage(data.message);
+                    // DUPLICATE_RECORD_IN_OTHER_BU
+                    message = message.replace("%1%", this.vari[0].QUALITATIVE_CODE);
+                    this.segmentScope.$emit("SET_WARNING_MESS", message);
+                    angular.element('#warningMess').modal('show');
                 } else {
                     this.domain.currentSelectedRecord = data.srQICCodes;
                     if ( this.domain.newRecord == true ) {
@@ -194,15 +187,16 @@ class QualitativeIndicatorController extends CodeMaintenanceController {
             "code":         this.domain.currentSelectedRecord.qicCode,
             "description":  this.domain.currentSelectedRecord.qicDesc,
             "loginId":      this.userData.loginId,
-            "businessUnit": this.domain.currentSelectedRecord.businessUnit
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit,
+            "reactivating": true
         };
         this.dataService.reactivateQICCode(params).then(data =>{
             data = data.data;
-            if (data.message && data.message == "QIC_NOT_FOUND") {
-                this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].QIC_NOT_FOUND);
-                angular.element('#warningMess').modal('show');
-            } else if (data.message) {
-                this.segmentScope.$emit("SET_WARNING_MESS", data.message);
+            if (data.message) {
+                let message = this.getVariMessage(data.message);
+                // DUPLICATE_RECORD_IN_OTHER_BU
+                message = message.replace("%1%", this.vari[0].QUALITATIVE_CODE);
+                this.segmentScope.$emit("SET_WARNING_MESS", message);
                 angular.element('#warningMess').modal('show');
             } else {
                 this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
