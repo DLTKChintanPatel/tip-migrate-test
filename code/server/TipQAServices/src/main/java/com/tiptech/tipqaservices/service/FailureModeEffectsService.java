@@ -1,4 +1,4 @@
-// LINT_TAG B11EB74E306369963B37AD948AFC2D5EE31606EADFB0014E9AD0C971AC958F55
+// LINT_TAG 93F4A4AA0D8E68EA679F2939AA56D6D23CB0EB90A1795E0AEC6539711838BA97
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -709,7 +709,7 @@ public class FailureModeEffectsService extends BaseDAO {
         buList.add(request.getBusinessUnit());
         FmePwadmin fmePwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), FmePwadmin.class);
         List<GCategory> categoryList = gCategoryDAO.getGCategoryList(new GCategoryListRequestDTO(null, null,
-                "A", null, null, null, "T", null), buList);
+                "A", null, null, null, "T", null,null), buList);
         response.setFmePwadmin(fmePwAdmin);
         response.setCategoryList(categoryList);
         return response;

@@ -33,6 +33,7 @@ import com.tiptech.tipqadatamodel.dao.SnSpecInstDAO;
 import com.tiptech.tipqadatamodel.dao.TransactionDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderOperationStepsDAO;
+import com.tiptech.tipqadatamodel.domain.ActionItem;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
@@ -603,6 +604,7 @@ public class WorkOrderService {
         }
 
         response.setWorkOrderOperationsList(resultList);
+        response.setActionItemList(shopFloorDAO.getActionItemList(request.getWorkOrder(), null, null, null, request.getBusinessUnit()));
 
         return response;
 
@@ -1032,6 +1034,19 @@ public class WorkOrderService {
                         gWorkOrderOperationSteps.setChangeEventNum(workOrderNew.getChangeEventNum());
                         gWorkOrderOperationSteps.setStepSn(0L);
                         workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, true);
+                        if ("I".equals(gWorkOrderOperationSteps.getRStatus())) {
+                            List<ActionItem> actionItemList = shopFloorDAO.getActionItemList(
+                                    gWorkOrderOperationSteps.getWorkOrder(),
+                                    gWorkOrderOperationSteps.getOperationCode(),
+                                    gWorkOrderOperationSteps.getStepOrder(),
+                                    gWorkOrderOperationSteps.getStepOrderSub(),
+                                    gWorkOrderOperationSteps.getBusinessUnit()
+                            );
+                            for (ActionItem actionItem : actionItemList) {
+                                actionItem.setRStatus("I");
+                            }
+                            shopFloorDAO.saveOrUpdateObjects(actionItemList);
+                        }
 
                         // cloning specific instructions
                         if (request.isCloneInstructions()) {

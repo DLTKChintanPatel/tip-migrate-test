@@ -226,6 +226,11 @@
                 <comment>Receive APQ E-mail: When set (T)rue, allows the user to receive email from APQ.</comment>
             </column>
         </property>
+        <property name="receiveSfeEmail" type="string">
+            <column length="1" name="RECEIVE_SFE_EMAIL" default="'F'">
+                <comment>Receive SFE E-mail: When set (T)rue, allows the user to receive email from SFE.</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>

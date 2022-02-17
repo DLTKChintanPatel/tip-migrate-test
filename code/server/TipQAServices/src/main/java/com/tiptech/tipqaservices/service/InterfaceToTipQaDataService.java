@@ -784,6 +784,9 @@ public class InterfaceToTipQaDataService {
     @Autowired
     private StgSerialAssignDAO stgSerialAssignDAO;
 
+    @Autowired
+    private ShopFloorService shopFloorService;
+
     private Map<Class, Map<String, Boolean> > timezoneConversionFieldMap = new HashMap();
 
     public Boolean woRoutingOperationStepsChanged(StgWorkOrderOperationSteps stgOp, GWorkOrderOperationSteps gOp) {
@@ -4404,6 +4407,16 @@ public class InterfaceToTipQaDataService {
                         woOpStep.setWhoModifiedStep("system");
                         woOpStep.setDateModifiedStep(dateUtils.getCurrentUTCDate());
                         workOrderDAO.saveGWorkOrderOperationSteps(woOpStep, false);
+
+                        // Send Email for Inspection Operation Step
+                        GWorkOrderOperationSteps nextOpStep = shopFloorService.getNextOperationStep(woOpStep.getWorkOrder(), woOpStep.getBusinessUnit(),
+                                woOpStep.getRouteRev(), woOpStep.getOperationCode(), woOpStep.getStepOrder(),
+                                woOpStep.getStepOrderSub(), true);
+
+                        if (!isNull(nextOpStep)) {
+                            shopFloorService.writeEmailRecordsForSfeOpSteps(nextOpStep, true, null, null);
+                        }
+
                         UpdateWorkOrderOperationStepsRequestDTO mrbUploadReq = new UpdateWorkOrderOperationStepsRequestDTO();
                         mrbUploadReq.setBusinessUnit(businessUnit);
                         mrbUploadReq.setWorkOrder(stgWorkOrder.getWorkOrder());
