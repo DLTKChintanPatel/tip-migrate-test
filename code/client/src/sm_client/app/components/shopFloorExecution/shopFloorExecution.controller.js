@@ -11979,7 +11979,7 @@ class ShopFloorExecutionController extends ComponentController {
             "workOrder":              this.currentLowerRecord ? this.currentLowerRecord.ulWorkOrder : upperRecordWorkOrder.workOrder,
             "serialnum":              filter.serialnum,
             "llCustCode":             this.currentLowerRecord ? this.currentLowerRecord.llCustCode : null,
-            "checkCustomerCode":      this.userData.businessUnitObj.hostMatConsumption === "P" & this.userData.businessUnitObj.materialTransaction === "T" ? true : false
+            "checkCustomerCode":      this.userData.businessUnitObj.gBusinessUnitExt.hostMatConsumption === "P" & this.userData.businessUnitObj.materialTransaction === "T" ? true : false
         };
         return this.shopFloorExecutionService.getLowerLevelTransactMaterialGridData(params).then(result => {
             if (result.message) {
@@ -12834,12 +12834,13 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     selectInventoryItemNumber () {
-        if (this.isNullOrEmpty(this.selectedInventoryItemNumber) && this.userData.businessUnitObj.materialTransaction == 'T' && this.userData.businessUnitObj.hostMatConsumption == 'P') {
+        if (this.isNullOrEmpty(this.selectedInventoryItemNumber) && this.userData.businessUnitObj.materialTransaction == 'T' && this.userData.businessUnitObj.gBusinessUnitExt.hostMatConsumption == 'P') {
             this.domain.messageDialogBoxService.show(this.vari[0].AN_INVENTORY_NUMBER_IS_REQUIRED_TO_BE_ENTERED, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.openInventoryItemNumberPrompt();
                 this.focusId = "selectedInventoryItemNumber";
                 this.doFocus();
             });
+            return;
         }
 
         if (this.isNullOrEmpty(this.selectedInventoryItemNumber)) {
@@ -12986,7 +12987,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     selectTransactMaterialLotCode () {
-        if (this.isNullOrEmpty(this.selectedLotCode) && this.userData.businessUnitObj.materialTransaction == 'T' && this.userData.businessUnitObj.hostMatConsumption == 'P') {
+        if (this.isNullOrEmpty(this.selectedLotCode) && this.userData.businessUnitObj.materialTransaction == 'T' && this.userData.businessUnitObj.gBusinessUnitExt.hostMatConsumption == 'P') {
             this.domain.messageDialogBoxService.show(this.vari[0].A_LOT_CODE_IS_REQUIRED_TO_BE_ENTERED, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.openTransactMaterialLotCodePrompt();
                 this.focusId = "selectedTransactMaterialLotCode";
@@ -13077,7 +13078,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     selectTransactMaterialSerialLotCode () {
-        if (this.isNullOrEmpty(this.selectedSerialNumber) && this.userData.businessUnitObj.materialTransaction == 'T' && this.userData.businessUnitObj.hostMatConsumption == 'P') {
+        if (this.isNullOrEmpty(this.selectedSerialNumber) && this.userData.businessUnitObj.materialTransaction == 'T' && this.userData.businessUnitObj.gBusinessUnitExt.hostMatConsumption == 'P') {
             this.domain.messageDialogBoxService.show(this.vari[0].A_SERIAL_NUMBER_IS_REQUIRED_TO_BE_ENTERED, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.openTransactMaterialSerialLotCodePrompt();
                 this.focusId = "selectedTransactMaterialSerialNumber";

@@ -220,13 +220,13 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <input type="radio" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.hostMatConsumption" value="P" ng-disabled="vm.screenIsViewOnly || vm.domain.currentBuRecord.materialTransaction === 'F' || vm.domain.hasDeltekInterfaceProfile == 0" />
+                        <input type="radio" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.gBusinessUnitExt.hostMatConsumption" value="P" ng-disabled="vm.screenIsViewOnly || vm.domain.currentBuRecord.materialTransaction === 'F' || vm.domain.hasDeltekInterfaceProfile == 0" />
                         <label>{{vm.vari[0].HOST_MATERIAL_PROJECT}}</label>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <input type="radio" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.hostMatConsumption" value="T" ng-disabled="vm.screenIsViewOnly || vm.domain.currentBuRecord.materialTransaction === 'F' || vm.domain.hasDeltekInterfaceProfile == 0" />
+                        <input type="radio" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.gBusinessUnitExt.hostMatConsumption" value="T" ng-disabled="vm.screenIsViewOnly || vm.domain.currentBuRecord.materialTransaction === 'F' || vm.domain.hasDeltekInterfaceProfile == 0" />
                         <label>{{vm.vari[0].HOST_MATERIAL_TRACEABLE}}</label>
                     </div>
                 </div>

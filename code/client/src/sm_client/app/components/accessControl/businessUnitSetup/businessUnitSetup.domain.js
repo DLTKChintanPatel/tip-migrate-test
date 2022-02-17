@@ -1,4 +1,4 @@
-// LINT_TAG 76D4A83CD755B41E0D8CD38021F06379E6532CBA30BA7C978F4EBED3C615EE38
+// LINT_TAG C2FD988663B31319D36514A10FAA7F313456F6CEDA6BDBCE29C46C7825A2AA87
 import $log from 'hlog';
 
 const OC = new WeakMap();
@@ -220,6 +220,7 @@ class BusinessUnitSetupDomain {
             "timeZoneInfo":                record.timeZoneInfo,
             "gBusinessUnitExt":            {
                 "sendLaborChargingDataExt":   'F',
+                "hostMatConsumption":         'T',
                 "sfeActionItemEmailTemplate": this.sfeActionItemEmailTemplate
             }
         };
