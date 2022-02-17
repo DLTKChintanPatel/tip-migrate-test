@@ -9,6 +9,8 @@
 	 new fields: WITNESS_EMAIL_TEMPLT, INSPECT_APPROVAL_GRP, INSPECT_EMAIL_TEMPLT, AlW_PROC_OPEN_ACTION_ITEM
 */
 
+set define off;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;
