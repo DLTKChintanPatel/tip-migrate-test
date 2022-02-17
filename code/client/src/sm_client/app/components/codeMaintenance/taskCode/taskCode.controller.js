@@ -1,8 +1,9 @@
-// LINT_TAG 7B94124D56B4F15D9A683ABB38A4712712EDE4F028FA6F81D6F979DB1D29A5D
+// LINT_TAG 7EC055623336B6F1E29302451A8BEC67BABB154EF96EBBAA0A0327955917FED9
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
+import lodash from 'lodash';
 
 class TaskCodeController extends CodeMaintenanceController {
     constructor(taskcodeservice, dataService, $state, taskcodedomain, $stateParams, $q, $scope, messageDialogBoxService) {
@@ -65,8 +66,12 @@ class TaskCodeController extends CodeMaintenanceController {
                 .then( data => {
                     $log.info( 'saveUpdateTaskCode: ', data );
                     if ( data.data.message ) {
-                        if ( data.data.message == "DUPLICATE_TASK_CODE" ) {
-                            this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].DUPLICATE_TASK_CODE);
+                        if ( data.data.message == "DUPLICATE_RECORD_IN_SAME_BU" || data.data.message == "DUPLICATE_RECORD_IN_OTHER_BU" ) {
+                            let message = data.data.message;
+                            this.warningMessage = this.getVariMessage(message);
+                            //DUPLICATE_RECORD_IN_OTHER_BU
+                            this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].TASK_CODE);
+                            this.segmentScope.$emit("SET_WARNING_MESS", this.warningMessage);
                             angular.element('#warningMess').modal('show');
                         } else if ( data.data.message == "ENTER_VALID_SKILL_LEVEL" ) {
                             this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].ENTER_VALID_SKILL_LEVEL);
@@ -175,9 +180,10 @@ class TaskCodeController extends CodeMaintenanceController {
 
     reactivateSegment() {
         let params = {
-            "isNew":        false,
-            "taskRecord":   this.domain.currentSelectedRecord,
-            "businessUnit": this.userData.businessUnit
+            "isNew":          false,
+            "taskRecord":     lodash.cloneDeep(this.domain.currentSelectedRecord),
+            "businessUnit":   this.userData.businessUnit,
+            "isReactivating": true
         };
         params.taskRecord.RStatus = "A";
 
@@ -185,7 +191,11 @@ class TaskCodeController extends CodeMaintenanceController {
             .then( data => {
                 $log.info( 'saveUpdateTaskCode: ', data );
                 if ( data.data.message ) {
-                    this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
+                    let message = data.data.message;
+                    this.warningMessage = this.getVariMessage(message);
+                    //DUPLICATE_RECORD_IN_OTHER_BU
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].TASK_CODE);
+                    this.segmentScope.$emit("SET_WARNING_MESS", this.warningMessage);
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.removeFromGrid();

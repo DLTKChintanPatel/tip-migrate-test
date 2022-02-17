@@ -1,9 +1,9 @@
-// LINT_TAG 8D276F99E5E5C248C16FBE346B2DDF732716B139B50692073D0D8758C8418CED
+// LINT_TAG E681F7421098E1BDE67B34CE8E6E3FD2F93E2D84CD8EAAC4EB43AFBBAD088D78
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
-import lodash from "npm:lodash@4.17.21";
+import lodash from 'lodash';
 
 class StandardClosureController extends CodeMaintenanceController {
     constructor(standardclosureservice, dataService, $state, standardclosuredomain, $stateParams, $q, $scope, messageDialogBoxService) {
