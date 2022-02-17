@@ -1,4 +1,4 @@
-// LINT_TAG 67829EB0C93C56A790AB31C35853B1C8B0D788F1970FCAED5893A2FCEB0101A3
+// LINT_TAG 77F820A2B4A9607EA3EA602B9A54A4779BF4D722C0EECA4038A309FB9172DF3D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -1061,7 +1061,7 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
         StringBuilder sql = new StringBuilder(1024);
         // This SQL query will need modification if history table is introduced for G_OPERATION_EXT table
         sql.append(" SELECT \n");
-        sql.append(" 	goe.BUSINESS_UNIT, goe.INSPECT_APPROVAL_GRP, COUNT(1) AS TOTCNT \n");
+        sql.append(" 	gwoos.BUSINESS_UNIT, goe.INSPECT_APPROVAL_GRP, COUNT(1) AS TOTCNT \n");
         sql.append(" FROM \n");
         sql.append(" 	G_WORK_ORDER_OPERATION_STEPS gwoos \n");
         sql.append(" INNER JOIN G_OPERATION_EXT goe ON \n");
@@ -1074,7 +1074,7 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
         sql.append(" 	AND gwoos.OPERATION_STATUS <> 'C' \n");
         sql.append(" 	AND gwoos.BUSINESS_UNIT = :businessUnit \n");
         sql.append(" GROUP BY \n");
-        sql.append(" 	goe.BUSINESS_UNIT, goe.INSPECT_APPROVAL_GRP \n");
+        sql.append(" 	gwoos.BUSINESS_UNIT, goe.INSPECT_APPROVAL_GRP \n");
 
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("approvalGroupList", approvalGroupList);
@@ -1091,7 +1091,7 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
         StringBuilder sql = new StringBuilder(1024);
         // This SQL query will need modification if history table is introduced for G_OPERATION_EXT table
         sql.append(" SELECT \n");
-        sql.append(" 	goe.BUSINESS_UNIT, goe.APPROVAL_GROUP, COUNT(1) AS TOTCNT \n");
+        sql.append(" 	gwoos.BUSINESS_UNIT, goe.APPROVAL_GROUP, COUNT(1) AS TOTCNT \n");
         sql.append(" FROM \n");
         sql.append(" 	G_WORK_ORDER_OPERATION_STEPS gwoos \n");
         sql.append(" INNER JOIN G_OPERATION_EXT goe ON \n");
@@ -1111,7 +1111,7 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
         sql.append(" 	AND gwoos.BUSINESS_UNIT = :businessUnit \n");
         sql.append(" 	AND swt.WHO_WITNESSED IS NULL \n");
         sql.append(" GROUP BY \n");
-        sql.append(" 	goe.BUSINESS_UNIT, goe.APPROVAL_GROUP \n");
+        sql.append(" 	gwoos.BUSINESS_UNIT, goe.APPROVAL_GROUP \n");
 
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("approvalGroupList", approvalGroupList);
