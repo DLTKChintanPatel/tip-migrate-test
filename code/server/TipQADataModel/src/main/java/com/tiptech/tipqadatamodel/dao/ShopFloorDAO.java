@@ -1,4 +1,4 @@
-// LINT_TAG C5961CBC3F3D1AA8B83699725362C4D92C5E739A433EF631B2F65547FEC58AD1
+// LINT_TAG 81D19CB8F87670EF242EBA0FD52865B220FDD0CB16C76CDFC851799C073C24A5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -334,10 +334,7 @@ public class ShopFloorDAO extends BaseDAO {
     }
 
     private void addSfeWorkOrderDashboardJoinsForInspection(StringBuilder sql) {
-        sql.append(" LEFT JOIN G_WORK_ORDER_OPERATION_STEPS gwoos ON \n");
-        sql.append(" 	gwoos.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER \n");
-        sql.append(" 	AND gwoos.ROUTE_REV = G_WORK_ORDERS.ROUTE_REV  \n");
-        sql.append(" 	AND gwoos.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
+        addWorkOrderOperationStepsJoinWithWorkOrder(sql);
         sql.append(" LEFT JOIN G_OPERATION_EXT goe ON \n");
         sql.append(" 	goe.OPERATION_CODE = gwoos.OPERATION_CODE \n");
         sql.append(" 	AND goe.BUSINESS_UNIT IN (:buList) \n");
@@ -351,11 +348,15 @@ public class ShopFloorDAO extends BaseDAO {
         sql.append(" 	AND gwoos.BUSINESS_UNIT = :businessUnit \n");
     }
 
+    private void addWorkOrderOperationStepsJoinWithWorkOrder(StringBuilder sql) {
+        sql.append(" LEFT JOIN G_WORK_ORDER_OPERATION_STEPS gwoos ON \n");
+        sql.append(" 	gwoos.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER \n");
+        sql.append(" 	AND gwoos.ROUTE_REV = G_WORK_ORDERS.ROUTE_REV  \n");
+        sql.append(" 	AND gwoos.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
+    }
+
     private void addSfeWorkOrderDashboardJoinsForActionItem(StringBuilder sb) {
-        sb.append("LEFT JOIN G_WORK_ORDER_OPERATION_STEPS  \n");
-        sb.append(" ON G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER  \n");
-        sb.append(" AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
-        sb.append(" AND G_WORK_ORDER_OPERATION_STEPS.ROUTE_REV = G_WORK_ORDERS.ROUTE_REV \n");
+        addWorkOrderOperationStepsJoinWithWorkOrder(sb);
 
         sb.append(" LEFT JOIN ( \n");
         sb.append(" SELECT \n");
@@ -392,10 +393,7 @@ public class ShopFloorDAO extends BaseDAO {
     }
 
     private void addSfeWorkOrderDashboardJoinsForWitness(StringBuilder sql) {
-        sql.append(" LEFT JOIN G_WORK_ORDER_OPERATION_STEPS gwoos ON \n");
-        sql.append(" 	gwoos.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER \n");
-        sql.append(" 	AND gwoos.ROUTE_REV = G_WORK_ORDERS.ROUTE_REV  \n");
-        sql.append(" 	AND gwoos.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
+        addWorkOrderOperationStepsJoinWithWorkOrder(sql);
         sql.append(" LEFT JOIN G_OPERATION_EXT goe ON \n");
         sql.append(" 	goe.OPERATION_CODE = gwoos.OPERATION_CODE \n");
         sql.append(" 	AND goe.BUSINESS_UNIT IN (:buList) \n");

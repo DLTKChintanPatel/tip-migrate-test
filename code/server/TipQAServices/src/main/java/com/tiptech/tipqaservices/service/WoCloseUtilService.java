@@ -1,4 +1,4 @@
-// LINT_TAG AC6F0DD2996E9656676046699F1F5D9C6EFC89CC70136C48B851B1FDD4EE0EE4
+// LINT_TAG AF4DE670E7E72DDB85BD1DDC15C3B2C048D2BB72F1E62D12B3B202CE0E43BFC3
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
@@ -7,7 +7,6 @@ import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteResponse;
-import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.SerialListResponseDTO;
 import com.tiptech.tipqaservices.service.utils.InspectionUtilService;
@@ -21,8 +20,6 @@ import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
 import java.util.stream.Collectors;
-
-import static java.util.Objects.isNull;
 
 @Service(value = "WoCloseUtilService")
 @Scope("singleton")
@@ -112,14 +109,12 @@ public class WoCloseUtilService {
         }
 
         String newStatus = getNewOperationStatus(gWorkOrderOperationSteps, orderQty, isFromInterface);
-        GWorkOrders wo = null;
-        Boolean isCompletingOpStep = null;
         Boolean shouldSendEmail = null;
 
         if (!newStatus.equals(gWorkOrderOperationSteps.getOperationStatus())) {
             shouldSendEmail = "C".equals(newStatus) || "S".equals(newStatus);
             gWorkOrderOperationSteps.setOperationStatus(newStatus);
-            wo = workOrderDAO.getGWorkOrder(gWorkOrderOperationSteps.getWorkOrder(), gWorkOrderOperationSteps.getBusinessUnit());
+            GWorkOrders wo = workOrderDAO.getGWorkOrder(gWorkOrderOperationSteps.getWorkOrder(), gWorkOrderOperationSteps.getBusinessUnit());
             WorkOrderCompleteResponse workOrderCompleteResponse = shopFloorService.checkValidationForLastOperationStep(gWorkOrderOperationSteps.getWorkOrder(),
                     wo.getRouteRev(),
                     gWorkOrderOperationSteps.getOperationStatus(),
@@ -132,18 +127,7 @@ public class WoCloseUtilService {
 
         workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
         if (shouldSendEmail) {
-            isCompletingOpStep = "C".equals(gWorkOrderOperationSteps.getOperationStatus());
-            GWorkOrderOperationSteps opStep = null;
-            if (isCompletingOpStep) {
-                opStep = shopFloorService.getNextOperationStep(gWorkOrderOperationSteps.getWorkOrder(), gWorkOrderOperationSteps.getBusinessUnit(),
-                        gWorkOrderOperationSteps.getRouteRev(), gWorkOrderOperationSteps.getOperationCode(), gWorkOrderOperationSteps.getStepOrder(),
-                        gWorkOrderOperationSteps.getStepOrderSub(), true);
-            } else {
-                PropertyHelper.copyProperties(gWorkOrderOperationSteps, opStep);
-            }
-            if (!isNull(opStep)) {
-                shopFloorService.writeEmailRecordsForSfeOpSteps(opStep, isCompletingOpStep, wo, null);
-            }
+            shopFloorService.sendSfeOpStepEmail(gWorkOrderOperationSteps, newStatus);
         }
         return woCloseVerificationMsg;
     }

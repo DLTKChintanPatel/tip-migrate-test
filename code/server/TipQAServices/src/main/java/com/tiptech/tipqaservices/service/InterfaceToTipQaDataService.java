@@ -1,4 +1,4 @@
-// LINT_TAG 37E907B36F8D52B1788DEC6F2B697D93CB154398C146A70B9697650B8CECF842
+// LINT_TAG 6859B1ED1D6E9C1797F749E0261A75EA86D98EE041F1A3D6E880255F0847E07B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4409,12 +4409,12 @@ public class InterfaceToTipQaDataService {
                         workOrderDAO.saveGWorkOrderOperationSteps(woOpStep, false);
 
                         // Send Email for Inspection Operation Step
-                        GWorkOrderOperationSteps opStep = shopFloorService.getNextOperationStep(woOpStep.getWorkOrder(), woOpStep.getBusinessUnit(),
+                        GWorkOrderOperationSteps nextOpStep = shopFloorService.getNextOperationStep(woOpStep.getWorkOrder(), woOpStep.getBusinessUnit(),
                                 woOpStep.getRouteRev(), woOpStep.getOperationCode(), woOpStep.getStepOrder(),
                                 woOpStep.getStepOrderSub(), true);
 
-                        if (!isNull(opStep)) {
-                            shopFloorService.writeEmailRecordsForSfeOpSteps(opStep, true, null, null);
+                        if (!isNull(nextOpStep)) {
+                            shopFloorService.writeEmailRecordsForSfeOpSteps(nextOpStep, true, null, null);
                         }
 
                         UpdateWorkOrderOperationStepsRequestDTO mrbUploadReq = new UpdateWorkOrderOperationStepsRequestDTO();

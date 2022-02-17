@@ -1,4 +1,4 @@
-// LINT_TAG F4BAE2225B7C3D46377CC749E337346B35D531C45167E927989FC7E49F6BAD10
+// LINT_TAG 5903B0DC3CA1C2B049C817020F0D467861855F04D6FFCCC8BAE51C5155A19784
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,7 +16,6 @@ import com.tiptech.tipqadatamodel.domain.IpRecord;
 import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteResponse;
 import com.tiptech.tipqadatamodel.util.DateUtils;
-import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.SerialListResponseDTO;
 import com.tiptech.tipqaservices.service.SerialService;
@@ -32,9 +31,7 @@ import org.springframework.stereotype.Service;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.util.Date;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
@@ -175,7 +172,7 @@ public class InspectionUtilService {
                 gWorkOrderOperationSteps.setOperationStatus("S");
                 woCloseVerificationMsg = workOrderCompleteResponse.getResults() == null ? null : String.join("\n", workOrderCompleteResponse.getResults());
             }
-            sendSfeOpStepEmail(gWorkOrderOperationSteps, newStatus);
+            shopFloorService.sendSfeOpStepEmail(gWorkOrderOperationSteps, newStatus);
         }
         workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
         if("C".equals(gWorkOrderOperationSteps.getOperationStatus())) {
@@ -186,21 +183,6 @@ public class InspectionUtilService {
         }
 
         return woCloseVerificationMsg;
-    }
-
-    private Pair<Boolean, Set<String>> sendSfeOpStepEmail(GWorkOrderOperationSteps gWorkOrderOperationSteps, String newStatus) throws Exception {
-        Pair<Boolean,Set<String>> emailSend = new Pair<>(false, new HashSet<>());
-        if ("S".equals(newStatus)) {
-            shopFloorService.writeEmailRecordsForSfeOpSteps(gWorkOrderOperationSteps, false, null, null);
-        } else if ("C".equals(newStatus)) {
-            GWorkOrderOperationSteps nextOpStep = shopFloorService.getNextOperationStep(gWorkOrderOperationSteps.getWorkOrder(), gWorkOrderOperationSteps.getBusinessUnit(),
-                    gWorkOrderOperationSteps.getRouteRev(), gWorkOrderOperationSteps.getOperationCode(), gWorkOrderOperationSteps.getStepOrder(),
-                    gWorkOrderOperationSteps.getStepOrderSub(), true);
-            if (!isNull(nextOpStep)) {
-                shopFloorService.writeEmailRecordsForSfeOpSteps(nextOpStep, true, null, null);
-            }
-        }
-        return emailSend;
     }
 
     private String getNewOperationStatus(GWorkOrderOperationSteps operationStep, BigDecimal orderQty, boolean isFromInterface) throws Exception {

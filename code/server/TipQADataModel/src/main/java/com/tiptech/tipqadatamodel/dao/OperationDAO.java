@@ -1,4 +1,4 @@
-// LINT_TAG 5C8D128EC1F1FE40C764AA3A8A1455C08644DE7CE352C8ADEC4D87E79EA9E6E6
+// LINT_TAG 6ED103F9D1EAA3B11D51F58ED4770D64EF5B2B10F0E7C69307295E6326B2A609
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -1584,6 +1584,19 @@ public class OperationDAO extends BaseDAO {
         return convertColumnsToSelectQueryString(columnNames, nameSpace);
     }
 
+    public String getGOperationHistSelectFields(String nameSpace){
+        List<String> columnNames = new ArrayList<>(Arrays.asList("OPERATION_CODE", "OPERATION_DESC", "PASS_FAIL",
+                "WARN_OF_OPEN_NC", "ALLOW_PRO_W_OPENNC", "ALLOW_MODS_BY_USR", "OPERATION_OFFSET", "OPERATION_ORDER",
+                "R_STATUS", "DEFECT_POPUP_SN", "APPLIES_TO_IP", "APPLIES_TO_ROUTING", "APPLIES_TO_NC", "APPLIES_TO_SPC",
+                "BUSINESS_UNIT", "USE_AS_DEVHIST_REC", "PREVENT_IF_PRIOR_INCOMPLETE", "WHO_MODIFIED", "DATE_MODIFIED",
+                "SN_POPUP_TYPE", "ATTACHMENT_GRP_TEMPLATE", "ROUTE_CODE", "REQ_TOOL_USAGE", "MIN_TOOLS_REQUIRED",
+                "LIMIT_CONFIG_ACCESS", "HOST_MRP_TYPE", "HOST_ORGANIZATION", "HOST_LAST_IMPORT_DATE", "LAUNCH_EXTERNAL_TYPE",
+                "OP_CONTROL_FROM_HOST", "OP_CONTROL_INSPECTION", "OP_CONTROL_MANUFACTURING", "OP_CONTROL_OSP",
+                "G_OPERATION_PK", "REVISION", "CUSTOM_POPUP_REVISION", "G_OPERATION_HIST_PK", "REWORK_STEP", "USE_FOR_FAI_PROCESSING",
+                "PLAN_NUMBER", "PLAN_REVISION"));
+        return convertColumnsToSelectQueryString(columnNames, nameSpace);
+    }
+
     public String getGOperationExtSelectFields(String nameSpace, List<String> columnNames){
         return convertColumnsToSelectQueryString(columnNames, nameSpace);
     }
@@ -2006,7 +2019,7 @@ public class OperationDAO extends BaseDAO {
                 "INSPECT_EMAIL_TEMPLT", "AlW_PROC_OPEN_ACTION_ITEM"));
         StringBuilder sb = new StringBuilder();
         sb.append(  "SELECT " +
-                " gOpHist.*, " +
+                getGOperationHistSelectFields("gOpHist") +
                 getGOperationExtSelectFields("gOpExt", extTableColumnNames) +
                 "FROM G_OPERATION_HIST gOpHist \n" +
                 getGOperationExtJoinWithGoperationHist("gOpExt", "gOpHist"));

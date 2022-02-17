@@ -1,4 +1,4 @@
-// LINT_TAG 3A7A5293CC75EDA09CB72A24D6C96436E895B3F3298D266F8CA4C61729D7970E
+// LINT_TAG A5C1690A3754885B11AAA42555B15E43D535FD77FCDEFE40404198296E6F24BB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2163,8 +2163,8 @@ public class ShopFloorService {
                         }
 
                         // Load information for sending sfe witness/inspection email
-                        GWorkOrderOperationSteps opStep = new GWorkOrderOperationSteps();
-                        PropertyHelper.copyProperties(stepRec, opStep);
+                        GWorkOrderOperationSteps opStep = workOrderDAO.getGWorkOrderOperationStep(stepRec.getWorkOrder(), stepRec.getOperationCode(),
+                                String.valueOf(stepRec.getStepOrder()), String.valueOf(stepRec.getStepOrderSub()),stepRec.getBusinessUnit(), "");
                         writeEmailRecordsForSfeOpSteps(opStep, false, record, null);
                     }
                     tx.commit();
@@ -2603,12 +2603,12 @@ public class ShopFloorService {
                     assignStep.setQtyMfg(BigDecimal.valueOf(tmpList.size()));
                     workOrderOperationStepsDAO.saveOrUpdateWOOperationSteps(assignStep, false, session);
 
-                    GWorkOrderOperationSteps opStep = getNextOperationStep(assignStep.getWorkOrder(), assignStep.getBusinessUnit(),
+                    GWorkOrderOperationSteps nextOpStep = getNextOperationStep(assignStep.getWorkOrder(), assignStep.getBusinessUnit(),
                             assignStep.getRouteRev(), assignStep.getOperationCode(), assignStep.getStepOrder(),
                             assignStep.getStepOrderSub(), true);
 
-                    if (!isNull(opStep)) {
-                        writeEmailRecordsForSfeOpSteps(opStep, true, null, null);
+                    if (!isNull(nextOpStep)) {
+                        writeEmailRecordsForSfeOpSteps(nextOpStep, true, null, null);
                     }
                 }
             } else {
@@ -4021,17 +4021,17 @@ public class ShopFloorService {
                 parentOperationObject.setDateCodeQuantity(request.getMfgQty());
                 if(stepComplete) {
                     parentOperationObject.setOperationStatus("C");
-                    GWorkOrderOperationSteps opStep = getNextOperationStep(parentOperationObject.getWorkOrder(),
+                    GWorkOrderOperationSteps nextOpStep = getNextOperationStep(parentOperationObject.getWorkOrder(),
                             parentOperationObject.getBusinessUnit(), parentOperationObject.getRouteRev(),
                             parentOperationObject.getOperationCode(), parentOperationObject.getStepOrder(),
                             parentOperationObject.getStepOrderSub(), true);
-                    if (!isNull(opStep)) {
-                        writeEmailRecordsForSfeOpSteps(opStep, true, null, null);
+                    if (!isNull(nextOpStep)) {
+                        writeEmailRecordsForSfeOpSteps(nextOpStep, true, null, null);
                     }
                 } else {
                     parentOperationObject.setOperationStatus("S");
-                    GWorkOrderOperationSteps opStep = new GWorkOrderOperationSteps();
-                    PropertyHelper.copyProperties(parentOperationObject, opStep);
+                    GWorkOrderOperationSteps opStep = workOrderDAO.getGWorkOrderOperationStep(request.getWorkOrder(), request.getOperationCode(),
+                            String.valueOf(request.getStepOrder()), String.valueOf(request.getStepOrderSub()),request.getBusinessUnit(), "");
                     writeEmailRecordsForSfeOpSteps(opStep, false, null, null);
                 }
                 workOrderDAO.updateMfgQtyForWOCompletion(parentOperationObject);
@@ -4049,32 +4049,23 @@ public class ShopFloorService {
 
         List<GWorkOrderOperationSteps> operationList = workOrderDAO.getGWorkOrderOperationSteps(workOrder, businessUnit,
                 routeRev, ignoreAltOperationFilter);
-        boolean shouldSendEmail = false;
-        int idx = 0;
+        boolean currentStepFound = false;
         GWorkOrderOperationSteps nextOpStep = null;
 
         for(GWorkOrderOperationSteps opStep: operationList) {
-            idx++;
             if (operationCode.equals(opStep.getOperationCode()) && opStep.getStepOrder() == stepOrder
                     && opStep.getStepOrderSub() == stepOrderSub) {
-                shouldSendEmail = true;
+                currentStepFound = true;
                 continue;
             }
-            if (shouldSendEmail) {
+            if (currentStepFound && !"P".equals(opStep.getLaunchExternalType())) {
                 nextOpStep = new GWorkOrderOperationSteps();
                 PropertyHelper.copyProperties(opStep, nextOpStep);
                 break;
             }
         }
 
-        boolean hasLookedForNextStepAfterParentStep = false;
-        while (!isNull(nextOpStep) && "P".equals(nextOpStep.getLaunchExternalType()) && idx < operationList.size()) {
-            nextOpStep = operationList.get(idx);
-            hasLookedForNextStepAfterParentStep = true;
-            idx++;
-        }
-
-        return (shouldSendEmail && (!hasLookedForNextStepAfterParentStep || idx < operationList.size())) ? nextOpStep : null;
+        return nextOpStep;
     }
     
     public WoOperationStepCompletionQtyUpdateResponseDTO performCompletionWorkOrderUpdates(WoOperationStepCompletionQtyUpdateRequestDTO request) throws SQLException, Exception{
@@ -7903,6 +7894,21 @@ public class ShopFloorService {
         List<ActionItem> actionItemHistory = shopFloorDAO.getActionItemHistory(request.getActionItemNumber(), request.getBusinessUnit());
         response.setActionItemHistory(actionItemHistory);
         return response;
+    }
+
+    public Pair<Boolean, Set<String>> sendSfeOpStepEmail(GWorkOrderOperationSteps gWorkOrderOperationSteps, String newStatus) throws Exception {
+        Pair<Boolean,Set<String>> emailSend = new Pair<>(false, new HashSet<>());
+        if ("S".equals(newStatus)) {
+            writeEmailRecordsForSfeOpSteps(gWorkOrderOperationSteps, false, null, null);
+        } else if ("C".equals(newStatus)) {
+            GWorkOrderOperationSteps nextOpStep = getNextOperationStep(gWorkOrderOperationSteps.getWorkOrder(), gWorkOrderOperationSteps.getBusinessUnit(),
+                    gWorkOrderOperationSteps.getRouteRev(), gWorkOrderOperationSteps.getOperationCode(), gWorkOrderOperationSteps.getStepOrder(),
+                    gWorkOrderOperationSteps.getStepOrderSub(), true);
+            if (!isNull(nextOpStep)) {
+                writeEmailRecordsForSfeOpSteps(nextOpStep, true, null, null);
+            }
+        }
+        return emailSend;
     }
 }
 
