@@ -1,8 +1,9 @@
-// LINT_TAG 27AB9E06A1ACF1FD4C62E09C9CBA680C43D33BF90C1E1B01691CA1900F0AD72A
+// LINT_TAG B807C2C237EB26CCDF446A59B637BD0EF560FE0A0FDD15BE04764C367C5A72F7
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
@@ -25,6 +26,7 @@ public class AmObjComments  extends DomainBase {
      @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateModified;
      private String businessUnit;
+     @JsonProperty("rStatus")
      private String RStatus;
 
     public AmObjComments() {

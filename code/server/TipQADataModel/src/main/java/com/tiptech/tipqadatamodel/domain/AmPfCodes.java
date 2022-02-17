@@ -1,7 +1,8 @@
-// LINT_TAG 393ADB7330AB78450752F59B2F76A04F3981785EE9FD48332E52E64EFB6766EE
+// LINT_TAG 72C46839BCC9EC22798299B3C81451118D9374419E193AD7A0E187B800238454
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
@@ -18,6 +19,7 @@ public class AmPfCodes  extends DomainBase {
     private String pfCode;
     private String pfCodeDesc;
     private String pfCodeStatus;
+    @JsonProperty("rStatus")
     private String RStatus;
     private String businessUnit;
     @JsonSerialize(using= UTCDateSerializer.class)
