@@ -1,4 +1,4 @@
-// LINT_TAG 37E907B36F8D52B1788DEC6F2B697D93CB154398C146A70B9697650B8CECF842
+// LINT_TAG 373E71FC4B6DBE93AE21391C99C62FDADFCE2569B0B1E81ED3CDFE9DDE60C6B2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9556,15 +9556,17 @@ stgSpecificCriteria.getSiteCode() : null,
 
                     createReqDto.setNcLineList(nclineList);
                     createReqDto.setSerialCreate(ncCreates);
-
+                    if((nclineList == null || nclineList.isEmpty()) && maxProcess > 1) {
+                       String error = "Nclines Detail Type 1 do not exist for " + uniqueIdentifier;
+                       setErrorLogAndStatus(stgNcHeader, error, logId, logs, agentInfo, stgNcDetails, serials);
+                       continue;
+                    }
                     createReqDto = nonconformanceService.createOrUpdateNc(createReqDto, true);
+
                     if (EnumTypes.MESSAGE_TYPE.ERROR.equals(createReqDto.getMessageType()) && !isNullorEmpty(
                             createReqDto.getMessage())) {
-                        errorMessage = getValidationErrorMessage(createReqDto.getMessage());
-                        processErrorInAgentOperation(errorMessage, null, "processAgentNonconformance", agentInfo, logs,
-                                logId);
-                        stgNonconformDAO.setStatusAndSaveStgNc(stgNcHeader, "E", logId, logs, agentInfo, errorMessage,
-                                "InterfaceToTipQaDAO.processNonconformance Exception: ", stgNcDetails, serials);
+                        String errorMsg = getValidationErrorMessage(createReqDto.getMessage());
+                        setErrorLogAndStatus(stgNcHeader, errorMsg, logId, logs, agentInfo, stgNcDetails, serials);
                         continue;
                     } else {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Saved " + uniqueIdentifier, logs);
@@ -9667,9 +9669,9 @@ stgSpecificCriteria.getSiteCode() : null,
             String errorMsg = PropertyUtil.getString(statusChangeResponse.getMessage());
             processErrorInAgentOperation(errorMsg, null, "processAgentNonconformance", agentInfo, logs,
                     logId);
-            nonconform = statusChangeResponse.getNcRecord();
-        } else {
             nonconform = null;
+        } else {
+            nonconform = statusChangeResponse.getNcRecord();
         }
         return nonconform != null;
     }
