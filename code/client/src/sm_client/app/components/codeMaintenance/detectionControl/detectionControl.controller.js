@@ -1,4 +1,4 @@
-// LINT_TAG 55157A144FF699CFC37E210894C119AB4AE267455F750B1383BB5CD7048A33A7
+// LINT_TAG 2F0B035C60CE51B21C1BFABBA7E145CC30058E3E8F5D78C1EC67A9C64E7EC6EC
 'use strict';
 import $log from 'hlog';
 import MaintenanceController from '../codeMaintenance.controller';
@@ -70,8 +70,11 @@ class DetectionControlController extends MaintenanceController {
             .then( data => {
                 $log.info( 'detectionControl: ', data );
                 if ( data.data.message ) {
-                    if ( data.data.message == "DUPLICATE" ) {
-                        this.messageDialogBoxService.show(this.getVariMessage('DUPLICATE'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    if ( data.data.message.includes("DUPLICATE") ) {
+                        let warningMessage = this.getVariMessage(data.data.message);
+                        //DUPLICATE_RECORD_IN_OTHER_BU
+                        warningMessage = warningMessage.replace("%1%", this.vari[0].DETECTION_CONTROL);
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             this.timeout(() => {
                                 $('#detectionControl').focus();
                             }, 100);
@@ -136,11 +139,15 @@ class DetectionControlController extends MaintenanceController {
             "businessUnit":     this.userData.businessUnit
         };
         params.detectionControl.RStatus = reactivate ? "A" : "I";
+        params.reactivate = reactivate;
 
         this.dataService.saveUpdateDetectionControl( params )
             .then( data => {
                 if ( data.data.message ) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    let warningMessage = this.getVariMessage(data.data.message);
+                    //DUPLICATE_RECORD_IN_OTHER_BU
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].DETECTION_CONTROL);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
                     if (index >= 0) {
