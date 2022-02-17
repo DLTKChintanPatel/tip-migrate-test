@@ -1,4 +1,4 @@
-// LINT_TAG 2402B7927C11C92A03AEED6CEE1E70274C37711910F46B28AC82F0B198F8B4EF
+// LINT_TAG DAADCF3868DDE7996F4C53C0BB09A0CC587A0531CB0363ABB8A9FDB4846757A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3593,72 +3593,94 @@ public class CommonCodeMaintService {
     public GtToolCriticalityResponseDTO saveOrUpdateAssetCriticalityCode(GtToolCriticalityRequestDTO req) throws Exception {
         GtToolCriticalityResponseDTO response = new GtToolCriticalityResponseDTO();
         List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
-        List<GtToolCriticality> gtToolCriticalityList = gtToolCriticalityDAO.duplicateAssetCriticalityCode(req.getToolCriticalityCode(), businessUnits);
-        if(!gtToolCriticalityList.isEmpty() && req.isIsNew()) {
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            response.setMessage("DUPLICATE_TOOL_CRITICALITY_CODE");
-        } else {
-            List<GtToolCriticality> toolCriticalityList = new ArrayList<>();
-            GtToolCriticality gtToolCriticality;
+        
+        if (req.isIsNew()) {
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
+                    GtToolCriticality.class,
+                    "toolCriticalityCode",
+                    req.getToolCriticalityCode(),
+                    req.getBusinessUnit(),
+                    req.isIsNew(),
+                    false
+            );
 
-            if ("T".equals(req.getIsDefault())) {
-                GtToolCriticalityRequestDTO getToolsRequestDTO = new GtToolCriticalityRequestDTO();
-                getToolsRequestDTO.setPriority(0L);
-                getToolsRequestDTO.setStatus("A");
-                getToolsRequestDTO.setIsDefault("T");
-                toolCriticalityList = gtToolCriticalityDAO.getAssetCriticalityCode(businessUnits, getToolsRequestDTO);
-
-                toolCriticalityList.forEach((toolCriticality) -> {
-                    toolCriticality.setIsDefault("F");
-                });
+            if (duplicateMessage != null) {
+                response.setMessage(duplicateMessage);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
             }
-
-            if(req.isIsNew()) {
-                gtToolCriticality = new GtToolCriticality();
-
-                gtToolCriticality.setToolCriticalityCode(req.getToolCriticalityCode());
-                gtToolCriticality.setToolCriticalityDesc(req.getToolCriticalityDesc());
-                gtToolCriticality.setPriority(req.getPriority());
-                gtToolCriticality.setRStatus(req.getStatus());
-                gtToolCriticality.setIsDefault(req.getIsDefault());
-                gtToolCriticality.setBusinessUnit(req.getBusinessUnit());
-                gtToolCriticality.setDateRevised(dateUtils.getCurrentUTCDate());
-                gtToolCriticality.setRevisedBy(userInfo.getLoginId());
-                //set    RStatus & businessUnit
-
-            } else {
-                gtToolCriticality = gtToolCriticalityList.get(0);
-                gtToolCriticality.setIsDefault(req.getIsDefault());
-                gtToolCriticality.setPriority(req.getPriority());
-                gtToolCriticality.setToolCriticalityDesc(req.getToolCriticalityDesc());
-                gtToolCriticality.setDateRevised(dateUtils.getCurrentUTCDate());
-                gtToolCriticality.setRevisedBy(userInfo.getLoginId());
-            }
-
-            toolCriticalityList.add(gtToolCriticality);
-            gtToolCriticalityDAO.saveOrUpdateObjects(toolCriticalityList);
-
-            response.setPriority(gtToolCriticality.getPriority());
-            response.setToolCriticalityCode(gtToolCriticality.getToolCriticalityCode());
-            response.setToolCriticalityDesc(gtToolCriticality.getToolCriticalityDesc());
-            response.setIsDefault(gtToolCriticality.getIsDefault());
-            response.setBusinessUnit(gtToolCriticality.getBusinessUnit());
-            response.setDateRevised(gtToolCriticality.getDateRevised());
-            response.setRevisedBy(gtToolCriticality.getRevisedBy());
         }
+
+        List<GtToolCriticality> toolCriticalityList = new ArrayList<>();
+        GtToolCriticality gtToolCriticality;
+
+        if ("T".equals(req.getIsDefault())) {
+            GtToolCriticalityRequestDTO getToolsRequestDTO = new GtToolCriticalityRequestDTO();
+            getToolsRequestDTO.setPriority(0L);
+            getToolsRequestDTO.setStatus("A");
+            getToolsRequestDTO.setIsDefault("T");
+            toolCriticalityList = gtToolCriticalityDAO.getAssetCriticalityCode(businessUnits, getToolsRequestDTO);
+
+            toolCriticalityList.forEach((toolCriticality) -> {
+                toolCriticality.setIsDefault("F");
+            });
+        }
+
+        if(req.isIsNew()) {
+            gtToolCriticality = new GtToolCriticality();
+
+            gtToolCriticality.setToolCriticalityCode(req.getToolCriticalityCode());
+            gtToolCriticality.setToolCriticalityDesc(req.getToolCriticalityDesc());
+            gtToolCriticality.setPriority(req.getPriority());
+            gtToolCriticality.setRStatus(req.getStatus());
+            gtToolCriticality.setIsDefault(req.getIsDefault());
+            gtToolCriticality.setBusinessUnit(req.getBusinessUnit());
+            gtToolCriticality.setDateRevised(dateUtils.getCurrentUTCDate());
+            gtToolCriticality.setRevisedBy(userInfo.getLoginId());
+            //set    RStatus & businessUnit
+
+        } else {
+            gtToolCriticality = gtToolCriticalityDAO.getAssetCriticalityCode(req.getToolCriticalityCode(), req.getBusinessUnit());
+            gtToolCriticality.setIsDefault(req.getIsDefault());
+            gtToolCriticality.setPriority(req.getPriority());
+            gtToolCriticality.setToolCriticalityDesc(req.getToolCriticalityDesc());
+            gtToolCriticality.setDateRevised(dateUtils.getCurrentUTCDate());
+            gtToolCriticality.setRevisedBy(userInfo.getLoginId());
+        }
+
+        toolCriticalityList.add(gtToolCriticality);
+        gtToolCriticalityDAO.saveOrUpdateObjects(toolCriticalityList);
+
+        response.setPriority(gtToolCriticality.getPriority());
+        response.setToolCriticalityCode(gtToolCriticality.getToolCriticalityCode());
+        response.setToolCriticalityDesc(gtToolCriticality.getToolCriticalityDesc());
+        response.setIsDefault(gtToolCriticality.getIsDefault());
+        response.setBusinessUnit(gtToolCriticality.getBusinessUnit());
+        response.setDateRevised(gtToolCriticality.getDateRevised());
+        response.setRevisedBy(gtToolCriticality.getRevisedBy());
         return response;
     }
 
     public GtToolCriticalityResponseDTO deleteAssetCriticalityCode(GtToolCriticalityRequestDTO req) throws Exception {
         GtToolCriticalityResponseDTO response = new GtToolCriticalityResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        GtToolCriticality gtToolCriticality = null;
-        if("I".equals(req.getStatus())) {
-            gtToolCriticality = gtToolCriticalityDAO.getAssetCriticalityCode(req.getToolCriticalityCode(), "A", businessUnits);
-        } else if("A".equals(req.getStatus())) {
-            gtToolCriticality = gtToolCriticalityDAO.getAssetCriticalityCode(req.getToolCriticalityCode(), "I", businessUnits);
-        }
+        
+        if ("A".equals(req.getStatus())) {
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
+                    GtToolCriticality.class,
+                    "toolCriticalityCode",
+                    req.getToolCriticalityCode(),
+                    req.getBusinessUnit(),
+                    false,
+                    true
+            );
 
+            if (duplicateMessage != null) {
+                response.setMessage(duplicateMessage);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
+        }
+        GtToolCriticality gtToolCriticality = gtToolCriticalityDAO.getAssetCriticalityCode(req.getToolCriticalityCode(), req.getBusinessUnit());
         if(gtToolCriticality != null) {
             gtToolCriticality.setDateRevised(dateUtils.getCurrentUTCDate());
             gtToolCriticality.setRevisedBy(userInfo.getLoginId());
