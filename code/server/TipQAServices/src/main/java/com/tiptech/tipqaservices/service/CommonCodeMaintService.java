@@ -1,4 +1,4 @@
-// LINT_TAG DAADCF3868DDE7996F4C53C0BB09A0CC587A0531CB0363ABB8A9FDB4846757A
+// LINT_TAG 90A4FFA41A75D457DF3D04CE4783A5D43161E79C1D9E6B50C0B4B0A7BBD1B33A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3508,49 +3508,69 @@ public class CommonCodeMaintService {
 
     public AssetLimitationResponseDTO saveOrUpdateAssetLimitation(AssetLimitationRequestDTO req) throws Exception {
         AssetLimitationResponseDTO response = new AssetLimitationResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
-        List<GtToolLimitations> gtToolLimitationsList = gtToolLimitationsDAO.duplicateAssetLimitation(req.getToolLimitationCode(), businessUnits);
-        if(!gtToolLimitationsList.isEmpty() && req.isIsNew()) {
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            response.setMessage("DUPLICATE_TOOL_LIMITATION_CODE");
-        } else {
-            GtToolLimitations gtToolLimitations;
+        
+        if (req.isIsNew()) {
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
+                    GtToolLimitations.class,
+                    "toolLimitationCode",
+                    req.getToolLimitationCode(),
+                    req.getBusinessUnit(),
+                    req.isIsNew(),
+                    false
+            );
 
-            if(req.isIsNew()) {
-                gtToolLimitations = new GtToolLimitations(0, req.getToolLimitationCode(), req.getToolLimitationDesc(), req.getBusinessUnit(), req.getStatus());
-                gtToolLimitations.setDateRevised(dateUtils.getCurrentUTCDate());
-                gtToolLimitations.setRevisedBy(userInfo.getLoginId());
-                gtToolLimitationsDAO.saveOrUpdateAssetLimitation(gtToolLimitations, req.isIsNew());
-                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            } else {
-                gtToolLimitations = gtToolLimitationsList.get(0);
-                gtToolLimitations.setToolLimitationDesc(req.getToolLimitationDesc());
-                gtToolLimitations.setDateRevised(dateUtils.getCurrentUTCDate());
-                gtToolLimitations.setRevisedBy(userInfo.getLoginId());
-                gtToolLimitationsDAO.saveOrUpdateAssetLimitation(gtToolLimitations, req.isIsNew());
-                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            if (duplicateMessage != null) {
+                response.setMessage(duplicateMessage);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
             }
-            response.setStatus(gtToolLimitations.getRStatus());
-            response.setBusinessUnit(gtToolLimitations.getBusinessUnit());
-            response.setToolLimitationDesc(gtToolLimitations.getToolLimitationDesc());
-            response.setToolLimitationCode(gtToolLimitations.getToolLimitationCode());
-            response.setDateRevised(gtToolLimitations.getDateRevised());
-            response.setRevisedBy(gtToolLimitations.getRevisedBy());
-            //response.setToolLimitationDesc(getToolLimitationDesc.getToolLimitationDesc());
         }
+        GtToolLimitations gtToolLimitations;
+
+        if(req.isIsNew()) {
+            gtToolLimitations = new GtToolLimitations(0, req.getToolLimitationCode(), req.getToolLimitationDesc(), req.getBusinessUnit(), req.getStatus());
+            gtToolLimitations.setDateRevised(dateUtils.getCurrentUTCDate());
+            gtToolLimitations.setRevisedBy(userInfo.getLoginId());
+            gtToolLimitationsDAO.saveOrUpdateAssetLimitation(gtToolLimitations, req.isIsNew());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        } else {
+            gtToolLimitations = gtToolLimitationsDAO.getAssetLimitation(req.getToolLimitationCode(), req.getBusinessUnit());
+            gtToolLimitations.setToolLimitationDesc(req.getToolLimitationDesc());
+            gtToolLimitations.setDateRevised(dateUtils.getCurrentUTCDate());
+            gtToolLimitations.setRevisedBy(userInfo.getLoginId());
+            gtToolLimitationsDAO.saveOrUpdateAssetLimitation(gtToolLimitations, req.isIsNew());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        }
+        response.setStatus(gtToolLimitations.getRStatus());
+        response.setBusinessUnit(gtToolLimitations.getBusinessUnit());
+        response.setToolLimitationDesc(gtToolLimitations.getToolLimitationDesc());
+        response.setToolLimitationCode(gtToolLimitations.getToolLimitationCode());
+        response.setDateRevised(gtToolLimitations.getDateRevised());
+        response.setRevisedBy(gtToolLimitations.getRevisedBy());
+        //response.setToolLimitationDesc(getToolLimitationDesc.getToolLimitationDesc());
         return response;
     }
 
     public AssetLimitationResponseDTO deleteAssetLimitation(AssetLimitationRequestDTO req) throws Exception {
         AssetLimitationResponseDTO response = new AssetLimitationResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        GtToolLimitations gtToolLimitations = null;
+        
+        if ("A".equals(req.getStatus())) {
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
+                    GtToolLimitations.class,
+                    "toolLimitationCode",
+                    req.getToolLimitationCode(),
+                    req.getBusinessUnit(),
+                    false,
+                    true
+            );
 
-        if("I".equals(req.getStatus())) {
-            gtToolLimitations = gtToolLimitationsDAO.getAssetLimitation(req.getToolLimitationCode(), "A", businessUnits);
-        } else if("A".equals(req.getStatus())) {
-            gtToolLimitations = gtToolLimitationsDAO.getAssetLimitation(req.getToolLimitationCode(), "I", businessUnits);
+            if (duplicateMessage != null) {
+                response.setMessage(duplicateMessage);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
         }
+        GtToolLimitations gtToolLimitations = gtToolLimitationsDAO.getAssetLimitation(req.getToolLimitationCode(), req.getBusinessUnit());
 
         if(gtToolLimitations != null) {
             gtToolLimitations.setDateRevised(dateUtils.getCurrentUTCDate());
