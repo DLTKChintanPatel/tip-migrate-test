@@ -1,4 +1,4 @@
-// LINT_TAG 20C486494C60681398D2B6C51885B130C501AE17506FE65939A54FA334327095
+// LINT_TAG 138B880E407EE679CB87C233C6A6A10DCC7EF6C1AFA698B4F009A28A6480E6E
 import $log from 'hlog';
 
 const OC = new WeakMap();
@@ -218,7 +218,8 @@ class BusinessUnitSetupDomain {
             "purgeDbRecordsOlderThan":     0,
             "timeZoneInfo":                record.timeZoneInfo,
             "gBusinessUnitExt":            {
-                "sendLaborChargingDataExt": 'F'
+                "sendLaborChargingDataExt": 'F',
+                "hostMatConsumption":       'T',
             }
         };
         this.dataModified = true;

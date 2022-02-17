@@ -1,4 +1,4 @@
-// LINT_TAG 7276CA6998EB2D4C51D73B6EA9395611B2B7C0A3DFDE69481268F894BA24DC09
+// LINT_TAG D5FAF43234E58954EF38EB9BD414837F624B625155FDAA6C2CB4FA77EA7166FF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2341,6 +2341,8 @@ class IpInspectController extends ComponentController {
         let step;
         this.domain.processCodeByOperationStep = null;
         this.inspectionProcessCodeGridData = [];
+        this.assigned = [];
+        this.unassigned = [];
         if ( this.domain.locus == 'SFE' ) {
             woInfo = this.domain.woInfo;
             step = this.domain.step;
@@ -2377,6 +2379,7 @@ class IpInspectController extends ComponentController {
                     angular.element( '#ipInspectWarn' ).modal( 'show' );
                 } else {
                     this.domain.part = idata.data.itemMaster;
+                    this.setItemMasterRelatedFieldsInCreateIpModal(this.domain.part);
                 }
             } );
 
@@ -2436,9 +2439,6 @@ class IpInspectController extends ComponentController {
 
             this.newRec.contract = woInfo.contract;
             this.newRec.partNumber = woInfo.partNumber;
-            this.newRec.partDesc = woInfo.partDesc;
-            this.newRec.partRevision = woInfo.partRevision;
-            this.newRec.factoryCode = woInfo.factoryCode;
             this.newRec.warehouse = woInfo.warehouse;
             this.newRec.project = woInfo.project;
             // if (woInfo.businessUnit) {
@@ -2523,15 +2523,25 @@ class IpInspectController extends ComponentController {
                 } else {
                     this.domain.part = idata.data.itemMaster;
                     if (this.newRec) {
-                        this.newRec.partDesc = this.domain.part.partDesc ? this.domain.part.partDesc : null;
-                        this.newRec.partRevision = this.domain.part.partRevision ? this.domain.part.partRevision : null;
-                        this.newRec.partCriticalityCode = this.domain.part.partCriticalityCode ? this.domain.part.partCriticalityCode : null;
+                        this.setItemMasterRelatedFieldsInCreateIpModal(this.domain.part);
                         //Needs to be checked on part number changed and op changed.
                         this.faiCheckAdjust(this);
                     }
                 }
             } );
         }
+    }
+
+    setItemMasterRelatedFieldsInCreateIpModal(itemMasterRecord) {
+        this.newRec.partDesc = itemMasterRecord ? itemMasterRecord.partDesc : null;
+        this.newRec.partRevision = itemMasterRecord ? itemMasterRecord.partRevision : null;
+        this.newRec.commRefNum = itemMasterRecord ? itemMasterRecord.commRefNum : null;
+        this.newRec.drawingNumber = itemMasterRecord ? itemMasterRecord.drawingNumber : null;
+        this.newRec.factoryCode = itemMasterRecord ? itemMasterRecord.factoryCode : null;
+        this.newRec.partGroup = itemMasterRecord ? itemMasterRecord.partGroup : null;
+        this.newRec.productGroup = itemMasterRecord ? itemMasterRecord.prodGroup : null;
+        this.newRec.productSubgroup = itemMasterRecord ? itemMasterRecord.productSubgroup : null;
+        this.newRec.partCriticalityCode = itemMasterRecord ? itemMasterRecord.partCriticalityCode : null;
     }
 
     getOperationCodeData() {
@@ -2621,6 +2631,8 @@ class IpInspectController extends ComponentController {
         this.newRec.lotQty = woRec.orderQty;
         this.newRec.project = woRec.project;
         this.newRec.lotCode = woRec.lotCode;
+        this.newRec.warehouse = woRec.warehouse;
+        this.newRec.contract = woRec.contract;
         // if ( this.isSerialized() ) {
         this.getSerialNumbersData();
         // } else {
@@ -2795,6 +2807,9 @@ class IpInspectController extends ComponentController {
     getSerialNums () {
         $log.info( "getSerialNums" );
 
+        if (this.assigned && this.assigned.length > 0) {
+            return this.resP = Promise.resolve();
+        }
         this.unassigned = [];
         this.assigned = [];
 

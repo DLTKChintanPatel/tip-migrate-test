@@ -178,6 +178,12 @@
     <p>{{vm.vari[0].PLAN_REVISION}}:
         <span class="blue-text">{{vm.planRevision}}</span>
     </p>
+    <p>{{vm.vari[0].ROUTING_NUMBER}}:
+        <span class="blue-text">{{vm.routeNumber}}</span>
+    </p>
+    <p>{{vm.vari[0].ROUTE_CODE}}:
+        <span class="blue-text">{{vm.routeCode}}</span>
+    </p>
 </div>
 <div class="mru-menu detail-wrapper collapse">
     <p>MRU Menu</p>
@@ -2214,7 +2220,7 @@
                         <label>{{vm.vari[0].INVENTORY_ITEM_NUMBER}}</label>
                     </div>
                     <div class="col-md-8">
-                        <input id="selectedInventoryItemNumber" type="text" class="form-control" maxlength="60" ng-model="vm.selectedInventoryItemNumber" ng-blur="vm.prepareTempInventoryItemDataOnBlur()" ng-keydown="vm.inventoryItemNumberBarcodEvent($event)" capitalize="true" autocomplete="off" ng-class="{'required-field': vm.userData.businessUnitObj.materialTransaction == 'T' && vm.userData.businessUnitObj.hostMatConsumption == 'P'}">
+                        <input id="selectedInventoryItemNumber" type="text" class="form-control" maxlength="60" ng-model="vm.selectedInventoryItemNumber" ng-blur="vm.prepareTempInventoryItemDataOnBlur()" ng-keydown="vm.inventoryItemNumberBarcodEvent($event)" capitalize="true" autocomplete="off" ng-class="{'required-field': vm.userData.businessUnitObj.materialTransaction == 'T' && vm.userData.businessUnitObj.gBusinessUnitExt.hostMatConsumption == 'P'}">
                     </div>
                 </div>
                 <div class="row" style="padding-top: 5px;">
@@ -2251,7 +2257,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" id="inventoryItemNumberOk" class="btn btn-primary" data-dismiss="modal" ng-disabled="vm.objectIsEmpty(vm.tempInventoryItemData)" ng-click="vm.selectInventoryItemNumber()" ng-attr-title="{{vm.vari[0].OK }}">
+                <button type="button" id="inventoryItemNumberOk" class="btn btn-primary" data-dismiss="modal" ng-click="vm.selectInventoryItemNumber()" ng-attr-title="{{vm.vari[0].OK }}">
                     <div>{{vm.vari[0].OK }}</div>
                 </button>
                 <button type="button" class="btn btn-primary" data-dismiss="modal"  ng-click="vm.clearInventoryItemNumberdata()"  ng-attr-title="{{vm.vari[0].CANCEL }}">
@@ -2278,7 +2284,7 @@
 
                 <div class="row">
                     <div class="col-md-12">
-                        <input id="selectedTransactMaterialLotCode" type="text" class="form-control" maxlength="50" ng-model="vm.selectedLotCode" capitalize="true" autocomplete="off" ng-class="{'required-field': vm.userData.businessUnitObj.materialTransaction == 'T' && vm.userData.businessUnitObj.hostMatConsumption == 'P'}">
+                        <input id="selectedTransactMaterialLotCode" type="text" class="form-control" maxlength="50" ng-model="vm.selectedLotCode" capitalize="true" autocomplete="off" ng-class="{'required-field': vm.userData.businessUnitObj.materialTransaction == 'T' && vm.userData.businessUnitObj.gBusinessUnitExt.hostMatConsumption == 'P'}">
                     </div>
                 </div>
             </div>
@@ -2310,7 +2316,7 @@
 
                 <div class="row">
                     <div class="col-md-12">
-                        <input id="selectedTransactMaterialSerialNumber" type="text" class="form-control" maxlength="50" ng-change="vm.selectedSerialNumberChanged()" ng-model="vm.selectedSerialNumber" capitalize="true" autocomplete="off" ng-class="{'required-field': vm.userData.businessUnitObj.materialTransaction == 'T' && vm.userData.businessUnitObj.hostMatConsumption == 'P'}">
+                        <input id="selectedTransactMaterialSerialNumber" type="text" class="form-control" maxlength="50" ng-change="vm.selectedSerialNumberChanged()" ng-model="vm.selectedSerialNumber" capitalize="true" autocomplete="off" ng-class="{'required-field': vm.userData.businessUnitObj.materialTransaction == 'T' && vm.userData.businessUnitObj.gBusinessUnitExt.hostMatConsumption == 'P'}">
                     </div>
                 </div>
             </div>
