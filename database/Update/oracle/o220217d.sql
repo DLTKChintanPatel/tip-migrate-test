@@ -9,6 +9,8 @@
 	 new field: SFE_ACTION_ITEM_EMAIL_TEMPLT
 */
 
+set define off;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;
