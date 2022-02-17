@@ -1,4 +1,4 @@
-// LINT_TAG A90817DDC191B5B823C37A5D78343554D4088EDC5C5E94B539FDCA7D9B6EEA63
+// LINT_TAG C222536EF91E7AFFD9B375436474C05F4F5300ADD3AC21805AB0E9641E2A4CE1
 'use strict';
 import $log from 'hlog';
 import MDTaskCodeController from '../mdTaskCode.controller';
@@ -123,8 +123,11 @@ class MDTaskCodeFormViewController extends MDTaskCodeController {
 
         this.mdTaskCodeService.updateSaveMdTaskCode(params).then(data => {
             if (data.message) {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                let message = data.message;
+                this.warningMessage = this.getVariMessage(message);
+                //DUPLICATE_RECORD_IN_OTHER_BU
+                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].TASK_CODE);
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (data.gtaskCode) {
                 this.domain.currentSelectedRecord = data.gtaskCode;
                 let index = this.domain.originalGridData.findIndex(item => item.taskCode == this.domain.currentSelectedRecord.taskCode);

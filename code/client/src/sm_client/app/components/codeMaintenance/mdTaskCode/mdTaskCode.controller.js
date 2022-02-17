@@ -1,4 +1,4 @@
-// LINT_TAG 782FA9E935E81DA5A285E5DBF5CF6281BB92984A6138B7B3B120A2DB99EA9573
+// LINT_TAG 424C8797BD65F28F911C37EF3CC2CE06526C8F243CE866B3CEC7D458BBD170EF
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -159,10 +159,17 @@ class MDTaskCodeController extends CodeMaintenanceController {
             "isNew":        false
         };
 
+        if (rStatus == "A") {
+            params.isReactivating = true;
+        }
+
         this.mdTaskCodeService.updateSaveMdTaskCode(params).then(data => {
             if (data.message) {
-                let warningMessage = data.message;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                let message = data.message;
+                this.warningMessage = this.getVariMessage(message);
+                //DUPLICATE_RECORD_IN_OTHER_BU
+                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].TASK_CODE);
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromGrid();
             }
