@@ -292,6 +292,14 @@
                         <label ng-attr-title="{{vm.vari[0].ADVANCE_PRODUCT_QUALITY}}">{{vm.vari[0].APQ_MODULE}}</label>
                     </div>
                 </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-3 col-md-3">
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.loginIdDataChenged()"
+                        ng-model="vm.domain.currentSelectedLoginIdDetail.receiveSfeEmailValue"
+                        ng-focus="vm.helpModalListener('SFE', 'Receive_Document_Assignment_Emails')" ></div>
+                        <label ng-attr-title="{{vm.vari[0].SHOP_FLOOR_EXECUTION}}">{{vm.vari[0].SFE_MODULE}}</label>
+                    </div>
+                </div>
             </div>
         </div>
         <div class="col-sm-12 col-md-12 col-lg-7">

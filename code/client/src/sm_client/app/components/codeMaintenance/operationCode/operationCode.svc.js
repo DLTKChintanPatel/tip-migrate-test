@@ -1,4 +1,4 @@
-// LINT_TAG 7260FB033FE8CD5B8550D85DD239B6221D380DAF310E8F68804983AE52D41CEA
+// LINT_TAG 37945C8255D7B73B65842A22606D8252C2E95AA267BCA4F80F224FA695C462C7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -253,6 +253,26 @@ class OperationCodeService {
                     let cellvalue = (data.reqSfeWitness ? data.reqSfeWitness : 'N');
                     return cellvalue;
                 },
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'witnessEmailTemplt',
+                "caption":   lang.WITNESS_EMAIL_TEMPLATE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'inspectApprovalGrp',
+                "caption":   lang.INSPECTION_APPROVAL_GROUP
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'inspectEmailTemplt',
+                "caption":   lang.INSPECTION_EMAIL_TEMPLATE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'alwProcOpenActionItem',
+                "caption":   lang.ALLOW_PROCESS_WITH_OPEN_ACTION_ITEM
             }
         ];
         return columns;

@@ -1,4 +1,4 @@
-// LINT_TAG 94D01B7CA5A104FEF453E7F2AECF0751278E3C9E998B54929ED90D448A370491
+// LINT_TAG 6D29CE249EAB71B85D30718BF61AA1FD9E2603D016D31F33A7272B78319BDAF4
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -9,6 +9,8 @@ import { getToolBarConfig, initGridStateStoring, gridDoubleClick, getGridInstanc
 import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { openAssetFamilyFindForm } from '../../../common/assetFamilyFindForm/assetFamilyFindForm.controller';
 import { openPersonApprovalGroupModal } from '../../../common/reassigneeFindForm/reassigneeFindForm.controller';
+import { openNotificationTemplateFindForm } from '../../../common/notificationTemplateFindForm/notificationTemplateFindForm.controller';
+
 class OperationCodeDetailsController extends OperationCodeController {
     constructor ( operationCodeDetailsService, dataService, $state, operationcodedomain, $stateParams, $q, $scope, $location, $timeout, mdManufacturingPlanDomain, messageDialogBoxService, $compile ) {
         super( 'operationCodeDetails', dataService, operationcodedomain, operationCodeDetailsService, $state, $stateParams, $q, $scope, mdManufacturingPlanDomain, messageDialogBoxService, $timeout, $location );
@@ -104,7 +106,6 @@ class OperationCodeDetailsController extends OperationCodeController {
         this.clonedRequiredToolList = [];
         this.operationRecord = this.domain.currentSelectedOperationRecord ? this.domain.currentSelectedOperationRecord : {};
         this.requiredToolChanged(false);
-        
 
         if (this.operationRecord && this.operationRecord.allowEditPieceLevelData) {
             this.operationRecord.allowEditPieceLevelData = this.operationRecord.allowEditPieceLevelData == 'T' ? true : false;
@@ -250,6 +251,10 @@ class OperationCodeDetailsController extends OperationCodeController {
         this.operationRecord.useForFaiProcessing = "T";
         this.operationRecord.reqSfeWitness = "N";
         this.operationRecord.approvalGroup = "";
+        this.operationRecord.inspectApprovalGrp = "";
+        this.operationRecord.alwProcOpenActionItem = "N";
+        this.operationRecord.witnessEmailTemplt = "Shop Floor Witness Notification";
+        this.operationRecord.inspectEmailTemplt = "Shop Floor Inspection Notification";
         this.requiredToolsList = [];
 
         this.operationRecord.planApprovalStatus = this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")
@@ -538,6 +543,7 @@ class OperationCodeDetailsController extends OperationCodeController {
             this.operationRecord.opControlOsp = "F";
             this.operationRecord.opControlManufacturing = "T";
             this.operationRecord.allowGroupOpCompletion = "F";
+            this.operationRecord.inspectApprovalGrp = "";
         } else if ( this.operationRecord.launchExternalType != 'N' ) {
             this.operationRecord.reqSfeWitness == 'N';
             if (this.operationRecord.launchExternalType == 'S' || this.operationRecord.launchExternalType == 'I') {
@@ -548,6 +554,9 @@ class OperationCodeDetailsController extends OperationCodeController {
         } else {
             this.operationRecord.opControlManufacturing = "T";
             this.operationRecord.opControlInspection = "F";
+        }
+        if (this.operationRecord.launchExternalType == 'N') {
+            this.operationRecord.inspectApprovalGrp = "";
         }
         if (this.operationRecord.launchExternalType == 'I') {
             this.operationRecord.appliesToIp = 'T';
@@ -613,7 +622,7 @@ class OperationCodeDetailsController extends OperationCodeController {
                         if ( data.message == "NO_DATA_CHANGES" ) {
                             this.isDataModified = false;
                         } else if ( data.message ) {
-                            this.warningMessage = this.getVariMessage(data.message);
+                            this.warningMessage = this.getWarnMessage(data.message);
                             angular.element( "#operationCodeDetailsWarningModal" ).modal( "show" );
                         } else {
                             this.operationRecord = data.operationRecord;
@@ -642,6 +651,21 @@ class OperationCodeDetailsController extends OperationCodeController {
                 angular.element( "#operationCodeDetailsWarningModal" ).modal( "show" );
             }
         }
+    }
+
+    getWarnMessage(responseMsg) {
+        let messageKey = "";
+        if (responseMsg.includes("INVALID_APPROVAL_GROUP")) {
+            messageKey = "INVALID_APPROVAL_GROUP";
+            if (responseMsg == "INVALID_APPROVAL_GROUP_WITNESS_APPROVAL_GROUP") {
+                this.focusKey = 'approvalGroupField';
+            } else if (responseMsg == "INVALID_APPROVAL_GROUP_INSPECTION_APPROVAL_GROUP") {
+                this.focusKey = 'inspectApprovalGrp';
+            }
+        } else {
+            messageKey = responseMsg;
+        }
+        return this.getVariMessage(messageKey);
     }
 
     updateOperationRevisionForTemplates(operationRecord) {
@@ -691,12 +715,12 @@ class OperationCodeDetailsController extends OperationCodeController {
 
     warningModalClickOk () {
         if ( this.warningMessage == this.vari[0].DUPLICATE_OPERATION_CODE ) {
-            setTimeout( function () {
-                $( "#operationCodeField" ).focus();
+            this.timeout(() => {
+                this.doFocus("operationCodeField");
             }, 250 );
         } else if ( this.warningMessage == this.vari[0].INVALID_APPROVAL_GROUP ) {
-            setTimeout( () => {
-                $( "#approvalGroupField" ).focus();
+            this.timeout(() => {
+                this.doFocus(this.focusKey);
             }, 250 );
         }
     }
@@ -778,16 +802,49 @@ class OperationCodeDetailsController extends OperationCodeController {
         return this.operationRecord.launchExternalType != 'N' || this.screenIsViewOnly || this.isPlanApproved || this.operationRecord.allowGroupOpCompletion === 'T' || this.userData.businessUnitObj.activateOpWitness === 'F';
     }
 
-    openApprovalGroupFindForm() {
+    openApprovalGroupFindForm(field) {
+        if (this.isWitnessOrAssignementGroupBoxFindFormDisabled(field)) {
+            return;
+        }
         this.findFormLoaded.tipReassigneeFindForm = true;
+        this.approvalGrpField = field;
         this.timeout(() => {
             openPersonApprovalGroupModal(this, "APPROVAL_FIND_FORM", true);
         }, 0);
     }
 
     approvalGroupClickOk(data) {
-        this.operationRecord.approvalGroup = data.apprGrp;
+        this.operationRecord[this.approvalGrpField] = data.apprGrp;
         this.dataModified();
+    }
+
+    openNotificationTemplateFind(field) {
+        if (this.isWitnessOrAssignementGroupBoxFindFormDisabled(field)) {
+            return;
+        }
+        this.templateField = field;
+        openNotificationTemplateFindForm(this, 'OPERATION_CODE');
+    }
+
+    notificationTemplateGridClickOK(template) {
+        if (template) {
+            this.operationRecord[this.templateField] = template.description;
+            this.dataModified();
+        }
+    }
+
+    disableInspectAssignmentGrpBox() {
+        return this.screenIsViewOnly || ![ 'I', 'S' ].includes(this.operationRecord.launchExternalType);
+    }
+
+    isWitnessOrAssignementGroupBoxFindFormDisabled(field) {
+        return ((field == 'approvalGroup'
+        || field == 'witnessEmailTemplt')
+        && (this.disableSfeOpWitnessRequired()
+        || this.operationRecord.reqSfeWitness === 'N'))
+        || ((field == 'inspectApprovalGrp'
+        || field == 'inspectEmailTemplt')
+        && this.disableInspectAssignmentGrpBox());
     }
 }
 

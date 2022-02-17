@@ -59,5 +59,11 @@
                 <label ng-attr-title="{{vm.vari[0].APPLIES_TO_CHANGE_MANAGEMENT}}">{{vm.vari[0].APPLIES_TO_CM}}</label>
             </div>
         </div>
+        <div class="col-md-2 col-sm-3">
+            <div class="equal-margin form-group-checkbox pl128 active-box">
+                <div id="appliesToSfeViewer" dx-check-box='{value: undefined}' ng-model="vm.domain.queryData.appliesToSfe" ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_SFE, 'Applies_to', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:7')"></div>
+                <label ng-attr-title="{{vm.vari[0].APPLIES_TO_SHOP_FLOOR_EXECUTION}">{{vm.vari[0].APPLIES_TO_SFE}}</label>
+            </div>
+        </div>
     </div>
 </div>

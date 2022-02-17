@@ -75,7 +75,30 @@
                         <div class="col-md-12">
                             <label>{{vm.vari[0].APPROVAL_GROUP }}</label>
                             <input type="text" maxlength="8" ng-model="vm.approvalGroup" capitalize="true" class="form-control" ng-focus="vm.helpModalListener(vm.vari[0].APPROVAL_GROUP, 'Approval_Group', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:11')"/>
-                            <span ng-click="vm.openApprovalGroupFindForm()" style="pointer-events: auto; cursor: pointer; left: calc(100% - 46px); top: 25px" class="form-control-feedback">
+                            <span ng-click="vm.openApprovalGroupFindForm('approvalGroup')" style="pointer-events: auto; cursor: pointer; left: calc(100% - 46px); top: 25px" class="form-control-feedback">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
+                        </div>
+                    </div>
+            </fieldset>
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].INSPECTION_ASSIGNMENT_NOTIFICATION}}">{{vm.vari[0].INSPECTION_ASSIGNMENT_NOTIFICATION}}</legend>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div>
+                                <label>{{vm.vari[0].ALLOW_PROCESS_WITH_OPEN_ACTION_ITEM}}</label>
+                            </div>
+                            <div>
+                                <select class="form-control" ng-model="vm.alwProcOpenActionItem"  ng-options="x.id as x.name for x in vm.nmpOptions" >
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <label>{{vm.vari[0].APPROVAL_GROUP }}</label>
+                            <input type="text" maxlength="8" ng-model="vm.inspectApprovalGrp" capitalize="true" class="form-control" />
+                            <span ng-click="vm.openApprovalGroupFindForm('inspectApprovalGrp')" style="pointer-events: auto; cursor: pointer; left: calc(100% - 46px); top: 25px" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
                         </div>

@@ -1,4 +1,4 @@
-// LINT_TAG 46454CFE273FD27A8AB9B071D396131D7E7385016BA578CDC451CBED98488520
+// LINT_TAG 3DB4609E3BE914D1E8ABF3C64791C31BD9692E9D29AF78638765DFEC68D3F00E
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -120,6 +120,7 @@ class IpInspectResultController extends IpInspectController {
         this.instructionRemarksEdited = () => {
             this.updateInstructionRemarks();
         };
+        this.ignoreActionItemValidationWhenCompleting = false;
     }
 
     initGrids () {
@@ -943,6 +944,33 @@ class IpInspectResultController extends IpInspectController {
 
     completionsClick(ignoreRequiredToolValidation, ignorePassFailValidation) {
         $log.info("completionsClick openQuantity: ", this.quantities.openQuantity);
+
+        // SFE Action Item validation
+        if (this.domain.isShopFloorIP && !this.ignoreActionItemValidationWhenCompleting) {
+            let actionItem = lodash.find(this.domain.externalDomain.workOrderActionItemList, (record) => {
+                return record.status !== 'CLS' &&
+                    record.stepOrder === this.domain.externalDomain.currentOperationInfo.woOperationStepRecord.stepOrder &&
+                    record.stepOrderSub === this.domain.externalDomain.currentOperationInfo.woOperationStepRecord.stepOrderSub &&
+                    record.operationCode === this.domain.externalDomain.currentOperationInfo.woOperationStepRecord.operationCode;
+            });
+            if (actionItem) {
+                if (this.domain.externalDomain.currentOperationInfo.operation.alwProcOpenActionItem == 'P') {
+                    this.messageDialogBoxService.show(this.getVariMessage("PLEASE_CLOSE_ACTION_ITEMS"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return;
+                } else if (this.domain.externalDomain.currentOperationInfo.operation.alwProcOpenActionItem == 'M') {
+                    this.messageDialogBoxService.show(this.getVariMessage("ONE_OR_MORE_ACTION_ITEMS_NOT_CLOSED"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.ignoreActionItemValidationWhenCompleting = true;
+                            this.completionsClick(ignoreRequiredToolValidation, ignorePassFailValidation);
+                        }
+                    });
+                    return;
+                }
+            }
+        } else {
+            this.ignoreActionItemValidationWhenCompleting = false;
+        }
+
         if (this.inspectionData.ipTypeObj.preventCompleteWoNc == "T") {
             this.getAvailableNcCriteria();
             if (this.failedCriteria.length > 0) {
