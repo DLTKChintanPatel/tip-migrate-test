@@ -1,4 +1,4 @@
-// LINT_TAG DCDA9BC6E1C38D296B2D2F067A980CE67EDDA16C7A29237507758A2C1CA31BFA
+// LINT_TAG EF205A5995CE288D2CA3B13427402DE240EE0A92D9B7AD7F1DE4104656575D40
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -44,6 +44,12 @@ public class QueryRequestDTO extends RequestDTO {
     private Boolean scheduledAssetsOnly;
     private Boolean showTaskPlanningDetail;
     private Boolean showDetail;
+    private boolean isFromDashboard;
+    private String loginId;
+    private String approvalGroup;
+    private boolean isActionItemQuery;
+    private boolean isWitnessQuery;
+    private boolean isInspectionQuery;
 
     public QueryRequestDTO() {
         this.ignoreSupplierRestriction = false;
@@ -276,6 +282,54 @@ public class QueryRequestDTO extends RequestDTO {
 
     public void setShowDetail(Boolean showDetail) {
         this.showDetail = showDetail;
+    }
+
+    public boolean getIsFromDashboard() {
+        return isFromDashboard;
+    }
+
+    public void setIsFromDashboard(boolean isFromDashboard) {
+        this.isFromDashboard = isFromDashboard;
+    }
+
+    public String getLoginId() {
+        return loginId;
+    }
+
+    public void setLoginId(String loginId) {
+        this.loginId = loginId;
+    }
+
+    public String getApprovalGroup() {
+        return approvalGroup;
+    }
+
+    public void setApprovalGroup(String approvalGroup) {
+        this.approvalGroup = approvalGroup;
+    }
+
+    public boolean getIsActionItemQuery() {
+        return isActionItemQuery;
+    }
+
+    public void setIsActionItemQuery(boolean isActionItemQuery) {
+        this.isActionItemQuery = isActionItemQuery;
+    }
+
+    public boolean getIsWitnessQuery() {
+        return isWitnessQuery;
+    }
+
+    public void setIsWitnessQuery(boolean isWitnessQuery) {
+        this.isWitnessQuery = isWitnessQuery;
+    }
+
+    public boolean getIsInspectionQuery() {
+        return isInspectionQuery;
+    }
+
+    public void setIsInspectionQuery(boolean isInspectionQuery) {
+        this.isInspectionQuery = isInspectionQuery;
     }
 
     @Override

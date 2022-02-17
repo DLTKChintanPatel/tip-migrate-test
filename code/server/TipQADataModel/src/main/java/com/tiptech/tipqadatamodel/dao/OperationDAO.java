@@ -1,4 +1,4 @@
-// LINT_TAG 829DF62864A85352CA5E297E478060B31732991A13867E33656C4A4758DF5964
+// LINT_TAG 6ED103F9D1EAA3B11D51F58ED4770D64EF5B2B10F0E7C69307295E6326B2A609
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -1553,13 +1553,14 @@ public class OperationDAO extends BaseDAO {
     }
 
     public List<GOperationHist> getOperationCodeAuditTrail(String operationCode, long planNumber, long planRevision, String businessUnit){
-        List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operationCode));
-        conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
-        conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        List<GOperationHist> response = queryList(GOperationHist.class, conditions);
-        return response;
+        Session session = sessionFactory.getCurrentSession();
+        String sqlQuery = getOperationHistQuerySql(operationCode, planNumber, planRevision, businessUnit);
+        NativeQuery query = session.createNativeQuery(sqlQuery);
+        setParameterForOpCodeQuery(operationCode, planNumber, planRevision, businessUnit, query);
+        List<Object[]> rawOperationCodeHistWithExtList = query.list();
+        List<GOperationHist> operationCodeListWithExt = convertRawDataIntoOpCodeHist(rawOperationCodeHistWithExtList);
+
+        return operationCodeListWithExt;
     }
 
     public String getGOperationSelectFields(String nameSpace){
@@ -1578,7 +1579,25 @@ public class OperationDAO extends BaseDAO {
     public String getGOperationExtSelectFields(String nameSpace){
         List<String> columnNames = new ArrayList<>(Arrays.asList("REQ_SFE_WITNESS", "COMMON_OPERATION", "PLAN_APPROVAL_STATUS",
                 "APPROVAL_MTSN", "ATTACH_GRP_APPR", "OPERATION_EXT_ID", "ALLOW_PROCESS_PRERELEASE_TCM", "ALLOW_GROUP_OP_COMPLETION",
-                "APPLIES_TO_TC", "APPLIES_TO_MFG", "CLONE_ASSOCIATED_SPEC_INST", "APPROVAL_GROUP", "ALLOW_EDIT_PIECE_LEVEL_DATA"));
+                "APPLIES_TO_TC", "APPLIES_TO_MFG", "CLONE_ASSOCIATED_SPEC_INST", "APPROVAL_GROUP", "ALLOW_EDIT_PIECE_LEVEL_DATA",
+                "WITNESS_EMAIL_TEMPLT", "INSPECT_APPROVAL_GRP", "INSPECT_EMAIL_TEMPLT", "AlW_PROC_OPEN_ACTION_ITEM"));
+        return convertColumnsToSelectQueryString(columnNames, nameSpace);
+    }
+
+    public String getGOperationHistSelectFields(String nameSpace){
+        List<String> columnNames = new ArrayList<>(Arrays.asList("OPERATION_CODE", "OPERATION_DESC", "PASS_FAIL",
+                "WARN_OF_OPEN_NC", "ALLOW_PRO_W_OPENNC", "ALLOW_MODS_BY_USR", "OPERATION_OFFSET", "OPERATION_ORDER",
+                "R_STATUS", "DEFECT_POPUP_SN", "APPLIES_TO_IP", "APPLIES_TO_ROUTING", "APPLIES_TO_NC", "APPLIES_TO_SPC",
+                "BUSINESS_UNIT", "USE_AS_DEVHIST_REC", "PREVENT_IF_PRIOR_INCOMPLETE", "WHO_MODIFIED", "DATE_MODIFIED",
+                "SN_POPUP_TYPE", "ATTACHMENT_GRP_TEMPLATE", "ROUTE_CODE", "REQ_TOOL_USAGE", "MIN_TOOLS_REQUIRED",
+                "LIMIT_CONFIG_ACCESS", "HOST_MRP_TYPE", "HOST_ORGANIZATION", "HOST_LAST_IMPORT_DATE", "LAUNCH_EXTERNAL_TYPE",
+                "OP_CONTROL_FROM_HOST", "OP_CONTROL_INSPECTION", "OP_CONTROL_MANUFACTURING", "OP_CONTROL_OSP",
+                "G_OPERATION_PK", "REVISION", "CUSTOM_POPUP_REVISION", "G_OPERATION_HIST_PK", "REWORK_STEP", "USE_FOR_FAI_PROCESSING",
+                "PLAN_NUMBER", "PLAN_REVISION"));
+        return convertColumnsToSelectQueryString(columnNames, nameSpace);
+    }
+
+    public String getGOperationExtSelectFields(String nameSpace, List<String> columnNames){
         return convertColumnsToSelectQueryString(columnNames, nameSpace);
     }
 
@@ -1599,6 +1618,11 @@ public class OperationDAO extends BaseDAO {
     public String getGOperationExtJoinWithGoperation(String opExtNameSpace, String opCodeNameSpace){
         return createLeftJoinClause("G_OPERATION_EXT", opExtNameSpace, opCodeNameSpace
                 , new String[]{"G_OPERATION_PK", "REVISION"});
+    }
+
+    public String getGOperationExtJoinWithGoperationHist(String opExtNameSpace, String opCodeNameSpace){
+        return createLeftJoinClause("G_OPERATION_EXT", opExtNameSpace, opCodeNameSpace
+                , new String[]{"OPERATION_CODE", "REVISION", "PLAN_NUMBER", "PLAN_REVISION", "BUSINESS_UNIT"});
     }
 
     public String createLeftJoinClause(String joiningTable, String nameSpaceJoiningTable,
@@ -1762,6 +1786,18 @@ public class OperationDAO extends BaseDAO {
             }
         }
 
+        if (!StringHelper.isNullorEmpty(request.getInspectApprovalGrp())) {
+            if (request.getInspectApprovalGrp().contains("%") || request.getInspectApprovalGrp().contains("_")) {
+                sb.append(" AND gOpExt.INSPECT_APPROVAL_GRP LIKE :inspectApprovalGrp ");
+            } else {
+                sb.append(" AND gOpExt.INSPECT_APPROVAL_GRP = :inspectApprovalGrp ");
+            }
+        }
+
+        if(!StringHelper.isNullorEmpty(request.getAlwProcOpenActionItem())) {
+            sb.append(" AND gOpExt.AlW_PROC_OPEN_ACTION_ITEM = :alwProcOpenActionItem ");
+        }
+
         if (shouldFilterByFactor(request)) {
             sb.append(" AND G_FACTORY_OPERATION_REL.FACTORY_CODE = :factoryCode ");
         }
@@ -1860,6 +1896,14 @@ public class OperationDAO extends BaseDAO {
             query.setParameterList("launchExternalTypeList", request.getLaunchExternalTypeList());
         }
 
+        if(!StringHelper.isNullorEmpty(request.getInspectApprovalGrp())){
+            query.setParameter("inspectApprovalGrp", request.getInspectApprovalGrp());
+        }
+
+        if(!StringHelper.isNullorEmpty(request.getAlwProcOpenActionItem())){
+            query.setParameter("alwProcOpenActionItem", request.getAlwProcOpenActionItem());
+        }
+
         if(!StringHelper.isNullorEmpty(request.getAppliesToTc())){
             query.setParameter("appliesToTc", request.getAppliesToTc());
         }
@@ -1882,65 +1926,83 @@ public class OperationDAO extends BaseDAO {
 
         for(Object[] queryResult: rawOperationCodeWithExtList){
             GOperation opCode = new GOperation();
+            int index = 0;
 
             //G_OPERATION field
-            opCode.setOperationCode((String) queryResult[0]);
-            opCode.setOperationDesc((String) queryResult[1]);
-            opCode.setPassFail((String) queryResult[2]);
-            opCode.setWarnOfOpenNc((String) queryResult[3]);
-            opCode.setAllowProWOpennc((String) queryResult[4]);
-            opCode.setAllowModsByUsr((String) queryResult[5]);
-            opCode.setOperationOffset(( queryResult[6] != null ) ? ( (BigDecimal) queryResult[6] ) : null);
-            opCode.setOperationOrder(( queryResult[7] != null ) ? ( (BigDecimal) queryResult[7] ).longValue() : null);
-            opCode.setRStatus((String) queryResult[8]);
-            opCode.setDefectPopupSn(( queryResult[9] != null ) ? ( (BigDecimal) queryResult[9] ).longValue() : 0L);
-            opCode.setAppliesToIp((String) queryResult[10]);
-            opCode.setAppliesToRouting((String) queryResult[11]);
-            opCode.setAppliesToNc((String) queryResult[12]);
-            opCode.setAppliesToSpc((String) queryResult[13]);
-            opCode.setBusinessUnit((String) queryResult[14]);
-            opCode.setUseAsDevhistRec((String) queryResult[15]);
-            opCode.setPreventIfPriorIncomplete((String) queryResult[16]);
-            opCode.setWhoModified((String) queryResult[17]);
-            opCode.setDateModified((Date) queryResult[18]);
-            opCode.setSnPopupType((String) queryResult[19]);
-            opCode.setAttachmentGrpTemplate(( queryResult[20] != null ) ? ( (BigDecimal) queryResult[20] ).longValue() : 0L);
-            opCode.setRouteCode((String) queryResult[21]);
-            opCode.setReqToolUsage((String) queryResult[22]);
-            opCode.setMinToolsRequired(( queryResult[23] != null ) ? ( (BigDecimal) queryResult[23] ).longValue() : null);
-            opCode.setLimitConfigAccess((String) queryResult[24]);
-            opCode.setHostMrpType((String) queryResult[25]);
-            opCode.setHostOrganization((String) queryResult[26]);
-            opCode.setHostLastImportDate((Date) queryResult[27]);
-            opCode.setLaunchExternalType((String) queryResult[28]);
-            opCode.setOpControlFromHost((String) queryResult[29]);
-            opCode.setOpControlInspection((String) queryResult[30]);
-            opCode.setOpControlManufacturing((String) queryResult[31]);
-            opCode.setOpControlOsp((String) queryResult[32]);
-            opCode.setGOperationPk(( queryResult[33] != null ) ? ( (BigDecimal) queryResult[33] ).longValue() : 0L);
-            opCode.setRevision(( queryResult[34] != null ) ? ( (BigDecimal) queryResult[34] ).longValue() : 0L);
-            opCode.setCustomPopupRevision(( queryResult[35] != null ) ? ( (BigDecimal) queryResult[35] ).longValue() : null);
-            opCode.setReworkStep((String) queryResult[36]);
-            opCode.setUseForFaiProcessing((String) queryResult[37]);
-            opCode.setPlanNumber(( queryResult[38] != null ) ? ( (BigDecimal) queryResult[38] ).longValue() : 0L);
-            opCode.setPlanRevision(( queryResult[39] != null ) ? ( (BigDecimal) queryResult[39] ).longValue() : 0L);
+            opCode.setOperationCode((String) queryResult[index++]);
+            opCode.setOperationDesc((String) queryResult[index++]);
+            opCode.setPassFail((String) queryResult[index++]);
+            opCode.setWarnOfOpenNc((String) queryResult[index++]);
+            opCode.setAllowProWOpennc((String) queryResult[index++]);
+            opCode.setAllowModsByUsr((String) queryResult[index++]);
+            opCode.setOperationOffset(( queryResult[index] != null ) ? ( (BigDecimal) queryResult[index] ) : null);
+            index++;
+            opCode.setOperationOrder(( queryResult[index] != null ) ? ( (BigDecimal) queryResult[index] ).longValue() : null);
+            index++;
+            opCode.setRStatus((String) queryResult[index++]);
+            opCode.setDefectPopupSn(( queryResult[index] != null ) ? ( (BigDecimal) queryResult[index] ).longValue() : 0L);
+            index++;
+            opCode.setAppliesToIp((String) queryResult[index++]);
+            opCode.setAppliesToRouting((String) queryResult[index++]);
+            opCode.setAppliesToNc((String) queryResult[index++]);
+            opCode.setAppliesToSpc((String) queryResult[index++]);
+            opCode.setBusinessUnit((String) queryResult[index++]);
+            opCode.setUseAsDevhistRec((String) queryResult[index++]);
+            opCode.setPreventIfPriorIncomplete((String) queryResult[index++]);
+            opCode.setWhoModified((String) queryResult[index++]);
+            opCode.setDateModified((Date) queryResult[index++]);
+            opCode.setSnPopupType((String) queryResult[index++]);
+            opCode.setAttachmentGrpTemplate(( queryResult[index] != null ) ? ( (BigDecimal) queryResult[index] ).longValue() : 0L);
+            index++;
+            opCode.setRouteCode((String) queryResult[index++]);
+            opCode.setReqToolUsage((String) queryResult[index++]);
+            opCode.setMinToolsRequired(( queryResult[index] != null ) ? ( (BigDecimal) queryResult[index] ).longValue() : null);
+            index++;
+            opCode.setLimitConfigAccess((String) queryResult[index++]);
+            opCode.setHostMrpType((String) queryResult[index++]);
+            opCode.setHostOrganization((String) queryResult[index++]);
+            opCode.setHostLastImportDate((Date) queryResult[index++]);
+            opCode.setLaunchExternalType((String) queryResult[index++]);
+            opCode.setOpControlFromHost((String) queryResult[index++]);
+            opCode.setOpControlInspection((String) queryResult[index++]);
+            opCode.setOpControlManufacturing((String) queryResult[index++]);
+            opCode.setOpControlOsp((String) queryResult[index++]);
+            opCode.setGOperationPk(( queryResult[index] != null ) ? ( (BigDecimal) queryResult[index] ).longValue() : 0L);
+            index++;
+            opCode.setRevision(( queryResult[index] != null ) ? ( (BigDecimal) queryResult[index] ).longValue() : 0L);
+            index++;
+            opCode.setCustomPopupRevision(( queryResult[index] != null ) ? ( (BigDecimal) queryResult[index] ).longValue() : null);
+            index++;
+            opCode.setReworkStep((String) queryResult[index++]);
+            opCode.setUseForFaiProcessing((String) queryResult[index++]);
+            opCode.setPlanNumber(( queryResult[index] != null ) ? ( (BigDecimal) queryResult[index] ).longValue() : 0L);
+            index++;
+            opCode.setPlanRevision(( queryResult[index] != null ) ? ( (BigDecimal) queryResult[index] ).longValue() : 0L);
+            index++;
 
             //G_OPERATION_HIST fields
-            opCode.setGOperationHistPk(( queryResult[40] != null ) ? ( (BigDecimal) queryResult[40] ).longValue() : null);
+            opCode.setGOperationHistPk(( queryResult[index] != null ) ? ( (BigDecimal) queryResult[index] ).longValue() : null);
+            index++;
 
             //G_OPERATION_EXT fields
-            opCode.setReqSfeWitness((String) queryResult[41]);
-            opCode.setCommonOperation((String) queryResult[42]);
-            opCode.setPlanApprovalStatus((String) queryResult[43]);
-            opCode.setApprovalMtsn(( queryResult[44] != null ) ? ( (BigDecimal) queryResult[44] ).longValue() : null);
-            opCode.setAttachGrpAppr(( queryResult[45] != null ) ? ( (BigDecimal) queryResult[45] ).longValue() : null);
-            opCode.setAllowProcessPreReleaseTcm((String) queryResult[47]);
-            opCode.setAllowGroupOpCompletion((String) queryResult[48]);
-            opCode.setAppliesToTc((String) queryResult[49]);
-            opCode.setAppliesToMfg((String) queryResult[50]);
-            opCode.setCloneAssociatedSpecInst((String) queryResult[51]);
-            opCode.setApprovalGroup((String) queryResult[52]);
-            opCode.setAllowEditPieceLevelData((String) queryResult[53]);
+            opCode.setReqSfeWitness((String) queryResult[index++]);
+            opCode.setCommonOperation((String) queryResult[index++]);
+            opCode.setPlanApprovalStatus((String) queryResult[index++]);
+            opCode.setApprovalMtsn(( queryResult[index] != null ) ? ( (BigDecimal) queryResult[index] ).longValue() : null);
+            index++;
+            opCode.setAttachGrpAppr(( queryResult[index] != null ) ? ( (BigDecimal) queryResult[index] ).longValue() : null);
+            index += 2; // Skipping OPERATION_EXT_ID
+            opCode.setAllowProcessPreReleaseTcm((String) queryResult[index++]);
+            opCode.setAllowGroupOpCompletion((String) queryResult[index++]);
+            opCode.setAppliesToTc((String) queryResult[index++]);
+            opCode.setAppliesToMfg((String) queryResult[index++]);
+            opCode.setCloneAssociatedSpecInst((String) queryResult[index++]);
+            opCode.setApprovalGroup((String) queryResult[index++]);
+            opCode.setAllowEditPieceLevelData((String) queryResult[index++]);
+            opCode.setWitnessEmailTemplt((String) queryResult[index++]);
+            opCode.setInspectApprovalGrp((String) queryResult[index++]);
+            opCode.setInspectEmailTemplt((String) queryResult[index++]);
+            opCode.setAlwProcOpenActionItem((String) queryResult[index++]);
 
             operationList.add(opCode);
         }
@@ -1950,5 +2012,105 @@ public class OperationDAO extends BaseDAO {
 
     private boolean shouldFilterByFactor(OperationCodeQueryRequestDTO requestDTO) {
         return "T".equals(requestDTO.getUseFactoryToOperation()) && !StringHelper.isNullorEmpty(requestDTO.getFactory());
+    }
+
+    String getOperationHistQuerySql(String operationCode, long planNumber, long planRevision, String businessUnit) {
+        List<String> extTableColumnNames = new ArrayList<>(Arrays.asList("WITNESS_EMAIL_TEMPLT", "INSPECT_APPROVAL_GRP",
+                "INSPECT_EMAIL_TEMPLT", "AlW_PROC_OPEN_ACTION_ITEM"));
+        StringBuilder sb = new StringBuilder();
+        sb.append(  "SELECT " +
+                getGOperationHistSelectFields("gOpHist") +
+                getGOperationExtSelectFields("gOpExt", extTableColumnNames) +
+                "FROM G_OPERATION_HIST gOpHist \n" +
+                getGOperationExtJoinWithGoperationHist("gOpExt", "gOpHist"));
+
+        sb.append("WHERE 1=1 \n");
+        sb.append(" AND gOpHist.OPERATION_CODE = :operationCode \n");
+        sb.append(" AND gOpHist.PLAN_NUMBER = :planNumber \n");
+        sb.append(" AND gOpHist.PLAN_REVISION = :planRevision \n");
+        sb.append(" AND gOpHist.BUSINESS_UNIT = :businessUnit \n");
+
+        return sb.toString();
+    }
+
+    private void setParameterForOpCodeQuery(String operationCode, long planNumber, long planRevision, String businessUnit,
+                                            NativeQuery query) {
+        query.setParameter("operationCode", operationCode);
+        query.setParameter("planNumber", planNumber);
+        query.setParameter("planRevision", planRevision);
+        query.setParameter("businessUnit", businessUnit);
+    }
+
+    public List<GOperationHist> convertRawDataIntoOpCodeHist(List<Object[]> rawOperationCodeHistWithExtList){
+        List<GOperationHist> operationHistList = new ArrayList<>();
+
+        for(Object[] queryResult: rawOperationCodeHistWithExtList){
+            GOperationHist opCodeHist = new GOperationHist();
+            int index = 0;
+
+            //G_OPERATION_HIST field
+            opCodeHist.setOperationCode((String) queryResult[index++]);
+            opCodeHist.setOperationDesc((String) queryResult[index++]);
+            opCodeHist.setPassFail((String) queryResult[index++]);
+            opCodeHist.setWarnOfOpenNc((String) queryResult[index++]);
+            opCodeHist.setAllowProWOpennc((String) queryResult[index++]);
+            opCodeHist.setAllowModsByUsr((String) queryResult[index++]);
+            opCodeHist.setOperationOffset(( queryResult[index] != null ) ? ( (BigDecimal) queryResult[index] ) : null);
+            index++;
+            opCodeHist.setOperationOrder(( queryResult[index] != null ) ? ( (BigDecimal) queryResult[index] ).longValue() : null);
+            index++;
+            opCodeHist.setRStatus((String) queryResult[index++]);
+            opCodeHist.setDefectPopupSn(( queryResult[index] != null ) ? ( (BigDecimal) queryResult[index] ).longValue() : 0L);
+            index++;
+            opCodeHist.setAppliesToIp((String) queryResult[index++]);
+            opCodeHist.setAppliesToRouting((String) queryResult[index++]);
+            opCodeHist.setAppliesToNc((String) queryResult[index++]);
+            opCodeHist.setAppliesToSpc((String) queryResult[index++]);
+            opCodeHist.setBusinessUnit((String) queryResult[index++]);
+            opCodeHist.setUseAsDevhistRec((String) queryResult[index++]);
+            opCodeHist.setPreventIfPriorIncomplete((String) queryResult[index++]);
+            opCodeHist.setWhoModified((String) queryResult[index++]);
+            opCodeHist.setDateModified((Date) queryResult[index++]);
+            opCodeHist.setSnPopupType((String) queryResult[index++]);
+            opCodeHist.setAttachmentGrpTemplate(( queryResult[index] != null ) ? ( (BigDecimal) queryResult[index] ).longValue() : 0L);
+            index++;
+            opCodeHist.setRouteCode((String) queryResult[index++]);
+            opCodeHist.setReqToolUsage((String) queryResult[index++]);
+            opCodeHist.setMinToolsRequired(( queryResult[index] != null ) ? ( (BigDecimal) queryResult[index] ).longValue() : null);
+            index++;
+            opCodeHist.setLimitConfigAccess((String) queryResult[index++]);
+            opCodeHist.setHostMrpType((String) queryResult[index++]);
+            opCodeHist.setHostOrganization((String) queryResult[index++]);
+            opCodeHist.setHostLastImportDate((Date) queryResult[index++]);
+            opCodeHist.setLaunchExternalType((String) queryResult[index++]);
+            opCodeHist.setOpControlFromHost((String) queryResult[index++]);
+            opCodeHist.setOpControlInspection((String) queryResult[index++]);
+            opCodeHist.setOpControlManufacturing((String) queryResult[index++]);
+            opCodeHist.setOpControlOsp((String) queryResult[index++]);
+            opCodeHist.setGOperationPk(( queryResult[index] != null ) ? ( (BigDecimal) queryResult[index] ).longValue() : 0L);
+            index++;
+            opCodeHist.setRevision(( queryResult[index] != null ) ? ( (BigDecimal) queryResult[index] ).longValue() : 0L);
+            index++;
+            opCodeHist.setCustomPopupRevision(( queryResult[index] != null ) ? ( (BigDecimal) queryResult[index] ).longValue() : null);
+            index++;
+            opCodeHist.setGOperationHistPk(( queryResult[index] != null ) ? ( (BigDecimal) queryResult[index] ).longValue() : null);
+            index++;
+            opCodeHist.setReworkStep((String) queryResult[index++]);
+            opCodeHist.setUseForFaiProcessing((String) queryResult[index++]);
+            opCodeHist.setPlanNumber(( queryResult[index] != null ) ? ( (BigDecimal) queryResult[index] ).longValue() : 0L);
+            index++;
+            opCodeHist.setPlanRevision(( queryResult[index] != null ) ? ( (BigDecimal) queryResult[index] ).longValue() : 0L);
+            index++;
+
+            //G_OPERATION_EXT fields
+            opCodeHist.setWitnessEmailTemplt((String) queryResult[index++]);
+            opCodeHist.setInspectApprovalGrp((String) queryResult[index++]);
+            opCodeHist.setInspectEmailTemplt((String) queryResult[index++]);
+            opCodeHist.setAlwProcOpenActionItem((String) queryResult[index++]);
+
+            operationHistList.add(opCodeHist);
+        }
+
+        return operationHistList;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 1A5B5D7C5B638F8574E2942C19E7AEE33468BC6557921DD690182B6E5C97E5E5
+// LINT_TAG E8B396B9613B8F8D38A4D7DD467AC1E10DBF13E3C3516C7CE467149EE1845886
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2086,7 +2086,7 @@ public class SnProcDAO extends BaseDAO {
                 throw exception;
             }
         }
-        snTransCurr.setOperator(aRequest.getLoginId());
+        snTransCurr.setOperator(aRequest.getOperator());
         snTransCurr.setLastOperation(aRequest.getOperationCode());
         snTransCurr.setNextOperation(nextOp.getOperationCode());
         snTransCurr.setNextOperationStepOrder(nextOp.getOperationCode().equals(EnumTypes.SERIAL_ASSIGNMENT_OPERATIONS.NOOP_FOUND.getValue()) ? 0: nextOp.getStepOrder());
@@ -2103,12 +2103,16 @@ public class SnProcDAO extends BaseDAO {
         }
         snTransCurr.setLineQty(aRequest.getNcQtyNc());
         snTransCurr.setNcsn(aRequest.getNcsn() == null ? 0: aRequest.getNcsn());
+        snTransCurr.setNcLetter(aRequest.getNcLetter());
         //mwi 4/27/2016 #32380 - if we set the Ncsn to 0, we need to clear the Ncnumber as well
         if (snTransCurr.getNcsn() == 0){
             snTransCurr.setNcnumber("");
         }else{
             snTransCurr.setNcnumber(aRequest.getNcnumber());
         }
+        snTransCurr.setDateCode(aRequest.getDateCode());
+        snTransCurr.setLotCode(aRequest.getLotCode());
+        snTransCurr.setHeatCode(aRequest.getHeatCode());
         snTransCurr.setStepOrder(aRequest.getStepOrder() == null ? 0 : aRequest.getStepOrder());
         snTransCurr.setStepOrderSub(aRequest.getStepOrderSub() == null ? 0 : aRequest.getStepOrderSub());
 
