@@ -32,6 +32,7 @@ import com.tiptech.tipqadatamodel.dao.FmeDetectionControlDAO;
 import com.tiptech.tipqadatamodel.dao.FmeFailureModeDAO;
 import com.tiptech.tipqadatamodel.dao.FmePreventionControlDAO;
 import com.tiptech.tipqadatamodel.dao.GActionCodeDAO;
+import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
 import com.tiptech.tipqadatamodel.dao.GApprRejectDAO;
 import com.tiptech.tipqadatamodel.dao.GAqlSampleDAO;
 import com.tiptech.tipqadatamodel.dao.GAutoLevelDAO;
@@ -145,6 +146,7 @@ import com.tiptech.tipqadatamodel.domain.FmeDetectionControl;
 import com.tiptech.tipqadatamodel.domain.FmeFailureMode;
 import com.tiptech.tipqadatamodel.domain.FmePreventionControl;
 import com.tiptech.tipqadatamodel.domain.GActionCodes;
+import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GApprReject;
 import com.tiptech.tipqadatamodel.domain.GAqlSample;
 import com.tiptech.tipqadatamodel.domain.GAqlSampleExt;
@@ -1181,6 +1183,9 @@ public class CommonCodeMaintService {
     
     @Autowired
     private CodeMaintenanceUtilService codeMaintenanceUtilService;
+
+    @Autowired
+    private GApprovalGroupsDAO gApprovalGroupsDAO;
 
     @Transactional
     public GtPwadminResponseDTO getGtPwadmin(GtPwadminRequestDTO req) throws Exception {
@@ -7787,6 +7792,10 @@ public class CommonCodeMaintService {
                 Date currentDate = dateUtils.getCurrentUTCDate();
                 String loginId = userInfo.getLoginId();
                 for(GPlanApprTypeApprGrp gPlanApprTypeApprGrp : gPlanApprTypeApprGrpList) {
+                    GApprGroups gApprGroups = gApprovalGroupsDAO.getGApprovalGroups(businessUnitList, gPlanApprTypeApprGrp.getApprovalGroup());
+                    if (!isNull(gApprGroups)) {
+                        gPlanApprTypeApprGrp.setOrigBusinessUnit(gApprGroups.getBusinessUnit());
+                    }
                     gPlanApprTypeApprGrp.setWhoModified(loginId);
                     gPlanApprTypeApprGrp.setDateModified(currentDate);
                     saveObjectList.add(gPlanApprTypeApprGrp);

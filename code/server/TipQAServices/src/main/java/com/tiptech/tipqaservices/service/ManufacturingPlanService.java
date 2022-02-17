@@ -823,13 +823,16 @@ public class ManufacturingPlanService {
         if(req.isOverwritePlanAlternate()) {
             plan.setAlternate(routeCode.getAlternate());
         }
-        if (plan != null && routeCode != null && !isNullorEmpty(routeCode.getMrpRouteRev()) && "NEW".equals(plan.getMrpRouteRev())) {
-            plan.setMrpRouteRev(routeCode.getMrpRouteRev());
+        if (plan != null && routeCode != null) {
+            if(isNullorEmpty(routeCode.getMrpRouteRev()) && "NEW".equals(plan.getMrpRouteRev())) {
+                plan.setMrpRouteRev(routeCode.getMrpRouteRev());
+            }
+            plan.setRouteNumber(routeCode.getRouteNumber());
         }
 
         GManufacturingPlan duplicateManufacturingPlan = findDuplicatePlanMatchingHeaders(plan);
         if(duplicateManufacturingPlan != null) { // means found
-            response.setMessage("DUPLICATE_PLAN_EXISTS_WITH_PART_NUMBER_PART_REVISION_ALTERNATE_AND_MRP_REVISION");
+            response.setMessage("DUPLICATE_PLAN_EXISTS_WITH_PART_NUMBER_PART_REVISION_ALTERNATE_MRP_REVISION_AND_ROUTE_NUMBER");
             response.setDuplicatePlanDetails(duplicateManufacturingPlan);
             return response;
         }
@@ -995,6 +998,7 @@ public class ManufacturingPlanService {
         gManufacturingPlan.setWhoModified(userInfo.getLoginId());
         gManufacturingPlan.setDateModified(dateUtils.getCurrentUTCDate());
         manufacturingPlanDAO.saveOrUpdateManufacturingPlan(gManufacturingPlan, null);
+        response.setUpdatedPlan(new ManufacturingPlanDTO(gManufacturingPlan));
         logger.error("TEMP : After saving MfgPlan");
         for (Map.Entry<Long, SnSpecInstructions> entry : instuctionRelList.entrySet()) {
              SnSpecInstructions newInst = snSpecInstDAO.getSpecificInstructionDetails(entry.getKey(), gManufacturingPlan.getBusinessUnit(), null);
@@ -1737,6 +1741,10 @@ public class ManufacturingPlanService {
             errorMessage = "ENTER_MRP_REVISION";
         }
 
+        if (manufacturingPlan.getRouteNumber() <= 0) {
+           errorMessage = "PLEASE_ENTER_A_NUMERIC_VALUE_IN_THE_ROUTING_NUMBER_FIELD_BEFORE_CONTINUING";
+        }
+
         if(isNullorEmpty(errorMessage) && "A".equals(manufacturingPlan.getrStatus())) { // TWJ-1511: Allow deletion of duplication records
             List<GManufacturingPlan> plansWithSimilarHeader = manufacturingPlanDAO.getManufacturingPlans(
                     null,
@@ -1747,7 +1755,8 @@ public class ManufacturingPlanService {
                     manufacturingPlan.getAlternate(),
                     null,
                     "A",
-                    businessUnitList);
+                    businessUnitList,
+                    manufacturingPlan.getRouteNumber());
             boolean duplicatePlanExists = false;
             for(GManufacturingPlan similarPlan: plansWithSimilarHeader) {
                 if(similarPlan.getPlanNumber() != manufacturingPlan.getPlanNumber()) {
@@ -1784,7 +1793,7 @@ public class ManufacturingPlanService {
         boolean fetchLatestRevision = decideWhetherToFetchLatestRevision(useCase);
         boolean ignoreFirstPlanRevisionForCm = useCase != null && useCase == EnumTypes.FIND_FORM_USE_CASE.CM_TYPE_SELECT;
         List<GManufacturingPlan> mfgPlanList = manufacturingPlanDAO.getManufacturingPlans(req.getPlanNumber(), req.getPlanRevision(), req.getPartNumber(), req.getPartRevision(), req.getMrbRevision(),
-                req.getAlternate(), req.getPlanningApprovalType(), req.getrStatus(), businessUnitList,  req.getPlanApprovalStatus(), fetchLatestRevision, ignoreFirstPlanRevisionForCm);
+                req.getAlternate(), req.getPlanningApprovalType(), req.getrStatus(), businessUnitList,  req.getPlanApprovalStatus(), fetchLatestRevision, ignoreFirstPlanRevisionForCm, null);
         response.setManufacturingPlanList(mfgPlanList);
         return response;
     }
@@ -1917,11 +1926,7 @@ public class ManufacturingPlanService {
             manufacturingPlanDAO.cancelManufacturingPlanRevision(objectsToSaveOrUpdate, objectsToDelete, operationToInactive);
             response.setManufacturingPlan(manufacturingPlanDAO.getLatestManufacturingPlan(manufacturingPlanToCancel.getPlanNumber(), manufacturingPlanToCancel.getBusinessUnit(), businessUnitList));
 
-            SFEFindWorkOrderRequestDTO workOrderDTORequest = new SFEFindWorkOrderRequestDTO();
-            workOrderDTORequest.setPartNumber(request.getManufacturingPlan().getPartNumber());
-            workOrderDTORequest.setPartRevision(request.getManufacturingPlan().getPartRevision());
-            workOrderDTORequest.setExcludeWorkOrderOpSteps(true);
-            workOrderDTORequest.setAlternate(request.getManufacturingPlan().getAlternate());
+            SFEFindWorkOrderRequestDTO workOrderDTORequest = getFindRequestDTOForApplyingPlanToWorkOrder(request.getManufacturingPlan());
             List<String> workOrders = shopFloorService.findWorkOrderList(workOrderDTORequest).getList()
                     .stream().map(SFEWorkOrderDTO::getWorkOrder).collect(Collectors.toList());
             if(workOrders != null && workOrders.size() > 0) {
@@ -2431,16 +2436,22 @@ public class ManufacturingPlanService {
         return applyPlanRoutingToWorkOrders(planNumber, planRevision, businessUnitList, false);
     }
 
-    private List<String> applyPlanRoutingToWorkOrders(Long planNumber, Long planRevision, List<String> businessUnitList, boolean increment) throws SQLException {
+    private SFEFindWorkOrderRequestDTO getFindRequestDTOForApplyingPlanToWorkOrder(GManufacturingPlan plan) {
         SFEFindWorkOrderRequestDTO findWorkOrderReqDto = new SFEFindWorkOrderRequestDTO();
-        GManufacturingPlan plan = manufacturingPlanDAO.getManufacturingPlan(planNumber, planRevision, businessUnitList, null);
         findWorkOrderReqDto.setPartNumber(plan.getPartNumber());
         findWorkOrderReqDto.setPartRevision(plan.getPartRevision());
         findWorkOrderReqDto.setAlternate(plan.getAlternate());
         findWorkOrderReqDto.setCheckAlternate(true);
         findWorkOrderReqDto.setMrpRouteRev(plan.getMrpRouteRev());
+        findWorkOrderReqDto.setRouteNumber(plan.getRouteNumber());
         findWorkOrderReqDto.setCheckMrpRouteRev(true);
         findWorkOrderReqDto.setExcludeWorkOrderOpSteps(true);
+        return findWorkOrderReqDto;
+    }
+
+    private List<String> applyPlanRoutingToWorkOrders(Long planNumber, Long planRevision, List<String> businessUnitList, boolean increment) throws SQLException {
+        GManufacturingPlan plan = manufacturingPlanDAO.getManufacturingPlan(planNumber, planRevision, businessUnitList, null);
+        SFEFindWorkOrderRequestDTO findWorkOrderReqDto = getFindRequestDTOForApplyingPlanToWorkOrder(plan);
         SFEWorkOrderListResponseDTO findResponse = shopFloorService.findWorkOrderList(findWorkOrderReqDto);
         List<SFEWorkOrderDTO> findWorkList = findResponse.getList();
         List<String> workOrderStringList = findWorkList.stream().map( e -> e.getWorkOrder()).collect(Collectors.toList());
@@ -4937,7 +4948,7 @@ public class ManufacturingPlanService {
         mfgPlanPageHeaderInfo.setMrpRouteRev(manufacturingPlan.getMrpRouteRev());
         mfgPlanPageHeaderInfo.setAlternate(manufacturingPlan.getAlternate() != null ? manufacturingPlan.getAlternate() : "");
         mfgPlanPageHeaderInfo.setRouteCode(manufacturingPlan.getRouteCode());
-        mfgPlanPageHeaderInfo.setRouteNumber(manufacturingPlan.getRouteNumber());
+        mfgPlanPageHeaderInfo.setRouteNumber(manufacturingPlan.getRouteNumber()); // it is the route number of mfg plan not route code
     }
 
     private String getMfgPageHeaderInfoString(PageHeaderInfoMfgPlanReportDTO mfgPlanPageHeaderInfo) {
@@ -5011,6 +5022,34 @@ public class ManufacturingPlanService {
 
     private boolean canClonePlanZeroSpecificInstAssociatedWithOpCode(GOperation operation) {
         return !isNull(operation) && "A".equals(operation.getRStatus()) && ((!"T".equals(operation.getCommonOperation()) && operation.getPlanNumber() == 0) || ("T".equals(operation.getCommonOperation()) && "T".equals(operation.getCloneAssociatedSpecInst())));
+    }
+    
+    public SaveUpdateManufacturingPlanResponseDTO updatePlanFromUpdatedRoute(GRouteCode routeCode, List<String> businessUnitList) throws SQLException, IOException {
+        return updatePlanFromRoute(routeCode, businessUnitList, false);
+    }
+
+    public SaveUpdateManufacturingPlanResponseDTO updatePlanFromNewRoute(GRouteCode routeCode, List<String> businessUnitList) throws SQLException, IOException {
+        return updatePlanFromRoute(routeCode, businessUnitList, true);
+    }
+
+    private SaveUpdateManufacturingPlanResponseDTO updatePlanFromRoute(GRouteCode routeCode, List<String> businessUnitList, boolean newRoute) throws SQLException, IOException {
+        GManufacturingPlan plan = manufacturingPlanDAO.getManufacturingPlan(routeCode.getPlanNumber(),
+                routeCode.getPlanRevision(), businessUnitList, null);
+        SaveUpdateManufacturingPlanRequestDTO savePlanReq = new SaveUpdateManufacturingPlanRequestDTO();
+        plan.setAlternate(routeCode.getAlternate());
+        plan.setMrpRouteRev(routeCode.getMrpRouteRev());
+        if(newRoute) {
+            plan.setRouteNumber(routeCode.getRouteNumber());
+        }
+        savePlanReq.setManufacturingPlan(plan);
+        savePlanReq.setActivateOrInactivate(false);
+        SaveUpdateManufacturingPlanResponseDTO savePlanResp = saveUpdateManufacturingPlan(savePlanReq);
+        if (!savePlanResp.hasMessage()) {
+            manufacturingPlanDAO.saveOrUpdate(
+                    updateChangeEventForRouting(routeCode, routeCode.getPlanNumber(), routeCode.getPlanRevision(), businessUnitList)
+            );
+        }
+        return savePlanResp;
     }
 }
 

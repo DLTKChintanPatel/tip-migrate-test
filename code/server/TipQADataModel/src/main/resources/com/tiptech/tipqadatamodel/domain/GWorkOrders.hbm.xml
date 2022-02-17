@@ -293,6 +293,11 @@
                 <comment>Stores the mapping to attachment files in Work Order Approval.</comment>
             </column>
         </property>
+        <property name="routeNumber" type="long">
+            <column name="ROUTE_NUMBER" precision="10" scale="0" default="1">
+                <comment>Route number of the work order. Will be used to match plan.</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>
