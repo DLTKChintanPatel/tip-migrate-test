@@ -1,4 +1,4 @@
-// LINT_TAG 43C17CCF31D340CBF864D9ABB1ECAEA017595530413061D1A6E324AC3C419996
+// LINT_TAG 56E3E967B45B20E333B8BCE26F44533D42064FE14826E8F7C82DBEBE200D1133
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -534,6 +534,7 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderTypeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTypeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.assetInventoryDTO;
 import com.tiptech.tipqadatamodel.dto.gtToolCriteriaDTO;
+import com.tiptech.tipqadatamodel.util.CodeMaintenanceUtilDAO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
@@ -2497,7 +2498,7 @@ public class CommonCodeMaintService {
         if(request.isIsUpdate()) {
             relation = gCommCodeDAO.getGCommCodeToLoginRel(request.getGCommCodeToLoginRelPk());
         } else {
-            relation = gCommCodeDAO.getGCommCodeToLoginRel(request.getCommRefNum(), request.getLoginId(), Arrays.asList(request.getBusinessUnit()));
+            relation = gCommCodeDAO.getGCommCodeToLoginRel(request.getCommRefNum(), request.getLoginId(), businessUnits);
         }
         if(relation != null && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_LOGIN_ID_RELATION");
@@ -2514,7 +2515,7 @@ public class CommonCodeMaintService {
             relation.setLoginid(request.getLoginId());
             relation.setBusinessUnit(request.getBusinessUnit());
             gCommCodeDAO.updateSaveGCommCodeToLoginRel(relation, request.isIsNew());
-            response.setRelation(gCommCodeDAO.getCommodityCodeLoginIdRelation(request.getCommRefNum(), request.getLoginId(), Arrays.asList(request.getBusinessUnit())));
+            response.setRelation(gCommCodeDAO.getCommodityCodeLoginIdRelation(request.getCommRefNum(), request.getLoginId(), businessUnits));
         }
         return response;
     }
@@ -2528,8 +2529,7 @@ public class CommonCodeMaintService {
 
     public PartGroupClauseCodeRelationListResponseDTO listPartGroupClauseCodeRelations(PartGroupClauseCodeRelationListRequestDTO request) throws Exception {
         PartGroupClauseCodeRelationListResponseDTO response = new PartGroupClauseCodeRelationListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        response.setRelationList(gPartGroupDAO.listPartGroupClauseCodeRelations(request.getPartGroup(), businessUnits));
+        response.setRelationList(gPartGroupDAO.listPartGroupClauseCodeRelations(request.getPartGroup(), Arrays.asList(request.getBusinessUnit())));
         return response;
     }
 
@@ -2541,7 +2541,7 @@ public class CommonCodeMaintService {
         if(request.isIsUpdate()) {
             relation = gCommCodeDAO.getGCommCodeToClauseRel(request.getGCommCodeToClauseRelPk());
         } else {
-            relation = gCommCodeDAO.getGCommCodeToClauseRel(request.getCommRefNum(), request.getClauseCode(), Arrays.asList(request.getBusinessUnit()));
+            relation = gCommCodeDAO.getGCommCodeToClauseRel(request.getCommRefNum(), request.getClauseCode(), businessUnits);
         }
         if(relation != null && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_CLAUSE_CODE_RELATION");
@@ -2558,7 +2558,7 @@ public class CommonCodeMaintService {
             relation.setBusinessUnit(request.getBusinessUnit());
             relation.setOrigBusinessUnit(request.getOrigBusinessUnit());
             gCommCodeDAO.updateSaveGCommCodeToClauseRel(relation, request.isIsNew());
-            response.setRelation(gCommCodeDAO.getCommCodeClauseCodeRelation(request.getCommRefNum(), request.getClauseCode(), Arrays.asList(request.getBusinessUnit())));
+            response.setRelation(gCommCodeDAO.getCommCodeClauseCodeRelation(request.getCommRefNum(), request.getClauseCode(), businessUnits));
         }
         return response;
     }
@@ -7863,6 +7863,8 @@ public class CommonCodeMaintService {
             } else {
                 planningApprovalType.setRStatus("A");
             }
+            planningApprovalType.setWhoModified(userInfo.getLoginId());
+            planningApprovalType.setDateModified(dateUtils.getCurrentUTCDate());
             session.update(planningApprovalType);
         } else {
             response.setMessage("PLANNING_APPROVAL_TYPE_NOT_FOUND");
@@ -8078,7 +8080,7 @@ public class CommonCodeMaintService {
         if(request.isUpdateRelation()) {
             relation = gModelNumberDAO.getGModelToLoginRel(request.getGModelToLoginidRelPk());
         } else {
-            relation = gModelNumberDAO.getGModelToLoginRelByModelNumberAndLoginId(request.getModelNumber(), request.getLoginId(), Arrays.asList(request.getBusinessUnit()));
+            relation = gModelNumberDAO.getGModelToLoginRelByModelNumberAndLoginId(request.getModelNumber(), request.getLoginId(), businessUnits);
         }
         if(relation != null && request.isNewRelation() == true) {
             response.setMessage("DUPLICATE_LOGIN_ID_RELATION");
@@ -8096,7 +8098,7 @@ public class CommonCodeMaintService {
             relation.setBusinessUnit(request.getBusinessUnit());
             relation.setEmailRecipient(request.getEmailRecipient());
             gModelNumberDAO.saveOrUpdate(relation);
-            response.setRelation(gModelNumberDAO.getGModelToLoginIdRelation(request.getModelNumber(), request.getLoginId(), Arrays.asList(request.getBusinessUnit())));
+            response.setRelation(gModelNumberDAO.getGModelToLoginIdRelation(request.getModelNumber(), request.getLoginId(), businessUnits));
         }
         return response;
     }
