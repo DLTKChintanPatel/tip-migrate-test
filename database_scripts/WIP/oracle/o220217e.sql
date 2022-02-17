@@ -1,9 +1,9 @@
 /*
    Quality Database Modification SQL Script
-   Copyright (C) TIP Technologies, Inc. 1989-2021
+   Copyright (C) TIP Technologies, Inc. 1989-2022
     mods by: Enosis
-       date: mm/dd/2022
-   versions: 10.0.0.16
+       date: 02/17/2022
+   versions: 10.0.0.17
       issue: TWJ-6079
        desc: Create script for ACTION_ITEM table
 */
@@ -14,7 +14,7 @@ DECLARE
   object_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_exists, -955);
 BEGIN
-  filename := 'o22mmddx';
+  filename := 'o220217e';
   res := update_begin_step(filename, '10.0.0.17');
   if res = 1 then
     Begin

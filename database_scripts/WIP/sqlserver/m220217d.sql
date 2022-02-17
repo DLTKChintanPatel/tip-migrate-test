@@ -2,7 +2,7 @@
    Quality Database Modification Oracle Script
    Copyright (C) TIP Technologies, Inc. 1989-2022
 		mods by: Enosis
-		   date: 02/02/2022
+		   date: 02/17/2022
 	   versions: 10.0.0.17
 		  issue: TWJ-6079
 		   desc: Add new field to G_BUSINESS_UNIT_EXT add default SFE Action Item Notification template in G_NOTIFICATION_TEMPLATE
@@ -12,7 +12,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm220202b'
+select @filename = 'm220217d'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.17';
 if @res = 1

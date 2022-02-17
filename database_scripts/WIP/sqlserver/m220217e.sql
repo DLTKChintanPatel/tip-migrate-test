@@ -1,16 +1,16 @@
 /*
    Quality Database Modification SQL Script
-   Copyright (C) TIP Technologies, Inc. 1989-2021
+   Copyright (C) TIP Technologies, Inc. 1989-2022
     mods by: Enosis
-       date: mm/dd/2022
-   versions: 10.0.0.16
+       date: 02/17/2022
+   versions: 10.0.0.17
       issue: TWJ-6079
        desc: Create script for ACTION_ITEM table
 */
 
 DECLARE @filename varchar(10)
 DECLARE @res int
-select @filename = 'm22mmddx'
+select @filename = 'm220217e'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.17';
 if @res = 1

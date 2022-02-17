@@ -2,7 +2,7 @@
    Quality Database Modification Oracle Script
    Copyright (C) TIP Technologies, Inc. 1989-2022
 		mods by: Enosis
-		   date: 02/01/2022
+		   date: 02/17/2022
 	   versions: 10.0.0.17
 		  issue: TWJ-6079
 		   desc: Add new fields to G_OPERATION_EXT and add default sfe witness and inspection notification templates in G_NOTIFICATION_TEMPLATE
@@ -15,7 +15,7 @@ DECLARE
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o220201b';
+  filename := 'o220217b';
   res := update_begin_step(filename, '10.0.0.17');
   if res = 1 then
     Begin

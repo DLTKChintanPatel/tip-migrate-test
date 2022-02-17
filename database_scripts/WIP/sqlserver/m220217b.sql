@@ -2,7 +2,7 @@
    Quality Database Modification Oracle Script
    Copyright (C) TIP Technologies, Inc. 1989-2022
 		mods by: Enosis
-		   date: 02/01/2022
+		   date: 02/17/2022
 	   versions: 10.0.0.17
 		  issue: TWJ-6079
 		   desc: Add new fields to G_OPERATION_EXT and add default sfe witness and inspection notification templates in G_NOTIFICATION_TEMPLATE
@@ -12,7 +12,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm220201b'
+select @filename = 'm220217b'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.17';
 if @res = 1
