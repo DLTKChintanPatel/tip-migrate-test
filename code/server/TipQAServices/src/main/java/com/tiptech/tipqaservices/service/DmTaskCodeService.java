@@ -1,4 +1,4 @@
-// LINT_TAG 90143256B3FEAE4472956BF0C44C5F21AC7EBAEE21ACA27879DA812BA98366E7
+// LINT_TAG 1A9AF46BBB063DC588FE509FE851E9B032792D2AC174D137FE9D9ABF56590AE3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,15 +8,19 @@ package com.tiptech.tipqaservices.service;
 
 //import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 //import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
+
 import com.tiptech.tipqadatamodel.dao.DmTaskCodeDAO;
 import com.tiptech.tipqadatamodel.domain.GTaskCode;
+import com.tiptech.tipqadatamodel.util.CodeMaintenanceUtilDAO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.DmTaskCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.GTaskCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateDmTaskCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateDmTaskCodeResponseDTO;
+import com.tiptech.tipqaservices.util.CodeMaintenanceUtilService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
@@ -25,8 +29,9 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 
 //import com.tiptech.tipqadatamodel.dao.GApprGroupsToLoginRelDAO;
 //import com.tiptech.tipqadatamodel.dao.GSetupDAO;
@@ -58,14 +63,32 @@ public class DmTaskCodeService {
     @Autowired
     private DateUtils dateUtils;
 
+    @Autowired
+    private CodeMaintenanceUtilService codeMaintenanceUtilService;
+
+    @Autowired
+    private CodeMaintenanceUtilDAO codeMaintenanceUtilDAO;
+
     public SaveOrUpdateDmTaskCodeResponseDTO updateDmTaskCode(SaveOrUpdateDmTaskCodeRequestDTO request) throws Exception {
         SaveOrUpdateDmTaskCodeResponseDTO response = new SaveOrUpdateDmTaskCodeResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         List<GTaskCode> dmTaskCodeList = dmTaskCodeDAO.getDMTaskCode(businessUnitList, request.getGTaskCode().getTaskCode(), null, null, null, null,null, null, null, null, null);
+        if(request.isIsReactivating()  || request.isIsNew() ) {
+            String duplicateCodeFoundMessage = codeMaintenanceUtilService.isDuplicateCodeFoundWithCompositeKeyField(
+                    GTaskCode.class,
+                    "taskCode",
+                    request.getGTaskCode().getTaskCode(),
+                    request.getBusinessUnit(),
+                    request.isIsNew(),
+                    request.isIsReactivating());
+            if (!isNullorEmpty(duplicateCodeFoundMessage)) {
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                response.setMessage(duplicateCodeFoundMessage);
+                return response;
+            }
 
-        if(!dmTaskCodeList.isEmpty() && request.isIsNew()) {
-           response.setMessage("DUPLICATE_TASK_CODE");
-        } else if(dmTaskCodeList.isEmpty() && !request.isIsNew()) {
+        }
+        if(dmTaskCodeList.isEmpty() && !request.isIsNew()) {
             response.setMessage("RECORD_NOT_FOUND");
         } else {
             GTaskCode gTaskCode = request.getGTaskCode();
@@ -77,7 +100,10 @@ public class DmTaskCodeService {
             gTaskCode.setDateModified(dateUtils.getCurrentUTCDate());
             gTaskCode.setWhoModified(userInfo.getLoginId());
             dmTaskCodeDAO.saveOrUpdate(gTaskCode);
-            response.setGTaskCode(dmTaskCodeDAO.getDMTaskCode(Arrays.asList(request.getBusinessUnit()), gTaskCode.getTaskCode(), gTaskCode.getRStatus()));
+            List<String> currentBU =  new ArrayList<String>();
+            currentBU.add(request.getBusinessUnit());
+            List<GTaskCode> dmTaskCodes = codeMaintenanceUtilDAO.queryCodeWithCompositeKeyField(GTaskCode.class,"taskCode", request.getGTaskCode().getTaskCode(), currentBU);
+            response.setGTaskCode(dmTaskCodes.get(0));
         }
         
         return response;
