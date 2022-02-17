@@ -1,4 +1,4 @@
-// LINT_TAG 304558855776C1A3CA1AB1733C6C699BE9765A817B3BD126A93628B4A2F62F5E
+// LINT_TAG 49AEF661C7D594ED6FFFE85CCB57347AA0A14870250DD019D8B4E75299E90336
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1017,6 +1017,7 @@ public class NotificationTemplateService {
             text = text.replace(generateKeyForFields("NONCONFORM.FRACAS_IDENTIFIER"), sanitizeString(ncRecord.getFracasIdentifier()));
             text = text.replace(generateKeyForFields("NONCONFORM.CUSTOMER_NCNUMBER"), sanitizeString(ncRecord.getCustomerNcnumber()));
             text = text.replace(generateKeyForFields("NONCONFORM.WORK_CENTER"), sanitizeString(ncRecord.getWorkCenter()));
+            text = text.replace(generateKeyForFields("NONCONFORM.CUSTOMER_NUMBER"), sanitizeString(ncRecord.getCustomerNumber()));
             if (isNullorEmpty(comments)) {
                 text = text.replace(generateKeyForFields("WITH_COMMENTS"), "without comment");
             } else {
