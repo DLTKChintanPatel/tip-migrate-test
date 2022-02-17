@@ -1,4 +1,4 @@
-// LINT_TAG 7990A8361A9896E38E276083AA94B913209318765D7F39A62837C1EC03A44D9
+// LINT_TAG D3FF826A72F7A706F8F3D837440179877282009FA84F22C50E0D4E36B678035A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.FmeFailureMode;
@@ -25,11 +25,10 @@ public class FmeFailureModeDAO extends BaseDAO{
     @Autowired
     private SessionFactory sessionFactory;
     
-    public FmeFailureMode getFailureMode (String value, List<String> businessUnitList){
+    public FmeFailureMode getFailureMode (long fmeFailureModePk){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(FmeFailureMode.class);
-        cr.add(Restrictions.eq("failureMode", value));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("fmeFailureModePk", fmeFailureModePk));
 
         FmeFailureMode gFailureMode = (FmeFailureMode) cr.uniqueResult();   
         return gFailureMode;        

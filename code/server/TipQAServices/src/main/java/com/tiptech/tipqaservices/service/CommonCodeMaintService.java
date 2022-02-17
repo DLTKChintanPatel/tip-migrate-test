@@ -1,4 +1,4 @@
-// LINT_TAG F722E8CC234319199D0EF4DB0AE74DD10F72D94A612B698F92A8211F03C222B
+// LINT_TAG 6879C886A0B487DCF2FD44DD1415AF3A85EE689A27DE985B59CCC1DE64A016EB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1254,18 +1254,37 @@ public class CommonCodeMaintService {
 
     public DetectionControlUpdateResponseDTO updateSaveDetectionControl(DetectionControlUpdateRequestDTO request) throws Exception {
         DetectionControlUpdateResponseDTO response = new DetectionControlUpdateResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        FmeDetectionControl detectionControl = fmeDetectionControlDAO.getDetectionControl(request.getDetectionControl().getDetectionControl(), businessUnits);
-        if(!isNull(detectionControl) && (request.getIsNew() == true || request.getDetectionControl().getFmeDetectionControlPk() != detectionControl.getFmeDetectionControlPk())) {
-            response.setMessage("DUPLICATE");
-        } else {
-            FmeDetectionControl requestDetectionControl = request.getDetectionControl();
-            requestDetectionControl.setDateRevised(dateUtils.getCurrentUTCDate());
-            requestDetectionControl.setRevisedBy(userInfo.getLoginId());
-            fmeDetectionControlDAO.updateSaveDetectionControl(requestDetectionControl, request.getIsNew());
-            response.setDetectionControl(fmeDetectionControlDAO.getDetectionControl(request.getDetectionControl().getDetectionControl(), businessUnits));
+        
+        boolean newCode = request.getIsNew();
+        if (!request.getIsNew()) {
+            FmeDetectionControl detectionControl = fmeDetectionControlDAO.getDetectionControl(request.getDetectionControl().getFmeDetectionControlPk());
+            if(detectionControl == null) {
+                response.setMessage("RECORD_NOT_FOUND");
+                return response;
+            } else {
+                if (!detectionControl.getDetectionControl().equals(request.getDetectionControl().getDetectionControl())) {
+                    newCode = true;
+                }
+            }
         }
-
+        
+        if (newCode || request.isReactivate()) {
+            String duplicateCodeFoundMessage = codeMaintenanceUtilService.isDuplicateCodeFound(FmeDetectionControl.class,
+                    "detectionControl", request.getDetectionControl().getDetectionControl(),
+                    request.getBusinessUnit(), newCode, request.isReactivate());
+            if (!isNullorEmpty(duplicateCodeFoundMessage)) {
+                response.setMessage(duplicateCodeFoundMessage);
+                return response;
+            }
+        }
+        
+        FmeDetectionControl requestDetectionControl = request.getDetectionControl();
+        requestDetectionControl.setDateRevised(dateUtils.getCurrentUTCDate());
+        requestDetectionControl.setRevisedBy(userInfo.getLoginId());
+        fmeDetectionControlDAO.updateSaveDetectionControl(requestDetectionControl, request.getIsNew());
+        response.setDetectionControl(codeMaintenanceUtilDAO.querySingleCode(FmeDetectionControl.class,
+                "detectionControl", request.getDetectionControl().getDetectionControl(), request.getBusinessUnit()));
+        
         return response;
     }
 
@@ -1283,17 +1302,36 @@ public class CommonCodeMaintService {
 
     public PreventionControlUpdateResponseDTO updateSavePreventionControl(PreventionControlUpdateRequestDTO request) throws Exception {
         PreventionControlUpdateResponseDTO response = new PreventionControlUpdateResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        FmePreventionControl preventionControl = fmePreventionControlDAO.getPreventionControl(request.getPreventionControl().getPreventionControl(), businessUnits);
-        if(!isNull(preventionControl) && (request.getIsNew() == true || request.getPreventionControl().getFmePreventionControlPk() != preventionControl.getFmePreventionControlPk())){
-            response.setMessage("DUPLICATE");
-        } else {
-            FmePreventionControl requestPreventionControl = request.getPreventionControl();
-            requestPreventionControl.setDateRevised(dateUtils.getCurrentUTCDate());
-            requestPreventionControl.setRevisedBy(userInfo.getLoginId());
-            fmePreventionControlDAO.updateSavePreventionControl(requestPreventionControl, request.getIsNew());
-            response.setPreventionControl(fmePreventionControlDAO.getPreventionControl(request.getPreventionControl().getPreventionControl(), businessUnits));
+
+        boolean newCode = request.getIsNew();
+        if (!request.getIsNew()) {
+            FmePreventionControl preventionControl = fmePreventionControlDAO.getPreventionControl(request.getPreventionControl().getFmePreventionControlPk());
+            if(preventionControl == null) {
+                response.setMessage("RECORD_NOT_FOUND");
+                return response;
+            } else {
+                if (!preventionControl.getPreventionControl().equals(request.getPreventionControl().getPreventionControl())) {
+                    newCode = true;
+                }
+            }
         }
+
+        if (newCode || request.isReactivate()) {
+            String duplicateCodeFoundMessage = codeMaintenanceUtilService.isDuplicateCodeFound(FmePreventionControl.class,
+                    "preventionControl", request.getPreventionControl().getPreventionControl(),
+                    request.getBusinessUnit(), newCode, request.isReactivate());
+            if (!isNullorEmpty(duplicateCodeFoundMessage)) {
+                response.setMessage(duplicateCodeFoundMessage);
+                return response;
+            }
+        }
+        
+        FmePreventionControl requestPreventionControl = request.getPreventionControl();
+        requestPreventionControl.setDateRevised(dateUtils.getCurrentUTCDate());
+        requestPreventionControl.setRevisedBy(userInfo.getLoginId());
+        fmePreventionControlDAO.updateSavePreventionControl(requestPreventionControl, request.getIsNew());
+        response.setPreventionControl(codeMaintenanceUtilDAO.querySingleCode(FmePreventionControl.class,
+                "preventionControl", request.getPreventionControl().getPreventionControl(), request.getBusinessUnit()));
 
         return response;
     }
@@ -1312,17 +1350,36 @@ public class CommonCodeMaintService {
 
     public FailureModeUpdateResponseDTO updateSaveFailureMode(FailureModeUpdateRequestDTO request) throws Exception {
         FailureModeUpdateResponseDTO response = new FailureModeUpdateResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        FmeFailureMode failureMode = fmeFailureModeDAO.getFailureMode(request.getFailureMode().getFailureMode(), businessUnits);
-        if(!isNull(failureMode) && (request.getIsNew() == true || request.getFailureMode().getFmeFailureModePk() != failureMode.getFmeFailureModePk())) {
-            response.setMessage("DUPLICATE");
-        } else {
-            FmeFailureMode requestFailureMode = request.getFailureMode();
-            requestFailureMode.setDateRevised(dateUtils.getCurrentUTCDate());
-            requestFailureMode.setRevisedBy(userInfo.getLoginId());
-            fmeFailureModeDAO.updateSaveFailureMode(requestFailureMode, request.getIsNew());
-            response.setFailureMode(fmeFailureModeDAO.getFailureMode(request.getFailureMode().getFailureMode(), businessUnits));
+
+        boolean newCode = request.getIsNew();
+        if (!request.getIsNew()) {
+            FmeFailureMode failureMode = fmeFailureModeDAO.getFailureMode(request.getFailureMode().getFmeFailureModePk());
+            if(failureMode == null) {
+                response.setMessage("RECORD_NOT_FOUND");
+                return response;
+            } else {
+                if (!failureMode.getFailureMode().equals(request.getFailureMode().getFailureMode())) {
+                    newCode = true;
+                }
+            }
         }
+
+        if (newCode || request.isReactivate()) {
+            String duplicateCodeFoundMessage = codeMaintenanceUtilService.isDuplicateCodeFound(FmeFailureMode.class,
+                    "failureMode", request.getFailureMode().getFailureMode(),
+                    request.getBusinessUnit(), newCode, request.isReactivate());
+            if (!isNullorEmpty(duplicateCodeFoundMessage)) {
+                response.setMessage(duplicateCodeFoundMessage);
+                return response;
+            }
+        }
+        
+        FmeFailureMode requestFailureMode = request.getFailureMode();
+        requestFailureMode.setDateRevised(dateUtils.getCurrentUTCDate());
+        requestFailureMode.setRevisedBy(userInfo.getLoginId());
+        fmeFailureModeDAO.updateSaveFailureMode(requestFailureMode, request.getIsNew());
+        response.setFailureMode(codeMaintenanceUtilDAO.querySingleCode(FmeFailureMode.class,
+                "failureMode", request.getFailureMode().getFailureMode(), request.getBusinessUnit()));
 
         return response;
     }
