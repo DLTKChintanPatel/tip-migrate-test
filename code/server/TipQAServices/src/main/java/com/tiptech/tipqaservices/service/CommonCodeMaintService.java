@@ -1,4 +1,4 @@
-// LINT_TAG 78453DB536A15FA01DF86F66D4A01ED4CC56AFB4F8CC4C5FCCCE9B51293FD3DF
+// LINT_TAG B42781A12777576A6FA3292249EF529A1E37D0FAA58BB7B5536ABB4A1E4F1E68
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2234,7 +2234,7 @@ public class CommonCodeMaintService {
     public TaskCodeUpdateResponseDTO updateSaveTaskCode(TaskCodeUpdateRequestDTO request) throws Exception {
         TaskCodeUpdateResponseDTO response = new TaskCodeUpdateResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        NcTaskCode taskCode = nonconformanceTaskDAO.getTaskCode(businessUnits, request.getTaskRecord().getTaskCode());
+        
         if(request.isIsReactivating()  || request.isIsNew() ) {
             String duplicateCodeFoundMessage = codeMaintenanceUtilService.isDuplicateCodeFoundWithCompositeKeyField(
                     NcTaskCode.class,
@@ -3859,46 +3859,78 @@ public class CommonCodeMaintService {
 
     public GtStockRoomResponseDTO saveOrUpdateStockRoom(GtStockRoomRequestDTO req) throws Exception {
         GtStockRoomResponseDTO response = new GtStockRoomResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
-        List<GtStockRoom> gtStockRoomList = gtStockRoomDAO.duplicateStockRoomList(req.getStockRoom(), businessUnits);
-        if(!gtStockRoomList.isEmpty() && req.isIsNew()) {
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            String errorMessage = "A".equals(gtStockRoomList.get(0).getRStatus())? "DUPLICATE_STOCK_ROOM_CODE" : "DUPLICATE_INACTIVE_STOCK_ROOM_CODE";
-            response.setMessage(errorMessage);
-        } else {
-            GtStockRoomDTO dto = null;
-            GtStockRoom gtStockRoom;
-            if(req.isIsNew()) {
-                gtStockRoom = new GtStockRoom(0, req.getStockRoom(), req.getStockRoomDesc(), req.getEmpNumScanOnly(),
-                        req.getBusinessUnit(), req.getStatus());
-                dto = gtStockRoomDAO.saveOrUpdateStockRoom(gtStockRoom, userInfo.getLoginId());
-            } else {
-                gtStockRoom = gtStockRoomList.get(0);
-                gtStockRoom.setStockRoomDesc(req.getStockRoomDesc());
-                dto = gtStockRoomDAO.saveOrUpdateStockRoom(gtStockRoom, userInfo.getLoginId());
+
+        if (req.isIsNew()) {
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
+                    GtStockRoom.class,
+                    "stockRoom",
+                    req.getStockRoom(),
+                    req.getBusinessUnit(),
+                    req.isIsNew(),
+                    false
+            );
+
+            if (duplicateMessage != null) {
+                response.setMessage(duplicateMessage);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
             }
-            copyProperties(dto, response);
-            response.setStatus(dto.getRStatus());
         }
+
+        GtStockRoomDTO dto = null;
+        GtStockRoom gtStockRoom;
+        if (req.isIsNew()) {
+            gtStockRoom = new GtStockRoom(0, req.getStockRoom(), req.getStockRoomDesc(), req.getEmpNumScanOnly(),
+                    req.getBusinessUnit(), req.getStatus());
+            dto = gtStockRoomDAO.saveOrUpdateStockRoom(gtStockRoom, userInfo.getLoginId());
+        } else {
+            gtStockRoom = codeMaintenanceUtilDAO.querySingleCode(
+                    GtStockRoom.class,
+                    "stockRoom",
+                    req.getStockRoom(),
+                    req.getBusinessUnit()
+            );
+            gtStockRoom.setStockRoomDesc(req.getStockRoomDesc());
+            dto = gtStockRoomDAO.saveOrUpdateStockRoom(gtStockRoom, userInfo.getLoginId());
+        }
+        copyProperties(dto, response);
+        response.setStatus(dto.getRStatus());
+        
         return response;
     }
 
     public GtStockRoomResponseDTO deleteStockRoom(GtStockRoomRequestDTO req) throws Exception {
         GtStockRoomResponseDTO response = new GtStockRoomResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        GtStockRoom gtStockRoom = null;
-        if("I".equals(req.getStatus())) {
-            gtStockRoom = gtStockRoomDAO.getStockRoom(req.getStockRoom(), "A", req.getBusinessUnit(), businessUnits);
-        } else if("A".equals(req.getStatus())) {
-            gtStockRoom = gtStockRoomDAO.getStockRoom(req.getStockRoom(), "I", req.getBusinessUnit(), businessUnits);
+
+        if ("A".equals(req.getStatus())) {
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
+                    GtStockRoom.class,
+                    "stockRoom",
+                    req.getStockRoom(),
+                    req.getBusinessUnit(),
+                    false,
+                    true
+            );
+
+            if (duplicateMessage != null) {
+                response.setMessage(duplicateMessage);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
         }
+
+        GtStockRoom gtStockRoom = codeMaintenanceUtilDAO.querySingleCode(
+                GtStockRoom.class,
+                "stockRoom",
+                req.getStockRoom(),
+                req.getBusinessUnit()
+        );
 
         /* if (gtStockRoom != null) {
          * gtStockRoomDAO.deleteStockRoom(gtStockRoom); } return response; */
         if(gtStockRoom != null) {
             gtStockRoom.setRStatus(req.getStatus());
             gtStockRoomDAO.saveOrUpdateStockRoom(gtStockRoom, req.isIsNew());
-
             GtStockRoomExt ext = new GtStockRoomExt(gtStockRoom.getStockRoom(), userInfo.getLoginId(), dateUtils.getCurrentUTCDate(), gtStockRoom.getBusinessUnit());
             gtStockRoomDAO.saveOrUpdate(ext);
         }
