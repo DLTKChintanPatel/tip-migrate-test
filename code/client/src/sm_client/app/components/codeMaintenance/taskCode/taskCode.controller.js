@@ -1,4 +1,4 @@
-// LINT_TAG 7EC055623336B6F1E29302451A8BEC67BABB154EF96EBBAA0A0327955917FED9
+// LINT_TAG 45D4D28A122EF744FD9AB813BA244FB591E78DDA26E4E0858D5B2141016EDEF7
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -66,7 +66,7 @@ class TaskCodeController extends CodeMaintenanceController {
                 .then( data => {
                     $log.info( 'saveUpdateTaskCode: ', data );
                     if ( data.data.message ) {
-                        if ( data.data.message == "DUPLICATE_RECORD_IN_SAME_BU" || data.data.message == "DUPLICATE_RECORD_IN_OTHER_BU" ) {
+                        if ( data.data.message.includes('DUPLICATE') ) {
                             let message = data.data.message;
                             this.warningMessage = this.getVariMessage(message);
                             //DUPLICATE_RECORD_IN_OTHER_BU
