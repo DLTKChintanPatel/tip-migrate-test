@@ -1,4 +1,4 @@
-// LINT_TAG 20C486494C60681398D2B6C51885B130C501AE17506FE65939A54FA334327095
+// LINT_TAG C2FD988663B31319D36514A10FAA7F313456F6CEDA6BDBCE29C46C7825A2AA87
 import $log from 'hlog';
 
 const OC = new WeakMap();
@@ -33,6 +33,7 @@ class BusinessUnitSetupDomain {
         this.isControlInspectionsAtMbuModified = false;
         this.allAttachmentBarSettings = [];
         this.allTimeZoneList = [];
+        this.sfeActionItemEmailTemplate = "";
     }
 
     setCurrentRecord(record) {
@@ -218,7 +219,9 @@ class BusinessUnitSetupDomain {
             "purgeDbRecordsOlderThan":     0,
             "timeZoneInfo":                record.timeZoneInfo,
             "gBusinessUnitExt":            {
-                "sendLaborChargingDataExt": 'F'
+                "sendLaborChargingDataExt":   'F',
+                "hostMatConsumption":         'T',
+                "sfeActionItemEmailTemplate": this.sfeActionItemEmailTemplate
             }
         };
         this.dataModified = true;

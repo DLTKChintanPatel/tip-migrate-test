@@ -1,4 +1,4 @@
-// LINT_TAG 9D6AD4492A93CA7A509D33C8B0A355882E20498EAA5225E7A7A60AF33C2115F0
+// LINT_TAG 9FE692463CE5B5C2F71EAD41049C56BA81DE5A259E953054F773F1FE1F6DFB7D
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -113,8 +113,10 @@ class ReassigneeFindFormController {
             } else if (fromModuleScreen == "CM_APPROVAL") {
                 parentScope.approvalGroupFindFormGridClickCancel();
             }
-        } else if (fromModuleScreen.startsWith("QB-")) {
-            parentScope.approvalGroupFindFormGridClickCancel();
+        } else if (fromModuleScreen.startsWith("QB-") || fromModuleScreen == "SINGLE_LOGIN_OR_APPROVAL_GROUP") {
+            if (parentScope.approvalGroupFindFormGridClickCancel) {
+                parentScope.approvalGroupFindFormGridClickCancel();
+            }
         } else {
             angular.element('#reassignModel').modal('show');
         }

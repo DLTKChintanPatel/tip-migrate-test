@@ -178,6 +178,12 @@
     <p>{{vm.vari[0].PLAN_REVISION}}:
         <span class="blue-text">{{vm.planRevision}}</span>
     </p>
+    <p>{{vm.vari[0].ROUTING_NUMBER}}:
+        <span class="blue-text">{{vm.routeNumber}}</span>
+    </p>
+    <p>{{vm.vari[0].ROUTE_CODE}}:
+        <span class="blue-text">{{vm.routeCode}}</span>
+    </p>
 </div>
 <div class="mru-menu detail-wrapper collapse">
     <p>MRU Menu</p>
@@ -634,7 +640,7 @@
 </div>
 
 <!-- Shop Data Modal -->
-<div class="modal" id="shopDataModal" tabindex="-1" role="dialog" data-backdrop="static" style="overflow-y:auto;">
+<div class="modal" id="shopDataModal" tabindex="-1" role="dialog" data-backdrop="static" style="overflow: auto;">
     <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px; width:70%;">
         <div class="modal-content">
             <div class="modal-header">
@@ -654,6 +660,11 @@
                     <li id="operationNotesTab" role="presentation" class="shopDataTabLink tablinks active" ng-class="{'disabled': vm.unsavedChangesInDataCollectionTab()}" onclick="openTab(event, 'operationNotes', 'shopDataTabContent', 'shopDataTabLink')">
                         <a id="mtffopnote" ng-attr-title="{{vm.vari[0].SFE_OPERATION_NOTES}}" class="inner_tab wrap-lablel " aria-controls="">
                             {{vm.vari[0].SFE_OPERATION_NOTES}}
+                        </a>
+                    </li>
+                    <li id="actionItemsTab" role="presentation" class="shopDataTabLink tablinks" onclick="openTab(event, 'actionItems', 'shopDataTabContent', 'shopDataTabLink')" ng-click="vm.clickActionItemListViewTab()">
+                        <a id="mtffactionitem" ng-attr-title="{{vm.vari[0].ACTION_ITEMS}}" class="inner_tab wrap-lablel">
+                            {{vm.vari[0].ACTION_ITEMS}}
                         </a>
                     </li>
                 </ul>
@@ -1001,11 +1012,280 @@
                         </div>
                     </div>
                 </div>
+                <div id="actionItems" class="shopDataTabContent tabcontent" style="display: none;">
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-4 col-sm-4" style="padding-top: 20px;">
+                            <h4>{{vm.vari[0].ACTION_ITEM}}</h4>
+                        </div>
+                        <div class="col-md-4 col-sm-4" style="padding-top: 30px;">
+                            <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].ACTION_ITEM_NUMBER}}">{{vm.vari[0].ACTION_ITEM_NUMBER}} : &nbsp;</div>
+                            <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.actionItemNumber}}">{{vm.selectedActionItem.actionItemNumber}}</div>
+                            <div class="hidden-xs" style="display: inline-block;">&ensp;|&ensp;</div>
+                            <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].STATUS}}">{{vm.vari[0].STATUS}} : &nbsp;</div>
+                            <div class="blue-text" style="max-width: 1em; display: inline-block;" ng-attr-title="{{vm.vari[0][vm.status]}}">{{vm.selectedActionItem.status}}</div>
+                            <div class="hidden-xs" style="display: inline-block;">&ensp;|&ensp;</div>
+                            <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].ASSIGNED_TO}}">{{vm.vari[0].ASSIGNED_TO}} : &nbsp;</div>
+                            <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.assignedTo}}">{{vm.selectedActionItem.assignedTo}}</div>
+                        </div>
+                        <div class="col-md-4 col-sm-4" style="margin-top: 20px;">
+                            <div class="pull-right">
+                                <button class="btn btn-primary" ng-attr-title="{{vm.actionItemLockStatusMessage}}" ng-hide="!vm.actionItemlockedByOther && vm.actionItemLockedNum == 0" ng-disabled="vm.isNullOrEmpty(vm.selectedActionItem)"><i class="fa fa-lock fa-lg"></i></button>
+                                <button class="btn" ng-attr-title="{{vm.vari[0].RECORD_IS_NOT_LOCKED}}" ng-hide="vm.actionItemLockedNum != 0 || vm.actionItemlockedByOther" ng-disabled="vm.isNullOrEmpty(vm.selectedActionItem)"><i class="fa fa-unlock fa-lg"></i></button>
+                                <button class="btn" title="Beginning" ng-disabled="!vm.allowPrevActionItem()" ng-click="vm.firstActionItem()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                                <button class="btn" title="Back"      ng-disabled="!vm.allowPrevActionItem()" ng-click="vm.prevActionItem()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                                <button class="btn" title="Forward"   ng-disabled="!vm.allowNextActionitem()" ng-click="vm.nextActionItem()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                                <button class="btn" title="End"       ng-disabled="!vm.allowNextActionitem()" ng-click="vm.lastActionItem()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                                <button class="btn" title="New"       ng-disabled="!vm.canCreateActionItem()" ng-click="vm.createActionItem()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                                <button class="btn" title="Delete"    ng-disabled="!vm.canEditActionItem() || vm.recordEditedActionItem" ng-click="vm.deleteActionItem()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                                <button class="btn" title="Save"      ng-disabled="!vm.recordEditedActionItem" ng-click="vm.saveActionItem()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                                <button class="btn" title="Cancel"    ng-disabled="!vm.recordEditedActionItem || !vm.recordEditedActionItem" ng-click="vm.cancelActionItemChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                                <button class="btn" title="History"   ng-disabled="!vm.selectedActionItem || vm.recordEditedActionItem" ng-click="vm.showActionItemAuditTrail()" ><i class="fa fa-history"></i></button>
+                            </div>
+                        </div>
+                        <div class="col-md-8 col-sm-8 pull-right" style="padding-right: 5px; padding-top: 10px;">
+                            <div class="pull-right">
+                                <button class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.canEditActionItem() || vm.recordEditedActionItem" ng-click="vm.openPersonApprovalGroupModal()">{{vm.vari[0].REASSIGN}}</button>
+                                <button class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.canEditActionItem() || vm.recordEditedActionItem" ng-click="vm.reassignActionItem(vm.selectedActionItem.author)">{{vm.vari[0].REASSIGN_TO_AUTHOR}}</button>
+                                <button class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.canEditActionItem() || vm.recordEditedActionItem" ng-click="vm.markActionItemResolved()">{{vm.vari[0].MARK_AS_RESOLVED}}</button>
+                                <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.recordEditedActionItem" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <ul class="nav nav-tabs" role="tablist">
+                            <li id="actionItemListViewTab" role="presentation" class="actionItemTabLink tablinks active" onclick="openTab(event, 'actionItemList', 'actionItemTabContent', 'actionItemTabLink')" ng-click="vm.clickActionItemListViewTab()">
+                                <a ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel">
+                                    {{vm.vari[0].LIST}}
+                                </a>
+                            </li>
+                            <li id="actionItemFormViewTab" role="presentation" class="actionItemTabLink tablinks" onclick="openTab(event, 'actionItemFormView', 'actionItemTabContent', 'actionItemTabLink')" ng-click="vm.clickActionItemFormViewTab()">
+                                <a ng-attr-title="{{vm.vari[0].ACTION_ITEM}}" class="inner_tab wrap-lablel">
+                                    {{vm.vari[0].ACTION_ITEM}}
+                                </a>
+                            </li>
+                        </ul>
+                        <div id="actionItemList" class="actionItemTabContent tabcontent white-bk" style="display: none;">
+                            <div class="pull-right" style="padding-right: 15px;">
+                                <label style="margin-left: 8px;">{{vm.vari[0].CURRENT_STEP_ORDER_ONLY}}</label>
+                                <label class="switch">
+                                    <input type="checkbox" ng-click="vm.toggleShowCurrentOperationActionItems()" ng-checked="vm.showCurrentOperationActionItemsToggle" />
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                            <br>
+                            <div class="col-sm-12">
+                                <tipgrid 
+                                    gridcontainer="vm.actionItemsGridContainer"
+                                    gridconfig="vm.actionItemsGridConfig"
+                                    results="vm.actionItemRecordsList"
+                                    stategenericname="vm.actionItemsListGridGenericName"
+                                    selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.actionItemsGridContainer]"
+                                    lang="vm.vari[0]"
+                                    securitygroups= "vm.securityGroups"
+                                    savestate="vm.saveGridConfigOkClick"
+                                    deletestate="vm.onGridConfigDeleteClick"
+                                    pagescope="vm">
+                                </tipgrid>
+                            </div>
+                        </div>
+                        <div id="actionItemFormView" class="actionItemTabContent tabcontent white-bk" style="display: none;" ng-keyup="">
+                            <div class=" white-bk" style="padding:20px">
+                                <div class="row">
+                                    <div class="col-md-8">
+                                        <div class="equal-margin">
+                                            <label>{{vm.vari[0].SUMMARY}}</label>
+                                            <input type="text" class="form-control input-sm" ng-model="vm.selectedActionItem.summaryText" ng-disabled="!vm.canEditActionItem()" ng-change="vm.actionItemEdited()" autocomplete="off" />
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="equal-margin">
+                                            <label>{{vm.vari[0].CATEGORY_CODE}}</label>
+                                            <select class="form-control" ng-options="temp.id as temp.name group by temp.group for temp in vm.categoryCodeList" ng-model="vm.selectedActionItem.category" ng-disabled="!vm.canEditActionItem()" ng-change="vm.actionItemEdited()"></select>            
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="equal-margin">
+                                            <label>{{vm.vari[0].WORK_ORDER}}</label>
+                                            <input type="text" class="form-control input-sm" ng-model="vm.selectedActionItem.workOrder" readonly/>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="equal-margin">
+                                            <label>{{vm.vari[0].PROJECT}}</label>
+                                            <input type="text" class="form-control input-sm" ng-model="vm.selectedActionItem.project" readonly/>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="equal-margin">
+                                            <label>{{vm.vari[0].CONTRACT}}</label>
+                                            <input type="text" class="form-control input-sm" ng-model="vm.selectedActionItem.contract" readonly/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="equal-margin">
+                                            <label>{{vm.vari[0].OPERATION_CODE}}</label>
+                                            <input type="text" class="form-control input-sm" ng-model="vm.selectedActionItem.operationCode" readonly/>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="equal-margin">
+                                            <label>{{vm.vari[0].STEP_SUB_STEP_ORDER}}</label>
+                                            <input type="text" class="form-control input-sm" ng-model="vm.stepAndSubStep" readonly/>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="equal-margin">
+                                            <label>{{vm.vari[0].DATE_CREATED}}</label>
+                                            <input type="text" class="form-control input-sm" ng-model="vm.selectedActionItem.dateCreated" readonly/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="equal-margin">
+                                            <label>{{vm.vari[0].AUTHOR}}</label>
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <input type="text" class="form-control input-sm" ng-model="vm.selectedActionItem.author" readonly/>
+                                                    <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.viewInfoDrilldown(vm.selectedActionItem.author, vm.vari[0].AUTHOR, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="equal-margin">
+                                            <label>{{vm.vari[0].RESOLVED_BY}}</label>
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <input type="text" class="form-control input-sm" ng-model="vm.selectedActionItem.resolvedBy" readonly/>
+                                                    <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.viewInfoDrilldown(vm.selectedActionItem.resolvedBy, vm.vari[0].RESOLVED_BY, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="equal-margin">
+                                            <label>{{vm.vari[0].DATE_RESOLVED}}</label>
+                                            <input type="text" class="form-control input-sm" ng-model="vm.selectedActionItem.dateResolved" readonly/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-sm-12">
+                                        <label>{{vm.vari[0].ACTION_ITEM}}</label>
+                                        <div ng-model="vm.actionItemText" class="form-control" style="height:83px; overflow: auto" contenteditable="{{vm.canEditActionItem()}}" ng-disabled="!vm.canEditActionItem()" ng-change="vm.actionItemEdited('actionItemUpdated')"></div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-sm-12" style="height:24px;">
+                                        <attachmentbar class="dropdown" settings="vm.actionItemAttachSettings" save-parent="vm.actionItemAttachmentSaveEvent(attachmentGrp, 'actionItemAttachmentGrp')" ng-disabled="!vm.canEditActionItem()"></attachmentbar>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-sm-12">
+                                        <label>{{vm.vari[0].RESOLUTION}}</label>
+                                        <div ng-model="vm.resolutionText" class="form-control" style="height:83px; overflow: auto" contenteditable="{{vm.canEditActionItem()}}" ng-disabled="!vm.canEditActionItem()" ng-change="vm.actionItemEdited('resolutionUpdated')"></div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-sm-12" style="height:24px;">
+                                        <attachmentbar class="dropdown" settings="vm.resolutionAttachSettings" save-parent="vm.actionItemAttachmentSaveEvent(attachmentGrp, 'resolutionAttachmentGrp')" ng-disabled="!vm.canEditActionItem()"></attachmentbar>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="equal-margin">
+                                            <label>{{vm.vari[0].DATE_REVISED}}</label>
+                                            <input type="text" class="form-control input-sm" ng-model="vm.selectedActionItem.dateRevised" readonly/>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="equal-margin">
+                                            <label>{{vm.vari[0].REVISED_BY}}</label>
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <input type="text" class="form-control input-sm" ng-model="vm.selectedActionItem.revisedBy" readonly/>
+                                                    <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.viewInfoDrilldown(vm.selectedActionItem.revisedBy, vm.vari[0].REVISED_BY, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="equal-margin">
+                                            <label>{{vm.vari[0].REVISION}}</label>
+                                            <input type="text" class="form-control input-sm" ng-model="vm.selectedActionItem.revision" readonly/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
             <!-- <div class="modal-footer">
                 <button type="button" class="btn btn-sm btn-primary" ng-click="vm.deleteTool()" ng-disabled="vm.recordIsViewOnly || vm.domain.sfeViewOnly">{{vm.vari[0].DELETE_SELECTED_TOOLS}}</button>
                 <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
             </div> -->
+        </div>
+    </div>
+</div>
+
+
+<!-- Action Item Audit Trail Modal -->
+<div class="modal" id="actionItemAuditTrailModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].ACTION_ITEM_HISTORY}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">   
+                    <div class="col-md-12 col-sm-12 col-xs-12">
+                        <tipgrid 
+                            gridcontainer="vm.actionItemHistoryListGridContainer" 
+                            gridconfig="vm.actionItemHistoryListGridConfig" 
+                            results="vm.actionItemHistoryList" 
+                            gridcanedit="false"
+                            stategenericname="vm.actionItemHistoryListGenericName"
+                            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.actionItemHistoryListGridContainer]" 
+                            lang="vm.vari[0]"
+                            securitygroups="vm.securityGroups"
+                            savestate="vm.saveGridConfigOkClick"
+                            deletestate="vm.onGridConfigDeleteClick"
+                            pagescope="vm">
+                        </tipgrid>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].ACTION_ITEM}}</label>
+                        <div ng-model="vm.actionItemHistText" class="form-control" style="height:83px; overflow: auto" contenteditable="false" ng-disabled="true"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12" style="height:24px;">
+                        <attachmentbar class="dropdown" settings="vm.actionItemHistAttachSettings"></attachmentbar>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].RESOLUTION}}</label>
+                        <div ng-model="vm.resolutionHistText" class="form-control" style="height:83px; overflow: auto" contenteditable="false" ng-disabled="true"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12" style="height:24px;">
+                        <attachmentbar class="dropdown" settings="vm.resolutionHistAttachSettings"></attachmentbar>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
         </div>
     </div>
 </div>
@@ -2139,7 +2419,7 @@
                                 <label>{{vm.vari[0].TOTAL_WO_QTY_REQUIRED}}</label>
                             </div>
                             <div class="col-sm-4">
-                                <input type="text" validate-number class="form-control no-spin" step="any" ng-model="vm.totalQtyRequired" readonly />
+                                <input type="text" validate-number class="form-control no-spin" step="any" ng-model="vm.totalQtyRequired" readonly/>
                             </div>
                         </div>
                         <div class="row" style="margin-top:5px;">
@@ -2155,7 +2435,7 @@
                                 <label ng-hide="vm.hideAvailableQuantity">{{vm.vari[0].TOTAL_QTY_AVAILABLE}}</label>
                             </div>
                             <div class="col-sm-4">
-                                <input type="text" validate-number class="form-control no-spin" step="any" ng-hide="vm.hideAvailableQuantity" ng-model="vm.currentLowerRecord.availableQuantity" readonly />
+                                <input type="text" validate-number class="form-control no-spin" step="any" ng-hide="vm.hideAvailableQuantity" ng-model="vm.currentLowerRecord.availableQuantity" readonly/>
                             </div>
                         </div>
                     </div>
@@ -2165,7 +2445,7 @@
                                 <label>{{vm.vari[0].QTY_PER_ASSEMBLY}}</label>
                             </div>
                             <div class="col-sm-4">
-                                <input type="text" validate-number class="form-control no-spin" step="any" ng-model="vm.llQuantity" readonly />
+                                <input type="text" validate-number class="form-control no-spin" step="any" ng-model="vm.llQuantity" readonly/>
                             </div>
                         </div>
                         <div class="row" style="margin-top:5px;">
@@ -2214,7 +2494,7 @@
                         <label>{{vm.vari[0].INVENTORY_ITEM_NUMBER}}</label>
                     </div>
                     <div class="col-md-8">
-                        <input id="selectedInventoryItemNumber" type="text" class="form-control" maxlength="60" ng-model="vm.selectedInventoryItemNumber" ng-blur="vm.prepareTempInventoryItemDataOnBlur()" ng-keydown="vm.inventoryItemNumberBarcodEvent($event)" capitalize="true" autocomplete="off" ng-class="{'required-field': vm.userData.businessUnitObj.materialTransaction == 'T' && vm.userData.businessUnitObj.hostMatConsumption == 'P'}">
+                        <input id="selectedInventoryItemNumber" type="text" class="form-control" maxlength="60" ng-model="vm.selectedInventoryItemNumber" ng-blur="vm.prepareTempInventoryItemDataOnBlur()" ng-keydown="vm.inventoryItemNumberBarcodEvent($event)" capitalize="true" autocomplete="off" ng-class="{'required-field': vm.userData.businessUnitObj.materialTransaction == 'T' && vm.userData.businessUnitObj.gBusinessUnitExt.hostMatConsumption == 'P'}">
                     </div>
                 </div>
                 <div class="row" style="padding-top: 5px;">
@@ -2251,7 +2531,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" id="inventoryItemNumberOk" class="btn btn-primary" data-dismiss="modal" ng-disabled="vm.objectIsEmpty(vm.tempInventoryItemData)" ng-click="vm.selectInventoryItemNumber()" ng-attr-title="{{vm.vari[0].OK }}">
+                <button type="button" id="inventoryItemNumberOk" class="btn btn-primary" data-dismiss="modal" ng-click="vm.selectInventoryItemNumber()" ng-attr-title="{{vm.vari[0].OK }}">
                     <div>{{vm.vari[0].OK }}</div>
                 </button>
                 <button type="button" class="btn btn-primary" data-dismiss="modal"  ng-click="vm.clearInventoryItemNumberdata()"  ng-attr-title="{{vm.vari[0].CANCEL }}">
@@ -2278,7 +2558,7 @@
 
                 <div class="row">
                     <div class="col-md-12">
-                        <input id="selectedTransactMaterialLotCode" type="text" class="form-control" maxlength="50" ng-model="vm.selectedLotCode" capitalize="true" autocomplete="off" ng-class="{'required-field': vm.userData.businessUnitObj.materialTransaction == 'T' && vm.userData.businessUnitObj.hostMatConsumption == 'P'}">
+                        <input id="selectedTransactMaterialLotCode" type="text" class="form-control" maxlength="50" ng-model="vm.selectedLotCode" capitalize="true" autocomplete="off" ng-class="{'required-field': vm.userData.businessUnitObj.materialTransaction == 'T' && vm.userData.businessUnitObj.gBusinessUnitExt.hostMatConsumption == 'P'}">
                     </div>
                 </div>
             </div>
@@ -2310,7 +2590,7 @@
 
                 <div class="row">
                     <div class="col-md-12">
-                        <input id="selectedTransactMaterialSerialNumber" type="text" class="form-control" maxlength="50" ng-change="vm.selectedSerialNumberChanged()" ng-model="vm.selectedSerialNumber" capitalize="true" autocomplete="off" ng-class="{'required-field': vm.userData.businessUnitObj.materialTransaction == 'T' && vm.userData.businessUnitObj.hostMatConsumption == 'P'}">
+                        <input id="selectedTransactMaterialSerialNumber" type="text" class="form-control" maxlength="50" ng-change="vm.selectedSerialNumberChanged()" ng-model="vm.selectedSerialNumber" capitalize="true" autocomplete="off" ng-class="{'required-field': vm.userData.businessUnitObj.materialTransaction == 'T' && vm.userData.businessUnitObj.gBusinessUnitExt.hostMatConsumption == 'P'}">
                     </div>
                 </div>
             </div>
@@ -3177,3 +3457,4 @@
 
 <tipncworkflowholdstatusprompt lang="vm.vari[0]" pagescope="vm" ng-if="vm.formLoaded.ncWorkFlowHoldStatus"></tipncworkflowholdstatusprompt>
 <tipritraceselect lang="vm.vari[0]" pagescope="vm"></tipritraceselect> <!-- Note: no formLoaded because this has to be able to be opened from within Traceable Configuration-->
+<tipreassigneefindform lang='vm.vari[0]' pagescope='vm'></tipreassigneefindform>

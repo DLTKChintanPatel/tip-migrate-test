@@ -1,4 +1,4 @@
-// LINT_TAG B68C811EC5597721737465C3445CF193F5DC2936C2B2D30E966D649AD39D55EF
+// LINT_TAG BC69DC69920EBEEE7C9AC81FF2AC4B606B7DF3B96F28DCF54F2B67CF5AA088ED
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from '../businessUnitSetup.controller';
@@ -14,6 +14,7 @@ import {
 
 // import TreeListController from '../../../treeList/treeList.controller';
 import { openPersonApprovalGroupModal } from '../../../common/reassigneeFindForm/reassigneeFindForm.controller';
+import { openNotificationTemplateFindForm } from '../../../common/notificationTemplateFindForm/notificationTemplateFindForm.controller';
 
 class BusinessUnitActivationController extends BusinessUnitSetupController {
     constructor(dataService, businessUnitSetupDomain, businessUnitActivationService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -147,6 +148,16 @@ class BusinessUnitActivationController extends BusinessUnitSetupController {
     controlInspectionsAtMbuModified() {
         this.domain.isControlInspectionsAtMbuModified = true;
         this.dataModified();
+    }
+    openNotificationTemplateFindForm() {
+        openNotificationTemplateFindForm(this, 'SFE', this.enums.SFE_ACTION_ITEM_EMAIL_TEMPLATE);
+    }
+
+    notificationTemplateGridClickOK(template) {
+        if (template) {
+            this.domain.currentBuRecord.gBusinessUnitExt.sfeActionItemEmailTemplate = template.description;
+            this.dataModified();
+        }
     }
 }
 

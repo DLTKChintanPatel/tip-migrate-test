@@ -522,6 +522,25 @@
                         </div>
                     </div>
                 </div>
+                <div class="container-fluid white-bk">
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-6 col-sm-12">
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-4 col-sm-6">
+                                    <label>{{vm.vari[0].SFE_ACTION_ITEM_EMAIL_TEMPLATE}}</label>
+                                </div>
+                                <div class="col-md-6 col-sm-6">
+                                    <input id="sfeActionItemEmailTemplate" type="text" class="form-control" ng-model="vm.domain.currentBuRecord.gBusinessUnitExt.sfeActionItemEmailTemplate"
+                                        ng-change="vm.dataModified()" ng-disabled="vm.screenIsViewOnly"/>
+                                    <span ng-click="vm.openNotificationTemplateFindForm()"
+                                        ng-hide="vm.screenIsViewOnly"
+                                        style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                        class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
                 <div class="col-md-12 col-sm-12" ng-if="vm.domain.currentBuRecord.gBusinessUnitExt.sendLaborChargingDataExt == 'T'">
                     <div class="row">
                         <div class="col-sm-12">
@@ -581,6 +600,7 @@
 </div>
 
 <tipreassigneefindform lang="vm.vari[0]" pagescope="vm"></tipreassigneefindform>
+<tipnotificationtemplatefindform lang="vm.vari[0]" pagescope="vm"></tipnotificationtemplatefindform>
 
 <!-- Warning Modal -->
 <div class="modal" id="businessSetupWarningModal" tabindex="-1" role="dialog" data-backdrop="static"

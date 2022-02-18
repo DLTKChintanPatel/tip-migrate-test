@@ -1,4 +1,4 @@
-// LINT_TAG C856D9B4F3D188781211A2C03B855F12F4A93E8CCAED7048C5202DC64AF7622F
+// LINT_TAG 8572D72C9B0498509AB8FC87BCF0E5755E1FAEA78043547ABE299991E7F33691
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -263,7 +263,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             this.specificInstructionRecord.partNumber = this.mdManufacturingPlanDomain.currentSelectedRecord.partNumber;
             this.specificInstructionRecord.partRevision = this.mdManufacturingPlanDomain.currentSelectedRecord.partRevision;
             this.specificInstructionRecord.routeCode = this.mdManufacturingPlanDomain.currentSelectedRecord.routeCode;
-            this.specificInstructionRecord.routeNumber = this.mdManufacturingPlanDomain.currentSelectedRecord.routeNumber;
+            this.specificInstructionRecord.routeNumber = this.mdManufacturingPlanDomain.currentSelectedRecord.routeNumberOfRouteCode;
             if (!this.specificInstructionRecord.routeCode) {
                 this.specificInstructionRecord.routeNumber = "";
             }
@@ -996,12 +996,22 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         });
     }
 
+    convertToRouteTemplateFromPlan(plan) {
+        if (plan) {
+            return {
+                ...plan,
+                "routeNumber": plan.routeNumberOfRouteCode
+            };
+        }
+        return plan;
+    }
+
     updateOperationRevisionForTemplates(operationRecord) {
         if (this.isFromMfgPlan && this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber == operationRecord.planNumber
             && this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision == operationRecord.planRevision) {
             if (this.mdManufacturingPlanDomain.currentSelectedRecord.routeCode) {
                 let params = {
-                    "routeCodeTemplateList": [ this.mdManufacturingPlanDomain.currentSelectedRecord ],
+                    "routeCodeTemplateList": [ this.convertToRouteTemplateFromPlan(this.mdManufacturingPlanDomain.currentSelectedRecord) ],
                     "operationRecord":       operationRecord
                 };
                 this.dataService.updateRouteCodeTemplateList( params ).then( data =>{

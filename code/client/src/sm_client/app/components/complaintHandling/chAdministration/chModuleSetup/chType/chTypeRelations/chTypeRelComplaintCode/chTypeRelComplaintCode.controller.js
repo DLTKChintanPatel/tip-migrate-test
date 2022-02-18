@@ -1,4 +1,4 @@
-// LINT_TAG A77BFDF1B8C7DDEEB7BFF640FF4624F2E2BE6CCF450CB7D66C83EE93327EABB8
+// LINT_TAG 34CA2310C21CCCC86B893D4B5A7F90FDFA52465D5AA729737A9558DB34108A4B
 'use strict';
 import $log from 'hlog';
 import ChTypeController from '../../chType.controller';
@@ -44,7 +44,7 @@ class ChTypeRelComplaintCodeController extends ChTypeController {
     }
 
     setRelationTabAccess() {
-        if (this.userData.menuAccessMap.CHfrmChType506 && this.userData.menuAccessMap.CHfrmChType506.accessType == 'E' && !this.domain.showHistory && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
+        if (this.userData.menuAccessMap.CHfrmChType506 && this.userData.menuAccessMap.CHfrmChType506.accessType == 'E' && !this.domain.showHistory && !(this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit && this.userData.businessUnit == this.userData.masterBusinessUnit)) {
             this.relationIsScreenReadOnly = false;
         } else {
             this.relationIsScreenReadOnly = true;
@@ -56,7 +56,7 @@ class ChTypeRelComplaintCodeController extends ChTypeController {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.chType) {
             let params = {
                 "chType":       this.domain.currentSelectedRecord.chType,
-                "businessUnit": this.domain.currentSelectedRecord.businessUnit
+                "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit
             };
 
             this.chTypeRelComplaintCodeService.getChTypeToComplaintCodeList(params).then(data => {

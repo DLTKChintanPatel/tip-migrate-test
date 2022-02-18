@@ -1,4 +1,4 @@
-// LINT_TAG A15B721445F6167A6C76B553431DC94EF7ACF1418726A88D4806717DFB545D20
+// LINT_TAG 7618F17219EFB80616EBDECBD1C3FA0DF99903D7C985736FE359F492F2731C77
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -45,7 +45,7 @@ class CaTypeRelCorrectiveActionController extends CaTypeController {
 
     setEditingAccess() {
         if (this.userData.menuAccessMap.CAtsCorrectActionRelations182 && this.userData.menuAccessMap.CAtsCorrectActionRelations182.accessType == 'E') {
-            if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit) {
+            if (this.domain.currentSelectedRecord) {
                 this.relationIsScreenReadOnly = this.domain.showHistory;
             } else {
                 this.relationIsScreenReadOnly = true;
@@ -60,7 +60,7 @@ class CaTypeRelCorrectiveActionController extends CaTypeController {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
             let params = {
                 "type":         this.domain.currentSelectedRecord.type,
-                "businessUnit": this.domain.currentSelectedRecord.businessUnit
+                "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit
             };
 
             this.caTypeRelCorrectiveActionService.getCaTypeCorrectCdRelList(params).then(data => {

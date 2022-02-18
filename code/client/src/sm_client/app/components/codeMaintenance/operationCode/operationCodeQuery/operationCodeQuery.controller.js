@@ -1,4 +1,4 @@
-// LINT_TAG 8610658BE9CBE5A9C157B52FC808C9D926EA7873898D6BB4EA9D7BF16132B0F7
+// LINT_TAG AE35E594617161D3C93C98F7D6A9DAB3C250E7DFA40ADF09A68E488B91B690D6
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -85,6 +85,8 @@ class OperationCodeQueryController extends OperationCodeController {
         this.commonOperation = undefined;
         this.cloneAssociatedSpecInst = undefined;
         this.approvalGroup = "";
+        this.inspectApprovalGrp = "";
+        this.alwProcOpenActionItem = "";
         this.usingChildren = false;
     }
 
@@ -119,7 +121,9 @@ class OperationCodeQueryController extends OperationCodeController {
             "allowProcessPreReleaseTcm": this.allowProcessPreReleaseTcm === true ? 'T' : (this.allowProcessPreReleaseTcm === false ? 'F' : this.allowProcessPreReleaseTcm),
             "allowGrpOpCompletion":      this.allowGroupOpCompletion === true ? 'T' : (this.allowGroupOpCompletion === false ? 'F' : this.allowGroupOpCompletion),
             "approvalGroup":             this.approvalGroup,
-            "queryLbu":                  this.usingChildren
+            "queryLbu":                  this.usingChildren,
+            "inspectApprovalGrp":        this.inspectApprovalGrp,
+            "alwProcOpenActionItem":     this.alwProcOpenActionItem
         };
         this.operationCodeQueryService.getOperationCodeQueryResult(params).then(data =>{
             if (data.message) {
@@ -191,12 +195,13 @@ class OperationCodeQueryController extends OperationCodeController {
         }
     }
 
-    openApprovalGroupFindForm() {
+    openApprovalGroupFindForm(field) {
+        this.approvalGrpField = field;
         openPersonApprovalGroupModal(this, "APPROVAL_FIND_FORM", true);
     }
 
     approvalGroupClickOk(data) {
-        this.approvalGroup = data.apprGrp;
+        this[this.approvalGrpField] = data.apprGrp;
     }
 }
 

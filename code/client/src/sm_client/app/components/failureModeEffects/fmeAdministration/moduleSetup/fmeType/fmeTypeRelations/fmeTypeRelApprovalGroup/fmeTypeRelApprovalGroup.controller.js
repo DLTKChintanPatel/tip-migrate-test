@@ -1,4 +1,4 @@
-// LINT_TAG EAD5B1AA66260B34A2BE7438328D054755C47E85A59962CCFEED4D621F0317F
+// LINT_TAG 9111A9F4000C12CAB20CC69C00CEC301728541225E116302672601260B384298
 'use strict';
 
 import $log from 'hlog';
@@ -24,14 +24,26 @@ class FmeTypeRelApprovalGroupController extends FmeTypeController {
         this.isAddingApprovalGroupRelation = true;
         this.gridContainer = this.enums.FME_TYPE_REL_APPROVAL_GROUP_LIST_GRID_CONTAINER;
         this.gridContainerGenericName = this.enums.FME_TYPE_REL_APPROVAL_GROUP_LIST_GRID_GENERIC_NAME;
-        this.relationIsScreenReadOnly = this.domain.isScreenReadOnly || !this.domain.currentSelectedRecord || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit;
+        this.setEditingAccess();
         this.createMapSource();
         this.loadGridData();
 
         this.scope.$on('FME_TYPE_RECORD_CHANGED', (event, arg) => {
-            this.relationIsScreenReadOnly = this.domain.isScreenReadOnly || !this.domain.currentSelectedRecord || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit;
+            this.setEditingAccess();
             this.loadGridData();
         });
+    }
+
+    setEditingAccess() {
+        if (this.userData.menuAccessMap.FMEfrmFmeType1111 && this.userData.menuAccessMap.FMEfrmFmeType1111.accessType == 'E') {
+            if (this.domain.currentSelectedRecord) {
+                this.relationIsScreenReadOnly = this.domain.showHistory;
+            } else {
+                this.relationIsScreenReadOnly = true;
+            }
+        } else {
+            this.relationIsScreenReadOnly = true;
+        }
     }
 
     loadGridData() {
@@ -43,7 +55,7 @@ class FmeTypeRelApprovalGroupController extends FmeTypeController {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
             let params = {
                 "type":         this.domain.currentSelectedRecord.type,
-                "businessUnit": this.domain.currentSelectedRecord.businessUnit
+                "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit
             };
             this.fmeTypeRelApprovalGroupService.getFmeTypeApprGroupRelList(params).then(data => {
                 if (data.message) {
@@ -209,7 +221,7 @@ class FmeTypeRelApprovalGroupController extends FmeTypeController {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value.toUpperCase());
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
                                     self.domain.relationDataEdited = true;
                                 },
                                 "maxLength": 8

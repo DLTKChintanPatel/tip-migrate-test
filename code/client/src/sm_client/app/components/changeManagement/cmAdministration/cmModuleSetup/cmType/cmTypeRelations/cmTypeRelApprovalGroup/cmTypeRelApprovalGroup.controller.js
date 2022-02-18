@@ -1,4 +1,4 @@
-// LINT_TAG EA2DFED915D376C9526B17F75B4A887EEEC14403D7E0E60B6063E6852F95E9AF
+// LINT_TAG 5B402EF062C1D189F782799B7862AE986A8EFB52243B404C337D2B135289B246
 'use strict';
 
 import $log from 'hlog';
@@ -21,13 +21,26 @@ class CmTypeRelApprovalGroupController extends CmTypeController {
         this.isAddingApprovalGroupRelation = true;
         this.gridContainer = this.enums.CM_TYPE_REL_APPROVAL_GROUP_LIST_GRID_CONTAINER;
         this.gridContainerGenericName = this.enums.CM_TYPE_REL_APPROVAL_GROUP_LIST_GRID_GENERIC_NAME;
-        this.relationIsScreenReadOnly = this.domain.isScreenReadOnly;
+        this.setEditingAccess();
         this.loadGridData();
         let self = this;
 
         this.scope.$on('CM_TYPE_RECORD_CHANGED', (event, arg) => {
+            self.setEditingAccess();
             self.loadGridData.call(self);
         });
+    }
+
+    setEditingAccess() {
+        if (this.userData.menuAccessMap.CMfrmCmType1135 && this.userData.menuAccessMap.CMfrmCmType1135.accessType == 'E') {
+            if (this.domain.currentSelectedRecord) {
+                this.relationIsScreenReadOnly = this.domain.showHistory || (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit && this.userData.businessUnit == this.userData.masterBusinessUnit);
+            } else {
+                this.relationIsScreenReadOnly = true;
+            }
+        } else {
+            this.relationIsScreenReadOnly = true;
+        }
     }
 
     loadGridData() {
@@ -35,7 +48,7 @@ class CmTypeRelApprovalGroupController extends CmTypeController {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
             let params = {
                 "type":         this.domain.currentSelectedRecord.type,
-                "businessUnit": this.domain.currentSelectedRecord.businessUnit
+                "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit
             };
             this.cmTypeRelApprovalGroupService.getCmTypeApprGroupRelList(params).then(data => {
                 if (data.message) {
@@ -162,7 +175,8 @@ class CmTypeRelApprovalGroupController extends CmTypeController {
                                     //options.setValue(e.value ? e.value.toUpperCase() : "");
                                     options.data.groupId = e.value ? e.value.toUpperCase() : "";
                                     self.domain.relationDataEdited = true;
-                                }
+                                },
+                                "maxLength": 8
                             });
                         if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
                             let template = "";
