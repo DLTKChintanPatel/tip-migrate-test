@@ -162,17 +162,9 @@ public class CaTypeService {
         List<String> viewAllowedTypeList = utilService.getViewAllowedTypeList("CATypesView");
         List<CaType> caTypeList = new ArrayList<>();
         if(isNullorEmpty(request.getUseRisk())) {
-            if (utilService.isSupplierRestricted()) {
-                caTypeList = caTypeDAO.getCaTypeList(request.getType(), businessUnitList, viewAllowedTypeList);
-            } else {
-                caTypeList = caTypeDAO.getCaTypeList(request.getType(), businessUnitList);
-            }
+            caTypeList = caTypeDAO.getCaTypeList(request.getType(), businessUnitList, true);
         } else {
-            if (utilService.isSupplierRestricted()) {
-                caTypeList = caTypeDAO.getCaTypeListUsingRisk(request.getType(), businessUnitList, request.getUseRisk(), viewAllowedTypeList);
-            } else {
-                caTypeList = caTypeDAO.getCaTypeListUsingRisk(request.getType(), businessUnitList, request.getUseRisk());
-            }
+            caTypeList = caTypeDAO.getCaTypeListUsingRisk(request.getType(), businessUnitList, request.getUseRisk(), true);
         }
         if(caTypeList != null) {
             for (CaType caType : caTypeList) {
@@ -199,7 +191,7 @@ public class CaTypeService {
         CaTypeHistListResponseDTO response = new CaTypeHistListResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
-        List<CaTypeHist> caTypeHistList = caTypeDAO.getCaTypeHistList(request.getType(), businessUnitList, null);
+        List<CaTypeHist> caTypeHistList = caTypeDAO.getCaTypeHistList(request.getType(), businessUnitList, true);
         if(caTypeHistList != null) {
             for (CaTypeHist caTypeHist : caTypeHistList) {
                 if (caTypeHist.getCaTypeExt() == null) {

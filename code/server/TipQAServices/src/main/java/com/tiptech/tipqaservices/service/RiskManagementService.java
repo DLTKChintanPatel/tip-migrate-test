@@ -714,7 +714,7 @@ public class RiskManagementService extends BaseDAO {
         buList.add(request.getBusinessUnit());
         RskPwadmin rskPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), RskPwadmin.class);
         List<GCategory> categoryList = gCategoryDAO.getGCategoryList(new GCategoryListRequestDTO(null, null,
-                "A", null, null, "T", null, null), buList);
+                "A", null, null, "T", null, null,null), buList);
         response.setRskPwadmin(rskPwAdmin);
         response.setCategoryList(categoryList);
         return response;

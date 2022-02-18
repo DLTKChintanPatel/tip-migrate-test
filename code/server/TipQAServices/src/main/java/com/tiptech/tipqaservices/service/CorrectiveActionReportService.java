@@ -2257,7 +2257,7 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
 
     private List<String> getCaTypeStringListByBU(String businessUnit) {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
-        List<CaType> caTypeList = caTypeDAO.getCaTypeList("", businessUnits);
+        List<CaType> caTypeList = caTypeDAO.getCaTypeList("", businessUnits, false);
         List<String> caTypeStringList = new ArrayList<>();
 
         for (CaType caType : caTypeList) {
@@ -2269,18 +2269,11 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
     public CaTypesForReportResponseDTO getCaTypesForReport(BaseRequestDTO request) {
         CaTypesForReportResponseDTO response = new CaTypesForReportResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        List<String> viewAllowedTypeList = utilService.getViewAllowedTypeList("CATypesView");
-        List<CaType> activeCaTypeRecords = new ArrayList<>();
-
-        if (utilService.isSupplierRestricted()) {
-            activeCaTypeRecords = caTypeDAO.getCaTypeList(null, businessUnitList, viewAllowedTypeList);
-        } else {
-            activeCaTypeRecords = caTypeDAO.getCaTypeList(null, businessUnitList);
-        }
+        List<CaType> activeCaTypeRecords = caTypeDAO.getCaTypeList(null, businessUnitList, false);
         List<String> activeCaTypes = activeCaTypeRecords.stream().map(CaType::getType).distinct().sorted().collect(
                 Collectors.toList());
         response.setActiveCaTypes(activeCaTypes);
-        List<CaTypeHist> allCaTypeRecords = caTypeDAO.getCaTypeHistList(null, businessUnitList, viewAllowedTypeList);
+        List<CaTypeHist> allCaTypeRecords = caTypeDAO.getCaTypeHistList(null, businessUnitList, false);
         List<String> allCaTypes = allCaTypeRecords.stream().map(CaTypeHist::getType).distinct().sorted().collect(
                 Collectors.toList());
         response.setAllCaTypes(allCaTypes);

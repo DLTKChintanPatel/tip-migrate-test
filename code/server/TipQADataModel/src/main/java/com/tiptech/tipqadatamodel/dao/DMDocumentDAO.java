@@ -473,7 +473,7 @@ public class DMDocumentDAO extends BaseDAO {
 
         // match bus unit
         if(req.isAuthenticated()) {
-            sql.append(" AND (D.BUSINESS_UNIT = :businessUnit) \n");
+            sql.append(" AND (D.BUSINESS_UNIT IN (:businessUnitList)) \n");
         } else {
             sql.append(" AND (D.BUSINESS_UNIT IN ( :businessUnitList) ) \n ");
             sql.append(" AND T.APPLIES_TO_DM_VIEWER = 'T' \n");

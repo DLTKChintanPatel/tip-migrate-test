@@ -1,4 +1,4 @@
-// LINT_TAG 2F37404A7ECED9C4AC11BFFF76E1036D75AD971136ECE006EBB0AE1464E16F5B
+// LINT_TAG 7D3B154677588A53A59092BB9D7B6D741BB5DDA53D4B4E6B86A60245EC9C47AF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -91,7 +91,8 @@ public class CaTypeDAO extends BaseDAO {
 
             cr.add(Restrictions.eq("type", aTypeCode));
             cr.add(Restrictions.in("businessUnit", aBusinessUnitList));
-            caType = (CaType) cr.uniqueResult();
+            CaType caTypeFromDb = (CaType) cr.uniqueResult();
+            caType = setDfltCaTypeExtIfExtIsNull(caTypeFromDb);
         }
         return caType;
     }
@@ -104,8 +105,9 @@ public class CaTypeDAO extends BaseDAO {
             ca.add(Restrictions.eq("typeRev", typeRev));
         }
         ca.add(Restrictions.eq("type", type));
-        CaTypeHist caTypes = (CaTypeHist) ca.uniqueResult();   
-        return caTypes;
+        CaTypeHist caTypes = (CaTypeHist) ca.uniqueResult();
+        CaTypeHist caTypeHistToReturn = setDfltCaTypeExtHistIfExtIsNull(caTypes);
+        return caTypeHistToReturn;
     }
     
     public CaTypeHist getCaType(Session session, List<String> businessUnitList,long typeRev, String type ){
@@ -116,8 +118,9 @@ public class CaTypeDAO extends BaseDAO {
         ca.add(Restrictions.in("businessUnit", businessUnitList));
         ca.add(Restrictions.eq("typeRev", typeRev));
         ca.add(Restrictions.eq("type", type));
-        CaTypeHist caTypes = (CaTypeHist) ca.uniqueResult();   
-        return caTypes;
+        CaTypeHist caTypes = (CaTypeHist) ca.uniqueResult();
+        CaTypeHist caTypeHistToReturn = setDfltCaTypeExtHistIfExtIsNull(caTypes);
+        return caTypeHistToReturn;
     }
     
     public List<CaType> getCaTypesToCreate(List<String> caTypesToCreate, List<String> businessUnitList, String module){
@@ -133,8 +136,16 @@ public class CaTypeDAO extends BaseDAO {
         }
         
         ca.addOrder(Order.asc("typeOrder"));
-        List<CaType> CaTypesForCa = ca.list();   
-        return CaTypesForCa;
+        List<CaType> CaTypesForCa = ca.list();
+        List<CaType> caTypeList = null;
+        if (CaTypesForCa != null) {
+            caTypeList = new ArrayList<>();
+            for (CaType item : CaTypesForCa) {
+                CaType caType = setDfltCaTypeExtIfExtIsNull(item);
+                caTypeList.add(caType);
+            }
+        }
+        return caTypeList;
     }
     
     public CaType getCaType(List<String> businessUnitList, String type ){
@@ -145,16 +156,14 @@ public class CaTypeDAO extends BaseDAO {
         ca.addOrder(Order.desc("typeRev"));
         List<CaType> caTypes = (List<CaType>)ca.list();
         if(caTypes != null && !caTypes.isEmpty()) {
-            return caTypes.get(0);
+            CaType caType = setDfltCaTypeExtIfExtIsNull(caTypes.get(0));
+            return  caType;
         } else {
             return null;
         }
     }
     
-    public List<CaType> getCaTypeList(String type, List<String> businessUnitList) {
-        return getCaTypeList(type, businessUnitList, null);
-    }
-    public List<CaType> getCaTypeList(String type, List<String> businessUnitList, List<String> viewAllowedCaTypeList) {
+    public List<CaType> getCaTypeList(String type, List<String> businessUnitList, boolean ignorePopulatingExtRecordIfNull) {
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(CaType.class);
         ca.add(Restrictions.in("businessUnit", businessUnitList));
@@ -166,18 +175,22 @@ public class CaTypeDAO extends BaseDAO {
             ca.add(Restrictions.in("type", viewAllowedCaTypeList));
         }
         List<CaType> caTypes = (List<CaType>)ca.list();
-        List<CaType> response = new ArrayList<>();
-        if(caTypes != null && !caTypes.isEmpty()) {
-            response.addAll(caTypes);
+        List<CaType> caTypeList = null;
+        if (ignorePopulatingExtRecordIfNull) {
+            caTypeList = caTypes;
+        } else {
+            if (caTypes != null) {
+                caTypeList = new ArrayList<>();
+                for (CaType item : caTypes) {
+                    CaType caType = setDfltCaTypeExtIfExtIsNull(item);
+                    caTypeList.add(caType);
+                }
+            }
         }
-        return response;
+        return caTypeList;
     }
     
-    public List<CaType> getCaTypeListUsingRisk(String type, List<String> businessUnitList, String riskAssesment) {
-        return getCaTypeListUsingRisk (type, businessUnitList, riskAssesment, null);
-    }
-    public List<CaType> getCaTypeListUsingRisk(String type, List<String> businessUnitList, String riskAssesment,
-                                               List<String> viewAllowedCaTypeList) {
+    public List<CaType> getCaTypeListUsingRisk(String type, List<String> businessUnitList, String riskAssesment, boolean ignorePopulatingExtRecordIfNull) {
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(CaType.class);
         ca.add(Restrictions.in("businessUnit", businessUnitList));
@@ -189,11 +202,19 @@ public class CaTypeDAO extends BaseDAO {
             ca.add(Restrictions.in("type", viewAllowedCaTypeList));
         }
         List<CaType> caTypes = (List<CaType>)ca.list();
-        List<CaType> response = new ArrayList<>();
-        if(caTypes != null && !caTypes.isEmpty()) {
-            response.addAll(caTypes);
+        List<CaType> caTypeList = null;
+        if (ignorePopulatingExtRecordIfNull) {
+            caTypeList = caTypes;
+        } else {
+            if (caTypes != null) {
+                caTypeList = new ArrayList<>();
+                for (CaType item : caTypes) {
+                    CaType caType = setDfltCaTypeExtIfExtIsNull(item);
+                    caTypeList.add(caType);
+                }
+            }
         }
-        return response;
+        return caTypeList;
     }
     
     public List<CaType> getCaTypeListForBU(String businessUnit){
@@ -203,7 +224,15 @@ public class CaTypeDAO extends BaseDAO {
         cr.addOrder(Order.asc("type"));
         cr.addOrder(Order.asc("typeOrder"));
         List<CaType> caTypeList = cr.list();
-        return caTypeList;
+        List<CaType> response = null;
+        if (caTypeList != null) {
+            response = new ArrayList<>();
+            for (CaType item : caTypeList) {
+                CaType caType = setDfltCaTypeExtIfExtIsNull(item);
+                response.add(caType);
+            }
+        }
+        return response;
     }
     
     public CaTypeHistDTO getCaTypeHistDTO(String type, Long typeRev, List<String> buList) {
@@ -263,13 +292,14 @@ public class CaTypeDAO extends BaseDAO {
         List<CaTypeHist> recordList = session.createQuery(criteria).getResultList();
 
         if (!isNull(recordList) && !recordList.isEmpty()) {
-            return recordList.get(0);
+            CaTypeHist caTypeHistToReturn = setDfltCaTypeExtHistIfExtIsNull(recordList.get(0));
+            return caTypeHistToReturn;
         } else {
             return null;
         }
     }
     
-    public List<CaTypeHist> getCaTypeHistList(String type, List<String> businessUnitList,  List<String> viewAllowedCaTypeList) {
+    public List<CaTypeHist> getCaTypeHistList(String type, List<String> businessUnitList, boolean ignorePopulatingExtRecordIfNull) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<CaTypeHist> criteria = builder.createQuery(CaTypeHist.class);
@@ -291,11 +321,19 @@ public class CaTypeDAO extends BaseDAO {
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         criteria.orderBy(builder.desc(root.get("typeRev")));
         List<CaTypeHist> recordList = session.createQuery(criteria).getResultList();
-
-        if ( isNull( recordList ) ) {
-            recordList = new ArrayList<>();
+        List<CaTypeHist> caTypeHistListToReturn = null;
+        if (ignorePopulatingExtRecordIfNull) {
+            caTypeHistListToReturn = !isNull(recordList) ? recordList : new ArrayList<>();
+        } else {
+            if (recordList != null) {
+                caTypeHistListToReturn = new ArrayList<>();
+                for (CaTypeHist typeHist : recordList) {
+                    CaTypeHist caTypeHist = setDfltCaTypeExtHistIfExtIsNull(typeHist);
+                    caTypeHistListToReturn.add(caTypeHist);
+                }
+            }
         }
-        return recordList;
+        return caTypeHistListToReturn;
     }
     
     public void updateSaveCaTypeRecord(CaType caType, boolean isNew) {
@@ -1359,7 +1397,7 @@ public class CaTypeDAO extends BaseDAO {
 
     public Map<String, CaType> getCaTypeMap(List<String> typeList, List<String> businessUnitList) {
 
-        List<CaType> caTypeList;
+        List<CaType> caTypeList = new ArrayList<>();
         if (!typeList.isEmpty()) {
             Session session = sessionFactory.getCurrentSession();
             CriteriaBuilder builder = session.getCriteriaBuilder();
@@ -1372,14 +1410,13 @@ public class CaTypeDAO extends BaseDAO {
 
             criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
             caTypeList = session.createQuery(criteria).getResultList();
-        } else {
-            caTypeList = new ArrayList<>();
         }
 
         HashMap<String, CaType> caTypeMap = new HashMap<>();
 
         for(CaType caType: caTypeList) {
-            caTypeMap.put(caType.getType(), caType);
+            CaType res = setDfltCaTypeExtIfExtIsNull(caType);
+            caTypeMap.put(caType.getType(), res);
         }
 
         return caTypeMap;
@@ -1445,14 +1482,24 @@ public class CaTypeDAO extends BaseDAO {
         cr.add(Restrictions.eq("type", aTypeCode));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         CaType caType = (CaType) cr.uniqueResult();
-        return caType;
+        CaType caTypeToReturn = setDfltCaTypeExtIfExtIsNull(caType);
+        return caTypeToReturn;
     }
 
     public List<CaType> getCaTypeListByTypes(List<String> caTypes, List<String> businessUnitList) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "type", caTypes));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
-        return queryList(CaType.class, conditions);
+        List<CaType> caTypeList = queryList(CaType.class, conditions);
+        List<CaType> response = null;
+        if (caTypeList != null) {
+            response = new ArrayList<>();
+            for (CaType item : caTypeList) {
+                CaType caType = setDfltCaTypeExtIfExtIsNull(item);
+                response.add(caType);
+            }
+        }
+        return response;
     }
 
     public <T> List<T> getCaTypeRelDataByCaTypes(List<String> caTypes, List<String> businessUnitList, Class<T> className) {
@@ -1531,5 +1578,31 @@ public class CaTypeDAO extends BaseDAO {
         } finally {
             session.close();
         }
+    }
+
+    public CaTypeHist setDfltCaTypeExtHistIfExtIsNull(CaTypeHist caTypeHist) {
+        if (caTypeHist == null) {
+            return null;
+        }
+        CaTypeHist caTypeHistResponse = new CaTypeHist();
+        BeanUtils.copyProperties(caTypeHist, caTypeHistResponse);
+        if (caTypeHistResponse.getCaTypeExt() == null) {
+            CaTypeExtHist extHist = new CaTypeExtHist(caTypeHistResponse);
+            caTypeHistResponse.setCaTypeExt(extHist);
+        }
+        return caTypeHistResponse;
+    }
+
+    public CaType setDfltCaTypeExtIfExtIsNull(CaType caType) {
+        if (caType == null) {
+            return null;
+        }
+        CaType caTypeResponse = new CaType();
+        BeanUtils.copyProperties(caType, caTypeResponse);
+        if (caTypeResponse.getCaTypeExt() == null) {
+            CaTypeExt typeExt = new CaTypeExt(caTypeResponse);
+            caTypeResponse.setCaTypeExt(typeExt);
+        }
+        return caTypeResponse;
     }
 }

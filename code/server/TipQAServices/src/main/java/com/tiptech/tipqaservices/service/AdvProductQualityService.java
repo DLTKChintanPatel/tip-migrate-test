@@ -706,7 +706,7 @@ public class AdvProductQualityService extends BaseDAO {
         List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         ApqPwadmin apqPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), ApqPwadmin.class);
         List<GCategory> categoryList = gCategoryDAO.getGCategoryList(new GCategoryListRequestDTO(null, null,
-                "A", null, "T",null, null, null), buList);
+                "A", null, "T",null, null, null,null), buList);
         List<GRiskAssessmentLevel> riskAssessmentLevelList = gRiskAssessmentLevelDAO.getRiskAssessmentLevel(buList);
         response.setApqPwadmin(apqPwAdmin);
         response.setCategoryList(categoryList);

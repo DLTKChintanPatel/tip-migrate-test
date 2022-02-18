@@ -196,6 +196,8 @@
 				<textField pattern="M/d/yy">
 					<reportElement positionType="Float" x="700" y="31" width="60" height="29" isRemoveLineWhenBlank="true" uuid="330559f1-39cf-481c-94c8-0c7b947e3068">
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="net.sf.jasperreports.export.xls.auto.fit.row" value="true"/>
+						<property name="net.sf.jasperreports.export.xls.auto.fit.column" value="true"/>
 						<printWhenExpression><![CDATA[new Boolean($P{groupBy}.equals("supplier"))]]></printWhenExpression>
 					</reportElement>
 					<box>

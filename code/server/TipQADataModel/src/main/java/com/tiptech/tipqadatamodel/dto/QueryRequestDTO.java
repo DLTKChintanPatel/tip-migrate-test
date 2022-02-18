@@ -46,8 +46,13 @@ public class QueryRequestDTO extends RequestDTO {
     private Boolean scheduledAssetsOnly;
     private Boolean showTaskPlanningDetail;
     private Boolean showDetail;
-    private Map<String, Set<String>> supplierSiteCodeMap;
-
+    private boolean isFromDashboard;
+    private String loginId;
+    private String approvalGroup;
+    private boolean isActionItemQuery;
+    private boolean isWitnessQuery;
+    private boolean isInspectionQuery;
+private Map<String, Set<String>> supplierSiteCodeMap;
     public QueryRequestDTO() {
         this.ignoreSupplierRestriction = false;
     }
@@ -281,12 +286,52 @@ public class QueryRequestDTO extends RequestDTO {
         this.showDetail = showDetail;
     }
 
-    public Map<String, Set<String>> getSupplierSiteCodeMap() {
-        return supplierSiteCodeMap;
+    public boolean getIsFromDashboard() {
+        return isFromDashboard;
     }
 
-    public void setSupplierSiteCodeMap(Map<String, Set<String>> supplierSiteCodeMap) {
-        this.supplierSiteCodeMap = supplierSiteCodeMap;
+    public void setIsFromDashboard(boolean isFromDashboard) {
+        this.isFromDashboard = isFromDashboard;
+    }
+
+    public String getLoginId() {
+        return loginId;
+    }
+
+    public void setLoginId(String loginId) {
+        this.loginId = loginId;
+    }
+
+    public String getApprovalGroup() {
+        return approvalGroup;
+    }
+
+    public void setApprovalGroup(String approvalGroup) {
+        this.approvalGroup = approvalGroup;
+    }
+
+    public boolean getIsActionItemQuery() {
+        return isActionItemQuery;
+    }
+
+    public void setIsActionItemQuery(boolean isActionItemQuery) {
+        this.isActionItemQuery = isActionItemQuery;
+    }
+
+    public boolean getIsWitnessQuery() {
+        return isWitnessQuery;
+    }
+
+    public void setIsWitnessQuery(boolean isWitnessQuery) {
+        this.isWitnessQuery = isWitnessQuery;
+    }
+
+    public boolean getIsInspectionQuery() {
+        return isInspectionQuery;
+    }
+
+    public void setIsInspectionQuery(boolean isInspectionQuery) {
+        this.isInspectionQuery = isInspectionQuery;
     }
 
     @Override
