@@ -718,6 +718,34 @@ class NotificationTemplateFindFormController {
                 { 'displayKey': 'Task Date Due', 'displayValue': 'Task Date Due' }
             ];
         }
+        
+        if (moduleType == 'OPERATION_CODE') {
+            return [
+                { 'displayKey': 'Approval Group', 'displayValue': 'Approval Group' },
+                { 'displayKey': 'Operation Code', 'displayValue': 'Operation Code' },
+                { 'displayKey': 'Operation Status', 'displayValue': 'Operation Status' },
+                { 'displayKey': 'Part Number', 'displayValue': 'Part Number' },
+                { 'displayKey': 'Step Order', 'displayValue': 'Step Order' },
+                { 'displayKey': 'Sub Step Order', 'displayValue': 'Sub Step Order' },
+                { 'displayKey': 'Work Center', 'displayValue': 'Work Center' },
+                { 'displayKey': 'Work Order', 'displayValue': 'Work Order' }
+            ];
+        }
+
+        if (moduleType == 'SFE') {
+            return [
+                { 'displayKey': 'Action Item Number', 'displayValue': 'Action Item Number' },
+                { 'displayKey': 'Action Item Summary', 'displayValue': 'Action Item Summary' },
+                { 'displayKey': 'Action Item Text', 'displayValue': 'Action Item Text' },
+                { 'displayKey': 'Operation Code', 'displayValue': 'Operation Code' },
+                { 'displayKey': 'Operation Status', 'displayValue': 'Operation Status' },
+                { 'displayKey': 'Part Number', 'displayValue': 'Part Number' },
+                { 'displayKey': 'Step Order', 'displayValue': 'Step Order' },
+                { 'displayKey': 'Sub Step Order', 'displayValue': 'Sub Step Order' },
+                { 'displayKey': 'Work Center', 'displayValue': 'Work Center' },
+                { 'displayKey': 'Work Order', 'displayValue': 'Work Order' }
+            ];
+        }
 
         return [];
     }

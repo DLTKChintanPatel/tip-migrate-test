@@ -113,8 +113,10 @@ class ReassigneeFindFormController {
             } else if (fromModuleScreen == "CM_APPROVAL") {
                 parentScope.approvalGroupFindFormGridClickCancel();
             }
-        } else if (fromModuleScreen.startsWith("QB-")) {
-            parentScope.approvalGroupFindFormGridClickCancel();
+        } else if (fromModuleScreen.startsWith("QB-") || fromModuleScreen == "SINGLE_LOGIN_OR_APPROVAL_GROUP") {
+            if (parentScope.approvalGroupFindFormGridClickCancel) {
+                parentScope.approvalGroupFindFormGridClickCancel();
+            }
         } else {
             angular.element('#reassignModel').modal('show');
         }
