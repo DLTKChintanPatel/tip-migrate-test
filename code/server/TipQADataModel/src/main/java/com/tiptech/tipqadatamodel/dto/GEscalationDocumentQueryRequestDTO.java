@@ -1,4 +1,4 @@
-// LINT_TAG 580361D683305F17DA1DD10F3056CB66466B2E7F2917AC0820D7E15DE776C0F1
+// LINT_TAG 344A7E93DFDD57A713B2C5526C08E8F165E24D94555173E73423E425419EC3AB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,8 @@ package com.tiptech.tipqadatamodel.dto;
 
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 /**
  *
@@ -97,6 +99,7 @@ public class GEscalationDocumentQueryRequestDTO {
      private List<String> dmTypeList;
     
     private String loginId;
+    private Map<String, Set<String>> supplierSiteCodeMap;
 
     public long getDmDocumentPk() {
         return dmDocumentPk;
@@ -737,6 +740,11 @@ public class GEscalationDocumentQueryRequestDTO {
     public void setLoginId(String loginId) {
         this.loginId = loginId;
     }
+
+    public Map<String, Set<String>> getSupplierSiteCodeMap() { return supplierSiteCodeMap; }
+
+    public void setSupplierSiteCodeMap(Map<String, Set<String>> supplierSiteCodeMap) { this.supplierSiteCodeMap = supplierSiteCodeMap; }
+
     
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.

@@ -1,4 +1,4 @@
-// LINT_TAG 3C177C623D6413F0D7BBECEEEF8D9CD8CADA9F31D722183692751649B98B6967
+// LINT_TAG 9C7A0B45BEB7103FBD6B20D9442954CCB0ACCD18691A421AF9A8D7243B001309
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1031,8 +1031,8 @@ public class CorrectiveActionController {
         return response;
     }
     
-    @RequestMapping(value = "/ca/pareto", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
-    public ResponseEntity<byte[]> downloadParetoReport(@ModelAttribute CaParetoRequestDTO req) {
+    @RequestMapping(value = "/ca/pareto", method = RequestMethod.PUT)
+    public ResponseEntity<byte[]> downloadParetoReport(@RequestBody CaParetoRequestDTO req) {
         ResponseEntity<byte[]> response = null;
         try {
             if (req != null && req.validate()) {
@@ -1062,8 +1062,8 @@ public class CorrectiveActionController {
         return response;
     }
     
-    @RequestMapping(value = "/ca/lateLetter", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
-    public ResponseEntity<byte[]> downloadLateLetterReport(@ModelAttribute CaLateLetterRequestDTO req) {
+    @RequestMapping(value = "/ca/lateLetter", method = RequestMethod.PUT)
+    public ResponseEntity<byte[]> downloadLateLetterReport(@RequestBody CaLateLetterRequestDTO req) {
         ResponseEntity<byte[]> response = null;
         try {
             if (req != null && req.validate()) {
@@ -1102,8 +1102,8 @@ public class CorrectiveActionController {
         return response;
     }
     
-    @RequestMapping(value = "/ca/agingReport", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
-    public ResponseEntity<byte[]> downloadAgingReport(@ModelAttribute CaAgingReportRequestDTO req) {
+    @RequestMapping(value = "/ca/agingReport", method = RequestMethod.PUT)
+    public ResponseEntity<byte[]> downloadAgingReport(@RequestBody CaAgingReportRequestDTO req) {
         ResponseEntity<byte[]> response = null;
         try {
             if (req != null && req.validate()) {
@@ -1134,8 +1134,8 @@ public class CorrectiveActionController {
         return response;
     }
     
-    @RequestMapping(value = "/ca/listingReport", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
-    public ResponseEntity<byte[]> downloadListingReport(@ModelAttribute CaListingReportRequestDTO req) {
+    @RequestMapping(value = "/ca/listingReport", method = RequestMethod.PUT)
+    public ResponseEntity<byte[]> downloadListingReport(@RequestBody CaListingReportRequestDTO req) {
         ResponseEntity<byte[]> response = null;
         try {
             if (req != null && req.validate()) {

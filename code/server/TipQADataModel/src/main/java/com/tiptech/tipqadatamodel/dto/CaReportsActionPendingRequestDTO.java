@@ -1,4 +1,4 @@
-// LINT_TAG 6492BAE56A67113A300345A2D83D08AFA8455AFBE034FD68BD101616993FF17C
+// LINT_TAG BDDBCEB99C61AC07A2C4305FED79C18F6A975EB75E2E8D3726929EDDBA4CBCB
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -249,4 +249,5 @@ public class CaReportsActionPendingRequestDTO extends BaseRequestDTO {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
+
 }

@@ -1,4 +1,4 @@
-// LINT_TAG AEA93E0F1C40E5DAD25C793E984CC6A8F9035D4B7DFC55204448F821EF9D1071
+// LINT_TAG 3314ADBF4D14B1E12D17F3559052856F10CD0BEC68DF3DC6BC9C547F17781282
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,7 +31,6 @@ import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -47,6 +46,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
@@ -64,7 +64,8 @@ public class RiRecordDAO extends BaseDAO{
     @Autowired
     private SessionFactory sessionFactory;
     
-    public  List<RiRecordListDTO> querySiRecords(List<String> suppliers, String businessUnit, String masterBusinessUnit, QueryOptionsDTO qOptions) {
+    public  List<RiRecordListDTO> querySiRecords(Map<String, Set<String>> supplierSiteCodeMap, String businessUnit, String masterBusinessUnit,
+                                                 QueryOptionsDTO qOptions) {
         List<RiRecordListDTO> siRecords = new ArrayList<>();
         
         List<SelectDTO> selects = qOptions.getSelects();
@@ -148,9 +149,8 @@ public class RiRecordDAO extends BaseDAO{
         sb.append("WHERE RI_RECORD.BUSINESS_UNIT = :busUnit \n");
         sb.append("AND RI_RECORD.INSP_ORIGIN = 'S' \n");
         sb.append("AND RI_RECORD.R_STATUS = 'A' \n");
-        if ((suppliers != null) && !suppliers.isEmpty()){
-            sb.append("AND RI_RECORD.SUPPLIER in (:supplier) \n");
-        }
+        sb.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "RI_RECORD", "SUPPLIER", "SITE_CODE"));
+
         for ( String crit : qOptions.getCriteria() ) {
             sb.append(crit);
             sb.append("\n");
@@ -161,9 +161,7 @@ public class RiRecordDAO extends BaseDAO{
         // set parameters
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
-        if ((suppliers != null) && !suppliers.isEmpty()){
-          query.setParameterList("supplier", suppliers);
-        }
+
         query.setParameter("busUnit", businessUnit);
         query.setParameterList("buList", buList);
         Map<String, List> vars = qOptions.getLists();
@@ -404,130 +402,132 @@ public class RiRecordDAO extends BaseDAO{
             session.saveOrUpdate(siRecord); 
             session.save(riRecordAudit);
     }
-    
-    public List<RiRecord> getReceiverList(FindFormReceiverRequestDTO req, boolean isSiteCodeManagedBU, List<String> businessUnits){
+
+    public List<RiRecord> getReceiverList(FindFormReceiverRequestDTO req, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(RiRecord.class);
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiRecord> criteria = builder.createQuery(RiRecord.class);
+        Root<RiRecord> root = criteria.from(RiRecord.class);
+
+        List<Predicate> predicates = new ArrayList<>();
         if(!isNullorEmpty(req.getReceiverNumber())){
             if(req.getReceiverNumber().contains("%") || req.getReceiverNumber().contains("_")){
-                cr.add(Restrictions.like("receiverNum", req.getReceiverNumber()));
+                predicates.add(builder.like(root.get("receiverNum"), req.getReceiverNumber()));
             }else{
-                cr.add(Restrictions.eq("receiverNum", req.getReceiverNumber()));
+                predicates.add(builder.equal(root.get("receiverNum"), req.getReceiverNumber()));
             }
         }
         if(!isNullorEmpty(req.getPartNumber())){
             if(req.getPartNumber().contains("%") || req.getPartNumber().contains("_")){
-                cr.add(Restrictions.like("partNumber", req.getPartNumber()));
+                predicates.add(builder.like(root.get("partNumber"), req.getPartNumber()));
             }else{
-                cr.add(Restrictions.eq("partNumber", req.getPartNumber()));
+                predicates.add(builder.equal(root.get("partNumber"), req.getPartNumber()));
             }
         }
         if(!isNullorEmpty(req.getPoNumber())){
             if(req.getPoNumber().contains("%") || req.getPoNumber().contains("_")){
-                cr.add(Restrictions.like("poNumber", req.getPoNumber()));
+                predicates.add(builder.like(root.get("poNumber"), req.getPoNumber()));
             }else{
-                cr.add(Restrictions.eq("poNumber", req.getPoNumber()));
+                predicates.add(builder.equal(root.get("poNumber"), req.getPoNumber()));
             }
         }
         if(req.getPoLineNumber() != null){
-            cr.add(Restrictions.eq("lineNumber", req.getPoLineNumber())); 
+            predicates.add(builder.equal(root.get("lineNumber"), req.getPoLineNumber()));
         }
         if(!isNullorEmpty(req.getSupplier())){
             if(req.getSupplier().contains("%") || req.getSupplier().contains("_")){
-                cr.add(Restrictions.like("supplier", req.getSupplier()));
+                predicates.add(builder.like(root.get("supplier"), req.getSupplier()));
             }else{
-                cr.add(Restrictions.eq("supplier", req.getSupplier()));
-            }
-        }
-        if(isSiteCodeManagedBU && !isNullorEmpty(req.getSiteCode())){
-            if(req.getSiteCode().contains("%") || req.getSiteCode().contains("_")){
-                cr.add(Restrictions.like("siteCode", req.getSiteCode()));
-            }else{
-                cr.add(Restrictions.eq("siteCode", req.getSiteCode()));
+                predicates.add(builder.equal(root.get("supplier"), req.getSupplier()));
             }
         }
         if(!isNullorEmpty(req.getInspectedBy())){
             if(req.getInspectedBy().contains("%") || req.getInspectedBy().contains("_")){
-                cr.add(Restrictions.like("inspBy", req.getInspectedBy()));
+                predicates.add(builder.like(root.get("inspBy"), req.getInspectedBy()));
             }else{
-                cr.add(Restrictions.eq("inspBy", req.getInspectedBy()));
+                predicates.add(builder.equal(root.get("inspBy"), req.getInspectedBy()));
             }
         }
         if(!isNullorEmpty(req.getProject())){
             if(req.getProject().contains("%") || req.getProject().contains("_")){
-                cr.add(Restrictions.like("wdsProject", req.getProject()));
+                predicates.add(builder.like(root.get("wdsProject"), req.getProject()));
             }else{
-                cr.add(Restrictions.eq("wdsProject", req.getProject()));
+                predicates.add(builder.equal(root.get("wdsProject"), req.getProject()));
             }
         }
         if(req.getDateDue() != null){
-            cr.add(Restrictions.eq("dueDate", req.getDateDue()));
+            predicates.add(builder.equal(root.get("dueDate"), req.getDateDue()));
         }
         if(req.getDateCompleted()!= null){
-            cr.add(Restrictions.eq("dateCompleted", req.getDateCompleted()));
+            predicates.add(builder.equal(root.get("dateCompleted"), req.getDateCompleted()));
         }
         if(req.getDateModified()!= null){
-            cr.add(Restrictions.eq("dateModified", req.getDateModified()));
+            predicates.add(builder.equal(root.get("dateModified"), req.getDateModified()));
         }
         if(!isNullorEmpty(req.getPartGroup())){
             if(req.getPartGroup().contains("%") || req.getPartGroup().contains("_")){
-                cr.add(Restrictions.like("partGroup", req.getPartGroup()));
+                predicates.add(builder.like(root.get("partGroup"), req.getPartGroup()));
             }else{
-                cr.add(Restrictions.eq("partGroup", req.getPartGroup()));
+                predicates.add(builder.equal(root.get("partGroup"), req.getPartGroup()));
             }
         }
         if(!isNullorEmpty(req.getCommodityCode())){
             if(req.getCommodityCode().contains("%") || req.getCommodityCode().contains("_")){
-                cr.add(Restrictions.like("commRefNum", req.getCommodityCode()));
+                predicates.add(builder.like(root.get("commRefNum"), req.getCommodityCode()));
             }else{
-                cr.add(Restrictions.eq("commRefNum", req.getCommodityCode()));
+                predicates.add(builder.equal(root.get("commRefNum"), req.getCommodityCode()));
             }
         }
         if(!isNullorEmpty(req.getProgramCode())){
             if(req.getProgramCode().contains("%") || req.getProgramCode().contains("_")){
-                cr.add(Restrictions.like("programCode", req.getProgramCode()));
+                predicates.add(builder.like(root.get("programCode"), req.getProgramCode()));
             }else{
-                cr.add(Restrictions.eq("programCode", req.getProgramCode()));
+                predicates.add(builder.equal(root.get("programCode"), req.getProgramCode()));
             }
         }
         if(!isNullorEmpty(req.getPartCriticalityCode())){
             if(req.getPartCriticalityCode().contains("%") || req.getPartCriticalityCode().contains("_")){
-                cr.add(Restrictions.like("partCriticalityCode", req.getPartCriticalityCode()));
+                predicates.add(builder.like(root.get("partCriticalityCode"), req.getPartCriticalityCode()));
             }else{
-                cr.add(Restrictions.eq("partCriticalityCode", req.getPartCriticalityCode()));
+                predicates.add(builder.equal(root.get("partCriticalityCode"), req.getPartCriticalityCode()));
             }
         }
         if(!isNullorEmpty(req.getCustomer())){
             if(req.getCustomer().contains("%") || req.getCustomer().contains("_")){
-                cr.add(Restrictions.like("customerNumber", req.getCustomer()));
+                predicates.add(builder.like(root.get("customerNumber"), req.getCustomer()));
             }else{
-                cr.add(Restrictions.eq("customerNumber", req.getCustomer()));
+                predicates.add(builder.equal(root.get("customerNumber"), req.getCustomer()));
             }
         }
-        
+
         if(req.isIsLotControlled() || req.isIsNotTraceble() || req.isIsSerialized()){
             if(req.isIsSerialized() && req.isIsLotControlled()){
-                cr.add(Restrictions.eq("isLotSerial", "T"));
+                predicates.add(builder.equal(root.get("isLotSerial"), "T"));
             }
             else if(req.isIsSerialized() && !req.isIsLotControlled()){
-                cr.add(Restrictions.eq("isSerialized", "T"));
+                predicates.add(builder.equal(root.get("isSerialized"), "T"));
             }
             else if(!req.isIsSerialized() && req.isIsLotControlled()){
-                cr.add(Restrictions.eq("isLotControlled", "T"));
+                predicates.add(builder.equal(root.get("isLotControlled"), "T"));
             }
         }
         if(req.getDateCompletedCheck() != null) {
             if(req.getDateCompletedCheck()) {
-                cr.add(Restrictions.isNotNull("dateCompleted"));
+                predicates.add(builder.isNotNull(root.get("dateCompleted")));
             } else {
-                cr.add(Restrictions.isNull("dateCompleted"));
+                predicates.add(builder.isNull(root.get("dateCompleted")));
             }
         }
-        
-        
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.addOrder(Order.asc("receiverNum"));
-        List<RiRecord> riList = cr.list();
+
+        Predicate supplierRestrictPredicate = utilDAO.getSupplierRestrictPredicates(root, builder,
+                req.getSupplierSiteCodeMap(), "supplier", "siteCode");
+        if(!isNull(supplierRestrictPredicate)) {
+            predicates.add(supplierRestrictPredicate);
+        }
+
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnits));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()]))).orderBy(builder.asc(root.get("receiverNum")));
+        List<RiRecord> riList = session.createQuery(criteria).getResultList();
         return riList;
     }
     

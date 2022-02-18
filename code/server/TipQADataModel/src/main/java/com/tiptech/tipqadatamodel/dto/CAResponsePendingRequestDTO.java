@@ -1,4 +1,4 @@
-// LINT_TAG 55146AF2C238646E5B288F9C2A18A640C930150A514D9E6EB30179691A78F0F7
+// LINT_TAG FE608A0B8B956AD47478E48B96656E1BA8B8B244434E40EC0FAF144050D44B97
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -9,6 +9,8 @@ import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 public class CAResponsePendingRequestDTO {
     private Correct correct;
@@ -23,6 +25,7 @@ public class CAResponsePendingRequestDTO {
     private boolean showSqlQuery;
     private boolean isIsReportTypePDF;
     private  boolean reportOptionResponse;
+    private Map<String, Set<String>> supplierSiteCodeMap;
 
     public boolean isReportOptionResponse() {
         return reportOptionResponse;
@@ -86,5 +89,13 @@ public class CAResponsePendingRequestDTO {
 
     public void setIsReportTypePDF(boolean isReportTypePDF) {
         isIsReportTypePDF = isReportTypePDF;
+    }
+
+    public Map<String, Set<String>> getSupplierSiteCodeMap() {
+        return supplierSiteCodeMap;
+    }
+
+    public void setSupplierSiteCodeMap(Map<String, Set<String>> supplierSiteCodeMap) {
+        this.supplierSiteCodeMap = supplierSiteCodeMap;
     }
 }

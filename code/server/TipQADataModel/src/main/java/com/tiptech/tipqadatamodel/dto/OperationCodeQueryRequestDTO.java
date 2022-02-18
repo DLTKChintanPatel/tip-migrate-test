@@ -1,4 +1,4 @@
-// LINT_TAG 26690D5F42043D6C93C31952412ECC269C02FB9537445402A485268FEED753A
+// LINT_TAG BAB994076A69E6F4F7388573931FD27B739D07F0E590F8BD081B24C9F7040E2F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -49,6 +49,8 @@ public class OperationCodeQueryRequestDTO {
     private String commonOperation;
     private String cloneAssociatedSpecInst;
     private String approvalGroup;
+    private String inspectApprovalGrp;
+    private String alwProcOpenActionItem;
     //list of operations
     private List<String> opCodeList = new ArrayList<>();
     private String filterOpcodeFindForm;
@@ -373,5 +375,21 @@ public class OperationCodeQueryRequestDTO {
 
     public void setLaunchExternalTypeList(List<String> launchExternalTypeList) {
         this.launchExternalTypeList = launchExternalTypeList;
+    }
+
+    public String getInspectApprovalGrp() {
+        return inspectApprovalGrp;
+    }
+
+    public void setInspectApprovalGrp(String inspectApprovalGrp) {
+        this.inspectApprovalGrp = inspectApprovalGrp;
+    }
+
+    public String getAlwProcOpenActionItem() {
+        return alwProcOpenActionItem;
+    }
+
+    public void setAlwProcOpenActionItem(String alwProcOpenActionItem) {
+        this.alwProcOpenActionItem = alwProcOpenActionItem;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG CFB11BB9794962E0F7CFDB17147B2C1F58B2425CEB31ECA5C203BDB590B9CBC4
+// LINT_TAG 5632C6F461B9D18E5D9791F8BC9D3C9134F755F4F5CDC736532638B5FFD271C1
  // LINT_TAG 2D93DF2BD653E2F465DC229309B1C9FE19FA87F9412DFC53C84738D9ED2DA6B4
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
@@ -8,6 +8,7 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
+import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
 
@@ -275,6 +276,106 @@ public class DmDocument extends DomainBase {
         this.owner = owner;
         this.docAuthor = docAuthor;
         this.whoResp = whoResp;
+    }
+
+    public DmDocument(Object[] item) {
+        int i = 0;
+        this.dmDocumentPk = (item[i] == null ? null : ((BigDecimal) item[i]).longValue());
+        i++;
+        this.dmsn = (item[i] == null ? null : ((BigDecimal) item[i]).longValue());
+        i++;
+        this.revision = (item[i] == null ? null : ((BigDecimal) item[i]).longValue());
+        i++;
+        this.docRev = (String) item[i++];
+        this.dmStatus = (String) item[i++];
+        this.whoResp = (String) item[i++];
+        this.docAuthor = (String) item[i++];
+        this.owner = (String) item[i++];
+        this.docTitle = (String) item[i++];
+        this.dmCategory = (String) item[i++];
+        this.deptNumber = (String) item[i++];
+        this.dmTypeCode = (String) item[i++];
+        this.dateCheckedout = (Date) item[i++];
+        this.checkedoutBy = (String) item[i++];
+        this.evalMtsn = (item[i] == null ? null : ((BigDecimal) item[i]).longValue());
+        i++;
+        this.attachGrpEval = (item[i] == null ? null : ((BigDecimal) item[i]).longValue());
+        i++;
+        this.relMtsn = (item[i] == null ? null : ((BigDecimal) item[i]).longValue());
+        i++;
+        this.attachGrpRel = (item[i] == null ? null : ((BigDecimal) item[i]).longValue());
+        i++;
+        this.whoModified = (String) item[i++];
+        this.dateModified = (Date) item[i++];
+        this.revSupersedesPreRev = (String) item[i++];
+        this.dateVerified = (Date) item[i++];
+        this.verifiedBy = (String) item[i++];
+        this.docReviewDate = (Date) item[i++];
+        this.isVerified = (String) item[i++];
+        this.businessUnit = (String) item[i++];
+        this.filename = (String) item[i++];
+        this.approvalMtsn = (item[i] == null ? null : ((BigDecimal) item[i]).longValue());
+        i++;
+        this.attachGrpAppr = (item[i] == null ? null : ((BigDecimal) item[i]).longValue());
+        i++;
+        this.nextEscDate = (Date) item[i++];
+        this.lastEscLoginid = (String) item[i++];
+        this.docPath = (String) item[i++];
+        this.dmrsn = (item[i] == null ? null : ((BigDecimal) item[i]).longValue());
+        i++;
+        this.docSuperseded = (String) item[i++];
+        this.dateReleased = (Date) item[i++];
+        this.factoryCode = (String) item[i++];
+        this.location = (String) item[i++];
+        this.dmReferenceDoc = (String) item[i++];
+        this.documentRevision = (String) item[i++];
+        this.documentIdentifier = (String) item[i++];
+        this.isApprovalTextRevised = (String) item[i++];
+        this.isApprovalAttachmentRevised = (String) item[i++];
+        this.parentDocument = (String) item[i++];
+        this.docLinkSn = (item[i] == null ? null : ((BigDecimal) item[i]).longValue());
+        i++;
+        this.docLinkFrom = (String) item[i++];
+        this.docLinkActive = (String) item[i++];
+        this.ncsn = (item[i] == null ? null : ((BigDecimal) item[i]).longValue());
+        i++;
+        this.poNumber = (String) item[i++];
+        this.poLine = (item[i] == null ? null : ((BigDecimal) item[i]).longValue());
+        i++;
+        this.dateCreate = (Date) item[i++];
+        this.contract = (String) item[i++];
+        this.project = (String) item[i++];
+        this.priorityRating = (String) item[i++];
+        this.allowViewFromPortal = (String) item[i++];
+        this.isFillInTemplate = (String) item[i++];
+        this.productGroup = (String) item[i++];
+        this.productSubgroup = (String) item[i++];
+        this.fracasIdentifier = (String) item[i++];
+        this.programCode = (String) item[i++];
+        this.escsn = (item[i] == null ? null : ((BigDecimal) item[i]).longValue());
+        i++;
+        this.whoModifiedSecondary = (String) item[i++];
+        this.dateModifiedSecondary = (Date) item[i++];
+        this.dateCreateSecondary = (Date) item[i++];
+        this.filenameSecondary = (String) item[i++];
+        this.dateFileModifiedPrimary = (Date) item[i++];
+        this.dateFileModifiedSecondary = (Date) item[i++];
+        this.statusSecondary = (String) item[i++];
+        this.alwReleaseSecdOnly = (String) item[i++];
+        this.docPathSecondary = (String) item[i++];
+        this.dmrsnSecondary = (item[i] == null ? null : ((BigDecimal) item[i]).longValue());
+        i++;
+        this.alwEditPeriodicReviewC = (String) item[i++];
+        this.dateCheckedin = (Date) item[i++];
+        this.checkedinBy = (String) item[i++];
+        this.statusChkoutinundo = (String) item[i++];
+        this.releaseNum = (item[i] == null ? null : ((BigDecimal) item[i]).longValue());
+        i++;
+        this.detailTaskPlanReq = (String) item[i++];
+        this.taskPlanReadyToExecute = (String) item[i++];
+        this.checkedoutDocPath = (String) item[i++];
+        this.cmRecordPk = (item[i] == null ? null : ((BigDecimal) item[i]).longValue());
+        i++;
     }
 
     public String getNcnumber() {

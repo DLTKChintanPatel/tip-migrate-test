@@ -1,4 +1,4 @@
-// LINT_TAG 9B4D040B579936961BA3151C571BAD9CE930DB849EE5CA0BC860D587E63919C7
+// LINT_TAG F87E8F02A7E6D57001F4DCDA7A3A7364FF3DABB5D1F105BB55C90BCD87856CC7
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.FmeAging;
@@ -27,10 +27,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static java.util.Objects.isNull;
@@ -43,13 +40,15 @@ public class FailureModeEffectsDAO extends BaseDAO {
     @Autowired
     private SessionFactory sessionFactory;
 
-    public List<FmeListResultDTO> getFmeList(List<String> suppliers, String customer, String businessUnit, List<String> buList, List<String> fmeTypes, QueryOptionsDTO qOptions, int limit) {
-        return getFmeList(null, suppliers, customer, businessUnit, buList, fmeTypes, qOptions, limit, 0, null);
-    }
-
     public List<FmeListResultDTO> getFmeList(Session session, List<String> suppliers, String customer, String businessUnit,
                                              List<String> buList, List<String> fmeTypes, QueryOptionsDTO qOptions, int limit,
                                              long fmesn, List<Long> fmesnList) {
+        return getFmeList(session, suppliers, customer, businessUnit, buList, fmeTypes, qOptions, limit, fmesn, fmesnList,
+                null);
+    }
+    public List<FmeListResultDTO> getFmeList(Session session, List<String> suppliers, String customer, String businessUnit,
+                                             List<String> buList, List<String> fmeTypes, QueryOptionsDTO qOptions, int limit,
+                                             long fmesn, List<Long> fmesnList, Map<String, Set<String>> supplierSiteCodeMap) {
 
         List<FmeListResultDTO> response = new ArrayList<>();
         if(qOptions == null) {
@@ -213,6 +212,8 @@ public class FailureModeEffectsDAO extends BaseDAO {
                 }
             }
             sql.append("AND (FME_RECORD.BUSINESS_UNIT = :businessUnit) \n");
+            sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "FME_RECORD", "FME_SUPPLIER", "SITE_CODE"));
+
             sql.append("ORDER BY FME_RECORD.FMESN \n");
             logger.debug("getFMEList: " + sql.toString());
 
@@ -519,6 +520,8 @@ public class FailureModeEffectsDAO extends BaseDAO {
                 sql.append("AND FME_RECORD.FME_PRIORITY = :fmePriority \n");
             }
         }
+        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "FME_RECORD", "FME_SUPPLIER", "SITE_CODE"));
+
 
         String groupBy = req.getGroupBy();
         switch (groupBy) {

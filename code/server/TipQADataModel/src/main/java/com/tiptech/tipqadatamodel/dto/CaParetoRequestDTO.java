@@ -1,4 +1,4 @@
-// LINT_TAG 60B919165FDC7E29DA3619AA2F58E18BBAF610CD361D88D252326A729501281B
+// LINT_TAG D027E502CA2E2FC372DA6DE038F66B4C0B1CF7E4D29C6B4C62ED725F8FE7F0FD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -47,7 +47,7 @@ public class CaParetoRequestDTO extends BaseRequestDTO{
     private String caProgramcode;
     private String workCenter;
     private List<String> caStatus;
-    
+
     private Long minPareto;
     
     //report options
@@ -282,4 +282,5 @@ public class CaParetoRequestDTO extends BaseRequestDTO{
     public void setDateFrom(String dateFrom) {
         this.dateFrom = dateFrom;
     }
+
 }

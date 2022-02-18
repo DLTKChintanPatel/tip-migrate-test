@@ -17,6 +17,7 @@ public class GBusinessUnitExt {
     private String sftApiBaseUrl;
     private String sftApiKey;
     private String hostMatConsumption;
+    private String sfeActionItemEmailTemplate;
 
     @JsonIgnore
     private GBusinessUnit gBusinessUnit;
@@ -110,6 +111,14 @@ public class GBusinessUnitExt {
 
     public void setHostMatConsumption(String hostMatConsumption) {
         this.hostMatConsumption = hostMatConsumption;
+    }
+
+    public String getSfeActionItemEmailTemplate() {
+        return sfeActionItemEmailTemplate;
+    }
+
+    public void setSfeActionItemEmailTemplate(String sfeActionItemEmailTemplate) {
+        this.sfeActionItemEmailTemplate = sfeActionItemEmailTemplate;
     }
 
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 642E7B25E6D20EDCECC20C274923D64E2DBF2F13474C222806EE619EB9A6E9B6
+// LINT_TAG 5172DFCBD7C5D7802686BCA78846D832AA0461CD299136397F4BE808E609BF3E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -115,6 +115,7 @@ public class PoLineItemDAO extends BaseDAO{
                  sql.append("  AND (RI_PO_LINE_ITEM.SITE_CODE = :siteCode) \n");
              }
          }
+         sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "RI_PO_LINE_ITEM", "SUPPLIER", "SITE_CODE"));
          sql.append(" ORDER BY RI_PO_LINE_ITEM.PO_NUMBER ASC \n");
          
          Session session = sessionFactory.getCurrentSession();

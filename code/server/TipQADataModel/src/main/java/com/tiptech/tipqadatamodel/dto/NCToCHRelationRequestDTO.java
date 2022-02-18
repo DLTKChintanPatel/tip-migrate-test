@@ -1,5 +1,8 @@
-// LINT_TAG A1A2D0567E1A6DCB266FD836512ACBEFCDBE80A79EA897103239C03BFCFE69D
+// LINT_TAG 5A9A4E6D98E5001F0650E3A169816B73C979ED1938A3445BD9AC6DF4F2666B67
 package com.tiptech.tipqadatamodel.dto;
+
+import java.util.Map;
+import java.util.Set;
 
 /**
  *
@@ -11,6 +14,7 @@ public class NCToCHRelationRequestDTO {
     private String ncLocation;
     private boolean showSqlQuery;
     private boolean isReportTypePDF;
+    private Map<String, Set<String>> supplierSiteCodeMap;
 
     public boolean isIsReportTypePDF() {
         return isReportTypePDF;
@@ -51,5 +55,13 @@ public class NCToCHRelationRequestDTO {
 
     public void setShowSqlQuery(boolean showSqlQuery) {
         this.showSqlQuery = showSqlQuery;
+    }
+
+    public Map<String, Set<String>> getSupplierSiteCodeMap() {
+        return supplierSiteCodeMap;
+    }
+
+    public void setSupplierSiteCodeMap(Map<String, Set<String>> supplierSiteCodeMap) {
+        this.supplierSiteCodeMap = supplierSiteCodeMap;
     }
 }

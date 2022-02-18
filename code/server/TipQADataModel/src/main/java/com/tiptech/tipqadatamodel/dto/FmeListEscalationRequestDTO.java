@@ -1,4 +1,4 @@
-// LINT_TAG 45939A507C3900B32AB0EF06A791F16A48DF4C0A4ECE96575DB01246C79B2EEB
+// LINT_TAG 7C9FD08CB4F7E49095068B49E01E794E44ABB0964C9DAE8BF591D79D2AA04C9D
 
 package com.tiptech.tipqadatamodel.dto;
 
@@ -49,5 +49,5 @@ public class FmeListEscalationRequestDTO extends BaseRequestDTO{
     public void setSelectedFMEType(List<String> selectedFMEType) {
         this.selectedFMEType = selectedFMEType;
     }
-    
+
 }

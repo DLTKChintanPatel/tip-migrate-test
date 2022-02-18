@@ -1,4 +1,4 @@
-// LINT_TAG EE3992915AB1D097944344E9D730634043216C5724958C94B5AB8BF2B9AACF98
+// LINT_TAG 3D27D3B610E0F0F0AD6CECC4353DF373949BCA5C740F547AC023E0B7FE404EB7
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1076,6 +1076,14 @@ public class InspectionService {
         }
 
         IpType ipType = inspectionDAO.getIpType( reqRec.getTypeCode(), reqRec.getTypeRev(), reqRec.getBusinessUnit() );
+
+        IpRecord recordForValidation = new IpRecord();
+        copyProperties(reqRec, recordForValidation, new String[] {"attachmentGrp", "ipRecordPk"});
+        String message =  message = validateIpRecord(recordForValidation, ipType, true, req.getUserAcceptedWarnings());
+        if (!isNullorEmpty(message)) {
+            response.setMessage(message);
+            return response;
+        }
 
         if (!req.getIsFromIpMaintainance()) {
         //traceability validation
@@ -7064,6 +7072,9 @@ public class InspectionService {
                         createdIp.getOperationCode(), (createdIp.getStepOrder() != null ? Long.toString(createdIp.getStepOrder()) : "0"),
                         (createdIp.getStepOrderSub() != null ? Long.toString(createdIp.getStepOrderSub()) : "0"), createdIp.getBusinessUnit(), "");
                 if(gWorkOrderOperationSteps != null){
+                    GWorkOrderOperationSteps opStepForEmailSending = null;
+                    boolean isOpStepCompleting = false;
+
                     if("REL".equals(gWorkOrders.getWorkOrderStatus())){
                         gWorkOrders.setWorkOrderStatus("WIP");
                         if(gWorkOrders.getRouteRev() == null) {
@@ -7078,10 +7089,19 @@ public class InspectionService {
                     gWorkOrderOperationSteps.setQtyAccepted(createdIp.getLotQty());
                     if (createdIp.getLotQty().longValue() < gWorkOrders.getOrderQty().longValue()) {
                         gWorkOrderOperationSteps.setOperationStatus("S");
+                        copyProperties(gWorkOrderOperationSteps, opStepForEmailSending);
                     } else {
                         gWorkOrderOperationSteps.setOperationStatus("C");
+                        isOpStepCompleting = true;
+                        opStepForEmailSending = shopFloorService.getNextOperationStep(gWorkOrderOperationSteps.getWorkOrder(),
+                                gWorkOrderOperationSteps.getBusinessUnit(), gWorkOrderOperationSteps.getRouteRev(),
+                                gWorkOrderOperationSteps.getOperationCode(), gWorkOrderOperationSteps.getStepOrder(),
+                                gWorkOrderOperationSteps.getStepOrderSub(), true);
                     }
                     workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
+                    if (!isNull(opStepForEmailSending)) {
+                        shopFloorService.writeEmailRecordsForSfeOpSteps(opStepForEmailSending, isOpStepCompleting, gWorkOrders, null);
+                    }
                 }
             }
         }

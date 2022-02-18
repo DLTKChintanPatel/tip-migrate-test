@@ -1,4 +1,4 @@
-// LINT_TAG 341BABD5231848683A2FAE5B92E3BD9868C32FE432AB87011927D2D93402F9C0
+// LINT_TAG 9D4200CE90AD5E9B118901F6714F07B5F0FCCF904109C1BB829A83A6D650503
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ApqApprovals;
@@ -19,8 +19,9 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.Objects;
 import java.util.stream.Collectors;
+
+import static java.util.Objects.isNull;
 
 @Repository(value = "ApqTypeDAO")
 @Transactional
@@ -272,16 +273,26 @@ public class ApqTypeDAO extends BaseDAO {
     }
 
     public List<String> getAllApqTypeHist(List<String> buList) {
+        return getAllApqTypeHist(buList, null);
+    }
+
+    public List<String> getAllApqTypeHist(List<String> buList, List<String> allowedApqTypes) {
         StringBuilder sql = new StringBuilder(512);
         sql.append("SELECT DISTINCT TYPE \n");
         sql.append("FROM APQ_TYPE_HIST \n");
         sql.append("WHERE BUSINESS_UNIT IN (:buList) \n");
+        if(!isNull(allowedApqTypes) && !allowedApqTypes.isEmpty()) {
+            sql.append("AND TYPE in (:allowedApqTypes) ");
+        }
         sql.append("ORDER BY TYPE \n");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameterList("buList", buList);
+        if(!isNull(allowedApqTypes) && !allowedApqTypes.isEmpty()) {
+            query.setParameterList("allowedApqTypes", allowedApqTypes);
+        }
 
         List<String> response = query.list();
         return response;
@@ -289,7 +300,7 @@ public class ApqTypeDAO extends BaseDAO {
 
     public ApqTypeHist getApqTypeHistMaxTypeRev(String type, List<String> businessUnitList) {
         List<ApqTypeHist> apqTypeHistList = getApqTypeHistList(type, businessUnitList);
-        if (!Objects.isNull(apqTypeHistList) && !apqTypeHistList.isEmpty()) {
+        if (!isNull(apqTypeHistList) && !apqTypeHistList.isEmpty()) {
             return apqTypeHistList.get(0);
         }
         return null;
