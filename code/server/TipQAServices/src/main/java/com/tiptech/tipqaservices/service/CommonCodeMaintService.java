@@ -1,4 +1,4 @@
-// LINT_TAG 4498E6CC9FD53FECCE44FD883AA0B75DFA4DC044E90689430D3D208F54D4B301
+// LINT_TAG 8A531976ACF251739D566D614597F4DFD8F63D8213F5184B2E3B3BE38A531DBE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8463,6 +8463,12 @@ public class CommonCodeMaintService {
 
     public SfeWorkOrderPriorityUpdateResponseDTO saveOrUpdateSfeWorkOrderPriority(SfeWorkOrderPriorityUpdateRequestDTO request) throws Exception {
         SfeWorkOrderPriorityUpdateResponseDTO response = new SfeWorkOrderPriorityUpdateResponseDTO();
+        if (request.getSfeWorkOrderPriority().getSfeWorkOrderPriorityPk() > 0) {
+            SfeWorkOrderPriority currentCode = sfeWorkOrderPriorityDAO.getSfeWorkOrderPriorityWithPK(request.getSfeWorkOrderPriority().getSfeWorkOrderPriorityPk());
+            if (!currentCode.getPriority().equals(request.getSfeWorkOrderPriority().getPriority())) {
+                request.setNewRecord(true);
+            }
+        }
         if (request.isNewRecord() || request.isReactivating()) {
             String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
                     SfeWorkOrderPriority.class,
