@@ -1,4 +1,4 @@
-// LINT_TAG B54C74C22DEE9B81B354DBD60D371287BEA9ACA5AC98BE7256AAF752E7B04B37
+// LINT_TAG 48ECB71FEAAB6D2FA0E6FECECDCCF4B2C56E9ECF8D4A1B95AA6667CC803F3790
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -35,7 +35,8 @@ public class ChCostWorkTypeDAO extends BaseDAO {
         Root<ChCostWorkType> root = criteria.from(ChCostWorkType.class);
         criteria.select(root).where(
             builder.equal(root.get("costWorkType"), sourceCode),
-            builder.in(root.get("businessUnit")).value(businessUnits)
+            builder.in(root.get("businessUnit")).value(businessUnits),
+                builder.equal(root.get("RStatus"), "A")
         );
         ChCostWorkType chCostWorkType = session.createQuery(criteria).uniqueResult();
         return chCostWorkType;
