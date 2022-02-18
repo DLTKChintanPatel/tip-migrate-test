@@ -1,4 +1,4 @@
-// LINT_TAG 18723C53B9C0075AEDAE5F72259E88012748AE6D6BFF2BCD80D9B026D453B93D
+// LINT_TAG D446661A731ECF70C3BCB01354AD4A83096F99B1780C8CEF856E22E179659A19
 'use strict';
 
 import $log from 'hlog';
@@ -111,11 +111,19 @@ class SfeWorkOrderPriorityController extends ComponentController {
                         "sfeWorkOrderPriority": {
                             ...this.domain.currentSelectedRecord,
                             "rstatus": 'A'
-                        }
+                        },
+                        "reactivating": true
                     };
 
                     this.sfeWorkOrderPriorityService.saveOrUpdateSfeWorkOrderPriority(params).then(data => {
-                        this.removeFromGrid();
+                        if (data.message) {
+                            let message = this.getVariMessage(data.message);
+                            // DUPLICATE_RECORD_IN_OTHER_BU
+                            message = message.replace("%1%", this.vari[0].SFE_WORK_ORDER_PRIORITY);
+                            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else {
+                            this.removeFromGrid();
+                        }
                     });
                 }
             });
@@ -130,7 +138,14 @@ class SfeWorkOrderPriorityController extends ComponentController {
         };
 
         this.sfeWorkOrderPriorityService.saveOrUpdateSfeWorkOrderPriority(params).then(data => {
-            this.removeFromGrid();
+            if (data.message) {
+                let message = this.getVariMessage(data.message);
+                // DUPLICATE_RECORD_IN_OTHER_BU
+                message = message.replace("%1%", this.vari[0].SFE_WORK_ORDER_PRIORITY);
+                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.removeFromGrid();
+            }
         });
     }
 
