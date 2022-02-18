@@ -1,4 +1,4 @@
-// LINT_TAG 9050CD9992EAD561CA61FB08B2E08D55AB0F82D5BCBD6BC02943F2AA933ED1A8
+// LINT_TAG 2BFFAF4C51E1F75389F70F1B1FABE3591D0FAA549EC085965D35D2C59279E93D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3446,64 +3446,95 @@ public class CommonCodeMaintService {
 
     public AssetStatusResponseDTO saveOrUpdateAssetStatusQueryScreen(AssetStatusRequestDTO req) throws Exception {
         AssetStatusResponseDTO response = new AssetStatusResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
-        List<GtStatus> gtStatusList = gtStatusDAO.duplicateAssetStatus(req.getGtStatusCode(), businessUnits);
-        if(!gtStatusList.isEmpty() && req.isIsNew()) {
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            response.setMessage("DUPLICATE_STATUS_CODE");
-        } else {
-            GtStatus gtStatus;
-            if(req.isIsNew()) {
-                gtStatus = new GtStatus();
-                copyProperties(req, gtStatus);
-                gtStatus.setRStatus("A");
-                gtStatus.setDateRevised(dateUtils.getCurrentUTCDate());
-                gtStatus.setRevisedBy(userInfo.getLoginId());
-                gtStatusDAO.saveOrUpdateAssetStatus(gtStatus, req.isIsNew());
 
-            } else {
-                gtStatus = gtStatusList.get(0);
-                gtStatus.setGtStatusCode(req.getGtStatusCode());
-                gtStatus.setStatusDesc(req.getStatusDesc());
-                gtStatus.setPreventModUsage(req.getPreventModUsage());
-                gtStatus.setPreventTransChkOut(req.getPreventTransChkOut());
-                gtStatus.setRecalcCalDueChkOutEmp(req.getRecalcCalDueChkOutEmp());
-                gtStatus.setRecalcCalDueChkOutSup(req.getRecalcCalDueChkOutSup());
-                gtStatus.setRecalcCalDueTransOut(req.getRecalcCalDueTransOut());
-                gtStatus.setPreventToolsFromReport(req.getPreventToolsFromReport());
-                gtStatus.setDateRevised(dateUtils.getCurrentUTCDate());
-                gtStatus.setRevisedBy(userInfo.getLoginId());
-                gtStatus.setPreventCalib(req.getPreventCalib());
-                gtStatusDAO.saveOrUpdateAssetStatus(gtStatus, req.isIsNew());
+        if (req.isIsNew()) {
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
+                    GtStatus.class,
+                    "gtStatusCode",
+                    req.getGtStatusCode(),
+                    req.getBusinessUnit(),
+                    req.isIsNew(),
+                    false
+            );
+
+            if (duplicateMessage != null) {
+                response.setMessage(duplicateMessage);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
             }
-            response.setGtStatusCode(gtStatus.getGtStatusCode());
-            response.setStatusDesc(gtStatus.getStatusDesc());
-            response.setPreventModUsage(gtStatus.getPreventModUsage());
-            response.setPreventTransChkOut(gtStatus.getPreventTransChkOut());
-            response.setRecalcCalDueChkOutEmp(gtStatus.getRecalcCalDueChkOutEmp());
-            response.setRecalcCalDueChkOutSup(gtStatus.getRecalcCalDueChkOutSup());
-            response.setRecalcCalDueTransOut(gtStatus.getRecalcCalDueTransOut());
-            response.setPreventToolsFromReport(gtStatus.getPreventToolsFromReport());
-            response.setStatus(gtStatus.getRStatus());
-            response.setBusinessUnit(gtStatus.getBusinessUnit());
-            response.setDateRevised(gtStatus.getDateRevised());
-            response.setPreventCalib(gtStatus.getPreventCalib());
-            response.setRevisedBy(gtStatus.getRevisedBy());
-
         }
+
+        GtStatus gtStatus;
+        if(req.isIsNew()) {
+            gtStatus = new GtStatus();
+            copyProperties(req, gtStatus);
+            gtStatus.setRStatus("A");
+            gtStatus.setDateRevised(dateUtils.getCurrentUTCDate());
+            gtStatus.setRevisedBy(userInfo.getLoginId());
+            gtStatusDAO.saveOrUpdateAssetStatus(gtStatus, req.isIsNew());
+
+        } else {
+            gtStatus = codeMaintenanceUtilDAO.querySingleCode(
+                    GtStatus.class,
+                    "gtStatusCode",
+                    req.getGtStatusCode(),
+                    req.getBusinessUnit()
+            );
+            gtStatus.setGtStatusCode(req.getGtStatusCode());
+            gtStatus.setStatusDesc(req.getStatusDesc());
+            gtStatus.setPreventModUsage(req.getPreventModUsage());
+            gtStatus.setPreventTransChkOut(req.getPreventTransChkOut());
+            gtStatus.setRecalcCalDueChkOutEmp(req.getRecalcCalDueChkOutEmp());
+            gtStatus.setRecalcCalDueChkOutSup(req.getRecalcCalDueChkOutSup());
+            gtStatus.setRecalcCalDueTransOut(req.getRecalcCalDueTransOut());
+            gtStatus.setPreventToolsFromReport(req.getPreventToolsFromReport());
+            gtStatus.setDateRevised(dateUtils.getCurrentUTCDate());
+            gtStatus.setRevisedBy(userInfo.getLoginId());
+            gtStatus.setPreventCalib(req.getPreventCalib());
+            gtStatusDAO.saveOrUpdateAssetStatus(gtStatus, req.isIsNew());
+        }
+        response.setGtStatusCode(gtStatus.getGtStatusCode());
+        response.setStatusDesc(gtStatus.getStatusDesc());
+        response.setPreventModUsage(gtStatus.getPreventModUsage());
+        response.setPreventTransChkOut(gtStatus.getPreventTransChkOut());
+        response.setRecalcCalDueChkOutEmp(gtStatus.getRecalcCalDueChkOutEmp());
+        response.setRecalcCalDueChkOutSup(gtStatus.getRecalcCalDueChkOutSup());
+        response.setRecalcCalDueTransOut(gtStatus.getRecalcCalDueTransOut());
+        response.setPreventToolsFromReport(gtStatus.getPreventToolsFromReport());
+        response.setStatus(gtStatus.getRStatus());
+        response.setBusinessUnit(gtStatus.getBusinessUnit());
+        response.setDateRevised(gtStatus.getDateRevised());
+        response.setPreventCalib(gtStatus.getPreventCalib());
+        response.setRevisedBy(gtStatus.getRevisedBy());
         return response;
     }
 
     public AssetStatusResponseDTO deleteAssetStatusQueryScreen(AssetStatusRequestDTO req) throws Exception {
         AssetStatusResponseDTO response = new AssetStatusResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        GtStatus gtStatus = null;
+        
+        if ("A".equals(req.getStatus())) {
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
+                    GtStatus.class,
+                    "gtStatusCode",
+                    req.getGtStatusCode(),
+                    req.getBusinessUnit(),
+                    false,
+                    true
+            );
 
-        if("I".equals(req.getStatus())) {
-            gtStatus = gtStatusDAO.getAssetStatus(req.getGtStatusCode(), "A", businessUnits);
-        } else if("A".equals(req.getStatus())) {
-            gtStatus = gtStatusDAO.getAssetStatus(req.getGtStatusCode(), "I", businessUnits);
+            if (duplicateMessage != null) {
+                response.setMessage(duplicateMessage);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
         }
+        
+        GtStatus gtStatus = codeMaintenanceUtilDAO.querySingleCode(
+                GtStatus.class,
+                "gtStatusCode",
+                req.getGtStatusCode(),
+                req.getBusinessUnit()
+        );
 
         if(gtStatus != null) {
             gtStatus.setDateRevised(dateUtils.getCurrentUTCDate());
@@ -4181,51 +4212,86 @@ public class CommonCodeMaintService {
 
     public GtRepairCdResponseDTO saveOrUpdateRepair(GtRepairCdRequestDTO req) throws Exception {
         GtRepairCdResponseDTO response = new GtRepairCdResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
-        List<GtRepairCd> gtRepairCdList = gtRepairCdDAO.duplicateRepair(req.getRepairCode(), businessUnits);
-        if(!gtRepairCdList.isEmpty() && req.isIsNew()) {
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            response.setMessage("DUPLICATE_REPAIR_CODE");
-        } else {
-            GtRepairCd gtRepairCd;
-            if(req.isIsNew()) {
-                gtRepairCd = new GtRepairCd(0, req.getRepairCode(), req.getRepairDesc(),
-                        req.getBusinessUnit(), req.getStatus());
-                gtRepairCd.setDateRevised(dateUtils.getCurrentUTCDate());
-                gtRepairCd.setRevisedBy(userInfo.getLoginId());
-                gtRepairCdDAO.saveOrUpdateRepair(gtRepairCd, req.isIsNew());
-            } else {
-                gtRepairCd = gtRepairCdList.get(0);
-                gtRepairCd.setRepairDesc(req.getRepairDesc());
-                gtRepairCd.setDateRevised(dateUtils.getCurrentUTCDate());
-                gtRepairCd.setRevisedBy(userInfo.getLoginId());
-                gtRepairCdDAO.saveOrUpdateRepair(gtRepairCd, req.isIsNew());
+
+        if (req.isIsNew()) {
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
+                    GtRepairCd.class,
+                    "repairCode",
+                    req.getRepairCode(),
+                    req.getBusinessUnit(),
+                    req.isIsNew(),
+                    false
+            );
+
+            if (duplicateMessage != null) {
+                response.setMessage(duplicateMessage);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
             }
-            response.setRepairCode(gtRepairCd.getRepairCode());
-            response.setRepairDesc(gtRepairCd.getRepairDesc());
-            response.setDateRevised(gtRepairCd.getDateRevised());
-            response.setRevisedBy(gtRepairCd.getRevisedBy());
-            response.setBusinessUnit(gtRepairCd.getBusinessUnit());
         }
+
+        GtRepairCd gtRepairCd;
+        if(req.isIsNew()) {
+            gtRepairCd = new GtRepairCd(0, req.getRepairCode(), req.getRepairDesc(),
+                    req.getBusinessUnit(), req.getStatus());
+            gtRepairCd.setDateRevised(dateUtils.getCurrentUTCDate());
+            gtRepairCd.setRevisedBy(userInfo.getLoginId());
+            gtRepairCdDAO.saveOrUpdateRepair(gtRepairCd, req.isIsNew());
+        } else {
+            gtRepairCd = codeMaintenanceUtilDAO.querySingleCode(
+                    GtRepairCd.class,
+                    "repairCode",
+                    req.getRepairCode(),
+                    req.getBusinessUnit()
+            );
+            gtRepairCd.setRepairDesc(req.getRepairDesc());
+            gtRepairCd.setDateRevised(dateUtils.getCurrentUTCDate());
+            gtRepairCd.setRevisedBy(userInfo.getLoginId());
+            gtRepairCdDAO.saveOrUpdateRepair(gtRepairCd, req.isIsNew());
+        }
+        response.setRepairCode(gtRepairCd.getRepairCode());
+        response.setRepairDesc(gtRepairCd.getRepairDesc());
+        response.setDateRevised(gtRepairCd.getDateRevised());
+        response.setRevisedBy(gtRepairCd.getRevisedBy());
+        response.setBusinessUnit(gtRepairCd.getBusinessUnit());
+        
         return response;
     }
 
     public GtRepairCdResponseDTO deleteRepair(GtRepairCdRequestDTO req) throws Exception {
         GtRepairCdResponseDTO response = new GtRepairCdResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        GtRepairCd gtRepairCd = null;
-        if("I".equals(req.getStatus())) {
-            gtRepairCd = gtRepairCdDAO.getRepair(req.getRepairCode(), "A", businessUnits);
-        } else if("A".equals(req.getStatus())) {
-            gtRepairCd = gtRepairCdDAO.getRepair(req.getRepairCode(), "I", businessUnits);
+
+        if ("A".equals(req.getStatus())) {
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
+                    GtRepairCd.class,
+                    "repairCode",
+                    req.getRepairCode(),
+                    req.getBusinessUnit(),
+                    false,
+                    true
+            );
+
+            if (duplicateMessage != null) {
+                response.setMessage(duplicateMessage);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
         }
 
+        GtRepairCd gtRepairCd = codeMaintenanceUtilDAO.querySingleCode(
+                GtRepairCd.class,
+                "repairCode",
+                req.getRepairCode(),
+                req.getBusinessUnit()
+        );
+        
         if(gtRepairCd != null) {
             gtRepairCd.setDateRevised(dateUtils.getCurrentUTCDate());
             gtRepairCd.setRevisedBy(userInfo.getLoginId());
             gtRepairCd.setRStatus(req.getStatus());
             gtRepairCdDAO.saveOrUpdateRepair(gtRepairCd, req.isIsNew());
         }
+        
         return response;
     }
 
@@ -4493,45 +4559,78 @@ public class CommonCodeMaintService {
 
     public GtFedSupplyClassResponseDTO saveOrUpdateFederalSupplyClassification(GtFedSupplyClassRequestDTO req) throws Exception {
         GtFedSupplyClassResponseDTO response = new GtFedSupplyClassResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
-        List<GtFedSupplyClass> gtFedSupplyClassList = gtFedSupplyClassDAO.duplicateFederalSupplyClassification(req.getFedSupplyClass(), businessUnits);
-        if(!gtFedSupplyClassList.isEmpty() && req.isIsNew()) {
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            response.setMessage("DUPLICATE_FED_SUPPLY_CLASS_CODE");
-        } else {
-            GtFedSupplyClass gtFedSupplyClass;
-            if(req.isIsNew()) {
-                gtFedSupplyClass = new GtFedSupplyClass(0, req.getFedSupplyClass(), req.getFedSupplyClassDesc(), req.getBusinessUnit(), req.getStatus());
-                gtFedSupplyClass.setDateRevised(dateUtils.getCurrentUTCDate());
-                gtFedSupplyClass.setRevisedBy(userInfo.getLoginId());
-                gtFedSupplyClassDAO.saveOrUpdateFederalSupplyClassification(gtFedSupplyClass, req.isIsNew());
-            } else {
-                gtFedSupplyClass = gtFedSupplyClassList.get(0);
-                gtFedSupplyClass.setFedSupplyClassDesc(req.getFedSupplyClassDesc());
-                gtFedSupplyClass.setDateRevised(dateUtils.getCurrentUTCDate());
-                gtFedSupplyClass.setRevisedBy(userInfo.getLoginId());
-                gtFedSupplyClassDAO.saveOrUpdateFederalSupplyClassification(gtFedSupplyClass, req.isIsNew());
-            }
-            response.setFedSupplyClass(gtFedSupplyClass.getFedSupplyClass());
-            response.setFedSupplyClassDesc(gtFedSupplyClass.getFedSupplyClassDesc());
-            response.setBusinessUnit(gtFedSupplyClass.getBusinessUnit());
-            response.setStatus(gtFedSupplyClass.getRStatus());
-            response.setRevisedBy(gtFedSupplyClass.getRevisedBy());
-            response.setDateRevised(gtFedSupplyClass.getDateRevised());
+        
+        if (req.isIsNew()) {
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
+                    GtFedSupplyClass.class,
+                    "fedSupplyClass",
+                    req.getFedSupplyClass(),
+                    req.getBusinessUnit(),
+                    req.isIsNew(),
+                    false
+            );
 
+            if (duplicateMessage != null) {
+                response.setMessage(duplicateMessage);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
         }
+
+        GtFedSupplyClass gtFedSupplyClass;
+        if (req.isIsNew()) {
+            gtFedSupplyClass = new GtFedSupplyClass(0, req.getFedSupplyClass(), req.getFedSupplyClassDesc(), req.getBusinessUnit(), req.getStatus());
+            gtFedSupplyClass.setDateRevised(dateUtils.getCurrentUTCDate());
+            gtFedSupplyClass.setRevisedBy(userInfo.getLoginId());
+            gtFedSupplyClassDAO.saveOrUpdateFederalSupplyClassification(gtFedSupplyClass, req.isIsNew());
+        } else {
+            gtFedSupplyClass = codeMaintenanceUtilDAO.querySingleCode(
+                    GtFedSupplyClass.class,
+                    "fedSupplyClass",
+                    req.getFedSupplyClass(),
+                    req.getBusinessUnit()  
+            );
+            gtFedSupplyClass.setFedSupplyClassDesc(req.getFedSupplyClassDesc());
+            gtFedSupplyClass.setDateRevised(dateUtils.getCurrentUTCDate());
+            gtFedSupplyClass.setRevisedBy(userInfo.getLoginId());
+            gtFedSupplyClassDAO.saveOrUpdateFederalSupplyClassification(gtFedSupplyClass, req.isIsNew());
+        }
+        response.setFedSupplyClass(gtFedSupplyClass.getFedSupplyClass());
+        response.setFedSupplyClassDesc(gtFedSupplyClass.getFedSupplyClassDesc());
+        response.setBusinessUnit(gtFedSupplyClass.getBusinessUnit());
+        response.setStatus(gtFedSupplyClass.getRStatus());
+        response.setRevisedBy(gtFedSupplyClass.getRevisedBy());
+        response.setDateRevised(gtFedSupplyClass.getDateRevised());
+        
         return response;
     }
 
     public GtFedSupplyClassResponseDTO deleteFederalSupplyClassification(GtFedSupplyClassRequestDTO req) throws Exception {
         GtFedSupplyClassResponseDTO response = new GtFedSupplyClassResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        GtFedSupplyClass gtFedSupplyClass = null;
-        if("I".equals(req.getStatus())) {
-            gtFedSupplyClass = gtFedSupplyClassDAO.getFederalSupplyClassification(req.getFedSupplyClass(), "A", businessUnits);
-        } else if("A".equals(req.getStatus())) {
-            gtFedSupplyClass = gtFedSupplyClassDAO.getFederalSupplyClassification(req.getFedSupplyClass(), "I", businessUnits);
+        
+        if ("A".equals(req.getStatus())) {
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
+                    GtFedSupplyClass.class,
+                    "fedSupplyClass",
+                    req.getFedSupplyClass(),
+                    req.getBusinessUnit(),
+                    false,
+                    true
+            );
+
+            if (duplicateMessage != null) {
+                response.setMessage(duplicateMessage);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
         }
+        
+        GtFedSupplyClass gtFedSupplyClass = codeMaintenanceUtilDAO.querySingleCode(
+                GtFedSupplyClass.class,
+                "fedSupplyClass",
+                req.getFedSupplyClass(),
+                req.getBusinessUnit()
+        );
 
         if(gtFedSupplyClass != null) {
             gtFedSupplyClass.setDateRevised(dateUtils.getCurrentUTCDate());
@@ -4558,7 +4657,7 @@ public class CommonCodeMaintService {
             gtFedSupplyCodeResponseDTO.setFedSupplyCodeDesc(fcc.getFedSupplyCodeDesc());
             gtFedSupplyCodeResponseDTO.setBusinessUnit(fcc.getBusinessUnit());
             gtFedSupplyCodeResponseDTO.setStatus(fcc.getRStatus());
-            GtFedSupplyCodeExt ext = gtFedSupplyCodeDAO.getFederalSupplyCodeExt(fcc.getFedSupplyCode(), businessUnits);
+            GtFedSupplyCodeExt ext = gtFedSupplyCodeDAO.getFederalSupplyCodeExt(fcc.getFedSupplyCode(), fcc.getBusinessUnit());
             if(ext != null){
                 gtFedSupplyCodeResponseDTO.setDateRevised(ext.getDateRevised());
                 gtFedSupplyCodeResponseDTO.setRevisedBy(ext.getRevisedBy());
@@ -4571,51 +4670,80 @@ public class CommonCodeMaintService {
 
     public GtFedSupplyCodeResponseDTO saveOrUpdateFederalSupplyCode(GtFedSupplyCodeRequestDTO req) throws Exception {
         GtFedSupplyCodeResponseDTO response = new GtFedSupplyCodeResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
-        List<GtFedSupplyCode> gtFedSupplyCodeList = gtFedSupplyCodeDAO.duplicateFederalSupplyCode(req.getFedSupplyCode(), businessUnits);
-        if(!gtFedSupplyCodeList.isEmpty() && req.isIsNew()) {
 
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            response.setMessage("DUPLICATE_FED_SUPPLY_CODE");
+        if (req.isIsNew()) {
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
+                    GtFedSupplyCode.class,
+                    "fedSupplyCode",
+                    req.getFedSupplyCode(),
+                    req.getBusinessUnit(),
+                    req.isIsNew(),
+                    false
+            );
 
-        } else {
-            GtFedSupplyCode gtFedSupplyCode;
-            if(req.isIsNew()) {
-                gtFedSupplyCode = new GtFedSupplyCode(0, req.getFedSupplyCode(), req.getFedSupplyCodeDesc(), req.getBusinessUnit(), req.getStatus());
-                gtFedSupplyCodeDAO.saveOrUpdateFederalSupplyCode(gtFedSupplyCode, req.isIsNew());
-            } else {
-                gtFedSupplyCode = gtFedSupplyCodeList.get(0);
-                gtFedSupplyCode.setFedSupplyCodeDesc(req.getFedSupplyCodeDesc());
-
-                gtFedSupplyCodeDAO.saveOrUpdateFederalSupplyCode(gtFedSupplyCode, req.isIsNew());
+            if (duplicateMessage != null) {
+                response.setMessage(duplicateMessage);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
             }
-            GtFedSupplyCodeExt ext = new GtFedSupplyCodeExt(req.getFedSupplyCode(), userInfo.getLoginId(), dateUtils.getCurrentUTCDate(), req.getBusinessUnit());
-            gtFedSupplyCodeDAO.saveOrUpdate(ext);
-            response.setDateRevised(ext.getDateRevised());
-            response.setRevisedBy(ext.getRevisedBy());
-            response.setFedSupplyCode(gtFedSupplyCode.getFedSupplyCode());
-            response.setFedSupplyCodeDesc(gtFedSupplyCode.getFedSupplyCodeDesc());
-            response.setBusinessUnit(gtFedSupplyCode.getBusinessUnit());
-             /* response.setRStatus(gtFedSupplyClass.getRStatus()); */
-
         }
+
+        GtFedSupplyCode gtFedSupplyCode;
+        if (req.isIsNew()) {
+            gtFedSupplyCode = new GtFedSupplyCode(0, req.getFedSupplyCode(), req.getFedSupplyCodeDesc(), req.getBusinessUnit(), req.getStatus());
+            gtFedSupplyCodeDAO.saveOrUpdateFederalSupplyCode(gtFedSupplyCode, req.isIsNew());
+        } else {
+            gtFedSupplyCode = codeMaintenanceUtilDAO.querySingleCode(
+                    GtFedSupplyCode.class,
+                    "fedSupplyCode",
+                    req.getFedSupplyCode(),
+                    req.getBusinessUnit()
+            );
+            gtFedSupplyCode.setFedSupplyCodeDesc(req.getFedSupplyCodeDesc());
+            gtFedSupplyCodeDAO.saveOrUpdateFederalSupplyCode(gtFedSupplyCode, req.isIsNew());
+        }
+        
+        GtFedSupplyCodeExt ext = new GtFedSupplyCodeExt(req.getFedSupplyCode(), userInfo.getLoginId(), dateUtils.getCurrentUTCDate(), req.getBusinessUnit());
+        gtFedSupplyCodeDAO.saveOrUpdate(ext);
+        response.setDateRevised(ext.getDateRevised());
+        response.setRevisedBy(ext.getRevisedBy());
+        response.setFedSupplyCode(gtFedSupplyCode.getFedSupplyCode());
+        response.setFedSupplyCodeDesc(gtFedSupplyCode.getFedSupplyCodeDesc());
+        response.setBusinessUnit(gtFedSupplyCode.getBusinessUnit());
+        /* response.setRStatus(gtFedSupplyClass.getRStatus()); */
         return response;
     }
 
     public GtFedSupplyCodeResponseDTO deleteFederalSupplyCode(GtFedSupplyCodeRequestDTO req) throws Exception {
         GtFedSupplyCodeResponseDTO response = new GtFedSupplyCodeResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        GtFedSupplyCode gtFedSupplyCode = null;
-        if("I".equals(req.getStatus())) {
-            gtFedSupplyCode = gtFedSupplyCodeDAO.getFederalSupplyCode(req.getFedSupplyCode(), "A", businessUnits);
-        } else if("A".equals(req.getStatus())) {
-            gtFedSupplyCode = gtFedSupplyCodeDAO.getFederalSupplyCode(req.getFedSupplyCode(), "I", businessUnits);
+
+        if ("A".equals(req.getStatus())) {
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
+                    GtFedSupplyCode.class,
+                    "fedSupplyCode",
+                    req.getFedSupplyCode(),
+                    req.getBusinessUnit(),
+                    false,
+                    true
+            );
+
+            if (duplicateMessage != null) {
+                response.setMessage(duplicateMessage);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
         }
+
+        GtFedSupplyCode gtFedSupplyCode = codeMaintenanceUtilDAO.querySingleCode(
+                GtFedSupplyCode.class,
+                "fedSupplyCode",
+                req.getFedSupplyCode(),
+                req.getBusinessUnit()
+        );
 
         if(gtFedSupplyCode != null) {
             gtFedSupplyCode.setRStatus(req.getStatus());
             gtFedSupplyCodeDAO.saveOrUpdateFederalSupplyCode(gtFedSupplyCode, req.isIsNew());
-
             GtFedSupplyCodeExt ext = new GtFedSupplyCodeExt(gtFedSupplyCode.getFedSupplyCode(), userInfo.getLoginId(), dateUtils.getCurrentUTCDate(), gtFedSupplyCode.getBusinessUnit());
             gtFedSupplyCodeDAO.saveOrUpdate(ext);
         }
@@ -4649,45 +4777,79 @@ public class CommonCodeMaintService {
 
     public GtIndustrialSecClassResponseDTO saveOrUpdateIndustrialSecurityClassification(GtIndustrialSecClassRequestDTO req) throws Exception {
         GtIndustrialSecClassResponseDTO response = new GtIndustrialSecClassResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
-        List<GtIndustrialSecClass> gtIndustrialSecClassList = gtIndustrialSecClassDAO.duplicateIndustrialSecurityClassification(req.getIndustrialSecClass(), businessUnits);
-        if(!gtIndustrialSecClassList.isEmpty() && req.isIsNew()) {
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            response.setMessage("DUPLICATE_INDUSTRIAL_SECURITY_CLASS_CODE");
-        } else {
-            GtIndustrialSecClass gtIndustrialSecClass;
-            if(req.isIsNew()) {
-                gtIndustrialSecClass = new GtIndustrialSecClass(0, req.getIndustrialSecClass(), req.getIndustrialSecClassDesc(), req.getBusinessUnit(), req.getStatus());
-                gtIndustrialSecClass.setDateRevised(dateUtils.getCurrentUTCDate());
-                gtIndustrialSecClass.setRevisedBy(userInfo.getLoginId());
-                gtIndustrialSecClassDAO.saveOrUpdateIndustrialSecurityClassification(gtIndustrialSecClass, req.isIsNew());
-            } else {
-                gtIndustrialSecClass = gtIndustrialSecClassList.get(0);
-                gtIndustrialSecClass.setIndustrialSecClassDesc(req.getIndustrialSecClassDesc());
-                gtIndustrialSecClass.setDateRevised(dateUtils.getCurrentUTCDate());
-                gtIndustrialSecClass.setRevisedBy(userInfo.getLoginId());
-                gtIndustrialSecClassDAO.saveOrUpdateIndustrialSecurityClassification(gtIndustrialSecClass, req.isIsNew());
+        
+        if (req.isIsNew()) {
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
+                    GtIndustrialSecClass.class,
+                    "industrialSecClass",
+                    req.getIndustrialSecClass(),
+                    req.getBusinessUnit(),
+                    req.isIsNew(),
+                    false
+            );
+
+            if (duplicateMessage != null) {
+                response.setMessage(duplicateMessage);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
             }
-            response.setIndustrialSecClass(gtIndustrialSecClass.getIndustrialSecClass());
-            response.setIndustrialSecClassDesc(gtIndustrialSecClass.getIndustrialSecClassDesc());
-            response.setBusinessUnit(gtIndustrialSecClass.getBusinessUnit());
-            response.setStatus(gtIndustrialSecClass.getRStatus());
-            response.setDateRevised(gtIndustrialSecClass.getDateRevised());
-            response.setRevisedBy(gtIndustrialSecClass.getRevisedBy());
         }
+        
+        GtIndustrialSecClass gtIndustrialSecClass;
+        if(req.isIsNew()) {
+            gtIndustrialSecClass = new GtIndustrialSecClass(0, req.getIndustrialSecClass(), req.getIndustrialSecClassDesc(), req.getBusinessUnit(), req.getStatus());
+            gtIndustrialSecClass.setDateRevised(dateUtils.getCurrentUTCDate());
+            gtIndustrialSecClass.setRevisedBy(userInfo.getLoginId());
+            gtIndustrialSecClassDAO.saveOrUpdateIndustrialSecurityClassification(gtIndustrialSecClass, req.isIsNew());
+        } else {
+            gtIndustrialSecClass = codeMaintenanceUtilDAO.querySingleCode(
+                    GtIndustrialSecClass.class,
+                    "industrialSecClass",
+                    req.getIndustrialSecClass(),
+                    req.getBusinessUnit()
+            );
+            gtIndustrialSecClass.setIndustrialSecClassDesc(req.getIndustrialSecClassDesc());
+            gtIndustrialSecClass.setDateRevised(dateUtils.getCurrentUTCDate());
+            gtIndustrialSecClass.setRevisedBy(userInfo.getLoginId());
+            gtIndustrialSecClassDAO.saveOrUpdateIndustrialSecurityClassification(gtIndustrialSecClass, req.isIsNew());
+        }
+        response.setIndustrialSecClass(gtIndustrialSecClass.getIndustrialSecClass());
+        response.setIndustrialSecClassDesc(gtIndustrialSecClass.getIndustrialSecClassDesc());
+        response.setBusinessUnit(gtIndustrialSecClass.getBusinessUnit());
+        response.setStatus(gtIndustrialSecClass.getRStatus());
+        response.setDateRevised(gtIndustrialSecClass.getDateRevised());
+        response.setRevisedBy(gtIndustrialSecClass.getRevisedBy());
+        
         return response;
     }
 
     public GtIndustrialSecClassResponseDTO deleteIndustrialSecurityClassification(GtIndustrialSecClassRequestDTO req) throws Exception {
         GtIndustrialSecClassResponseDTO response = new GtIndustrialSecClassResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        GtIndustrialSecClass gtIndustrialSecClass = null;
-        if("I".equals(req.getStatus())) {
-            gtIndustrialSecClass = gtIndustrialSecClassDAO.getIndustrialSecurityClassification(req.getIndustrialSecClass(), "A", businessUnits);
-        } else if("A".equals(req.getStatus())) {
-            gtIndustrialSecClass = gtIndustrialSecClassDAO.getIndustrialSecurityClassification(req.getIndustrialSecClass(), "I", businessUnits);
+
+        if ("A".equals(req.getStatus())) {
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
+                    GtIndustrialSecClass.class,
+                    "industrialSecClass",
+                    req.getIndustrialSecClass(),
+                    req.getBusinessUnit(),
+                    false,
+                    true
+            );
+
+            if (duplicateMessage != null) {
+                response.setMessage(duplicateMessage);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
         }
 
+        GtIndustrialSecClass gtIndustrialSecClass = codeMaintenanceUtilDAO.querySingleCode(
+                GtIndustrialSecClass.class,
+                "industrialSecClass",
+                req.getIndustrialSecClass(),
+                req.getBusinessUnit()
+        );
+        
         if(gtIndustrialSecClass != null) {
             gtIndustrialSecClass.setDateRevised(dateUtils.getCurrentUTCDate());
             gtIndustrialSecClass.setRevisedBy(userInfo.getLoginId());
