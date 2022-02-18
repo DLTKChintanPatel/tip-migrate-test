@@ -1,4 +1,4 @@
-// LINT_TAG 1E756F98DE6833FA8F325026746B829D20FF57990DC2C59F5BB053F676285904
+// LINT_TAG 102C521E08A25132DBD96A61094E50AC8C62EC31FA4BC4BC4907FD9D2E402477
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -464,7 +464,7 @@ public class DMDocumentDAO extends BaseDAO {
 
         // match bus unit
         if(req.isAuthenticated()) {
-            sql.append(" AND (D.BUSINESS_UNIT = :businessUnit) \n");
+            sql.append(" AND (D.BUSINESS_UNIT IN (:businessUnitList)) \n");
         } else {
             sql.append(" AND (D.BUSINESS_UNIT IN ( :businessUnitList) ) \n ");
             sql.append(" AND T.APPLIES_TO_DM_VIEWER = 'T' \n");

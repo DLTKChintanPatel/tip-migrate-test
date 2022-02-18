@@ -1,4 +1,4 @@
-// LINT_TAG D7F424C6AC2C2FFDD9F2D98C12B2EC59B47B65D6F697EF325BB9546F51215F42
+// LINT_TAG FF6CB7D617D15B361073867C3DA0B2D617D861616D2365A97FBB20B2C81C9A8F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -367,7 +367,7 @@ public class DMDocumentService {
             if (acIdsBum != null && !isNullorEmpty(acIdsBum.getDmViewerOnly()) && "T".equals(acIdsBum.getDmViewerOnly())) {
                 limitedTypes = true;
             }
-            businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+            businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         } else {
             businessUnitList = req.getBusinessUnits();
             limitedTypes = true;
