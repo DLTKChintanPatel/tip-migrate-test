@@ -1,4 +1,4 @@
-// LINT_TAG C0D87A89E1E2828C85DC8B1ED5A21A0B963DE80D6019FD5092834219EBC01151
+// LINT_TAG F46C5201BA07A8B35F529FF68F08B892560052239EF85C5A3402DC59CF520A4F
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -1703,6 +1703,19 @@ class TcDetailController extends TraceableConfigurationController {
                         angular.element( '#warningMessageTcDetail' ).modal( 'show' );
                     }
                 } );
+            } else if ( this.stateParams && this.stateParams.workOrder && this.stateParams.partNumber ) {
+                let params = {
+                    "workOrder":    this.stateParams.workOrder,
+                    "partNumber":   this.stateParams.partNumber,
+                    "businessUnit": this.userData.businessUnit
+                };
+                let self = this;
+                return this.getTcDetailData( params ).then( message => {
+                    if ( message ) {
+                        self.warningMessage = self.vari[0][message] ? self.vari[0][message] : message;
+                        angular.element( '#warningMessageTcDetail' ).modal( 'show' );
+                    }
+                } );
             } else if ( this.domain.tcSelectedRow ) {
                 let params = {
                     "ulsn":         this.domain.tcSelectedRow.ulsn,
@@ -1715,7 +1728,7 @@ class TcDetailController extends TraceableConfigurationController {
                         angular.element( '#warningMessageTcDetail' ).modal( 'show' );
                     }
                 } );
-            }
+            } 
             this.isApplyClicked = false;
             // let deferred = this.$q.defer();
             deferred.resolve( [] );
@@ -4668,7 +4681,7 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     canClickDone() {
-        return this.domain.stateToReturn.includes("ipinspectresult") || this.domain.navigatingFromTcCompletionApprovalModal;
+        return this.domain.stateToReturn.includes("ipinspectresult") || this.domain.stateToReturn.includes("traceableresult") || this.domain.navigatingFromTcCompletionApprovalModal;
     }
 
     onDoneClick() {
