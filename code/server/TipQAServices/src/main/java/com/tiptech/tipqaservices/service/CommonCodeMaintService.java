@@ -1,4 +1,4 @@
-// LINT_TAG 9A20D28B9F428C4A0AEAA01C2AA30B245846CE416A7654837402F5F8AE05DD36
+// LINT_TAG 36B29EA0AC59E0EEA5B746A88E895F06043EE12BCAAB37D2D9B49C13D4E954DD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4162,51 +4162,86 @@ public class CommonCodeMaintService {
 
     public GtRepairCdResponseDTO saveOrUpdateRepair(GtRepairCdRequestDTO req) throws Exception {
         GtRepairCdResponseDTO response = new GtRepairCdResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
-        List<GtRepairCd> gtRepairCdList = gtRepairCdDAO.duplicateRepair(req.getRepairCode(), businessUnits);
-        if(!gtRepairCdList.isEmpty() && req.isIsNew()) {
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            response.setMessage("DUPLICATE_REPAIR_CODE");
-        } else {
-            GtRepairCd gtRepairCd;
-            if(req.isIsNew()) {
-                gtRepairCd = new GtRepairCd(0, req.getRepairCode(), req.getRepairDesc(),
-                        req.getBusinessUnit(), req.getStatus());
-                gtRepairCd.setDateRevised(dateUtils.getCurrentUTCDate());
-                gtRepairCd.setRevisedBy(userInfo.getLoginId());
-                gtRepairCdDAO.saveOrUpdateRepair(gtRepairCd, req.isIsNew());
-            } else {
-                gtRepairCd = gtRepairCdList.get(0);
-                gtRepairCd.setRepairDesc(req.getRepairDesc());
-                gtRepairCd.setDateRevised(dateUtils.getCurrentUTCDate());
-                gtRepairCd.setRevisedBy(userInfo.getLoginId());
-                gtRepairCdDAO.saveOrUpdateRepair(gtRepairCd, req.isIsNew());
+
+        if (req.isIsNew()) {
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
+                    GtRepairCd.class,
+                    "repairCode",
+                    req.getRepairCode(),
+                    req.getBusinessUnit(),
+                    req.isIsNew(),
+                    false
+            );
+
+            if (duplicateMessage != null) {
+                response.setMessage(duplicateMessage);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
             }
-            response.setRepairCode(gtRepairCd.getRepairCode());
-            response.setRepairDesc(gtRepairCd.getRepairDesc());
-            response.setDateRevised(gtRepairCd.getDateRevised());
-            response.setRevisedBy(gtRepairCd.getRevisedBy());
-            response.setBusinessUnit(gtRepairCd.getBusinessUnit());
         }
+
+        GtRepairCd gtRepairCd;
+        if(req.isIsNew()) {
+            gtRepairCd = new GtRepairCd(0, req.getRepairCode(), req.getRepairDesc(),
+                    req.getBusinessUnit(), req.getStatus());
+            gtRepairCd.setDateRevised(dateUtils.getCurrentUTCDate());
+            gtRepairCd.setRevisedBy(userInfo.getLoginId());
+            gtRepairCdDAO.saveOrUpdateRepair(gtRepairCd, req.isIsNew());
+        } else {
+            gtRepairCd = codeMaintenanceUtilDAO.querySingleCode(
+                    GtRepairCd.class,
+                    "repairCode",
+                    req.getRepairCode(),
+                    req.getBusinessUnit()
+            );
+            gtRepairCd.setRepairDesc(req.getRepairDesc());
+            gtRepairCd.setDateRevised(dateUtils.getCurrentUTCDate());
+            gtRepairCd.setRevisedBy(userInfo.getLoginId());
+            gtRepairCdDAO.saveOrUpdateRepair(gtRepairCd, req.isIsNew());
+        }
+        response.setRepairCode(gtRepairCd.getRepairCode());
+        response.setRepairDesc(gtRepairCd.getRepairDesc());
+        response.setDateRevised(gtRepairCd.getDateRevised());
+        response.setRevisedBy(gtRepairCd.getRevisedBy());
+        response.setBusinessUnit(gtRepairCd.getBusinessUnit());
+        
         return response;
     }
 
     public GtRepairCdResponseDTO deleteRepair(GtRepairCdRequestDTO req) throws Exception {
         GtRepairCdResponseDTO response = new GtRepairCdResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        GtRepairCd gtRepairCd = null;
-        if("I".equals(req.getStatus())) {
-            gtRepairCd = gtRepairCdDAO.getRepair(req.getRepairCode(), "A", businessUnits);
-        } else if("A".equals(req.getStatus())) {
-            gtRepairCd = gtRepairCdDAO.getRepair(req.getRepairCode(), "I", businessUnits);
+
+        if ("A".equals(req.getStatus())) {
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
+                    GtRepairCd.class,
+                    "repairCode",
+                    req.getRepairCode(),
+                    req.getBusinessUnit(),
+                    false,
+                    true
+            );
+
+            if (duplicateMessage != null) {
+                response.setMessage(duplicateMessage);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
         }
 
+        GtRepairCd gtRepairCd = codeMaintenanceUtilDAO.querySingleCode(
+                GtRepairCd.class,
+                "repairCode",
+                req.getRepairCode(),
+                req.getBusinessUnit()
+        );
+        
         if(gtRepairCd != null) {
             gtRepairCd.setDateRevised(dateUtils.getCurrentUTCDate());
             gtRepairCd.setRevisedBy(userInfo.getLoginId());
             gtRepairCd.setRStatus(req.getStatus());
             gtRepairCdDAO.saveOrUpdateRepair(gtRepairCd, req.isIsNew());
         }
+        
         return response;
     }
 
