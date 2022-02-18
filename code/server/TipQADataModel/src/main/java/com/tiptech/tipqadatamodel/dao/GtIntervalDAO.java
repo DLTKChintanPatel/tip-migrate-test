@@ -1,4 +1,4 @@
-// LINT_TAG D33525D88E321B9D9EF6078ECC3372990F0A4F73B2777236CE6AEE59EC7B5553
+// LINT_TAG 3E209D0162B978D478D2A2BCD4B487D0624E9D57358D1340762248991274BFDB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -82,14 +82,6 @@ public class GtIntervalDAO {
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("RStatus", rstatus));
         GtInterval response = (GtInterval) cr.uniqueResult();
-        return response;
-    }
-    public List<GtInterval> duplicateIntervalType(String intervalType, List<String> businessUnits) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtInterval.class);
-        cr.add(Restrictions.eq("intervalType", intervalType));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        List<GtInterval> response = cr.list();
         return response;
     }
 

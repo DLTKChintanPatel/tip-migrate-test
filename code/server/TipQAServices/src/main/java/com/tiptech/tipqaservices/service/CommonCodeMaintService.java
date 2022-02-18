@@ -1,4 +1,4 @@
-// LINT_TAG ECEC6AFDDF644A4BA929DF16234D6555E6BF9223DA25914D25215CED1E9B7D2D
+// LINT_TAG 9A20D28B9F428C4A0AEAA01C2AA30B245846CE416A7654837402F5F8AE05DD36
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4355,57 +4355,91 @@ public class CommonCodeMaintService {
 
     public GtIntervalResponseDTO saveOrUpdateIntervalType(GtIntervalRequestDTO req) throws Exception {
         GtIntervalResponseDTO response = new GtIntervalResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
-        List<GtInterval> gtIntervalList = gtIntervalDAO.duplicateIntervalType(req.getIntervalType(), businessUnits);
-        if(!gtIntervalList.isEmpty() && req.isIsNew()) {
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            response.setMessage("DUPLICATE_INTERVAL_TYPE");
-        } else {
-            GtInterval gtInterval;
-            if(req.isIsNew()) {
-                gtInterval = new GtInterval(0, req.getIntervalType(), req.getIntervalDesc(),
-                        req.getAlwInterQtyCheckInUpdate(), req.getAlwInterQtyPmUpdate(),
-                        req.getBusinessUnit(), req.getStatus());
-                if(isNullorEmpty(gtInterval.getAlwInterQtyPmUpdate())){
-                    gtInterval.setAlwInterQtyCheckInUpdate("F");
-                }
-                if(isNullorEmpty(gtInterval.getAlwInterQtyPmUpdate())){
-                    gtInterval.setAlwInterQtyPmUpdate("F");
-                }
-                gtInterval.setRevisedBy(userInfo.getLoginId());
-                gtInterval.setDateRevised(dateUtils.getCurrentUTCDate());
-                gtIntervalDAO.saveOrUpdateIntervalType(gtInterval, req.isIsNew());
-            } else {
-                gtInterval = gtIntervalList.get(0);
-                gtInterval.setIntervalDesc(req.getIntervalDesc());
-                gtInterval.setAlwInterQtyCheckInUpdate(req.getAlwInterQtyCheckInUpdate());
-                gtInterval.setAlwInterQtyPmUpdate(req.getAlwInterQtyPmUpdate());
-                gtInterval.setRevisedBy(userInfo.getLoginId());
-                gtInterval.setDateRevised(dateUtils.getCurrentUTCDate());
-                gtIntervalDAO.saveOrUpdateIntervalType(gtInterval, req.isIsNew());
+        
+        if (req.isIsNew()) {
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
+                    GtInterval.class,
+                    "intervalType",
+                    req.getIntervalType(),
+                    req.getBusinessUnit(),
+                    req.isIsNew(),
+                    false
+            );
+
+            if (duplicateMessage != null) {
+                response.setMessage(duplicateMessage);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
             }
-            response.setGtIntervalPk(gtInterval.getGtIntervalPk());
-            response.setIntervalType(gtInterval.getIntervalType());
-            response.setIntervalDesc(gtInterval.getIntervalDesc());
-            response.setRevisedBy(gtInterval.getRevisedBy());
-            response.setDateRevised(gtInterval.getDateRevised());
-            response.setAlwInterQtyCheckInUpdate(gtInterval.getAlwInterQtyCheckInUpdate());
-            response.setAlwInterQtyPmUpdate(gtInterval.getAlwInterQtyPmUpdate());
         }
+
+        GtInterval gtInterval;
+        if(req.isIsNew()) {
+            gtInterval = new GtInterval(0, req.getIntervalType(), req.getIntervalDesc(),
+                    req.getAlwInterQtyCheckInUpdate(), req.getAlwInterQtyPmUpdate(),
+                    req.getBusinessUnit(), req.getStatus());
+            if(isNullorEmpty(gtInterval.getAlwInterQtyPmUpdate())){
+                gtInterval.setAlwInterQtyCheckInUpdate("F");
+            }
+            if(isNullorEmpty(gtInterval.getAlwInterQtyPmUpdate())){
+                gtInterval.setAlwInterQtyPmUpdate("F");
+            }
+            gtInterval.setRevisedBy(userInfo.getLoginId());
+            gtInterval.setDateRevised(dateUtils.getCurrentUTCDate());
+            gtIntervalDAO.saveOrUpdateIntervalType(gtInterval, req.isIsNew());
+        } else {
+            gtInterval = codeMaintenanceUtilDAO.querySingleCode(
+                    GtInterval.class,
+                    "intervalType",
+                    req.getIntervalType(),
+                    req.getBusinessUnit()   
+            );
+            gtInterval.setIntervalDesc(req.getIntervalDesc());
+            gtInterval.setAlwInterQtyCheckInUpdate(req.getAlwInterQtyCheckInUpdate());
+            gtInterval.setAlwInterQtyPmUpdate(req.getAlwInterQtyPmUpdate());
+            gtInterval.setRevisedBy(userInfo.getLoginId());
+            gtInterval.setDateRevised(dateUtils.getCurrentUTCDate());
+            gtIntervalDAO.saveOrUpdateIntervalType(gtInterval, req.isIsNew());
+        }
+        response.setGtIntervalPk(gtInterval.getGtIntervalPk());
+        response.setIntervalType(gtInterval.getIntervalType());
+        response.setIntervalDesc(gtInterval.getIntervalDesc());
+        response.setRevisedBy(gtInterval.getRevisedBy());
+        response.setDateRevised(gtInterval.getDateRevised());
+        response.setAlwInterQtyCheckInUpdate(gtInterval.getAlwInterQtyCheckInUpdate());
+        response.setAlwInterQtyPmUpdate(gtInterval.getAlwInterQtyPmUpdate());
+        
         return response;
     }
 
     public GtIntervalResponseDTO deleteIntervalType(GtIntervalRequestDTO req) throws Exception {
         GtIntervalResponseDTO response = new GtIntervalResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        GtInterval gtInterval = null;
-        if("I".equals(req.getStatus())) {
-            gtInterval = gtIntervalDAO.getIntervalType(req.getIntervalType(), "A", businessUnits);
-        } else if("A".equals(req.getStatus())) {
-            gtInterval = gtIntervalDAO.getIntervalType(req.getIntervalType(), "I", businessUnits);
-        }
-        if(gtInterval != null) {
+        
+        if ("A".equals(req.getStatus())) {
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
+                    GtInterval.class,
+                    "intervalType",
+                    req.getIntervalType(),
+                    req.getBusinessUnit(),
+                    false,
+                    true
+            );
 
+            if (duplicateMessage != null) {
+                response.setMessage(duplicateMessage);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
+        }
+
+        GtInterval gtInterval = codeMaintenanceUtilDAO.querySingleCode(
+                GtInterval.class,
+                "intervalType",
+                req.getIntervalType(),
+                req.getBusinessUnit()
+        );
+        
+        if(gtInterval != null) {
             gtInterval.setRevisedBy(userInfo.getLoginId());
             gtInterval.setDateRevised(dateUtils.getCurrentUTCDate());
             gtInterval.setRStatus(req.getStatus());
