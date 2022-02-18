@@ -1,4 +1,4 @@
-// LINT_TAG 9A20D28B9F428C4A0AEAA01C2AA30B245846CE416A7654837402F5F8AE05DD36
+// LINT_TAG 9050CD9992EAD561CA61FB08B2E08D55AB0F82D5BCBD6BC02943F2AA933ED1A8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2710,31 +2710,24 @@ public class CommonCodeMaintService {
     public ClauseCodeUpdateResponseDTO updateSaveClauseCode(ClauseCodeUpdateRequestDTO request) throws Exception {
         ClauseCodeUpdateResponseDTO response = new ClauseCodeUpdateResponseDTO();
         if(!isNullorEmpty(request.getClauseCode().getClauseCode()) && !request.getClauseCode().getClauseCode().trim().isEmpty()) {
-            List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
-            ClauseCodeListRequestDTO listRequest = new ClauseCodeListRequestDTO();
-            listRequest.setBusinessUnit(request.getClauseCode().getBusinessUnit());
-            listRequest.setClauseCode(request.getClauseCode().getClauseCode());
-            List<GClauseCode> clauseCodes = gClauseCodeDAO.listClauseCodes(businessUnits, listRequest);
-            if(!clauseCodes.isEmpty() && request.isIsNew()) {
-                response.setMessage("DUPLICATE_CLAUSE_CODE");
-            } else {
-                if(!clauseCodes.isEmpty() && !request.isIsNew()) {
-                    request.getClauseCode().setGClauseCodePk(clauseCodes.get(0).getGClauseCodePk());
-                }
-                if(request.isTextUpdated()) {
-                    request.getClauseCode().setClauseMtsn(memoService.saveMemoHtml("RI", request.getClauseCode().getBusinessUnit(), request.getMemoText(), request.getClauseCode().getClauseMtsn()));
-                }
-                request.getClauseCode().setRevisedBy(userInfo.getLoginId());
-                request.getClauseCode().setDateRevised(dateUtils.getCurrentUTCDate());
-                gClauseCodeDAO.updateSaveClauseCode(request.getClauseCode(), request.isIsNew());
-                listRequest = new ClauseCodeListRequestDTO();
-                listRequest.setBusinessUnit(request.getClauseCode().getBusinessUnit());
-                listRequest.setClauseCode(request.getClauseCode().getClauseCode());
-                clauseCodes = gClauseCodeDAO.listClauseCodes(Arrays.asList(request.getBusinessUnit()), listRequest);
-                if(!clauseCodes.isEmpty()) {
-                    response.setClauseCode(clauseCodes.get(0));
+            if (request.isIsNew()) {
+                String duplicateCodeFoundMessage = codeMaintenanceUtilService.isDuplicateCodeFound(GClauseCode.class,
+                        "clauseCode", request.getClauseCode().getClauseCode(),
+                        request.getBusinessUnit(), true, false);
+                if (!isNullorEmpty(duplicateCodeFoundMessage)) {
+                    response.setMessage(duplicateCodeFoundMessage);
+                    return response;
                 }
             }
+            
+            if(request.isTextUpdated()) {
+                request.getClauseCode().setClauseMtsn(memoService.saveMemoHtml("RI", request.getClauseCode().getBusinessUnit(), request.getMemoText(), request.getClauseCode().getClauseMtsn()));
+            }
+            request.getClauseCode().setRevisedBy(userInfo.getLoginId());
+            request.getClauseCode().setDateRevised(dateUtils.getCurrentUTCDate());
+            gClauseCodeDAO.updateSaveClauseCode(request.getClauseCode(), request.isIsNew());
+            response.setClauseCode(codeMaintenanceUtilDAO.querySingleCode(GClauseCode.class,
+                    "clauseCode", request.getClauseCode().getClauseCode(), request.getBusinessUnit()));
         } else {
             response.setMessage("MISSING_CLAUSE_CODE");
         }
@@ -2742,7 +2735,33 @@ public class CommonCodeMaintService {
     }
 
     public BaseDTO deleteOrReactivateClauseCode(ClauseCodeDeleteOrReactivateRequestDTO request) throws Exception{
-        return gClauseCodeDAO.deleteOrReactivateClauseCode(request, dateUtils.getCurrentUTCDate(), userInfo.getLoginId());
+        BaseDTO response = new BaseDTO();
+        if (request.isReactivate()) {
+            String duplicateCodeFoundMessage = codeMaintenanceUtilService.isDuplicateCodeFound(GClauseCode.class,
+                    "clauseCode", request.getClauseCode(),
+                    request.getBusinessUnit(), false, true);
+            if (!isNullorEmpty(duplicateCodeFoundMessage)) {
+                response.setMessage(duplicateCodeFoundMessage);
+                return response;
+            }
+        }
+
+        GClauseCode record = codeMaintenanceUtilDAO.querySingleCode(GClauseCode.class,
+                "clauseCode", request.getClauseCode(), request.getBusinessUnit());
+        if(!isNull(record)) {
+            record.setRevisedBy(userInfo.getLoginId());
+            record.setDateRevised(dateUtils.getCurrentUTCDate());
+            if("A".equals(record.getRStatus())) {
+                record.setRStatus("I");
+            } else {
+                record.setRStatus("A");
+            }
+            gClauseCodeDAO.saveOrUpdateClauseCode(record, false);
+        } else {
+            response.setMessage("CLAUSE_CODE_NOT_FOUND");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
     }
 
 
