@@ -1,4 +1,4 @@
-// LINT_TAG AEF61604ED39C73EBBD34AAA6CFA7D5D748F8A2440F6E46FB165684A9673847E
+// LINT_TAG 3DC0B847EEC8F42190E282E7ECAC07A7023532478B1919A8FD0DCE2BC4D826FC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2257,7 +2257,7 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
 
     private List<String> getCaTypeStringListByBU(String businessUnit) {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
-        List<CaType> caTypeList = caTypeDAO.getCaTypeList("", businessUnits, false);
+        List<CaType> caTypeList = caTypeDAO.getCaTypeList("", businessUnits, false, null);
         List<String> caTypeStringList = new ArrayList<>();
 
         for (CaType caType : caTypeList) {
@@ -2269,11 +2269,23 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
     public CaTypesForReportResponseDTO getCaTypesForReport(BaseRequestDTO request) {
         CaTypesForReportResponseDTO response = new CaTypesForReportResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        List<CaType> activeCaTypeRecords = caTypeDAO.getCaTypeList(null, businessUnitList, false);
+        List<String> viewAllowedTypeList = utilService.getViewAllowedTypeList("CATypesView");
+        List<CaType> activeCaTypeRecords = new ArrayList<>();
+
+        if (utilService.isSupplierRestricted()) {
+            activeCaTypeRecords = caTypeDAO.getCaTypeList(null, businessUnitList, false, viewAllowedTypeList);
+        } else {
+            activeCaTypeRecords = caTypeDAO.getCaTypeList(null, businessUnitList, false);
+        }
         List<String> activeCaTypes = activeCaTypeRecords.stream().map(CaType::getType).distinct().sorted().collect(
                 Collectors.toList());
         response.setActiveCaTypes(activeCaTypes);
-        List<CaTypeHist> allCaTypeRecords = caTypeDAO.getCaTypeHistList(null, businessUnitList, false);
+        List<CaTypeHist> allCaTypeRecords = new ArrayList<>();
+        if(utilService.isSupplierRestricted()) {
+            allCaTypeRecords = caTypeDAO.getCaTypeHistList(null, businessUnitList, false, viewAllowedTypeList);
+        } else {
+            allCaTypeRecords = caTypeDAO.getCaTypeHistList(null, businessUnitList, false);
+        }
         List<String> allCaTypes = allCaTypeRecords.stream().map(CaTypeHist::getType).distinct().sorted().collect(
                 Collectors.toList());
         response.setAllCaTypes(allCaTypes);

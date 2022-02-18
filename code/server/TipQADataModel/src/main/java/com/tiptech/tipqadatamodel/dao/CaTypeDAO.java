@@ -1,4 +1,4 @@
-// LINT_TAG 7D3B154677588A53A59092BB9D7B6D741BB5DDA53D4B4E6B86A60245EC9C47AF
+// LINT_TAG ED75E02733C7AC32584F4163885459AA8FB5BECEDF1FEEAF00B2D05A72DC255D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -162,8 +162,12 @@ public class CaTypeDAO extends BaseDAO {
             return null;
         }
     }
-    
+
     public List<CaType> getCaTypeList(String type, List<String> businessUnitList, boolean ignorePopulatingExtRecordIfNull) {
+        return getCaTypeList( type, businessUnitList, ignorePopulatingExtRecordIfNull, null);
+    }
+    
+    public List<CaType> getCaTypeList(String type, List<String> businessUnitList, boolean ignorePopulatingExtRecordIfNull, List<String> viewAllowedCaTypeList) {
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(CaType.class);
         ca.add(Restrictions.in("businessUnit", businessUnitList));
@@ -190,7 +194,7 @@ public class CaTypeDAO extends BaseDAO {
         return caTypeList;
     }
     
-    public List<CaType> getCaTypeListUsingRisk(String type, List<String> businessUnitList, String riskAssesment, boolean ignorePopulatingExtRecordIfNull) {
+    public List<CaType> getCaTypeListUsingRisk(String type, List<String> businessUnitList, String riskAssesment, boolean ignorePopulatingExtRecordIfNull, List<String> viewAllowedCaTypeList) {
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(CaType.class);
         ca.add(Restrictions.in("businessUnit", businessUnitList));
@@ -298,8 +302,12 @@ public class CaTypeDAO extends BaseDAO {
             return null;
         }
     }
-    
+
     public List<CaTypeHist> getCaTypeHistList(String type, List<String> businessUnitList, boolean ignorePopulatingExtRecordIfNull) {
+        return getCaTypeHistList( type,  businessUnitList,  ignorePopulatingExtRecordIfNull, null);
+    }
+    
+    public List<CaTypeHist> getCaTypeHistList(String type, List<String> businessUnitList, boolean ignorePopulatingExtRecordIfNull, List<String> viewAllowedCaTypeList) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<CaTypeHist> criteria = builder.createQuery(CaTypeHist.class);

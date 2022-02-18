@@ -1,4 +1,4 @@
-// LINT_TAG F0A922E045D1BCEB7163325459771F3E7FF3F2F1D4C4CDDA2109F0FB616740B0
+// LINT_TAG AFE61D3D79A15FE945350C05F65EC4D5435765F174AE0881FFABE063DBEBA1DA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -162,9 +162,17 @@ public class CaTypeService {
         List<String> viewAllowedTypeList = utilService.getViewAllowedTypeList("CATypesView");
         List<CaType> caTypeList = new ArrayList<>();
         if(isNullorEmpty(request.getUseRisk())) {
-            caTypeList = caTypeDAO.getCaTypeList(request.getType(), businessUnitList, true);
+            if (utilService.isSupplierRestricted()) {
+                caTypeList = caTypeDAO.getCaTypeList(request.getType(), businessUnitList, true, viewAllowedTypeList);
+            } else {
+                caTypeList = caTypeDAO.getCaTypeList(request.getType(), businessUnitList, true, null);
+            }
         } else {
-            caTypeList = caTypeDAO.getCaTypeListUsingRisk(request.getType(), businessUnitList, request.getUseRisk(), true);
+            if (utilService.isSupplierRestricted()) {
+                caTypeList = caTypeDAO.getCaTypeListUsingRisk(request.getType(), businessUnitList, request.getUseRisk(), true, viewAllowedTypeList);
+            } else {
+                caTypeList = caTypeDAO.getCaTypeListUsingRisk(request.getType(), businessUnitList, request.getUseRisk(), true, null);
+            }
         }
         if(caTypeList != null) {
             for (CaType caType : caTypeList) {
@@ -191,7 +199,7 @@ public class CaTypeService {
         CaTypeHistListResponseDTO response = new CaTypeHistListResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
-        List<CaTypeHist> caTypeHistList = caTypeDAO.getCaTypeHistList(request.getType(), businessUnitList, true);
+        List<CaTypeHist> caTypeHistList = caTypeDAO.getCaTypeHistList(request.getType(), businessUnitList, true, null);
         if(caTypeHistList != null) {
             for (CaTypeHist caTypeHist : caTypeHistList) {
                 if (caTypeHist.getCaTypeExt() == null) {
