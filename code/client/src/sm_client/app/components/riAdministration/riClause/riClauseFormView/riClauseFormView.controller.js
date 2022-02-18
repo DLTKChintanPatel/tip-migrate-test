@@ -1,4 +1,4 @@
-// LINT_TAG C25C2F5A87F3387287A3E7782E94DB8A0D07526EC08608D2A35408E7B7370703
+// LINT_TAG 569B5A3CFD534B15F5516D1E93E6B052DE2DA54469538CD81700EB7EF69716DF
 'use strict';
 import $log from 'hlog';
 import RiClauseController from '../riClause.controller';
@@ -143,7 +143,10 @@ class RiClauseFormViewController extends RiClauseController {
         this.riClauseFormViewService.saveOrUpdateClauseCode(params).then(data => {
             if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                if (data.message === 'DUPLICATE_CLAUSE_CODE') {
+                if (data.message.includes("DUPLICATE")) {
+                    let warningMessage = this.getVariMessage(data.message);
+                    //DUPLICATE_RECORD_IN_OTHER_BU
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].CLAUSE);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         $('#clauseCode').focus();
                     });
