@@ -10410,7 +10410,6 @@ OP_CODE_DETAIL = Operation Code Detail
 ROUTING_DETAIL = Routing Detail
 SUM_ROUTING_LIST = Summary Routing List
 PLAN_APPROVALS = Plan Approvals
-
 DATA_SEGMENT_EXPORT = Data Segment Export
 TRANSACTION_SN = Transaction SN
 DATA_SEGMENT_ASSET_FAMILY = Data Segment Asset Family
@@ -10980,3 +10979,19 @@ MORE_SERIAL_NUMBERS_ARE_REQUIRED_FOR_THIS_RECORD_SERIAL_ENTERED_BUT_REQUIRED_MOR
 MORE_SERIAL_NUMBERS_ARE_REQUIRED_FOR_LOT_CODE_HEAT_CODE_DATE_CODE_RECORD = More Serial Numbers are required for Lot Code = %1% Heat Code = %2% Date Code = %3% record. %4% Serial Numbers have been entered, %5% are required
 TRACEABLE_ELEMENT_SELECT = Traceable Element Select
 CHOOSE_A_LOT_CODE_COMBINATION_TO_ADD_SERIAL_NUMBERS = Choose a Lot Code combination to add Serial Numbers
+DM_VIEWER_NO_RECORDS_FOUND = Warning: No records were found, or you may not have the necessary permission to view a particular document, without first logging into the system.
+HOST_MATERIAL_CONSUMPTION = Host Material Consumption
+HOST_MATERIAL_PROJECT = Project
+HOST_MATERIAL_TRACEABLE = Traceable
+A_LOT_CODE_IS_REQUIRED_TO_BE_ENTERED = A Lot Code is required to be entered
+AN_INVENTORY_NUMBER_IS_REQUIRED_TO_BE_ENTERED = An Inventory Item Number is required to be entered
+A_SERIAL_NUMBER_IS_REQUIRED_TO_BE_ENTERED = A Serial Number is required to be entered
+AUTO_ASSIGN_USING_WORK_ORDER_NUMBER=Auto-Assign Using Work Order Number
+AUTO_ASSIGN_SERIAL_NUMBERS_AS_WORK_ORDER_NUMBER=Auto-Assign Serial Number(s) as Work Order Number
+DASH_NUMBER_SUFFIX_PATTERN_FOR_QUANTITY=Dash Number Suffix Pattern For Quantity >1
+ENTER_VALID_WO_DASH_NUMBER=Please enter a Dash Number Suffix Pattern For Quantity >1 following standard SN Pattern formatting that include at least 3 ### characters
+STANDARD_TOOL_NUMBER_WITH_PARENTHESIS = (Standard) Asset Number
+PROJECT_NOT_ASSOCIATED_WTIH_CONTRACT = Project is not Associated with the existing Contract. Do you wish to clear the Contract?
+PLEASE_ENTER_A_NUMERIC_VALUE_IN_THE_ROUTING_NUMBER_FIELD_BEFORE_CONTINUING = Please enter a numeric value in the Routing Number field before continuing.
+DUPLICATE_PLAN_EXISTS_WITH_PART_NUMBER_PART_REVISION_ALTERNATE_MRP_REVISION_AND_ROUTE_NUMBER = Duplicate plan %planNumber% exists with Part Number\: %partNumber%, Part Revision %partRevision%, Alternate %alternate%, MRP Revision\: %mrpRouteRev% and Routing Number\: %routeNumber%
+PLEASE_ENTER_A_WORK_ORDER_AND_PART_NUMBER_BEFORE_CONTINUING= Please enter a valid Work Order and Part Number before continuing
