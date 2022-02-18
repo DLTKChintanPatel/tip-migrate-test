@@ -1,4 +1,4 @@
-// LINT_TAG DA70A1A17CF9F84AF091ACA1C02158FBB8516EDFE318658A1F321D9762359570
+// LINT_TAG A29C9FE245A75607C671990141844F6BBECF66CBA2E03C0CD3A00A7907212735
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -52,7 +52,7 @@ public class ModelNumberDAO extends BaseDAO {
         sql.append(utilDAO.joinWihPoLineOnPartNumber("IM"));
         sql.append(" WHERE GM.BUSINESS_UNIT IN (:businessUnits) ");
         sql.append(" AND GM.R_STATUS = 'A' ");
-        sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteMap, "RI", "SUPPLIER", "SITE_CODE"));
+        sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteMap, "RI_PO", "SUPPLIER", "SITE_CODE"));
         if(!StringHelper.isNullorEmpty(modelNumber)){
             if(modelNumber.contains("%") || modelNumber.contains("_")){
                 sql.append(" AND GM.MODEL_NUMBER like :modelNumber ");
@@ -87,15 +87,16 @@ public class ModelNumberDAO extends BaseDAO {
 
     public GModelNumber getModelNumberObj(Object[] modelNumberObj) {
         GModelNumber modelNumber = new GModelNumber();
-        modelNumber.setModelNumber((String) modelNumberObj[0]);
-        modelNumber.setBusinessUnit((String) modelNumberObj[1]);
-        modelNumber.setRStatus((String) modelNumberObj[2]);
-        modelNumber.setModelDesc((String) modelNumberObj[3]);
-        modelNumber.setModelNumberMtsn( utilDAO.convertBigDecimalToLong((BigDecimal) modelNumberObj[4]) );
-        modelNumber.setAttachmentGrp(utilDAO.convertBigDecimalToLong((BigDecimal) modelNumberObj[5]));
-        modelNumber.setGModelNumberPk(utilDAO.convertBigDecimalToLong((BigDecimal) modelNumberObj[6]));
-        modelNumber.setRevisedBy((String) modelNumberObj[7]);
-        modelNumber.setDateRevised((Date) modelNumberObj[8]);
+        int index = 0;
+        modelNumber.setModelNumber((String) modelNumberObj[index++]);
+        modelNumber.setBusinessUnit((String) modelNumberObj[index++]);
+        modelNumber.setRStatus((String) modelNumberObj[index++]);
+        modelNumber.setModelDesc((String) modelNumberObj[index++]);
+        modelNumber.setModelNumberMtsn( utilDAO.convertBigDecimalToLong((BigDecimal) modelNumberObj[index++]) );
+        modelNumber.setAttachmentGrp(utilDAO.convertBigDecimalToLong((BigDecimal) modelNumberObj[index++]));
+        modelNumber.setGModelNumberPk(utilDAO.convertBigDecimalToLong((BigDecimal) modelNumberObj[index++]));
+        modelNumber.setRevisedBy((String) modelNumberObj[index++]);
+        modelNumber.setDateRevised((Date) modelNumberObj[index++]);
         return modelNumber;
     }
 

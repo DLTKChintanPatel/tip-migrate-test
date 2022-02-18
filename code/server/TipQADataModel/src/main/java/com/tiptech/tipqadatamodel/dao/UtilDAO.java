@@ -1,4 +1,4 @@
-// LINT_TAG CEEAAA2F3A1E500CF602FB3856B3B89365041CE4789103CA6628007BAA302B24
+// LINT_TAG 80CC6FEEAA2CADBA64A395D1F77AC6A34FA2FEA7CA7432CE909801834D62A3E6
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -213,7 +213,7 @@ public class UtilDAO extends BaseDAO {
         if(suppliers.size() > 0){
             sql.append(" AND( ");
         }
-        int count = 0;
+        boolean hasMultipleSupplier = false;
         for(String supplier : supplierSiteCodeMap.keySet()){
             StringBuilder siteCodes = new StringBuilder();
             List<String> siteCodesList = new ArrayList<>();
@@ -226,12 +226,12 @@ public class UtilDAO extends BaseDAO {
                 }
             }
 
-            if(count > 0){
+            if(hasMultipleSupplier){
                 sql.append(" OR ");
             }
             sql.append(" (" + tableName + "." + supplierColName + " = '").
                     append(supplier).append("' and " + tableName + "." + siteCodeColName + " IN ( ").append(siteCodes).append(" )) ");
-            count++;
+            hasMultipleSupplier = true;
         }
         if(suppliers.size() > 0){
             sql.append(") ");
@@ -246,7 +246,7 @@ public class UtilDAO extends BaseDAO {
             return null;
         }
 
-        int count = 0;
+        boolean hasMultipleSupplier = false;
         for(String supplier : supplierSiteCodeMap.keySet()){
 
             List<String> siteCodesList = new ArrayList<>();
@@ -254,20 +254,23 @@ public class UtilDAO extends BaseDAO {
             Predicate singleSupplierPredicate = criteriaBuilder.equal(root.get(supplierColName), supplier);
             Predicate siteCodeListPredicate = criteriaBuilder.in(root.get(siteCodeColName)).value(siteCodesList);
             Predicate andPredicateForSupplySite = criteriaBuilder.and(singleSupplierPredicate, siteCodeListPredicate);
-            if(count > 0) {
+            if(hasMultipleSupplier) {
                 finalPredicate = criteriaBuilder.or(finalPredicate, andPredicateForSupplySite);
             } else {
                 finalPredicate = andPredicateForSupplySite;
             }
-            count++;
+            hasMultipleSupplier = true;
         }
         return finalPredicate;
     }
 
     public StringBuilder joinWihPoLineOnPartNumber(String tablePrefix) {
+        return joinWihPoLineOnPartNumber(tablePrefix, "PART_NUMBER");
+    }
+    public StringBuilder joinWihPoLineOnPartNumber(String tablePrefix, String partNumberColumn) {
         StringBuilder joinQuery = new StringBuilder();
-        joinQuery.append(" JOIN RI_PO_LINE_ITEM RI ON ");
-        joinQuery.append( tablePrefix + ".PART_NUMBER = RI.PART_NUMBER ");
+        joinQuery.append(" JOIN RI_PO_LINE_ITEM RI_PO ON ");
+        joinQuery.append( tablePrefix + "." + partNumberColumn + " = RI.PART_NUMBER ");
         joinQuery.append( "AND " + tablePrefix + ".BUSINESS_UNIT = RI.BUSINESS_UNIT ");
         return joinQuery;
     }

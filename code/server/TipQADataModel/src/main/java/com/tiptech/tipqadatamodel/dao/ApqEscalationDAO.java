@@ -1,4 +1,4 @@
-// LINT_TAG 6F6A122C59FD9C9F52F316EDC57B9331F8CA8810F703FFC12F674C79DEB74A3B
+// LINT_TAG AFF1CD86DF63E2B6E872B5BB7A42BB64D044A6824BEE039344C83AA655BC8464
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -43,7 +43,7 @@ public class ApqEscalationDAO extends BaseDAO {
         return apqTypeList;
     }
 
-    public List<ApqRecord> getApqListForEscApq(ApqListEscalationRequestDTO request, List<String> businessUnitList, boolean isSupplierRestricted) {
+    public List<ApqRecord> getApqListForEscApq(ApqListEscalationRequestDTO request, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<ApqRecord> criteria = builder.createQuery(ApqRecord.class);
@@ -70,12 +70,10 @@ public class ApqEscalationDAO extends BaseDAO {
             predicates.add(getPredicate(new QueryCondition(ConditionType.GE, "nextEscDate", request.getNextEscDate()), builder, root));
             predicates.add(getPredicate(new QueryCondition(ConditionType.LE, "nextEscDate", dateUtils.addOrSubtractSeconds(dateUtils.endDate(request.getNextEscDate()), -1)), builder, root));
         }
-        if(isSupplierRestricted) {
-            Predicate additionalPredicate = utilDAO.getSupplierRestrictPredicates(root, builder,
-                                                request.getSupplierSiteCodeMap(), "apqSupplier", "siteCode");
-            if(!isNull(additionalPredicate)) {
-                predicates.add(additionalPredicate);
-            }
+        Predicate supplierRestrictionPredicate = utilDAO.getSupplierRestrictPredicates(root, builder,
+                                            request.getSupplierSiteCodeMap(), "apqSupplier", "siteCode");
+        if(!isNull(supplierRestrictionPredicate)) {
+            predicates.add(supplierRestrictionPredicate);
         }
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<ApqRecord> apqRecordList = session.createQuery(criteria).getResultList();

@@ -1,4 +1,4 @@
-// LINT_TAG FB352C8CC063D52651574A07096311D6F2A785B4292596F7F739B7087EF9E86
+// LINT_TAG 734066C01A5F3E12427F703B7798DC4C991A923F17B8337C00AD19776A9B2F1B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -403,7 +403,7 @@ public class RiRecordDAO extends BaseDAO{
             session.save(riRecordAudit);
     }
 
-    public List<RiRecord> getReceiverList(FindFormReceiverRequestDTO req, boolean isRestrictedSupplier, List<String> businessUnits) {
+    public List<RiRecord> getReceiverList(FindFormReceiverRequestDTO req, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<RiRecord> criteria = builder.createQuery(RiRecord.class);
@@ -519,12 +519,10 @@ public class RiRecordDAO extends BaseDAO{
             }
         }
 
-        if(isRestrictedSupplier) {
-            Predicate additionalPredicate = utilDAO.getSupplierRestrictPredicates(root, builder,
-                    req.getSupplierSiteCodeMap(), "supplier", "siteCode");
-            if(!isNull(additionalPredicate)) {
-                predicates.add(additionalPredicate);
-            }
+        Predicate supplierRestrictPredicate = utilDAO.getSupplierRestrictPredicates(root, builder,
+                req.getSupplierSiteCodeMap(), "supplier", "siteCode");
+        if(!isNull(supplierRestrictPredicate)) {
+            predicates.add(supplierRestrictPredicate);
         }
 
         predicates.add(builder.in(root.get("businessUnit")).value(businessUnits));

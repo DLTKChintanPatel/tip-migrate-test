@@ -1,4 +1,4 @@
-// LINT_TAG F5D74E9CEDAD3F759FEB35E8A1CDCC5B36C256208C170D32C04CCC78F26DE278
+// LINT_TAG 59D555A2923B0BD394036158C2127A2D629C8A278DBD1E4A40534B0D131346E7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3931,10 +3931,10 @@ public class NonconformanceDAO extends BaseDAO {
             }
         }
 
-        Predicate additionalPredicate = utilDAO.getSupplierRestrictPredicates(root, builder,
+        Predicate supplierRestrictPredicate = utilDAO.getSupplierRestrictPredicates(root, builder,
                 request.getSupplierSiteCodeMap(), "ncSupplier", "siteCode");
-        if(!isNull(additionalPredicate)) {
-            predicates.add(additionalPredicate);
+        if(!isNull(supplierRestrictPredicate)) {
+            predicates.add(supplierRestrictPredicate);
         }
 
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));

@@ -1,4 +1,4 @@
-// LINT_TAG ED5F5EE18DDFDCE7F7F22AD1534267274713367965B4DA0D286837F3466F5A5A
+// LINT_TAG 52EB58872E085476B00967C2D8632143B62055E1F75D1C7ABF63889675E04806
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAgeHours;
@@ -1433,10 +1433,10 @@ public class NonconformanceGeneralDAO extends BaseDAO {
             predicates.add(builder.equal(root.get("nextEscDate"), request.getNextEscDate()));
         }
         predicates.add(builder.equal(root.get("businessUnit"), request.getBusinessUnit()));
-        Predicate additionalPredicate = utilDAO.getSupplierRestrictPredicates(root, builder,
+        Predicate supplierRestrictPredicate = utilDAO.getSupplierRestrictPredicates(root, builder,
                 request.getSupplierSiteCodeMap(), "ncSupplier", "siteCode");
-        if(!isNull(additionalPredicate)) {
-            predicates.add(additionalPredicate);
+        if(!isNull(supplierRestrictPredicate)) {
+            predicates.add(supplierRestrictPredicate);
         }
 
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));

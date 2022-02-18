@@ -1,4 +1,4 @@
-// LINT_TAG F4B21DC8B69131D981EBAC29B74748B01862E73C6FC26FCECEB2C78E577D577F
+// LINT_TAG 18BE4B88CC5ED2649D027FD7BF1F31FECEC210DB6F5C2B7F5D96F32D6EB692C1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -925,7 +925,6 @@ public class LookupService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<RiRecord> receiverList = riRecordDAO.getReceiverList(
                     req,
-                    utilService.isSupplierRestricted(),
                     businessUnits);
         response.setReceiverList(receiverList);
         return response;

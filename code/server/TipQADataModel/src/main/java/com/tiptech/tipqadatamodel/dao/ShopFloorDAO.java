@@ -1,4 +1,4 @@
-// LINT_TAG BEAE4F450A63C3BB87DF8DFD7490EF1D9BF55278338E45F00DFAA27FE0FDC9D7
+// LINT_TAG 449A13B9F2AC910E98FCF69443A863E8622F9144390B93522EBC43FC33D4D3C5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1568,7 +1568,7 @@ public class ShopFloorDAO extends BaseDAO {
             sb.append( " \n" );
         }
         if(isSupplierRestricted) {
-            sb.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "RI", "SUPPLIER", "SITE_CODE"));
+            sb.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "RI_PO", "SUPPLIER", "SITE_CODE"));
         }
         sb.append( "ORDER BY G_WORK_ORDERS.WORK_ORDER \n" );
 

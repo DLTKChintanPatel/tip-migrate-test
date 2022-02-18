@@ -1,4 +1,4 @@
-// LINT_TAG 9677E8F9926692826ED1758DF1C969F860B406A5A2123C274E1564EE88044120
+// LINT_TAG 8EFE04F2718EC0CB52108F39FF835241296B38055F5AA486AC6130DAFF2416AF
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -775,7 +775,7 @@ public class ItemDAO extends BaseDAO {
         queryStr.append(" FROM G_ALT_ITEM ALT ");
         queryStr.append(utilDAO.joinWihPoLineOnPartNumber("ALT"));
         queryStr.append(" WHERE 1 = 1 ");
-        queryStr.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "RI", "SUPPLIER", "SITE_CODE"));
+        queryStr.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "RI_PO", "SUPPLIER", "SITE_CODE"));
         queryStr.append(" AND ALT.BUSINESS_UNIT IN (:businessUnits) ");
         queryStr.append(" AND ALT.R_STATUS = 'A' ");
         if(!isNullorEmpty(partNumber)) {
@@ -896,23 +896,25 @@ public class ItemDAO extends BaseDAO {
 
     GAltItem getAltItemObject(Object[] altItem) {
         GAltItem gAltItem = new GAltItem();
-        gAltItem.setPartNumber((String) altItem[0]);
-        gAltItem.setAltPartSeqNo( altItem[1] == null ? null : utilDAO.convertBigDecimalToLong((BigDecimal) altItem[1]));
-        gAltItem.setBusinessUnit((String) altItem[2]);
-        gAltItem.setRStatus((String) altItem[3]);
-        gAltItem.setPreferredPart((String) altItem[4]);
-        gAltItem.setSupplier((String) altItem[5]);
-        gAltItem.setSupplierPartNumber((String) altItem[6]);
-        gAltItem.setSupplierPartRev((String) altItem[7]);
-        gAltItem.setManufacturer((String) altItem[8]);
-        gAltItem.setMfgPartNumber((String) altItem[9]);
-        gAltItem.setMfgPartRev((String) altItem[10]);
-        gAltItem.setHostOrganization((String) altItem[11]);
-        gAltItem.setHostLastImportDate((Date) altItem[12]);
-        gAltItem.setWhoModified((String) altItem[13]);
-        gAltItem.setDateModified((Date) altItem[14]);
-        gAltItem.setHostMrpType((String) altItem[15]);
-        gAltItem.setGAltItemPk(utilDAO.convertBigDecimalToLong((BigDecimal) altItem[16]));
+        int index = 0;
+        gAltItem.setPartNumber((String) altItem[index++]);
+        gAltItem.setAltPartSeqNo( altItem[index] == null ? null : utilDAO.convertBigDecimalToLong((BigDecimal) altItem[index]));
+        index++;
+        gAltItem.setBusinessUnit((String) altItem[index++]);
+        gAltItem.setRStatus((String) altItem[index++]);
+        gAltItem.setPreferredPart((String) altItem[index++]);
+        gAltItem.setSupplier((String) altItem[index++]);
+        gAltItem.setSupplierPartNumber((String) altItem[index++]);
+        gAltItem.setSupplierPartRev((String) altItem[index++]);
+        gAltItem.setManufacturer((String) altItem[index++]);
+        gAltItem.setMfgPartNumber((String) altItem[index++]);
+        gAltItem.setMfgPartRev((String) altItem[index++]);
+        gAltItem.setHostOrganization((String) altItem[index++]);
+        gAltItem.setHostLastImportDate((Date) altItem[index++]);
+        gAltItem.setWhoModified((String) altItem[index++]);
+        gAltItem.setDateModified((Date) altItem[index++]);
+        gAltItem.setHostMrpType((String) altItem[index++]);
+        gAltItem.setGAltItemPk(utilDAO.convertBigDecimalToLong((BigDecimal) altItem[index++]));
 
         return gAltItem;
     }

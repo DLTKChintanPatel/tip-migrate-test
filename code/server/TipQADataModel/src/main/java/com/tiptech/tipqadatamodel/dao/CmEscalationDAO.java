@@ -1,4 +1,4 @@
-// LINT_TAG 454D871DDCA254C62813F755A0BE8FB2084CC18615AE22BE6DE7330189075EE
+// LINT_TAG AE6CBA792303B707294746DD03DE4F54D62F7C5936FA0BBCBD01876F10B5ED5E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -68,10 +68,10 @@ public class CmEscalationDAO extends BaseDAO {
             predicates.add(getPredicate(new QueryCondition(ConditionType.LE, "nextEscDate", dateUtils.addOrSubtractSeconds(dateUtils.endDate(request.getNextEscDate()), -1)), builder, root));
         }
 
-        Predicate additionalPredicate = utilDAO.getSupplierRestrictPredicates(root, builder,
+        Predicate supplierRestrictPredicate = utilDAO.getSupplierRestrictPredicates(root, builder,
                 request.getSupplierSiteCodeMap(), "cmSupplier", "siteCode");
-        if(!isNull(additionalPredicate)) {
-            predicates.add(additionalPredicate);
+        if(!isNull(supplierRestrictPredicate)) {
+            predicates.add(supplierRestrictPredicate);
         }
 
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
