@@ -1,4 +1,4 @@
-// LINT_TAG 6E0B2E63AAA2F58A92C65A01F5996487F8B1D987EE11CD78A198FCBEC9899A80
+// LINT_TAG E0D043DB803A3ED85B18B59E66B5E99F06DA58404A147CD567CF355A441B6A53
 'use strict';
 import $log from 'hlog';
 import SourceInspectionController from '../sourceInspection.controller';
@@ -260,6 +260,8 @@ class SourceListController extends SourceInspectionController {
         if (params) {
             params.businessUnit = this.userData.businessUnit;
             params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
+        } else {
+            return;
         }
         this.domain.currentSiRecordIndex = 0;
         this.domain.lastQuery = params;

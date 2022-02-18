@@ -1,4 +1,4 @@
-// LINT_TAG CE230FE1AC850FC31C5535BBF59F8867BE495E763414A30C0BECC4905F016F2
+// LINT_TAG 485E50524BE12702CE9AEE50CD0F636EF3AF8F7C052882CDD367EB8B9B736C89
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2331,10 +2331,7 @@ class CaIdentificationController extends CorrectiveActionController {
                     this.disableValidationIcons(this.standardView);
                     this.disableValidationIcons(this.popupView);
                 }
-                // if (this.domain.supplierRestrictionObj.supplierRestrictedWithSingleSupplier) {
-                //     this.caRecord.caSupplier = this.domain.supplierRestrictionObj.defaultSupplier;
-                //     this.caRecord.siteCode = this.domain.supplierRestrictionObj.defaultSiteCode;
-                // }
+
                 if (this.caRecord && this.caRecord.casn > 0) {
                     //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
                     this.checkRecordLockStatus(this.caRecord.casn).then( data => {

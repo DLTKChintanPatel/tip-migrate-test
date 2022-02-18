@@ -1,4 +1,4 @@
-// LINT_TAG F5AAF1664891E34DC0B000495C8B929F8B5FFCD8C86F68525662F91C1C9C5B88
+// LINT_TAG CB66BD1C2F589F7C6D52D053478F32D7F81051BBD9B441358B370B6C72612436
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -2334,9 +2334,9 @@ class DmParentDocumentController extends dmEvaluationController {
         if (this.lookUpUIElementById[element]) {
             if (readOnlyValue == 'T' || this.screenIsViewOnly == true) {
                 this.lookUpUIElementById[element].isReadOnly = true;
-            } else {
-                this.lookUpUIElementById[element].isReadOnly = this.readOnlyBasedOnSupplier(element);
             }
+            this.lookUpUIElementById[element].isReadOnly = this.lookUpUIElementById[element].isReadOnly || this.readOnlyBasedOnSupplier(element);
+
             this.lookUpUIElementById[element].validationType = validateValue;
             this.lookUpUIElementById[element].isLocked = readOnlyValue == 'T' ? true : false;
             this.lookUpUIElementById[element].forceRequired = forceRequired == 'T' ? true : false;

@@ -1,4 +1,4 @@
-// LINT_TAG AA8904AAB98702397A09A9977B47B24B3736B6DD99706FEFF27EE85DC2EF4483
+// LINT_TAG 8CBF2E310081757994D2E413DE8F065D1308110E65A6AE1D63219A9DC7BF2DF7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -505,7 +505,7 @@ class AuditIdentificationController extends AuditProcessController {
             if (!this.isFromPreview && !this.isFromInitiate) {
                 this.markRecordChanged();
             }
-            if (this.userData.restrictSupplier) {
+            if (this.userData.restrictSupplier && this.isNullOrEmptyZeroAsNotNull(this.auditIdentificationData.amRecord.siteCode)) {
                 this.auditIdentificationData.amRecord.siteCodeList = [];
                 let supplier = this.auditIdentificationData.amRecord.supplier;
                 for (var i in this.userData.supplierSiteCodeMap[supplier]) {
@@ -1612,7 +1612,7 @@ class AuditIdentificationController extends AuditProcessController {
                 if (this.amTypeData.alwDateCompleteEdit == "T") {
                     this.lookUpUIElementById["dateCompleted"].isReadOnly = false;
                 }
-                this.lookUpUIElementById["supplier"].isReadOnly = this.domain.supplierRestrictionObj.supplierRestrictedWithSingleSupplier;
+                this.lookUpUIElementById["supplier"].isReadOnly = this.domain.supplierRestrictionObj.supplierRestricted && this.domain.supplierRestrictionObj.supplierRestrictedWithSingleSupplier;
                 this.lookUpUIElementById["customerNumber"].isReadOnly = this.domain.supplierRestrictionObj.supplierRestricted;
             }
 
@@ -2337,6 +2337,11 @@ class AuditIdentificationController extends AuditProcessController {
             this.setParams.supplier = supplierNumber;
             this.updateSiteCode();
             return;
+        }
+        if (supplierRowData && supplierRowData.siteCode) {
+            this.auditIdentificationData.amRecord.siteCode = supplierRowData.siteCode;
+        } else {
+            this.auditIdentificationData.amRecord.siteCode = "";
         }
 
         //To differentiate incase of mutiple supplier fields, set a flag and then assign the value
