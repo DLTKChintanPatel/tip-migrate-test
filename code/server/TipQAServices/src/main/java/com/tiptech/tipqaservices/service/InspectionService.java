@@ -1,4 +1,4 @@
-// LINT_TAG 522893E67BB08BE7F726E938670F964487735C71C90CE0BC6A532738D23B913F
+// LINT_TAG 3D27D3B610E0F0F0AD6CECC4353DF373949BCA5C740F547AC023E0B7FE404EB7
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1076,6 +1076,14 @@ public class InspectionService {
         }
 
         IpType ipType = inspectionDAO.getIpType( reqRec.getTypeCode(), reqRec.getTypeRev(), reqRec.getBusinessUnit() );
+
+        IpRecord recordForValidation = new IpRecord();
+        copyProperties(reqRec, recordForValidation, new String[] {"attachmentGrp", "ipRecordPk"});
+        String message =  message = validateIpRecord(recordForValidation, ipType, true, req.getUserAcceptedWarnings());
+        if (!isNullorEmpty(message)) {
+            response.setMessage(message);
+            return response;
+        }
 
         if (!req.getIsFromIpMaintainance()) {
         //traceability validation
