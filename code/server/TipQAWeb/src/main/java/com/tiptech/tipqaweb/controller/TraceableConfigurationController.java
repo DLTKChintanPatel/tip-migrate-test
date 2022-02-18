@@ -1,4 +1,4 @@
-// LINT_TAG 6967D3044116185E492AA94B386CB20B7AF6466BDD21EA24E83C932BFB4AF633
+// LINT_TAG 662E84403E5130F23A86E8C07B72306AA45C18ABFE1443C64AEA1939B38B7DDF
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -683,6 +683,21 @@ public class TraceableConfigurationController {
         try {
             if (request != null && request.validate()) {
                 response = traceableConfigurationListService.getTraceableConfiguration(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new TcGetResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/tc/getConfigurationForNonTraceableIP", method = RequestMethod.PUT)
+    public TcGetResponseDTO traceableConfigurationForIP(@RequestBody TcGetLowerRequestDTO request) throws Exception {
+        TcGetResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = traceableConfigurationListService.getConfigurationForNonTraceableIP(request);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

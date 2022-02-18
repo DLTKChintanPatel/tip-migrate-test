@@ -4682,6 +4682,8 @@ public class TraceableConfigurationListService {
             snUpperLevelDto = traceableConfigurationListDAO.getTraceableConfigurationByInventoryItemNumberWorkOrderANDLotCode(requestDTO.getWorkOrder(), requestDTO.getInventoryItemNumber(),requestDTO.getLotCode(), requestDTO.getBusinessUnit(), businessUnits);
         }else if(requestDTO.getUlsn() != 0) {
             snUpperLevelDto = traceableConfigurationListDAO.getTraceableConfigurationByUlsn(requestDTO.getUlsn(), busUnit, businessUnits);
+        } else if (requestDTO.getWorkOrder() != null && requestDTO.getPartNumber() != null){
+            snUpperLevelDto = traceableConfigurationListDAO.getTraceableConfigurationByWorkOrderAndPartNumber(requestDTO.getWorkOrder(), requestDTO.getPartNumber(), requestDTO.getBusinessUnit(), businessUnits);
         }
 
         if(snUpperLevelDto == null) {
@@ -4698,6 +4700,31 @@ public class TraceableConfigurationListService {
             response.setLowerConfigurationList(lowerLevelConfiguration);
         }
 
+        return response;
+    }
+
+    public TcGetResponseDTO getConfigurationForNonTraceableIP(TcGetLowerRequestDTO requestDTO) throws Exception {
+        TcGetResponseDTO response = new TcGetResponseDTO();
+        String busUnit = requestDTO.getBusinessUnit();
+        if(StringUtils.isEmpty(busUnit)) {
+            busUnit = userInfo.getBusinessUnit();
+        }
+        List<String> businessUnits = null;
+        businessUnits = businessUnitService.getBusinessUnitList(busUnit);
+        GBusinessUnit gbu = businessUnitDAO.getGBusinessUnit(busUnit);
+        SnUpperLevelDTO snUpperLevelDto = null;
+
+        if(requestDTO.getPartNumber() != null && requestDTO.getWorkOrder() != null) {
+            snUpperLevelDto = traceableConfigurationListDAO.getTraceableConfigurationByWorkOrderAndPartNumber(requestDTO.getWorkOrder(), requestDTO.getPartNumber(), requestDTO.getBusinessUnit(), businessUnits);
+        }
+        if(snUpperLevelDto == null) {
+            response.setMessage("NO_RECORD_FOUND");
+        } else {
+            if(snUpperLevelDto.getUlConfigMtsn() == null) {
+                snUpperLevelDto.setUlConfigMtsn(0L);
+            }
+            response.setSnUpperLevel(snUpperLevelDto);
+        }
         return response;
     }
 
