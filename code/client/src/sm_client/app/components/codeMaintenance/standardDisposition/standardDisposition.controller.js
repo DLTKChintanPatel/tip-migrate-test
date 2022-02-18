@@ -1,4 +1,4 @@
-// LINT_TAG 2DD2717116749F95CBE02D154E06FB9829CAB3822D6207E5D2051B0DDA737B62
+// LINT_TAG D76545DEFEF1874B025F1E659F5EAFB6801C4630F8DA3452C7182EB38D678594
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -59,7 +59,7 @@ class StandardDispositionController extends CodeMaintenanceController {
                 .then( data => {
                     $log.info( 'saveUpdateStandardDisposition: ', data );
                     if ( data.data.message ) {
-                        if ( data.data.message == "DUPLICATE_RECORD_IN_SAME_BU" || data.data.message == "DUPLICATE_RECORD_IN_OTHER_BU" ) {
+                        if ( data.data.message.includes('DUPLICATE')) {
                             let warningMessage = this.vari[0][data.data.message];
                             warningMessage = warningMessage.replace("%1%", this.vari[0].STANDARD_DISPOSITION);
                             this.segmentScope.$emit("SET_WARNING_MESS", warningMessage);
