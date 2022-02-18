@@ -1,4 +1,4 @@
-// LINT_TAG 1A9AF46BBB063DC588FE509FE851E9B032792D2AC174D137FE9D9ABF56590AE3
+// LINT_TAG 81A249AEBFA9E1161B312B44073986AA0512AA12E51382F69C5738CDA6787089
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,7 +8,6 @@ package com.tiptech.tipqaservices.service;
 
 //import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 //import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
-
 import com.tiptech.tipqadatamodel.dao.DmTaskCodeDAO;
 import com.tiptech.tipqadatamodel.domain.GTaskCode;
 import com.tiptech.tipqadatamodel.util.CodeMaintenanceUtilDAO;
@@ -100,10 +99,8 @@ public class DmTaskCodeService {
             gTaskCode.setDateModified(dateUtils.getCurrentUTCDate());
             gTaskCode.setWhoModified(userInfo.getLoginId());
             dmTaskCodeDAO.saveOrUpdate(gTaskCode);
-            List<String> currentBU =  new ArrayList<String>();
-            currentBU.add(request.getBusinessUnit());
-            List<GTaskCode> dmTaskCodes = codeMaintenanceUtilDAO.queryCodeWithCompositeKeyField(GTaskCode.class,"taskCode", request.getGTaskCode().getTaskCode(), currentBU);
-            response.setGTaskCode(dmTaskCodes.get(0));
+            GTaskCode dmTaskCode = codeMaintenanceUtilDAO.querySingleWithCompositeKeyField(GTaskCode.class,"taskCode", request.getGTaskCode().getTaskCode(), request.getBusinessUnit());
+            response.setGTaskCode(dmTaskCode);
         }
         
         return response;
