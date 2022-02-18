@@ -1,4 +1,4 @@
-// LINT_TAG E38CFE00EE389334A9194B46705AE972635AC71E4B6B8C1E53FB371F48EE08F
+// LINT_TAG D5D4B51208350D19359310657C12C0A56FA87D81D03A20E6E79804B134B5AD53
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2250,7 +2250,7 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
 
     private List<String> getCaTypeStringListByBU(String businessUnit) {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
-        List<CaType> caTypeList = caTypeDAO.getCaTypeList("", businessUnits);
+        List<CaType> caTypeList = caTypeDAO.getCaTypeList("", businessUnits, false);
         List<String> caTypeStringList = new ArrayList<>();
 
         for (CaType caType : caTypeList) {
@@ -2262,11 +2262,11 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
     public CaTypesForReportResponseDTO getCaTypesForReport(BaseRequestDTO request) {
         CaTypesForReportResponseDTO response = new CaTypesForReportResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        List<CaType> activeCaTypeRecords = caTypeDAO.getCaTypeList(null, businessUnitList);
+        List<CaType> activeCaTypeRecords = caTypeDAO.getCaTypeList(null, businessUnitList, false);
         List<String> activeCaTypes = activeCaTypeRecords.stream().map(CaType::getType).distinct().sorted().collect(
                 Collectors.toList());
         response.setActiveCaTypes(activeCaTypes);
-        List<CaTypeHist> allCaTypeRecords = caTypeDAO.getCaTypeHistList(null, businessUnitList);
+        List<CaTypeHist> allCaTypeRecords = caTypeDAO.getCaTypeHistList(null, businessUnitList, false);
         List<String> allCaTypes = allCaTypeRecords.stream().map(CaTypeHist::getType).distinct().sorted().collect(
                 Collectors.toList());
         response.setAllCaTypes(allCaTypes);
