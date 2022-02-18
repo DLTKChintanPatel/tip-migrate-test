@@ -1,4 +1,4 @@
-// LINT_TAG AEA14453770C920C22292888AC7CED53F8BC70AC8DB91D607B0A38F219CE5E61
+// LINT_TAG 7B8D003EF63F491CE4EA78075B4C9FE35E2954D7E85E43333DF8FAE49A4C7846
 'use strict';
 import $log from 'hlog';
 import caEscalationController from '../caEscalation.controller';
@@ -72,11 +72,12 @@ class caEscalationQueryController extends caEscalationController {
             }
             this.domain.queriedData = this.queryData;
             let params = {
-                "selectedCaType":   this.queryData.caType ? this.queryData.caType : null,
-                "canumber":         this.queryData.canumber ? this.queryData.canumber : null,
-                "nextEscDate":      this.queryData.nextEscDate ? this.dateToFrmtDate(this.queryData.nextEscDate) : null,
-                "businessUnit":     this.userData.businessUnit,
-                "selectedNcStatus": this.queryData.selectedStatus
+                "selectedCaType":      this.queryData.caType ? this.queryData.caType : null,
+                "canumber":            this.queryData.canumber ? this.queryData.canumber : null,
+                "nextEscDate":         this.queryData.nextEscDate ? this.dateToFrmtDate(this.queryData.nextEscDate) : null,
+                "businessUnit":        this.userData.businessUnit,
+                "selectedNcStatus":    this.queryData.selectedStatus,
+                "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
             };
             this.dataService.getCaListForEsca(params)
                 .then(data => {

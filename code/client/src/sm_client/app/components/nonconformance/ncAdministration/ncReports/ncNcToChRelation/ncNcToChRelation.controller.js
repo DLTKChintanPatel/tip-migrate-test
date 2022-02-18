@@ -1,4 +1,4 @@
-// LINT_TAG 35C50E5C9733359F047EF2B570E2B769B261FB68CFDB75B49DA49E34E47620AD
+// LINT_TAG FB6B9B6E5CE7F4E72EA6B2A80ABB011C3D8AEC744169F5C55E86C354F331FE43
 'use strict';
 import $log from 'hlog';
 import ncReportsController from '../ncReports.controller';
@@ -87,6 +87,7 @@ class ncNcToChRelationController extends ncReportsController {
         params.ncLocation = this.record.locationCode ? this.record.locationCode : "";
         params.showSqlQuery = this.record.showSqlQuery;
         params.isReportTypePDF = this.domain.reportType.value == "PDF" ? true : false;
+        params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
         return params;
     }
 

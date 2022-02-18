@@ -93,11 +93,13 @@
                     </div>
                     <div class="col-sm-7">
                         <div class="input-group add-on" style="width: 100%;">
-                            <input type="text" class="form-control input-sm" id="supplierSearch" list="supplierMRUList" ng-change="vm.supplierChanged()" ng-disabled="vm.userData.restrictSupplier" ng-model="vm.purchaseData.supplierSearch" capitalize="true" name="supplierSearch" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', 'c9cbf6d0723d4b74827ce7b1d8af5802621a8bac90ad53a667629acd30562a3c:8')">
+                            <input type="text" class="form-control input-sm" id="supplierSearch" list="supplierMRUList"
+                            ng-change="vm.supplierChanged()" ng-model="vm.purchaseData.supplierSearch" capitalize="true" name="supplierSearch" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', 'c9cbf6d0723d4b74827ce7b1d8af5802621a8bac90ad53a667629acd30562a3c:8')">
                             <datalist id="supplierMRUList">
                                 <option ng-repeat="supplierMRUData in vm.supplierMRUValues" value="{{supplierMRUData}}"></option>
                             </datalist>
-                            <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" ng-click="!vm.userData.restrictSupplier && vm.openSupplierFindForm()">
+                            <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" ng-click="vm.openSupplierFindForm()">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
                         </div>
@@ -108,7 +110,7 @@
                         <label for="siteCodeSearch" style="float:right" >{{vm.vari[0].SITE_CODE}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <select class="form-control input-sm" ng-model="vm.purchaseData.siteCodeSearch" ng-disabled="vm.userData.restrictSupplier" ng-options="item for item in vm.siteCodeArray" id="siteCodeSearch" ng-focus="vm.helpModalListener(vm.vari[0].SITE_CODE, 'Site_Code', 'c9cbf6d0723d4b74827ce7b1d8af5802621a8bac90ad53a667629acd30562a3c:9')"></select>
+                        <select class="form-control input-sm" ng-model="vm.purchaseData.siteCodeSearch" ng-options="item for item in vm.siteCodeArray" id="siteCodeSearch" ng-focus="vm.helpModalListener(vm.vari[0].SITE_CODE, 'Site_Code', 'c9cbf6d0723d4b74827ce7b1d8af5802621a8bac90ad53a667629acd30562a3c:9')"></select>
                     </div>
                 </div>
                 <div class="col-sm-12">

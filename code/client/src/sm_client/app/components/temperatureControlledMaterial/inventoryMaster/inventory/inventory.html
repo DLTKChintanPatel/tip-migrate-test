@@ -57,7 +57,7 @@
                 <!-- <span class="required">*</span> -->
             </div>
             <div class="row">
-                <input ng-disabled="vm.disableFldBasedOnCondition() || vm.record.receiverNumber || vm.poNumChanged || vm.partNumberOnly" id="woInput"
+                <input ng-disabled="vm.disableFldBasedOnCondition() || vm.record.receiverNumber || vm.poNumChanged || vm.partNumberOnly || vm.domain.supplierRestricted" id="woInput"
                         ng-change="vm.dataChanged();vm.clearWorkOrderFields();" class="form-control" type="text"
                         ng-model="vm.record.workOrder"  maxlength="50"
                         ng-blur="vm.findWoOnBlur()"
@@ -66,7 +66,7 @@
                             <option ng-repeat="mruData in vm.workOrderMRUValues" value="{{mruData}}"></option>
                         </datalist>
                         <span
-                ng-hide="vm.disableFldBasedOnCondition() || vm.record.receiverNumber || vm.poNumChanged"
+                ng-hide="vm.disableFldBasedOnCondition() || vm.record.receiverNumber || vm.poNumChanged || vm.domain.supplierRestricted"
                 ng-click="vm.openWorkOrderFindForm()"
                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 110px); line-height: 85px"
                 class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -78,13 +78,13 @@
             </div>
             <div class="row">
                 <input capitalize="true" id="receiverNumberFld"
-                        ng-disabled="vm.disableFldBasedOnConditionForReceiver() || vm.record.workOrder || vm.poNumChanged || vm.partNumberOnly"
+                        ng-disabled="vm.disableFldBasedOnConditionForReceiver() || vm.record.workOrder || vm.poNumChanged || vm.partNumberOnly || vm.domain.supplierRestricted"
                         class="form-control" type="text"
                         ng-blur="vm.findReceiverOnBlur()" maxlength="50"
                         ng-change="vm.clearReveiverFields();"
                         ng-model="vm.record.receiverNumber" style="width:80%" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].RECEIVER_NUMBER, 'Receiver_Number', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:4')">
                         <span
-                            ng-hide="vm.disableFldBasedOnConditionForReceiver() || vm.record.workOrder || vm.poNumChanged"
+                            ng-hide="vm.disableFldBasedOnConditionForReceiver() || vm.record.workOrder || vm.poNumChanged || vm.domain.supplierRestricted"
                             ng-click="vm.openRecNumberFindForm()"
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 110px); line-height: 85px"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -96,7 +96,7 @@
                 <span class="required" ng-hide="vm.disablePoNumberFields() || vm.partNumberOnly || vm.isPoNumberFieldsEmpty()">*</span>
             </div>
             <div class="row">
-                <input ng-disabled="vm.disablePoNumberFields() || vm.partNumberOnly" id="poNumberInput"
+                <input ng-disabled="vm.disablePoNumberFields() || vm.partNumberOnly || vm.domain.supplierRestricted" id="poNumberInput"
                        ng-change="vm.dataChanged(); vm.enableDisableWoRecFld();vm.clearPoNumberFields(); " class="form-control" type="text"
                        ng-model="vm.record.poNumber" maxlength="50"
                        ng-blur="vm.getDataByPoNumber()"
@@ -116,7 +116,7 @@
                 <span class="required" ng-hide="vm.disablePoNumberFields() || vm.isPoNumberFieldsEmpty()">*</span>
             </div>
             <div class="row">
-                <input ng-disabled="vm.disablePoNumberFields()" class="form-control"
+                <input ng-disabled="vm.disablePoNumberFields() || vm.domain.supplierRestricted" class="form-control"
                         ng-change="vm.dataChanged()" type="text" validate-number ng-model="vm.record.poReleaseNum"
                         ng-blur="vm.getDataByPoNumber()" max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;"
                         style="width:80%"
@@ -129,7 +129,7 @@
                 <span class="required" ng-hide="vm.disablePoNumberFields() || vm.isPoNumberFieldsEmpty()">*</span>
             </div>
             <div class="row">
-                <input ng-disabled="vm.disablePoNumberFields()"
+                <input ng-disabled="vm.disablePoNumberFields() || vm.domain.supplierRestricted"
                         class="form-control" ng-change="vm.dataChanged()" type="text" validate-number ng-model="vm.record.poLine"
                         ng-blur="vm.getDataByPoNumber()" max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;"
                         style="width:80%"
@@ -199,7 +199,7 @@
         </div>
         <div class="col-xs-4">
             <div class="row" style="margin-top:20px">
-                <input type="checkbox"  ng-disabled="vm.disableFldBasedOnCondition() || vm.record.workOrder || vm.record.receiverNumber || vm.record.poNumber" ng-model="vm.partNumberOnly"
+                <input type="checkbox"  ng-disabled="vm.disableFldBasedOnCondition() || vm.record.workOrder || vm.record.receiverNumber || vm.record.poNumber || vm.domain.supplierRestricted" ng-model="vm.partNumberOnly"
                 ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER_ONLY, 'PART_NUMBER_ONLY', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:15')"/> <label>{{ vm.vari[0].PART_NUMBER_ONLY }} </label>
             </div>
         </div>

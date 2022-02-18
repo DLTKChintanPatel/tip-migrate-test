@@ -1,4 +1,4 @@
-// LINT_TAG 5837687E1BCD4EE270BE881D9EDAAD265D9F9C9E9DAE0A01519ADD109A6E8366
+// LINT_TAG C005BA5A4BCCF21C87440DD2631BC8BE412861DD9D16A21B0E33B436FC757A84
 'use strict';
 import $log from 'hlog';
 import dmVoidDocumentController from '../dmVoidDocument.controller';
@@ -72,18 +72,19 @@ class dmVoidDocumentQueryController extends dmVoidDocumentController {
                 this.dataService.addMRUEntry('dmNumberMRU', this.domain.queryData.dmsn);
             }
             let params = {
-                "dmsn":               this.domain.queryData.dmsn ? this.domain.queryData.dmsn : null,
-                "docTitle":           this.domain.queryData.docTitle ? this.domain.queryData.docTitle : null,
-                "filename":           this.domain.queryData.filename ? this.domain.queryData.filename : null,
-                "dmCategory":         this.domain.queryData.dmCategory ? this.domain.queryData.dmCategory : null,
-                "deptNumber":         this.domain.queryData.deptNumber ? this.domain.queryData.deptNumber : null,
-                "docAuthor":          this.domain.queryData.docAuthor ? this.domain.queryData.docAuthor : null,
-                "owner":              this.domain.queryData.owner ? this.domain.queryData.owner : null,
-                "whoResp":            this.domain.queryData.whoResp ? this.domain.queryData.whoResp : null,
-                "documentIdentifier": this.domain.queryData.documentIdentifier ? this.domain.queryData.documentIdentifier : null,
-                "businessUnit":       this.userData.businessUnit,
-                "dmStatusList":       this.domain.queryData.selectedStatus ? this.domain.queryData.selectedStatus : null,
-                "dmTypeList":         this.domain.queryData.selectedType ? this.domain.queryData.selectedType : []
+                "dmsn":                this.domain.queryData.dmsn ? this.domain.queryData.dmsn : null,
+                "docTitle":            this.domain.queryData.docTitle ? this.domain.queryData.docTitle : null,
+                "filename":            this.domain.queryData.filename ? this.domain.queryData.filename : null,
+                "dmCategory":          this.domain.queryData.dmCategory ? this.domain.queryData.dmCategory : null,
+                "deptNumber":          this.domain.queryData.deptNumber ? this.domain.queryData.deptNumber : null,
+                "docAuthor":           this.domain.queryData.docAuthor ? this.domain.queryData.docAuthor : null,
+                "owner":               this.domain.queryData.owner ? this.domain.queryData.owner : null,
+                "whoResp":             this.domain.queryData.whoResp ? this.domain.queryData.whoResp : null,
+                "documentIdentifier":  this.domain.queryData.documentIdentifier ? this.domain.queryData.documentIdentifier : null,
+                "businessUnit":        this.userData.businessUnit,
+                "dmStatusList":        this.domain.queryData.selectedStatus ? this.domain.queryData.selectedStatus : null,
+                "dmTypeList":          this.domain.queryData.selectedType ? this.domain.queryData.selectedType : [],
+                "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
             };
             this.dataService.fetchDmVoidDocumentList(params)
                 .then(data => {

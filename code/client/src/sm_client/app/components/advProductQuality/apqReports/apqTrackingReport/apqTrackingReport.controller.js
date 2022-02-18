@@ -1,4 +1,4 @@
-// LINT_TAG 14FED3174F5A8226FF819D3E9CE87776830C96A981A1E5228000B4F374A69373
+// LINT_TAG 78B3727EED0FF28C91A712B3C4B666ED462FEA99857126C07ABEDE2CC4440DEC
 'use strict';
 import $log from 'hlog';
 
@@ -161,6 +161,7 @@ class ApqTrackingReportController extends ApqReportsController {
         dateFields.forEach(fieldName => {
             params[fieldName] = this.record[fieldName] ? this.dateToFrmtDate(this.record[fieldName]) : null;
         });
+        params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
 
         return params;
     }

@@ -145,6 +145,7 @@ class WorkOrderFindFormController extends ComponentController {
             "parametersNeedToBeChecked": this.findForm.parametersNeedToBeChecked ? this.findForm.parametersNeedToBeChecked : [],
             "fromScreen":                this.fromScreen,
             "routeNumber":               this.findForm.routeNumber,
+            "supplierSiteCodeMap":       this.userData.supplierSiteCodeMap
         };
         this.dataService.findWorkOrderList( params ).then( data => {
             if ( data.data.message ) {

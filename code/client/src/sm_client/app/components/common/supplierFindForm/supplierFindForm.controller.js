@@ -1,4 +1,4 @@
-// LINT_TAG 5B3EBE484B5B64D6BD8DFE5C1BDAA8EE38C8BF0AD65E51873AF2B099A9C7F775
+// LINT_TAG 3A7134C3D343F6526899BE8D877D5C83272149663894827A66A26282CFE1BE48
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -68,7 +68,8 @@ class SupplierFindFormController extends ComponentController {
             "mfgOnly":              this.findForm.mfgOnly == true ? 'T' : (this.findForm.mfgOnly == false ? 'F' : this.findForm.mfgOnly),
             "parentSupplierId":     this.findForm.parentSupplierId,
             "businessUnit":         this.userData.businessUnit,
-            "subtierType":          null
+            "subtierType":          null,
+            "supplierSiteCodeMap":  this.userData.supplierSiteCodeMap
         };
 
         if (parentScope.name == "smAssociatedSubtiers") {
@@ -224,6 +225,24 @@ class SupplierFindFormController extends ComponentController {
         this.findForm = {};
         this.supplierRowData = {};
     }
+
+    getSupplierInfo() {
+        let supplierDetails = {};
+        supplierDetails.singleSupplier = !this.doesMultipleSupplierExist();
+        if (supplierDetails.singleSupplier) {
+            supplierDetails.supplier = this.userData.suppliers[0];
+            supplierDetails.siteCode = this.userData.supplierSiteCodeMap[this.userData.suppliers[0]][0];
+        }
+        return supplierDetails;
+    }
+
+    doesMultipleSupplierExist() {
+        if (!this.userData.suppliers || this.userData.suppliers.length == 0) {
+            return false;
+        }
+        return this.userData.suppliers.length > 1 ? true :
+            (this.userData.supplierSiteCodeMap[this.userData.suppliers[0]].length > 1 ? true : false);
+    }
 }
 
 export function openSupplierFindForm(pageScope, params, multi, siteReturn) {
@@ -233,6 +252,7 @@ export function openSupplierFindForm(pageScope, params, multi, siteReturn) {
     currentScope.siteReturn = siteReturn;
     currentScope.findForm.mfgOnly = undefined;
     currentScope.mfgReadOnly = false;
+    currentScope.readOnlySupplierAndSite = false;
     if (params && params.mfgOnly) {
         currentScope.findForm.mfgOnly = true;
         currentScope.mfgReadOnly = true;
@@ -241,6 +261,15 @@ export function openSupplierFindForm(pageScope, params, multi, siteReturn) {
         currentScope.findForm.supplier = params.supplierId;
         currentScope.findSuppliers();
     }
+    if (pageScope.userData.restrictSupplier) {
+        let supplierDetails = currentScope.getSupplierInfo();
+        if (supplierDetails.singleSupplier) {
+            currentScope.readOnlySupplierAndSite = true;
+            currentScope.findForm.supplier = supplierDetails.supplier;
+            currentScope.findForm.siteCode = supplierDetails.siteCode;
+        }
+    }
+
     // console.log(parentScope.getMultiPartObjectFromThis(fieldName));
 }
 

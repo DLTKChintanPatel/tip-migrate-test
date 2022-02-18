@@ -1,4 +1,4 @@
-// LINT_TAG 7FF382D1E65A314E4C35A4DCCDADEEB07082669F1C15C40C88A227F67F624513
+// LINT_TAG CBFD98E0BE07D509685B69FDDE0463CAE19C8E46BCC47CDD9D5B4A6C9BA5922E
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -188,6 +188,7 @@ class caResponsePendingController extends caReportsController {
         params.isReportTypePDF = this.domain.reportType.value == "PDF";
         params.showSqlQuery = this.record.showSqlQuery;
         params.reportOptionResponse = this.record.reportOptionResponse == "T";
+        params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
         params.correct = {
             "canumber":       this.record.caNumber != undefined ? this.record.caNumber : "",
             "caPn":           this.record.caPn != undefined ? this.record.caPn : "",

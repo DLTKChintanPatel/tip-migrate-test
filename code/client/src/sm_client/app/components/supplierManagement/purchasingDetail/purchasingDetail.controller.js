@@ -1,4 +1,4 @@
-// LINT_TAG CB7565DF8D63C0096BB80C2865868D5DCF9892FBA4A56203EBD7D750BB119CBE
+// LINT_TAG A23E6FCA08C6ACBCE7BF7E5EB5480EECAEC66EEA8FD4BD46F28479375FD7E6BF
 'use strict';
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
@@ -73,10 +73,6 @@ class PurchasingDetailController extends SupplierManagementController {
             if (this.userData.menuAccessMap.RIfrmRiPoLineItem2) {
                 $log.info("RIfrmRiPoLineItem2: " + this.userData.menuAccessMap.RIfrmRiPoLineItem2.accessType);
             }
-            if (this.userData.restrictSupplier) {
-                this.pdService.userCanEdit = false;
-            }
-
             if (this.pdService.currentPOLine && this.pdService.currentPOLine.shipments) {
                 $log.info("shipments: " + this.pdService.currentPOLine.shipments.length);
                 if (this.pdService.currentPOLine.shipments.length > 0) {

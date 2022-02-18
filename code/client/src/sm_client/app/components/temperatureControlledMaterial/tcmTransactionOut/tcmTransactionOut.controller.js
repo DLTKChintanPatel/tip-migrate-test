@@ -1,4 +1,4 @@
-// LINT_TAG 2AA9DEBA9B9DD3DDCE01FDCEC3A3E148EB95975A84B4664831CE3218A73FDB78
+// LINT_TAG E4707867EA4C816B2B92D923619E7B36AF6B1E2FA45D394D70B3C3D0D1B4F61A
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -77,6 +77,8 @@ class TcmTransactionOutController extends ComponentController {
         this.availableMaterialList = [];
         this.availableMaterialAvailableQty = 0;
         this.getLocationCodesList();
+        this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation(this);
+        this.domain.supplierRestricted = this.domain.supplierRestrictionObj.supplierRestricted;
 
         $(document).ready(() => {
             $("#supervisorOverride").keyup((event) => {
