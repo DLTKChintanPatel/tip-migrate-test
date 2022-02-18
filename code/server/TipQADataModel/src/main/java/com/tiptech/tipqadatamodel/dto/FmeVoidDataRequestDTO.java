@@ -1,7 +1,9 @@
-// LINT_TAG 6F53B9032881A42AABB15C230238D183608920964D33828AEAFCC39C358A2630
+// LINT_TAG 22BCFD6080B6D4703B0200703C2854E92A1F8ED4250515676B92329CF6E6B23B
 package com.tiptech.tipqadatamodel.dto;
 
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 public class FmeVoidDataRequestDTO {
 
@@ -10,6 +12,7 @@ public class FmeVoidDataRequestDTO {
     private String fmePo;
     private Long fmeLn;
     private List<String> fmeStatus;
+    private Map<String, Set<String>> supplierSiteCodeMap;
 
     public FmeVoidDataRequestDTO(){}
 
@@ -51,5 +54,13 @@ public class FmeVoidDataRequestDTO {
 
     public void setFmeStatus(List<String> fmeStatus) {
         this.fmeStatus = fmeStatus;
+    }
+
+    public Map<String, Set<String>> getSupplierSiteCodeMap() {
+        return supplierSiteCodeMap;
+    }
+
+    public void setSupplierSiteCodeMap(Map<String, Set<String>> supplierSiteCodeMap) {
+        this.supplierSiteCodeMap = supplierSiteCodeMap;
     }
 }

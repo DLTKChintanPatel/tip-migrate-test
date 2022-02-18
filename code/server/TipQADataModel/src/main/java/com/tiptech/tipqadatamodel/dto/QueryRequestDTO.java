@@ -1,4 +1,4 @@
-// LINT_TAG EF205A5995CE288D2CA3B13427402DE240EE0A92D9B7AD7F1DE4104656575D40
+// LINT_TAG 2FBEBD6ECFEB8DFF3C8C7B78EB5C3A8E4BCA0880A08751BA66412A63AAE92433
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,8 @@ package com.tiptech.tipqadatamodel.dto;
 import org.apache.commons.lang.StringUtils;
 
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 /**
  *
@@ -50,7 +52,7 @@ public class QueryRequestDTO extends RequestDTO {
     private boolean isActionItemQuery;
     private boolean isWitnessQuery;
     private boolean isInspectionQuery;
-
+    private Map<String, Set<String>> supplierSiteCodeMap;
     public QueryRequestDTO() {
         this.ignoreSupplierRestriction = false;
     }
@@ -330,6 +332,14 @@ public class QueryRequestDTO extends RequestDTO {
 
     public void setIsInspectionQuery(boolean isInspectionQuery) {
         this.isInspectionQuery = isInspectionQuery;
+    }
+
+    public Map<String, Set<String>> getSupplierSiteCodeMap() {
+        return supplierSiteCodeMap;
+    }
+
+    public void setSupplierSiteCodeMap(Map<String, Set<String>> supplierSiteCodeMap) {
+        this.supplierSiteCodeMap = supplierSiteCodeMap;
     }
 
     @Override

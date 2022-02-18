@@ -1,4 +1,4 @@
-// LINT_TAG 6E4652337B16524AEB2FC697776C8AF84EF813508962DFBBF0433CE9C47BD017
+// LINT_TAG 179D6BED4215993E87B0D5E09418203F9AF5642EB29C7C915139BDF1E18A98BF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -103,6 +103,9 @@ public class RskTypeService {
 
     @Autowired
     private GApprovalGroupsDAO gApprovalGroupsDAO;
+
+    @Autowired
+    private UtilService utilService;
 
 
 //    @Autowired
@@ -424,12 +427,21 @@ public class RskTypeService {
     public RskTypesForReportResponseDTO getRskTypesForReport(BaseRequestDTO request) {
         RskTypesForReportResponseDTO response = new RskTypesForReportResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
-
-        List<RskType> activeRskTypeRecords = rskTypeDAO.getRskTypeList(businessUnitList);
+        List<String> viewAllowedTypeList = null;
+        if (utilService.isSupplierRestricted()){
+            viewAllowedTypeList = utilService.getViewAllowedTypeList("RSKTypesView");
+        }
+        List<RskType> activeRskTypeRecords = new ArrayList<>();
+        if (isNull(viewAllowedTypeList)){
+            activeRskTypeRecords = rskTypeDAO.getRskTypeList(businessUnitList);
+        }
+        else {
+            activeRskTypeRecords = rskTypeDAO.getRskTypeList(viewAllowedTypeList, businessUnitList);
+        }
         List<String> activeRskTypes = activeRskTypeRecords.stream().map(RskType::getType).distinct().sorted().collect(Collectors.toList());
         response.setActiveRskTypes(activeRskTypes);
 
-        List<String> allRskTypes = rskTypeDAO.getAllRskTypeHist(businessUnitList);
+        List<String> allRskTypes = rskTypeDAO.getAllRskTypeHist(businessUnitList, viewAllowedTypeList);
         response.setAllRskTypes(allRskTypes);
         return response;
     }

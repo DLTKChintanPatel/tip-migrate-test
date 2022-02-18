@@ -1,4 +1,4 @@
-// LINT_TAG FC4BED8B1F303234EC07A66BD9B9737D64F07C0A12E8F3AE8AB596F5F699DB28
+// LINT_TAG DA07DE275CAB5A4563D3859FBD28BB8594D9ACE10C3D1C20A84B49122CB765B0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+
 import java.util.Date;
 import java.util.List;
 
@@ -234,4 +235,5 @@ public class AuditScheduleReportRequestDTO extends BaseRequestDTO{
     public void setExcludeSupplier(String excludeSupplier) {
         this.excludeSupplier = excludeSupplier;
     }
+
 }

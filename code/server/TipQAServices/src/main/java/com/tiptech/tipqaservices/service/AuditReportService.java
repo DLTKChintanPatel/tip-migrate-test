@@ -1,4 +1,4 @@
-// LINT_TAG 657CDAABBF782002F6E731F163597675FC2865615C13258A3E1D568F781C60FA
+// LINT_TAG 86683DF13CFBC3084D1EE8653508191E30EE586B84870824EBBAB99C39F5AF97
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -199,7 +199,8 @@ public class AuditReportService {
         List<AuditCompletionDetailGroupsDTO>  response = new ArrayList<>();
         //List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         List<String> businessUnits = businessUnitDAO.getBusinessUnitList(request.getBusinessUnit());
-        List<AuditCompletionDetailGroupsDTO> groupResults = auditDAO.auditCompletionAuditsReport(request, request.getBusinessUnit(), businessUnits, userInfo.getLoginId());
+        List<AuditCompletionDetailGroupsDTO> groupResults = auditDAO.auditCompletionAuditsReport(request, request.getBusinessUnit(),
+                businessUnits, userInfo.getLoginId());
         
         for(AuditCompletionDetailGroupsDTO tempGroup : groupResults){
             AuditCompletionDetailGroupsDTO amsnResult = new AuditCompletionDetailGroupsDTO();
@@ -304,7 +305,8 @@ public class AuditReportService {
         List<AuditCompletionSummaryGroupsDTO>  response = new ArrayList<>();
         //List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         List<String> businessUnits = businessUnitDAO.getBusinessUnitList(request.getBusinessUnit());
-        List<AuditCompletionDetailGroupsDTO> groupResults = auditDAO.auditCompletionAuditsReport(request, request.getBusinessUnit(), businessUnits, userInfo.getLoginId());
+        List<AuditCompletionDetailGroupsDTO> groupResults = auditDAO.auditCompletionAuditsReport(request, request.getBusinessUnit(),
+                businessUnits, userInfo.getLoginId());
         
         for(AuditCompletionDetailGroupsDTO tempGroup : groupResults){
             AuditCompletionSummaryGroupsDTO summaryGroup = new AuditCompletionSummaryGroupsDTO();

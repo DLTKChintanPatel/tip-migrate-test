@@ -1,4 +1,4 @@
-// LINT_TAG B629446FFCB0D0DB5E7739177C938867D6B257861C51EA63BD67ED32F5B37530
+// LINT_TAG F9015CF57BCAF2E321DC1A411E2EE8C68A64A97449ACE4DBB5E1A8821BA2A1E7
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -216,6 +216,9 @@ public class AdvProductQualityService extends BaseDAO {
     @Autowired
     private DmTaskCodeDAO dmTaskCodeDAO;
 
+    @Autowired
+    private UtilService utilService;
+
     public ApqListResponseDTO queryApqList(QueryRequestDTO request) throws Throwable {
         ApqListResponseDTO response = new ApqListResponseDTO();
 
@@ -236,9 +239,9 @@ public class AdvProductQualityService extends BaseDAO {
         List<String> apqTypesToView = allowDenyMap.get("APQTypesView");
         List<String> apqTypesToEdit = allowDenyMap.get("APQTypesEdit");
 
-        List<ApqListResultDTO> apqRecords = advProductQualityDAO.getApqList(userInfo.getSuppliers(),
+        List<ApqListResultDTO> apqRecords = advProductQualityDAO.getApqList(null ,userInfo.getSuppliers(),
                 userInfo.getRestrictCustomer(), userInfo.getBusinessUnit(), businessUnitList, apqTypesToView, qOptions,
-                maxplus, request.getShowTaskPlanningDetail());
+                maxplus, 0, null, request.getShowTaskPlanningDetail(), request.getSupplierSiteCodeMap());
         if (!apqRecords.isEmpty() && max > 0 && apqRecords.size() > max) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
@@ -823,7 +826,12 @@ public class AdvProductQualityService extends BaseDAO {
     public ApqTypeListResponseDTO getApqTypeListForEscApq(BaseRequestDTO request) {
         ApqTypeListResponseDTO responseDTO = new ApqTypeListResponseDTO();
         List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        responseDTO.setApqTypeList(apqEscalationDAO.getApqTypeListForBU(buList));
+        List<String> viewAllowedTypeList = utilService.getViewAllowedTypeList("APQTypesView");
+        if(utilService.isSupplierRestricted()) {
+            responseDTO.setApqTypeList(apqEscalationDAO.getApqTypeListForBU(buList, viewAllowedTypeList));
+        } else {
+            responseDTO.setApqTypeList(apqEscalationDAO.getApqTypeListForBU(buList));
+        }
         return responseDTO;
     }
 

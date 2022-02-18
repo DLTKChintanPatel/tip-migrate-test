@@ -1,9 +1,11 @@
-// LINT_TAG E9CC6D46310C505DD1D6A9ABBA22CEC349445B97479A4888B51B4261ADE8D80E
+// LINT_TAG 1AF3AB447DB6D91C2F7BA450C02477B0E4E89ED5E3D1F9D597248118E6F53EB3
 
 package com.tiptech.tipqadatamodel.dto;
 
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 /**
  *
@@ -15,6 +17,7 @@ public class NcListEscalationRequestDTO {
     private Date nextEscDate;
     private List<String> selectedNcStatus;
     private String businessUnit;
+    Map<String, Set<String>> supplierSiteCodeMap;
 
     public String getNcType() {
         return ncType;
@@ -55,6 +58,12 @@ public class NcListEscalationRequestDTO {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
-    
-    
+
+    public Map<String, Set<String>> getSupplierSiteCodeMap() {
+        return supplierSiteCodeMap;
+    }
+
+    public void setSupplierSiteCodeMap(Map<String, Set<String>> supplierSiteCodeMap) {
+        this.supplierSiteCodeMap = supplierSiteCodeMap;
+    }
 }

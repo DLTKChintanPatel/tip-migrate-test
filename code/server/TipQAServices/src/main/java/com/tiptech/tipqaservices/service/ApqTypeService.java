@@ -72,6 +72,9 @@ public class ApqTypeService {
     private SecurityDAO securityDAO;
 
     @Autowired
+    private UtilService utilService;
+
+    @Autowired
     private GApprovalGroupsDAO gApprovalGroupsDAO;
 
     public ApqTypeResponseDTO getApqTypeList(BaseRequestDTO request) {
@@ -319,13 +322,24 @@ public class ApqTypeService {
         ApqTypesForReportResponseDTO response = new ApqTypesForReportResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
 
-        List<ApqType> activeApqTypeRecords = apqTypeDAO.getApqTypeList(businessUnitList);
+        List<String> allowedAQPTypes = utilService.getViewAllowedTypeList("APQTypesView");
+        List<ApqType> activeApqTypeRecords = null;
+        if(utilService.isSupplierRestricted()) {
+            activeApqTypeRecords = apqTypeDAO.getApqTypeList(allowedAQPTypes, businessUnitList);
+        } else {
+            activeApqTypeRecords = apqTypeDAO.getApqTypeList(businessUnitList);
+        }
         List<String> activeApqTypes = activeApqTypeRecords.stream().map(ApqType::getType).distinct().sorted().collect(Collectors.toList());
         response.setActiveApqTypes(activeApqTypes);
-
-        List<String> allApqTypes = apqTypeDAO.getAllApqTypeHist(businessUnitList);
+        List<String> allApqTypes = null;
+        if(utilService.isSupplierRestricted()) {
+            allApqTypes = apqTypeDAO.getAllApqTypeHist(businessUnitList, allowedAQPTypes);
+        } else {
+            allApqTypes = apqTypeDAO.getAllApqTypeHist(businessUnitList);
+        }
         response.setAllApqTypes(allApqTypes);
 
         return response;
     }
+
 }

@@ -430,8 +430,11 @@ public class CmTypeService {
     public CmTypesForReportResponseDTO getCmTypesForReport(BaseRequestDTO request) {
         CmTypesForReportResponseDTO response = new CmTypesForReportResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
-
-        List<CmType> activeCmTypeRecords = cmTypeDAO.getCmTypeList(businessUnitList);
+        List<String> viewAllowedCMTypes = null;
+        if(utilService.isSupplierRestricted()) {
+            viewAllowedCMTypes = utilService.getViewAllowedTypeList("CMTypesView");
+        }
+        List<CmType> activeCmTypeRecords = cmTypeDAO.getCmTypes(businessUnitList, viewAllowedCMTypes);
         List<String> activeCmTypes = activeCmTypeRecords.stream()
                 .map(CmType::getType)
                 .distinct()
@@ -440,7 +443,7 @@ public class CmTypeService {
 
         response.setActiveCmTypes(activeCmTypes);
 
-        List<String> allCmTypes = cmTypeDAO.getAllCmTypeHist(businessUnitList);
+        List<String> allCmTypes = cmTypeDAO.getAllCmTypeHist(businessUnitList, viewAllowedCMTypes);
         response.setAllCmTypes(allCmTypes);
 
         return response;

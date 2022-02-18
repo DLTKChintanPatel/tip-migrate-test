@@ -1,4 +1,4 @@
-// LINT_TAG 9C9EBD434334E987894E3CC40CF8708232C2A090F7ECC7BA097834F7ED474567
+// LINT_TAG A0E71EB95B373BF121C2B2ED6D77870F354F4DFB4C04A9BA78613169BD4640F0
 
 package com.tiptech.tipqadatamodel.dto;
 
@@ -6,8 +6,11 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 /**
  *
@@ -22,6 +25,7 @@ public class CaListEscalationRequestDTO {
     private List<String> selectedNcStatus;
     private List<String> selectedCaType;
     private String businessUnit;
+    private Map<String, Set<String>> supplierSiteCodeMap;
 
     public List<String> getCaType() {
         return caType;
@@ -69,6 +73,14 @@ public class CaListEscalationRequestDTO {
 
     public void setSelectedCaType(List<String> selectedCaType) {
         this.selectedCaType = selectedCaType;
+    }
+
+    public Map<String, Set<String>> getSupplierSiteCodeMap() {
+        return supplierSiteCodeMap;
+    }
+
+    public void setSupplierSiteCodeMap(Map<String, Set<String>> supplierSiteCodeMap) {
+        this.supplierSiteCodeMap = supplierSiteCodeMap;
     }
 
     @Override
