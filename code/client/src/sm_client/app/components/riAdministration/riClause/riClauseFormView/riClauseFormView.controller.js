@@ -1,4 +1,4 @@
-// LINT_TAG 569B5A3CFD534B15F5516D1E93E6B052DE2DA54469538CD81700EB7EF69716DF
+// LINT_TAG D8D995775A8FE443741B52942D27F2286332495E5824942FF3C0D8EEC2D80EF0
 'use strict';
 import $log from 'hlog';
 import RiClauseController from '../riClause.controller';
@@ -97,7 +97,7 @@ class RiClauseFormViewController extends RiClauseController {
 
     initializeAttachmentBar() {
         this.clauseAttachmentSettings = {
-            "isViewOnly":          this.domain.isScreenReadOnly,
+            "isViewOnly":          this.domain.isScreenReadOnly || this.domain.currentSelectedRecord.RStatus == "I",
             "moduleType":          "RI",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -210,7 +210,7 @@ class RiClauseFormViewController extends RiClauseController {
         editorConfig.readOnly = 'vm.domain.isScreenReadOnly';
         editorConfig.bindingOptions = {
             "value":    'vm.unusedModel',
-            "readOnly": 'vm.domain.isScreenReadOnly',
+            "readOnly": 'vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.RStatus == "I"',
             "disabled": 'false'
         };
         return editorConfig;

@@ -1,4 +1,4 @@
-// LINT_TAG 1E9D8774A876CD38A34A0ACAA7F47049E97F11F745AD0AA42FC714A664B18AC4
+// LINT_TAG A000E4126CDB28A32C4446DE43AB8F21955A5A8DACB73C30F1FB7CA49DDBDD4A
 'use strict';
 import $log from 'hlog';
 import AuditObjectiveCommentsController from '../auditObjectiveComments.controller';
@@ -192,7 +192,7 @@ class AuditObjectiveCommentsFormController extends AuditObjectiveCommentsControl
     }
 
     isCommentMemoReadOnly() {
-        let readOnly = (this.domain.readOnly || this.domain.notCurBU) ? true : false;
+        let readOnly = (this.domain.readOnly || this.domain.notCurBU || this.domain.currentAOCRecord.rStatus == 'I') ? true : false;
         if (this.state.params.isNew) {
             readOnly = false;
         }
