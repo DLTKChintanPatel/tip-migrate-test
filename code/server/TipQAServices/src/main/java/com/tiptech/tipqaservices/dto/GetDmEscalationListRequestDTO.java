@@ -1,12 +1,10 @@
-// LINT_TAG 99AF185E53EF6A508B3E453AE52597980842AC7055BFF46222A91B9907757473
+// LINT_TAG F088815D85D81A100354424779DD199387800613A3A4184D294A75D7F82FCC05
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 
 import java.util.Date;
 import java.util.List;
-import java.util.Map;
-import java.util.Set;
 
 public class GetDmEscalationListRequestDTO extends BaseRequestDTO {
 
@@ -15,7 +13,6 @@ public class GetDmEscalationListRequestDTO extends BaseRequestDTO {
     private Date nextEscDateFrom;
     private Date nextEscDateTo;
     private List<String> dmStatusList;
-    private Map<String, Set<String>> supplierSiteCodeMap;
 
     public Long getDmsn() {
         return dmsn;
@@ -56,9 +53,5 @@ public class GetDmEscalationListRequestDTO extends BaseRequestDTO {
     public void setDmStatusList(List<String> dmStatusList) {
         this.dmStatusList = dmStatusList;
     }
-
-    public Map<String, Set<String>> getSupplierSiteCodeMap() { return supplierSiteCodeMap; }
-
-    public void setSupplierSiteCodeMap(Map<String, Set<String>> supplierSiteCodeMap) { this.supplierSiteCodeMap = supplierSiteCodeMap; }
 
 }

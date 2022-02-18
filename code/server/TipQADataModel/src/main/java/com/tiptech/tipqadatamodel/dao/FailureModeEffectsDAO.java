@@ -1,4 +1,4 @@
-// LINT_TAG EADC8837FE24BA7A1C62D209D7D751F8588D84943EB5D68A67A91B810E1BB6A0
+// LINT_TAG F87E8F02A7E6D57001F4DCDA7A3A7364FF3DABB5D1F105BB55C90BCD87856CC7
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.FmeAging;
@@ -44,12 +44,11 @@ public class FailureModeEffectsDAO extends BaseDAO {
                                              List<String> buList, List<String> fmeTypes, QueryOptionsDTO qOptions, int limit,
                                              long fmesn, List<Long> fmesnList) {
         return getFmeList(session, suppliers, customer, businessUnit, buList, fmeTypes, qOptions, limit, fmesn, fmesnList,
-                null, false);
+                null);
     }
     public List<FmeListResultDTO> getFmeList(Session session, List<String> suppliers, String customer, String businessUnit,
                                              List<String> buList, List<String> fmeTypes, QueryOptionsDTO qOptions, int limit,
-                                             long fmesn, List<Long> fmesnList, Map<String, Set<String>> supplierSiteCodeMap,
-                                             boolean isSupplierRestricted) {
+                                             long fmesn, List<Long> fmesnList, Map<String, Set<String>> supplierSiteCodeMap) {
 
         List<FmeListResultDTO> response = new ArrayList<>();
         if(qOptions == null) {
@@ -213,9 +212,8 @@ public class FailureModeEffectsDAO extends BaseDAO {
                 }
             }
             sql.append("AND (FME_RECORD.BUSINESS_UNIT = :businessUnit) \n");
-            if (isSupplierRestricted) {
-                sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "FME_RECORD", "FME_SUPPLIER", "SITE_CODE"));
-            }
+            sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "FME_RECORD", "FME_SUPPLIER", "SITE_CODE"));
+
             sql.append("ORDER BY FME_RECORD.FMESN \n");
             logger.debug("getFMEList: " + sql.toString());
 
@@ -323,8 +321,7 @@ public class FailureModeEffectsDAO extends BaseDAO {
         return paddedFmesn;
     }
 
-    public List<FmeTrackingReportResultDTO> getFmeRecordsForTrackingReport(List<String> buList, FmeTrackingReportRequestDTO req,
-                                                                           boolean isSupplierRestricted) {
+    public List<FmeTrackingReportResultDTO> getFmeRecordsForTrackingReport(List<String> buList, FmeTrackingReportRequestDTO req) {
         StringBuilder sql = new StringBuilder(512);
 
         sql.append("SELECT FME_RECORD.FMENUMBER, \n");
@@ -523,9 +520,8 @@ public class FailureModeEffectsDAO extends BaseDAO {
                 sql.append("AND FME_RECORD.FME_PRIORITY = :fmePriority \n");
             }
         }
-        if (isSupplierRestricted) {
-            sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "FME_RECORD", "FME_SUPPLIER", "SITE_CODE"));
-        }
+        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "FME_RECORD", "FME_SUPPLIER", "SITE_CODE"));
+
 
         String groupBy = req.getGroupBy();
         switch (groupBy) {

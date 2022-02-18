@@ -1,4 +1,4 @@
-// LINT_TAG 677B340FFCD3EE4552DC82B07E79508DC95590B41250FBCFA3ADB7CF98650FAB
+// LINT_TAG 585B42356BCB0AD2BB1451B2F36EBD9854D4E28BB9EA1C553A551BD1B1D385E1
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -245,7 +245,7 @@ public class RiskManagementService extends BaseDAO {
 
         List<RskListResultDTO> rskRecords = riskManagementDAO.getRskList(null, userInfo.getSuppliers(), userInfo.getRestrictCustomer(),
                 userInfo.getBusinessUnit(), businessUnitList, rskTypesToView, qOptions, maxplus,0, null,
-                request.getSupplierSiteCodeMap(), utilService.isSupplierRestricted());
+                request.getSupplierSiteCodeMap());
         if (!rskRecords.isEmpty() && max > 0 && rskRecords.size() > max) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
@@ -722,7 +722,7 @@ public class RiskManagementService extends BaseDAO {
 
     public RskVoidDataResponseDTO getRskVoidData(RskVoidDataRequestDTO req) {
         RskVoidDataResponseDTO response = new RskVoidDataResponseDTO();
-        List<RskVoidDTO> list = rskVoidDAO.getRskVoidDataList(userInfo.getBusinessUnit(), req, utilService.isSupplierRestricted());
+        List<RskVoidDTO> list = rskVoidDAO.getRskVoidDataList(userInfo.getBusinessUnit(), req);
         response.setList(list);
 
         return response;
@@ -834,7 +834,7 @@ public class RiskManagementService extends BaseDAO {
             parameters.put("companyLogo", image);
         }
 
-        List<RskTrackingReportResultDTO> rskRecordList = riskManagementDAO.getRskRecordsForTrackingReport(buList, req, utilService.isSupplierRestricted());
+        List<RskTrackingReportResultDTO> rskRecordList = riskManagementDAO.getRskRecordsForTrackingReport(buList, req);
         JRBeanCollectionDataSource rskRecord = new JRBeanCollectionDataSource(rskRecordList);
 
         long start = System.currentTimeMillis();
@@ -855,7 +855,7 @@ public class RiskManagementService extends BaseDAO {
             }
             request.setSelectedRSKType(typeList);
         }
-        List<RskRecord> getRskListForEscRsk = rskEscalationDAO.getRskListForEscRsk(request, buList, utilService.isSupplierRestricted());
+        List<RskRecord> getRskListForEscRsk = rskEscalationDAO.getRskListForEscRsk(request, buList);
         response.setRskList(getRskListForEscRsk);
 
         return response;

@@ -1,4 +1,4 @@
-// LINT_TAG C08C875831789F84C37F09C082FE163636567D4CAC84415A9C102243A5C34631
+// LINT_TAG 6F2E5DAB70136478617A643E6DF6E62FE384E0EA21400721BCC555D75E05621B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,8 +14,6 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
-import java.util.Map;
-import java.util.Set;
 
 /**
  *
@@ -48,7 +46,6 @@ public class CaListingReportRequestDTO extends BaseRequestDTO{
     private String caPriority;
     private String caProgramcode;
     private String workCenter;
-    private Map<String, Set<String>> supplierSiteCodeMap;
     
     private boolean showInactiveCaTypes;    
     private boolean showSqlQueryOnReport;
@@ -246,11 +243,4 @@ public class CaListingReportRequestDTO extends BaseRequestDTO{
         this.showInactiveCaTypes = showInactiveCaTypes;
     }
 
-    public Map<String, Set<String>> getSupplierSiteCodeMap() {
-        return supplierSiteCodeMap;
-    }
-
-    public void setSupplierSiteCodeMap(Map<String, Set<String>> supplierSiteCodeMap) {
-        this.supplierSiteCodeMap = supplierSiteCodeMap;
-    }
 }

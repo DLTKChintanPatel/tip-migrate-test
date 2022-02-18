@@ -1,4 +1,4 @@
-// LINT_TAG FD168ABE7F68DBC070ADD697BA381505431779C2A5C62D57B06ECDAFADF81634
+// LINT_TAG 17D0206A2D38A05B59F08FC19465619A6F925936CD3BCA13010D9000CE220FBD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,8 +13,6 @@ import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 
 import java.util.Date;
 import java.util.List;
-import java.util.Map;
-import java.util.Set;
 
 /**
  *
@@ -45,7 +43,6 @@ private String statusSelection;
 
 private String dateTo;
 private String dateFrom;
-private Map<String, Set<String>> supplierSiteCodeMap;
 
     public String getStatusSelection() {
         return statusSelection;
@@ -191,11 +188,4 @@ private Map<String, Set<String>> supplierSiteCodeMap;
         this.dateFrom = dateFrom;
     }
 
-    public Map<String, Set<String>> getSupplierSiteCodeMap() {
-        return supplierSiteCodeMap;
-    }
-
-    public void setSupplierSiteCodeMap(Map<String, Set<String>> supplierSiteCodeMap) {
-        this.supplierSiteCodeMap = supplierSiteCodeMap;
-    }
 }

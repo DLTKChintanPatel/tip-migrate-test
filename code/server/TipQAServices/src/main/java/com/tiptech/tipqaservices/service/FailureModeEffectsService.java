@@ -1,4 +1,4 @@
-// LINT_TAG 8CEE71C58E8C0E74FBA4D70650F9D39BDDF23F7F46FF5E42A08653EAB3A24E46
+// LINT_TAG 8B0A3D78B9153FA77C0EDD58F67DCAC71B02F2DC28DA623ABB1B6F1E9ABF860D
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -236,7 +236,7 @@ public class FailureModeEffectsService extends BaseDAO {
 
         List<FmeListResultDTO> fmeRecords = failureModeEffectsDAO.getFmeList(null, userInfo.getSuppliers(), userInfo.getRestrictCustomer(),
                 userInfo.getBusinessUnit(), businessUnitList, fmeTypesToView, qOptions, maxplus, 0, null,
-                request.getSupplierSiteCodeMap(), utilService.isSupplierRestricted());
+                request.getSupplierSiteCodeMap());
         if (!fmeRecords.isEmpty() && max > 0 && fmeRecords.size() > max) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
@@ -723,7 +723,7 @@ public class FailureModeEffectsService extends BaseDAO {
     public FmeVoidDataResponseDTO getFmeVoidData(FmeVoidDataRequestDTO req) {
         FmeVoidDataResponseDTO response = new FmeVoidDataResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
-        List<FmeVoidDTO> list = fmeVoidDAO.getFmeVoidDataList(businessUnitList, req, utilService.isSupplierRestricted());
+        List<FmeVoidDTO> list = fmeVoidDAO.getFmeVoidDataList(businessUnitList, req);
         response.setList(list);
 
         return response;
@@ -815,12 +815,11 @@ public class FailureModeEffectsService extends BaseDAO {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "fmeTrackingReport" + File.separator + "fmeTrackingReport.jasper";
-        response = fillFmeTrackingReport(compiledReportFilePath, req, utilService.isSupplierRestricted());
+        response = fillFmeTrackingReport(compiledReportFilePath, req);
         return response;
     }
 
-    private ReportResponseDTO fillFmeTrackingReport(String compiledReportFilePath, FmeTrackingReportRequestDTO req,
-                                                    boolean isSupplierRestricted) throws Exception {
+    private ReportResponseDTO fillFmeTrackingReport(String compiledReportFilePath, FmeTrackingReportRequestDTO req) throws Exception {
 
         List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
 
@@ -831,7 +830,7 @@ public class FailureModeEffectsService extends BaseDAO {
         parameters.put("businessUnit", req.getBusinessUnit());
         parameters.put("companyLogo", reportService.getCompanyLogo());
 
-        List<FmeTrackingReportResultDTO> fmeRecordList = failureModeEffectsDAO.getFmeRecordsForTrackingReport(buList, req, isSupplierRestricted);
+        List<FmeTrackingReportResultDTO> fmeRecordList = failureModeEffectsDAO.getFmeRecordsForTrackingReport(buList, req);
         JRBeanCollectionDataSource fmeRecord = new JRBeanCollectionDataSource(fmeRecordList);
 
         long start = System.currentTimeMillis();
@@ -852,7 +851,7 @@ public class FailureModeEffectsService extends BaseDAO {
             }
             request.setSelectedFMEType(typeList);
         }
-        List<FmeRecord> getFmeListForEscFme = fmeEscalationDAO.getFmeListForEscFme(request, buList, utilService.isSupplierRestricted());
+        List<FmeRecord> getFmeListForEscFme = fmeEscalationDAO.getFmeListForEscFme(request, buList);
         response.setFmeList(getFmeListForEscFme);
 
         return response;

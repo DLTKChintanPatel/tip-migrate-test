@@ -1,4 +1,4 @@
-// LINT_TAG CBD324B6AEED44BE39B2455BED6A2E6F3764AFA82068685BA820D8EA6DD77F1B
+// LINT_TAG 86683DF13CFBC3084D1EE8653508191E30EE586B84870824EBBAB99C39F5AF97
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -81,9 +81,6 @@ public class AuditReportService {
     @Autowired
     private TimeZoneConvertService timeZoneConvertService;
 
-    @Autowired
-    private UtilService utilService;
-
     public ReportResponseDTO generateAmToCaRelReport(AmToCaRelReportDTO request) throws JRException, IOException, Exception {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
@@ -126,7 +123,7 @@ public class AuditReportService {
         List<AmToCaRelationDTO> relationData = new ArrayList<>();
         //List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         List<String> businessUnits = Arrays.asList(request.getBusinessUnit());
-        relationData = auditDAO.AmTypesForCaRelation(request, businessUnits, utilService.isSupplierRestricted());
+        relationData = auditDAO.AmTypesForCaRelation(request, businessUnits);
         for(AmToCaRelationDTO temp : relationData){
             List<Correct> caList = auditDAO.getCaForAmRelation(temp.getAmsn(), request.getPartNumber(), businessUnits);
             timeZoneConvertService.convertTimeZoneForCorrect(caList);
@@ -203,7 +200,7 @@ public class AuditReportService {
         //List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         List<String> businessUnits = businessUnitDAO.getBusinessUnitList(request.getBusinessUnit());
         List<AuditCompletionDetailGroupsDTO> groupResults = auditDAO.auditCompletionAuditsReport(request, request.getBusinessUnit(),
-                businessUnits, userInfo.getLoginId(), utilService.isSupplierRestricted());
+                businessUnits, userInfo.getLoginId());
         
         for(AuditCompletionDetailGroupsDTO tempGroup : groupResults){
             AuditCompletionDetailGroupsDTO amsnResult = new AuditCompletionDetailGroupsDTO();
@@ -309,7 +306,7 @@ public class AuditReportService {
         //List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         List<String> businessUnits = businessUnitDAO.getBusinessUnitList(request.getBusinessUnit());
         List<AuditCompletionDetailGroupsDTO> groupResults = auditDAO.auditCompletionAuditsReport(request, request.getBusinessUnit(),
-                businessUnits, userInfo.getLoginId(), utilService.isSupplierRestricted());
+                businessUnits, userInfo.getLoginId());
         
         for(AuditCompletionDetailGroupsDTO tempGroup : groupResults){
             AuditCompletionSummaryGroupsDTO summaryGroup = new AuditCompletionSummaryGroupsDTO();
@@ -415,7 +412,7 @@ public class AuditReportService {
         //List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         List<String> businessUnits = Arrays.asList(req.getBusinessUnit());
         GBusinessUnit buInfo = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit());
-        response = auditDAO.auditScheduleReport(req, businessUnits, userInfo.getLoginId(), buInfo, utilService.isSupplierRestricted());
+        response = auditDAO.auditScheduleReport(req, businessUnits, userInfo.getLoginId(), buInfo);
         for (auditScheduleDataDTO item : response) {
             timeZoneConvertService.convertTimeZoneForAuditScheduleDataDTO(item);
         }
@@ -500,7 +497,7 @@ public class AuditReportService {
         List<auditScheduleCalendarDataDTO> response = new ArrayList<>();
         //List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         List<String> businessUnits = Arrays.asList(req.getBusinessUnit());
-        response = auditDAO.auditScheduleCalendarReport(req, businessUnits, userInfo.getLoginId(), utilService.isSupplierRestricted());
+        response = auditDAO.auditScheduleCalendarReport(req, businessUnits, userInfo.getLoginId());
         for (auditScheduleCalendarDataDTO item : response) {
             timeZoneConvertService.convertTimeZoneForAuditScheduleCalendarDataDTO(item);
         }

@@ -1,4 +1,4 @@
-// LINT_TAG 734066C01A5F3E12427F703B7798DC4C991A923F17B8337C00AD19776A9B2F1B
+// LINT_TAG 3314ADBF4D14B1E12D17F3559052856F10CD0BEC68DF3DC6BC9C547F17781282
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,7 +12,6 @@ import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormReceiverRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
-import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ReceivingInspectionAttachmentReportDTO;
 import com.tiptech.tipqadatamodel.dto.ReceivingInspectionNonconformanceInformationReportDTO;
 import com.tiptech.tipqadatamodel.dto.ReceivingInspectionPurchasingDetailReportDTO;
@@ -47,6 +46,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
@@ -64,7 +64,7 @@ public class RiRecordDAO extends BaseDAO{
     @Autowired
     private SessionFactory sessionFactory;
     
-    public  List<RiRecordListDTO> querySiRecords(QueryRequestDTO request, String businessUnit, String masterBusinessUnit,
+    public  List<RiRecordListDTO> querySiRecords(Map<String, Set<String>> supplierSiteCodeMap, String businessUnit, String masterBusinessUnit,
                                                  QueryOptionsDTO qOptions) {
         List<RiRecordListDTO> siRecords = new ArrayList<>();
         
@@ -149,7 +149,7 @@ public class RiRecordDAO extends BaseDAO{
         sb.append("WHERE RI_RECORD.BUSINESS_UNIT = :busUnit \n");
         sb.append("AND RI_RECORD.INSP_ORIGIN = 'S' \n");
         sb.append("AND RI_RECORD.R_STATUS = 'A' \n");
-        sb.append(utilDAO.getSupplierRestrictSQL(request.getSupplierSiteCodeMap(), "RI_RECORD", "SUPPLIER", "SITE_CODE"));
+        sb.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "RI_RECORD", "SUPPLIER", "SITE_CODE"));
 
         for ( String crit : qOptions.getCriteria() ) {
             sb.append(crit);

@@ -1,4 +1,4 @@
-// LINT_TAG 94F17D4A84BCDBA31EEBBF9627BE22E32B67EC0A7BD9009628274B8C1F41E020
+// LINT_TAG 65FA429C9D987AD7B1CDF25C457A570095C92D37C16CB9339BC21888DA4C2C19
 
 package com.tiptech.tipqadatamodel.dto;
 
@@ -9,8 +9,6 @@ import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 
 import java.util.Date;
 import java.util.List;
-import java.util.Map;
-import java.util.Set;
 
 public class RskListEscalationRequestDTO extends BaseRequestDTO{
     private String rskNumber;
@@ -19,7 +17,6 @@ public class RskListEscalationRequestDTO extends BaseRequestDTO{
     private Date nextEscDate;
     private List<String> selectedRSKStatus;
     private List<String> selectedRSKType;
-    private Map<String, Set<String>> supplierSiteCodeMap;
 
     public String getRskNumber() {
         return rskNumber;
@@ -53,11 +50,4 @@ public class RskListEscalationRequestDTO extends BaseRequestDTO{
         this.selectedRSKType = selectedRSKType;
     }
 
-    public Map<String, Set<String>> getSupplierSiteCodeMap() {
-        return supplierSiteCodeMap;
-    }
-
-    public void setSupplierSiteCodeMap(Map<String, Set<String>> supplierSiteCodeMap) {
-        this.supplierSiteCodeMap = supplierSiteCodeMap;
-    }
 }

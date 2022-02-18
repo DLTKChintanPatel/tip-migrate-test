@@ -1,4 +1,4 @@
-// LINT_TAG 577989A392FE0BD289ED189941C3D4BE010D767EE2BB0A08A337AAE87E1DC5E
+// LINT_TAG 12AC6B73BEE37F4475A71BCE452367B3F66E8AF897C361B23FA11A42A9FD1701
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,8 +13,6 @@ import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 
 import java.util.Date;
 import java.util.List;
-import java.util.Map;
-import java.util.Set;
 
 /**
  *
@@ -50,8 +48,6 @@ public class AuditScheduleCalendarReportRequestDTO extends BaseRequestDTO{
 
     private String dateTo;
     private String dateFrom;
-
-    private Map<String, Set<String>> supplierSiteCodeMap;
     
     private List<String> auditStatus;
 
@@ -230,11 +226,4 @@ public class AuditScheduleCalendarReportRequestDTO extends BaseRequestDTO{
     public void setAuditStatus(List<String> auditStatus) {
         this.auditStatus = auditStatus;
     }
-
-    public Map<String, Set<String>> getSupplierSiteCodeMap() {
-        return supplierSiteCodeMap;
-    }
-
-    public void setSupplierSiteCodeMap(Map<String, Set<String>> supplierSiteCodeMap) {
-        this.supplierSiteCodeMap = supplierSiteCodeMap;
-    }}
+}

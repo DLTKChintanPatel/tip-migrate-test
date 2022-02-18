@@ -1,4 +1,4 @@
-// LINT_TAG 9348DBE4F97E37B85C53C38B6549C886907FBD97A28CC204354962D4CE4B574D
+// LINT_TAG 97AE770DBFC0E01A4D82712DD490F7C43DA13469EC8DADA4D373EA68A696ED8A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -298,7 +298,7 @@ public class SourceInspectionService {
         if(!qOptions.getSpecialRequests().isEmpty()) {
             specialHandling(qOptions);
         }
-        List<RiRecordListDTO> tempSiResults = riRecordDAO.querySiRecords(request, userInfo.getBusinessUnit(), userInfo.getMasterBusinessUnit(), qOptions);
+        List<RiRecordListDTO> tempSiResults = riRecordDAO.querySiRecords(request.getSupplierSiteCodeMap(), userInfo.getBusinessUnit(), userInfo.getMasterBusinessUnit(), qOptions);
         List<RiRecordListDTO> siResults = new ArrayList<>();
                         
         for(RiRecordListDTO results : tempSiResults){

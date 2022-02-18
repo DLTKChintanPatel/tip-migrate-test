@@ -1,16 +1,12 @@
-// LINT_TAG 1A891FD93D4DD74652F6ED70EC9B33E4DC50846D897EEC8E83C14B10558EA431
+// LINT_TAG D84D259D4A4450FFF0D415BAACCEC9AD4404A70FB4120105E61E2F01829B6EC5
 package com.tiptech.tipqaservices.dto;
 
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 
-import java.util.Map;
-import java.util.Set;
-
 public class FailureModeEffectsRequestDTO extends BaseRequestDTO {
 
     private long fmesn;
-    private Map<String, Set<String>> supplierSiteCodeMap;
 
     public long getFmesn() {
         return fmesn;
@@ -20,11 +16,4 @@ public class FailureModeEffectsRequestDTO extends BaseRequestDTO {
         this.fmesn = fmesn;
     }
 
-    public Map<String, Set<String>> getSupplierSiteCodeMap() {
-        return supplierSiteCodeMap;
-    }
-
-    public void setSupplierSiteCodeMap(Map<String, Set<String>> supplierSiteCodeMap) {
-        this.supplierSiteCodeMap = supplierSiteCodeMap;
-    }
 }

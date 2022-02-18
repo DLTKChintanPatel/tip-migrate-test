@@ -1,13 +1,10 @@
-// LINT_TAG 118B89923145CE488E244236F5737388815E163D68F4EACD28264F7C21653385
+// LINT_TAG 4148AED633002F136299728B383C95C86515C79009EB533788A58575302583AD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqadatamodel.dto;
-
-import java.util.Map;
-import java.util.Set;
 
 /**
  *
@@ -31,7 +28,6 @@ public class CaLateLetterRequestDTO extends BaseRequestDTO{
     private boolean includeImage;
     private boolean actionLetter;
     private String caFactoryCode;
-    private Map<String, Set<String>> supplierSiteCodeMap;
 
     public String getCaSupplier() {
         return caSupplier;
@@ -161,11 +157,4 @@ public class CaLateLetterRequestDTO extends BaseRequestDTO{
         this.caFactoryCode = caFactoryCode;
     }
 
-    public Map<String, Set<String>> getSupplierSiteCodeMap() {
-        return supplierSiteCodeMap;
-    }
-
-    public void setSupplierSiteCodeMap(Map<String, Set<String>> supplierSiteCodeMap) {
-        this.supplierSiteCodeMap = supplierSiteCodeMap;
-    }
 }

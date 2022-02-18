@@ -1,4 +1,4 @@
-// LINT_TAG 2BC2B2C1236D6E3A52512B9CF0143EED9F159F79B5836FE4A60C6CB0076FA05C
+// LINT_TAG 3413DC6181554BA63DE50FB8509E17779E6AB98B1F5CF77E704A3474B19C5BEB
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -782,8 +782,7 @@ public class CorrectiveActionService extends BaseDAO {
         List<String> caTypesToEdit = allowDenyMap.get("CATypesEdit");
         
         List<CAListResultDTO> tempCaRecords = correctiveActionDAO.getCAList(userInfo.getSuppliers(), userInfo.getRestrictCustomer(),
-                userInfo.getBusinessUnit(), businessUnitList, caTypesToView, qOptions, maxplus, request.getSupplierSiteCodeMap(),
-                utilService.isSupplierRestricted());
+                userInfo.getBusinessUnit(), businessUnitList, caTypesToView, qOptions, maxplus, request.getSupplierSiteCodeMap());
         if (!tempCaRecords.isEmpty() && max > 0 && tempCaRecords.size() > max) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
@@ -3220,9 +3219,7 @@ public class CorrectiveActionService extends BaseDAO {
             }
             request.setSelectedCaType(typeList);
         }
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        boolean isSupplierRestricted = utilService.isSupplierRestricted();
-        List<Correct> getCaListForEsca = correctiveActionDAO.getCaEscList(request, businessUnitList, isSupplierRestricted);
+        List<Correct> getCaListForEsca = correctiveActionDAO.getCaEscList(request);
         response.setCaList(getCaListForEsca);
 
         return response;
@@ -3604,7 +3601,7 @@ public class CorrectiveActionService extends BaseDAO {
         BetterQueryOptionsDTO qOptions = new BetterQueryOptionsDTO();
         buildQuery(req, qOptions);
 
-        List<CaVoidDTO> list = correctiveActionDAO.getCaVoidData(req.getSupplierSiteCodeMap(), businessUnitList, qOptions, utilService.isSupplierRestricted());
+        List<CaVoidDTO> list = correctiveActionDAO.getCaVoidData(req.getSupplierSiteCodeMap(), businessUnitList, qOptions);
 
         response.setList(list);
 

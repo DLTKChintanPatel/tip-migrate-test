@@ -1,4 +1,4 @@
-// LINT_TAG 95397B82C43EDF6A53F09E62B16F0E32976C67E42C1F5621ECB3E8628B3F660A
+// LINT_TAG 7C9FD08CB4F7E49095068B49E01E794E44ABB0964C9DAE8BF591D79D2AA04C9D
 
 package com.tiptech.tipqadatamodel.dto;
 
@@ -9,8 +9,6 @@ import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 
 import java.util.Date;
 import java.util.List;
-import java.util.Map;
-import java.util.Set;
 
 public class FmeListEscalationRequestDTO extends BaseRequestDTO{
     private String fmeNumber;
@@ -19,7 +17,6 @@ public class FmeListEscalationRequestDTO extends BaseRequestDTO{
     private Date nextEscDate;
     private List<String> selectedFMEStatus;
     private List<String> selectedFMEType;
-    private Map<String, Set<String>> supplierSiteCodeMap;
 
     public String getFmeNumber() {
         return fmeNumber;
@@ -53,11 +50,4 @@ public class FmeListEscalationRequestDTO extends BaseRequestDTO{
         this.selectedFMEType = selectedFMEType;
     }
 
-    public Map<String, Set<String>> getSupplierSiteCodeMap() {
-        return supplierSiteCodeMap;
-    }
-
-    public void setSupplierSiteCodeMap(Map<String, Set<String>> supplierSiteCodeMap) {
-        this.supplierSiteCodeMap = supplierSiteCodeMap;
-    }
 }

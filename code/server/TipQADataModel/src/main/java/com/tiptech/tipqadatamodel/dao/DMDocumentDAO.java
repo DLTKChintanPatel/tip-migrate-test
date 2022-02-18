@@ -1,4 +1,4 @@
-// LINT_TAG DBA708FB56488CBDF7E47152435D77D635816B8237B36ADADF626BBD92F10679
+// LINT_TAG 9E451EFD4301ECF8FEB32C79656B66EED01506EB5AD2CE5023F8A93A44BD0959
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -418,7 +418,7 @@ public class DMDocumentDAO extends BaseDAO {
             sql.append("left join dm_released r on r.dmsn = d.dmsn and r.business_unit = d.business_unit and r.doc_rev = d.doc_rev \n");
         }
         if(req.getSupplierSiteCodeMap() != null && !req.getSupplierSiteCodeMap().isEmpty()) {
-            sql.append("LEFT JOIN G_DM_VENDOR_REL RESTRICT_VEND_REL ON RESTRICT_VEND_REL.DMSN = dd.DMSN AND RESTRICT_VEND_REL.BUSINESS_UNIT = dd.BUSINESS_UNIT \n");
+            sql.append(" JOIN G_DM_VENDOR_REL RESTRICT_VEND_REL ON RESTRICT_VEND_REL.DMSN = dd.DMSN AND RESTRICT_VEND_REL.BUSINESS_UNIT = dd.BUSINESS_UNIT \n");
         }
         sql.append( " left join G_DM_ITEM_MASTER_REL dimr on dimr.dmsn = d.dmsn and dimr.business_unit = d.business_unit\n");
         sql.append( " left join G_ITEM_MASTER gim on dimr.part_number = gim.part_number and gim.business_unit = dimr.business_unit\n");
@@ -654,7 +654,24 @@ public class DMDocumentDAO extends BaseDAO {
         } else if(req.isAuthenticated()){
             sql.append( " AND (d.DM_TYPE_CODE = '999') \n" );
         }
-
+        if ( StringUtils.isNotEmpty( req.getSupplier() ) ) {
+            sql.append( " AND d.dmsn IN \n" );
+            sql.append( " (SELECT dmsn \n" );
+            sql.append( " FROM G_DM_VENDOR_REL \n" );
+            sql.append(" WHERE ");
+            sql.append(equalOrLike("SUPPLIER", req.getSupplier()));
+            sql.append(" \n" );
+            sql.append( " AND business_unit = d.business_unit) \n" );
+        }
+        if ( StringUtils.isNotEmpty( req.getSiteCode() ) ) {
+            sql.append( " AND d.dmsn IN \n" );
+            sql.append( " (SELECT dmsn \n" );
+            sql.append( " FROM G_DM_VENDOR_REL \n" );
+            sql.append(" WHERE ");
+            sql.append(equalOrLike("SITE_CODE", req.getSiteCode()));
+            sql.append(" \n" );
+            sql.append( " AND business_unit = d.business_unit) \n" );
+        }
         sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "RESTRICT_VEND_REL", "SUPPLIER", "SITE_CODE"));
         sql.append( "order by d.dmsn ASC" );
 
@@ -2366,9 +2383,9 @@ public class DMDocumentDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
 
-        query.setParameter("businessUnitList", businessUnitList);
+        query.setParameterList("businessUnitList", businessUnitList);
         query.setParameter("businessUnit", businessUnit);
-        query.setParameter("typeList", typeList);
+        query.setParameterList("typeList", typeList);
 
         if (!StringHelper.isNullorEmpty(dmTypeCode)) {
             query.setParameter("dmTypeCode", dmTypeCode);
@@ -2492,7 +2509,6 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap() , "GDVR", "SUPPLIER", "SITE_CODE"));
 
 
-
         if (req.getDmsn() != null) {
             sql.append(" AND DM_DOCUMENT.DMSN = :dmsn \n");
         }
@@ -2570,7 +2586,7 @@ public class DMDocumentDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameter("businessUnit", req.getBusinessUnit());
-        query.setParameter("dmStatusList", req.getDmStatusList());
+        query.setParameterList("dmStatusList", req.getDmStatusList());
 
         if (req.getDmsn() != null) {
             query.setParameter("dmsn", req.getDmsn());
@@ -2609,7 +2625,7 @@ public class DMDocumentDAO extends BaseDAO {
         }
 
         if((req.getDmTypeList() != null) && req.getDmTypeList().size() > 0) {
-            query.setParameter("dmTypeList", req.getDmTypeList());
+            query.setParameterList("dmTypeList", req.getDmTypeList());
         }
 
         if (!StringHelper.isNullorEmpty(req.getLoginId())) {

@@ -1,4 +1,4 @@
-// LINT_TAG E30BF25D40D1F6B95D881AF68DF17623BB118437E389E2A0FB98214F089C1292
+// LINT_TAG F1CC02C7E730247138BF78BA02897C8C507A4C5C77B1B7334D8CD054A272040D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -38,8 +38,7 @@ public class RskEscalationDAO extends BaseDAO {
         return rskTypeList;
     }
 
-    public List<RskRecord> getRskListForEscRsk(RskListEscalationRequestDTO request, List<String> businessUnitList,
-                                               boolean isSupplierRestricted) {
+    public List<RskRecord> getRskListForEscRsk(RskListEscalationRequestDTO request, List<String> businessUnitList) {
 
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
@@ -66,16 +65,16 @@ public class RskEscalationDAO extends BaseDAO {
 
         if (!isNull(request.getNextEscDate())) {
             predicates.add(builder.greaterThanOrEqualTo(root.get("nextEscDate"), request.getNextEscDate()));
-            predicates.add(builder.lessThan(root.get("nextEscDate"), dateUtils.addDay(request.getNextEscDate(), 1)));
+            predicates.add(builder.lessThanOrEqualTo(root.get("nextEscDate"), dateUtils.addDay(request.getNextEscDate(), 1)));
         }
 
-        if(isSupplierRestricted) {
-            Predicate additionalPredicate = utilDAO.getSupplierRestrictPredicates(root, builder,
+
+        Predicate supplierPredicate = utilDAO.getSupplierRestrictPredicates(root, builder,
                     request.getSupplierSiteCodeMap(), "rskSupplier", "siteCode");
-            if(!isNull(additionalPredicate)) {
-                predicates.add(additionalPredicate);
-            }
+        if(!isNull(supplierPredicate)) {
+                predicates.add(supplierPredicate);
         }
+
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<RskRecord> rskRecordList = session.createQuery(criteria).getResultList();
 

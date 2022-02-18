@@ -1,4 +1,4 @@
-// LINT_TAG F7EF98886768C9C908DF93ECE20AF8A070F26526BE015D9C6AA3217941CE9FA4
+// LINT_TAG E0DEDD064E55A4749F1315B00BD9F88656BE8081DB3B081E0B7FFDEA0298CAE4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,7 +27,7 @@ import java.util.stream.Collectors;
 public class RskVoidDAO extends BaseDAO {
     final static Logger logger = LogManager.getLogger(RskVoidDAO.class);
 
-    public List<RskVoidDTO> getRskVoidDataList(String businessUnit, RskVoidDataRequestDTO req, boolean isSupplierRestricted) {
+    public List<RskVoidDTO> getRskVoidDataList(String businessUnit, RskVoidDataRequestDTO req) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append(" SELECT \n");
         sql.append(" 	arc.RSKSN, \n");
@@ -75,9 +75,8 @@ public class RskVoidDAO extends BaseDAO {
         sql.append(" 	OR (arc.RSK_STATUS   = 'WCL' AND ath.ALW_VD_FROM_WCL = 'T') \n");
         sql.append(" 	OR (arc.RSK_STATUS   = 'CLS' AND ath.ALW_VD_FROM_CLS = 'T')) \n");
 
-        if (isSupplierRestricted) {
-            sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "arc", "RSK_SUPPLIER", "SITE_CODE"));
-        }
+        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "arc", "RSK_SUPPLIER", "SITE_CODE"));
+
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
