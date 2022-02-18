@@ -1,4 +1,4 @@
-// LINT_TAG 2BFFAF4C51E1F75389F70F1B1FABE3591D0FAA549EC085965D35D2C59279E93D
+// LINT_TAG 4498E6CC9FD53FECCE44FD883AA0B75DFA4DC044E90689430D3D208F54D4B301
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8461,20 +8461,25 @@ public class CommonCodeMaintService {
         return response;
     }
 
-    public SfeWorkOrderPriorityUpdateResponseDTO saveOrUpdateSfeWorkOrderPriority(SfeWorkOrderPriorityUpdateRequestDTO request) throws SQLException {
+    public SfeWorkOrderPriorityUpdateResponseDTO saveOrUpdateSfeWorkOrderPriority(SfeWorkOrderPriorityUpdateRequestDTO request) throws Exception {
         SfeWorkOrderPriorityUpdateResponseDTO response = new SfeWorkOrderPriorityUpdateResponseDTO();
-        SfeWorkOrderPriority record = sfeWorkOrderPriorityDAO.getSfeWorkOrderPriority(request.getSfeWorkOrderPriority().getPriority());
-        if (record != null && request.getSfeWorkOrderPriority().getSfeWorkOrderPriorityPk() == 0) {
-            if (record.getRStatus().equals("I")) {
-                response.setMessage("DUPLICATE_INACTIVE_WORK_ORDER_PRIORITY");
-            } else {
-                response.setMessage("DUPLICATE_WORK_ORDER_PRIORITY");
+        if (request.isNewRecord() || request.isReactivating()) {
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
+                    SfeWorkOrderPriority.class,
+                    "priority",
+                    request.getSfeWorkOrderPriority().getPriority(),
+                    request.getSfeWorkOrderPriority().getBusinessUnit(),
+                    request.isNewRecord(),
+                    request.isReactivating()
+            );
+            if (!isNullorEmpty(duplicateMessage)) {
+                response.setMessage(duplicateMessage);
+                return response;
             }
-        } else {
-            SfeWorkOrderPriority recordToSave = request.getSfeWorkOrderPriority();
-            if (recordToSave != null && sfeWorkOrderPriorityDAO.saveOrUpdateSfeWorkOrderPriority(recordToSave, recordToSave.getSfeWorkOrderPriorityPk() == 0)) {
-                response.setSfeWorkOrderPriority(recordToSave);
-            }
+        }
+        SfeWorkOrderPriority recordToSave = request.getSfeWorkOrderPriority();
+        if (recordToSave != null && sfeWorkOrderPriorityDAO.saveOrUpdateSfeWorkOrderPriority(recordToSave, recordToSave.getSfeWorkOrderPriorityPk() == 0)) {
+            response.setSfeWorkOrderPriority(recordToSave);
         }
         return response;
     }

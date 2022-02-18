@@ -1,4 +1,4 @@
-// LINT_TAG E3CD16D6A5B44EE9AD4E13189C14345BC610CE5773E39EDE17774CA71FCEF9BE
+// LINT_TAG D858BF5E59C6C44430C8425240C80E1294C1D30DE3482776FA4EFABA116E05F
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -244,6 +244,7 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -432,9 +433,9 @@ public class CorrectiveActionService extends BaseDAO {
 
     @Autowired
     private ChangeManagementDAO changeManagementDAO;
-    
+
     @Autowired
-    private CodeMaintenanceUtilService codeMaintenanceUtil;
+    private CodeMaintenanceUtilService codeMaintenanceUtilService;
     
     public List<PortalCorrectiveActionResponseDTO> getPortalCorrectiveActionRecords(PortalRequestDTO dto) throws Exception {
 //        String businessUnit = null, custNum = null, supplier = null, supplierSite = null, caWhoResp = null;
@@ -3325,13 +3326,17 @@ public class CorrectiveActionService extends BaseDAO {
 
     public ResultDTO saveUpdateCaHumanFactoryCategoryData(CAHumanFactoryCategorySaveUpdateRequestDTO request) throws Exception {
         ResultDTO response = new ResultDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        //Save or Update
-        if (request.getCaHumanFactorCategoryPk() == 0) {
-            CaHumanFactorCategory caHumanFactorCategory = caHumanFactorCategoryDAO.getCaHumanFactorCategory(request.getHumanFactorCategory(), businessUnitList);
-            if (caHumanFactorCategory != null) {
-                response.setMessage(PropertyUtil.getString("DUPLICATE_HUMAN_FACTORY_CATEGORY_EXISTS"));
-                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        if (request.isNewRecord() || request.isReactivating()) {
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
+                    CaHumanFactorCategory.class,
+                    "humanFactorCategory",
+                    request.getHumanFactorCategory(),
+                    request.getBusinessUnit(),
+                    request.isNewRecord(),
+                    request.isReactivating()
+            );
+            if (!isNullorEmpty(duplicateMessage)) {
+                response.setMessage(duplicateMessage);
                 return response;
             }
         }
@@ -3343,7 +3348,7 @@ public class CorrectiveActionService extends BaseDAO {
         
         response.setSuccess(isSuccess);
         if (isSuccess) {
-            caHumanFactorCategory = caHumanFactorCategoryDAO.getCaHumanFactorCategory(request.getHumanFactorCategory(), businessUnitList);
+            caHumanFactorCategory = caHumanFactorCategoryDAO.getCaHumanFactorCategory(request.getHumanFactorCategory(), Arrays.asList(request.getBusinessUnit()));
             response.setPkValue(caHumanFactorCategory.getCaHumanFactorCategoryPk());
             response.setDateRevised(caHumanFactorCategory.getDateRevised());
             response.setRevisedBy(caHumanFactorCategory.getRevisedBy());
@@ -3368,7 +3373,7 @@ public class CorrectiveActionService extends BaseDAO {
         RiskAssessmentLevelSaveUpdateRequestDTO response = new RiskAssessmentLevelSaveUpdateRequestDTO();
         
         if (request.getGRiskAssessmentLevelPk() == 0 || request.isReactivating()) {
-            String duplicateMessage = codeMaintenanceUtil.isDuplicateCodeFound(
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
                     GRiskAssessmentLevel.class,
                     "riskAssessmentLevel",
                     request.getRiskAssessmentLevel(),
