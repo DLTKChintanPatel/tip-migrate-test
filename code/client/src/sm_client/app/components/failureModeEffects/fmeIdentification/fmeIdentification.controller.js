@@ -1,4 +1,4 @@
-// LINT_TAG FE1BBD3D4AF643A6B4262F4E320463886E9D54898024AFE8B510F8E891BFA489
+// LINT_TAG 60409C11883D2927B92E35E7A5746F5FB3343D839F895142AD062480C280B6C
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
@@ -466,15 +466,15 @@ class FmeIdentificationController extends FailureModeEffectsController {
         if (this.fmeRecord) {
             this.fmeRecord.supplierList = [];
             this.fmeRecord.siteCodeList = [];
-            if (this.userData.suppliers) {
+            if (this.userData.suppliers ) {
                 this.fmeRecord.supplierList = lodash.cloneDeep(this.userData.suppliers);
                 if (supplierIsReadOnly) {
                     //Auto select the supplier if there is only one to select and then lock the field
-                    if (this.fmeRecord.supplierList.length == 1 && !this.fmeRecord.caSupplier) {
+                    if (this.fmeRecord.supplierList.length == 1 && this.isNullOrEmptyZeroAsNotNull(this.fmeRecord.fmeSupplier)) {
                         this.fmeRecord.fmeSupplier = this.fmeRecord.supplierList[0];
                         this.lookUpUIElementById.fmeSupplier.isReadOnly = true;
-                    } else if (this.fmeRecord.supplierList.indexOf(this.userData.restrictSupplier) > -1) {
-                        this.fmeRecord.ncSupplier = this.userData.restrictSupplier;
+                    } else if (this.fmeRecord.supplierList.indexOf(this.userData.restrictSupplier) > -1 && this.isNullOrEmptyZeroAsNotNull(this.fmeRecord.fmeSupplier)) {
+                        this.fmeRecord.fmeSupplier = this.userData.restrictSupplier;
                     }
                 }
             }
@@ -489,7 +489,7 @@ class FmeIdentificationController extends FailureModeEffectsController {
 
     updateSiteCode(siteCodeReadOnly) {
         if (this.fmeRecord) {
-            if (this.userData.restrictSupplier) {
+            if (this.userData.restrictSupplier && this.isNullOrEmptyZeroAsNotNull(this.fmeRecord.siteCode)) {
                 this.fmeRecord.siteCodeList = [];
                 let fmeSupplier = this.fmeRecord.fmeSupplier;
                 this.fmeRecord.siteCodeList = angular.copy(this.userData.supplierSiteCodeMap[fmeSupplier]);

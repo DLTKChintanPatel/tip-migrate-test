@@ -1,4 +1,4 @@
-// LINT_TAG F1C84BA2762814484232034E63357DD9B876E4BB2D4DCA085E9855E769783642
+// LINT_TAG 559A07657A561ED40693B880F2ACE019F2B8C9A28AEFF5A3BE62D4C15C0AAB9F
 'use strict';
 import InventoryMasterController from './../inventoryMaster.controller';
 import GridController from './../../../grid/grid.controller';
@@ -42,7 +42,7 @@ class InventoryMasterListController extends InventoryMasterController {
         });
         this.inventoryMasterListGridConfig = this.getListGridConfig(this);
 
-        this.autoLoad = ((this.domain.inventoryMasterListGridData && this.domain.inventoryMasterListGridData.length > 0) || this.passedQuery) ? false : true;
+        this.autoLoad = ((this.domain.inventoryMasterListGridData && this.domain.inventoryMasterListGridData.length > 0)) ? false : true;
         this.queryArg = {
             "queryType":           'TCM',
             "accessName":          '',

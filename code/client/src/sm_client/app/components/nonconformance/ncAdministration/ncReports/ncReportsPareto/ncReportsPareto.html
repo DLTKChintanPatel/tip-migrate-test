@@ -387,7 +387,7 @@
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOCATION_CODE}}">{{vm.vari[0].CONTRACT}}</label>
                                 <input type="text" maxlength="130" class="form-control" ng-model="vm.record.ncContract" name="none" autocomplete="off" ng-disabled = 'vm.supplierRestricted'
                                 ng-focus="vm.helpModalListener(vm.vari[0].CONTRACT, 'Contract', '287c21e5e8652403143207c3b84281a171123e304a6f01dbcf30653fa464f0c0:39')" >
-                                <span ng-click="vm.openContractFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <span ng-click="!vm.supplierRestricted && vm.openContractFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row">
@@ -395,7 +395,7 @@
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROJECT}}">{{vm.vari[0].PROJECT}}</label>
                                 <input type="text" maxlength="50" class="form-control" ng-model="vm.record.ncProject" name="none" autocomplete="off" ng-disabled = 'vm.supplierRestricted'
                                 ng-focus="vm.helpModalListener(vm.vari[0].PROJECT, 'Project_Number', '287c21e5e8652403143207c3b84281a171123e304a6f01dbcf30653fa464f0c0:40')" >
-                                <span ng-click="vm.openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <span ng-click="!vm.supplierRestricted && vm.openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row">

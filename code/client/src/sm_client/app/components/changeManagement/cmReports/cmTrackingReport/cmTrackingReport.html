@@ -223,7 +223,7 @@
                                     ng-attr-title="{{vm.vari[0].PROJECT}}">{{vm.vari[0].PROJECT}}</label>
                                 <input type="text" class="form-control" capitalize="true" ng-model="vm.record.project" ng-disabled = "vm.supplierRestricted"
                                     name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PROJECT, 'Project')" />
-                                <span ng-click="vm.openProjectFindForm()"
+                                <span ng-click="!vm.supplierRestricted && vm.openProjectFindForm()"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>

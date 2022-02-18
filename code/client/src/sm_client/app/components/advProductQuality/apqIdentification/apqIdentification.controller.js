@@ -1,4 +1,4 @@
-// LINT_TAG FF32ABB66FFEC02C052A30DE73AD19EF444FFBCF4DDE7621710219949063B1ED
+// LINT_TAG 5EF04C77ABB2E272BB69874CB568E76FA5AEEE61AD9CD1B633A78BBEE8580ECA
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -506,11 +506,11 @@ class ApqIdentificationController extends AdvProductQualityController {
                 this.apqRecord.supplierList = lodash.cloneDeep(this.userData.suppliers);
                 if (supplierIsReadOnly) {
                     //Auto select the supplier if there is only one to select and then lock the field
-                    if (this.apqRecord.supplierList.length == 1 && !this.apqRecord.caSupplier) {
+                    if (this.apqRecord.supplierList.length == 1 && this.isNullOrEmptyZeroAsNotNull(this.apqRecord.apqSupplier)) {
                         this.apqRecord.apqSupplier = this.apqRecord.supplierList[0];
                         this.lookUpUIElementById.apqSupplier.isReadOnly = true;
-                    } else if (this.apqRecord.supplierList.indexOf(this.userData.restrictSupplier) > -1) {
-                        this.apqRecord.ncSupplier = this.userData.restrictSupplier;
+                    } else if (this.apqRecord.supplierList.indexOf(this.userData.restrictSupplier) > -1  && this.isNullOrEmptyZeroAsNotNull(this.apqRecord.apqSupplier)) {
+                        this.apqRecord.apqSupplier = this.userData.restrictSupplier;
                     }
                 }
             }
@@ -521,7 +521,7 @@ class ApqIdentificationController extends AdvProductQualityController {
 
     updateSiteCode(siteCodeReadOnly) {
         if (this.apqRecord) {
-            if (this.userData.restrictSupplier) {
+            if (this.userData.restrictSupplier && this.isNullOrEmptyZeroAsNotNull(this.apqRecord.siteCode)) {
                 this.apqRecord.siteCodeList = [];
                 let apqSupplier = this.apqRecord.apqSupplier;
                 this.apqRecord.siteCodeList = angular.copy(this.userData.supplierSiteCodeMap[apqSupplier]);

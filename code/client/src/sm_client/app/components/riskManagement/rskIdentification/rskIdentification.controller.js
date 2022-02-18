@@ -1,4 +1,4 @@
-// LINT_TAG 5552306A43DD5DA6EB4DBB1C1A31F75D71FB72847D6DDD472E8764818EC54D2B
+// LINT_TAG D3C0A28E432D1E3BD6BE43A8C6914FC38B0E4F298F9E7938EC05CA81D73C5C59
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskManagement.controller';
@@ -501,15 +501,15 @@ class RskIdentificationController extends RiskManagementController {
         if (this.rskRecord) {
             this.rskRecord.supplierList = [];
             this.rskRecord.siteCodeList = [];
-            if (this.userData.suppliers) {
+            if (this.userData.suppliers ) {
                 this.rskRecord.supplierList = lodash.cloneDeep(this.userData.suppliers);
                 if (supplierIsReadOnly) {
                     //Auto select the supplier if there is only one to select and then lock the field
-                    if (this.rskRecord.supplierList.length == 1 && !this.rskRecord.caSupplier) {
+                    if (this.rskRecord.supplierList.length == 1 && this.isNullOrEmptyZeroAsNotNull(this.rskRecord.rskSupplier)) {
                         this.rskRecord.rskSupplier = this.rskRecord.supplierList[0];
                         this.lookUpUIElementById.rskSupplier.isReadOnly = true;
-                    } else if (this.rskRecord.supplierList.indexOf(this.userData.restrictSupplier) > -1) {
-                        this.rskRecord.ncSupplier = this.userData.restrictSupplier;
+                    } else if (this.rskRecord.supplierList.indexOf(this.userData.restrictSupplier) > -1 && this.isNullOrEmptyZeroAsNotNull(this.rskRecord.rskSupplier)) {
+                        this.rskRecord.rskSupplier = this.userData.restrictSupplier;
                     }
                 }
             }
@@ -524,7 +524,7 @@ class RskIdentificationController extends RiskManagementController {
 
     updateSiteCode(siteCodeReadOnly) {
         if (this.rskRecord) {
-            if (this.userData.restrictSupplier) {
+            if (this.userData.restrictSupplier && this.isNullOrEmptyZeroAsNotNull(this.rskRecord.siteCode)) {
                 this.rskRecord.siteCodeList = [];
                 let rskSupplier = this.rskRecord.rskSupplier;
                 this.rskRecord.siteCodeList = angular.copy(this.userData.supplierSiteCodeMap[rskSupplier]);

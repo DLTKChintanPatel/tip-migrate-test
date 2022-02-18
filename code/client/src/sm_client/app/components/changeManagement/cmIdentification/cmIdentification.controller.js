@@ -1,4 +1,4 @@
-// LINT_TAG 150082D01C451F7D259A0894E22730A22947A8C2E53931038867A8A03704C3B6
+// LINT_TAG B5937779B875E25337307E4D44233619FD7353B860871C1E6433CE44F43C0DE4
 'use strict';
 import $log from 'hlog';
 import ChangeManagementController from '../changeManagement.controller';
@@ -492,15 +492,16 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
         if (this.cmRecord) {
             this.cmRecord.supplierList = [];
             this.cmRecord.siteCodeList = [];
-            if (this.userData.suppliers) {
+            if (this.userData.suppliers ) {
                 this.cmRecord.supplierList = lodash.cloneDeep(this.userData.suppliers);
                 if (supplierIsReadOnly) {
                     //Auto select the supplier if there is only one to select and then lock the field
-                    if (this.cmRecord.supplierList.length == 1 && !this.cmRecord.cmSupplier) {
+                    if (this.cmRecord.supplierList.length == 1 && this.isNullOrEmptyZeroAsNotNull(this.cmRecord.cmSupplier)) {
                         this.cmRecord.cmSupplier = this.cmRecord.supplierList[0];
                         this.lookUpUIElementById.cmSupplier.isReadOnly = true;
-                    } else if (this.cmRecord.supplierList.indexOf(this.userData.restrictSupplier) > -1) {
-                        this.cmRecord.ncSupplier = this.userData.restrictSupplier;
+                    } else if (this.cmRecord.supplierList.indexOf(this.userData.restrictSupplier) > -1
+                                    && this.isNullOrEmptyZeroAsNotNull(this.cmRecord.cmSupplier)) {
+                        this.cmRecord.cmSupplier = this.userData.restrictSupplier;
                     }
                 }
             }
@@ -511,7 +512,7 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
 
     updateSiteCode(siteCodeReadOnly) {
         if (this.cmRecord) {
-            if (this.userData.restrictSupplier) {
+            if (this.userData.restrictSupplier && this.isNullOrEmptyZeroAsNotNull(this.cmRecord.siteCode)) {
                 this.cmRecord.siteCodeList = [];
                 let cmSupplier = this.cmRecord.cmSupplier;
                 this.cmRecord.siteCodeList = angular.copy(this.userData.supplierSiteCodeMap[cmSupplier]);
