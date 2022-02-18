@@ -1,4 +1,4 @@
-// LINT_TAG 961AD56BA0B2F7A8D8203BFE9A75CC5DAB90BC3D154F07CB936F92EA25C96B71
+// LINT_TAG EF898E1401FCBFC4808C0875F562CFFFC5C3CF5290BB1448EF22FD7FDDBF4BE7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4718,6 +4718,10 @@ class DataService {
     }
     getConfigurationPartRev(params) {
         return this.doPut('tc/getConfigurationPartRev', params);
+    }
+
+    getConfigurationForNonTraceableIP(params) {
+        return this.doPut('tc/getConfigurationForNonTraceableIP', params);
     }
 
     getTraceableBOMLower(params) {
