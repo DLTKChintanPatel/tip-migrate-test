@@ -1,4 +1,4 @@
-// LINT_TAG 5FB00703BFC1E57AB072DCF491BBB18C7DADE2D791134D92E5B2FBB3FD9BD680
+// LINT_TAG 1BDCD125D743868CBE1C0943D22F5C83FE001C70DD0A9E55598CBEE6C5E834E9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7820,7 +7820,7 @@ class ShopFloorExecutionController extends ComponentController {
         //checking whether any custom data calculation segment has unsaved changes
         this.expirationWarningFromMaterialAllocationLoad = false;
 
-        if (this.unsavedChangesInDataCollectionTab()) {
+        if (this.unsavedChangesInDataCollectionTab() || this.isOperationNotesEdited) {
             this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
             angular.element('#sfeWarningMess').modal('show');
         } else {
