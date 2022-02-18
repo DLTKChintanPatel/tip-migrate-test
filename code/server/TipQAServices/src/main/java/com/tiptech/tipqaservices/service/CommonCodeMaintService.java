@@ -1,4 +1,4 @@
-// LINT_TAG B42781A12777576A6FA3292249EF529A1E37D0FAA58BB7B5536ABB4A1E4F1E68
+// LINT_TAG ECEC6AFDDF644A4BA929DF16234D6555E6BF9223DA25914D25215CED1E9B7D2D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4239,49 +4239,84 @@ public class CommonCodeMaintService {
 
     public GtCommCodeReponseDTO saveOrUpdateProcedureCode(GtCommCodeRequestDTO req) throws Exception {
         GtCommCodeReponseDTO response = new GtCommCodeReponseDTO();
-        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
-        List<GtCommCode> gtCommCodeList = gtCommCodeDAO.duplicateProcedureCode(req.getCommRefNum(), businessUnits);
-        if(!gtCommCodeList.isEmpty() && req.isIsNew()) {
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            response.setMessage("DUPLICATE_PROCEDURE_CODE");
-        } else {
-            GtCommCode gtCommCode;
-            if(req.isIsNew()) {
-                gtCommCode = new GtCommCode(0, req.getCommRefNum(), req.getCommDesc(),
-                        req.getBusinessUnit(), req.getAppliesToCalibration(),
-                        req.getAppliesToPm(), req.getStatus());
-                gtCommCode.setDateRevised(dateUtils.getCurrentUTCDate());
-                gtCommCode.setRevisedBy(userInfo.getLoginId());
-                gtCommCodeDAO.saveOrUpdateProcedureCode(gtCommCode, req.isIsNew());
-            } else {
-                gtCommCode = gtCommCodeList.get(0);
-                gtCommCode.setCommDesc(req.getCommDesc());
-                gtCommCode.setAppliesToCalibration(req.getAppliesToCalibration());
-                gtCommCode.setAppliesToPm(req.getAppliesToPm());
-                gtCommCode.setDateRevised(dateUtils.getCurrentUTCDate());
-                gtCommCode.setRevisedBy(userInfo.getLoginId());
-                gtCommCodeDAO.saveOrUpdateProcedureCode(gtCommCode, req.isIsNew());
+        
+        if (req.isIsNew()) {
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
+                    GtCommCode.class,
+                    "commRefNum",
+                    req.getCommRefNum(),
+                    req.getBusinessUnit(),
+                    req.isIsNew(),
+                    false
+            );
+
+            if (duplicateMessage != null) {
+                response.setMessage(duplicateMessage);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
             }
-            response.setCommRefNum(gtCommCode.getCommRefNum());
-            response.setCommDesc(gtCommCode.getCommDesc());
-            response.setAppliesToCalibration(gtCommCode.getAppliesToCalibration());
-            response.setAppliesToPm(gtCommCode.getAppliesToPm());
-            response.setRevisedBy(gtCommCode.getRevisedBy());
-            response.setDateRevised(gtCommCode.getDateRevised());
-            response.setBusinessUnit(gtCommCode.getBusinessUnit());
         }
+
+        GtCommCode gtCommCode;
+        if (req.isIsNew()) {
+            gtCommCode = new GtCommCode(0, req.getCommRefNum(), req.getCommDesc(),
+                    req.getBusinessUnit(), req.getAppliesToCalibration(),
+                    req.getAppliesToPm(), req.getStatus());
+            gtCommCode.setDateRevised(dateUtils.getCurrentUTCDate());
+            gtCommCode.setRevisedBy(userInfo.getLoginId());
+            gtCommCodeDAO.saveOrUpdateProcedureCode(gtCommCode, req.isIsNew());
+        } else {
+            gtCommCode = codeMaintenanceUtilDAO.querySingleCode(
+                    GtCommCode.class,
+                    "commRefNum",
+                    req.getCommRefNum(),
+                    req.getBusinessUnit()
+            );
+            gtCommCode.setCommDesc(req.getCommDesc());
+            gtCommCode.setAppliesToCalibration(req.getAppliesToCalibration());
+            gtCommCode.setAppliesToPm(req.getAppliesToPm());
+            gtCommCode.setDateRevised(dateUtils.getCurrentUTCDate());
+            gtCommCode.setRevisedBy(userInfo.getLoginId());
+            gtCommCodeDAO.saveOrUpdateProcedureCode(gtCommCode, req.isIsNew());
+        }
+        response.setCommRefNum(gtCommCode.getCommRefNum());
+        response.setCommDesc(gtCommCode.getCommDesc());
+        response.setAppliesToCalibration(gtCommCode.getAppliesToCalibration());
+        response.setAppliesToPm(gtCommCode.getAppliesToPm());
+        response.setRevisedBy(gtCommCode.getRevisedBy());
+        response.setDateRevised(gtCommCode.getDateRevised());
+        response.setBusinessUnit(gtCommCode.getBusinessUnit());
+        
         return response;
     }
 
     public GtCommCodeReponseDTO deleteProcedureCode(GtCommCodeRequestDTO req) throws Exception {
         GtCommCodeReponseDTO response = new GtCommCodeReponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        GtCommCode gtCommCode = null;
-        if("I".equals(req.getStatus())) {
-            gtCommCode = gtCommCodeDAO.getProcedureCode(req.getCommRefNum(), "A", businessUnits);
-        } else if("A".equals(req.getStatus())) {
-            gtCommCode = gtCommCodeDAO.getProcedureCode(req.getCommRefNum(), "I", businessUnits);
+
+        if ("A".equals(req.getStatus())) {
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
+                    GtCommCode.class,
+                    "commRefNum",
+                    req.getCommRefNum(),
+                    req.getBusinessUnit(),
+                    false,
+                    true
+            );
+
+            if (duplicateMessage != null) {
+                response.setMessage(duplicateMessage);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
         }
+
+        GtCommCode gtCommCode = codeMaintenanceUtilDAO.querySingleCode(
+                GtCommCode.class,
+                "commRefNum",
+                req.getCommRefNum(),
+                req.getBusinessUnit()
+        );
+        
         if(gtCommCode != null) {
             gtCommCode.setDateRevised(dateUtils.getCurrentUTCDate());
             gtCommCode.setRevisedBy(userInfo.getLoginId());
