@@ -1,4 +1,4 @@
-// LINT_TAG 465579113D49349E34FCDF1AE398E77BFB09DFD2F3F5273E9812A46E4DDF5B84
+// LINT_TAG C5184CF5BCE0B94177AAA64442E6CAF518F14D4C3AC26ABA13660B7169DC519
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4607,7 +4607,7 @@ public class CommonCodeMaintService {
             gtFedSupplyCodeResponseDTO.setFedSupplyCodeDesc(fcc.getFedSupplyCodeDesc());
             gtFedSupplyCodeResponseDTO.setBusinessUnit(fcc.getBusinessUnit());
             gtFedSupplyCodeResponseDTO.setStatus(fcc.getRStatus());
-            GtFedSupplyCodeExt ext = gtFedSupplyCodeDAO.getFederalSupplyCodeExt(fcc.getFedSupplyCode(), businessUnits);
+            GtFedSupplyCodeExt ext = gtFedSupplyCodeDAO.getFederalSupplyCodeExt(fcc.getFedSupplyCode(), fcc.getBusinessUnit());
             if(ext != null){
                 gtFedSupplyCodeResponseDTO.setDateRevised(ext.getDateRevised());
                 gtFedSupplyCodeResponseDTO.setRevisedBy(ext.getRevisedBy());
@@ -4620,51 +4620,80 @@ public class CommonCodeMaintService {
 
     public GtFedSupplyCodeResponseDTO saveOrUpdateFederalSupplyCode(GtFedSupplyCodeRequestDTO req) throws Exception {
         GtFedSupplyCodeResponseDTO response = new GtFedSupplyCodeResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
-        List<GtFedSupplyCode> gtFedSupplyCodeList = gtFedSupplyCodeDAO.duplicateFederalSupplyCode(req.getFedSupplyCode(), businessUnits);
-        if(!gtFedSupplyCodeList.isEmpty() && req.isIsNew()) {
 
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            response.setMessage("DUPLICATE_FED_SUPPLY_CODE");
+        if (req.isIsNew()) {
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
+                    GtFedSupplyCode.class,
+                    "fedSupplyCode",
+                    req.getFedSupplyCode(),
+                    req.getBusinessUnit(),
+                    req.isIsNew(),
+                    false
+            );
 
-        } else {
-            GtFedSupplyCode gtFedSupplyCode;
-            if(req.isIsNew()) {
-                gtFedSupplyCode = new GtFedSupplyCode(0, req.getFedSupplyCode(), req.getFedSupplyCodeDesc(), req.getBusinessUnit(), req.getStatus());
-                gtFedSupplyCodeDAO.saveOrUpdateFederalSupplyCode(gtFedSupplyCode, req.isIsNew());
-            } else {
-                gtFedSupplyCode = gtFedSupplyCodeList.get(0);
-                gtFedSupplyCode.setFedSupplyCodeDesc(req.getFedSupplyCodeDesc());
-
-                gtFedSupplyCodeDAO.saveOrUpdateFederalSupplyCode(gtFedSupplyCode, req.isIsNew());
+            if (duplicateMessage != null) {
+                response.setMessage(duplicateMessage);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
             }
-            GtFedSupplyCodeExt ext = new GtFedSupplyCodeExt(req.getFedSupplyCode(), userInfo.getLoginId(), dateUtils.getCurrentUTCDate(), req.getBusinessUnit());
-            gtFedSupplyCodeDAO.saveOrUpdate(ext);
-            response.setDateRevised(ext.getDateRevised());
-            response.setRevisedBy(ext.getRevisedBy());
-            response.setFedSupplyCode(gtFedSupplyCode.getFedSupplyCode());
-            response.setFedSupplyCodeDesc(gtFedSupplyCode.getFedSupplyCodeDesc());
-            response.setBusinessUnit(gtFedSupplyCode.getBusinessUnit());
-             /* response.setRStatus(gtFedSupplyClass.getRStatus()); */
-
         }
+
+        GtFedSupplyCode gtFedSupplyCode;
+        if (req.isIsNew()) {
+            gtFedSupplyCode = new GtFedSupplyCode(0, req.getFedSupplyCode(), req.getFedSupplyCodeDesc(), req.getBusinessUnit(), req.getStatus());
+            gtFedSupplyCodeDAO.saveOrUpdateFederalSupplyCode(gtFedSupplyCode, req.isIsNew());
+        } else {
+            gtFedSupplyCode = codeMaintenanceUtilDAO.querySingleCode(
+                    GtFedSupplyCode.class,
+                    "fedSupplyCode",
+                    req.getFedSupplyCode(),
+                    req.getBusinessUnit()
+            );
+            gtFedSupplyCode.setFedSupplyCodeDesc(req.getFedSupplyCodeDesc());
+            gtFedSupplyCodeDAO.saveOrUpdateFederalSupplyCode(gtFedSupplyCode, req.isIsNew());
+        }
+        
+        GtFedSupplyCodeExt ext = new GtFedSupplyCodeExt(req.getFedSupplyCode(), userInfo.getLoginId(), dateUtils.getCurrentUTCDate(), req.getBusinessUnit());
+        gtFedSupplyCodeDAO.saveOrUpdate(ext);
+        response.setDateRevised(ext.getDateRevised());
+        response.setRevisedBy(ext.getRevisedBy());
+        response.setFedSupplyCode(gtFedSupplyCode.getFedSupplyCode());
+        response.setFedSupplyCodeDesc(gtFedSupplyCode.getFedSupplyCodeDesc());
+        response.setBusinessUnit(gtFedSupplyCode.getBusinessUnit());
+        /* response.setRStatus(gtFedSupplyClass.getRStatus()); */
         return response;
     }
 
     public GtFedSupplyCodeResponseDTO deleteFederalSupplyCode(GtFedSupplyCodeRequestDTO req) throws Exception {
         GtFedSupplyCodeResponseDTO response = new GtFedSupplyCodeResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        GtFedSupplyCode gtFedSupplyCode = null;
-        if("I".equals(req.getStatus())) {
-            gtFedSupplyCode = gtFedSupplyCodeDAO.getFederalSupplyCode(req.getFedSupplyCode(), "A", businessUnits);
-        } else if("A".equals(req.getStatus())) {
-            gtFedSupplyCode = gtFedSupplyCodeDAO.getFederalSupplyCode(req.getFedSupplyCode(), "I", businessUnits);
+
+        if ("A".equals(req.getStatus())) {
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
+                    GtFedSupplyCode.class,
+                    "fedSupplyCode",
+                    req.getFedSupplyCode(),
+                    req.getBusinessUnit(),
+                    false,
+                    true
+            );
+
+            if (duplicateMessage != null) {
+                response.setMessage(duplicateMessage);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
         }
+
+        GtFedSupplyCode gtFedSupplyCode = codeMaintenanceUtilDAO.querySingleCode(
+                GtFedSupplyCode.class,
+                "fedSupplyCode",
+                req.getFedSupplyCode(),
+                req.getBusinessUnit()
+        );
 
         if(gtFedSupplyCode != null) {
             gtFedSupplyCode.setRStatus(req.getStatus());
             gtFedSupplyCodeDAO.saveOrUpdateFederalSupplyCode(gtFedSupplyCode, req.isIsNew());
-
             GtFedSupplyCodeExt ext = new GtFedSupplyCodeExt(gtFedSupplyCode.getFedSupplyCode(), userInfo.getLoginId(), dateUtils.getCurrentUTCDate(), gtFedSupplyCode.getBusinessUnit());
             gtFedSupplyCodeDAO.saveOrUpdate(ext);
         }
