@@ -1,4 +1,4 @@
-// LINT_TAG FF6CB7D617D15B361073867C3DA0B2D617D861616D2365A97FBB20B2C81C9A8F
+// LINT_TAG 1171FFE54A322D3150A9CF238CBFDCE82446E58475A4B1034ED64CB25D02BFFE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -187,6 +187,7 @@ import java.lang.reflect.InvocationTargetException;
 import java.sql.Blob;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Comparator;
 import java.util.Date;
 import java.util.HashMap;
@@ -2877,8 +2878,7 @@ public class DMDocumentService {
         getNcRecordForDm(dmRecord);
         getCmRecordForDm(dmRecord);
         response.setDmRecord(dmRecord);
-        
-        List<DmAppr> approvals = dmApprDAO.getDmAppr(businessUnits, dmRecord.getDmsn());
+        List<DmAppr> approvals = dmApprDAO.getDmAppr(Arrays.asList(req.getRowBu()), dmRecord.getDmsn());
         List<DmChildDocsResponseDTO> childDocs = dmDocumentDAO.getDmChildDocsList(dmRecord.getDmsn(),
                 dmRecord.getBusinessUnit());
         List<DmCustomersDTO> customers = dmDocumentDAO.getDmCustomerList(dmRecord.getDmDocumentPk(),
