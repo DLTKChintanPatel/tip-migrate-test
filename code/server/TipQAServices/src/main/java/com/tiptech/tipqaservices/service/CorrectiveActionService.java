@@ -1,4 +1,4 @@
-// LINT_TAG D858BF5E59C6C44430C8425240C80E1294C1D30DE3482776FA4EFABA116E05F
+// LINT_TAG 5FF3C0EE2910B60F79FC134B182412CB121EB6A838ABFDCFFCD87E4F56D7B322
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -167,6 +167,7 @@ import com.tiptech.tipqadatamodel.dto.caPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.caSupplierRecoverySaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.dto.validationAssignToDataResponseDTO;
+import com.tiptech.tipqadatamodel.util.CodeMaintenanceUtilDAO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
@@ -244,7 +245,6 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.sql.SQLException;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -436,6 +436,9 @@ public class CorrectiveActionService extends BaseDAO {
 
     @Autowired
     private CodeMaintenanceUtilService codeMaintenanceUtilService;
+
+    @Autowired
+    private CodeMaintenanceUtilDAO codeMaintenanceUtilDAO;
     
     public List<PortalCorrectiveActionResponseDTO> getPortalCorrectiveActionRecords(PortalRequestDTO dto) throws Exception {
 //        String businessUnit = null, custNum = null, supplier = null, supplierSite = null, caWhoResp = null;
@@ -3348,7 +3351,7 @@ public class CorrectiveActionService extends BaseDAO {
         
         response.setSuccess(isSuccess);
         if (isSuccess) {
-            caHumanFactorCategory = caHumanFactorCategoryDAO.getCaHumanFactorCategory(request.getHumanFactorCategory(), Arrays.asList(request.getBusinessUnit()));
+            caHumanFactorCategory = codeMaintenanceUtilDAO.querySingleCode(CaHumanFactorCategory.class, "humanFactorCategory", request.getHumanFactorCategory(), request.getBusinessUnit());
             response.setPkValue(caHumanFactorCategory.getCaHumanFactorCategoryPk());
             response.setDateRevised(caHumanFactorCategory.getDateRevised());
             response.setRevisedBy(caHumanFactorCategory.getRevisedBy());
