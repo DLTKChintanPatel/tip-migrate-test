@@ -1,4 +1,4 @@
-// LINT_TAG 373E71FC4B6DBE93AE21391C99C62FDADFCE2569B0B1E81ED3CDFE9DDE60C6B2
+// LINT_TAG E2F4F092D41200401FD98B6E8B84EC554D93A8F34DB8D64BBD9A98DDA979CB2A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4221,6 +4221,17 @@ public class InterfaceToTipQaDataService {
                 if(AgentUtil.shouldForceStopAgent(agentInfo)) {
                     break;
                 }
+
+
+                if(!isNullorEmpty(stgSn.getLotCode())
+                        && !isNullorEmpty(stgSn.getWorkOrder())
+                        && EnumTypes.MRP_TYPE.DELTEK.getValue().equals(stgSn.getHostMrpType())) {
+                    gWorkOrderDAO.updateLotCodeValueForGWorkOrder(stgSn.getWorkOrder(), stgSn.getBusinessUnit(), stgSn.getLotCode());
+                    if(!isNull(stgWorkOrder)) {
+                        stgWorkOrder.setLotCode(stgSn.getLotCode());
+                    }
+                }
+
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Started Serial/Lot assignments: " + stgSn.getLoggableString(), logs);
                 SnProcRequestDTO snReqDto = getSnProcRequestDtoFromStgSn(stgSn, snSetup);
