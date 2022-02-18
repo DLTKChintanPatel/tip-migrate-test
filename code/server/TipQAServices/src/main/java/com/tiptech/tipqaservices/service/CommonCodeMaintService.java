@@ -1,4 +1,4 @@
-// LINT_TAG 8A531976ACF251739D566D614597F4DFD8F63D8213F5184B2E3B3BE38A531DBE
+// LINT_TAG BAA5CD73098A2CBED0C59A4C29B349488E79E0FDF18FD1C7E6F504F38AF9E35E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2171,15 +2171,15 @@ public class CommonCodeMaintService {
                 return response;
             }
         }
-            if(request.isTextUpdated() == true) {
-                request.getClosureRecord().setStandCloseMtsn(memoService.saveMemoHtml("NC", request.getClosureRecord().getBusinessUnit(), request.getMemoText(), 0L));
-            }
-            request.getClosureRecord().setLoginid(userInfo.getLoginId());
-            request.getClosureRecord().setNdate(dateUtils.getCurrentUTCDate());
-            Long uniquesn = standardClosureDAO.updateSaveStandardClosure(request.getClosureRecord(), request.isIsNew());
-           GStandardClosure  gStandardClosure = codeMaintenanceUtilDAO.querySingleCode (GStandardClosure.class,"uniquesn", uniquesn , request.getClosureRecord().getBusinessUnit());
-            response.setClosureRecord(gStandardClosure);
-            return response;
+        if(request.isTextUpdated() == true) {
+            request.getClosureRecord().setStandCloseMtsn(memoService.saveMemoHtml("NC", request.getClosureRecord().getBusinessUnit(), request.getMemoText(), 0L));
+        }
+        request.getClosureRecord().setLoginid(userInfo.getLoginId());
+        request.getClosureRecord().setNdate(dateUtils.getCurrentUTCDate());
+        Long uniquesn = standardClosureDAO.updateSaveStandardClosure(request.getClosureRecord(), request.isIsNew());
+        GStandardClosure  gStandardClosure = codeMaintenanceUtilDAO.querySingleCode (GStandardClosure.class,"uniquesn", uniquesn , request.getClosureRecord().getBusinessUnit());
+        response.setClosureRecord(gStandardClosure);
+        return response;
     }
 
     public StandardDispositionListResponseDTO getStandardDispositionList(StandardDispositionListRequestDTO request) throws Exception {
@@ -2265,10 +2265,8 @@ public class CommonCodeMaintService {
             request.getTaskRecord().setRevisedBy(userInfo.getLoginId());
             request.getTaskRecord().setDateRevised(dateUtils.getCurrentUTCDate());
             nonconformanceTaskDAO.updateSaveTaskCode(request.getTaskRecord(), request.isIsNew());
-            List<String> currentBU =  new ArrayList<String>();
-            currentBU.add(request.getBusinessUnit());
-            List<NcTaskCode> taskCodes = codeMaintenanceUtilDAO.queryCodeWithCompositeKeyField( NcTaskCode.class, "taskCode",request.getTaskRecord().getTaskCode(), currentBU );
-            response.setTaskRecord(taskCodes.get(0));
+            NcTaskCode taskCode = codeMaintenanceUtilDAO.querySingleCode( NcTaskCode.class, "taskCode",request.getTaskRecord().getTaskCode(), request.getBusinessUnit() );
+            response.setTaskRecord(taskCode);
         }
         return response;
     }
