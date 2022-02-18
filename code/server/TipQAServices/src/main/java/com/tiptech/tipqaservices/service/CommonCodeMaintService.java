@@ -1,4 +1,4 @@
-// LINT_TAG D01F39F0B35FC79F34696D9217A28E047AC25C025058F98E26D6CB0540581D3B
+// LINT_TAG 2BFFAF4C51E1F75389F70F1B1FABE3591D0FAA549EC085965D35D2C59279E93D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3427,64 +3427,95 @@ public class CommonCodeMaintService {
 
     public AssetStatusResponseDTO saveOrUpdateAssetStatusQueryScreen(AssetStatusRequestDTO req) throws Exception {
         AssetStatusResponseDTO response = new AssetStatusResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
-        List<GtStatus> gtStatusList = gtStatusDAO.duplicateAssetStatus(req.getGtStatusCode(), businessUnits);
-        if(!gtStatusList.isEmpty() && req.isIsNew()) {
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            response.setMessage("DUPLICATE_STATUS_CODE");
-        } else {
-            GtStatus gtStatus;
-            if(req.isIsNew()) {
-                gtStatus = new GtStatus();
-                copyProperties(req, gtStatus);
-                gtStatus.setRStatus("A");
-                gtStatus.setDateRevised(dateUtils.getCurrentUTCDate());
-                gtStatus.setRevisedBy(userInfo.getLoginId());
-                gtStatusDAO.saveOrUpdateAssetStatus(gtStatus, req.isIsNew());
 
-            } else {
-                gtStatus = gtStatusList.get(0);
-                gtStatus.setGtStatusCode(req.getGtStatusCode());
-                gtStatus.setStatusDesc(req.getStatusDesc());
-                gtStatus.setPreventModUsage(req.getPreventModUsage());
-                gtStatus.setPreventTransChkOut(req.getPreventTransChkOut());
-                gtStatus.setRecalcCalDueChkOutEmp(req.getRecalcCalDueChkOutEmp());
-                gtStatus.setRecalcCalDueChkOutSup(req.getRecalcCalDueChkOutSup());
-                gtStatus.setRecalcCalDueTransOut(req.getRecalcCalDueTransOut());
-                gtStatus.setPreventToolsFromReport(req.getPreventToolsFromReport());
-                gtStatus.setDateRevised(dateUtils.getCurrentUTCDate());
-                gtStatus.setRevisedBy(userInfo.getLoginId());
-                gtStatus.setPreventCalib(req.getPreventCalib());
-                gtStatusDAO.saveOrUpdateAssetStatus(gtStatus, req.isIsNew());
+        if (req.isIsNew()) {
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
+                    GtStatus.class,
+                    "gtStatusCode",
+                    req.getGtStatusCode(),
+                    req.getBusinessUnit(),
+                    req.isIsNew(),
+                    false
+            );
+
+            if (duplicateMessage != null) {
+                response.setMessage(duplicateMessage);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
             }
-            response.setGtStatusCode(gtStatus.getGtStatusCode());
-            response.setStatusDesc(gtStatus.getStatusDesc());
-            response.setPreventModUsage(gtStatus.getPreventModUsage());
-            response.setPreventTransChkOut(gtStatus.getPreventTransChkOut());
-            response.setRecalcCalDueChkOutEmp(gtStatus.getRecalcCalDueChkOutEmp());
-            response.setRecalcCalDueChkOutSup(gtStatus.getRecalcCalDueChkOutSup());
-            response.setRecalcCalDueTransOut(gtStatus.getRecalcCalDueTransOut());
-            response.setPreventToolsFromReport(gtStatus.getPreventToolsFromReport());
-            response.setStatus(gtStatus.getRStatus());
-            response.setBusinessUnit(gtStatus.getBusinessUnit());
-            response.setDateRevised(gtStatus.getDateRevised());
-            response.setPreventCalib(gtStatus.getPreventCalib());
-            response.setRevisedBy(gtStatus.getRevisedBy());
-
         }
+
+        GtStatus gtStatus;
+        if(req.isIsNew()) {
+            gtStatus = new GtStatus();
+            copyProperties(req, gtStatus);
+            gtStatus.setRStatus("A");
+            gtStatus.setDateRevised(dateUtils.getCurrentUTCDate());
+            gtStatus.setRevisedBy(userInfo.getLoginId());
+            gtStatusDAO.saveOrUpdateAssetStatus(gtStatus, req.isIsNew());
+
+        } else {
+            gtStatus = codeMaintenanceUtilDAO.querySingleCode(
+                    GtStatus.class,
+                    "gtStatusCode",
+                    req.getGtStatusCode(),
+                    req.getBusinessUnit()
+            );
+            gtStatus.setGtStatusCode(req.getGtStatusCode());
+            gtStatus.setStatusDesc(req.getStatusDesc());
+            gtStatus.setPreventModUsage(req.getPreventModUsage());
+            gtStatus.setPreventTransChkOut(req.getPreventTransChkOut());
+            gtStatus.setRecalcCalDueChkOutEmp(req.getRecalcCalDueChkOutEmp());
+            gtStatus.setRecalcCalDueChkOutSup(req.getRecalcCalDueChkOutSup());
+            gtStatus.setRecalcCalDueTransOut(req.getRecalcCalDueTransOut());
+            gtStatus.setPreventToolsFromReport(req.getPreventToolsFromReport());
+            gtStatus.setDateRevised(dateUtils.getCurrentUTCDate());
+            gtStatus.setRevisedBy(userInfo.getLoginId());
+            gtStatus.setPreventCalib(req.getPreventCalib());
+            gtStatusDAO.saveOrUpdateAssetStatus(gtStatus, req.isIsNew());
+        }
+        response.setGtStatusCode(gtStatus.getGtStatusCode());
+        response.setStatusDesc(gtStatus.getStatusDesc());
+        response.setPreventModUsage(gtStatus.getPreventModUsage());
+        response.setPreventTransChkOut(gtStatus.getPreventTransChkOut());
+        response.setRecalcCalDueChkOutEmp(gtStatus.getRecalcCalDueChkOutEmp());
+        response.setRecalcCalDueChkOutSup(gtStatus.getRecalcCalDueChkOutSup());
+        response.setRecalcCalDueTransOut(gtStatus.getRecalcCalDueTransOut());
+        response.setPreventToolsFromReport(gtStatus.getPreventToolsFromReport());
+        response.setStatus(gtStatus.getRStatus());
+        response.setBusinessUnit(gtStatus.getBusinessUnit());
+        response.setDateRevised(gtStatus.getDateRevised());
+        response.setPreventCalib(gtStatus.getPreventCalib());
+        response.setRevisedBy(gtStatus.getRevisedBy());
         return response;
     }
 
     public AssetStatusResponseDTO deleteAssetStatusQueryScreen(AssetStatusRequestDTO req) throws Exception {
         AssetStatusResponseDTO response = new AssetStatusResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        GtStatus gtStatus = null;
+        
+        if ("A".equals(req.getStatus())) {
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
+                    GtStatus.class,
+                    "gtStatusCode",
+                    req.getGtStatusCode(),
+                    req.getBusinessUnit(),
+                    false,
+                    true
+            );
 
-        if("I".equals(req.getStatus())) {
-            gtStatus = gtStatusDAO.getAssetStatus(req.getGtStatusCode(), "A", businessUnits);
-        } else if("A".equals(req.getStatus())) {
-            gtStatus = gtStatusDAO.getAssetStatus(req.getGtStatusCode(), "I", businessUnits);
+            if (duplicateMessage != null) {
+                response.setMessage(duplicateMessage);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
         }
+        
+        GtStatus gtStatus = codeMaintenanceUtilDAO.querySingleCode(
+                GtStatus.class,
+                "gtStatusCode",
+                req.getGtStatusCode(),
+                req.getBusinessUnit()
+        );
 
         if(gtStatus != null) {
             gtStatus.setDateRevised(dateUtils.getCurrentUTCDate());
