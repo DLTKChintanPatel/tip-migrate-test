@@ -1,4 +1,4 @@
-// LINT_TAG C5184CF5BCE0B94177AAA64442E6CAF518F14D4C3AC26ABA13660B7169DC519
+// LINT_TAG D01F39F0B35FC79F34696D9217A28E047AC25C025058F98E26D6CB0540581D3B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4727,45 +4727,79 @@ public class CommonCodeMaintService {
 
     public GtIndustrialSecClassResponseDTO saveOrUpdateIndustrialSecurityClassification(GtIndustrialSecClassRequestDTO req) throws Exception {
         GtIndustrialSecClassResponseDTO response = new GtIndustrialSecClassResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
-        List<GtIndustrialSecClass> gtIndustrialSecClassList = gtIndustrialSecClassDAO.duplicateIndustrialSecurityClassification(req.getIndustrialSecClass(), businessUnits);
-        if(!gtIndustrialSecClassList.isEmpty() && req.isIsNew()) {
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            response.setMessage("DUPLICATE_INDUSTRIAL_SECURITY_CLASS_CODE");
-        } else {
-            GtIndustrialSecClass gtIndustrialSecClass;
-            if(req.isIsNew()) {
-                gtIndustrialSecClass = new GtIndustrialSecClass(0, req.getIndustrialSecClass(), req.getIndustrialSecClassDesc(), req.getBusinessUnit(), req.getStatus());
-                gtIndustrialSecClass.setDateRevised(dateUtils.getCurrentUTCDate());
-                gtIndustrialSecClass.setRevisedBy(userInfo.getLoginId());
-                gtIndustrialSecClassDAO.saveOrUpdateIndustrialSecurityClassification(gtIndustrialSecClass, req.isIsNew());
-            } else {
-                gtIndustrialSecClass = gtIndustrialSecClassList.get(0);
-                gtIndustrialSecClass.setIndustrialSecClassDesc(req.getIndustrialSecClassDesc());
-                gtIndustrialSecClass.setDateRevised(dateUtils.getCurrentUTCDate());
-                gtIndustrialSecClass.setRevisedBy(userInfo.getLoginId());
-                gtIndustrialSecClassDAO.saveOrUpdateIndustrialSecurityClassification(gtIndustrialSecClass, req.isIsNew());
+        
+        if (req.isIsNew()) {
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
+                    GtIndustrialSecClass.class,
+                    "industrialSecClass",
+                    req.getIndustrialSecClass(),
+                    req.getBusinessUnit(),
+                    req.isIsNew(),
+                    false
+            );
+
+            if (duplicateMessage != null) {
+                response.setMessage(duplicateMessage);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
             }
-            response.setIndustrialSecClass(gtIndustrialSecClass.getIndustrialSecClass());
-            response.setIndustrialSecClassDesc(gtIndustrialSecClass.getIndustrialSecClassDesc());
-            response.setBusinessUnit(gtIndustrialSecClass.getBusinessUnit());
-            response.setStatus(gtIndustrialSecClass.getRStatus());
-            response.setDateRevised(gtIndustrialSecClass.getDateRevised());
-            response.setRevisedBy(gtIndustrialSecClass.getRevisedBy());
         }
+        
+        GtIndustrialSecClass gtIndustrialSecClass;
+        if(req.isIsNew()) {
+            gtIndustrialSecClass = new GtIndustrialSecClass(0, req.getIndustrialSecClass(), req.getIndustrialSecClassDesc(), req.getBusinessUnit(), req.getStatus());
+            gtIndustrialSecClass.setDateRevised(dateUtils.getCurrentUTCDate());
+            gtIndustrialSecClass.setRevisedBy(userInfo.getLoginId());
+            gtIndustrialSecClassDAO.saveOrUpdateIndustrialSecurityClassification(gtIndustrialSecClass, req.isIsNew());
+        } else {
+            gtIndustrialSecClass = codeMaintenanceUtilDAO.querySingleCode(
+                    GtIndustrialSecClass.class,
+                    "industrialSecClass",
+                    req.getIndustrialSecClass(),
+                    req.getBusinessUnit()
+            );
+            gtIndustrialSecClass.setIndustrialSecClassDesc(req.getIndustrialSecClassDesc());
+            gtIndustrialSecClass.setDateRevised(dateUtils.getCurrentUTCDate());
+            gtIndustrialSecClass.setRevisedBy(userInfo.getLoginId());
+            gtIndustrialSecClassDAO.saveOrUpdateIndustrialSecurityClassification(gtIndustrialSecClass, req.isIsNew());
+        }
+        response.setIndustrialSecClass(gtIndustrialSecClass.getIndustrialSecClass());
+        response.setIndustrialSecClassDesc(gtIndustrialSecClass.getIndustrialSecClassDesc());
+        response.setBusinessUnit(gtIndustrialSecClass.getBusinessUnit());
+        response.setStatus(gtIndustrialSecClass.getRStatus());
+        response.setDateRevised(gtIndustrialSecClass.getDateRevised());
+        response.setRevisedBy(gtIndustrialSecClass.getRevisedBy());
+        
         return response;
     }
 
     public GtIndustrialSecClassResponseDTO deleteIndustrialSecurityClassification(GtIndustrialSecClassRequestDTO req) throws Exception {
         GtIndustrialSecClassResponseDTO response = new GtIndustrialSecClassResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        GtIndustrialSecClass gtIndustrialSecClass = null;
-        if("I".equals(req.getStatus())) {
-            gtIndustrialSecClass = gtIndustrialSecClassDAO.getIndustrialSecurityClassification(req.getIndustrialSecClass(), "A", businessUnits);
-        } else if("A".equals(req.getStatus())) {
-            gtIndustrialSecClass = gtIndustrialSecClassDAO.getIndustrialSecurityClassification(req.getIndustrialSecClass(), "I", businessUnits);
+
+        if ("A".equals(req.getStatus())) {
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
+                    GtIndustrialSecClass.class,
+                    "industrialSecClass",
+                    req.getIndustrialSecClass(),
+                    req.getBusinessUnit(),
+                    false,
+                    true
+            );
+
+            if (duplicateMessage != null) {
+                response.setMessage(duplicateMessage);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
         }
 
+        GtIndustrialSecClass gtIndustrialSecClass = codeMaintenanceUtilDAO.querySingleCode(
+                GtIndustrialSecClass.class,
+                "industrialSecClass",
+                req.getIndustrialSecClass(),
+                req.getBusinessUnit()
+        );
+        
         if(gtIndustrialSecClass != null) {
             gtIndustrialSecClass.setDateRevised(dateUtils.getCurrentUTCDate());
             gtIndustrialSecClass.setRevisedBy(userInfo.getLoginId());
