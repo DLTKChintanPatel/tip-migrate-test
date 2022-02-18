@@ -1,4 +1,4 @@
-// LINT_TAG 36B29EA0AC59E0EEA5B746A88E895F06043EE12BCAAB37D2D9B49C13D4E954DD
+// LINT_TAG 465579113D49349E34FCDF1AE398E77BFB09DFD2F3F5273E9812A46E4DDF5B84
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4509,45 +4509,78 @@ public class CommonCodeMaintService {
 
     public GtFedSupplyClassResponseDTO saveOrUpdateFederalSupplyClassification(GtFedSupplyClassRequestDTO req) throws Exception {
         GtFedSupplyClassResponseDTO response = new GtFedSupplyClassResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
-        List<GtFedSupplyClass> gtFedSupplyClassList = gtFedSupplyClassDAO.duplicateFederalSupplyClassification(req.getFedSupplyClass(), businessUnits);
-        if(!gtFedSupplyClassList.isEmpty() && req.isIsNew()) {
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            response.setMessage("DUPLICATE_FED_SUPPLY_CLASS_CODE");
-        } else {
-            GtFedSupplyClass gtFedSupplyClass;
-            if(req.isIsNew()) {
-                gtFedSupplyClass = new GtFedSupplyClass(0, req.getFedSupplyClass(), req.getFedSupplyClassDesc(), req.getBusinessUnit(), req.getStatus());
-                gtFedSupplyClass.setDateRevised(dateUtils.getCurrentUTCDate());
-                gtFedSupplyClass.setRevisedBy(userInfo.getLoginId());
-                gtFedSupplyClassDAO.saveOrUpdateFederalSupplyClassification(gtFedSupplyClass, req.isIsNew());
-            } else {
-                gtFedSupplyClass = gtFedSupplyClassList.get(0);
-                gtFedSupplyClass.setFedSupplyClassDesc(req.getFedSupplyClassDesc());
-                gtFedSupplyClass.setDateRevised(dateUtils.getCurrentUTCDate());
-                gtFedSupplyClass.setRevisedBy(userInfo.getLoginId());
-                gtFedSupplyClassDAO.saveOrUpdateFederalSupplyClassification(gtFedSupplyClass, req.isIsNew());
-            }
-            response.setFedSupplyClass(gtFedSupplyClass.getFedSupplyClass());
-            response.setFedSupplyClassDesc(gtFedSupplyClass.getFedSupplyClassDesc());
-            response.setBusinessUnit(gtFedSupplyClass.getBusinessUnit());
-            response.setStatus(gtFedSupplyClass.getRStatus());
-            response.setRevisedBy(gtFedSupplyClass.getRevisedBy());
-            response.setDateRevised(gtFedSupplyClass.getDateRevised());
+        
+        if (req.isIsNew()) {
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
+                    GtFedSupplyClass.class,
+                    "fedSupplyClass",
+                    req.getFedSupplyClass(),
+                    req.getBusinessUnit(),
+                    req.isIsNew(),
+                    false
+            );
 
+            if (duplicateMessage != null) {
+                response.setMessage(duplicateMessage);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
         }
+
+        GtFedSupplyClass gtFedSupplyClass;
+        if (req.isIsNew()) {
+            gtFedSupplyClass = new GtFedSupplyClass(0, req.getFedSupplyClass(), req.getFedSupplyClassDesc(), req.getBusinessUnit(), req.getStatus());
+            gtFedSupplyClass.setDateRevised(dateUtils.getCurrentUTCDate());
+            gtFedSupplyClass.setRevisedBy(userInfo.getLoginId());
+            gtFedSupplyClassDAO.saveOrUpdateFederalSupplyClassification(gtFedSupplyClass, req.isIsNew());
+        } else {
+            gtFedSupplyClass = codeMaintenanceUtilDAO.querySingleCode(
+                    GtFedSupplyClass.class,
+                    "fedSupplyClass",
+                    req.getFedSupplyClass(),
+                    req.getBusinessUnit()  
+            );
+            gtFedSupplyClass.setFedSupplyClassDesc(req.getFedSupplyClassDesc());
+            gtFedSupplyClass.setDateRevised(dateUtils.getCurrentUTCDate());
+            gtFedSupplyClass.setRevisedBy(userInfo.getLoginId());
+            gtFedSupplyClassDAO.saveOrUpdateFederalSupplyClassification(gtFedSupplyClass, req.isIsNew());
+        }
+        response.setFedSupplyClass(gtFedSupplyClass.getFedSupplyClass());
+        response.setFedSupplyClassDesc(gtFedSupplyClass.getFedSupplyClassDesc());
+        response.setBusinessUnit(gtFedSupplyClass.getBusinessUnit());
+        response.setStatus(gtFedSupplyClass.getRStatus());
+        response.setRevisedBy(gtFedSupplyClass.getRevisedBy());
+        response.setDateRevised(gtFedSupplyClass.getDateRevised());
+        
         return response;
     }
 
     public GtFedSupplyClassResponseDTO deleteFederalSupplyClassification(GtFedSupplyClassRequestDTO req) throws Exception {
         GtFedSupplyClassResponseDTO response = new GtFedSupplyClassResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        GtFedSupplyClass gtFedSupplyClass = null;
-        if("I".equals(req.getStatus())) {
-            gtFedSupplyClass = gtFedSupplyClassDAO.getFederalSupplyClassification(req.getFedSupplyClass(), "A", businessUnits);
-        } else if("A".equals(req.getStatus())) {
-            gtFedSupplyClass = gtFedSupplyClassDAO.getFederalSupplyClassification(req.getFedSupplyClass(), "I", businessUnits);
+        
+        if ("A".equals(req.getStatus())) {
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
+                    GtFedSupplyClass.class,
+                    "fedSupplyClass",
+                    req.getFedSupplyClass(),
+                    req.getBusinessUnit(),
+                    false,
+                    true
+            );
+
+            if (duplicateMessage != null) {
+                response.setMessage(duplicateMessage);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
         }
+        
+        GtFedSupplyClass gtFedSupplyClass = codeMaintenanceUtilDAO.querySingleCode(
+                GtFedSupplyClass.class,
+                "fedSupplyClass",
+                req.getFedSupplyClass(),
+                req.getBusinessUnit()
+        );
 
         if(gtFedSupplyClass != null) {
             gtFedSupplyClass.setDateRevised(dateUtils.getCurrentUTCDate());
