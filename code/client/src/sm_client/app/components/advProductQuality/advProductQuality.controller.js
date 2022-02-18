@@ -1,4 +1,4 @@
-// LINT_TAG D068D292199542EA688161A256AE3AA21DC8E1D981F43A4FA243AE8BD3013572
+// LINT_TAG C653F96633BCCDC1311461BBF3E25F8B9C14B2DB8BE169F4E0672DDFF0219A90
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -41,6 +41,7 @@ class AdvProductQualityController extends ComponentController {
         this.apqProcessReportTypeList = null;
         this.domain.allAttachmentBarSettings = [];
         let self = this;
+        this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation(self);
 
         $scope.$on( this.BROADCAST_MESSAGES.APQ_RECORD_CHANGED, () => {
             self.updateTaskPlanData();
@@ -546,7 +547,10 @@ class AdvProductQualityController extends ComponentController {
         let params = {
             "apqsn":                  this.domain.getApqRecord().apqsn,
             "allowSubscribeOwnLogin": this.domain.apqPwadmin.allowSubscribeOwnLogin,
-            "allowSubscribeAllLogin": this.domain.apqPwadmin.allowSubscribeAllLogin
+            "allowSubscribeAllLogin": this.domain.apqPwadmin.allowSubscribeAllLogin,
+            "supplier":               this.domain.getApqRecord().apqSupplier,
+            "siteCode":               this.domain.getApqRecord().siteCode,
+            "supplierRestricted":     this.domain.supplierRestrictionObj.supplierRestricted
         };
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             openApqSubscriptionPrompt(params);
@@ -1336,7 +1340,8 @@ class AdvProductQualityController extends ComponentController {
                     this.handleProcessValidationErrors(data.message);
                 } else if (data.approvalOrLoginIdRequired) {
                     this.nextTaskAfterApprovalGroupFindFormClickOk = "PROCESS";
-                    openPersonApprovalGroupModal(this, "SINGLE_LOGIN_OR_APPROVAL_GROUP", false, false);
+                    let supplierRestObj = self.getRestrictSupplierParamInfoObj(this, this.domain.getApqRecord().apqSupplier, this.domain.getApqRecord().siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
+                    openPersonApprovalGroupModal( this, "SINGLE_LOGIN_OR_APPROVAL_GROUP", false, false, supplierRestObj);
                 } else if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {

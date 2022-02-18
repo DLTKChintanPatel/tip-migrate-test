@@ -1,4 +1,4 @@
-// LINT_TAG F6D2619E43C63688D205E1B90738C86E2A031221C8BA1DDC15E1C9C449F0F212
+// LINT_TAG 3432286C3D9ADA624DEBAB7C125EEC9B8E9FDD818AB0528A1B54AD285C491F60
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -100,6 +100,7 @@ class NonconformanceController extends ComponentController {
         this.domain.userHasViewAccessNcType = this.getUserHasViewAccess(this);
         this.domain.relatedNcTypeAllowsEdit = this.getNcTypeAllowEdit(this);
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation(this);
 
         // this.setReassignButton();
         this.splitGridContainer = 'splitGridContainer';
@@ -2833,7 +2834,8 @@ class NonconformanceController extends ComponentController {
             setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                 this.loginIdRowIndex = rowIndex;
                 angular.element('#loginIdQuery').modal('show');
-                openLoginIdFindForm(this);
+                let supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.domain.ncData.ncSupplier, this.domain.ncData.siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
+                openLoginIdFindForm(this, false, supplierRestObj);
             }, 0);
         }
     }

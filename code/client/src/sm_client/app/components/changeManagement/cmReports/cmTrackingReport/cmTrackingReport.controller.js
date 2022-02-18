@@ -1,4 +1,4 @@
-// LINT_TAG 6F0DD04C80F6C1CF60573BFA7AD03900E755AC470A3B80EBD4F393F7B26460B
+// LINT_TAG 61DFD4A6861826C110F94F2706C37CE389A3EED5ABC827EFFBA36C86EBC649E6
 'use strict';
 import $log from 'hlog';
 
@@ -142,11 +142,12 @@ class CmTrackingReportController extends CmReportsController {
 
         let params = {
             ...this.record,
-            "cmStatusList": status,
-            "cmTypeList":   this.record.cmTypes,
-            "poLine":       this.record.poLine ? this.record.poLine : null,
-            "groupBy":      this.record.groupBy,
-            "businessUnit": this.userData.businessUnit,
+            "cmStatusList":        status,
+            "cmTypeList":          this.record.cmTypes,
+            "poLine":              this.record.poLine ? this.record.poLine : null,
+            "groupBy":             this.record.groupBy,
+            "businessUnit":        this.userData.businessUnit,
+            "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
         };
 
         dateFields.forEach(fieldName => {

@@ -1,4 +1,4 @@
-// LINT_TAG B3D12BE39562A5361F9389989F0D2F9A036B98770C268C78E4DB9C1881D6E42D
+// LINT_TAG 1E85C394E30A503E0549D2273BF7A8C6801369E3509DA29414679DE03559C5DD
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -48,6 +48,7 @@ class ChangeManagementController extends ComponentController {
         // this.cmTypeToCmProcessReportList = null;
         // this.cmProcessReportTypeList = null;
         this.domain.allAttachmentBarSettings = [];
+        this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation(this);
     }
 
     isComingFromDifferentScreen() {
@@ -501,7 +502,10 @@ class ChangeManagementController extends ComponentController {
         let params = {
             "cmsn":                   this.domain.getCmRecord().cmsn,
             "allowSubscribeOwnLogin": this.domain.cmPwadmin.allowSubscribeOwnLogin,
-            "allowSubscribeAllLogin": this.domain.cmPwadmin.allowSubscribeAllLogin
+            "allowSubscribeAllLogin": this.domain.cmPwadmin.allowSubscribeAllLogin,
+            "supplier":               this.domain.getCmRecord().cmSupplier,
+            "siteCode":               this.domain.getCmRecord().siteCode,
+            "supplierRestricted":     this.domain.supplierRestrictionObj.supplierRestricted
         };
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             openCmSubscriptionPrompt(params);
@@ -1334,7 +1338,8 @@ class ChangeManagementController extends ComponentController {
                     this.handleProcessValidationErrors(data.message);
                 } else if (data.approvalOrLoginIdRequired) {
                     this.nextTaskAfterApprovalGroupFindFormClickOk = "PROCESS";
-                    openPersonApprovalGroupModal(this, "SINGLE_LOGIN_OR_APPROVAL_GROUP", false, false);
+                    let supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.domain.getCmRecord().cmSupplier, this.domain.getCmRecord().siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
+                    openPersonApprovalGroupModal( this, "SINGLE_LOGIN_OR_APPROVAL_GROUP", false, false, supplierRestObj);
                 } else if (data.message) {
                     let message = data.message;
                     if (data.message == "THE_CM_TYPE_REQUIRES_THAT_ALL_LINKED_CA_BE_CLOSED_PRIOR_TO_CLOSING_CM_RECORD") {

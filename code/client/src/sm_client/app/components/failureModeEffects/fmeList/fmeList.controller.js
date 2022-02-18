@@ -1,4 +1,4 @@
-// LINT_TAG 23A2C1F5675F777CF12B402A7D61909BD8F3F42E963A376E8EC82932213FA182
+// LINT_TAG A64C9AF385C5356774179F887B428EFE016C611E312D817A79777D20A2074DE7
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
@@ -230,6 +230,7 @@ class FmeListController extends FailureModeEffectsController {
     loadFmeList (params) {
         this.domain.currentFmeRecordIndex = 0;
         this.domain.query = params;
+        params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
         this.dataService.queryFmeList( params )
             .then( data => {
                 $log.info( 'loadFmeList Received: ', data );

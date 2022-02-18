@@ -1,4 +1,4 @@
-// LINT_TAG BFEAF65623D850B242792BC24B3436C162486FF76C80D5B7D57D3F2C876343F3
+// LINT_TAG E0B315A69989F941DE49D397EEDCCA9F6372DEAE0294A0C4114600E3F03708D9
 'use strict';
 import $log from 'hlog';
 import CaVoidController from '../caVoid.controller';
@@ -247,6 +247,7 @@ class CaVoidQueryController extends CaVoidController {
             angular.element('#warningMessCaVoidQuery').modal('show');
             return;
         }
+        params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
 
         var self = this;
         this.caVoidQueryService.runQuery(params).then(data => {

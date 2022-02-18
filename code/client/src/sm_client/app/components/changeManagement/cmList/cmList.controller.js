@@ -1,4 +1,4 @@
-// LINT_TAG 9D5C0B205FA296141E8EB430C87328FC4E29A50522FC91ADF4D0FAFBE60381D6
+// LINT_TAG 362E7BEAD475274B4027D121A9707B78F90DB2FE8485758448A4709C434D7823
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -299,6 +299,7 @@ class CmListController extends ChangeManagementController {
         this.domain.currentCmRecordIndex = 0;
         this.domain.query = params;
         params.showDetail = this.queryArg.addCol.showDetail.val;
+        params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
         this.cmListService.queryCmList(params).then(data => {
             $log.info('loadCmList Received: ', data);
             if (data.message) {

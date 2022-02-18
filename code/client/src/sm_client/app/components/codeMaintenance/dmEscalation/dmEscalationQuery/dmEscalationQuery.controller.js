@@ -1,4 +1,4 @@
-// LINT_TAG 5852ABE00E24EA60D7B1418EC4D10B6EF7EED56659A4121E6D7CA8529B1A7E7B
+// LINT_TAG FE20A9C1880EFE914DF1D5E875CEE4E1137F67257F3A316913939B915B960DB8
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -37,12 +37,13 @@ class dmEscalationQueryController extends dmEscalationController {
                 this.dataService.addMRUEntry('dmNumberMRU', this.domain.queryData.dmsn);
             }
             let params = {
-                "dmTypeCode":      this.domain.queryData.dmTypeCode ? this.domain.queryData.dmTypeCode : null,
-                "dmsn":            this.domain.queryData.dmsn ? this.domain.queryData.dmsn : null,
-                "nextEscDateFrom": nextEscDateFrom,
-                "nextEscDateTo":   nextEscDateTo,
-                "businessUnit":    this.userData.businessUnit,
-                "dmStatusList":    this.domain.queryData.selectedStatus,
+                "dmTypeCode":          this.domain.queryData.dmTypeCode ? this.domain.queryData.dmTypeCode : null,
+                "dmsn":                this.domain.queryData.dmsn ? this.domain.queryData.dmsn : null,
+                "nextEscDateFrom":     nextEscDateFrom,
+                "nextEscDateTo":       nextEscDateTo,
+                "businessUnit":        this.userData.businessUnit,
+                "dmStatusList":        this.domain.queryData.selectedStatus,
+                "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
             };
             this.dataService.getDmEscalationList(params)
                 .then(data => {

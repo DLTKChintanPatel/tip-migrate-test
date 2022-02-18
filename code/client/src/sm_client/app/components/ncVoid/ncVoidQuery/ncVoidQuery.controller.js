@@ -1,4 +1,4 @@
-// LINT_TAG 37310481CB73DE782CE953E459352DBBFC2F4ECFF5E30326CD62C5307E1E7789
+// LINT_TAG A27A0207820F4FAB1BBA985840205B04020DBE28E5A0757A0BE1BF63DE1AFEEE
 'use strict';
 import $log from 'hlog';
 import NcVoidController from '../ncVoid.controller';
@@ -264,6 +264,7 @@ class NcVoidQueryController extends NcVoidController {
             angular.element('#warningMessNcVoidQuery').modal('show');
             return;
         }
+        params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
 
         var self = this;
         this.ncVoidQueryService.runQuery(params).then(data => {

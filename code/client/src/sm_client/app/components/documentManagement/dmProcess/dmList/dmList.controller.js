@@ -1,4 +1,4 @@
-// LINT_TAG 899172B29FC8B539BD48AA3533FCC5981EAFCB670EB2DD2787960A07A4C93
+// LINT_TAG 534EFE73D035FC36694F2A3DACC01C5BF1B84E6A746100E3DEBCC4E7F582E351
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -119,7 +119,7 @@ class dmListController extends dmProcessController {
         gridConfig.editing = {
             "mode": 'row'
         };
-        
+
         gridConfig.scrolling = {
             "mode": 'virtual'
         };
@@ -313,6 +313,7 @@ class dmListController extends dmProcessController {
         }
         this.domain.lastQuery = params;
         var self = this;
+        params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
         //params = {}; //TODO - Remove
         if (params) {
             $log.info(`queryDmDocument start: ${new Date().getTime() - this.domain.startMs}`);

@@ -1,4 +1,4 @@
-// LINT_TAG 2CB6B2902892FC98E14DAE4B4B1AB9879671B324C97B12965E58FFB6674E58C
+// LINT_TAG D3C0A28E432D1E3BD6BE43A8C6914FC38B0E4F298F9E7938EC05CA81D73C5C59
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskManagement.controller';
@@ -212,11 +212,24 @@ class RskIdentificationController extends RiskManagementController {
         if (!uiElement) {
             return;
         }
-        uiElement.isReadOnly = this.isTrueValue(readOnlyValue);
+        uiElement.isReadOnly = this.isTrueValue(readOnlyValue) || this.readOnlyBasedOnSupplier(element);
         uiElement.validationType = validateValue;
         uiElement.isRequired = (validateValue == 'V' || this.isTrueValue(isRequired) || this.isTrueValue(forceRequired));
         uiElement.isLocked = this.isTrueValue(readOnlyValue);
         uiElement.forceRequired = this.isTrueValue(forceRequired);
+    }
+
+    readOnlyBasedOnSupplier(element) {
+        if (!this.domain.supplierRestrictionObj.supplierRestricted) {
+            return false;
+        }
+        let supplierFieldId = [ "rskSupplier" ];
+        let disableWhenSupRestricted = [ "siteCode", "rskContract", "rskProject", "customerNumber" ];
+        if ((supplierFieldId.includes(element) && !this.domain.supplierRestrictionObj.hasMultipleSupplier)
+            || disableWhenSupRestricted.includes(element) ) {
+            return true;
+        }
+        return false;
     }
 
     uiConfigSetup() {
@@ -488,15 +501,15 @@ class RskIdentificationController extends RiskManagementController {
         if (this.rskRecord) {
             this.rskRecord.supplierList = [];
             this.rskRecord.siteCodeList = [];
-            if (this.userData.suppliers) {
+            if (this.userData.suppliers ) {
                 this.rskRecord.supplierList = lodash.cloneDeep(this.userData.suppliers);
                 if (supplierIsReadOnly) {
                     //Auto select the supplier if there is only one to select and then lock the field
-                    if (this.rskRecord.supplierList.length == 1 && !this.rskRecord.caSupplier) {
+                    if (this.rskRecord.supplierList.length == 1 && this.isNullOrEmptyZeroAsNotNull(this.rskRecord.rskSupplier)) {
                         this.rskRecord.rskSupplier = this.rskRecord.supplierList[0];
                         this.lookUpUIElementById.rskSupplier.isReadOnly = true;
-                    } else if (this.rskRecord.supplierList.indexOf(this.userData.restrictSupplier) > -1) {
-                        this.rskRecord.ncSupplier = this.userData.restrictSupplier;
+                    } else if (this.rskRecord.supplierList.indexOf(this.userData.restrictSupplier) > -1 && this.isNullOrEmptyZeroAsNotNull(this.rskRecord.rskSupplier)) {
+                        this.rskRecord.rskSupplier = this.userData.restrictSupplier;
                     }
                 }
             }
@@ -511,7 +524,7 @@ class RskIdentificationController extends RiskManagementController {
 
     updateSiteCode(siteCodeReadOnly) {
         if (this.rskRecord) {
-            if (this.userData.restrictSupplier) {
+            if (this.userData.restrictSupplier && this.isNullOrEmptyZeroAsNotNull(this.rskRecord.siteCode)) {
                 this.rskRecord.siteCodeList = [];
                 let rskSupplier = this.rskRecord.rskSupplier;
                 this.rskRecord.siteCodeList = angular.copy(this.userData.supplierSiteCodeMap[rskSupplier]);
