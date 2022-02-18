@@ -4819,6 +4819,10 @@ class DataService {
         return this.doPut('tc/getConfigurationPartRev', params);
     }
 
+    getConfigurationForNonTraceableIP(params) {
+        return this.doPut('tc/getConfigurationForNonTraceableIP', params);
+    }
+
     getTraceableBOMLower(params) {
         return this.doPut('tc/getTraceableBOMLower', params);
     }
