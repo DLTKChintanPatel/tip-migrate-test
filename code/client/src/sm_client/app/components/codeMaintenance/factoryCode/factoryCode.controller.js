@@ -1,4 +1,4 @@
-// LINT_TAG D89E6BD00D94FBB78C7EC3275D48E5E8231C40BD52A5E305473638969E678302
+// LINT_TAG 4878202B051C8DDE77A1D34DB9DFC55DA1E26517C406FE6ADF0FB003458E1CA1
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -51,16 +51,19 @@ class FactoryCodeController extends CodeMaintenanceController {
 
     saveData(record) {
         let params = {
-            "isNew":         this.domain.newRecord,
-            "factoryRecord": record,
-            "businessUnit":  this.userData.businessUnit
+            "isNew":          this.domain.newRecord,
+            "factoryRecord":  record,
+            "businessUnit":   this.userData.businessUnit,
+            "isReactivating": false
         };
 
         this.saveUpdateFactoryCode( params )
             .then( data => {
                 $log.info( 'saveUpdateFactoryCode: ', data );
                 if ( data.message ) {
+                    //DUPLICATE_RECORD_IN_OTHER_BU
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].FACTORY_CODE);
                     this.segmentScope.$emit("SET_WARNING_MESS", warningMessage);
                     angular.element('#warningMessFactoryCode').modal('show');
                 } else {
@@ -111,9 +114,10 @@ class FactoryCodeController extends CodeMaintenanceController {
 
     deleteSegment() {
         let params = {
-            "isNew":         false,
-            "factoryRecord": this.domain.currentSelectedRecord,
-            "businessUnit":  this.userData.businessUnit
+            "isNew":          false,
+            "factoryRecord":  this.domain.currentSelectedRecord,
+            "businessUnit":   this.userData.businessUnit,
+            "isReactivating": false
         };
         params.factoryRecord.RStatus = "I";
 
@@ -121,7 +125,10 @@ class FactoryCodeController extends CodeMaintenanceController {
             .then( data => {
                 $log.info( 'saveUpdateFactoryCode: ', data );
                 if ( data.message ) {
+                    //DUPLICATE_RECORD_IN_OTHER_BU
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].FACTORY_CODE);
+                    this.segmentScope.$emit("SET_WARNING_MESS", this.warningMessage);
                     angular.element('#warningMessFactoryCode').modal('show');
                 } else {
                     this.removeFromGrid();
@@ -136,9 +143,10 @@ class FactoryCodeController extends CodeMaintenanceController {
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params = {
-                        "isNew":         false,
-                        "factoryRecord": this.domain.currentSelectedRecord,
-                        "businessUnit":  this.userData.businessUnit
+                        "isNew":          false,
+                        "factoryRecord":  this.domain.currentSelectedRecord,
+                        "businessUnit":   this.userData.businessUnit,
+                        "isReactivating": true
                     };
                     params.factoryRecord.RStatus = "A";
 
@@ -146,7 +154,11 @@ class FactoryCodeController extends CodeMaintenanceController {
                         .then( data => {
                             $log.info( 'saveUpdateFactoryCode: ', data );
                             if ( data.message ) {
+                                params.factoryRecord.RStatus = "I";
+                                //DUPLICATE_RECORD_IN_OTHER_BU
                                 this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].FACTORY_CODE);
+                                this.segmentScope.$emit("SET_WARNING_MESS", this.warningMessage);
                                 angular.element('#warningMessFactoryCode').modal('show');
                             } else {
                                 this.removeFromGrid();

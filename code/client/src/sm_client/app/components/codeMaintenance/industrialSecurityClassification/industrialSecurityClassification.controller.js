@@ -1,4 +1,4 @@
-// LINT_TAG B420031E4D7F377129A40F471F3BDA63885995F6D715EED54B795615E312C9B3
+// LINT_TAG FB6C762420CB21B6E4E629278927D8316C02641BAF86012E232BC1B6938AFE20
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -60,8 +60,10 @@ class IndustrialSecurityClassificationController extends CodeMaintenanceControll
             .then( data => {
                 $log.info( 'saveUpdateIndustrialSecurityClassification: ', data );
                 if ( data.message ) {
+                    //DUPLICATE_RECORD_IN_OTHER_BU
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessIndustrialSecurityClassificationFormView').modal('show');
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].INDUSTRIAL_SECURITY_CLASSIFICATION);
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if ( this.domain.newRecord == true ) {
                         //this.domain.originalGridData.push(data.assetRecord);
@@ -123,8 +125,10 @@ class IndustrialSecurityClassificationController extends CodeMaintenanceControll
             .then( data => {
                 $log.info('deleteIndustrialSecurityClassification: ', data);
                 if ( data.message ) {
+                    //DUPLICATE_RECORD_IN_OTHER_BU
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessIndustrialSecurityClassificationFormView').modal('show');
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].INDUSTRIAL_SECURITY_CLASSIFICATION);
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.removeRecordFromGridList();
                 }
@@ -143,8 +147,10 @@ class IndustrialSecurityClassificationController extends CodeMaintenanceControll
             .then( data => {
                 $log.info('deleteIndustrialSecurityClassification: ', data);
                 if (data.message) {
+                    //DUPLICATE_RECORD_IN_OTHER_BU
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessIndustrialSecurityClassification').modal('show');
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].INDUSTRIAL_SECURITY_CLASSIFICATION);
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.removeRecordFromGridList();
                 }

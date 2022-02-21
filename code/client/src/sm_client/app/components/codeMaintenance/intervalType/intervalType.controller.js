@@ -1,4 +1,4 @@
-// LINT_TAG C60E85D10DB39921DC048196E5828945B3DAE35BF64D32FD89A23EDE2B1C397E
+// LINT_TAG D85AF96ADBA68DE26407716953481E2ADD4CC579ACE5F181B6B87CFAA645768E
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -63,8 +63,10 @@ class IntervalTypeController extends CodeMaintenanceController {
             .then( data => {
                 $log.info( 'saveUpdateIntervalType: ', data );
                 if ( data.message ) {
+                    //DUPLICATE_RECORD_IN_OTHER_BU
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessIntervalTypeFormView').modal('show');
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].INTERVAL_TYPE);
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if ( this.domain.newRecord == true ) {
                         this.domain.originalGridData.push(data);
@@ -133,8 +135,10 @@ class IntervalTypeController extends CodeMaintenanceController {
             .then( data => {
                 $log.info('deleteIntervalType: ', data);
                 if ( data.message ) {
+                    //DUPLICATE_RECORD_IN_OTHER_BU
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessIntervalTypeFormView').modal('show');
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].INTERVAL_TYPE);
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.removeRecordFromGridList();
                 }
@@ -155,8 +159,10 @@ class IntervalTypeController extends CodeMaintenanceController {
             .then( data => {
                 $log.info('deleteIntervalType: ', data);
                 if (data.message) {
+                    //DUPLICATE_RECORD_IN_OTHER_BU
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessIntervalType').modal('show');
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].INTERVAL_TYPE);
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.removeRecordFromGridList();
                 }

@@ -1,4 +1,4 @@
-// LINT_TAG D25966067862E549637B534277A2CE16F6D3EFEF854CF46776611420FF491CEC
+// LINT_TAG 1103D02AD93C15716A7329673C35B4DE7F60E23C7B2A3F9AED6E8CCE0066BF51
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -113,7 +113,9 @@ class MachineCodeController extends CodeMaintenanceController {
 
         this.machineCodeService.deleteOrReactivateSpcMachine(params).then(data => {
             if (data.message) {
-                let warningMessage = data.message;
+                //DUPLICATE_RECORD_IN_OTHER_BU
+                let warningMessage = this.vari[0][data.message];
+                warningMessage = warningMessage.replace("%1%", this.vari[0].MACHINE_CODE);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromGrid();

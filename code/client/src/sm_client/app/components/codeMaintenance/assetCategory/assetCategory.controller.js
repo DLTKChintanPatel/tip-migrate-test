@@ -1,4 +1,4 @@
-// LINT_TAG A90AF6C170563D3F88669A211B180355C21B552E17587C6F30A7CB0A03EEBA5A
+// LINT_TAG A66F57B8C48176B078D9B01C8E01500C8AD1B6F960AE2FEB39E9023213C293A9
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -62,8 +62,10 @@ class AssetCategoryController extends CodeMaintenanceController {
             .then(data => {
                 $log.info('saveUpdateAssetCategory: ', data);
                 if (data.message) {
+                    //DUPLICATE_RECORD_IN_OTHER_BU
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessAssetCategoryFormView').modal('show');
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].ASSET_CATEGORY);
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let assetCategory = data;
                     assetCategory.dateRevised = this.frmtDateToDate(assetCategory.dateRevised);
@@ -124,8 +126,10 @@ class AssetCategoryController extends CodeMaintenanceController {
             .then(data => {
                 $log.info('deleteAssetCategory: ', data);
                 if (data.message) {
+                    //DUPLICATE_RECORD_IN_OTHER_BU
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessAssetCategoryFormView').modal('show');
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].ASSET_CATEGORY);
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.removeFromGrid();
                 }
@@ -144,8 +148,10 @@ class AssetCategoryController extends CodeMaintenanceController {
             .then(data => {
                 $log.info('deleteAssetCategory: ', data);
                 if (data.message) {
+                    //DUPLICATE_RECORD_IN_OTHER_BU
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessAssetCategory').modal('show');
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].ASSET_CATEGORY);
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.removeFromGrid();
                 }

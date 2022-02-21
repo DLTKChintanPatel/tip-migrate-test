@@ -1,4 +1,4 @@
-// LINT_TAG C46A078F576981A649E7A1593BD555EA174D131200DC6B8DFE7F478EF910F5B4
+// LINT_TAG 637EC995ACBC1DF5C04476B829729A995AD0DE8ED731DA6B13FB066CB70C33F4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -103,7 +103,10 @@ class PlanningApprovalTypeController extends ComponentController {
                     this.planningApprovalTypeService
                         .deleteOrReactivateApprovalType(params).then(response2 => {
                             if (response2.message) {
-                                this.messageDialogBoxService.show(response2.message,
+                                //DUPLICATE_RECORD_IN_OTHER_BU
+                                let warningMessage = this.vari[0][response2.message];
+                                warningMessage = warningMessage.replace("%1%", this.vari[0].PLANNING_APPROVAL_TYPE);
+                                this.messageDialogBoxService.show(warningMessage,
                                     this.enums.MESSAGE_DIALOG_BOX.OK);
                             } else {
                                 this.domain.recordDeleted();

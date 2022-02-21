@@ -1,4 +1,4 @@
-// LINT_TAG E624EEC12577DED8C2DAD21AB442A25CFEBAFD0CEE332B78C93C7AE691059DFC
+// LINT_TAG D7610D7935DB3F3FFC5F3F39C9048DE30329547592F7B2B87CA1C8BA1C5A3396
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -53,7 +53,8 @@ class WorkCenterController extends CodeMaintenanceController {
         let params = {
             "isNew":        this.domain.newRecord,
             "workRecord":   record,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit,
+            "reactivating": false
         };
 
         if (this.domain.newRecord && record.workCenter) {
@@ -64,13 +65,11 @@ class WorkCenterController extends CodeMaintenanceController {
             .then( data => {
                 $log.info( 'saveUpdateWorkCenter: ', data );
                 if ( data.data.message ) {
-                    if ( data.data.message == "DUPLICATE_WORK_CENTER" ) {
-                        this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].DUPLICATE_WORK_CENTER);
-                        angular.element('#warningMess').modal('show');
-                    } else {
-                        this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
-                        angular.element('#warningMess').modal('show');
-                    }
+                    //DUPLICATE_RECORD_IN_OTHER_BU
+                    let warningMessage = this.vari[0][data.data.message];
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].WORK_CENTER);
+                    this.segmentScope.$emit("SET_WARNING_MESS", warningMessage);
+                    angular.element('#warningMess').modal('show');
                 } else {
                     let workRecord = data.data.workRecord;
                     if (this.domain.newRecord) {
@@ -126,7 +125,8 @@ class WorkCenterController extends CodeMaintenanceController {
         let params = {
             "isNew":        false,
             "workRecord":   this.domain.currentSelectedRecord,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit,
+            "reactivating": false
         };
         params.workRecord.RStatus = "I";
 
@@ -134,7 +134,10 @@ class WorkCenterController extends CodeMaintenanceController {
             .then( data => {
                 $log.info( 'saveUpdateWorkCenter: ', data );
                 if ( data.data.message ) {
-                    this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
+                    //DUPLICATE_RECORD_IN_OTHER_BU
+                    let warningMessage = this.vari[0][data.data.message];
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].WORK_CENTER);
+                    this.segmentScope.$emit("SET_WARNING_MESS", warningMessage);
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.removeFromGrid();
@@ -157,7 +160,8 @@ class WorkCenterController extends CodeMaintenanceController {
         let params = {
             "isNew":        false,
             "workRecord":   this.domain.currentSelectedRecord,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit,
+            "reactivating": true
         };
         params.workRecord.RStatus = "A";
 
@@ -165,7 +169,11 @@ class WorkCenterController extends CodeMaintenanceController {
             .then( data => {
                 $log.info( 'saveUpdateWorkCenter: ', data );
                 if ( data.data.message ) {
-                    this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
+                    this.domain.currentSelectedRecord.RStatus = "I";
+                    //DUPLICATE_RECORD_IN_OTHER_BU
+                    let warningMessage = this.vari[0][data.data.message];
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].WORK_CENTER);
+                    this.segmentScope.$emit("SET_WARNING_MESS", warningMessage);
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.removeFromGrid();

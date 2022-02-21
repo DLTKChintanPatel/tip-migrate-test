@@ -1,4 +1,4 @@
-// LINT_TAG 81B43BFDC03A0DE6071398FEC010520BCE0340B990E92A6A64DA5D8FA5CB1335
+// LINT_TAG C37E53A064252E2952BA7094A4BBE3D7F62C8A86301F1111041D48D710FD8F10
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -125,14 +125,19 @@ class EndUsePartModelController extends ComponentController {
 
                 "rstatus": reactivate ? 'A' : 'I',
             },
-            "isNew":        false,
-            "businessUnit": this.userData.businessUnit,
+            "isNew":          false,
+            "businessUnit":   this.userData.businessUnit,
+            "isReactivating": reactivate == true
         };
 
         this.endUsePartModelService.saveOrUpdateRecord(params).then(data => {
             if (data.message) {
+                domain.currentSelectedRecord.rstatus = reactivate ? "I" : "A";
+                //DUPLICATE_RECORD_IN_OTHER_BU
                 let message = data.message;
                 this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].END_USE_PART_MODEL);
+                this.segmentScope.$emit("SET_WARNING_MESS", this.warningMessage);
                 angular.element('#warningEndUsePartModel').modal('show');
             } else {
                 this.removeFromGrid();

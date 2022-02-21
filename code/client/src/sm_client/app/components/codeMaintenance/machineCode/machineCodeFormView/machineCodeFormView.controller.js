@@ -1,4 +1,4 @@
-// LINT_TAG C46723B09627222F74A21685F09BF79890572CD8C76AA620D84E1B2D770642F4
+// LINT_TAG 21F75F901AB51B82B32CFEACB1FB8F571E410D21C1F4204BA15D082B44C8C94B
 'use strict';
 import $log from 'hlog';
 import MachineCodeController from '../machineCode.controller';
@@ -24,12 +24,12 @@ class MachineCodeFormViewController extends MachineCodeController {
                 this.changeRecordTo(this.domain.currentSelectedRecord);
             }
         });
-        
+
         $scope.$on('SAVE_MACHINE_CODE_CHANGES', (event) => {
             this.saveData();
         });
     }
-    
+
     getNewMachineCodeRecord() {
         return {
             "businessUnit": this.userData.businessUnit
@@ -71,7 +71,9 @@ class MachineCodeFormViewController extends MachineCodeController {
 
         this.machineCodeFormViewService.saveOrUpdateSpcMachine(params).then(data => {
             if (data.message) {
+                //DUPLICATE_RECORD_IN_OTHER_BU
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                warningMessage = warningMessage.replace("%1%", this.vari[0].MACHINE_CODE);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (data.spcMachine) {
                 this.domain.currentSelectedRecord = data.spcMachine;

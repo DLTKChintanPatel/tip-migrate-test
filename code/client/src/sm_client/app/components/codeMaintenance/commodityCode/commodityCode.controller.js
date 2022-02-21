@@ -1,4 +1,4 @@
-// LINT_TAG 15C50C45280D283ADAC1A24B56F9F2A32F929129C5E321E937F7FFCACA8C1FE9
+// LINT_TAG EEA715B0A623B5D7280C7882C65A917F07A9F4501377BD1552DBEE809186A5DD
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -128,6 +128,7 @@ class CommodityCodeController extends CodeMaintenanceController {
                     let originalGridIndex = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
                     if (originalGridIndex != -1) {
                         this.domain.originalGridData.splice(originalGridIndex, 1);
+                        this.domain.commodityCodeListGridResult.splice(originalGridIndex, 1);
                     }
                     if (this.domain.originalGridData.length > 0) {
                         if (this.domain.currentRecordIndex == 0) {
