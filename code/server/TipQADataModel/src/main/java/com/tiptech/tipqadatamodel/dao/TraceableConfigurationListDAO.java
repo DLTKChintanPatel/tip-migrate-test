@@ -1,4 +1,4 @@
-// LINT_TAG 17FA1EEFBD85F3C41075E2276C8F9AA33ECA8AE50F5B78F587BF7240A1CFA313
+// LINT_TAG 853D0AC756A6C9D7BF783D8366CF41492E18CAA1C927A313A13E0669381C6A12
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -485,6 +485,24 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         }
         return response;
     }
+
+    public SnUpperLevelDTO getTraceableConfigurationByReceiverNumber(String ulReceiverNumber, String businessUnit, List<String> businessUnitList) throws Exception{
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(this.getSnUpperLevelQuery());
+        sql.append(" AND SN_UPPER_LEVEL.UL_RECEIVER_NUMBER = :ulReceiverNumber ");
+        sql.append(" AND SN_UPPER_LEVEL.R_STATUS = 'A' ");
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("ulReceiverNumber", ulReceiverNumber);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameterList("businessUnitList", businessUnitList);
+        Object[] queryResponse = (Object[]) query.uniqueResult();
+        SnUpperLevelDTO response = null;
+        if(queryResponse != null){
+            response = new SnUpperLevelDTO(queryResponse);
+        }
+        return response;
+    }
     
     public SnUpperLevelDTO getTraceableConfigurationBySerialNumberAndPartNumber(String ulSerialNumber, String ulPartNumber, String businessUnit, List<String> businessUnitList) throws Exception{
         StringBuilder sql = new StringBuilder(2048);
@@ -749,6 +767,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
             snUpperLevel.setWorkOrder(!isNullorEmpty(requestDTO.getWorkOrder()) ? requestDTO.getWorkOrder() : substWO);
             snUpperLevel.setUlPartNumber(requestDTO.getPartNumber());
             snUpperLevel.setUlPartRev(requestDTO.getPartRevision());
+            snUpperLevel.setUlReceiverNumber(requestDTO.getReceiverNum());
             snUpperLevel.setUlQuantity(requestDTO.getQuantity());
             snUpperLevel.setUlQuantity(requestDTO.getQuantity());
             snUpperLevel.setUlLotCode(requestDTO.getLotCode());
@@ -898,6 +917,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         }
         snUpperLevel.setUlSerialNumber(serialNumber);
         snUpperLevel.setUlQuantity(request.getQuantity());
+        snUpperLevel.setUlReceiverNumber(request.getReceiverNum());
         snUpperLevel.setUlLotCode(request.getLotCode());
         snUpperLevel.setUlDateCode(request.getDateCode());
         snUpperLevel.setUlHeatCode(request.getHeatCode());
