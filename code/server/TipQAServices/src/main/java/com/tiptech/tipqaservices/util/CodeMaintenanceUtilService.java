@@ -1,4 +1,4 @@
-// LINT_TAG 8B502722A386543A922C1974A4231F18342BE58E928049A11913B4EB3CA7E121
+// LINT_TAG 93910020C00E296A6188ED154C248609761A0BA2693AE90EC75D1E2BA16A788D
 package com.tiptech.tipqaservices.util;
 
 import com.tiptech.tipqadatamodel.util.CodeMaintenanceUtilDAO;
@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 
 import java.lang.reflect.Field;
 import java.util.List;
+import java.util.Map;
 
 @Service(value = "CodeMaintenanceUtilService")
 @Scope("singleton")
@@ -32,6 +33,22 @@ public class CodeMaintenanceUtilService {
         
         List<String> businessUnits = getBusinessUnits(requestBusinessUnit);
         List<T> items = codeMaintenanceUtilDAO.queryCode(domain, propertyName, propertyValue, businessUnits);
+
+        return checkIsDuplicate(domain, items, requestBusinessUnit, isNewRecord, isReactivating);
+    }
+
+    /**
+     * Before call this util method, we need to make sure that the 
+     *      provided domain class contains the property 'RStatus' and 'businessUnit' with exact spelling
+     *      'RStatus' or 'businessUnit' is not under <composite-id> in the <hibernate-mapping> file
+     *
+     * @return If duplicate found returns the message-code else null
+     */
+    public <T> String isDuplicateCodeFoundWithMultipleProperty(Class<T> domain, Map<String, String> propertyPair, String requestBusinessUnit,
+                                                               Boolean isNewRecord, Boolean isReactivating) throws Exception {
+
+        List<String> businessUnits = getBusinessUnits(requestBusinessUnit);
+        List<T> items = codeMaintenanceUtilDAO.queryWithMultipleProperty(domain, propertyPair, businessUnits);
 
         return checkIsDuplicate(domain, items, requestBusinessUnit, isNewRecord, isReactivating);
     }

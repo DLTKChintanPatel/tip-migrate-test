@@ -1,4 +1,4 @@
-// LINT_TAG BAA5CD73098A2CBED0C59A4C29B349488E79E0FDF18FD1C7E6F504F38AF9E35E
+// LINT_TAG EEADFED53434FC9D3617E7BD33CFE279B1D2C67377D17D13D5F1C83BBF2FB31C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4017,52 +4017,73 @@ public class CommonCodeMaintService {
 
     public GtLocationResponseDTO saveOrUpdateStockRoomLocation(GtLocationRequestDTO req) throws Exception {
         GtLocationResponseDTO response = new GtLocationResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
-        List<GtLocation> gtLocationList = gtLocationDAO.duplicateStockRoomLocation(req.getLocation(), businessUnits, req.getGtype(), req.getStockRoom());
-        if(!gtLocationList.isEmpty() && req.isIsNew()) {
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            response.setMessage("DUPLICATE_STOCK_ROOM_LOCATION_CODE");
-        } else {
-            GtLocation gtLocation;
-            if(req.isIsNew()) {
-                gtLocation = new GtLocation();
-                BeanUtils.copyProperties(req, gtLocation);
-                gtLocation.setRStatus(req.getStatus());
-                gtLocation.setDateRevised(dateUtils.getCurrentUTCDate());
-                gtLocation.setRevisedBy(userInfo.getLoginId());
-                gtLocationDAO.saveOrUpdateStockRoomLocation(gtLocation, req.isIsNew());
-            } else {
-                gtLocation = gtLocationList.get(0);
-                GtLocation gtLocationFromDb = gtLocationDAO.getStockRoomLocation(req.getGtLocationPk());
-                if( !isNull(gtLocation) && (!gtLocationFromDb.getStockRoom().equals(gtLocation.getStockRoom())
-                        || !gtLocationFromDb.getGtype().equals(gtLocation.getGtype()))
-                        && gtLocationFromDb.getGtLocationPk() != gtLocation.getGtLocationPk()){
-                        response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-                        response.setMessage("DUPLICATE_STOCK_ROOM_LOCATION_CODE");
-                        return response;
-                }
-                String[] ignoreProps = {"gtLocationPk"};
-                BeanUtils.copyProperties(req, gtLocation, ignoreProps);
-                gtLocation.setRStatus(req.getStatus());
-                gtLocation.setDateRevised(dateUtils.getCurrentUTCDate());
-                gtLocation.setRevisedBy(userInfo.getLoginId());
-                gtLocationDAO.saveOrUpdateStockRoomLocation(gtLocation, req.isIsNew());
-            }
-            BeanUtils.copyProperties(gtLocation, response);
-            response.setStatus(gtLocation.getRStatus());
+        Map<String, String> propertyMap  = new HashMap<String, String>();
+        propertyMap.put("location", req.getLocation());
+        propertyMap.put("gtype", req.getGtype());
+        propertyMap.put("stockRoom", req.getStockRoom());
+
+        String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFoundWithMultipleProperty(
+                GtLocation.class,
+                propertyMap,
+                req.getBusinessUnit(),
+                true,
+                false
+        );
+
+        if (duplicateMessage != null) {
+            response.setMessage(duplicateMessage);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
         }
+
+        GtLocation gtLocation;
+        if (req.isIsNew()) {
+            gtLocation = new GtLocation();
+            BeanUtils.copyProperties(req, gtLocation);
+            gtLocation.setRStatus(req.getStatus());
+            gtLocation.setDateRevised(dateUtils.getCurrentUTCDate());
+            gtLocation.setRevisedBy(userInfo.getLoginId());
+            gtLocationDAO.saveOrUpdateStockRoomLocation(gtLocation, req.isIsNew());
+        } else {
+            gtLocation= gtLocationDAO.getStockRoomLocation(req.getGtLocationPk());
+            String[] ignoreProps = {"gtLocationPk"};
+            BeanUtils.copyProperties(req, gtLocation, ignoreProps);
+            gtLocation.setRStatus(req.getStatus());
+            gtLocation.setDateRevised(dateUtils.getCurrentUTCDate());
+            gtLocation.setRevisedBy(userInfo.getLoginId());
+            gtLocationDAO.saveOrUpdateStockRoomLocation(gtLocation, req.isIsNew());
+        }
+        BeanUtils.copyProperties(gtLocation, response);
+        response.setStatus(gtLocation.getRStatus());
+        
         return response;
     }
 
     public GtLocationResponseDTO deleteStockRoomLocation(GtLocationRequestDTO req) throws Exception {
         GtLocationResponseDTO response = new GtLocationResponseDTO();
-        GtLocation gtLocation = null;
-        if("I".equals(req.getStatus())) {
-            gtLocation = gtLocationDAO.getStockRoomLocation(req, "A");
-        } else if("A".equals(req.getStatus())) {
-            gtLocation = gtLocationDAO.getStockRoomLocation(req, "I");
-        }
 
+        if ("A".equals(req.getStatus())) {
+            Map<String, String> propertyMap  = new HashMap<String, String>();
+            propertyMap.put("location", req.getLocation());
+            propertyMap.put("gtype", req.getGtype());
+            propertyMap.put("stockRoom", req.getStockRoom());
+            
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFoundWithMultipleProperty(
+                    GtLocation.class,
+                    propertyMap,
+                    req.getBusinessUnit(),
+                    false,
+                    true
+            );
+
+            if (duplicateMessage != null) {
+                response.setMessage(duplicateMessage);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
+        }
+        
+        GtLocation gtLocation = gtLocationDAO.getStockRoomLocation(req.getGtLocationPk());
         if(gtLocation != null) {
             gtLocation.setDateRevised(dateUtils.getCurrentUTCDate());
             gtLocation.setRevisedBy(userInfo.getLoginId());

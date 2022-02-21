@@ -1,4 +1,4 @@
-// LINT_TAG ACDC4F78E768DF4CF8D6EAB3994EBCDF23A2D3223BC04B3C3AFDDA2F26CFB95E
+// LINT_TAG B2A39B61968BB0C47D761839590439F44A0FB694A8A1E7BAC031DDB42C0A9D1E
 package com.tiptech.tipqadatamodel.util;
 
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
@@ -12,6 +12,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 @Repository(value = "CodeMaintenanceUtilDAO")
 @Transactional
@@ -52,5 +53,16 @@ public class CodeMaintenanceUtilDAO extends BaseDAO {
         cr.add(Restrictions.eq(propertyName, propertyValue));
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         return cr.list();
+    }
+    
+    public <T> List<T> queryWithMultipleProperty(Class<T> domain, Map<String, String> propertyPair, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        for (Map.Entry propertyValue : propertyPair.entrySet()) {
+            conditions.add(new QueryCondition(ConditionType.EQ, (String) propertyValue.getKey(), propertyValue.getValue()));
+        }
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        
+        List<T> result = queryList(domain, conditions);
+        return result;
     }
 }
