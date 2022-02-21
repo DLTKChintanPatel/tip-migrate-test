@@ -1,4 +1,4 @@
-// LINT_TAG F46C5201BA07A8B35F529FF68F08B892560052239EF85C5A3402DC59CF520A4F
+// LINT_TAG F01C14A7B7E1CA5900B75A6281AEF6A47B7F51FE63D6877F4D8497DF2646B7F4
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -1773,6 +1773,18 @@ class TcDetailController extends TraceableConfigurationController {
                     "workOrder":    this.stateParams.workOrder,
                     "partNumber":   this.stateParams.partNumber,
                     "businessUnit": this.userData.businessUnit
+                };
+                let self = this;
+                return this.getTcDetailData( params ).then( message => {
+                    if ( message ) {
+                        self.warningMessage = self.vari[0][message] ? self.vari[0][message] : message;
+                        angular.element( '#warningMessageTcDetail' ).modal( 'show' );
+                    }
+                } );
+            } else if ( this.stateParams && this.stateParams.receiverNumber ) {
+                let params = {
+                    "receiverNumber": this.stateParams.receiverNumber,
+                    "businessUnit":   this.userData.businessUnit
                 };
                 let self = this;
                 return this.getTcDetailData( params ).then( message => {
