@@ -1,4 +1,4 @@
-// LINT_TAG 8159AA593E232B1E383FF984F4531D1534F942661B9E47906C02EB44AC8C8794
+// LINT_TAG 62203D173E72729D89CC25AF2A1BAB56CB6D5901A19CFE5074252ADC67FE5512
 'use strict';
 import $log from 'hlog';
 import TitleOccupationController from '../titleOccupation.controller';
@@ -147,13 +147,10 @@ class TitleOccupationDetailsController extends TitleOccupationController {
                 "reactivate":         false
             };
             this.titleOccupationDetailsService.saveOrUpdateTitleOccupationData(params).then(data => {
-                if (data.message.includes("DUPLICATE")) {
+                if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);
                     //DUPLICATE_RECORD_IN_OTHER_BU
                     warningMessage = warningMessage.replace("%1%", this.vari[0].TITLE_OCCUPATION);
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else if (data.message) {
-                    let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.isDataModified = false;

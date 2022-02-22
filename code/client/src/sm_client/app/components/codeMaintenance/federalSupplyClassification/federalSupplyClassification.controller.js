@@ -1,4 +1,4 @@
-// LINT_TAG E3E62779984D5DAAB70F6D320A18C9A83428417BD4AEC2417CE6200EBA799EC9
+// LINT_TAG 798FC8E925ED052F807AF54B15F52E9FD6A83E6F615322D6ED0EAD2393EA0748
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -49,7 +49,6 @@ class FederalSupplyClassificationController extends CodeMaintenanceController {
     }
 
     saveData(record) {
-        let self = this;
         let params = {
             "isNew":              this.domain.newRecord,
             //federalSupplyClassificationRecord: record,
