@@ -1,4 +1,4 @@
-// LINT_TAG 2DF4BF8627DA5BBC5FF6B0FEBDBCE520E039A7AD02B23247B3809631F38367DA
+// LINT_TAG D0DFDCC844BE8C0CC3D529D5E9291E284787BD34546057CE692C9E6894AD0090
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1519,8 +1519,8 @@ public class NonconformanceController {
         return response;
     }
     
-    @RequestMapping(value = "/nc/dailyActivityLog", consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
-    public ResponseEntity<byte[]> downloadDailyActivityReport(@ModelAttribute NCDailyActivityLogRequestDTO req) {
+    @RequestMapping(value = "/nc/dailyActivityLog", method = RequestMethod.PUT)
+    public ResponseEntity<byte[]> downloadDailyActivityReport(@RequestBody NCDailyActivityLogRequestDTO req) {
         ResponseEntity<byte[]> response = null;
         try {
             if (req.getDateFrom() != null && req.getDateTo() != null) {
@@ -1636,8 +1636,8 @@ public class NonconformanceController {
         return response;
     }
     
-    @RequestMapping(value = "/nc/pareto", consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
-    public ResponseEntity<byte[]> downloadParetoReport(@ModelAttribute NcParetoRequestDTO req) {
+    @RequestMapping(value = "/nc/pareto", method = RequestMethod.PUT)
+    public ResponseEntity<byte[]> downloadParetoReport(@RequestBody NcParetoRequestDTO req) {
         ResponseEntity<byte[]> response = null;
         try {
             if (req != null && req.validate()) {

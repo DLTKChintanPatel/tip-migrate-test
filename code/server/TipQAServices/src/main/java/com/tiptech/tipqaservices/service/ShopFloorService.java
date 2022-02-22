@@ -1,4 +1,4 @@
-// LINT_TAG A5C1690A3754885B11AAA42555B15E43D535FD77FCDEFE40404198296E6F24BB
+// LINT_TAG 195D703291892D955EEBABC9392F8DB9543F9D9AD31C17CFFBE2F34FDD84BA94
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3298,6 +3298,7 @@ public class ShopFloorService {
         Integer dcnt = 0;
         
         GSetup gSetup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+        boolean isSupplierRestricted = utilService.isSupplierRestricted();
         int maxCnt = (int) gSetup.getMaxRecordCount();
 
         String customer = userInfo.getRestrictCustomer();
@@ -3538,7 +3539,7 @@ public class ShopFloorService {
             criteria.add("G_WORK_ORDERS.PLAN_REVISION = '" + req.getPlanRevision() + "'");
         }
 
-        List<SFEWorkOrderDTO> temp = shopFloorDAO.findWorkOrderList( bu, customer, criteria, joins, dates, maxCnt );
+        List<SFEWorkOrderDTO> temp = shopFloorDAO.findWorkOrderList( bu, customer, criteria, joins, dates, maxCnt , isSupplierRestricted, req.getSupplierSiteCodeMap());
         if(temp != null && maxCnt > 0 && temp.size() > maxCnt) {
             response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);

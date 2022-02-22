@@ -1,4 +1,4 @@
-// LINT_TAG C844397DDE3519EFE9DA634A2D6B179DE8FDFF4C08600CD7CB29C2B51031253
+// LINT_TAG 897453A7AFC33D28F7DFCFFEF4AA645C6FBBE72DF5C3DBC3713F332A4DC5A10D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,8 +9,10 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.KeywordDAO;
 import com.tiptech.tipqadatamodel.domain.GKeyword;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.KeywordRequestDTO;
 import com.tiptech.tipqaservices.dto.KeywordResponseDTO;
+import com.tiptech.tipqaservices.util.CodeMaintenanceUtilService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
@@ -21,6 +23,7 @@ import org.springframework.stereotype.Service;
 import java.util.ArrayList;
 import java.util.List;
 
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 /**
  *
  * @author Ryali
@@ -43,6 +46,9 @@ public class KeywordService {
     @Autowired
     private UserInfo userInfo;
 
+    @Autowired
+    private CodeMaintenanceUtilService codeMaintenanceUtilService;
+
     public KeywordResponseDTO getGKeyword(KeywordRequestDTO req) {
         KeywordResponseDTO response = new KeywordResponseDTO();
         List<String> buList;
@@ -63,6 +69,15 @@ public class KeywordService {
 
     public KeywordResponseDTO deleteGKeywordRecord(KeywordRequestDTO request) throws Exception {
         KeywordResponseDTO response = new KeywordResponseDTO();
+        if(request.isIsReactivating()) {
+            String duplicateCodeFoundMessage = codeMaintenanceUtilService.isDuplicateCodeFound(GKeyword.class,
+                    "keyword", request.getGKeyword().getKeyword(), request.getBusinessUnit(), request.isIsNew(), request.isIsReactivating());
+            if (!isNullorEmpty(duplicateCodeFoundMessage)) {
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                response.setMessage(duplicateCodeFoundMessage);
+                return response;
+            }
+        }
         GKeyword keyword = request.getGKeyword();
         keywordDAO.deleteOrReactivateGKeyword(keyword.getGKeywordPk(), userInfo.getLoginId(), dateUtils.getCurrentUTCDate());
         return response;
@@ -80,12 +95,13 @@ public class KeywordService {
             rstat = "A";
         }
 
-        //Prevent duplicate on new
+
         if (request.isIsNew()) {
-            //Check for duplicate
-            List<GKeyword> list = keywordDAO.getGKeyword(businessUnits, keyword.getKeyword(), rstat);
-            if (!list.isEmpty() && request.isIsNew()) {
-                response.setMessage("DUPLICATE_RECORD_EXIST");
+            String duplicateCodeFoundMessage = codeMaintenanceUtilService.isDuplicateCodeFound(GKeyword.class,
+                    "keyword", request.getGKeyword().getKeyword(), request.getBusinessUnit(), request.isIsNew(), request.isIsReactivating());
+            if (!isNullorEmpty(duplicateCodeFoundMessage)) {
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                response.setMessage(duplicateCodeFoundMessage);
                 return response;
             }
             keyword.setRStatus(rstat);

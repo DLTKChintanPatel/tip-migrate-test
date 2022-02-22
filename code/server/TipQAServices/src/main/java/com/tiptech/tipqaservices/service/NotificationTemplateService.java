@@ -1,4 +1,4 @@
-// LINT_TAG 49AEF661C7D594ED6FFFE85CCB57347AA0A14870250DD019D8B4E75299E90336
+// LINT_TAG 7399B3ABFDBE10021AE8564905D8912939768B80B9CF770E8A8D458E835E0EBF
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1372,8 +1372,8 @@ public class NotificationTemplateService {
             if (agentInfo != null && agentInfo.getAgentOptions() != null && agentInfo.getAgentOptions().tEmailOptions != null) {
                 emailOptions = agentInfo.getAgentOptions().tEmailOptions;
             }
-            List<String> businessUnitList = new ArrayList<>();
-            businessUnitList.add(caRecord.getBusinessUnit());
+            List<String> businessUnitList = businessUnitService.getBusinessUnitList(caRecord.getBusinessUnit());
+            //businessUnitList.add(caRecord.getBusinessUnit());
 
             GNotificationTemplate notificationTemplateDb = notificationTemplateDAO.getNotificationTemplate(session,
                     templateDescription, "CA", businessUnitList);

@@ -1,4 +1,4 @@
-// LINT_TAG D53981F5CAD7E26ACF28E212D982F8091D58903611BB2BFD4D367901C4FDF92D
+// LINT_TAG FD9A17B0526D28513319EEA1AC063603C3AF6C78D75E7C3DAF3CB825338DAACD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -199,6 +199,7 @@ import com.tiptech.tipqaservices.dto.UpdateBlankResultRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidationResponse;
 import com.tiptech.tipqaservices.enums.ValidationType;
+import com.tiptech.tipqaservices.util.CodeMaintenanceUtilService;
 import com.tiptech.tipqaservices.util.DebugUtility;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
@@ -372,6 +373,9 @@ public class AuditService {
 
     @Autowired
     private UserService userService;
+
+    @Autowired
+    private CodeMaintenanceUtilService codeMaintenanceUtilService;
 
     public AuditIdentificationResponseDTO getAuditIdentification(AuditIdentificationRequestDTO req) throws Exception{
         return getAuditIdentification(req, false);
@@ -614,7 +618,7 @@ public class AuditService {
         return req;
     }
     
-    private String isValidated(AmRecord amRecord, AmType amType, List<String> businessUnits, boolean userAcceptedWarnings) throws JsonProcessingException {
+    private String isValidated(AmRecord amRecord, AmType amType, List<String> businessUnits, boolean userAcceptedWarnings) throws JsonProcessingException, SQLException {
         ResultAndMessage resultPair;
         List<ValidationResponse> fails = new ArrayList<>();
         String businessUnit = amRecord.getBusinessUnit();
@@ -912,7 +916,9 @@ public class AuditService {
         String cond = projectAccess.createProjectSQL("AM_RECORD.PROJECT", userInfo.getLoginId(), userInfo.getBusinessUnit(), true);
         qOptions.getCriteria().add(cond);
 
-        List<AuditListResultDTO> tempList = auditDAO.getAuditList(userInfo.getSuppliers(), userInfo.getBusinessUnit(), auditTypesToView, qOptions, req.getrStatus(), userInfo.getRestrictCustomer(), maxplus);
+        List<AuditListResultDTO> tempList = auditDAO.getAuditList(userInfo.getSuppliers(), userInfo.getBusinessUnit(),
+                auditTypesToView, qOptions, req.getrStatus(), userInfo.getRestrictCustomer(), maxplus,
+                req.getSupplierSiteCodeMap());
         if (!tempList.isEmpty() && max > 0 && tempList.size() > max) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
@@ -2645,15 +2651,13 @@ public class AuditService {
     }
     
     @Transactional
-    public AmPassFailCodeSaveResponseDTO saveAmPassFailCode(AmPassFailCodeSaveRequestDTO req) throws SQLException {
+    public AmPassFailCodeSaveResponseDTO saveAmPassFailCode(AmPassFailCodeSaveRequestDTO req) throws Exception {
         AmPassFailCodeSaveResponseDTO response = new AmPassFailCodeSaveResponseDTO();
-        
         Session session = sessionFactory.getCurrentSession();
         
-        List<String> buList = businessUnitService.getChildParentBusinessUnitList(session, req.getBusinessUnit());
-        
         AmPfCodes rec = null;
-        boolean isNew = false;
+        boolean newCode = req.getAmPfCodesPk() == 0;
+        boolean isReactivate = req.isReactivate();
         if(req.getAmPfCodesPk() > 0) {
             // get existing record
             rec = auditDAO.getAmPfCode(session, req.getAmPfCodesPk());
@@ -2662,32 +2666,35 @@ public class AuditService {
                 return response;
             }
             if(!req.getPfCode().equals(rec.getPfCode())) {
-                List<AmPfCodes> existList = auditDAO.getAmPfCodes(req.getPfCode(), null, null, null, buList);
-                if(!existList.isEmpty()) {
-                    response.setMessage("DUP_PASS_FAIL_EXISTS");
-                    return response;
-                }
+                newCode = true;
+                isReactivate = false;
             }
-            rec.setrStatus(req.getrStatus());
         } else {
             // new record
-            List<AmPfCodes> existList = auditDAO.getAmPfCodes(req.getPfCode(), null, null, null, buList);
-            if(!existList.isEmpty()) {
-                response.setMessage("DUP_PASS_FAIL_EXISTS");
+            rec = new AmPfCodes();
+            rec.setBusinessUnit(userInfo.getBusinessUnit());
+            rec.setRStatus("A");
+        }
+
+        if (newCode || isReactivate) {
+            String duplicateCodeFoundMessage = codeMaintenanceUtilService.isDuplicateCodeFound(AmPfCodes.class,
+                    "pfCode", req.getPfCode(),
+                    req.getBusinessUnit(), newCode, isReactivate);
+            if (!isNullorEmpty(duplicateCodeFoundMessage)) {
+                response.setMessage(duplicateCodeFoundMessage);
                 return response;
             }
-            rec = new AmPfCodes();
-            isNew = true;
-            rec.setBusinessUnit(userInfo.getBusinessUnit());
-            rec.setrStatus("A");
         }
-        
+
+        if (req.getAmPfCodesPk() > 0) {
+            rec.setRStatus(req.getrStatus());
+        }
         rec.setPfCode(req.getPfCode());
         rec.setPfCodeDesc(req.getPfCodeDesc());
         rec.setPfCodeStatus(req.getPfCodeStatus());
         rec.setDateRevised(dateUtils.getCurrentUTCDate());
         rec.setRevisedBy(userInfo.getLoginId());
-        auditDAO.saveAmPfCode(session, rec, isNew);
+        auditDAO.saveAmPfCode(session, rec, req.getAmPfCodesPk() == 0);
 
         response.setAmPfCodesRec(rec);
         response.setSuccess(true);
@@ -2698,13 +2705,12 @@ public class AuditService {
     @Transactional
     public AmObjectiveCommentSaveResponseDTO saveAmObjectiveComment(AmObjectiveCommentSaveRequestDTO req) throws Throwable {
         AmObjectiveCommentSaveResponseDTO response = new AmObjectiveCommentSaveResponseDTO();
-        
         Session session = sessionFactory.getCurrentSession();
         
-        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        
         AmObjComments rec = null;
-        boolean isNew = false;
+        boolean newCode = req.getAmObjCommentsPk() == 0;
+        boolean isReactivate = req.isReactivate();
+        
         if (req.getAmObjCommentsPk() > 0) {
             // get existing record
             rec = auditDAO.getObjectiveComment(session, req.getAmObjCommentsPk());
@@ -2713,25 +2719,25 @@ public class AuditService {
                 return response;
             }
             if(!req.getShortDesc().equals(rec.getShortDesc())) {
-                List<AmObjComments> existList = auditDAO.getObjectiveComments(session, req.getShortDesc(), buList, null);
-                if(!existList.isEmpty()) {
-                    response.setMessage("DUP_AUDIT_OBJECTIVE_DESCRIPTION");
-                    return response;
-                }
+                newCode = true;
+                isReactivate = false;
             }
-            rec.setrStatus(req.getrStatus());
         } else {
             // new record
-            List<AmObjComments> existList = auditDAO.getObjectiveComments(session, req.getShortDesc(), buList, null);
-            if(!existList.isEmpty()) {
-                response.setMessage("DUP_AUDIT_OBJECTIVE_DESCRIPTION");
+            rec = new AmObjComments();
+            rec.setBusinessUnit(userInfo.getBusinessUnit());
+            rec.setRStatus("A");
+            rec.setObjCommentMtsn(0L);
+        }
+        
+        if (newCode || isReactivate) {
+            String duplicateCodeFoundMessage = codeMaintenanceUtilService.isDuplicateCodeFound(AmObjComments.class,
+                    "shortDesc", req.getShortDesc(),
+                    req.getBusinessUnit(), newCode, isReactivate);
+            if (!isNullorEmpty(duplicateCodeFoundMessage)) {
+                response.setMessage(duplicateCodeFoundMessage);
                 return response;
             }
-            rec = new AmObjComments();
-            isNew = true;
-            rec.setBusinessUnit(userInfo.getBusinessUnit());
-            rec.setrStatus("A");
-            rec.setObjCommentMtsn(0L);
         }
 
         if(req.isCommentChanged()) {
@@ -2743,12 +2749,15 @@ public class AuditService {
             rec.setObjCommentMtsn(newMtsn);
         }
 
+        if (req.getAmObjCommentsPk() > 0) {
+            rec.setRStatus(req.getrStatus());
+        }
         rec.setShortDesc(req.getShortDesc());
         rec.setWhoModified(userInfo.getLoginId());
         Date now = utilDAO.getCurrentUTCDate();
         rec.setDateModified(now);
 
-        auditDAO.saveObjectiveComment(session, rec, isNew);
+        auditDAO.saveObjectiveComment(session, rec, req.getAmObjCommentsPk() == 0);
 
         response.setObjectiveComment(rec);
         response.setSuccess(true);
@@ -3498,9 +3507,9 @@ public class AuditService {
         try {
             List<AmType> auditTypes = new ArrayList<>();
             Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
-            List<String> auditTypesToEdit = allowDenyMap.get("AMTypesEdit");
-            if (auditTypesToEdit != null && !auditTypesToEdit.isEmpty()) {
-                auditTypes = auditDAO.getAmTypeForEditing(businessUnits, req.getAuditType(), req.getDescription(), auditTypesToEdit);
+            List<String> auditTypesToView = allowDenyMap.get("AMTypesView");
+            if (auditTypesToView != null && !auditTypesToView.isEmpty()) {
+                auditTypes = auditDAO.getAmTypeForEditing(businessUnits, req.getAuditType(), req.getDescription(), auditTypesToView);
             }
         response.setAmTypes(auditTypes);
         } catch (Exception ex) {
@@ -3806,7 +3815,8 @@ public class AuditService {
         
         GSetup gSetup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
         
-        List<AmEscalationDTO> result = auditDAO.getEscalationList(req.getBusinessUnit(), req.getAuditType(), req.getAmsn(), req.getFromDate(), req.getToDate());
+        List<AmEscalationDTO> result = auditDAO.getEscalationList(req.getBusinessUnit(), req.getAuditType(), req.getAmsn(),
+                req.getFromDate(), req.getToDate(), req.getSupplierSiteCodeMap());
         
         int max = (int)gSetup.getMaxRecordCount();
         if(max > 0 && result.size() > max) {

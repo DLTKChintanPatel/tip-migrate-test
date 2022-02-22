@@ -1,4 +1,4 @@
-// LINT_TAG 35B7C78693EF74052CC262C2E74FFE43528E632B8D002F094763C9B1FC83D962
+// LINT_TAG A8ECEB5F2463979220A3243F47B3AD67E9B262CAEA16C5085B0CCD67CD0792B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -179,6 +179,7 @@ public class DispositionCodesDAO extends BaseDAO {
         Criteria cr = session.createCriteria(GDispCodes.class);
         cr.add(Restrictions.in("businessUnit", businessUnit));
         cr.add(Restrictions.eq("disCode", disCode));
+        cr.add(Restrictions.eq("RStatus", "A"));
         GDispCodes gDispositionCode = (GDispCodes) cr.uniqueResult();
         return gDispositionCode;
     }

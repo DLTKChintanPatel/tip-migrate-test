@@ -1,4 +1,4 @@
-// LINT_TAG 8B4D19028182BFA1CB835FEC98305025E1924E85493E01939571AECFB3244D20
+// LINT_TAG C7C60D9DC769D9AB894881E1220D4104D762CCC47AC62DBFBF78556CE95696D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,13 +8,8 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GOperationStatusHist;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.util.ArrayList;
-import java.util.List;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -22,11 +17,13 @@ import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.CriteriaStatusDeleteOrReactivateRequestDTO;
-import com.tiptech.tipqadatamodel.util.EnumTypes.MESSAGE_TYPE;
-import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import static java.util.Objects.isNull;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -72,7 +69,7 @@ public class GOperationStatusDAO extends BaseDAO {
 
         List<Predicate> predicates = new ArrayList<>(3);
         predicates.add(builder.in(root.get("businessUnit")).value(buList));
-        predicates.add(builder.equal(root.get("rStatus"), "A"));
+        predicates.add(builder.equal(root.get("RStatus"), "A"));
         switch (applyToModule) {
             case "IP":
                 predicates.add(builder.equal(root.get("appliesToIp"), "T"));
@@ -110,9 +107,9 @@ public class GOperationStatusDAO extends BaseDAO {
         predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
 
         if(!StringHelper.isNullorEmpty(RStatus)){
-            predicates.add(builder.equal(root.get("rStatus"), RStatus));
+            predicates.add(builder.equal(root.get("RStatus"), RStatus));
         }else{
-            predicates.add(builder.equal(root.get("rStatus"), "A"));
+            predicates.add(builder.equal(root.get("RStatus"), "A"));
         }
   
         if(!StringHelper.isNullorEmpty(operationStatus.getStatusCode())){
@@ -200,29 +197,7 @@ public class GOperationStatusDAO extends BaseDAO {
 
         return response;
     }
-
-    public BaseDTO deleteOrReactivateCriteriaStatus(
-            CriteriaStatusDeleteOrReactivateRequestDTO request,
-            List<String> businessUnitList) {
-        BaseDTO response = new BaseDTO();
-        Session session = sessionFactory.getCurrentSession();
-
-        GOperationStatus record = getCriteriaStatus(
-                request.getCriteriaStatus().getStatusCode(), businessUnitList);
-
-        if (!isNull(record)) {
-            if ("A".equals(record.getRStatus())) {
-                record.setRStatus("I");
-            } else {
-                record.setRStatus("A");
-            }
-            session.update(record);
-        } else {
-            response.setMessage("CRITERIA_STATUS_NOT_FOUND");
-            response.setMessageType(MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
+    
 
     @Transactional
     public GOperationStatus getCriteriaStatus(String criteriaStatus, List<String> businessUnitList) {
@@ -238,6 +213,7 @@ public class GOperationStatusDAO extends BaseDAO {
         List<Predicate> predicates = new ArrayList<>(2);
         predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
         predicates.add(builder.equal(root.get("statusCode"), criteriaStatus));
+        predicates.add(builder.equal(root.get("RStatus"), "A"));
         
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         
@@ -247,6 +223,28 @@ public class GOperationStatusDAO extends BaseDAO {
             response = list.get(0);
         }
 
+        return response;
+    }
+
+    @Transactional
+    public GOperationStatus getCriteriaStatus(String criteriaStatus, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        return getCriteriaStatus(session, criteriaStatus, businessUnit);
+    }
+
+    public GOperationStatus getCriteriaStatus(Session session, String criteriaStatus, String businessUnit) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GOperationStatus> criteria = builder.createQuery(GOperationStatus.class);
+        Root<GOperationStatus> root = criteria.from(GOperationStatus.class);
+
+        List<Predicate> predicates = new ArrayList<>(2);
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("statusCode"), criteriaStatus));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        GOperationStatus response = session.createQuery(criteria).uniqueResult();
+        
         return response;
     }
     

@@ -1,4 +1,4 @@
-// LINT_TAG 2E7409B016AE35CB52D881A127405A62B2C5302D4484CCD77B70C3011C69AF90
+// LINT_TAG 8E0D6CCCCCB563FCE08613DCC951610CB653F2BF7B8E080F3418E4A2DCB24944
 
 package com.tiptech.tipqadatamodel.dto;
 
@@ -9,6 +9,8 @@ import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 public class ApqListEscalationRequestDTO extends BaseRequestDTO{
     private String apqNumber;
@@ -17,6 +19,8 @@ public class ApqListEscalationRequestDTO extends BaseRequestDTO{
     private Date nextEscDate;
     private List<String> selectedAPQStatus;
     private List<String> selectedAPQType;
+    private Map<String, Set<String>> supplierSiteCodeMap;
+
 
     public String getApqNumber() {
         return apqNumber;
@@ -49,5 +53,12 @@ public class ApqListEscalationRequestDTO extends BaseRequestDTO{
     public void setSelectedAPQType(List<String> selectedAPQType) {
         this.selectedAPQType = selectedAPQType;
     }
-    
+
+    public Map<String, Set<String>> getSupplierSiteCodeMap() {
+        return supplierSiteCodeMap;
+    }
+
+    public void setSupplierSiteCodeMap(Map<String, Set<String>> supplierSiteCodeMap) {
+        this.supplierSiteCodeMap = supplierSiteCodeMap;
+    }
 }

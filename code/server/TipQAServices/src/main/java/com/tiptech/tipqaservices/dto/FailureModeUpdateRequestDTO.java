@@ -1,4 +1,4 @@
-// LINT_TAG D376CCDB18AA7D75741B91DFA19F366B7B7B499EDE7DC925220D0CBEB655BBC7
+// LINT_TAG E1838174290E16A6D6D1DB0C8C831B7E6AD5F08AAFE7C982FB4B8BBB0990EAA5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 public class FailureModeUpdateRequestDTO extends BaseRequestDTO{
     private FmeFailureMode failureMode;
     private Boolean isNew;
+    private boolean reactivate;
 
     public FmeFailureMode getFailureMode() {
         return failureMode;
@@ -33,4 +34,11 @@ public class FailureModeUpdateRequestDTO extends BaseRequestDTO{
         this.isNew = isNew;
     }
 
+    public boolean isReactivate() {
+        return reactivate;
+    }
+
+    public void setReactivate(boolean reactivate) {
+        this.reactivate = reactivate;
+    }
 }

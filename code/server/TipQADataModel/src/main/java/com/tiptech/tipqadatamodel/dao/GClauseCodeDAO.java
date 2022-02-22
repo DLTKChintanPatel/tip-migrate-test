@@ -1,4 +1,4 @@
-// LINT_TAG FC8A8D0534E47F9A91CE25432640CC0804E8B1AEB4D90733640F4FAF196A5796
+// LINT_TAG 672A28A4427482B07E61E49DF8B4F2AD422669B604FC0AA4BB84303D9A7468D8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,19 +7,9 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GClauseCode;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.ClauseCodeDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ClauseCodeListRequestDTO;
-import com.tiptech.tipqadatamodel.util.EnumTypes.MESSAGE_TYPE;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
-import static java.util.Objects.isNull;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -116,31 +106,4 @@ public class GClauseCodeDAO {
         }
     }
     
-    public BaseDTO deleteOrReactivateClauseCode(ClauseCodeDeleteOrReactivateRequestDTO request, Date revisedDate, String revisedBy) {
-        BaseDTO response = new BaseDTO();
-        Session session = sessionFactory.getCurrentSession();
-        CriteriaBuilder builder = session.getCriteriaBuilder();
-        CriteriaQuery<GClauseCode> criteria = builder.createQuery(GClauseCode.class);
-        Root<GClauseCode> root = criteria.from(GClauseCode.class);
-        final List<Predicate> predicates = new ArrayList<>(2);
-        predicates.add(builder.equal(root.get("businessUnit"), request.getBusinessUnit()));
-        predicates.add(builder.equal(root.get("clauseCode"), request.getClauseCode()));
-        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
-        List<GClauseCode> recordList = session.createQuery(criteria).getResultList();
-        if(!isNull(recordList) && !recordList.isEmpty()) {
-            GClauseCode record = recordList.get(0);
-            record.setRevisedBy(revisedBy);
-            record.setDateRevised(revisedDate);
-            if("A".equals(record.getRStatus())) {
-                record.setRStatus("I");
-            } else {
-                record.setRStatus("A");
-            }
-            session.update(record);
-        } else {
-            response.setMessage("CLAUSE_CODE_NOT_FOUND");
-            response.setMessageType(MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
 }

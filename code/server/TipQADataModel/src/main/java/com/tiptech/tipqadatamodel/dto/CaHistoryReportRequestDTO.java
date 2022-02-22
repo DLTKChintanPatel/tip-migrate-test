@@ -1,4 +1,4 @@
-// LINT_TAG CD23F3DCCFC6BC64DFB259B90E1E602A87A9C7B9F68B50220A9DB46157115C1A
+// LINT_TAG E9E58853437163BA354F69E860444E038227E8C7C4A9CD28AAF696AF8202119A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,8 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 
 public class CaHistoryReportRequestDTO {
@@ -47,6 +49,7 @@ public class CaHistoryReportRequestDTO {
     private List<String> caTypes;
     private boolean showSqlQuery;
     private boolean isReportTypePDF;
+    private Map<String, Set<String>> supplierSiteCodeMap;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -247,6 +250,12 @@ public class CaHistoryReportRequestDTO {
     public void setDateCreatedTo(Date dateCreatedTo) {
         this.dateCreatedTo = dateCreatedTo;
     }
-    
-    
+
+    public Map<String, Set<String>> getSupplierSiteCodeMap() {
+        return supplierSiteCodeMap;
+    }
+
+    public void setSupplierSiteCodeMap(Map<String, Set<String>> supplierSiteCodeMap) {
+        this.supplierSiteCodeMap = supplierSiteCodeMap;
+    }
 }

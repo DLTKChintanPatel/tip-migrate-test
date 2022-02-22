@@ -1,4 +1,4 @@
-// LINT_TAG 8492F37523B55AECDFABD0656BD222801680C96686A37ECEE3A92ED425C1E676
+// LINT_TAG F301F155269A8EE7C3ACC09201C1897311C8154C0738F7DAB575E68D49606DA6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,7 @@ import org.springframework.transaction.annotation.Transactional;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Root;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -35,6 +36,12 @@ public class GtLocationDAO extends BaseDAO{
       @Autowired
     
     private SessionFactory sessionFactory;
+    
+    public GtLocation getStockRoomLocationWithPk (long gtLocationPk) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "gtLocationPk", gtLocationPk));
+        return querySingle(GtLocation.class, conditions);
+    }
 
     public List<GtLocation> getStockRoomLocation(List<String> businessUnits, GtLocationRequestDTO req) {
 
@@ -117,16 +124,6 @@ public class GtLocationDAO extends BaseDAO{
         cr.add(Restrictions.eq("gtype", req.getGtype()));
         cr.add(Restrictions.eq("stockRoom", req.getStockRoom()));
         GtLocation response = (GtLocation) cr.uniqueResult();
-        return response;
-    }
-    public List<GtLocation> duplicateStockRoomLocation(String Location,List<String> businessUnits, String gtype, String stockRoom) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtLocation.class);
-        cr.add(Restrictions.eq("location", Location));
-        cr.add(Restrictions.eq("gtype", gtype));
-        cr.add(Restrictions.eq("stockRoom", stockRoom));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        List<GtLocation> response = cr.list();
         return response;
     }
     

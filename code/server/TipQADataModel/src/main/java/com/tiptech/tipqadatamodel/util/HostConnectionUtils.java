@@ -1,4 +1,4 @@
-// LINT_TAG 862167D10EF71AA514C283369CBD03EE4BCD9C30A3AC511A67C7B44C412C82B0
+// LINT_TAG 9D07A150B72EB12B001BADFA2D69180200EBC74A9E9C751EC84C6A78E8B8F587
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -94,12 +94,14 @@ public final class HostConnectionUtils {
         Properties prop = new Properties();
         String dialect = null;
         String driverClass = null;
-
+        prop.setProperty("hibernate.connection.username", userName);
         if (dbType.equals(EnumTypes.INTERFACE_DB_TYPE.ORACLE.getValue())) {
             dialect = "com.tiptech.tipqadatamodel.util.TipERPOracleDialect";
             driverClass = "oracle.jdbc.driver.OracleDriver";
             if (connectionUrl.toLowerCase().contains("ddhybrid")) {
                 driverClass = "com.ddtek.jdbc.ddhybrid.DDHybridDriver";
+                prop.clear();
+                prop.setProperty("hibernate.connection.schemausername", userName);
                 connectionUrl = addUserNamePasswordToConnectionUrl(connectionUrl, userName, password);
             }
         } else if (dbType.equals(EnumTypes.INTERFACE_DB_TYPE.MSSQL.getValue())) {
@@ -109,7 +111,6 @@ public final class HostConnectionUtils {
         prop.setProperty("hibernate.dialect", dialect);
         prop.setProperty("hibernate.connection.driver_class", driverClass);
         prop.setProperty("hibernate.connection.url", connectionUrl);
-        prop.setProperty("hibernate.connection.username", userName);
         prop.setProperty("hibernate.connection.password", password);
         //prop.setProperty("hibernate.connection.provider_class", "org.hibernate.service.jdbc.connections.internal.C3P0ConnectionProvider");
         prop.setProperty("hibernate.connection.provider_class", "org.hibernate.hikaricp.internal.HikariCPConnectionProvider");
@@ -195,6 +196,7 @@ public final class HostConnectionUtils {
 
     public static String addUserNamePasswordToConnectionUrl(String connectionUrl, String userName, String password) {
         connectionUrl = connectionUrl.endsWith(";") ? connectionUrl : connectionUrl + ";";
-        return connectionUrl + "User=" + userName + ";Password=" + password + ";";
+        //return connectionUrl + "User=" + userName + ";Password=" + password + ";";
+        return connectionUrl + "Password=" + password + ";";
     }
 }

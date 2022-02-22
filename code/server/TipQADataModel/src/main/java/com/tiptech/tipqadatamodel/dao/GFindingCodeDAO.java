@@ -1,4 +1,4 @@
-// LINT_TAG C4BD9AC03DB97B77033012F5B2D189147A5302B6508A1441C301D25F6E4C9415
+// LINT_TAG BC87B56DF4817C519B8B5AF0BB8447791524D6A8401EA129A6A6F9850B6ACB34
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,24 +7,23 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GFindingCodes;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.FindingCodeDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindingCodeListRequestDTO;
-import com.tiptech.tipqadatamodel.util.EnumTypes.MESSAGE_TYPE;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.List;
-import static java.util.Objects.isNull;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -83,6 +82,13 @@ public class GFindingCodeDAO extends BaseDAO{
             return findingCodes;
         }
     }
+
+    public GFindingCodes getFindingCode(String businessUnit, String code) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "findingCode", code));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return querySingle(GFindingCodes.class, conditions);
+    }
     
     public void updateSaveFindingCode(GFindingCodes findingCode, boolean isNew) throws SQLException {
         Session session = sessionFactory.getCurrentSession();
@@ -95,31 +101,4 @@ public class GFindingCodeDAO extends BaseDAO{
         }
     }
     
-    public BaseDTO deleteOrReactivateFindingCode(FindingCodeDeleteOrReactivateRequestDTO request, String loginId) throws SQLException {
-        BaseDTO response = new BaseDTO();
-        Session session = sessionFactory.getCurrentSession();
-        CriteriaBuilder builder = session.getCriteriaBuilder();
-        CriteriaQuery<GFindingCodes> criteria = builder.createQuery(GFindingCodes.class);
-        Root<GFindingCodes> root = criteria.from(GFindingCodes.class);
-        final List<Predicate> predicates = new ArrayList<>(2);
-        predicates.add(builder.equal(root.get("businessUnit"), request.getBusinessUnit()));
-        predicates.add(builder.equal(root.get("findingCode"), request.getFindingCode()));
-        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
-        List<GFindingCodes> recordList = session.createQuery(criteria).getResultList();
-        if(!isNull(recordList) && !recordList.isEmpty()) {
-            GFindingCodes record = recordList.get(0);
-            if("A".equals(record.getRStatus())) {
-                record.setRStatus("I");
-            } else {
-                record.setRStatus("A");
-            }
-            record.setRevisedBy(loginId);
-            record.setDateRevised(dateUtils.getCurrentUTCDate());
-            session.update(record);
-        } else {
-            response.setMessage("FINDING_CODE_NOT_FOUND");
-            response.setMessageType(MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
 }

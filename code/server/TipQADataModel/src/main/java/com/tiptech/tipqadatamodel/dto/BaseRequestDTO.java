@@ -1,10 +1,13 @@
-// LINT_TAG 629D18F085EF0F45EC27A558BFD338627D45EA765B825B56B218FFDE81D644BD
+// LINT_TAG E18ED1AAF1069205C753E1ACA89C567A2566DAFD350B01BEEB14376F61500422
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqadatamodel.dto;
+
+import java.util.Map;
+import java.util.Set;
 
 /**
  *
@@ -17,6 +20,7 @@ public class BaseRequestDTO extends BaseDTO {
     private String allowQueryLbu;
     // need to refactor the string object into boolean
     private Boolean queryLbu = false;
+    private Map<String, Set<String>> supplierSiteCodeMap;
     
     public String getBusinessUnit() {
         return businessUnit;
@@ -48,6 +52,14 @@ public class BaseRequestDTO extends BaseDTO {
 
     public void setQueryLbu(Boolean queryLbu) {
         this.queryLbu = queryLbu;
+    }
+
+    public Map<String, Set<String>> getSupplierSiteCodeMap() {
+        return supplierSiteCodeMap;
+    }
+
+    public void setSupplierSiteCodeMap(Map<String, Set<String>> supplierSiteCodeMap) {
+        this.supplierSiteCodeMap = supplierSiteCodeMap;
     }
 
     @Override

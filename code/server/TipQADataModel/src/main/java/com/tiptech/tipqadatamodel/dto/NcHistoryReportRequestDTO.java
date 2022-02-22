@@ -1,4 +1,4 @@
-// LINT_TAG 4AFB3B9BDAFC647FF6252DE9E3A32F0C859E8AAF181598848D2D8C2D8FA1733B
+// LINT_TAG D87C5B297BA8F4E3DA1A0838B1DBF6E8BD68302C96662B758F99C6BC46818201
 
 package com.tiptech.tipqadatamodel.dto;
 
@@ -8,6 +8,8 @@ import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 public class NcHistoryReportRequestDTO {
     private String businessUnit;
@@ -41,6 +43,7 @@ public class NcHistoryReportRequestDTO {
     private boolean showSqlQuery;
     private boolean isReportTypePDF;
     private boolean includeInactiveTypes;
+    Map<String, Set<String>> supplierSiteCodeMap;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -256,5 +259,13 @@ public class NcHistoryReportRequestDTO {
 
     public void setIncludeInactiveTypes(boolean includeInactiveTypes) {
         this.includeInactiveTypes = includeInactiveTypes;
-    } 
+    }
+
+    public Map<String, Set<String>> getSupplierSiteCodeMap() {
+        return supplierSiteCodeMap;
+    }
+
+    public void setSupplierSiteCodeMap(Map<String, Set<String>> supplierSiteCodeMap) {
+        this.supplierSiteCodeMap = supplierSiteCodeMap;
+    }
 }

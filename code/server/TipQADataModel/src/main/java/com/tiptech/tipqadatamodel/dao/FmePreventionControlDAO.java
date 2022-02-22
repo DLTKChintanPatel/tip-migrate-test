@@ -1,4 +1,4 @@
-// LINT_TAG B0094B5B60A15B5D4779B173F20ECC965779E15D528BA77A27DA3865776852A8
+// LINT_TAG CBCBD43B095C2D1B8B6B25BCC44AF9EEF3EAE169A349E5E6C1AAB2E064FCB62C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.FmePreventionControl;
@@ -25,11 +25,10 @@ public class FmePreventionControlDAO extends BaseDAO{
     @Autowired
     private SessionFactory sessionFactory;
     
-    public FmePreventionControl getPreventionControl (String value, List<String> businessUnitList){
+    public FmePreventionControl getPreventionControl (long fmePreventionControlPk){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(FmePreventionControl.class);
-        cr.add(Restrictions.eq("preventionControl", value));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("fmePreventionControlPk", fmePreventionControlPk));
 
         FmePreventionControl gPreventionControl = (FmePreventionControl) cr.uniqueResult();   
         return gPreventionControl;        

@@ -1,4 +1,4 @@
-// LINT_TAG 16150A7D7016AD2B477FB520AEE9CC19141FBCB07A6B7AC352E86A3C3B84F35B
+// LINT_TAG CBA2328F86278FD1CBFBDE0E9CC4A8B0D2428669B37AF50852ACE640ADF9B98D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -45,7 +45,7 @@ public class CaListingReportRequestDTO extends BaseRequestDTO{
     private String caProject;
     private String caPriority;
     private String caProgramcode;
-    private String workCenter; 
+    private String workCenter;
     
     private boolean showInactiveCaTypes;    
     private boolean showSqlQueryOnReport;
@@ -242,4 +242,5 @@ public class CaListingReportRequestDTO extends BaseRequestDTO{
     public void setShowInactiveCaTypes(boolean showInactiveCaTypes) {
         this.showInactiveCaTypes = showInactiveCaTypes;
     }
+
 }

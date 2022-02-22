@@ -1,4 +1,4 @@
-// LINT_TAG A7A94B4878F9A48278D18569499FEA5B85534A22BECF5906F95229A215BC3C16
+// LINT_TAG 819A125B6525AAB3372AFB41EE2F6CA2DAA91CEAD8FEC70EC0042CA1844E7378
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -911,6 +911,7 @@ public class ReceivingDAO extends BaseDAO {
         Criteria cr = session.createCriteria(GClauseCode.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         cr.add(Restrictions.eq("clauseCode", clauseCode));
+        cr.add(Restrictions.eq("RStatus", "A"));
         GClauseCode resp = (GClauseCode)cr.uniqueResult();
         return resp;
 

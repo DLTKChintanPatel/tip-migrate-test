@@ -1,4 +1,4 @@
-// LINT_TAG BEAE4F450A63C3BB87DF8DFD7490EF1D9BF55278338E45F00DFAA27FE0FDC9D7
+// LINT_TAG F15E8F4F2C2620322589A53BDE02EC7A9F60289A975E17271235AD06B0A56439
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -89,6 +89,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -1474,7 +1475,8 @@ public class ShopFloorDAO extends BaseDAO {
         return response;
     }
 
-    public List<SFEWorkOrderDTO> findWorkOrderList ( String bu, String customer, List<String> criteria, List<String> joins, Map<String, Date> dates, int maxRecCnt) {
+    public List<SFEWorkOrderDTO> findWorkOrderList (String bu, String customer, List<String> criteria, List<String> joins,
+                                                    Map<String, Date> dates, int maxRecCnt, boolean isSupplierRestricted, Map<String, Set<String>> supplierSiteCodeMap) {
         List<SFEWorkOrderDTO> response = new ArrayList<>();
 
         StringBuilder sb = new StringBuilder( 4092 );
@@ -1550,6 +1552,9 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append(" LEFT JOIN G_ITEM_MASTER \n");
         sb.append(" ON G_WORK_ORDERS.PART_NUMBER IS NOT NULL AND G_ITEM_MASTER.R_STATUS = 'A' \n");
         sb.append(" AND G_WORK_ORDERS.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER AND G_WORK_ORDERS.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT \n");
+        if(isSupplierRestricted) {
+            sb.append(utilDAO.joinWihPoLineOnPartNumber("G_WORK_ORDERS").toString());
+        }
         
         sb.append( "WHERE G_WORK_ORDERS.R_STATUS = 'A' \n" );
         sb.append( "AND G_WORK_ORDERS.BUSINESS_UNIT = :businessUnit \n" );
@@ -1561,6 +1566,9 @@ public class ShopFloorDAO extends BaseDAO {
             sb.append( "AND " );
             sb.append( line );
             sb.append( " \n" );
+        }
+        if(isSupplierRestricted) {
+            sb.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "RI_PO", "SUPPLIER", "SITE_CODE"));
         }
         sb.append( "ORDER BY G_WORK_ORDERS.WORK_ORDER \n" );
 

@@ -1,4 +1,4 @@
-// LINT_TAG 22D4B9E845501321048530A7F1D7411B30689D3074D29176F138D14C578A7E17
+// LINT_TAG 71B90F2F3A048B3CF619EE9B1EC124703F3842D7B7897A2A4AB75D84EC016456
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.ChEventLocation;
@@ -8,6 +8,7 @@ public class EventLocationUpdateRequestDTO extends BaseRequestDTO {
 
     private ChEventLocation eventLocation;
     private boolean isNew;
+    private boolean isReactivating;
 
     public ChEventLocation getEventLocation() {
         return eventLocation;
@@ -24,4 +25,8 @@ public class EventLocationUpdateRequestDTO extends BaseRequestDTO {
     public void setIsNew(boolean isNew) {
         this.isNew = isNew;
     }
+
+    public boolean isIsReactivating() { return isReactivating;}
+
+    public void setIsReactivating(boolean reactivating) { isReactivating = reactivating;}
 }

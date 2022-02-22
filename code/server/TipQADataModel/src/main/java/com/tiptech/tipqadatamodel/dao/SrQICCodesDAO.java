@@ -1,4 +1,4 @@
-// LINT_TAG 5D855E7EF512FDE0130B879EF7262F50CBCBAFE62C1E2B85B22D706E705253FD
+// LINT_TAG 70C848CB32995F08D318117C0CA58B3752001C8B07226CB1415796E1AA16D183
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -33,23 +33,23 @@ public class SrQICCodesDAO extends BaseDAO{
     @Autowired
     private SessionFactory sessionFactory;
     
-     public List<SrQICCodes> getSrQICCodesList(List<String> businessUnitList, String rStatus) {
+     public List<SrQICCodes> getSrQICCodesList(List<String> businessUnitList, String RStatus) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SrQICCodes.class);
-        if(StringUtils.isNotEmpty(rStatus) && "A".equals(rStatus)){
-            cr.add(Restrictions.eq("rStatus", "A"));
+        if(StringUtils.isNotEmpty(RStatus) && "A".equals(RStatus)){
+            cr.add(Restrictions.eq("RStatus", "A"));
         }
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         return (List<SrQICCodes>) cr.list();
     }
      
-    public List<SrQICCodes> getSrQICCodesList(List<String> businessUnitList, String rStatus, String code, String desc) {
+    public List<SrQICCodes> getSrQICCodesList(List<String> businessUnitList, String RStatus, String code, String desc) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SrQICCodes.class);
-        if(StringUtils.isNotEmpty(rStatus) && "I".equals(rStatus)){
-            cr.add(Restrictions.eq("rStatus", "I"));
+        if(StringUtils.isNotEmpty(RStatus) && "I".equals(RStatus)){
+            cr.add(Restrictions.eq("RStatus", "I"));
         } else {
-            cr.add(Restrictions.eq("rStatus", "A"));
+            cr.add(Restrictions.eq("RStatus", "A"));
         }
         if(!StringHelper.isNullorEmpty(code)){
             if(code.contains("%") || code.contains("_")){
@@ -67,15 +67,6 @@ public class SrQICCodesDAO extends BaseDAO{
         }
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         return (List<SrQICCodes>) cr.list();
-    }
-        
-    public List<SrQICCodes> isSrQICCodeExists(List<String> businessUnitList, String qicCode) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrQICCodes.class);
-        cr.add(Restrictions.eq("qicCode", qicCode));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        List<SrQICCodes> srQICCodeList = cr.list();
-        return srQICCodeList;
     }
     
     public SrQICCodes getSrQICCode(String qicCode, String businessUnit){

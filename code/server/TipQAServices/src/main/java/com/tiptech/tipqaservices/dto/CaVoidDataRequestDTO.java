@@ -1,7 +1,9 @@
-// LINT_TAG 8A0492B89783037DE9A316DE7D92C8CC06BD222442B45BD6295320E50DB814C1
+// LINT_TAG 92EFE723BE113B2162A0231A2C7B50983FDEE199165AC6A064939949BC8D8381
 package com.tiptech.tipqaservices.dto;
 
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 /**
  *
@@ -22,6 +24,7 @@ public class CaVoidDataRequestDTO {
     private String workOrder;
     private String modLinkFrom;
     private Long modLinkSn;
+    private Map<String, Set<String>> supplierSiteCodeMap;
 
     public CaVoidDataRequestDTO() {
     }
@@ -128,5 +131,13 @@ public class CaVoidDataRequestDTO {
 
     public void setModLinkSn(Long modLinkSn) {
         this.modLinkSn = modLinkSn;
+    }
+
+    public Map<String, Set<String>> getSupplierSiteCodeMap() {
+        return supplierSiteCodeMap;
+    }
+
+    public void setSupplierSiteCodeMap(Map<String, Set<String>> supplierSiteCodeMap) {
+        this.supplierSiteCodeMap = supplierSiteCodeMap;
     }
 }

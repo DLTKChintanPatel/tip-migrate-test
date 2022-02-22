@@ -1,4 +1,4 @@
-// LINT_TAG 6967D3044116185E492AA94B386CB20B7AF6466BDD21EA24E83C932BFB4AF633
+// LINT_TAG 1DF4CF8F5E109B7D72AFE4602FC71886BD428F2BBC37FFDC7F341074055AFA12
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -683,6 +683,36 @@ public class TraceableConfigurationController {
         try {
             if (request != null && request.validate()) {
                 response = traceableConfigurationListService.getTraceableConfiguration(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new TcGetResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/tc/getConfigurationForNonTraceableIP", method = RequestMethod.PUT)
+    public TcGetResponseDTO traceableConfigurationForIP(@RequestBody TcGetLowerRequestDTO request) throws Exception {
+        TcGetResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = traceableConfigurationListService.getConfigurationForNonTraceableIP(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new TcGetResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/tc/getConfigurationForNonTraceableRI", method = RequestMethod.PUT)
+    public TcGetResponseDTO traceableConfigurationForRI(@RequestBody TcGetLowerRequestDTO request) throws Exception {
+        TcGetResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = traceableConfigurationListService.getConfigurationForNonTraceableRI(request);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

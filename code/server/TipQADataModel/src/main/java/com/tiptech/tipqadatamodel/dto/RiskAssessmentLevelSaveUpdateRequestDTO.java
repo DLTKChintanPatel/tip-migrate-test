@@ -1,4 +1,4 @@
-// LINT_TAG F0147304F8B7C956C89A0326FDF18F6D5A711331A64AB9C0981FD33B4A60286F
+// LINT_TAG 43F94EC3D71E988C2F0287A6C71549BCF2C281BEFEE4C4E997E86C63B47A9BB
 
 package com.tiptech.tipqadatamodel.dto;
 
@@ -27,6 +27,7 @@ public class RiskAssessmentLevelSaveUpdateRequestDTO extends BaseRequestDTO{
     @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateRevised;
     private String revisedBy;
+    private boolean reactivating;
 
     public RiskAssessmentLevelSaveUpdateRequestDTO() {
     }
@@ -104,5 +105,13 @@ public class RiskAssessmentLevelSaveUpdateRequestDTO extends BaseRequestDTO{
 
     public void setRevisedBy(String revisedBy) {
         this.revisedBy = revisedBy;
+    }
+
+    public boolean isReactivating() {
+        return reactivating;
+    }
+
+    public void setReactivating(boolean reactivating) {
+        this.reactivating = reactivating;
     }
 }

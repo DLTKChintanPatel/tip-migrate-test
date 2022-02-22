@@ -98,7 +98,7 @@
         <property name="suppressCriteriaMeasureRi" type="string">
             <column length="1" name="SUPPRESS_CRITERIA_MEASURE_RI" not-null="true"/>
         </property>
-        <property name="rStatus" type="string">
+        <property name="RStatus" type="string">
             <column length="1" name="R_STATUS" not-null="true"/>
         </property>
         <property name="whoModified" type="string">
