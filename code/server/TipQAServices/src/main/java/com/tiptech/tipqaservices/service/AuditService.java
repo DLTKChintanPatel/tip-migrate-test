@@ -1,4 +1,4 @@
-// LINT_TAG 31A46C797A1D39F3135F4CC2FF03AC05540AE6B8079F529DF45F97001D8E1A4
+// LINT_TAG A558BFEBB71B35B607682F10303677769959E34C9D7E793E8FFEB9A1794A96F7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1431,7 +1431,6 @@ public class AuditService {
     }
     
     public SavedCriteriaListResponseDTO getCriteria(SavedCriteriaListRequestDTO request) throws Exception{
-        //TODO:
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
 
         List<CriteriaDetailsResponseDTO> criteriaList = new ArrayList<>();
