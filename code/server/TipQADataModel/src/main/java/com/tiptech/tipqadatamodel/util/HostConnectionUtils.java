@@ -195,6 +195,7 @@ public final class HostConnectionUtils {
 
     public static String addUserNamePasswordToConnectionUrl(String connectionUrl, String userName, String password) {
         connectionUrl = connectionUrl.endsWith(";") ? connectionUrl : connectionUrl + ";";
-        return connectionUrl + "User=" + userName + ";Password=" + password + ";";
+        //return connectionUrl + "User=" + userName + ";Password=" + password + ";";
+        return connectionUrl + "Password=" + password + ";";
     }
 }
