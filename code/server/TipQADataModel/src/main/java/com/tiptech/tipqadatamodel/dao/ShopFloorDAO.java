@@ -1,4 +1,4 @@
-// LINT_TAG F15E8F4F2C2620322589A53BDE02EC7A9F60289A975E17271235AD06B0A56439
+// LINT_TAG 443701B1518D311B908CFB46363568E70E1D638CFECDBBFDCD0EAD33ACFE60BB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -343,7 +343,7 @@ public class ShopFloorDAO extends BaseDAO {
     }
 
     private void addSfeWorkOrderDashboardConditionsForInspection(StringBuilder sql) {
-        sql.append(" 	AND goe.INSPECT_EMAIL_TEMPLT IS NOT NULL \n");
+        sql.append(" 	AND goe.ACTION_ITEM_EMAIL_TEMPLT IS NOT NULL \n");
         sql.append(" 	AND goe.INSPECT_APPROVAL_GRP = :approvalGroup \n");
         sql.append(" 	AND gwoos.OPERATION_STATUS <> 'C' \n");
         sql.append(" 	AND gwoos.BUSINESS_UNIT = :businessUnit \n");
