@@ -1,4 +1,4 @@
-// LINT_TAG E84AB72D8D9AED7F346CB6F45CE0B915B2FB7C4891D27E145BF91FFAAE067CE4
+// LINT_TAG 31A46C797A1D39F3135F4CC2FF03AC05540AE6B8079F529DF45F97001D8E1A4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1431,11 +1431,14 @@ public class AuditService {
     }
     
     public SavedCriteriaListResponseDTO getCriteria(SavedCriteriaListRequestDTO request) throws Exception{
+        //TODO:
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        
+
         List<CriteriaDetailsResponseDTO> criteriaList = new ArrayList<>();
-        
-        List<AmResult> amResultList = this.getSavedCriteria(request.getAmSn(), businessUnits);
+
+        List<String> businessUnitListToFetchBuSpecificSavedCrits = new ArrayList<>();
+        businessUnitListToFetchBuSpecificSavedCrits.add(request.getBusinessUnit());
+        List<AmResult> amResultList = this.getSavedCriteria(request.getAmSn(), businessUnitListToFetchBuSpecificSavedCrits);
         for(AmResult amResult : amResultList){
             CriteriaDetailsResponseDTO criteriaDetail = new CriteriaDetailsResponseDTO();
             criteriaDetail.setAmResult(amResult);
