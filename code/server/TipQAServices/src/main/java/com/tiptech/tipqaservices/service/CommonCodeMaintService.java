@@ -1,4 +1,4 @@
-// LINT_TAG EEADFED53434FC9D3617E7BD33CFE279B1D2C67377D17D13D5F1C83BBF2FB31C
+// LINT_TAG F8C540D7F810A1E806B18E4B59FC0F96920E22D2F72FDCA500FBD7713EF094E1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4017,23 +4017,30 @@ public class CommonCodeMaintService {
 
     public GtLocationResponseDTO saveOrUpdateStockRoomLocation(GtLocationRequestDTO req) throws Exception {
         GtLocationResponseDTO response = new GtLocationResponseDTO();
-        Map<String, String> propertyMap  = new HashMap<String, String>();
-        propertyMap.put("location", req.getLocation());
-        propertyMap.put("gtype", req.getGtype());
-        propertyMap.put("stockRoom", req.getStockRoom());
-
-        String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFoundWithMultipleProperty(
-                GtLocation.class,
-                propertyMap,
-                req.getBusinessUnit(),
-                true,
-                false
-        );
-
-        if (duplicateMessage != null) {
-            response.setMessage(duplicateMessage);
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            return response;
+        if (req.getGtLocationPk() > 0) {
+            GtLocation gtLocation = gtLocationDAO.getStockRoomLocationWithPk(req.getGtLocationPk());
+            if (!gtLocation.getGtype().equals(req.getGtype()) || !gtLocation.getStockRoom().equals(req.getStockRoom())) {
+                req.setIsNew(true);
+            }
+        }
+        
+        if (req.isIsNew()) {
+            Map<String, String> propertyMap  = new HashMap<String, String>();
+            propertyMap.put("location", req.getLocation());
+            propertyMap.put("gtype", req.getGtype());
+            propertyMap.put("stockRoom", req.getStockRoom());
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFoundWithMultipleProperty(
+                    GtLocation.class,
+                    propertyMap,
+                    req.getBusinessUnit(),
+                    req.isIsNew(),
+                    false
+            );
+            if (duplicateMessage != null) {
+                response.setMessage(duplicateMessage);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
         }
 
         GtLocation gtLocation;

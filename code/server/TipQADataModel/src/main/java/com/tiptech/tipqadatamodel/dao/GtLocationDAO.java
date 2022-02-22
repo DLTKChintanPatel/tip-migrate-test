@@ -1,4 +1,4 @@
-// LINT_TAG 52AD91CC83CE98C0A5213DD5694033A89969591937C39D0C9C8F248CDBB593E9
+// LINT_TAG F301F155269A8EE7C3ACC09201C1897311C8154C0738F7DAB575E68D49606DA6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,7 @@ import org.springframework.transaction.annotation.Transactional;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Root;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -35,6 +36,12 @@ public class GtLocationDAO extends BaseDAO{
       @Autowired
     
     private SessionFactory sessionFactory;
+    
+    public GtLocation getStockRoomLocationWithPk (long gtLocationPk) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "gtLocationPk", gtLocationPk));
+        return querySingle(GtLocation.class, conditions);
+    }
 
     public List<GtLocation> getStockRoomLocation(List<String> businessUnits, GtLocationRequestDTO req) {
 
