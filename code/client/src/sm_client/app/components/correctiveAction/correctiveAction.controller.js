@@ -2714,8 +2714,10 @@ class CorrectiveActionController extends ComponentController {
     }
 
     toggleReport() {
-        this.setCaTypeToCaProcessReportType();
-        angular.element( '#processReport' ).modal( 'show' );
+        if (this.domain.caData) {
+            this.setCaTypeToCaProcessReportType();
+            angular.element( '#processReport' ).modal( 'show' );
+        }
     }
 
     downloadProcessReport() {
