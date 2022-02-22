@@ -1,4 +1,4 @@
-// LINT_TAG 404A57AFCBCB88FAD39B794C1CE7CC673C3905EAFC643386ABF0344D90308D5F
+// LINT_TAG 158E4991F9C34A481115B67D573A5CE9211D33572A19A4D7B721ADAC583B5D34
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -43,7 +43,9 @@ import org.springframework.stereotype.Service;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 
@@ -564,10 +566,13 @@ public class ConfigurationService {
 
     public CodeUpdateResponseDTO createSupplierStatusCode(SupplierStatusCreateRequestDTO request) throws Exception {
         CodeUpdateResponseDTO response = new CodeUpdateResponseDTO();
-        String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
+
+        Map<String, String> propertyMap  = new HashMap<String, String>();
+        propertyMap.put("supplierStatus", request.getSupplierStatus());
+        propertyMap.put("statusCode", request.getStatusCode());
+        String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFoundWithMultipleProperty(
                 SrValidStatus.class,
-                "supplierStatus",
-                request.getSupplierStatus(),
+                propertyMap,
                 request.getBusinessUnit(),
                 true,
                 false
