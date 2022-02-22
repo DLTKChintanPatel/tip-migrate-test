@@ -1,4 +1,4 @@
-// LINT_TAG 55366D392AE3D7163D6BC35AF0D01582B8DA45391C3D62AB0E7913197D61883E
+// LINT_TAG A09D4ACD554C482F50CC0BA50A3F70B3787305C9C66F20D6D8C1935147B0776D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -283,5 +283,19 @@ public class ProductGroupDAO extends BaseDAO{
         cr.addOrder(Order.asc("productSubgroup"));
         List<ChProductSubgroup> productSubGroupList = cr.list();
         return productSubGroupList;
+    }
+    
+    public ChProductGroup getProductGroup(String value, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "productGroup", value));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return querySingle(ChProductGroup.class, conditions);
+    }
+
+    public ChProductSubgroup getProductSubGroup(String value, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "productSubgroup", value));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return querySingle(ChProductSubgroup.class, conditions);
     }
 }

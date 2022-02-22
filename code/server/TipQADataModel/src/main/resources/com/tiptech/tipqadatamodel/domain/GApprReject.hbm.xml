@@ -20,7 +20,7 @@
         <comment>Approval Rejection Description: an explanation of the Approval Rejection Reason.</comment>
       </column>
     </property>
-    <property name="rStatus" type="string">
+    <property name="RStatus" type="string">
       <column length="1" name="R_STATUS" not-null="true"/>
     </property>
     <property name="businessUnit" type="string">

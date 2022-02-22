@@ -1,4 +1,4 @@
-// LINT_TAG 3F7E126B360A702F955E5173CD5E00D60F29E2CBB5944A2381114805F0CD4F1
+// LINT_TAG 15DA8E32B563A64787436C1F741C6E9CC1E80C92D07DEB660658D7D979F8E692
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,12 +6,15 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.tiptech.tipqadatamodel.domain.GPartCriticality;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 
 public class PartCriticalityUpdateRequestDTO extends BaseRequestDTO {
     private GPartCriticality partCriticality;
     private boolean isNew;
+    @JsonProperty("isReactivating")
+    private boolean isReactivating;
 
     public GPartCriticality getPartCriticality() {
         return partCriticality;
@@ -27,5 +30,13 @@ public class PartCriticalityUpdateRequestDTO extends BaseRequestDTO {
 
     public void setIsNew(boolean isNew) {
         this.isNew = isNew;
+    }
+
+    public boolean isReactivating() {
+        return isReactivating;
+    }
+
+    public void setReactivating(boolean reactivating) {
+        this.isReactivating = reactivating;
     }
 }

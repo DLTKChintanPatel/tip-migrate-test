@@ -1,4 +1,4 @@
-// LINT_TAG 5F404D698C9A9B1094AC6A17E740CE4F22C6ACE058736D1DE98D4FCCFF69DFD5
+// LINT_TAG 3B05AAE40DD7226AF18DFFD4B2C5728795B8543F53EF28C833733EAFF7F3079C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -127,15 +127,6 @@ public class SupplierProcessCapabilityDAO extends BaseDAO{
                 cr.add(Restrictions.eq("statusDesc", statusDesc));
             }
         }
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        List<SrPCodeStatus> capabilityCodes = cr.list();
-        return capabilityCodes;
-    }
-    
-    public List<SrPCodeStatus> isCapabilityCodeExists(String capabilityCode, List<String> businessUnitList){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrPCodeStatus.class);
-        cr.add(Restrictions.eq("statusCode", capabilityCode));
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         List<SrPCodeStatus> capabilityCodes = cr.list();
         return capabilityCodes;

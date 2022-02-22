@@ -1,4 +1,4 @@
-// LINT_TAG CDA31A68AD5F55156C20753313C520DFF3F3BB9724C04716689600432A9A8548
+// LINT_TAG 47E41B6884F7AC4DF04660494B018274E83D2A3BE0F05192DDDCA1049D84378E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1842,7 +1842,7 @@ public class GageAndToolService {
 
     public SaveGtTransactionInFromSupplierResponseDTO saveTransactionInFromSupplier(SaveGtTransactionInFromSupplierRequestDTO request) throws SQLException {
         SaveGtTransactionInFromSupplierResponseDTO response = new SaveGtTransactionInFromSupplierResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         Map<String, Map<String, String>> failsList = new HashMap();
         Map<String, Map<String, GtMaster> > advisoryList = new HashMap();
         Date currentDbDate = dateUtils.getCurrentUTCDate();
@@ -1937,7 +1937,7 @@ public class GageAndToolService {
 
     public SaveGtTransactionInFromCustomerResponseDTO saveTransactionInFromCustomer(SaveGtTransactionInFromCustomerRequestDTO request) throws SQLException {
         SaveGtTransactionInFromCustomerResponseDTO response = new SaveGtTransactionInFromCustomerResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         Map<String, Map<String, String>> failsList = new HashMap();
         Map<String, Map<String, GtMaster> > advisoryList = new HashMap();
         Date currentDbDate = dateUtils.getCurrentUTCDate();
@@ -2039,7 +2039,7 @@ public class GageAndToolService {
 
     public GtTransactionInByEmployeeResponseDTO checkInTransactionInByEmployee(SaveGtTransactionInByEmployeeRequestDTO request) throws Exception{
         GtTransactionInByEmployeeResponseDTO response = new GtTransactionInByEmployeeResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         Map<String, Map<String, String> > failsList = new HashMap();
         Map<String, Map<String, GtMaster> > advisoryList = new HashMap();
         Date currentDbDate = dateUtils.getCurrentUTCDate();
@@ -2767,7 +2767,7 @@ public class GageAndToolService {
 
     public SaveGtTransactionInTransferInResponseDTO saveGtTransactionInTransferIn(SaveGtTransactionInTransferInRequestDTO request) throws Exception{
         SaveGtTransactionInTransferInResponseDTO response = new SaveGtTransactionInTransferInResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         Map<String, Map<String, String> > failsList = new HashMap();
         Map<String, Map<String, GtMaster> > advisoryList = new HashMap();
         Date currentDbDate = dateUtils.getCurrentUTCDate();
@@ -3045,7 +3045,7 @@ public class GageAndToolService {
 
     public SaveGtIssuedToUpdateResponseDTO saveGtIssuedToUpdate(SaveGtIssuedToUpdateRequestDTO request) throws Exception{
         SaveGtIssuedToUpdateResponseDTO response = new SaveGtIssuedToUpdateResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         Map<String, Map<String, String> > failsList = new HashMap();
         Date currentDate = dateUtils.getCurrentUTCDate();
         List<GtIssuedToUpdateDTO> transactionList = request.getTransactionList();
@@ -3306,7 +3306,7 @@ public class GageAndToolService {
                 Pair<GtCalStdUsed, GtMaster> pair = toolMap1.get(tool);
                 GtMaster gtMaster = pair.getRight();
                 if(!isNullorEmpty(gtMaster.getGtStatusCode())){
-                    List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(gtMaster.getBusinessUnit());
+                    List<String> businessUnits = businessUnitService.getBusinessUnitList(gtMaster.getBusinessUnit());
                     GtStatus gtStatus = gtStatusDAO.getAssetStatus(gtMaster.getGtStatusCode(), "A", businessUnits);
                     if(!isNull(gtStatus) && "T".equals(gtStatus.getPreventModUsage())) {
                         if (listOfFailedTools.length() == 0) {

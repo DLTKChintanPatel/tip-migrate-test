@@ -1,4 +1,4 @@
-// LINT_TAG 7A1B1F37D45897861C44239AA88309CAD1D38A7BF8899B393F114E9E7FD79EFB
+// LINT_TAG 475B4A7B68A440972042DA59FC59D943B52FD9CB4FED5FD3AD69C90AA9BDE333
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.domain.TmTrainingType;
 public class TrainingTypeUpdateRequestDTO extends BaseRequestDTO{
     private TmTrainingType trainingTypeRecord;
     private boolean isNew;
+    private boolean reactivating;
 
     public TmTrainingType getTrainingTypeRecord() {
         return trainingTypeRecord;
@@ -30,5 +31,13 @@ public class TrainingTypeUpdateRequestDTO extends BaseRequestDTO{
 
     public void setIsNew(boolean isNew) {
         this.isNew = isNew;
+    }
+
+    public boolean isReactivating() {
+        return reactivating;
+    }
+
+    public void setReactivating(boolean reactivating) {
+        this.reactivating = reactivating;
     }
 }

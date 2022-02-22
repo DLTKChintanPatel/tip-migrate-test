@@ -1,4 +1,4 @@
-// LINT_TAG BD683F201D3E53EA894709281E11046DF64E820E9808579BDEBAB4A8CD4EE514
+// LINT_TAG AD1F7510E8C06CC7F62D512E7BE83B29FFAAF022B7BA06F2405C7BAFDF54BF04
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,14 +11,6 @@ import com.tiptech.tipqadatamodel.domain.GPartGroupToClauseRel;
 import com.tiptech.tipqadatamodel.dto.PartGroupClauseCodeRelationDTO;
 import com.tiptech.tipqadatamodel.dto.PartGroupDTO;
 import com.tiptech.tipqadatamodel.dto.PartGroupListRequestDTO;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.List;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -35,12 +27,22 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+
 /**
  *
  * @author Dhaivat
  */
 @Repository(value = "GPartGroupDAO")
-public class GPartGroupDAO {
+public class GPartGroupDAO extends BaseDAO{
     
     final static Logger logger = LogManager.getLogger(GPartGroupDAO.class);
     
@@ -256,14 +258,13 @@ public class GPartGroupDAO {
     }
     
     @Transactional
-    public PartGroupDTO getPartGroupAsDTO(String partGroup, List<String> businessUnitList) {
+    public PartGroupDTO getPartGroupAsDTO(String partGroup, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GPartGroup.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
         if(!isNullorEmpty(partGroup)){
             cr.add(Restrictions.eq("partGroup", partGroup));
         }
-        cr.add(Restrictions.eq("RStatus", "A"));
         GPartGroup partGroupData = (GPartGroup)cr.uniqueResult();
         PartGroupDTO partGroupDTO = null;
         if(partGroupData != null) {

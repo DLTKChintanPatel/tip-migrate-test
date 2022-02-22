@@ -1,4 +1,4 @@
-// LINT_TAG E8456B01E4815D32363B76702C8F4605C3246532090A3588F46438D4ADB6AFE1
+// LINT_TAG F6EC7823103E446FBFE9B84C86D5BA352FFEBABD170860F9C35984CE67228BDD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.domain.DmCategory;
 public class DMCategoryUpdateRequestDTO extends BaseRequestDTO{
     private DmCategory dmCategory;
     private boolean isNew;
+    private boolean isReactivating;
 
     public DmCategory getDmCategory() {
         return dmCategory;
@@ -28,4 +29,13 @@ public class DMCategoryUpdateRequestDTO extends BaseRequestDTO{
     public void setIsNew(boolean isNew) {
         this.isNew = isNew;
     }
+
+    public boolean isIsReactivating() {
+        return isReactivating;
+    }
+
+    public void setIsReactivating(boolean reactivating) {
+        isReactivating = reactivating;
+    }
+
 }

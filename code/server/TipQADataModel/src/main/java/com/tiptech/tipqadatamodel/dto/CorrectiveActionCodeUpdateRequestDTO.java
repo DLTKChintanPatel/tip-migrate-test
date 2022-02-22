@@ -1,4 +1,4 @@
-// LINT_TAG D0D6BB800F3CD6A22B759C783D661E23CF0391FAE2D0C179CCDA25A5920AE746
+// LINT_TAG 37354F03E4BF31B3D292D2A7CAFE458636492C2EF54B3441FB8919CBB0803625
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
 
 /**
@@ -15,6 +16,8 @@ import com.tiptech.tipqadatamodel.domain.GCaCode;
 public class CorrectiveActionCodeUpdateRequestDTO extends BaseRequestDTO{
     private boolean isNew;
     private GCaCode correctiveRecord; 
+    @JsonProperty("isReactivating")
+    private boolean isReactivating;
 
     public boolean isIsNew() {
         return isNew;
@@ -30,5 +33,13 @@ public class CorrectiveActionCodeUpdateRequestDTO extends BaseRequestDTO{
 
     public void setCorrectiveRecord(GCaCode correctiveRecord) {
         this.correctiveRecord = correctiveRecord;
+    }
+
+    public boolean isReactivating() {
+        return isReactivating;
+    }
+
+    public void setReactivating(boolean reactivating) {
+        this.isReactivating = reactivating;
     }
 }

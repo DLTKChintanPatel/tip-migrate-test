@@ -1,4 +1,4 @@
-// LINT_TAG C516AC664841BC39F9FA77F4BA6149B5827C0C7C3F98D590F15745B29D33AAB2
+// LINT_TAG BE0E3BC2FE2171294068400BDC4FBEFA8E3929C2CCB1D2620BCE9572AE81E83
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,6 +31,7 @@ import com.tiptech.tipqadatamodel.dto.SpcSetupDTO;
 import com.tiptech.tipqadatamodel.dto.SpcSubgroupDTO;
 import com.tiptech.tipqadatamodel.dto.SpcSubgroupListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.SpcCriteriaListRequestDTO;
@@ -60,6 +61,7 @@ import com.tiptech.tipqaservices.dto.SpcSfeCommCritUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SpcSfeCommCritUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcSfeCommCritValidationDTO;
 import com.tiptech.tipqaservices.dto.SpcSubgroupListResponseDTO;
+import com.tiptech.tipqaservices.util.CodeMaintenanceUtilService;
 import org.hibernate.Session;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -67,7 +69,6 @@ import org.springframework.stereotype.Service;
 import java.math.BigDecimal;
 import java.math.MathContext;
 import java.math.RoundingMode;
-import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -111,6 +112,12 @@ public class SpcService {
 
     @Autowired
     private GSetupDAO gSetupDAO;
+    
+    @Autowired
+    private CodeMaintenanceUtilService codeMaintenanceUtilService;
+
+    @Autowired
+    private DateUtils dateUtils;
 
     private static final MathContext mathContext = new MathContext(13);
 
@@ -162,35 +169,70 @@ public class SpcService {
     public SpcMachineUpdateResponseDTO updateSaveSpcMachine(SpcMachineUpdateRequestDTO request) throws Exception {
         SpcMachineUpdateResponseDTO response = new SpcMachineUpdateResponseDTO();
         if (!isNullorEmpty(request.getSpcMachine().getMachine()) && !request.getSpcMachine().getMachine().trim().isEmpty()) {
-            List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-            SpcMachineListRequestDTO listRequest = new SpcMachineListRequestDTO();
-            listRequest.setBusinessUnit(request.getSpcMachine().getBusinessUnit());
-            listRequest.setMachine(request.getSpcMachine().getMachine());
-            List<SpcMachines> findingCodes = spcMachineDAO.listSpcMachines(businessUnits, listRequest);
-            if (!findingCodes.isEmpty() && request.isIsNew()) {
-                response.setMessage("DUPLICATE_MACHINE_CODE");
-            } else {
-                if (!findingCodes.isEmpty() && !request.isIsNew()) {
-                    request.getSpcMachine().setSpcMachinesPk(findingCodes.get(0).getSpcMachinesPk());
-                }
-                request.getSpcMachine().setRevisedBy(userInfo.getLoginId());
-                spcMachineDAO.updateSaveSpcMachine(request.getSpcMachine(), request.isIsNew());
-                listRequest = new SpcMachineListRequestDTO();
-                listRequest.setBusinessUnit(request.getSpcMachine().getBusinessUnit());
-                listRequest.setMachine(request.getSpcMachine().getMachine());
-                findingCodes = spcMachineDAO.listSpcMachines(businessUnits, listRequest);
-                if (!findingCodes.isEmpty()) {
-                    response.setSpcMachine(findingCodes.get(0));
+            if (request.isIsNew()) {
+                String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
+                        SpcMachines.class,
+                        "machine",
+                        request.getSpcMachine().getMachine(),
+                        request.getBusinessUnit(),
+                        request.isIsNew(),
+                        false
+                );
+
+                if (duplicateMessage != null) {
+                    response.setMessage(duplicateMessage);
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                    return response;
                 }
             }
+            SpcMachines machineCode = spcMachineDAO.getMachineCode(request.getSpcMachine().getMachine(), request.getBusinessUnit());
+            if (machineCode != null && !request.isIsNew()) {
+                request.getSpcMachine().setSpcMachinesPk(machineCode.getSpcMachinesPk());
+            }
+            request.getSpcMachine().setRevisedBy(userInfo.getLoginId());
+            request.getSpcMachine().setDateRevised(dateUtils.getCurrentUTCDate());
+            spcMachineDAO.updateSaveSpcMachine(request.getSpcMachine(), request.isIsNew());
+            response.setSpcMachine(spcMachineDAO.getMachineCode(request.getSpcMachine().getMachine(), request.getBusinessUnit()));
         } else {
             response.setMessage("MISSING_MACHINE_CODE");
         }
         return response;
     }
 
-    public BaseDTO deleteOrReactivateSpcMachine(SpcMachineDeleteOrReactivateRequestDTO request) throws SQLException {
-        return spcMachineDAO.deleteOrReactivateSpcMachine(request, userInfo.getLoginId());
+    public BaseDTO deleteOrReactivateSpcMachine(SpcMachineDeleteOrReactivateRequestDTO request) throws Exception {
+        BaseDTO response = new BaseDTO();
+        SpcMachines record = spcMachineDAO.getMachineCode(request.getMachine(), request.getBusinessUnit());
+        if(record != null) {
+            if ("I".equals(record.getRStatus())) {
+                String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
+                        SpcMachines.class,
+                        "machine",
+                        request.getMachine(),
+                        request.getBusinessUnit(),
+                        false,
+                        true
+                );
+
+                if (duplicateMessage != null) {
+                    response.setMessage(duplicateMessage);
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                    return response;
+                }
+            }
+
+            if("A".equals(record.getRStatus())) {
+                record.setRStatus("I");
+            } else {
+                record.setRStatus("A");
+            }
+            record.setDateRevised(dateUtils.getCurrentUTCDate());
+            record.setRevisedBy(userInfo.getLoginId());
+            spcMachineDAO.updateSaveSpcMachine(record, false);
+        } else {
+            response.setMessage("MACHINE_CODE_NOT_FOUND");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
     }
 
     public SpcPointListResponseDTO listPoints(SpcPointListRequestDTO request) {

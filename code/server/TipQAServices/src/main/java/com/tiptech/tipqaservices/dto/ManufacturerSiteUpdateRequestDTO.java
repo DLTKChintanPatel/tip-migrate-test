@@ -1,4 +1,4 @@
-// LINT_TAG 59C53560B8353464F1AF043EA215D9C8AD627969BEC0A603BC785258373478EF
+// LINT_TAG 862FDDD0813248D5800508486A162FC50CF01BF5AFD86F3474852BC61870CA41
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.ChManufacturerSite;
@@ -8,6 +8,7 @@ public class ManufacturerSiteUpdateRequestDTO extends BaseRequestDTO {
 
     private ChManufacturerSite manufacturerSite;
     private boolean isNew;
+    private boolean isReactivating;
 
     public ChManufacturerSite getManufacturerSite() {
         return manufacturerSite;
@@ -24,4 +25,8 @@ public class ManufacturerSiteUpdateRequestDTO extends BaseRequestDTO {
     public void setIsNew(boolean isNew) {
         this.isNew = isNew;
     }
+
+    public boolean isIsReactivating() { return isReactivating;}
+
+    public void setIsReactivating(boolean reactivating) { isReactivating = reactivating;}
 }

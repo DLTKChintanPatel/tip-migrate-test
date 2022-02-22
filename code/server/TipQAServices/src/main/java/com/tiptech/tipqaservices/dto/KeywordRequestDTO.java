@@ -1,4 +1,4 @@
-// LINT_TAG 51B9C8A295A9E8A2958E52ABBDF8A7BFC534C051AB40C7EAF966C0A22A89A83A
+// LINT_TAG 451589D19A6F89C5B50C66A10C019858CBA5BCAFC3EFE31E5092467191509B81
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,6 +18,7 @@ public class KeywordRequestDTO extends BaseRequestDTO {
     private boolean isNew;
     private String keyword;
     private GKeyword gKeyword;
+    private boolean isReactivating;
 
     public GKeyword getGKeyword() {
         return gKeyword;
@@ -43,4 +44,8 @@ public class KeywordRequestDTO extends BaseRequestDTO {
     public void setKeyword(String keyword) {
         this.keyword = keyword;
     }
+
+    public boolean isIsReactivating() { return isReactivating;}
+
+    public void setIsReactivating(boolean reactivating) { isReactivating = reactivating;}
 }
