@@ -1,4 +1,4 @@
-// LINT_TAG 6ED103F9D1EAA3B11D51F58ED4770D64EF5B2B10F0E7C69307295E6326B2A609
+// LINT_TAG 63EB66778A74CC9430C16BFB2D3024CE40A23481014E0C838E6589B84E0E48EA
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -2020,6 +2020,7 @@ public class OperationDAO extends BaseDAO {
         StringBuilder sb = new StringBuilder();
         sb.append(  "SELECT " +
                 getGOperationHistSelectFields("gOpHist") +
+                ", " +
                 getGOperationExtSelectFields("gOpExt", extTableColumnNames) +
                 "FROM G_OPERATION_HIST gOpHist \n" +
                 getGOperationExtJoinWithGoperationHist("gOpExt", "gOpHist"));
