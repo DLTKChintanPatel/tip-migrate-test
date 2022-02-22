@@ -1,4 +1,4 @@
-// LINT_TAG 392D73313AC27281C24B033343B3D3325CF9226F9F86D2A58289B47493A4C09E
+// LINT_TAG FA30342979D09A1428B6A7A118825F843A1CAE0B0FAC2DFD0258E6F0D0A2D0E5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -15,7 +15,7 @@ class CmReportsController extends ComponentController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
-
+        this.supplierRestricted = this.getSupplierRestrictionInformation(this).supplierRestricted;
         $scope.$on('tip:logout', () => {
             $log.info("cmreports tip:logout");
             self.removeOrAddListeners(false);

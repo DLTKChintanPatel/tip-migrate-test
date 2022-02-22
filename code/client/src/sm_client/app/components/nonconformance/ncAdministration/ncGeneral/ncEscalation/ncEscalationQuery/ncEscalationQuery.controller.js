@@ -1,4 +1,4 @@
-// LINT_TAG C64AD001FF42113EC38C5AE2999DD7394B56C73121B5EFBAD9705E0251738EDC
+// LINT_TAG E1B3C3702A96587F78648003523ACB31DAEBA43DB6F3BDB292DC0D1DF88241F
 'use strict';
 import $log from 'hlog';
 import ncEscalationController from '../ncEscalation.controller';
@@ -69,11 +69,12 @@ class ncEscalationQueryController extends ncEscalationController {
             }
             this.domain.queriedData = this.queryData;
             let params = {
-                "ncType":           this.queryData.ncType ? this.queryData.ncType : null,
-                "ncnumber":         this.queryData.ncnumber ? this.queryData.ncnumber : null,
-                "nextEscDate":      this.queryData.nextEscDate ? this.queryData.nextEscDate : null,
-                "businessUnit":     this.userData.businessUnit,
-                "selectedNcStatus": this.queryData.selectedStatus
+                "ncType":              this.queryData.ncType ? this.queryData.ncType : null,
+                "ncnumber":            this.queryData.ncnumber ? this.queryData.ncnumber : null,
+                "nextEscDate":         this.queryData.nextEscDate ? this.queryData.nextEscDate : null,
+                "businessUnit":        this.userData.businessUnit,
+                "selectedNcStatus":    this.queryData.selectedStatus,
+                "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
             };
             this.dataService.getNcListForEsca(params)
                 .then(data => {

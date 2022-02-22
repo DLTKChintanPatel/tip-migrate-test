@@ -1,4 +1,4 @@
-// LINT_TAG 6342A493805C110491B8F662E9647D8746D3191A4A8ED40CB9059CA8B93624C8
+// LINT_TAG 479A6FDDFB9F4535A4DDE85517023F894C3B6EBF5CB5B9E5932A99AD42E03942
 'use strict';
 import $log from 'hlog';
 import CmVoidController from '../cmVoid.controller';
@@ -112,7 +112,8 @@ class CmVoidQueryController extends CmVoidController {
         }
         let params = {
             ...this.query,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit":        this.userData.businessUnit,
+            "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
         };
         this.domain.query = angular.copy(this.query);
 

@@ -1,4 +1,4 @@
-// LINT_TAG 739CB10F9CEAF219C99BD2FA6D91D24AE6A18457504B19A0F7F761F42B40CC2
+// LINT_TAG 7DACEFDD6BEE16C786AD89CF8D0B74AECC660D05860D27E8F871B59AFFA26B86
 'use strict';
 
 import $log from 'hlog';
@@ -36,6 +36,7 @@ class MDCategoryCodeDomain {
             "appliesToFme",
             "appliesToRsk",
             "appliesToCm",
+            "appliesToSfe",
         ];
     }
 

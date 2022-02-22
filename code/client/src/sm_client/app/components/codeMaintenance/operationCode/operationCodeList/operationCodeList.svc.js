@@ -1,4 +1,4 @@
-// LINT_TAG 43F62C177A0749CCB7F6436ED0C33D2DDEC6C95125F90B9AA841BB52997A174E
+// LINT_TAG 9D0F1D317D0921A8E2F281FC9276CE2900A9BC0CC474EC2C59DD21FD57E8B664
 'use strict';
 import $log from 'hlog';
 
@@ -293,7 +293,12 @@ class OperationCodeListService {
                     let cellvalue = (data.allowGroupOpCompletion == 'T' || data.allowGroupOpCompletion == true) ? true : false;
                     return cellvalue;
                 },
-            }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'inspectApprovalGrp',
+                "caption":   lang.INSPECTION_APPROVAL_GROUP
+            },
         ];
         return columns;
     }

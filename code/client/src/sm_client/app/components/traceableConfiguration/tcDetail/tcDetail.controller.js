@@ -1,4 +1,4 @@
-// LINT_TAG 2FE257E996A3196D8C594507A4EC834BE3A9D5C73E824098F94AFB9BADF0D221
+// LINT_TAG D0A4CF3E525865F3E61403AF5F64CB8EF191EDDC8F64F5E31C45CF1CC8359F6B
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -1760,6 +1760,31 @@ class TcDetailController extends TraceableConfigurationController {
                 let params = {
                     "ulsn":         this.stateParams.ulsn,
                     "businessUnit": this.userData.businessUnit
+                };
+                let self = this;
+                return this.getTcDetailData( params ).then( message => {
+                    if ( message ) {
+                        self.warningMessage = self.vari[0][message] ? self.vari[0][message] : message;
+                        angular.element( '#warningMessageTcDetail' ).modal( 'show' );
+                    }
+                } );
+            } else if ( this.stateParams && this.stateParams.workOrder && this.stateParams.partNumber ) {
+                let params = {
+                    "workOrder":    this.stateParams.workOrder,
+                    "partNumber":   this.stateParams.partNumber,
+                    "businessUnit": this.userData.businessUnit
+                };
+                let self = this;
+                return this.getTcDetailData( params ).then( message => {
+                    if ( message ) {
+                        self.warningMessage = self.vari[0][message] ? self.vari[0][message] : message;
+                        angular.element( '#warningMessageTcDetail' ).modal( 'show' );
+                    }
+                } );
+            } else if ( this.stateParams && this.stateParams.receiverNumber ) {
+                let params = {
+                    "receiverNumber": this.stateParams.receiverNumber,
+                    "businessUnit":   this.userData.businessUnit
                 };
                 let self = this;
                 return this.getTcDetailData( params ).then( message => {
@@ -4838,7 +4863,7 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     canClickDone() {
-        return this.domain.stateToReturn.includes("ipinspectresult") || this.domain.navigatingFromTcCompletionApprovalModal;
+        return this.domain.stateToReturn.includes("ipinspectresult") || this.domain.stateToReturn.includes("traceableresult") || this.domain.navigatingFromTcCompletionApprovalModal;
     }
 
     onDoneClick() {

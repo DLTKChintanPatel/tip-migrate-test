@@ -1,4 +1,4 @@
-// LINT_TAG 5C92D7758139F740A3DD738E6CFC498471C611CF5B222CDCC6EE5D920B9965E0
+// LINT_TAG 48C9F92403C53BA749A7081AF4E8D336C022693BFC541C4AAFD3D15D233BA629
 'use strict';
 import $log from 'hlog';
 
@@ -144,12 +144,13 @@ class RskTrackingReportController extends RskReportsController {
         ];
 
         let params = {
-            "rskStatusList": status,
-            "rskTypeList":   this.record.rskType,
-            "owner":         this.record.owner ? this.record.owner : null,
-            "poLine":        this.record.poLine ? this.record.poLine : null,
-            "groupBy":       this.record.groupBy,
-            "businessUnit":  this.userData.businessUnit,
+            "rskStatusList":       status,
+            "rskTypeList":         this.record.rskType,
+            "owner":               this.record.owner ? this.record.owner : null,
+            "poLine":              this.record.poLine ? this.record.poLine : null,
+            "groupBy":             this.record.groupBy,
+            "businessUnit":        this.userData.businessUnit,
+            "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
         };
 
         upperCaseFields.forEach(fieldName => {

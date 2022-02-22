@@ -1,4 +1,4 @@
-// LINT_TAG A85262B1E46568B0EC01E9398C99D8B18DBF74E37371524E579B74F59CB4086F
+// LINT_TAG 1761BF07EFABB0FB2D2E81657292DC40F29A966D6096C01CD24A8EEA6469A8D2
 'use strict';
 import $log from 'hlog';
 import cmEscalationController from '../cmEscalation.controller';
@@ -60,11 +60,12 @@ class cmEscalationQueryController extends cmEscalationController {
         if (this.queryData.selectedStatus) {
             this.domain.queriedData = this.queryData;
             let params = {
-                "selectedCMType":   this.queryData.cmType ? this.queryData.cmType : null,
-                "cmNumber":         this.queryData.cmNumber ? this.queryData.cmNumber : null,
-                "nextEscDate":      this.queryData.nextEscDate ? this.dateToFrmtDate(this.queryData.nextEscDate) : null,
-                "businessUnit":     this.userData.businessUnit,
-                "selectedCMStatus": this.queryData.selectedStatus
+                "selectedCMType":      this.queryData.cmType ? this.queryData.cmType : null,
+                "cmNumber":            this.queryData.cmNumber ? this.queryData.cmNumber : null,
+                "nextEscDate":         this.queryData.nextEscDate ? this.dateToFrmtDate(this.queryData.nextEscDate) : null,
+                "businessUnit":        this.userData.businessUnit,
+                "selectedCMStatus":    this.queryData.selectedStatus,
+                "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
             };
             this.cmEscalationQueryService.getCmListForEscCm(params)
                 .then(data => {

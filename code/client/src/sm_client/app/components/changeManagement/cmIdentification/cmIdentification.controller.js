@@ -1,4 +1,4 @@
-// LINT_TAG 95286FC5402979B9CA5A0944BB1CD8314A7E32E8F6B5968AAF9BBC73CF0A6422
+// LINT_TAG DCB0653F7F059C553D08569C2E6FC954F1D263DBDED8D9EA8B3744C8447A9B07
 'use strict';
 import $log from 'hlog';
 import ChangeManagementController from '../changeManagement.controller';
@@ -199,18 +199,30 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
         if (!uiElement) {
             return;
         }
-        uiElement.isReadOnly = this.isTrueValue(readOnlyValue);
+        uiElement.isReadOnly = this.isTrueValue(readOnlyValue) || this.readOnlyBasedOnSupplier(element);
         uiElement.validationType = validateValue;
         uiElement.isRequired = (validateValue == 'V' || this.isTrueValue(isRequired) || this.isTrueValue(forceRequired));
         uiElement.isLocked = this.isTrueValue(readOnlyValue);
         uiElement.forceRequired = this.isTrueValue(forceRequired);
-        this.setElementReadOnlyBasedOnOtherFactors(uiElement);
     }
 
     setElementReadOnlyBasedOnOtherFactors(uiElement) {
         if (uiElement.id == "cmSupplier" || uiElement.id == "siteCode") {
             uiElement.isReadOnly = this.userData.restrictSupplier ? true : uiElement.isReadOnly;
         }
+    }
+
+    readOnlyBasedOnSupplier(element) {
+        if (!this.domain.supplierRestrictionObj.supplierRestricted) {
+            return false;
+        }
+        let supplierFieldId = [ "cmSupplier" ];
+        let disableWhenSupRestricted = [ "siteCode", "cmContract", "cmProject", "customerNumber" ];
+        if ((supplierFieldId.includes(element) && !this.domain.supplierRestrictionObj.hasMultipleSupplier)
+            || disableWhenSupRestricted.includes(element) ) {
+            return true;
+        }
+        return false;
     }
 
     uiConfigSetup() {
@@ -480,15 +492,16 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
         if (this.cmRecord) {
             this.cmRecord.supplierList = [];
             this.cmRecord.siteCodeList = [];
-            if (this.userData.suppliers) {
+            if (this.userData.suppliers ) {
                 this.cmRecord.supplierList = lodash.cloneDeep(this.userData.suppliers);
                 if (supplierIsReadOnly) {
                     //Auto select the supplier if there is only one to select and then lock the field
-                    if (this.cmRecord.supplierList.length == 1 && !this.cmRecord.cmSupplier) {
+                    if (this.cmRecord.supplierList.length == 1 && this.isNullOrEmptyZeroAsNotNull(this.cmRecord.cmSupplier)) {
                         this.cmRecord.cmSupplier = this.cmRecord.supplierList[0];
                         this.lookUpUIElementById.cmSupplier.isReadOnly = true;
-                    } else if (this.cmRecord.supplierList.indexOf(this.userData.restrictSupplier) > -1) {
-                        this.cmRecord.ncSupplier = this.userData.restrictSupplier;
+                    } else if (this.cmRecord.supplierList.indexOf(this.userData.restrictSupplier) > -1
+                                    && this.isNullOrEmptyZeroAsNotNull(this.cmRecord.cmSupplier)) {
+                        this.cmRecord.cmSupplier = this.userData.restrictSupplier;
                     }
                 }
             }
@@ -499,7 +512,7 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
 
     updateSiteCode(siteCodeReadOnly) {
         if (this.cmRecord) {
-            if (this.userData.restrictSupplier) {
+            if (this.userData.restrictSupplier && this.isNullOrEmptyZeroAsNotNull(this.cmRecord.siteCode)) {
                 this.cmRecord.siteCodeList = [];
                 let cmSupplier = this.cmRecord.cmSupplier;
                 this.cmRecord.siteCodeList = angular.copy(this.userData.supplierSiteCodeMap[cmSupplier]);

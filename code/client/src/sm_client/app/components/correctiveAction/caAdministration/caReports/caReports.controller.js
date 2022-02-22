@@ -1,4 +1,4 @@
-// LINT_TAG E362CA0B934228B2FE25C462926E879DF92EF849A8980FB86D28C157DB358EA7
+// LINT_TAG D578FDEB8EC50010B30C904A3FEB77FDF805BA0A429ABAB12934C81A5A42D12B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -16,6 +16,7 @@ class CaReportsController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
         this.timeout = $timeout;
         var self = this;
+        this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation(this);
 
         super.activate();
         $scope.$on('tip:logout', () => {

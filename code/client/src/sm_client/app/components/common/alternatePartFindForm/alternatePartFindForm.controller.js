@@ -1,4 +1,4 @@
-// LINT_TAG DB48EDB698ABFF4E757C443FF7B90E128C9405775AC6FA49EA3FBCB43C76C91D
+// LINT_TAG C90351516302295A6D9E1A5987A84BC2F388B391D080DB961A8A25DF3D919525
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -126,15 +126,16 @@ class AlternatePartFindFormController {
 
         this.alternatePartListGridData = [];
         let findParams = {
-            "partNumber":         this.findForm.partNumber,
-            "preferredPart":      this.findForm.preferred == true ? 'T' : this.findForm.preferred == false ? 'F' : null,
-            "supplier":           this.findForm.supplier,
-            "supplierPartNumber": this.findForm.supplierPartNumber,
-            "supplierPartRev":    this.findForm.supplierPartRevision,
-            "manufacturer":       this.findForm.manufacturer,
-            "mfgPartNumber":      this.findForm.manufacturerPartNumber,
-            "mfgPartRev":         this.findForm.manufacturerPartRevision,
-            "businessUnit":       this.userData.businessUnit
+            "partNumber":          this.findForm.partNumber,
+            "preferredPart":       this.findForm.preferred == true ? 'T' : this.findForm.preferred == false ? 'F' : null,
+            "supplier":            this.findForm.supplier,
+            "supplierPartNumber":  this.findForm.supplierPartNumber,
+            "supplierPartRev":     this.findForm.supplierPartRevision,
+            "manufacturer":        this.findForm.manufacturer,
+            "mfgPartNumber":       this.findForm.manufacturerPartNumber,
+            "mfgPartRev":          this.findForm.manufacturerPartRevision,
+            "businessUnit":        this.userData.businessUnit,
+            "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
         };
 
         this.dataService.findAlternatePartList(findParams).then(data =>{

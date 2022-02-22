@@ -1,4 +1,4 @@
-// LINT_TAG FC6C194654679DF3B444B0E8572090F52B6CBF907581173BD776E0B302C806E4
+// LINT_TAG AEA91A42BBACA5AD409CB657CC6C7C970B249FEC0CF71FEECA9902C7DB055D03
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -60,6 +60,7 @@ class CaReportsToChRelationController extends caReportsController {
         params.caLocation = this.record.caLocation ? this.record.caLocation : "";
         params.showSqlQuery = this.record.showSqlQuery;
         params.isReportTypePDF = this.domain.reportType.value == "PDF" ? true : false;
+        params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
         return params;
     }
 

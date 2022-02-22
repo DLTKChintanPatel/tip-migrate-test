@@ -1,4 +1,4 @@
-// LINT_TAG FC6BCA43999449A60D7537B051F16C4D5E38F3203194EBFA1EB6EF379C024A19
+// LINT_TAG 491B13B61757A6BC70417C29D2423E805D3A0E685101EAB3C765B8EC28E146E6
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -1024,7 +1024,8 @@ class TraceableResultController extends RIResultController {
             "serialNum":  selectedRow.beginningSn,
             "partNumber": this.domain.modifiedRiIdentRec.riRecord.partNumber,
             "snSetup":    this.snSetup,
-            "snPwadmin":  this.snPwadmin
+            "snPwadmin":  this.snPwadmin,
+            "accessType": "E"
         };
         // if ( this.fromState.indexOf( 'shopfloorexecution' ) !== -1 ) {
         //     this.$state.go( 'app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail', params );

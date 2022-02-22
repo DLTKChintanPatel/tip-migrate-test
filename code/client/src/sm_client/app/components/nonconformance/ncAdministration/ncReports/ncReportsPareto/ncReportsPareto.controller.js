@@ -1,4 +1,4 @@
-// LINT_TAG 254618E4C0F92B00A77648D13D083B710250E1A62786A130A7A5DFC017C3DD88
+// LINT_TAG B57B7558F5879AEE05FAAF77D03FB05B951A0C7761C13991131F88550184BA57
 'use strict';
 import $log from 'hlog';
 import ncReportsController from '../ncReports.controller';
@@ -79,7 +79,7 @@ class ncReportsParetoController extends ncReportsController {
     }
 
     downloadReport () {
-        downloadFileFromServer('POST', 'nc/pareto', this.prepParamsForReport());
+        downloadFileFromServer('PUT', 'nc/pareto', this.prepParamsForReport());
     }
 
     // constructDownloadForm () {
@@ -150,10 +150,8 @@ class ncReportsParetoController extends ncReportsController {
 
         let params = {
             "ncType":              type,
-            "dateCreatedFrom":     this.record.dateCreatedFrom,
-            "dateCreatedTo":       this.record.dateCreatedTo,
-            // dateCreatedFrom: this.record.dateCreatedFrom ? this.dateToFrmtDate(this.record.dateCreatedFrom) : null,
-            // dateCreatedTo: this.record.dateCreatedTo ? this.dateToFrmtDate(this.record.dateCreatedTo) : null,
+            "dateCreatedFrom":     this.record.dateCreatedFrom ? this.dateToFrmtDate(this.record.dateCreatedFrom) : null,
+            "dateCreatedTo":       this.record.dateCreatedTo ? this.dateToFrmtDate(this.record.dateCreatedTo) : null,
             "ncNumber":            this.record.ncNumber != undefined ? this.record.ncNumber : "",
             "ncPn":                this.record.ncPn != undefined ? this.record.ncPn : "",
             "ncCommodity":         this.record.ncCommodity != undefined ? this.record.ncCommodity : "",
@@ -189,6 +187,7 @@ class ncReportsParetoController extends ncReportsController {
             "groupBy":             this.record.groupBy,
             "showBlank":           this.record.showBlank,
             "businessUnit":        this.userData.businessUnit,
+            "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
         };
 
         return params;

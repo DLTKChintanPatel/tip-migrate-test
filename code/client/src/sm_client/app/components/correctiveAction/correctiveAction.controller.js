@@ -1,4 +1,4 @@
-// LINT_TAG 58DCE8CA217D75D3ED2BEC3D61BE2DF5EAEF1A07651F429E2C80533E9CDF7B2C
+// LINT_TAG 9856816A537773EA5FC63EE34CEDDD10256839B52D70CAF59D96D4A29C80F0FE
 import * as dx from 'DevExpress/dist/js/dx.all';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -58,6 +58,7 @@ class CorrectiveActionController extends ComponentController {
         this.domain.userHasViewAccessCaType = this.getUserHasViewAccess(this);
         this.setReassignButton();
         this.setCaTypeAllowEdit(this);
+        this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation(this);
 
         super.activate();
 
@@ -2041,7 +2042,8 @@ class CorrectiveActionController extends ComponentController {
             setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                 this.loginIdRowIndex = rowIndex;
                 angular.element('#loginIdQuery').modal('show');
-                openLoginIdFindForm(this);
+                let supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.domain.caData.caResults.caSupplier, this.domain.caData.caResults.siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
+                openLoginIdFindForm(this, false, supplierRestObj);
             }, 0);
         }
     }

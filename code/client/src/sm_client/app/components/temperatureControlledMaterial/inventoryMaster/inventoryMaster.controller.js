@@ -1,4 +1,4 @@
-// LINT_TAG 985C4979071FD9DBB4455783FE8BE9EB937831035B51FE44419570FAE7E66179
+// LINT_TAG E680CADA578F647ACDC0E327368164D9CE7C8BB9B5A4239E857D74FFE552D04B
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -24,6 +24,8 @@ class InventoryMasterController extends ComponentController {
         this.domain.isImCreating = false;
         this.requalificationCommentText = '';
         this.domain.allAttachmentBarSettings = [];
+        this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation(this);
+        this.domain.supplierRestricted = this.domain.supplierRestrictionObj.supplierRestricted;
         if (!this.vari) {
             this.initLanguage(this.timeout);
         }

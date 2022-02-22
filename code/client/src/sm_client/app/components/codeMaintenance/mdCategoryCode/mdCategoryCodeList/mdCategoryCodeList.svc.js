@@ -1,4 +1,4 @@
-// LINT_TAG ADE632EA0F8458F59EE8C05E5F5F9241F2666ECDAD5429CE785965EDACC74F1C
+// LINT_TAG E29F4C44FEEE081816E12A3375ACA0BAEB81347B87DF94290BB58B6C558ECD7
 'use strict';
 
 class MDCategoryCodeListService {
@@ -52,6 +52,11 @@ class MDCategoryCodeListService {
                 "alignment": 'center',
                 "dataField": 'appliesToCm',
                 "caption":   lang.APPLIES_TO_CM
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'appliesToSfe',
+                "caption":   lang.APPLIES_TO_SFE
             },
             {
                 "alignment": 'center',

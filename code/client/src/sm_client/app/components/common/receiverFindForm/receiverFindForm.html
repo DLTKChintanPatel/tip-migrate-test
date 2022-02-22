@@ -70,7 +70,7 @@
                             <label for="Receiver">{{vm.vari[0].SUPPLIER}}</label>
                         </div>
                         <div class="col-sm-9 input-group add-on">
-                            <input type="text" class="form-control input-sm " ng-readonly="vm.isSupplierReadOnly" list="supplierMRUList" ng-model="vm.findForm.supplier"  name="none" autocomplete="off"/>
+                            <input type="text" class="form-control input-sm " ng-readonly="vm.isSupplierReadOnly || vm.readOnlySupplierAndSite" list="supplierMRUList" ng-model="vm.findForm.supplier"  name="none" autocomplete="off"/>
                             <datalist id="supplierMRUList">
                                 <option ng-repeat="supplierMRUData in vm.supplierMRUValues" value="{{supplierMRUData}}"></option>
                             </datalist>

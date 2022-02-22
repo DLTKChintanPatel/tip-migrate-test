@@ -1,4 +1,4 @@
-// LINT_TAG 9535253EA669F9EE7B28A6ED1A11E9DA65CEB918B7201405DC1BC0CC1DD582BE
+// LINT_TAG 4EE8C52237B2829989B31AA58F5AA4BF5BF48922F344E105A6C7814BA8212CE2
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -80,15 +80,16 @@ class PoNumberFindFormController {
             this.findForm.supplier = this.userData.restrictSupplier;
         }
         let params = {
-            "poNumber":      this.findForm.poNumber,
-            "releaseNumber": this.findForm.releaseNumber,
-            "poLineNumber":  this.findForm.poLineNumber,
-            "partNumber":    this.findForm.partNumber,
-            "supplier":      this.findForm.supplier,
-            "partGroup":     this.findForm.partGroup,
-            "commodityCode": this.findForm.commodityCode,
-            "siteCode":      this.findForm.siteCode,
-            "businessUnit":  this.userData.businessUnit,
+            "poNumber":            this.findForm.poNumber,
+            "releaseNumber":       this.findForm.releaseNumber,
+            "poLineNumber":        this.findForm.poLineNumber,
+            "partNumber":          this.findForm.partNumber,
+            "supplier":            this.findForm.supplier,
+            "partGroup":           this.findForm.partGroup,
+            "commodityCode":       this.findForm.commodityCode,
+            "siteCode":            this.findForm.siteCode,
+            "businessUnit":        this.userData.businessUnit,
+            "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
         };
         this.dataService.getPoNumberList( params ).then( data =>{
             if ( data.data.message ) {
@@ -213,12 +214,31 @@ class PoNumberFindFormController {
             this.findForm.supplier = this.userData.restrictSupplier;
         }
     }
+
+    getSupplierInfo() {
+        let supplierDetails = {};
+        supplierDetails.singleSupplier = !this.doesMultipleSupplierExist();
+        if (supplierDetails.singleSupplier) {
+            supplierDetails.supplier = this.userData.suppliers[0];
+            supplierDetails.siteCode = this.userData.supplierSiteCodeMap[this.userData.suppliers[0]][0];
+        }
+        return supplierDetails;
+    }
+
+    doesMultipleSupplierExist() {
+        if (!this.userData.suppliers || this.userData.suppliers.length == 0) {
+            return false;
+        }
+        return this.userData.suppliers.length > 1 ? true :
+            (this.userData.supplierSiteCodeMap[this.userData.suppliers[0]].length > 1 ? true : false);
+    }
 }
 
 export function openPoNumberFindForm ( pageScope, multi ) {
     parentScope = pageScope;
     modalScope.isSupplierSiteReadOnly = false;
     modalScope.multi = multi;
+    modalScope.readOnlySupplierAndSite = false;
     angular.element( '#fponumQuery' ).trigger( 'click' );
     if (parentScope.name == "smAssociatedDocuments") {
         modalScope.findForm.supplier = parentScope.domain.currentSupplierNumber;
@@ -226,7 +246,12 @@ export function openPoNumberFindForm ( pageScope, multi ) {
         modalScope.isSupplierSiteReadOnly = true;
     } else {
         if ( parentScope.userData.restrictSupplier ) {
-            modalScope.findForm.supplier = parentScope.userData.restrictSupplier;
+            let supplierDetails = modalScope.getSupplierInfo();
+            if (supplierDetails.singleSupplier) {
+                modalScope.readOnlySupplierAndSite = true;
+                modalScope.findForm.supplier = supplierDetails.supplier;
+                modalScope.findForm.siteCode = supplierDetails.siteCode;
+            }
         }
     }
     // no set grid multi in this controller

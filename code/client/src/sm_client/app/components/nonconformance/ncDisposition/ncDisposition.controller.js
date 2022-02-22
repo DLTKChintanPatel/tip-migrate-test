@@ -1,4 +1,4 @@
-// LINT_TAG 19A9C5BFE21649264341271F675D0136A5C5C98C11A4AC32231310285527FAFE
+// LINT_TAG D8671859A0AEA3EAC985E42EE6D4760FCED8F5D1A55B269D4189632D8B7A39DC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2693,7 +2693,8 @@ class ncDispositionController extends NonconformanceController {
                         self.domain.findFormLoaded.reassign = true;
                         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                             self.isCreateApprovalGroup = data.isCreateApprovalGroup;
-                            openPersonApprovalGroupModal( self, "NC_APPROVALS" );
+                            let supplierRestObj = self.getRestrictSupplierParamInfoObj(self, self.ncRecord.ncSupplier, self.ncRecord.siteCode, self.domain.supplierRestrictionObj.supplierRestricted, true, true);
+                            openPersonApprovalGroupModal( self, "NC_APPROVALS", false, false, supplierRestObj);
                         }, 0);
                     } else {
                         let reqParams = {

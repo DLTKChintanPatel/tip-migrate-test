@@ -1,4 +1,4 @@
-// LINT_TAG D2A73FE94126C90489FBF7557E0ECE64DAC6C5DA86214EC9B7531B3D5B4EBA2
+// LINT_TAG F5C7D6BD407DA34D8DDF8F43EBE8816DFE0B968AF586EF9CC0399F3102E04384
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1227,6 +1227,30 @@ class DashboardService {
                 }
             },
             {
+                "alignment":    'center',
+                "dataField":    'sfeActionItemCount',
+                "caption":      lang.SFE_ACTION_ITEM,
+                "cellTemplate": (container, options) => {
+                    container.append(options.data.sfeActionItemCount);
+                    if (options.data.sfeActionItemCount > 0) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(function () {
+                                let params = {
+                                    "loginId":           options.data.loginid,
+                                    "isActionItemQuery": true,
+                                    "isFromDashboard":   true
+                                };
+                                let navigateToState = 'app.shopfloorexecution.sfelist';
+                                params.menuAccessMap = 'SFEfrmSfeProcess822';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
+                            })
+                            .appendTo(container);
+                    }
+                }
+            },
+            {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang.BUSINESS_UNIT
@@ -2348,6 +2372,54 @@ class DashboardService {
                 }
             },
             {
+                "alignment":    'center',
+                "dataField":    'sfeWitnessCount',
+                "caption":      lang.SFE_WITNESS,
+                "cellTemplate": (container, options) => {
+                    container.append(options.data.sfeWitnessCount);
+                    if (options.data.sfeWitnessCount > 0) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(function () {
+                                let params = {
+                                    "approvalGroup":   options.data.approvalGroup,
+                                    "isWitnessQuery":  true,
+                                    "isFromDashboard": true
+                                };
+                                let navigateToState = 'app.shopfloorexecution.sfelist';
+                                params.menuAccessMap = 'SFEfrmSfeProcess822';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
+                            })
+                            .appendTo(container);
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'sfeInspectionCount',
+                "caption":      lang.SFE_INSPECTION,
+                "cellTemplate": (container, options) => {
+                    container.append(options.data.sfeInspectionCount);
+                    if (options.data.sfeInspectionCount > 0) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(function () {
+                                let params = {
+                                    "approvalGroup":     options.data.approvalGroup,
+                                    "isInspectionQuery": true,
+                                    "isFromDashboard":   true
+                                };
+                                let navigateToState = 'app.shopfloorexecution.sfelist';
+                                params.menuAccessMap = 'SFEfrmSfeProcess822';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
+                            })
+                            .appendTo(container);
+                    }
+                }
+            },
+            {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang.BUSINESS_UNIT
@@ -2496,7 +2568,8 @@ class DashboardService {
             'rskTaskCount',
             'cmAssignedCount',
             'cmApprCount',
-            'cmTaskCount'
+            'cmTaskCount',
+            'sfeActionItemCount'
         ];
         return ara;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 653E95D04181B80C77FA2F2ED92001A5F5D1351D64FE2CD2C54578C9BDE16809
+// LINT_TAG B41B9A01EF9D62B1EA16F79DA26CDBF459C258411349C4051DC0B0D1C9B59B85
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -28,14 +28,20 @@ class NonTraceableResultController extends RIResultController {
         this.restService = restService;
         this.$compile = $compile;
         this.fromState = $stateParams.fromState;
+        this.previousState = this.$state.previousState.name;
         this.$stateParams = $stateParams;
         this.nonTraceableResultService = nonTraceableResultService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.receivingInspectionService = receivingInspectionService;
         this.messageDialogBoxService = messageDialogBoxService;
+        this.canCreateConfig = false;
         this.RINonTraceableResultGridContainer = this.enums.RI_NON_TRACEABLE_RESULT_LIST_GRID_CONTAINER;
         this.RINonTraceableResultGenericName = this.enums.RI_NON_TRACEABLE_RESULT_LIST_GENERIC_NAME;
         let self = this;
+
+        this.getSnSetup().then(() => {
+            this.canCreateConfig = this.canCreateConfiguration();
+        });
 
         if (this.$state.current.name.includes('uiconfiguration')) {
             this.isFromRiUIConfig = true;
@@ -44,7 +50,6 @@ class NonTraceableResultController extends RIResultController {
             this.domain.setRiSetup(this.riParametersDomain.currentSelectedRevision);
             this.setLanguageFromUiConfiguration();
         }
-
         this.getRIResultAttachmentSettings();
         // this.quantities = {};
         // this.previousQuantity = {};
@@ -1038,6 +1043,315 @@ class NonTraceableResultController extends RIResultController {
         self.riParametersDomain.nontraceableResultUILayout = uiLayoutString;
         self.riParametersDomain.nontraceableResultUILayoutChanged = true;
         self.riParametersDomain.recordIsEdited = true;
+    }
+
+    clickConfiguration() {
+        let params = {
+            "receiverNumber": this.domain.modifiedRiIdentRec.riRecord.receiverNum,
+            "businessUnit":   this.userData.businessUnit,
+        };
+        return this.nonTraceableResultService.getConfigurationForNonTraceableRI( params ).then( data =>{
+            if ( data.message ) {
+                if ( data.message == "NO_RECORD_FOUND" ) {
+                    this.createTc();
+                } else {
+                    this.warningMessage = data.message;
+                    angular.element( '#warningMess' ).modal( 'show' );
+                }
+            } else {
+                if ( data.snUpperLevel) {
+                    let params = {
+                        "receiverNumber": this.domain.modifiedRiIdentRec.riRecord.receiverNum,
+                        "snSetup":        this.snSetup,
+                        "snPwadmin":      this.snPwadmin,
+                        "accessType":     "E"
+                    };
+                    if ( this.previousState.indexOf( 'shopfloorexecution' ) !== -1 ) {
+                        this.$state.go( 'app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail', params );
+                    } else {
+                        this.$state.go( 'app.traceableconfiguration.tcdetail', params );
+                    }
+                } else {
+                    this.createTc();
+                }
+            }
+        } );
+    }
+
+    createTc() {
+        this.tccTopView = this.nonTraceableResultService.getTccTop();
+        this.tccMiddleView = this.nonTraceableResultService.getTccMiddle(this.snSetup.activateTraceItemConfig != 'T');
+        this.tccBottomView = this.nonTraceableResultService.getTccBottom();
+        let combinedArrayOfAllSection = [ this.tccTopView, this.tccMiddleView, this.tccBottomView ];
+        this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+        this.startCreateConfig();
+        this.assignViewDataSourcesTc(this.tccTopView, this.tccMiddleView, this.tccBottomView);
+        angular.element('#sfeSnCreateConfigModal').modal('show');
+    }
+
+    assignViewDataSourcesTc(tccTopView, tccMiddleView, tccBottomView) {
+        this.assignUILayoutDataSources(tccTopView);
+        this.assignUILayoutDataSources(tccMiddleView);
+        this.assignUILayoutDataSources(tccBottomView);
+    }
+
+    startCreateConfig() {
+        this.tccData = {};
+        this.tccData.workOrder = this.domain.modifiedRiIdentRec.riRecord.workOrder ? this.domain.modifiedRiIdentRec.riRecord.workOrder : (this.snSetup ? this.snSetup.substWorkOrder : 'N/A');
+        this.tccData.partNumber = this.domain.modifiedRiIdentRec.riRecord.partNumber;
+        this.tccData.partRevision = this.domain.modifiedRiIdentRec.riRecord.partRevision ? this.domain.modifiedRiIdentRec.riRecord.partRevision : this.snSetup ? this.snSetup.substPartRev : 'N/A';
+        this.tccData.quantity = this.domain.modifiedRiIdentRec.riRecord.lotQty ? this.domain.modifiedRiIdentRec.riRecord.lotQty : 1;
+        this.tccData.lotCode = '';
+        this.tccData.dateCode = '';
+        this.tccData.heatCode = '';
+        this.tccData.traceCode = '';
+        this.lookUpUIElementById.tccOperationCode.isRequired = this.snSetup && this.snSetup.operationValidate == 'V' ? true : false;
+        this.tccData.receiverNum = this.domain.modifiedRiIdentRec.riRecord.receiverNum;
+        this.tccData.useTraceBom = 'T';
+        this.tccData.usePickList = 'T';
+        this.tccData.ulComments = '';
+        let self = this;
+        this.defaultOperationWarningMessage = self.vari[0].USE_DEFAULT_OPERATION_CODE_FOR_TC;
+        this.assignViewDataSourcesTc(this.tccTopView, this.tccMiddleView, this.tccBottomView);
+        this.getUserPreference().then(() => {
+            if (self.enableDefaultOperationCodeForNewTC && self.promptWhenSNAssignTCCreateIsInited) {
+                angular.element('#warningMessYesNoUseDefaultOperation').modal('show');
+                self.defaultOperationWarningMessage = self.vari[0].USE_DEFAULT_OPERATION_CODE_FOR_TC;
+            } else if (self.enableDefaultOperationCodeForNewTC) {
+                self.useDefaultOpCode(true);
+            } else if (!self.enableDefaultOperationCodeForNewTC) {
+                self.useDefaultOpCode(false);
+            }
+        });
+    }
+
+    validateData() {
+        if (!this.tccData.partNumber || !this.tccData.workOrder) {
+            let warningMessage = this.getVariMessage('PLEASE_ENTER_A_WORK_ORDER_AND_PART_NUMBER_BEFORE_CONTINUING');
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        } else if (!this.tccData.operationCode) {
+            let warningMessage = this.getVariMessage('PLEASE_ENTER_AN_OPERATION_CODE_BEFORE_CONTINUING');
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(choice => {
+                this.timeout(() => {
+                    $('#tccOperationCode').focus();
+                }, 100);
+            });
+            return false;
+        }
+        return true;
+    }
+
+    retrivePartRev() {
+        if (!this.validateData()) {
+            return;
+        }
+        angular.element( '#sfeSnCreateConfigModal' ).modal( 'hide' );
+
+        let params = {
+            "loginId":      this.userData.loginId,
+            "workOrder":    this.domain.modifiedRiIdentRec.riRecord.workOrder,
+            "partNumber":   this.domain.modifiedRiIdentRec.riRecord.partNumber,
+            "businessUnit": this.userData.businessUnit,
+            "partRevision": this.domain.modifiedRiIdentRec.riRecord.partRevision
+        };
+        return this.nonTraceableResultService.getConfigurationPartRev(params).then(data => {
+            this.configurationPartRev = data.partRev ? data.partRev : this.domain.modifiedRiIdentRec.riRecord.partRevision ? this.domain.modifiedRiIdentRec.riRecord.partRevision : this.snSetup.substPartRev;
+            if (data.message) {
+                if (data.message == "NO_TC_BOM_FOUND") {
+                    this.partRevWarningMessage = this.vari[0].NO_TC_BOM_FIND_WANT_TO_YES_NO;
+                    angular.element('#noTcBomWarningMessYesNo').modal('show');
+                } else if (data.message == "SINGLE_TC_BOM_FOUND") {
+                    this.partRevWarningMessage = this.vari[0].SINGLE_TC_BOM_FIND_WANT_TO_YES_NO;
+                    this.partRevWarningMessage = this.partRevWarningMessage.replace("%1%", this.configurationPartRev);
+                    angular.element('#singleTcBomWarningMessYesNo').modal('show');
+                } else if (data.message == "MULTIPLE_TC_BOM_FOUND") {
+                    this.snBOMUpperList = data.snBOMUpperList;
+                    this.multipleTCBom = true;
+                    if (this.snBOMUpperList.length > 0) {
+                        getGridInstance(this.selectBOMPartRevContainer).selectRows(this.snBOMUpperList[0], false);
+                    }
+                    angular.element('#bomPartRevisionModal').modal('show');
+                } else {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            } else {
+                this.createTCConfig();
+            }
+        });
+    }
+
+    noTcBomModalResponseYes() {
+        this.onlyCreateSNUpper = true;
+        this.createTCConfig();
+    }
+
+    noTcBomWarningResponse() {
+        angular.element('#noTcBomWarningMessYesNo').modal('hide');
+        angular.element('#sfeSnCreateConfigModal').modal('hide');
+    }
+
+    singleTcBomWarningResponse() {
+        angular.element('#singleTcBomWarningMessYesNo').modal('hide');
+        angular.element('#sfeSnCreateConfigModal').modal('hide');
+    }
+
+    singleTcBomModalResponseYes() {
+        this.createTCConfig();
+    }
+
+    getUserPreference() {
+        let params = {
+            "loginId": this.userData.loginId,
+        };
+        return this.dataService.getUserPref(params).then(result => {
+            if (result.data.ldata) {
+                let userPrefdata = JSON.parse(result.data.ldata);
+                this.enableDefaultOperationCodeForNewTC = userPrefdata.enableDefaultOperationCodeForNewTC;
+                this.defaultOperationCode = userPrefdata.defaultOperationCode;
+                this.promptWhenSNAssignTCCreateIsInited = userPrefdata.promptWhenSNAssignTCCreateIsInited;
+            } else {
+                this.enableDefaultOperationCodeForNewTC = false;
+                this.defaultOperationCode = '';
+                this.promptWhenSNAssignTCCreateIsInited = false;
+            }
+        });
+    }
+
+    useTraceableBOM(confirmUse) {
+        if (!confirmUse) {
+            this.tccData.useTraceBom = "F";
+        } else {
+            this.tccData.useTraceBom = "T";
+        }
+        angular.element('#warningMessYesNoUseTraceableBom').modal('hide');
+        this.createConfig(true);
+    }
+
+    useDefaultOpCode(confirmUse) {
+        if (!confirmUse) {
+            this.tccData.operationCode = this.snSetup.defaultOpcodeConfig;
+        } else {
+            this.tccData.operationCode = this.defaultOperationCode;
+        }
+        this.assignViewDataSourcesTc(this.tccTopView, this.tccMiddleView, this.tccBottomView);
+        angular.element('#warningMessYesNoUseDefaultOperation').modal('hide');
+    }
+
+    createTCConfig() {
+        // if ( this.snSetup.useAllRevsWhenUsingBom == "T" && this.tccData.workOrder == "N/A" ) {
+        //     let params = {
+        //         "workOrder":    this.tccData.workOrder,
+        //         "businessUnit": this.userData.businessUnit,
+        //         "partNumber":   this.tccData.partNumber
+        //     };
+        //     this.traceableResultService.getTraceableBOMUpper( params ).then ( ( data ) => {
+        //         if ( data.message ) {
+        //             this.warningMessage = data.message;
+        //             angular.element( '#warningMess' ).modal( 'show' );
+        //         } else {
+        //             if ( data.snBOMUpperList.length > 0 ) {
+        //                 this.snBOMUpperList = data.snBOMUpperList;
+        //                 this.bomPartRevExits = true;
+        //                 angular.element( '#bomPartRevisionModal' ).modal( 'show' );
+        //             } else {
+        //                 this.createConfig();
+        //             }
+        //         }
+        //     } );
+        // } else {
+        this.createConfig();
+        // }
+    }
+
+    createConfig(useTraceableBomConfirmed) {
+        $log.info("createConfig");
+        //Ask user to use traceable config BOM
+        if (!useTraceableBomConfirmed) {
+            if (this.tccData.useTraceBom === 'F' && this.snPwadmin.promptUserForBom === 'T') {
+                angular.element('#warningMessYesNoUseTraceableBom').modal('show');
+                this.warningMessage = this.vari[0].DO_YOU_WANT_TO_USE_BOM;
+                return;
+            }
+        }
+        let self = this;
+        let params = angular.copy(this.tccData);
+        if (this.bomPartRevExits) {
+            params.partRevision = this.BOMPartRevRowSelectedData.ulPartRev;
+            this.bomPartRevExits = false;
+        } else {
+            params.partRevision = this.configurationPartRev ? this.configurationPartRev : (this.snSetup ? this.snSetup.substPartRev : 'N/A');
+        }
+        params.skipOperationCodeValidation = this.skipOperationCodeValidation ? this.skipOperationCodeValidation : false;
+        params.skipBomUpperLevelValidation = this.skipBomUpperLevelValidation ? this.skipBomUpperLevelValidation : false;
+        params.onlyCreateSNUpper = this.onlyCreateSNUpper ? this.onlyCreateSNUpper : false;
+        params.loginId = this.userData.loginId;
+        params.businessUnit = this.userData.businessUnit;
+        this.nonTraceableResultService.createTc(params).then((data) => {
+            self.failedSerialList = [];
+            if (data.message) {
+                if (data.message == "INVALID_OPERATION_CODE") {
+                    if (self.snSetup.operationValidate === 'V' || self.snSetup.operationValidate === 'N') {
+                        self.validationWarningMessage = self.vari[0].WARNING_ENTER_VALID_OPERATION_CODE;
+                        self.tccData.operationCode = "";
+                        self.operationCodeField = true;
+                        angular.element('#validationWarningMess').modal('show');
+                    }
+                    if (self.snSetup.operationValidate === 'L') {
+                        self.validationWarningMessage = self.vari[0].SOFT_OPERATION_CODE_YES_NO;
+                        self.operationCodeField = true;
+                        angular.element('#validationWarningMessYesNo').modal('show');
+                    }
+                } else if (data.message == "NO_TRACEABLE_BOM_FOR_PN") {
+                    self.validationWarningMessage = self.vari[0].NO_TC_BOM_FIND_WANT_TO_YES_NO;
+                    self.NO_TRACEABLE_BOM_FOR_PN = true;
+                    angular.element('#validationWarningMessYesNo').modal('show');
+                } else {
+                    self.messageDialogBoxService.show(self.getVariMessage(data.message), self.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            } else {
+                // angular.element( '#sfeSnCreateConfigModal' ).modal( 'hide' );
+                for (let responseRows in data.receiverSerialNumberList) {
+                    for (let rows in self.domain.RITraceableResultData) {
+                        if (self.domain.RITraceableResultData[rows].beginningSn === data.receiverSerialNumberList[responseRows].beginningSn) {
+                            self.domain.RITraceableResultData[rows].configCreated = data.receiverSerialNumberList[responseRows].configCreated;
+                        }
+                    }
+                }
+                self.canCreateConfig = self.canCreateConfiguration();
+            }
+        });
+    }
+
+    cancelPartRevSelect() {
+        angular.element('#bomPartRevisionModal').modal('hide');
+        angular.element('#sfeSnCreateConfigModal').modal('hide');
+    }
+
+    partRevFromModal() {
+        this.createConfig(true);
+    }
+
+    getSnSetup() {
+        let self = this;
+        return this.dataService.getSnSetup().then(data => {
+            $log.info('getSnSetup: ', data);
+            let message = data.data.message;
+            if (message) {
+                self.messageDialogBoxService.show(self.getVariMessage(message), self.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                self.snSetup = data.data.snSetup;
+            }
+        });
+    }
+
+    canCreateConfiguration() {
+        let canCreate = false;
+        if (!(this.domain.riPwAdmin && this.domain.riSetup && this.snSetup)) {
+            return false;
+        }
+        canCreate = (this.domain.riPwAdmin.allowConfigUpdate === 'T' && this.domain.riSetup.enableConfigUpdate == 'T') ? true : false;
+        return canCreate ;
     }
 }
 

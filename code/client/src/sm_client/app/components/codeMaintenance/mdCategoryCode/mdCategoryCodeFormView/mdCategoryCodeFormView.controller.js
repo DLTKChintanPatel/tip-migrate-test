@@ -1,4 +1,4 @@
-// LINT_TAG 1E5C85AA16B51B5F8F4C24886A642B83B68B49F6AEF1FF78B7A0F5A22D0DAB5B
+// LINT_TAG CECA877B25E79F03EF198806853CF7ED2EAA73D89A42716D46F41AFE3F6C924E
 'use strict';
 
 import $log from 'hlog';
@@ -100,6 +100,7 @@ class MDCategoryCodeFormViewController extends MDCategoryCodeController {
         this.segmentRecord.appliesToFme = false;
         this.segmentRecord.appliesToRsk = false;
         this.segmentRecord.appliesToCm = false;
+        this.segmentRecord.appliesToSfe = false;
         this.setAppliesToCheckBox();
         this.domain.isNew = true;
         this.domain.saveDataDisable = false;
@@ -148,6 +149,9 @@ class MDCategoryCodeFormViewController extends MDCategoryCodeController {
                 break;
             case "CM":
                 this.segmentRecord.appliesToCm  = true;
+                break;
+            case "SFE":
+                this.segmentRecord.appliesToSfe = true;
                 break;
         }
     }

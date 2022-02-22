@@ -1,4 +1,4 @@
-// LINT_TAG B6F5B98E08AD204473AB781937FC676F111AF69FAF661E28EE5F18B01A14224A
+// LINT_TAG 529D54266F3F3E83B8357EC5EB543D5F1F9C48E63072141C6FF8469229BC92AC
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -92,7 +92,8 @@ class ReceiverFindFormController {
             "isNotTraceble":       false,
             "isSerialized":        false,
             "isLotControlled":     false,
-            "dateCompletedCheck":  this.findForm.dateCompletedCheck
+            "dateCompletedCheck":  this.findForm.dateCompletedCheck,
+            "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
         };
 
         if ( parentScope.addNewReceiversFlag ) {
@@ -327,6 +328,24 @@ class ReceiverFindFormController {
             showInfoDrilldown( this, caption, params );
         }
     }
+
+    getSupplierInfo() {
+        let supplierDetails = {};
+        supplierDetails.singleSupplier = !this.doesMultipleSupplierExist();
+        if (supplierDetails.singleSupplier) {
+            supplierDetails.supplier = this.userData.suppliers[0];
+            supplierDetails.siteCode = this.userData.supplierSiteCodeMap[this.userData.suppliers[0]][0];
+        }
+        return supplierDetails;
+    }
+
+    doesMultipleSupplierExist() {
+        if (!this.userData.suppliers || this.userData.suppliers.length == 0) {
+            return false;
+        }
+        return this.userData.suppliers.length > 1 ? true :
+            (this.userData.supplierSiteCodeMap[this.userData.suppliers[0]].length > 1 ? true : false);
+    }
 }
 
 export function openReceiverFindForm ( pageScope, pnValue ) {
@@ -335,6 +354,7 @@ export function openReceiverFindForm ( pageScope, pnValue ) {
     modalScope.isPartNumReadOnly = false;
     modalScope.isSupplierReadOnly = false;
     modalScope.isDateCompletedCheckDisabled = false;
+    modalScope.readOnlySupplierAndSite = false;
     if (!pnValue) {
         if ( parentScope.addNewReceiversFlag == true ) {
             modalScope.findForm.partNumber = parentScope.ncRecord.ncPn;
@@ -363,6 +383,13 @@ export function openReceiverFindForm ( pageScope, pnValue ) {
     if (parentScope.name == "rilotcertificationletter") {
         modalScope.findForm.dateCompletedCheck = true;
         modalScope.isDateCompletedCheckDisabled = true;
+    }
+    if ( parentScope.userData.restrictSupplier ) {
+        let supplierDetails = modalScope.getSupplierInfo();
+        if (supplierDetails.singleSupplier) {
+            modalScope.readOnlySupplierAndSite = true;
+            modalScope.findForm.supplier = supplierDetails.supplier;
+        }
     }
     modalScope.$scope.$apply();
 }

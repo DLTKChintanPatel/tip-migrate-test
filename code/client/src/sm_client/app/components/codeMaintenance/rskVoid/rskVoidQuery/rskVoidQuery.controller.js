@@ -1,4 +1,4 @@
-// LINT_TAG 5DD4F7E19AADE92EB57055AF0C242E9248939D98DB11CB1F23373718DFF6251D
+// LINT_TAG 51BBA6710CEE72474A9C981B9F2CB7DB2718F50364986057CBDCFCFA2265BD32
 'use strict';
 import $log from 'hlog';
 import RSKVoidController from '../rskVoid.controller';
@@ -132,6 +132,7 @@ class RSKVoidQueryController extends RSKVoidController {
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
+        params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
 
         var self = this;
         this.rskVoidQueryService.runQuery(params).then(data => {

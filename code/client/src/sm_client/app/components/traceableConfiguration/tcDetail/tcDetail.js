@@ -1,4 +1,4 @@
-// LINT_TAG 733DFE5D6916945303B2F598CF26DD69FCD09419F5E4C1C4A5A5BFC2FBDDB61
+// LINT_TAG 3B4E8A4F6E98138631F2E3B8B4FBB22571689998A2637EA01995287A1A9318F4
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -30,12 +30,14 @@ let tcDetail = angular.module( 'tcDetail', [
             .state( 'app.traceableconfiguration.tcdetail', {
                 "url":    '/tcdetail',
                 "params": {
-                    "serialNum":  null,
-                    "partNumber": null,
-                    "snSetup":    null,
-                    "snPwadmin":  null,
-                    "ulsn":       null,
-                    "accessType": null
+                    "serialNum":      null,
+                    "partNumber":     null,
+                    "workOrder":      null,
+                    "receiverNumber": null,
+                    "snSetup":        null,
+                    "snPwadmin":      null,
+                    "ulsn":           null,
+                    "accessType":     null
                 },
                 "template": '<tcdetail></tcdetail>'
             } );

@@ -4,7 +4,7 @@
             <div class="row margin-btn-rows">
                 <div class="col-md-6 col-sm-6  col-xs-6">
                     <fieldset class="scheduler-border">
-                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].PROJECT_CONTROL}}">{{vm.vari[0].PROJECT_CONTROL}}</legend>
+                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].RECORD_CONTROL}}">{{vm.vari[0].RECORD_CONTROL}}</legend>
                         <div class="row margin-btn-rows">
                             <div class="col-md-7 col-sm-7 col-xs-8">
                                 <label style="float:right">{{vm.vari[0].ACTIVATE_AC_BY_PROJECT_NUM}}</label>
@@ -12,6 +12,14 @@
                             <div class="col-md-1 col-sm-1 col-xs-2">
                                 <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.activateProjAccs" ng-true-value="'T'" ng-false-value="'F'" 
                                 ng-focus="vm.helpModalListener(vm.vari[0].ACTIVATE_AC_BY_PROJECT_NUM, 'Activate_AC_by_Proj_Num_for_RI_NC_CA', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:0')" >                                
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-7 col-sm-7 col-xs-8">
+                                <label style="float:right">{{vm.vari[0].ACTIVATE_AC_BY_PROGRAM_CODE}}</label>
+                            </div>
+                            <div class="col-md-1 col-sm-1 col-xs-2">
+                                <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.gBusinessUnitExt.activateAcByProgCode" ng-true-value="'T'" ng-false-value="'F'" >                                
                             </div>
                         </div>
                         <div class="row margin-btn-rows" ng-if="vm.domain.currentBuRecord.activateProjAccs == 'T'">

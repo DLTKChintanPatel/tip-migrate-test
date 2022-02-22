@@ -1,4 +1,4 @@
-// LINT_TAG 7CAF23B2739B9352B1C41C4F09A9CA24BC1E224B0CC1FD1D3142EC5334CAFEBC
+// LINT_TAG C9AF5EACD6CAC9C3A1D2640D22A152A7D4F5C41C3F61CC53F3EC29D0750F5CC1
 'use strict';
 import $log from 'hlog';
 
@@ -48,6 +48,8 @@ class LoginIdDomain {
         this.associationDataModified = false;
         this.personnelIdLocked = true;
         this.allAttachmentBarSettings = [];
+        this.addOrDeleteProgramCodeAccessList = [];
+        this.currentSelectedProgramCodeAccessRecordIndex = -1;
     }
 
     validateAssociationRowData() {

@@ -1,4 +1,4 @@
-// LINT_TAG BACF7A9054A0F11765B727456D5BFB5206689D6B36EC62B8946D916C3292E994
+// LINT_TAG BD55BA941BA67ADD64ABDEDF17451C6F4BF430A901228A14F4F9BD36995CC8CF
 'use strict';
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
@@ -24,6 +24,7 @@ class QueryBuildController extends PurchasingDetailController {
         this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
         this.commodityCodeMRUValues = this.dataService.getMRUList("commodityCodeMRU");
         let self = this;
+        this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation(self);
 
         if (this.vari) {
             this.setLanguageAfterInit();

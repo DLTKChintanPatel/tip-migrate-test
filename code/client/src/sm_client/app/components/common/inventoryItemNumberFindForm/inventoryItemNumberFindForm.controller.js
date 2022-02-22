@@ -1,4 +1,4 @@
-// LINT_TAG 9A64E968C1D1C7F54C5D9A82F0A4F756B65533BD775720FC8A6EC118C39CE71
+// LINT_TAG 3F9BFE1754E433B8B13DE30FB07F689248AFDBDE54400B4418829AA4BF8A205F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -98,7 +98,8 @@ class InventoryItemNumberFindFormController extends ComponentController {
             "dateOfInventory":     this.findForm.dateOfInventory,
             "workOrder":           this.findForm.workOrder,
             "receiverNumber":      this.findForm.receiverNumber,
-            "partNumber":          this.findForm.partNumber
+            "partNumber":          this.findForm.partNumber,
+            "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
         };
         this.dataService.findInventoryItemNumberList( params ).then( data => {
             if ( data.data.message ) {

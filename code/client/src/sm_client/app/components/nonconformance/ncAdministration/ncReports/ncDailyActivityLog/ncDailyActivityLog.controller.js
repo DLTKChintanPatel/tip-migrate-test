@@ -1,4 +1,4 @@
-// LINT_TAG 97A3E3551900D76DCC8903C87FE0A76581952DC1823E3D13E74509779A0B57CC
+// LINT_TAG C478CA97F427B3F157DEC04D0F185EDFD616732312226B5B507DB397D9223E92
 'use strict';
 import $log from 'hlog';
 import ncReportsController from '../ncReports.controller';
@@ -69,7 +69,7 @@ class ncDailyActivityLogController extends ncReportsController {
             this.messageDialogBoxService.show(this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE, this.enums.MESSAGE_DIALOG_BOX.OK);
             return ;
         }
-        downloadFileFromServer('POST', 'nc/dailyActivityLog', this.prepParamsForReport());
+        downloadFileFromServer('PUT', 'nc/dailyActivityLog', this.prepParamsForReport());
     }
 
     // constructDownloadForm () {
@@ -119,6 +119,7 @@ class ncDailyActivityLogController extends ncReportsController {
         params.ncProject = this.record.project ? this.record.project : "";
         params.ncContract = this.record.contract ? this.record.contract : "";
         params.ncWhoResp = this.record.assignedTo ? this.record.assignedTo : "";
+        params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
 
         return params;
     }

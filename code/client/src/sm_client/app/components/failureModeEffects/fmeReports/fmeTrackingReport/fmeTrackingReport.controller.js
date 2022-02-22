@@ -1,4 +1,4 @@
-// LINT_TAG 507534AA97EC2E0F47978E95E35F4A5174E2FF29448E7E4F67F0FEE774C362EC
+// LINT_TAG CBA4AB8C71D3592FDCEDC8269856D5EE2A988D8CF79D4B9F89FF13EEDDC00559
 'use strict';
 import $log from 'hlog';
 
@@ -153,12 +153,13 @@ class FmeTrackingReportController extends FmeReportsController {
         ];
 
         let params = {
-            "fmeStatusList": status,
-            "fmeTypeList":   this.record.fmeType,
-            "owner":         this.record.owner ? this.record.owner : null,
-            "poLine":        this.record.poLine ? this.record.poLine : null,
-            "groupBy":       this.record.groupBy,
-            "businessUnit":  this.userData.businessUnit,
+            "fmeStatusList":       status,
+            "fmeTypeList":         this.record.fmeType,
+            "owner":               this.record.owner ? this.record.owner : null,
+            "poLine":              this.record.poLine ? this.record.poLine : null,
+            "groupBy":             this.record.groupBy,
+            "businessUnit":        this.userData.businessUnit,
+            "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
         };
 
         upperCaseFields.forEach(fieldName => {

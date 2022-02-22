@@ -1,4 +1,4 @@
-// LINT_TAG 13BA031F1E119B51E4CE76C23F6F052F800D6739B1285BACB7EC2834ED0156DC
+// LINT_TAG 20D954AD3072B9DF4D3D38D3570A5247989326BFA8F677028F6F5D67C334E8CD
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -157,6 +157,12 @@ class SfeListController extends ShopFloorExecutionController {
         super.activate();
 
         this.getCurrentDate();
+
+        if ($stateParams.data) {
+            let params = $stateParams.data.params;
+            this.domain.QEChoice = "SN";
+            this.qeQueryBegin(true, params);
+        }
     }
 
     getCurrentDate() {

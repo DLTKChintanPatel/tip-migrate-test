@@ -1,4 +1,4 @@
-// LINT_TAG 46454CFE273FD27A8AB9B071D396131D7E7385016BA578CDC451CBED98488520
+// LINT_TAG E446CC0F791C66B116E30AE2BF76725DA248C39B4D4EA5D99D3C8EBB40CCAD5A
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -120,6 +120,7 @@ class IpInspectResultController extends IpInspectController {
         this.instructionRemarksEdited = () => {
             this.updateInstructionRemarks();
         };
+        this.ignoreActionItemValidationWhenCompleting = false;
     }
 
     initGrids () {
@@ -943,6 +944,33 @@ class IpInspectResultController extends IpInspectController {
 
     completionsClick(ignoreRequiredToolValidation, ignorePassFailValidation) {
         $log.info("completionsClick openQuantity: ", this.quantities.openQuantity);
+
+        // SFE Action Item validation
+        if (this.domain.isShopFloorIP && !this.ignoreActionItemValidationWhenCompleting) {
+            let actionItem = lodash.find(this.domain.externalDomain.workOrderActionItemList, (record) => {
+                return record.status !== 'CLS' &&
+                    record.stepOrder === this.domain.externalDomain.currentOperationInfo.woOperationStepRecord.stepOrder &&
+                    record.stepOrderSub === this.domain.externalDomain.currentOperationInfo.woOperationStepRecord.stepOrderSub &&
+                    record.operationCode === this.domain.externalDomain.currentOperationInfo.woOperationStepRecord.operationCode;
+            });
+            if (actionItem) {
+                if (this.domain.externalDomain.currentOperationInfo.operation.alwProcOpenActionItem == 'P') {
+                    this.messageDialogBoxService.show(this.getVariMessage("PLEASE_CLOSE_ACTION_ITEMS"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return;
+                } else if (this.domain.externalDomain.currentOperationInfo.operation.alwProcOpenActionItem == 'M') {
+                    this.messageDialogBoxService.show(this.getVariMessage("ONE_OR_MORE_ACTION_ITEMS_NOT_CLOSED"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.ignoreActionItemValidationWhenCompleting = true;
+                            this.completionsClick(ignoreRequiredToolValidation, ignorePassFailValidation);
+                        }
+                    });
+                    return;
+                }
+            }
+        } else {
+            this.ignoreActionItemValidationWhenCompleting = false;
+        }
+
         if (this.inspectionData.ipTypeObj.preventCompleteWoNc == "T") {
             this.getAvailableNcCriteria();
             if (this.failedCriteria.length > 0) {
@@ -2890,6 +2918,8 @@ class IpInspectResultController extends IpInspectController {
         } else if ( selectedRows.length == 1 ) {
             canCreate = ( !this.inspectionViewOnly && this.isConfigurationRequired() && this.hasAllSerialsWithoutConfiguration( selectedRows ) );
             canUpdate = ( selectedRows[0].configCreated === 'T' && this.domain.inspectDetails.ipPwadmin.allowConfigUpdate === 'T' && this.snSetup.enableConfigUpdate === 'T') ? true : false;
+        } else  {
+            canCreate = this.isConfigurationRequired();
         }
         return canCreate || canUpdate;
     }
@@ -2910,6 +2940,98 @@ class IpInspectResultController extends IpInspectController {
             return true;
         } else {
             return false;
+        }
+    }
+
+    clickOnNonTraceableConfiguration () {
+        let params = {
+            "workOrder":    this.domain.inspectDetails.ipRec.workOrder,
+            "partNumber":   this.domain.inspectDetails.ipRec.partNumber,
+            "businessUnit": this.userData.businessUnit,
+        };
+        return this.ipInspectResultService.getConfigurationForNonTraceableIP( params ).then( data =>{
+            if ( data.message ) {
+                if ( data.message == "NO_RECORD_FOUND" ) {
+                    this.createTcForNonTraceableIp();
+                } else {
+                    this.warningMessage = data.message;
+                    angular.element( '#warningMess' ).modal( 'show' );
+                }
+            } else {
+                if ( data.snUpperLevel) {
+                    let params = {
+                        "workOrder":  this.domain.inspectDetails.ipRec.workOrder,
+                        "partNumber": this.domain.inspectDetails.ipRec.partNumber,
+                        "snSetup":    this.snSetup,
+                        "snPwadmin":  this.snPwadmin,
+                        "accessType": "E"
+                    };
+                    if ( this.fromState.indexOf( 'shopfloorexecution' ) !== -1 ) {
+                        this.$state.go( 'app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail', params );
+                    } else {
+                        this.$state.go( 'app.traceableconfiguration.tcdetail', params );
+                    }
+                } else {
+                    this.createTcForNonTraceableIp();
+                }
+            }
+        } );
+    }
+
+    createTcForNonTraceableIp () {
+        this.tccTopView = this.ipInspectResultService.getTccTop();
+        this.tccMiddleView = this.tcDetailService.getTccMiddle();
+        this.tccBottomView = this.tcDetailService.getTccBottom();
+        let combinedArrayOfAllSection = [ this.tccTopView, this.tccMiddleView, this.tccBottomView ];
+        this.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
+        this.startCreateConfigForNonTraceableIp();
+        this.assignViewDataSourcesTc( this.tccTopView, this.tccMiddleView, this.tccBottomView );
+        angular.element( '#sfeSnCreateConfigModal' ).modal( 'show' );
+    }
+
+    startCreateConfigForNonTraceableIp () {
+        this.tccData = {};
+        this.tccData.workOrder = this.domain.inspectDetails.ipRec.workOrder;
+        this.tccData.partNumber = this.domain.inspectDetails.ipRec.partNumber;
+        this.tccData.partRevision = this.domain.inspectDetails.ipRec.partRevision ? this.domain.inspectDetails.ipRec.partRevision : this.snSetup ? this.snSetup.substPartRev : 'N/A';
+        this.tccData.quantity = this.domain.inspectDetails.ipRec.lotQty;
+        this.lookUpUIElementById.tccOperationCode.isRequired = this.snSetup && this.snSetup.operationValidate == 'V' ? true : false;
+        this.tccData.useTraceBom = 'T';
+        this.tccData.usePickList = 'T';
+        this.tccData.lotCode = '';
+        this.getWorkOrderLotCode();
+        this.tccData.ulComments = '';
+        let self = this;
+        this.defaultOperationWarningMessage = self.vari[0].USE_DEFAULT_OPERATION_CODE_FOR_TC;
+        this.assignViewDataSourcesTc( this.tccTopView, this.tccMiddleView, this.tccBottomView );
+        this.getUserPreference().then( () => {
+            if ( self.enableDefaultOperationCodeForNewTC && self.promptWhenSNAssignTCCreateIsInited ) {
+                angular.element( '#warningMessYesNoUseDefaultOperation' ).modal( 'show' );
+                self.defaultOperationWarningMessage = self.vari[0].USE_DEFAULT_OPERATION_CODE_FOR_TC;
+            } else if ( self.enableDefaultOperationCodeForNewTC ) {
+                self.useDefaultOpCode( true );
+            } else if ( !self.enableDefaultOperationCodeForNewTC ) {
+                self.useDefaultOpCode( false );
+            }
+        } );
+    }
+
+    getWorkOrderLotCode() {
+        if (this.tccData.workOrder) {
+            let params = {
+                "workOrder":    this.tccData.workOrder,
+                "businessUnit": this.userData.businessUnit
+            };
+            return this.dataService.getWorkOrder(params).then(data => {
+                if (data.data.message) {
+                    this.warningMessage = data.message;
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    if (data.data.workOrder) {
+                        this.tccData.lotCode = data.data.workOrder.lotCode;
+                    }
+                }
+            });
         }
     }
 
@@ -3004,7 +3126,7 @@ class IpInspectResultController extends IpInspectController {
             this.lookUpUIElementById.tccTraceCode.isReadOnly = false;
         }
         this.tccData.useTraceBom = 'T';
-        this.tccData.usePickList = 'F';
+        this.tccData.usePickList = 'T';
         this.tccData.ulComments = '';
         let self = this;
         this.defaultOperationWarningMessage = self.vari[0].USE_DEFAULT_OPERATION_CODE_FOR_TC;
@@ -3021,7 +3143,28 @@ class IpInspectResultController extends IpInspectController {
         } );
     }
 
+    validateData() {
+        if (!this.tccData.partNumber || !this.tccData.workOrder) {
+            let warningMessage = this.getVariMessage('PLEASE_ENTER_A_WORK_ORDER_AND_PART_NUMBER_BEFORE_CONTINUING');
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        } else if (!this.tccData.operationCode) {
+            let warningMessage = this.getVariMessage('PLEASE_ENTER_AN_OPERATION_CODE_BEFORE_CONTINUING');
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(choice => {
+                this.timeout(() => {
+                    $('#tccOperationCode').focus();
+                }, 100);
+            });
+            return false;
+        }
+        return true;
+    }
+
     retrivePartRev () {
+        if (!this.validateData()) {
+            return;
+        }
+        angular.element( '#sfeSnCreateConfigModal' ).modal( 'hide' );
         let params = {
             "loginId":      this.userData.loginId,
             "workOrder":    this.domain.inspectDetails.ipRec.workOrder,

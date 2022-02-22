@@ -100,9 +100,9 @@
                             <div class="col-md-12">
                                 <label class="wrap-lablel"
                                     ng-attr-title="{{vm.vari[0].CUSTOMER}}">{{vm.vari[0].CUSTOMER}}</label>
-                                <input type="text" class="form-control uppercase" ng-model="vm.record.customer"
+                                <input type="text" class="form-control uppercase" ng-model="vm.record.customer" ng-disabled = "vm.domain.supplierRestrictionObj.supplierRestricted"
                                     name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER, 'Customer')" />
-                                <span ng-click="vm.openCustomerFindForm()"
+                                <span ng-click="!vm.domain.supplierRestrictionObj.supplierRestricted && vm.openCustomerFindForm()"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
@@ -226,9 +226,9 @@
                             <div class="col-md-12">
                                 <label class="wrap-lablel"
                                     ng-attr-title="{{vm.vari[0].PROJECT}}">{{vm.vari[0].PROJECT}}</label>
-                                <input type="text" class="form-control uppercase" ng-model="vm.record.project"
+                                <input type="text" class="form-control uppercase" ng-model="vm.record.project" ng-disabled = "vm.domain.supplierRestrictionObj.supplierRestricted"
                                     name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PROJECT, 'Project')" />
-                                <span ng-click="vm.openProjectFindForm()"
+                                <span ng-click="!vm.domain.supplierRestrictionObj.supplierRestricted && vm.openProjectFindForm()"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
@@ -237,9 +237,9 @@
                             <div class="col-md-12">
                                 <label class="wrap-lablel"
                                     ng-attr-title="{{vm.vari[0].CONTRACT}}">{{vm.vari[0].CONTRACT}}</label>
-                                <input type="text" class="form-control uppercase" ng-model="vm.record.contract"
+                                <input type="text" class="form-control uppercase" ng-model="vm.record.contract" ng-disabled = "vm.domain.supplierRestrictionObj.supplierRestricted"
                                     name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CONTRACT, 'Contract')" />
-                                <span ng-click="vm.openContractFindForm()"
+                                <span ng-click="!vm.domain.supplierRestrictionObj.supplierRestricted && vm.openContractFindForm()"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>

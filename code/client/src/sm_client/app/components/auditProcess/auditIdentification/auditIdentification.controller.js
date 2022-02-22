@@ -1,4 +1,4 @@
-// LINT_TAG 45FEB267C3575C910D077C5EB5DE0870E61534D1108300F87FB8E474A9EAD5A8
+// LINT_TAG EC9F0AAA6FED7BF302E60BF575E3785EE97D8ACAE0C7A5738D2C6AA631EB5F90
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -100,7 +100,7 @@ class AuditIdentificationController extends AuditProcessController {
                 self.activate(self);
             });
         }
-
+        this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation(self);
         this.loadAndPopulateCodesInDomain();
         $scope.$on('tip:logout', (event) => {
             $log.info("auditident tip:logout");
@@ -465,7 +465,7 @@ class AuditIdentificationController extends AuditProcessController {
 
     updateIsAmSchedulingDisabled () {
         this.isAmSchedulingDisabled = true;
-        if (!this.userData.restrictSupplier && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCreateSchedAudit == 'T' && (this.domain.isAuditReadOnly == false) && this.auditIdentificationData.amRecord.auditStatus == "W" ) {
+        if ( this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCreateSchedAudit == 'T' && (this.domain.isAuditReadOnly == false) && this.auditIdentificationData.amRecord.auditStatus == "W" ) {
             this.isAmSchedulingDisabled = false;
         }
     }
@@ -505,14 +505,13 @@ class AuditIdentificationController extends AuditProcessController {
             if (!this.isFromPreview && !this.isFromInitiate) {
                 this.markRecordChanged();
             }
-            if (this.userData.restrictSupplier) {
+            if (this.userData.restrictSupplier && this.isNullOrEmptyZeroAsNotNull(this.auditIdentificationData.amRecord.siteCode)) {
                 this.auditIdentificationData.amRecord.siteCodeList = [];
                 let supplier = this.auditIdentificationData.amRecord.supplier;
                 for (var i in this.userData.supplierSiteCodeMap[supplier]) {
                     this.auditIdentificationData.amRecord.siteCodeList.push(this.userData.supplierSiteCodeMap[supplier][i]);
                 }
-                this.auditIdentificationData.amRecord.siteCodeList.push("");
-                this.auditIdentificationData.amRecord.siteCode = "";
+                this.auditIdentificationData.amRecord.siteCode = this.auditIdentificationData.amRecord.siteCodeList[0];
             } else {
                 this.validateSupplierAndGetSiteCodes();
             }
@@ -1501,7 +1500,7 @@ class AuditIdentificationController extends AuditProcessController {
         $log.info("applyMenuItemAccess");
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if (this.userData.restrictSupplier || this.isRecordLocked || this.domain.isAuditReadOnly
+        if ( this.isRecordLocked || this.domain.isAuditReadOnly
             || ( this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.rstatus == "I")
             || (this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.businessUnit != this.userData.businessUnit)
             || (this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.amsn && this.auditIdentificationData.amRecord.assignedTo != this.userData.loginId && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwAssignedToEditOnly == 'T'
@@ -1584,7 +1583,7 @@ class AuditIdentificationController extends AuditProcessController {
             }
 
             if (!this.domain.isAuditReadOnly) {
-                this.lookUpUIElementById["siteCode"].isReadOnly = !(this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCreateSchedAudit == "T");
+                this.lookUpUIElementById["siteCode"].isReadOnly = !(this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCreateSchedAudit == "T") || this.domain.supplierRestrictionObj.supplierRestricted;
                 if (this.amTypeData.lockSiteCode == "T") {
                     this.lookUpUIElementById["siteCode"].isReadOnly = true;
                 }
@@ -1594,7 +1593,7 @@ class AuditIdentificationController extends AuditProcessController {
                     this.lookUpUIElementById["factoryCode"].isReadOnly = true;
                 }
 
-                this.lookUpUIElementById["project"].isReadOnly = false;
+                this.lookUpUIElementById["project"].isReadOnly = this.domain.supplierRestrictionObj.supplierRestricted;
                 if (this.amTypeData.lockProjectFld == "T") {
                     this.lookUpUIElementById["project"].isReadOnly = true;
                 }
@@ -1613,6 +1612,8 @@ class AuditIdentificationController extends AuditProcessController {
                 if (this.amTypeData.alwDateCompleteEdit == "T") {
                     this.lookUpUIElementById["dateCompleted"].isReadOnly = false;
                 }
+                this.lookUpUIElementById["supplier"].isReadOnly = this.domain.supplierRestrictionObj.supplierRestricted && this.domain.supplierRestrictionObj.supplierRestrictedWithSingleSupplier;
+                this.lookUpUIElementById["customerNumber"].isReadOnly = this.domain.supplierRestrictionObj.supplierRestricted;
             }
 
             if (this.auditIdentificationData.amRecord.auditStatus == "S") {
@@ -2337,6 +2338,11 @@ class AuditIdentificationController extends AuditProcessController {
             this.updateSiteCode();
             return;
         }
+        if (supplierRowData && supplierRowData.siteCode) {
+            this.auditIdentificationData.amRecord.siteCode = supplierRowData.siteCode;
+        } else {
+            this.auditIdentificationData.amRecord.siteCode = "";
+        }
 
         //To differentiate incase of mutiple supplier fields, set a flag and then assign the value
         this.auditIdentificationData.amRecord.supplier = supplierNumber;
@@ -2387,7 +2393,7 @@ class AuditIdentificationController extends AuditProcessController {
             angular.element('#warningMess').modal('show');
             return;
         }
-        if ( this.userData.restrictSupplier && this.defaultContacts.length == 0 ) {
+        if ( this.defaultContacts.length == 0 ) {
             this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
             angular.element('#warningMess').modal('show');
             return;
@@ -2772,7 +2778,7 @@ class AuditIdentificationController extends AuditProcessController {
     }
 
     hideReassign() {
-        return (this.userData.restrictSupplier || !this.auditIdentificationData.amRecord || this.domain.isAuditReadOnly);
+        return (!this.auditIdentificationData.amRecord || this.domain.isAuditReadOnly);
     }
 
     /** Disable and enable field based on Am type */
@@ -2780,7 +2786,8 @@ class AuditIdentificationController extends AuditProcessController {
         if ( readOnlyValue == 'T' || this.getIsStatusViewOnly() ) {
             this.lookUpUIElementById[element].isReadOnly = true;
         } else {
-            this.lookUpUIElementById[element].isReadOnly = !( this.domain.isAuditReadOnly || ( editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse ) );
+            this.lookUpUIElementById[element].isReadOnly = !( this.domain.isAuditReadOnly ||
+                ( editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse ) );
         }
         this.lookUpUIElementById[element].validationType = validateValue;
         this.lookUpUIElementById[element].isLocked = readOnlyValue == 'T' ? true : false;
