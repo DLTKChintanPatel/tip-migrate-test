@@ -1,4 +1,4 @@
-// LINT_TAG C37E53A064252E2952BA7094A4BBE3D7F62C8A86301F1111041D48D710FD8F10
+// LINT_TAG 84AF147B117F2C70359E17858CF82FF2EBBD567902B3D45A27FF2005ADDD4E61
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -132,7 +132,7 @@ class EndUsePartModelController extends ComponentController {
 
         this.endUsePartModelService.saveOrUpdateRecord(params).then(data => {
             if (data.message) {
-                domain.currentSelectedRecord.rstatus = reactivate ? "I" : "A";
+                this.domain.currentSelectedRecord.rstatus = reactivate ? "I" : "A";
                 //DUPLICATE_RECORD_IN_OTHER_BU
                 let message = data.message;
                 this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
