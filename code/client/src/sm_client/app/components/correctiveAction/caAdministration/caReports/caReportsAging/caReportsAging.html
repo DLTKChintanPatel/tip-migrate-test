@@ -169,9 +169,10 @@
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER}}">{{vm.vari[0].CUSTOMER}}</label>
                                 <input type="text" maxlength="30" class="form-control" list="customerNumberMRUList" ng-model="vm.record.customerNumber"
-                                ng-disabled="vm.userData.restrictCustomer" capitalize="true" name="none" autocomplete="off"
+                                ng-disabled="vm.userData.restrictCustomer || vm.domain.supplierRestrictionObj.supplierRestricted" capitalize="true" name="none" autocomplete="off"
                                 ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER, 'Customer', '13c6e1ab9e2f2fe3fe912499fb893d509f015f3103c9fb078bffa85812ae7fd4:14')" >
-                                <span ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <span ng-click="!vm.domain.supplierRestrictionObj.supplierRestricted && vm.openCustomerFindForm()"
+                                      style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 <datalist id="customerNumberMRUList">
                                     <option ng-repeat="mruData in vm.customerNumberMRUValues" value="{{mruData}}"></option>
                                 </datalist>
@@ -236,9 +237,12 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CONTRACT}}">{{vm.vari[0].CONTRACT}}</label>
-                                <input type="text" maxlength="130" class="form-control" list="contractMRUList" ng-model="vm.record.caContract" capitalize="true" name="none"
-                                autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CONTRACT, 'Contract', '13c6e1ab9e2f2fe3fe912499fb893d509f015f3103c9fb078bffa85812ae7fd4:20')" >
-                                <span ng-click="vm.openContractFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <input type="text" maxlength="130" class="form-control" list="contractMRUList"
+                                ng-model="vm.record.caContract" capitalize="true" name="none" autocomplete="off"
+                                ng-disabled = "vm.domain.supplierRestrictionObj.supplierRestricted"
+                                ng-focus="vm.helpModalListener(vm.vari[0].CONTRACT, 'Contract', '13c6e1ab9e2f2fe3fe912499fb893d509f015f3103c9fb078bffa85812ae7fd4:20')" >
+                                <span ng-click="!vm.domain.supplierRestrictionObj.supplierRestricted && vm.openContractFindForm()"
+                                      style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 <datalist id="contractMRUList">
                                     <option ng-repeat="mruData in vm.contractMRUValues" value="{{mruData}}"></option>
                                 </datalist>
@@ -247,9 +251,12 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROJECT}}">{{vm.vari[0].PROJECT}}</label>
-                                <input type="text" maxlength="50" class="form-control" list="projectMRUList" ng-model="vm.record.caProject" capitalize="true" name="none"
-                                autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PROJECT, 'Project_Number', '13c6e1ab9e2f2fe3fe912499fb893d509f015f3103c9fb078bffa85812ae7fd4:21')">
-                                <span ng-click="vm.openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <input type="text" maxlength="50" class="form-control" list="projectMRUList"
+                                ng-model="vm.record.caProject" capitalize="true" name="none" autocomplete="off"
+                                ng-disabled = "vm.domain.supplierRestrictionObj.supplierRestricted"
+                                ng-focus="vm.helpModalListener(vm.vari[0].PROJECT, 'Project_Number', '13c6e1ab9e2f2fe3fe912499fb893d509f015f3103c9fb078bffa85812ae7fd4:21')">
+                                <span ng-click="!vm.domain.supplierRestrictionObj.supplierRestricted && vm.openProjectFindForm()"
+                                      style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 <datalist id="projectMRUList">
                                     <option ng-repeat="mruData in vm.projectMRUValues" value="{{mruData}}"></option>
                                 </datalist>

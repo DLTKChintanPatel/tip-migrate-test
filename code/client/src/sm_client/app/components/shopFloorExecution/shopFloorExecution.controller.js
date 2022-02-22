@@ -1,4 +1,4 @@
-// LINT_TAG 1BDCD125D743868CBE1C0943D22F5C83FE001C70DD0A9E55598CBEE6C5E834E9
+// LINT_TAG AE3B6964453F8D176240849B9D5FBFFCC82DC51280B81927F4F3DBE78B557783
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2193,9 +2193,7 @@ class ShopFloorExecutionController extends ComponentController {
                             self.domain.currentOperationInfo.overrideAttachmentGrp = self.skillLevelResultsAttachSettings.attachmentGrp;
                             self.domain.userHasSkill = true;
                             self.drawRedBorder = false;
-                            self.enableCompletion(self, true);
-                            self.enableShopData(self, true);
-                            self.enableClockOn(self, true);
+                            this.enableDisableSubmenuElementsBasedOnSelectedRow(this.domain.currentOperationInfo.woOperationStepRecord, this);
                             angular.element("#supervisorOverride").modal("hide");
                             this.warningMessage = this.vari[0].AUTHENTICATION_SUCCESSFUL;
                             angular.element('#warningModalParent').modal('show');
@@ -12218,8 +12216,7 @@ class ShopFloorExecutionController extends ComponentController {
         if (this.traceabilityEdited) {
             this.cancelRecordTraceability();
         }
-        this.clearInventoryItemNumberdata();
-        this.clearTransactMaterialSerialLotCodeData();
+        this.clearTransactionPromptField();
         angular.element("#transactMaterialModal").modal("hide");
     }
 
@@ -12691,6 +12688,7 @@ class ShopFloorExecutionController extends ComponentController {
         if (applyRowChanges) {
             this.savedInventoryItemData = null;
         }
+        this.clearTransactionPromptField();
     }
 
     updateLowerRecordTransactionRelatedField(lowerRecord, addCurrentTransaction) {
@@ -12729,6 +12727,12 @@ class ShopFloorExecutionController extends ComponentController {
             lowerRecord.isModified = true;
         }
         this.unconfirmLowerLevel(lowerRecord);
+    }
+
+    clearTransactionPromptField() {
+        this.clearTransactMaterialLotCodedata();
+        this.clearTransactMaterialSerialLotCodeData();
+        this.clearInventoryItemNumberdata();
     }
 
     transactMaterialModalClickTransact() {

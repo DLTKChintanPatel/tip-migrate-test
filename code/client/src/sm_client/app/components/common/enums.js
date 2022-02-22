@@ -560,6 +560,15 @@ class Enums {
         this.LOGIN_ID_PROJECT_ALL_BUSINESS_UNITS_GRID_CONTAINER = "loginIdProjectAllBusinessUnitsGridContainer";
         this.LOGIN_ID_PROJECT_ALL_BUSINESS_UNITS_GENERIC_NAME = "loginIdProjectAllBusinessUnitsGenericName";
 
+        // program code access
+
+        this.LOGIN_ID_PROGRAM_CODE_ACCESS_GRID_CONTAINER = "loginIdProgramCodeAccessGridContainer";
+        this.LOGIN_ID_PROGRAM_CODE_ACCESS_GENERIC_NAME = "loginIdProgramCodeAccessGenericName";
+        this.LOGIN_ID_PROGRAM_CODE_HISTORY_GRID_CONTAINER = "loginIdProgramCodeHistoryGridContainer";
+        this.LOGIN_ID_PROGRAM_CODE_HISTORY_GENERIC_NAME = "loginIdProgramCodeHistoryGenericName";
+        this.LOGIN_ID_PROGRAM_CODE_ALL_BUSINESS_UNITS_GRID_CONTAINER = "loginIdProgramCodeAllBusinessUnitsGridContainer";
+        this.LOGIN_ID_PROGRAM_CODE_ALL_BUSINESS_UNITS_GENERIC_NAME = "loginIdProgramCodeAllBusinessUnitsGenericName";
+
         //Security Group List
         this.SECURITY_GROUP_LIST_GRID_CONTAINER = "securityGroupListGridContainer";
         this.SECURITY_GROUP_LIST_GENERIC_NAME = "securityGroupList";

@@ -1,4 +1,4 @@
-// LINT_TAG B507C7E3EC424610DC206CD4058A0F7D7B15334A45AE8162004ADF9235A80266
+// LINT_TAG DFB1CFC5DBB62350429E297DFFA06A4613B909868881DFECFDBB5570EC74DC75
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -120,7 +120,7 @@ class AuditProcessController extends ComponentController {
             return true;
         }
         let disableDelete = true;
-        if (!this.userData.restrictSupplier && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCreateSchedAudit == 'T') {
+        if (this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCreateSchedAudit == 'T') {
             let params = this.domain.getAmPwadmin();
             let selectedRow = this.domain.getSelectedListRow();
             if (selectedRow && selectedRow.businessUnit == this.userData.businessUnit) {
@@ -209,7 +209,7 @@ class AuditProcessController extends ComponentController {
 
     canEditAudits() {
         let allowScheduling = false;
-        if (!this.domain.recordChanged && (!this.domain.isAuditReadOnly) && (!this.userData.restrictSupplier) && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCreateSchedAudit == 'T') {
+        if (!this.domain.recordChanged && (!this.domain.isAuditReadOnly) && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCreateSchedAudit == 'T') {
             allowScheduling = true;
         }
         return allowScheduling;
@@ -656,7 +656,7 @@ class AuditProcessController extends ComponentController {
             return canView;
         }
         if (
-            (!this.userData.restrictSupplier && this.domain.amRecord.auditStatus == 'W'
+            (this.domain.amRecord.auditStatus == 'W'
             && this.domain.amRecord.amsn && this.domain.amRecord.amsn > 0
             && !this.domain.isAuditReadOnly && !this.isAmSchedulingDisabled
             && !this.domain.lockedByOther
@@ -680,7 +680,7 @@ class AuditProcessController extends ComponentController {
             //
         }
         if (this.$state.current.name == 'app.auditprocess.auditidentification') {
-            if (!this.userData.restrictSupplier && this.domain.amRecord && !this.domain.isAuditReadOnly && !this.isAmSchedulingDisabled && !this.domain.lockedByOther) {
+            if (this.domain.amRecord && !this.domain.isAuditReadOnly && !this.isAmSchedulingDisabled && !this.domain.lockedByOther) {
                 canView = true;
             } else {
                 canView = false;

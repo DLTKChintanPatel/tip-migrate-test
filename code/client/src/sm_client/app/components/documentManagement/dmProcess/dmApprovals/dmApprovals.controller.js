@@ -1,4 +1,4 @@
-// LINT_TAG FC5D57497A107A742DEE5A3A45280E07E535282FE537F3D2834D9D436A0BDA43
+// LINT_TAG 64E51338FA289E2AE07F4D465EAF628BC0340DA10BB3C632073F4E0C775738F1
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -212,7 +212,7 @@ class DmApprovalsController extends dmProcessController {
             "dmsn":           this.domain.dmData.dmRecord.dmsn,
             "docRev":         this.domain.dmData.dmRecord.docRev,
             "approvedBy":     this.userData.loginId,
-            "businessUnit":   this.userData.businessUnit,
+            "businessUnit":   this.selectedRowData.businessUnit,
             //"datetimeAppr": this.dateToFrmtDate(this.todayDate),
             "presp":          this.selectedRowData.presp,
             "asmntOrder":     this.selectedRowData.asmntOrder,
@@ -230,7 +230,7 @@ class DmApprovalsController extends dmProcessController {
             "dmsn":           this.domain.dmData.dmRecord.dmsn,
             "docRev":         this.domain.dmData.dmRecord.docRev,
             "approvedBy":     approval,
-            "businessUnit":   this.userData.businessUnit,
+            "businessUnit":   this.selectedRowData.businessUnit,
             //"datetimeAppr": this.dateToFrmtDate(this.todayDate),
             "presp":          this.selectedRowData.presp,
             "asmntOrder":     this.selectedRowData.asmntOrder,
@@ -247,7 +247,7 @@ class DmApprovalsController extends dmProcessController {
             "dmsn":           this.domain.dmData.dmRecord.dmsn,
             "docRev":         this.domain.dmData.dmRecord.docRev,
             "approvedBy":     approval,
-            "businessUnit":   this.userData.businessUnit,
+            "businessUnit":   this.selectedRowData.businessUnit,
             //"datetimeAppr": this.dateToFrmtDate(this.todayDate),
             "presp":          this.selectedRowData.presp,
             "asmntOrder":     this.selectedRowData.asmntOrder,

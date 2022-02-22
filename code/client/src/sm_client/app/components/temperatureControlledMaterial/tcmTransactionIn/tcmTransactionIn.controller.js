@@ -1,4 +1,4 @@
-// LINT_TAG 93CBF9A6CD86E8B4DC0C09ECA79FF18C5B85A8C0B744C756BA3BBBC88045A7F5
+// LINT_TAG FDF683328846F8109BFB93E399E4FE27D1A3CC5D38CC4B49A5FC299AAABFBFD6
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -63,6 +63,8 @@ class TcmTransactionInController extends ComponentController {
         this.getTcmSetup();
         this.tempInventoryGridData = [];
         this.materialExpirSupOverrides = [];
+        this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation(this);
+        this.domain.supplierRestricted = this.domain.supplierRestrictionObj.supplierRestricted;
 
         $(document).ready(() => {
             $("#supervisorOverride").keyup((event) => {

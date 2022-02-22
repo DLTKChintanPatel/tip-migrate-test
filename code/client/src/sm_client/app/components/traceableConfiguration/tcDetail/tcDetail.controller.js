@@ -1,4 +1,4 @@
-// LINT_TAG 2FE257E996A3196D8C594507A4EC834BE3A9D5C73E824098F94AFB9BADF0D221
+// LINT_TAG F01C14A7B7E1CA5900B75A6281AEF6A47B7F51FE63D6877F4D8497DF2646B7F4
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -1768,6 +1768,31 @@ class TcDetailController extends TraceableConfigurationController {
                         angular.element( '#warningMessageTcDetail' ).modal( 'show' );
                     }
                 } );
+            } else if ( this.stateParams && this.stateParams.workOrder && this.stateParams.partNumber ) {
+                let params = {
+                    "workOrder":    this.stateParams.workOrder,
+                    "partNumber":   this.stateParams.partNumber,
+                    "businessUnit": this.userData.businessUnit
+                };
+                let self = this;
+                return this.getTcDetailData( params ).then( message => {
+                    if ( message ) {
+                        self.warningMessage = self.vari[0][message] ? self.vari[0][message] : message;
+                        angular.element( '#warningMessageTcDetail' ).modal( 'show' );
+                    }
+                } );
+            } else if ( this.stateParams && this.stateParams.receiverNumber ) {
+                let params = {
+                    "receiverNumber": this.stateParams.receiverNumber,
+                    "businessUnit":   this.userData.businessUnit
+                };
+                let self = this;
+                return this.getTcDetailData( params ).then( message => {
+                    if ( message ) {
+                        self.warningMessage = self.vari[0][message] ? self.vari[0][message] : message;
+                        angular.element( '#warningMessageTcDetail' ).modal( 'show' );
+                    }
+                } );
             } else if ( this.domain.tcSelectedRow ) {
                 let params = {
                     "ulsn":         this.domain.tcSelectedRow.ulsn,
@@ -1780,7 +1805,7 @@ class TcDetailController extends TraceableConfigurationController {
                         angular.element( '#warningMessageTcDetail' ).modal( 'show' );
                     }
                 } );
-            }
+            } 
             this.isApplyClicked = false;
             // let deferred = this.$q.defer();
             deferred.resolve( [] );
@@ -4838,7 +4863,7 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     canClickDone() {
-        return this.domain.stateToReturn.includes("ipinspectresult") || this.domain.navigatingFromTcCompletionApprovalModal;
+        return this.domain.stateToReturn.includes("ipinspectresult") || this.domain.stateToReturn.includes("traceableresult") || this.domain.navigatingFromTcCompletionApprovalModal;
     }
 
     onDoneClick() {

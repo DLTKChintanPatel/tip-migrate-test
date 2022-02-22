@@ -150,6 +150,9 @@
                 <div class="col-md-6 col-xs-12" style="padding-top:10px" style="width: 135px;">
                     <button type="button" class="btn btn-primary " ng-click="vm.showAuditTrail('IP', vm.domain.inspectDetails.ipRec.ipsn)" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'"><div class="fixed-length">{{vm.vari[0].AUDIT_TRAIL}}</div></button>
                 </div>
+                <div class="col-md-6 col-xs-12" style="padding-top:10px" style="width: 135px;">
+                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].TRACEABLE_CONFIGURATION}}" ng-disabled="!vm.canEditIP() || !vm.canCreateConfig" ng-click="vm.clickOnNonTraceableConfiguration()">{{vm.vari[0].CONFIGURATION}}</button>
+                </div>
                 <div class="col-xs-12">
                         <div class="col-xs-12" style="padding-top:10px">
                             <div class="row pull-right" style="margin-right: 0px">
@@ -538,7 +541,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{ vm.vari[0].CANCEL }}</button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.retrivePartRev()" ng-attr-title="{{vm.vari[0].OK}}">{{ vm.vari[0].APPLY }}</button>
+                <button type="button" class="btn btn-primary" ng-click="vm.retrivePartRev()" ng-attr-title="{{vm.vari[0].OK}}">{{ vm.vari[0].APPLY }}</button>
             </div>
         </div>
     </div>

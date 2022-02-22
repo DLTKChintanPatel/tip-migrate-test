@@ -1,4 +1,4 @@
-// LINT_TAG A885F70580B35052072EB79251ED5E78C72042071EEE52C86533A963423A2298
+// LINT_TAG D1A0F716EF33D8C410E2D1D204EA90D59B40471FB9169380C562C375F0FC5F48
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -179,33 +179,34 @@ class caReportsActionPendingController extends caReportsController {
             status.push(this.record.caStatus[i].value);
         }
         let params = {
-            "caTypes":            this.record.caType,
-            "dateCreatedFrom":    this.record.dateCreatedFrom ? this.dateToFrmtDate(this.record.dateCreatedFrom) : this.record.dateCreatedFrom,
-            "dateCreatedTo":      this.record.dateCreatedTo ? this.dateToFrmtDate(this.record.dateCreatedTo) : this.record.dateCreatedTo,
+            "caTypes":             this.record.caType,
+            "dateCreatedFrom":     this.record.dateCreatedFrom ? this.dateToFrmtDate(this.record.dateCreatedFrom) : this.record.dateCreatedFrom,
+            "dateCreatedTo":       this.record.dateCreatedTo ? this.dateToFrmtDate(this.record.dateCreatedTo) : this.record.dateCreatedTo,
             //dateCreatedFrom: this.record.dateCreatedFrom ? this.dateToFrmtDate(this.record.dateCreatedFrom) : null,
             //dateCreatedTo: this.record.dateCreatedTo ? this.dateToFrmtDate(this.record.dateCreatedTo) : null,
-            "caNumber":           this.record.caNumber != undefined ? this.record.caNumber : "",
-            "caSupplierPn":       this.record.caSupplierPn != undefined ? this.record.caSupplierPn : "",
-            "caPn":               this.record.caPn != undefined ? this.record.caPn : "",
-            "caCommodity":        this.record.caCommodity != undefined ? this.record.caCommodity : "",
-            "caPartStandardCost": this.record.caPartStandardCost != undefined ? this.record.caPartStandardCost : "",
-            "caLocation":         this.record.caLocation != undefined ? this.record.caLocation : "",
-            "caWhoResp":          this.record.caWhoResp != undefined ? this.record.caWhoResp : "",
-            "caPo":               this.record.caPo != undefined ? this.record.caPo : "",
-            "caSupplier":         this.record.caSupplier != undefined ? this.record.caSupplier : "",
-            "caFactoryCode":      this.record.caFactoryCode != undefined ? this.record.caFactoryCode : "",
-            "customerNumber":     this.record.customerNumber != undefined ? this.record.customerNumber : "",
-            "caContract":         this.record.caContract != undefined ? this.record.caContract : "",
-            "caProject":          this.record.caProject != undefined ? this.record.caProject : "",
-            "caPriority":         this.record.caPriority != undefined ? this.record.caPriority : "",
-            "caProgramcode":      this.record.caProgramcode != undefined ? this.record.caProgramcode : "",
-            "workCenter":         this.record.workCenter != undefined ? this.record.workCenter : "",
-            "caStatus":           status,
-            "reportOption":       this.record.reportOption,
-            "showSqlQuery":       this.record.showSqlQuery,
-            "includeInactive":    this.record.includeInactive,
-            "businessUnit":       this.userData.businessUnit,
-            "isReportTypePDF":    this.domain.reportType.value == "EXCEL" ? false : true
+            "caNumber":            this.record.caNumber != undefined ? this.record.caNumber : "",
+            "caSupplierPn":        this.record.caSupplierPn != undefined ? this.record.caSupplierPn : "",
+            "caPn":                this.record.caPn != undefined ? this.record.caPn : "",
+            "caCommodity":         this.record.caCommodity != undefined ? this.record.caCommodity : "",
+            "caPartStandardCost":  this.record.caPartStandardCost != undefined ? this.record.caPartStandardCost : "",
+            "caLocation":          this.record.caLocation != undefined ? this.record.caLocation : "",
+            "caWhoResp":           this.record.caWhoResp != undefined ? this.record.caWhoResp : "",
+            "caPo":                this.record.caPo != undefined ? this.record.caPo : "",
+            "caSupplier":          this.record.caSupplier != undefined ? this.record.caSupplier : "",
+            "caFactoryCode":       this.record.caFactoryCode != undefined ? this.record.caFactoryCode : "",
+            "customerNumber":      this.record.customerNumber != undefined ? this.record.customerNumber : "",
+            "caContract":          this.record.caContract != undefined ? this.record.caContract : "",
+            "caProject":           this.record.caProject != undefined ? this.record.caProject : "",
+            "caPriority":          this.record.caPriority != undefined ? this.record.caPriority : "",
+            "caProgramcode":       this.record.caProgramcode != undefined ? this.record.caProgramcode : "",
+            "workCenter":          this.record.workCenter != undefined ? this.record.workCenter : "",
+            "caStatus":            status,
+            "reportOption":        this.record.reportOption,
+            "showSqlQuery":        this.record.showSqlQuery,
+            "includeInactive":     this.record.includeInactive,
+            "businessUnit":        this.userData.businessUnit,
+            "isReportTypePDF":     this.domain.reportType.value == "EXCEL" ? false : true,
+            "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
         };
 
         if (this.record.caLn != undefined && this.record.caLn != null) {

@@ -1,4 +1,4 @@
-// LINT_TAG D293729CE34B06B31557A42BC41809C38C740280169782FDA9EECD20C658FFFB
+// LINT_TAG 306BAD45ED74EA538DE7606441F38DEA0E18749E4DB5FC56A5785F562BAE1614
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -15,7 +15,7 @@ class ApqReportsController extends ComponentController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
-
+        this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation(this);
         $scope.$on('tip:logout', () => {
             $log.info("apqreports tip:logout");
             self.removeOrAddListeners(false);

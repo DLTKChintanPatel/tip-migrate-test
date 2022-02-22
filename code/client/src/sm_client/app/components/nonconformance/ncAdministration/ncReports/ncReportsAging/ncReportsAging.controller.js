@@ -1,4 +1,4 @@
-// LINT_TAG 32BFB673C49423ADCB9AD8E9DCD949FEC94E428AC5A60EE12C4D6A80315A8D77
+// LINT_TAG B9694474204573D2D44ECCF8138C0846FF8C4D8F2C1AF0B6D5BC0DCCDA403393
 
 'use strict';
 import $log from 'hlog';
@@ -173,34 +173,35 @@ class ncReportsAgingController extends ncReportsController {
         }
 
         let params = {
-            "ncType":          this.record.ncType,
-            "dateCreatedFrom": this.record.dateCreatedFrom,
-            "dateCreatedTo":   this.record.dateCreatedTo,
-            "ncNumber":        this.record.ncNumber != undefined ? this.record.ncNumber : "",
-            "ncPn":            this.record.ncPn != undefined ? this.record.ncPn : "",
-            "ncCommodity":     this.record.ncCommodity != undefined ? this.record.ncCommodity : "",
-            "ncLocation":      this.record.ncLocation != undefined ? this.record.ncLocation : "",
-            "whoModified":     this.record.whoModified != undefined ? this.record.whoModified : "",
-            "ncDeptResp":      this.record.ncDeptResp != undefined ? this.record.ncDeptResp : "",
-            "ncRecNum":        this.record.ncRecNum != undefined ? this.record.ncRecNum : "",
-            "ncPo":            this.record.ncPo != undefined ? this.record.ncPo : "",
-            "ncLn":            this.record.ncLn != undefined ? this.record.ncLn : null,
-            "ncSupplier":      this.record.ncSupplier != undefined ? this.record.ncSupplier : "",
-            "ncFactoryCode":   this.record.ncFactoryCode != undefined ? this.record.ncFactoryCode : "",
-            "customerNumber":  this.record.customerNumber != undefined ? this.record.customerNumber : "",
-            "ncContract":      this.record.ncContract != undefined ? this.record.ncContract : "",
-            "ncProject":       this.record.ncProject != undefined ? this.record.ncProject : "",
-            "ncPriority":      this.record.ncPriority != undefined ? this.record.ncPriority : "",
-            "ncProgramcode":   this.record.ncProgramcode != undefined ? this.record.ncProgramcode : "",
-            "workOrder":       this.record.workOrder != undefined ? this.record.workOrder : "",
-            "workCenter":      this.record.workCenter != undefined ? this.record.workCenter : "",
-            "ncStatus":        status,
-            "reportOption":    this.record.reportOption,
-            "groupBy":         this.record.groupBy,
-            "includeInactive": this.record.includeInactive,
-            "showSqlQuery":    this.record.showSqlQuery,
-            "businessUnit":    this.userData.businessUnit,
-            "isReportTypePDF": this.domain.reportType.value == "PDF" ? true : false
+            "ncType":              this.record.ncType,
+            "dateCreatedFrom":     this.record.dateCreatedFrom,
+            "dateCreatedTo":       this.record.dateCreatedTo,
+            "ncNumber":            this.record.ncNumber != undefined ? this.record.ncNumber : "",
+            "ncPn":                this.record.ncPn != undefined ? this.record.ncPn : "",
+            "ncCommodity":         this.record.ncCommodity != undefined ? this.record.ncCommodity : "",
+            "ncLocation":          this.record.ncLocation != undefined ? this.record.ncLocation : "",
+            "whoModified":         this.record.whoModified != undefined ? this.record.whoModified : "",
+            "ncDeptResp":          this.record.ncDeptResp != undefined ? this.record.ncDeptResp : "",
+            "ncRecNum":            this.record.ncRecNum != undefined ? this.record.ncRecNum : "",
+            "ncPo":                this.record.ncPo != undefined ? this.record.ncPo : "",
+            "ncLn":                this.record.ncLn != undefined ? this.record.ncLn : null,
+            "ncSupplier":          this.record.ncSupplier != undefined ? this.record.ncSupplier : "",
+            "ncFactoryCode":       this.record.ncFactoryCode != undefined ? this.record.ncFactoryCode : "",
+            "customerNumber":      this.record.customerNumber != undefined ? this.record.customerNumber : "",
+            "ncContract":          this.record.ncContract != undefined ? this.record.ncContract : "",
+            "ncProject":           this.record.ncProject != undefined ? this.record.ncProject : "",
+            "ncPriority":          this.record.ncPriority != undefined ? this.record.ncPriority : "",
+            "ncProgramcode":       this.record.ncProgramcode != undefined ? this.record.ncProgramcode : "",
+            "workOrder":           this.record.workOrder != undefined ? this.record.workOrder : "",
+            "workCenter":          this.record.workCenter != undefined ? this.record.workCenter : "",
+            "ncStatus":            status,
+            "reportOption":        this.record.reportOption,
+            "groupBy":             this.record.groupBy,
+            "includeInactive":     this.record.includeInactive,
+            "showSqlQuery":        this.record.showSqlQuery,
+            "businessUnit":        this.userData.businessUnit,
+            "isReportTypePDF":     this.domain.reportType.value == "PDF" ? true : false,
+            "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
         };
 
         return params;
