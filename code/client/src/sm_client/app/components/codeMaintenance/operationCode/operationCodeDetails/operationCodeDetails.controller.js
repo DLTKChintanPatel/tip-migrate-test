@@ -1,4 +1,4 @@
-// LINT_TAG D4F3ECB6239055F23F899ACB62F9A9B04F77691895F8834ACB497B265B3B3420
+// LINT_TAG CDFDFCFF4CB2E13C58363628AA78AFBE4270C723CD2F5E095F131EB1101DE47E
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -834,7 +834,7 @@ class OperationCodeDetailsController extends OperationCodeController {
     }
 
     disableInspectAssignmentGrpBox() {
-        return this.screenIsViewOnly || ![ 'I', 'S' ].includes(this.operationRecord.launchExternalType);
+        return this.screenIsViewOnly || ![ 'I', 'S', 'N' ].includes(this.operationRecord.launchExternalType);
     }
 
     isWitnessOrAssignementGroupBoxFindFormDisabled(field) {
