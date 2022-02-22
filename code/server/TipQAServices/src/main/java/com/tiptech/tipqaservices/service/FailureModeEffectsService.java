@@ -295,7 +295,7 @@ public class FailureModeEffectsService extends BaseDAO {
     }
 
     private void validateFmeRecordIdentification(Session session, FmeRecord fmeRecord, FmeTypeHist fmeTypeHist, boolean userAcceptAllWarning,
-                                                 Map<String, String> fails, List<String> businessUnitList) {
+                                                 Map<String, String> fails, List<String> businessUnitList) throws SQLException {
 
         String businessUnit = fmeRecord.getBusinessUnit();
         ResultAndMessage resultPair;
@@ -397,7 +397,7 @@ public class FailureModeEffectsService extends BaseDAO {
     }
 
     private String validateFmeRecord(Session session, FmeRecord fmeRecord, FmeTypeHist fmeTypeHist,
-                                     boolean userAcceptAllWarning, boolean fromIdentification, boolean onSave) throws JsonProcessingException {
+                                     boolean userAcceptAllWarning, boolean fromIdentification, boolean onSave) throws JsonProcessingException, SQLException {
         Map<String, String> fails = new HashMap();
         String businessUnit = fmeRecord.getBusinessUnit();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);

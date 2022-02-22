@@ -341,7 +341,7 @@ public class ChangeManagementService {
     }
 
     private void validateCmRecordIdentification(Session session, CmRecord cmRecord, CmTypeHist cmTypeHist, boolean userAcceptAllWarning,
-                                                Map<String, String> fails, List<String> businessUnitList) {
+                                                Map<String, String> fails, List<String> businessUnitList) throws SQLException {
 
         String businessUnit = cmRecord.getBusinessUnit();
         ResultAndMessage resultPair;
@@ -413,7 +413,7 @@ public class ChangeManagementService {
     }
 
     private String validateCmRecord(Session session, CmRecord cmRecord, CmTypeHist cmTypeHist,
-                                    boolean userAcceptAllWarning, boolean fromIdentification, boolean fromProcessing) throws JsonProcessingException {
+                                    boolean userAcceptAllWarning, boolean fromIdentification, boolean fromProcessing) throws JsonProcessingException, SQLException {
         Map<String, String> fails = new HashMap<>();
         String businessUnit = cmRecord.getBusinessUnit();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);

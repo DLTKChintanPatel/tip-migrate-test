@@ -304,7 +304,7 @@ public class RiskManagementService extends BaseDAO {
     }
 
     private void validateRskRecordIdentification(Session session, RskRecord rskRecord, RskTypeHist rskTypeHist, boolean userAcceptAllWarning,
-                                                 Map<String, String> fails, List<String> businessUnitList) {
+                                                 Map<String, String> fails, List<String> businessUnitList) throws SQLException {
 
         String businessUnit = rskRecord.getBusinessUnit();
         ResultAndMessage resultPair;
@@ -400,7 +400,7 @@ public class RiskManagementService extends BaseDAO {
     }
 
     private String validateRskRecord(Session session, RskRecord rskRecord, RskTypeHist rskTypeHist,
-                                     boolean userAcceptAllWarning, boolean fromIdentification) throws JsonProcessingException {
+                                     boolean userAcceptAllWarning, boolean fromIdentification) throws JsonProcessingException, SQLException {
         Map<String, String> fails = new HashMap();
         String businessUnit = rskRecord.getBusinessUnit();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);

@@ -614,7 +614,7 @@ public class AuditService {
         return req;
     }
     
-    private String isValidated(AmRecord amRecord, AmType amType, List<String> businessUnits, boolean userAcceptedWarnings) throws JsonProcessingException {
+    private String isValidated(AmRecord amRecord, AmType amType, List<String> businessUnits, boolean userAcceptedWarnings) throws JsonProcessingException, SQLException {
         ResultAndMessage resultPair;
         List<ValidationResponse> fails = new ArrayList<>();
         String businessUnit = amRecord.getBusinessUnit();

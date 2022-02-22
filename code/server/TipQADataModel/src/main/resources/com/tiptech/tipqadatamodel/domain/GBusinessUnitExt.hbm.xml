@@ -62,6 +62,11 @@
                 <comment>Notification email template to be used for SFE Action Item Notification</comment>
             </column>
         </property>
+        <property name="activateAcByProgCode" type="string">
+            <column name="ACTIVATE_AC_BY_PROG_CODE" length="1" not-null="true" default="'F'">
+                <comment>Parameter to check if AC is activated by program code for Document Management Records.</comment>
+            </column>
+        </property>
     </class>
 
     <database-object>

@@ -292,7 +292,7 @@ public class AdvProductQualityService extends BaseDAO {
     }
 
     private void validateApqRecordIdentification(Session session, ApqRecord apqRecord, ApqTypeHist apqTypeHist, boolean userAcceptAllWarning,
-                                                 Map<String, String> fails, List<String> businessUnitList) {
+                                                 Map<String, String> fails, List<String> businessUnitList) throws SQLException {
 
         String businessUnit = apqRecord.getBusinessUnit();
         ResultAndMessage resultPair;
@@ -393,7 +393,7 @@ public class AdvProductQualityService extends BaseDAO {
     }
 
     private String validateApqRecord(Session session, ApqRecord apqRecord, ApqTypeHist apqTypeHist,
-                                     boolean userAcceptAllWarning, boolean fromIdentification) throws JsonProcessingException {
+                                     boolean userAcceptAllWarning, boolean fromIdentification) throws JsonProcessingException, SQLException {
         Map<String, String> fails = new HashMap();
         String businessUnit = apqRecord.getBusinessUnit();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
