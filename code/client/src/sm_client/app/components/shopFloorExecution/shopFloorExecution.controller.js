@@ -1,4 +1,4 @@
-// LINT_TAG C689ED2F48CA554BCFE699F37241DD9B7A4883E211E6F3BD4397BF829275D082
+// LINT_TAG A3288E5497290FD3B34AFCA2023FBAEDBC5567C54518F3E51F044D3B173AB8F0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1169,6 +1169,7 @@ class ShopFloorExecutionController extends ComponentController {
                 let selectedRow = e.data;
                 this.setCurrentOperation(selectedRow, this);
                 this.changeSelectedOpRow(selectedRow);
+                this.addRedBorderToShopDataButton();
             }
         };
         gridConfig.onRowRemoving = (e) => {
@@ -19513,6 +19514,8 @@ class ShopFloorExecutionController extends ComponentController {
         let found = this.getAnyOpenActionItem();
         if (found) {
             angular.element('#shopDataButton').addClass("red-border-for-button");
+        } else {
+            angular.element('#shopDataButton').removeClass("red-border-for-button");
         }
     }
 
@@ -19940,6 +19943,7 @@ class ShopFloorExecutionController extends ComponentController {
                     this.actionItemRecordsList.push(data.actionItem);
                     this.domain.workOrderActionItemList.push(data.actionItem);
                     this.currentActionItemIndex = this.actionItemResultList.length - 1;
+                    this.addRedBorderToShopDataButton();
                 } else {
                     this.updateActionItemLists(data.actionItem);
                 }
@@ -19984,6 +19988,7 @@ class ShopFloorExecutionController extends ComponentController {
             this.domain.workOrderActionItemList[index] = data;
         }
         this.setActionItemRecord(data);
+        this.addRedBorderToShopDataButton();
     }
 
     deleteActionItem() {
@@ -20018,6 +20023,7 @@ class ShopFloorExecutionController extends ComponentController {
                         } else {
                             this.setActionItemRecord(null);
                         }
+                        this.addRedBorderToShopDataButton();
                     }
                 });
             }

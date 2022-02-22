@@ -1100,7 +1100,8 @@
                                     <div class="col-md-4">
                                         <div class="equal-margin">
                                             <label>{{vm.vari[0].CATEGORY_CODE}}</label>
-                                            <select class="form-control" ng-options="temp.id as temp.name group by temp.group for temp in vm.categoryCodeList" ng-model="vm.selectedActionItem.category" ng-disabled="!vm.canEditActionItem()" ng-change="vm.actionItemEdited()"></select>            
+                                            <span class="required">*</span>
+                                                <select class="form-control required-field" ng-options="temp.id as temp.name group by temp.group for temp in vm.categoryCodeList" ng-model="vm.selectedActionItem.category" ng-disabled="!vm.canEditActionItem()" ng-change="vm.actionItemEdited()"></select> 
                                         </div>
                                     </div>
                                 </div>
