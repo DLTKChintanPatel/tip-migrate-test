@@ -1,4 +1,4 @@
-// LINT_TAG 3C04421751F26E58484498AB1B152A625BF1A8E9A3D9750C62CB4FAAA5D071A9
+// LINT_TAG 59986D475987E9089F5C779EDCB4B92A44ABE5A0E4DBB638681E41D6DA990CF3
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -65,8 +65,8 @@ class AssetClassificationController extends CodeMaintenanceController {
                 if (data.message) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].ASSET_CATEGORY);
-                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].ASSET_CLASSIFICATION);
+                    angular.element('#warningMessassetClassificationFormView').modal('show');
                 } else {
                     let assetClassification = data;
                     assetClassification.dateRevised = this.frmtDateToDate(assetClassification.dateRevised);
@@ -130,8 +130,8 @@ class AssetClassificationController extends CodeMaintenanceController {
                 if ( data.message ) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].ASSET_CATEGORY);
-                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].ASSET_CLASSIFICATION);
+                    angular.element('#warningMessassetClassificationFormView').modal('show');
                 } else {
                     this.removeFromGrid();
                 }
@@ -153,8 +153,8 @@ class AssetClassificationController extends CodeMaintenanceController {
                 if ( data.message ) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].ASSET_CATEGORY);
-                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].ASSET_CLASSIFICATION);
+                    angular.element('#warningMessAssetClassification').modal('show');
                 } else {
                     this.removeFromGrid();
                 }

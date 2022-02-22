@@ -1,4 +1,4 @@
-// LINT_TAG 280A630465F9292E86551B076FE3581C845B3CB3DD220C6B63E4494900EF935F
+// LINT_TAG 97F75A3A0BC56141FE8B831A50D48857413728B15B4D188E6A2267C4ED9091EE
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -107,7 +107,7 @@ class DMCategoryController extends ComponentController {
                             if (response.message) {
                                 let message = response.message;
                                 this.warningMessage = this.getVariMessage(message);
-                                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].CHANGE_DISPOSITION);
+                                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].DM_CATEGORY);
                                 this.messageDialogBoxService.show(this.warningMessage,
                                     this.enums.MESSAGE_DIALOG_BOX.OK);
                             } else {

@@ -1,4 +1,4 @@
-// LINT_TAG A66F57B8C48176B078D9B01C8E01500C8AD1B6F960AE2FEB39E9023213C293A9
+// LINT_TAG D04003F1B26CDB34D63543275A55AC6257323C1A078C22A44C1D27955B516CA4
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -65,7 +65,7 @@ class AssetCategoryController extends CodeMaintenanceController {
                     //DUPLICATE_RECORD_IN_OTHER_BU
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].ASSET_CATEGORY);
-                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    angular.element('#warningMessAssetCategoryFormView').modal('show');
                 } else {
                     let assetCategory = data;
                     assetCategory.dateRevised = this.frmtDateToDate(assetCategory.dateRevised);
@@ -129,7 +129,7 @@ class AssetCategoryController extends CodeMaintenanceController {
                     //DUPLICATE_RECORD_IN_OTHER_BU
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].ASSET_CATEGORY);
-                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    angular.element('#warningMessAssetCategoryFormView').modal('show');
                 } else {
                     this.removeFromGrid();
                 }
@@ -151,7 +151,7 @@ class AssetCategoryController extends CodeMaintenanceController {
                     //DUPLICATE_RECORD_IN_OTHER_BU
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].ASSET_CATEGORY);
-                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    angular.element('#warningMessAssetCategoryFormView').modal('show');
                 } else {
                     this.removeFromGrid();
                 }
