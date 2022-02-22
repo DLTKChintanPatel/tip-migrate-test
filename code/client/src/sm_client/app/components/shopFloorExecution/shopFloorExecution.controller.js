@@ -1,4 +1,4 @@
-// LINT_TAG 72380EBF43CC43F4A38EEE496D3E16E0C54D8A509672BEA70EDFC253B6998EF5
+// LINT_TAG D817A0AD383A61A1475590B9DB576FC958B8A51C064F57B65443767D720B1980
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -12719,7 +12719,6 @@ class ShopFloorExecutionController extends ComponentController {
             }
             lowerRecord.llPartRevision =  this.currentSelectedTransactionModalRecord ? this.currentSelectedTransactionModalRecord.partRevision
                 : lowerRecord.llPartRevision;
-            this.clearField();
         }
         if (this.selectedSerialNumber) {
             this.handleLlSerialNumberChange(lowerRecord, this.selectedSerialNumber);
