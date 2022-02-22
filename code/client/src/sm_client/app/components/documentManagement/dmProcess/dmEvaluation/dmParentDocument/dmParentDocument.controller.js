@@ -1,4 +1,4 @@
-// LINT_TAG CB66BD1C2F589F7C6D52D053478F32D7F81051BBD9B441358B370B6C72612436
+// LINT_TAG 72C1161FF826FF8547BAF2936150A2FAEDA3F4521EA4E26D990587335D3F6494
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -837,10 +837,8 @@ class DmParentDocumentController extends dmEvaluationController {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.showNextWarningMessage(savedDataWarningMsgs);
                     } else {
-                        if (fieldName == "programCode") {
-                            this.focusId = "programCode";
-                            this.doFocus();
-                        }
+                        this.focusId = fieldName;
+                        this.doFocus();
                     }
                 });
         } else {
@@ -2317,7 +2315,6 @@ class DmParentDocumentController extends dmEvaluationController {
             }
             if (self.lookUpUIElementById["programCode"]) {
                 self.dmtypedomain.dmType.dmTypeExt.programValidate = self.lookUpUIElementById["programCode"].validationType;
-                self.dmtypedomain.dmType.dmTypeExt.lockProgramFld = self.lookUpUIElementById["programCode"].isLocked ? "T" : "F";
             }
             if (self.lookUpUIElementById["dmCategory"]) {
                 self.dmtypedomain.dmType.categoryValidate = self.lookUpUIElementById["dmCategory"].validationType;
@@ -2512,9 +2509,7 @@ class DmParentDocumentController extends dmEvaluationController {
             if (this.domain.dmData.dmRecord) {
                 this.lookUpUIElementById["checkedOutLocation"].isReadOnly = this.useSecuredFileSystemAccess() && this.domain.dmData.dmRecord.dateCheckedout && !this.screenIsViewOnly ? false :  true;
             }
-            if (this.domain.dmData.dmType.dmTypeExt.lockProgramFld && this.domain.dmData.dmType.dmTypeExt.programValidate) {
-                this.setElementState("programCode", this.domain.dmData.dmType.dmTypeExt.lockProgramFld, this.domain.dmData.dmType.programValidate, "F");
-            }
+            this.setElementState("programCode", "F", lodash.get(this, "domain.dmData.dmType.dmTypeExt.programValidate", "F"), "F");
         }
     }
 
@@ -3163,7 +3158,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 "bindValue":               "programCode",
                 "ngChangeEventName":       "dataUpdated",
                 "ngClickEventName":        "openProgramFindForm",
-                "isLockIconVisible":       true,
+                "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,

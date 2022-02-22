@@ -1,4 +1,4 @@
-// LINT_TAG 3C78D7373DDEC8222A8A3DB97DF93DECB2D4B4CFCDFB531241CBD74C90A02E9E
+// LINT_TAG 5390F124FB11FFA26CE2B7A72A134B54589DB915BE06ACEA8F563542EF82F71D
 'use strict';
 
 class loginIdProgramCodeAccessService {
@@ -7,7 +7,6 @@ class loginIdProgramCodeAccessService {
     }
 
     getListGridColumns(lang) {
-        let self = this;
         let columns = [
             {
                 "alignment": 'center',
@@ -63,7 +62,6 @@ class loginIdProgramCodeAccessService {
     }
 
     getHistoryGridColumns(lang) {
-        let self = this;
         const columns = [
             {
                 "alignment": 'center',
@@ -141,26 +139,12 @@ class loginIdProgramCodeAccessService {
             .then(result => result.data);
     }
 
-    addLoginIdProgramCodeAccess(newProgramCodeAccessList) {
-        let promises = newProgramCodeAccessList.map(programCodeAccess => {
-            return this.dataService.addLoginIdProgramCodeAccess({
-                "loginId":     programCodeAccess.loginId,
-                "programCode": programCodeAccess.programCode
-            });
-        });
-
-        return Promise.all(promises);
+    saveOrUpdateLoginIdProgramCodeAccess(params) {
+        return this.dataService
+            .saveOrUpdateLoginIdProgramCodeAccess(params)
+            .then(result => result.data);
     }
 
-    deleteLoginIdProgramCodeAccess(deletedProgramCodeAccessList) {
-        let promises = deletedProgramCodeAccessList.map(programCodeAccess => {
-            return this.dataService.deleteLoginIdProgramCodeAccess({
-                "gProgramCodeRelPk": programCodeAccess.gProgramCodeRelPk,
-            });
-        });
-
-        return Promise.all(promises);
-    }
     static factory ( dataService ) {
         return new loginIdProgramCodeAccessService( dataService );
     }

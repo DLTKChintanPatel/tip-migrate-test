@@ -1,5 +1,5 @@
 
-// LINT_TAG EDC389194F6AE3F5FD5BE974763288A7204E214DA92349F305C60BFCFFB1F29B
+// LINT_TAG 45609F7F95A8298010C00F338482CA7D583B82A59BECF8B49F91EEE4D51B8F17
 'use strict';
 import $log from 'hlog';
 import Enums from '../../common/enums';
@@ -119,8 +119,7 @@ class dmTypeDomain {
                 "notiTempltEscalation": 'Default DM Escalation Template',
                 "notiTempltReassigned": 'Default DM Notification Template',
                 "requireCompleteCm":    'F',
-                "programValidate":      "O",
-                "lockProgramFld":       "F"
+                "programValidate":      "O"
             }
 
         };

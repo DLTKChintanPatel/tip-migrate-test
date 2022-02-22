@@ -1,42 +1,34 @@
-// LINT_TAG 19DD3421C7CF6140239675DE199E8D04881943B4C577096B5CE7BC95A837B2D6
+// LINT_TAG 435D020ED33206267A8404E5955377C6B6D2DEA4F7D603F0AE1E527D1444AB1B
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
 import GridController from '../../../grid/grid.controller';
 import { openProgramFindForm } from '../../../common/programFindForm/programFindForm.controller';
 import {
-    gridGetSelectedRowKeys,
     getGridInstance,
-    gridDoubleClick,
-    getQueryConfig,
     getToolBarConfig,
     initGridStateStoring
 } from '../../../grid/grid.controller';
 import lodash from "lodash";
 
 class loginIdProgramCodeAccessController extends LoginIdController {
-    constructor(loginIdProgramCodeAccessService, dataService, $state, loginIdDomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
+    constructor(loginIdProgramCodeAccessService, dataService, $state, loginIdDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super('loginidprogramcodeaccess', dataService, loginIdDomain, loginIdProgramCodeAccessService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
-        this.location = $location;
-        this.fromState = $stateParams.fromState;
         this.loginIdProgramCodeAccessService = loginIdProgramCodeAccessService;
-        this.parentScope = $scope.$parent.$parent;
         this.loginIdProgramCodeAccessGridContainer = this.enums.LOGIN_ID_PROGRAM_CODE_ACCESS_GRID_CONTAINER;
         this.loginIdProgramCodeAccessGenericName = this.enums.LOGIN_ID_PROGRAM_CODE_ACCESS_GENERIC_NAME;
         this.loginIdProgramCodeAccessGridData = [];
         this.programCodeHistoryGridContainer = this.enums.LOGIN_ID_PROGRAM_CODE_HISTORY_GRID_CONTAINER;
         this.programCodeHistoryGenericName = this.enums.LOGIN_ID_PROGRAM_CODE_HISTORY_GENERIC_NAM;
         this.programCodeHistoryData = [];
-        this.domain.defaultProgramCode = {};
         this.allBusinessUnitsGridContainer = this.enums.LOGIN_ID_PROGRAM_CODE_ALL_BUSINESS_UNITS_GRID_CONTAINER;
         this.allBusinessUnitsGenericName = this.enums.LOGIN_ID_PROGRAM_CODE_ALL_BUSINESS_UNITS_GENERIC_NAME;
         this.allBusinessUnitsData = [];
         this.loadData();
         this.setMenuItemAccess("ACtsProgAccess319");
         var self = this;
-        this.loginIdProgramCodeAccessGridCanEdit = false;
-        self.result = {};
+        self.loginIdProgramCodeAccessGridCanEdit = false;
         $scope.$on('tip:logout', () => {
             $log.info("loginIdProgramCodeAccess tip:logout");
             self.removeOrAddListeners(false);
@@ -51,14 +43,20 @@ class loginIdProgramCodeAccessController extends LoginIdController {
             }
         });
 
-        $scope.$on('LOGIN_ID_RECORD_CHANGED', this.loadData.bind(this));
+        $scope.$on('LOGIN_ID_RECORD_CHANGED', function () {
+            self.loadData();
+        });
 
-        $scope.$on('LOGIN_ID_SAVE_CHANGES', this.handleChanges.bind(this));
+        $scope.$on('LOGIN_ID_SAVE_CHANGES', function () {
+            self.handleChanges();
+        });
 
-        $scope.$on('CANCEL_EDIT_MODE', this.cancelEditMode.bind(this));
+        $scope.$on('CANCEL_EDIT_MODE', function () {
+            self.cancelEditMode();
+        });
 
-        this.mapSource = new DevExpress.data.DataSource({
-            "store":    this.loginIdProgramCodeAccessGridData.slice(),
+        self.mapSource = new DevExpress.data.DataSource({
+            "store":    self.loginIdProgramCodeAccessGridData.slice(),
             "paginate": false
         });
     }
@@ -71,12 +69,9 @@ class loginIdProgramCodeAccessController extends LoginIdController {
     listGetGridConfig(self) {
         //Load default config from Grid Component
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = self.loginIdProgramCodeAccessService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = self.loginIdProgramCodeAccessService.getListGridColumns(self.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.export = {
-            "enabled": true
-        };
         gridConfig.scrolling = {
             "mode": 'infinite'
         };
@@ -92,7 +87,7 @@ class loginIdProgramCodeAccessController extends LoginIdController {
             superOnContentReady(e);
             let dataGrid = getGridInstance(self.loginIdProgramCodeAccessGridContainer);
 
-            if (this.loginIdProgramCodeAccessGridData.length > 0) {
+            if (self.loginIdProgramCodeAccessGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
@@ -103,11 +98,11 @@ class loginIdProgramCodeAccessController extends LoginIdController {
                     e.component.selectRowsByIndexes(0);
                     self.programCodeAccessRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.programCodeAccessRowData) {
-                        this.domain.currentSelectedProgramCodeAccessRecord = self.programCodeAccessRowData;
-                        this.domain.currentSelectedProgramCodeAccessRecordIndex = 0;
+                        self.domain.currentSelectedProgramCodeAccessRecord = self.programCodeAccessRowData;
+                        self.domain.currentSelectedProgramCodeAccessRecordIndex = 0;
                     }
                 } else {
-                    this.changeSelectedRow();
+                    self.changeSelectedRow();
                 }
 
                 self.mapSource.filter(filter ? filter : null);
@@ -135,10 +130,10 @@ class loginIdProgramCodeAccessController extends LoginIdController {
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                this.domain.currentSelectedProgramCodeAccessRecord = e.data;
-                this.domain.currentSelectedProgramCodeAccessRecordIndex =
-                this.loginIdProgramCodeAccessGridData.findIndex(element => element.programCode === this.domain.currentSelectedProgramCodeAccessRecord.programCode);
-                this.changeSelectedRow();
+                self.domain.currentSelectedProgramCodeAccessRecord = e.data;
+                self.domain.currentSelectedProgramCodeAccessRecordIndex =
+                self.loginIdProgramCodeAccessGridData.findIndex(element => element.programCode === self.domain.currentSelectedProgramCodeAccessRecord.programCode);
+                self.changeSelectedRow();
             }
         };
 
@@ -151,19 +146,18 @@ class loginIdProgramCodeAccessController extends LoginIdController {
     }
 
     loadLoginIdProgramCodeAccess() {
-        if (this.domain.currentSelectedLoginIdRecord && this.domain.currentSelectedLoginIdRecord.loginid) {
+        if (lodash.get(this, "domain.currentSelectedLoginIdRecord.loginid")) {
             const params = {
                 "loginId":      this.domain.currentSelectedLoginIdRecord.loginid,
                 "businessUnit": this.domain.currentSelectedLoginIdRecord.businessUnit
             };
 
-            this.loginIdProgramCodeAccessService.getLoginIdProgramCodeAccess(params)
+            return this.loginIdProgramCodeAccessService.getLoginIdProgramCodeAccess(params)
                 .then(data => {
                     if (data.message) {
-                        let warningMessage = data.message;
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        if (data.programCodeAccessLoginIdList && data.programCodeAccessLoginIdList.length) {
+                        if (lodash.get(data, "programCodeAccessLoginIdList.length", 0) > 0) {
                             this.loginIdProgramCodeAccessGridData = data.programCodeAccessLoginIdList;
                             if (this.domain.currentSelectedProgramCodeAccessRecordIndex == -1 || this.domain.currentSelectedProgramCodeAccessRecordIndex >= this.loginIdProgramCodeAccessGridData.length) {
                                 this.domain.currentSelectedProgramCodeAccessRecordIndex = 0;
@@ -216,10 +210,12 @@ class loginIdProgramCodeAccessController extends LoginIdController {
                     this.domain.currentSelectedProgramCodeAccessRecordIndex = this.loginIdProgramCodeAccessGridData.length - 1;
                     this.domain.currentSelectedProgramCodeAccessRecord = newElement;
                     let newProgramCodeAccess = {
-                        "programCode": element.programCode,
-                        "loginId":     this.domain.currentSelectedLoginIdRecord.loginid,
+                        "programCode":       element.programCode,
+                        "loginId":           this.domain.currentSelectedLoginIdRecord.loginid,
+                        "gProgramCodeRelPk": 0,
+                        "businessUnit":      this.domain.currentSelectedLoginIdRecord.businessUnit
                     };
-                    this.domain.newProgramCodeAccessList.push(newProgramCodeAccess);
+                    this.domain.addOrDeleteProgramCodeAccessList.push(newProgramCodeAccess);
                 });
                 this.dataModified();
             }
@@ -232,9 +228,12 @@ class loginIdProgramCodeAccessController extends LoginIdController {
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let deletedProgramCodeAccess = {
+                        "programCode":       this.domain.currentSelectedProgramCodeAccessRecord.programCode,
+                        "loginId":           this.domain.currentSelectedLoginIdRecord.loginid,
                         "gProgramCodeRelPk": this.domain.currentSelectedProgramCodeAccessRecord.gProgramCodeRelPk,
+                        "businessUnit":      this.domain.currentSelectedLoginIdRecord.businessUnit
                     };
-                    this.domain.deletedProgramCodeAccessList.push(deletedProgramCodeAccess);
+                    this.domain.addOrDeleteProgramCodeAccessList.push(deletedProgramCodeAccess);
                     this.loginIdProgramCodeAccessGridData.splice(this.domain.currentSelectedProgramCodeAccessRecordIndex, 1);
                     if (this.domain.currentSelectedProgramCodeAccessRecordIndex === this.loginIdProgramCodeAccessGridData.length) {
                         this.domain.currentSelectedProgramCodeAccessRecordIndex--;
@@ -274,7 +273,7 @@ class loginIdProgramCodeAccessController extends LoginIdController {
         this.loginIdProgramCodeAccessService.getLoginIdProgramCodeAccessAuditTrail(params).then(data => {
             let message = data.message;
             if (message) {
-                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.programCodeAccessHistoryData) {
                     this.programCodeHistoryData = data.programCodeAccessHistoryData;
@@ -305,13 +304,14 @@ class loginIdProgramCodeAccessController extends LoginIdController {
     openAllBusinessUnitsModal() {
         this.allBusinessUnitsGridConfig = this.getAllBusinessUnitsGridConfig();
         const params = {
-            "loginId": this.domain.currentSelectedLoginIdRecord.loginid
+            "loginId":      this.domain.currentSelectedLoginIdRecord.loginid,
+            "businessUnit": this.domain.currentSelectedLoginIdRecord.businessUnit
         };
         this.allBusinessUnitsData = [];
         this.loginIdProgramCodeAccessService.getLoginIdProgramCodeAccessAllBusinessUnits(params).then(data => {
             let message = data.message;
             if (message) {
-                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.programCodeAccessBusinessUnitList) {
                     this.allBusinessUnitsData = data.programCodeAccessBusinessUnitList;
@@ -322,32 +322,28 @@ class loginIdProgramCodeAccessController extends LoginIdController {
     }
 
     handleChanges() {
-        let programCodeAccessPromises = [];
-
-        if (this.domain.newProgramCodeAccessList && this.domain.newProgramCodeAccessList.length) {
-            let programCodeAccessSavePromise = this.loginIdProgramCodeAccessService.addLoginIdProgramCodeAccess(this.domain.newProgramCodeAccessList);
-            programCodeAccessPromises.push(programCodeAccessSavePromise);
+        if (lodash.size(this.domain.addOrDeleteProgramCodeAccessList) > 0) {
+            let params = {
+                "programCodeList": this.domain.addOrDeleteProgramCodeAccessList,
+                "businessUnit":    this.domain.currentSelectedLoginIdRecord.businessUnit
+            };
+            this.domain.addOrDeleteProgramCodeAccessList = [];
+            this.loginIdProgramCodeAccessService
+                .saveOrUpdateLoginIdProgramCodeAccess(params)
+                .then(data => {
+                    let message = data.message;
+                    if (message) {
+                        this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.domain.isEditMode = false;
+                        this.loadLoginIdProgramCodeAccess();
+                    }
+                });
         }
-
-        if (this.domain.deletedProgramCodeAccessList && this.domain.deletedProgramCodeAccessList.length) {
-            let programCodeAccessDeletePromise = this.loginIdProgramCodeAccessService.deleteLoginIdProgramCodeAccess(this.domain.deletedProgramCodeAccessList);
-            programCodeAccessPromises.push(programCodeAccessDeletePromise);
-        }
-
-        this.domain.newProgramCodeAccessList = [];
-        this.domain.deletedProgramCodeAccessList = [];
-
-        return Promise
-            .all(programCodeAccessPromises)
-            .then(() => {
-                this.domain.isEditMode = false;
-                this.loadLoginIdProgramCodeAccess();
-            });
     }
 
     cancelEditMode() {
-        this.domain.newProgramCodeAccessList = [];
-        this.domain.deletedProgramCodeAccessList = [];
+        this.domain.addOrDeleteProgramCodeAccessList = [];
         this.domain.isEditMode = false;
         this.loadLoginIdProgramCodeAccess();
     }
