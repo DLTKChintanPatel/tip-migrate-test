@@ -1,4 +1,4 @@
-// LINT_TAG A8B3126491B1EF69E9F24F47DA24A36B68341FC68C9874D391970B7CDEF100A7
+// LINT_TAG 8363B92C529DED5C03EA069C0555CA3E3770A93E0893E0941BB9DCE5C914B682
 'use strict';
 import $log from 'hlog';
 import PartCriticalityCodeController from '../partCriticalityCode.controller';
@@ -78,13 +78,16 @@ class PartCriticalityCodeFormViewController extends PartCriticalityCodeControlle
             "partCriticality": {
                 ...this.record
             },
-            "businessUnit": this.record.businessUnit,
-            "isNew":        this.domain.newRecord
+            "businessUnit":   this.record.businessUnit,
+            "isNew":          this.domain.newRecord,
+            "isReactivating": false
         };
 
         this.partCriticalityCodeFormViewService.saveOrUpdatePartCriticality(params).then(data => {
             if (data.message) {
+                //DUPLICATE_RECORD_IN_OTHER_BU
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                warningMessage = warningMessage.replace("%1%", this.vari[0].PART_CRITICALITY_CODE);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 $("#partCriticality").focus();
             } else if (data.partCriticality) {

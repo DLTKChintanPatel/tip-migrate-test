@@ -1,4 +1,4 @@
-// LINT_TAG 8097561EEF36DFF4D9A51908BCED13F03D0B00053FB571F3C2D25012F78803F7
+// LINT_TAG 9F8C2F13E54ED86909D934F39BF6AB6D3C141C8C2310053B7092D18F116B1439
 'use strict';
 import $log from 'hlog';
 
@@ -34,6 +34,10 @@ class ipInspectResultService {
 
     getConfigurationPartRev ( params ) {
         return this.dataService.getConfigurationPartRev( params ).then ( data => data.data );
+    }
+
+    getConfigurationForNonTraceableIP ( params ) {
+        return this.dataService.getConfigurationForNonTraceableIP( params ).then ( data => data.data );
     }
 
     getOpenNcData ( orderNum, serialNumber, businessUnit ) {
@@ -476,6 +480,60 @@ class ipInspectResultService {
             }
         ];
         return columns;
+    }
+
+    getTccTop () {
+        let tccTopView = [
+            {
+                "id":               "tccOperationCode",
+                "elementType":      "searchableinput",
+                "displayLabelID":   "OPERATION_CODE",
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
+                "dataSourceName":   "tccData",
+                "bindValue":        "operationCode",
+                "ngClickEventName": "openOperationFind"
+            },
+            {
+                "id":               "tccWorkOrder",
+                "elementType":      "searchableinput",
+                "displayLabelID":   "WORK_ORDER",
+                "isVisible":        true,
+                "isReadOnly":       true,
+                "isRequired":       true,
+                "drawRedBorder":    false,
+                "dataSourceName":   "tccData",
+                "bindValue":        "workOrder",
+                "ngClickEventName": "openTccWorkOrderFind",
+            },
+            {
+                "id":               "tccPartNumber",
+                "elementType":      "searchableinput",
+                "displayLabelID":   "PART_NUMBER",
+                "isVisible":        true,
+                "isReadOnly":       true,
+                "isRequired":       true,
+                "drawRedBorder":    false,
+                "dataSourceName":   "tccData",
+                "bindValue":        "partNumber",
+                "ngClickEventName": "openTccPartFind"
+            },
+            {
+                "id":             "tccPartRevision",
+                "elementType":    "input",
+                "displayLabelID": "PART_REVISION",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     true,
+                "drawRedBorder":  false,
+                "dataSourceName": "tccData",
+                "maxlength":      20,
+                "bindValue":      "partRevision"
+            },
+        ];
+        return tccTopView;
     }
 
     getTraceHistoryList(params) {

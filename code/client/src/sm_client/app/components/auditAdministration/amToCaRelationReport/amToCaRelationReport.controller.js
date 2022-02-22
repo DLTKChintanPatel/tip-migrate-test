@@ -1,4 +1,4 @@
-// LINT_TAG B7D2746EBF9D521E41463D10B179623FABDFF353786EE7B1A18C429B46F4323A
+// LINT_TAG 1CB8BB62D9E9738163F4CA2B404ACB780F9C55E872F56E282611AD638941D189
 'use strict';
 import $log from 'hlog';
 import auditAdministrationController from '../auditAdministration.controller';
@@ -33,6 +33,7 @@ class amToCaRelationReportController extends auditAdministrationController {
         this.activate();
         this.messageDialogBoxService = messageDialogBoxService;
         this.siteCodeList = [];
+        this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation(this);
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "amToCaRelationReport tip:logout" );
@@ -90,7 +91,7 @@ class amToCaRelationReportController extends auditAdministrationController {
     }
 
     downloadReport () {
-        downloadFileFromServer('POST', 'audit/amToCaRelationReport', this.prepParamsForReport());
+        downloadFileFromServer('PUT', 'audit/amToCaRelationReport', this.prepParamsForReport());
     }
 
     // constructDownloadForm () {
@@ -132,23 +133,24 @@ class amToCaRelationReportController extends auditAdministrationController {
         }
 
         let params = {
-            "auditType":       type,
-            "amSn":            this.record.amsn != null && this.record.amsn != undefined ? this.record.amsn : "",
-            "supplier":        this.record.supplier ? this.record.supplier : "",
-            "siteCode":        this.record.siteCode ? this.record.siteCode : "",
-            "location":        this.record.location ? this.record.location : "",
-            "project":         this.record.project ? this.record.project : "",
-            "factoryCode":     this.record.factoryCode ? this.record.factoryCode : "",
-            "assignedTo":      this.record.assignedTo ? this.record.assignedTo : "",
-            "toBeAudited":     this.record.toBeAudited ? this.record.toBeAudited : "",
-            "partNumber":      this.record.partNumber ? this.record.partNumber : "",
-            "processCode":     this.record.processCode ? this.record.processCode : "",
-            "programCode":     this.record.programCode ? this.record.programCode : "",
-            "toDate":          this.record.dateCreatedTo,
-            "fromDate":        this.record.dateCreatedFrom,
-            "statusSelection": this.record.statusSelection,
-            "showInactive":    this.record.showInactive,
-            "businessUnit":    this.userData.businessUnit,
+            "auditType":           type,
+            "amSn":                this.record.amsn != null && this.record.amsn != undefined ? this.record.amsn : "",
+            "supplier":            this.record.supplier ? this.record.supplier : "",
+            "siteCode":            this.record.siteCode ? this.record.siteCode : "",
+            "location":            this.record.location ? this.record.location : "",
+            "project":             this.record.project ? this.record.project : "",
+            "factoryCode":         this.record.factoryCode ? this.record.factoryCode : "",
+            "assignedTo":          this.record.assignedTo ? this.record.assignedTo : "",
+            "toBeAudited":         this.record.toBeAudited ? this.record.toBeAudited : "",
+            "partNumber":          this.record.partNumber ? this.record.partNumber : "",
+            "processCode":         this.record.processCode ? this.record.processCode : "",
+            "programCode":         this.record.programCode ? this.record.programCode : "",
+            "toDate":              this.record.dateCreatedTo ? this.dateToFrmtDate(this.record.dateCreatedTo) : null,
+            "fromDate":            this.record.dateCreatedFrom ? this.dateToFrmtDate(this.record.dateCreatedFrom) : null,
+            "statusSelection":     this.record.statusSelection,
+            "showInactive":        this.record.showInactive,
+            "businessUnit":        this.userData.businessUnit,
+            "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
         };
 
         return params;

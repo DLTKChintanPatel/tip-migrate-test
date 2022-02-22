@@ -1,4 +1,4 @@
-// LINT_TAG 22E18A79D79BB176448FF5E453370A8678F9B8970EEEFFB81327C2075EDE6001
+// LINT_TAG 9EC1B2F3D0FF4B04782F6B60D67D5AFFE6C4DDBD9C8DC172729AC112A7C75237
 'use strict';
 import {
     cloneDeep,
@@ -718,7 +718,7 @@ class NotificationTemplateFindFormController {
                 { 'displayKey': 'Task Date Due', 'displayValue': 'Task Date Due' }
             ];
         }
-        
+
         if (moduleType == 'OPERATION_CODE') {
             return [
                 { 'displayKey': 'Approval Group', 'displayValue': 'Approval Group' },

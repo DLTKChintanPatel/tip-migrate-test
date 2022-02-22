@@ -23,7 +23,7 @@
                         <div class="pull-right">
                             <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR}}" ng-click="vm.clearFields()" >{{vm.vari[0].CLEAR }}</button>
                             <button type="button" class="btn btn-default" data-dismiss="modal" ng-click="vm.supplierGridClickCancel()" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL }}</button>
-                            <button type="button" ng-disabled="vm.userData.restrictSupplier" class="btn btn-primary" ng-click="vm.findSuppliers()" ng-attr-title="{{vm.vari[0].QUERY}}">{{vm.vari[0].QUERY }}</button>
+                            <button type="button" class="btn btn-primary" ng-click="vm.findSuppliers()" ng-attr-title="{{vm.vari[0].QUERY}}">{{vm.vari[0].QUERY }}</button>
                         </div>
                     </div>
                     </br>
@@ -32,7 +32,7 @@
                             <label for="routeCode">{{vm.vari[0].SM_SUPPLIER}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control uppercase " list="supplierMRUList" ng-model="vm.findForm.supplier" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier')" name="none" autocomplete="off"/>
+                            <input type="text" class="form-control uppercase " ng-disabled = "vm.readOnlySupplierAndSite" list="supplierMRUList" ng-model="vm.findForm.supplier" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier')" name="none" autocomplete="off"/>
                             <datalist id="supplierMRUList">
                                 <option ng-repeat="supplierMRUData in vm.supplierMRUValues" value="{{supplierMRUData}}"></option>
                             </datalist>
@@ -43,7 +43,7 @@
                             <label for="routeCode">{{vm.vari[0].SITE_CODE}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.siteCode" ng-focus="vm.helpModalListener(vm.vari[0].SITE_CODE, 'Site_Code')" name="none" autocomplete="off"/>
+                            <input type="text" class="form-control input-sm" ng-disabled = "vm.readOnlySupplierAndSite" ng-model="vm.findForm.siteCode" ng-focus="vm.helpModalListener(vm.vari[0].SITE_CODE, 'Site_Code')" name="none" autocomplete="off"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">

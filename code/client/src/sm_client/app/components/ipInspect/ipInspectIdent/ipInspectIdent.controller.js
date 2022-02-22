@@ -1,4 +1,4 @@
-// LINT_TAG C36D83E10306188F1A1C7322767574C527A17171FF54AAF829FE09F9513B6101
+// LINT_TAG 992D101B5212ACBC1CB13D207BD53C1D9F4499767ADB876CEB9E889437C117C0
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -875,7 +875,6 @@ class IpInspectIdentController extends IpInspectController {
                 "bindValue":               "project",
                 "ngClickEventName":        "openProjectFind",
                 "ngChangeEventName":       "valChanged",
-                "isLockIconVisible":       !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
                 "isNullIconVisible":       !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),

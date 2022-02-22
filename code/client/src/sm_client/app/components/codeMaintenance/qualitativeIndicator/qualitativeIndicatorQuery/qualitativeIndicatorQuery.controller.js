@@ -1,4 +1,4 @@
-// LINT_TAG F21DD4F7674604911815A70D4A1AFA5A68EBA673D0AB62AD77DCC4B5D56FE803
+// LINT_TAG 4B9D5B5A9BC1C50FFFEFEEBD1220406AE77B7E6CD8C8CF3B704E84820955BBC7
 'use strict';
 import $log from 'hlog';
 import QualitativeIndicatorController from '../qualitativeIndicator.controller';
@@ -34,7 +34,7 @@ class QualitativeIndicatorQueryController extends QualitativeIndicatorController
         let params = {
             "code":         this.domain.queryData.qicCode,
             "codeDesc":     this.domain.queryData.qicDesc,
-            "rStatus":      this.domain.active == true ? "A" : "I",
+            "RStatus":      this.domain.active == true ? "A" : "I",
             "businessUnit": this.userData.businessUnit,
             "queryLbu":     this.domain.usingChildren
         };

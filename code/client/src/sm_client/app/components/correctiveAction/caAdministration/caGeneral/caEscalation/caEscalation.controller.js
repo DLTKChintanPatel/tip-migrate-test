@@ -1,4 +1,4 @@
-// LINT_TAG 7098C12F4CA78DC5EE487F7BF424CB84FC3F0B9F5EE1CD09DF22338BD34F4DC5
+// LINT_TAG DE859E5713275C1B1881FFBA2D44D825829998AE27761881AA5DBC48A7AEF881
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -14,6 +14,7 @@ class CaEscalationController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.Scope = $scope;
         this.vari = this.dataService.returnLanguage();
+        this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation(this);
         super.activate();
         if (this.userData.menuAccessMap.CAfrmCaEscalation160.accessType == "V" || !this.userData.menuAccessMap.CAfrmCaEscalation160.accessType) {
             this.domain.screenIsViewOnly = true;

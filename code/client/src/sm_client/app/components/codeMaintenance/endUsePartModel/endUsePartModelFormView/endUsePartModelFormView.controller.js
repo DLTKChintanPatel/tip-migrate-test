@@ -1,4 +1,4 @@
-// LINT_TAG BC93069152EE053B3A9C765804708171C2F7BBF8E4A64E3C0689D12C2EC891B6
+// LINT_TAG 8A0479F391CAF90D704F00420AB3C112EBFA9CFBC7D30ED45D062AD6569D7856
 'use strict';
 import $log from 'hlog';
 import EndUsePartModelController from '../endUsePartModel.controller';
@@ -187,16 +187,20 @@ class EndUsePartModelFormViewController extends EndUsePartModelController {
                 ...this.record,
                 "rstatus": this.domain.newRecord ? 'A' : this.record.rstatus,
             },
-            "isNew":         this.domain.newRecord,
-            "businessUnit":  this.userData.businessUnit,
-            "commentEdited": this.commentEdited,
-            "commentText":   this.commentEdited ? this.commentsText : ''
+            "isNew":          this.domain.newRecord,
+            "businessUnit":   this.userData.businessUnit,
+            "commentEdited":  this.commentEdited,
+            "commentText":    this.commentEdited ? this.commentsText : '',
+            "isReactivating": false
         };
 
         this.endUsePartModelService.saveOrUpdateRecord(params).then(data => {
             if (data.message) {
+                //DUPLICATE_RECORD_IN_OTHER_BU
                 let message = data.message;
                 this.warningMessage = this.getVariMessage(message);
+                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].END_USE_PART_MODEL);
+                this.segmentScope.$emit("SET_WARNING_MESS", this.warningMessage);
                 angular.element('#warningEndUsePartModelForm').modal('show');
             } else if (data.endUsePartModel) {
                 let clonedRecord = angular.copy(data.endUsePartModel);

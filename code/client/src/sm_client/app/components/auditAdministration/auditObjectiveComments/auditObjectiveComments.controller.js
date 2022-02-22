@@ -1,4 +1,4 @@
-// LINT_TAG F8606F9A7391FA6C5651ADFE68F6554019AC1288DE471321C168CB2D5CCADC02
+// LINT_TAG FBE985EBEF54A89BF16C7AE2DF3B67599C5CF0422D04E3501C874B1534BE9397
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -178,11 +178,14 @@ class AuditObjectiveCommentsController extends ComponentController {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params = angular.copy(this.domain.currentAOCRecord);
                     params.rStatus = 'A';
+                    params.reactivate = true;
                     var self = this;
                     this.saveObjComment(params).then(data => {
                         $log.info("saveObjComment result: ", data);
                         if (data.message) {
                             let warningMessage = self.getVariMessage(data.message);
+                            //DUPLICATE_RECORD_IN_OTHER_BU
+                            warningMessage = warningMessage.replace("%1%", this.vari[0].AUDIT_OBJECTIVE_COMMENTS);
                             self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
                             self.deleteCurrentRow(self);

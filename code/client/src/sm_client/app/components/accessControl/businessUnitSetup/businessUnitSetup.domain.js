@@ -221,7 +221,8 @@ class BusinessUnitSetupDomain {
             "gBusinessUnitExt":            {
                 "sendLaborChargingDataExt":   'F',
                 "hostMatConsumption":         'T',
-                "sfeActionItemEmailTemplate": this.sfeActionItemEmailTemplate
+                "sfeActionItemEmailTemplate": this.sfeActionItemEmailTemplate,
+ 		"activateAcByProgCode":       "F"
             }
         };
         this.dataModified = true;

@@ -1,4 +1,4 @@
-// LINT_TAG F3418489460A0E6D08C96D16392FDC18D1A9FA9C5A9F69F2194A2EAE07527854
+// LINT_TAG C153A492370C8DC40CB1A45173E403F73A78D58167EA757DE9D791D0D52156F4
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
@@ -180,11 +180,23 @@ class FmeIdentificationController extends FailureModeEffectsController {
         if (!uiElement) {
             return;
         }
-        uiElement.isReadOnly = this.isTrueValue(readOnlyValue);
+        uiElement.isReadOnly = this.isTrueValue(readOnlyValue) || this.readOnlyBasedOnSupplier(element);
         uiElement.validationType = validateValue;
         uiElement.isRequired = (validateValue == 'V' || this.isTrueValue(isRequired) || this.isTrueValue(forceRequired));
         uiElement.isLocked = this.isTrueValue(readOnlyValue);
         uiElement.forceRequired = this.isTrueValue(forceRequired);
+    }
+    readOnlyBasedOnSupplier(element) {
+        if (!this.domain.supplierRestrictionObj.supplierRestricted) {
+            return false;
+        }
+        let supplierFieldId = [ "fmeSupplier" ];
+        let disableWhenSupRestricted = [ "siteCode", "fmeContract", "fmeProject", "customerNumber" ];
+        if ((supplierFieldId.includes(element) && !this.domain.supplierRestrictionObj.hasMultipleSupplier)
+            || disableWhenSupRestricted.includes(element) ) {
+            return true;
+        }
+        return false;
     }
 
     uiConfigSetup() {
@@ -454,15 +466,15 @@ class FmeIdentificationController extends FailureModeEffectsController {
         if (this.fmeRecord) {
             this.fmeRecord.supplierList = [];
             this.fmeRecord.siteCodeList = [];
-            if (this.userData.suppliers) {
+            if (this.userData.suppliers ) {
                 this.fmeRecord.supplierList = lodash.cloneDeep(this.userData.suppliers);
                 if (supplierIsReadOnly) {
                     //Auto select the supplier if there is only one to select and then lock the field
-                    if (this.fmeRecord.supplierList.length == 1 && !this.fmeRecord.caSupplier) {
+                    if (this.fmeRecord.supplierList.length == 1 && this.isNullOrEmptyZeroAsNotNull(this.fmeRecord.fmeSupplier)) {
                         this.fmeRecord.fmeSupplier = this.fmeRecord.supplierList[0];
                         this.lookUpUIElementById.fmeSupplier.isReadOnly = true;
-                    } else if (this.fmeRecord.supplierList.indexOf(this.userData.restrictSupplier) > -1) {
-                        this.fmeRecord.ncSupplier = this.userData.restrictSupplier;
+                    } else if (this.fmeRecord.supplierList.indexOf(this.userData.restrictSupplier) > -1 && this.isNullOrEmptyZeroAsNotNull(this.fmeRecord.fmeSupplier)) {
+                        this.fmeRecord.fmeSupplier = this.userData.restrictSupplier;
                     }
                 }
             }
@@ -477,7 +489,7 @@ class FmeIdentificationController extends FailureModeEffectsController {
 
     updateSiteCode(siteCodeReadOnly) {
         if (this.fmeRecord) {
-            if (this.userData.restrictSupplier) {
+            if (this.userData.restrictSupplier && this.isNullOrEmptyZeroAsNotNull(this.fmeRecord.siteCode)) {
                 this.fmeRecord.siteCodeList = [];
                 let fmeSupplier = this.fmeRecord.fmeSupplier;
                 this.fmeRecord.siteCodeList = angular.copy(this.userData.supplierSiteCodeMap[fmeSupplier]);

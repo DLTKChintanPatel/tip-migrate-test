@@ -1,4 +1,4 @@
-// LINT_TAG FB708C1C220C836011FF07FD4AD8AF35FF3D55DE0B8AACF2B06F34944B5919B9
+// LINT_TAG 198EEA1E7F84082EB86E4B30A6646F0C1E84E9283FB487C870960A028AD84709
 
 'use strict';
 import $log from 'hlog';
@@ -175,6 +175,7 @@ class ncReportsHistoryController extends ncReportsController {
             "isReportTypePDF":      this.record.reportType.value == "EXCEL" ? false : true,
             "showSqlQuery":         this.record.showSqlQuery,
             "businessUnit":         this.userData.businessUnit,
+            "supplierSiteCodeMap":  this.userData.supplierSiteCodeMap
         };
 
         return params;

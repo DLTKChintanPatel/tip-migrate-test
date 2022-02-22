@@ -1,4 +1,4 @@
-// LINT_TAG D13AF225194122B573DE3C4AD9639B704DFF83952D0BB519B69F54BC8623D456
+// LINT_TAG 401B4B1937EE32E4273E6F7A50E75BFA84C6534C1927C4F1557FD05AB3BF8812
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -53,22 +53,20 @@ class BinLocationController extends CodeMaintenanceController {
 
     saveData(record) {
         let params = {
-            "isNew":        this.domain.newRecord,
-            "binRecord":    record,
-            "businessUnit": this.userData.businessUnit
+            "isNew":          this.domain.newRecord,
+            "binRecord":      record,
+            "businessUnit":   this.userData.businessUnit,
+            "isReactivating": false
         };
 
         this.dataService.saveUpdateBinLocation( params )
             .then( data => {
                 $log.info( 'binLocation: ', data );
                 if ( data.data.message ) {
-                    if ( data.data.message == "DUPLICATE_BIN_LOCATION" ) {
-                        this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].DUPLICATE_BIN_LOCATION);
-                        angular.element('#warningMess').modal('show');
-                    } else {
-                        this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
-                        angular.element('#warningMess').modal('show');
-                    }
+                    let warningMessage = this.vari[0][data.data.message];
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].BIN_LOCATION);
+                    this.segmentScope.$emit("SET_WARNING_MESS", warningMessage);
+                    angular.element('#warningMess').modal('show');
                 } else {
                     this.domain.currentSelectedRecord = data.data.binRecord;
                     if ( this.domain.newRecord == true ) {
@@ -111,9 +109,10 @@ class BinLocationController extends CodeMaintenanceController {
 
     deleteSegment() {
         let params = {
-            "isNew":        false,
-            "binRecord":    this.domain.currentSelectedRecord,
-            "businessUnit": this.userData.businessUnit
+            "isNew":          false,
+            "binRecord":      this.domain.currentSelectedRecord,
+            "businessUnit":   this.userData.businessUnit,
+            "isReactivating": false
         };
         params.binRecord.RStatus = "I";
 
@@ -121,7 +120,9 @@ class BinLocationController extends CodeMaintenanceController {
             .then( data => {
                 $log.info( 'binLocation: ', data );
                 if ( data.data.message ) {
-                    this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
+                    let warningMessage = this.vari[0][data.data.message];
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].BIN_LOCATION);
+                    this.segmentScope.$emit("SET_WARNING_MESS", warningMessage);
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
@@ -150,9 +151,10 @@ class BinLocationController extends CodeMaintenanceController {
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params = {
-                        "isNew":        false,
-                        "binRecord":    this.domain.currentSelectedRecord,
-                        "businessUnit": this.userData.businessUnit
+                        "isNew":          false,
+                        "binRecord":      this.domain.currentSelectedRecord,
+                        "businessUnit":   this.userData.businessUnit,
+                        "isReactivating": true
                     };
                     params.binRecord.RStatus = "A";
 
@@ -160,7 +162,10 @@ class BinLocationController extends CodeMaintenanceController {
                         .then( data => {
                             $log.info( 'binLocation: ', data );
                             if ( data.data.message ) {
-                                this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
+                                params.binRecord.RStatus = "I";
+                                let warningMessage = this.vari[0][data.data.message];
+                                warningMessage = warningMessage.replace("%1%", this.vari[0].BIN_LOCATION);
+                                this.segmentScope.$emit("SET_WARNING_MESS", warningMessage);
                                 angular.element('#warningMess').modal('show');
                             } else {
                                 this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);

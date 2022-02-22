@@ -1,4 +1,4 @@
-// LINT_TAG E17051CE37274D1E00F7ECB9003A881B217F152B0646FF1FDA59D38447EF96A6
+// LINT_TAG 18EEC6A79354C90A99A0F0A2E9FC0AD01D7F79D39BD5BDF32D8D188EA0E617D4
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -47,7 +47,7 @@ class CriteriaStatusController extends ComponentController {
 
     setAccess() {
         this.validateUnAuthorizedAccess("MDfrmCriteriaStatus953", "NOT_AUTHORIZED");
-        if (this.userData.menuAccessMap.MDfrmCriteriaStatus953 && this.userData.menuAccessMap.MDfrmCriteriaStatus953.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
+        if (this.userData.menuAccessMap.MDfrmCriteriaStatus953 && this.userData.menuAccessMap.MDfrmCriteriaStatus953.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit && this.domain.currentSelectedRecord.businessUnit != 'I') {
             this.domain.isScreenReadOnly = false;
         } else {
             this.domain.isScreenReadOnly = true;
@@ -121,7 +121,8 @@ class CriteriaStatusController extends ComponentController {
 
         this.criteriaStatusService.deleteOrReactivateCriteriaStatus(params).then(data => {
             if (data.message) {
-                let warningMessage = data.message;
+                let warningMessage = this.vari[0][data.message];
+                warningMessage = warningMessage.replace("%1%", this.vari[0].CRITERIA_STATUS);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromGrid();

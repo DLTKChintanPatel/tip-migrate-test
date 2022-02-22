@@ -1,4 +1,4 @@
-// LINT_TAG 1CF2C553FF3C7BAF6ADFB36F52B3A07F9643B0E24D985CE6101E83B439620054
+// LINT_TAG 143465521BF04095633A52AED27DAB175AFB2B7ED462AEBBD39DA925ADACB888
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -63,7 +63,10 @@ class CapabilityCodeController extends CodeMaintenanceController {
                     data = data.data;
                     $log.info('Received: ', data);
                     if (data.message) {
-                        this.segmentScope.$emit("SET_WARNING_MESS", data.message);
+                        let message = this.getVariMessage(data.message);
+                        // DUPLICATE_RECORD_IN_OTHER_BU
+                        message = message.replace("%1%", this.vari[0].CAPABILITY_CODE);
+                        this.segmentScope.$emit("SET_WARNING_MESS", message);
                         angular.element('#warningMess').modal('show');
                     } else {
                         this.domain.currentSelectedRecord = data.srpCodeStatus;
@@ -93,16 +96,11 @@ class CapabilityCodeController extends CodeMaintenanceController {
                 data = data.data;
                 $log.info('Received: ', data);
                 if (data.message) {
-                    if (data.message == "INACTIVE_CAPABILITY_CODE_ACCESSED") {
-                        this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].INACTIVE_CAPABILITY_CODE_ACCESSED);
-                        angular.element('#warningMess').modal('show');
-                    } else if (data.message == "CAPABILITY_CODE_DUPLICATE") {
-                        this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].CAPABILITY_CODE_DUPLICATE);
-                        angular.element('#warningMess').modal('show');
-                    } else {
-                        this.segmentScope.$emit("SET_WARNING_MESS", data.message);
-                        angular.element('#warningMess').modal('show');
-                    }
+                    let message = this.getVariMessage(data.message);
+                    // DUPLICATE_RECORD_IN_OTHER_BU
+                    message = message.replace("%1%", this.vari[0].CAPABILITY_CODE);
+                    this.segmentScope.$emit("SET_WARNING_MESS", message);
+                    angular.element('#warningMess').modal('show');
                 } else {
                     let srpCodeStatus = data.srpCodeStatus;
 
@@ -180,15 +178,16 @@ class CapabilityCodeController extends CodeMaintenanceController {
             "code":         this.domain.currentSelectedRecord.statusCode,
             "description":  this.domain.currentSelectedRecord.statusDesc,
             "loginId":      this.userData.loginId,
-            "businessUnit": this.domain.currentSelectedRecord.businessUnit
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit,
+            "reactivating": true
         };
         this.dataService.reactivateCapability(params).then(data =>{
             data = data.data;
-            if (data.message && data.message == "CAPABILITY_CODE_NOT_FOUND") {
-                this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].CAPABILITY_CODE_NOT_FOUND);
-                angular.element('#warningMess').modal('show');
-            } else if (data.message) {
-                this.segmentScope.$emit("SET_WARNING_MESS", data.message);
+            if (data.message) {
+                let message = this.getVariMessage(data.message);
+                // DUPLICATE_RECORD_IN_OTHER_BU
+                message = message.replace("%1%", this.vari[0].CAPABILITY_CODE);
+                this.segmentScope.$emit("SET_WARNING_MESS", message);
                 angular.element('#warningMess').modal('show');
             } else {
                 this.removeFromGrid();

@@ -1,4 +1,4 @@
-// LINT_TAG CE68096701F8B86D1BD04567302FA714A775134D46B968BC725F9F73719957A8
+// LINT_TAG A000E4126CDB28A32C4446DE43AB8F21955A5A8DACB73C30F1FB7CA49DDBDD4A
 'use strict';
 import $log from 'hlog';
 import AuditObjectiveCommentsController from '../auditObjectiveComments.controller';
@@ -115,6 +115,8 @@ class AuditObjectiveCommentsFormController extends AuditObjectiveCommentsControl
                 $log.info("saveObjComment result: ", data);
                 if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);
+                    //DUPLICATE_RECORD_IN_OTHER_BU
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].AUDIT_OBJECTIVE_COMMENTS);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     data.objectiveComment.dateModified = this.dateToFrmtDateDetailedCorrectHours(data.objectiveComment.dateModified);
@@ -127,8 +129,8 @@ class AuditObjectiveCommentsFormController extends AuditObjectiveCommentsControl
                     }
                     if (this.state.params) {
                         this.state.params.isNew = false;
-                    }  
-                }              
+                    }
+                }
             });
         }
     }
@@ -190,7 +192,7 @@ class AuditObjectiveCommentsFormController extends AuditObjectiveCommentsControl
     }
 
     isCommentMemoReadOnly() {
-        let readOnly = (this.domain.readOnly || this.domain.notCurBU) ? true : false;
+        let readOnly = (this.domain.readOnly || this.domain.notCurBU || this.domain.currentAOCRecord.rStatus == 'I') ? true : false;
         if (this.state.params.isNew) {
             readOnly = false;
         }

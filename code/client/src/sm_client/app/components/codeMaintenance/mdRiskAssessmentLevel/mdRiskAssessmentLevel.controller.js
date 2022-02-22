@@ -1,4 +1,4 @@
-// LINT_TAG 26E4BC005AB5ED62438DB589D29713E42D3540DF02712B557E86176DC7DA2D7
+// LINT_TAG BED71ABCC5CF789D5A99688C997395071E9326CA3B4086813A996650149D493C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -66,11 +66,14 @@ class MDRiskAssessmentLevelController extends ComponentController {
         let done = false;
         let params = angular.copy(record);
         params.RStatus = newStatus;
+        params.reactivating = newStatus == "A" ? true : false;
         this.dataService.saveRiskAssessmentLevelData(params).then( data => {
             $log.info("saveRiskAssessmentLevelData:", data);
             if (data.data.message) {
+                //DUPLICATE_RECORD_IN_OTHER_BU
                 this.warningMessage = this.getVariMessage(data.data.message);
-                angular.element("#agWarningModal").modal("show");
+                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].RISK_ASSESSMENT_LEVEL);
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if ( idx >= 0 ) {
                     this.domain.mdRiskAssessmentLevelGridData.splice(idx, 1);

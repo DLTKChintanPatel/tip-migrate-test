@@ -1,4 +1,4 @@
-// LINT_TAG 1DAEBC89EFDA600EB46AB8AA72A62F4E2A9A4E1A6EE7CE45BB359EB42D28752E
+// LINT_TAG BDDAE7CC3D67C2751861FC4A8C10B199C7D8CC46CA52FC79AE4D0B8F1FE74E9B
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -61,8 +61,10 @@ class FederalSupplyCodeController extends CodeMaintenanceController {
             .then( data => {
                 $log.info( 'saveOrUpdateFederalSupplyCode: ', data );
                 if ( data.message ) {
+                    //DUPLICATE_RECORD_IN_OTHER_BU
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessFederalSupplyCodeFormView').modal('show');
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].FEDERAL_SUPPLY_CODE);
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if ( this.domain.newRecord == true ) {
                         this.domain.originalGridData.push(data);
@@ -123,8 +125,10 @@ class FederalSupplyCodeController extends CodeMaintenanceController {
             .then( data => {
                 $log.info( 'deleteFederalSupplyCode: ', data );
                 if ( data.message ) {
+                    //DUPLICATE_RECORD_IN_OTHER_BU
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessFederalSupplyCodeFormView').modal('show');
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].FEDERAL_SUPPLY_CODE);
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.removeRecordFromGridList();
                 }
@@ -144,8 +148,10 @@ class FederalSupplyCodeController extends CodeMaintenanceController {
             .then( data => {
                 $log.info( 'deleteFederalSupplyCode: ', data );
                 if ( data.message ) {
+                    //DUPLICATE_RECORD_IN_OTHER_BU
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessFederalSupplyCodeFormView').modal('show');
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].FEDERAL_SUPPLY_CODE);
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.removeRecordFromGridList();
                 }

@@ -1,4 +1,4 @@
-// LINT_TAG 6011EC4B95189FE95B94FBEAAA5CC34A445FFDC37D23623DB8A1187265441CFF
+// LINT_TAG 9D13AE2E4054CB66730407AFB73BDFBB6558F63B4F46D63E9149DB345EFEC0C2
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -116,7 +116,9 @@ class FindingCodeController extends CodeMaintenanceController {
 
         this.findingCodeService.deleteOrReactivateFindingCode(params).then(data => {
             if (data.message) {
+                //DUPLICATE_RECORD_IN_OTHER_BU
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                warningMessage = warningMessage.replace("%1%", this.vari[0].FINDING_CODE);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromGrid();

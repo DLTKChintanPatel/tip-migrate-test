@@ -1,4 +1,4 @@
-// LINT_TAG D47D50E3189DD6E3C2C226FA9ACABD57F235D32DEAA0B8C3EEF875B6BC29E307
+// LINT_TAG 9BF0B7F6266207BA7C789FC0156AF396F7653C2A12B4C016A7B4E17976F6F4F8
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -51,22 +51,21 @@ class ProcessCodeController extends CodeMaintenanceController {
 
     saveData(record) {
         let params = {
-            "isNew":         this.domain.newRecord,
-            "processRecord": record,
-            "businessUnit":  this.userData.businessUnit
+            "isNew":          this.domain.newRecord,
+            "processRecord":  record,
+            "businessUnit":   this.userData.businessUnit,
+            "isReactivating": false
         };
 
         this.dataService.saveUpdateProcessCode( params )
             .then( data => {
                 $log.info( 'saveUpdateProcessCode: ', data );
                 if ( data.data.message ) {
-                    if ( data.data.message == "DUPLICATE_PROCESS_CODE" ) {
-                        this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].DUPLICATE_PROCESS_CODE);
-                        angular.element('#warningMess').modal('show');
-                    } else {
-                        this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
-                        angular.element('#warningMess').modal('show');
-                    }
+                    //DUPLICATE_RECORD_IN_OTHER_BU
+                    let warningMessage = this.vari[0][data.data.message];
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].PROCESS_CODE);
+                    this.segmentScope.$emit("SET_WARNING_MESS", warningMessage);
+                    angular.element('#warningMess').modal('show');
                 } else {
                     let processRecord = data.data.processRecord;
                     if (this.domain.newRecord) {
@@ -115,9 +114,10 @@ class ProcessCodeController extends CodeMaintenanceController {
 
     deleteSegment() {
         let params = {
-            "isNew":         false,
-            "processRecord": this.domain.currentSelectedRecord,
-            "businessUnit":  this.userData.businessUnit
+            "isNew":          false,
+            "processRecord":  this.domain.currentSelectedRecord,
+            "businessUnit":   this.userData.businessUnit,
+            "isReactivating": false
         };
         params.processRecord.rstatus = "I";
 
@@ -125,7 +125,10 @@ class ProcessCodeController extends CodeMaintenanceController {
             .then( data => {
                 $log.info( 'saveUpdateProcessCode: ', data );
                 if ( data.data.message ) {
-                    this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
+                    //DUPLICATE_RECORD_IN_OTHER_BU
+                    let warningMessage = this.vari[0][data.data.message];
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].PROCESS_CODE);
+                    this.segmentScope.$emit("SET_WARNING_MESS", warningMessage);
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.removeFromGrid();
@@ -140,9 +143,10 @@ class ProcessCodeController extends CodeMaintenanceController {
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params = {
-                        "isNew":         false,
-                        "processRecord": this.domain.currentSelectedRecord,
-                        "businessUnit":  this.userData.businessUnit
+                        "isNew":          false,
+                        "processRecord":  this.domain.currentSelectedRecord,
+                        "businessUnit":   this.userData.businessUnit,
+                        "isReactivating": true
                     };
                     params.processRecord.RStatus = "A";
                     params.processRecord.rstatus = "A";
@@ -151,7 +155,12 @@ class ProcessCodeController extends CodeMaintenanceController {
                         .then( data => {
                             $log.info( 'saveUpdateProcessCode: ', data );
                             if ( data.data.message ) {
-                                this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
+                                this.domain.currentSelectedRecord.RStatus = "I";
+                                this.domain.currentSelectedRecord.rstatus = "I";
+                                //DUPLICATE_RECORD_IN_OTHER_BU
+                                let warningMessage = this.vari[0][data.data.message];
+                                warningMessage = warningMessage.replace("%1%", this.vari[0].PROCESS_CODE);
+                                this.segmentScope.$emit("SET_WARNING_MESS", warningMessage);
                                 angular.element('#warningMess').modal('show');
                             } else {
                                 this.removeFromGrid();

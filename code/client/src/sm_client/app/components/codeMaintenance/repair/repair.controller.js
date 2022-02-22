@@ -1,4 +1,4 @@
-// LINT_TAG B5C448D4B16D94574EA91DB3EBB440F4FF470114488CD8738834E638778896BC
+// LINT_TAG E152949EC53C2226C54B5E47CC8DA2E7D0C59C2761C1ECFA2EE0B2E96060FCCC
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -61,8 +61,10 @@ class RepairController extends CodeMaintenanceController {
             .then(data => {
                 $log.info('saveUpdateRepair: ', data);
                 if (data.message) {
+                    //DUPLICATE_RECORD_IN_OTHER_BU
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessrepairFormView').modal('show');
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].REPAIR_CODE);
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if ( this.domain.newRecord == true ) {
                         this.domain.originalGridData.push(data);
@@ -122,8 +124,10 @@ class RepairController extends CodeMaintenanceController {
             .then( data => {
                 $log.info( 'deleteRepair: ', data );
                 if ( data.message ) {
+                    //DUPLICATE_RECORD_IN_OTHER_BU
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessrepairFormView').modal('show');
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].REPAIR_CODE);
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.removeRecordFromGridList();
                 }
@@ -143,8 +147,10 @@ class RepairController extends CodeMaintenanceController {
             .then( data => {
                 $log.info( 'deleteRepair: ', data );
                 if ( data.message ) {
+                    //DUPLICATE_RECORD_IN_OTHER_BU
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessrepairFormView').modal('show');
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].REPAIR_CODE);
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.removeRecordFromGridList();
                 }

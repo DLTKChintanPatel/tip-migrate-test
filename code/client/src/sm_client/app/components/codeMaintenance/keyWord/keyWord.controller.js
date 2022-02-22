@@ -1,4 +1,4 @@
-// LINT_TAG CF319F287CECBE99EF85A6329ACA104F917E78C68FC2A9F3A632B6273C5FD062
+// LINT_TAG B96DFE564F7F2C5421DAF73EB9838B79E5D5F59F561DE8C90DC7A9462ABAF60A
 'use strict';
 import ComponentController from './../../components.controller';
 import $log from 'hlog';
@@ -92,14 +92,23 @@ class KeywordController extends ComponentController {
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    let isReactivating = true;
+                    if (btnName == 'Delete' ) {
+                        isReactivating = false;
+                    }
                     let record = {
-                        "gkeyword": this.domain.currentSelectedRecord
+                        "gkeyword":       this.domain.currentSelectedRecord,
+                        "isNew":          false,
+                        "businessUnit":   this.userData.businessUnit,
+                        "isReactivating": isReactivating
                     };
                     this.keywordService
                         .deleteOrReactivateKeywordRecord(record).then(response => {
                             if (response.message) {
-                                let warningMessage = response.message;
-                                this.messageDialogBoxService.show(warningMessage,
+                                let message = response.message;
+                                this.warningMessage = this.getVariMessage(message);
+                                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].KEYWORD);
+                                this.messageDialogBoxService.show(this.warningMessage,
                                     this.enums.MESSAGE_DIALOG_BOX.OK);
                             } else {
                                 this.domain.recordDeleted();

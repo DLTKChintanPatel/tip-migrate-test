@@ -1,4 +1,4 @@
-// LINT_TAG 948A988D16637E6FB5780556321EDB97A29C0134D64AE890C242A8ABDCCF91
+// LINT_TAG 51E438C0C29ED63FFCA7C648AF732906455BADFC75AD5D607C225DC1D7B9BFEC
 'use strict';
 
 class TraceableResultService {
@@ -419,7 +419,7 @@ class TraceableResultService {
             {
                 "id":             "tccReceiverNum",
                 "elementType":    "input",
-                "displayLabelID": "TRACE_CODE",
+                "displayLabelID": "RECEIVER_NUMBER",
                 "isVisible":      true,
                 "isReadOnly":     true,
                 "isRequired":     false,

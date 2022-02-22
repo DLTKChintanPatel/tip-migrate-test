@@ -1,4 +1,4 @@
-// LINT_TAG 1F8ED70D56A446426F84F215887D1D18B4BF29CDB2C97096A45D0AE1E58586B3
+// LINT_TAG BB010CDEAEE533F794364B26ABDA6626AB81946B86F37D8901C5564F02E821E9
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -12,7 +12,7 @@ var additionalParams = {};
 var thisScope;
 
 class LoginIdFindFormController {
-    constructor($stateParams, $state, $q, $scope, $compile, $timeout, dataService) {
+    constructor($stateParams, $state, $q, $scope, $compile, $timeout, dataService, messageDialogBoxService) {
         this.name = 'loginIdFindForm';
         this.dataService = dataService;
         this.scope = $scope;
@@ -23,6 +23,7 @@ class LoginIdFindFormController {
         this.$compile = $compile;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        this.messageDialogBoxService = messageDialogBoxService;
         this.initialize();
     }
 
@@ -54,16 +55,20 @@ class LoginIdFindFormController {
         }, 200);
         this.loginIdListGridData = [];
         let params = {
-            "loginId":          this.findForm.loginId,
-            "departmentNumber": this.findForm.departmentNumber,
-            "firstName":        this.findForm.firstName,
-            "lastName":         this.findForm.lastName,
-            "inspectionStamp":  this.findForm.inspectionStamp,
-            "countryCode":      this.findForm.countryCode,
-            "supervisor":       this.findForm.supervisor,
-            "securityGroup":    this.findForm.securityGroup,
-            "businessUnit":     this.userData.businessUnit,
-            "includeMBURecord": additionalParams.includeMBURecord
+            "loginId":                this.findForm.loginId,
+            "departmentNumber":       this.findForm.departmentNumber,
+            "firstName":              this.findForm.firstName,
+            "lastName":               this.findForm.lastName,
+            "inspectionStamp":        this.findForm.inspectionStamp,
+            "countryCode":            this.findForm.countryCode,
+            "supervisor":             this.findForm.supervisor,
+            "securityGroup":          this.findForm.securityGroup,
+            "businessUnit":           this.userData.businessUnit,
+            "includeMBURecord":       additionalParams.includeMBURecord,
+            "supplier":               additionalParams.supplier,
+            "siteCode":               additionalParams.siteCode,
+            "includeInternalContact": additionalParams.includeInternalContact,
+            "supplierSiteCodeMap":    this.userData.supplierSiteCodeMap
         };
         this.dataService.getLoginIdList(params).then(data =>{
             if (data.data.message) {
@@ -72,6 +77,11 @@ class LoginIdFindFormController {
                 angular.element('#warningMess').modal('show');
             } else {
                 this.loginIdListGridData = data.data.loginIdList;
+                if ((!this.loginIdListGridData || this.loginIdListGridData.length == 0) && this.forceCloseOperationWhenNoData) {
+                    angular.element('#loginIdQuery').modal('hide');
+                    this.messageDialogBoxService.show(this.vari[0].NO_CONTACT_FOR_REASSIGN, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return;
+                }
                 if (!this.loginIdListGridData || !(this.loginIdListGridData.length > 0) ) {
                     this.isOKDisabled = true;
                 } else {
@@ -297,8 +307,11 @@ export function openLoginIdFindForm(pageScope, selectionModeMultiple, params) {
     } else {
         multiSelect = false;
     }
-
+    thisScope.forceCloseOperationWhenNoData = false;
     if (params) {
+        if (params.includeInternalContact) {
+            thisScope.forceCloseOperationWhenNoData = true;
+        }
         additionalParams = params;
         if (params.supervisor) {
             thisScope.findForm.supervisor = params.supervisor;

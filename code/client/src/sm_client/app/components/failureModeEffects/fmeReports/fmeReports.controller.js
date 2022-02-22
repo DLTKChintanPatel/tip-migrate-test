@@ -1,4 +1,4 @@
-// LINT_TAG 1823A0E8DAB94F9D2F75613B4574F3A1DD894E24528872C08590E314178AC40B
+// LINT_TAG A66F820AC6A6645BBEB0F3F517BBDA938914883102734F73083AAB8387B0025F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -15,6 +15,7 @@ class FmeReportsController extends ComponentController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
+        this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation(self);
 
         $scope.$on('tip:logout', () => {
             $log.info("fmereports tip:logout");

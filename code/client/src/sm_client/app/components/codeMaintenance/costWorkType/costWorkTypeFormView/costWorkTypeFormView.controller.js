@@ -1,4 +1,4 @@
-// LINT_TAG B5A1832181F159467DA0AF29045F4850BEE97B85E3874C2B1C343B86AD500CC0
+// LINT_TAG 29C9586B2483F6E35ACEE2CCA704B1EF53871F24C119D9DC75C1B7483A79F5CF
 'use strict';
 import $log from 'hlog';
 import CostWorkTypeController from '../costWorkType.controller';
@@ -83,8 +83,10 @@ class CostWorkTypeFormViewController extends CostWorkTypeController {
 
         this.costWorkTypeService.updateSaveCostWorkType(params).then(data => {
             if (data.message) {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                let message = data.message;
+                this.warningMessage = this.getVariMessage(message);
+                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].COST_WORK_TYPE);
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (data.costWorkType) {
                 this.domain.currentSelectedRecord = data.costWorkType;
                 let index = this.domain.originalGridData.findIndex(item => item.costWorkType == this.domain.currentSelectedRecord.costWorkType);

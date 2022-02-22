@@ -1,4 +1,4 @@
-// LINT_TAG F2613D2D0E5B2181F0E1A2BE40EAD17AAA7E85FF5E8B387769AF2BDC7F563152
+// LINT_TAG 7B23280742196CBA9093185B4B75CA3A087D127CCE3A5BC8AB3859358B75CB83
 'use strict';
 import $log from 'hlog';
 import PlanningApprovalTypeController from './../planningApprovalType.controller';
@@ -185,14 +185,10 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
 
         this.planningApprovalTypeFormViewService.saveUpdatePlanningApprovalType(saveParam)
             .then(data => {
-                if (data.message == 'DUPLICATE_RECORD') {
-                    let warningMessage = this.vari[0].DUPLICATE_RECORD_EXIST;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
-                        .then(() => {
-                            this.focusPlanningApprovalType();
-                        });
-                } else if (data.message) {
-                    let warningMessage = data.message;
+                if (data.message) {
+                    //DUPLICATE_RECORD_IN_OTHER_BU
+                    let warningMessage = this.vari[0][data.message];
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].PLANNING_APPROVAL_TYPE);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
                         .then(() => {
                             this.focusPlanningApprovalType();
@@ -659,7 +655,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
                             this.currentSelectedRecord = {};
                         }
                     }
-            });
+                });
         }
     }
 

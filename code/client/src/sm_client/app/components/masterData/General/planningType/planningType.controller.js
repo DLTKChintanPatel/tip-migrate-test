@@ -1,4 +1,4 @@
-// LINT_TAG 3DC850621EA4EB195E2E411E13819AAB3520A53134BF0CDF6EB0358341912FC1
+// LINT_TAG 84384DB3DED4236D5A99EE70D21B3D727F81AFD12F3D1999739AEB6C7D01AB80
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -123,13 +123,19 @@ class PlanningTypeController extends ComponentController {
                 ...this.domain.currentSelectedRecord,
                 "rStatus": this.domain.currentSelectedRecord.rStatus == 'A' ? 'I' : 'A',
             },
-            "businessUnit": this.domain.currentSelectedRecord.businessUnit,
+            "businessUnit":   this.domain.currentSelectedRecord.businessUnit,
+            "isReactivating": this.domain.currentSelectedRecord.rStatus == 'I' ? true : false
         };
         console.log('SHOULD BE DELETED');
         this.planningTypeService.deleteOrReactivatePlanningType(params).then(data => {
             console.log('ITEM DELETED');
             if (data.message) {
-                let warningMessage = data.message;
+                if (this.domain.currentSelectedRecord.rStatus == 'A') {
+                    this.domain.currentSelectedRecord.rStatus == 'I';
+                }
+                //DUPLICATE_RECORD_IN_OTHER_BU
+                let warningMessage = this.vari[0][data.message];
+                warningMessage = warningMessage.replace("%1%", this.vari[0].PLANNING_TYPE);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromGrid();

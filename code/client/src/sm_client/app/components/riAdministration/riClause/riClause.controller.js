@@ -1,4 +1,4 @@
-// LINT_TAG D4E37C9DDA81AA514E388FB4E39755CDA36DAA4626C329D287815A92D4F0628B
+// LINT_TAG F80D974C9711EAFA50620532302C33E1CA8E5B55870450EE2B08AE8F93A1B855
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -117,12 +117,15 @@ class RiClauseController extends ComponentController {
     reactivateSelectedRecord() {
         let params = {
             "businessUnit": this.domain.currentSelectedRecord.businessUnit,
-            "clauseCode":   this.domain.currentSelectedRecord.clauseCode
+            "clauseCode":   this.domain.currentSelectedRecord.clauseCode,
+            "reactivate":   true
         };
 
         this.riClauseService.deleteOrReactivateClauseCode(params).then(data => {
             if (data.message) {
-                let warningMessage = data.message;
+                let warningMessage = this.getVariMessage(data.message);
+                //DUPLICATE_RECORD_IN_OTHER_BU
+                warningMessage = warningMessage.replace("%1%", this.vari[0].CLAUSE);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromGrid();
@@ -133,7 +136,8 @@ class RiClauseController extends ComponentController {
     deleteSelectedRecord() {
         let params = {
             "businessUnit": this.domain.currentSelectedRecord.businessUnit,
-            "clauseCode":   this.domain.currentSelectedRecord.clauseCode
+            "clauseCode":   this.domain.currentSelectedRecord.clauseCode,
+            "reactivate":   false
         };
 
         this.riClauseService.deleteOrReactivateClauseCode(params).then(data => {

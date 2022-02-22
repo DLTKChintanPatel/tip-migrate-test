@@ -1,4 +1,4 @@
-// LINT_TAG B6C9A919E84EBDBA61303AF670E9DB8CE45EF691A305618A7A0F004A76E27489
+// LINT_TAG 7E5B3BC1D4970FC1E7032BDFFC12874F848EF555501E4624353A37FB220F4ED3
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1292,7 +1292,11 @@ class DashboardController extends ComponentController {
     }
 
     showLoginFindFormModal() {
-        openLoginIdFindForm(this, false);
+        let params = {
+            "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
+        };
+
+        openLoginIdFindForm(this, false, params);
         angular.element("#loginIdQuery").modal('show');
         this.hideSubModalEvent('loginIdQuery');
     }

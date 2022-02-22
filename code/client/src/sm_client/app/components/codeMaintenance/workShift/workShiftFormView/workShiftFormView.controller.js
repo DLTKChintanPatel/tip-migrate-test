@@ -1,4 +1,4 @@
-// LINT_TAG 85B298E9B0C6F6F1E8E86A59CA1924157243829CA2F0AA5166B505A172D018CA
+// LINT_TAG 194AF569F787C44AAD421FECC1943A5256496FF38E65CC302F25726F0BB2024
 'use strict';
 import $log from 'hlog';
 import WorkShiftController from '../workShift.controller';
@@ -82,7 +82,8 @@ class WorkShiftFormViewController extends WorkShiftController {
                 "workShiftDesc": this.record.workShiftDesc,
                 "rstatus":       this.domain.newRecord ? 'A' : this.record.rstatus
             },
-            "isNew": this.domain.newRecord
+            "isNew":      this.domain.newRecord,
+            "reactivate": false
         };
 
         if (this.domain.newRecord) {
@@ -96,6 +97,8 @@ class WorkShiftFormViewController extends WorkShiftController {
             if (data.message) {
                 let message = data.message;
                 let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                //DUPLICATE_RECORD_IN_OTHER_BU
+                warningMessage = warningMessage.replace("%1%", this.vari[0].WORK_SHIFT);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (data.workShiftRecord) {
                 if (!params.isNew) {

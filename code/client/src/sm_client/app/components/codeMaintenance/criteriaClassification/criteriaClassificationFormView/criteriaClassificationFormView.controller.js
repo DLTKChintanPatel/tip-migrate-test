@@ -1,4 +1,4 @@
-// LINT_TAG 47E37B0E938BF0B6C32FD85B52961265A1486567B0D58678B4DD5AF999A30F4C
+// LINT_TAG F51AB833FC68B954590350BFF495AB2529CB4DD4CE934F00A30584EC3B99FAA6
 'use strict';
 import $log from 'hlog';
 import CriteriaClassificationController from '../criteriaClassification.controller';
@@ -66,13 +66,15 @@ class CriteriaClassificationFormViewController extends CriteriaClassificationCon
                 ...this.record,
                 "rstatus": this.domain.newRecord ? 'A' : this.record.rstatus
             },
-            "businessUnit": this.userData.businessUnit,
-            "isNew":        this.domain.newRecord
+            "businessUnit":   this.userData.businessUnit,
+            "isNew":          this.domain.newRecord,
+            "isReactivating": false
         };
 
         this.criteriaClassificationFormViewService.updateSaveClassCode(params).then(data => {
             if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                warningMessage = warningMessage.replace("%1%", this.vari[0].CRITERIA_CLASSIFICATION);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (data.classCode) {
                 this.domain.currentSelectedRecord = data.classCode;

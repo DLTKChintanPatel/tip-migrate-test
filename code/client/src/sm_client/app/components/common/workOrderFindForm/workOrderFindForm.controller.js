@@ -1,4 +1,4 @@
-// LINT_TAG 5F24483DF51C1E76154F79A16F695710FEF7397A7B0B9FE967383A3D79A60895
+// LINT_TAG 25A03574614A305F6E91938D288694B2DED9D851B8B6A756E5C5758A3B7FBEE6
 'use strict';
 import $log from 'hlog';
 import ComponentController, { registerEventToFocusBackModalOnceFrontModalHide } from '../../components.controller';
@@ -145,6 +145,7 @@ class WorkOrderFindFormController extends ComponentController {
             "parametersNeedToBeChecked": this.findForm.parametersNeedToBeChecked ? this.findForm.parametersNeedToBeChecked : [],
             "fromScreen":                this.fromScreen,
             "routeNumber":               this.findForm.routeNumber,
+            "supplierSiteCodeMap":       this.userData.supplierSiteCodeMap
         };
         this.dataService.findWorkOrderList( params ).then( data => {
             if ( data.data.message ) {

@@ -1,4 +1,4 @@
-// LINT_TAG A6CE90910CF33C0407BB1365772C52E1D2CAE8E6FA5E9337060486F852BE2E64
+// LINT_TAG 2FE716E4865A0DF2750ED3299CE5041EC19AFA4FED207A835753B4DFB7E11C85
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -106,13 +106,16 @@ class ExportClassificationController extends ComponentController {
                             ...this.domain.currentSelectedRecord,
                             "RStatus": 'A'
                         },
-                        "isNew": false
+                        "isNew":          false,
+                        "isReactivating": true
                     };
 
                     this.exportClassificationService.deleteOrReactivateExportClassificationRecord(params).then(data => {
                         if (data.message) {
                             let message = data.message;
                             let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                            //DUPLICATE_RECORD_IN_OTHER_BU
+                            warningMessage = warningMessage.replace("%1%", this.vari[0].EXPORT_CLASSIFICATION);
                             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
                             this.removeFromGrid();

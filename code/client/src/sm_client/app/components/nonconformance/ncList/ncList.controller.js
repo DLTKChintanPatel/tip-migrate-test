@@ -1,4 +1,4 @@
-// LINT_TAG 8A5BEBE012BA8A802ED9E379B31208A6A72DE6C44DF09F9E2D077A67E35FCBB
+// LINT_TAG 897E283217C1A5E89E5D50BA59D81B1F3A9340F56777E3F831CAA74BF29EF293
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -532,6 +532,7 @@ class NcListController extends NonconformanceController {
         this.domain.lastQuery = params;
         var self = this;
         if (params) {
+            params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
             $log.info(`queryNcList start: ${new Date().getTime() - this.domain.startMs}`);
             this.ncListGridData = this.dataService.queryNcList(params).then(result => {
                 $log.info(`queryNcList received: ${new Date().getTime() - this.domain.startMs}`);

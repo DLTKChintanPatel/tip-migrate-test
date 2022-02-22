@@ -1,4 +1,4 @@
-// LINT_TAG 8D23E283EF422BF40260E81F7F08ED6783C7C00DFCE642895AB3575F7675AC9F
+// LINT_TAG 97F75A3A0BC56141FE8B831A50D48857413728B15B4D188E6A2267C4ED9091EE
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -92,12 +92,23 @@ class DMCategoryController extends ComponentController {
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    let record = this.domain.currentSelectedRecord;
+                    let reactivating = true;
+                    if (btnName == 'Delete') {
+                        reactivating = false;
+                    }
+                    let record = {
+                        "dmCategory":     this.domain.currentSelectedRecord,
+                        "isReactivating": reactivating,
+                        "rStatus":        this.domain.currentSelectedRecord.rstatus,
+                        "businessUnit":   this.userData.businessUnit
+                    };
                     this.dmCategoryService
                         .deleteOrReactivateDmCategory(record).then(response => {
                             if (response.message) {
-                                let warningMessage = response.message;
-                                this.messageDialogBoxService.show(warningMessage,
+                                let message = response.message;
+                                this.warningMessage = this.getVariMessage(message);
+                                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].DM_CATEGORY);
+                                this.messageDialogBoxService.show(this.warningMessage,
                                     this.enums.MESSAGE_DIALOG_BOX.OK);
                             } else {
                                 this.domain.recordDeleted();

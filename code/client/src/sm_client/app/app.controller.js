@@ -1,4 +1,4 @@
-// LINT_TAG 6B3C62759B9445933313E0A34F45F885C322C9CE9CE28D0A553817E6253D805F
+// LINT_TAG D6026BDBA9F525BA4C166CE87CAF22C9EC47298F551D96941B40CFCD4741CDB4
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2879,117 +2879,153 @@ class AppController extends ComponentController {
     }
 
     getTemperatureControlledMaterial(lang) {
-        const megaMenu = {
-            "megaMenu": {
-                "heading":  lang.TEMPERATURE_CONTROLLED_MATERIAL,
-                "menuItem": [
-                    {
-                        "menuName": lang.PROCESS,
-                        "ul":       [ {
-                            "li": [
-                                {
-                                    "isVisible":  this.userCanViewPage('TCMfrmInventoryMaster998'),
-                                    "name":       lang.INVENTORY_MASTER,
-                                    "url":        "app.inventorymaster.inventorymasterlist",
-                                    "parentName": "app.inventorymaster",
-                                    "accessType": this.userData && this.userData.menuAccessMap.TCMfrmInventoryMaster998 ? this.userData.menuAccessMap.TCMfrmInventoryMaster998.accessType : "N"
-                                },
-                                {
-                                    "isVisible":  this.userCanViewPage('TCMfrmMaterialAllocation998'),
-                                    "name":       lang.MATERIAL_ALLOCATION,
-                                    "url":        'app.materialallocation',
-                                    "parentName": "app.materialallocation",
-                                    "accessType": this.userData && this.userData.menuAccessMap.TCMfrmMaterialAllocation998 ? this.userData.menuAccessMap.TCMfrmMaterialAllocation998.accessType : "N"
+        const megaMenu = (this.userData.restrictSupplier) ?
+            {
+                "megaMenu": {
+                    "heading":  lang.TEMPERATURE_CONTROLLED_MATERIAL,
+                    "menuItem": [
+                        {
+                            "menuName": lang.PROCESS,
+                            "ul":       [ {
+                                "li": [
+                                    {
+                                        "isVisible":  this.userCanViewPage('TCMfrmInventoryMaster998'),
+                                        "name":       lang.INVENTORY_MASTER,
+                                        "url":        "app.inventorymaster.inventorymasterlist",
+                                        "parentName": "app.inventorymaster",
+                                        "accessType": this.userData && this.userData.menuAccessMap.TCMfrmInventoryMaster998 ? this.userData.menuAccessMap.TCMfrmInventoryMaster998.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('TCMfrmTransactionIn998'),
+                                        "name":       lang.TRANSACTION_IN,
+                                        "url":        "app.tcmtransactionin",
+                                        "parentName": "app.tcmtransactionin",
+                                        "accessType": this.getUserAccessTypeValue('TCMfrmTransactionIn998')
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('TCMfrmTransactionOut998'),
+                                        "name":       lang.TRANSACTION_OUT,
+                                        "url":        "app.tcmtransactionout",
+                                        "parentName": "app.tcmtransactionout",
+                                        "accessType": this.getUserAccessTypeValue('TCMfrmTransactionOut998')
+                                    }
+                                ]
+                            } ]
+                        }
+                    ]
+                }
+            }
+            : {
+                "megaMenu": {
+                    "heading":  lang.TEMPERATURE_CONTROLLED_MATERIAL,
+                    "menuItem": [
+                        {
+                            "menuName": lang.PROCESS,
+                            "ul":       [ {
+                                "li": [
+                                    {
+                                        "isVisible":  this.userCanViewPage('TCMfrmInventoryMaster998'),
+                                        "name":       lang.INVENTORY_MASTER,
+                                        "url":        "app.inventorymaster.inventorymasterlist",
+                                        "parentName": "app.inventorymaster",
+                                        "accessType": this.userData && this.userData.menuAccessMap.TCMfrmInventoryMaster998 ? this.userData.menuAccessMap.TCMfrmInventoryMaster998.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('TCMfrmMaterialAllocation998'),
+                                        "name":       lang.MATERIAL_ALLOCATION,
+                                        "url":        'app.materialallocation',
+                                        "parentName": "app.materialallocation",
+                                        "accessType": this.userData && this.userData.menuAccessMap.TCMfrmMaterialAllocation998 ? this.userData.menuAccessMap.TCMfrmMaterialAllocation998.accessType : "N"
 
-                                },
-                                {
-                                    "isVisible":  this.userCanViewPage('TCMfrmTransactionIn998'),
-                                    "name":       lang.TRANSACTION_IN,
-                                    "url":        "app.tcmtransactionin",
-                                    "parentName": "app.tcmtransactionin",
-                                    "accessType": this.getUserAccessTypeValue('TCMfrmTransactionIn998')
-                                },
-                                {
-                                    "isVisible":  this.userCanViewPage('TCMfrmTransactionOut998'),
-                                    "name":       lang.TRANSACTION_OUT,
-                                    "url":        "app.tcmtransactionout",
-                                    "parentName": "app.tcmtransactionout",
-                                    "accessType": this.getUserAccessTypeValue('TCMfrmTransactionOut998')
-                                },
-                                {
-                                    "isVisible":  this.userCanViewPage('TCMfrmViewAllocations998'),
-                                    "name":       lang.VIEW_ALLOCATIONS,
-                                    "url":        "app.viewallocations.viewallocationslist",
-                                    "parentName": "app.viewallocations",
-                                    "accessType": this.getUserAccessTypeValue('TCMfrmViewAllocations998')
-                                },
-                                {
-                                    "isVisible":  this.userCanViewPage('TCMfrmViewTransactions998'),
-                                    "name":       lang.VIEW_TRANSACTIONS,
-                                    "url":        "app.viewtransactions.viewtransactionslist",
-                                    "parentName": "app.viewtransactions",
-                                    "accessType": this.getUserAccessTypeValue('TCMfrmViewTransactions998')
-                                },
-                                {
-                                    "isVisible":  this.userCanViewPage('TCMfrmWorkOrderRelation998'),
-                                    "name":       lang.WORK_ORDER_RELATION,
-                                    "url":        "app.tcmworkorderrelation.tcmworkorderrelationlist",
-                                    "parentName": "app.tcmworkorderrelation",
-                                    "accessType": this.getUserAccessTypeValue('TCMfrmWorkOrderRelation998')
-                                },
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('TCMfrmTransactionIn998'),
+                                        "name":       lang.TRANSACTION_IN,
+                                        "url":        "app.tcmtransactionin",
+                                        "parentName": "app.tcmtransactionin",
+                                        "accessType": this.getUserAccessTypeValue('TCMfrmTransactionIn998')
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('TCMfrmTransactionOut998'),
+                                        "name":       lang.TRANSACTION_OUT,
+                                        "url":        "app.tcmtransactionout",
+                                        "parentName": "app.tcmtransactionout",
+                                        "accessType": this.getUserAccessTypeValue('TCMfrmTransactionOut998')
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('TCMfrmViewAllocations998'),
+                                        "name":       lang.VIEW_ALLOCATIONS,
+                                        "url":        "app.viewallocations.viewallocationslist",
+                                        "parentName": "app.viewallocations",
+                                        "accessType": this.getUserAccessTypeValue('TCMfrmViewAllocations998')
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('TCMfrmViewTransactions998'),
+                                        "name":       lang.VIEW_TRANSACTIONS,
+                                        "url":        "app.viewtransactions.viewtransactionslist",
+                                        "parentName": "app.viewtransactions",
+                                        "accessType": this.getUserAccessTypeValue('TCMfrmViewTransactions998')
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('TCMfrmWorkOrderRelation998'),
+                                        "name":       lang.WORK_ORDER_RELATION,
+                                        "url":        "app.tcmworkorderrelation.tcmworkorderrelationlist",
+                                        "parentName": "app.tcmworkorderrelation",
+                                        "accessType": this.getUserAccessTypeValue('TCMfrmWorkOrderRelation998')
+                                    },
 
-                            ]
-                        } ]
-                    },
-                    /*{
+                                ]
+                            } ]
+                        },
+                        /*{
                         "menuName": lang.REPORTS
                     },*/
-                    {
-                        "menuName": lang.CODE_MAINTENANCE,
-                        "ul":       [ {
-                            "li": [
-                                {
-                                    "isVisible":  this.userCanViewPage('TCMfrmAllocationStatus1007'),
-                                    "name":       lang.ALLOCATION_STATUS,
-                                    "url":        "app.codemaintenance.allocationstatus.allocationstatuslist",
-                                    "parentName": "app.codemaintenance.allocationstatus",
-                                    "accessType": this.getUserAccessTypeValue('TCMfrmAllocationStatus1007')
-                                },
-                                {
-                                    "isVisible":  this.userCanViewPage('TCMfrmInventoryStatus1007'),
-                                    "name":       lang.INVENTORY_STATUS,
-                                    "url":        "app.codemaintenance.inventorystatus.inventorystatuslist",
-                                    "parentName": "app.codemaintenance.inventorystatus",
-                                    "accessType": this.getUserAccessTypeValue('TCMfrmInventoryStatus1007')
-                                },
+                        {
+                            "menuName": lang.CODE_MAINTENANCE,
+                            "ul":       [ {
+                                "li": [
+                                    {
+                                        "isVisible":  this.userCanViewPage('TCMfrmAllocationStatus1007'),
+                                        "name":       lang.ALLOCATION_STATUS,
+                                        "url":        "app.codemaintenance.allocationstatus.allocationstatuslist",
+                                        "parentName": "app.codemaintenance.allocationstatus",
+                                        "accessType": this.getUserAccessTypeValue('TCMfrmAllocationStatus1007')
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('TCMfrmInventoryStatus1007'),
+                                        "name":       lang.INVENTORY_STATUS,
+                                        "url":        "app.codemaintenance.inventorystatus.inventorystatuslist",
+                                        "parentName": "app.codemaintenance.inventorystatus",
+                                        "accessType": this.getUserAccessTypeValue('TCMfrmInventoryStatus1007')
+                                    },
 
-                            ]
-                        } ]
-                    },
-                    {
-                        "menuName": lang.SET_UP,
-                        "ul":       [ {
-                            "li": [
-                                {
-                                    "isVisible":  this.userCanViewPage('TCMfrmIMSetup1010'),
-                                    "name":       lang.TCM_PARAMETERS,
-                                    "url":        "app.imsetup.revisionhistory",
-                                    "parentName": "app.imsetup",
-                                    "accessType": this.getUserAccessTypeValue('TCMfrmIMSetup1010')
-                                },
-                                {
-                                    "isVisible":  this.userCanViewPage('TCMfrmNotificationTemplate1010'),
-                                    "name":       lang.NOTIFICATION_TEMPLATE,
-                                    "url":        "app.tcmnotificationtemplate",
-                                    "parentName": "app.tcmnotificationtemplate",
-                                    "accessType": this.getUserAccessTypeValue('TCMfrmNotificationTemplate1010')
-                                }
-                            ]
-                        } ]
-                    }
-                ]
-            }
-        };
+                                ]
+                            } ]
+                        },
+                        {
+                            "menuName": lang.SET_UP,
+                            "ul":       [ {
+                                "li": [
+                                    {
+                                        "isVisible":  this.userCanViewPage('TCMfrmIMSetup1010'),
+                                        "name":       lang.TCM_PARAMETERS,
+                                        "url":        "app.imsetup.revisionhistory",
+                                        "parentName": "app.imsetup",
+                                        "accessType": this.getUserAccessTypeValue('TCMfrmIMSetup1010')
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('TCMfrmNotificationTemplate1010'),
+                                        "name":       lang.NOTIFICATION_TEMPLATE,
+                                        "url":        "app.tcmnotificationtemplate",
+                                        "parentName": "app.tcmnotificationtemplate",
+                                        "accessType": this.getUserAccessTypeValue('TCMfrmNotificationTemplate1010')
+                                    }
+                                ]
+                            } ]
+                        }
+                    ]
+                }
+            };
 
         return megaMenu;
     }

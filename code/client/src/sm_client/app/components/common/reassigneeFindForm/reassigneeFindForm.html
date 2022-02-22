@@ -97,21 +97,21 @@
                             <div class="row">
                                 <div class="col-sm-5 ">
                                     <label ng-attr-title="{{vm.vari[0].APPROVAL_GROUP }}" class="fixed-length">
-                                        <input type="radio" ng-model="vm.searchBy" value="apprGroup" checked> {{ vm.vari[0].APPROVAL_GROUP }}
+                                        <input type="radio" ng-model="vm.searchBy" ng-disabled = "vm.personOnlyFindForm" value="apprGroup" checked> {{ vm.vari[0].APPROVAL_GROUP }}
                                     </label>
                                 </div>
                             </div>
                             <div class="row ">
                                 <div class="col-sm-5 ">
                                     <label ng-attr-title="{{vm.vari[0].COMMODITY_CODE }}" class="fixed-length">
-                                        <input type="radio" ng-model="vm.searchBy" value="commCode"> {{ vm.vari[0].COMMODITY_CODE }}
+                                        <input type="radio" ng-model="vm.searchBy" ng-disabled = "vm.personOnlyFindForm" value="commCode"> {{ vm.vari[0].COMMODITY_CODE }}
                                     </label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-5 ">
                                     <label ng-attr-title="{{vm.vari[0].END_USE_PART_MODEL_NUM }}" class="fixed-length">
-                                        <input type="radio" ng-model="vm.searchBy" value="endUsePartOrModelNum"> {{
+                                        <input type="radio" ng-model="vm.searchBy" ng-disabled = "vm.personOnlyFindForm" value="endUsePartOrModelNum"> {{
                                         vm.vari[0].END_USE_PART_MODEL_NUM }}
                                     </label>
                                 </div>

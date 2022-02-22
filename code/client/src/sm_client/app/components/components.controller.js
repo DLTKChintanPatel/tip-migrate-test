@@ -1,4 +1,4 @@
-// LINT_TAG 25058587116158524FC5A68937608F740D6D37BB57596B768B7937D955813BD0
+// LINT_TAG 33842EDD8342FD9B236D9F1750803184F2534C9D7F6292E2A03BCFCF35DC7ACF
 /**
  * Base controller class
  */
@@ -2989,6 +2989,45 @@ class ComponentController {
                 }, 0);
             }
         });
+    }
+
+    getSupplierRestrictionInformation(self) {
+        if (!self) {
+            self = this;
+        }
+        self.supplierRestrictionObj = {};
+        self.supplierRestrictionObj.supplierSiteCodeMap = self.userData.supplierSiteCodeMap;
+        self.supplierRestrictionObj.supplierRestricted = (!self.isNullOrEmptyZeroAsNotNull(self.userData.restrictSupplier) ? true : false);
+        self.supplierRestrictionObj.hasMultipleSupplier = self.supplierRestrictionObj.supplierRestricted ? self.doesMultipleSupplierExist(self) : false;
+        if (self.supplierRestrictionObj.supplierRestricted && !self.supplierRestrictionObj.hasMultipleSupplier) {
+            self.supplierRestrictionObj.defaultSupplier = self.userData.suppliers[0];
+            self.supplierRestrictionObj.defaultSiteCode = self.userData.supplierSiteCodeMap[self.userData.suppliers[0]][0];
+            self.supplierRestrictionObj.supplierRestrictedWithSingleSupplier = true;
+        }
+        return self.supplierRestrictionObj;
+    }
+
+    doesMultipleSupplierExist(self) {
+        if (!self.userData.suppliers || self.userData.suppliers.length == 0) {
+            return false;
+        }
+        return self.userData.suppliers.length > 1 ? true :
+            (self.userData.supplierSiteCodeMap[self.userData.suppliers[0]].length > 1 ? true : false);
+    }
+
+    getRestrictSupplierParamInfoObj(self, supplier, siteCode, supplierRestricted, includeInternalContact, forceCloseWhenNoData) {
+        if (!self) {
+            self = this;
+        }
+        let supplierParamObj = {};
+        if (!supplierRestricted) {
+            return supplierParamObj;
+        }
+        supplierParamObj.supplier = supplier;
+        supplierParamObj.siteCode = siteCode;
+        supplierParamObj.includeInternalContact = includeInternalContact;
+        supplierParamObj.forceCloseOperationWhenNoData = forceCloseWhenNoData;
+        return supplierParamObj;
     }
 }
 

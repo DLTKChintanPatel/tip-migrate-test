@@ -1,4 +1,4 @@
-// LINT_TAG 7A99D73455D7CE9F123281355C5DFB11B4C43BF13B5B97A0BF7ED905DA331E39
+// LINT_TAG 62203D173E72729D89CC25AF2A1BAB56CB6D5901A19CFE5074252ADC67FE5512
 'use strict';
 import $log from 'hlog';
 import TitleOccupationController from '../titleOccupation.controller';
@@ -32,7 +32,6 @@ class TitleOccupationDetailsController extends TitleOccupationController {
                 self.springlogout();
             }
         });
-
 
         let accessType = this.userData.menuAccessMap.ACfrmAcPersonnelTitle330.accessType;
         if (accessType == 'E') {
@@ -93,7 +92,7 @@ class TitleOccupationDetailsController extends TitleOccupationController {
 
     cancelChanges() {
         this.domain.currentSelectedTitleOccupationRecord = angular.copy(this.originalTitleOccupation);
-        if(this.domain.newRecord == true) {
+        if (this.domain.newRecord == true) {
             this.domain.currentSelectedTitleOccupationRecord = this.domain.originalTitleOccupationRecord;
         }
         this.domain.isCreatingNewTitleOccupation = false;
@@ -109,7 +108,7 @@ class TitleOccupationDetailsController extends TitleOccupationController {
     }
 
     initializeVariables() {
-        if(this.domain.isCreatingNewTitleOccupation == false){
+        if (this.domain.isCreatingNewTitleOccupation == false) {
             this.domain.saveDataDisable = true;
             this.domain.createNewDisable = false;
             this.domain.deleteDisable = false;
@@ -141,31 +140,26 @@ class TitleOccupationDetailsController extends TitleOccupationController {
     saveData() {
         if (this.titleOccupationRecord.personnelTitle) {
             let params = {
-                acPersonnelTitlePk: this.titleOccupationRecord.acPersonnelTitlePk,
-                personnelTitle: this.titleOccupationRecord.personnelTitle,
-                personnelTitleDesc: this.titleOccupationRecord.personnelTitleDesc,
-                rStatus: this.titleOccupationRecord.rstatus,
-                reactivate: false
+                "acPersonnelTitlePk": this.titleOccupationRecord.acPersonnelTitlePk,
+                "personnelTitle":     this.titleOccupationRecord.personnelTitle,
+                "personnelTitleDesc": this.titleOccupationRecord.personnelTitleDesc,
+                "rStatus":            this.titleOccupationRecord.rstatus,
+                "reactivate":         false
             };
             this.titleOccupationDetailsService.saveOrUpdateTitleOccupationData(params).then(data => {
-                if (data.message == "ACTIVE_RECORD_EXIST") {
-                    let warningMessage = this.vari[0].ACTIVE_TITLE_RECORD_EXIST;
+                if (data.message) {
+                    let warningMessage = this.getVariMessage(data.message);
+                    //DUPLICATE_RECORD_IN_OTHER_BU
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].TITLE_OCCUPATION);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else if (data.message == "INACTIVE_RECORD_EXIST") {
-                    let warningMessage = this.vari[0].INACTIVE_TITLE_RECORD_EXIST;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } 
-                else if (data.message) {
-                    let warningMessage = data.message;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {                    
+                } else {
                     this.domain.isDataModified = false;
                     this.domain.saveDataDisable = true;
                     this.domain.createNewDisable = false;
                     this.domain.deleteDisable = false;
                     this.domain.reactivateDisable = false;
                     this.domain.navigationDisabled = false;
-                    this.titleOccupationRecord = data.acPersonnelTitle
+                    this.titleOccupationRecord = data.acPersonnelTitle;
                     this.domain.currentSelectedTitleOccupationRecord = this.titleOccupationRecord;
                     this.originalTitleOccupation = angular.copy(this.titleOccupationRecord);
                     this.updateTitleOccupationGridData();
@@ -173,8 +167,7 @@ class TitleOccupationDetailsController extends TitleOccupationController {
                     this.domain.newRecord = false;
                 }
             });
-        }
-        else{
+        } else {
             let warningMessage = this.vari[0].ENTER_PERSONNEL_TITLE;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
@@ -182,50 +175,47 @@ class TitleOccupationDetailsController extends TitleOccupationController {
 
     updateTitleOccupationGridData() {
         // if (this.titleOccupationRecord.specInstRev > 1) {
-            if (this.domain.titleOccupationGridData && this.domain.titleOccupationGridData.length > 0) {
-                if(this.domain.currentSelectedTitleOccupationRecord.rstatus == "A"){
-                    if (!this.domain.isCreatingNewTitleOccupation) {
-                        this.domain.titleOccupationGridData[this.domain.currentRecordIndex] = this.titleOccupationRecord;
-                        this.domain.currentSelectedTitleOccupationRecord = this.titleOccupationRecord;
-                    } else {
-                        this.domain.titleOccupationGridData.push(this.titleOccupationRecord);
-                        this.domain.currentRecordIndex = this.domain.titleOccupationGridData.length-1;
-                        this.domain.currentSelectedTitleOccupationRecord = this.titleOccupationRecord;
-                    }
-                } 
-                else {
-                    this.domain.titleOccupationGridData.splice(this.domain.currentRecordIndex, 1);
-                    this.domain.currentRecordIndex = 0;
-                    this.domain.currentSelectedTitleOccupationRecord = {};
+        if (this.domain.titleOccupationGridData && this.domain.titleOccupationGridData.length > 0) {
+            if (this.domain.currentSelectedTitleOccupationRecord.rstatus == "A") {
+                if (!this.domain.isCreatingNewTitleOccupation) {
+                    this.domain.titleOccupationGridData[this.domain.currentRecordIndex] = this.titleOccupationRecord;
+                    this.domain.currentSelectedTitleOccupationRecord = this.titleOccupationRecord;
+                } else {
+                    this.domain.titleOccupationGridData.push(this.titleOccupationRecord);
+                    this.domain.currentRecordIndex = this.domain.titleOccupationGridData.length - 1;
+                    this.domain.currentSelectedTitleOccupationRecord = this.titleOccupationRecord;
                 }
-            }
-            else if (this.domain.titleOccupationGridData && this.titleOccupationRecord.rstatus == this.originalrStatus) {
-                this.domain.titleOccupationGridData.push(this.titleOccupationRecord);
-                this.domain.currentRecordIndex = this.domain.titleOccupationGridData.length-1;
-                this.domain.currentSelectedTitleOccupationRecord = this.titleOccupationRecord;
-            }
-        
-
-            // if (this.domain.currentTitleOccupationGridResults && this.domain.currentTitleOccupationGridResults.length > 0) {
-            //     let rowIndex = this.domain.currentTitleOccupationGridResults.indexOf(this.domain.currentSelectedTitleOccupationRecord);
-            //     if (rowIndex > -1) {
-            //         if (this.titleOccupationRecord.rstatus == this.originalrStatus) {
-            //             this.domain.currentTitleOccupationGridResults[rowIndex] = this.titleOccupationRecord;
-            //         } else {
-            //             this.domain.currentTitleOccupationGridResults.splice(rowIndex, 1);
-            //         }
-            //     } else if (this.titleOccupationRecord.rStatus == this.originalrStatus) {
-            //         this.domain.currentTitleOccupationGridResults.push(this.titleOccupationRecord);
-            //     }
-            // } else if (this.domain.currentTitleOccupationGridResults && this.titleOccupationRecord.rstatus == this.originalrStatus) {
-            //     this.domain.currentTitleOccupationGridResults.push(this.titleOccupationRecord);
-            // }
-
-            if (this.titleOccupationRecord.rstatus == 'I') {
+            } else {
+                this.domain.titleOccupationGridData.splice(this.domain.currentRecordIndex, 1);
+                this.domain.currentRecordIndex = 0;
                 this.domain.currentSelectedTitleOccupationRecord = {};
-                this.titleOccupationRecord = {};
-                this.$state.go("app.codemaintenance.titleoccupation.titleoccupationlist");
             }
+        } else if (this.domain.titleOccupationGridData && this.titleOccupationRecord.rstatus == this.originalrStatus) {
+            this.domain.titleOccupationGridData.push(this.titleOccupationRecord);
+            this.domain.currentRecordIndex = this.domain.titleOccupationGridData.length - 1;
+            this.domain.currentSelectedTitleOccupationRecord = this.titleOccupationRecord;
+        }
+
+        // if (this.domain.currentTitleOccupationGridResults && this.domain.currentTitleOccupationGridResults.length > 0) {
+        //     let rowIndex = this.domain.currentTitleOccupationGridResults.indexOf(this.domain.currentSelectedTitleOccupationRecord);
+        //     if (rowIndex > -1) {
+        //         if (this.titleOccupationRecord.rstatus == this.originalrStatus) {
+        //             this.domain.currentTitleOccupationGridResults[rowIndex] = this.titleOccupationRecord;
+        //         } else {
+        //             this.domain.currentTitleOccupationGridResults.splice(rowIndex, 1);
+        //         }
+        //     } else if (this.titleOccupationRecord.rStatus == this.originalrStatus) {
+        //         this.domain.currentTitleOccupationGridResults.push(this.titleOccupationRecord);
+        //     }
+        // } else if (this.domain.currentTitleOccupationGridResults && this.titleOccupationRecord.rstatus == this.originalrStatus) {
+        //     this.domain.currentTitleOccupationGridResults.push(this.titleOccupationRecord);
+        // }
+
+        if (this.titleOccupationRecord.rstatus == 'I') {
+            this.domain.currentSelectedTitleOccupationRecord = {};
+            this.titleOccupationRecord = {};
+            this.$state.go("app.codemaintenance.titleoccupation.titleoccupationlist");
+        }
         // } else {
         //     if (this.titleOccupationRecord.rStatus == this.originalrStatus) {
         //         this.domain.titleOccupationGridData.push(this.titleOccupationRecord);

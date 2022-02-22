@@ -1,4 +1,4 @@
-// LINT_TAG C3228388C72681BF3F3805AB6EED920C66F2D343E4244FEEE6951F6CAB48192B
+// LINT_TAG 73621B88F9E342ED878058EF4F1EF83F5184D213CE26B842C68FE3E9CBB162BC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4819,6 +4819,14 @@ class DataService {
         return this.doPut('tc/getConfigurationPartRev', params);
     }
 
+    getConfigurationForNonTraceableIP(params) {
+        return this.doPut('tc/getConfigurationForNonTraceableIP', params);
+    }
+
+    getConfigurationForNonTraceableRI(params) {
+        return this.doPut('tc/getConfigurationForNonTraceableRI', params);
+    }
+
     getTraceableBOMLower(params) {
         return this.doPut('tc/getTraceableBOMLower', params);
     }
@@ -4935,6 +4943,24 @@ class DataService {
 
     deleteLoginIdProjectAccess(params) {
         return this.doPut('deleteLoginIdProjectAccess', params);
+    }
+
+    // Program Code Access
+
+    getLoginIdProgramCodeAccess(params) {
+        return this.doPut('getLoginIdProgramCodeAccess', params);
+    }
+
+    getLoginIdProgramCodeAccessAuditTrail(params) {
+        return this.doPut('getLoginIdProgramCodeAccessAuditTrail', params);
+    }
+
+    getLoginIdProgramCodeAccessAllBusinessUnits(params) {
+        return this.doPut('getLoginIdProgramCodeAccessAllBusinessUnits', params);
+    }
+
+    saveOrUpdateLoginIdProgramCodeAccess(params) {
+        return this.doPut('saveOrUpdateLoginIdProgramCodeAccess', params);
     }
 
     allowOrDenyProjects(params) {
@@ -11025,7 +11051,7 @@ class DataService {
     getVendorContactInfo(params) {
         return this.doPut('sm/getVendorContactInfo', params);
     }
-    
+
     saveOrUpdateActionItem(params) {
         return this.doPut('sf/saveOrUpdateActionItem', params);
     }

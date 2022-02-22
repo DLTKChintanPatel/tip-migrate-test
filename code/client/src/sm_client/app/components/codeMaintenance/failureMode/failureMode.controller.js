@@ -1,4 +1,4 @@
-// LINT_TAG 1C788662D75D5876793DB8FA3DB7DE5FDD8342CE9423AF0AB5DE8DC7E84582AC
+// LINT_TAG ACBAEAF256FD788A5FBE578E6F151AF361D5318C08A753E5AD2070774FA83958
 'use strict';
 import $log from 'hlog';
 import MaintenanceController from '../codeMaintenance.controller';
@@ -70,8 +70,11 @@ class FailureModeController extends MaintenanceController {
             .then( data => {
                 $log.info( 'failureMode: ', data );
                 if ( data.data.message ) {
-                    if ( data.data.message == "DUPLICATE" ) {
-                        this.messageDialogBoxService.show(this.getVariMessage('DUPLICATE'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    if ( data.data.message.includes("DUPLICATE") ) {
+                        let warningMessage = this.getVariMessage(data.data.message);
+                        //DUPLICATE_RECORD_IN_OTHER_BU
+                        warningMessage = warningMessage.replace("%1%", this.vari[0].FAILURE_MODE);
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             this.timeout(() => {
                                 $('#failureMode').focus();
                             }, 100);
@@ -136,11 +139,15 @@ class FailureModeController extends MaintenanceController {
             "businessUnit": this.userData.businessUnit
         };
         params.failureMode.RStatus = reactivate ? "A" : "I";
+        params.reactivate = reactivate;
 
         this.dataService.saveUpdateFailureMode( params )
             .then( data => {
                 if ( data.data.message ) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    let warningMessage = this.getVariMessage(data.data.message);
+                    //DUPLICATE_RECORD_IN_OTHER_BU
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].FAILURE_MODE);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
                     if (index >= 0) {

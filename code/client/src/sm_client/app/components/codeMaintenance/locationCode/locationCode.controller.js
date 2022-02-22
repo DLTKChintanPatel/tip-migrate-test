@@ -1,4 +1,4 @@
-// LINT_TAG E807D4B104BFF359E44661F6D28F6DB868802788D8FF459756D5463A2937F4C9
+// LINT_TAG 8215924F860D9635622CF128E2EDDB7DE00325DFD5A838A7E639EEEDFB982C9C
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -53,16 +53,20 @@ class LocationCodeController extends CodeMaintenanceController {
     saveData(record) {
         if (record && record.locateCode) {
             let params = {
-                "isNew":        this.domain.newRecord,
-                "locCode":      record,
-                "businessUnit": this.userData.businessUnit
+                "isNew":          this.domain.newRecord,
+                "locCode":        record,
+                "businessUnit":   this.userData.businessUnit,
+                "isReactivating": false
             };
 
             this.saveUpdateLocationCode( params )
                 .then( data => {
                     $log.info( 'saveUpdateLocationCode: ', data );
                     if ( data.message ) {
+                        //DUPLICATE_RECORD_IN_OTHER_BU
                         this.parentScope.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        this.parentScope.warningMessage = this.parentScope.warningMessage.replace("%1%", this.vari[0].LOCATION);
+                        this.segmentScope.$emit("SET_WARNING_MESS", this.parentScope.warningMessage);
                         angular.element("#warningMessLocationCode").modal("show");
                     } else {
                         let locCode = data.locCode;
@@ -113,9 +117,10 @@ class LocationCodeController extends CodeMaintenanceController {
 
     deleteSegment() {
         let params = {
-            "isNew":        false,
-            "locCode":      this.domain.currentSelectedRecord,
-            "businessUnit": this.userData.businessUnit
+            "isNew":          false,
+            "locCode":        this.domain.currentSelectedRecord,
+            "businessUnit":   this.userData.businessUnit,
+            "isReactivating": false
         };
         params.locCode.RStatus = "I";
 
@@ -123,7 +128,10 @@ class LocationCodeController extends CodeMaintenanceController {
             .then( data => {
                 $log.info( 'saveUpdateLocationCode: ', data );
                 if ( data.message ) {
+                    //DUPLICATE_RECORD_IN_OTHER_BU
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].LOCATION);
+                    this.segmentScope.$emit("SET_WARNING_MESS", this.warningMessage);
                     angular.element('#warningMessLocationCode').modal('show');
                 } else {
                     this.removeFromGrid();
@@ -138,9 +146,10 @@ class LocationCodeController extends CodeMaintenanceController {
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params = {
-                        "isNew":        false,
-                        "locCode":      this.domain.currentSelectedRecord,
-                        "businessUnit": this.userData.businessUnit
+                        "isNew":          false,
+                        "locCode":        this.domain.currentSelectedRecord,
+                        "businessUnit":   this.userData.businessUnit,
+                        "isReactivating": true
                     };
                     params.locCode.RStatus = "A";
 
@@ -148,7 +157,11 @@ class LocationCodeController extends CodeMaintenanceController {
                         .then( data => {
                             $log.info( 'saveUpdateLocationCode: ', data );
                             if ( data.message ) {
+                                params.locCode.RStatus = "I";
+                                //DUPLICATE_RECORD_IN_OTHER_BU
                                 this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].LOCATION);
+                                this.segmentScope.$emit("SET_WARNING_MESS", this.warningMessage);
                                 angular.element('#warningMessLocationCode').modal('show');
                             } else {
                                 this.removeFromGrid();

@@ -1,4 +1,4 @@
-// LINT_TAG A38EC546F935B3FB07DF62B1545AC57E879281BB6C13EC8D22EEFB5C581187D9
+// LINT_TAG AB79D7908497E6AFE753F60764AB463B0CC760F462AFE3898402477EC67E99AA
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -67,6 +67,7 @@ class dmProcessController extends ComponentController {
 
         super.activate();
         let self = this;
+        this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation(self);
         //sets warning message
 
         // $scope.$on('PROCESS_DM', function (event, data) {

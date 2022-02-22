@@ -1,4 +1,4 @@
-// LINT_TAG 5F8C0FEF442B4F39C44DC3BDF02F47B3E26D96023383A06D58D8F3781436FFCC
+// LINT_TAG 3C7E76473519D46FEE72B4A16C46E9A4477C75652E13677189103140132E8A5
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -417,6 +417,7 @@ class CaListController extends CorrectiveActionController {
         }
         this.domain.currentCaRecordIndex = 0;
         this.domain.query = params;
+        params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
         $log.info(`queryCAList start: ${new Date().getTime() - this.domain.startMs}`);
         this.caListGridData = this.dataService.queryCAList( params )
             .then( data => {

@@ -1,4 +1,4 @@
-// LINT_TAG 5A0324A75CA09FD64C47E55B59EF11A75524C76AA85A2903DE9866CEFF18F9F2
+// LINT_TAG 2849FEC531C053138425E8C7081D58CB4CEB189A1EE330BCF3F0AEEF017E1D53
 'use strict';
 import $log from 'hlog';
 import PlanningTypeController from '../planningType.controller';
@@ -87,7 +87,9 @@ class PlanningTypeFormViewController extends PlanningTypeController {
 
         this.planningTypeFormViewService.saveOrUpdatePlanningType(params).then(data => {
             if (data.message) {
+                //DUPLICATE_RECORD_IN_OTHER_BU
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                warningMessage = warningMessage.replace("%1%", this.vari[0].PLANNING_TYPE);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 $("#planningType").focus();
             } else if (data.gplanningType) {

@@ -1,4 +1,4 @@
-// LINT_TAG 3659E3F2EE26353B7B0DEC8E489F1118AF746114505A685B324CA9F91C9FA30E
+// LINT_TAG 8405D0FCD16E0142B0F361277531C868BCF99A15AF0651070C4ED4F9EF844E26
 'use strict';
 import $log from 'hlog';
 import rskEscalationController from '../rskEscalation.controller';
@@ -60,11 +60,12 @@ class rskEscalationQueryController extends rskEscalationController {
         if (this.queryData.selectedStatus) {
             this.domain.queriedData = this.queryData;
             let params = {
-                "selectedRSKType":   this.queryData.rskType ? this.queryData.rskType : null,
-                "rskNumber":         this.queryData.rskNumber ? this.queryData.rskNumber : null,
-                "nextEscDate":       this.queryData.nextEscDate ? this.dateToFrmtDate(this.queryData.nextEscDate) : null,
-                "businessUnit":      this.userData.businessUnit,
-                "selectedRSKStatus": this.queryData.selectedStatus
+                "selectedRSKType":     this.queryData.rskType ? this.queryData.rskType : null,
+                "rskNumber":           this.queryData.rskNumber ? this.queryData.rskNumber : null,
+                "nextEscDate":         this.queryData.nextEscDate ? this.dateToFrmtDate(this.queryData.nextEscDate) : null,
+                "businessUnit":        this.userData.businessUnit,
+                "selectedRSKStatus":   this.queryData.selectedStatus,
+                "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
             };
             this.rskEscalationQueryService.getRskListForEscRsk(params)
                 .then(data => {

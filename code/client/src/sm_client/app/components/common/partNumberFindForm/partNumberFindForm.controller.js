@@ -1,4 +1,4 @@
-// LINT_TAG 4F9D954462F9880AB7DBB9FA60D340E4F7D782B74638D383C93007C3134D3255
+// LINT_TAG 92A25135898362D277B018AF8360C0A005EC27AE6C9207E67EE8C7FCF9F81E3B
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -6,7 +6,7 @@ import { getGridInstance, gridDoubleClick } from '../../grid/grid.controller';
 var parentScope = {};
 var singleSelect = false;
 var pnff;
-import {registerEventToFocusBackModalOnceFrontModalHide} from "../../components.controller";
+import { registerEventToFocusBackModalOnceFrontModalHide } from "../../components.controller";
 
 class PartNumberFindFormController {
     constructor ( $stateParams, $state, $q, $scope, $timeout, dataService ) {
@@ -134,7 +134,8 @@ class PartNumberFindFormController {
             "intervalControlledItem": this.findForm.intervalControlledItem == true ? 'T' : (this.findForm.intervalControlledItem == false ? 'F' : this.findForm.intervalControlledItem),
             "availableForMtbf":       this.findForm.availableForMtbf == true ? 'T' : (this.findForm.availableForMtbf == false ? 'F' : this.findForm.availableForMtbf),
             "itemType":               this.findForm.itemType,
-            "businessUnit":           this.userData.businessUnit
+            "businessUnit":           this.userData.businessUnit,
+            "supplierSiteCodeMap":    this.userData.supplierSiteCodeMap
         };
         this.dataService.getPartNumberList( params ).then( data =>{
             if ( data.data.message ) {

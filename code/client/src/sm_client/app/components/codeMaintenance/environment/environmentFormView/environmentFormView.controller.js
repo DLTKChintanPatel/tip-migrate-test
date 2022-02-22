@@ -1,4 +1,4 @@
-// LINT_TAG 639DFFD9117BFF74C3029DD8326BABB8E5CB58DA815B1ADB419176814BC80873
+// LINT_TAG FE544E8B496BF375B4CEA264065E040770479D375E76940E8CFC6F4A9AE675E0
 'use strict';
 import $log from 'hlog';
 import EnvironmentController from '../environment.controller';
@@ -98,6 +98,7 @@ class EnvironmentFormViewController extends EnvironmentController {
             if (data.message) {
                 let message = data.message;
                 this.warningMessage = this.getVariMessage(message);
+                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].ENVIRONMENT);
                 angular.element('#warningEnvironmentForm').modal('show');
             } else if (data.environment) {
                 if (!params.isNew) {

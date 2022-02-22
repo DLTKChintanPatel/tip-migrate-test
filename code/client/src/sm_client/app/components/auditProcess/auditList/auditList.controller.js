@@ -1,4 +1,4 @@
-// LINT_TAG 6507B0D3C27AE574C0D78B6F1060E03DF95A45312DEE2BD7BD3EA477AEA94206
+// LINT_TAG 84D41749EF4A625B7233181D6DCD4823DEC394DE5F2B96C6B04FCBEE7CF58784
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -362,6 +362,7 @@ class AuditListController extends AuditProcessController {
         }
         this.domain.currentAuditRecordIndex = 0;
         this.domain.lastQuery = params;
+        params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
         var self = this;
         if (params) {
             this.dataService.queryAuditList(params).then(result => {

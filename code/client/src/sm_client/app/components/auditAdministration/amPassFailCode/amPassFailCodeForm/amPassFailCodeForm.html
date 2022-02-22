@@ -6,7 +6,7 @@
                         <label class="wrap-lablel"
                             ng-attr-title="{{vm.vari[0].PASS_OR_FAIL_CODE}}">{{vm.vari[0].PASS_OR_FAIL_CODE}}</label>
                         <input type="text" maxlength="10" class="form-control uppercase"
-                            ng-disabled="vm.domain.readOnly || vm.domain.notCurBU"
+                            ng-disabled="vm.domain.readOnly || vm.domain.notCurBU || vm.domain.currentAmPfRecord.rStatus == 'I'"
                             ng-model="vm.domain.currentAmPfRecord.pfCode" ng-change="vm.domain.markChanged();" name="none" autocomplete="off"
                             ng-focus="vm.helpModalListener(vm.vari[0].PASS_OR_FAIL_CODE, 'Pass_or_Fail_Code', '5ea7b150372044a85c643d42060cd74ff9ebbbcd9231508ae49d88d71aabd9e9:0')" >
                     </div>
@@ -18,7 +18,7 @@
                         <label class="wrap-lablel"
                             ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
                         <input type="text" maxlength="50" class="form-control"
-                            ng-disabled="vm.domain.readOnly || vm.domain.notCurBU"
+                            ng-disabled="vm.domain.readOnly || vm.domain.notCurBU || vm.domain.currentAmPfRecord.rStatus == 'I'"
                             ng-model="vm.domain.currentAmPfRecord.pfCodeDesc" ng-change="vm.domain.markChanged();" autocomplete="off"  name="none"
                             ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '5ea7b150372044a85c643d42060cd74ff9ebbbcd9231508ae49d88d71aabd9e9:1')"/>
                     </div>
@@ -29,7 +29,7 @@
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].STATUS}}</label>
                         <select class="form-control input-sm" ng-model="vm.domain.currentAmPfRecord.pfCodeStatus" ng-change="vm.domain.markChanged();"
-                            ng-options="x.id as x.name for x in vm.statusOptions" style="width: 100px" ng-disabled="vm.domain.readOnly || vm.domain.notCurBU"
+                            ng-options="x.id as x.name for x in vm.statusOptions" style="width: 100px" ng-disabled="vm.domain.readOnly || vm.domain.notCurBU || vm.domain.currentAmPfRecord.rStatus == 'I'"
                             ng-focus="vm.helpModalListener(vm.vari[0].STATUS, 'Pass_Fail_Status', '5ea7b150372044a85c643d42060cd74ff9ebbbcd9231508ae49d88d71aabd9e9:2')" >
                         </select>
                     </div>

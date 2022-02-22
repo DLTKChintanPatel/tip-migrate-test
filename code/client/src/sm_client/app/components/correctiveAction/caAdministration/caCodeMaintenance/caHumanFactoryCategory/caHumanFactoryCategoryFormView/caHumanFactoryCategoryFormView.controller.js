@@ -1,4 +1,4 @@
-// LINT_TAG 42AA0F469FAE4B3CF62B90CC4D64C4F554737B9568A94F01818E1FC253594FC5
+// LINT_TAG 13E3D7AB9851D03FC8524875098FC0B865D8DC3C421B5E06C35B1CA0D9E37D19
 'use strict';
 import $log from 'hlog';
 import CAHumanFactoryCategoryController from './../caHumanFactoryCategory.controller';
@@ -102,11 +102,15 @@ class CAHumanFactoryCategoryFormViewController extends CAHumanFactoryCategoryCon
             let done = false;
             let params = angular.copy(record);
             params.isDeleted = false;
+            params.newRecord = this.isNew;
+            params.reactivating = false;
             this.dataService.saveCaHumanFactoryCategoryData(params).then(data => {
                 $log.info("saveCaHumanFactoryCategoryData:", data);
                 if (data.data.message) {
-                    this.warningMessage = this.getVariMessage(data.data.message);
-                    angular.element("#warningModal").modal("show");
+                    let message = this.getVariMessage(data.data.message);
+                    // DUPLICATE_RECORD_IN_OTHER_BU
+                    this.warningMessage = message.replace("%1%", this.vari[0].HUMAN_FACTORY_CATEGORY);
+                    angular.element('#warningModal').modal('show');
                     reject([]);
                 } else {
                     done = data.data.success;

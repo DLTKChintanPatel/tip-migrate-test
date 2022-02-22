@@ -1,4 +1,4 @@
-// LINT_TAG 4DE4FF7CDFD005CE07256261053CF0624595C61962544DC8B866ED68C2B40AF3
+// LINT_TAG B09DC6B1334E3C92A939377583DC22293E9954F72DE411161015D8E049E9FD
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -55,7 +55,7 @@ class caReportsLateLetterController extends caReportsController {
     }
 
     downloadReport () {
-        downloadFileFromServer('POST', 'ca/lateLetter', this.prepParamsForReport());
+        downloadFileFromServer('PUT', 'ca/lateLetter', this.prepParamsForReport());
     }
 
     // constructDownloadForm () {
@@ -111,22 +111,23 @@ class caReportsLateLetterController extends caReportsController {
 
     prepParamsForReport () {
         let params = {
-            "caType":        this.record.caType != undefined ? this.record.caType : "",
-            "canumber":      this.record.caNumber != undefined ? this.record.caNumber : "",
-            "siteCode":      this.record.siteCode != undefined ? this.record.siteCode : "",
-            "caPn":          this.record.caPn != undefined ? this.record.caPn : "",
-            "caLocation":    this.record.caLocation != undefined ? this.record.caLocation : "",
-            "caWhoResp":     this.record.caWhoResp != undefined ? this.record.caWhoResp : "",
-            "caSupplier":    this.record.caSupplier != undefined ? this.record.caSupplier : "",
-            "caFactoryCode": this.record.caFactoryCode != undefined ? this.record.caFactoryCode : "",
-            "caContract":    this.record.caContract != undefined ? this.record.caContract : "",
-            "caProject":     this.record.caProject != undefined ? this.record.caProject : "",
-            "caPriority":    this.record.caPriority != undefined ? this.record.caPriority : "",
-            "caProgramcode": this.record.caProgramcode != undefined ? this.record.caProgramcode : "",
-            "actionLetter":  this.record.actionLetter == 'T' ? true : false,
-            "includeImage":  this.record.includeImage,
-            "businessUnit":  this.userData.businessUnit,
-            "caSupPn":       this.record.caSupPn ? this.record.caSupPn : ""
+            "caType":              this.record.caType != undefined ? this.record.caType : "",
+            "canumber":            this.record.caNumber != undefined ? this.record.caNumber : "",
+            "siteCode":            this.record.siteCode != undefined ? this.record.siteCode : "",
+            "caPn":                this.record.caPn != undefined ? this.record.caPn : "",
+            "caLocation":          this.record.caLocation != undefined ? this.record.caLocation : "",
+            "caWhoResp":           this.record.caWhoResp != undefined ? this.record.caWhoResp : "",
+            "caSupplier":          this.record.caSupplier != undefined ? this.record.caSupplier : "",
+            "caFactoryCode":       this.record.caFactoryCode != undefined ? this.record.caFactoryCode : "",
+            "caContract":          this.record.caContract != undefined ? this.record.caContract : "",
+            "caProject":           this.record.caProject != undefined ? this.record.caProject : "",
+            "caPriority":          this.record.caPriority != undefined ? this.record.caPriority : "",
+            "caProgramcode":       this.record.caProgramcode != undefined ? this.record.caProgramcode : "",
+            "actionLetter":        this.record.actionLetter == 'T' ? true : false,
+            "includeImage":        this.record.includeImage,
+            "businessUnit":        this.userData.businessUnit,
+            "caSupPn":             this.record.caSupPn ? this.record.caSupPn : "",
+            "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
         };
 
         return params;

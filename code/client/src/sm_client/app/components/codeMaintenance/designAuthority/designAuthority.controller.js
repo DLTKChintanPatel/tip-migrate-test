@@ -1,4 +1,4 @@
-// LINT_TAG DD397CD5888849F64AFBAF4DBDC24495BA273BC31A6BA446034BF86C899C45C7
+// LINT_TAG A7781E596F0B9AC9688862D5EF9C98B81C4F1E5187C4D3428046FA57815CC974
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -51,22 +51,21 @@ class DesignAuthorityController extends CodeMaintenanceController {
 
     saveData(record) {
         let params = {
-            "isNew":        this.domain.newRecord,
-            "designRecord": record,
-            "businessUnit": this.userData.businessUnit
+            "isNew":         this.domain.newRecord,
+            "designRecord":  record,
+            "businessUnit":  this.userData.businessUnit,
+            "isReacivating": false
         };
 
         this.dataService.saveUpdateDesignAuthority( params )
             .then( data => {
                 $log.info( 'saveUpdateDesignAuthority: ', data );
                 if ( data.data.message ) {
-                    if ( data.data.message == "DUPLICATE_DESIGN_AUTHORITY" ) {
-                        this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].DUPLICATE_DESIGN_AUTHORITY);
-                        angular.element('#warningMess').modal('show');
-                    } else {
-                        this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
-                        angular.element('#warningMess').modal('show');
-                    }
+                    //DUPLICATE_RECORD_IN_OTHER_BU
+                    let warningMessage = this.vari[0][data.data.message];
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].DESIGN_AUTHORITY);
+                    this.segmentScope.$emit("SET_WARNING_MESS", warningMessage);
+                    angular.element('#warningMess').modal('show');
                 } else {
                     let designRecord = data.data.designRecord;
                     if (this.domain.newRecord) {
@@ -115,9 +114,10 @@ class DesignAuthorityController extends CodeMaintenanceController {
 
     deleteSegment() {
         let params = {
-            "isNew":        false,
-            "designRecord": this.domain.currentSelectedRecord,
-            "businessUnit": this.userData.businessUnit
+            "isNew":         false,
+            "designRecord":  this.domain.currentSelectedRecord,
+            "businessUnit":  this.userData.businessUnit,
+            "isReacivating": false
         };
         params.designRecord.RStatus = "I";
 
@@ -125,7 +125,10 @@ class DesignAuthorityController extends CodeMaintenanceController {
             .then( data => {
                 $log.info( 'saveUpdateDesignAuthority: ', data );
                 if ( data.data.message ) {
-                    this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
+                    //DUPLICATE_RECORD_IN_OTHER_BU
+                    let warningMessage = this.vari[0][data.data.message];
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].DESIGN_AUTHORITY);
+                    this.segmentScope.$emit("SET_WARNING_MESS", warningMessage);
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.removeFromGrid();
@@ -140,9 +143,10 @@ class DesignAuthorityController extends CodeMaintenanceController {
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params = {
-                        "isNew":        false,
-                        "designRecord": this.domain.currentSelectedRecord,
-                        "businessUnit": this.userData.businessUnit
+                        "isNew":         false,
+                        "designRecord":  this.domain.currentSelectedRecord,
+                        "businessUnit":  this.userData.businessUnit,
+                        "isReacivating": true
                     };
                     params.designRecord.RStatus = "A";
 
@@ -150,7 +154,11 @@ class DesignAuthorityController extends CodeMaintenanceController {
                         .then( data => {
                             $log.info( 'saveUpdateDesignAuthority: ', data );
                             if ( data.data.message ) {
-                                this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
+                                //DUPLICATE_RECORD_IN_OTHER_BU
+                                params.designRecord.RStatus = "I";
+                                let warningMessage = this.vari[0][data.data.message];
+                                warningMessage = warningMessage.replace("%1%", this.vari[0].DESIGN_AUTHORITY);
+                                this.segmentScope.$emit("SET_WARNING_MESS", warningMessage);
                                 angular.element('#warningMess').modal('show');
                             } else {
                                 this.removeFromGrid();

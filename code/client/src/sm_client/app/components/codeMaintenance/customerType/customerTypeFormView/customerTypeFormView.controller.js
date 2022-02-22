@@ -1,4 +1,4 @@
-// LINT_TAG DD85D59AB8106384FB3BA6F47039C38E17235AD89CACBC5B2F9790397705751D
+// LINT_TAG 878C4040F605D615DA926F7B6B5E1AACE59B7907A9DE35D241948B0B8FCF13D0
 'use strict';
 import $log from 'hlog';
 import CustomerTypeController from '../customerType.controller';
@@ -82,8 +82,10 @@ class CustomerTypeFormViewController extends CustomerTypeController {
 
         this.customerTypeService.updateSaveCustomerType(params).then(data => {
             if (data.message) {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                let message = data.message;
+                this.warningMessage = this.getVariMessage(message);
+                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].CUSTOMER_TYPE);
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (data.customerType) {
                 this.domain.currentSelectedRecord = data.customerType;
                 let index = this.domain.originalGridData.findIndex(item => item.customerType == this.domain.currentSelectedRecord.customerType);

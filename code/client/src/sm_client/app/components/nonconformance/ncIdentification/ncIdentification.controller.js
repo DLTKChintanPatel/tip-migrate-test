@@ -1,4 +1,4 @@
-// LINT_TAG 5B5F8F7F5D22A94F9182D3DA702DDC516E9C192832089D1973A1074411FA44C2
+// LINT_TAG 1FB3AD47F28BA9777C0E8B23EADD6991025F890AC7BE7DD03F4F0145E3D0ECF3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2451,7 +2451,7 @@ class NcIdentificationController extends NonconformanceController {
         if (readOnlyValue == 'T' || (this.getIsStatusViewOnly() && !(element == "customerNcnumber" || element == "ncSummary"))) {
             this.lookUpUIElementById[element].isReadOnly = true;
         } else {
-            this.lookUpUIElementById[element].isReadOnly = !(this.canEditThisStatus || (editWoRevValue && editWoRevValue == 'T'));
+            this.lookUpUIElementById[element].isReadOnly = !(this.canEditThisStatus || (editWoRevValue && editWoRevValue == 'T')) || this.readOnlyBasedOnSupplier(element);
         }
         this.lookUpUIElementById[element].validationType = validateValue;
         this.lookUpUIElementById[element].isLocked = readOnlyValue == 'T' ? true : false;
@@ -2495,6 +2495,19 @@ class NcIdentificationController extends NonconformanceController {
                 this.lookUpUIElementById[elmentToMove.id] = elmentToMove;
             }
         }
+    }
+
+    readOnlyBasedOnSupplier(element) {
+        if (!this.domain.supplierRestrictionObj.supplierRestricted) {
+            return false;
+        }
+        let supplierFieldId = [ "ncSupplier" ];
+        let disableWhenSupRestricted = [ "siteCode", "ncContract", "ncProject", "customerNumber" ];
+        if ((supplierFieldId.includes(element) && !this.domain.supplierRestrictionObj.hasMultipleSupplier)
+            || disableWhenSupRestricted.includes(element) ) {
+            return true;
+        }
+        return false;
     }
 
     enableDisableFields() {

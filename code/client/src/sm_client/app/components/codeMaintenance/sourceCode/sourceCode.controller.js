@@ -1,4 +1,4 @@
-// LINT_TAG C8DA26B9F0F7D87C78379151007039AD580C41C2540AD9E7C0C483A340D802A
+// LINT_TAG BD61969BA888B79322ACCC1A734ACF9F933F7988453AC0E5D995C8EB633232C5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -141,11 +141,15 @@ class SourceCodeController extends ComponentController {
             "businessUnit": this.userData.businessUnit,
             "isNew":        false
         };
-
+        if (rStatus == "A") {
+            params.isReactivating = true;
+        }
         this.sourceCodeService.updateSaveSourceCode(params).then(data => {
             if (data.message) {
-                let warningMessage = data.message;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                let message = data.message;
+                this.warningMessage = this.getVariMessage(message);
+                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].SOURCE_CODE);
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromGrid();
             }

@@ -1,4 +1,4 @@
-// LINT_TAG 52974C10EF2E33D1D618C9950352B3915AB77F95613D43B975EC623655171B55
+// LINT_TAG 951C14430D46A56A5AFFDF6E829B3C6C371389972176C9E95B98900BA3BFF280
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -51,22 +51,21 @@ class ProgramCodeController extends CodeMaintenanceController {
 
     saveData(record) {
         let params = {
-            "isNew":         this.domain.newRecord,
-            "programRecord": record,
-            "businessUnit":  this.userData.businessUnit
+            "isNew":          this.domain.newRecord,
+            "programRecord":  record,
+            "businessUnit":   this.userData.businessUnit,
+            "isReactivating": false
         };
 
         this.dataService.saveUpdateProgramCode( params )
             .then( data => {
                 $log.info( 'saveUpdateProgramCode: ', data );
                 if ( data.data.message ) {
-                    if ( data.data.message == "DUPLICATE_PROGRAM_CODE" ) {
-                        this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].DUPLICATE_PROGRAM_CODE);
-                        angular.element('#warningMess').modal('show');
-                    } else {
-                        this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
-                        angular.element('#warningMess').modal('show');
-                    }
+                    //DUPLICATE_RECORD_IN_OTHER_BU
+                    let warningMessage = this.vari[0][data.data.message];
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].PROGRAM_CODE);
+                    this.segmentScope.$emit("SET_WARNING_MESS", warningMessage);
+                    angular.element('#warningMess').modal('show');
                 } else {
                     let programRecord = data.data.programRecord;
                     if (this.domain.newRecord) {
@@ -115,9 +114,10 @@ class ProgramCodeController extends CodeMaintenanceController {
 
     deleteSegment() {
         let params = {
-            "isNew":         false,
-            "programRecord": this.domain.currentSelectedRecord,
-            "businessUnit":  this.userData.businessUnit
+            "isNew":          false,
+            "programRecord":  this.domain.currentSelectedRecord,
+            "businessUnit":   this.userData.businessUnit,
+            "isReactivating": false
         };
         params.programRecord.RStatus = "I";
 
@@ -125,7 +125,10 @@ class ProgramCodeController extends CodeMaintenanceController {
             .then( data => {
                 $log.info( 'saveUpdateProgramCode: ', data );
                 if ( data.data.message ) {
-                    this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
+                    //DUPLICATE_RECORD_IN_OTHER_BU
+                    let warningMessage = this.vari[0][data.data.message];
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].PROGRAM_CODE);
+                    this.segmentScope.$emit("SET_WARNING_MESS", warningMessage);
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.removeFromGrid();
@@ -140,9 +143,10 @@ class ProgramCodeController extends CodeMaintenanceController {
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params = {
-                        "isNew":         false,
-                        "programRecord": this.domain.currentSelectedRecord,
-                        "businessUnit":  this.userData.businessUnit
+                        "isNew":          false,
+                        "programRecord":  this.domain.currentSelectedRecord,
+                        "businessUnit":   this.userData.businessUnit,
+                        "isReactivating": true
                     };
                     params.programRecord.RStatus = "A";
 
@@ -150,7 +154,11 @@ class ProgramCodeController extends CodeMaintenanceController {
                         .then( data => {
                             $log.info( 'saveUpdateProgramCode: ', data );
                             if ( data.data.message ) {
-                                this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
+                                //DUPLICATE_RECORD_IN_OTHER_BU
+                                this.domain.currentSelectedRecord.RStatus = "I";
+                                let warningMessage = this.vari[0][data.data.message];
+                                warningMessage = warningMessage.replace("%1%", this.vari[0].PROGRAM_CODE);
+                                this.segmentScope.$emit("SET_WARNING_MESS", warningMessage);
                                 angular.element('#warningMess').modal('show');
                             } else {
                                 this.removeFromGrid();

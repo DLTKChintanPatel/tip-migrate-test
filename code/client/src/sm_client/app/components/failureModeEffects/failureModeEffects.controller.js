@@ -1,4 +1,4 @@
-// LINT_TAG 5501F3367B8120A812D7EA95190B8B533E4A3D948AF43645D1D5368304E5904F
+// LINT_TAG D6F71DC980D1F70CB74386BF581F2D472AA817F902763E27BEAF270CFA079EEC
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -51,7 +51,7 @@ class FailureModeEffectsController extends ComponentController {
         this.getFmeAuxiliaryData();
         this.subscribeForRecordLockNotification();
         this.nextTaskAfterApprovalGroupFindFormClickOk = ""; // this property defines the next task to be done after createFmeApprovalGroup method called in this class
-
+        this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation(this);
         $scope.$on(this.BROADCAST_MESSAGES.HANDLE_PROCESS_VALIDATION_ERRORS, (event, args) => {
             if (this.name != 'failuremodeeffects') {
                 this.handleProcessValidationErrors(args.approvalOrLoginId, args.message);
@@ -569,7 +569,10 @@ class FailureModeEffectsController extends ComponentController {
         let params = {
             "fmesn":                  this.domain.getFmeRecord().fmesn,
             "allowSubscribeOwnLogin": this.domain.fmePwadmin.allowSubscribeOwnLogin,
-            "allowSubscribeAllLogin": this.domain.fmePwadmin.allowSubscribeAllLogin
+            "allowSubscribeAllLogin": this.domain.fmePwadmin.allowSubscribeAllLogin,
+            "supplier":               this.domain.getFmeRecord().fmeSupplier,
+            "siteCode":               this.domain.getFmeRecord().siteCode,
+            "supplierRestricted":     this.domain.supplierRestrictionObj.supplierRestricted
         };
         this.timeout(() => { //Timeout will push the execution until find form is loaded in DOM
             openFmeSubscriptionPrompt(params);
@@ -1374,7 +1377,8 @@ class FailureModeEffectsController extends ComponentController {
                     });
                 } else if (data.approvalOrLoginIdRequired) {
                     this.nextTaskAfterApprovalGroupFindFormClickOk = "PROCESS";
-                    openPersonApprovalGroupModal(this, "SINGLE_LOGIN_OR_APPROVAL_GROUP", false, false);
+                    let supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.domain.getFmeRecord().fmeSupplier, this.domain.getFmeRecord().siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
+                    openPersonApprovalGroupModal( this, "SINGLE_LOGIN_OR_APPROVAL_GROUP", false, false, supplierRestObj);
                 } else if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {

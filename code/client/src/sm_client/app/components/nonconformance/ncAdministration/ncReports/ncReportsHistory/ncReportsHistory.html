@@ -147,12 +147,12 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER}}">{{vm.vari[0].CUSTOMER}}</label>
-                                <input type="text" list="customerNumberMRUList" maxlength="30" class="form-control" ng-model="vm.record.customerNumber" ng-disabled="vm.userData.restrictCustomer" name="none" autocomplete="off"
+                                <input type="text" ng-disabled = 'vm.supplierRestricted' list="customerNumberMRUList" maxlength="30" class="form-control" ng-model="vm.record.customerNumber" ng-disabled="vm.userData.restrictCustomer" name="none" autocomplete="off"
                                 ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER, 'Customer', 'bc078cef6c2a921fae92a58cae27b35b33cbf3422ab06adcbb3e73bb7211731b:14')">
                                 <datalist id="customerNumberMRUList">
                                     <option ng-repeat="customerNumberMRUData in vm.customerNumberMRUValues" value="{{customerNumberMRUData}}"></option>
                                 </datalist>
-                                <span ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <span ng-click="!vm.supplierRestricted && vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                     </div>
@@ -233,17 +233,17 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CONTRACT}}">{{vm.vari[0].CONTRACT}}</label>
-                                <input type="text" maxlength="130" class="form-control" ng-model="vm.record.ncContract" name="none" autocomplete="off"
+                                <input type="text" maxlength="130" ng-disabled = 'vm.supplierRestricted' class="form-control" ng-model="vm.record.ncContract" name="none" autocomplete="off"
                                 ng-focus="vm.helpModalListener(vm.vari[0].CONTRACT, 'Contract', 'bc078cef6c2a921fae92a58cae27b35b33cbf3422ab06adcbb3e73bb7211731b:22')" >
-                                <span ng-click="vm.openContractFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <span ng-click="!vm.supplierRestricted && vm.openContractFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROJECT}}">{{vm.vari[0].PROJECT}}</label>
-                                <input type="text" maxlength="50" class="form-control" ng-model="vm.record.ncProject" name="none" autocomplete="off" 
+                                <input type="text" maxlength="50" ng-disabled = 'vm.supplierRestricted' class="form-control" ng-model="vm.record.ncProject" name="none" autocomplete="off" 
                                 ng-focus="vm.helpModalListener(vm.vari[0].PROJECT, 'Project_Number', 'bc078cef6c2a921fae92a58cae27b35b33cbf3422ab06adcbb3e73bb7211731b:23')" > 
-                                <span ng-click="vm.openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <span ng-click="!vm.supplierRestricted && vm.openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row">

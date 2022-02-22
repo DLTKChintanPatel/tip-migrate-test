@@ -1,4 +1,4 @@
-// LINT_TAG 8B67D75796FA221A9586BEAA3C17BB82C226B5C7938E832275A9DE39BF7F89ED
+// LINT_TAG FA3807FEED47D94F4BE7BB634C46D670A93354D97E92D1F269663336A461AD9E
 'use strict';
 import $log from 'hlog';
 import SourceInspectionController from '../sourceInspection.controller';
@@ -257,8 +257,15 @@ class SourceListController extends SourceInspectionController {
         if (qsource == 'QF') {
             this.domain.qfQuery = angular.copy(params);
         }
+        if (params) {
+            params.businessUnit = this.userData.businessUnit;
+            params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
+        } else {
+            return;
+        }
         this.domain.currentSiRecordIndex = 0;
         this.domain.lastQuery = params;
+
         this.dataService.querySIList(params)
             .then(data => {
                 $log.info('Received: ', data);

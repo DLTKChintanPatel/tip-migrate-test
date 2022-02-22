@@ -1,4 +1,4 @@
-// LINT_TAG 5228FE2F805ADF320D5A7A758B113F1F153DAF08BE3DC6047CB3AB3913420F8B
+// LINT_TAG 9956932E15C644BACB962D92A440B81EE1A0E066E636122435F66091DF713520
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -171,7 +171,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 let requiredFieldValue = this.domain.getApqType()[lockAndValidationField.requiredField];
                 let forceRequiredValue = this.domain.getApqType()[lockAndValidationField.forceRequiredField];
 
-                this.setElementState(elementId, lockFieldValue, validateFieldValue, requiredFieldValue, forceRequiredValue);
+                this.setElementState(elementId, lockFieldValue, validateFieldValue, requiredFieldValue, forceRequiredValue); // !:
             });
         }
     }
@@ -191,11 +191,24 @@ class ApqIdentificationController extends AdvProductQualityController {
         if (!uiElement) {
             return;
         }
-        uiElement.isReadOnly = this.isTrueValue(readOnlyValue);
+        uiElement.isReadOnly = this.isTrueValue(readOnlyValue) || this.readOnlyBasedOnSupplier(element);
         uiElement.validationType = validateValue;
         uiElement.isRequired = (validateValue == 'V' || this.isTrueValue(isRequired) || this.isTrueValue(forceRequired));
         uiElement.isLocked = this.isTrueValue(readOnlyValue);
         uiElement.forceRequired = this.isTrueValue(forceRequired);
+    }
+
+    readOnlyBasedOnSupplier(element) {
+        if (!this.domain.supplierRestrictionObj.supplierRestricted) {
+            return false;
+        }
+        let supplierFieldId = [ "apqSupplier" ];
+        let disableWhenSupRestricted = [ "siteCode", "apqContract", "apqProject", "customerNumber" ];
+        if ((supplierFieldId.includes(element) && !this.domain.supplierRestrictionObj.hasMultipleSupplier)
+            || disableWhenSupRestricted.includes(element) ) {
+            return true;
+        }
+        return false;
     }
 
     uiConfigSetup() {
@@ -415,6 +428,10 @@ class ApqIdentificationController extends AdvProductQualityController {
                 });
             this.apqRecord.apqInspector = this.userData.loginId;
             this.apqRecord.releaseNum = 0;
+            if (this.domain.supplierRestrictionObj.supplierRestrictedWithSingleSupplier) {
+                this.apqRecord.apqSupplier = this.domain.supplierRestrictionObj.defaultSupplier;
+                this.apqRecord.siteCode = this.domain.supplierRestrictionObj.defaultSiteCode;
+            }
         }
     }
 
@@ -489,11 +506,11 @@ class ApqIdentificationController extends AdvProductQualityController {
                 this.apqRecord.supplierList = lodash.cloneDeep(this.userData.suppliers);
                 if (supplierIsReadOnly) {
                     //Auto select the supplier if there is only one to select and then lock the field
-                    if (this.apqRecord.supplierList.length == 1 && !this.apqRecord.caSupplier) {
+                    if (this.apqRecord.supplierList.length == 1 && this.isNullOrEmptyZeroAsNotNull(this.apqRecord.apqSupplier)) {
                         this.apqRecord.apqSupplier = this.apqRecord.supplierList[0];
                         this.lookUpUIElementById.apqSupplier.isReadOnly = true;
-                    } else if (this.apqRecord.supplierList.indexOf(this.userData.restrictSupplier) > -1) {
-                        this.apqRecord.ncSupplier = this.userData.restrictSupplier;
+                    } else if (this.apqRecord.supplierList.indexOf(this.userData.restrictSupplier) > -1  && this.isNullOrEmptyZeroAsNotNull(this.apqRecord.apqSupplier)) {
+                        this.apqRecord.apqSupplier = this.userData.restrictSupplier;
                     }
                 }
             }
@@ -504,7 +521,7 @@ class ApqIdentificationController extends AdvProductQualityController {
 
     updateSiteCode(siteCodeReadOnly) {
         if (this.apqRecord) {
-            if (this.userData.restrictSupplier) {
+            if (this.userData.restrictSupplier && this.isNullOrEmptyZeroAsNotNull(this.apqRecord.siteCode)) {
                 this.apqRecord.siteCodeList = [];
                 let apqSupplier = this.apqRecord.apqSupplier;
                 this.apqRecord.siteCodeList = angular.copy(this.userData.supplierSiteCodeMap[apqSupplier]);

@@ -1,6 +1,7 @@
-// LINT_TAG F8A52944E30F518B81DE99B52D08927D296F7437DCC2AD3DD85C79DAB458242E
+// LINT_TAG D76545DEFEF1874B025F1E659F5EAFB6801C4630F8DA3452C7182EB38D678594
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import CodeMaintenanceController from '../codeMaintenance.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
@@ -58,8 +59,10 @@ class StandardDispositionController extends CodeMaintenanceController {
                 .then( data => {
                     $log.info( 'saveUpdateStandardDisposition: ', data );
                     if ( data.data.message ) {
-                        if ( data.data.message == "DUPLICATE_STANDARD_DISPOSITION_DESCRIPTION" ) {
-                            this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].DUPLICATE_STANDARD_DISPOSITION_DESCRIPTION);
+                        if ( data.data.message.includes('DUPLICATE')) {
+                            let warningMessage = this.vari[0][data.data.message];
+                            warningMessage = warningMessage.replace("%1%", this.vari[0].STANDARD_DISPOSITION);
+                            this.segmentScope.$emit("SET_WARNING_MESS", warningMessage);
                             angular.element('#warningMess').modal('show');
                         } else {
                             this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
@@ -167,8 +170,9 @@ class StandardDispositionController extends CodeMaintenanceController {
     reactivateSegment() {
         let params = {
             "isNew":             false,
-            "dispositionRecord": this.domain.currentSelectedRecord,
-            "businessUnit":      this.userData.businessUnit
+            "dispositionRecord": lodash.cloneDeep(this.domain.currentSelectedRecord),
+            "businessUnit":      this.userData.businessUnit,
+            "isReactivating":    true
         };
         params.dispositionRecord.RStatus = "A";
 
@@ -176,7 +180,9 @@ class StandardDispositionController extends CodeMaintenanceController {
             .then( data => {
                 $log.info( 'saveUpdateStandardDisposition: ', data );
                 if ( data.data.message ) {
-                    this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
+                    let warningMessage = this.vari[0][data.data.message];
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].STANDARD_DISPOSITION);
+                    this.segmentScope.$emit("SET_WARNING_MESS", warningMessage);
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.removeFromGrid();

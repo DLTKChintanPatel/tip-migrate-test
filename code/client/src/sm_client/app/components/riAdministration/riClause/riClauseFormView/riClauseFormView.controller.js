@@ -1,4 +1,4 @@
-// LINT_TAG C25C2F5A87F3387287A3E7782E94DB8A0D07526EC08608D2A35408E7B7370703
+// LINT_TAG D8D995775A8FE443741B52942D27F2286332495E5824942FF3C0D8EEC2D80EF0
 'use strict';
 import $log from 'hlog';
 import RiClauseController from '../riClause.controller';
@@ -97,7 +97,7 @@ class RiClauseFormViewController extends RiClauseController {
 
     initializeAttachmentBar() {
         this.clauseAttachmentSettings = {
-            "isViewOnly":          this.domain.isScreenReadOnly,
+            "isViewOnly":          this.domain.isScreenReadOnly || this.domain.currentSelectedRecord.RStatus == "I",
             "moduleType":          "RI",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -143,7 +143,10 @@ class RiClauseFormViewController extends RiClauseController {
         this.riClauseFormViewService.saveOrUpdateClauseCode(params).then(data => {
             if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                if (data.message === 'DUPLICATE_CLAUSE_CODE') {
+                if (data.message.includes("DUPLICATE")) {
+                    let warningMessage = this.getVariMessage(data.message);
+                    //DUPLICATE_RECORD_IN_OTHER_BU
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].CLAUSE);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         $('#clauseCode').focus();
                     });
@@ -207,7 +210,7 @@ class RiClauseFormViewController extends RiClauseController {
         editorConfig.readOnly = 'vm.domain.isScreenReadOnly';
         editorConfig.bindingOptions = {
             "value":    'vm.unusedModel',
-            "readOnly": 'vm.domain.isScreenReadOnly',
+            "readOnly": 'vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.RStatus == "I"',
             "disabled": 'false'
         };
         return editorConfig;

@@ -1,8 +1,9 @@
-// LINT_TAG A298181C1D391DF1BE6ACAFD573F5C15FF431EA48ECAFA08B26EA294054EDD0A
+// LINT_TAG EF584800303871141711894A9ED51CB812E0AB20BDAB18BBB33E3E606F213999
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 import CodeMaintenanceController from '../codeMaintenance.controller';
+import lodash from 'lodash';
 
 class ChangeDispositionController extends ComponentController {
     constructor(name, changeDispositionService, dataService, $state, changeDispositionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -63,8 +64,11 @@ class ChangeDispositionController extends ComponentController {
         this.changeDispositionService.saveUpdateChangeDisposition( params )
             .then( data => {
                 $log.info( 'saveUpdateChangeDisposition: ', data );
-                if (data.message == "DUPLICATE_CHANGE_DISPOSITION") {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK)
+                if (data.message == "DUPLICATE_RECORD_IN_SAME_BU" || data.message == "DUPLICATE_RECORD_IN_OTHER_BU") {
+                    let message = data.message;
+                    this.warningMessage = this.getVariMessage(message);
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].CHANGE_DISPOSITION);
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
                         .then(() => {
                             this.doFocus("Change_Disposition");
                         });
@@ -135,11 +139,12 @@ class ChangeDispositionController extends ComponentController {
     deleteReactivateSegment(isReactive) {
         let params = {
             "isNew":                   false,
-            "changeDispositionRecord": this.domain.currentSelectedRecord,
+            "changeDispositionRecord": lodash.cloneDeep(this.domain.currentSelectedRecord),
             "businessUnit":            this.userData.businessUnit
         };
         if (isReactive) {
             params.changeDispositionRecord.RStatus = "A";
+            params.isReactivating = true;
         } else {
             params.changeDispositionRecord.RStatus = "I";
         }
@@ -148,7 +153,10 @@ class ChangeDispositionController extends ComponentController {
             .then( data => {
                 $log.info( 'saveUpdateChangeDisposition: ', data );
                 if ( data.message ) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    let message = data.message;
+                    this.warningMessage = this.getVariMessage(message);
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].CHANGE_DISPOSITION);
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.removeFromGrid();
                 }

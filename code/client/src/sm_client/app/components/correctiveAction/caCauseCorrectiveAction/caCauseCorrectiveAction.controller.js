@@ -1,4 +1,4 @@
-// LINT_TAG 41F0DBC6707481F891010CB8AEC68A60A253136BE62956F9B767602566355C1C
+// LINT_TAG CF664195B3C79576BA9AC6CA19A0CDF6621F85980CC136594F4C8277A9458AE1
 'use strict';
 import $log from 'hlog';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -1812,7 +1812,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                     this.findFormLoaded.reassign = true;
                     setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                         this.isCreateApprovalGroup = data.isCreateApprovalGroup;
-                        openPersonApprovalGroupModal( this, "CA_APPROVALS" );
+                        let supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.caRecord.caSupplier, this.caRecord.siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
+                        openPersonApprovalGroupModal( this, "CA_APPROVALS", false, false, supplierRestObj);
                     }, 0);
                 } else {
                     this.caData.caResults = data.caRecord;

@@ -1,4 +1,4 @@
-// LINT_TAG C2F3537FD43A80FE2DD418911506999DCE910743A96AB2120762A441004210FA
+// LINT_TAG EC37ED20F46AEC9CF8A62749B2C901E8D325025431ED14299BEC92D3DA66146F
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskManagement.controller';
@@ -230,6 +230,7 @@ class RskListController extends RiskManagementController {
     loadRskList (params) {
         this.domain.currentRskRecordIndex = 0;
         this.domain.query = params;
+        params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
         this.dataService.queryRskList( params )
             .then( data => {
                 $log.info( 'loadRskList Received: ', data );

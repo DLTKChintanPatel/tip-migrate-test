@@ -1,4 +1,4 @@
-// LINT_TAG 7340FE6DF691F54006ACC517FA7D6C38D8940909DBC9AD7ED3ACC891B6370930
+// LINT_TAG D84FC9850A0804F383C0CCED1656C091DD5E84EE71D532FB2C741E7EBC204DE4
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -73,7 +73,9 @@ class CAHumanFactoryCategoryController extends ComponentController {
         this.dataService.saveCaHumanFactoryCategoryData(params).then( data => {
             $log.info("saveCaHumanFactoryCategoryData:", data);
             if (!data.data.success) {
-                this.warningMessage = this.getVariMessage(data.data.message);
+                let message = this.getVariMessage(data.data.message);
+                // DUPLICATE_RECORD_IN_OTHER_BU
+                this.warningMessage = message.replace("%1%", this.vari[0].HUMAN_FACTORY_CATEGORY);
                 angular.element("#agWarningModal").modal("show");
             } else {
                 done = data.data.success;
@@ -131,6 +133,7 @@ class CAHumanFactoryCategoryController extends ComponentController {
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.domain.currentSelectedRecord.reactivating = true;
                     this.updateRecord(this.domain.currentSelectedRecord, "A");
                     // this.scope.$broadcast('REACTIVATE_RECORD');
                 }

@@ -1,4 +1,4 @@
-// LINT_TAG A9D1A6D881F2B424434043FD49575F4432C5C93AB99D488C10976904BB1ADA14
+// LINT_TAG 3AC2CDD3055975F41C8F28955778D0B878211BFDC8CB1322679D5D02A2B40BE
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -55,20 +55,18 @@ class CorrectiveActionCodeController extends CodeMaintenanceController {
         let params = {
             "isNew":            this.domain.newRecord,
             "correctiveRecord": record,
-            "businessUnit":     this.userData.businessUnit
+            "businessUnit":     this.userData.businessUnit,
+            "isReactivating":   false
         };
 
         this.dataService.saveUpdateCorrectiveActionCode( params )
             .then( data => {
                 $log.info( 'saveUpdateCorrectiveActionCode: ', data );
                 if ( data.data.message ) {
-                    if ( data.data.message == "DUPLICATE_CORRECTIVE_ACTION_CODE" ) {
-                        this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].DUPLICATE_CORRECTIVE_ACTION_CODE);
-                        angular.element('#warningMess').modal('show');
-                    } else {
-                        this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
-                        angular.element('#warningMess').modal('show');
-                    }
+                    let warningMessage = this.vari[0][data.data.message];
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].CORRECTIVE_ACTION_CODE);
+                    this.segmentScope.$emit("SET_WARNING_MESS", warningMessage);
+                    angular.element('#warningMess').modal('show');
                 } else {
                     let correctiveRecord = data.data.correctiveRecord;
                     if (this.domain.newRecord) {
@@ -119,7 +117,8 @@ class CorrectiveActionCodeController extends CodeMaintenanceController {
         let params = {
             "isNew":            false,
             "correctiveRecord": this.domain.currentSelectedRecord,
-            "businessUnit":     this.userData.businessUnit
+            "businessUnit":     this.userData.businessUnit,
+            "isReactivating":   false
         };
         params.correctiveRecord.RStatus = "I";
 
@@ -127,7 +126,9 @@ class CorrectiveActionCodeController extends CodeMaintenanceController {
             .then( data => {
                 $log.info( 'saveUpdateCorrectiveActionCode: ', data );
                 if ( data.data.message ) {
-                    this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
+                    let warningMessage = this.vari[0][data.data.message];
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].CORRECTIVE_ACTION_CODE);
+                    this.segmentScope.$emit("SET_WARNING_MESS", warningMessage);
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.removeFromGrid();
@@ -144,7 +145,8 @@ class CorrectiveActionCodeController extends CodeMaintenanceController {
                     let params = {
                         "isNew":            false,
                         "correctiveRecord": this.domain.currentSelectedRecord,
-                        "businessUnit":     this.userData.businessUnit
+                        "businessUnit":     this.userData.businessUnit,
+                        "isReactivating":   true
                     };
                     params.correctiveRecord.RStatus = "A";
 
@@ -152,7 +154,10 @@ class CorrectiveActionCodeController extends CodeMaintenanceController {
                         .then( data => {
                             $log.info( 'saveUpdateCorrectiveActionCode: ', data );
                             if ( data.data.message ) {
-                                this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
+                                params.correctiveRecord.RStatus = "I";
+                                let warningMessage = this.vari[0][data.data.message];
+                                warningMessage = warningMessage.replace("%1%", this.vari[0].CORRECTIVE_ACTION_CODE);
+                                this.segmentScope.$emit("SET_WARNING_MESS", warningMessage);
                                 angular.element('#warningMess').modal('show');
                             } else {
                                 this.removeFromGrid();

@@ -1,4 +1,4 @@
-// LINT_TAG 8722161CE2ACDA855D201EFFE3CADC3DBB5DBD2D02F447EA4FF66AA3513FE1FA
+// LINT_TAG 507302038DFBB0A70A28FADF970540A752D54FF8B409544F08C9E498E4E2B278
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -63,8 +63,10 @@ class AssetCriticalitycodeController extends CodeMaintenanceController {
             .then(data => {
                 $log.info('saveUpdateAssetCriticality: ', data);
                 if (data.message) {
+                    //DUPLICATE_RECORD_IN_OTHER_BU
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessAssetCriticalityFormView').modal('show');
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].ASSET_CRITICALITY_CODE);
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let assetCriticalityCode = data;
                     assetCriticalityCode.dateRevised = this.frmtDateToDate(assetCriticalityCode.dateRevised);
@@ -244,8 +246,10 @@ class AssetCriticalitycodeController extends CodeMaintenanceController {
             .then(data => {
                 $log.info('deleteAssetCriticality: ', data);
                 if (data.message) {
+                    //DUPLICATE_RECORD_IN_OTHER_BU
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessAssetCriticalityFormView').modal('show');
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].ASSET_CRITICALITY_CODE);
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.removeFromGrid();
                 }

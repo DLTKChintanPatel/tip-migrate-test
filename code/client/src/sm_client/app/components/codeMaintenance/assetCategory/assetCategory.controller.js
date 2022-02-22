@@ -1,4 +1,4 @@
-// LINT_TAG A90AF6C170563D3F88669A211B180355C21B552E17587C6F30A7CB0A03EEBA5A
+// LINT_TAG D04003F1B26CDB34D63543275A55AC6257323C1A078C22A44C1D27955B516CA4
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -62,7 +62,9 @@ class AssetCategoryController extends CodeMaintenanceController {
             .then(data => {
                 $log.info('saveUpdateAssetCategory: ', data);
                 if (data.message) {
+                    //DUPLICATE_RECORD_IN_OTHER_BU
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].ASSET_CATEGORY);
                     angular.element('#warningMessAssetCategoryFormView').modal('show');
                 } else {
                     let assetCategory = data;
@@ -124,7 +126,9 @@ class AssetCategoryController extends CodeMaintenanceController {
             .then(data => {
                 $log.info('deleteAssetCategory: ', data);
                 if (data.message) {
+                    //DUPLICATE_RECORD_IN_OTHER_BU
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].ASSET_CATEGORY);
                     angular.element('#warningMessAssetCategoryFormView').modal('show');
                 } else {
                     this.removeFromGrid();
@@ -144,8 +148,10 @@ class AssetCategoryController extends CodeMaintenanceController {
             .then(data => {
                 $log.info('deleteAssetCategory: ', data);
                 if (data.message) {
+                    //DUPLICATE_RECORD_IN_OTHER_BU
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessAssetCategory').modal('show');
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].ASSET_CATEGORY);
+                    angular.element('#warningMessAssetCategoryFormView').modal('show');
                 } else {
                     this.removeFromGrid();
                 }

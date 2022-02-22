@@ -1,4 +1,4 @@
-// LINT_TAG 38ADFE67B40B364E2D23C5EC4FF5D7E6C9789D15E43AB81F8E6F02CC88F0BA66
+// LINT_TAG 9D8D729078F8D30554F4965446A703AA186080A68742DB0AA1A255B3BA19B94D
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -70,6 +70,8 @@ class StockRoomLocationController extends CodeMaintenanceController {
                 $log.info( 'saveUpdateStockRoomLocation: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] || data.message;
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].STOCK_ROOM_LOCATION);
+                    this.segmentScope.$emit("SET_WARNING_MESS", this.warningMessage);
                     angular.element('#warningMessStockRoomLocationFormView').modal('show');
                 } else {
                     if ( this.domain.newRecord == true ) {
@@ -128,6 +130,7 @@ class StockRoomLocationController extends CodeMaintenanceController {
             "locationDesc": this.domain.currentSelectedRecord.locationDesc,
             "stockRoom":    this.domain.currentSelectedRecord.stockRoom,
             "gtype":        this.domain.currentSelectedRecord.gtype,
+            "gtLocationPk": this.domain.currentSelectedRecord.gtLocationPk || 0
 
         };
 
@@ -135,8 +138,10 @@ class StockRoomLocationController extends CodeMaintenanceController {
             .then( data => {
                 $log.info( 'deleteStockRoomLocation: ', data );
                 if ( data.message ) {
+                    //DUPLICATE_RECORD_IN_OTHER_BU
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessStockRoomLocation').modal('show');
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].STOCK_ROOM_LOCATION);
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.removeRecordFromGridList();
                 }
@@ -152,14 +157,17 @@ class StockRoomLocationController extends CodeMaintenanceController {
             "locationDesc": this.domain.currentSelectedRecord.locationDesc,
             "stockRoom":    this.domain.currentSelectedRecord.stockRoom,
             "gtype":        this.domain.currentSelectedRecord.gtype,
+            "gtLocationPk": this.domain.currentSelectedRecord.gtLocationPk || 0
 
         };
         this.deleteStockRoomLocation( params )
             .then( data => {
                 $log.info( 'deleteStockRoomLocation: ', data );
                 if ( data.message ) {
+                    //DUPLICATE_RECORD_IN_OTHER_BU
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessStockRoomLocation').modal('show');
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].STOCK_ROOM_LOCATION);
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.removeRecordFromGridList();
                 }

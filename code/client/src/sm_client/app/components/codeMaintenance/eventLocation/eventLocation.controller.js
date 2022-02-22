@@ -1,4 +1,5 @@
-// LINT_TAG 89375D98FC3F5D2C42A35EC8D80C7096167A65B3D183A94F337D367B3BBDC8C5
+// LINT_TAG 70DC54CE229F3BC10C96844A8C482F9E5B3163BA8A51ADF4F392E44E4E5D7D09
+// LINT_TAG F53FD0F80CB05FF8DE3905FD9BE8C23266D40EE0495B9D3B7D403B9DC9A3CAF1
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -133,10 +134,15 @@ class EventLocationController extends ComponentController {
             "businessUnit": this.userData.businessUnit,
         };
 
+        if (reactivate) {
+            params.isReactivating = true;
+        }
+
         this.eventLocationService.saveOrUpdateRecord(params).then(data => {
             if (data.message) {
                 let message = data.message;
-                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                this.warningMessage = this.getVariMessage(message);
+                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].EVENT_LOCATION);
                 angular.element('#warningEventLocation').modal('show');
             } else {
                 this.removeFromGrid();

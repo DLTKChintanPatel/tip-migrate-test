@@ -1,4 +1,4 @@
-// LINT_TAG 5977A98F2037A20A41B39E55BA9FEF7CAAC114AB9FD838DC0A5691F9F54836B4
+// LINT_TAG 891CD925B36E610A2A4F2A0D9C28384E66D8B51F0364FCA680809066C6673E27
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -61,7 +61,10 @@ class SupplierTypeController extends CodeMaintenanceController {
                     data = data.data;
                     $log.info('Received: ', data);
                     if (data.message) {
-                        this.segmentScope.$emit("SET_WARNING_MESS", data.message);
+                        let message = this.getVariMessage(data.message);
+                        // DUPLICATE_RECORD_IN_OTHER_BU
+                        message = message.replace("%1%", this.vari[0].SUPPLIER_TYPE);
+                        this.segmentScope.$emit("SET_WARNING_MESS", message);
                         angular.element('#warningMess').modal('show');
                     } else {
                         this.domain.currentSelectedRecord = data.srVendorType;
@@ -91,16 +94,11 @@ class SupplierTypeController extends CodeMaintenanceController {
                 data = data.data;
                 $log.info('Received: ', data);
                 if (data.message) {
-                    if (data.message == "DUPLICATE_SUPPLIER_TYPE") {
-                        this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].DUPLICATE_SUPPLIER_TYPE);
-                        angular.element('#warningMess').modal('show');
-                    } else if (data.message == "INACTIVE_SUPPLIER_TYPE_ACCESSED") {
-                        this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].INACTIVE_SUPPLIER_TYPE_ACCESSED);
-                        angular.element('#warningMess').modal('show');
-                    } else {
-                        this.segmentScope.$emit("SET_WARNING_MESS", data.message);
-                        angular.element('#warningMess').modal('show');
-                    }
+                    let message = this.getVariMessage(data.message);
+                    // DUPLICATE_RECORD_IN_OTHER_BU
+                    message = message.replace("%1%", this.vari[0].SUPPLIER_TYPE);
+                    this.segmentScope.$emit("SET_WARNING_MESS", message);
+                    angular.element('#warningMess').modal('show');
                 } else {
                     let supplierTypeRec = data.srVendorType;
 
@@ -176,15 +174,16 @@ class SupplierTypeController extends CodeMaintenanceController {
         let params = {
             "code":         this.domain.currentSelectedRecord.vendorType,
             "description":  this.domain.currentSelectedRecord.vendorTypeDesc,
-            "businessUnit": this.domain.currentSelectedRecord.businessUnit
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit,
+            "reactivating": true
         };
         this.dataService.reactivateSupplierType(params).then(data =>{
             data = data.data;
-            if (data.message && data.message == "SUPPLIER_NOT_FOUND") {
-                this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].SUPPLIER_NOT_FOUND);
-                angular.element('#warningMess').modal('show');
-            } else if (data.message) {
-                this.segmentScope.$emit("SET_WARNING_MESS", data.message);
+            if (data.message) {
+                let message = this.getVariMessage(data.message);
+                // DUPLICATE_RECORD_IN_OTHER_BU
+                message = message.replace("%1%", this.vari[0].SUPPLIER_TYPE);
+                this.segmentScope.$emit("SET_WARNING_MESS", message);
                 angular.element('#warningMess').modal('show');
             } else {
                 this.removeFromGrid();

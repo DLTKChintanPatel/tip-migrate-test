@@ -1,4 +1,4 @@
-// LINT_TAG 969B89653E0DFF48DBAF91ECADDA74EE76154DA95C2E9D6001C84D5EB9347C75
+// LINT_TAG 59986D475987E9089F5C779EDCB4B92A44ABE5A0E4DBB638681E41D6DA990CF3
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -63,7 +63,9 @@ class AssetClassificationController extends CodeMaintenanceController {
             .then(data => {
                 $log.info('saveUpdateAssetClassification: ', data);
                 if (data.message) {
+                    //DUPLICATE_RECORD_IN_OTHER_BU
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].ASSET_CLASSIFICATION);
                     angular.element('#warningMessassetClassificationFormView').modal('show');
                 } else {
                     let assetClassification = data;
@@ -126,7 +128,9 @@ class AssetClassificationController extends CodeMaintenanceController {
             .then( data => {
                 $log.info( 'deleteAssetClassification: ', data );
                 if ( data.message ) {
+                    //DUPLICATE_RECORD_IN_OTHER_BU
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].ASSET_CLASSIFICATION);
                     angular.element('#warningMessassetClassificationFormView').modal('show');
                 } else {
                     this.removeFromGrid();
@@ -147,8 +151,10 @@ class AssetClassificationController extends CodeMaintenanceController {
             .then( data => {
                 $log.info( 'deleteAssetClassification: ', data );
                 if ( data.message ) {
+                    //DUPLICATE_RECORD_IN_OTHER_BU
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessassetClassificationFormView').modal('show');
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].ASSET_CLASSIFICATION);
+                    angular.element('#warningMessAssetClassification').modal('show');
                 } else {
                     this.removeFromGrid();
                 }

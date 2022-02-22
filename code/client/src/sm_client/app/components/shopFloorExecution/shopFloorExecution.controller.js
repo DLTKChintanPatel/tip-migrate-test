@@ -1,4 +1,4 @@
-// LINT_TAG 5FB00703BFC1E57AB072DCF491BBB18C7DADE2D791134D92E5B2FBB3FD9BD680
+// LINT_TAG C689ED2F48CA554BCFE699F37241DD9B7A4883E211E6F3BD4397BF829275D082
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2193,9 +2193,7 @@ class ShopFloorExecutionController extends ComponentController {
                             self.domain.currentOperationInfo.overrideAttachmentGrp = self.skillLevelResultsAttachSettings.attachmentGrp;
                             self.domain.userHasSkill = true;
                             self.drawRedBorder = false;
-                            self.enableCompletion(self, true);
-                            self.enableShopData(self, true);
-                            self.enableClockOn(self, true);
+                            this.enableDisableSubmenuElementsBasedOnSelectedRow(this.domain.currentOperationInfo.woOperationStepRecord, this);
                             angular.element("#supervisorOverride").modal("hide");
                             this.warningMessage = this.vari[0].AUTHENTICATION_SUCCESSFUL;
                             angular.element('#warningModalParent').modal('show');
@@ -7820,7 +7818,7 @@ class ShopFloorExecutionController extends ComponentController {
         //checking whether any custom data calculation segment has unsaved changes
         this.expirationWarningFromMaterialAllocationLoad = false;
 
-        if (this.unsavedChangesInDataCollectionTab()) {
+        if (this.unsavedChangesInDataCollectionTab() || this.isOperationNotesEdited) {
             this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
             angular.element('#sfeWarningMess').modal('show');
         } else {
@@ -12218,8 +12216,7 @@ class ShopFloorExecutionController extends ComponentController {
         if (this.traceabilityEdited) {
             this.cancelRecordTraceability();
         }
-        this.clearInventoryItemNumberdata();
-        this.clearTransactMaterialSerialLotCodeData();
+        this.clearTransactionPromptField();
         angular.element("#transactMaterialModal").modal("hide");
     }
 
@@ -12691,6 +12688,7 @@ class ShopFloorExecutionController extends ComponentController {
         if (applyRowChanges) {
             this.savedInventoryItemData = null;
         }
+        this.clearTransactionPromptField();
     }
 
     updateLowerRecordTransactionRelatedField(lowerRecord, addCurrentTransaction) {
@@ -12729,6 +12727,12 @@ class ShopFloorExecutionController extends ComponentController {
             lowerRecord.isModified = true;
         }
         this.unconfirmLowerLevel(lowerRecord);
+    }
+
+    clearTransactionPromptField() {
+        this.clearTransactMaterialLotCodedata();
+        this.clearTransactMaterialSerialLotCodeData();
+        this.clearInventoryItemNumberdata();
     }
 
     transactMaterialModalClickTransact() {
