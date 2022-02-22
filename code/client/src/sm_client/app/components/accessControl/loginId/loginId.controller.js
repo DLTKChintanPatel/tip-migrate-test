@@ -278,7 +278,8 @@ class LoginIdController extends ComponentController {
             "apqAccessValue":        false,
             "fmeAccessValue":        false,
             "dmViewerOnlyValue":     false,
-            "rskAccessValue":        false
+            "rskAccessValue":        false,
+            "programCodeAccess":     'D'
         };
     }
 
