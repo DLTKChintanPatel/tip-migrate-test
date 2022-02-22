@@ -1,4 +1,4 @@
-// LINT_TAG F4B967FE95808597A833A4C1051B13A05C37292F4E096D2DBFB2E4C7D062E804
+// LINT_TAG 131B89C8B17C82D37F6895A4065EADD60DD7C950299EB98BD38AC1776B7E6527
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,12 +9,9 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.ChTypeToComplaint;
 import com.tiptech.tipqadatamodel.domain.GComplaintCode;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-
-import java.util.ArrayList;
-import java.util.List;
 import org.hibernate.Criteria;
-import org.hibernate.SessionFactory;
 import org.hibernate.Session;
+import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
 import org.hibernate.criterion.Order;
@@ -24,6 +21,9 @@ import org.hibernate.criterion.Subqueries;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -42,9 +42,10 @@ public class GComplaintCodeDAO extends BaseDAO {
         Criteria cr = session.createCriteria(GComplaintCode.class);
         cr.add(Restrictions.eq("complaintCode", value));
         cr.add(Restrictions.in("businessUnit", businessUnitList));
-
-        GComplaintCode complaintCodes = (GComplaintCode) cr.uniqueResult();   
-        return complaintCodes;        
+        cr.add(Restrictions.eq("RStatus", "A"));
+        
+        GComplaintCode complaintCode = (GComplaintCode) cr.uniqueResult();
+        return complaintCode;
     }
 
     public GComplaintCode getActiveComplaintCode (String value, List<String> businessUnitList){

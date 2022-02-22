@@ -1,9 +1,8 @@
-// LINT_TAG 2F00019BE1A8A5D101251ED2D71B10B1988EE9A96644788EDD095849F06FD1D
+// LINT_TAG 3F9D1E15E44A7EA70A486BFCF09093BC2EA60EEF34BCD748874DAA26076CA40D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GBinLocationCodes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -12,6 +11,8 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 /**
  *
@@ -29,9 +30,20 @@ public class GBinLocationCodesDAO extends BaseDAO{
         Criteria cr = session.createCriteria(GBinLocationCodes.class);
         cr.add(Restrictions.eq("binLocationCode", value));
         cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        
+        GBinLocationCodes binLocationCode = (GBinLocationCodes) cr.uniqueResult();
+        return binLocationCode;
+    }
+    
+    public GBinLocationCodes getBinLocation(String binLocation, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GBinLocationCodes.class);
+        cr.add(Restrictions.eq("binLocationCode", binLocation));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
 
-        GBinLocationCodes gBinLocationCodes = (GBinLocationCodes) cr.uniqueResult();   
-        return gBinLocationCodes;        
+        GBinLocationCodes gBinLocationCode = (GBinLocationCodes) cr.uniqueResult();
+        return gBinLocationCode;
     }
     
     public List<GBinLocationCodes> getBinLocationCodes(String binLocationCode, String binLocationCodeDesc, String RStatus, List<String> businessUnitList){

@@ -1,4 +1,4 @@
-// LINT_TAG 5D50F89BC2F7EF2FAE9BF39272D3B06217326B09741EF12C446BCF484B113408
+// LINT_TAG F4A2ECC58DB17178477F3B12F802E7D8E450825CA2CF5EC139E2B522B4002461
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.domain.TmJobCode;
 public class JobTypeUpdateRequestDTO extends BaseRequestDTO{
     private TmJobCode jobTypeRecord;
     private Boolean isNew;
+    private boolean reactivating;
 
     public TmJobCode getJobTypeRecord() {
         return jobTypeRecord;
@@ -30,5 +31,13 @@ public class JobTypeUpdateRequestDTO extends BaseRequestDTO{
 
     public void setIsNew(Boolean isNew) {
         this.isNew = isNew;
+    }
+
+    public boolean isReactivating() {
+        return reactivating;
+    }
+
+    public void setReactivating(boolean reactivating) {
+        this.reactivating = reactivating;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 944708111504F9C75DE510D180E93FA8DB2D153316880569227871A4CA765E5B
+// LINT_TAG 33AE26816ED40EB79B9F578215B5377D3D3261CC263B06DC251FA54E96028E77
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,7 +9,6 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GWorkCenter;
 import com.tiptech.tipqadatamodel.dto.FindFormWorkCenterRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
@@ -17,6 +16,8 @@ import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 /**
  *
@@ -70,12 +71,12 @@ public class WorkCenterDAO extends BaseDAO {
         return response;
     }
     
-    public GWorkCenter getWorkCenterRecord(String workCenter, List<String> businessUnits) {
+    public GWorkCenter getWorkCenterRecord(String workCenter, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         
         Criteria cr = session.createCriteria(GWorkCenter.class);
         cr.add(Restrictions.eq("workCenter", workCenter));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
         
         return (GWorkCenter) cr.uniqueResult();
     }

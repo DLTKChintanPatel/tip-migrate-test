@@ -1,4 +1,4 @@
-// LINT_TAG 15567E659B43082D7DBD2336367B054290C25D5DC999B3B9CC7EE765B552615C
+// LINT_TAG F97E738E44417C41642A24A4B60393DA7DE51EF233DDD4132ABD57721E0ED7D0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -51,9 +51,11 @@ import com.tiptech.tipqadatamodel.dto.TrainingTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TrainingTypeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TrainingTypeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
-import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.TmSetupUpdateRequestDTO;
+import com.tiptech.tipqaservices.util.CodeMaintenanceUtilService;
+import com.tiptech.tipqadatamodel.util.CodeMaintenanceUtilDAO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -86,6 +88,12 @@ public class TmCodeMaintService {
     
     @Autowired 
     private TmCodeMaintDAO tmCodeMaintDAO;
+
+    @Autowired
+    private CodeMaintenanceUtilService codeMaintenanceUtilService;
+
+    @Autowired
+    private CodeMaintenanceUtilDAO codeMaintenanceUtilDAO;
     
     public JobTypeListResponseDTO getJobTypeList(JobTypeListRequestDTO request) throws Exception {
         JobTypeListResponseDTO response = new JobTypeListResponseDTO();
@@ -101,23 +109,31 @@ public class TmCodeMaintService {
 
     public JobTypeUpdateResponseDTO updateSaveJobType(JobTypeUpdateRequestDTO request) throws Exception {
         JobTypeUpdateResponseDTO response = new JobTypeUpdateResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        TmJobCode jobCode = tmCodeMaintDAO.getJobTypeCode(request.getJobTypeRecord().getJobCode(), businessUnits);
-        if (jobCode != null && request.getIsNew() == true) {
-            response.setMessage("DUPLICATE_JOB_TYPE");
-        } else {
-            if(request.getIsNew() == true){
-                request.getJobTypeRecord().setRStatus("A");
+        if (request.getIsNew() || request.isReactivating()) {
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
+                    TmJobCode.class, 
+                    "jobCode",
+                    request.getJobTypeRecord().getJobCode(), 
+                    request.getBusinessUnit(),
+                    request.getIsNew(),
+                    request.isReactivating()
+            );
+            if (!StringHelper.isNullorEmpty(duplicateMessage)) {
+                response.setMessage(duplicateMessage);
+                return response;
             }
-            request.getJobTypeRecord().setDateRevised(dateUtils.getCurrentUTCDate());
-            request.getJobTypeRecord().setRevisedBy(userInfo.getLoginId());
-            tmCodeMaintDAO.saveOrUpdate(request.getJobTypeRecord());
-            response.setJobTypeRecord(tmCodeMaintDAO.getJobTypeCode(request.getJobTypeRecord().getJobCode(), businessUnits));
         }
-
+        
+        if(request.getIsNew()){
+            request.getJobTypeRecord().setRStatus("A");
+        }
+        request.getJobTypeRecord().setDateRevised(dateUtils.getCurrentUTCDate());
+        request.getJobTypeRecord().setRevisedBy(userInfo.getLoginId());
+        tmCodeMaintDAO.saveOrUpdate(request.getJobTypeRecord());
+        response.setJobTypeRecord(codeMaintenanceUtilDAO.querySingleCode(TmJobCode.class, "jobCode", request.getJobTypeRecord().getJobCode(), request.getBusinessUnit()));
         return response;
     }
-
+    
     public PersonnelClassListResponseDTO getPersonnelClassList(PersonnelClassListRequestDTO request) throws Exception {
         PersonnelClassListResponseDTO response = new PersonnelClassListResponseDTO();
         List<String> businessUnits;
@@ -132,24 +148,28 @@ public class TmCodeMaintService {
 
     public PersonnelClassUpdateResponseDTO updateSavePersonnelClass(PersonnelClassUpdateRequestDTO request) throws Exception {
         PersonnelClassUpdateResponseDTO response = new PersonnelClassUpdateResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        List<TmPersonnelClass> personnelClassList = tmCodeMaintDAO.getDuplicatePersonnelClass(request.getPersonnelClassRecord().getPersonnelClass(), businessUnits);
-        if (!personnelClassList.isEmpty() && request.getIsNew() == true) {
-            if ("I".equals(personnelClassList.get(0).getRStatus())) {
-                response.setMessage("INACTIVE_PERSONNEL_CLASS");
-            } else {
-                response.setMessage("DUPLICATE_PERSONNEL_CLASS");
+        if (request.getIsNew() || request.isReactivating()) {
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
+                    TmPersonnelClass.class,
+                    "personnelClass",
+                    request.getPersonnelClassRecord().getPersonnelClass(),
+                    request.getBusinessUnit(),
+                    request.getIsNew(),
+                    request.isReactivating()
+            );
+            if (!StringHelper.isNullorEmpty(duplicateMessage)) {
+                response.setMessage(duplicateMessage);
+                return response;
             }
-        } else {
-            if(request.getIsNew() == true){
-                request.getPersonnelClassRecord().setRStatus("A");
-            }
-            request.getPersonnelClassRecord().setRevisedBy(userInfo.getLoginId());
-            request.getPersonnelClassRecord().setDateRevised(dateUtils.getCurrentUTCDate());
-            tmCodeMaintDAO.saveOrUpdate(request.getPersonnelClassRecord());
-            response.setPersonnelClassRecord(tmCodeMaintDAO.getDuplicatePersonnelClassList(request.getPersonnelClassRecord().getPersonnelClass(), businessUnits).get(0));
         }
-
+        
+        if(request.getIsNew() == true){
+            request.getPersonnelClassRecord().setRStatus("A");
+        }
+        request.getPersonnelClassRecord().setRevisedBy(userInfo.getLoginId());
+        request.getPersonnelClassRecord().setDateRevised(dateUtils.getCurrentUTCDate());
+        tmCodeMaintDAO.saveOrUpdate(request.getPersonnelClassRecord());
+        response.setPersonnelClassRecord(codeMaintenanceUtilDAO.querySingleCode(TmPersonnelClass.class, "personnelClass", request.getPersonnelClassRecord().getPersonnelClass(), request.getBusinessUnit()));
         return response;
     }
     
@@ -167,20 +187,28 @@ public class TmCodeMaintService {
     
     public PersonnelTypeUpdateResponseDTO updateSavePersonnelType(PersonnelTypeUpdateRequestDTO request) throws Exception {
         PersonnelTypeUpdateResponseDTO response = new PersonnelTypeUpdateResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        TmPersonnelType personnelType = tmCodeMaintDAO.getPersonnelType(request.getPersonnelType().getPersonnelType(), businessUnits);
-        if (personnelType != null && request.isIsNew()== true) {
-            response.setMessage("DUPLICATE_PERSONNEL_TYPE");
-        } else {
-            if(request.isIsNew() == true){
-                request.getPersonnelType().setRStatus("A");
+        if (request.isIsNew() || request.isReactivating()) {
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
+                    TmPersonnelType.class,
+                    "personnelType",
+                    request.getPersonnelType().getPersonnelType(),
+                    request.getBusinessUnit(),
+                    request.isIsNew(),
+                    request.isReactivating()
+            );
+            if (!StringHelper.isNullorEmpty(duplicateMessage)) {
+                response.setMessage(duplicateMessage);
+                return response;
             }
-            request.getPersonnelType().setRevisedBy(userInfo.getLoginId());
-            request.getPersonnelType().setDateRevised(dateUtils.getCurrentUTCDate());
-            tmCodeMaintDAO.saveOrUpdate(request.getPersonnelType());
-            response.setPersonnelType(tmCodeMaintDAO.getPersonnelType(request.getPersonnelType().getPersonnelType(), businessUnits));
         }
-
+        
+        if(request.isIsNew() == true){
+            request.getPersonnelType().setRStatus("A");
+        }
+        request.getPersonnelType().setRevisedBy(userInfo.getLoginId());
+        request.getPersonnelType().setDateRevised(dateUtils.getCurrentUTCDate());
+        tmCodeMaintDAO.saveOrUpdate(request.getPersonnelType());
+        response.setPersonnelType(codeMaintenanceUtilDAO.querySingleCode(TmPersonnelType.class, "personnelType", request.getPersonnelType().getPersonnelType(), request.getBusinessUnit()));
         return response;
     }
     
@@ -198,20 +226,28 @@ public class TmCodeMaintService {
     
     public SkillClassificationUpdateResponseDTO updateSaveSkillClassification(SkillClassificationUpdateRequestDTO request) throws Exception {
         SkillClassificationUpdateResponseDTO response = new SkillClassificationUpdateResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        GInspSkillClass skillClass = tmCodeMaintDAO.getSkillClassification(request.getSkillClassificationRecord().getSkillClass(), businessUnits);
-        if (skillClass != null && request.isIsNew()== true) {
-            response.setMessage("DUPLICATE_SKILL_CLASSIFICATION");
-        } else {
-            if(request.isIsNew()== true){
-                request.getSkillClassificationRecord().setRStatus("A");
+        if (request.isIsNew() || request.isReactivating()) {
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
+                    GInspSkillClass.class,
+                    "skillClass",
+                    request.getSkillClassificationRecord().getSkillClass(),
+                    request.getBusinessUnit(),
+                    request.isIsNew(),
+                    request.isReactivating()
+            );
+            if (!StringHelper.isNullorEmpty(duplicateMessage)) {
+                response.setMessage(duplicateMessage);
+                return response;
             }
-            request.getSkillClassificationRecord().setRevisedBy(userInfo.getLoginId());
-            request.getSkillClassificationRecord().setDateRevised(dateUtils.getCurrentUTCDate());
-            tmCodeMaintDAO.saveOrUpdate(request.getSkillClassificationRecord());
-            response.setSkillClassificationRecord(tmCodeMaintDAO.getSkillClassification(request.getSkillClassificationRecord().getSkillClass(), businessUnits));
         }
-
+        
+        if(request.isIsNew()== true){
+            request.getSkillClassificationRecord().setRStatus("A");
+        }
+        request.getSkillClassificationRecord().setRevisedBy(userInfo.getLoginId());
+        request.getSkillClassificationRecord().setDateRevised(dateUtils.getCurrentUTCDate());
+        tmCodeMaintDAO.saveOrUpdate(request.getSkillClassificationRecord());
+        response.setSkillClassificationRecord(codeMaintenanceUtilDAO.querySingleCode(GInspSkillClass.class, "skillClass", request.getSkillClassificationRecord().getSkillClass(), request.getBusinessUnit()));
         return response;
     }
     
@@ -229,20 +265,28 @@ public class TmCodeMaintService {
     
     public SurveyFollowUpUpdateResponseDTO updateSaveSurveyFollowUp(SurveyFollowUpUpdateRequestDTO request) throws Exception {
         SurveyFollowUpUpdateResponseDTO response = new SurveyFollowUpUpdateResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        TmSurveyFreq surveyFollowUp = tmCodeMaintDAO.getSurveyFollowUp(request.getSurveyFollowUpRecord().getSurveyFreq(), businessUnits);
-        if (surveyFollowUp != null && request.isIsNew()== true) {
-            response.setMessage("DUPLICATE_FOLLOW_UP_FREQUENCY");
-        } else {
-            if(request.isIsNew()== true){
-                request.getSurveyFollowUpRecord().setRStatus("A");
+        if (request.isIsNew() || request.isReactivating()) {
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
+                    TmSurveyFreq.class,
+                    "surveyFreq",
+                    request.getSurveyFollowUpRecord().getSurveyFreq(),
+                    request.getBusinessUnit(),
+                    request.isIsNew(),
+                    request.isReactivating()
+            );
+            if (!StringHelper.isNullorEmpty(duplicateMessage)) {
+                response.setMessage(duplicateMessage);
+                return response;
             }
-            request.getSurveyFollowUpRecord().setDateRevised(dateUtils.getCurrentUTCDate());
-            request.getSurveyFollowUpRecord().setRevisedBy(userInfo.getLoginId());
-            tmCodeMaintDAO.saveOrUpdate(request.getSurveyFollowUpRecord());
-            response.setSurveyFollowUpRecord(tmCodeMaintDAO.getSurveyFollowUp(request.getSurveyFollowUpRecord().getSurveyFreq(), businessUnits));
         }
-
+        
+        if(request.isIsNew()== true){
+            request.getSurveyFollowUpRecord().setRStatus("A");
+        }
+        request.getSurveyFollowUpRecord().setDateRevised(dateUtils.getCurrentUTCDate());
+        request.getSurveyFollowUpRecord().setRevisedBy(userInfo.getLoginId());
+        tmCodeMaintDAO.saveOrUpdate(request.getSurveyFollowUpRecord());
+        response.setSurveyFollowUpRecord(codeMaintenanceUtilDAO.querySingleCode(TmSurveyFreq.class, "surveyFreq", request.getSurveyFollowUpRecord().getSurveyFreq(), request.getBusinessUnit()));
         return response;
     }
     
@@ -260,20 +304,28 @@ public class TmCodeMaintService {
     
     public TrainingMethodUpdateResponseDTO updateSaveTrainingMethod(TrainingMethodUpdateRequestDTO request) throws Exception {
         TrainingMethodUpdateResponseDTO response = new TrainingMethodUpdateResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        List<TmTrainingMethod> trainingMethodList = tmCodeMaintDAO.getTrainingMethodList(request.getTrainingMethodRecord().getTrainingMethod(), null, null, businessUnits);
-        if (!ListUtils.isListNullOrEmpty(trainingMethodList) && request.isIsNew()) {
-            response.setMessage("DUPLICATE_TRAINING_METHOD");
-        } else {
-            if(request.isIsNew()){
-                request.getTrainingMethodRecord().setRStatus("A");
+        if (request.isIsNew() || request.isReactivating()) {
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
+                    TmTrainingMethod.class,
+                    "trainingMethod",
+                    request.getTrainingMethodRecord().getTrainingMethod(),
+                    request.getBusinessUnit(),
+                    request.isIsNew(),
+                    request.isReactivating()
+            );
+            if (!StringHelper.isNullorEmpty(duplicateMessage)) {
+                response.setMessage(duplicateMessage);
+                return response;
             }
-            request.getTrainingMethodRecord().setDateRevised(dateUtils.getCurrentUTCDate());
-            request.getTrainingMethodRecord().setRevisedBy(userInfo.getLoginId());
-            tmCodeMaintDAO.saveOrUpdate(request.getTrainingMethodRecord());
-            response.setTrainingMethodRecord(tmCodeMaintDAO.getTrainingMethod(request.getTrainingMethodRecord().getTrainingMethod(), businessUnits));
         }
-
+        
+        if(request.isIsNew()){
+            request.getTrainingMethodRecord().setRStatus("A");
+        }
+        request.getTrainingMethodRecord().setDateRevised(dateUtils.getCurrentUTCDate());
+        request.getTrainingMethodRecord().setRevisedBy(userInfo.getLoginId());
+        tmCodeMaintDAO.saveOrUpdate(request.getTrainingMethodRecord());
+        response.setTrainingMethodRecord(codeMaintenanceUtilDAO.querySingleCode(TmTrainingMethod.class, "trainingMethod", request.getTrainingMethodRecord().getTrainingMethod(), request.getBusinessUnit()));
         return response;
     }
     
@@ -291,20 +343,28 @@ public class TmCodeMaintService {
     
     public RoomSetupUpdateResponseDTO updateSaveRoomSetup(RoomSetupUpdateRequestDTO request) throws Exception {
         RoomSetupUpdateResponseDTO response = new RoomSetupUpdateResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        List<TmRoomSetup> roomSetupList = tmCodeMaintDAO.getRoomSetupList(request.getRoomSetupRecord().getRoomSetup(), null, null, businessUnits);
-        if (!ListUtils.isListNullOrEmpty(roomSetupList) && request.isIsNew()) {
-            response.setMessage("DUPLICATE_ROOM_SETUP");
-        } else {
-            if(request.isIsNew()){
-                request.getRoomSetupRecord().setRStatus("A");
+        if (request.isIsNew() || request.isReactivating()) {
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
+                    TmRoomSetup.class,
+                    "roomSetup",
+                    request.getRoomSetupRecord().getRoomSetup(),
+                    request.getBusinessUnit(),
+                    request.isIsNew(),
+                    request.isReactivating()
+            );
+            if (!StringHelper.isNullorEmpty(duplicateMessage)) {
+                response.setMessage(duplicateMessage);
+                return response;
             }
-            request.getRoomSetupRecord().setDateRevised(dateUtils.getCurrentUTCDate());
-            request.getRoomSetupRecord().setRevisedBy(userInfo.getLoginId());
-            tmCodeMaintDAO.saveOrUpdate(request.getRoomSetupRecord());
-            response.setRoomSetupRecord(tmCodeMaintDAO.getRoomSetup(request.getRoomSetupRecord().getRoomSetup(), businessUnits));
         }
-
+        
+        if(request.isIsNew()){
+            request.getRoomSetupRecord().setRStatus("A");
+        }
+        request.getRoomSetupRecord().setDateRevised(dateUtils.getCurrentUTCDate());
+        request.getRoomSetupRecord().setRevisedBy(userInfo.getLoginId());
+        tmCodeMaintDAO.saveOrUpdate(request.getRoomSetupRecord());
+        response.setRoomSetupRecord(codeMaintenanceUtilDAO.querySingleCode(TmRoomSetup.class, "roomSetup", request.getRoomSetupRecord().getRoomSetup(), request.getBusinessUnit()));
         return response;
     }
     
@@ -322,20 +382,28 @@ public class TmCodeMaintService {
     
     public TrainingTypeUpdateResponseDTO updateSaveTrainingType(TrainingTypeUpdateRequestDTO request) throws Exception {
         TrainingTypeUpdateResponseDTO response = new TrainingTypeUpdateResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        List<TmTrainingType> trainingTypeList = tmCodeMaintDAO.getTrainingTypeList(request.getTrainingTypeRecord().getTrainingType(), null, null, businessUnits);
-        if (!ListUtils.isListNullOrEmpty(trainingTypeList) && request.isIsNew()) {
-            response.setMessage("DUPLICATE_TRAINING_TYPE");
-        } else {
-            if(request.isIsNew()){
-                request.getTrainingTypeRecord().setRStatus("A");
+        if (request.isIsNew() || request.isReactivating()) {
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
+                    TmTrainingType.class,
+                    "trainingType",
+                    request.getTrainingTypeRecord().getTrainingType(),
+                    request.getBusinessUnit(),
+                    request.isIsNew(),
+                    request.isReactivating()
+            );
+            if (!StringHelper.isNullorEmpty(duplicateMessage)) {
+                response.setMessage(duplicateMessage);
+                return response;
             }
-            request.getTrainingTypeRecord().setDateRevised(dateUtils.getCurrentUTCDate());
-            request.getTrainingTypeRecord().setRevisedBy(userInfo.getLoginId());
-            tmCodeMaintDAO.saveOrUpdate(request.getTrainingTypeRecord());
-            response.setTrainingTypeRecord(tmCodeMaintDAO.getTrainingType(request.getTrainingTypeRecord().getTrainingType(), businessUnits));
         }
-
+        
+        if(request.isIsNew()){
+            request.getTrainingTypeRecord().setRStatus("A");
+        }
+        request.getTrainingTypeRecord().setDateRevised(dateUtils.getCurrentUTCDate());
+        request.getTrainingTypeRecord().setRevisedBy(userInfo.getLoginId());
+        tmCodeMaintDAO.saveOrUpdate(request.getTrainingTypeRecord());
+        response.setTrainingTypeRecord(codeMaintenanceUtilDAO.querySingleCode(TmTrainingType.class, "trainingType", request.getTrainingTypeRecord().getTrainingType(), request.getBusinessUnit()));
         return response;
     }
     

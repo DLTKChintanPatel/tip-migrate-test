@@ -1,20 +1,21 @@
-// LINT_TAG 42657ED30D1D53B0D3A3AB738CEBBC0365AC573696E9132995BD9758A482A45D
+// LINT_TAG AE9BFE52082D02E0537BCE91B763909E5E809333AF86F2FA3D759F83C56AC737
 
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GPlanningType;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.util.ArrayList;
-import java.util.List;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import java.util.ArrayList;
+import java.util.List;
 
 @Repository(value = "GPlanningType")
 @Transactional
@@ -32,9 +33,9 @@ public class GPlanningTypeDAO extends BaseDAO{
         predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
         
         if(!StringHelper.isNullorEmpty(rStatus)){
-            predicates.add(builder.equal(root.get("rStatus"), rStatus));
+            predicates.add(builder.equal(root.get("RStatus"), rStatus));
         } else{
-            predicates.add(builder.equal(root.get("rStatus"), "A"));
+            predicates.add(builder.equal(root.get("RStatus"), "A"));
         }
         
         if(!StringHelper.isNullorEmpty(planningType)){
@@ -60,9 +61,9 @@ public class GPlanningTypeDAO extends BaseDAO{
         return gPlanningTypesList;
     }
     
-    public GPlanningType getGPlanningType(String planningType, List<String> businessUnitList) {
+    public GPlanningType getGPlanningType(String planningType, String businessUnit) {
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "planningType", planningType));
         GPlanningType gPlanningType = querySingle(GPlanningType.class, conditions);
         return gPlanningType;

@@ -1,4 +1,4 @@
-// LINT_TAG 8AFB1B3BAE39A4ECACE6AE31B2FB70EA5AA08D2DED79E6D2C0452AC8222C6C2F
+// LINT_TAG BC612696316710C06ED60CDB00AB8B4C7897ABFBC8C5C657C53A31263367749B
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.ChEnvironment;
@@ -8,6 +8,7 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 public class EnvironmentUpdateRequestDTO extends BaseRequestDTO{
     private ChEnvironment environment;
     private boolean isNew;
+    private boolean isReactivating;
 
     public void setEnvironment(ChEnvironment environment) {
         this.environment = environment;
@@ -24,4 +25,8 @@ public class EnvironmentUpdateRequestDTO extends BaseRequestDTO{
     public boolean isIsNew() {
         return isNew;
     }
+
+    public boolean isIsReactivating() { return isReactivating;}
+
+    public void setIsReactivating(boolean reactivating) { isReactivating = reactivating;}
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 93919B8264385D3A5636F3BE507F2A381C2FB9B5A9EA3D40BCD71CD9E6F48823
+// LINT_TAG 9029283D6FDCC2291C28A0A847D21DF760F00E96680DA7DEB0919C80E4D18385
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -76,12 +76,12 @@ public class GtToolCriticalityDAO extends BaseDAO {
 
     }
 
-    public GtToolCriticality getAssetCriticalityCode(String toolCriticalityCode,String rstatus, List<String> businessUnits) {
+    public GtToolCriticality getAssetCriticalityCode(String toolCriticalityCode, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtToolCriticality.class);
         cr.add(Restrictions.eq("toolCriticalityCode", toolCriticalityCode));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.in("RStatus", rstatus));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        
         GtToolCriticality response = (GtToolCriticality) cr.uniqueResult();
         return response;
     }

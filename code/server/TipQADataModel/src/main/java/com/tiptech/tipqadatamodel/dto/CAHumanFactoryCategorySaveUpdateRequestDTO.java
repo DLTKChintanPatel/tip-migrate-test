@@ -1,3 +1,4 @@
+// LINT_TAG 105F206007AD0C5E9749E90B25A48329D3327F19B560B880F8E50A5F5B073D23
 
 package com.tiptech.tipqadatamodel.dto;
 
@@ -15,6 +16,8 @@ public class CAHumanFactoryCategorySaveUpdateRequestDTO extends BaseRequestDTO{
     @JsonProperty("RStatus")
     private String RStatus;
     private String businessUnit;
+    private boolean newRecord;
+    private boolean reactivating;
 
     public long getCaHumanFactorCategoryPk() {
         return caHumanFactorCategoryPk;
@@ -54,5 +57,21 @@ public class CAHumanFactoryCategorySaveUpdateRequestDTO extends BaseRequestDTO{
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public boolean isNewRecord() {
+        return newRecord;
+    }
+
+    public void setNewRecord(boolean newRecord) {
+        this.newRecord = newRecord;
+    }
+
+    public boolean isReactivating() {
+        return reactivating;
+    }
+
+    public void setReactivating(boolean reactivating) {
+        this.reactivating = reactivating;
     }
 }

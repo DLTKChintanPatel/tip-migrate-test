@@ -1,4 +1,4 @@
-// LINT_TAG 585B42356BCB0AD2BB1451B2F36EBD9854D4E28BB9EA1C553A551BD1B1D385E1
+// LINT_TAG 8342392374A0B112F1625555269D7E8657F77BC28A69F29702F9C72A37AA7BD3
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -57,6 +57,7 @@ import com.tiptech.tipqadatamodel.dto.RskVoidDataResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RskVoidRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveRskEscalationDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
+import com.tiptech.tipqadatamodel.util.CodeMaintenanceUtilDAO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
@@ -92,6 +93,7 @@ import com.tiptech.tipqaservices.dto.RskTaskPlanListRequestDTO;
 import com.tiptech.tipqaservices.dto.RskTaskPlanListResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTaskPlanSaveRequestDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
+import com.tiptech.tipqaservices.util.CodeMaintenanceUtilService;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import net.sf.jasperreports.engine.JasperFillManager;
@@ -219,6 +221,12 @@ public class RiskManagementService extends BaseDAO {
 
     @Autowired
     private CorrectiveActionDAO correctiveActionDAO;
+
+    @Autowired
+    private CodeMaintenanceUtilService codeMaintenanceUtilService;
+
+    @Autowired
+    private CodeMaintenanceUtilDAO codeMaintenanceUtilDAO;
 
     @Autowired
     private UtilService utilService;
@@ -1557,33 +1565,44 @@ public class RiskManagementService extends BaseDAO {
         return response;
     }
 
-    public PotentialAreasOfImpactSaveUpdateResponseDTO saveUpdateRskPotentialAreasOfImpactRecord(PotentialAreasOfImpactSaveUpdateRequestDTO request) {
+    public PotentialAreasOfImpactSaveUpdateResponseDTO saveUpdateRskPotentialAreasOfImpactRecord(PotentialAreasOfImpactSaveUpdateRequestDTO request) throws Exception {
         PotentialAreasOfImpactSaveUpdateResponseDTO response = new PotentialAreasOfImpactSaveUpdateResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        RskPotAreaOfImpact rskPotAreaOfImpact = riskManagementDAO.getPotentialAreasOfImpact(request.getRskPotAreaOfImpact().getPotAreaOfImpactName(), businessUnitList);
-        if (request.getRskPotAreaOfImpact().getRskPotAreaOfImpactPk() == 0) {
-            if (!isNull(rskPotAreaOfImpact)) {
-                response.setMessage("DUPLICATE");
+
+        RskPotAreaOfImpact rskPotAreaOfImpact = null;
+        boolean newCode = request.getRskPotAreaOfImpact().getRskPotAreaOfImpactPk() == 0;
+        if (request.getRskPotAreaOfImpact().getRskPotAreaOfImpactPk() > 0) {
+            rskPotAreaOfImpact = riskManagementDAO.getPotentialAreasOfImpact(request.getRskPotAreaOfImpact().getRskPotAreaOfImpactPk());
+            if(rskPotAreaOfImpact == null) {
+                response.setMessage("RECORD_NOT_FOUND");
                 return response;
             } else {
-                rskPotAreaOfImpact = request.getRskPotAreaOfImpact();
-            }
-        } else {
-            if (!isNull(rskPotAreaOfImpact)) {
-                if (rskPotAreaOfImpact.getRskPotAreaOfImpactPk() != request.getRskPotAreaOfImpact().getRskPotAreaOfImpactPk()) {
-                    response.setMessage("DUPLICATE");
-                    return response;
-                } else {
-                    copyProperties(request.getRskPotAreaOfImpact(), rskPotAreaOfImpact, new String[]{ "rskPotAreaOfImpactPk" });
+                if (!rskPotAreaOfImpact.getPotAreaOfImpactName().equals(request.getRskPotAreaOfImpact().getPotAreaOfImpactName())) {
+                    newCode = true;
                 }
-            } else {
-                rskPotAreaOfImpact = request.getRskPotAreaOfImpact();
             }
         }
+
+        if (newCode || request.isReactivate()) {
+            String duplicateCodeFoundMessage = codeMaintenanceUtilService.isDuplicateCodeFound(RskPotAreaOfImpact.class,
+                    "potAreaOfImpactName", request.getRskPotAreaOfImpact().getPotAreaOfImpactName(),
+                    request.getBusinessUnit(), newCode, request.isReactivate());
+            if (!isNullorEmpty(duplicateCodeFoundMessage)) {
+                response.setMessage(duplicateCodeFoundMessage);
+                return response;
+            }
+        }
+
+        if (request.getRskPotAreaOfImpact().getRskPotAreaOfImpactPk() > 0 && !isNull(rskPotAreaOfImpact)) {
+            copyProperties(request.getRskPotAreaOfImpact(), rskPotAreaOfImpact, new String[]{ "rskPotAreaOfImpactPk" });
+        } else {
+            rskPotAreaOfImpact = request.getRskPotAreaOfImpact();
+        }
+        
         rskPotAreaOfImpact.setDateRevised(dateUtils.getCurrentUTCDate());
         rskPotAreaOfImpact.setRevisedBy(userInfo.getLoginId());
         riskManagementDAO.saveOrUpdate(rskPotAreaOfImpact);
-        response.setRskPotAreaOfImpact(riskManagementDAO.getPotentialAreasOfImpact(rskPotAreaOfImpact.getPotAreaOfImpactName(), businessUnitList));
+        response.setRskPotAreaOfImpact(codeMaintenanceUtilDAO.querySingleCode(RskPotAreaOfImpact.class, 
+                "potAreaOfImpactName", rskPotAreaOfImpact.getPotAreaOfImpactName(), request.getBusinessUnit()));
         return response;
     }
 

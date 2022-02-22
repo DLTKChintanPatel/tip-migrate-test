@@ -1,4 +1,4 @@
-// LINT_TAG 6C136350D8089740D10315E62B400645B2DE0BB92A64E58B3D883C39DF1131A
+// LINT_TAG 75D055142AD2C120848F5D8951902E02AC41126A86F44770F077C490434F0924
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,7 +8,6 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDesignAuthority;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -18,6 +17,8 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 /**
  *
@@ -89,13 +90,13 @@ public class DesignAuthorityDAO {
         }
     }
     
-    public GDesignAuthority getDesignAuthorityCode (String value, List<String> businessUnitList){
+    public GDesignAuthority getDesignAuthorityCode(String value, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GDesignAuthority.class);
         cr.add(Restrictions.eq("designAuthority", value));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
 
-        GDesignAuthority gBinLocationCodes = (GDesignAuthority) cr.uniqueResult();   
-        return gBinLocationCodes;        
+        GDesignAuthority gDesignAuthority = (GDesignAuthority) cr.uniqueResult();   
+        return gDesignAuthority;        
     }
 }

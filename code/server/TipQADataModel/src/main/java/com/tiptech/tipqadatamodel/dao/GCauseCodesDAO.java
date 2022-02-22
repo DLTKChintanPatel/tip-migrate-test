@@ -1,4 +1,4 @@
-// LINT_TAG 6B6D4DA235DF8484A2C1B84BB9A176FE6F7308160D0A53D82E6FCAB5CA1A51E7
+// LINT_TAG 48BF9A4E62BD0E2B809DD14600B5644D51AFA3CFE8D68EFA01C1DD859CC9F8BE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,9 +11,6 @@ import com.tiptech.tipqadatamodel.domain.ChTypeToCause;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.NcTypeCcCdRel;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-
-import java.util.ArrayList;
-import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -26,6 +23,9 @@ import org.hibernate.criterion.Subqueries;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -97,8 +97,10 @@ public class GCauseCodesDAO extends BaseDAO {
         Criteria cr = session.createCriteria(GCauseCodes.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         cr.add(Restrictions.eq("causeCode", causeCode));
-        GCauseCodes response = (GCauseCodes) cr.uniqueResult();   
-        return response;
+        cr.add(Restrictions.eq("RStatus", "A"));
+        
+        GCauseCodes result = (GCauseCodes) cr.uniqueResult();
+        return result;
     }
 
     public GCauseCodes getCauseCodeByModuleName(String causeCode, List<String> businessUnitList, String moduleType){
