@@ -5,7 +5,7 @@
         </div>
         <div class="col-sm-3">
             <span ng-if="!vm.domain.viewOnly && vm.domain.currentSelectedRecord.rstatus == 'I'">
-                <button class="btn btn-primary btn-md" type="button" ng-click="vm.reactivate()">{{vm.vari[0].REACTIVATE}}</button>
+                <button class="btn btn-primary btn-md" type="button" ng-disabled="vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit" ng-click="vm.reactivate()">{{vm.vari[0].REACTIVATE}}</button>
             </span>
         </div>
         <div class="col-md-5 col-sm-6">

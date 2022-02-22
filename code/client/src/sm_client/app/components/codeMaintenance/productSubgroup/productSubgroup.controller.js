@@ -1,4 +1,4 @@
-// LINT_TAG C85C1112619C06748096A9DDD387BBC6B244F4FCA050E772DF06F628C2F98B1C
+// LINT_TAG 5BE30DE3831C1155925F87A59B45226AA921206523C9E42EEB7AD420E7F969C8
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -53,14 +53,18 @@ class ProductSubgroupController extends CodeMaintenanceController {
         let params = {
             "isNew":                 this.domain.newRecord,
             "productSubgroupRecord": record,
-            "businessUnit":          this.userData.businessUnit
+            "businessUnit":          this.userData.businessUnit,
+            "isReactivating":        false
         };
 
         this.dataService.saveUpdateProductSubgroup( params )
             .then( data => {
                 $log.info( 'productSubgroup: ', data );
                 if ( data.data.message ) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    //DUPLICATE_RECORD_IN_OTHER_BU
+                    let warningMessage = this.getVariMessage(data.data.message);
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].PRODUCT_SUBGROUP);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let productSubgroupRecord = data.data.productSubgroupRecord;
                     if (this.domain.newRecord) {
@@ -114,7 +118,8 @@ class ProductSubgroupController extends CodeMaintenanceController {
         let params = {
             "isNew":                 false,
             "productSubgroupRecord": this.domain.currentSelectedRecord,
-            "businessUnit":          this.userData.businessUnit
+            "businessUnit":          this.userData.businessUnit,
+            "isReactivating":        false
         };
         params.productSubgroupRecord.rstatus = "I";
 
@@ -122,7 +127,10 @@ class ProductSubgroupController extends CodeMaintenanceController {
             .then( data => {
                 $log.info( 'productSubgroup: ', data );
                 if ( data.data.message ) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    //DUPLICATE_RECORD_IN_OTHER_BU
+                    let warningMessage = this.getVariMessage(data.data.message);
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].PRODUCT_SUBGROUP);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.removeFromGrid();
                 }
@@ -138,7 +146,8 @@ class ProductSubgroupController extends CodeMaintenanceController {
                     let params = {
                         "isNew":                 false,
                         "productSubgroupRecord": this.domain.currentSelectedRecord,
-                        "businessUnit":          this.userData.businessUnit
+                        "businessUnit":          this.userData.businessUnit,
+                        "isReactivating":        true
                     };
                     params.productSubgroupRecord.rstatus = "A";
 
@@ -146,7 +155,11 @@ class ProductSubgroupController extends CodeMaintenanceController {
                         .then( data => {
                             $log.info( 'productSubgroup: ', data );
                             if ( data.data.message ) {
-                                this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                                this.domain.currentSelectedRecord.rstatus = "I";
+                                //DUPLICATE_RECORD_IN_OTHER_BU
+                                let warningMessage = this.getVariMessage(data.data.message);
+                                warningMessage = warningMessage.replace("%1%", this.vari[0].PRODUCT_SUBGROUP);
+                                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                             } else {
                                 this.removeFromGrid();
                             }

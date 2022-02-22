@@ -1,4 +1,4 @@
-// LINT_TAG F5EA39471AA799751CE40549F5D664B7EEEE16782E4BB8ACAF27CA2FA7310EA4
+// LINT_TAG 8E3793CFECEB6C9DFEA2DCC0D64E6B2F2E26F39FDAB1B81112F3DF1FB15A1A9B
 'use strict';
 import $log from 'hlog';
 import ActionController from '../action.controller';
@@ -80,13 +80,10 @@ class ActionFormViewController extends ActionController {
         this.actionFormViewService.saveOrUpdateActionCode(params).then(data => {
             if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                if (data.message === 'DUPLICATE_ACTION_CODE') {
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                        $('#actionCode').focus();
-                    });
-                } else {
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                }
+                warningMessage = warningMessage.replace("%1%", this.vari[0].ACTION);
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    $('#actionCode').focus();
+                });
             } else if (data.actionCode) {
                 this.domain.currentSelectedRecord = data.actionCode;
                 let index = this.domain.originalGridData.findIndex(item => item.actionCode == this.domain.currentSelectedRecord.actionCode);

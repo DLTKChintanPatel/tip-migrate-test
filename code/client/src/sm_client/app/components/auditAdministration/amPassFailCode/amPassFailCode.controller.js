@@ -1,4 +1,4 @@
-// LINT_TAG 271137D8ACA03C880AF3703936444EDA03518E28F3690B5CE6FAE9BDDC705AF7
+// LINT_TAG B514A9299EB545DDAD710F0883D6BC4FC84CFD1390B6036B3976281076F73DFB
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -179,11 +179,14 @@ class AmPassFailCodeController extends ComponentController {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params = angular.copy(this.domain.currentAmPfRecord);
                     params.rStatus = 'A';
+                    params.reactivate = true;
                     var self = this;
                     this.saveAmPfCode(params).then(data => {
                         $log.info("Reactivate result: ", data);
                         if (data.message) {
                             let warningMessage = self.getVariMessage(data.message);
+                            //DUPLICATE_RECORD_IN_OTHER_BU
+                            warningMessage = warningMessage.replace("%1%", this.vari[0].PASS_OR_FAIL_CODE);
                             self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
                             self.deleteCurrentRow(self);

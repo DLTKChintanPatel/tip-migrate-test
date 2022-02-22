@@ -1,4 +1,4 @@
-// LINT_TAG 18AC1DE3E001B4F87EE612EF1131A4B997E53837F76D5133B792955015F6D7F8
+// LINT_TAG 1D83D2C2507E9C558087DB054B0B98E7654E5A2767B7BF43438D8035D73871DD
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -109,7 +109,8 @@ class ActionController extends CodeMaintenanceController {
 
                     this.actionService.deleteOrReactivateActionCode(params).then(data => {
                         if (data.message) {
-                            let warningMessage = data.message;
+                            let warningMessage = this.vari[0][data.message];
+                            warningMessage = warningMessage.replace("%1%", this.vari[0].ACTION);
                             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
                             this.removeFromGrid();

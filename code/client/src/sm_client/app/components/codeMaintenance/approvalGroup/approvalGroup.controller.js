@@ -1,4 +1,4 @@
-// LINT_TAG 8772ECA20E4A72C57F00B991DC6C3F24F98B4DDC49E552B554FC2CE5B2B6796
+// LINT_TAG B70A413B62D7032BE1EBDF88A54A6D91558E7B06143E45C349677B0E55645D88
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -64,6 +64,8 @@ class ApprovalGroupController extends ComponentController {
             $log.info("updateApprovalGroup:", data);
             if (data.data.message) {
                 this.warningMessage = this.getVariMessage(data.data.message);
+                //DUPLICATE_RECORD_IN_OTHER_BU
+                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].APPROVAL_GROUP);
                 angular.element("#warningModal").modal("show");
                 deferred.reject();
             } else {
@@ -98,10 +100,13 @@ class ApprovalGroupController extends ComponentController {
         let done = false;
         let params = angular.copy(record);
         params.rstatus = newStatus;
+        params.isReactivating = newStatus == "A";
         this.dataService.updateApprovalGroup(params).then( data => {
             $log.info("updateApprovalGroup:", data);
             if (data.data.message) {
                 this.warningMessage = this.getVariMessage(data.data.message);
+                //DUPLICATE_RECORD_IN_OTHER_BU
+                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].APPROVAL_GROUP);
                 angular.element("#agWarningModal").modal("show");
             } else {
                 done = data.data.success;

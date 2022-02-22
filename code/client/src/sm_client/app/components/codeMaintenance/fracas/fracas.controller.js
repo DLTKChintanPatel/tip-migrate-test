@@ -1,4 +1,4 @@
-// LINT_TAG 6ABBC09C8EB8110B4CDA6B923B707E7F1F6AB8A72C21B0229FCACBF09268E96D
+// LINT_TAG 48242B530A2603C8ABD2BCDD4B21BD2BC9F88606F3503CCC569A2FE651271C8A
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -57,19 +57,18 @@ class FracasController extends CodeMaintenanceController {
             "businessUnit":        this.userData.businessUnit,
             "rStatus":             record.rstatus,
             "description":         record.description,
+            "reactivating":        false
         };
 
         this.dataService.saveFracasIdentifier( params )
             .then( data => {
                 $log.info( 'saveFracasIdentifier: ', data );
                 if ( data.data.message ) {
-                    if ( data.data.message == "DUPLICATE_FRACAS_IDENTIFIER" ) {
-                        this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].DUPLICATE_FRACAS_IDENTIFIER);
-                        angular.element('#warningMess').modal('show');
-                    } else {
-                        this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
-                        angular.element('#warningMess').modal('show');
-                    }
+                    //DUPLICATE_RECORD_IN_OTHER_BU
+                    let warningMessage = this.vari[0][data.data.message];
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].FRACAS_IDENTIFIER);
+                    this.segmentScope.$emit("SET_WARNING_MESS", warningMessage);
+                    angular.element('#warningMess').modal('show');
                 } else {
                     let gFracasIdentier = data.data.gFracasIdentier;
                     if (this.domain.newRecord) {
@@ -124,6 +123,7 @@ class FracasController extends CodeMaintenanceController {
             "businessUnit":        this.userData.businessUnit,
             //"rStatus":             this.domain.currentSelectedRecord.rStatus,
             "description":         this.domain.currentSelectedRecord.description,
+            "reactivating":        false
         };
         params.rStatus = "I";
 
@@ -131,7 +131,10 @@ class FracasController extends CodeMaintenanceController {
             .then( data => {
                 $log.info( 'saveFracasIdentifier: ', data );
                 if ( data.data.message ) {
-                    this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
+                    //DUPLICATE_RECORD_IN_OTHER_BU
+                    let warningMessage = this.vari[0][data.data.message];
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].FRACAS_IDENTIFIER);
+                    this.segmentScope.$emit("SET_WARNING_MESS", warningMessage);
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.removeFromGrid();
@@ -152,6 +155,7 @@ class FracasController extends CodeMaintenanceController {
                         "businessUnit":        this.userData.businessUnit,
                         //"rStatus":             this.domain.currentSelectedRecord.rStatus,
                         "description":         this.domain.currentSelectedRecord.description,
+                        "reactivating":        true
                     };
                     params.rStatus = "A";
 
@@ -159,7 +163,10 @@ class FracasController extends CodeMaintenanceController {
                         .then( data => {
                             $log.info( 'saveFracasIdentifier: ', data );
                             if ( data.data.message ) {
-                                this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
+                                //DUPLICATE_RECORD_IN_OTHER_BU
+                                let warningMessage = this.vari[0][data.data.message];
+                                warningMessage = warningMessage.replace("%1%", this.vari[0].FRACAS_IDENTIFIER);
+                                this.segmentScope.$emit("SET_WARNING_MESS", warningMessage);
                                 angular.element('#warningMess').modal('show');
                             } else {
                                 this.removeFromGrid();

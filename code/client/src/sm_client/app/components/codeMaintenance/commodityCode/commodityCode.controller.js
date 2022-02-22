@@ -1,4 +1,4 @@
-// LINT_TAG C02E49EA23423B1562520D8F8A24396588A2B4CE06CABA90776ECA12D4287989
+// LINT_TAG EEA715B0A623B5D7280C7882C65A917F07A9F4501377BD1552DBEE809186A5DD
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -55,9 +55,10 @@ class CommodityCodeController extends CodeMaintenanceController {
 
     saveData(record) {
         let params = {
-            "isNew":        this.domain.newRecord,
-            "commRecord":   record,
-            "businessUnit": this.userData.businessUnit
+            "isNew":          this.domain.newRecord,
+            "commRecord":     record,
+            "businessUnit":   this.userData.businessUnit,
+            "isReactivating": false
         };
 
         this.saveUpdateCommodityCode( params )
@@ -65,6 +66,7 @@ class CommodityCodeController extends CodeMaintenanceController {
                 $log.info( 'saveUpdateCommodityCode: ', data );
                 if ( data.message ) {
                     this.parentScope.warningMessageParent = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.parentScope.warningMessageParent = this.parentScope.warningMessageParent.replace("%1%", this.vari[0].COMMODITY_CODE);
                     angular.element('#warningMessCommodityCodeParent').modal('show');
                 } else {
                     this.domain.currentSelectedRecord = data.commRecord;
@@ -108,9 +110,10 @@ class CommodityCodeController extends CodeMaintenanceController {
 
     deleteSegment() {
         let params = {
-            "isNew":        false,
-            "commRecord":   this.domain.currentSelectedRecord,
-            "businessUnit": this.userData.businessUnit
+            "isNew":          false,
+            "commRecord":     this.domain.currentSelectedRecord,
+            "businessUnit":   this.userData.businessUnit,
+            "isReactivating": false
         };
         params.commRecord.RStatus = "I";
 
@@ -119,18 +122,20 @@ class CommodityCodeController extends CodeMaintenanceController {
                 $log.info( 'saveUpdateCommodityCode: ', data );
                 if ( data.message ) {
                     this.warningMessageParent = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.warningMessageParent = this.warningMessageParent.replace("%1%", this.vari[0].COMMODITY_CODE);
                     angular.element('#warningMessCommodityCodeParent').modal('show');
                 } else {
                     let originalGridIndex = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
                     if (originalGridIndex != -1) {
                         this.domain.originalGridData.splice(originalGridIndex, 1);
+                        this.domain.commodityCodeListGridResult.splice(originalGridIndex, 1);
                     }
                     if (this.domain.originalGridData.length > 0) {
                         if (this.domain.currentRecordIndex == 0) {
-                            this.domain.currentSelectedRecord = this.domain.commodityCodeListGridResult[this.domain.currentRecordIndex];
+                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
                         } else {
                             this.domain.currentRecordIndex--;
-                            this.domain.currentSelectedRecord = this.domain.commodityCodeListGridResult[this.domain.currentRecordIndex];
+                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
                         }
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('DELETE_DATA');
@@ -150,9 +155,10 @@ class CommodityCodeController extends CodeMaintenanceController {
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params = {
-                        "isNew":        false,
-                        "commRecord":   this.domain.currentSelectedRecord,
-                        "businessUnit": this.userData.businessUnit
+                        "isNew":          false,
+                        "commRecord":     this.domain.currentSelectedRecord,
+                        "businessUnit":   this.userData.businessUnit,
+                        "isReactivating": true
                     };
                     params.commRecord.RStatus = "A";
 
@@ -160,7 +166,9 @@ class CommodityCodeController extends CodeMaintenanceController {
                         .then( data => {
                             $log.info( 'saveUpdateCommodityCode: ', data );
                             if ( data.message ) {
+                                params.commRecord.RStatus = "I";
                                 this.warningMessageParent = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                                this.warningMessageParent = this.warningMessageParent.replace("%1%", this.vari[0].COMMODITY_CODE);
                                 angular.element('#warningMessCommodityCodeParent').modal('show');
                             } else {
                                 let originalGridIndex = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
@@ -169,10 +177,10 @@ class CommodityCodeController extends CodeMaintenanceController {
                                 }
                                 if (this.domain.originalGridData.length > 0) {
                                     if (this.domain.currentRecordIndex == 0) {
-                                        this.domain.currentSelectedRecord = this.domain.commodityCodeListGridResult[this.domain.currentRecordIndex];
+                                        this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
                                     } else {
                                         this.domain.currentRecordIndex--;
-                                        this.domain.currentSelectedRecord = this.domain.commodityCodeListGridResult[this.domain.currentRecordIndex];
+                                        this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
                                     }
                                     this.domain.saveCancel();
                                     this.segmentScope.$broadcast('DELETE_DATA');

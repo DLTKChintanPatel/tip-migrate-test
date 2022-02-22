@@ -1,4 +1,4 @@
-// LINT_TAG AB80093F0BDD0EECDD930337875CA8824BD80B159B9317D81A472B9807A628A9
+// LINT_TAG 66B0E0ED07722A306DB2B10EC917E84D2F6B9AC0D21E83AB31EF0DF2582AE865
 'use strict';
 import $log from 'hlog';
 import MDRiskAssessmentLevelController from '../mdRiskAssessmentLevel.controller';
@@ -108,10 +108,13 @@ class MDRiskAssessmentLevelFormViewController extends MDRiskAssessmentLevelContr
         let done = false;
         let params = angular.copy(record);
         params.isDeleted = false;
+        params.reactivating = false;
         return this.dataService.saveRiskAssessmentLevelData(params).then( data => {
             $log.info("saveRiskAssessmentLevelData:", data);
             if (data.data.message) {
+                //DUPLICATE_RECORD_IN_OTHER_BU
                 let warningMessage = this.getVariMessage(data.data.message);
+                warningMessage = warningMessage.replace("%1%", this.vari[0].RISK_ASSESSMENT_LEVEL);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 reject([]);
             } else {

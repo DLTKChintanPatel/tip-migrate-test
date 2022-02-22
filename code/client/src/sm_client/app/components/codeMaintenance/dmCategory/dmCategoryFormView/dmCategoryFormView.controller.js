@@ -1,4 +1,4 @@
-// LINT_TAG DAD8D010DD501A384F9D5F63AEC46E3F4C057C493F6C2AA6A3FE33324FA74BC4
+// LINT_TAG 3DE9A1CC2E9101D39C54C80E97264A9E09F0ED44E95A8621966963EA36781436
 'use strict';
 import $log from 'hlog';
 import DMCategoryController from './../dmCategory.controller';
@@ -230,8 +230,10 @@ class DMCategoryFormViewController extends DMCategoryController {
         this.dmCategoryFormViewService.updateSaveDmCategory(saveParam)
             .then(data => {
                 if (data.message) {
-                    let warningMessage = data.message;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                    let message = data.message;
+                    this.warningMessage = this.getVariMessage(message);
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].DM_CATEGORY);
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
                         .then(response => {
                             //@TODO Set Focus on code
                         });

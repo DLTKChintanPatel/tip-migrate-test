@@ -1,4 +1,4 @@
-// LINT_TAG 7AB870AF5FACE7B966CCF2EB7C2F8659E5D53C8FF1262C430CA0F0B7BFAB6149
+// LINT_TAG 4D498CB87B3124713387D9BDE933AC7371D0F69583FC8AE4AC45830BB0FAF540
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -61,7 +61,10 @@ class SurveyApprovalController extends CodeMaintenanceController {
                     data = data.data;
                     $log.info('Received: ', data);
                     if (data.message) {
-                        this.segmentScope.$emit("SET_WARNING_MESS", data.message);
+                        let message = this.getVariMessage(data.message);
+                        // DUPLICATE_RECORD_IN_OTHER_BU
+                        message = message.replace("%1%", this.vari[0].SURVEY_APPROVAL_CLASS);
+                        this.segmentScope.$emit("SET_WARNING_MESS", message);
                         angular.element('#warningMess').modal('show');
                     } else {
                         this.domain.currentSelectedRecord = data.gAppClass;
@@ -85,16 +88,11 @@ class SurveyApprovalController extends CodeMaintenanceController {
                 data = data.data;
                 $log.info('Received: ', data);
                 if (data.message) {
-                    if (data.message == "DUPLICATE_SURVEY_APPROVAL") {
-                        this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].DUPLICATE_SURVEY_APPROVAL);
-                        angular.element('#warningMess').modal('show');
-                    } else if (data.message == "INACTIVE_SURVEY_APPROVAL_CLASS_ACCESSED") {
-                        this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].INACTIVE_SURVEY_APPROVAL_CLASS_ACCESSED);
-                        angular.element('#warningMess').modal('show');
-                    } else {
-                        this.segmentScope.$emit("SET_WARNING_MESS", data.message);
-                        angular.element('#warningMess').modal('show');
-                    }
+                    let message = this.getVariMessage(data.message);
+                    // DUPLICATE_RECORD_IN_OTHER_BU
+                    message = message.replace("%1%", this.vari[0].SURVEY_APPROVAL_CLASS);
+                    this.segmentScope.$emit("SET_WARNING_MESS", message);
+                    angular.element('#warningMess').modal('show');
                 } else {
                     this.domain.currentSelectedRecord = data.gAppClass;
                     if ( this.domain.newRecord == true ) {
@@ -177,15 +175,16 @@ class SurveyApprovalController extends CodeMaintenanceController {
         let params = {
             "code":         this.domain.currentSelectedRecord.appClass,
             "description":  this.domain.currentSelectedRecord.appDescription,
-            "businessUnit": this.domain.currentSelectedRecord.businessUnit
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit,
+            "reactivating": true
         };
         this.dataService.reactivateSurveyApprovalClass(params).then(data =>{
             data = data.data;
-            if (data.message && data.message == "SURVEY_NOT_FOUND") {
-                this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].SURVEY_NOT_FOUND);
-                angular.element('#warningMess').modal('show');
-            } else if (data.message) {
-                this.segmentScope.$emit("SET_WARNING_MESS", data.message);
+            if (data.message) {
+                let message = this.getVariMessage(data.message);
+                // DUPLICATE_RECORD_IN_OTHER_BU
+                message = message.replace("%1%", this.vari[0].SURVEY_APPROVAL_CLASS);
+                this.segmentScope.$emit("SET_WARNING_MESS", message);
                 angular.element('#warningMess').modal('show');
             } else {
                 this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);

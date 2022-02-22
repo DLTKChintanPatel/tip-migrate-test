@@ -1,4 +1,4 @@
-// LINT_TAG 2E0ADDB4889F545B246B050AB280959F06174B4C513D82E31BAE8BC651EEE344
+// LINT_TAG C90BC93AC65E4DE2892C4C6A93DEC5790D83B52D91868D1CF62DC0F0ED08E395
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -133,11 +133,15 @@ class ManufacturerSiteController extends ComponentController {
             "isNew":        false,
             "businessUnit": this.userData.businessUnit,
         };
+        if (reactivate) {
+            params.isReactivating = true;
+        }
 
         this.manufacturerSiteService.saveOrUpdateRecord(params).then(data => {
             if (data.message) {
                 let message = data.message;
-                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                this.warningMessage = this.getVariMessage(message);
+                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].MANUFACTURER_SITE);
                 angular.element('#warningManufacturerSite').modal('show');
             } else {
                 this.removeFromGrid();

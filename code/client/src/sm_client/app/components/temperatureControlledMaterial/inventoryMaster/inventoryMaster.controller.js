@@ -1,4 +1,4 @@
-// LINT_TAG FB1430BA53A8C91FA76667232AF81318C62B1CA69C321700D72FA69EC96E054F
+// LINT_TAG E680CADA578F647ACDC0E327368164D9CE7C8BB9B5A4239E857D74FFE552D04B
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';

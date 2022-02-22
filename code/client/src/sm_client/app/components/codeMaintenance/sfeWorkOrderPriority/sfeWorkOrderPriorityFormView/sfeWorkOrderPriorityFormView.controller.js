@@ -1,4 +1,4 @@
-// LINT_TAG B36F4365AEF46092ADFAF6944D6D4C87CDA077066666A5C7105EF2D61BFE027A
+// LINT_TAG 5D1467C836E90EB0AD6752DC1E9646B7A6F913ADB5F0A728A90403724064F706
 'use strict';
 
 import $log from 'hlog';
@@ -85,15 +85,17 @@ class SfeWorkOrderPriorityFormViewController extends SfeWorkOrderPriorityControl
             "sfeWorkOrderPriority": {
                 ...this.record,
                 "rstatus": this.domain.newRecord ? 'A' : this.record.rstatus
-            }
+            },
+            "newRecord": this.domain.newRecord
         };
 
         this.sfeWorkOrderPriorityFormViewService.saveOrUpdateSfeWorkOrderPriority(params).then(data => {
             let self = this;
             if (data.message) {
-                let message = data.message;
-                let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                let message = this.getVariMessage(data.message);
+                // DUPLICATE_RECORD_IN_OTHER_BU
+                message = message.replace("%1%", this.vari[0].SFE_WORK_ORDER_PRIORITY);
+                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (data.sfeWorkOrderPriority) {
                 let sfeWorkOrderPriorityRecord = data.sfeWorkOrderPriority;
 

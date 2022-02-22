@@ -1,4 +1,4 @@
-// LINT_TAG 45BFB1582EB45510726304C0014E29995A4285CC99DD432EB5933B8B804BED87
+// LINT_TAG 716598364DE26F2692FB500AC94E6D8FD74825BAE35A65E025D31BE2EAA38600
 'use strict';
 
 import $log from 'hlog';
@@ -65,13 +65,16 @@ class MDCategoryCodeController extends ComponentController {
         this.convertBooleanParamsToString(record, this.domain.booleanFields);
 
         let params = {
-            "gCategory":    angular.copy(record),
-            "businessUnit": this.userData.businessUnit
+            "gCategory":      angular.copy(record),
+            "businessUnit":   this.userData.businessUnit,
+            "isReactivating": deleteOrReactivate == true && newStatus == 'A'
         };
         this.mdCategoryCodeService.saveUpdateGCategory(params).then(data => {
             $log.info("updateApprovalGroup:", data);
             if (data.message) {
-                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                let warningMessage = this.getVariMessage(data.message);
+                warningMessage = warningMessage.replace("%1%", this.vari[0].CATEGORY_CODE);
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (deleteOrReactivate) {
                     this.removeFromList();

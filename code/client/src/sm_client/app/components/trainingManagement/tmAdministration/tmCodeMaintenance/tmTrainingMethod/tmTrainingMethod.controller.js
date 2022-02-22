@@ -1,4 +1,4 @@
-// LINT_TAG B7B9210C07CD4019E7C85AF75652814324A113B905A836699E7107A214F8CF92
+// LINT_TAG DE3AD7FEEF4272CFB12500BCD90276502C6FA597F6B600338540D2F824A4E936
 'use strict';
 import $log from 'hlog';
 import TrainingManagementController from '../../../trainingManagement.controller';
@@ -61,13 +61,11 @@ class TmTrainingMethodController extends TrainingManagementController {
             .then( data => {
                 $log.info( 'saveUpdateTmTrainingMethod: ', data );
                 if ( data.data.message ) {
-                    if ( data.data.message == "DUPLICATE_TRAINING_METHOD" ) {
-                        this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].DUPLICATE_TRAINING_METHOD);
-                        angular.element('#warningMess').modal('show');
-                    } else {
-                        this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
-                        angular.element('#warningMess').modal('show');
-                    }
+                    let message = this.getVariMessage(data.data.message);
+                    // DUPLICATE_RECORD_IN_OTHER_BU
+                    message = message.replace("%1%", this.vari[0].TRAINING_METHOD);
+                    this.segmentScope.$emit("SET_WARNING_MESS", message);
+                    angular.element('#warningMess').modal('show');
                 } else {
                     this.domain.currentSelectedRecord = data.data.trainingMethodRecord;
                     if ( this.domain.newRecord == true ) {
@@ -161,7 +159,8 @@ class TmTrainingMethodController extends TrainingManagementController {
                     let params = {
                         "isNew":                false,
                         "trainingMethodRecord": record,
-                        "businessUnit":         this.userData.businessUnit
+                        "businessUnit":         this.userData.businessUnit,
+                        "reactivating":         true
                     };
                     params.trainingMethodRecord.RStatus = "A";
 
@@ -169,7 +168,10 @@ class TmTrainingMethodController extends TrainingManagementController {
                         .then( data => {
                             $log.info( 'saveUpdateTmTrainingMethod: ', data );
                             if ( data.data.message ) {
-                                this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
+                                let message = this.getVariMessage(data.data.message);
+                                // DUPLICATE_RECORD_IN_OTHER_BU
+                                message = message.replace("%1%", this.vari[0].TRAINING_METHOD);
+                                this.segmentScope.$emit("SET_WARNING_MESS", message);
                                 angular.element('#warningMess').modal('show');
                             } else {
                                 let index = this.domain.originalGridData.indexOf(this.domain.currentGridResults[this.domain.currentRecordIndex]);

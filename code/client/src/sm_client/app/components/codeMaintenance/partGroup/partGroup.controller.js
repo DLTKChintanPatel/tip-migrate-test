@@ -1,4 +1,4 @@
-// LINT_TAG B591C123559051CFD025A2573D99C11DA059F5D93B3F9CA440F6B18B1294F444
+// LINT_TAG 835371C56CB9B98427BE5A60FBE2D28E9292363FA65AED643E28C322F95BE80D
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -55,14 +55,17 @@ class PartGroupController extends CodeMaintenanceController {
         let params = {
             "isNew":           this.domain.newRecord,
             "partGroupRecord": record,
-            "businessUnit":    this.userData.businessUnit
+            "businessUnit":    this.userData.businessUnit,
+            "reactivating":    false
         };
 
         this.saveUpdatePartGroup( params )
             .then( data => {
                 $log.info( 'saveUpdatePartGroup: ', data );
                 if ( data.message ) {
+                    //DUPLICATE_RECORD_IN_OTHER_BU
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].PART_GROUP);
                     this.segmentScope.$emit("SET_WARNING_MESS", warningMessage);
                     angular.element('#warningMessPartGroup').modal('show');
                 } else {
@@ -115,7 +118,8 @@ class PartGroupController extends CodeMaintenanceController {
         let params = {
             "isNew":           false,
             "partGroupRecord": this.domain.currentSelectedRecord,
-            "businessUnit":    this.userData.businessUnit
+            "businessUnit":    this.userData.businessUnit,
+            "reactivating":    false
         };
         params.partGroupRecord.RStatus = "I";
 
@@ -123,7 +127,10 @@ class PartGroupController extends CodeMaintenanceController {
             .then( data => {
                 $log.info( 'saveUpdatePartGroup: ', data );
                 if ( data.message ) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    //DUPLICATE_RECORD_IN_OTHER_BU
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].PART_GROUP);
+                    this.segmentScope.$emit("SET_WARNING_MESS", warningMessage);
                     angular.element('#warningMessPartGroup').modal('show');
                 } else {
                     this.removeFromGrid();
@@ -140,7 +147,8 @@ class PartGroupController extends CodeMaintenanceController {
                     let params = {
                         "isNew":           false,
                         "partGroupRecord": this.domain.currentSelectedRecord,
-                        "businessUnit":    this.userData.businessUnit
+                        "businessUnit":    this.userData.businessUnit,
+                        "reactivating":    true
                     };
                     params.partGroupRecord.RStatus = "A";
 
@@ -148,7 +156,11 @@ class PartGroupController extends CodeMaintenanceController {
                         .then( data => {
                             $log.info( 'saveUpdatePartGroup: ', data );
                             if ( data.message ) {
-                                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                                params.partGroupRecord.RStatus = "I";
+                                //DUPLICATE_RECORD_IN_OTHER_BU
+                                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                                warningMessage = warningMessage.replace("%1%", this.vari[0].PART_GROUP);
+                                this.segmentScope.$emit("SET_WARNING_MESS", warningMessage);
                                 angular.element('#warningMessPartGroup').modal('show');
                             } else {
                                 this.removeFromGrid();

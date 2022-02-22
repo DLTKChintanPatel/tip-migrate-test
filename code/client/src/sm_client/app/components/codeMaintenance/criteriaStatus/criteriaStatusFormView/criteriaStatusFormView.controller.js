@@ -1,4 +1,4 @@
-// LINT_TAG 873B486945DD0B012BB6C51E966A3F673B7304C588042E65EFF78C97FB3F58B0
+// LINT_TAG 8F92A74C707F7D2F0EB709B2AC0D0A065E172828AE695057AE1E9081CA956899
 'use strict';
 import $log from 'hlog';
 import CriteriaStatusController from '../criteriaStatus.controller';
@@ -100,6 +100,7 @@ class CriteriaStatusFormViewController extends CriteriaStatusController {
         this.criteriaStatusFormViewService.updateSaveCriteriaStatus(params).then(data => {
             if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                warningMessage = warningMessage.replace("%1%", this.vari[0].CRITERIA_STATUS);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (data.criteriaStatus) {
                 this.domain.currentSelectedRecord = data.criteriaStatus;

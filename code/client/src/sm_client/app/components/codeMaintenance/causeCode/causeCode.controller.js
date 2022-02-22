@@ -1,4 +1,4 @@
-// LINT_TAG E44425AC32220819F961759D3B46BD1E5A5FE36B790B480CF457E2270EC3BD39
+// LINT_TAG 78D57FBD34948B8BA1827B97BEEC649E6B2E97DCF1F3545F9DAE09A550C4B7E4
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -55,22 +55,20 @@ class CauseCodeController extends CodeMaintenanceController {
 
     saveData(record) {
         let params = {
-            "isNew":        this.domain.newRecord,
-            "causeRecord":  record,
-            "businessUnit": this.userData.businessUnit
+            "isNew":          this.domain.newRecord,
+            "causeRecord":    record,
+            "businessUnit":   this.userData.businessUnit,
+            "isReactivating": false
         };
 
         this.dataService.saveUpdateCauseCode( params )
             .then( data => {
                 $log.info( 'causeCode: ', data );
                 if ( data.data.message ) {
-                    if ( data.data.message == "DUPLICATE_CAUSE_CODE" ) {
-                        this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].DUPLICATE_CAUSE_CODE);
-                        angular.element('#warningMess').modal('show');
-                    } else {
-                        this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
-                        angular.element('#warningMess').modal('show');
-                    }
+                    let warningMessage = this.vari[0][data.data.message];
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].CAUSE_CODE);
+                    this.segmentScope.$emit("SET_WARNING_MESS", warningMessage);
+                    angular.element('#warningMess').modal('show');
                 } else {
                     let causeRecord = data.data.causeRecord;
                     if (this.domain.newRecord) {
@@ -119,9 +117,10 @@ class CauseCodeController extends CodeMaintenanceController {
 
     deleteSegment() {
         let params = {
-            "isNew":        false,
-            "causeRecord":  this.domain.currentSelectedRecord,
-            "businessUnit": this.userData.businessUnit
+            "isNew":          false,
+            "causeRecord":    this.domain.currentSelectedRecord,
+            "businessUnit":   this.userData.businessUnit,
+            "isReactivating": false
         };
         params.causeRecord.RStatus = "I";
 
@@ -129,7 +128,9 @@ class CauseCodeController extends CodeMaintenanceController {
             .then( data => {
                 $log.info( 'causeCode: ', data );
                 if ( data.data.message ) {
-                    this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
+                    let warningMessage = this.vari[0][data.data.message];
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].CAUSE_CODE);
+                    this.segmentScope.$emit("SET_WARNING_MESS", warningMessage);
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.removeFromGrid();
@@ -144,9 +145,10 @@ class CauseCodeController extends CodeMaintenanceController {
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params = {
-                        "isNew":        false,
-                        "causeRecord":  this.domain.currentSelectedRecord,
-                        "businessUnit": this.userData.businessUnit
+                        "isNew":          false,
+                        "causeRecord":    this.domain.currentSelectedRecord,
+                        "businessUnit":   this.userData.businessUnit,
+                        "isReactivating": true
                     };
                     params.causeRecord.RStatus = "A";
 
@@ -154,7 +156,9 @@ class CauseCodeController extends CodeMaintenanceController {
                         .then( data => {
                             $log.info( 'causeCode: ', data );
                             if ( data.data.message ) {
-                                this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
+                                let warningMessage = this.vari[0][data.data.message];
+                                warningMessage = warningMessage.replace("%1%", this.vari[0].CAUSE_CODE);
+                                this.segmentScope.$emit("SET_WARNING_MESS", warningMessage);
                                 angular.element('#warningMess').modal('show');
                             } else {
                                 this.removeFromGrid();

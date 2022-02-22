@@ -222,7 +222,7 @@ class BusinessUnitSetupDomain {
                 "sendLaborChargingDataExt":   'F',
                 "hostMatConsumption":         'T',
                 "sfeActionItemEmailTemplate": this.sfeActionItemEmailTemplate,
- 		"activateAcByProgCode":     "F"
+ 		"activateAcByProgCode":       "F"
             }
         };
         this.dataModified = true;

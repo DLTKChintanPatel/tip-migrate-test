@@ -1,4 +1,4 @@
-// LINT_TAG 5EC0D72FD7F5D3DC5059128DDF8C7209B70BC170F59B9B5AFC7737E7627EA8E9
+// LINT_TAG B7E29A92042C148F7F3714D1E528D807057D909100E6AE1F8F4C7D365103EB8B
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -51,22 +51,20 @@ class DefectCodeController extends CodeMaintenanceController {
 
     saveData(record) {
         let params = {
-            "isNew":        this.domain.newRecord,
-            "defectRecord": record,
-            "businessUnit": this.userData.businessUnit
+            "isNew":          this.domain.newRecord,
+            "defectRecord":   record,
+            "businessUnit":   this.userData.businessUnit,
+            "isReactivating": false
         };
 
         this.dataService.saveUpdateDefectCode( params )
             .then( data => {
                 $log.info( 'saveUpdateDefectCode: ', data );
                 if ( data.data.message ) {
-                    if ( data.data.message == "DUPLICATE_DEFECT_CODE" ) {
-                        this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].DUPLICATE_DEFECT_CODE);
-                        angular.element('#warningMess').modal('show');
-                    } else {
-                        this.segmentScope.$emit("SET_WARNING_MESS", this.getVariMessage(data.data.message));
-                        angular.element('#warningMess').modal('show');
-                    }
+                    let warningMessage = this.getVariMessage(data.data.message);
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].DEFECT_CODE);
+                    this.segmentScope.$emit("SET_WARNING_MESS", warningMessage);
+                    angular.element('#warningMess').modal('show');
                 } else {
                     let defectRecord = data.data.defectRecord;
                     if (this.domain.newRecord) {
@@ -115,9 +113,10 @@ class DefectCodeController extends CodeMaintenanceController {
 
     deleteSegment() {
         let params = {
-            "isNew":        false,
-            "defectRecord": this.domain.currentSelectedRecord,
-            "businessUnit": this.userData.businessUnit
+            "isNew":          false,
+            "defectRecord":   this.domain.currentSelectedRecord,
+            "businessUnit":   this.userData.businessUnit,
+            "isReactivating": false
         };
         params.defectRecord.RStatus = "I";
 
@@ -125,7 +124,10 @@ class DefectCodeController extends CodeMaintenanceController {
             .then( data => {
                 $log.info( 'saveUpdateDefectCode: ', data );
                 if ( data.data.message ) {
-                    this.segmentScope.$emit("SET_WARNING_MESS", this.getVariMessage(data.data.message));
+                    params.defectRecord.RStatus = "A";
+                    let warningMessage = this.getVariMessage(data.data.message);
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].DEFECT_CODE);
+                    this.segmentScope.$emit("SET_WARNING_MESS", warningMessage);
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.removeFromGrid();
@@ -140,9 +142,10 @@ class DefectCodeController extends CodeMaintenanceController {
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params = {
-                        "isNew":        false,
-                        "defectRecord": this.domain.currentSelectedRecord,
-                        "businessUnit": this.userData.businessUnit
+                        "isNew":          false,
+                        "defectRecord":   this.domain.currentSelectedRecord,
+                        "businessUnit":   this.userData.businessUnit,
+                        "isReactivating": true
                     };
                     params.defectRecord.RStatus = "A";
 
@@ -150,7 +153,10 @@ class DefectCodeController extends CodeMaintenanceController {
                         .then( data => {
                             $log.info( 'saveUpdateDefectCode: ', data );
                             if ( data.data.message ) {
-                                this.segmentScope.$emit("SET_WARNING_MESS", this.getVariMessage(data.data.message));
+                                params.defectRecord.RStatus = "I";
+                                let warningMessage = this.getVariMessage(data.data.message);
+                                warningMessage = warningMessage.replace("%1%", this.vari[0].DEFECT_CODE);
+                                this.segmentScope.$emit("SET_WARNING_MESS", warningMessage);
                                 angular.element('#warningMess').modal('show');
                             } else {
                                 this.removeFromGrid();

@@ -1,4 +1,4 @@
-// LINT_TAG 63FF4117AECD063318ACB79B4C4BB1B5667D45A3BD216F373B56695EB74B0017
+// LINT_TAG 2E4D0CDE02D835BCF79D3C37CB092C1D6F7D1B4E3D2506AAA65AA4D723D1F8CB
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -111,7 +111,8 @@ class PartCriticalityCodeController extends CodeMaintenanceController {
     deleteOrReactivatePartCriticality() {
         let params = {
             "partCriticality": this.domain.currentSelectedRecord,
-            "businessUnit":    this.domain.currentSelectedRecord.businessUnit
+            "businessUnit":    this.domain.currentSelectedRecord.businessUnit,
+            "isReactivating":  this.domain.currentSelectedRecord.RStatus === "I" ? true : false
         };
         if (this.domain.currentSelectedRecord.RStatus === "A") {
             this.domain.currentSelectedRecord.RStatus = "I";
@@ -120,7 +121,12 @@ class PartCriticalityCodeController extends CodeMaintenanceController {
         }
         this.partCriticalityCodeService.saveOrUpdatePartCriticality(params).then(data => {
             if (data.message) {
-                let warningMessage = data.message;
+                if (this.domain.currentSelectedRecord.RStatus === "A") {
+                    this.domain.currentSelectedRecord.RStatus = "I";
+                }
+                //DUPLICATE_RECORD_IN_OTHER_BU
+                let warningMessage = this.vari[0][data.message];
+                warningMessage = warningMessage.replace("%1%", this.vari[0].PART_CRITICALITY_CODE);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromGrid();

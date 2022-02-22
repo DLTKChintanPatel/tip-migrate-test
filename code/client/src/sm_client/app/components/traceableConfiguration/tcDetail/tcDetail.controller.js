@@ -1,4 +1,4 @@
-// LINT_TAG F01C14A7B7E1CA5900B75A6281AEF6A47B7F51FE63D6877F4D8497DF2646B7F4
+// LINT_TAG D0A4CF3E525865F3E61403AF5F64CB8EF191EDDC8F64F5E31C45CF1CC8359F6B
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -1805,7 +1805,7 @@ class TcDetailController extends TraceableConfigurationController {
                         angular.element( '#warningMessageTcDetail' ).modal( 'show' );
                     }
                 } );
-            } 
+            }
             this.isApplyClicked = false;
             // let deferred = this.$q.defer();
             deferred.resolve( [] );

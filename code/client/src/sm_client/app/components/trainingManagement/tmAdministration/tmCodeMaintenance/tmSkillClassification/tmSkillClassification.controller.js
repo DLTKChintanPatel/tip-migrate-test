@@ -1,4 +1,4 @@
-// LINT_TAG EACAC7952AED81F0D9D26E3B664F9CDA740556FAD05CA4E006CEBA0330497632
+// LINT_TAG 50A1501666932F5F18D1F18B2B449E4AE7ADE70D8E565D61386D9D46770FA78
 'use strict';
 import $log from 'hlog';
 import TrainingManagementController from '../../../trainingManagement.controller';
@@ -61,13 +61,11 @@ class TmSkillClassificationController extends TrainingManagementController {
             .then( data => {
                 $log.info( 'saveUpdateTmSkillClassification: ', data );
                 if ( data.data.message ) {
-                    if ( data.data.message == "DUPLICATE_SKILL_CLASSIFICATION" ) {
-                        this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].DUPLICATE_SKILL_CLASSIFICATION);
-                        angular.element('#warningMess').modal('show');
-                    } else {
-                        this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
-                        angular.element('#warningMess').modal('show');
-                    }
+                    let message = this.getVariMessage(data.data.message);
+                    // DUPLICATE_RECORD_IN_OTHER_BU
+                    message = message.replace("%1%", this.vari[0].SKILL_CLASSIFICATION);
+                    this.segmentScope.$emit("SET_WARNING_MESS", message);
+                    angular.element('#warningMess').modal('show');
                 } else {
                     this.domain.currentSelectedRecord = data.data.skillClassificationRecord;
                     if ( this.domain.newRecord == true ) {
@@ -161,7 +159,8 @@ class TmSkillClassificationController extends TrainingManagementController {
                     let params = {
                         "isNew":                     false,
                         "skillClassificationRecord": record,
-                        "businessUnit":              this.userData.businessUnit
+                        "businessUnit":              this.userData.businessUnit,
+                        "reactivating":              true
                     };
                     params.skillClassificationRecord.RStatus = "A";
 
@@ -169,7 +168,10 @@ class TmSkillClassificationController extends TrainingManagementController {
                         .then( data => {
                             $log.info( 'saveUpdateTmSkillClassification: ', data );
                             if ( data.data.message ) {
-                                this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
+                                let message = this.getVariMessage(data.data.message);
+                                // DUPLICATE_RECORD_IN_OTHER_BU
+                                message = message.replace("%1%", this.vari[0].SKILL_CLASSIFICATION);
+                                this.segmentScope.$emit("SET_WARNING_MESS", message);
                                 angular.element('#warningMess').modal('show');
                             } else {
                                 let index = this.domain.originalGridData.indexOf(this.domain.currentGridResults[this.domain.currentRecordIndex]);

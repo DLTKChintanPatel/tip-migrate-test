@@ -1,4 +1,4 @@
-// LINT_TAG 5E73C1E52E2B1A9FF952FFFD9871E46A0139CF3A5916416C38EEC6CE16B75FE
+// LINT_TAG E545ABBE190B677831B350AE369E4D1D3084C6993E98132CA43F9ACF73474D23
 'use strict';
 import $log from 'hlog';
 import CommodityCodeController from '../commodityCode.controller';
@@ -39,6 +39,9 @@ class CommodityCodeLoginIdRelationController extends CommodityCodeController {
             self_.vari = self.dataService.returnLanguage();
         } );
         $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
+            self_.loadCommodityCodeLoginIdRelationList();
+        } );
+        $scope.$on( 'DELETE_DATA', function ( event, arg ) {
             self_.loadCommodityCodeLoginIdRelationList();
         } );
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
@@ -130,7 +133,7 @@ class CommodityCodeLoginIdRelationController extends CommodityCodeController {
                         let selectedRelationIndex = options.component.getRowIndexByKey(this.selectedRelationKey);
                         if (!(this.domain.viewOnly || this.domain.currentSelectedRecord.RStatus == 'I' || this.domain.currentSelectedRecord.businessUnit !== this.userData.businessUnit || (this.domain.recordEdited && options.rowIndex != selectedRelationIndex))) {
                             let template = "";
-                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openLoginIdFindForm(${options.rowIndex})">`;
                             template += `</i>`;
                             cellElement.append(self.$compile(template)(self.$scope));

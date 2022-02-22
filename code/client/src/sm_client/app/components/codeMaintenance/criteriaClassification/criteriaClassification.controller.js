@@ -1,4 +1,4 @@
-// LINT_TAG FD2339901A113E07EFD98121BAB9CB8A17212FC50C0293B46288CE72A693D7E1
+// LINT_TAG F52FF1D5F3464B0B8FC3E8BDADCB378F46706014061D81863ADA1706943D0FFD
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -111,16 +111,18 @@ class CriteriaClassificationController extends ComponentController {
 
     deleteOrReactivateSelectedRecord(rStatus) {
         let params = {
-            "classCode":    this.domain.currentSelectedRecord,
-            "businessUnit": this.userData.businessUnit,
-            "isNew":        false
+            "classCode":      this.domain.currentSelectedRecord,
+            "businessUnit":   this.userData.businessUnit,
+            "isNew":          false,
+            "isReactivating": rStatus == "A" ? true : false
         };
 
         params.classCode.RStatus = rStatus;
 
         this.criteriaClassificationService.updateSaveClassCode(params).then(data => {
             if (data.message) {
-                let warningMessage = data.message;
+                let warningMessage = this.vari[0][data.message];
+                warningMessage = warningMessage.replace("%1%", this.vari[0].CRITERIA_CLASSIFICATION);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromGrid();

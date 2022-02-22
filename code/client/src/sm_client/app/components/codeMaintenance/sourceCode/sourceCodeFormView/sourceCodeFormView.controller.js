@@ -1,4 +1,4 @@
-// LINT_TAG BA32F03B7383EC9C5E58F4D4A94B36945BA7C7BB8C14C1EB7CF4BFF4886D461E
+// LINT_TAG 9DA1B0A24C0CA06A40AF5228EF342A9912EB4D228D524529531DDBE548CA2078
 'use strict';
 import $log from 'hlog';
 import SourceCodeController from '../sourceCode.controller';
@@ -83,8 +83,10 @@ class SourceCodeFormViewController extends SourceCodeController {
 
         this.sourceCodeService.updateSaveSourceCode(params).then(data => {
             if (data.message) {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                let message = data.message;
+                this.warningMessage = this.getVariMessage(message);
+                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].SOURCE_CODE);
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (data.source) {
                 this.domain.currentSelectedRecord = data.source;
                 let index = this.domain.originalGridData.findIndex(item => item.sourceCode == this.domain.currentSelectedRecord.sourceCode);

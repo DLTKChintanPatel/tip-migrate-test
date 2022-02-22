@@ -1,4 +1,4 @@
-// LINT_TAG 60B775D70AA15DEBBBCC195817D92FF06D7570EFAA2D1DBD585424D4B7262911
+// LINT_TAG 621A88F4DEC1CC21DBE61C1BF9F4D4A4CB045CD1862FE3D48CC6535DF6A68586
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -61,7 +61,10 @@ class StockRoomController extends CodeMaintenanceController {
             .then( data => {
                 $log.info( 'saveUpdateStockRoom: ', data );
                 if ( data.message ) {
+                    //DUPLICATE_RECORD_IN_OTHER_BU
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].STOCK_ROOM);
+                    this.segmentScope.$emit("SET_WARNING_MESS", this.warningMessage);
                     angular.element('#warningMessStockRoomFormView').modal('show');
                 } else {
                     if ( this.domain.newRecord == true ) {
@@ -124,8 +127,10 @@ class StockRoomController extends CodeMaintenanceController {
             .then( data => {
                 $log.info('deleteStockRoom: ', data);
                 if ( data.message ) {
+                    //DUPLICATE_RECORD_IN_OTHER_BU
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessStockRoomFormView').modal('show');
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].STOCK_ROOM);
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.removeRecordFromGridList();
                 }
@@ -145,8 +150,10 @@ class StockRoomController extends CodeMaintenanceController {
             .then( data => {
                 $log.info('deleteStockRoom: ', data);
                 if ( data.message ) {
+                    //DUPLICATE_RECORD_IN_OTHER_BU
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessStockRoomFormView').modal('show');
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].STOCK_ROOM);
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.removeRecordFromGridList();
                 }

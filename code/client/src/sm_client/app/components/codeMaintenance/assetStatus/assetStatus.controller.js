@@ -1,4 +1,4 @@
-// LINT_TAG 80141A2466EBBF8D84722DBFFD2AA26E1A5980B69CC03D22FAC9E6764DF6BFEA
+// LINT_TAG B433EFDEDE11C273EFD86C5E2496ED89BA1788AFA061C3986BD8965D93CEDE0B
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -70,8 +70,10 @@ class AssetStatusController extends CodeMaintenanceController {
             .then( data => {
                 $log.info( 'saveUpdateAssetStatus: ', data );
                 if ( data.message ) {
+                    //DUPLICATE_RECORD_IN_OTHER_BU
                     this.warningMessage = self.vari[0][data.message] ? self.vari[0][data.message] : data.message;
-                    angular.element('#warningMesslistAssetStatusForm').modal('show');
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].TOOLCONSUMABLE_STATUS);
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let assetStatus = data;
                     assetStatus.dateRevised = this.frmtDateToDate(assetStatus.dateRevised);
@@ -146,8 +148,10 @@ class AssetStatusController extends CodeMaintenanceController {
             .then( data => {
                 $log.info( 'deleteAssetStatusQueryScreen: ', data );
                 if ( data.message ) {
+                    //DUPLICATE_RECORD_IN_OTHER_BU
                     let warningMessage = self.vari[0][data.message] ? self.vari[0][data.message] : data.message;
-                    self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].TOOLCONSUMABLE_STATUS);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     self.removeFromGrid();
                 }

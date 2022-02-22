@@ -1,4 +1,4 @@
-// LINT_TAG 266E46A92A2BD398A647F5A97FC965757AD2C688B4C9C4EF4B86F72A2B94A62C
+// LINT_TAG EAF272AD70CC718ED6BE621029F6F6D4EA328338675AA63A1B60327F092182D9
 'use strict';
 
 import $log from 'hlog';
@@ -64,12 +64,16 @@ class PotentialAreasOfImpactController extends ComponentController {
         record.RStatus = newStatus;
         let params = {
             "rskPotAreaOfImpact": angular.copy(record),
-            "businessUnit":       this.userData.businessUnit
+            "businessUnit":       this.userData.businessUnit,
+            "reactivate":         deleteOrReactivate && newStatus == "A"
         };
         this.potentialAreasOfImpactService.updateSaveRskPotentialAreasOfImpactRecord(params).then(data => {
             $log.info("updateApprovalGroup:", data);
             if (data.message) {
-                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                let warningMessage = this.getVariMessage(data.message);
+                //DUPLICATE_RECORD_IN_OTHER_BU
+                warningMessage = warningMessage.replace("%1%", this.getVariMessage("POTENTIAL_AREAS_OF_IMPACT"));
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (deleteOrReactivate) {
                     this.removeFromList();

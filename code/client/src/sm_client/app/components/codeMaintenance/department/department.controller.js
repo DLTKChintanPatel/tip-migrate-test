@@ -1,4 +1,4 @@
-// LINT_TAG D782C5E454A4605D1BA52597DE94E36CA6C267735A867117B70B05E2601D34A9
+// LINT_TAG B27C8C99C31789C07032F7FB902016224C6199ED050AA586310DDA7AA75654F4
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -106,13 +106,16 @@ class DepartmentController extends ComponentController {
                             "appliesToDmViewer": this.domain.currentSelectedRecord.appliesToDmViewer ? 'T' : 'F',
                             "rstatus":           'A'
                         },
-                        "isNew": false
+                        "isNew":          false,
+                        "isReactivating": true
                     };
 
                     this.departmentService.deleteOrReactivateDepartmentRecord(params).then(data => {
                         if (data.message) {
                             let message = data.message;
                             let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                            //DUPLICATE_RECORD_IN_OTHER_BU
+                            warningMessage = warningMessage.replace("%1%", this.vari[0].DEPARTMENT);
                             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
                             this.removeFromGrid();

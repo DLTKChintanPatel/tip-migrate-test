@@ -1,4 +1,4 @@
-// LINT_TAG 1F356401F367BD6EC6428369FC05CC31DB663897FB56C749D0FB9DAD34DDAF06
+// LINT_TAG 597CB9C0D43E4CE929E96185FBB22BBE4F2A293E697F89923F8D32F008311C5A
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -62,8 +62,10 @@ class AssetLimitationController extends CodeMaintenanceController {
             .then( data => {
                 $log.info( 'saveUpdateAssetLimitation: ', data );
                 if ( data.message ) {
+                    //DUPLICATE_RECORD_IN_OTHER_BU
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessAssetLimitationFormView').modal('show');
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].ASSET_LIMITATION);
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let assetLimitation = data;
                     assetLimitation.dateRevised = this.frmtDateToDate(assetLimitation.dateRevised);
@@ -124,8 +126,10 @@ class AssetLimitationController extends CodeMaintenanceController {
             .then( data => {
                 $log.info('deleteAssetLimitation: ', data);
                 if ( data.message ) {
+                    //DUPLICATE_RECORD_IN_OTHER_BU
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessAssetLimitationFormView').modal('show');
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].ASSET_LIMITATION);
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.removeFromGrid();
                 }

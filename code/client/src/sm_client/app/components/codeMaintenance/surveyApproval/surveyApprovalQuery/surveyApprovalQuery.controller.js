@@ -1,4 +1,4 @@
-// LINT_TAG C2DA3D2C50A9638139AB00894FEF79AAED18BCC82DB12EA30238542AE4DAC2D9
+// LINT_TAG 10BDE37C9C2C07A864857ADDFFC57AEC5AAF29F8706F70216809A297E4BD424C
 'use strict';
 import $log from 'hlog';
 import SurveyApprovalController from '../surveyApproval.controller';
@@ -34,7 +34,7 @@ class SurveyApprovalQueryController extends SurveyApprovalController {
         let params = {
             "code":         this.domain.queryData.appClass,
             "codeDesc":     this.domain.queryData.appDescription,
-            "rStatus":      this.domain.active == true ? "A" : "I",
+            "RStatus":      this.domain.active == true ? "A" : "I",
             "businessUnit": this.userData.businessUnit,
             "queryLbu":     this.domain.usingChildren
         };

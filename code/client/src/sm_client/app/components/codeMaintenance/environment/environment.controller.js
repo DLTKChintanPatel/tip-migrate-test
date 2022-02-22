@@ -1,4 +1,4 @@
-// LINT_TAG 5677F9B43494302204F6A851EAA83B79283923B0D179A64D4A2BBB2CF38E6FCC
+// LINT_TAG F55E651FB0F456C1DF45E3D41501933B6B0033090C223F9C7ECD14A91B9E06AA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -132,11 +132,15 @@ class EnvironmentController extends ComponentController {
             "isNew":        false,
             "businessUnit": this.userData.businessUnit,
         };
+        if (reactivate) {
+            params.isReactivating = true;
+        }
 
         this.environmentService.saveOrUpdateRecord(params).then(data => {
             if (data.message) {
                 let message = data.message;
-                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                this.warningMessage = this.getVariMessage(message);
+                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].ENVIRONMENT);
                 angular.element('#warningEnvironment').modal('show');
             } else {
                 this.removeFromGrid();

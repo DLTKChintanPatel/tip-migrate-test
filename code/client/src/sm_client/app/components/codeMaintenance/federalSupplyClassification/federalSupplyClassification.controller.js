@@ -1,4 +1,4 @@
-// LINT_TAG 7C4D45E64082465A0A3B9D7F6F459E6AE7A0436EEA9926613505F9314796004
+// LINT_TAG 798FC8E925ED052F807AF54B15F52E9FD6A83E6F615322D6ED0EAD2393EA0748
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -62,7 +62,10 @@ class FederalSupplyClassificationController extends CodeMaintenanceController {
             .then( data => {
                 $log.info( 'saveUpdateFederalSupplyClassification: ', data );
                 if ( data.message ) {
+                    //DUPLICATE_RECORD_IN_OTHER_BU
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].FEDERAL_SUPPLY_CLASSIFICATION);
+                    this.segmentScope.$emit("SET_WARNING_MESS", this.warningMessage);
                     angular.element('#warningMessFederalSupplyClassificationFormView').modal('show');
                 } else {
                     if ( this.domain.newRecord == true ) {
@@ -123,8 +126,10 @@ class FederalSupplyClassificationController extends CodeMaintenanceController {
             .then( data => {
                 $log.info( 'deleteFederalSupplyClassification: ', data );
                 if ( data.message ) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessFederalSupplyClassificationFormView').modal('show');
+                    //DUPLICATE_RECORD_IN_OTHER_BU
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].FEDERAL_SUPPLY_CLASSIFICATION);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.removeRecordFromGridList();
                 }
@@ -145,8 +150,10 @@ class FederalSupplyClassificationController extends CodeMaintenanceController {
             .then( data => {
                 $log.info( 'deleteFederalSupplyClassification: ', data );
                 if ( data.message ) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessFederalSupplyClassificationFormView').modal('show');
+                    //DUPLICATE_RECORD_IN_OTHER_BU
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].FEDERAL_SUPPLY_CLASSIFICATION);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.removeRecordFromGridList();
                 }

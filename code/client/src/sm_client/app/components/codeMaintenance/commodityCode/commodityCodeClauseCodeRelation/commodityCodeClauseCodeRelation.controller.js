@@ -1,4 +1,4 @@
-// LINT_TAG C84D8ABD1B25EC632BDD4228A3610C7D174BBABF7240E188E6416B9CE9FAD493
+// LINT_TAG 584C2365E3C455F5D58E8AAB8C8EA41EEF942626AFB8CD122F53DDABE4C5DDA5
 'use strict';
 import $log from 'hlog';
 import CommodityCodeController from '../commodityCode.controller';
@@ -46,6 +46,9 @@ class CommodityCodeClauseCodeRelationController extends CommodityCodeController 
         } );
         $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
             self_.cancelData();
+        } );
+        $scope.$on( 'DELETE_DATA', function ( event, arg ) {
+            self_.loadData();
         } );
         $scope.$on( '$stateChangeStart', function ( event ) {
             if ( self_.domain.recordEdited ) {

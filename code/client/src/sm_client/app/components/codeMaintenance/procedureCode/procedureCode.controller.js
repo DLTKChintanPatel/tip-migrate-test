@@ -1,4 +1,4 @@
-// LINT_TAG DD31106EDA5494F0B0E21769E04DBF14069E848EFE56A6195802DE45D7F4EBF2
+// LINT_TAG C80C1F4CA7D7DFF4A61331C9F5E63FE41C2674BB5B5039CA8C4FF762F684108B
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -64,7 +64,10 @@ class ProcedureCodeController extends CodeMaintenanceController {
             .then( data => {
                 $log.info( 'saveUpdateProcedureCode: ', data );
                 if ( data.message ) {
+                    //DUPLICATE_RECORD_IN_OTHER_BU
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].PROCEDURE_CODE);
+                    this.segmentScope.$emit("SET_WARNING_MESS", this.warningMessage);
                     angular.element('#warningMessprocedureCodeFormView').modal('show');
                 } else {
                     if ( this.domain.newRecord == true ) {
@@ -130,8 +133,10 @@ class ProcedureCodeController extends CodeMaintenanceController {
             .then( data => {
                 $log.info( 'deleteProcedureCode: ', data );
                 if ( data.message ) {
+                    //DUPLICATE_RECORD_IN_OTHER_BU
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessProcedureCode').modal('show');
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].PROCEDURE_CODE);
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.removeRecordFromGridList();
                 }
@@ -153,8 +158,10 @@ class ProcedureCodeController extends CodeMaintenanceController {
             .then( data => {
                 $log.info( 'deleteProcedureCode: ', data );
                 if ( data.message ) {
+                    //DUPLICATE_RECORD_IN_OTHER_BU
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessProcedureCode').modal('show');
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].PROCEDURE_CODE);
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.removeRecordFromGridList();
                 }

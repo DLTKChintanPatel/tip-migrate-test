@@ -1,4 +1,4 @@
-// LINT_TAG 7AC1E2B2BD7A647D7BA0813A68385FFC585185EFA9A07D2A3D3C96D8B2C04BA7
+// LINT_TAG 8D995E59415D75CE48F4C2D6BA19C67AD7D63BC8E27407B09438042E8262E1AD
 'use strict';
 import $log from 'hlog';
 import KeywordController from '../keyword.controller';
@@ -174,8 +174,10 @@ class KeywordFormViewController extends KeywordController {
         this.keywordFormViewService.saveOrUpdateRecord(saveParam)
             .then(data => {
                 if (data.message) {
-                    let warningMessage = data.message;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                    let message = data.message;
+                    this.warningMessage = this.getVariMessage(message);
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].KEYWORD);
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
                         .then(response => {
                             //@TODO Set Focus on code
                         });

@@ -6,7 +6,7 @@
                     <label class="wrap-lablel"
                         ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
                     <input type="text" maxlength="30" class="form-control"
-                        ng-disabled="vm.domain.readOnly || vm.domain.notCurBU"
+                        ng-disabled="vm.domain.readOnly || vm.domain.notCurBU || vm.domain.currentAOCRecord.rStatus == 'I'"
                         ng-model="vm.domain.currentAOCRecord.shortDesc" ng-change="vm.domain.markChanged(false);" autocomplete="off"  name="none"
                         ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'e20978348e9c687eee2cc7a33127d5546dcb9e2a12413f5c20beea60ac36a216:0')" >
                 </div>
