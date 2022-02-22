@@ -1,4 +1,4 @@
-// LINT_TAG 1BDCD125D743868CBE1C0943D22F5C83FE001C70DD0A9E55598CBEE6C5E834E9
+// LINT_TAG 72380EBF43CC43F4A38EEE496D3E16E0C54D8A509672BEA70EDFC253B6998EF5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -12218,8 +12218,7 @@ class ShopFloorExecutionController extends ComponentController {
         if (this.traceabilityEdited) {
             this.cancelRecordTraceability();
         }
-        this.clearInventoryItemNumberdata();
-        this.clearTransactMaterialSerialLotCodeData();
+        this.clearTransactionPromptField();
         angular.element("#transactMaterialModal").modal("hide");
     }
 
@@ -12691,6 +12690,7 @@ class ShopFloorExecutionController extends ComponentController {
         if (applyRowChanges) {
             this.savedInventoryItemData = null;
         }
+        this.clearTransactionPromptField();
     }
 
     updateLowerRecordTransactionRelatedField(lowerRecord, addCurrentTransaction) {
@@ -12719,6 +12719,7 @@ class ShopFloorExecutionController extends ComponentController {
             }
             lowerRecord.llPartRevision =  this.currentSelectedTransactionModalRecord ? this.currentSelectedTransactionModalRecord.partRevision
                 : lowerRecord.llPartRevision;
+            this.clearField();
         }
         if (this.selectedSerialNumber) {
             this.handleLlSerialNumberChange(lowerRecord, this.selectedSerialNumber);
@@ -12729,6 +12730,12 @@ class ShopFloorExecutionController extends ComponentController {
             lowerRecord.isModified = true;
         }
         this.unconfirmLowerLevel(lowerRecord);
+    }
+
+    clearTransactionPromptField() {
+        this.clearTransactMaterialLotCodedata();
+        this.clearTransactMaterialSerialLotCodeData();
+        this.clearInventoryItemNumberdata();
     }
 
     transactMaterialModalClickTransact() {
