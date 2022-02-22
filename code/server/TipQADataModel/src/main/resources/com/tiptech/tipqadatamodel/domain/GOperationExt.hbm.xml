@@ -81,6 +81,26 @@
         <property name="allowEditPieceLevelData" type="string">
             <column length="1" name="ALLOW_EDIT_PIECE_LEVEL_DATA" not-null="true" default="'F'"/>
         </property>
+        <property name="witnessEmailTemplt" type="string">
+            <column length="100" name="WITNESS_EMAIL_TEMPLT">
+                <comment>Witness email template to be used for warning SFE Action Item Witness.</comment>
+            </column>
+        </property>
+        <property name="inspectApprovalGrp" type="string">
+            <column length="8" name="INSPECT_APPROVAL_GRP">
+                <comment>Inspection Approval Group.</comment>
+            </column>
+        </property>
+        <property name="inspectEmailTemplt" type="string">
+            <column length="100" name="INSPECT_EMAIL_TEMPLT">
+                <comment>Witness email template to be used for warning SFE Action Item Inspection.</comment>
+            </column>
+        </property>
+        <property name="alwProcOpenActionItem" type="string">
+            <column length="1" name="ALW_PROC_OPEN_ACTION_ITEM" default="'N'">
+                <comment>Allow process with open Action Item records flag.</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>

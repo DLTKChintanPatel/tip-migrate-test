@@ -1,4 +1,4 @@
-// LINT_TAG 722998B82330DF3CB05D9C0F9BC6FE9A5CE463B3FF6EAF931876FF1F861E3923
+// LINT_TAG 38428B72C3F0F40D2FB5E57D691AC53323F90487722193941E91AED1BF738FB5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1330,8 +1330,8 @@ public class AuditController {
         return response;
     }
         
-    @RequestMapping(value = "/audit/amToCaRelationReport", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
-    public ResponseEntity<byte[]> amToCaRelationReport(@ModelAttribute AmToCaRelReportDTO req) {
+    @RequestMapping(value = "/audit/amToCaRelationReport", method = RequestMethod.PUT)
+    public ResponseEntity<byte[]> amToCaRelationReport(@RequestBody AmToCaRelReportDTO req) {
         ResponseEntity<byte[]> response = null;
         try {
             if (req != null && req.validate()) {
@@ -1361,8 +1361,8 @@ public class AuditController {
         return response;
     }
       
-    @RequestMapping(value = "/audit/auditCompletionReport", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
-    public ResponseEntity<byte[]> auditCompletionReport(@ModelAttribute AuditCompletionReportDTO req) {
+    @RequestMapping(value = "/audit/auditCompletionReport", method = RequestMethod.PUT)
+    public ResponseEntity<byte[]> auditCompletionReport(@RequestBody AuditCompletionReportDTO req) {
         ResponseEntity<byte[]> response = null;
         try {
             if (req != null && req.validate()) {
@@ -1392,8 +1392,8 @@ public class AuditController {
         return response;
     }
     
-    @RequestMapping(value = "/audit/auditScheduleReport", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
-    public ResponseEntity<byte[]> auditScheduleReport(@ModelAttribute AuditScheduleReportRequestDTO req) {
+    @RequestMapping(value = "/audit/auditScheduleReport", method = RequestMethod.PUT)
+    public ResponseEntity<byte[]> auditScheduleReport(@RequestBody AuditScheduleReportRequestDTO req) {
         ResponseEntity<byte[]> response = null;
         try {
             if (req != null && req.validate()) {
@@ -1423,8 +1423,8 @@ public class AuditController {
         return response;
     }
     
-    @RequestMapping(value = "/audit/auditScheduleCalendarReport", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
-    public ResponseEntity<byte[]> auditScheduleCalendarReport(@ModelAttribute AuditScheduleCalendarReportRequestDTO req) {
+    @RequestMapping(value = "/audit/auditScheduleCalendarReport", method = RequestMethod.PUT)
+    public ResponseEntity<byte[]> auditScheduleCalendarReport(@RequestBody AuditScheduleCalendarReportRequestDTO req) {
         ResponseEntity<byte[]> response = null;
         try {
             if (req != null && req.validate()) {

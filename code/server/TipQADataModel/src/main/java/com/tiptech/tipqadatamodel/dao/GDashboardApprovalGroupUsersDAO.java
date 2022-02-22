@@ -1,4 +1,4 @@
-// LINT_TAG 35710495EF72D430296BF7F1FC27D6432E053D5A86904F43DBE380FF87B03BF0
+// LINT_TAG 8C452D01A5DCCA4040CD3444432F8D9BDEA9918142958576810915798903667A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -1052,6 +1052,104 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
 
         List<Object[]> queryResult = query.list();
         Map<String, Map<String, Integer>> result = objListToMap(queryResult);
+        return result;
+    }
+
+    public Map<String, Map<String, Integer>> getApprovalGroupSfeInspectionCounts(Session session, List<String> approvalGroupList,
+                                                                                 String businessUnit, List<String> businessUnitList) {
+        Map<String, Map<String, Integer>> result = new HashMap<>();
+        StringBuilder sql = new StringBuilder(1024);
+        // This SQL query will need modification if history table is introduced for G_OPERATION_EXT table
+        sql.append(" SELECT \n");
+        sql.append(" 	gwoos.BUSINESS_UNIT, goe.INSPECT_APPROVAL_GRP, COUNT(1) AS TOTCNT \n");
+        sql.append(" FROM \n");
+        sql.append(" 	G_WORK_ORDER_OPERATION_STEPS gwoos \n");
+        sql.append(" INNER JOIN G_OPERATION_EXT goe ON \n");
+        sql.append(" 	goe.OPERATION_CODE = gwoos.OPERATION_CODE \n");
+        sql.append(" 	AND goe.BUSINESS_UNIT IN (:businessUnitList) \n");
+        sql.append(" 	AND goe.REVISION = gwoos.OPCODE_REVISION \n");
+        sql.append(" INNER JOIN G_WORK_ORDERS gwo ON \n");
+        sql.append(" 	gwo.WORK_ORDER = gwoos.WORK_ORDER \n");
+        sql.append(" 	AND gwo.BUSINESS_UNIT = :businessUnit \n");
+        sql.append(" 	AND gwo.ROUTE_REV = gwoos.ROUTE_REV \n");
+        sql.append(" WHERE \n");
+        sql.append(" 	goe.INSPECT_EMAIL_TEMPLT IS NOT NULL \n");
+        sql.append(" 	AND goe.INSPECT_APPROVAL_GRP IN (:approvalGroupList) \n");
+        sql.append(" 	AND gwoos.OPERATION_STATUS <> 'C' \n");
+        sql.append(" 	AND gwoos.BUSINESS_UNIT = :businessUnit \n");
+        sql.append(" 	AND gwoos.R_STATUS = 'A' \n");
+        sql.append(" 	AND gwo.R_STATUS = 'A' \n");
+        sql.append(" GROUP BY \n");
+        sql.append(" 	gwoos.BUSINESS_UNIT, goe.INSPECT_APPROVAL_GRP \n");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("approvalGroupList", approvalGroupList);
+        query.setParameterList("businessUnitList", businessUnitList);
+        query.setParameter("businessUnit", businessUnit);
+        List<Object[]> queryResult = query.list();
+        result = objListToMap(queryResult);
+        return result;
+    }
+
+    public Map<String, Map<String, Integer>> getApprovalGroupSfeWitnessCounts(Session session, List<String> approvalGroupList,
+                                                                                 String businessUnit, List<String> businessUnitList) {
+        Map<String, Map<String, Integer>> result = new HashMap<>();
+        StringBuilder sql = new StringBuilder(1024);
+        // This SQL query will need modification if history table is introduced for G_OPERATION_EXT table
+        sql.append(" SELECT \n");
+        sql.append(" 	gwoos.BUSINESS_UNIT, goe.APPROVAL_GROUP, COUNT(1) AS TOTCNT \n");
+        sql.append(" FROM \n");
+        sql.append(" 	G_WORK_ORDER_OPERATION_STEPS gwoos \n");
+        sql.append(" INNER JOIN G_OPERATION_EXT goe ON \n");
+        sql.append(" 	goe.OPERATION_CODE = gwoos.OPERATION_CODE \n");
+        sql.append(" 	AND goe.BUSINESS_UNIT IN (:businessUnitList) \n");
+        sql.append(" 	AND goe.REVISION = gwoos.OPCODE_REVISION \n");
+        sql.append(" INNER JOIN G_WORK_ORDERS gwo ON \n");
+        sql.append("    gwo.WORK_ORDER = gwoos.WORK_ORDER \n");
+        sql.append("    AND gwo.BUSINESS_UNIT = gwoos.BUSINESS_UNIT \n");
+        sql.append("    AND gwo.ROUTE_REV = gwoos.ROUTE_REV \n");
+        sql.append(" LEFT JOIN ( \n");
+        sql.append("    SELECT \n");
+        sql.append("        WORK_ORDER, \n");
+        sql.append("        OPERATION_CODE, \n");
+        sql.append("        STEP_ORDER, \n");
+        sql.append("        STEP_ORDER_SUB, \n");
+        sql.append("        BUSINESS_UNIT, \n");
+        sql.append("        SUM(QUANTITY) SUM_QUANTITY \n");
+        sql.append("    FROM \n");
+        sql.append("        SFE_WITNESS_TRANS \n");
+        sql.append("    WHERE \n");
+        sql.append("        BUSINESS_UNIT = :businessUnit \n");
+        sql.append("    GROUP BY \n");
+        sql.append("        WORK_ORDER, \n");
+        sql.append("        OPERATION_CODE, \n");
+        sql.append("        STEP_ORDER, \n");
+        sql.append("        STEP_ORDER_SUB, \n");
+        sql.append("        BUSINESS_UNIT \n");
+        sql.append("    ) c ON \n");
+        sql.append(" c.WORK_ORDER = gwoos.WORK_ORDER \n");
+        sql.append(" AND c.BUSINESS_UNIT  = gwoos.BUSINESS_UNIT  \n");
+        sql.append(" AND c.OPERATION_CODE   = gwoos.OPERATION_CODE   \n");
+        sql.append(" AND c.STEP_ORDER   = gwoos.STEP_ORDER   \n");
+        sql.append(" AND c.STEP_ORDER_SUB  = gwoos.STEP_ORDER_SUB  \n");
+        sql.append(" WHERE \n");
+        sql.append(" 	goe.REQ_SFE_WITNESS <> 'N' \n");
+        sql.append(" 	AND goe.APPROVAL_GROUP IN (:approvalGroupList) \n");
+        sql.append(" 	AND gwoos.OPERATION_STATUS = 'S' \n");
+        sql.append(" 	AND gwoos.BUSINESS_UNIT = :businessUnit \n");
+        sql.append(" 	AND gwoos.R_STATUS = 'A' \n");
+        sql.append(" 	AND gwo.R_STATUS = 'A' \n");
+        sql.append(" 	AND (gwo.ORDER_QTY > c.SUM_QUANTITY \n");
+        sql.append("         OR c.SUM_QUANTITY IS NULL) \n");
+        sql.append(" GROUP BY \n");
+        sql.append(" 	gwoos.BUSINESS_UNIT, goe.APPROVAL_GROUP \n");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("approvalGroupList", approvalGroupList);
+        query.setParameterList("businessUnitList", businessUnitList);
+        query.setParameter("businessUnit", businessUnit);
+        List<Object[]> queryResult = query.list();
+        result = objListToMap(queryResult);
         return result;
     }
 }

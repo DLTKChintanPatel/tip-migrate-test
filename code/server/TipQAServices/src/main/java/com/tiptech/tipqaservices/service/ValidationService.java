@@ -1,4 +1,4 @@
-// LINT_TAG 244E67D0714D6B645F5CA318D753E058C5194CE11DBC6F22860E76A02E0F48A4
+// LINT_TAG 2E9B832F02526AC8FAFF19705DD7CCA32EFFAE78DD28CF180805B774DE923407
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -681,11 +681,11 @@ public class ValidationService {
     }
 
     //mob 3/29/16 #32187
-    public ResultAndMessage validateProgram(String aProgram, String aBusinessUnit, ValidationType aValidationType, String useContractToProgram, String contract, String useProjectToProgram, String project) {
+    public ResultAndMessage validateProgram(String aProgram, String aBusinessUnit, ValidationType aValidationType, String useContractToProgram, String contract, String useProjectToProgram, String project) throws SQLException {
         return validateProgram(null, aProgram, aBusinessUnit, aValidationType, useContractToProgram, contract, useProjectToProgram, project);
     }
 
-    public ResultAndMessage validateProgram(Session session, String aProgram, String aBusinessUnit, ValidationType aValidationType, String useContractToProgram, String contract, String useProjectToProgram, String project) {
+    public ResultAndMessage validateProgram(Session session, String aProgram, String aBusinessUnit, ValidationType aValidationType, String useContractToProgram, String contract, String useProjectToProgram, String project) throws SQLException {
         ResultAndMessage resultPair = new ResultAndMessage();
 
         if(commonValidate(aProgram, aValidationType)) {
@@ -707,12 +707,13 @@ public class ValidationService {
             req.setUseProjectToProgram(useProjectToProgram);
             req.setProject(project);
             req.setBusinessUnit(aBusinessUnit);
-
             List<GProgramCode> programCodes;
             if(session == null) {
-                programCodes = programDAO.getProgramCodesBasedOnModule(businessUnits, req);
+                programCodes = programDAO.getProgramCodesBasedOnModule(businessUnits, req, userInfo.getLoginId(),
+                        aBusinessUnit);
             } else {
-                programCodes = programDAO.getProgramCodesBasedOnModule(session, businessUnits, req);
+                programCodes = programDAO.getProgramCodesBasedOnModule(session, businessUnits, req,userInfo.getLoginId(),
+                        aBusinessUnit);
             }
 
             resultPair.isSuccessful = (!programCodes.isEmpty());

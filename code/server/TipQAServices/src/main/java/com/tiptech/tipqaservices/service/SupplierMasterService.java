@@ -1,4 +1,4 @@
-// LINT_TAG 918A43053F150F63E44AEE03AC99415FFFD35048728DF253AD2F15623CB3C001
+// LINT_TAG 639BB815E85FBADE2050CAE7353FAF45D07B773F55BE0337BBE266D5B9E2E317
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1962,12 +1962,12 @@ public class SupplierMasterService {
         return response;
     }
 
-    public List<DmDocumentResultDTO> getDmDocumentList ( DmDocumentRequestDTO req ) {
+    public List<DmDocumentResultDTO> getDmDocumentList ( DmDocumentRequestDTO req ) throws SQLException {
         //DmDocumentListResponseDTO response = new DmDocumentListResponseDTO();
         List<DmDocumentResultDTO> responseList = null;
-        responseList = dmDocumentDAO.getDmDocumentList( req.getBusinessUnit(),
+        responseList = dmDocumentDAO.getDmDocumentList(req.getBusinessUnit(),
                 req.getSupplierNumber(),
-                req.getSiteCode() );
+                req.getSiteCode(), userInfo.getLoginId());
 
         //response.setPartStatusResponseDTO(responseList);
         //response.setBusinessUnit(req.getBusinessUnit());

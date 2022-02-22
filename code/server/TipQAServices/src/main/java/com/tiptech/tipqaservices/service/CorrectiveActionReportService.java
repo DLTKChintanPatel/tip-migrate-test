@@ -1,4 +1,4 @@
-// LINT_TAG E38CFE00EE389334A9194B46705AE972635AC71E4B6B8C1E53FB371F48EE08F
+// LINT_TAG 2CF682EC57F9DE16D64F3D7CCF9316B73E396F564D8F8D07000ED04589865683
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2056,7 +2056,6 @@ public class CorrectiveActionReportService {
     public ReportResponseDTO fillCaToChRelationReport(String compiledReportFilePath,
                                                       CAToCHRelationRequestDTO request) throws Exception {
         List<String> caTypes = getCaTypeStringListByBU(request.getBusinessUnit());
-
         List<CaToChRelationDTO> caToChRelationDto = correctiveActionDAO.caToChRelationList(request, caTypes);
 
         JRBeanCollectionDataSource caToChRelationDataSource = new JRBeanCollectionDataSource(caToChRelationDto);
@@ -2250,7 +2249,7 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
 
     private List<String> getCaTypeStringListByBU(String businessUnit) {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
-        List<CaType> caTypeList = caTypeDAO.getCaTypeList("", businessUnits);
+        List<CaType> caTypeList = caTypeDAO.getCaTypeList("", businessUnits, false, null);
         List<String> caTypeStringList = new ArrayList<>();
 
         for (CaType caType : caTypeList) {
@@ -2262,11 +2261,23 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
     public CaTypesForReportResponseDTO getCaTypesForReport(BaseRequestDTO request) {
         CaTypesForReportResponseDTO response = new CaTypesForReportResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        List<CaType> activeCaTypeRecords = caTypeDAO.getCaTypeList(null, businessUnitList);
+        List<String> viewAllowedTypeList = utilService.getViewAllowedTypeList("CATypesView");
+        List<CaType> activeCaTypeRecords = new ArrayList<>();
+
+        if (utilService.isSupplierRestricted()) {
+            activeCaTypeRecords = caTypeDAO.getCaTypeList(null, businessUnitList, false, viewAllowedTypeList);
+        } else {
+            activeCaTypeRecords = caTypeDAO.getCaTypeList(null, businessUnitList, false);
+        }
         List<String> activeCaTypes = activeCaTypeRecords.stream().map(CaType::getType).distinct().sorted().collect(
                 Collectors.toList());
         response.setActiveCaTypes(activeCaTypes);
-        List<CaTypeHist> allCaTypeRecords = caTypeDAO.getCaTypeHistList(null, businessUnitList);
+        List<CaTypeHist> allCaTypeRecords = new ArrayList<>();
+        if(utilService.isSupplierRestricted()) {
+            allCaTypeRecords = caTypeDAO.getCaTypeHistList(null, businessUnitList, false, viewAllowedTypeList);
+        } else {
+            allCaTypeRecords = caTypeDAO.getCaTypeHistList(null, businessUnitList, false);
+        }
         List<String> allCaTypes = allCaTypeRecords.stream().map(CaTypeHist::getType).distinct().sorted().collect(
                 Collectors.toList());
         response.setAllCaTypes(allCaTypes);
@@ -2289,9 +2300,8 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
                                                         IllegalArgumentException, SQLException {
         ArrayList<CaActionPendingReportPrintDTO> caActionPendingList = new ArrayList<>();
         //List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        List<String> businessUnits = Arrays.asList(request.getBusinessUnit());
         caActionPendingList.addAll(correctiveActionDAO.getCaActionPendingListForReport(request, userInfo.getLoginId(),
-                userInfo.getBusinessUnit(), businessUnits));
+                userInfo.getBusinessUnit()));
         JRBeanCollectionDataSource caActionPendingReportDataSource = new JRBeanCollectionDataSource(
                 caActionPendingList);
         String sqlString = correctiveActionDAO.generateSqlForCaActionPending(request, userInfo.getLoginId(),

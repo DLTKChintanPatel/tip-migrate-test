@@ -1,4 +1,4 @@
-// LINT_TAG 56D9D55D0367AD1DF06A85EF8D89E4C0A7E80B51A1F5809E258DEC88DF370BD4
+// LINT_TAG 921F1D5CF9C943BCF8B447673ACB0192FB4E39BBC499068E2F6D03B337CCA455
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GCategory;
@@ -41,6 +41,9 @@ public class GCategoryDAO extends BaseDAO {
         if (!StringHelper.isNullorEmpty(request.getAppliesToCm())) {
             conditions.add(new QueryCondition(ConditionType.EQ, "appliesToCm", request.getAppliesToCm()));
         }
+        if (!StringHelper.isNullorEmpty(request.getAppliesToSfe())) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToSfe", request.getAppliesToSfe()));
+        }
         if (!StringHelper.isNullorEmpty(request.getRStatus())) {
             conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", request.getRStatus()));
         }
@@ -68,7 +71,8 @@ public class GCategoryDAO extends BaseDAO {
         sql.append("    G_CATEGORY.APPLIES_TO_APQ, \n");
         sql.append("    G_CATEGORY.APPLIES_TO_FME, \n");
         sql.append("    G_CATEGORY.APPLIES_TO_RSK, \n");
-        sql.append("    G_CATEGORY.APPLIES_TO_CM \n");
+        sql.append("    G_CATEGORY.APPLIES_TO_CM, \n");
+        sql.append("    G_CATEGORY.APPLIES_TO_SFE \n");
         sql.append("    FROM G_CATEGORY \n");
         if(useCaToCategory.equalsIgnoreCase("T")){
             sql.append("    LEFT JOIN CA_TYPE_CATEGORY_CD_REL\n");

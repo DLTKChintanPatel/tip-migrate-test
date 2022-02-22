@@ -1,4 +1,4 @@
-// LINT_TAG 6C596729980A899A114DD8734EBDD9CC14A5F3F3950B6165FD28B96F59E569CA
+// LINT_TAG C401049D6F9A32CE22E0FFDCEABB5A3BFF7924C56E5CCB3E4CA9EDE5689FCD57
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -49,6 +49,7 @@ import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -430,4 +431,15 @@ public class UtilService {
         }
         return errorMessage.toString();
     }
+
+
+    public List<String> getViewAllowedTypeList(String keyForModuleType) {
+        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+        return allowDenyMap.get(keyForModuleType);
+    }
+
+    public boolean isSupplierRestricted() {
+        return !isNull(userInfo.getSuppliers()) && userInfo.getSuppliers().size() > 0;
+    }
+
 }

@@ -1,10 +1,14 @@
-// LINT_TAG 5826A07984FC94486FF60251775299857D8927907CEFF12BA43545A0ACE2A735
+// LINT_TAG E07820BDDAF2CAD2AD6CF5135E6EEF19037A6623F23B4430F1E7F90062FCF8A4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqadatamodel.dto;
+
+import java.util.Map;
+import java.util.Set;
+
 /**
  *
  * @author samiulislam
@@ -16,6 +20,7 @@ public class CAToAMRelationRequestDTO {
     private String caPartNumber;
     private boolean showSqlQuery;
     private boolean isReportTypePDF;
+    private Map<String, Set<String>> supplierSiteCodeMap;
 
     public boolean isIsReportTypePDF() {
         return isReportTypePDF;
@@ -64,4 +69,11 @@ public class CAToAMRelationRequestDTO {
         this.showSqlQuery = showSqlQuery;
     }
 
+    public Map<String, Set<String>> getSupplierSiteCodeMap() {
+        return supplierSiteCodeMap;
+    }
+
+    public void setSupplierSiteCodeMap(Map<String, Set<String>> supplierSiteCodeMap) {
+        this.supplierSiteCodeMap = supplierSiteCodeMap;
+    }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 9EEEFCA31B75929743C1A2E06C297C73E0EA7A515F3D5B21B087E9E6E29F233C
+// LINT_TAG E311193BFFCE4EDE8839001E82A6567308410CB61C9B1420502840E8CCB10008
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -33,6 +33,7 @@ import com.tiptech.tipqadatamodel.dao.SnSpecInstDAO;
 import com.tiptech.tipqadatamodel.dao.TransactionDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderOperationStepsDAO;
+import com.tiptech.tipqadatamodel.domain.ActionItem;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
@@ -603,6 +604,7 @@ public class WorkOrderService {
         }
 
         response.setWorkOrderOperationsList(resultList);
+        response.setActionItemList(shopFloorDAO.getActionItemList(request.getWorkOrder(), null, null, null, request.getBusinessUnit()));
 
         return response;
 
@@ -1032,6 +1034,19 @@ public class WorkOrderService {
                         gWorkOrderOperationSteps.setChangeEventNum(workOrderNew.getChangeEventNum());
                         gWorkOrderOperationSteps.setStepSn(0L);
                         workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, true);
+                        if ("I".equals(gWorkOrderOperationSteps.getRStatus())) {
+                            List<ActionItem> actionItemList = shopFloorDAO.getActionItemList(
+                                    gWorkOrderOperationSteps.getWorkOrder(),
+                                    gWorkOrderOperationSteps.getOperationCode(),
+                                    gWorkOrderOperationSteps.getStepOrder(),
+                                    gWorkOrderOperationSteps.getStepOrderSub(),
+                                    gWorkOrderOperationSteps.getBusinessUnit()
+                            );
+                            for (ActionItem actionItem : actionItemList) {
+                                actionItem.setRStatus("I");
+                            }
+                            shopFloorDAO.saveOrUpdateObjects(actionItemList);
+                        }
 
                         // cloning specific instructions
                         if (request.isCloneInstructions()) {

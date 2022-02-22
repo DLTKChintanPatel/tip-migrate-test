@@ -1,9 +1,8 @@
-// LINT_TAG BFC4895B735C674DFBA701087C2E0EB351ECCD9AA8AD672CA1AC80F98BDFE708
+// LINT_TAG 678ADCF31FDE737B70CE266030C205AF4CCFFABB54B6E655740E2F170E780CE5
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.Nonconform;
-import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcCauseCodePortableParametersDTO;
 import com.tiptech.tipqadatamodel.dto.NcSQMListDTO;
@@ -26,9 +25,9 @@ import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
@@ -514,7 +513,7 @@ public class NonconformanceListDAO extends BaseDAO {
     }
     
 
-    public List<NcSQMListDTO> getListNc(List<String> suppliers, String customer, String businessUnit, List<String> businessUnitList, List<String> ncTypes, QueryOptionsDTO qOptions, int limit) {
+    public List<NcSQMListDTO> getListNc(Map<String, Set<String>> supplierSiteCodeMap, String customer, String businessUnit, List<String> businessUnitList, List<String> ncTypes, QueryOptionsDTO qOptions, int limit) {
 
         logger.debug("getListNc dao start: " + Long.toString(System.currentTimeMillis()));
 
@@ -621,9 +620,7 @@ public class NonconformanceListDAO extends BaseDAO {
             sql.append("        AND NC_TYPE_HIST.BUSINESS_UNIT in ( :buList ) \n");
             sql.append("WHERE NONCONFORM.BUSINESS_UNIT =  :businessUnit  \n");
             sql.append("AND  (NONCONFORM.NC_TYPE IN (:ncTypes)) \n");
-            if (suppliers != null && !suppliers.isEmpty()){
-                sql.append("AND (NONCONFORM.NC_SUPPLIER IN (:supplier )) \n");
-            }
+            sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "NONCONFORM", "NC_SUPPLIER", "SITE_CODE"));
             if (!isNull(customer) && !customer.isEmpty()) {
                 sql.append("AND (NONCONFORM.CUSTOMER_NUMBER = :customer) \n");
             }
@@ -631,6 +628,7 @@ public class NonconformanceListDAO extends BaseDAO {
                 sql.append(crit);
                 sql.append("\n");
             }
+            ////
             sql.append("ORDER BY NONCONFORM.NCSN");
             
             logger.debug( "getListNc: " + sql.toString() );
@@ -641,9 +639,6 @@ public class NonconformanceListDAO extends BaseDAO {
                 query.setMaxResults(limit);
             }
 
-            if (suppliers != null && !suppliers.isEmpty()) {
-                query.setParameterList("supplier", suppliers);
-            }
             if (!isNull(customer) && !customer.isEmpty()) {
                 query.setParameter("customer", customer);
             }
@@ -783,7 +778,7 @@ public class NonconformanceListDAO extends BaseDAO {
 
     }
     
-    public List<NcVoidDTO> getNcVoidData(List<String> buList, QueryOptionsDTO qOptions) {
+    public List<NcVoidDTO> getNcVoidData(List<String> buList, QueryOptionsDTO qOptions, Map<String, Set<String>> supplierSiteCodeMap) {
         List<NcVoidDTO> result = new ArrayList<>();
         List<SelectDTO> selects = qOptions.getSelects();
         
@@ -834,6 +829,7 @@ public class NonconformanceListDAO extends BaseDAO {
             sql.append(crit);
             sql.append("\n");
         }
+        sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "NONCONFORM", "NC_SUPPLIER", "SITE_CODE" ));
         sql.append("ORDER BY NONCONFORM.NCSN");
         
         

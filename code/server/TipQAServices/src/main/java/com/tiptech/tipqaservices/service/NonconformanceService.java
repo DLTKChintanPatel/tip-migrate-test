@@ -1,4 +1,4 @@
-// LINT_TAG C9B5B112620F5B84CCDBA724D713AE9394200AE6CC87998D44552F88D719343
+// LINT_TAG 1FEE686ABFB893B08073E5B20DDFF90E9A8BBA59478C86BEC52B2DAC6F7F68FF
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -521,6 +521,8 @@ public class NonconformanceService {
     @Autowired
     private SnSetupDAO snSetupDAO;
 
+    @Autowired
+    private UtilService utilService;
         
     //lgh - 12/3/2015: Portal nonconformance request is different than a standard nonconformance request in both the query and returned data.
     // please implement a new service method for standard nonconformances.
@@ -2225,6 +2227,10 @@ public class NonconformanceService {
         buList.add(request.getBusinessUnit());
         List<NcTypeExtDTO> ncTypeList = ncTypeDAO.getNcTypeList(buList);
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
+        List<String> viewAllowedNCTypes = null;
+        if(utilService.isSupplierRestricted()) {
+            viewAllowedNCTypes = utilService.getViewAllowedTypeList("NCTypesView");
+        }
         if(ncTypeList != null) {
             for(NcTypeExtDTO ncType: ncTypeList) {
                 if(ncType.getUseEmailForNc() == null) {
@@ -2232,7 +2238,7 @@ public class NonconformanceService {
                 }
             }
         }
-        response.setNcTypeList(ncTypeDAO.getNcTypeList(buList));
+        response.setNcTypeList(ncTypeDAO.getNcTypeList(buList, viewAllowedNCTypes));
         return response;
     }
     
@@ -3650,7 +3656,10 @@ public class NonconformanceService {
             //Update the allow deny map in userInfo
             Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
             allowDenyMap.put("NCTypesCreate", ncTypesToCreate);
-            
+            List<String> viewAllowedNCTypes = null;
+            if(utilService.isSupplierRestricted()) {
+                viewAllowedNCTypes = utilService.getViewAllowedTypeList("NCTypesView");
+            }
             String modLinkFrom = request.getModLinkFrom();
             if (userInfo.isSupplierLogin()) {
                 modLinkFrom = "PS";
@@ -3658,7 +3667,7 @@ public class NonconformanceService {
             // only call if list not empty
             List<NcTypeExtDTO> ncTypeList;
             if (!ncTypesToCreate.isEmpty()) {
-                ncTypeList = ncTypeDAO.getNcTypesToCreate(ncTypesToCreate, businessUnitList, modLinkFrom, request.getTypeSrClass());
+                ncTypeList = ncTypeDAO.getNcTypesToCreate(ncTypesToCreate, businessUnitList, modLinkFrom, request.getTypeSrClass(), viewAllowedNCTypes);
             } else {
                 ncTypeList = new ArrayList<>();
             }

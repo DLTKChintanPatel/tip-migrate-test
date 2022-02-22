@@ -1,4 +1,4 @@
-// LINT_TAG 69F741D939C898414BFA956A28DB27F8C058727E9B67A799343EEB41319CE01D
+// LINT_TAG 141C1F28148F22CE1A29CDEE8E83D82001850F12C9D9EBFA8F725C08F6A26D65
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -407,6 +407,11 @@ public class ApprovalGroupService {
                         loginIdToNotify = loginIdToCheckForNotification;
                     }
                     break;
+                case SFE:
+                    if ( "T".equals( acidsRec.getReceiveSfeEmail() ) ) {
+                        loginIdToNotify = loginIdToCheckForNotification;
+                    }
+                    break;
                 default:
                     throw new IllegalStateException( "Unsupported module name :" + moduleName.toString() );
 
@@ -629,6 +634,9 @@ public class ApprovalGroupService {
             case "CM":
                 result = "T";   // todo: Need to remove this line and un-comment the line below.
                 //result = loginIdObj.getReceiveCmEmail();
+                break;
+            case "SFE":
+                result = loginIdObj.getReceiveSfeEmail();
                 break;
             default:
                 break;

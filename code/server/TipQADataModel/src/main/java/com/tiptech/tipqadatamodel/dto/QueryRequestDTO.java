@@ -1,4 +1,4 @@
-// LINT_TAG DCDA9BC6E1C38D296B2D2F067A980CE67EDDA16C7A29237507758A2C1CA31BFA
+// LINT_TAG 6C0E4211BE081BD148535A19526B7F0AEF28FBB550BB667A920144787C147B03
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,8 @@ package com.tiptech.tipqadatamodel.dto;
 import org.apache.commons.lang.StringUtils;
 
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 /**
  *
@@ -44,7 +46,13 @@ public class QueryRequestDTO extends RequestDTO {
     private Boolean scheduledAssetsOnly;
     private Boolean showTaskPlanningDetail;
     private Boolean showDetail;
-
+    private boolean isFromDashboard;
+    private String loginId;
+    private String approvalGroup;
+    private boolean isActionItemQuery;
+    private boolean isWitnessQuery;
+    private boolean isInspectionQuery;
+    private Map<String, Set<String>> supplierSiteCodeMap;
     public QueryRequestDTO() {
         this.ignoreSupplierRestriction = false;
     }
@@ -276,6 +284,62 @@ public class QueryRequestDTO extends RequestDTO {
 
     public void setShowDetail(Boolean showDetail) {
         this.showDetail = showDetail;
+    }
+
+    public boolean getIsFromDashboard() {
+        return isFromDashboard;
+    }
+
+    public void setIsFromDashboard(boolean isFromDashboard) {
+        this.isFromDashboard = isFromDashboard;
+    }
+
+    public String getLoginId() {
+        return loginId;
+    }
+
+    public void setLoginId(String loginId) {
+        this.loginId = loginId;
+    }
+
+    public String getApprovalGroup() {
+        return approvalGroup;
+    }
+
+    public void setApprovalGroup(String approvalGroup) {
+        this.approvalGroup = approvalGroup;
+    }
+
+    public boolean getIsActionItemQuery() {
+        return isActionItemQuery;
+    }
+
+    public void setIsActionItemQuery(boolean isActionItemQuery) {
+        this.isActionItemQuery = isActionItemQuery;
+    }
+
+    public boolean getIsWitnessQuery() {
+        return isWitnessQuery;
+    }
+
+    public void setIsWitnessQuery(boolean isWitnessQuery) {
+        this.isWitnessQuery = isWitnessQuery;
+    }
+
+    public boolean getIsInspectionQuery() {
+        return isInspectionQuery;
+    }
+
+    public void setIsInspectionQuery(boolean isInspectionQuery) {
+        this.isInspectionQuery = isInspectionQuery;
+    }
+
+    public Map<String, Set<String>> getSupplierSiteCodeMap() {
+        return supplierSiteCodeMap;
+    }
+
+    public void setSupplierSiteCodeMap(Map<String, Set<String>> supplierSiteCodeMap) {
+        this.supplierSiteCodeMap = supplierSiteCodeMap;
     }
 
     @Override

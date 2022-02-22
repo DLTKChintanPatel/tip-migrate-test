@@ -1,4 +1,4 @@
-// LINT_TAG B49B3F61ADEB6531E9C4899EBD58D78F110BB5BD11C7851732030F822C5CF56D
+// LINT_TAG EB3CAA93889D6F28A09E08AAAD5CE92B8E7CCCAF52D990424D1455DB360C5C60
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -147,6 +147,10 @@ public class WorkOrderDAO extends BaseDAO {
 
     public List<GWorkOrderOperationSteps> getGWorkOrderOperationSteps(String workOrder, String businessUnit, Long routeRev) {
         return getGWorkOrderOperationSteps(sessionFactory.getCurrentSession(), workOrder, businessUnit, routeRev, false);
+    }
+
+    public List<GWorkOrderOperationSteps> getGWorkOrderOperationSteps(String workOrder, String businessUnit, Long routeRev, boolean ignoreAltOperationFilter) {
+        return getGWorkOrderOperationSteps(sessionFactory.getCurrentSession(), workOrder, businessUnit, routeRev, ignoreAltOperationFilter);
     }
 
     public List<GWorkOrderOperationSteps> getGWorkOrderOperationSteps(Session session, String workOrder, String businessUnit, Long routeRev, boolean ignoreAltOperationFilter) {

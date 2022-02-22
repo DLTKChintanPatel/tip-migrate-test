@@ -1,4 +1,4 @@
-// LINT_TAG D9B75B43C2BFADCA32A9042687B2A73F51228C2563B42D2725AF4467CC076DBE
+// LINT_TAG 77930D09D7335AD0E615BA1340E8922030166E83019D1E11DDC872FE5534BBF2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1015,7 +1015,6 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         }
         return true;
     }
-
     
     public Boolean processAgentSnAssignHost(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
 
@@ -1033,7 +1032,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             }
             GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
             String tableName = "SNAssign";
-            String viewName = "TIPQA_SERIALNUMBER_ASSIGN_V";
+            String viewName = "TIPQA_WO_TRANSACT_ASSIGN_V";
             Date lastRan = null;
             Date hostRecordDate = null;
             Date currentDate = null;
@@ -1055,6 +1054,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                             viewName, lastRan, agentInfo);
 
                     currentDate = lastRan;
+                    Map<String, String> workOrderToLotCodeMap = new HashMap<>();
                     for(Object[] queryResult: hostSnAssign) {
                         if(AgentUtil.shouldForceStopAgent(agentInfo)) {
                             break;
@@ -1062,6 +1062,12 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         StgSerialAssign stgSerialAssign = new StgSerialAssign();
                         populateSnTranStampFromView(stgSerialAssign, queryResult);
                         populateSnTranStampDefaultValues(stgSerialAssign, agentInfo);
+
+                        if(!StringHelper.isNullorEmpty(stgSerialAssign.getLotCode())
+                                && !decideWhetherToProcessLotTracedSnAssign(sessionFactoryDeltek, agentInfo, viewName, stgSerialAssign, workOrderToLotCodeMap, logs, logId)) {
+                            continue;
+                        }
+
                         String partNumber = stgSerialAssign.getPartNumber();
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                                 "Sn Assign record, Part Number : "+partNumber, logs);
@@ -1100,6 +1106,39 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             completeAgentLogForAgent("SN Assign", interfaceAgentLogDTO);
         }
         return response;
+    }
+
+    public boolean decideWhetherToProcessLotTracedSnAssign(SessionFactory sessionFactoryDeltek, AgentInfoDTO agentInfo, String viewName, StgSerialAssign stgSerialAssign,
+                                                           Map<String, String> workOrderToLotCodeMap, List<AgentLogDTO> logs, long logId) {
+        if(!StringHelper.isNullorEmpty(stgSerialAssign.getWorkOrder())) {
+            if(!workOrderToLotCodeMap.containsKey(stgSerialAssign.getWorkOrder())) {
+                List<Object[]> hostSnSpecificToWoWithLotCode = interfaceDeltekToTipQaDAO.getOneLotSpecificHostSnAssignByWo(sessionFactoryDeltek, viewName, agentInfo,
+                        stgSerialAssign.getWorkOrder(), stgSerialAssign.getPartNumber());
+                Object[] woSpecificHostSnAssign = hostSnSpecificToWoWithLotCode.get(0);
+                String lotCodeFromErp = ((String) woSpecificHostSnAssign[2]);
+                if(stgSerialAssign.getLotCode().equals(lotCodeFromErp)) {
+                    workOrderToLotCodeMap.put(stgSerialAssign.getWorkOrder(), stgSerialAssign.getLotCode());
+                    return true;
+                } else {
+                    return decideOnMultipleLotAssignedTransacts(stgSerialAssign, workOrderToLotCodeMap.get(stgSerialAssign.getWorkOrder()), stgSerialAssign.getLotCode(), agentInfo, logs, logId);
+                }
+            } else {
+                return decideOnMultipleLotAssignedTransacts(stgSerialAssign, workOrderToLotCodeMap.get(stgSerialAssign.getWorkOrder()), stgSerialAssign.getLotCode(), agentInfo, logs, logId);
+            }
+        }
+        return true;
+    }
+
+    public boolean decideOnMultipleLotAssignedTransacts(StgSerialAssign stgSerialAssign, String primaryAssignedLotCode, String skippedLotCode, AgentInfoDTO agentInfo, List<AgentLogDTO> logs, long logId) {
+        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                "Multiple lots assigned to this work order, assigning Lot : " + primaryAssignedLotCode + " as the primary.", logs);
+        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                "Skipped Lot code: " + skippedLotCode + " as a primary lot code is already assigned", logs);
+        if(!StringHelper.isNullorEmpty(stgSerialAssign.getSerialnum())) {
+            stgSerialAssign.setLotCode(null);
+            return true;
+        }
+        return false;
     }
 
     public boolean saveOracleSnToWorkOrder(AgentInfoDTO agentInfo, StgWorkOrder workOrder, GItemMaster itemMaster, GBusinessUnit buObject, long logId, List<AgentLogDTO> logs, List<StgSerialAssign> finalList) throws Exception {
@@ -3105,7 +3144,6 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         stgSerialAssign.setEssSessionSn(convertBigDecimalToLong(queryResult[fieldNo++]));
         stgSerialAssign.setEssTestdate((Date) queryResult[fieldNo++]);
         stgSerialAssign.setEssSetNumber(convertBigDecimalToLong(queryResult[fieldNo++]));
-        stgSerialAssign.setEssSetPosition(convertBigDecimalToLong(queryResult[fieldNo++]));
         stgSerialAssign.setEssSetPosition(convertBigDecimalToLong(queryResult[fieldNo++]));  //35
         stgSerialAssign.setDefectPopupSn(convertBigDecimalToLong(queryResult[fieldNo++]));
         stgSerialAssign.setTestCycle(Objects.toString(queryResult[fieldNo++], null));

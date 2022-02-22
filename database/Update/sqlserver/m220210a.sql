@@ -69,6 +69,9 @@ Begin
 			
 			CLOSE @StatusCursor
 			DEALLOCATE @StatusCursor
+			
+			FETCH NEXT FROM @BusinessUnitCursor
+			INTO @BusinessUnit, @ParentBusinessUnit
 		END
 		
 		CLOSE @BusinessUnitCursor

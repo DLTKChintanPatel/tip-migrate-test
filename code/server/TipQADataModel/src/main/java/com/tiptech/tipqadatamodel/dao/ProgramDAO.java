@@ -1,4 +1,4 @@
-// LINT_TAG B1AB5846A499C0332F135453884D64126FAD77C0681BDC961A922E523A48F6C0
+// LINT_TAG 234D36FC2B02174D51CEF5495B2B8DB1C8C0066D35D737BB087503E3118E66CD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.GContractProgramRel;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GProjectProgramRel;
 import com.tiptech.tipqadatamodel.dto.FindFormProgramListRequestDTO;
+import com.tiptech.tipqadatamodel.util.ProgramAccess;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -21,11 +22,14 @@ import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
 import org.hibernate.query.NativeQuery;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+
 
 /**
  *
@@ -35,6 +39,9 @@ import java.util.List;
 @Repository(value = "ProgramDAO")
 @Transactional
 public class ProgramDAO extends BaseDAO {
+
+    @Autowired
+    private ProgramAccess programAccess;
     
     @Transactional
     public GProgramCode getProgram(String program, List<String> businessUnits) {
@@ -49,12 +56,14 @@ public class ProgramDAO extends BaseDAO {
     }
     
     @Transactional
-    public List<GProgramCode> getProgramCodesBasedOnModule(List<String> businessUnits, FindFormProgramListRequestDTO req){
+    public List<GProgramCode> getProgramCodesBasedOnModule(List<String> businessUnits, FindFormProgramListRequestDTO req,String loginId ,
+                                                           String busUnit) throws SQLException {
         Session session = sessionFactory.getCurrentSession();
-        return getProgramCodesBasedOnModule(session, businessUnits, req);
+        return getProgramCodesBasedOnModule(session, businessUnits, req, loginId, busUnit);
     }
     
-    public List<GProgramCode> getProgramCodesBasedOnModule(Session session, List<String> businessUnits, FindFormProgramListRequestDTO req){
+    public List<GProgramCode> getProgramCodesBasedOnModule(Session session, List<String> businessUnits, FindFormProgramListRequestDTO req,
+                                                           String loginId, String busUnit) throws SQLException {
         
         
         Criteria cr = session.createCriteria(GProgramCode.class);
@@ -107,6 +116,7 @@ public class ProgramDAO extends BaseDAO {
         if(!StringHelper.isNullorEmpty(req.getAppliesToFracas())){
             cr.add(Restrictions.eq("appliesToFracas", req.getAppliesToFracas()));
         }
+        programAccess.addProgramAccessCriteriaQuery(cr, "programCode", loginId, busUnit, businessUnits);
         cr.addOrder(Order.asc("programCode"));
         List<GProgramCode> programCodes = cr.list();
         

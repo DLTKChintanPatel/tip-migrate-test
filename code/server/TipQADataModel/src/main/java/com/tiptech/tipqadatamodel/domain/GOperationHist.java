@@ -1,4 +1,4 @@
-// LINT_TAG 99D65D3187ED59274BC74EFFE87D14584183340403586F56AAEFC993917F2853
+// LINT_TAG 3F36BCA0958FAAA6830E3984B27B99CD9929C2A2D6093CF44CD20554E4B88140
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -62,6 +62,12 @@ public class GOperationHist  extends DomainBase {
      private Long planNumber;
      private Long planRevision;
      private String useForFaiProcessing;
+
+     // Non-DB fields
+     private String witnessEmailTemplt;
+     private String inspectApprovalGrp;
+     private String inspectEmailTemplt;
+     private String alwProcOpenActionItem;
 
     public GOperationHist() {
     }
@@ -469,6 +475,38 @@ public class GOperationHist  extends DomainBase {
 
     public void setUseForFaiProcessing(String useForFaiProcessing) {
         this.useForFaiProcessing = useForFaiProcessing;
+    }
+
+    public String getWitnessEmailTemplt() {
+        return witnessEmailTemplt;
+    }
+
+    public void setWitnessEmailTemplt(String witnessEmailTemplt) {
+        this.witnessEmailTemplt = witnessEmailTemplt;
+    }
+
+    public String getInspectApprovalGrp() {
+        return inspectApprovalGrp;
+    }
+
+    public void setInspectApprovalGrp(String inspectApprovalGrp) {
+        this.inspectApprovalGrp = inspectApprovalGrp;
+    }
+
+    public String getInspectEmailTemplt() {
+        return inspectEmailTemplt;
+    }
+
+    public void setInspectEmailTemplt(String inspectEmailTemplt) {
+        this.inspectEmailTemplt = inspectEmailTemplt;
+    }
+
+    public String getAlwProcOpenActionItem() {
+        return alwProcOpenActionItem;
+    }
+
+    public void setAlwProcOpenActionItem(String alwProcOpenActionItem) {
+        this.alwProcOpenActionItem = alwProcOpenActionItem;
     }
 }
 
