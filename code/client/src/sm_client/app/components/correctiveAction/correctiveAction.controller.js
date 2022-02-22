@@ -1,4 +1,4 @@
-// LINT_TAG 58DCE8CA217D75D3ED2BEC3D61BE2DF5EAEF1A07651F429E2C80533E9CDF7B2C
+// LINT_TAG FBFEC70266BD6D6BF5B35DF3D610AFA65F7A23A8D5D47C88E258823C406B1E18
 import * as dx from 'DevExpress/dist/js/dx.all';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2712,8 +2712,10 @@ class CorrectiveActionController extends ComponentController {
     }
 
     toggleReport() {
-        this.setCaTypeToCaProcessReportType();
-        angular.element( '#processReport' ).modal( 'show' );
+        if (this.domain.caData) {
+            this.setCaTypeToCaProcessReportType();
+            angular.element( '#processReport' ).modal( 'show' );
+        }
     }
 
     downloadProcessReport() {

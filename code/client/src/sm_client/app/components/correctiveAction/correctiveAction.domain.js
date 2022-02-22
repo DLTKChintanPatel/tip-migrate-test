@@ -1,4 +1,4 @@
-// LINT_TAG AE4F15143FE4C915C64B411DFB92F80DFACC1828BC744A4D074F1044612F804E
+// LINT_TAG E43EC38051677A71AEBA625534CF1ACA600F77B0E42E9F6C0B303CE447937FF3
 'use strict';
 import $log from 'hlog';
 
@@ -29,6 +29,7 @@ class CorrectiveActionDomain {
         this.allSelectedListRows = [];
         this.allAttachmentBarSettings = [];
         this.caProcessTypeList = [];
+        this.caTypeToCaProcessReportList = [];
     }
 
     clear () {
