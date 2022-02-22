@@ -1,4 +1,4 @@
-// LINT_TAG 2E7409B016AE35CB52D881A127405A62B2C5302D4484CCD77B70C3011C69AF90
+// LINT_TAG 65FA429C9D987AD7B1CDF25C457A570095C92D37C16CB9339BC21888DA4C2C19
 
 package com.tiptech.tipqadatamodel.dto;
 
@@ -49,4 +49,5 @@ public class RskListEscalationRequestDTO extends BaseRequestDTO{
     public void setSelectedRSKType(List<String> selectedRSKType) {
         this.selectedRSKType = selectedRSKType;
     }
+
 }

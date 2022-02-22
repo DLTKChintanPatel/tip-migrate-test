@@ -1,4 +1,4 @@
-// LINT_TAG F3230060C7A66CF71BAABE8E9FEA6DFFFF16500FF56DA034B4E13FC84840D1DD
+// LINT_TAG 1E97D62B6970EEAE95C2C7B2B7DB4C924BFF00AF063A7CAE3097F76C1394DE9D
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service.iFrame;
 
@@ -1210,7 +1210,7 @@ public class NonconformanceService {
         return nonconformance;
     }
 
-    private String validateNonconformanceData(Nonconform aNonconformance, NcTypeExtDTO aType) {
+    private String validateNonconformanceData(Nonconform aNonconformance, NcTypeExtDTO aType) throws SQLException {
         if (isNull(aNonconformance)){
             throw new IllegalArgumentException(DebugUtility.objToString(aNonconformance, Nonconform.class));
         }

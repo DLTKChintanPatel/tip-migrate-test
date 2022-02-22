@@ -97,7 +97,7 @@
             </column>
         </property>
         <property name="alwProcOpenActionItem" type="string">
-            <column length="1" name="AlW_PROC_OPEN_ACTION_ITEM">
+            <column length="1" name="ALW_PROC_OPEN_ACTION_ITEM" default="'N'">
                 <comment>Allow process with open Action Item records flag.</comment>
             </column>
         </property>

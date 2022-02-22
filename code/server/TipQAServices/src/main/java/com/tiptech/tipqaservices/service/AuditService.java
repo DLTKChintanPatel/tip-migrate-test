@@ -1,4 +1,4 @@
-// LINT_TAG D53981F5CAD7E26ACF28E212D982F8091D58903611BB2BFD4D367901C4FDF92D
+// LINT_TAG E84AB72D8D9AED7F346CB6F45CE0B915B2FB7C4891D27E145BF91FFAAE067CE4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -614,7 +614,7 @@ public class AuditService {
         return req;
     }
     
-    private String isValidated(AmRecord amRecord, AmType amType, List<String> businessUnits, boolean userAcceptedWarnings) throws JsonProcessingException {
+    private String isValidated(AmRecord amRecord, AmType amType, List<String> businessUnits, boolean userAcceptedWarnings) throws JsonProcessingException, SQLException {
         ResultAndMessage resultPair;
         List<ValidationResponse> fails = new ArrayList<>();
         String businessUnit = amRecord.getBusinessUnit();
@@ -912,7 +912,9 @@ public class AuditService {
         String cond = projectAccess.createProjectSQL("AM_RECORD.PROJECT", userInfo.getLoginId(), userInfo.getBusinessUnit(), true);
         qOptions.getCriteria().add(cond);
 
-        List<AuditListResultDTO> tempList = auditDAO.getAuditList(userInfo.getSuppliers(), userInfo.getBusinessUnit(), auditTypesToView, qOptions, req.getrStatus(), userInfo.getRestrictCustomer(), maxplus);
+        List<AuditListResultDTO> tempList = auditDAO.getAuditList(userInfo.getSuppliers(), userInfo.getBusinessUnit(),
+                auditTypesToView, qOptions, req.getrStatus(), userInfo.getRestrictCustomer(), maxplus,
+                req.getSupplierSiteCodeMap());
         if (!tempList.isEmpty() && max > 0 && tempList.size() > max) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
@@ -3498,9 +3500,9 @@ public class AuditService {
         try {
             List<AmType> auditTypes = new ArrayList<>();
             Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
-            List<String> auditTypesToEdit = allowDenyMap.get("AMTypesEdit");
-            if (auditTypesToEdit != null && !auditTypesToEdit.isEmpty()) {
-                auditTypes = auditDAO.getAmTypeForEditing(businessUnits, req.getAuditType(), req.getDescription(), auditTypesToEdit);
+            List<String> auditTypesToView = allowDenyMap.get("AMTypesView");
+            if (auditTypesToView != null && !auditTypesToView.isEmpty()) {
+                auditTypes = auditDAO.getAmTypeForEditing(businessUnits, req.getAuditType(), req.getDescription(), auditTypesToView);
             }
         response.setAmTypes(auditTypes);
         } catch (Exception ex) {
@@ -3806,7 +3808,8 @@ public class AuditService {
         
         GSetup gSetup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
         
-        List<AmEscalationDTO> result = auditDAO.getEscalationList(req.getBusinessUnit(), req.getAuditType(), req.getAmsn(), req.getFromDate(), req.getToDate());
+        List<AmEscalationDTO> result = auditDAO.getEscalationList(req.getBusinessUnit(), req.getAuditType(), req.getAmsn(),
+                req.getFromDate(), req.getToDate(), req.getSupplierSiteCodeMap());
         
         int max = (int)gSetup.getMaxRecordCount();
         if(max > 0 && result.size() > max) {

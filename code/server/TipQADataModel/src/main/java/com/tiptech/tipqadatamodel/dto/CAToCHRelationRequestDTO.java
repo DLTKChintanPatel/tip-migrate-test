@@ -1,6 +1,9 @@
-// LINT_TAG 1D0BAB35C00D6C446CBF50747896D4BF29DE28605F62CF3402EFD5CA07C2DE33
+// LINT_TAG ABC17F2763773C8B74F9E64CEB442CF4637087A1FB200E7785A17E31C9003E68
 package com.tiptech.tipqadatamodel.dto;
 
+
+import java.util.Map;
+import java.util.Set;
 
 public class CAToCHRelationRequestDTO {
     private String businessUnit;
@@ -8,6 +11,7 @@ public class CAToCHRelationRequestDTO {
     private String caLocation;
     private boolean showSqlQuery;
     private boolean isReportTypePDF;
+    private Map<String, Set<String>> supplierSiteCodeMap;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -47,5 +51,13 @@ public class CAToCHRelationRequestDTO {
 
     public void setReportTypePDF(boolean reportTypePDF) {
         isReportTypePDF = reportTypePDF;
+    }
+
+    public Map<String, Set<String>> getSupplierSiteCodeMap() {
+        return supplierSiteCodeMap;
+    }
+
+    public void setSupplierSiteCodeMap(Map<String, Set<String>> supplierSiteCodeMap) {
+        this.supplierSiteCodeMap = supplierSiteCodeMap;
     }
 }

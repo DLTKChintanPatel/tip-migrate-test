@@ -1,7 +1,8 @@
-// LINT_TAG F50F0E78134BAE3A02636E96F4371EBCD65E8B1780D859A56AACC787C56A4DA2
+// LINT_TAG F088815D85D81A100354424779DD199387800613A3A4184D294A75D7F82FCC05
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+
 import java.util.Date;
 import java.util.List;
 

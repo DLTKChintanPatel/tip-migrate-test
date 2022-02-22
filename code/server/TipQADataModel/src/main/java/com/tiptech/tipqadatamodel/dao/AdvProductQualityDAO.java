@@ -1,4 +1,4 @@
-// LINT_TAG 67F707C418FD0CB6E0F762061F1DC442D7E73009F6A0F234083BAA2DC200F521
+// LINT_TAG 230AD693E38C72B0D7340F328ECC0C963700C9D329B2E23BBB2D5927EED85448
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ApqAging;
@@ -31,6 +31,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static java.util.Objects.isNull;
@@ -43,16 +44,19 @@ public class AdvProductQualityDAO extends BaseDAO {
     @Autowired
     private SessionFactory sessionFactory;
 
-    public List<ApqListResultDTO> getApqList(List<String> suppliers, String customer, String businessUnit,
+    @Autowired
+    private UtilDAO utilDAO;
+
+    public List<ApqListResultDTO> getApqList(Session session, List<String> suppliers, String customer, String businessUnit,
                                              List<String> buList, List<String> apqTypes, QueryOptionsDTO qOptions,
-                                             int limit, boolean showTaskPlanningDetail) {
-        return getApqList(null, suppliers, customer, businessUnit, buList, apqTypes, qOptions, limit, 0,
-                null, showTaskPlanningDetail);
+                                             int limit, long apqsn, List<Long> apqsnList, boolean showTaskPlanningDetail) {
+        return getApqList(session, suppliers, customer, businessUnit, buList, apqTypes, qOptions, limit, apqsn,
+                apqsnList, showTaskPlanningDetail, null);
     }
 
     public List<ApqListResultDTO> getApqList(Session session, List<String> suppliers, String customer, String businessUnit,
                                              List<String> buList, List<String> apqTypes, QueryOptionsDTO qOptions, int limit,
-                                             long apqsn, List<Long> apqsnList, boolean showTaskPlanningDetail) {
+                                             long apqsn, List<Long> apqsnList, boolean showTaskPlanningDetail, Map<String, Set<String>> supplierSiteCodeMap) {
 
         List<ApqListResultDTO> response = new ArrayList<>();
         if(qOptions == null) {
@@ -204,6 +208,9 @@ public class AdvProductQualityDAO extends BaseDAO {
                 }
             }
             sql.append("AND (APQ_RECORD.BUSINESS_UNIT = :businessUnit) \n");
+            //Map<String, Set<String>> supplierSiteCodeMap = request.getSupplierSiteCodeMap();
+            sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "APQ_RECORD", "APQ_SUPPLIER", "SITE_CODE"));
+
             sql.append("ORDER BY APQ_RECORD.APQSN \n");
             logger.debug("getAPQList: " + sql.toString());
 
@@ -360,6 +367,8 @@ public class AdvProductQualityDAO extends BaseDAO {
         sql.append("G_ITEM_MASTER.BUSINESS_UNIT IN (:buList)) \n");
 
         sql.append("WHERE APQ_RECORD.BUSINESS_UNIT IN (:buList) \n");
+
+        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "APQ_RECORD", "APQ_SUPPLIER", "SITE_CODE"));
 
         if (req.getApqTypeList() != null && !req.getApqTypeList().isEmpty()) {
             sql.append("AND APQ_RECORD.APQ_TYPE IN (:apqTypeList) \n");

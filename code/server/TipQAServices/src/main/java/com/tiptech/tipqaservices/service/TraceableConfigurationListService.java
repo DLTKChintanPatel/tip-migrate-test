@@ -1,4 +1,4 @@
-// LINT_TAG 1BBC6C61D4FEA26A8D22BC0CCDEC51E9383F064E4C71F7987B842B5EE0B09D23
+// LINT_TAG F7DAAAB84A3C556855266A851C948C5E5C89EAA0DC3B4239681B82FF62A61D7B
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -4676,12 +4676,16 @@ public class TraceableConfigurationListService {
         GBusinessUnit gbu = businessUnitDAO.getGBusinessUnit(busUnit);
         SnUpperLevelDTO snUpperLevelDto = null;
 
-        if(requestDTO.getPartNumber() != null && requestDTO.getSerialNumber() != null) {
+        if (requestDTO.getPartNumber() != null && requestDTO.getSerialNumber() != null) {
             snUpperLevelDto = traceableConfigurationListDAO.getTraceableConfigurationBySerialNumberAndPartNumber(requestDTO.getSerialNumber(), requestDTO.getPartNumber(), requestDTO.getBusinessUnit(), businessUnits);
-        }else if(requestDTO.getInventoryItemNumber() != null && requestDTO.getWorkOrder() != null && requestDTO.getLotCode() != null){
-            snUpperLevelDto = traceableConfigurationListDAO.getTraceableConfigurationByInventoryItemNumberWorkOrderANDLotCode(requestDTO.getWorkOrder(), requestDTO.getInventoryItemNumber(),requestDTO.getLotCode(), requestDTO.getBusinessUnit(), businessUnits);
-        }else if(requestDTO.getUlsn() != 0) {
+        } else if (requestDTO.getInventoryItemNumber() != null && requestDTO.getWorkOrder() != null && requestDTO.getLotCode() != null) {
+            snUpperLevelDto = traceableConfigurationListDAO.getTraceableConfigurationByInventoryItemNumberWorkOrderANDLotCode(requestDTO.getWorkOrder(), requestDTO.getInventoryItemNumber(), requestDTO.getLotCode(), requestDTO.getBusinessUnit(), businessUnits);
+        } else if (requestDTO.getUlsn() != 0) {
             snUpperLevelDto = traceableConfigurationListDAO.getTraceableConfigurationByUlsn(requestDTO.getUlsn(), busUnit, businessUnits);
+        } else if (requestDTO.getReceiverNumber() != null) {
+            snUpperLevelDto = traceableConfigurationListDAO.getTraceableConfigurationByReceiverNumber(requestDTO.getReceiverNumber(), requestDTO.getBusinessUnit(), businessUnits);
+        } else if (requestDTO.getWorkOrder() != null && requestDTO.getPartNumber() != null) {
+            snUpperLevelDto = traceableConfigurationListDAO.getTraceableConfigurationByWorkOrderAndPartNumber(requestDTO.getWorkOrder(), requestDTO.getPartNumber(), requestDTO.getBusinessUnit(), businessUnits);
         }
 
         if(snUpperLevelDto == null) {
@@ -4698,6 +4702,54 @@ public class TraceableConfigurationListService {
             response.setLowerConfigurationList(lowerLevelConfiguration);
         }
 
+        return response;
+    }
+
+    public TcGetResponseDTO getConfigurationForNonTraceableIP(TcGetLowerRequestDTO requestDTO) throws Exception {
+        TcGetResponseDTO response = new TcGetResponseDTO();
+        String busUnit = requestDTO.getBusinessUnit();
+        if(StringUtils.isEmpty(busUnit)) {
+            busUnit = userInfo.getBusinessUnit();
+        }
+        List<String> businessUnits = null;
+        businessUnits = businessUnitService.getBusinessUnitList(busUnit);
+        SnUpperLevelDTO snUpperLevelDto = null;
+
+        if(requestDTO.getPartNumber() != null && requestDTO.getWorkOrder() != null) {
+            snUpperLevelDto = traceableConfigurationListDAO.getTraceableConfigurationByWorkOrderAndPartNumber(requestDTO.getWorkOrder(), requestDTO.getPartNumber(), requestDTO.getBusinessUnit(), businessUnits);
+        }
+        if(snUpperLevelDto == null) {
+            response.setMessage("NO_RECORD_FOUND");
+        } else {
+            if(snUpperLevelDto.getUlConfigMtsn() == null) {
+                snUpperLevelDto.setUlConfigMtsn(0L);
+            }
+            response.setSnUpperLevel(snUpperLevelDto);
+        }
+        return response;
+    }
+
+    public TcGetResponseDTO getConfigurationForNonTraceableRI(TcGetLowerRequestDTO requestDTO) throws Exception {
+        TcGetResponseDTO response = new TcGetResponseDTO();
+        String busUnit = requestDTO.getBusinessUnit();
+        if(StringUtils.isEmpty(busUnit)) {
+            busUnit = userInfo.getBusinessUnit();
+        }
+        List<String> businessUnits = null;
+        businessUnits = businessUnitService.getBusinessUnitList(busUnit);
+        SnUpperLevelDTO snUpperLevelDto = null;
+
+        if(requestDTO.getReceiverNumber() != null) {
+            snUpperLevelDto = traceableConfigurationListDAO.getTraceableConfigurationByReceiverNumber(requestDTO.getReceiverNumber(), requestDTO.getBusinessUnit(), businessUnits);
+        }
+        if(snUpperLevelDto == null) {
+            response.setMessage("NO_RECORD_FOUND");
+        } else {
+            if(snUpperLevelDto.getUlConfigMtsn() == null) {
+                snUpperLevelDto.setUlConfigMtsn(0L);
+            }
+            response.setSnUpperLevel(snUpperLevelDto);
+        }
         return response;
     }
 

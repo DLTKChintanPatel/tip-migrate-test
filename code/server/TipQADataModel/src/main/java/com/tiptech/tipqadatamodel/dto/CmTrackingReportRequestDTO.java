@@ -1,4 +1,4 @@
-// LINT_TAG DCAC60FE00F907FF9C01D5E7F55ED20D6F1DDD186083BE0DD5A5E6234DAC2519
+// LINT_TAG 4A9EB0165D295B1639AFA92769DDB875B6BEC247AEE4D2CE4B0863F2AC36D8BF
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -8,6 +8,8 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 public class CmTrackingReportRequestDTO {
     private List<String> cmTypeList;
@@ -47,6 +49,7 @@ public class CmTrackingReportRequestDTO {
     private String changeClassification;
     private String changeDisposition;
     private String changePriority;
+    Map<String, Set<String>> supplierSiteCodeMap;
 
     public List<String> getCmTypeList() {
         return cmTypeList;
@@ -278,5 +281,13 @@ public class CmTrackingReportRequestDTO {
 
     public void setChangePriority(String changePriority) {
         this.changePriority = changePriority;
+    }
+
+    public Map<String, Set<String>> getSupplierSiteCodeMap() {
+        return supplierSiteCodeMap;
+    }
+
+    public void setSupplierSiteCodeMap(Map<String, Set<String>> supplierSiteCodeMap) {
+        this.supplierSiteCodeMap = supplierSiteCodeMap;
     }
 }

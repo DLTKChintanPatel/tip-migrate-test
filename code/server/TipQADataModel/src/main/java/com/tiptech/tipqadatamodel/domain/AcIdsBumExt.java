@@ -1,4 +1,4 @@
-// LINT_TAG 7F2432E84D42F7FD56D341FF1F470B155757AE6B2466A398B3FAD71AF7256070
+// LINT_TAG A7818A909B9BD066F3B44AED6E88B26F5CBDDAA5D39621D16457E26F29916077
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,6 +21,7 @@ public class AcIdsBumExt extends DomainBase {
     private String rskAccess;
     private String fmeAccess;
     private String cmAccess;
+    private String programCodeAccess;
 
     public AcIdsBumExt() {
         super();
@@ -31,6 +32,7 @@ public class AcIdsBumExt extends DomainBase {
         this.rskAccess = "F";
         this.fmeAccess = "F";
         this.cmAccess = "F";
+        this.programCodeAccess = "D";
     }
 
 //    public long getAcIdsBumExtPk() {
@@ -111,6 +113,14 @@ public class AcIdsBumExt extends DomainBase {
 
     public void setCmAccess(String cmAccess) {
         this.cmAccess = cmAccess;
+    }
+
+    public String getProgramCodeAccess() {
+        return programCodeAccess;
+    }
+
+    public void setProgramCodeAccess(String programCodeAccess) {
+        this.programCodeAccess = programCodeAccess;
     }
 
     @Override
