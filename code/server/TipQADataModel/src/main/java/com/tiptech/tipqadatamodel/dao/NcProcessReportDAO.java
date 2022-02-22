@@ -1,4 +1,4 @@
-// LINT_TAG A5632F3CE8A0DE14FA8B3AD0444FDBE49689874395025CBAE9F7739DB8D6B617
+// LINT_TAG D6C0A90005607111EAFF506285AE7CDA8CE9F82585D2FA2661905578E44948B8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -56,7 +56,12 @@ public class NcProcessReportDAO extends BaseDAO {
         cr.add(Restrictions.in("businessUnit", businessUnit));
         cr.add(Restrictions.eq("ncRptType", ncRptType));
 
-        NcProcessReport ncProcessReportRecord = (NcProcessReport) cr.uniqueResult();
+        List<NcProcessReport> ncProcessReportRecordList = cr.list();
+        NcProcessReport ncProcessReportRecord = new NcProcessReport();
+        if(ncProcessReportRecordList != null) {
+            // bad setup with matching MBU CBU
+            ncProcessReportRecord = ncProcessReportRecordList.get(0);
+        }
         return ncProcessReportRecord;
     }
 
