@@ -1,4 +1,4 @@
-// LINT_TAG 737E7F9D29CC2A9EE632A36C6597C323C8EA1864AB3C3198C0D0F9460985596D
+// LINT_TAG 3219B7E10057EC58E599ED832B84497882A8A43A019C6DE7E8094822B07F4889
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,6 +30,7 @@ public class AmObjectiveCommentSaveRequestDTO extends RequestDTO {
     
     private String memoText;
     private boolean commentChanged;
+    private boolean reactivate;
     
     public AmObjectiveCommentSaveRequestDTO() {}
 
@@ -126,5 +127,12 @@ public class AmObjectiveCommentSaveRequestDTO extends RequestDTO {
         }
         return message;
     }
-    
+
+    public boolean isReactivate() {
+        return reactivate;
+    }
+
+    public void setReactivate(boolean reactivate) {
+        this.reactivate = reactivate;
+    }
 }

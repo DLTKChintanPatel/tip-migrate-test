@@ -1,4 +1,4 @@
-// LINT_TAG FA3F7B762E53DCDBFD54BF273F0C098B004652B1D5C3844E82BA14D1EFFC94F0
+// LINT_TAG 637EE71E9C8B453E349A56A62F0E604C02699C2651FF56FCA8C21B92941A856A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,7 +9,6 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.SrVendorType;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.sql.SQLException;
-import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -22,7 +21,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 
 /**
@@ -71,15 +69,6 @@ public class SupplierTypeDAO extends BaseDAO{
             }
         }        
         return (List<SrVendorType>) cr.list();
-    }
-        
-    public List<SrVendorType> isSupplierTypeExists(List<String> businessUnitList, String supplierType) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrVendorType.class);
-        cr.add(Restrictions.eq("vendorType", supplierType));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        List<SrVendorType> supplierTypes = cr.list();
-        return supplierTypes;
     }
     
     public SrVendorType getSupplierType(String vendorType, String businessUnit){

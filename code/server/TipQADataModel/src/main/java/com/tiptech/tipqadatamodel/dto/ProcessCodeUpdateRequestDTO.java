@@ -1,4 +1,4 @@
-// LINT_TAG 466D278CB7D8EB04C26E5EB1CF1CCC980B1B37153C8463476DDF8C62A5187CEB
+// LINT_TAG 1D3E407EE35193884A0D2B7AF77558345C1D94056BFB9C7635B3E7C39CFC00C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 
 
@@ -17,6 +18,8 @@ import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 public class ProcessCodeUpdateRequestDTO extends BaseRequestDTO{
     private GProcessCodes processRecord;
     private boolean isNew;
+    @JsonProperty("isReactivating")
+    private boolean isReactivating;
 
     public GProcessCodes getProcessRecord() {
         return processRecord;
@@ -32,5 +35,13 @@ public class ProcessCodeUpdateRequestDTO extends BaseRequestDTO{
 
     public void setIsNew(boolean isNew) {
         this.isNew = isNew;
+    }
+
+    public boolean isReactivating() {
+        return isReactivating;
+    }
+
+    public void setReactivating(boolean reactivating) {
+        this.isReactivating = reactivating;
     }
 }

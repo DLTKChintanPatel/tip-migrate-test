@@ -1,4 +1,4 @@
-// LINT_TAG 7D15766C4D4E328119B6C1513F47BCAC9268A64E8B3991057CB6162BB7B322B9
+// LINT_TAG C85B41F16ECE47DE0A178083FB29E3B550ACB701F446F4DD86097791C5DAEF9B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,10 +7,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SpcMachines;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.SpcMachineDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SpcMachineListRequestDTO;
-import com.tiptech.tipqadatamodel.util.EnumTypes.MESSAGE_TYPE;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -88,32 +85,11 @@ public class SpcMachineDAO extends BaseDAO {
             session.update(machine);
         }
     }
-
-    public BaseDTO deleteOrReactivateSpcMachine(SpcMachineDeleteOrReactivateRequestDTO request, String loginId) throws SQLException {
-        BaseDTO response = new BaseDTO();
-        Session session = sessionFactory.getCurrentSession();
-        CriteriaBuilder builder = session.getCriteriaBuilder();
-        CriteriaQuery<SpcMachines> criteria = builder.createQuery(SpcMachines.class);
-        Root<SpcMachines> root = criteria.from(SpcMachines.class);
-        final List<Predicate> predicates = new ArrayList<>(2);
-        predicates.add(builder.equal(root.get("businessUnit"), request.getBusinessUnit()));
-        predicates.add(builder.equal(root.get("machine"), request.getMachine()));
-        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
-        List<SpcMachines> recordList = session.createQuery(criteria).getResultList();
-        if (!isNull(recordList) && !recordList.isEmpty()) {
-            SpcMachines record = recordList.get(0);
-            if ("A".equals(record.getRStatus())) {
-                record.setRStatus("I");
-            } else {
-                record.setRStatus("A");
-            }
-            record.setDateRevised(dateUtils.getCurrentUTCDate());
-            record.setRevisedBy(loginId);
-            session.update(record);
-        } else {
-            response.setMessage("MACHINE_CODE_NOT_FOUND");
-            response.setMessageType(MESSAGE_TYPE.ERROR);
-        }
-        return response;
+    
+    public SpcMachines getMachineCode (String value, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "machine", value));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return querySingle(SpcMachines.class, conditions);
     }
 }

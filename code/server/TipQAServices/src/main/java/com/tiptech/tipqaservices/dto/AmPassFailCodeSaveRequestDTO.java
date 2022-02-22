@@ -1,4 +1,4 @@
-// LINT_TAG 417E8DF3F59DB3E36875FB0B577A4C960D44043EBB59E0553A9CF742AB01635D
+// LINT_TAG F6012D3A26576F6C26F09C5EC919494B3C5293EE966C221A1276EE6E14CDE73C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,6 +21,8 @@ public class AmPassFailCodeSaveRequestDTO extends RequestDTO {
     private String pfCodeStatus;
     private String businessUnit;
     private String rStatus;
+
+    private boolean reactivate;
 
     public AmPassFailCodeSaveRequestDTO() {
     }
@@ -85,5 +87,13 @@ public class AmPassFailCodeSaveRequestDTO extends RequestDTO {
             message.append(getBusinessUnit());
         }
         return message;
+    }
+
+    public boolean isReactivate() {
+        return reactivate;
+    }
+
+    public void setReactivate(boolean reactivate) {
+        this.reactivate = reactivate;
     }
 }

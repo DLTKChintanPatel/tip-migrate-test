@@ -1,4 +1,4 @@
-// LINT_TAG BCA9D9000754965AD697F56936E5E9635FEB6C5D2C735971D16233D1D1A566
+// LINT_TAG 7978301ADDB06B88637A9B69B48A10F4E929A23586197D0C6B9B7FFFDEE839BB
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcExportClassification;
@@ -1212,6 +1212,7 @@ public class AccessControlDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AcPersonnelTitle.class);
         cr.add(Restrictions.eq("personnelTitle", personnelTitle));
+        cr.add(Restrictions.eq("RStatus", "A"));
         cr.add(Restrictions.in("businessUnit", businessUnit));
         AcPersonnelTitle acPersonnelTitle = (AcPersonnelTitle) cr.uniqueResult();
         return acPersonnelTitle;
@@ -1258,6 +1259,7 @@ public class AccessControlDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(TmWorkShift.class);
         cr.add(Restrictions.eq("workShift", workShift));
+        cr.add(Restrictions.eq("RStatus", "A"));
         cr.add(Restrictions.in("businessUnit", businessUnit));
         TmWorkShift tmWorkShift = (TmWorkShift) cr.uniqueResult();
         return tmWorkShift;
@@ -1291,16 +1293,7 @@ public class AccessControlDAO extends BaseDAO {
         List<TmWorkShift> tmWorkShifts = cr.list();
         return tmWorkShifts;
     }
-    
-    public AcExportClassification getExportClassification(String exportClassification, List<String> businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(AcExportClassification.class);
-        cr.add(Restrictions.eq("exportClassification", exportClassification));
-        cr.add(Restrictions.in("businessUnit", businessUnit));
-        AcExportClassification exportClassificationRecord = (AcExportClassification) cr.uniqueResult();
-        return exportClassificationRecord;
-    }
-    
+
     public List<AcExportClassification> getExportClassifications(String exportClassification, String exportClassificationDesc, String rStatus, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AcExportClassification.class);
@@ -1631,14 +1624,6 @@ public class AccessControlDAO extends BaseDAO {
             session.close();
         }
 
-        return acPersonnelTitle;
-    }
-
-    public List<AcPersonnelTitle> getPersonnelTitleRecord(List<String> businessUnits, String personnelTitle) {
-        Criteria criteria = sessionFactory.getCurrentSession().createCriteria(AcPersonnelTitle.class);
-        criteria.add(Restrictions.in("businessUnit", businessUnits));
-        criteria.add(Restrictions.eq("personnelTitle", personnelTitle));
-        List<AcPersonnelTitle> acPersonnelTitle = criteria.list();
         return acPersonnelTitle;
     }
     

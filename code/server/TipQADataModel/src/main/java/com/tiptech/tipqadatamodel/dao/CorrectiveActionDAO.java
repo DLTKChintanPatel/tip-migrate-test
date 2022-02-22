@@ -1,4 +1,4 @@
-// LINT_TAG 7396DC8EF7DEF6BDF5E4A3DACC2055FF782BC3A772195B75656B1348E70B39FD
+// LINT_TAG 7BD9E3640A473005D0FA690A28E4EA03126773971A348B03545575F30EA4FFC8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1451,7 +1451,19 @@ public class CorrectiveActionDAO extends BaseDAO {
             }
             cr.addOrder(Order.asc("correctCode"));
             List<GCaCode> response = cr.list();
+            
+            return response;
+        }
         
+        public List<GCaCode> getCorrectiveActionCodeList(String correctiveAction, List<String> businessUnitList, String rStatus) {
+            Session session = sessionFactory.getCurrentSession();
+            Criteria cr = session.createCriteria(GCaCode.class);
+            cr.add(Restrictions.in("businessUnit", businessUnitList));
+            cr.add(Restrictions.eq("correctCode", correctiveAction));
+            if(!isNullorEmpty(rStatus)){
+                cr.add(Restrictions.eq("RStatus", rStatus));
+            }
+            List<GCaCode> response = cr.list();
             return response;
         }
         
@@ -1460,8 +1472,10 @@ public class CorrectiveActionDAO extends BaseDAO {
             Criteria cr = session.createCriteria(GCaCode.class);
             cr.add(Restrictions.in("businessUnit", businessUnitList));
             cr.add(Restrictions.eq("correctCode", correctiveActionCode));
-            GCaCode response = (GCaCode) cr.uniqueResult();   
-            return response;
+            cr.add(Restrictions.eq("RStatus", "A"));
+            
+            GCaCode result = (GCaCode) cr.uniqueResult();
+            return result;
         }
         
         public void updateSaveCorrectiveActionCode(GCaCode correctiveActionCode, Boolean isNewRecord) throws Exception{
@@ -2824,8 +2838,10 @@ public class CorrectiveActionDAO extends BaseDAO {
         Criteria cr = session.createCriteria(GCaCode.class);
         cr.add(Restrictions.eq("correctCode", correctCode));
         cr.add(Restrictions.in("businessUnit", buList));
-        GCaCode gCaCode = (GCaCode) cr.uniqueResult();
-        return gCaCode;
+        cr.add(Restrictions.eq("RStatus", "A"));
+        
+        GCaCode caCode = (GCaCode) cr.uniqueResult();
+        return caCode;
     }
 
     public GCaCode getCaCodeDataByModuleName(String correctCode, List<String> buList, String moduleType) {

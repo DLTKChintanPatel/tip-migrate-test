@@ -1,4 +1,4 @@
-// LINT_TAG 55134DBDA7B690068A479A2B30947CF13EAB73F11C548A48B6B19A37F419A096
+// LINT_TAG 6DDA90939B04DF49E87BD92C6065DF89B7536FD6D45A14BCD45D05775D7FDFB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -67,15 +67,7 @@ public class GApprovalClassDAO extends BaseDAO{
         cr.addOrder(Order.asc("appClass"));
         return (List<GAppClass>) cr.list();
     }
-        
-    public List<GAppClass> isSurveyApprovalClassExists(List<String> businessUnitList, String approvalClass) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GAppClass.class);
-        cr.add(Restrictions.eq("appClass", approvalClass));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        List<GAppClass> surveyApprovalClasses = cr.list();
-        return surveyApprovalClasses;
-    }
+    
     
     public GAppClass getSurveyApprovalClass(String approvalClass, String businessUnit){
         Session session = sessionFactory.getCurrentSession();

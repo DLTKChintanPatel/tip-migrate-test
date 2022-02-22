@@ -1,4 +1,4 @@
-// LINT_TAG C4246453D25C84FC338F959741F0B46FB6C73FCF5653C3F56E4DEFAF08DC435E
+// LINT_TAG CEBC817E571A18512A3BA9D2D304A95AFBB425DC4015BEB6BC7158D4E0CAC6AB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -45,6 +45,18 @@ public class GClassCodeDAO extends BaseDAO {
         List<GClassCode> response = ca.list(); 
         return response;
      }
+
+    public List<GClassCode> getClassCodeList (String classCode, List<String> businessUnitList, String rStatus){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(GClassCode.class);
+        ca.add(Restrictions.eq("classification", classCode));
+        ca.add(Restrictions.in("businessUnit", businessUnitList));
+        if(!StringHelper.isNullorEmpty(rStatus)){
+            ca.add(Restrictions.eq("RStatus", rStatus));
+        }
+        List<GClassCode> response = ca.list();
+        return response;
+    }
      
 //    public List<GClassCode> getClassCodeList(String classification, String description, String classCriticalityCode, String RStatus, List<String> businessUnitList) {
 //        Session session = sessionFactory.getCurrentSession();
@@ -88,7 +100,7 @@ public class GClassCodeDAO extends BaseDAO {
 //        return response;
 //    }
     
-    public GClassCode getClassCode(String classification, List<String> businessUnitList) {
+    public GClassCode getClassCode(String classification, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
 
         CriteriaBuilder builder = session.getCriteriaBuilder();
@@ -96,7 +108,7 @@ public class GClassCodeDAO extends BaseDAO {
         Root<GClassCode> root = criteria.from(GClassCode.class);
 
         List<Predicate> predicates = new ArrayList<>(3);
-        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
         predicates.add(builder.equal(root.get("classification"), classification));
         
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));

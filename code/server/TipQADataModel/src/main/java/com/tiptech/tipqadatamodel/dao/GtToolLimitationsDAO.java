@@ -1,4 +1,4 @@
-// LINT_TAG 340A31A6465CA044C233374D394AF25279AD44C2AD001A258B6B8FC6A147AD02
+// LINT_TAG 1EB71D28D93254DEEC0841AC5B81043F77C6661F67C49693C80DD39C8371AF3F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -61,12 +61,12 @@ public class GtToolLimitationsDAO extends BaseDAO {
 
     }
 
-    public GtToolLimitations getAssetLimitation(String toolLimitationCode,String rstatus, List<String> businessUnits) {
+    public GtToolLimitations getAssetLimitation(String toolLimitationCode, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtToolLimitations.class);
         cr.add(Restrictions.eq("toolLimitationCode", toolLimitationCode));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("RStatus",rstatus ));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        
         GtToolLimitations response = (GtToolLimitations) cr.uniqueResult();
         return response;
     }
