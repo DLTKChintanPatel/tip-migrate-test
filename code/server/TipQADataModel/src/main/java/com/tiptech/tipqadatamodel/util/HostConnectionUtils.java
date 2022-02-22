@@ -94,12 +94,14 @@ public final class HostConnectionUtils {
         Properties prop = new Properties();
         String dialect = null;
         String driverClass = null;
-
+        prop.setProperty("hibernate.connection.username", userName);
         if (dbType.equals(EnumTypes.INTERFACE_DB_TYPE.ORACLE.getValue())) {
             dialect = "com.tiptech.tipqadatamodel.util.TipERPOracleDialect";
             driverClass = "oracle.jdbc.driver.OracleDriver";
             if (connectionUrl.toLowerCase().contains("ddhybrid")) {
                 driverClass = "com.ddtek.jdbc.ddhybrid.DDHybridDriver";
+                prop.clear();
+                prop.setProperty("hibernate.connection.schemausername", userName);
                 connectionUrl = addUserNamePasswordToConnectionUrl(connectionUrl, userName, password);
             }
         } else if (dbType.equals(EnumTypes.INTERFACE_DB_TYPE.MSSQL.getValue())) {
@@ -109,7 +111,6 @@ public final class HostConnectionUtils {
         prop.setProperty("hibernate.dialect", dialect);
         prop.setProperty("hibernate.connection.driver_class", driverClass);
         prop.setProperty("hibernate.connection.url", connectionUrl);
-        prop.setProperty("hibernate.connection.username", userName);
         prop.setProperty("hibernate.connection.password", password);
         //prop.setProperty("hibernate.connection.provider_class", "org.hibernate.service.jdbc.connections.internal.C3P0ConnectionProvider");
         prop.setProperty("hibernate.connection.provider_class", "org.hibernate.hikaricp.internal.HikariCPConnectionProvider");

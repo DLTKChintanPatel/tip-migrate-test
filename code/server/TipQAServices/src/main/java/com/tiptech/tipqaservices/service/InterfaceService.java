@@ -307,9 +307,10 @@ public class InterfaceService {
                 foundDriver = true;
             } else if (dbConnUrl.toLowerCase().contains("ddhybrid")) {
                 Class.forName("com.ddtek.jdbc.ddhybrid.DDHybridDriver");
-                foundDriver = true;
+                foundDriver = false;
                 dbConnUrl = HostConnectionUtils.addUserNamePasswordToConnectionUrl(dbConnUrl,
                         schemaName, schemaPassword);
+                conn = DriverManager.getConnection(dbConnUrl);
             } else {
                 logger.error("Unsupported database. DB Connection Url : " + dbConnUrl);
             }

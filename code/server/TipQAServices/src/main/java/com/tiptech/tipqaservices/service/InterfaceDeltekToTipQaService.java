@@ -261,14 +261,15 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                 return false;
             }
 
-            String mainViewName = "TIPQA_BOM_V";
+            //String mainViewName = "TIPQA_BOM_V";
+
             String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
 
             hostDate = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "BOM", interfaceTimeZoneId);
             lastRan = hostDate.getDateModified();
 
             SessionFactory sessionFactoryDel = HostConnectionUtils.getHostConnectionFactory(agentInfo);
-
+            String mainViewName = getFullyQualifiedViewName("TIPQA_BOM_V", (String) sessionFactoryDel.getProperties().get("hibernate.connection.schemausername"));
             if (!isNull(sessionFactoryDel)) {
                 Session session = sessionFactoryDel.openSession();
                 try {
@@ -3569,5 +3570,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             completeAgentLogForAgent("Inventory", interfaceAgentLogDTO);
         }
         return response;
+    }
+
+    private String getFullyQualifiedViewName(String viewName, String schemaUserName) {
+        return (schemaUserName + "." + viewName);
     }
 }
