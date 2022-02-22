@@ -1,4 +1,4 @@
-// LINT_TAG CDFDFCFF4CB2E13C58363628AA78AFBE4270C723CD2F5E095F131EB1101DE47E
+// LINT_TAG 2408FE7E2BD2850AD173D09A432CEC0ED1D6066A2F073B0FD689EB330BAA6125
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -823,6 +823,7 @@ class OperationCodeDetailsController extends OperationCodeController {
             return;
         }
         this.templateField = field;
+        this.shouldIncludeActionItem = field == 'actionItemEmailTemplt';
         openNotificationTemplateFindForm(this, 'OPERATION_CODE');
     }
 

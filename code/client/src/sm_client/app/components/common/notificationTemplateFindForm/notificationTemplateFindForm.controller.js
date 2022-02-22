@@ -1,4 +1,4 @@
-// LINT_TAG 9EC1B2F3D0FF4B04782F6B60D67D5AFFE6C4DDBD9C8DC172729AC112A7C75237
+// LINT_TAG 591B302D98F420B83129554FE617651B19DEB53FBE2077E50626DACB5D2683ED
 'use strict';
 import {
     cloneDeep,
@@ -720,7 +720,7 @@ class NotificationTemplateFindFormController {
         }
 
         if (moduleType == 'OPERATION_CODE') {
-            return [
+            let insertFieldList = [
                 { 'displayKey': 'Approval Group', 'displayValue': 'Approval Group' },
                 { 'displayKey': 'Operation Code', 'displayValue': 'Operation Code' },
                 { 'displayKey': 'Operation Status', 'displayValue': 'Operation Status' },
@@ -730,6 +730,11 @@ class NotificationTemplateFindFormController {
                 { 'displayKey': 'Work Center', 'displayValue': 'Work Center' },
                 { 'displayKey': 'Work Order', 'displayValue': 'Work Order' }
             ];
+            if (parentScope.shouldIncludeActionItem) {
+                insertFieldList.unshift({ 'displayKey': 'Action Item #', 'displayValue': 'Action Item #' });
+            }
+
+            return insertFieldList;
         }
 
         if (moduleType == 'SFE') {
