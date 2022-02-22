@@ -117,7 +117,7 @@
                 </div>
                 <div>
                     <fieldset class="scheduler-border">
-                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].OPERATION_WITNESS}}">{{vm.vari[0].INSPECTION_ASSIGNMENT_NOTIFICATION}}</legend>
+                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ACTION_ITEM_ASSIGNMENT_NOTIFICATION}}">{{vm.vari[0].ACTION_ITEM_ASSIGNMENT_NOTIFICATION}}</legend>
                             <div class="row">
                                 <div class="col-md-12">
                                     <div>
@@ -143,13 +143,13 @@
                             </div>
                             <div class="row">
                                 <div class="col-md-12">
-                                    <label>{{vm.vari[0].INSPECTION_EMAIL_TEMPLATE }}</label>
-                                    <input type="text" id="inspectEmailTemplt" maxlength="100" class="form-control"
+                                    <label>{{vm.vari[0].ACTION_ITEM_EMAIL_TEMPLATE }}</label>
+                                    <input type="text" id="actionItemEmailTemplt" maxlength="100" class="form-control"
                                         ng-disabled="vm.disableInspectAssignmentGrpBox()" 
-                                        ng-model="vm.operationRecord.inspectEmailTemplt" 
-                                        name="inspectEmailTemplt" ng-change="vm.dataModified()" />
+                                        ng-model="vm.operationRecord.actionItemEmailTemplt" 
+                                        name="actionItemEmailTemplt" ng-change="vm.dataModified()" />
                                     <span class="form-control-feedback" style="pointer-events: auto; cursor: pointer; left: calc(100% - 46px); top: 25px"
-                                        ng-click="vm.openNotificationTemplateFind('inspectEmailTemplt')" >
+                                        ng-click="vm.openNotificationTemplateFind('actionItemEmailTemplt')" >
                                         <i class="fa fa-ellipsis-v"></i>
                                     </span>
                                 </div>

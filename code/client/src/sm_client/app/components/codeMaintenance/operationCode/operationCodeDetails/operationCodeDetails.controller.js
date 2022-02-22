@@ -1,4 +1,4 @@
-// LINT_TAG B85EC13AE91AD31F364ABA7C68AC0602EE63ACC01140690C71C3E91AA3CA1B4C
+// LINT_TAG D4F3ECB6239055F23F899ACB62F9A9B04F77691895F8834ACB497B265B3B3420
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -254,7 +254,7 @@ class OperationCodeDetailsController extends OperationCodeController {
         this.operationRecord.inspectApprovalGrp = "";
         this.operationRecord.alwProcOpenActionItem = "N";
         this.operationRecord.witnessEmailTemplt = "Shop Floor Witness Notification";
-        this.operationRecord.inspectEmailTemplt = "Shop Floor Inspection Notification";
+        this.operationRecord.actionItemEmailTemplt = "Shop Floor Inspection Notification";
         this.requiredToolsList = [];
 
         this.operationRecord.planApprovalStatus = this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")
@@ -843,7 +843,7 @@ class OperationCodeDetailsController extends OperationCodeController {
         && (this.disableSfeOpWitnessRequired()
         || this.operationRecord.reqSfeWitness === 'N'))
         || ((field == 'inspectApprovalGrp'
-        || field == 'inspectEmailTemplt')
+        || field == 'actionItemEmailTemplt')
         && this.disableInspectAssignmentGrpBox());
     }
 }
