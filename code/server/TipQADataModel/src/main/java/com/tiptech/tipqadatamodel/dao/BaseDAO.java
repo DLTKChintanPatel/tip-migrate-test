@@ -1,4 +1,4 @@
-// LINT_TAG 3D9FB785B98DC98A3CB8FA49568A6F6685D6C56FA25B47121A91F9F72B5D1269
+// LINT_TAG 88D04D9AEAA87D0AD56FB003BDFED527FF5EDF09F52EC767C915D43E08B9FB62
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ZNextId;
@@ -48,6 +48,9 @@ public class BaseDAO {
     
     @Autowired
     ConnectionStats connectionStats;
+
+    @Autowired
+    UtilDAO utilDAO;
 
     final static Logger logger = LogManager.getLogger(BaseDAO.class);
 
@@ -234,7 +237,7 @@ public class BaseDAO {
         }
     }
 
-    private static Predicate getPredicate(QueryCondition queryCondition, CriteriaBuilder builder, Root root) {
+    public static Predicate getPredicate(QueryCondition queryCondition, CriteriaBuilder builder, Root root) {
         Comparable comparable;
         switch (queryCondition.conditionType) {
             case EQ:

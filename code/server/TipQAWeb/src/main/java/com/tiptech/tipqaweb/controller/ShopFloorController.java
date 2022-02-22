@@ -1,4 +1,4 @@
-// LINT_TAG 39EDA42801698FF82E8623EA4AC17E76104E0400EF99347BB2F349985FA1935A
+// LINT_TAG 46D6F9C785A2EA45F0DA087CF2B95B871445FEDE355605E3B12D9C65EB64C470
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,8 +6,12 @@
  */
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.domain.ActionItemHistoryRequestDTO;
+import com.tiptech.tipqadatamodel.domain.ActionItemHistoryResponseDTO;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.dto.ActionItemSaveUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ActionItemSaveUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -1647,6 +1651,36 @@ public class ShopFloorController {
             }
         } catch (Exception e) {
             response = new SFEWorkOrderListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sf/saveOrUpdateActionItem", method = RequestMethod.PUT)
+    public ActionItemSaveUpdateResponseDTO saveOrUpdateActionItem(@RequestBody ActionItemSaveUpdateRequestDTO request) {
+        ActionItemSaveUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = shopFloorService.saveOrUpdateActionItem(request);
+            }
+        } catch (Exception e) {
+            response = new ActionItemSaveUpdateResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sf/getActionItemHistory", method = RequestMethod.PUT)
+    public ActionItemHistoryResponseDTO getActionItemHistory(@RequestBody ActionItemHistoryRequestDTO request) {
+        ActionItemHistoryResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = shopFloorService.getActionItemHistory(request);
+            }
+        } catch (Exception e) {
+            response = new ActionItemHistoryResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

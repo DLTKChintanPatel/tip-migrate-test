@@ -1,4 +1,4 @@
-// LINT_TAG 8F819A25F7D1DF314503A66D9BB9CC6F85CDF47BC02DA9374160F6133591FB1
+// LINT_TAG D84D259D4A4450FFF0D415BAACCEC9AD4404A70FB4120105E61E2F01829B6EC5
 package com.tiptech.tipqaservices.dto;
 
 
@@ -15,4 +15,5 @@ public class FailureModeEffectsRequestDTO extends BaseRequestDTO {
     public void setFmesn(long fmesn) {
         this.fmesn = fmesn;
     }
+
 }

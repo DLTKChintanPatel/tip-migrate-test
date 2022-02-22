@@ -1,4 +1,4 @@
-// LINT_TAG A7591686706666CD47DC1E2E844897D608078F89E75F4DFCE2414771CF67172B
+// LINT_TAG 862167D10EF71AA514C283369CBD03EE4BCD9C30A3AC511A67C7B44C412C82B0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -100,6 +100,7 @@ public final class HostConnectionUtils {
             driverClass = "oracle.jdbc.driver.OracleDriver";
             if (connectionUrl.toLowerCase().contains("ddhybrid")) {
                 driverClass = "com.ddtek.jdbc.ddhybrid.DDHybridDriver";
+                connectionUrl = addUserNamePasswordToConnectionUrl(connectionUrl, userName, password);
             }
         } else if (dbType.equals(EnumTypes.INTERFACE_DB_TYPE.MSSQL.getValue())) {
             dialect = "com.tiptech.tipqadatamodel.util.TipSqlServerDialect";
@@ -191,5 +192,9 @@ public final class HostConnectionUtils {
 //            throw new ExceptionInInitializerError(th);
 //        }
 //    }
-    
+
+    public static String addUserNamePasswordToConnectionUrl(String connectionUrl, String userName, String password) {
+        connectionUrl = connectionUrl.endsWith(";") ? connectionUrl : connectionUrl + ";";
+        return connectionUrl + "User=" + userName + ";Password=" + password + ";";
+    }
 }

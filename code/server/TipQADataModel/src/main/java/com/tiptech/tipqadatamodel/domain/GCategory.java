@@ -1,4 +1,4 @@
-// LINT_TAG 1D662D3BA2D80F86B87DFE7078C1AB6F66E1769B65631B13251DE9274F01EA99
+// LINT_TAG 52061A41C03EACCE07C789E225E8C20BA4E6578E55CA36CD61FFD6AB27A94B02
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -26,6 +26,7 @@ public class GCategory extends DomainBase {
     private String appliesToFme;
     private String appliesToRsk;
     private String appliesToCm;
+    private String appliesToSfe;
 
     public GCategory() {
     }
@@ -133,5 +134,13 @@ public class GCategory extends DomainBase {
 
     public void setAppliesToCm(String appliesToCm) {
         this.appliesToCm = appliesToCm;
+    }
+
+    public String getAppliesToSfe() {
+        return appliesToSfe;
+    }
+
+    public void setAppliesToSfe(String appliesToSfe) {
+        this.appliesToSfe = appliesToSfe;
     }
 }

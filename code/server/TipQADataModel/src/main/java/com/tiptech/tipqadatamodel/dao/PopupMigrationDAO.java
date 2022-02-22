@@ -1,4 +1,4 @@
-// LINT_TAG EAAE48105FE79ECC18C0DE72835DE8588F100039A017C75E2B760331039ECBE3
+// LINT_TAG DB84F088B155013DE86B811675E749B35C8E35E34976EE30B9CAB0189EAE86D3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,6 +26,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
 import org.hibernate.criterion.Order;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 import javax.persistence.criteria.Predicate;
@@ -37,6 +38,9 @@ import org.hibernate.criterion.Restrictions;
 public class PopupMigrationDAO {
     
     final static Logger logger = LogManager.getLogger(PopupMigrationDAO.class);
+
+    @Autowired
+    private CaTypeDAO caTypeDAO;
     
     public List<GDllForms> getPopUpById(List<Long> pid, Session session, String module) {
         CriteriaBuilder builder = session.getCriteriaBuilder();
@@ -82,7 +86,15 @@ public class PopupMigrationDAO {
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         criteria.orderBy(builder.asc(root.get("caTypePk")), builder.asc(root.get("typeRev")));
         List<CaTypeHist> popuosByBusinessUnit = session.createQuery(criteria).getResultList();
-        return popuosByBusinessUnit;
+        List<CaTypeHist> caTypeHistListToReturn = null;
+        if (popuosByBusinessUnit != null) {
+            caTypeHistListToReturn = new ArrayList<>();
+            for (CaTypeHist typeHist : popuosByBusinessUnit) {
+                CaTypeHist caTypeHist = caTypeDAO.setDfltCaTypeExtHistIfExtIsNull(typeHist);
+                caTypeHistListToReturn.add(caTypeHist);
+            }
+        }
+        return caTypeHistListToReturn;
     }
     
     public List<GUiCustomRecords> getGUiCustomRecordsByModulePk(long modulePk, Session session, String moduleName) {

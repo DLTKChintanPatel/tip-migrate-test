@@ -1,4 +1,4 @@
-// LINT_TAG 22DCDF229AC7CDB54EA92D23E49E329DCDBCC13F97CE032112102FEB28D2B4F2
+// LINT_TAG AFF1CD86DF63E2B6E872B5BB7A42BB64D044A6824BEE039344C83AA655BC8464
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,9 +10,14 @@ import com.tiptech.tipqadatamodel.domain.ApqRecord;
 import com.tiptech.tipqadatamodel.domain.ApqType;
 import com.tiptech.tipqadatamodel.dto.ApqListEscalationRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import org.hibernate.Session;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -22,37 +27,56 @@ import static java.util.Objects.isNull;
 @Transactional
 public class ApqEscalationDAO extends BaseDAO {
 
-    public List<ApqType> getApqTypeListForBU(List<String> businessUnitList){
+
+    public List<ApqType> getApqTypeListForBU(List<String> businessUnitList) {
+        return getApqTypeListForBU( businessUnitList, null);
+    }
+
+    public List<ApqType> getApqTypeListForBU(List<String> businessUnitList, List<String> viewAllowedApqTypeList) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        if(!isNull(viewAllowedApqTypeList) && !viewAllowedApqTypeList.isEmpty()) {
+            conditions.add(new QueryCondition(ConditionType.IN, "type", viewAllowedApqTypeList));
+        }
         List<ApqType> apqTypeList = queryList(ApqType.class, conditions);
 
         return apqTypeList;
     }
 
     public List<ApqRecord> getApqListForEscApq(ApqListEscalationRequestDTO request, List<String> businessUnitList) {
-        List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ApqRecord> criteria = builder.createQuery(ApqRecord.class);
+        Root<ApqRecord> root = criteria.from(ApqRecord.class);
+
+        List<Predicate> predicates = new ArrayList<>();
+
+        predicates.add( getPredicate(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList), builder, root) );
         if(!StringHelper.isNullorEmpty(request.getApqNumber())){
             if(request.getApqNumber().contains("%") || request.getApqNumber().contains("_")){
-                conditions.add(new QueryCondition(ConditionType.LIKE, "apqnumber", request.getApqNumber()));
+                predicates.add(getPredicate(new QueryCondition(ConditionType.LIKE, "apqnumber", request.getApqNumber()), builder, root));
             }else{
-                conditions.add(new QueryCondition(ConditionType.EQ, "apqnumber", request.getApqNumber()));
+                predicates.add(getPredicate(new QueryCondition(ConditionType.EQ, "apqnumber", request.getApqNumber()), builder, root));
             }
         }
         if ( request.getSelectedAPQStatus() != null && !request.getSelectedAPQStatus().isEmpty() ) {
-            conditions.add(new QueryCondition(ConditionType.IN, "apqStatus", request.getSelectedAPQStatus()));
+            predicates.add(getPredicate(new QueryCondition(ConditionType.IN, "apqStatus", request.getSelectedAPQStatus()), builder, root));
         }
         if ( request.getSelectedAPQType() != null && !request.getSelectedAPQType().isEmpty() ) {
-            conditions.add(new QueryCondition(ConditionType.IN, "apqType", request.getSelectedAPQType()));
+            predicates.add(getPredicate(new QueryCondition(ConditionType.IN, "apqType", request.getSelectedAPQType()), builder, root));
         }
 
         if (!isNull(request.getNextEscDate())) {
-            conditions.add(new QueryCondition(ConditionType.GE, "nextEscDate", request.getNextEscDate()));
-            conditions.add(new QueryCondition(ConditionType.LE, "nextEscDate", dateUtils.addOrSubtractSeconds(dateUtils.endDate(request.getNextEscDate()), -1)));
+            predicates.add(getPredicate(new QueryCondition(ConditionType.GE, "nextEscDate", request.getNextEscDate()), builder, root));
+            predicates.add(getPredicate(new QueryCondition(ConditionType.LE, "nextEscDate", dateUtils.addOrSubtractSeconds(dateUtils.endDate(request.getNextEscDate()), -1)), builder, root));
         }
-
-        List<ApqRecord> apqRecordList = queryList(ApqRecord.class, conditions);
+        Predicate supplierRestrictionPredicate = utilDAO.getSupplierRestrictPredicates(root, builder,
+                                            request.getSupplierSiteCodeMap(), "apqSupplier", "siteCode");
+        if(!isNull(supplierRestrictionPredicate)) {
+            predicates.add(supplierRestrictionPredicate);
+        }
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<ApqRecord> apqRecordList = session.createQuery(criteria).getResultList();
 
         return apqRecordList;
     }

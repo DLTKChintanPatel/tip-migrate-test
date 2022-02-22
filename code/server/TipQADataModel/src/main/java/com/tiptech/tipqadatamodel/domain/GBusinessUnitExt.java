@@ -1,4 +1,4 @@
-// LINT_TAG EB7E823081C8F956422E40A5B54AC1DFDFEAAC5BCC5FEDED472AD26A6006B634
+// LINT_TAG A7B5DB43D312884F48CBD4FE30DA9CC094BB54B4156FB4C481D6DF8C07C7CD90
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -16,6 +16,8 @@ public class GBusinessUnitExt {
     private String sftPassword;
     private String sftApiBaseUrl;
     private String sftApiKey;
+    private String hostMatConsumption;
+    private String sfeActionItemEmailTemplate;
     private String activateAcByProgCode;
 
     @JsonIgnore
@@ -105,7 +107,19 @@ public class GBusinessUnitExt {
     public void setSftApiKey(String sftApiKey) {
         this.sftApiKey = sftApiKey;
     }
+    public String getHostMatConsumption() { return hostMatConsumption; }
 
+    public void setHostMatConsumption(String hostMatConsumption) {
+        this.hostMatConsumption = hostMatConsumption;
+    }
+
+    public String getSfeActionItemEmailTemplate() {
+        return sfeActionItemEmailTemplate;
+    }
+
+    public void setSfeActionItemEmailTemplate(String sfeActionItemEmailTemplate) {
+        this.sfeActionItemEmailTemplate = sfeActionItemEmailTemplate;
+    }
     public String getActivateAcByProgCode() {
         return activateAcByProgCode;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG B134C5D5693072D3ECE654C35B139D203DFBAE4988E6D640A2EF73C1AA012938
+// LINT_TAG 18BE4B88CC5ED2649D027FD7BF1F31FECEC210DB6F5C2B7F5D96F32D6EB692C1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -465,6 +465,8 @@ public class LookupService {
 
     @Autowired
     private GPartGroupDAO gPartGroupDAO;
+    @Autowired
+    private UtilService utilService;
 
     @Autowired
     private ProgramAccess programAccess;
@@ -507,7 +509,7 @@ public class LookupService {
         FindPartNumberResponseDTO response = new FindPartNumberResponseDTO();
         List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         GSetup gSetup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
-        List<GItemMaster> gItemMasterList = itemDao.findPartNumberList(buList, request, gSetup.getMaxRecordCount(), userInfo.getRestrictSupplier());
+        List<GItemMaster> gItemMasterList = itemDao.findPartNumberList(buList, request, gSetup.getMaxRecordCount(), request.getSupplierSiteCodeMap());
         List<GItemMasterExt> itemMasterExt = itemDao.getItemMasterExtList(request.getPartNumber(), buList);
         List<GItemMaster> filteredItemMaster = new ArrayList<>();
         List<ExportItemDTO<GItemMaster>> expitems = new ArrayList<>();
@@ -925,12 +927,10 @@ public class LookupService {
 
     public FindFormReceiverResponseDTO getReceiverList(FindFormReceiverRequestDTO req) {
         FindFormReceiverResponseDTO response = new FindFormReceiverResponseDTO();
-        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit());
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<RiRecord> receiverList = riRecordDAO.getReceiverList(
-                req,
-                "T".equals(gBusinessUnit.getActivateSupplierBySiteCode()),
-                businessUnits);
+                    req,
+                    businessUnits);
         response.setReceiverList(receiverList);
         return response;
     }
@@ -968,7 +968,12 @@ public class LookupService {
     public FindFormAltItemResponseDTO getAltItemList(FindFormAltItemRequestDTO req) {
         FindFormAltItemResponseDTO response = new FindFormAltItemResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<GAltItem> altItemList = itemDao.getAltItemList(businessUnits, req.getPartNumber(), req.getPreferredPart(), req.getSupplier(), req.getSupplierPartNumber(), req.getSupplierPartRev(), req.getManufacturer(), req.getMfgPartNumber(), req.getMfgPartRev());
+        List<GAltItem> altItemList = null;
+        if(utilService.isSupplierRestricted()) {
+            altItemList = itemDao.getAltItemListRestrictedSupplier(req.getSupplierSiteCodeMap(), businessUnits, req.getPartNumber(), req.getPreferredPart(), req.getSupplier(), req.getSupplierPartNumber(), req.getSupplierPartRev(), req.getManufacturer(), req.getMfgPartNumber(), req.getMfgPartRev());
+        } else {
+            altItemList = itemDao.getAltItemList(businessUnits, req.getPartNumber(), req.getPreferredPart(), req.getSupplier(), req.getSupplierPartNumber(), req.getSupplierPartRev(), req.getManufacturer(), req.getMfgPartNumber(), req.getMfgPartRev());
+        }
         List<GAltItem> newAltItemList = new ArrayList<>();
         for(GAltItem altItem : altItemList) {
             if(!exportLicenseSvc.exportRestricted(altItem.getPartNumber(), null, true)) {
@@ -1012,7 +1017,12 @@ public class LookupService {
     public FindFormModelNumberResponseDTO getModelNumberList(FindFormModelNumberRequestDTO req) {
         FindFormModelNumberResponseDTO response = new FindFormModelNumberResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<GModelNumber> modelNumberList = modelNumberDAO.getModelNumberList(businessUnits, req.getModelNumber(), req.getModelDesc());
+        List<GModelNumber> modelNumberList = null;
+        if(utilService.isSupplierRestricted()) {
+            modelNumberList = modelNumberDAO.getModelNumberListSupplierRestricted(businessUnits, req.getModelNumber(), req.getModelDesc(), req.getSupplierSiteCodeMap());
+        } else {
+            modelNumberList = modelNumberDAO.getModelNumberList(businessUnits, req.getModelNumber(), req.getModelDesc());
+        }
         response.setModelNumberList(modelNumberList);
         return response;
     }

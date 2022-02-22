@@ -1,7 +1,9 @@
-// LINT_TAG D98D64117559940572DDB858316598FD8357DBB6DA63DF7FE5EB51B8C28EBCC5
+// LINT_TAG 253958756CC1425441149ACDD70A2B9F168B401C0177FE257BF082ADA0D3A7E9
 package com.tiptech.tipqadatamodel.dto;
 
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 public class RskVoidDataRequestDTO {
 
@@ -10,6 +12,7 @@ public class RskVoidDataRequestDTO {
     private Long rskLn;
     private List<String> rskStatus;
     private String partNumber;
+    private Map<String, Set<String>> supplierSiteCodeMap;
 
     public RskVoidDataRequestDTO(){}
 
@@ -51,5 +54,13 @@ public class RskVoidDataRequestDTO {
 
     public void setPartNumber(String partNumber) {
         this.partNumber = partNumber;
+    }
+
+    public Map<String, Set<String>> getSupplierSiteCodeMap() {
+        return supplierSiteCodeMap;
+    }
+
+    public void setSupplierSiteCodeMap(Map<String, Set<String>> supplierSiteCodeMap) {
+        this.supplierSiteCodeMap = supplierSiteCodeMap;
     }
 }

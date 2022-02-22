@@ -1,4 +1,4 @@
-// LINT_TAG 607B3864970DAAA249C74F660576271D5A09BF73D2EA87DBC4C078A8987044CF
+// LINT_TAG 7E51CB4201A05D72178E07B9C0C2280F6FF428D10518B83518B5BDC88EC8D219
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,9 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.tiptech.tipqadatamodel.domain.ActionItem;
 import com.tiptech.tipqadatamodel.domain.OpCritRequiredTools;
+
 import java.util.List;
 
 /**
@@ -19,6 +21,7 @@ public class WorkOrderOperationsListResponseDTO extends BaseDTO{
     private List<OpCritRequiredTools> requiredToolsList;
     private List<WorkOrderOperationStepModifiedResponseDTO> operationListModifiedNotApproved;
     private List<WorkOrderOperationStepModifiedResponseDTO> stepsThatAreChangedInApprovedChangeEvent;
+    private List<ActionItem> actionItemList;
 
     public WorkOrderOperationsListResponseDTO() {
     }
@@ -62,5 +65,13 @@ public class WorkOrderOperationsListResponseDTO extends BaseDTO{
 
     public void setStepsThatAreChangedInApprovedChangeEvent(List<WorkOrderOperationStepModifiedResponseDTO> stepsThatAreChangedInApprovedChangeEvent) {
         this.stepsThatAreChangedInApprovedChangeEvent = stepsThatAreChangedInApprovedChangeEvent;
+    }
+
+    public List<ActionItem> getActionItemList() {
+        return actionItemList;
+    }
+
+    public void setActionItemList(List<ActionItem> actionItemList) {
+        this.actionItemList = actionItemList;
     }
 }

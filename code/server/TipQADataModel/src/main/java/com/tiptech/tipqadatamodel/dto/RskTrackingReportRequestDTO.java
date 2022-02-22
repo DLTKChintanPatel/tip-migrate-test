@@ -1,4 +1,4 @@
-// LINT_TAG B7CB9F1175A46034E21696C41BCB36F048A6EE5B7765BE443F81A1002D9DD373
+// LINT_TAG 2C7B07146FB26ECE02D87B1BE519524BC5E4AFA72010071A439423A9C3DF653E
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -8,6 +8,8 @@ import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 public class RskTrackingReportRequestDTO {
     private List<String> rskTypeList;
@@ -46,6 +48,7 @@ public class RskTrackingReportRequestDTO {
     private String includeInactiveTypes;
     private String isReportTypePDF;
     private String businessUnit;
+    private Map<String, Set<String>> supplierSiteCodeMap;
 
     public List<String> getRskTypeList() {
         return rskTypeList;
@@ -269,5 +272,13 @@ public class RskTrackingReportRequestDTO {
 
     public void setRskDrawNum(String rskDrawNum) {
         this.rskDrawNum = rskDrawNum;
+    }
+
+    public Map<String, Set<String>> getSupplierSiteCodeMap() {
+        return supplierSiteCodeMap;
+    }
+
+    public void setSupplierSiteCodeMap(Map<String, Set<String>> supplierSiteCodeMap) {
+        this.supplierSiteCodeMap = supplierSiteCodeMap;
     }
 }

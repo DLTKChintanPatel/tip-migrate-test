@@ -1,4 +1,4 @@
-// LINT_TAG D835A7A30EB7C07119D9C9A80E2CC80FE05DAF6D9FE759B400E057FD2D2EE8D8
+// LINT_TAG 3680D6F8C2871B48F1E48CF3BCCDCF2161C3C59C52D8EA42D5EF68A8FCB8DD7A
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -255,6 +255,9 @@ public class ChangeManagementService {
 
     @Autowired
     private ReportService reportService;
+
+    @Autowired
+    private UtilService utilService;
     
     
     public CmListResponseDTO queryCmList(QueryRequestDTO request) throws Throwable {
@@ -277,7 +280,7 @@ public class ChangeManagementService {
         List<String> cmTypesToView = allowDenyMap.get("CMTypesView");
         List<String> cmTypesToEdit = allowDenyMap.get("CMTypesEdit");
 
-        List<CmListResultDTO> cmRecords = changeManagementDAO.getCmList(userInfo.getSuppliers(),
+        List<CmListResultDTO> cmRecords = changeManagementDAO.getCmList(request.getSupplierSiteCodeMap(),
                 userInfo.getRestrictCustomer(), userInfo.getBusinessUnit(), businessUnitList, cmTypesToView, qOptions,
                 maxplus, request.getShowDetail());
         if (!cmRecords.isEmpty() && max > 0 && cmRecords.size() > max) {
@@ -794,7 +797,7 @@ public class ChangeManagementService {
 
         CmPwadmin cmPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), CmPwadmin.class);
         List<GCategory> categoryList = gCategoryDAO.getGCategoryList(new GCategoryListRequestDTO(null, null,
-                "A", null, null,null, null, "T"), buList);
+                "A", null, null,null, null, "T",null), buList);
         List<CmChangeDisposition> changeDispositionList = cmChangeDispositionDAO.getChangeDispositions(null, null, "A", buList);
         List<CmChangeClassification> changeClassificationList = cmChangeClassificationDAO.getChangeClassifications(null, null, "A", buList);
         List<CmChangePriority> changePriorityList = cmChangePriorityDAO.getChangePrioritys(null, null, "A", buList);
@@ -1569,7 +1572,11 @@ public class ChangeManagementService {
     public CmTypeListResponseDTO getCmTypeListForEscCm(BaseRequestDTO request) {
         CmTypeListResponseDTO responseDTO = new CmTypeListResponseDTO();
         List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        responseDTO.setCmTypeList(cmEscalationDAO.getCmTypeListForBU(buList));
+        List<String> viewAllowedCMTypes = null;
+        if(utilService.isSupplierRestricted()) {
+            viewAllowedCMTypes = utilService.getViewAllowedTypeList("CMTypesView");
+        }
+        responseDTO.setCmTypeList(cmEscalationDAO.getCmTypeListForBU(buList, viewAllowedCMTypes));
         return responseDTO;
     }
 

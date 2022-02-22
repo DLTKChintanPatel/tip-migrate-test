@@ -1,10 +1,13 @@
-// LINT_TAG 31FFB30289C70C47368B66FC1924566FF6CCEFC7BB71FBA9983B05433C8F3F22
+// LINT_TAG 910C0AD7090380467B86310295D1FF359BA1A1E5B227CDE19F9A22120943F759
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqadatamodel.dto;
+
+import java.util.Map;
+import java.util.Set;
 
 /**
  *
@@ -30,6 +33,10 @@ public class FindAssigneeRequestDTO {
     private String buyer;
     private String planner;
     private String supervisor;
+    private String supplier;
+    private String siteCode;
+    private boolean includeInternalContact;
+    private Map<String, Set<String>> supplierSiteCodeMap;
 
     public boolean isIsSearchByPerson() {
         return isSearchByPerson;
@@ -174,7 +181,39 @@ public class FindAssigneeRequestDTO {
     public void setIsSearchByApprGrp(boolean isSearchByApprGrp) {
         this.isSearchByApprGrp = isSearchByApprGrp;
     }
-    
+
+    public String getSupplier() {
+        return supplier;
+    }
+
+    public void setSupplier(String supplier) {
+        this.supplier = supplier;
+    }
+
+    public String getSiteCode() {
+        return siteCode;
+    }
+
+    public void setSiteCode(String siteCode) {
+        this.siteCode = siteCode;
+    }
+
+    public boolean getIncludeInternalContact() {
+        return includeInternalContact;
+    }
+
+    public void setIncludeInternalContact(boolean includeInternalContact) {
+        this.includeInternalContact = includeInternalContact;
+    }
+
+    public Map<String, Set<String>> getSupplierSiteCodeMap() {
+        return supplierSiteCodeMap;
+    }
+
+    public void setSupplierSiteCodeMap(Map<String, Set<String>> supplierSiteCodeMap) {
+        this.supplierSiteCodeMap = supplierSiteCodeMap;
+    }
+
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
         if (this.getBusinessUnit() == null) {

@@ -1,4 +1,4 @@
-// LINT_TAG 262A6CB69D4A4E0C854CE926A3E3E2E37E599461A0032A63C943E5C84592A97F
+// LINT_TAG 3413DC6181554BA63DE50FB8509E17779E6AB98B1F5CF77E704A3474B19C5BEB
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -781,7 +781,8 @@ public class CorrectiveActionService extends BaseDAO {
         List<String> caTypesToView = allowDenyMap.get("CATypesView");
         List<String> caTypesToEdit = allowDenyMap.get("CATypesEdit");
         
-        List<CAListResultDTO> tempCaRecords = correctiveActionDAO.getCAList(userInfo.getSuppliers(), userInfo.getRestrictCustomer(), userInfo.getBusinessUnit(), businessUnitList, caTypesToView, qOptions, maxplus);
+        List<CAListResultDTO> tempCaRecords = correctiveActionDAO.getCAList(userInfo.getSuppliers(), userInfo.getRestrictCustomer(),
+                userInfo.getBusinessUnit(), businessUnitList, caTypesToView, qOptions, maxplus, request.getSupplierSiteCodeMap());
         if (!tempCaRecords.isEmpty() && max > 0 && tempCaRecords.size() > max) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
@@ -3600,7 +3601,7 @@ public class CorrectiveActionService extends BaseDAO {
         BetterQueryOptionsDTO qOptions = new BetterQueryOptionsDTO();
         buildQuery(req, qOptions);
 
-        List<CaVoidDTO> list = correctiveActionDAO.getCaVoidData(businessUnitList, qOptions);
+        List<CaVoidDTO> list = correctiveActionDAO.getCaVoidData(req.getSupplierSiteCodeMap(), businessUnitList, qOptions);
 
         response.setList(list);
 

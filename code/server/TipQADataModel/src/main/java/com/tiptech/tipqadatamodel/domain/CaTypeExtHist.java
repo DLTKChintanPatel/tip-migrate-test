@@ -1,4 +1,4 @@
-// LINT_TAG 190DB0FD7D24EADE38691F02A76A2DFF6F2E99FEEB43CE85DCEF8C193C093604
+// LINT_TAG 181BBA7C43F13FC3CDB7228BE81E041728B41D207529EE3C41D3BCBDD16494B9
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -57,6 +57,27 @@ public class CaTypeExtHist {
         this.notiTempltWarnUser = "Default CA Escalation Template";
         this.notiTempltEscalation = "Default CA Escalation Template";
         this.notiTempltReassigned = "Default CA Notification Template";
+        this.notiTempltAssigned = "Default CA Escalation Template";
+        this.reqTaskActionDueDate = "F";
+        this.statusForTaskEmail = "P";
+        this.sendTaskEmailAssigned = "T";
+        this.sendTaskEmailApproved = "F";
+        this.sendTaskEmailPrior = "F";
+        this.ownerValidate = "O";
+        this.reqApprRejectComment = "N";
+        this.reqApprRejectReason = "N";
+        this.editOwnerWoReverse = "F";
+        this.forceActionDueDate = "F";
+        this.useEmailForCa = "T";
+    }
+
+    public CaTypeExtHist(CaTypeHist caTypeHist) {
+        this();
+        this.setCaTypeHistPk(caTypeHist.getCaTypeHistPk());
+        this.setTypeCode(caTypeHist.getType());
+        this.setTypeRev(caTypeHist.getTypeRev());
+        this.setBusinessUnit(caTypeHist.getBusinessUnit());
+        this.setCaTypeHist(caTypeHist);
     }
 
     public String getUseDateEffectivenessDue() {

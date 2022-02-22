@@ -1,4 +1,4 @@
-// LINT_TAG C4BEBBEABACD222FCA4226D24E0220B02F600A41433F22DD779D5662E72E9F3B
+// LINT_TAG 28BBD7B24B8B78A412B0452F3D97FAE0F18F7DE7C46B86E6A6264FC46CE608B7
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
@@ -84,6 +84,9 @@ public class FmeTypeService {
 
     @Autowired
     private GApprovalGroupsDAO gApprovalGroupsDAO;
+
+    @Autowired
+    private UtilService utilService;
 
     public FmeTypeResponseDTO getFmeTypeList(BaseRequestDTO request) {
         FmeTypeResponseDTO response = new FmeTypeResponseDTO();
@@ -348,12 +351,16 @@ public class FmeTypeService {
     public FmeTypesForReportResponseDTO getFmeTypesForReport(BaseRequestDTO request) {
         FmeTypesForReportResponseDTO response = new FmeTypesForReportResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+        List<String> viewAllowedTypeList = null;
+        if(utilService.isSupplierRestricted()){
+            viewAllowedTypeList = utilService.getViewAllowedTypeList("FMETypesView");
+        }
 
-        List<FmeType> activeFmeTypeRecords = fmeTypeDAO.getFmeTypeList(businessUnitList);
+        List<FmeType> activeFmeTypeRecords = fmeTypeDAO.getFmeTypeList(viewAllowedTypeList, businessUnitList);
         List<String> activeFmeTypes = activeFmeTypeRecords.stream().map(FmeType::getType).distinct().sorted().collect(Collectors.toList());
         response.setActiveFmeTypes(activeFmeTypes);
 
-        List<String> allFmeTypes = fmeTypeDAO.getAllFmeTypeHist(businessUnitList);
+        List<String> allFmeTypes = fmeTypeDAO.getAllFmeTypeHist(businessUnitList, viewAllowedTypeList);
         response.setAllFmeTypes(allFmeTypes);
 
         return response;

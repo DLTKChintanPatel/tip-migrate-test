@@ -1,6 +1,9 @@
+// LINT_TAG 73D60FA6D5C2856FF05CACAECBE1633AFC368540795B7E6FCE8AAAB232ABE9F9
 package com.tiptech.tipqaservices.dto;
 
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 /**
  *
@@ -21,6 +24,7 @@ public class NcVoidDataRequestDTO {
     private String ncFailChain;
     private String ncReferenceDoc;
     private String workOrder;
+    Map<String, Set<String>> supplierSiteCodeMap;
 
     public NcVoidDataRequestDTO() {
     }
@@ -129,4 +133,11 @@ public class NcVoidDataRequestDTO {
         this.workOrder = workOrder;
     }
 
+    public Map<String, Set<String>> getSupplierSiteCodeMap() {
+        return supplierSiteCodeMap;
+    }
+
+    public void setSupplierSiteCodeMap(Map<String, Set<String>> supplierSiteCodeMap) {
+        this.supplierSiteCodeMap = supplierSiteCodeMap;
+    }
 }

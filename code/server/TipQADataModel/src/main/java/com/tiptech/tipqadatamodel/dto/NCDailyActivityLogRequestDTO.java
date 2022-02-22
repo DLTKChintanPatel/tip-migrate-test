@@ -1,12 +1,15 @@
-// LINT_TAG 83A606B2EF684BF1B2C1FF735D73F860A9E6F31329D188D1D75246B5072FA624
+// LINT_TAG 1B13B9C46686AAEE7B6ECAD375286293BF57A4BC86AA9BA1E2BE2864690B61DF
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 /**
  *
@@ -15,11 +18,11 @@ import java.util.List;
 public class NCDailyActivityLogRequestDTO {
     private String businessUnit;
     private List<String> selectedNcType;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateFrom;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateTo;
     private String ncLocation;
     private String ncPn;
@@ -28,6 +31,7 @@ public class NCDailyActivityLogRequestDTO {
     private String ncProject;
     private String ncContract;
     private String ncWhoResp;
+    Map<String, Set<String>> supplierSiteCodeMap;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -117,4 +121,11 @@ public class NCDailyActivityLogRequestDTO {
         this.ncWhoResp = ncWhoResp;
     }
 
+    public Map<String, Set<String>> getSupplierSiteCodeMap() {
+        return supplierSiteCodeMap;
+    }
+
+    public void setSupplierSiteCodeMap(Map<String, Set<String>> supplierSiteCodeMap) {
+        this.supplierSiteCodeMap = supplierSiteCodeMap;
+    }
 }

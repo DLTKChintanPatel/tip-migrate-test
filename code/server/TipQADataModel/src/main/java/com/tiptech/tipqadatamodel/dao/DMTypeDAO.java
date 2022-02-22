@@ -1,4 +1,4 @@
-// LINT_TAG E2AC40419516B42F01EF94FBC7AAF56FBE3DB3EE409D6CDA88394EBA4D4A4916
+// LINT_TAG 4CD008D9BCF97A2E3662BBDB2B13557BC2FE3E841BC1AC48B8B495EA2ACC8909
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -41,6 +41,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import static java.util.Objects.isNull;
+
 /**
  *
  * @author Anand
@@ -82,13 +84,16 @@ public class DMTypeDAO extends BaseDAO{
         return response.get(0);
     }
 
-    public List<DmType> getDmTypeList ( String businessUnit, List<String> allowedTypes ) {
+    public List<DmType> getDmTypeList ( String businessUnit, List<String> allowedTypes, List<String> viewAllowedDmTypeList ) {
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria( DmType.class );
         ca.add( Restrictions.eq( "businessUnit", businessUnit ) );
         if(allowedTypes != null && !allowedTypes.isEmpty()) {
             ca.add( Restrictions.in( "dmTypeCode", allowedTypes ) );
-         }
+        }
+        if(!isNull(viewAllowedDmTypeList) && !viewAllowedDmTypeList.isEmpty()) {
+            ca.add(Restrictions.in("dmTypeCode", viewAllowedDmTypeList));
+        }
         List<DmType> dmTypeList = (List<DmType>) ca.list();
         return dmTypeList;
     }
@@ -559,10 +564,13 @@ public class DMTypeDAO extends BaseDAO{
         }
     }
 
-    public List<DmType> getDmTypeListForDMViewerQuery(List<String> businessUnitList, boolean userNotLoggedIn) {
+    public List<DmType> getDmTypeListForDMViewerQuery(List<String> businessUnitList, boolean userNotLoggedIn, List<String> viewAllowedDmTypeList) {
         List<QueryCondition> conditions = new ArrayList<>();
         if (userNotLoggedIn) {
             conditions.add(new QueryCondition(ConditionType.EQ, "appliesToDmViewer", "T"));
+        }
+        if(!isNull(viewAllowedDmTypeList) && !viewAllowedDmTypeList.isEmpty()) {
+            conditions.add(new QueryCondition(ConditionType.IN, "dmTypeCode", viewAllowedDmTypeList));
         }
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         return queryList(DmType.class, conditions);
