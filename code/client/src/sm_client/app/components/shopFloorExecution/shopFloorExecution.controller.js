@@ -1,4 +1,4 @@
-// LINT_TAG D817A0AD383A61A1475590B9DB576FC958B8A51C064F57B65443767D720B1980
+// LINT_TAG AE3B6964453F8D176240849B9D5FBFFCC82DC51280B81927F4F3DBE78B557783
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2193,9 +2193,7 @@ class ShopFloorExecutionController extends ComponentController {
                             self.domain.currentOperationInfo.overrideAttachmentGrp = self.skillLevelResultsAttachSettings.attachmentGrp;
                             self.domain.userHasSkill = true;
                             self.drawRedBorder = false;
-                            self.enableCompletion(self, true);
-                            self.enableShopData(self, true);
-                            self.enableClockOn(self, true);
+                            this.enableDisableSubmenuElementsBasedOnSelectedRow(this.domain.currentOperationInfo.woOperationStepRecord, this);
                             angular.element("#supervisorOverride").modal("hide");
                             this.warningMessage = this.vari[0].AUTHENTICATION_SUCCESSFUL;
                             angular.element('#warningModalParent').modal('show');
