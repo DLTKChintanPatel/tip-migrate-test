@@ -1,4 +1,4 @@
-// LINT_TAG E7DE04A8D4B145FE0705C55917C3156331DDB0051B0BD6F4AD3B410510FB21A4
+// LINT_TAG ADF2F0D34B1478428C1FFBC4DE1CD9B37621C224C529C9E30FEC8B0824903B5A
 'use strict';
 import $log from 'hlog';
 import FMEVoidController from '../fmeVoid.controller';
@@ -122,7 +122,7 @@ class FMEVoidQueryController extends FMEVoidController {
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
-
+        params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
         var self = this;
         this.fmeVoidQueryService.runQuery(params).then(data => {
             $log.info("runQuery", data);

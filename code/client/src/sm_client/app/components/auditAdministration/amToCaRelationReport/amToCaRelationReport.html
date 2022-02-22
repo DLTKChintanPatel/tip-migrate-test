@@ -93,9 +93,10 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROJECT}}">{{vm.vari[0].PROJECT}}</label>
-                                        <input type="text" maxlength="50" class="form-control uppercase" ng-model="vm.record.project" name="none" autocomplete="off"
+                                        <input type="text" maxlength="50" class="form-control uppercase" ng-model="vm.record.project"
+                                               name="none" autocomplete="off" ng-disabled = "vm.domain.supplierRestrictionObj.supplierRestricted"
                                         ng-focus="vm.helpModalListener(vm.vari[0].PROJECT, 'Project_Number', 'fb091e5f3efaff14ad9969af6f85e3cce3385fb86556950d2ab68be260084cf6:7')" >
-                                        <span ng-click="vm.openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
+                                        <span ng-click="!vm.domain.supplierRestrictionObj.supplierRestricted && vm.openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
                                             <i class="fa fa-ellipsis-v"></i>
                                         </span>
                                     </div>

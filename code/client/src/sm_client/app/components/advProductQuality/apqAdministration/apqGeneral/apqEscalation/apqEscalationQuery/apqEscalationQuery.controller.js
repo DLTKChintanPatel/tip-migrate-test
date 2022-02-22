@@ -1,4 +1,4 @@
-// LINT_TAG E986B6DF2468B164662C06F9117778F31EBBBDAB750368CC132B841DD96FA964
+// LINT_TAG 547DBAB190E95F430EB59D5F3665597EC82EB7D0B39BE7FB6C809860DBE28C4
 'use strict';
 import $log from 'hlog';
 import apqEscalationController from '../apqEscalation.controller';
@@ -60,11 +60,12 @@ class apqEscalationQueryController extends apqEscalationController {
         if (this.queryData.selectedStatus) {
             this.domain.queriedData = this.queryData;
             let params = {
-                "selectedAPQType":   this.queryData.apqType ? this.queryData.apqType : null,
-                "apqNumber":         this.queryData.apqNumber ? this.queryData.apqNumber : null,
-                "nextEscDate":       this.queryData.nextEscDate ? this.dateToFrmtDate(this.queryData.nextEscDate) : null,
-                "businessUnit":      this.userData.businessUnit,
-                "selectedAPQStatus": this.queryData.selectedStatus
+                "selectedAPQType":     this.queryData.apqType ? this.queryData.apqType : null,
+                "apqNumber":           this.queryData.apqNumber ? this.queryData.apqNumber : null,
+                "nextEscDate":         this.queryData.nextEscDate ? this.dateToFrmtDate(this.queryData.nextEscDate) : null,
+                "businessUnit":        this.userData.businessUnit,
+                "selectedAPQStatus":   this.queryData.selectedStatus,
+                "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
             };
             this.apqEscalationQueryService.getApqListForEscApq(params)
                 .then(data => {

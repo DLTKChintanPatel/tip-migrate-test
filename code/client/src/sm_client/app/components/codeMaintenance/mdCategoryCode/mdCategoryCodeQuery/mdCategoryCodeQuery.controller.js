@@ -1,4 +1,4 @@
-// LINT_TAG B3A1B79F59E84CBA9942F9218C58F0A396EC329D23250D3C6BCE700378D4693E
+// LINT_TAG E4BD84F70F54AD3A939E7DFECD269594A50A7C9A9C178BB5256F28B24A23AAE8
 'use strict';
 
 import MDCategoryCodeController from './../mdCategoryCode.controller';
@@ -79,6 +79,9 @@ class MDCategoryCodeQueryController extends MDCategoryCodeController {
                 break;
             case "CM":
                 this.domain.queryData.appliesToCm = true;
+                break;
+            case "SFE":
+                this.domain.queryData.appliesToSfe = true;
                 break;
         }
     }

@@ -1,4 +1,4 @@
-// LINT_TAG D293729CE34B06B31557A42BC41809C38C740280169782FDA9EECD20C658FFFB
+// LINT_TAG 1BEC8CCEBFAAB8C1C125B48AFC8E5FE8874B79AC1303568F12821ACC66A0AAAF
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -15,6 +15,7 @@ class RskReportsController extends ComponentController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
+        this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation(self);
 
         $scope.$on('tip:logout', () => {
             $log.info("rskreports tip:logout");

@@ -1,4 +1,4 @@
-// LINT_TAG 6DF4C8A33314AAB51D76A8743EFC199CCD7F00DBF00C553373C13F8E8EC5C26E
+// LINT_TAG 559A07657A561ED40693B880F2ACE019F2B8C9A28AEFF5A3BE62D4C15C0AAB9F
 'use strict';
 import InventoryMasterController from './../inventoryMaster.controller';
 import GridController from './../../../grid/grid.controller';
@@ -31,7 +31,6 @@ class InventoryMasterListController extends InventoryMasterController {
         this.inventoryMasterMassListGridContainer = this.enums.INVENTORY_MASTER_MASS_LIST_GRID_CONTAINER;
         this.inventoryMasterMassListGenericName = this.enums.INVENTORY_MASTER_MASS_LIST_GRID_GENERIC_NAME;
         this.massAttachmentGrp = 0;
-        this.firstLoad = true;
         this.doDeselection = false;
 
         $scope.$on('INVENTORY_MASTER_RECORD_CHANGED', function (event, arg) {
@@ -43,13 +42,14 @@ class InventoryMasterListController extends InventoryMasterController {
         });
         this.inventoryMasterListGridConfig = this.getListGridConfig(this);
 
+        this.autoLoad = ((this.domain.inventoryMasterListGridData && this.domain.inventoryMasterListGridData.length > 0)) ? false : true;
         this.queryArg = {
             "queryType":           'TCM',
             "accessName":          '',
             "useDefault":          true,
             "loadFunction":        this.loadIMListGrid,
             "clearFunction":       this.clearQuery,
-            "autoLoad":            false,
+            "autoLoad":            this.autoLoad,
             "ctx":                 this,
             "addCol":              this.domain.addCol,
             "barCodeHandleMethod": this.barCodeHandleMethod
@@ -120,6 +120,7 @@ class InventoryMasterListController extends InventoryMasterController {
         params.businessUnit = this.userData.businessUnit;
         params.rStatus = this.domain.addCol.showLine.val ? 'A' : 'I';
         params.containerOpened = this.domain.containerOpened;
+        params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
 
         this.dataService.getTcmInventoryList(params)
             .then(data => {
@@ -128,7 +129,6 @@ class InventoryMasterListController extends InventoryMasterController {
                     this.warningMessage = data.data.message;
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.firstLoad = true;
                     self.domain.inventoryMasterListGridData = data.data.inventoryRecords;
                     self.updateDateGridColumns(self);
 

@@ -1,4 +1,4 @@
-// LINT_TAG CDD96DCCD3C963E47A10D82E4A9BABD7DDF776B1D278ED9088735939379DE5D2
+// LINT_TAG 6572FBD4231101D9042A1803FB202D59A3F5829A2F5A94B5A7C2DBD91B3229AE
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -55,6 +55,7 @@ class CaReportsToNcRelationController extends caReportsController {
         params.caPartNumber = this.record.caPartNumber ? this.record.caPartNumber : "";
         params.showSqlQuery = this.record.showSqlQuery;
         params.isReportTypePDF = this.domain.reportType.value == "PDF";
+        params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
         return params;
     }
 

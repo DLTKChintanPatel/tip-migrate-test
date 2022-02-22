@@ -1,4 +1,4 @@
-// LINT_TAG BA4BBE113D000FAD4E065927AE31373431808903A7F7EB1F791C0533B07AA2A8
+// LINT_TAG FF20EC49179FC871B6D2849C6BB4A73D7EA6B5E5BD212ABB0841836282CFFC70
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -162,7 +162,8 @@ class caReportsHistoryController extends caReportsController {
             "includeInactive":      this.record.includeInactive,
             "showSqlQuery":         this.record.showSqlQuery,
             "businessUnit":         this.userData.businessUnit,
-            "isReportTypePDF":      this.domain.reportType.value == "EXCEL" ? false : true
+            "isReportTypePDF":      this.domain.reportType.value == "EXCEL" ? false : true,
+            "supplierSiteCodeMap":  this.userData.supplierSiteCodeMap
         };
 
         if (this.record.caLn != undefined && this.record.caLn != null) {

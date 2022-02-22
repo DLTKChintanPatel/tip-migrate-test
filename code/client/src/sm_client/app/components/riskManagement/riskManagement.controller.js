@@ -1,4 +1,4 @@
-// LINT_TAG 7468E947FBB98CEF2D6BDCED067DB59E47FE84C65F09620E915F19A2F4A61EA0
+// LINT_TAG 6ABE09E076C816F648E18B9706ADA4BA847905C60E7E70774F738C3861B4F464
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -43,6 +43,7 @@ class RiskManagementController extends ComponentController {
         this.rskProcessReportTypeList = null;
         this.domain.allAttachmentBarSettings = [];
         let self = this;
+        this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation(self);
 
         $scope.$on( this.BROADCAST_MESSAGES.RSK_RECORD_CHANGED, () => {
             self.updateTaskPlanData();
@@ -551,7 +552,10 @@ class RiskManagementController extends ComponentController {
             "rsksn":                  this.domain.getRskRecord().rsksn,
             "allowSubscribeOwnLogin": this.domain.rskPwadmin.allowSubscribeOwnLogin,
             "allowSubscribeAllLogin": this.domain.rskPwadmin.allowSubscribeAllLogin,
-            "userHasEditAccess":      this.domain.userHasEditAccess
+            "userHasEditAccess":      this.domain.userHasEditAccess,
+            "supplier":               this.domain.getRskRecord().rskSupplier,
+            "siteCode":               this.domain.getRskRecord().siteCode,
+            "supplierRestricted":     this.domain.supplierRestrictionObj.supplierRestricted
         };
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             openRskSubscriptionPrompt(params);
@@ -1339,7 +1343,8 @@ class RiskManagementController extends ComponentController {
                 this.handleProcessValidationErrors(data.message);
             } else if (data.approvalOrLoginIdRequired) {
                 this.nextTaskAfterApprovalGroupFindFormClickOk = "PROCESS";
-                openPersonApprovalGroupModal(this, "SINGLE_LOGIN_OR_APPROVAL_GROUP", false, false);
+                let supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.domain.getRskRecord().rskSupplier, this.domain.getRskRecord().siteCode, self.domain.supplierRestrictionObj.supplierRestricted, true, true);
+                openPersonApprovalGroupModal( this, "SINGLE_LOGIN_OR_APPROVAL_GROUP", false, false, supplierRestObj);
             } else if (data.message) {
                 this.showWarningMessage(data.message);
             } else {

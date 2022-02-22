@@ -1,4 +1,4 @@
-// LINT_TAG AB1692F8B1FFD588F382CD8565DC07E6F93DC6A320B2B526693899D5342F382E
+// LINT_TAG 3AF5787C380DC6F11C66B2E1FEBFF02AA3AC291A6E5EEDB77A89FE6A8C9A994A
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -227,6 +227,7 @@ class LoginIdController extends ComponentController {
             "receiveRskEmailValue": false,
             "receiveCmEmailValue":  false,
             "receiveApqEmailValue": false,
+            "receiveSfeEmailValue": false,
             "primarySecGroup":      null,
             "rStatus":              "A"
         };
@@ -343,6 +344,8 @@ class LoginIdController extends ComponentController {
             this.domain.currentSelectedLoginIdDetail.receiveRskEmail = this.domain.currentSelectedLoginIdDetail.receiveRskEmailValue == true ? 'T' : 'F';
             this.domain.currentSelectedLoginIdDetail.receiveCmEmail = this.domain.currentSelectedLoginIdDetail.receiveCmEmailValue == true ? 'T' : 'F';
             this.domain.currentSelectedLoginIdDetail.receiveApqEmail = this.domain.currentSelectedLoginIdDetail.receiveApqEmailValue == true ? 'T' : 'F';
+            this.domain.currentSelectedLoginIdDetail.receiveSfeEmail = this.domain.currentSelectedLoginIdDetail.receiveSfeEmailValue == true ? 'T' : 'F';
+
             acIdsToSave = this.domain.currentSelectedLoginIdDetail;
         }
 
@@ -427,7 +430,8 @@ class LoginIdController extends ComponentController {
             'receiveFmeEmailValue',
             'receiveRskEmailValue',
             'receiveCmEmailValue',
-            'receiveApqEmailValue'
+            'receiveApqEmailValue',
+            'receiveSfeEmailValue'
         ];
         let emailAbsent = false;
         if (!this.domain.currentSelectedLoginIdDetail.email) {
@@ -783,6 +787,7 @@ class LoginIdController extends ComponentController {
         self.domain.currentSelectedLoginIdDetail.receiveRskEmailValue = self.domain.currentSelectedLoginIdDetail.receiveRskEmail == 'T' ? true : false;
         self.domain.currentSelectedLoginIdDetail.receiveCmEmailValue = self.domain.currentSelectedLoginIdDetail.receiveCmEmail == 'T' ? true : false;
         self.domain.currentSelectedLoginIdDetail.receiveApqEmailValue = self.domain.currentSelectedLoginIdDetail.receiveApqEmail == 'T' ? true : false;
+        self.domain.currentSelectedLoginIdDetail.receiveSfeEmailValue = self.domain.currentSelectedLoginIdDetail.receiveSfeEmail == 'T' ? true : false;
     }
 
     convertCurrentBusinessUnitDetailData(self) {

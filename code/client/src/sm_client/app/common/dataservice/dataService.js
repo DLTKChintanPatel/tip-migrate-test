@@ -1,4 +1,4 @@
-// LINT_TAG DDD27258E4755BE28CEB609DBF84AAEA302FA8239B2F468B7F73F1AADA936898
+// LINT_TAG 4462260A5A041F47E65E44E721ADD5A35DAEA3ACFD269E7AA613A7F2386E3F6A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4817,6 +4817,14 @@ class DataService {
     }
     getConfigurationPartRev(params) {
         return this.doPut('tc/getConfigurationPartRev', params);
+    }
+
+    getConfigurationForNonTraceableIP(params) {
+        return this.doPut('tc/getConfigurationForNonTraceableIP', params);
+    }
+
+    getConfigurationForNonTraceableRI(params) {
+        return this.doPut('tc/getConfigurationForNonTraceableRI', params);
     }
 
     getTraceableBOMLower(params) {
@@ -11046,6 +11054,14 @@ class DataService {
 
     getVendorContactInfo(params) {
         return this.doPut('sm/getVendorContactInfo', params);
+    }
+    
+    saveOrUpdateActionItem(params) {
+        return this.doPut('sf/saveOrUpdateActionItem', params);
+    }
+
+    getActionItemHistory(params) {
+        return this.doPut('sf/getActionItemHistory', params);
     }
 
     static factory($q, $http, restService) {

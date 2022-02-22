@@ -1,4 +1,4 @@
-// LINT_TAG 6E0E330990C19F5B6A1377F0D3F265B245E1BF7E732A13247B88EDDAA213838C
+// LINT_TAG 440EAED9F43ED73E0360EDF1E24131CDE0734B305380D450B0B75B16C1C90422
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -15,6 +15,8 @@ class NcReportsController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
         this.timeout = $timeout;
         var self = this;
+        this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation(this);
+        this.supplierRestricted = this.domain.supplierRestrictionObj.supplierRestricted;
         $scope.$on('tip:logout', () => {
             $log.info("ncreports tip:logout");
             self.removeOrAddListeners(false);

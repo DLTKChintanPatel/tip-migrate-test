@@ -1,4 +1,4 @@
-// LINT_TAG FE8F8FB40ADB937FD090F384B25CF4A7EA7CA8857580C4A77C5E3E8DD3AB1147
+// LINT_TAG 8B319421808D4B1DA706E28021BFA468F66BFF466A47F9B9AD7822AF6CC3D816
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -41,6 +41,7 @@ class BusinessUnitSetupController extends ComponentController {
             }
         });
         this.interfaceTabEnabled = this.userData.menuAccessMap.ACtsAcBumInterface487 && this.userData.menuAccessMap.ACtsAcBumInterface487.accessType != 'N';
+        this.domain.sfeActionItemEmailTemplate = this.enums.SFE_ACTION_ITEM_EMAIL_TEMPLATE;
         // this.activate();
     }
 
