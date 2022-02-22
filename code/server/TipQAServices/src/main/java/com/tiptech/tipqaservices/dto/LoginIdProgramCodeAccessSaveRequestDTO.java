@@ -1,32 +1,18 @@
-// LINT_TAG 70527FF27463882AF664CD63EB46A5BB3CD2EE3965DE0B4A4A60128A03BC4FFA
+// LINT_TAG 2859EFE8592CEEAC3696F804C33A9D73B053E21EF96D225FEFDEE0F4BD5E1C0E
 package com.tiptech.tipqaservices.dto;
 
-public class LoginIdProgramCodeAccessSaveRequestDTO {
-    private String loginId;
-    private String programCode;
-    private String accessType;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 
-    public String getLoginId() {
-        return loginId;
+import java.util.List;
+
+public class LoginIdProgramCodeAccessSaveRequestDTO  extends BaseRequestDTO  {
+    List<LoginIdProgramCodeAccessSaveUpdateDTO> programCodeList;
+
+    public List<LoginIdProgramCodeAccessSaveUpdateDTO> getProgramCodeList() {
+        return programCodeList;
     }
 
-    public void setLoginId(String loginId) {
-        this.loginId = loginId;
-    }
-
-    public String getProgramCode() {
-        return programCode;
-    }
-
-    public void setProgramCode(String programCode) {
-        this.programCode = programCode;
-    }
-
-    public String getAccessType() {
-        return accessType;
-    }
-
-    public void setAccessType(String accessType) {
-        this.accessType = accessType;
+    public void setProgramCodeList(List<LoginIdProgramCodeAccessSaveUpdateDTO> programCodeList) {
+        this.programCodeList = programCodeList;
     }
 }

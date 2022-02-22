@@ -1,4 +1,4 @@
-// LINT_TAG 5531275827688CCD09A2693D0625F5C399D3CA5027526E423AFB503C7AFB410F
+// LINT_TAG D2D5A05A77B6F464B54427BE46B3327388C0A052F2ED36916A5A837C61DDA496
 package com.tiptech.tipqadatamodel.domain;
 
 import java.util.Date;
@@ -13,23 +13,6 @@ public class GProgramCodeRel {
     private String whoModified;
 
     public GProgramCodeRel() {}
-
-    public GProgramCodeRel(String loginid, String programCode, String businessUnit, long GProgramCodeRelPk) {
-        this.loginid = loginid;
-        this.programCode = programCode;
-        this.businessUnit = businessUnit;
-        this.GProgramCodeRelPk = GProgramCodeRelPk;
-    }
-
-    public GProgramCodeRel(String loginid, String programCode, String recordStatus, String businessUnit, long GProgramCodeRelPk, Date dateModified, String whoModified) {
-        this.loginid = loginid;
-        this.programCode = programCode;
-        this.recordStatus = recordStatus;
-        this.businessUnit = businessUnit;
-        this.GProgramCodeRelPk = GProgramCodeRelPk;
-        this.dateModified = dateModified;
-        this.whoModified = whoModified;
-    }
 
     public String getLoginid() {
         return loginid;

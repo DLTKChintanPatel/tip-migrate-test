@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2022
    mods by: Enosis
-   date: 02/09/2022
+   date: 02/22/2022
    versions: 10.0.0.17
    issue: TWJ-6313
    desc:  Create new table G_PROGRAM_CODE_REL and  G_PROGRAM_CODE_REL_AUDIT if not exists
@@ -11,7 +11,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm220209c'
+select @filename = 'm220222c'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.17';
 if @res = 1

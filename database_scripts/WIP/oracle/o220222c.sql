@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2022
    mods by: Enosis
-   date: 02/09/2022
+   date: 02/22/2022
    versions: 10.0.0.17
    issue: TWJ-6313
    desc:  Create new table G_PROGRAM_CODE_REL and  G_PROGRAM_CODE_REL_AUDIT if not exists
@@ -14,7 +14,7 @@ DECLARE
   object_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_exists, -955);
 BEGIN
-  filename := 'o220209c';
+  filename := 'o220222c';
   res := update_begin_step(filename, '10.0.0.17');
   if res = 1 then
     Begin
@@ -39,14 +39,6 @@ BEGIN
 	      WHO_MODIFIED VARCHAR2(8),
           CONSTRAINT G_PROGRAM_CODE_REL_PK PRIMARY KEY (G_PROGRAM_CODE_REL_PK)
 			)';
-		EXCEPTION
-		  WHEN object_exists THEN
-			NULL;
-		END;
-		
-		BEGIN
-			execute immediate 
-      'CREATE UNIQUE INDEX G_PROGRAM_CODE_REL_PK ON G_PROGRAM_CODE_REL (G_PROGRAM_CODE_REL_PK)';
 		EXCEPTION
 		  WHEN object_exists THEN
 			NULL;
@@ -105,14 +97,6 @@ BEGIN
 	      WHO_MODIFIED VARCHAR2(8),
           CONSTRAINT G_PROGRAM_CODE_REL_AUDIT_PK PRIMARY KEY (G_PROGRAM_CODE_REL_AUDIT_PK)
 			)';
-		EXCEPTION
-		  WHEN object_exists THEN
-			NULL;
-		END;
-		
-		BEGIN
-			execute immediate 
-      'CREATE UNIQUE INDEX G_PROGRAM_CODE_REL_AUDIT_PK ON G_PROGRAM_CODE_REL_AUDIT (G_PROGRAM_CODE_REL_AUDIT_PK)';
 		EXCEPTION
 		  WHEN object_exists THEN
 			NULL;

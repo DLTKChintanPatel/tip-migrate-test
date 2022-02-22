@@ -2,11 +2,10 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2022
     mods by: Enosis
-       date: 02/14/2022
+       date: 02/22/2022
    versions: 10.0.0.17
       issue: TWJ-6397
-       desc: New column LOCK_PROGRAM_FLD in Table DM_TYPE_EXT and DM_TYPE_EXT_HIST and
-	   		 New column PROGRAM_VALIDATE in Table G_UI_ELEMENTS and
+       desc: Added new column ACTIVATE_AC_BY_PROG_CODE in G_BUSINESS_UNIT_EXT table
 */
 
 DECLARE 
@@ -14,8 +13,9 @@ DECLARE
   res NUMBER;
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
+ 
 BEGIN
-  filename := 'o220214a';
+  filename := 'o220222a';
   res := update_begin_step(filename, '10.0.0.17');
   if res = 1 then
     Begin
@@ -30,38 +30,17 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  
 	  BEGIN
-		Execute Immediate 'ALTER TABLE DM_TYPE_EXT ADD LOCK_PROGRAM_FLD VARCHAR2(1 CHAR) DEFAULT ''F'' NOT NULL';
+		Execute Immediate 'ALTER TABLE G_BUSINESS_UNIT_EXT ADD ACTIVATE_AC_BY_PROG_CODE VARCHAR2(1 CHAR) DEFAULT ''F'' NOT NULL';
 	  EXCEPTION
 	    WHEN column_exists THEN
 		  NULL;
 	  END;
 	  
-	  BEGIN
-		Execute Immediate 'ALTER TABLE DM_TYPE_EXT_HIST ADD LOCK_PROGRAM_FLD VARCHAR2(1 CHAR) DEFAULT ''F'' NOT NULL';
-	  EXCEPTION
-	    WHEN column_exists THEN
-		  NULL;
-	  END;
-	  
-	  BEGIN
-		Execute Immediate 'ALTER TABLE DM_TYPE_EXT ADD PROGRAM_VALIDATE VARCHAR2(1 CHAR) DEFAULT ''O'' NOT NULL';
-	  EXCEPTION
-	    WHEN column_exists THEN
-		  NULL;
-	  END;
-	  
-	  BEGIN
-		Execute Immediate 'ALTER TABLE DM_TYPE_EXT_HIST ADD PROGRAM_VALIDATE VARCHAR2(1 CHAR) DEFAULT ''O'' NOT NULL';
-	  EXCEPTION
-	    WHEN column_exists THEN
-		  NULL;
-	  END;
-
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
 	  update_end_step(filename);
-      commit;
+	  commit;
 	  
     end;
   End If;	 

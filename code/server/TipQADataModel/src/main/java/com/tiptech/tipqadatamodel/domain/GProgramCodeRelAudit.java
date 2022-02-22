@@ -1,4 +1,4 @@
-// LINT_TAG 65F3274D8ED1D0111A7CD096D495AF921C6784D33732B791E4861C8924F636E0
+// LINT_TAG 8C1C7F9A7D5D42F90C73D791391B0F2A11272E9341EEFE8EA3F16E48FC116DDB
 package com.tiptech.tipqadatamodel.domain;
 
 import java.util.Date;
@@ -23,28 +23,6 @@ public class GProgramCodeRelAudit {
         this.businessUnit = gProgramCodeRel.getBusinessUnit();
         this.dateModified = gProgramCodeRel.getDateModified();
         this.whoModified = gProgramCodeRel.getWhoModified();
-    }
-
-    public GProgramCodeRelAudit(String businessUnit, long GProgramCodeRelAuditPk) {
-        this.businessUnit = businessUnit;
-        this.GProgramCodeRelAuditPk = GProgramCodeRelAuditPk;
-    }
-
-    public GProgramCodeRelAudit(String loginid, String programCode, String businessUnit, long GProgramCodeRelAuditPk) {
-        this.loginid = loginid;
-        this.programCode = programCode;
-        this.businessUnit = businessUnit;
-        this.GProgramCodeRelAuditPk = GProgramCodeRelAuditPk;
-    }
-
-    public GProgramCodeRelAudit(String loginid, String programCode, String recordStatus, String businessUnit, long GProgramCodeRelAuditPk, Date dateModified, String whoModified) {
-        this.loginid = loginid;
-        this.programCode = programCode;
-        this.recordStatus = recordStatus;
-        this.businessUnit = businessUnit;
-        this.GProgramCodeRelAuditPk = GProgramCodeRelAuditPk;
-        this.dateModified = dateModified;
-        this.whoModified = whoModified;
     }
 
     public long getGProgramCodeRelAuditPk() {

@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2022
     mods by: Enosis
-       date: 02/11/2022
+       date: 02/22/2022
    versions: 10.0.0.17
       issue: TWJ-6397
        desc: Add PROGRAM_CODE_ACCESS column in AC_IDS_BUM_EXT and AC_IDS_BUM_AUDIT_EXT table
@@ -14,7 +14,7 @@ DECLARE
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o220211a';
+  filename := 'o220222d';
   res := update_begin_step(filename, '10.0.0.17');
   if res = 1 then
     Begin

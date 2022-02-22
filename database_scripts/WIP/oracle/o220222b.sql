@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2022
     mods by: Enosis
-       date: 2/9/2022
+       date: 2/22/2022
    versions: 10.0.0.17
       issue: TWJ-6397
        desc: Adding menu item entries Login ID Program Code Access on the AC>Menu Item Access list
@@ -13,7 +13,7 @@ DECLARE
   res NUMBER;
 BEGIN
 
-  filename := 'o220209b';
+  filename := 'o220222b';
   res := update_begin_step(filename, '10.0.0.17');
   if res = 1 then
     Begin

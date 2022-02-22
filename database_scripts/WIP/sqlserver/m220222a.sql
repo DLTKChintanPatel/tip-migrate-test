@@ -2,16 +2,16 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2022
     mods by: Enosis
-       date: 02/11/2022
+       date: 02/22/2022
    versions: 10.0.0.17
       issue: TWJ-6397
-       desc: Add PROGRAM_CODE_ACCESS column in AC_IDS_BUM_EXT and AC_IDS_BUM_AUDIT_EXT table
+       desc: Added new column ACTIVATE_AC_BY_PROG_CODE in G_BUSINESS_UNIT_EXT table
 */
 
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm220211a'
+select @filename = 'm220222a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.17';
 if @res = 1
@@ -25,20 +25,13 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-
-	set @ex = dbo.columnExists('AC_IDS_BUM_EXT', 'PROGRAM_CODE_ACCESS');
+	
+	set @ex = dbo.columnExists('G_BUSINESS_UNIT_EXT', 'ACTIVATE_AC_BY_PROG_CODE');
 	if @ex < 1
 	begin
-		ALTER TABLE AC_IDS_BUM_EXT ADD PROGRAM_CODE_ACCESS NVARCHAR(1) DEFAULT 'D' WITH VALUES NOT NULL;
+		ALTER TABLE G_BUSINESS_UNIT_EXT ADD ACTIVATE_AC_BY_PROG_CODE nvarchar(1) DEFAULT 'F' WITH VALUES NOT NULL;
 	end;
-
-	set @ex = dbo.columnExists('AC_IDS_BUM_AUDIT_EXT', 'PROGRAM_CODE_ACCESS');
-	if @ex < 1
-	begin
-		ALTER TABLE AC_IDS_BUM_AUDIT_EXT ADD PROGRAM_CODE_ACCESS NVARCHAR(1) DEFAULT 'D' WITH VALUES NOT NULL;
-	end;
-
-
+	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------

@@ -2,16 +2,16 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2022
     mods by: Enosis
-       date: 02/09/2022
+       date: 2/22/2022
    versions: 10.0.0.17
       issue: TWJ-6397
-       desc: Added new column ACTIVATE_AC_BY_PROG_CODE in G_BUSINESS_UNIT_EXT table
+       desc: Adding menu item entries Login ID Program Code Access on the AC>Menu Item Access list
 */
 
 DECLARE @filename varchar(10)
 DECLARE @res int
-DECLARE @ex int
-select @filename = 'm220209a'
+DECLARE @cnt int
+select @filename = 'm220222b'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.17';
 if @res = 1
@@ -25,13 +25,13 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	
-	set @ex = dbo.columnExists('G_BUSINESS_UNIT_EXT', 'ACTIVATE_AC_BY_PROG_CODE');
-	if @ex < 1
-	begin
-		ALTER TABLE G_BUSINESS_UNIT_EXT ADD ACTIVATE_AC_BY_PROG_CODE nvarchar(1) DEFAULT 'F' WITH VALUES NOT NULL;
-	end;
-	
+
+    select @cnt = count(1) from AC_MENU_WEB where MENU_ID = 1158;
+    if @cnt < 1
+    BEGIN
+        INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC) VALUES (1158, 'AC', 9, 319, 'T', 'tsProgAccess', 'Login ID Program Code Access');
+    END;
+
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------

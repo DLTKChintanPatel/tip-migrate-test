@@ -1,4 +1,4 @@
-// LINT_TAG 34D3D2D10DF6DA9673ECB08FF373D54E8EE8258D0E93466EF008957D7626C4BB
+// LINT_TAG 3400FB854AF969B3E7385F44E8AF8874CAF2782603324233AEC0C2C63D2EBDA6
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -16,7 +16,6 @@ public class DmTypeExtHist extends DomainBase {
     private String notiTempltReassigned;
     private String notiTempltEscalation;
     private String requireCompleteCm;
-    private String lockProgramFld;
     private String programValidate;
 
     // one-to-one
@@ -116,14 +115,6 @@ public class DmTypeExtHist extends DomainBase {
 
     public void setRequireCompleteCm(String requireCompleteCm) {
         this.requireCompleteCm = requireCompleteCm;
-    }
-
-    public String getLockProgramFld() {
-        return lockProgramFld;
-    }
-
-    public void setLockProgramFld(String lockProgramFld) {
-        this.lockProgramFld = lockProgramFld;
     }
 
     public String getProgramValidate() {

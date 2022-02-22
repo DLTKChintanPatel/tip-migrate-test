@@ -37,12 +37,6 @@
         <property name="requireCompleteCm" type="string">
             <column name="REQUIRE_COMPLETE_CM" length="1" not-null="true" default="'T'"/>
         </property>
-        <property name="lockProgramFld" type="string">
-            <column length="1" name="LOCK_PROGRAM_FLD" not-null="true" default="'F'">
-                <comment>Lock Program Field: When checked (true), this parameter prevents changes to the Program field within TIPQA(TM). Generally, this data field is passed
-                    over from the Host system and is owned by that system. Preventing changes within TIPQA(TM) keeps the two systems in sync.</comment>
-            </column>
-        </property>
         <property name="programValidate" type="string">
             <column length="1" name="PROGRAM_VALIDATE" not-null="true" default="'O'">
                 <comment>Program Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in the program

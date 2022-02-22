@@ -1,4 +1,4 @@
-// LINT_TAG 75F724DABEBE7231860B39FEE6C7D7DE0E15A60C328ADC24C50F0100B85E0C5
+// LINT_TAG AC4BB7509B6AAA718640FABE2E4A1520780408F4CC2461C63C3C82C8D99F6D
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -17,7 +17,6 @@ import com.tiptech.tipqaservices.dto.AcIdsAuditResponseDTO;
 import com.tiptech.tipqaservices.dto.AcIdsBumAuditResponseDTO;
 import com.tiptech.tipqaservices.dto.AllBusinessUnitResponseDTO;
 import com.tiptech.tipqaservices.dto.BaseLoginIdRequestDTO;
-import com.tiptech.tipqaservices.dto.DeleteLoginIdProgramCodeAccessRequestDTO;
 import com.tiptech.tipqaservices.dto.DeleteLoginIdProjectAccessRequestDTO;
 import com.tiptech.tipqaservices.dto.DeleteLoginIdRequestDTO;
 import com.tiptech.tipqaservices.dto.DeleteLoginIdSupplierAccessRequestDTO;
@@ -375,20 +374,7 @@ public class AccountController {
         return response;
     }
 
-    @RequestMapping(value = "/getLoginIdProgramCodeAccess", method = RequestMethod.PUT)
-    public LoginIdProgramCodeAccessResponseDTO getLoginIdProgramCodeAccess(@RequestBody BaseLoginIdRequestDTO request) {
-        LoginIdProgramCodeAccessResponseDTO response = null;
-        try {
-            response = accessControlService.getLoginIdProgramCodeAccess(request);
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response = new LoginIdProgramCodeAccessResponseDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
 
-        return response;
-    }
 
     @RequestMapping(value = "/getLoginIdProjectAccessAuditTrail", method = RequestMethod.PUT)
     public LoginIdProjectAccessHistoryResponseDTO getLoginIdProjectAccessAuditTrail
@@ -399,22 +385,6 @@ public class AccountController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new LoginIdProjectAccessHistoryResponseDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-
-        return response;
-    }
-
-    @RequestMapping(value = "/getLoginIdProgramCodeAccessAuditTrail", method = RequestMethod.PUT)
-    public LoginIdProgramCodeAccessHistoryResponseDTO getLoginIdProgramCodeAccessAuditTrail
-            (@RequestBody BaseLoginIdRequestDTO request) {
-        LoginIdProgramCodeAccessHistoryResponseDTO response = null;
-        try {
-            response = accessControlService.getLoginIdProgramCodeAccessHistory(request);
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response = new LoginIdProgramCodeAccessHistoryResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
@@ -438,22 +408,6 @@ public class AccountController {
         return response;
     }
 
-    @RequestMapping(value = "/getLoginIdProgramCodeAccessAllBusinessUnits", method = RequestMethod.PUT)
-    public LoginIdProgramCodeAccessAllBusinessUnitsResponseDTO getLoginIdProgramCodeAccessAllBusinessUnits
-            (@RequestBody BaseLoginIdRequestDTO request) {
-        LoginIdProgramCodeAccessAllBusinessUnitsResponseDTO response = null;
-        try {
-            response = accessControlService.getLoginIdProgramCodeAccessAllBusinessUnits(request);
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response = new LoginIdProgramCodeAccessAllBusinessUnitsResponseDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-
-        return response;
-    }
-
     @RequestMapping(value = "/deleteLoginIdProjectAccess", method = RequestMethod.PUT)
     public BaseDTO deleteLoginIdProjectAccess
             (@RequestBody DeleteLoginIdProjectAccessRequestDTO request) {
@@ -469,21 +423,6 @@ public class AccountController {
         return response;
     }
 
-    @RequestMapping(value = "/deleteLoginIdProgramCodeAccess", method = RequestMethod.PUT)
-    public BaseDTO deleteLoginIdProgramCodeAccess
-            (@RequestBody DeleteLoginIdProgramCodeAccessRequestDTO request) {
-        BaseDTO response = null;
-        try {
-            accessControlService.deleteLoginIdProgramCodeAccess(request);
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response = new BaseDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
-
     @RequestMapping(value = "/saveOrUpdateLoginIdProjectAccess", method = RequestMethod.PUT)
     public BaseDTO saveOrUpdateLoginIdProjectAccess(@RequestBody LoginIdProjectAccessSaveRequestDTO request) {
         SaveOrUpdateLoginIdSupplierAccessResponseDTO response = null;
@@ -492,21 +431,6 @@ public class AccountController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new SaveOrUpdateLoginIdSupplierAccessResponseDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-
-        return response;
-    }
-
-    @RequestMapping(value = "/saveOrUpdateLoginIdProgramCodeAccess", method = RequestMethod.PUT)
-    public BaseDTO saveOrUpdateLoginIdProgramCodeAccess(@RequestBody LoginIdProgramCodeAccessSaveRequestDTO request) {
-        BaseDTO response = null;
-        try {
-            accessControlService.saveLoginIdProgramCodeAccess(request);
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response = new BaseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
@@ -557,4 +481,72 @@ public class AccountController {
         }
         return response;
     }
+    @RequestMapping(value = "/saveOrUpdateLoginIdProgramCodeAccess", method = RequestMethod.PUT)
+    public BaseDTO saveOrUpdateLoginIdProgramCodeAccess(@RequestBody LoginIdProgramCodeAccessSaveRequestDTO request) {
+        BaseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                accessControlService.saveLoginIdProgramCodeAccess(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+
+        return response;
+    }
+
+    @RequestMapping(value = "/getLoginIdProgramCodeAccessAllBusinessUnits", method = RequestMethod.PUT)
+    public LoginIdProgramCodeAccessAllBusinessUnitsResponseDTO getLoginIdProgramCodeAccessAllBusinessUnits
+            (@RequestBody BaseLoginIdRequestDTO request) {
+        LoginIdProgramCodeAccessAllBusinessUnitsResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = accessControlService.getLoginIdProgramCodeAccessAllBusinessUnits(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new LoginIdProgramCodeAccessAllBusinessUnitsResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+
+        return response;
+    }
+    @RequestMapping(value = "/getLoginIdProgramCodeAccessAuditTrail", method = RequestMethod.PUT)
+    public LoginIdProgramCodeAccessHistoryResponseDTO getLoginIdProgramCodeAccessAuditTrail
+            (@RequestBody BaseLoginIdRequestDTO request) {
+        LoginIdProgramCodeAccessHistoryResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = accessControlService.getLoginIdProgramCodeAccessHistory(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new LoginIdProgramCodeAccessHistoryResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+
+        return response;
+    }
+    @RequestMapping(value = "/getLoginIdProgramCodeAccess", method = RequestMethod.PUT)
+    public LoginIdProgramCodeAccessResponseDTO getLoginIdProgramCodeAccess(@RequestBody BaseLoginIdRequestDTO request) {
+        LoginIdProgramCodeAccessResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = accessControlService.getLoginIdProgramCodeAccess(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new LoginIdProgramCodeAccessResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+
+        return response;
+    }
+
 }

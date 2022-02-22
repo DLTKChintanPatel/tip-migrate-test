@@ -1,4 +1,4 @@
-// LINT_TAG 6F6BCBA1A4BC9D435B7CAC398E6009EB97FCEDC5F05FE03C3628BF86590A9082
+// LINT_TAG BCA9D9000754965AD697F56936E5E9635FEB6C5D2C735971D16233D1D1A566
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcExportClassification;
@@ -24,7 +24,6 @@ import com.tiptech.tipqadatamodel.domain.GDepartments;
 import com.tiptech.tipqadatamodel.domain.GMotd;
 import com.tiptech.tipqadatamodel.domain.GMotdLastRead;
 import com.tiptech.tipqadatamodel.domain.GProgramCodeRel;
-import com.tiptech.tipqadatamodel.domain.GProgramCodeRelAudit;
 import com.tiptech.tipqadatamodel.domain.GProjectIdRel;
 import com.tiptech.tipqadatamodel.domain.GProjectIdRelAudit;
 import com.tiptech.tipqadatamodel.domain.TmWorkShift;
@@ -98,7 +97,7 @@ public class AccessControlDAO extends BaseDAO {
         public static final String FALSE = "F";
     }
 
-    private final class RECORD_STATUS {
+    public final class RECORD_STATUS {
         public static final String ADDED = "ADDED";
         public static final String REMOVED = "REMOVED";
         public static final String MODIFIED = "MODIFIED";
@@ -1412,38 +1411,6 @@ public class AccessControlDAO extends BaseDAO {
         return result;
     }
 
-    public List<ProgramCodeAccessLoginIdDTO> getLoginIdProgramCodeAccess
-            (String loginid, String businessUnit, List<String> businessUnitList) {
-        StringBuilder sql = new StringBuilder();
-
-        sql.append(" SELECT P.G_PROGRAM_CODE_REL_PK, P.PROGRAM_CODE, C.PROGRAM_DESC, C.APPLIES_TO_FRACAS, \n");
-        sql.append(" C.USE_AUTOGEN_TRACE_IN_RI, C.USE_PROGRAM_MRB_APPR, \n");
-        sql.append(" P.WHO_MODIFIED, P.DATE_MODIFIED \n");
-        sql.append(" FROM G_PROGRAM_CODE_REL P \n");
-        sql.append(" LEFT JOIN G_PROGRAM_CODE C ON (P.PROGRAM_CODE = C.PROGRAM_CODE) \n");
-        sql.append(" AND (C.BUSINESS_UNIT IN (:businessUnitList)) \n");
-        sql.append(" WHERE P.LOGINID = :loginid \n");
-        sql.append(" AND P.BUSINESS_UNIT = :businessUnit \n");
-        sql.append(" ORDER BY P.PROGRAM_CODE ASC \n");
-
-        Session session = sessionFactory.getCurrentSession();
-
-        SQLQuery query = session.createSQLQuery(sql.toString());
-
-        query.setParameter("loginid", loginid);
-        query.setParameter("businessUnit", businessUnit);
-        query.setParameter("businessUnitList", businessUnitList);
-
-        List<Object[]> resultList = query.list();
-
-        List<ProgramCodeAccessLoginIdDTO> result = resultList
-                .stream()
-                .map(row -> new ProgramCodeAccessLoginIdDTO(row))
-                .collect(Collectors.toList());
-
-        return result;
-    }
-
     public List<GProjectIdRelAudit> getLoginIdProjectAccessHistory(String loginid, String businessUnit, List<String> businessUnitList) {
         StringBuilder sql = new StringBuilder();
 
@@ -1469,35 +1436,6 @@ public class AccessControlDAO extends BaseDAO {
         List<GProjectIdRelAudit> result = resultList
                 .stream()
                 .map(row -> new GProjectIdRelAudit(row))
-                .collect(Collectors.toList());
-
-        return result;
-    }
-
-    public List<ProgramCodeAccessHistoryDTO> getLoginIdProgramCodeAccessHistory(String loginid, String businessUnit, List<String> businessUnitList) {
-        StringBuilder sql = new StringBuilder();
-
-        sql.append(" SELECT P.PROGRAM_CODE, G.PROGRAM_DESC, P.RECORD_STATUS, P.WHO_MODIFIED, P.DATE_MODIFIED \n");
-        sql.append(" FROM G_PROGRAM_CODE_REL_AUDIT P \n");
-        sql.append(" LEFT JOIN G_PROGRAM_CODE G ON (P.PROGRAM_CODE = G.PROGRAM_CODE) \n");
-        sql.append(" AND (G.BUSINESS_UNIT IN (:businessUnitList)) \n");
-        sql.append(" WHERE P.LOGINID = :loginid \n");
-        sql.append(" AND P.BUSINESS_UNIT = :businessUnit \n");
-        sql.append(" ORDER BY P.PROGRAM_CODE ASC \n");
-
-        Session session = sessionFactory.getCurrentSession();
-
-        SQLQuery query = session.createSQLQuery(sql.toString());
-
-        query.setParameter("loginid", loginid);
-        query.setParameter("businessUnit", businessUnit);
-        query.setParameter("businessUnitList", businessUnitList);
-
-        List<Object[]> resultList = query.list();
-
-        List<ProgramCodeAccessHistoryDTO> result = resultList
-                .stream()
-                .map(row -> new ProgramCodeAccessHistoryDTO(row))
                 .collect(Collectors.toList());
 
         return result;
@@ -1534,35 +1472,6 @@ public class AccessControlDAO extends BaseDAO {
         return result;
     }
 
-    public List<ProgramCodeAccessBusinessUnitDTO> getLoginIdProgramCodeAccessAllBusinessUnits(String loginid, List<String> businessUnitList) {
-        StringBuilder sql = new StringBuilder();
-
-        sql.append(" SELECT P.BUSINESS_UNIT, BUM.PROGRAM_CODE_ACCESS, P.PROGRAM_CODE, C.PROGRAM_DESC \n");
-        sql.append(" FROM G_PROGRAM_CODE_REL P, G_PROGRAM_CODE C, AC_IDS_BUM_EXT BUM \n");
-        sql.append(" WHERE (P.LOGINID = :loginid) \n");
-        sql.append(" AND (P.PROGRAM_CODE = C.PROGRAM_CODE) \n");
-        sql.append(" AND (P.BUSINESS_UNIT = C.BUSINESS_UNIT) \n");
-        sql.append(" AND (BUM.LOGINID = :loginid) \n");
-        sql.append(" AND (BUM.BUSINESS_UNIT = P.BUSINESS_UNIT) \n");
-        sql.append(" ORDER BY P.PROGRAM_CODE \n");
-
-        Session session = sessionFactory.getCurrentSession();
-
-        SQLQuery query = session.createSQLQuery(sql.toString());
-
-        query.setParameter("loginid", loginid);
-//        query.setParameterList("businessUnitList", businessUnitList);
-
-        List<Object[]> resultList = query.list();
-
-        List<ProgramCodeAccessBusinessUnitDTO> result = resultList
-                .stream()
-                .map(row -> new ProgramCodeAccessBusinessUnitDTO(row))
-                .collect(Collectors.toList());
-
-        return result;
-    }
-
     public void deleteLoginIdProjectAccess(Long gProjectIdRelPk, String whoModified) throws Exception {
         GProjectIdRel gProjectIdRel = getGProjectIdRelByPk(gProjectIdRelPk);
         GProjectIdRelAudit gProjectIdRelAudit = new GProjectIdRelAudit(gProjectIdRel);
@@ -1588,43 +1497,11 @@ public class AccessControlDAO extends BaseDAO {
         }
     }
 
-    public void deleteLoginIdProgramCodeAccess(long gProgramCodeRelPk, String whoModified) throws Exception {
-
-        GProgramCodeRel gProgramCodeRel = getGProgramCodeByPkByPk(gProgramCodeRelPk);
-        GProgramCodeRelAudit gProgramCodeRelAudit= new GProgramCodeRelAudit(gProgramCodeRel);
-
-        gProgramCodeRelAudit.setRecordStatus(RECORD_STATUS.REMOVED);
-        gProgramCodeRelAudit.setWhoModified(whoModified);
-        gProgramCodeRelAudit.setDateModified(dateUtils.getCurrentUTCDate());
-
-        Transaction tx = null;
-        Session session = sessionFactory.openSession();
-        try {
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
-            session.delete(gProgramCodeRel);
-            session.saveOrUpdate(gProgramCodeRelAudit);
-            tx.commit();
-        } catch (IllegalArgumentException e) {
-            tx.rollback();
-            Exception exception = new Exception(e);
-            throw exception;
-        } finally {
-            session.close();
-        }
-    }
-
     private GProjectIdRel getGProjectIdRelByPk(Long gProjectIdRelPk) {
         Criteria criteria = sessionFactory.getCurrentSession().createCriteria(GProjectIdRel.class);
         criteria.add(Restrictions.eq("GProjectIdRelPk", gProjectIdRelPk));
 
         return (GProjectIdRel) criteria.list().get(0);
-    }
-
-    private GProgramCodeRel getGProgramCodeByPkByPk(Long gProgramCodeRelPk) {
-        List<QueryCondition> criteriaList = new ArrayList<>();
-        criteriaList.add(new QueryCondition(ConditionType.EQ, "GProgramCodeRelPk", gProgramCodeRelPk));
-        return querySingle(GProgramCodeRel.class, criteriaList);
     }
 
     public void saveLoginIdProjectAccess
@@ -1647,36 +1524,6 @@ public class AccessControlDAO extends BaseDAO {
             tx.setTimeout(1000);
             session.saveOrUpdate(gProjectIdRel);
             session.saveOrUpdate(gProjectIdRelAudit);
-            tx.commit();
-        } catch (IllegalArgumentException e) {
-            tx.rollback();
-            Exception exception = new Exception(e);
-            throw exception;
-        } finally {
-            session.close();
-        }
-    }
-
-    public void saveLoginIdProgramCodeAccess
-            (String loginid, String businessUnit, String programCode, String whoModified) throws Exception {
-        GProgramCodeRel gProgramCodeRel = new GProgramCodeRel();
-
-        gProgramCodeRel.setLoginid(loginid);
-        gProgramCodeRel.setBusinessUnit(businessUnit);
-        gProgramCodeRel.setProgramCode(programCode);
-        gProgramCodeRel.setWhoModified(whoModified);
-        gProgramCodeRel.setDateModified(dateUtils.getCurrentUTCDate());
-        gProgramCodeRel.setRecordStatus(RECORD_STATUS.ADDED);
-
-        GProgramCodeRelAudit gProgramCodeRelAudit = new GProgramCodeRelAudit(gProgramCodeRel);
-
-        Transaction tx = null;
-        Session session = sessionFactory.openSession();
-        try {
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
-            session.saveOrUpdate(gProgramCodeRel);
-            session.saveOrUpdate(gProgramCodeRelAudit);
             tx.commit();
         } catch (IllegalArgumentException e) {
             tx.rollback();
@@ -2605,11 +2452,98 @@ public class AccessControlDAO extends BaseDAO {
         return response;
     }
 
-    public GProgramCodeRel getGProgramCodeRelRecord(String loginid, String ProgramCode, String businessUnit) {
-        List<QueryCondition> criteriaList = new ArrayList<>();
-        criteriaList.add(new QueryCondition(ConditionType.EQ, "loginid", loginid));
-        criteriaList.add(new QueryCondition(ConditionType.EQ, "programCode", ProgramCode));
-        criteriaList.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+    public GProgramCodeRel getGProgramCodeByPk(Long gProgramCodeRelPk) {
+        List<BaseDAO.QueryCondition> criteriaList = new ArrayList<>();
+        criteriaList.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "GProgramCodeRelPk", gProgramCodeRelPk));
         return querySingle(GProgramCodeRel.class, criteriaList);
+    }
+
+    public List<ProgramCodeAccessLoginIdDTO> getLoginIdProgramCodeAccess
+            (String loginid, String businessUnit, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder();
+
+        sql.append(" SELECT P.G_PROGRAM_CODE_REL_PK, P.PROGRAM_CODE, C.PROGRAM_DESC, C.APPLIES_TO_FRACAS, \n");
+        sql.append(" C.USE_AUTOGEN_TRACE_IN_RI, C.USE_PROGRAM_MRB_APPR, \n");
+        sql.append(" P.WHO_MODIFIED, P.DATE_MODIFIED \n");
+        sql.append(" FROM G_PROGRAM_CODE_REL P \n");
+        sql.append(" LEFT JOIN G_PROGRAM_CODE C ON (P.PROGRAM_CODE = C.PROGRAM_CODE) \n");
+        sql.append(" AND (C.BUSINESS_UNIT IN (:businessUnitList)) \n");
+        sql.append(" WHERE P.LOGINID = :loginid \n");
+        sql.append(" AND P.BUSINESS_UNIT = :businessUnit \n");
+        sql.append(" ORDER BY P.PROGRAM_CODE ASC \n");
+
+        Session session = sessionFactory.getCurrentSession();
+
+        NativeQuery query = session.createSQLQuery(sql.toString());
+
+        query.setParameter("loginid", loginid);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("businessUnitList", businessUnitList);
+
+        List<Object[]> resultList = query.list();
+
+        List<ProgramCodeAccessLoginIdDTO> result = resultList
+                .stream()
+                .map(row -> new ProgramCodeAccessLoginIdDTO(row))
+                .collect(Collectors.toList());
+
+        return result;
+    }
+
+    public List<ProgramCodeAccessHistoryDTO> getLoginIdProgramCodeAccessHistory(String loginid, String businessUnit, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder();
+
+        sql.append(" SELECT P.PROGRAM_CODE, G.PROGRAM_DESC, P.RECORD_STATUS, P.WHO_MODIFIED, P.DATE_MODIFIED \n");
+        sql.append(" FROM G_PROGRAM_CODE_REL_AUDIT P \n");
+        sql.append(" LEFT JOIN G_PROGRAM_CODE G ON (P.PROGRAM_CODE = G.PROGRAM_CODE) \n");
+        sql.append(" AND (G.BUSINESS_UNIT IN (:businessUnitList)) \n");
+        sql.append(" WHERE P.LOGINID = :loginid \n");
+        sql.append(" AND P.BUSINESS_UNIT = :businessUnit \n");
+        sql.append(" ORDER BY P.PROGRAM_CODE ASC \n");
+
+        Session session = sessionFactory.getCurrentSession();
+
+        NativeQuery query = session.createSQLQuery(sql.toString());
+
+        query.setParameter("loginid", loginid);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("businessUnitList", businessUnitList);
+
+        List<Object[]> resultList = query.list();
+
+        List<ProgramCodeAccessHistoryDTO> result = resultList
+                .stream()
+                .map(row -> new ProgramCodeAccessHistoryDTO(row))
+                .collect(Collectors.toList());
+
+        return result;
+    }
+
+    public List<ProgramCodeAccessBusinessUnitDTO> getLoginIdProgramCodeAccessAllBusinessUnits(String loginid) {
+        StringBuilder sql = new StringBuilder();
+
+        sql.append(" SELECT P.BUSINESS_UNIT, BUM.PROGRAM_CODE_ACCESS, P.PROGRAM_CODE, C.PROGRAM_DESC \n");
+        sql.append(" FROM G_PROGRAM_CODE_REL P, G_PROGRAM_CODE C, AC_IDS_BUM_EXT BUM \n");
+        sql.append(" WHERE (P.LOGINID = :loginid) \n");
+        sql.append(" AND (P.PROGRAM_CODE = C.PROGRAM_CODE) \n");
+        sql.append(" AND (P.BUSINESS_UNIT = C.BUSINESS_UNIT) \n");
+        sql.append(" AND (BUM.LOGINID = :loginid) \n");
+        sql.append(" AND (BUM.BUSINESS_UNIT = P.BUSINESS_UNIT) \n");
+        sql.append(" ORDER BY P.PROGRAM_CODE \n");
+
+        Session session = sessionFactory.getCurrentSession();
+
+        NativeQuery query = session.createSQLQuery(sql.toString());
+
+        query.setParameter("loginid", loginid);
+
+        List<Object[]> resultList = query.list();
+
+        List<ProgramCodeAccessBusinessUnitDTO> result = resultList
+                .stream()
+                .map(row -> new ProgramCodeAccessBusinessUnitDTO(row))
+                .collect(Collectors.toList());
+
+        return result;
     }
 }
