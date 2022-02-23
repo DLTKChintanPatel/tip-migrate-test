@@ -1,4 +1,4 @@
-// LINT_TAG DEC57F71ED15170FD38C80EBF06DACFF25AAA1B0E3DFCAAF4771E49A92BDD0BB
+// LINT_TAG D85FF0E4F0FAFD15EFCC11A3D27D8CE2EB795A9AED5D2501F6AA7AA645604711
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -2837,8 +2837,8 @@ class CharManagementFormViewController extends CharManagementController {
         }
         critRecord.target = charDimProperties.target;
         critRecord.bilateralTolerance = charDimProperties.bilateralTolerance;
-        critRecord.minimum = charDimProperties.minimum;
-        critRecord.maximum = charDimProperties.maximum;
+        critRecord.specMin = charDimProperties.minimum;
+        critRecord.specMax = charDimProperties.maximum;
         critRecord.negativeTolerance = charDimProperties.negativeTolerance;
         critRecord.positiveTolerance = charDimProperties.positiveTolerance;
         critRecord.gdtDescription = charDimProperties.charOthers;
