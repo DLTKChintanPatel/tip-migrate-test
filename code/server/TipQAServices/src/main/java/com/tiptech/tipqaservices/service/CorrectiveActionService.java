@@ -1,4 +1,4 @@
-// LINT_TAG 64E8C282F0878B9722DA332F133439B614BDD56CF1E65D9E6911992CB346E22F
+// LINT_TAG 9DACB5AC1A695F85F9D1A80D13D352A9A387730ACA20AE2AE9F45DB2FAABDE11
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3687,7 +3687,7 @@ public class CorrectiveActionService extends BaseDAO {
             ca.setDateModified(now);
 
             if("AM".equals(ca.getModLinkFrom())) {
-                List<AmResult> results = auditDAO.getSavedCriteriaList(ca.getModLinkSn(), businessUnitList);
+                List<AmResult> results = auditDAO.getSavedCriteriaList(ca.getModLinkSn(), req.getBusinessUnit());
                 for(AmResult result : results) {
                     result.setCaNumber(null);
                     result.setCaRequired("F");

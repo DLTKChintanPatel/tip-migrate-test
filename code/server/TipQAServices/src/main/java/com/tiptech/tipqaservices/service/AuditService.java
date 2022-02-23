@@ -1,4 +1,4 @@
-// LINT_TAG AC4B5CB784DA20F736900656BF9BFA9B5E8232EEDEE1533E88B87CBA523A755B
+// LINT_TAG 835456D16D0501DBC0DDAC7ED8136860F6C7117BACDDD07F280E55C53A7FBFDD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1270,8 +1270,8 @@ public class AuditService {
         return response;
     }    
     
-    private List<AmResult> getSavedCriteria(long amsn, List<String> businessUnits){
-        List<AmResult> amResultList = auditDAO.getSavedCriteriaList(amsn, businessUnits);
+    private List<AmResult> getSavedCriteria(long amsn, String businessUnit){
+        List<AmResult> amResultList = auditDAO.getSavedCriteriaList(amsn, businessUnit);
         return amResultList;
     }
     
@@ -1447,9 +1447,7 @@ public class AuditService {
 
         List<CriteriaDetailsResponseDTO> criteriaList = new ArrayList<>();
 
-        List<String> businessUnitListToFetchBuSpecificSavedCrits = new ArrayList<>();
-        businessUnitListToFetchBuSpecificSavedCrits.add(request.getBusinessUnit());
-        List<AmResult> amResultList = this.getSavedCriteria(request.getAmSn(), businessUnitListToFetchBuSpecificSavedCrits);
+        List<AmResult> amResultList = this.getSavedCriteria(request.getAmSn(), request.getBusinessUnit());
         for(AmResult amResult : amResultList){
             CriteriaDetailsResponseDTO criteriaDetail = new CriteriaDetailsResponseDTO();
             criteriaDetail.setAmResult(amResult);
