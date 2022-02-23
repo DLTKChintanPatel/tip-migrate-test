@@ -1,4 +1,4 @@
-// LINT_TAG 4265C7A8DDA5DC510535705C57171A92CA03C3E67A64E5872C6FA0D3BCA4490
+// LINT_TAG 37A9594A2CFE4DB29DCF79B3F8B76027372A0C4530D991FE1270CC421D3F5367
 'use strict';
 
 import $log from 'hlog';
@@ -716,6 +716,8 @@ class IpMainIdentController extends IpMainController {
                         ipInspectMessage = this.vari[0].SINGLE_INSPECT_CAN_NOT_HAVE_ORIG_AND_REINSPECTION.replace("%1%", data.duplicateWarning.reinspectionWarnData);
                     } else if (data.duplicateWarning.duplicateWarning == "IP_DUPLICATE_NON_REINSPECT") {
                         ipInspectMessage = this.vari[0].IP_DUPLICATE_NON_REINSPECT.replace("%1%", data.duplicateWarning.reinspectionWarnData);
+                    } else {
+                        ipInspectMessage = this.getVariMessage(data.duplicateWarning.duplicateWarning);
                     }
                     this.messageDialogBoxService.show(ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.message == "TRACEABLE_WARNING") {
