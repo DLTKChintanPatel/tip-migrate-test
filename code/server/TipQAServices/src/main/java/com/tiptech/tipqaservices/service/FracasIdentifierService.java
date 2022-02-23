@@ -1,4 +1,4 @@
-// LINT_TAG 3F53CB8C11747CF4D007B7095C3C0029E5A6467E224AA3E143F9A1D53203D120
+// LINT_TAG DA88A4A807E648A9944480CE3059BB36745B2EEEB88CE116869C7ECE32879B4C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,10 +10,12 @@ import com.tiptech.tipqadatamodel.dao.FracasIdentifierDAO;
 import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.FracasIdentifierListRequestDTO;
 import com.tiptech.tipqaservices.dto.FracasIdentifierListResponseDTO;
 import com.tiptech.tipqaservices.dto.FracasIdentifierRequestDTO;
 import com.tiptech.tipqaservices.dto.FracasIdentifierResponseDTO;
+import com.tiptech.tipqaservices.util.CodeMaintenanceUtilService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.codehaus.plexus.util.StringUtils;
@@ -24,7 +26,6 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.sql.SQLException;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -52,6 +53,8 @@ public class FracasIdentifierService {
     @Autowired
     private SessionFactory sessionFactory;
     
+    @Autowired
+    private CodeMaintenanceUtilService codeMaintenanceUtilService;
     
     public FracasIdentifierListResponseDTO getFracasIdentifierList(FracasIdentifierListRequestDTO req) {
         String rstatus = req.getrStatus();
@@ -86,20 +89,29 @@ public class FracasIdentifierService {
     }
     
     @Transactional
-    public FracasIdentifierResponseDTO saveFracasIdentifier(FracasIdentifierRequestDTO req) throws SQLException {
+    public FracasIdentifierResponseDTO saveFracasIdentifier(FracasIdentifierRequestDTO req) throws Exception {
         FracasIdentifierResponseDTO response = new FracasIdentifierResponseDTO();
-        
         Session session = sessionFactory.getCurrentSession();
+        
+        if (req.getgFracasIdentifierPk() == null || req.getgFracasIdentifierPk() == 0 || req.isReactivating()) {
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
+                    GFracasIdentifier.class,
+                    "fracasIdentifier",
+                    req.getFracasIdentifier(),
+                    req.getBusinessUnit(),
+                    req.getgFracasIdentifierPk() == null || req.getgFracasIdentifierPk() == 0 ? true : false,
+                    req.isReactivating()
+            );
+
+            if (duplicateMessage != null) {
+                response.setMessage(duplicateMessage);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
+        }
         
         GFracasIdentifier ident = null;
         if(req.getgFracasIdentifierPk() == null || req.getgFracasIdentifierPk() == 0) {
-            // check if already exists
-            List<String> buList = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
-            GFracasIdentifier existing =  fracasIdentifierDAO.getFracasIdentifier(session, req.getFracasIdentifier(), buList);
-            if(existing != null) {
-                response.setMessage("DUPLICATE_FRACAS_IDENTIFIER");
-                return response;
-            }
             ident = new GFracasIdentifier();
             ident.setGFracasIdentifierPk(0);
             ident.setFracasIdentifier(req.getFracasIdentifier());

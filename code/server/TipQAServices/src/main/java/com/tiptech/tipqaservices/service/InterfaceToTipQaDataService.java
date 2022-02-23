@@ -1,4 +1,4 @@
-// LINT_TAG CEA6472208FC1970655CD000B084CC9B33167340AC7B20F339445A384B31A133
+// LINT_TAG 768021BDD4BA860EF0D9D30967FAA0E0A38A88F103282426DF1253581042A8B2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -784,6 +784,9 @@ public class InterfaceToTipQaDataService {
     @Autowired
     private StgSerialAssignDAO stgSerialAssignDAO;
 
+    @Autowired
+    private ShopFloorService shopFloorService;
+
     private Map<Class, Map<String, Boolean> > timezoneConversionFieldMap = new HashMap();
 
     public Boolean woRoutingOperationStepsChanged(StgWorkOrderOperationSteps stgOp, GWorkOrderOperationSteps gOp) {
@@ -802,17 +805,16 @@ public class InterfaceToTipQaDataService {
         return false;
     }
 
-    public Boolean checkIfWoRoutingExists(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs, String workOrder,
+    public StgWorkOrderRouteHeader getWoRoutingHeader(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs, String workOrder,
                                           String businessUnit) {
-        Boolean routingExists = false;
-        List<String> businessUnitList = new ArrayList<>();
-        businessUnitList.add(businessUnit);
-        businessUnitList.add(businessUnitDAO.getGBusinessUnit(businessUnit).getParentBu());
+        StgWorkOrderRouteHeader routeHeader = null;
         try {
             List<StgWorkOrderRouteHeader> stgWoRoutingHeaderList =
                     stgWorkOrderRouteHeaderDAO.getWorkOrderRouteHeaderList(
-                    workOrder, "A", businessUnitList);
-            routingExists = !stgWoRoutingHeaderList.isEmpty();
+                    workOrder, "A", businessUnit);
+            if(stgWoRoutingHeaderList != null && !stgWoRoutingHeaderList.isEmpty()) {
+                routeHeader = stgWoRoutingHeaderList.get(0);
+            }
         } catch (Exception e) {
             e.printStackTrace();
             String stackTrace = AgentUtil.getStackTraceMessage(e);
@@ -821,7 +823,7 @@ public class InterfaceToTipQaDataService {
                     logs, stackTrace);
         }
 
-        return routingExists;
+        return routeHeader;
     }
 
     public List<String> getOrganizationIds(SessionFactory sessionFactoryORA, String[] orgCodes) {
@@ -2876,9 +2878,9 @@ public class InterfaceToTipQaDataService {
                     if ("D".equals(stgWorkOrder.getTransType()) && !newRecord) {
                         workOrder.setRStatus("I");  //Inactivate the Work Order in main table
                     }
-                    routingExists = checkIfWoRoutingExists(agentInfo, logId, logs, stgWorkOrder.getWorkOrder(),
+                    StgWorkOrderRouteHeader routeHeader = getWoRoutingHeader(agentInfo, logId, logs, stgWorkOrder.getWorkOrder(),
                             businessUnit);
-
+                    routingExists = routeHeader != null;
                     GItemMaster gItemMaster = stgWorkOrderDAO.getRouteInfo(stgWorkOrder.getPartNumber(), businessUnit);
                     GItemMasterExt gItemMasterExt = itemDAO.getItemMasterExt(stgWorkOrder.getPartNumber(),
                             stgWorkOrder.getBusinessUnit());
@@ -2894,7 +2896,13 @@ public class InterfaceToTipQaDataService {
                     }
 
                     populateGWorkOrderFromStage(workOrder, stgWorkOrder, newRecord, logId, agentInfo);
-
+                    long routeHeaderRouteNumber = getRouteNumberOrDefault(routeHeader);
+                    if (routeHeaderRouteNumber > 1) {
+                        workOrder.setRouteNumber(routeHeaderRouteNumber);
+                    }
+                    if (workOrder.getRouteNumber() == 0) {
+                        workOrder.setRouteNumber(1);
+                    }
                     List<String> busList = new ArrayList();
                     busList = businessUnitDAO.getBusinessUnitList(agentInfo.getBusinessUnit());
 
@@ -2916,7 +2924,7 @@ public class InterfaceToTipQaDataService {
 
                     try {
 
-                        if (!newRecord && shouldRunWoRoutingForMfg(workOrder, gItemMaster, false, agentInfo, logId)) {
+                        if (!newRecord && shouldRunWoRoutingForMfg(workOrder, gItemMaster, routeHeader, false, agentInfo, logId)) {
                             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, uniqueIdentifier + " Updating Route Rev", logs);
                             workOrder.setRouteRev(workOrder.getRouteRev() + 1);
                             //Setting the work order's route revision
@@ -3072,8 +3080,8 @@ public class InterfaceToTipQaDataService {
 
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Work Order Routing gItemMaster record(2074): " + gItemMaster.toString(), logs);
-                boolean shouldAssociateERPRoutingAndSteps = shouldRunWoRoutingForMfg(gWorkOrder, gItemMaster, true,
-                        agentInfo, logId);
+                boolean shouldAssociateERPRoutingAndSteps = shouldRunWoRoutingForMfg(gWorkOrder, gItemMaster, stgWorkOrderRouteHeader, 
+                        true, agentInfo, logId);
                 if (!shouldAssociateERPRoutingAndSteps || gWorkOrder.getPlanNumber() != 0) {
                     statusUpdateForRouteHeader(stgWorkOrderRouteHeader, logId, agentInfo, logs);
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
@@ -3516,7 +3524,7 @@ public class InterfaceToTipQaDataService {
                 "T")) {
             List<WorkOrderManufacturingDTO> woManufacturingList = workOrderDAO.getWorkOrderManufacturing(
                     gWorkOrders.getPartNumber(), gWorkOrders.getPartRevision(), gWorkOrders.getAlternate(),
-                    gWorkOrders.getMrpRouteRev(), businessUnitList);
+                    gWorkOrders.getMrpRouteRev(), gWorkOrders.getRouteNumber(), businessUnitList);
             logger.debug("MFGDEBUG =>WorkOrderManufacturingDTO records are " + woManufacturingList);
             if (!woManufacturingList.isEmpty()) {
                 logger.debug("MFGDEBUG =>PLAN LIST FOR THE WO IS NOT EMPTY ");
@@ -3552,7 +3560,7 @@ public class InterfaceToTipQaDataService {
         }
     }
 
-    private boolean shouldRunWoRoutingForMfg(GWorkOrders gWorkOrders, GItemMaster itemMaster,
+    private boolean shouldRunWoRoutingForMfg(GWorkOrders gWorkOrders, GItemMaster itemMaster, StgWorkOrderRouteHeader routeHeader,
                                              boolean validateAndSendPlannerEmail, AgentInfoDTO agentInfo,
                                              long logId) throws SQLException, Exception {
         boolean shouldRunWORoutingForMfgPlan = true;
@@ -3564,13 +3572,25 @@ public class InterfaceToTipQaDataService {
                 "T")) {
             shouldRunWORoutingForMfgPlan = false;
             if (validateAndSendPlannerEmail) {
-                sendPlannerEmailIfPlanNotAvailableOrNotApproved(gWorkOrders, itemMaster, agentInfo, logId);
+                sendPlannerEmailIfPlanNotAvailableOrNotApproved(gWorkOrders, itemMaster, routeHeader, agentInfo, logId);
             }
         }
         return shouldRunWORoutingForMfgPlan;
     }
 
+    private long getRouteNumberOrDefault(StgWorkOrderRouteHeader routeHeader) {
+        return (routeHeader == null || routeHeader.getTemplateRouteNumberUsed() == null || routeHeader.getTemplateRouteNumberUsed() < 1)
+                ? 1
+                : routeHeader.getTemplateRouteNumberUsed();
+    }
+    private long getRouteNumberOrDefault(StgRouting routing) {
+        return (routing == null || routing.getRouteNumber() < 1)
+                ? 1
+                : routing.getRouteNumber();
+    }
+
     private void sendPlannerEmailIfPlanNotAvailableOrNotApproved(GWorkOrders gWorkOrders, GItemMaster itemMaster,
+                                                                 StgWorkOrderRouteHeader routeHeader,
                                                                  AgentInfoDTO agentInfo,
                                                                  long logId) throws SQLException, Exception {
 
@@ -3578,10 +3598,9 @@ public class InterfaceToTipQaDataService {
         businessUnitList.add(gWorkOrders.getBusinessUnit());
         businessUnitList.add(businessUnitDAO.getGBusinessUnit(gWorkOrders.getBusinessUnit()).getParentBu());
         List<AgentLogDTO> logs = new ArrayList<>();
-
         List<WorkOrderManufacturingDTO> woManufacturingList = workOrderDAO.getWorkOrderManufacturing(
                 gWorkOrders.getPartNumber(), gWorkOrders.getPartRevision(), gWorkOrders.getAlternate(),
-                gWorkOrders.getMrpRouteRev(), businessUnitList);
+                gWorkOrders.getMrpRouteRev(), getRouteNumberOrDefault(routeHeader), businessUnitList);
 
         //send email if no plan or max rev plan is not approved
         if (woManufacturingList.isEmpty() || !"APPROVED".equals(woManufacturingList.get(0).getPlanApprovalStatus())) {
@@ -4202,6 +4221,17 @@ public class InterfaceToTipQaDataService {
                 if(AgentUtil.shouldForceStopAgent(agentInfo)) {
                     break;
                 }
+
+
+                if(!isNullorEmpty(stgSn.getLotCode())
+                        && !isNullorEmpty(stgSn.getWorkOrder())
+                        && EnumTypes.MRP_TYPE.DELTEK.getValue().equals(stgSn.getHostMrpType())) {
+                    gWorkOrderDAO.updateLotCodeValueForGWorkOrder(stgSn.getWorkOrder(), stgSn.getBusinessUnit(), stgSn.getLotCode());
+                    if(!isNull(stgWorkOrder)) {
+                        stgWorkOrder.setLotCode(stgSn.getLotCode());
+                    }
+                }
+
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Started Serial/Lot assignments: " + stgSn.getLoggableString(), logs);
                 SnProcRequestDTO snReqDto = getSnProcRequestDtoFromStgSn(stgSn, snSetup);
@@ -4388,6 +4418,16 @@ public class InterfaceToTipQaDataService {
                         woOpStep.setWhoModifiedStep("system");
                         woOpStep.setDateModifiedStep(dateUtils.getCurrentUTCDate());
                         workOrderDAO.saveGWorkOrderOperationSteps(woOpStep, false);
+
+                        // Send Email for Inspection Operation Step
+                        GWorkOrderOperationSteps nextOpStep = shopFloorService.getNextOperationStep(woOpStep.getWorkOrder(), woOpStep.getBusinessUnit(),
+                                woOpStep.getRouteRev(), woOpStep.getOperationCode(), woOpStep.getStepOrder(),
+                                woOpStep.getStepOrderSub(), true);
+
+                        if (!isNull(nextOpStep)) {
+                            shopFloorService.writeEmailRecordsForSfeOpSteps(nextOpStep, true, null, null);
+                        }
+
                         UpdateWorkOrderOperationStepsRequestDTO mrbUploadReq = new UpdateWorkOrderOperationStepsRequestDTO();
                         mrbUploadReq.setBusinessUnit(businessUnit);
                         mrbUploadReq.setWorkOrder(stgWorkOrder.getWorkOrder());
@@ -5435,7 +5475,7 @@ public class InterfaceToTipQaDataService {
 //        }
         return false;
     }
-
+    
     public Boolean processAgentRouting(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
         Boolean processRC = true;
@@ -5513,15 +5553,15 @@ public class InterfaceToTipQaDataService {
                 long newRouteRevision = 0;
                 long prevRouteRevision = 0;
                 Date currentDate = dateUtils.getCurrentUTCDate();
-
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, uniqueIdentifier, logs);
+                long routeNumber = getRouteNumberOrDefault(stgRouting);
                 GRouteCode gRouting = stgRoutingDAO.getGRouting(stgRouting.getRouteCode(), stgRouting.getRoutingSequenceId(),
-                        EnumTypes.MRP_TYPE.DELTEK.getValue().equals(agentInfo.getMrpType()) ? stgRouting.getRouteNumber() : 1L,
+                        routeNumber,
                         businessUnit, stgRouting.getMrpRouteRev(),
                         stgRouting.getAlternate());
                 List<GRouteOperationSteps> gRouteOperationStepsList = stgRoutingDAO.getRouteOperationStepsList(
                         stgRouting.getRouteCode(),
-                        EnumTypes.MRP_TYPE.DELTEK.getValue().equals(agentInfo.getMrpType()) ? stgRouting.getRouteNumber() : 1L,
+                        routeNumber,
                         stgRouting.getStepOrder(), stgRouting.getStepOrderSub(), 0L,
                         stgRouting.getRoutingSequenceId(), businessUnit, stgRouting.getMrpRouteRev(),
                         stgRouting.getAlternate());
@@ -5582,6 +5622,10 @@ public class InterfaceToTipQaDataService {
                                     propertiesToSkip);
                             if (gRouting.getWorkOrder() == null) {
                                 gRouting.setWorkOrder(snSetup.getSubstWorkOrder());
+                            }
+                            if(gRouting.getRouteNumber() < 1) {
+                                // will only come here if route code is new, since we are searching route code by routeNumber 1
+                                gRouting.setRouteNumber(1);
                             }
                             gRouting.setDateModified(currentDate);
                             gRouting.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
@@ -9536,15 +9580,17 @@ stgSpecificCriteria.getSiteCode() : null,
 
                     createReqDto.setNcLineList(nclineList);
                     createReqDto.setSerialCreate(ncCreates);
-
+                    if((nclineList == null || nclineList.isEmpty()) && maxProcess > 1) {
+                       String error = "Nclines Detail Type 1 do not exist for " + uniqueIdentifier;
+                       setErrorLogAndStatus(stgNcHeader, error, logId, logs, agentInfo, stgNcDetails, serials);
+                       continue;
+                    }
                     createReqDto = nonconformanceService.createOrUpdateNc(createReqDto, true);
+
                     if (EnumTypes.MESSAGE_TYPE.ERROR.equals(createReqDto.getMessageType()) && !isNullorEmpty(
                             createReqDto.getMessage())) {
-                        errorMessage = getValidationErrorMessage(createReqDto.getMessage());
-                        processErrorInAgentOperation(errorMessage, null, "processAgentNonconformance", agentInfo, logs,
-                                logId);
-                        stgNonconformDAO.setStatusAndSaveStgNc(stgNcHeader, "E", logId, logs, agentInfo, errorMessage,
-                                "InterfaceToTipQaDAO.processNonconformance Exception: ", stgNcDetails, serials);
+                        String errorMsg = getValidationErrorMessage(createReqDto.getMessage());
+                        setErrorLogAndStatus(stgNcHeader, errorMsg, logId, logs, agentInfo, stgNcDetails, serials);
                         continue;
                     } else {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Saved " + uniqueIdentifier, logs);
@@ -9553,8 +9599,12 @@ stgSpecificCriteria.getSiteCode() : null,
                     long ncsn = nonconform.getNcsn();
                     boolean shouldProcessToNext = true;
                     if (maxProcess > 0) {
-                        nonconform = processNcToNextStatus(businessUnit, ncsn, logId, agentInfo, logs);
-                        shouldProcessToNext = nonconform != null;
+                        NcProcessToNextStatusResponseDTO statusChangeResponse = processNcToNextStatus(businessUnit, ncsn);
+                        if(EnumTypes.MESSAGE_TYPE.ERROR.equals(statusChangeResponse.getMessageType())) {
+                            setErrorLogAndStatus(stgNcHeader, statusChangeResponse.getMessage(), logId, logs, agentInfo, stgNcDetails, serials);
+                            continue;
+                        }
+                        shouldProcessToNext = getShouldProcessToNext(statusChangeResponse, nonconform, agentInfo, logs, logId);
                     }
 
                     if ("T".equals(ncType.getActivateNca())) {
@@ -9562,8 +9612,12 @@ stgSpecificCriteria.getSiteCode() : null,
                             insertNclineC(businessUnit, ncsn, nclineCList);
                         }
                         if (shouldProcessToNext && maxProcess > 1) {
-                            nonconform = processNcToNextStatus(businessUnit, ncsn, logId, agentInfo, logs);
-                            shouldProcessToNext = nonconform != null;
+                            NcProcessToNextStatusResponseDTO statusChangeResponse = processNcToNextStatus(businessUnit, ncsn);
+                            if(EnumTypes.MESSAGE_TYPE.ERROR.equals(statusChangeResponse.getMessageType())) {
+                                setErrorLogAndStatus(stgNcHeader, statusChangeResponse.getMessage(), logId, logs, agentInfo, stgNcDetails, serials);
+                                continue;
+                            }
+                            shouldProcessToNext = getShouldProcessToNext(statusChangeResponse, nonconform, agentInfo, logs, logId);
                         }
                     } else {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
@@ -9576,8 +9630,12 @@ stgSpecificCriteria.getSiteCode() : null,
                             insertNclineD(businessUnit, ncsn, nclineDList);
                         }
                         if (shouldProcessToNext && maxProcess > 2) {
-                            nonconform = processNcToNextStatus(businessUnit, ncsn, logId, agentInfo, logs);
-                            shouldProcessToNext = nonconform != null;
+                            NcProcessToNextStatusResponseDTO statusChangeResponse = processNcToNextStatus(businessUnit, ncsn);
+                            if(EnumTypes.MESSAGE_TYPE.ERROR.equals(statusChangeResponse.getMessageType())) {
+                                setErrorLogAndStatus(stgNcHeader, statusChangeResponse.getMessage(), logId, logs, agentInfo, stgNcDetails, serials);
+                                continue;
+                            }
+                            shouldProcessToNext = getShouldProcessToNext(statusChangeResponse, nonconform, agentInfo, logs, logId);
                         }
                     } else {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
@@ -9590,8 +9648,12 @@ stgSpecificCriteria.getSiteCode() : null,
                             insertNclineCls(businessUnit, ncsn, nclineClsList);
                         }
                         if (shouldProcessToNext && maxProcess > 3) {
-                            nonconform = processNcToNextStatus(businessUnit, ncsn, logId, agentInfo, logs);
-                            shouldProcessToNext = nonconform != null;
+                            NcProcessToNextStatusResponseDTO statusChangeResponse = processNcToNextStatus(businessUnit, ncsn);
+                            if(EnumTypes.MESSAGE_TYPE.ERROR.equals(statusChangeResponse.getMessageType())) {
+                                setErrorLogAndStatus(stgNcHeader, statusChangeResponse.getMessage(), logId, logs, agentInfo, stgNcDetails, serials);
+                                continue;
+                            }
+                            shouldProcessToNext = getShouldProcessToNext(statusChangeResponse, nonconform, agentInfo, logs, logId);
                         }
                     } else {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
@@ -9618,8 +9680,27 @@ stgSpecificCriteria.getSiteCode() : null,
         return response;
     }
 
-    private Nonconform processNcToNextStatus(String businessUnit, long ncsn, long logId, AgentInfoDTO agentInfo,
-                                             List<AgentLogDTO> logs) throws Exception {
+    private void setErrorLogAndStatus(StgNcHeader stgNcHeader, String message, long logId,  List<AgentLogDTO> logs, AgentInfoDTO agentInfo, List<StgNcDetail> stgNcDetails, List<StgNcSerial> serials) throws SQLException, IOException {
+        String errorMsg = PropertyUtil.getString(message);
+        processErrorInAgentOperation(errorMsg, null, "processAgentNonconformance", agentInfo, logs,
+                logId);
+        stgNonconformDAO.setStatusAndSaveStgNc(stgNcHeader, "E", logId, logs, agentInfo, errorMsg,
+                "InterfaceToTipQaDAO.processNonconformance Exception: ", stgNcDetails, serials);
+    }
+
+    private boolean getShouldProcessToNext(NcProcessToNextStatusResponseDTO statusChangeResponse, Nonconform nonconform, AgentInfoDTO agentInfo, List<AgentLogDTO>logs, long logId) {
+        if(!isNullorEmpty(statusChangeResponse.getMessage())) {
+            String errorMsg = PropertyUtil.getString(statusChangeResponse.getMessage());
+            processErrorInAgentOperation(errorMsg, null, "processAgentNonconformance", agentInfo, logs,
+                    logId);
+            nonconform = null;
+        } else {
+            nonconform = statusChangeResponse.getNcRecord();
+        }
+        return nonconform != null;
+    }
+
+    private NcProcessToNextStatusResponseDTO processNcToNextStatus(String businessUnit, long ncsn) throws Exception {
         NcProcessToNextStatusRequestDTO nextStateDto = new NcProcessToNextStatusRequestDTO();
         nextStateDto.setNcsn(ncsn);
         nextStateDto.setBusinessUnit(businessUnit);
@@ -9629,13 +9710,7 @@ stgSpecificCriteria.getSiteCode() : null,
         nextStateDto.setFromInterface(true);
         NcProcessToNextStatusResponseDTO statusChangeResponse = nonconformanceService.processToNextNcState(
                 nextStateDto, true);
-        if (isNullorEmpty(statusChangeResponse.getMessage())) {
-            return statusChangeResponse.getNcRecord();
-        } else {
-            String errorMsg = PropertyUtil.getString(statusChangeResponse.getMessage());
-            processErrorInAgentOperation(errorMsg, null, "processNcToNextStatus", agentInfo, logs, logId);
-            return null;
-        }
+        return statusChangeResponse;
     }
 
     private NcCreateAndUpdateRequestDTO getNcCreateRequest(StgNcHeader stgNcHeader, String businessUnit, long logId,

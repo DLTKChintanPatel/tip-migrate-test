@@ -1,4 +1,4 @@
-// LINT_TAG DF2047DE2B2A242F2713802AEA91B2B8F2A1684E41947DBE750B16D0889BBF33
+// LINT_TAG F4D6A0F8C813D2161D802C2F6DA5FB9A3A6590C34372B4E6D35582AD55F967CA
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcCritAttach;
@@ -665,7 +665,7 @@ public class AttachmentsDAO extends BaseDAO {
     }
     
     @Transactional
-    public List<DMDocumentDTO> listDMDocuments(List<String> businessUnits, ListDMDocumentsRequestDTO req) {
+    public List<DMDocumentDTO> listDMDocuments(List<String> businessUnits, ListDMDocumentsRequestDTO req,String programCodeAllowDenySql) {
         StringBuilder sql = new StringBuilder(1000);
         EnumTypes.FIND_FORM_USE_CASE useCase = req.getUseCase() != null ? EnumTypes.FIND_FORM_USE_CASE.from(req.getUseCase()) : null;
         sql.append("SELECT d.DMSN, ");
@@ -854,6 +854,9 @@ public class AttachmentsDAO extends BaseDAO {
             sql.append("         WHERE CUSTOMER_NUMBER = :customer ");
             sql.append("         AND  BUSINESS_UNIT = d.BUSINESS_UNIT) ");
             sql.append("       AND DD.DM_DOCUMENT_PK = DCL.DM_DOCUMENT_PK) ");
+        }
+        if (!isNullorEmpty(programCodeAllowDenySql)) {
+            sql.append(programCodeAllowDenySql);
         }
         sql.append(" ORDER BY d.DMSN ASC \n");
 

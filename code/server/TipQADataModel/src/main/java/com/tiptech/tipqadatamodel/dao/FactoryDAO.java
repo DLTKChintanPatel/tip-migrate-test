@@ -1,4 +1,4 @@
-// LINT_TAG 5D4AED6B3AA5F32B54D3359B2C9CDFCB0F66C22D342B309642E8A9C0BF6F55B4
+// LINT_TAG 69C2F7906E7FFC78F03E11AF3FB646E6D09D9E71060BE3236E7730B655114950
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,9 +10,6 @@ import com.tiptech.tipqadatamodel.domain.GFactoryCode;
 import com.tiptech.tipqadatamodel.dto.FindFormFactoryCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ListFactoryCodeRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-
-import java.util.ArrayList;
-import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -23,6 +20,9 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -243,5 +243,13 @@ public class FactoryDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.IN, "factoryCode", factoryCodes));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         return queryList(GFactoryCode.class, conditions);
+    }
+
+    public GFactoryCode getFactoryCode(String factoryCode, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "factoryCode", factoryCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        
+        return querySingle(GFactoryCode.class, conditions);
     }
 }

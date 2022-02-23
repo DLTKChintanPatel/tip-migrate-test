@@ -1,4 +1,4 @@
-// LINT_TAG BCAC7233689D9F77793FC04AA35EFB6B2E803AE469D4CFEA161613967725976B
+// LINT_TAG AC6B2D8F449E0268C405C1D70E3A653386FDD8CC5DEC73DDD5F9AC2DA0487587
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.FmeApprovals;
@@ -25,6 +25,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
+
+import static java.util.Objects.isNull;
 
 @Repository(value = "FmeTypeDAO")
 @Transactional
@@ -311,21 +313,30 @@ public class FmeTypeDAO extends BaseDAO {
     public List<FmeType> getFmeTypeList(List<String> fmeTypes, List<String> businessUnitList) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
-        conditions.add(new QueryCondition(ConditionType.IN, "type", fmeTypes));
+        if(!isNull(fmeTypes) && !fmeTypes.isEmpty()) {
+            conditions.add(new QueryCondition(ConditionType.IN, "type", fmeTypes));
+        }
+
         return queryList(FmeType.class, conditions);
     }
 
-    public List<String> getAllFmeTypeHist(List<String> buList) {
+    public List<String> getAllFmeTypeHist(List<String> buList, List<String> viewAllowedFmeTypeList) {
         StringBuilder sql = new StringBuilder(512);
         sql.append("SELECT DISTINCT TYPE \n");
         sql.append("FROM FME_TYPE_HIST \n");
         sql.append("WHERE BUSINESS_UNIT IN (:buList) \n");
+        if(!isNull(viewAllowedFmeTypeList) && !viewAllowedFmeTypeList.isEmpty()) {
+            sql.append("AND TYPE IN (:viewAllowedFmeTypeList) \n");
+        }
         sql.append("ORDER BY TYPE \n");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameterList("buList", buList);
+        if(!isNull(viewAllowedFmeTypeList) && !viewAllowedFmeTypeList.isEmpty()) {
+            query.setParameterList("viewAllowedFmeTypeList", viewAllowedFmeTypeList);
+        }
 
         List<String> response = query.list();
         return response;

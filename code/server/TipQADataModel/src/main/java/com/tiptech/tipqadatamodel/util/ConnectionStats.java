@@ -45,7 +45,10 @@ public class ConnectionStats {
             String driverClassUrl = conn.getMetaData().getURL();
             Logger.getLogger(ConnectionStats.class.getName()).log(Level.INFO, "Database Driver: " + driverClassUrl);
             System.out.println("Database Driver URL: " + driverClassUrl);
-
+            String classPath = System.getProperty("java.class.path");
+            String classPathMessage = "The classpath details are : "+classPath;
+            System.out.println(classPathMessage);
+            Logger.getLogger(ConnectionStats.class.getName()).log(Level.INFO, classPathMessage);
             if (StringUtils.containsIgnoreCase(driverClassUrl, "microsoft") || StringUtils.containsIgnoreCase(driverClassUrl, "sqlserver")) {
                 USED_DATABASE = SUPPORTED_DATABASES.MSSQL;
             } else if (driverClassUrl.contains("oracle")) {

@@ -1,4 +1,4 @@
-// LINT_TAG 5A9E037ABA46E1FEB0F00DDA2DAED46776B1D899943C0CAD0C2C5DFF447C661F
+// LINT_TAG B94595B5FB142CE2DD8239E0FFCA81681AAF04F758A955BA4C21DD6EFACD9F35
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -443,6 +443,7 @@ public class GVendorDAO extends BaseDAO{
                         } else{
                            query.append(" AND G_VENDOR.SUBTIER_TYPE IN ('B', 'P') "); 
                         }
+                        query.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "G_VENDOR_SITES", "V_NUMBER", "SITE_CODE"));
                         query.append(" AND G_VENDOR.R_STATUS = 'A' \n" +
                         " AND G_VENDOR_SITES.R_STATUS = 'A' \n" +
                         " ORDER BY G_VENDOR.V_NUMBER, G_VENDOR.V_NAME" );
@@ -686,6 +687,7 @@ public class GVendorDAO extends BaseDAO{
                         } else{
                            query.append(" AND G_VENDOR.SUBTIER_TYPE IN ('B', 'P') "); 
                         }
+                        query.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "G_VENDOR_SITES","V_NUMBER", "SITE_CODE"));
                         query.append(" AND G_VENDOR.R_STATUS = 'A' \n" +
                         " AND G_VENDOR_SITES.R_STATUS = 'A' \n" +
                         " ORDER BY G_VENDOR.V_NUMBER, G_VENDOR.V_NAME" );

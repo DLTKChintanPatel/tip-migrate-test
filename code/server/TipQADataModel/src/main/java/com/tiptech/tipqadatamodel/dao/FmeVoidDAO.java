@@ -1,4 +1,4 @@
-// LINT_TAG EBE287B7034A17B543AA51D6AF35C008094632018B50A807DE9365940A10ADA2
+// LINT_TAG F8E5654137CF7FB5E4E034C1079BC5E8545D90434B2DC750AC2F1910C645AE2E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -69,6 +69,7 @@ public class FmeVoidDAO extends BaseDAO {
         sql.append(" 	OR (arc.FME_STATUS   = 'WCL' AND ath.ALW_VD_FROM_WCL = 'T') \n");
         sql.append(" 	OR (arc.FME_STATUS   = 'CLS' AND ath.ALW_VD_FROM_CLS = 'T')) \n");
 
+        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap() , "arc", "FME_SUPPLIER", "SITE_CODE"));
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
 

@@ -1,4 +1,4 @@
-// LINT_TAG 210023BF1A5DD30E07A40E4EC8E5D36C95101FB08C20E6F631DEBB17D63770E
+// LINT_TAG A23FE115C1BB64C72BA31CE746463F5AD48ED415F88B20531F106982BD2AB172
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+
 import java.util.Date;
 import java.util.List;
 
@@ -196,6 +197,5 @@ public class AuditCompletionReportDTO extends BaseRequestDTO{
     public void setDateFrom(String dateFrom) {
         this.dateFrom = dateFrom;
     }
-    
-    
+
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 8C8B50BF9DB709603AE1DC22E9C6EDC713EA81EF5866410C0053942E3E0CCE15
+// LINT_TAG C7C3765A6AF0E66B3BF108358C17D55C77CCEFE618CD959D6041999B1BA08614
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 public class PreventionControlUpdateRequestDTO extends BaseRequestDTO{
     private FmePreventionControl preventionControl;
     private Boolean isNew;
+    private boolean reactivate;
 
     public FmePreventionControl getPreventionControl() {
         return preventionControl;
@@ -33,4 +34,11 @@ public class PreventionControlUpdateRequestDTO extends BaseRequestDTO{
         this.isNew = isNew;
     }
 
+    public boolean isReactivate() {
+        return reactivate;
+    }
+
+    public void setReactivate(boolean reactivate) {
+        this.reactivate = reactivate;
+    }
 }

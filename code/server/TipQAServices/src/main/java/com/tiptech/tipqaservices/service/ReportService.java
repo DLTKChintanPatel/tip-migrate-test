@@ -1,4 +1,4 @@
-// LINT_TAG DB83EDDA64A316BE034FA91A3992DAB5C39D8B654283B78739779557BF01015E
+// LINT_TAG E8EBF3B6C5C01A17D5D4B36210BA699FABB8F4DC420DB5B896CEA704EC206788
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -210,11 +210,8 @@ public class ReportService {
         long start = System.currentTimeMillis();
         ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
         JRXlsExporter exporter = new JRXlsExporter();
-
-//      exporter.setParameter(JRExporterParameter.JASPER_PRINT, jasperPrint);
-//      exporter.setParameter(JRXlsExporterParameter.OUTPUT_STREAM, outputStream);
-//	exporter.setParameter(JRExporterParameter.OUTPUT_FILE_NAME, outPutFileName);
-//	exporter.setParameter(JRXlsExporterParameter.IS_ONE_PAGE_PER_SHEET, Boolean.TRUE);
+        String oldName = jasperPrint.getName();
+        jasperPrint.setName("Report");
 
         exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
         exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outputStream));
@@ -231,6 +228,7 @@ public class ReportService {
         }
         response.setFilename(outPutFileName);
         logger.info("Excel creation time : "+ (System.currentTimeMillis() - start));
+        jasperPrint.setName(oldName);
         return success;
     }
 

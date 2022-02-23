@@ -1,4 +1,4 @@
-// LINT_TAG 4513D093D4A9811B9C9942A639C75D7ACA3B3D97231A9CDE9FBF2F4444CC4977
+// LINT_TAG C337BFD87C5871C0497536428DCD3E8B70DC58BCB4C3FB3888665177FB25AD25
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.TEmailOptions;
@@ -113,7 +113,7 @@ public class InterfaceReportsMailDAO {
 
     public static boolean sendMail(byte[] bytearray, String title, String emailRecipients, String ccRecipients,
                                    Date currentDate, TEmailOptions emailOptions, String bodyText, String businessUnit,
-                                   String subject, String fromEmail) throws MessagingException, JRException {
+                                   String subject, String fromEmail) throws Exception {
         //byte[] bytearray = exportReportToByteArray(attachment);
         // Create a multipar message
         Multipart multipart = new MimeMultipart();
@@ -158,14 +158,7 @@ public class InterfaceReportsMailDAO {
             //msg.setRecipients((Message.RecipientType.CC, emailRecipients);
             Transport.send(msg);
         } catch (Exception ex) {
-            ex.printStackTrace();
-            if (ex.getClass() == SendFailedException.class) {
-                SendFailedException sendFailedException = (SendFailedException) ex;
-                if (sendFailedException.getInvalidAddresses() != null && sendFailedException.getInvalidAddresses().length > 0) {
-                    System.out.println(sendFailedException.getInvalidAddresses()[0].toString());
-                }
-                return false;
-            }
+            throw ex;
         }
 
 

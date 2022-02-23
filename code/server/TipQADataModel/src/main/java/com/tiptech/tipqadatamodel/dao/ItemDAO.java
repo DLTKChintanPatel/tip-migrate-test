@@ -1,4 +1,4 @@
-// LINT_TAG FCEF8F54B742511E74B55E1FFF6959B4B670BDD66330507E105E3AFA09369F55
+// LINT_TAG D21F1DB320EF7A216485FE8D71A85F9BC0904A7C40F489BACADB9CA50CBA34F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -67,6 +67,8 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -763,7 +765,160 @@ public class ItemDAO extends BaseDAO {
         List<GAltItem> gAtlItem = cr.list();
         return gAtlItem;
     }
-    
+
+    @Transactional
+    public List<GAltItem> getAltItemListRestrictedSupplier(Map<String, Set<String>> supplierSiteCodeMap, List<String> businessUnits, String partNumber, String preferredPart,
+                                                           String supplier, String supplierPartNumber, String supplierPartRev, String manufacturer, String mfgPartNumber, String mfgPartRev){
+        StringBuilder queryStr = new StringBuilder();
+        queryStr.append(" SELECT DISTINCT ");
+        queryStr.append(getAltItemColumnList("ALT"));
+        queryStr.append(" FROM G_ALT_ITEM ALT ");
+        queryStr.append(utilDAO.joinWihPoLineOnPartNumber("ALT"));
+        queryStr.append(" WHERE 1 = 1 ");
+        queryStr.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "RI_PO", "SUPPLIER", "SITE_CODE"));
+        queryStr.append(" AND ALT.BUSINESS_UNIT IN (:businessUnits) ");
+        queryStr.append(" AND ALT.R_STATUS = 'A' ");
+        if(!isNullorEmpty(partNumber)) {
+            if(partNumber.contains("%") || partNumber.contains("_")) {
+                queryStr.append(" AND ALT.PART_NUMBER LIKE :partNumber ");
+            }else{
+                queryStr.append(" AND ALT.PART_NUMBER = :partNumber ");
+            }
+        }
+        if(!isNullorEmpty(preferredPart)) {
+            if(preferredPart.contains("%") || preferredPart.contains("_")) {
+                queryStr.append(" AND ALT.PREFERRED_PART LIKE :preferredPart ");
+            }else{
+                queryStr.append(" AND ALT.PREFERRED_PART = :preferredPart ");
+            }
+        }
+        if(!isNullorEmpty(supplier)) {
+            if(supplier.contains("%") || supplier.contains("_")) {
+                queryStr.append(" AND ALT.SUPPLIER LIKE :supplier ");
+            }else{
+                queryStr.append(" AND ALT.SUPPLIER = :supplier ");
+            }
+        }
+        if(!isNullorEmpty(supplierPartNumber)) {
+            if(supplierPartNumber.contains("%") || supplierPartNumber.contains("_")) {
+                queryStr.append(" AND ALT.SUPPLIER_PART_NUMBER LIKE :supplierPartNumber ");
+            } else {
+                queryStr.append(" AND ALT.SUPPLIER_PART_NUMBER = :supplierPartNumber ");
+            }
+        }
+        if(!isNullorEmpty(supplierPartRev)) {
+            if(supplierPartRev.contains("%") || supplierPartRev.contains("_")){
+                queryStr.append(" AND ALT.SUPPLIER_PART_REV LIKE :supplierPartRev ");
+            }else{
+                queryStr.append(" AND ALT.SUPPLIER_PART_REV = :supplierPartRev ");
+            }
+        }
+        if(!isNullorEmpty(manufacturer)) {
+            if(manufacturer.contains("%") || manufacturer.contains("_")){
+                queryStr.append(" AND ALT.MANUFACTURER LIKE :manufacturer ");
+            }else{
+                queryStr.append(" AND ALT.MANUFACTURER = :manufacturer ");
+            }
+        }
+        if(!isNullorEmpty(mfgPartNumber)) {
+            if(mfgPartNumber.contains("%") || mfgPartNumber.contains("_")){
+                queryStr.append(" AND ALT.MFG_PART_NUMBER LIKE :mfgPartNumber ");
+            }else{
+                queryStr.append(" AND ALT.MFG_PART_NUMBER = :mfgPartNumber ");
+            }
+        }
+        if(!isNullorEmpty(mfgPartRev)) {
+            if(mfgPartRev.contains("%") || mfgPartRev.contains("_")){
+                queryStr.append(" AND ALT.MFG_PART_REV LIKE :mfgPartRev ");
+            }else{
+                queryStr.append(" AND ALT.MFG_PART_REV = :mfgPartRev ");
+            }
+        }
+        queryStr.append(" ORDER BY ALT.PART_NUMBER ASC");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(queryStr.toString());
+        query.setParameterList("businessUnits", businessUnits);
+        if(!isNullorEmpty(partNumber)){
+            query.setParameter("partNumber", partNumber);
+        }
+        if(!isNullorEmpty(preferredPart)){
+            query.setParameter("preferredPart", preferredPart);
+        }
+        if(!isNullorEmpty(supplier)){
+            query.setParameter("supplier", supplier);
+        }
+        if(!isNullorEmpty(supplierPartNumber)){
+            query.setParameter("supplierPartNumber", supplierPartNumber);
+        }
+        if(!isNullorEmpty(supplierPartRev)){
+            query.setParameter("supplierPartRev", supplierPartRev);
+        }
+        if(!isNullorEmpty(manufacturer)){
+            query.setParameter("manufacturer", manufacturer);
+        }
+        if(!isNullorEmpty(mfgPartNumber)){
+            query.setParameter("mfgPartNumber", mfgPartNumber);
+        }
+        if(!isNullorEmpty(mfgPartRev)){
+            query.setParameter("mfgPartRev", mfgPartRev);
+        }
+
+        List<Object[] > gAtlItemQueryRes = query.list();
+        List<GAltItem> gAltItemList = new ArrayList<>();
+        for(Object[] gAltIte: gAtlItemQueryRes) {
+            gAltItemList.add(getAltItemObject(gAltIte));
+        }
+        return gAltItemList;
+    }
+
+
+    public StringBuilder getAltItemColumnList(String tablePrefix) {
+        StringBuilder sb = new StringBuilder();
+        sb.append(tablePrefix + ".PART_NUMBER, ");
+        sb.append(tablePrefix + ".ALT_PART_SEQ_NO, ");
+        sb.append(tablePrefix + ".BUSINESS_UNIT, ");
+        sb.append(tablePrefix + ".R_STATUS, ");
+        sb.append(tablePrefix + ".PREFERRED_PART, ");
+        sb.append(tablePrefix + ".SUPPLIER, ");
+        sb.append(tablePrefix + ".SUPPLIER_PART_NUMBER, ");
+        sb.append(tablePrefix + ".SUPPLIER_PART_REV, ");
+        sb.append(tablePrefix + ".MANUFACTURER, ");
+        sb.append(tablePrefix + ".MFG_PART_NUMBER, ");
+        sb.append(tablePrefix + ".MFG_PART_REV, ");
+        sb.append(tablePrefix + ".HOST_ORGANIZATION, ");
+        sb.append(tablePrefix + ".HOST_LAST_IMPORT_DATE, ");
+        sb.append(tablePrefix + ".WHO_MODIFIED, ");
+        sb.append(tablePrefix + ".DATE_MODIFIED, ");
+        sb.append(tablePrefix + ".HOST_MRP_TYPE, ");
+        sb.append(tablePrefix + ".G_ALT_ITEM_PK ");
+        return sb;
+    }
+
+    GAltItem getAltItemObject(Object[] altItem) {
+        GAltItem gAltItem = new GAltItem();
+        int index = 0;
+        gAltItem.setPartNumber((String) altItem[index++]);
+        gAltItem.setAltPartSeqNo( altItem[index] == null ? null : utilDAO.convertBigDecimalToLong((BigDecimal) altItem[index]));
+        index++;
+        gAltItem.setBusinessUnit((String) altItem[index++]);
+        gAltItem.setRStatus((String) altItem[index++]);
+        gAltItem.setPreferredPart((String) altItem[index++]);
+        gAltItem.setSupplier((String) altItem[index++]);
+        gAltItem.setSupplierPartNumber((String) altItem[index++]);
+        gAltItem.setSupplierPartRev((String) altItem[index++]);
+        gAltItem.setManufacturer((String) altItem[index++]);
+        gAltItem.setMfgPartNumber((String) altItem[index++]);
+        gAltItem.setMfgPartRev((String) altItem[index++]);
+        gAltItem.setHostOrganization((String) altItem[index++]);
+        gAltItem.setHostLastImportDate((Date) altItem[index++]);
+        gAltItem.setWhoModified((String) altItem[index++]);
+        gAltItem.setDateModified((Date) altItem[index++]);
+        gAltItem.setHostMrpType((String) altItem[index++]);
+        gAltItem.setGAltItemPk(utilDAO.convertBigDecimalToLong((BigDecimal) altItem[index++]));
+
+        return gAltItem;
+    }
+
     @Transactional
     public List<GAltItem> getAltItemList(List<String> businessUnits, String partNumber, String preferredPart, String supplier, String supplierPartNumber, String supplierPartRev, String manufacturer, String mfgPartNumber, String mfgPartRev){
         Session session = sessionFactory.getCurrentSession();
@@ -1234,12 +1389,21 @@ public class ItemDAO extends BaseDAO {
     }
 
     @Transactional
-    public List<GItemMaster> findPartNumberList(List<String> buList, FindPartNumberRequestDTO request, long maxRecordCount, String restrictSupplier) {
-        return findPartNumberList(buList, request, maxRecordCount, restrictSupplier, sessionFactory.getCurrentSession());
+    public List<GItemMaster> findPartNumberList(List<String> buList, FindPartNumberRequestDTO request, long maxRecordCount, Map<String, Set<String>> supplierSiteCodeMap) {
+        return findPartNumberList(buList, request, maxRecordCount, supplierSiteCodeMap, sessionFactory.getCurrentSession());
     }
 
-    public List<GItemMaster> findPartNumberList(List<String> buList, FindPartNumberRequestDTO request, long maxRecordCount, String restrictSupplier, Session session) {
+    public List<GItemMaster> findPartNumberList(List<String> buList, FindPartNumberRequestDTO request, long maxRecordCount,  Map<String, Set<String>> supplierSiteCodeMap, Session session) {
         String partNumber = request.getPartNumber();
+        List<String> partWithSuppRel = null;
+        boolean supplierRestricted = false;
+        if(!isNull(supplierSiteCodeMap) && supplierSiteCodeMap.keySet().size() > 0) {
+            partWithSuppRel = getPartNumberListHavingRelWithSupplier(buList, supplierSiteCodeMap);
+            if(isNull(partWithSuppRel) || partWithSuppRel.isEmpty()) {
+                return null;
+            }
+            supplierRestricted = true;
+        }
         if(request.isIsTypeAhead()){
             partNumber = partNumber + "%";  //When using with auto complete text box
         }
@@ -1310,6 +1474,9 @@ public class ItemDAO extends BaseDAO {
         if(!isNullorEmpty(request.getItemType())){
             cr.add(Restrictions.eq("itemType", request.getItemType()));
         }
+        if(supplierRestricted) {
+            cr.add(Restrictions.in("partNumber", partWithSuppRel));
+        }
         if(!isNullorEmpty(altMfgPart)){
             DetachedCriteria detachedCr = DetachedCriteria.forClass(GAltItem.class);
             detachedCr.add(Restrictions.in("businessUnit", buList));
@@ -1339,7 +1506,25 @@ public class ItemDAO extends BaseDAO {
         List<GItemMaster> gItemMasters = cr.list();
         return gItemMasters;
     }
-    
+
+    @Transactional
+    public List<String> getPartNumberListHavingRelWithSupplier(List<String> businessUnits, Map< String, Set<String>> supplierSiteCodeMap) {
+        StringBuilder sb = new StringBuilder(1024);
+        sb.append(" SELECT DISTINCT PART_NUMBER  ");
+        sb.append(" FROM RI_PO_LINE_ITEM  ");
+        sb.append(" WHERE ");
+        sb.append(" (BUSINESS_UNIT IN (:businessUnits))  ");
+        sb.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "RI_PO_LINE_ITEM", "SUPPLIER", "SITE_CODE"));
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.setParameterList("businessUnits", businessUnits);
+
+        List<String> partList =  query.list();
+
+        return partList;
+    }
+
+
     @Transactional
     public List<RiMaster> getRiMaster(String partNumber, String supplier, List<String> businessUnits, String SiteCode, boolean manageSupplierBySiteCode) {
         Session session = sessionFactory.getCurrentSession();

@@ -1,4 +1,4 @@
-// LINT_TAG 88814C9BFF68627215D689C91159EAEE766E3CD53D97D646F0A07B57A10D3C3B
+// LINT_TAG E59F9D9201C14212D9464CBCB7791FF9782E49ECD6FE613D9AAAB906BB0255A3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -42,10 +42,10 @@ public class GRiskAssessmentLevelDAO extends BaseDAO {
         return riskAssessmentLevel;
     }
     
-    public GRiskAssessmentLevel getRiskAssessmentLevel(String riskAssessmentLevel, List<String> businessUnitList) {
+    public GRiskAssessmentLevel getRiskAssessmentLevel(String riskAssessmentLevel, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GRiskAssessmentLevel.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("riskAssessmentLevel", riskAssessmentLevel));
         GRiskAssessmentLevel caRiskAssessmentLevel = (GRiskAssessmentLevel) cr.uniqueResult();
         return caRiskAssessmentLevel;

@@ -1,4 +1,4 @@
-// LINT_TAG 96E8C596F0CCC0A97DA63AE7B41E506C494FD43E940D2825BC4157CFE3A1DE83
+// LINT_TAG 9A9F5BD23B0FCC5A4FDBB7EC689841764448A8396BD3CC2259CA6365617A432C
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -17,6 +17,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
 
 @Repository(value = "FindPersonOrApprGrpDAO")
 @Transactional
@@ -225,9 +226,23 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
             "                  ac.phone,\n" +
             "                  ac.email,\n" +
             "                  ab.business_unit\n" +
-            "    FROM AC_IDS AC, AC_IDS_BUM AB LEFT JOIN G_DEPARTMENTS GD ON GD.DEPT_NUMBER = AB.DEPT_NUM AND  GD.BUSINESS_UNIT= AB.BUSINESS_UNIT\n" +
+            "    FROM AC_IDS AC LEFT JOIN AC_IDS_BUM AB ON AB.LOGINID = AC.LOGINID LEFT JOIN G_DEPARTMENTS GD ON GD.DEPT_NUMBER = AB.DEPT_NUM AND  GD.BUSINESS_UNIT= AB.BUSINESS_UNIT\n");
+        if(req.getIncludeInternalContact()) {
+            sql.append(" LEFT JOIN G_VENDOR_SITES VS ON (AC.LOGINID = VS.DEFAULT_INTERNAL_CONTACT1 OR AC.LOGINID = VS.DEFAULT_INTERNAL_CONTACT2) ");
+        }
+        if(!isNullorEmpty(req.getSupplier()) || (!isNull(req.getSupplierSiteCodeMap()) && req.getSupplierSiteCodeMap().keySet().size() > 0)) {
+            sql.append(" LEFT JOIN AC_ID_SUPPLIER_REL SUP on (AC.LOGINID = SUP.LOGINID) ");
+        }
+        sql.append(
             "   WHERE (AB.LOGINID = AC.LOGINID) \n" +
             "         AND (AC.LOGINID IS NOT NULL)\n");
+        if(req.getIncludeInternalContact()) {
+            sql.append(" AND ((SUP.SITE_CODE = :siteCode and SUP.SUPPLIER_NUMBER = :supplierNumber) AND (VS.SITE_CODE = :siteCode and VS.V_NUMBER = :supplierNumber) ) ");
+        } else if(!isNullorEmpty(req.getSupplier())) {
+            sql.append(" AND ( SUP.SITE_CODE = :siteCode and SUP.SUPPLIER_NUMBER = :supplierNumber) ");
+        } else if(!isNull(req.getSupplierSiteCodeMap()) && req.getSupplierSiteCodeMap().keySet().size() > 0) {
+            sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "SUP", "SUPPLIER_NUMBER", "SITE_CODE"));
+        }
         if(!isNullorEmpty(req.getLoginId())){
             if(req.getLoginId().contains("%")){
                 sql.append(" AND (AC.LOGINID like :loginid) \n" );
@@ -284,6 +299,10 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
         SQLQuery query = session.createSQLQuery(sql.toString());
 
         query.setParameter("businessUnit", req.getBusinessUnit());
+        if(!isNullorEmpty(req.getSupplier()) || req.getIncludeInternalContact()) {
+            query.setParameter("supplierNumber", req.getSupplier());
+            query.setParameter("siteCode", req.getSiteCode());
+        }
         if(!isNullorEmpty(req.getLoginId())){
             query.setParameter("loginid", req.getLoginId());
         }

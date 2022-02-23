@@ -1,4 +1,4 @@
-// LINT_TAG CD36B9BE848A6E4E181DA1F22694F85204067CBD5849F4FBD2C7B2C37E99302D
+// LINT_TAG E4EF3C4CA7AEB4BBABEDE6A632014D2A664D82B29DB30EECD0629EBB27CEF2C9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1293,6 +1293,29 @@ public class DashboardService {
                         }
                     }
                 }
+
+                List<String> buList = businessUnitService.getBusinessUnitList(session, user.getBusinessUnit()); // MBU's Operation Code can be added to CBU's Work Order Operation Steps
+                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupSfeInspectionCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), buList);
+                if (!mapMap.isEmpty()) {
+                    for (String bu : mapMap.keySet()) {
+                        userMap = mapMap.get(bu);
+                        for (String log : userMap.keySet()) {
+                            DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
+                            dto.setSfeInspectionCount(userMap.get(log));
+                        }
+                    }
+                }
+
+                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupSfeWitnessCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), buList);
+                if (!mapMap.isEmpty()) {
+                    for (String bu : mapMap.keySet()) {
+                        userMap = mapMap.get(bu);
+                        for (String log : userMap.keySet()) {
+                            DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
+                            dto.setSfeWitnessCount(userMap.get(log));
+                        }
+                    }
+                }
             }
         }
 
@@ -1649,6 +1672,17 @@ public class DashboardService {
                     for (String log : userMap.keySet()) {
                         DashboardActionCountDTO dto = getDACDTO(bu, log, result);
                         dto.setCmTaskCount(userMap.get(log));
+                    }
+                }
+            }
+
+            mapMap = gDashboardAssignedUsersDAO.getActionItemCounts(session, logins);
+            if(!mapMap.isEmpty()) {
+                for (String bu : mapMap.keySet()) {
+                    userMap = mapMap.get(bu);
+                    for (String log : userMap.keySet()) {
+                        DashboardActionCountDTO dto = getDACDTO(bu, log, result);
+                        dto.setSfeActionItemCount(userMap.get(log));
                     }
                 }
             }

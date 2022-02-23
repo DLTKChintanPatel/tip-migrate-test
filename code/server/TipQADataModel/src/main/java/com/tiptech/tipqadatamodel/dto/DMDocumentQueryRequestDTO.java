@@ -1,4 +1,4 @@
-// LINT_TAG 252CEE8A6CEC46F779DB78827E959FAF805ED8CFA90A4B901E43DAAC2C2E002E
+// LINT_TAG 5DD7DE1CA395EC1230AC9140E334E368E7FC3CD2BC7262F3845C1B32F2C4EF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,8 +6,15 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 /**
  *
@@ -28,11 +35,23 @@ public class DMDocumentQueryRequestDTO {
     //customer
     private String docAuthor;
     private String owner;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateCreateFrom;
-    private Date dateCreateTo; 
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
+    private Date dateCreateTo;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateReleasedFrom;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateReleasedTo;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date docReviewDateFrom;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date docReviewDateTo;
     private String factoryCode;
     private String location;
@@ -54,6 +73,7 @@ public class DMDocumentQueryRequestDTO {
     private String isForAttachmentBar;
     private boolean authenticated;
     private List<String> businessUnits;
+    private Map<String, Set<String>> supplierSiteCodeMap;
 
     public String getAssignedTo() {
         return assignedTo;
@@ -344,6 +364,11 @@ public class DMDocumentQueryRequestDTO {
     public void setBusinessUnits(List<String> businessUnits) {
         this.businessUnits = businessUnits;
     }
+
+    public Map<String, Set<String>> getSupplierSiteCodeMap() { return supplierSiteCodeMap; }
+
+    public void setSupplierSiteCodeMap(Map<String, Set<String>> supplierSiteCodeMap) { this.supplierSiteCodeMap = supplierSiteCodeMap; }
+
 
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.

@@ -1,4 +1,4 @@
-// LINT_TAG F5BFA4A359091DB99363E714ED4DD165EC13D58991D5D05607EA8C0A671DB407
+// LINT_TAG 1FEE686ABFB893B08073E5B20DDFF90E9A8BBA59478C86BEC52B2DAC6F7F68FF
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -85,6 +85,7 @@ import com.tiptech.tipqadatamodel.domain.GtPreventMaintenance;
 import com.tiptech.tipqadatamodel.domain.IpRecord;
 import com.tiptech.tipqadatamodel.domain.IpResult;
 import com.tiptech.tipqadatamodel.domain.IpTransact;
+import com.tiptech.tipqadatamodel.domain.IpType;
 import com.tiptech.tipqadatamodel.domain.NcAging;
 import com.tiptech.tipqadatamodel.domain.NcAppr;
 import com.tiptech.tipqadatamodel.domain.NcApprovals;
@@ -520,6 +521,8 @@ public class NonconformanceService {
     @Autowired
     private SnSetupDAO snSetupDAO;
 
+    @Autowired
+    private UtilService utilService;
         
     //lgh - 12/3/2015: Portal nonconformance request is different than a standard nonconformance request in both the query and returned data.
     // please implement a new service method for standard nonconformances.
@@ -2224,6 +2227,10 @@ public class NonconformanceService {
         buList.add(request.getBusinessUnit());
         List<NcTypeExtDTO> ncTypeList = ncTypeDAO.getNcTypeList(buList);
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
+        List<String> viewAllowedNCTypes = null;
+        if(utilService.isSupplierRestricted()) {
+            viewAllowedNCTypes = utilService.getViewAllowedTypeList("NCTypesView");
+        }
         if(ncTypeList != null) {
             for(NcTypeExtDTO ncType: ncTypeList) {
                 if(ncType.getUseEmailForNc() == null) {
@@ -2231,7 +2238,7 @@ public class NonconformanceService {
                 }
             }
         }
-        response.setNcTypeList(ncTypeDAO.getNcTypeList(buList));
+        response.setNcTypeList(ncTypeDAO.getNcTypeList(buList, viewAllowedNCTypes));
         return response;
     }
     
@@ -3649,7 +3656,10 @@ public class NonconformanceService {
             //Update the allow deny map in userInfo
             Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
             allowDenyMap.put("NCTypesCreate", ncTypesToCreate);
-            
+            List<String> viewAllowedNCTypes = null;
+            if(utilService.isSupplierRestricted()) {
+                viewAllowedNCTypes = utilService.getViewAllowedTypeList("NCTypesView");
+            }
             String modLinkFrom = request.getModLinkFrom();
             if (userInfo.isSupplierLogin()) {
                 modLinkFrom = "PS";
@@ -3657,7 +3667,7 @@ public class NonconformanceService {
             // only call if list not empty
             List<NcTypeExtDTO> ncTypeList;
             if (!ncTypesToCreate.isEmpty()) {
-                ncTypeList = ncTypeDAO.getNcTypesToCreate(ncTypesToCreate, businessUnitList, modLinkFrom, request.getTypeSrClass());
+                ncTypeList = ncTypeDAO.getNcTypesToCreate(ncTypesToCreate, businessUnitList, modLinkFrom, request.getTypeSrClass(), viewAllowedNCTypes);
             } else {
                 ncTypeList = new ArrayList<>();
             }
@@ -4798,8 +4808,8 @@ public class NonconformanceService {
         if(hastaskPlan(aNonconformance, ncTypeHistObj)){
             List<Ncline> nclineList = nonconformanceDAO.getNclines(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());
             if(nclineList == null || nclineList.isEmpty()){
-                response.setMessage("Nclines do not exist for Nonconformance: "+aNonconformance.getNcnumber());
-                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                response.setMessage("Nclines Detail Type 1 do not exist for Nonconformance: "+aNonconformance.getNcnumber());
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 return aNonconformance;
             } else {
                insertIntoNclineCFromNcline(nclineList, ncCauseCodes, ncTypeHistObj);
@@ -7821,6 +7831,27 @@ public class NonconformanceService {
         inspectionRequest.setBusinessUnit(nonconformRec.getBusinessUnit());
         inspectionRequest.setIpCompletingFromLinkedNcClosing(true);
         SaveInspectionRowRequestDTO inspectionResponse = inspectionService.saveInspectionRow(inspectionRequest, isFromInterface);
+        boolean isSerializedInspection = ( inspectionRequest.getSerialNumbers() != null && !inspectionRequest.getSerialNumbers().isEmpty() );
+        if (isSerializedInspection && inspectionRequest.isIsCompleting()) {
+            IpRecord ipRecord = inspectionDAO.getIpRecord(inspectionRequest.getBusinessUnit(), inspectionRequest.getIpsn() );
+            IpType ipType = inspectionDAO.getIpType( ipRecord.getTypeCode(), ipRecord.getTypeRev(), ipRecord.getBusinessUnit() );
+            if ("T".equals(ipType.getCreateSnTransRecord())) {
+                for ( SerialNumberSaveDTO serialNumberSaveDTO : inspectionRequest.getSerialNumbers() ) {
+                    IpTransact ipTransact = transactionDAO.getIpTransact(inspectionRequest.getBusinessUnit(), serialNumberSaveDTO.getIpTransactSn() );
+                    SnTransHist snTransHist = snProcDAO.getRecentSNTransactionFromHistSerialized(ipRecord.getWorkOrder(), ipRecord.getOperationCode(), ipRecord.getStepOrder(),
+                            ipRecord.getStepOrderSub(), ipTransact.getSerialNum(), ipRecord.getBusinessUnit());
+                    if (snTransHist != null) {
+                        snTransHist.setRetestInsp("T");
+                        snTransHist.setDefectnum("0");
+                        snTransHist.setDefectQty(0L);
+                        snTransHist.setNcsn(0L);
+                        snTransHist.setNcLetter(null);
+                        snProcService.writeSnTestInspectRecord(snTransHist, isFromInterface);
+                    }
+                }
+            }
+        }
+
         if(!isNullorEmpty(inspectionResponse.getMessage())){
             response = "IP_MOD_LINK_CAN_NOT_BE_COMPLETED";
         }

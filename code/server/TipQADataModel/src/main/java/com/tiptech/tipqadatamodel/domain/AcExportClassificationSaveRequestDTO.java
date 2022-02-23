@@ -1,4 +1,4 @@
-// LINT_TAG 827625AC4A07751F3E6F9A53ABCE05CB72A4829916D792496185C1B7FF01CB89
+// LINT_TAG 636D7D8FB7E26AC05653748F83F370804579A07149A2CA346F8AD1143B24C3EC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +14,7 @@ public class AcExportClassificationSaveRequestDTO {
     
     private AcExportClassification exportClassificationRecord;
     private boolean isNew;
+    private boolean isReactivating;
     
     public AcExportClassificationSaveRequestDTO() {
     }
@@ -33,5 +34,12 @@ public class AcExportClassificationSaveRequestDTO {
     public void setIsNew(boolean isNew) {
         this.isNew = isNew;
     }
-    
+
+    public boolean isReactivating() {
+        return isReactivating;
+    }
+
+    public void setIsReactivating(boolean reactivating) {
+        this.isReactivating = reactivating;
+    }
 }

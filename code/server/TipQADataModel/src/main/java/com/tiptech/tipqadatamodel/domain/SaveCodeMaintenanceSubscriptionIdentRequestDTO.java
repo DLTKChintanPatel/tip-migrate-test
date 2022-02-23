@@ -1,9 +1,10 @@
-// LINT_TAG 7EE4E6BCD01CBD0A0510548B67CF75F062EA0BF9F385CDA35FC16AB8CF3A63EE
+// LINT_TAG A91ABF8CB3DBBDDAFE15420743BAE43A682418083BD370CF078079801B21E2CF
 package com.tiptech.tipqadatamodel.domain;
 
 public class SaveCodeMaintenanceSubscriptionIdentRequestDTO {
     private GSubscriptionIdent subscriptionIdentifierRecord;
     private boolean isNew;
+    private boolean isReactivating;
 
     public SaveCodeMaintenanceSubscriptionIdentRequestDTO() {
     }
@@ -23,5 +24,12 @@ public class SaveCodeMaintenanceSubscriptionIdentRequestDTO {
     public void setIsNew(boolean isNew) {
         this.isNew = isNew;
     }
-    
+
+    public boolean isReactivating() {
+        return isReactivating;
+    }
+
+    public void setIsReactivating(boolean reactivating) {
+        this.isReactivating = reactivating;
+    }
 }

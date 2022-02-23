@@ -1,4 +1,4 @@
-// LINT_TAG D2A733A6AEADDCC2B6748E2026720D30149ECD771A5B9631AED071BB6DD98D95
+// LINT_TAG 5C4CE42A7A838F96DD1AF28529467B750AD13FEABAB5AA9DF81078C12CEBBA75
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -227,9 +227,6 @@ public class SourceInspectionService {
     
     @Autowired
     private RiPoLineShipmentDAO riPoLineShipmentDAO;
-
-    @Autowired
-    private UtilService utilService;
     
     @Autowired
     private GStandardTextDAO gStandardTextDAO;
@@ -301,15 +298,11 @@ public class SourceInspectionService {
         if(!qOptions.getSpecialRequests().isEmpty()) {
             specialHandling(qOptions);
         }
-        
-        List<RiRecordListDTO> tempSiResults = riRecordDAO.querySiRecords(userInfo.getSuppliers(), userInfo.getBusinessUnit(), userInfo.getMasterBusinessUnit(), qOptions);
+        List<RiRecordListDTO> tempSiResults = riRecordDAO.querySiRecords(request.getSupplierSiteCodeMap(), userInfo.getBusinessUnit(), userInfo.getMasterBusinessUnit(), qOptions);
         List<RiRecordListDTO> siResults = new ArrayList<>();
                         
         for(RiRecordListDTO results : tempSiResults){
-            boolean hasSite = utilService.hasSupplierSiteCodeAccess(results.getSupplier(), results.getSiteCode());
-
-            //Filtering with export license
-            if (hasSite && !exportLicenseSvc.exportRestricted(results.getPartNumber(), "", Boolean.TRUE)) {
+            if (!exportLicenseSvc.exportRestricted(results.getPartNumber(), "", Boolean.TRUE)) {
                 siResults.add(results);
             }
         }

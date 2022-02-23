@@ -1,4 +1,4 @@
-// LINT_TAG 3E35D99DAEF43201840571D15FA84D888C3DECDF112F0D4DCBDF4068CEC291DF
+// LINT_TAG 9DE8132AB8AA0FA51C92B89106592CEC952F083FB9733DA6B7C38B41AB8BD0B5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -42,7 +42,8 @@ public class ChSourceDAO extends BaseDAO{
         Root<ChSource> root = criteria.from(ChSource.class);
         criteria.select(root).where(
             builder.equal(root.get("sourceCode"), sourceCode),
-            builder.in(root.get("businessUnit")).value(businessUnits)
+            builder.in(root.get("businessUnit")).value(businessUnits),
+                builder.equal(root.get("RStatus"), "A")
         );
         ChSource chSource = session.createQuery(criteria).uniqueResult();
         return chSource;

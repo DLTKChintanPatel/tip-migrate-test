@@ -1,4 +1,4 @@
-// LINT_TAG E9FE7B3898841F58E693E314FC6167F2F863DFC19746DA6268530340277846CC
+// LINT_TAG BF4A46783E88DEB15E3011E560C81640F1EED278E9ECBF439D6BD85DE19003E5
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.ApqTypeDAO;
@@ -70,6 +70,9 @@ public class ApqTypeService {
 
     @Autowired
     private SecurityDAO securityDAO;
+
+    @Autowired
+    private UtilService utilService;
 
     @Autowired
     private GApprovalGroupsDAO gApprovalGroupsDAO;
@@ -319,13 +322,24 @@ public class ApqTypeService {
         ApqTypesForReportResponseDTO response = new ApqTypesForReportResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
 
-        List<ApqType> activeApqTypeRecords = apqTypeDAO.getApqTypeList(businessUnitList);
+        List<String> allowedAQPTypes = utilService.getViewAllowedTypeList("APQTypesView");
+        List<ApqType> activeApqTypeRecords = null;
+        if(utilService.isSupplierRestricted()) {
+            activeApqTypeRecords = apqTypeDAO.getApqTypeList(allowedAQPTypes, businessUnitList);
+        } else {
+            activeApqTypeRecords = apqTypeDAO.getApqTypeList(businessUnitList);
+        }
         List<String> activeApqTypes = activeApqTypeRecords.stream().map(ApqType::getType).distinct().sorted().collect(Collectors.toList());
         response.setActiveApqTypes(activeApqTypes);
-
-        List<String> allApqTypes = apqTypeDAO.getAllApqTypeHist(businessUnitList);
+        List<String> allApqTypes = null;
+        if(utilService.isSupplierRestricted()) {
+            allApqTypes = apqTypeDAO.getAllApqTypeHist(businessUnitList, allowedAQPTypes);
+        } else {
+            allApqTypes = apqTypeDAO.getAllApqTypeHist(businessUnitList);
+        }
         response.setAllApqTypes(allApqTypes);
 
         return response;
     }
+
 }

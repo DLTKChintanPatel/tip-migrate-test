@@ -1,4 +1,4 @@
-// LINT_TAG DE1CA39EC65A79666884F625C69DCDC4E367D0FC006EBB7DBBFC5889B6678E0E
+// LINT_TAG 83E7382B9CF3AFB85E3F7F3809F2FDEB72BEE7DEB52C68CF03E155E7F68B4FE6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -119,7 +119,9 @@ import com.tiptech.tipqadatamodel.dto.RestConnectionRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SoapConnectionRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
 import com.tiptech.tipqadatamodel.util.Pair;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.ActiveDirectoryStgTableMapReqDTO;
 import com.tiptech.tipqaservices.dto.ActiveDirectoryStgTableMapRespDTO;
@@ -300,22 +302,29 @@ public class InterfaceService {
             if (dbConnUrl.toLowerCase().contains("oracle")) {
                 Class.forName("oracle.jdbc.driver.OracleDriver");
                 foundDriver = true;
-            }
-            else if (dbConnUrl.toLowerCase().contains("sqlserver")) {
+            } else if (dbConnUrl.toLowerCase().contains("sqlserver")) {
                 Class.forName("com.microsoft.sqlserver.jdbc.SQLServerDriver");
                 foundDriver = true;
-            }
-            else {
+            } else if (dbConnUrl.toLowerCase().contains("ddhybrid")) {
+                Class.forName("com.ddtek.jdbc.ddhybrid.DDHybridDriver");
+                foundDriver = false;
+                dbConnUrl = HostConnectionUtils.addUserNamePasswordToConnectionUrl(dbConnUrl,
+                        schemaName, schemaPassword);
+                conn = DriverManager.getConnection(dbConnUrl);
+            } else {
                 logger.error("Unsupported database. DB Connection Url : " + dbConnUrl);
             }
             if (foundDriver) {
                 conn = DriverManager.getConnection(dbConnUrl, schemaName, schemaPassword);
             }
         }
-        catch (ClassNotFoundException | SQLException e) {
+        catch (SQLException e) {
             System.err.println("Unable to connect to database: " + e);
             Exception exception = new Exception(e);
             throw exception;
+        }
+        catch (ClassNotFoundException e){
+            throw e;
         }
         
         return conn;
@@ -330,6 +339,9 @@ public class InterfaceService {
                 response.setMessage("Connection Success!");
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             }
+        }
+        catch (ClassNotFoundException e){
+            response.setMessage(PropertyUtil.getString("PLEASE_INSTALL_DRIVER_AND_ENSURE_FOLDER_IS_INCLUDED_IN_PATH_VARIABLE"));
         }
         catch (Exception e) {
             response.setMessage(e.toString());

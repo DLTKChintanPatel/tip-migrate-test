@@ -1,4 +1,4 @@
-// LINT_TAG 6D9A910FE9F9FEEFBF631219209836E0E3D4C34ABDF32582EED3EB186F3D344A
+// LINT_TAG 17DF62978110CCC550FCC551B5EAF14CE7F6C68BD17F6D29C8D82CB89E27ED4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
@@ -44,7 +45,7 @@ public class CaAgingReportRequestDTO extends BaseRequestDTO{
     private String caProject;
     private String caPriority;
     private String caProgramcode;
-    private String workCenter; 
+    private String workCenter;
     
     private String groupBy;
     private boolean showInactiveCaTypes;
@@ -250,4 +251,5 @@ public class CaAgingReportRequestDTO extends BaseRequestDTO{
     public void setShowInactiveCaTypes(boolean showInactiveCaTypes) {
         this.showInactiveCaTypes = showInactiveCaTypes;
     }
+
 }

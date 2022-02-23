@@ -1,4 +1,4 @@
-// LINT_TAG 7E0A51B5F506F22D10758512E04E8B19EDABA4BA7C9F6C61F5F878A245CDCE15
+// LINT_TAG 94DFA93E446A2CA5C789C817BB93D5E052A60B8B8191757519B12533309A4177
 package com.tiptech.tipqadatamodel.dao;
 
 
@@ -63,15 +63,6 @@ public class GtRepairCdDAO {
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("RStatus", rstatus));
         GtRepairCd response = (GtRepairCd) cr.uniqueResult();
-        return response;
-    }
-    
-    public List<GtRepairCd> duplicateRepair(String repairCode,List<String> businessUnits) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtRepairCd.class);
-        cr.add(Restrictions.eq("repairCode", repairCode));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        List<GtRepairCd> response = cr.list();
         return response;
     }
 

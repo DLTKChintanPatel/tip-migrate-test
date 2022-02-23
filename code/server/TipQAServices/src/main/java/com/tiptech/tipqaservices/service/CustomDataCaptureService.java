@@ -595,7 +595,7 @@ public class CustomDataCaptureService {
                 }
                 QChoice newChoice = new QChoice();
                 newChoice.setOpId(opId);
-                newChoice.setqValue(dto.getValue());
+                newChoice.setqValue(dto.getValue().trim());
                 newChoice.setDisplayKey(dto.getDisplayKey());
                 order++;
                 newChoice.setqOrder(order);
