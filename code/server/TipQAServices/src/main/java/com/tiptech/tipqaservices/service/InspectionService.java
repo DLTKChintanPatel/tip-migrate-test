@@ -1,4 +1,4 @@
-// LINT_TAG E28F037A4B0F7CE0353F6C6DC80CCDE05A4CBD94C315AE9EDAEB1AAE2D81045F
+// LINT_TAG 60CCAC074DE09EF20D765FD618A5C13E7E6E47378AA304C4F6ED90956260AA3B
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -7100,7 +7100,7 @@ public class InspectionService {
                     }
                     workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
                     if (!isNull(opStepForEmailSending)) {
-                        shopFloorService.writeEmailRecordsForSfeOpSteps(opStepForEmailSending, isOpStepCompleting, gWorkOrders, null);
+                        shopFloorService.writeEmailRecordsForSfeOpSteps(opStepForEmailSending, isOpStepCompleting, gWorkOrders);
                     }
                 }
             }
