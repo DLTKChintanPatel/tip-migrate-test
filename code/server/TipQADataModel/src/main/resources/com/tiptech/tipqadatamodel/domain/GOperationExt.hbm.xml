@@ -82,7 +82,7 @@
             <column length="1" name="ALLOW_EDIT_PIECE_LEVEL_DATA" not-null="true" default="'F'"/>
         </property>
         <property name="witnessEmailTemplt" type="string">
-            <column length="100" name="WITNESS_EMAIL_TEMPLT">
+            <column length="100" name="WITNESS_EMAIL_TEMPLT" default="'Shop Floor Witness Notification'">
                 <comment>Witness email template to be used for warning SFE Action Item Witness.</comment>
             </column>
         </property>
@@ -91,9 +91,9 @@
                 <comment>Inspection Approval Group.</comment>
             </column>
         </property>
-        <property name="inspectEmailTemplt" type="string">
-            <column length="100" name="INSPECT_EMAIL_TEMPLT">
-                <comment>Witness email template to be used for warning SFE Action Item Inspection.</comment>
+        <property name="actionItemEmailTemplt" type="string">
+            <column length="100" name="ACTION_ITEM_EMAIL_TEMPLT" default="'Shop Floor Inspection Notification'">
+                <comment>Action Item email template to be used for warning SFE Action Item Inspection.</comment>
             </column>
         </property>
         <property name="alwProcOpenActionItem" type="string">
