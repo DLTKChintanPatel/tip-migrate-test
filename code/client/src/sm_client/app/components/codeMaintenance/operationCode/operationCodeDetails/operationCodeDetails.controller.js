@@ -1,4 +1,4 @@
-// LINT_TAG B85EC13AE91AD31F364ABA7C68AC0602EE63ACC01140690C71C3E91AA3CA1B4C
+// LINT_TAG 2408FE7E2BD2850AD173D09A432CEC0ED1D6066A2F073B0FD689EB330BAA6125
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -254,7 +254,7 @@ class OperationCodeDetailsController extends OperationCodeController {
         this.operationRecord.inspectApprovalGrp = "";
         this.operationRecord.alwProcOpenActionItem = "N";
         this.operationRecord.witnessEmailTemplt = "Shop Floor Witness Notification";
-        this.operationRecord.inspectEmailTemplt = "Shop Floor Inspection Notification";
+        this.operationRecord.actionItemEmailTemplt = "Shop Floor Inspection Notification";
         this.requiredToolsList = [];
 
         this.operationRecord.planApprovalStatus = this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")
@@ -823,6 +823,7 @@ class OperationCodeDetailsController extends OperationCodeController {
             return;
         }
         this.templateField = field;
+        this.shouldIncludeActionItem = field == 'actionItemEmailTemplt';
         openNotificationTemplateFindForm(this, 'OPERATION_CODE');
     }
 
@@ -834,7 +835,7 @@ class OperationCodeDetailsController extends OperationCodeController {
     }
 
     disableInspectAssignmentGrpBox() {
-        return this.screenIsViewOnly || ![ 'I', 'S' ].includes(this.operationRecord.launchExternalType);
+        return this.screenIsViewOnly || ![ 'I', 'S', 'N' ].includes(this.operationRecord.launchExternalType);
     }
 
     isWitnessOrAssignementGroupBoxFindFormDisabled(field) {
@@ -843,7 +844,7 @@ class OperationCodeDetailsController extends OperationCodeController {
         && (this.disableSfeOpWitnessRequired()
         || this.operationRecord.reqSfeWitness === 'N'))
         || ((field == 'inspectApprovalGrp'
-        || field == 'inspectEmailTemplt')
+        || field == 'actionItemEmailTemplt')
         && this.disableInspectAssignmentGrpBox());
     }
 }

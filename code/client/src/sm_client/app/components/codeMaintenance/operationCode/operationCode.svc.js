@@ -1,4 +1,4 @@
-// LINT_TAG 7A5E9A0041CE2A0FA980E20245DC0EA9929FE6AA52028023CCDF71E151BFE679
+// LINT_TAG 453E5CBD2D2F366BEFA7131C773D40300ABC05608BB7B8CD5886640FE856BDCE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -266,8 +266,8 @@ class OperationCodeService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'inspectEmailTemplt',
-                "caption":   lang.INSPECTION_EMAIL_TEMPLATE
+                "dataField": 'actionItemEmailTemplt',
+                "caption":   lang.ACTION_ITEM_EMAIL_TEMPLATE
             },
             {
                 "alignment": 'center',
