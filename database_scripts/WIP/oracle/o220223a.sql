@@ -11,7 +11,6 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
-  v_column_exists number := 0;
   column_not_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_not_exists, -904);
   
@@ -29,15 +28,13 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-
-    Select count(*) into v_column_exists
-		from user_tab_cols
-		where upper(column_name) = 'INSPECT_EMAIL_TEMPLT'
-		  and upper(table_name) = 'G_OPERATION_EXT';
 	  
-	  if (v_column_exists > 0) then
-		  Execute Immediate 'ALTER TABLE G_OPERATION_EXT RENAME COLUMN INSPECT_EMAIL_TEMPLT TO ACTION_ITEM_EMAIL_TEMPLT';
-	  end if;
+	  BEGIN
+		Execute Immediate 'ALTER TABLE G_OPERATION_EXT RENAME COLUMN INSPECT_EMAIL_TEMPLT TO ACTION_ITEM_EMAIL_TEMPLT';
+	  EXCEPTION
+	    WHEN column_not_exists THEN
+		  NULL;
+	  END;
 
     -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
