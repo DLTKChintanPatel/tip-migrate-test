@@ -1,4 +1,4 @@
-// LINT_TAG 343E9CA763943796E7D06BFEED9EAF74616413C4B7903EE7B24C362327B6225C
+// LINT_TAG C0973759B94051ECDCB3AF84D0591F795C6D126FA3132FD0ECCE20158997E470
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -404,9 +404,13 @@ public class WOStatusDAO extends BaseDAO {
         }
         return isSuccess;
     }
-    
-    public GWorkOrders getWorkOrderStatusRecord(String workOrder, String businessUnit){
+
+    public GWorkOrders getWorkOrderStatusRecord(String workOrder, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
+        return getWorkOrderStatusRecord(workOrder, businessUnit, session);
+    }
+    
+    public GWorkOrders getWorkOrderStatusRecord(String workOrder, String businessUnit, Session session){
         Criteria cr = session.createCriteria(GWorkOrders.class);
         cr.add(Restrictions.eq("workOrder", workOrder));
         cr.add(Restrictions.eq("businessUnit", businessUnit));

@@ -1,4 +1,4 @@
-// LINT_TAG EB3CAA93889D6F28A09E08AAAD5CE92B8E7CCCAF52D990424D1455DB360C5C60
+// LINT_TAG 362EBF72869F4B51CC97F9E0E6A504C8D8384CDCEF3E2BC984B91E8A67942DB8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -290,8 +290,13 @@ public class WorkOrderDAO extends BaseDAO {
     }
 
     public GWorkOrderOperationSteps getGWorkOrderOperationStep(String workOrder, String operationCode, String stepOrder, String stepOrderSub, String businessUnit, String masterBusinessUnit) {
-        GWorkOrderOperationSteps response = null;
         Session session = sessionFactory.getCurrentSession();
+        return getGWorkOrderOperationStep(workOrder, operationCode, stepOrder, stepOrderSub, businessUnit, masterBusinessUnit, session);
+    }
+
+
+    public GWorkOrderOperationSteps getGWorkOrderOperationStep(String workOrder, String operationCode, String stepOrder, String stepOrderSub, String businessUnit, String masterBusinessUnit, Session session) {
+        GWorkOrderOperationSteps response = null;
         //Build the query string:
         StringBuilder sql = new StringBuilder(512);
         sql.append("Select WORK_ORDER, \n");
