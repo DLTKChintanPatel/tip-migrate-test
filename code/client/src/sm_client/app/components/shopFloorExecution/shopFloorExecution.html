@@ -1008,7 +1008,7 @@
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-offset-8 col-md-4">
-                            <button type="button" class="btn btn-sm btn-primary pull-right" ng-click="vm.okShopDataCollection()">{{vm.vari[0].OK}}</button>
+                            <button type="button" class="btn btn-sm btn-primary pull-right" ng-click="vm.okShopDataCollection()" data-dismiss="modal" ng-disabled="vm.isOperationNotesEdited">{{vm.vari[0].OK}}</button>
                         </div>
                     </div>
                 </div>
