@@ -3516,9 +3516,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         stgInventoryTransaction.setLocatorId(Objects.toString(queryResult[index++], null));
                         stgInventoryTransaction.setLocationDescription(Objects.toString(queryResult[index++], null));
                         stgInventoryTransaction.setRowOrShelf(Objects.toString(queryResult[index++], null));
-                        Integer queryColumnValue = (Integer) queryResult[index++];
+                        Number queryColumnValue = (Number) queryResult[index++];
                         stgInventoryTransaction.setRack(isNull(queryColumnValue)? null: queryColumnValue.toString());
-                        queryColumnValue = (Integer) queryResult[index++];
+                        queryColumnValue = (Number) queryResult[index++];
                         stgInventoryTransaction.setBin(isNull(queryColumnValue)? null: queryColumnValue.toString());
 
                         String queryColumnValueStr = (String) queryResult[index++];
@@ -3537,9 +3537,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         queryColumnValueStr = (String) queryResult[index++];
                         stgInventoryTransaction.setTaskId(queryColumnValueStr != null ? Long.valueOf(queryColumnValueStr) : null);
                         stgInventoryTransaction.setSerialNumber(Objects.toString(queryResult[index++], null));
-                        queryColumnValue = (Integer) queryResult[index++];
+                        queryColumnValue = (Number) queryResult[index++];
                         stgInventoryTransaction.setSnProvidedLotNumber(isNull(queryColumnValue)? null: queryColumnValue.toString());
-                        queryColumnValue = (Integer) queryResult[index++];
+                        queryColumnValue = (Number) queryResult[index++];
                         stgInventoryTransaction.setSnCurrentStatusDescription(isNull(queryColumnValue)? null: queryColumnValue.toString());
                         stgInventoryTransaction.setLotNumber(Objects.toString(queryResult[index++], null));
                         stgInventoryTransaction.setLotExpirationDate(isNull(queryResult[index])? null: (Date) queryResult[index]);
