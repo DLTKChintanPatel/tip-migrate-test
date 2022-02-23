@@ -1,4 +1,4 @@
-// LINT_TAG 6ABA6F6D157341A88FE67C1350D0A164EEE96B564808219E06E25404BF55277E
+// LINT_TAG B8B6694A1B1B3BBA0B53BF88D04981EE0D2F36A116FBCFA02B20BDCD2D1DF710
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -435,7 +435,8 @@ class SFEClockController extends ComponentController {
                 "businessUnit":    this.userData.businessUnit,
                 "routeRev":        this.sfeDomain.currentOperationInfo.woOperationStepRecord.routeRev ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.routeRev : 0,
                 "mfgQty":          null,
-                "partNumber":      this.sfeDomain.selectedWorkOrderData.partNumber
+                "partNumber":      this.sfeDomain.selectedWorkOrderData.partNumber,
+                "operationCode":   this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationCode
             };
 
             let params = {
