@@ -1,9 +1,11 @@
-// LINT_TAG 648BC7097894A85316A813EE481C70E79FB9133B6EBD61834E9192F6107F0EA4
+// LINT_TAG DA5B04F7D08BA8F37FF4A20A4FA949EBF39B0F71E576ED12BFB6531BB82AEA4
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.annotation.JsonAlias;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.domain.facade.CriteriaIntfc;
@@ -46,8 +48,12 @@ public class RiCriteria  extends DomainBase implements CriteriaIntfc, Cloneable{
      private Date critDate;
      private String whoModified;
      private Long sampleSize;
+     @JsonProperty("specMin")
+     @JsonAlias("minimum")
      private BigDecimal specMin;
      private BigDecimal target;
+    @JsonProperty("specMax")
+    @JsonAlias("maximum")
      private BigDecimal specMax;
      private String units2;
      private String firstarticle;

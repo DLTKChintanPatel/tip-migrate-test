@@ -1,6 +1,7 @@
-// LINT_TAG FDD8CE4496A4EF5A87EB3E1B8D48DF5B1FFDAF6FDAFB0D1DABE84FA5393E3440
+// LINT_TAG 634D75E9B628D39E41B67AF8D1EB27BDFFCBEB93BCFFEB8E525F3226ED51D209
 package com.tiptech.tipqaservices.service;
 
+import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
@@ -415,6 +416,7 @@ public class CharManagementService {
                 }
             ((ObjectNode) node).remove("requiredToolsList");
         }
+        mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES,false);
         T criteria = mapper.treeToValue(node, className);
         return criteria;
     }
