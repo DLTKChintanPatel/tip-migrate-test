@@ -1,4 +1,4 @@
-// LINT_TAG 997E8A963D2D661295AD46076BB8ECCBB5EE5EA4908C10F582BA47D1DA1249F4
+// LINT_TAG 28EFF62CF98C80D79A380B33C69D3AD0CED5E017C38AA7A2A0861A3087F4CC4F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2288,7 +2288,6 @@ public class ShopFloorService {
         String templateDescription;
         String approvalGrp;
         Pair<Boolean,Set<String>> emailSend = new Pair<>(false, new HashSet<>());
-        String actionItemNumberStringList = null;
 
         if (isNull(operation)) {
             operation = operationDAO.getOperation(opStep.getOperationCode(), Arrays.asList(opStep.getBusinessUnit()));
@@ -2299,14 +2298,6 @@ public class ShopFloorService {
             templateDescription = !StringHelper.isNullorEmpty(operation.getActionItemEmailTemplt()) ?
                     operation.getActionItemEmailTemplt() : "Shop Floor Inspection Notification";
             approvalGrp = operation.getInspectApprovalGrp();
-
-            actionItemNumberStringList = getActionItemNumberStringList(shopFloorDAO.getActionItemList(
-                    opStep.getWorkOrder(),
-                    opStep.getOperationCode(),
-                    opStep.getStepOrder(),
-                    opStep.getStepOrderSub(),
-                    opStep.getBusinessUnit()
-            ));
         } else {
             shouldSendEmail = !StringHelper.isNullorEmpty(operation.getApprovalGroup())
                     && !"N".equals(operation.getReqSfeWitness());
@@ -2322,6 +2313,14 @@ public class ShopFloorService {
         if (isNull(workOrder)) {
             workOrder = woStatusDAO.getWorkOrderStatusRecord(opStep.getWorkOrder(), opStep.getBusinessUnit());
         }
+
+        String actionItemNumberStringList = getActionItemNumberStringList(shopFloorDAO.getActionItemList(
+                opStep.getWorkOrder(),
+                opStep.getOperationCode(),
+                opStep.getStepOrder(),
+                opStep.getStepOrderSub(),
+                opStep.getBusinessUnit()
+        ));
 
         SfeWoOpStepNotificationDTO sfeNotificationDTO = new SfeWoOpStepNotificationDTO();
         PropertyHelper.copyProperties(opStep, sfeNotificationDTO);
@@ -2340,11 +2339,11 @@ public class ShopFloorService {
     }
 
     public String getActionItemNumberStringList(List<ActionItem> actionItemList) {
-        List<Long> actionItemNumberList = null;
+        List<Object> actionItemNumberList = null;
         if (!isNull(actionItemList) && !actionItemList.isEmpty()) {
             actionItemNumberList = actionItemList.stream().map(ActionItem::getActionItemNumber).collect(Collectors.toList());
         }
-        return utilService.getCommaSeparatedStringFromLongList(actionItemNumberList);
+        return utilService.getCommaSeparatedStringFromObjectList(actionItemNumberList);
     }
 
     public SFEClockDTO getClockState ( SFEClockRequestDTO req ) {
