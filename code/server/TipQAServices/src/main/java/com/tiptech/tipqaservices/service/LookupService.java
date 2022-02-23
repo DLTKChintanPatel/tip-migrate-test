@@ -1,4 +1,4 @@
-// LINT_TAG 18BE4B88CC5ED2649D027FD7BF1F31FECEC210DB6F5C2B7F5D96F32D6EB692C1
+// LINT_TAG EF7B3FCD204101BD024162691C419F431FC41375676FE97A83606D84CAAD53BB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -181,6 +181,7 @@ import com.tiptech.tipqadatamodel.dto.RiPoLineItemDTO;
 import com.tiptech.tipqadatamodel.dto.RouteCodeDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupFindFormRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.ProgramAccess;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.AssigneeRecordDataDTO;
@@ -250,6 +251,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -463,9 +465,11 @@ public class LookupService {
 
     @Autowired
     private GPartGroupDAO gPartGroupDAO;
-
     @Autowired
     private UtilService utilService;
+
+    @Autowired
+    private ProgramAccess programAccess;
 
     final static Logger logger = LogManager.getLogger(LookupService.class);
 
@@ -698,10 +702,11 @@ public class LookupService {
         return response;
     }
 
-    public ProgramCodeListResponseDTO getProgramCodesPerModule(FindFormProgramListRequestDTO req) {
+    public ProgramCodeListResponseDTO getProgramCodesPerModule(FindFormProgramListRequestDTO req) throws SQLException {
         ProgramCodeListResponseDTO response = new ProgramCodeListResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<GProgramCode> programCodes = programDAO.getProgramCodesBasedOnModule(businessUnits, req);
+        List<GProgramCode> programCodes = programDAO.getProgramCodesBasedOnModule(businessUnits, req, userInfo.getLoginId(),
+                req.getBusinessUnit());
         response.setProgramCodes(programCodes);
         return response;
     }
@@ -1084,10 +1089,11 @@ public class LookupService {
         return response;
     }
 
-    public ListDMDocumentsResponseDTO findDMDocuments(ListDMDocumentsRequestDTO req) {
+    public ListDMDocumentsResponseDTO findDMDocuments(ListDMDocumentsRequestDTO req) throws SQLException {
         ListDMDocumentsResponseDTO response = new ListDMDocumentsResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<DMDocumentDTO> dmDocumentList = attachmentsDAO.listDMDocuments(businessUnits, req);
+        String programCodeAllowDenySql = programAccess.createProgramAllowDenySQL("d.PROGRAM_CODE", userInfo.getLoginId(), userInfo.getBusinessUnit());
+        List<DMDocumentDTO> dmDocumentList = attachmentsDAO.listDMDocuments(businessUnits, req, programCodeAllowDenySql);
         response.setDmDocumentList(dmDocumentList);
         return response;
     }

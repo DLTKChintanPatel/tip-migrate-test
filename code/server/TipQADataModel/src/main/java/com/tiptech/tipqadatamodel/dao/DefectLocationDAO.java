@@ -1,4 +1,4 @@
-// LINT_TAG B2918D577F093680725E7E38C8C6169258B3841471BBAC8F1DD1DB034DA12E81
+// LINT_TAG FC15B76B19D37AC33EAB26BE0A96760C6B5FF87F14B4AE005920E12A33E7CCD9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,9 +10,6 @@ import com.tiptech.tipqadatamodel.domain.CaTypeDefectLocationRel;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-
-import java.util.ArrayList;
-import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -25,6 +22,9 @@ import org.hibernate.criterion.Subqueries;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -203,11 +203,11 @@ public class DefectLocationDAO extends BaseDAO {
         }
     }
     
-    public GDefectLocation getDefectLocation (List<String> businessUnits, String defectLocation){
+    public GDefectLocation getDefectLocation (String businessUnit, String defectLocation){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GDefectLocation.class);
         cr.add(Restrictions.eq("defectLocation", defectLocation));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
         GDefectLocation response = (GDefectLocation) cr.uniqueResult();   
         return response;
     }

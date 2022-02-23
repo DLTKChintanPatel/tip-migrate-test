@@ -1,4 +1,4 @@
-// LINT_TAG F27E5AA88C8CD6C6ED6EA20CC51D37E037CFBBB00EE2666F7984D2E7979D1CE4
+// LINT_TAG 83E7382B9CF3AFB85E3F7F3809F2FDEB72BEE7DEB52C68CF03E155E7F68B4FE6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -307,9 +307,10 @@ public class InterfaceService {
                 foundDriver = true;
             } else if (dbConnUrl.toLowerCase().contains("ddhybrid")) {
                 Class.forName("com.ddtek.jdbc.ddhybrid.DDHybridDriver");
-                foundDriver = true;
+                foundDriver = false;
                 dbConnUrl = HostConnectionUtils.addUserNamePasswordToConnectionUrl(dbConnUrl,
                         schemaName, schemaPassword);
+                conn = DriverManager.getConnection(dbConnUrl);
             } else {
                 logger.error("Unsupported database. DB Connection Url : " + dbConnUrl);
             }

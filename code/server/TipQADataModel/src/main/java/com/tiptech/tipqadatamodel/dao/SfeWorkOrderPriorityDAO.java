@@ -1,4 +1,4 @@
-// LINT_TAG 4FA312D62A64CD3FB7C6649C9F7A6E91A0A63521449232FF794EA5744779BF4D
+// LINT_TAG BD44AFB6C84B81BB05417F8F869A8B46C47C6D3DC83E7181F0D2747A22FEAB5F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SfeWorkOrderPriority;
@@ -25,6 +25,12 @@ public class SfeWorkOrderPriorityDAO extends BaseDAO {
     public SfeWorkOrderPriority getSfeWorkOrderPriority(String priority) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "priority", priority));
+        return querySingle(SfeWorkOrderPriority.class, conditions);
+    }
+
+    public SfeWorkOrderPriority getSfeWorkOrderPriorityWithPK(long sfeWorkOrderPriorityPk) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "sfeWorkOrderPriorityPk", sfeWorkOrderPriorityPk));
         return querySingle(SfeWorkOrderPriority.class, conditions);
     }
     

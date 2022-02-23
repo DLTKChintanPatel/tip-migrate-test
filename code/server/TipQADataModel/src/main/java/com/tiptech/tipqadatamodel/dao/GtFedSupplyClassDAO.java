@@ -1,4 +1,4 @@
-// LINT_TAG F31812C99D485E393A224C04BEBB32A352A2DC8D4913F65B3081E02C2407D1A8
+// LINT_TAG 528B6DEC4148F55837F7FA9277801774CBB46CC67271B20D637463C42BE29AAB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -68,15 +68,6 @@ public class GtFedSupplyClassDAO extends BaseDAO {
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("RStatus", rstatus));
         GtFedSupplyClass response = (GtFedSupplyClass) cr.uniqueResult();
-        return response;
-    }
-    public List<GtFedSupplyClass> duplicateFederalSupplyClassification(String fedSupplyClass, List<String> businessUnits) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtFedSupplyClass.class);
-        cr.add(Restrictions.eq("fedSupplyClass", fedSupplyClass));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        //cr.add(Restrictions.eq("RStatus", rstatus));
-        List<GtFedSupplyClass> response = cr.list();
         return response;
     }
 

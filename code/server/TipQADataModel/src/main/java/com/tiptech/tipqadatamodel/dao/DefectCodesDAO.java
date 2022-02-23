@@ -1,4 +1,4 @@
-// LINT_TAG B0CB2C68E4227900D2F69D7ED8529743AE1C48DB8578C369D4737881E165E93B
+// LINT_TAG DF2E07370361368F8B9CBB010FF792BA2CCD9C26F0DCE76066711C2CA4D7781C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -77,7 +77,8 @@ public class DefectCodesDAO extends BaseDAO {
             cr.add(Restrictions.eq("appliesToNc", "T"));
         }
         
-        return (GDefectCodes) cr.uniqueResult();
+        GDefectCodes result = (GDefectCodes) cr.uniqueResult();
+        return result;
     }
     
     @Transactional
@@ -386,7 +387,10 @@ public class DefectCodesDAO extends BaseDAO {
         Criteria cr = session.createCriteria(GDefectCodes.class);
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("defectCode", defectCode));
-        return (GDefectCodes) cr.uniqueResult();
+        cr.add(Restrictions.eq("RStatus", "A"));
+        
+        GDefectCodes result = (GDefectCodes) cr.uniqueResult();
+        return result;
     }
     
     public void updateSaveDefectCode(GDefectCodes defectCode, Boolean isNewRecord) throws Exception{
@@ -420,6 +424,15 @@ public class DefectCodesDAO extends BaseDAO {
         conditions.add(new QueryCondition(BaseDAO.ConditionType.IN, "defectCode", defectCodes));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         List<GDefectCodes> defectCodesList = queryList(GDefectCodes.class, conditions);
+        return defectCodesList;
+    }
+
+    public GDefectCodes getDefectCode(String defectCode, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "defectCode", defectCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        
+        GDefectCodes defectCodesList = querySingle(GDefectCodes.class, conditions);
         return defectCodesList;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG B121571198D0F9B302302260931F6D4E970F2F7CFBA8D0BB4772EBA79B50C72
+// LINT_TAG FDC6D06A20117E27699497DFC37BF926B1EF4C4DB66C49FA1094401B9F0ED0BC
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -1073,7 +1073,7 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
         sql.append(" 	AND gwo.BUSINESS_UNIT = :businessUnit \n");
         sql.append(" 	AND gwo.ROUTE_REV = gwoos.ROUTE_REV \n");
         sql.append(" WHERE \n");
-        sql.append(" 	goe.INSPECT_EMAIL_TEMPLT IS NOT NULL \n");
+        sql.append(" 	goe.ACTION_ITEM_EMAIL_TEMPLT IS NOT NULL \n");
         sql.append(" 	AND goe.INSPECT_APPROVAL_GRP IN (:approvalGroupList) \n");
         sql.append(" 	AND gwoos.OPERATION_STATUS <> 'C' \n");
         sql.append(" 	AND gwoos.BUSINESS_UNIT = :businessUnit \n");

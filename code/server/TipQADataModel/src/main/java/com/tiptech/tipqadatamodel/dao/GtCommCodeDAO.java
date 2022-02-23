@@ -1,4 +1,4 @@
-// LINT_TAG DF18E4C432D07DB230A863CD15B72A11F057F6D2CA18855C0DC506F651F89E81
+// LINT_TAG 7CF20CBEC8455118F966BF7B292BA9FC522CFCE0C1E5B7196787D2B74080201E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,7 +8,9 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GtCommCode;
 import com.tiptech.tipqadatamodel.dto.GtCommCodeRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.util.List;
+import org.apache.logging.log4j.Level;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -18,9 +20,8 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
-import org.apache.logging.log4j.Level;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
+
+import java.util.List;
 
 /**
  *
@@ -93,16 +94,6 @@ public class GtCommCodeDAO {
         return response;
     }
     
-    public List<GtCommCode> duplicateProcedureCode(String commRefNum, List<String> businessUnits) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtCommCode.class);
-        cr.add(Restrictions.eq("commRefNum", commRefNum));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        logger.log(Level.INFO, "21. About to check GtCommCode uniqueness");
-        List<GtCommCode> response = cr.list();
-        logger.log(Level.INFO, "22. Finished checking GtCommCode uniqueness :\n"+response);
-        return response;
-    }
     public GtCommCode getGtCommCode(String commRefNum, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtCommCode.class);

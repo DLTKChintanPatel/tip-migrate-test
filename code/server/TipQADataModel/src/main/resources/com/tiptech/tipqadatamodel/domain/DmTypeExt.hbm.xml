@@ -32,6 +32,15 @@
         <property name="requireCompleteCm" type="string">
             <column name="REQUIRE_COMPLETE_CM" length="1" not-null="true" default="'T'"/>
         </property>
+        <property name="programValidate" type="string">
+            <column length="1" name="PROGRAM_VALIDATE" not-null="true" default="'O'">
+                <comment>Program Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in the program
+                    field will be accepted)L = Look up (any entry, including blank, will be checked against the Master within TIPQA(TM) and if not found the system will query the user
+                    'The program you are trying to validate is not on file OK to continue?'. The user can say OK and continue)V = Validate (there must be a Program and it must be
+                    accurate when validated against the table or the user cannot continue)N = Null (if a program is in the field it must be correct as validated against the table,
+                    however, a blank entry will be acceptable).</comment>
+            </column>
+        </property>
 
     </class>
 

@@ -1,4 +1,4 @@
-// LINT_TAG C64D363303087C308162AB7C96C6C6D8D47DC3B46376AC44FE0E77D7079C9707
+// LINT_TAG 77930D09D7335AD0E615BA1340E8922030166E83019D1E11DDC872FE5534BBF2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -261,14 +261,15 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                 return false;
             }
 
-            String mainViewName = "TIPQA_BOM_V";
+            //String mainViewName = "TIPQA_BOM_V";
+
             String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
 
             hostDate = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "BOM", interfaceTimeZoneId);
             lastRan = hostDate.getDateModified();
 
             SessionFactory sessionFactoryDel = HostConnectionUtils.getHostConnectionFactory(agentInfo);
-
+            String mainViewName = getFullyQualifiedViewName("TIPQA_BOM_V", (String) sessionFactoryDel.getProperties().get("hibernate.connection.schemausername"));
             if (!isNull(sessionFactoryDel)) {
                 Session session = sessionFactoryDel.openSession();
                 try {
@@ -3569,5 +3570,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             completeAgentLogForAgent("Inventory", interfaceAgentLogDTO);
         }
         return response;
+    }
+
+    private String getFullyQualifiedViewName(String viewName, String schemaUserName) {
+        return (schemaUserName + "." + viewName);
     }
 }

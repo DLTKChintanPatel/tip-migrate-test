@@ -1,4 +1,4 @@
-// LINT_TAG 8B0A3D78B9153FA77C0EDD58F67DCAC71B02F2DC28DA623ABB1B6F1E9ABF860D
+// LINT_TAG 892CCDB54C83D4280576044D3BECE3317CD0C7050052071E5B7C80163EA7E695
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -295,7 +295,7 @@ public class FailureModeEffectsService extends BaseDAO {
     }
 
     private void validateFmeRecordIdentification(Session session, FmeRecord fmeRecord, FmeTypeHist fmeTypeHist, boolean userAcceptAllWarning,
-                                                 Map<String, String> fails, List<String> businessUnitList) {
+                                                 Map<String, String> fails, List<String> businessUnitList) throws SQLException {
 
         String businessUnit = fmeRecord.getBusinessUnit();
         ResultAndMessage resultPair;
@@ -397,7 +397,7 @@ public class FailureModeEffectsService extends BaseDAO {
     }
 
     private String validateFmeRecord(Session session, FmeRecord fmeRecord, FmeTypeHist fmeTypeHist,
-                                     boolean userAcceptAllWarning, boolean fromIdentification, boolean onSave) throws JsonProcessingException {
+                                     boolean userAcceptAllWarning, boolean fromIdentification, boolean onSave) throws JsonProcessingException, SQLException {
         Map<String, String> fails = new HashMap();
         String businessUnit = fmeRecord.getBusinessUnit();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);

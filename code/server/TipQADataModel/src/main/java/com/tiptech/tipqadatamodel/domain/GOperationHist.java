@@ -1,4 +1,4 @@
-// LINT_TAG E20C1E42B50EAED6065EE8BBB42EFFE76A856922AC007DE7DA29044CD60DE479
+// LINT_TAG 47C3007619349AB0AB23D493C43E99E1E669B663D10E23A18C9DC0A12DAE5FA2
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -66,7 +66,7 @@ public class GOperationHist  extends DomainBase {
      // Non-DB fields
      private String witnessEmailTemplt;
      private String inspectApprovalGrp;
-     private String inspectEmailTemplt;
+     private String actionItemEmailTemplt;
      private String alwProcOpenActionItem;
 
     public GOperationHist() {
@@ -493,12 +493,12 @@ public class GOperationHist  extends DomainBase {
         this.inspectApprovalGrp = inspectApprovalGrp;
     }
 
-    public String getInspectEmailTemplt() {
-        return inspectEmailTemplt;
+    public String getActionItemEmailTemplt() {
+        return actionItemEmailTemplt;
     }
 
-    public void setInspectEmailTemplt(String inspectEmailTemplt) {
-        this.inspectEmailTemplt = inspectEmailTemplt;
+    public void setActionItemEmailTemplt(String actionItemEmailTemplt) {
+        this.actionItemEmailTemplt = actionItemEmailTemplt;
     }
 
     public String getAlwProcOpenActionItem() {

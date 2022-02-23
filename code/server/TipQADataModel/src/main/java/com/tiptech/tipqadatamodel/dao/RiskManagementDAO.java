@@ -1,4 +1,4 @@
-// LINT_TAG 92033D4DDF6038C4718BAA3DCEFFEFCE31C168BB08B32D7ADA5441AA36E9AD76
+// LINT_TAG 94D6E1CE7850815C54666909F7F64046C0D40C00C2C7097C73C77DA6FDFEA12
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RskAging;
@@ -755,10 +755,9 @@ public class RiskManagementDAO extends BaseDAO {
         return queryList(RskPotAreaOfImpact.class, conditions);
     }
 
-    public RskPotAreaOfImpact getPotentialAreasOfImpact(String potAreaOfImpactName, List<String> businessUnits) {
+    public RskPotAreaOfImpact getPotentialAreasOfImpact(long rskPotAreaOfImpactPk) {
         List<QueryCondition> conditions = new ArrayList();
-        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
-        conditions.add(new QueryCondition(ConditionType.EQ, "potAreaOfImpactName", potAreaOfImpactName));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rskPotAreaOfImpactPk", rskPotAreaOfImpactPk));
         return querySingle(RskPotAreaOfImpact.class, conditions);
     }
 

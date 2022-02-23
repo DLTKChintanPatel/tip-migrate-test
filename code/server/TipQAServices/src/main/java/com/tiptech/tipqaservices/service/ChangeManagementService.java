@@ -1,4 +1,4 @@
-// LINT_TAG 3680D6F8C2871B48F1E48CF3BCCDCF2161C3C59C52D8EA42D5EF68A8FCB8DD7A
+// LINT_TAG 20B84B9D083A989B4283850A1E0A395461BC1F24029AACDBCFAE9B5DECD2CD5F
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -341,7 +341,7 @@ public class ChangeManagementService {
     }
 
     private void validateCmRecordIdentification(Session session, CmRecord cmRecord, CmTypeHist cmTypeHist, boolean userAcceptAllWarning,
-                                                Map<String, String> fails, List<String> businessUnitList) {
+                                                Map<String, String> fails, List<String> businessUnitList) throws SQLException {
 
         String businessUnit = cmRecord.getBusinessUnit();
         ResultAndMessage resultPair;
@@ -413,7 +413,7 @@ public class ChangeManagementService {
     }
 
     private String validateCmRecord(Session session, CmRecord cmRecord, CmTypeHist cmTypeHist,
-                                    boolean userAcceptAllWarning, boolean fromIdentification, boolean fromProcessing) throws JsonProcessingException {
+                                    boolean userAcceptAllWarning, boolean fromIdentification, boolean fromProcessing) throws JsonProcessingException, SQLException {
         Map<String, String> fails = new HashMap<>();
         String businessUnit = cmRecord.getBusinessUnit();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);

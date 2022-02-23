@@ -1,4 +1,4 @@
-// LINT_TAG 5DD8460D6677964AAEE10195973FCD93D3130808CBFB97E2DFD7A997DB05506D
+// LINT_TAG E28F037A4B0F7CE0353F6C6DC80CCDE05A4CBD94C315AE9EDAEB1AAE2D81045F
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -7664,12 +7664,19 @@ public class InspectionService {
     }
 
     public ReportResponseDTO getFaiReport(IpFaiReportRequestDTO req) throws Exception {
-        List<String> buList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
+        GBusinessUnit bu = businessUnitDAO.getGBusinessUnit( req.getBusinessUnit() );
+        boolean controlInspectionsAtMbu = "T".equals(bu.getBuIsMasterBu()) && "T".equals(bu.getControlInspectionsAtMbu());
+        List<String> buList;
+        if ( controlInspectionsAtMbu ) {
+            buList = businessUnitService.getChildrenOrParentBusinessUnits( req.getBusinessUnit() );
+        } else {
+            buList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
+        }
 
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath = webAppContextPath +"WEB-INF"+File.separator+"reports"+File.separator+"as9102RevB"+File.separator+"as9102RevB.jasper";
 
-        List<as9102DTO> recList =  inspectionDAO.getAs9102InitialData(req, buList);
+        List<as9102DTO> recList =  inspectionDAO.getAs9102InitialData(req, buList, controlInspectionsAtMbu);
         if (recList.isEmpty()) {
             throw new IllegalStateException("AS9102_NOT_FOUND_FOR_SEARCH");
         }

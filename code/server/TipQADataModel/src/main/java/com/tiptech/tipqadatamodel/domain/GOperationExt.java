@@ -1,4 +1,4 @@
-// LINT_TAG 60A2CCAE0F2A06E25CAB938E1FCD3D44180E1434C380BA2E627D9696F24DA3C7
+// LINT_TAG 89663D5CEDD01C527F86132BF54DDE03165AF5E5FBC119F01B61DBE011FE0353
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,7 +32,7 @@ public class GOperationExt extends DomainBase{
     private String allowEditPieceLevelData;
     private String witnessEmailTemplt;
     private String inspectApprovalGrp;
-    private String inspectEmailTemplt;
+    private String actionItemEmailTemplt;
     private String alwProcOpenActionItem;
 
     public String getAppliesToMfg() {
@@ -215,12 +215,12 @@ public class GOperationExt extends DomainBase{
         this.inspectApprovalGrp = inspectApprovalGrp;
     }
 
-    public String getInspectEmailTemplt() {
-        return inspectEmailTemplt;
+    public String getActionItemEmailTemplt() {
+        return actionItemEmailTemplt;
     }
 
-    public void setInspectEmailTemplt(String inspectEmailTemplt) {
-        this.inspectEmailTemplt = inspectEmailTemplt;
+    public void setActionItemEmailTemplt(String actionItemEmailTemplt) {
+        this.actionItemEmailTemplt = actionItemEmailTemplt;
     }
 
     public String getAlwProcOpenActionItem() {

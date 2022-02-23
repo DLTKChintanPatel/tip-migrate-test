@@ -1,4 +1,4 @@
-// LINT_TAG 9E451EFD4301ECF8FEB32C79656B66EED01506EB5AD2CE5023F8A93A44BD0959
+// LINT_TAG B4F4680F596D8512465654184C6FC88E2B813C59324EF0D3C9D2A87C892DA1E6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -44,6 +44,7 @@ import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
+import com.tiptech.tipqadatamodel.util.ProgramAccess;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
@@ -71,6 +72,7 @@ import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import javax.persistence.criteria.Subquery;
 import java.math.BigDecimal;
+import java.sql.SQLException;
 import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.Date;
@@ -100,9 +102,11 @@ public class DMDocumentDAO extends BaseDAO {
 
     @Autowired
     private SessionFactory sessionFactory;
-
     @Autowired
     private ProjectAccess projectAccess;
+
+    @Autowired
+    private ProgramAccess programAccess;
 
     public String majorRev(String docRev) {
         int len = docRev.length();
@@ -156,7 +160,8 @@ public class DMDocumentDAO extends BaseDAO {
         return sql.toString();
     }
     
-    public List<DmDocumentResultDTO> getDmDocumentList ( String businessUnit, String supplier, String siteCode ) {
+    public List<DmDocumentResultDTO> getDmDocumentList (String businessUnit, String supplier, String siteCode,
+                                                         String loginId) throws SQLException {
         StringBuilder sql = new StringBuilder( 1024 );
         sql.append( "SELECT DM_DOCUMENT.DMSN, \n" );
         sql.append( "       DM_DOCUMENT.DOCUMENT_IDENTIFIER, \n" );
@@ -182,8 +187,11 @@ public class DMDocumentDAO extends BaseDAO {
         if(siteCode != null && !siteCode.isEmpty()) {
             sql.append( "AND G_DM_VENDOR_REL.SITE_CODE = :siteCode\n" );
         }
+        String programAllowDenySql = programAccess.createProgramAllowDenySQL("DM_DOCUMENT.PROGRAM_CODE", loginId, businessUnit);
+        sql.append(programAllowDenySql);
         sql.append( "UNION \n" );
         sql.append(getSQLForReleasesDocumentForPortal("businessUnit", null,true));
+        sql.append(programAllowDenySql);
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery( sql.toString() );
@@ -356,7 +364,8 @@ public class DMDocumentDAO extends BaseDAO {
         return sb.toString();
     }
 
-    public List<DmDocumentResultDTO> getDmDocumentQueryList ( DMDocumentQueryRequestDTO req, List<String> businessUnits, List<String> allowedTypes, DmPwadmin dmPwAdmin, boolean limitedTypes ) {
+    public List<DmDocumentResultDTO> getDmDocumentQueryList ( DMDocumentQueryRequestDTO req, List<String> businessUnits,
+                                                              List<String> allowedTypes, DmPwadmin dmPwAdmin, boolean limitedTypes,String programCodeAllowDenySql ) {
         StringBuilder sql = new StringBuilder( 512 );
         sql.append( "SELECT DISTINCT d.dmsn, \n" );
         sql.append( " d.doc_title, \n" );
@@ -672,7 +681,10 @@ public class DMDocumentDAO extends BaseDAO {
             sql.append(" \n" );
             sql.append( " AND business_unit = d.business_unit) \n" );
         }
-        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "RESTRICT_VEND_REL", "SUPPLIER", "SITE_CODE"));
+	sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "RESTRICT_VEND_REL", "SUPPLIER", "SITE_CODE"));
+        if (!StringHelper.isNullorEmpty(programCodeAllowDenySql)) {
+            sql.append(programCodeAllowDenySql);
+        }
         sql.append( "order by d.dmsn ASC" );
 
         logger.debug(sql.toString());

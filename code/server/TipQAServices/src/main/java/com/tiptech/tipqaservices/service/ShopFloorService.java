@@ -1,4 +1,4 @@
-// LINT_TAG A5C1690A3754885B11AAA42555B15E43D535FD77FCDEFE40404198296E6F24BB
+// LINT_TAG 28EFF62CF98C80D79A380B33C69D3AD0CED5E017C38AA7A2A0861A3087F4CC4F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2295,8 +2295,8 @@ public class ShopFloorService {
 
         if (isOpStepCompleting) {
             shouldSendEmail = !StringHelper.isNullorEmpty(operation.getInspectApprovalGrp());
-            templateDescription = !StringHelper.isNullorEmpty(operation.getInspectEmailTemplt()) ?
-                    operation.getInspectEmailTemplt() : "Shop Floor Inspection Notification";
+            templateDescription = !StringHelper.isNullorEmpty(operation.getActionItemEmailTemplt()) ?
+                    operation.getActionItemEmailTemplt() : "Shop Floor Inspection Notification";
             approvalGrp = operation.getInspectApprovalGrp();
         } else {
             shouldSendEmail = !StringHelper.isNullorEmpty(operation.getApprovalGroup())
@@ -2314,19 +2314,36 @@ public class ShopFloorService {
             workOrder = woStatusDAO.getWorkOrderStatusRecord(opStep.getWorkOrder(), opStep.getBusinessUnit());
         }
 
+        String actionItemNumberStringList = getActionItemNumberStringList(shopFloorDAO.getActionItemList(
+                opStep.getWorkOrder(),
+                opStep.getOperationCode(),
+                opStep.getStepOrder(),
+                opStep.getStepOrderSub(),
+                opStep.getBusinessUnit()
+        ));
+
         SfeWoOpStepNotificationDTO sfeNotificationDTO = new SfeWoOpStepNotificationDTO();
         PropertyHelper.copyProperties(opStep, sfeNotificationDTO);
         sfeNotificationDTO.setApprovalGroup(approvalGrp);
         sfeNotificationDTO.setPartNumber(workOrder.getPartNumber());
+        sfeNotificationDTO.setActionItemNumberListString(actionItemNumberStringList);
 
-        String recordType = "Work Order + Operation Code";
-        String recordNumber = workOrder.getWorkOrder() + " + " + operation.getOperationCode();
+        String recordType = "Work Order - Operation Code";
+        String recordNumber = workOrder.getWorkOrder() + " - " + operation.getOperationCode();
 
         emailSend = notificationTemplateService.writeEmailRecordForSfeWoOperationSteps(sfeNotificationDTO,
                 approvalGrp, templateDescription, operation.getBusinessUnit(), "OPERATION_CODE",
                 recordType, recordNumber, false);
 
         return emailSend;
+    }
+
+    public String getActionItemNumberStringList(List<ActionItem> actionItemList) {
+        List<Object> actionItemNumberList = null;
+        if (!isNull(actionItemList) && !actionItemList.isEmpty()) {
+            actionItemNumberList = actionItemList.stream().map(ActionItem::getActionItemNumber).collect(Collectors.toList());
+        }
+        return utilService.getCommaSeparatedStringFromObjectList(actionItemNumberList);
     }
 
     public SFEClockDTO getClockState ( SFEClockRequestDTO req ) {

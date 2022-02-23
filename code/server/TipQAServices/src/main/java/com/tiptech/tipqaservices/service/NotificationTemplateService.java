@@ -1,4 +1,4 @@
-// LINT_TAG 49AEF661C7D594ED6FFFE85CCB57347AA0A14870250DD019D8B4E75299E90336
+// LINT_TAG 4E0620C4EECAE2FE5EC305FF35AF240A94E1EFD79DC4A33E4923FDA4D9F96AE0
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -5731,6 +5731,9 @@ public class NotificationTemplateService {
         }
         if (!isNullorEmpty(sfeNotificationDTO.getActionItemText())) {
             text = text.replace(generateKeyForFields(forSubject, "Action Item Text"), sanitizeString(sfeNotificationDTO.getApprovalGroup()));
+        }
+        if (!isNullorEmpty(sfeNotificationDTO.getActionItemNumberListString())) {
+            text = text.replace(generateKeyForFields(forSubject, "Action Item #"), String.valueOf(sfeNotificationDTO.getActionItemNumberListString()));
         }
 
         return text;

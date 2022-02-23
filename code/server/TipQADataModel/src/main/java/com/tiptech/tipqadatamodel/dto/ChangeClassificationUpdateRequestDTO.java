@@ -1,4 +1,4 @@
-// LINT_TAG E6D3ACECC250B1EDE8E275711C393C010831A3479E73865812F4424E08E9633B
+// LINT_TAG 944A05D13EF641B1DEF075129444E3698515CF63596A8B788B61DB84A30D0294
 
 package com.tiptech.tipqadatamodel.dto;
 
@@ -7,6 +7,7 @@ import com.tiptech.tipqadatamodel.domain.CmChangeClassification;
 public class ChangeClassificationUpdateRequestDTO extends BaseRequestDTO{
     private CmChangeClassification changeClassificationRecord;
     private boolean isNew;
+    private boolean isReactivating;
 
     public CmChangeClassification getChangeClassificationRecord() {
         return changeClassificationRecord;
@@ -23,4 +24,8 @@ public class ChangeClassificationUpdateRequestDTO extends BaseRequestDTO{
     public void setIsNew(boolean isNew) {
         this.isNew = isNew;
     }
+
+    public boolean isIsReactivating() { return isReactivating;}
+
+    public void setIsReactivating(boolean reactivating) { isReactivating = reactivating;}
 }

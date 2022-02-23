@@ -1,10 +1,8 @@
-// LINT_TAG 45342E1A684F10AA2D79359CF5BF4BA95F7721F9DA53F66F47B3BAC5BBF757EC
+// LINT_TAG 34EAFF321E8297381D5053A1BB3AD1F9CF14F94D129A102E0D87C202E9D6A323
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GPlanningApprovalType;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.GPlanningApprovalTypeListRequestDTO;
-import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.hibernate.Session;
 import org.hibernate.query.NativeQuery;
@@ -99,7 +97,7 @@ public class GPlanningApprovalTypeDAO extends BaseDAO {
             type.setgPlanningApprovalTypePk(item[0] != null ? ((BigDecimal) item[0]).longValue() : null);
             type.setPlanningApprovalType((String)item[1]);
             type.setPlanningApprovalDesc((String)item[2]);
-            type.setrStatus((String)item[3]);
+            type.setRStatus((String)item[3]);
             type.setBusinessUnit((String)item[4]);
             type.setWhoModified((String)item[5]);
             type.setDateModified(item[6] != null ? (Date)item[6] : null);
@@ -133,24 +131,10 @@ public class GPlanningApprovalTypeDAO extends BaseDAO {
         return response;
     }
 
-    public BaseDTO deleteOrReactivatePlannApprType(long plannApprPk) {
-        BaseDTO response = new BaseDTO();
-        Session session = sessionFactory.getCurrentSession();
+    public GPlanningApprovalType getGPlanningApprovalType(long plannApprPk){
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "gPlanningApprovalTypePk", plannApprPk));
-        GPlanningApprovalType type = querySingle(GPlanningApprovalType.class, conditions);
-        if (type != null) {
-            GPlanningApprovalType record = type;
-            if ("A".equals(record.getrStatus())) {
-                record.setrStatus("I");
-            } else {
-                record.setrStatus("A");
-            }
-            session.update(record);
-        } else {
-            response.setMessage("PLANNING_APPROVAL_TYPE_NOT_FOUND");
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
+        GPlanningApprovalType response = querySingle(GPlanningApprovalType.class, conditions);
         return response;
     }
 }

@@ -1,8 +1,9 @@
-// LINT_TAG 2137458A5E25E4AF52DCA5E2DCC4712697AFF6CE35BF7BCD6DE4610288EA8459
+// LINT_TAG B807C2C237EB26CCDF446A59B637BD0EF560FE0A0FDD15BE04764C367C5A72F7
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
@@ -25,7 +26,8 @@ public class AmObjComments  extends DomainBase {
      @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateModified;
      private String businessUnit;
-     private String rStatus;
+     @JsonProperty("rStatus")
+     private String RStatus;
 
     public AmObjComments() {
     }
@@ -35,7 +37,7 @@ public class AmObjComments  extends DomainBase {
         this.amObjCommentsPk = amObjCommentsPk;
         this.uniquesn = uniquesn;
         this.businessUnit = businessUnit;
-        this.rStatus = rStatus;
+        this.RStatus = rStatus;
     }
     public AmObjComments(long amObjCommentsPk, long uniquesn, String shortDesc, Long objCommentMtsn, String whoModified, Date dateModified, String businessUnit, String rStatus) {
        this.amObjCommentsPk = amObjCommentsPk;
@@ -45,7 +47,7 @@ public class AmObjComments  extends DomainBase {
        this.whoModified = whoModified;
        this.dateModified = dateModified;
        this.businessUnit = businessUnit;
-       this.rStatus = rStatus;
+       this.RStatus = rStatus;
     }
    
     public long getAmObjCommentsPk() {
@@ -97,12 +99,12 @@ public class AmObjComments  extends DomainBase {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
-    public String getrStatus() {
-        return this.rStatus;
+    public String getRStatus() {
+        return this.RStatus;
     }
     
-    public void setrStatus(String RStatus) {
-        this.rStatus = RStatus;
+    public void setRStatus(String RStatus) {
+        this.RStatus = RStatus;
     }
 
 

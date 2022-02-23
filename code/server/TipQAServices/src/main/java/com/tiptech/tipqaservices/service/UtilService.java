@@ -1,4 +1,4 @@
-// LINT_TAG AF8A0DBF3BDFFC2644AD1FCD3083B50119A87EBEDEF7A8B8B26A05E6E3901A1A
+// LINT_TAG EBC8AD71BF6C15016A8A4C9A39C13CA91BA41C88F024935A832476697C7D7E24
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -440,6 +440,19 @@ public class UtilService {
 
     public boolean isSupplierRestricted() {
         return !isNull(userInfo.getSuppliers()) && userInfo.getSuppliers().size() > 0;
+    }
+
+    public String getCommaSeparatedStringFromObjectList(List <Object> objList) {
+        String result = "";
+        if (!isNull(objList) && !objList.isEmpty()) {
+            for(Object obj: objList) {
+                if (result.length() > 0) {
+                    result = result.concat(", ");
+                }
+                result = result.concat(obj.toString());
+            }
+        }
+        return result;
     }
 
 }

@@ -1,4 +1,4 @@
-// LINT_TAG DF5E1BD6142A430FFF72E2102737038C470366CB926FA862B84E7B92464D0799
+// LINT_TAG D4A25FE16CCE5C61956E83524F5342938F7A13267619A6DE9CE3AF56AEA176CA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -126,6 +126,7 @@ import com.tiptech.tipqadatamodel.dto.validationAssignToDataResponseDTO;
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.ProgramAccess;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
@@ -344,6 +345,9 @@ public class DMDocumentService {
 
     @Autowired
     private ApprovalGroupService approvalGroupService;
+
+    @Autowired
+    private ProgramAccess programAccess;
         
 //    @Autowired
 //    private GDepartmentToAprovalsDAO gDepartmentToAprovalsDAO;
@@ -376,7 +380,8 @@ public class DMDocumentService {
             businessUnitList = req.getBusinessUnits();
             limitedTypes = true;
         }
-        List<DmDocumentResultDTO> dmRecordsWithPartNumbers = dmDocumentDAO.getDmDocumentQueryList( req, businessUnitList, dmTypes, dmPwAdmin, limitedTypes);
+        String programCodeAllowDenySql = programAccess.createProgramAllowDenySQL("d.PROGRAM_CODE", userInfo.getLoginId(), userInfo.getBusinessUnit());
+        List<DmDocumentResultDTO> dmRecordsWithPartNumbers = dmDocumentDAO.getDmDocumentQueryList( req, businessUnitList, dmTypes, dmPwAdmin, limitedTypes,programCodeAllowDenySql);
 
         List<ExportItemDTO<DmDocumentResultDTO>> expItems = new ArrayList<>();
         Map<Pair<Long,String>, Integer> dmsnCnt = new HashMap<>();
@@ -1566,6 +1571,12 @@ public class DMDocumentService {
              fails.add(new ValidationResponse("project", validation.getText(), null));
          }
 
+        validation = ValidationType.fromString(dmType.getDmTypeExt().getProgramValidate());
+        resultPair = validationService.validateProgram(req.getProgramCode(), req.getBusinessUnit(), validation, "F", null,null,null);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.add(new ValidationResponse("programCode", validation.getText(), null));
+        }
+
          validation = ValidationType.fromString(dmType.getContractValidate());
         resultPair = validationService.validateContract(req.getContract(), req.getBusinessUnit(), businessUnits,
                 validation);
@@ -1735,8 +1746,8 @@ public class DMDocumentService {
     public DmDocumentNextStatusResponseDTO saveOrUpdateDmAppr(DmApprRequestDTO req) throws Exception, Throwable {
         DmDocumentNextStatusResponseDTO response = new DmDocumentNextStatusResponseDTO();
         Date currentDateTime = dateUtils.getCurrentUTCDate();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        List<DmAppr> dmApprList = dmApprDAO.getDmAppr( businessUnits,req.getDmsn());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<DmAppr> dmApprList = dmApprDAO.getDmAppr(Arrays.asList(req.getBusinessUnit()), req.getDmsn());
         boolean isUpdate = false;
         DmAppr dmApprovalRow = null;
         String validation = updateApprovalValidate(req);
@@ -1806,7 +1817,7 @@ public class DMDocumentService {
                 break;
         }
 
-        dmApprList = dmApprDAO.getDmAppr( businessUnits,req.getDmsn());
+        dmApprList = dmApprDAO.getDmAppr(Arrays.asList(req.getBusinessUnit()), req.getDmsn());
 
         if(isUpdate){
             DmDocument dmRecord = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn());
@@ -1887,7 +1898,7 @@ public class DMDocumentService {
       
      public DmDocumentNextStatusResponseDTO documentProcessToNextStatus(DmDocumentRequestDTO req) throws Throwable {
         DmDocumentNextStatusResponseDTO response = new DmDocumentNextStatusResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
          
         DmDocument dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn());
         DmType dmType = dmDocumentDAO.getDmType(dmDocument.getDmTypeCode(), businessUnits);
@@ -1963,7 +1974,7 @@ public class DMDocumentService {
 
                     for(DmAppr tempGrp : approvalList){
                         DmAppr existAppr = dmApprDAO.getDmAppr(tempGrp.getDmsn(), tempGrp.getPresp(),
-                                tempGrp.getDocRev(), businessUnits);
+                                tempGrp.getDocRev(), Arrays.asList(tempGrp.getBusinessUnit()));
                         if(isNull(existAppr)){
                            dmApprDAO.saveOrUpdate(tempGrp);
                            if(isParallelEmailAllowed(dmType) && sendEmailAllowed) { // skipping sending email for first record since code already existed to send email to the first record
@@ -1975,7 +1986,7 @@ public class DMDocumentService {
                         }
                           
                     }
-                    List<DmAppr> approvalResponse = dmApprDAO.getDmAppr(businessUnits, dmDocument.getDmsn());
+                    List<DmAppr> approvalResponse = dmApprDAO.getDmAppr(Arrays.asList(dmDocument.getBusinessUnit()), dmDocument.getDmsn());
                     if(!approvalList.get(0).getPresp().equals(approvalList.get(0).getPresp().toUpperCase())) {//Not approval group
                         dmDocument.setWhoResp(approvalResponse.get(0).getPresp());
                     }
@@ -2412,7 +2423,7 @@ public class DMDocumentService {
      
     public List<DmAppr> getDmWaApprovalList(String typeCode, long dmsn, String docRev, String businessUnit,
                                             String deptNumber) {
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
         DmDocument dmDocument = dmDocumentDAO.getDmDocument(businessUnit, dmsn);
         
         Comparator<Pair<DmAppr, Integer>> comparator = new Comparator<Pair<DmAppr, Integer>>() {
@@ -2769,6 +2780,10 @@ public class DMDocumentService {
                 userInfo.getBusinessUnit(), true);
         qOptions.getCriteria().add(cond);
 
+        String programCodeAllowDenySql = programAccess.createProgramAllowDenySQL("DM_DOCUMENT.PROGRAM_CODE", userInfo.getLoginId(), userInfo.getBusinessUnit());
+        if (!isNullorEmpty(programCodeAllowDenySql)) {
+            qOptions.getCriteria().add(programCodeAllowDenySql);
+        }
         if("F".equals(dmPwAdmin.getAlwObsoleteDocPrint())) {
             qOptions.getCriteria().add("AND DM_DOCUMENT.DM_STATUS NOT IN ( 'OBS', 'VD' )");
         }

@@ -1,10 +1,11 @@
-// LINT_TAG A1EFA728D2E7F386A3D3BD16753477ED52879D71D4F2ABD2DA3076873EC5676B
+// LINT_TAG D4C0040DBFA7B1D732C624FA6FAE01465280BBA5E525C870F3B07DEC6A69A459
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqaservices.dto;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.tiptech.tipqadatamodel.util.EnumTypes.STATUS_CODE_TYPE;
 
 public class CodeRequestDTO {
@@ -14,7 +15,8 @@ public class CodeRequestDTO {
     private String allowQueryLbuCodeMaint;
     private String code;
     private String codeDesc;
-    private String rStatus;
+    @JsonProperty("RStatus")
+    private String RStatus;
     private String appliesToSupplier;
     private String appliesToPart;
     private String appliesToCommodity;
@@ -61,12 +63,12 @@ public class CodeRequestDTO {
         this.appliesToCommodity = appliesToCommodity;
     }
 
-    public String getrStatus() {
-        return rStatus;
+    public String getRStatus() {
+        return RStatus;
     }
 
-    public void setrStatus(String rStatus) {
-        this.rStatus = rStatus;
+    public void setRStatus(String RStatus) {
+        this.RStatus = RStatus;
     }
 
     public String getCode() {

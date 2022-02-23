@@ -1,4 +1,4 @@
-// LINT_TAG 78F4A18AAF9F36FB7121B7F019777854C2CD945052D52646238F1D1CC1C23756
+// LINT_TAG DA4776AC5D96B84CBE228F8B401CEAD958A14B11CDAC2472EE4E634B027FDA49
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2091,7 +2091,7 @@ public class AuditDAO extends BaseDAO{
             temp.setPfCode((String)item[2]);
             temp.setPfCodeDesc((String)item[3]);
             temp.setPfCodeStatus((String)item[4]);
-            temp.setrStatus((String)item[5]);
+            temp.setRStatus((String)item[5]);
             temp.setDateRevised((Date)item[6]);
             temp.setRevisedBy((String)item[7]);
             response.add(temp);
@@ -2149,7 +2149,7 @@ public class AuditDAO extends BaseDAO{
             temp.setWhoModified((String)item[3]);
             temp.setDateModified((Date)item[4]);
             temp.setBusinessUnit((String)item[5]);
-            temp.setrStatus((String)item[6]);
+            temp.setRStatus((String)item[6]);
             temp.setAmObjCommentsPk(((Number)item[7]).longValue());
             response.add(temp);
         }
