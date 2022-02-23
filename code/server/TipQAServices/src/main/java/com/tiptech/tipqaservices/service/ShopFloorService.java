@@ -1,4 +1,4 @@
-// LINT_TAG 28EFF62CF98C80D79A380B33C69D3AD0CED5E017C38AA7A2A0861A3087F4CC4F
+// LINT_TAG 8B8307C46EF9854900813D6E48991D570D797EF8220CB7A9280DB212A8D213E0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2164,8 +2164,8 @@ public class ShopFloorService {
 
                         // Load information for sending sfe witness/inspection email
                         GWorkOrderOperationSteps opStep = workOrderDAO.getGWorkOrderOperationStep(stepRec.getWorkOrder(), stepRec.getOperationCode(),
-                                String.valueOf(stepRec.getStepOrder()), String.valueOf(stepRec.getStepOrderSub()),stepRec.getBusinessUnit(), "");
-                        writeEmailRecordsForSfeOpSteps(opStep, false, record, null);
+                                String.valueOf(stepRec.getStepOrder()), String.valueOf(stepRec.getStepOrderSub()),stepRec.getBusinessUnit(), "", session);
+                        writeEmailRecordsForSfeOpSteps(opStep, false, record, null, session);
                     }
                     tx.commit();
                     if ( !isSuccessWoSteps ) {
@@ -2284,13 +2284,22 @@ public class ShopFloorService {
                                                                     boolean isOpStepCompleting,
                                                                     GWorkOrders workOrder,
                                                                     GOperation operation) throws Exception {
+        return writeEmailRecordsForSfeOpSteps(opStep, isOpStepCompleting, workOrder, operation, null);
+    }
+
+
+    public Pair<Boolean,Set<String>> writeEmailRecordsForSfeOpSteps(GWorkOrderOperationSteps opStep,
+                                                                    boolean isOpStepCompleting,
+                                                                    GWorkOrders workOrder,
+                                                                    GOperation operation, Session session) throws Exception {
         boolean shouldSendEmail = false;
         String templateDescription;
         String approvalGrp;
         Pair<Boolean,Set<String>> emailSend = new Pair<>(false, new HashSet<>());
 
+        //TODO: This fetch operation method needs to be replaced with operationDao.getOperationByHist() method, for now, we are doing it to bypass the exception
         if (isNull(operation)) {
-            operation = operationDAO.getOperation(opStep.getOperationCode(), Arrays.asList(opStep.getBusinessUnit()));
+            operation = operationDAO.getOperationByPlanNumber(session, opStep.getOperationCode(), 0L, 0L, opStep.getBusinessUnit());
         }
 
         if (isOpStepCompleting) {
@@ -2311,7 +2320,8 @@ public class ShopFloorService {
         }
 
         if (isNull(workOrder)) {
-            workOrder = woStatusDAO.getWorkOrderStatusRecord(opStep.getWorkOrder(), opStep.getBusinessUnit());
+            workOrder = session != null ? woStatusDAO.getWorkOrderStatusRecord(opStep.getWorkOrder(), opStep.getBusinessUnit(), session)
+                : woStatusDAO.getWorkOrderStatusRecord(opStep.getWorkOrder(), opStep.getBusinessUnit());
         }
 
         String actionItemNumberStringList = getActionItemNumberStringList(shopFloorDAO.getActionItemList(

@@ -1,9 +1,11 @@
-// LINT_TAG BE9D3B8BEE38E9640122C1D8F17932186E665E5E5D5755B8C4C1A1B324F08C09
+// LINT_TAG A8A0F5C766DF9EB26C1F357D5679DF0FDCE222873CA95215C89C9595D8FB3723
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.annotation.JsonAlias;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.domain.facade.IpCriteriaIntfc;
@@ -41,7 +43,11 @@ public class IpCriteria extends DomainBase implements IpCriteriaIntfc {
      @JsonDeserialize(using=UTCDateDeserializer.class)
      private Date critDate;
      private String whoModified;
+    @JsonProperty("specMin")
+    @JsonAlias("minimum")
      private BigDecimal specMin;
+    @JsonProperty("specMax")
+    @JsonAlias("maximum")
      private BigDecimal specMax;
      private BigDecimal target;
      private String planCode;

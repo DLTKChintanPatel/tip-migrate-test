@@ -1,4 +1,4 @@
-// LINT_TAG DA4776AC5D96B84CBE228F8B401CEAD958A14B11CDAC2472EE4E634B027FDA49
+// LINT_TAG 88E050EB9B0E4A035A6C078C7294237300938F43C5A833DB00C997A67B142107
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1005,14 +1005,11 @@ public class AuditDAO extends BaseDAO{
         return response;
     }
     
-    public List<AmResult> getSavedCriteriaList(long amSn, List<String> businessUnits){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(AmResult.class);
-        cr.add(Restrictions.eq("amsn", amSn));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        List<AmResult> amResultList = cr.list();
-        return amResultList; 
-        
+    public List<AmResult> getSavedCriteriaList(long amSn, String businessUnit){
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "amsn", amSn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return queryList(AmResult.class, conditions);
     }
     
     public AmResult getAmResult(Session session, long amResultPk) {

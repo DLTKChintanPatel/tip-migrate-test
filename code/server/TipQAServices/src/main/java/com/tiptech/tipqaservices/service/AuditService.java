@@ -1,4 +1,4 @@
-// LINT_TAG FD9A17B0526D28513319EEA1AC063603C3AF6C78D75E7C3DAF3CB825338DAACD
+// LINT_TAG 835456D16D0501DBC0DDAC7ED8136860F6C7117BACDDD07F280E55C53A7FBFDD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -591,6 +591,14 @@ public class AuditService {
                     }
 
                     if(isCompleting){
+                        AmRecord clonedAmRecord = new AmRecord();
+                        BeanUtils.copyProperties(amRecord, clonedAmRecord);
+                        clonedAmRecord.setAuditStatus("W");
+                        if ("T".equals(amType.getSchedDateRelTo())) {
+                            clonedAmRecord.setScheduledDate(dateUtils.getCurrentUTCDate());
+                        }
+                        clonedAmRecord.setAmsn(0);
+                        auditDAO.updateAmRecord(clonedAmRecord, true);
                         updateSmPerAudit(amRecord, amType, amRecord.getSupplier(), amRecord.getSiteCode(), businessUnits);
                     }
 
@@ -1262,8 +1270,8 @@ public class AuditService {
         return response;
     }    
     
-    private List<AmResult> getSavedCriteria(long amsn, List<String> businessUnits){
-        List<AmResult> amResultList = auditDAO.getSavedCriteriaList(amsn, businessUnits);
+    private List<AmResult> getSavedCriteria(long amsn, String businessUnit){
+        List<AmResult> amResultList = auditDAO.getSavedCriteriaList(amsn, businessUnit);
         return amResultList;
     }
     
@@ -1436,10 +1444,10 @@ public class AuditService {
     
     public SavedCriteriaListResponseDTO getCriteria(SavedCriteriaListRequestDTO request) throws Exception{
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        
+
         List<CriteriaDetailsResponseDTO> criteriaList = new ArrayList<>();
-        
-        List<AmResult> amResultList = this.getSavedCriteria(request.getAmSn(), businessUnits);
+
+        List<AmResult> amResultList = this.getSavedCriteria(request.getAmSn(), request.getBusinessUnit());
         for(AmResult amResult : amResultList){
             CriteriaDetailsResponseDTO criteriaDetail = new CriteriaDetailsResponseDTO();
             criteriaDetail.setAmResult(amResult);

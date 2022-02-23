@@ -3773,7 +3773,7 @@ public class InspectionDAO extends BaseDAO {
         query.executeUpdate();
     }
 
-    public List<as9102DTO> getAs9102InitialData(IpFaiReportRequestDTO req, List<String> buList) {
+    public List<as9102DTO> getAs9102InitialData(IpFaiReportRequestDTO req, List<String> buList, boolean controlInspectionsAtMbu) {
         String buTimeZoneId = businessUnitDAO.getBuTimeZone(req.getBusinessUnit());
         StringBuilder sql = new StringBuilder(2048);
         sql.append("select fr.part_number,  \n");
@@ -3808,7 +3808,12 @@ public class InspectionDAO extends BaseDAO {
         sql.append("left join g_item_master prt on prt.part_number = fr.part_number and prt.BUSINESS_UNIT in ( :buList ) \n");
         sql.append("left join ac_ids usr1 on usr1.LOGINID = fr.COMPLETED_BY \n");
         sql.append("left join ac_ids usr2 on usr2.LOGINID = fr.REVIEWED_BY \n");
-        sql.append("where fr.business_unit = :busUnit \n");
+        sql.append("where fr.business_unit in ( :buList ) \n");
+        
+        if ( controlInspectionsAtMbu ) {
+            sql.append("and prt.business_unit = ( :busUnit ) \n");
+        }
+        
         if (req.getIpsn() != null && req.getIpsn() > 0) {
             sql.append("and fr.ipsn = :ipsn \n");
         }
@@ -3840,7 +3845,9 @@ public class InspectionDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
 
-        query.setParameter( "busUnit", req.getBusinessUnit() );
+        if ( controlInspectionsAtMbu ) {
+            query.setParameter( "busUnit", req.getBusinessUnit() );
+        }
         query.setParameterList( "buList", buList );
         if (req.getIpsn() != null && req.getIpsn() > 0) {
             query.setParameter( "ipsn", req.getIpsn() );
