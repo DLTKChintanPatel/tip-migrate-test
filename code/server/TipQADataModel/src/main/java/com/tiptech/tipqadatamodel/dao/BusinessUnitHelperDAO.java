@@ -1,4 +1,4 @@
-// LINT_TAG CD73853CCD889A1A1688063C9CB63854C3A3361E150B481AA672E00CF1445806
+// LINT_TAG 1E0F2B07A56632E0E5FA2C8C89D4F04F1559031D7F077C028AB27C6CEFD5E0E0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,7 +9,6 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.AcIdsBumAudit;
-import com.tiptech.tipqadatamodel.domain.GAgentOptions;
 import com.tiptech.tipqadatamodel.domain.GAgentServers;
 import com.tiptech.tipqadatamodel.domain.GAgents;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
@@ -37,7 +36,6 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.Date;
-import java.util.List;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
@@ -2163,21 +2161,7 @@ public class BusinessUnitHelperDAO {
         }
         
     }
-    
-    private GAgentOptions getSapOptions(Session session){ //NOPMD
-        StringBuilder sql = new StringBuilder(2048);
-        sql.append(" SELECT * FROM G_AGENT_OPTIONS WHERE AGENT_OPTIONS LIKE :sapOptions \n");          
-        NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameter("sapOptions", "%TSAPOptions%");
-        query.addEntity(GAgentOptions.class);
-        List<GAgentOptions> results = query.list();
-        GAgentOptions result = null;
-        if (results != null && !results.isEmpty()) {
-            result = (GAgentOptions) results.get(0);
-        }
-        return result;
-    }
-    
+
     public void insertDefaultTipQaInboundAgents(Session session, String businessUnit, Long agentServerPk, Connection conn, java.sql.Timestamp creationDate) throws SQLException{
         StringBuilder sb = new StringBuilder(2000);
         
