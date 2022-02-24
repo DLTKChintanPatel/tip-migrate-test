@@ -5,7 +5,7 @@
        date: 02/24/2022
    versions: 10.0.0.17
       issue: TWJ-7591
-       desc: Added SAP outbound agents option for all existing business unit
+       desc: Added SAP interface option for all existing business unit
 */
 
 
@@ -15,14 +15,13 @@ DECLARE
   BusinessUnit varchar2(3 char);
   AgentOptionPk NUMBER(10,0);
   ServiceType VARCHAR2(25 CHAR) := 'SAP';
-  InterfaceType VARCHAR2(25 CHAR) := 'QATOSAP';
-  AgentOption CLOB := '{"TInterfaceAgentOptions.Data":{"OverwriteSettings":[],"ScheduleInterval":"","ScheduleType":"","LogFileSize":1,"AdminLoginId":"","ErrorLoggingName":""}}';
+  InterfaceOption CLOB := '{"TSAPOptions.Data": {}}';
   CURSOR business_unit_cursor is 
-    SELECT DISTINCT BUSINESS_UNIT FROM G_BUSINESS_UNIT;
+    SELECT DISTINCT BUSINESS_UNIT FROM G_AGENT_STATUS_V WHERE SERVICE_TYPE = ServiceType;
 	
 
 BEGIN
-filename := 'o220224b';
+filename := 'o220224c';
   res := update_begin_step(filename, '10.0.0.17');
   if res = 1 then
     Begin
@@ -42,12 +41,12 @@ filename := 'o220224b';
 		
 			BEGIN
 			   
-			  INSERT INTO G_AGENT_OPTIONS (AGENT_OPTIONS, REVISED_BY, DATE_REVISED) VALUES(AgentOption, 'system', sysdate);
+			  INSERT INTO G_AGENT_OPTIONS (AGENT_OPTIONS, REVISED_BY, DATE_REVISED) VALUES(InterfaceOption, 'system', sysdate);
 			
 			  SELECT  MAX(AGENT_OPTIONS_PK) INTO AgentOptionPk FROM G_AGENT_OPTIONS ;
 			
 			  UPDATE G_AGENT_STATUS SET INTERFACE_OPTIONS_PK = AgentOptionPk where
-       				AGENT_PK IN( Select AGENT_PK from G_AGENTS where SERVICE_TYPE = ServiceType and  BUSINESS_UNIT = BusinessUnit and INTERFACE_TYPE = InterfaceType);
+       				AGENT_PK IN( Select AGENT_PK from G_AGENTS where SERVICE_TYPE = ServiceType and  BUSINESS_UNIT = BusinessUnit);
 			  
 			END;
 	   END LOOP; 
@@ -64,3 +63,4 @@ END;
 /
 
 EXIT;
+

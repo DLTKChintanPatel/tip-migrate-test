@@ -5,7 +5,7 @@
        date: 02/24/2022
    versions: 10.0.0.17
       issue: TWJ-7591
-       desc: Added SAP outbound agents option for all existing business unit
+       desc: Added SAP inerface option for all existing business unit
 */
 
 
@@ -13,15 +13,13 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm220224b'
+select @filename = 'm220224c'
 
 
 DECLARE @ServiceType NVARCHAR(25) = 'SAP';
-DECLARE @InterfaceType NVARCHAR(25) = 'QATOSAP';
-DECLARE @AgentOption NVARCHAR(MAX) = 	'{"TInterfaceAgentOptions.Data":{"OverwriteSettings":[],"ScheduleInterval":"","ScheduleType":"","LogFileSize":1,"AdminLoginId":"","ErrorLoggingName":""}}';
+DECLARE @InterfaceOption NVARCHAR(MAX) = '{"TSAPOptions.Data": {}}';
 DECLARE @BusinessUnitCursor CURSOR;
 DECLARE @BusinessUnit NVARCHAR(3);
--- add or remove agent
 
 
 
@@ -39,7 +37,7 @@ Begin
 	-- ----------------------------------------------------------------------
 	
 	SET @BusinessUnitCursor = CURSOR FOR
-	select DISTINCT BUSINESS_UNIT FROM  G_BUSINESS_UNIT  
+	select DISTINCT BUSINESS_UNIT FROM G_AGENT_STATUS_V WHERE SERVICE_TYPE = @ServiceType
 	OPEN @BusinessUnitCursor
 	FETCH NEXT FROM @BusinessUnitCursor INTO @BusinessUnit	
 	WHILE @@FETCH_STATUS = 0
@@ -52,13 +50,13 @@ Begin
 					
 				  --AGENT OPTIONS
 				  INSERT INTO G_AGENT_OPTIONS (AGENT_OPTIONS, REVISED_BY, DATE_REVISED)
-					VALUES(@AgentOption, 'system', getdate());
+					VALUES(@InterfaceOption, 'system', getdate());
 
 				  SELECT  @AGENT_OPTION_PK= MAX(AGENT_OPTIONS_PK) from G_AGENT_OPTIONS
 				  
 				 
 				  UPDATE G_AGENT_STATUS SET INTERFACE_OPTIONS_PK = @AGENT_OPTION_PK where
-       				AGENT_PK IN( Select AGENT_PK from G_AGENTS where SERVICE_TYPE = @ServiceType and  BUSINESS_UNIT = @BusinessUnit and INTERFACE_TYPE = @InterfaceType)
+       				AGENT_PK IN( Select AGENT_PK from G_AGENTS where SERVICE_TYPE = @ServiceType and  BUSINESS_UNIT = @BusinessUnit)
 				  
 				END
 		END
