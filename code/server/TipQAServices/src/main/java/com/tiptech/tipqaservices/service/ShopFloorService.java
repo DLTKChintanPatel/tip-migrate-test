@@ -1,4 +1,4 @@
-// LINT_TAG 25D4F846D2817B51CD6DCBFBC10ED7327F5D952F3C4BC275CC19B72EA32BA33A
+// LINT_TAG EC39918FA7D6C0B1DB5A3E184AFD9C0D05CB0633D2DB491605AED4CC5CEA50BD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2282,7 +2282,7 @@ public class ShopFloorService {
     public Pair<Boolean,Set<String>> writeEmailRecordsForSfeOpSteps(GWorkOrderOperationSteps opStep,
                                                                     boolean isOpStepCompleting,
                                                                     GWorkOrders workOrder) throws Exception {
-        return writeEmailRecordsForSfeOpSteps(opStep, isOpStepCompleting, workOrder, sessionFactory.getCurrentSession());
+        return writeEmailRecordsForSfeOpSteps(opStep, isOpStepCompleting, workOrder, null);
     }
 
 
@@ -2295,13 +2295,18 @@ public class ShopFloorService {
         String approvalGrp;
         GOperation operation;
         Pair<Boolean,Set<String>> emailSend = new Pair<>(false, new HashSet<>());
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(opStep.getBusinessUnit());
+        List<String> businessUnits = session != null ? businessUnitService.getBusinessUnitListWithSession(session, opStep.getBusinessUnit())
+                : businessUnitService.getBusinessUnitList(opStep.getBusinessUnit());
 
         if(opStep.getGOperationHistPk() != null) {
-            operation = operationDAO.getOperationByHist(opStep.getGOperationHistPk(), session);
+            operation = session != null ? operationDAO.getOperationByHist(opStep.getGOperationHistPk(), session)
+                    : operationDAO.getOperationByHist(opStep.getGOperationHistPk());
         } else {
-            operation = operationDAO.getOperationCodeForStep(opStep.getOperationCode(), businessUnits,
-                    opStep.getPlanNumber(), opStep.getPlanRevision(), opStep.getOpcodeRevision(), session);
+            operation = session != null ?
+                    operationDAO.getOperationCodeForStep(opStep.getOperationCode(), businessUnits, opStep.getPlanNumber(),
+                            opStep.getPlanRevision(), opStep.getOpcodeRevision(), session)
+                    : operationDAO.getOperationCodeForStep(opStep.getOperationCode(), businessUnits, opStep.getPlanNumber(),
+                            opStep.getPlanRevision(), opStep.getOpcodeRevision());
         }
 
         if (isOpStepCompleting) {
@@ -2322,17 +2327,17 @@ public class ShopFloorService {
         }
 
         if (isNull(workOrder)) {
-            workOrder = woStatusDAO.getWorkOrderStatusRecord(opStep.getWorkOrder(), opStep.getBusinessUnit(), session);
+            workOrder = session != null ? woStatusDAO.getWorkOrderStatusRecord(opStep.getWorkOrder(), opStep.getBusinessUnit(), session)
+                    : woStatusDAO.getWorkOrderStatusRecord(opStep.getWorkOrder(), opStep.getBusinessUnit());
         }
 
-        String actionItemNumberStringList = getActionItemNumberStringList(shopFloorDAO.getActionItemList(
-                opStep.getWorkOrder(),
-                opStep.getOperationCode(),
-                opStep.getStepOrder(),
-                opStep.getStepOrderSub(),
-                opStep.getBusinessUnit(),
-                session
-        ));
+        List<ActionItem> actionItemList = session != null ?
+                shopFloorDAO.getActionItemList(opStep.getWorkOrder(),
+                        opStep.getOperationCode(), opStep.getStepOrder(), opStep.getStepOrderSub(), opStep.getBusinessUnit(), session)
+                : shopFloorDAO.getActionItemList(opStep.getWorkOrder(), opStep.getOperationCode(), opStep.getStepOrder(),
+                        opStep.getStepOrderSub(), opStep.getBusinessUnit());
+
+        String actionItemNumberStringList = getActionItemNumberStringList(actionItemList);
 
         SfeWoOpStepNotificationDTO sfeNotificationDTO = new SfeWoOpStepNotificationDTO();
         PropertyHelper.copyProperties(opStep, sfeNotificationDTO);
@@ -2634,10 +2639,10 @@ public class ShopFloorService {
 
                     GWorkOrderOperationSteps nextOpStep = getNextOperationStep(assignStep.getWorkOrder(), assignStep.getBusinessUnit(),
                             assignStep.getRouteRev(), assignStep.getOperationCode(), assignStep.getStepOrder(),
-                            assignStep.getStepOrderSub(), true);
+                            assignStep.getStepOrderSub(), true, session);
 
                     if (!isNull(nextOpStep)) {
-                        writeEmailRecordsForSfeOpSteps(nextOpStep, true, null);
+                        writeEmailRecordsForSfeOpSteps(nextOpStep, true, null, session);
                     }
                 }
             } else {
@@ -2650,7 +2655,7 @@ public class ShopFloorService {
                     }
                     assignStep.setQtyMfg(BigDecimal.valueOf(tmpList.size()));
                     workOrderOperationStepsDAO.saveOrUpdateWOOperationSteps(assignStep, false, session);
-                    writeEmailRecordsForSfeOpSteps(assignStep, false, null);
+                    writeEmailRecordsForSfeOpSteps(assignStep, false, null, session);
                 } else if(assignStep.getQtyMfg() == null || assignStep.getQtyMfg().compareTo(BigDecimal.valueOf(tmpList.size())) != 0) {
                     assignStep.setWhoModifiedStep(userInfo.getLoginId());
                     assignStep.setDateModifiedStep(dateUtils.getCurrentUTCDate());
@@ -4076,9 +4081,17 @@ public class ShopFloorService {
     public GWorkOrderOperationSteps getNextOperationStep(String workOrder, String businessUnit, long routeRev,
                                                          String operationCode, long stepOrder, long stepOrderSub,
                                                          boolean ignoreAltOperationFilter) {
+        return getNextOperationStep(workOrder, businessUnit, routeRev, operationCode, stepOrder, stepOrderSub,
+                ignoreAltOperationFilter, null);
+    }
 
-        List<GWorkOrderOperationSteps> operationList = workOrderDAO.getGWorkOrderOperationSteps(workOrder, businessUnit,
-                routeRev, ignoreAltOperationFilter);
+    public GWorkOrderOperationSteps getNextOperationStep(String workOrder, String businessUnit, long routeRev,
+                                                         String operationCode, long stepOrder, long stepOrderSub,
+                                                         boolean ignoreAltOperationFilter, Session session) {
+
+        List<GWorkOrderOperationSteps> operationList = session != null ?
+                workOrderDAO.getGWorkOrderOperationSteps(session, workOrder, businessUnit, routeRev, ignoreAltOperationFilter)
+                : workOrderDAO.getGWorkOrderOperationSteps(workOrder, businessUnit, routeRev, ignoreAltOperationFilter);
         boolean currentStepFound = false;
         GWorkOrderOperationSteps nextOpStep = null;
 
