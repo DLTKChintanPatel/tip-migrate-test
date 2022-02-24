@@ -1,4 +1,4 @@
-// LINT_TAG 73621B88F9E342ED878058EF4F1EF83F5184D213CE26B842C68FE3E9CBB162BC
+// LINT_TAG DF68471B4450E90BC26166F86E6505CA231AB0B83600947A937B32899B1BF507
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11058,6 +11058,10 @@ class DataService {
 
     getActionItemHistory(params) {
         return this.doPut('sf/getActionItemHistory', params);
+    }
+
+    getInactiveDefectCode(params) {
+        return this.doPut('cm/getInactiveDefectCode', params);
     }
 
     static factory($q, $http, restService) {

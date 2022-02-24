@@ -1,4 +1,4 @@
-// LINT_TAG 934D02DA6F0A4BBD390A7A9F53C182868EF3AAFC340011AA6DB3F0B337B608E5
+// LINT_TAG 9FC1A6C6511549454A5BBD87988F3030BA4220407B408DE34C12EF704677A442
 'use strict';
 
 class ncDiscrepancyService {
@@ -343,6 +343,10 @@ class ncDiscrepancyService {
 
     getStandardDispositionList(params) {
         return this.dataService.getStandardDispositionList( params ).then( result => result.data );
+    }
+
+    getInactiveDefectCode(request) {
+        return this.dataService.getInactiveDefectCode(request).then(result => result.data);
     }
 
     static factory(dataService) {

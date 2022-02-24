@@ -1,4 +1,4 @@
-// LINT_TAG 7854E61EEC302D6EB50789ACD1A73B22B9AEDB63C8ABBB8C99FCF5EB01FBC688
+// LINT_TAG 1AED55F20538DB83C3BD493899095C44C908B1CC445EFC3B1587DDF9DAB0ADB4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -873,127 +873,115 @@ class ncDiscrepancyController extends NonconformanceController {
 
     loadDefectCodes () {
         let ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
+        let promise = null;
+        this.inactiveDefectCode = null;
         if ( ncType ) {
             if ( ncType.useDefectLocRel == "T" ) {
-                this.loadDefectCodeBasedOnDefLocation();
+                promise = this.loadDefectCodeBasedOnDefLocation();
             } else if ( ncType.useProcessToDefect == "T" ) {
-                this.loadDefectCodeBasedOnProc();
+                promise = this.loadDefectCodeBasedOnProc();
             } else if ( ncType.useDefToTypeRel == "T" ) {
-                this.loadDefectCodeBasedOnNcType();
+                promise = this.loadDefectCodeBasedOnNcType();
             } else if ( ncType.useFactoryToDef == "T") {
-                this.loadDefectCodeBasedOnFactoryCode();
+                promise = this.loadDefectCodeBasedOnFactoryCode();
+            } else {
+                promise = Promise.resolve();
             }
         }
+        return promise.then(() => this.updateDefectCodeIfInactive());
     }
 
     loadDefectCodeBasedOnFactoryCode() {
         let ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
-        if (ncType) {
-            if (ncType.useFactoryToDef == "T" && this.ncRecord.ncFactoryCode) {
-                let req = {
-                    "businessUnit": this.userData.businessUnit,
-                    "factoryCode":  this.ncRecord.ncFactoryCode
-                };
-                this.dataService.getDefectCodeBasedOnFactoryForNc(req)
-                    .then(data => {
-                        if (data.data.message) {
-                            this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                                this.doFocus();
-                            });
-                        } else if (data.data.defectCodeList && data.data.defectCodeList.length > 0) {
-                            this.ncData.ncDefectCodes = data.data.defectCodeList;
-                            this.ncLineItem.ncDefectCodes = this.ncData.ncDefectCodes;
-                            if (this.ncLineItem && this.ncLineItem.ncDefectCodes) {
-                                this.ncLineItem.ncDefectCodes.sort((a, b) => (a.defectCode > b.defectCode) ? 1 : -1);
-                            }
-                        }
-                    });
-            }
+        if (ncType && ncType.useFactoryToDef == "T" && this.ncRecord.ncFactoryCode) {
+            let req = {
+                "businessUnit": this.userData.businessUnit,
+                "factoryCode":  this.ncRecord.ncFactoryCode
+            };
+            return this.dataService.getDefectCodeBasedOnFactoryForNc(req)
+                .then(data => {
+                    if (data.data.message) {
+                        this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                            this.doFocus();
+                        });
+                    } else if (data.data.defectCodeList && data.data.defectCodeList.length > 0) {
+                        this.ncData.ncDefectCodes = data.data.defectCodeList;
+                        this.prepateDefectCodes();
+                    }
+                });
+        } else {
+            return Promise.resolve();
         }
     }
 
     loadDefectCodeBasedOnDefLocation () {
         let ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
-        if ( ncType ) {
-            if ( ncType.useDefectLocRel == "T" && this.ncLineItem.defectLocation ) {
-                let req = {
-                    "defectLocation": this.ncLineItem.defectLocation,
-                    "businessUnit":   this.userData.businessUnit
-                };
-                this.ncDiscrepancyService.getDefectCodeBasedOnDefLocationForNc( req )
-                    .then( data =>{
-                        if ( data.message ) {
-                            this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
-                                this.doFocus();
-                            });
-                        } else {
-                            this.ncData.ncDefectCodes = data.defectCodeList;
-                            this.ncLineItem.ncDefectCodes = this.ncData.ncDefectCodes;
-                            if (this.ncLineItem && this.ncLineItem.ncDefectCodes) {
-                                this.ncLineItem.ncDefectCodes.sort((a, b) => (a.defectCode > b.defectCode) ? 1 : -1);
-                            }
-                            // this.dataModified();
-                        }
-                    } );
-            } else {
-                // this.dataModified();
-            }
+        if (ncType && ncType.useDefectLocRel == "T" && this.ncLineItem.defectLocation ) {
+            let req = {
+                "defectLocation": this.ncLineItem.defectLocation,
+                "businessUnit":   this.userData.businessUnit
+            };
+            return this.ncDiscrepancyService.getDefectCodeBasedOnDefLocationForNc( req )
+                .then( data =>{
+                    if ( data.message ) {
+                        this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                            this.doFocus();
+                        });
+                    } else {
+                        this.ncData.ncDefectCodes = data.defectCodeList;
+                        this.prepateDefectCodes();
+                    }
+                } );
+        } else {
+            return Promise.resolve();
         }
     }
 
     loadDefectCodeBasedOnProc () {
         let ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
-        if ( ncType ) {
-            if ( ncType.useProcessToDefect == "T" && this.ncLineItem.processCode ) {
-                let req = {
-                    "processCode":  this.ncLineItem.processCode,
-                    "businessUnit": this.userData.businessUnit
-                };
-                this.ncDiscrepancyService.getDefectCodesBasedOnProcCodeForNc( req )
-                    .then( data =>{
-                        if ( data.message ) {
-                            this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
-                                this.doFocus();
-                            });
-                        } else {
-                            this.ncData.ncDefectCodes = data.defectCodeList;
-                            this.ncLineItem.ncDefectCodes = this.ncData.ncDefectCodes;
-                            if (this.ncLineItem && this.ncLineItem.ncDefectCodes) {
-                                this.ncLineItem.ncDefectCodes.sort((a, b) => (a.defectCode > b.defectCode) ? 1 : -1);
-                            }
-                        }
-                    } );
-            }
-            // this.dataModified();
+        if ( ncType && ncType.useProcessToDefect == "T" && this.ncLineItem.processCode ) {
+            let req = {
+                "processCode":  this.ncLineItem.processCode,
+                "businessUnit": this.userData.businessUnit
+            };
+            return this.ncDiscrepancyService.getDefectCodesBasedOnProcCodeForNc( req )
+                .then( data =>{
+                    if ( data.message ) {
+                        this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                            this.doFocus();
+                        });
+                    } else {
+                        this.ncData.ncDefectCodes = data.defectCodeList;
+                        this.prepateDefectCodes();
+                    }
+                } );
+        } else {
+            return Promise.resolve();
         }
     }
 
     loadDefectCodeBasedOnNcType() {
         let ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
-        if ( ncType ) {
-            if ( ncType.useDefToTypeRel == "T" ) {
-                let req = {
-                    "loginid":      this.userData.loginId,
-                    "typeCode":     this.ncType.typeCode,
-                    "businessUnit": this.userData.businessUnit,
-                    "useRerlation": ncType.useDefToTypeRel
-                };
-                this.dataService.getDefectCodeBasedOnType( req ).then(result => result.data)
-                    .then( data =>{
-                        if ( data.message ) {
-                            this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
-                                this.doFocus();
-                            });
-                        } else {
-                            this.ncData.ncDefectCodes = data.defectCodeList;
-                            this.ncLineItem.ncDefectCodes = this.ncData.ncDefectCodes;
-                            if (this.ncLineItem && this.ncLineItem.ncDefectCodes) {
-                                this.ncLineItem.ncDefectCodes.sort((a, b) => (a.defectCode > b.defectCode) ? 1 : -1);
-                            }
-                        }
-                    } );
-            }
-            // this.dataModified();
+        if ( ncType && ncType.useDefToTypeRel == "T" ) {
+            let req = {
+                "loginid":      this.userData.loginId,
+                "typeCode":     this.ncType.typeCode,
+                "businessUnit": this.userData.businessUnit,
+                "useRerlation": ncType.useDefToTypeRel
+            };
+            return this.dataService.getDefectCodeBasedOnType( req ).then(result => result.data)
+                .then( data =>{
+                    if ( data.message ) {
+                        this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                            this.doFocus();
+                        });
+                    } else {
+                        this.ncData.ncDefectCodes = data.defectCodeList;
+                        this.prepateDefectCodes();
+                    }
+                } );
+        } else {
+            return Promise.resolve();
         }
     }
 
@@ -1042,8 +1030,7 @@ class ncDiscrepancyController extends NonconformanceController {
         if ( !super.objectIsEmpty( this.ncLineItem ) ) {
             this.ncLineItem.ncDefectCodes = [];
             if ( this.ncData.ncDefectCodes ) {
-                this.ncLineItem.ncDefectCodes = this.ncData.ncDefectCodes;
-                this.ncLineItem.ncDefectCodes.sort((a, b) => (a.defectCode > b.defectCode) ? 1 : -1);
+                this.prepateDefectCodes();
             }
             this.ncLineItem.ncProcessCodes = [];
             if ( this.ncData.processCodes ) {
@@ -1774,7 +1761,7 @@ class ncDiscrepancyController extends NonconformanceController {
         return deferred.promise;
     }
 
-    saveData ( cleanup, doValidateBOM = true ) {
+    saveData ( cleanup, doValidateBOM = true, notUpdateViews ) {
         var deferred = this.$q.defer();
         let self = this;
 
@@ -1866,7 +1853,9 @@ class ncDiscrepancyController extends NonconformanceController {
                                     self.dataLoading = true;
                                     this.textLoadedSet.clear();
                                     this.investTextLoadedSet.clear();
-                                    self.updateViews();
+                                    if (!notUpdateViews) {
+                                        self.updateViews();
+                                    }
                                     setTimeout(function () {
                                         self.dataLoading = false;
                                     }, 250);
@@ -2246,7 +2235,7 @@ class ncDiscrepancyController extends NonconformanceController {
         } else {
             // this.saveDataWhenNavigateLatters().then(data => {
             //this.validateNclinesData( () => {
-            this.saveData().then( () => {
+            this.saveData(null, true, true).then( () => {
                 this.ncLineItem = this.getNCLine( index );
                 this.domain.currentSelectedLetter = this.ncLineItem.ncLetter;
                 this.domain.currentSelectedLine = "";
@@ -2575,13 +2564,14 @@ class ncDiscrepancyController extends NonconformanceController {
         // this.formatDate();
         this.enableDisableTaskPlanButton();
         this.populateCodes();
-        this.loadDefectCodes();
+        let defectPromise = this.loadDefectCodes();
+
         this.discrepancyAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrp;
         this.investigationAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrpInvestigation;
-        let promise1 = this.loadMemosForLine( this.scope.currentNumber );
-        promise1.then( () => {
+        let memoPromise = this.loadMemosForLine( this.scope.currentNumber );
+        Promise.all([ defectPromise, memoPromise ]).then(() => {
             this.assignViewDataSources( this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.popupView );
-        } );
+        });
     }
 
     updateMemosTextForLetter () {
@@ -5091,6 +5081,41 @@ class ncDiscrepancyController extends NonconformanceController {
             this.domain.updateConfigFromModalPromise.resolve([]);
         }
         return this.domain.updateConfigFromModalPromise.promise;
+    }
+
+    prepateDefectCodes() {
+        if (this.ncData && this.ncData.ncDefectCodes) {
+            this.ncLineItem.ncDefectCodes = this.ncData.ncDefectCodes;
+            this.ncLineItem.ncDefectCodes.forEach(code => code.disabled = false);
+            this.ncLineItem.ncDefectCodes.sort((a, b) => (a.defectCode > b.defectCode) ? 1 : -1);
+        }
+    }
+
+    updateDefectCodeIfInactive() {
+        if (this.lineItemDefectCodeNotInDropdown()) {
+            let params = {
+                "defectCode":   this.ncLineItem.defectCode,
+                "businessUnit": this.ncLineItem.businessUnit,
+                "rStatus":      "I"
+            };
+            return this.ncDiscrepancyService.getInactiveDefectCode(params)
+                .then(data => {
+                    if (data.message) {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else if (data.defectRecord) {
+                        this.inactiveDefectCode = data.defectRecord;
+                        this.inactiveDefectCode.disabled = true;
+                        this.ncLineItem.ncDefectCodes.push(this.inactiveDefectCode);
+                    }
+                });
+        } else {
+            return Promise.resolve();
+        }
+    }
+
+    lineItemDefectCodeNotInDropdown() {
+        return this.ncLineItem.defectCode &&
+            this.ncLineItem.ncDefectCodes.findIndex(code => code.defectCode == this.ncLineItem.defectCode) == -1;
     }
 }
 
