@@ -1,4 +1,4 @@
-// LINT_TAG F8C540D7F810A1E806B18E4B59FC0F96920E22D2F72FDCA500FBD7713EF094E1
+// LINT_TAG 7016013489F61CA149DD05DBB35A3053ECE5009A8EBC014FC6766D4E816378C7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -335,6 +335,7 @@ import com.tiptech.tipqadatamodel.dto.CriteriaStatusListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaStatusListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaStatusUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaStatusUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DefectCodeFindFormRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DefectCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DefectLocationListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DefectLocationListResponseDTO;
@@ -8990,6 +8991,15 @@ public class CommonCodeMaintService {
     public GetEventSegmentRelPartsResponseDTO getEventSegmentRelParts(GetEventSegmentRelPartsRequestDTO req) {
         GetEventSegmentRelPartsResponseDTO response = new GetEventSegmentRelPartsResponseDTO();
         response.setItemMasterList(snEventDAO.getEventSegmentRelParts(req.getBusinessUnit(), req.getElementId()));
+        return response;
+    }
+
+    public DefectCodeUpdateResponseDTO getInactiveDefectCode(DefectCodeFindFormRequestDTO request) {
+        DefectCodeUpdateResponseDTO response = new DefectCodeUpdateResponseDTO();
+        //Same business units is used as
+        List <String> businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+        List <GDefectCodes> defectCodes = defectCodesDAO.getDefectCodesList(request, businessUnits);
+        response.setDefectRecord(!isNull(defectCodes) && !defectCodes.isEmpty() ? defectCodes.get(0) : null);
         return response;
     }
 }
