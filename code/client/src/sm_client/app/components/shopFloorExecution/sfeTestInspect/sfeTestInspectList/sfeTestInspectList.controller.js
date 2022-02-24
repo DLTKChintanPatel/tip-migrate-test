@@ -1,4 +1,4 @@
-// LINT_TAG 2BDD8C2C7E7D694BEED2C86712BA40FCFE5934E2EE577F3514ED2DDE4C7B21DE
+// LINT_TAG DFC96BCC0203AA205A30E3C3DC74F7F1854100C4BC1240510FF7DB91DE1A0BA6
 'use strict';
 import $log from 'hlog';
 import SfeTestInspectController from '../sfetestinspect.controller';
@@ -297,7 +297,8 @@ class SfeTestInspectListController extends SfeTestInspectController {
                 "businessUnit":    this.userData.businessUnit,
                 "routeRev":        this.domain.step.routeRev ? this.domain.step.routeRev : 0,
                 "mfgQty":          null,
-                "partNumber":      this.domain.woInfo.partNumber
+                "partNumber":      this.domain.woInfo.partNumber,
+                "operationCode":   operationCode
             };
             let params = {
                 "sfeClock":       sfeClock,
