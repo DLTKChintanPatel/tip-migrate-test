@@ -1,4 +1,4 @@
-// LINT_TAG 111DB6423428B3088966727A18307EFF2E2B5107795854606169576FCCBC44F6
+// LINT_TAG F9991CBFE7FD680BBA214BC22EF336B023933C55C0264E99FCC4AC6DE524F354
 
 package com.tiptech.tipqaservices.dto;
 
@@ -13,6 +13,7 @@ public class SaveOrUpdateDmTaskCodeRequestDTO extends BaseRequestDTO{
     
     private boolean isNew;
     private boolean isDeleting;
+    private boolean isReactivating;
 
     public GTaskCode getGTaskCode() {
         return gTaskCode;
@@ -53,5 +54,9 @@ public class SaveOrUpdateDmTaskCodeRequestDTO extends BaseRequestDTO{
     public void setIsDeleting(boolean isDeleting) {
         this.isDeleting = isDeleting;
     }
+
+    public boolean isIsReactivating() { return isReactivating;}
+
+    public void setIsReactivating(boolean reactivating) { isReactivating = reactivating;}
 
 }

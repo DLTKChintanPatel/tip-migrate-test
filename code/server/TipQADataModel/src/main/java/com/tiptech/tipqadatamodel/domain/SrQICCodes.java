@@ -1,4 +1,4 @@
-// LINT_TAG FF17F47FF6F9CEFD4A8B8AD53C4A9DF74219E43AC59B970BFFA0DCC2085536DC
+// LINT_TAG CD44330BBDB12CCAC1B4A156F360C4AC0AF714BEB54ECE226F845997C8CAF683
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
@@ -22,7 +23,8 @@ public class SrQICCodes extends DomainBase{
     private String qicCode;
     private String qicDesc;
     private String businessUnit;
-    private String rStatus;
+    @JsonProperty("RStatus")
+    private String RStatus;
     private String revisedBy;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
@@ -36,12 +38,12 @@ public class SrQICCodes extends DomainBase{
         this.businessUnit = businessUnit;
     }
 
-    public SrQICCodes(long qicCodesPk, String qicCode, String qicDesc, String businessUnit, String rStatus, String revisedBy, Date dateRevised) {
+    public SrQICCodes(long qicCodesPk, String qicCode, String qicDesc, String businessUnit, String RStatus, String revisedBy, Date dateRevised) {
         this.qicCodesPk = qicCodesPk;
         this.qicCode = qicCode;
         this.qicDesc = qicDesc;
         this.businessUnit = businessUnit;
-        this.rStatus = rStatus;
+        this.RStatus = RStatus;
         this.revisedBy = revisedBy;
         this.dateRevised = dateRevised;
     }
@@ -78,12 +80,12 @@ public class SrQICCodes extends DomainBase{
         this.businessUnit = businessUnit;
     }
 
-    public String getrStatus() {
-        return rStatus;
+    public String getRStatus() {
+        return RStatus;
     }
 
-    public void setrStatus(String rStatus) {
-        this.rStatus = rStatus;
+    public void setRStatus(String RStatus) {
+        this.RStatus = RStatus;
     }
 
     public String getRevisedBy() {

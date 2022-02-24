@@ -1,4 +1,4 @@
-// LINT_TAG 97CBA42AB55572B16A643B4137E8C4E595ABFC4C453841DA327E485130D458E5
+// LINT_TAG 3FB4E6337460CD7846527C20AF92A96674C9CB912531AD727C44D32E6B1606C8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,8 +8,6 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GtStatus;
 import com.tiptech.tipqadatamodel.dto.AssetStatusRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.util.ArrayList;
-import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -19,6 +17,9 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -97,15 +98,6 @@ public class GtStatusDAO extends BaseDAO {
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("RStatus", rstatus));
         GtStatus response = (GtStatus) cr.uniqueResult();
-        return response;
-    }
-    
-    public List<GtStatus> duplicateAssetStatus(String gtStatusCode, List<String> businessUnits) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtStatus.class);
-        cr.add(Restrictions.eq("gtStatusCode", gtStatusCode));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        List<GtStatus> response = cr.list();
         return response;
     }
 

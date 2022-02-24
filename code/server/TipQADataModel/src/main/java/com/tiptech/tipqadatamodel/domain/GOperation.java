@@ -1,4 +1,4 @@
-// LINT_TAG B2EF47458FD874E038EF5D8AC4BE967FFD7B00A9F30E415C5DD7519CDA3DAC30
+// LINT_TAG 57F1731CB23A889398A3FFCD6628CB8B99E4F66B2F94860284C322C3CA3A72AB
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -76,12 +76,17 @@ public class GOperation  extends DomainBase {
      private String appliesToTc;
      private String cloneAssociatedSpecInst;
      private String approvalGroup;
+     private String allowEditPieceLevelData;
+     private String witnessEmailTemplt;
+     private String inspectApprovalGrp;
+     private String actionItemEmailTemplt;
+     private String alwProcOpenActionItem;
+
      // Non DB Field
      private String isAttachmentGrpTemplateRevised;
      private String customDataCaptureEnabled;
      private String planningApprovalType;
      private Long GOperationHistPk;
-     private String allowEditPieceLevelData;
 
     public String getAppliesToTc() {
         return appliesToTc;
@@ -691,6 +696,38 @@ public class GOperation  extends DomainBase {
 
     public void setGOperationHistPk(Long GOperationHistPk) {
         this.GOperationHistPk = GOperationHistPk;
+    }
+
+    public String getWitnessEmailTemplt() {
+        return witnessEmailTemplt;
+    }
+
+    public void setWitnessEmailTemplt(String witnessEmailTemplt) {
+        this.witnessEmailTemplt = witnessEmailTemplt;
+    }
+
+    public String getInspectApprovalGrp() {
+        return inspectApprovalGrp;
+    }
+
+    public void setInspectApprovalGrp(String inspectApprovalGrp) {
+        this.inspectApprovalGrp = inspectApprovalGrp;
+    }
+
+    public String getActionItemEmailTemplt() {
+        return actionItemEmailTemplt;
+    }
+
+    public void setActionItemEmailTemplt(String actionItemEmailTemplt) {
+        this.actionItemEmailTemplt = actionItemEmailTemplt;
+    }
+
+    public String getAlwProcOpenActionItem() {
+        return alwProcOpenActionItem;
+    }
+
+    public void setAlwProcOpenActionItem(String alwProcOpenActionItem) {
+        this.alwProcOpenActionItem = alwProcOpenActionItem;
     }
 
     @Override

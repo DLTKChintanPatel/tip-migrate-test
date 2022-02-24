@@ -1,4 +1,4 @@
-// LINT_TAG 24F64E3B182C2F4704065D6FCE163F5C6B015859366E91CCD975C65C9775AB0D
+// LINT_TAG 7C945A06313BEA8F100C6F005B4B236D9CA0B2E05BE4C68AFE5D5E47FB191AB9
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -1519,7 +1519,7 @@ public class InspectionDAO extends BaseDAO {
         
         predicates.add(builder.in(root.get("businessUnit")).value(buList));
         predicates.add(builder.equal(root.get("appliesToIp"), "T"));
-        predicates.add(builder.equal(root.get("rStatus"), "A"));
+        predicates.add(builder.equal(root.get("RStatus"), "A"));
 
         if ( "F".equals( allowIpUseCriteriaStatus ) ) {
             predicates.add(builder.equal(root.get("excludeCriteriaReportsIp"), "F"));

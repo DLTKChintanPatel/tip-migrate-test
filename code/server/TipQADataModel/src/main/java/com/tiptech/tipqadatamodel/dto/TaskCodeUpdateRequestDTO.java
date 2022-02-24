@@ -1,4 +1,4 @@
-// LINT_TAG 52FFB18C52D58E286353767F6E09B6613129A19D5DEBDF054776EF16473E3AC
+// LINT_TAG 111808DC98ED5B444169A305D0A9CFE51A584EC49FEBA5EFB3C56C3284923EEB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +17,7 @@ public class TaskCodeUpdateRequestDTO extends BaseRequestDTO{
     private NcTaskCode taskRecord;
     private String memoText;
     private boolean textUpdated;
+    private boolean isReactivating;
 
     public boolean isIsNew() {
         return isNew;
@@ -49,4 +50,8 @@ public class TaskCodeUpdateRequestDTO extends BaseRequestDTO{
     public void setTextUpdated(boolean textUpdated) {
         this.textUpdated = textUpdated;
     }
+
+    public boolean isIsReactivating() { return isReactivating;}
+
+    public void setIsReactivating(boolean reactivating) { isReactivating = reactivating;}
 }

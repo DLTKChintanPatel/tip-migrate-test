@@ -1,4 +1,4 @@
-// LINT_TAG EA8DC330745EE2F83CD6994CE22684B7F92332819B6F7F1AF14C2C78A0E41365
+// LINT_TAG 44E17DDAB41AC3D19D0ADF46EAB043332E303556AB69220F1283979B7FDE38F7
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -51,6 +51,7 @@ public class GManufacturingPlanAudit extends DomainBase {
     private Long shopFloorHeaderMtsn;
     private long shopFloorHeaderAttachGrp;
     private String shopFloorHeaderEnable;
+    private long routeNumber;
 
     public void setgManufacturingPlanAuditPk(long gManufacturingPlanAuditPk) {
         this.gManufacturingPlanAuditPk = gManufacturingPlanAuditPk;
@@ -298,5 +299,13 @@ public class GManufacturingPlanAudit extends DomainBase {
 
     public void setShopFloorHeaderEnable(String shopFloorHeaderEnable) {
         this.shopFloorHeaderEnable = shopFloorHeaderEnable;
+    }
+
+    public long getRouteNumber() {
+        return routeNumber;
+    }
+
+    public void setRouteNumber(long routeNumber) {
+        this.routeNumber = routeNumber;
     }
 }

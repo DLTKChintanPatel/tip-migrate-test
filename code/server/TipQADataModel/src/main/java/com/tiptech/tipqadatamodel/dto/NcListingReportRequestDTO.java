@@ -1,4 +1,4 @@
-// LINT_TAG 1CC6D6DEF95E5C3F7420820AF5DE984C5208FC76F67C94019F641C2C5510A674
+// LINT_TAG 96F9F5F8BBD93539D7E7D2BDFED87F04B8845E342207BF7AA0FE1F4B2485CC3D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,8 @@ package com.tiptech.tipqadatamodel.dto;
 
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 /**
  *
@@ -42,6 +44,7 @@ public class NcListingReportRequestDTO {
     private boolean withInactiveTypes;
     private boolean withLineAndDesc;
     private boolean isReportTypePDF;
+    Map<String, Set<String>> supplierSiteCodeMap;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -265,5 +268,13 @@ public class NcListingReportRequestDTO {
 
     public void setIsReportTypePDF(boolean isReportTypePDF) {
         this.isReportTypePDF = isReportTypePDF;
+    }
+
+    public Map<String, Set<String>> getSupplierSiteCodeMap() {
+        return supplierSiteCodeMap;
+    }
+
+    public void setSupplierSiteCodeMap(Map<String, Set<String>> supplierSiteCodeMap) {
+        this.supplierSiteCodeMap = supplierSiteCodeMap;
     }
 }

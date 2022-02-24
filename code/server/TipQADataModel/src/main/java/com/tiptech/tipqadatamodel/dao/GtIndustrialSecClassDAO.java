@@ -1,4 +1,4 @@
-// LINT_TAG 4A80CE69F45EF3801A196EA22B1111E58087270E7C276D6369EC090B87080E7E
+// LINT_TAG 78F4045356706107C9531423179BB1CFD66150636398C21DAC01CF51225A661B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -68,15 +68,6 @@ public class GtIndustrialSecClassDAO {
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("RStatus", rstatus));
         GtIndustrialSecClass response = (GtIndustrialSecClass) cr.uniqueResult();
-        return response;
-    }
-    
-    public List<GtIndustrialSecClass> duplicateIndustrialSecurityClassification(String industrialSecClass,List<String> businessUnits) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtIndustrialSecClass.class);
-        cr.add(Restrictions.eq("industrialSecClass", industrialSecClass));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        List<GtIndustrialSecClass> response = cr.list();
         return response;
     }
 

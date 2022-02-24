@@ -1,7 +1,8 @@
-// LINT_TAG 540BF1571A48593F7B481274B23AFED5C8398D06D1D5CA1C2072EC6EA6F15B28
+// LINT_TAG B6B6523A527C32D3EEA2CC23C81C5410B66111C39E1C8822FA9663C6294A5DC4
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes.MESSAGE_TYPE;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 
 public class BaseDTO {
     String message;
@@ -37,6 +38,10 @@ public class BaseDTO {
          * makes sense for a Response DTO and not for a request DTO.
          */
         return true;
+    }
+    
+    public boolean hasMessage() {
+        return !StringHelper.isNullorEmpty(message);
     }
     
 }

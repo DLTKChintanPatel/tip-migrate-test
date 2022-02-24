@@ -1,4 +1,4 @@
-// LINT_TAG E9F1D21B8F65965A449F69EB598FD690182991629388EB9C87CB0D4A65901D56
+// LINT_TAG 362EBF72869F4B51CC97F9E0E6A504C8D8384CDCEF3E2BC984B91E8A67942DB8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -149,6 +149,10 @@ public class WorkOrderDAO extends BaseDAO {
         return getGWorkOrderOperationSteps(sessionFactory.getCurrentSession(), workOrder, businessUnit, routeRev, false);
     }
 
+    public List<GWorkOrderOperationSteps> getGWorkOrderOperationSteps(String workOrder, String businessUnit, Long routeRev, boolean ignoreAltOperationFilter) {
+        return getGWorkOrderOperationSteps(sessionFactory.getCurrentSession(), workOrder, businessUnit, routeRev, ignoreAltOperationFilter);
+    }
+
     public List<GWorkOrderOperationSteps> getGWorkOrderOperationSteps(Session session, String workOrder, String businessUnit, Long routeRev, boolean ignoreAltOperationFilter) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("select * from G_WORK_ORDER_OPERATION_STEPS op ");
@@ -286,8 +290,13 @@ public class WorkOrderDAO extends BaseDAO {
     }
 
     public GWorkOrderOperationSteps getGWorkOrderOperationStep(String workOrder, String operationCode, String stepOrder, String stepOrderSub, String businessUnit, String masterBusinessUnit) {
-        GWorkOrderOperationSteps response = null;
         Session session = sessionFactory.getCurrentSession();
+        return getGWorkOrderOperationStep(workOrder, operationCode, stepOrder, stepOrderSub, businessUnit, masterBusinessUnit, session);
+    }
+
+
+    public GWorkOrderOperationSteps getGWorkOrderOperationStep(String workOrder, String operationCode, String stepOrder, String stepOrderSub, String businessUnit, String masterBusinessUnit, Session session) {
+        GWorkOrderOperationSteps response = null;
         //Build the query string:
         StringBuilder sql = new StringBuilder(512);
         sql.append("Select WORK_ORDER, \n");
@@ -1746,7 +1755,8 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("G_WORK_ORDERS.CS_INVT_ABBRV, \n");
         sb.append("G_WORK_ORDERS.BLD_PROJ_ABBRV, \n");
         sb.append("G_WORK_ORDERS.APPROVAL_MTSN, \n");
-        sb.append("G_WORK_ORDERS.ATTACH_GRP_APPR \n");
+        sb.append("G_WORK_ORDERS.ATTACH_GRP_APPR, \n");
+        sb.append("G_WORK_ORDERS.ROUTE_NUMBER \n");
         sb.append("FROM G_WORK_ORDERS \n ");
         sb.append("LEFT JOIN G_ITEM_MASTER ON (G_WORK_ORDERS.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER) \n ");
         sb.append("      AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :businessUnitList ) \n ");
@@ -2387,6 +2397,7 @@ public class WorkOrderDAO extends BaseDAO {
             record.setBldProjAbbvr((String) element[78]);
             record.setApprovalMtsn((element[79] != null) ? ((BigDecimal) element[79]).longValue() : null);
             record.setAttachGrpAppr((element[80] != null) ? ((BigDecimal) element[80]).longValue() : null);
+            record.setRouteNumber((element[81] != null) ? ((BigDecimal) element[81]).longValue() : 0);
 			response.add(record);
         }
         return response;
@@ -2408,7 +2419,7 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append(" :serialNumber \n ");
     }
     
-    public List<WorkOrderManufacturingDTO> getWorkOrderManufacturing(String partNumber, String partRevision, String alternate, String mrpRouteRev, List<String> businessUnits) {
+    public List<WorkOrderManufacturingDTO> getWorkOrderManufacturing(String partNumber, String partRevision, String alternate, String mrpRouteRev, long routeNumber, List<String> businessUnits) {
         StringBuilder sb = new StringBuilder(2048);
         Session session = sessionFactory.getCurrentSession();
         sb.append("SELECT  ");
@@ -2429,6 +2440,9 @@ public class WorkOrderDAO extends BaseDAO {
         
         if (!isNullorEmpty(partRevision)) {
             sb.append("      AND G_MANUFACTURING_PLAN.PART_REVISION = :partRevision \n");
+        }
+        if (routeNumber > 0) {
+            sb.append("      AND G_MANUFACTURING_PLAN.ROUTE_NUMBER = :routeNumber \n");
         } 
         if (Strings.isNotBlank(alternate)) {
             sb.append("      AND G_MANUFACTURING_PLAN.ALTERNATE = :alternate \n");
@@ -2471,6 +2485,10 @@ public class WorkOrderDAO extends BaseDAO {
 
         if (Strings.isNotBlank(mrpRouteRev)) {
             query.setParameter("mrpRouteRev", mrpRouteRev);
+        }
+        
+        if(routeNumber > 0) {
+            query.setParameter("routeNumber", routeNumber);
         }
 
         //Execute query and get response:

@@ -1,4 +1,4 @@
-// LINT_TAG 738396681A0C870F7078E81D7FC7E81D13FF505BD3B90CB3FBFAD0C9CA7FDAC8
+// LINT_TAG 67526C53F120FFBC1C79AC7C80FAABE9A876E015F878A5A71A57AED104B1D20C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,13 +8,16 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RskRecord;
 import com.tiptech.tipqadatamodel.domain.RskType;
-import com.tiptech.tipqadatamodel.domain.RskRecord;
-import com.tiptech.tipqadatamodel.domain.RskType;
 import com.tiptech.tipqadatamodel.dto.RskListEscalationRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import org.hibernate.Session;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -24,37 +27,56 @@ import static java.util.Objects.isNull;
 @Transactional
 public class RskEscalationDAO extends BaseDAO {
 
-    public List<RskType> getRskTypeListForBU(List<String> businessUnitList){
+    public List<RskType> getRskTypeListForBU(List<String> businessUnitList, List<String> viewAllowedRskTypeList){
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        if(!isNull(viewAllowedRskTypeList) && !viewAllowedRskTypeList.isEmpty()) {
+            conditions.add(new QueryCondition(ConditionType.IN, "type", viewAllowedRskTypeList));
+        }
         List<RskType> rskTypeList = queryList(RskType.class, conditions);
 
         return rskTypeList;
     }
 
     public List<RskRecord> getRskListForEscRsk(RskListEscalationRequestDTO request, List<String> businessUnitList) {
-        List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RskRecord> criteria = builder.createQuery(RskRecord.class);
+        Root<RskRecord> root = criteria.from(RskRecord.class);
+
+        List<Predicate> predicates = new ArrayList<>();
+
+
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
         if(!StringHelper.isNullorEmpty(request.getRskNumber())){
             if(request.getRskNumber().contains("%") || request.getRskNumber().contains("_")){
-                conditions.add(new QueryCondition(ConditionType.LIKE, "rsknumber", request.getRskNumber()));
+                predicates.add(builder.like(root.get("rsknumber"), request.getRskNumber()));
             }else{
-                conditions.add(new QueryCondition(ConditionType.EQ, "rsknumber", request.getRskNumber()));
+                predicates.add(builder.equal(root.get("rsknumber"), request.getRskNumber()));
             }
         }
         if ( request.getSelectedRSKStatus() != null && !request.getSelectedRSKStatus().isEmpty() ) {
-            conditions.add(new QueryCondition(ConditionType.IN, "rskStatus", request.getSelectedRSKStatus()));
+            predicates.add(builder.in(root.get("rskStatus")).value(request.getSelectedRSKStatus()));
         }
         if ( request.getSelectedRSKType() != null && !request.getSelectedRSKType().isEmpty() ) {
-            conditions.add(new QueryCondition(ConditionType.IN, "rskType", request.getSelectedRSKType()));
+            predicates.add(builder.in(root.get("rskType")).value(request.getSelectedRSKType()));
         }
 
         if (!isNull(request.getNextEscDate())) {
-            conditions.add(new QueryCondition(ConditionType.GE, "nextEscDate", request.getNextEscDate()));
-            conditions.add(new QueryCondition(ConditionType.LE, "nextEscDate", dateUtils.addDay(request.getNextEscDate(), 1)));
+            predicates.add(builder.greaterThanOrEqualTo(root.get("nextEscDate"), request.getNextEscDate()));
+            predicates.add(builder.lessThanOrEqualTo(root.get("nextEscDate"), dateUtils.addDay(request.getNextEscDate(), 1)));
         }
 
-        List<RskRecord> rskRecordList = queryList(RskRecord.class, conditions);
+
+        Predicate supplierPredicate = utilDAO.getSupplierRestrictPredicates(root, builder,
+                    request.getSupplierSiteCodeMap(), "rskSupplier", "siteCode");
+        if(!isNull(supplierPredicate)) {
+                predicates.add(supplierPredicate);
+        }
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<RskRecord> rskRecordList = session.createQuery(criteria).getResultList();
 
         return rskRecordList;
     }

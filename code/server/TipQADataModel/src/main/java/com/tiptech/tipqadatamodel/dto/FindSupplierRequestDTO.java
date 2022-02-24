@@ -1,4 +1,4 @@
-// LINT_TAG A781140A1887451A843AA8849C5F566BAF41C8A2E25162A934202907CE3E1131
+// LINT_TAG 90652C4EE5E159C9E66F02E1BD807D5F8A6C7F3FB1256B0778349C4AD7794579
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,8 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
+import java.util.Map;
+import java.util.Set;
 
 /**
  *
@@ -40,6 +42,7 @@ public class FindSupplierRequestDTO {
     private String parentSupplierId;
     private String businessUnit;
     private String subtierType;
+    private Map<String, Set<String>> supplierSiteCodeMap;
 
     public String getSupplier() {
         return supplier;
@@ -183,6 +186,14 @@ public class FindSupplierRequestDTO {
 
     public void setSubtierType(String subtierType) {
         this.subtierType = subtierType;
+    }
+
+    public Map<String, Set<String>> getSupplierSiteCodeMap() {
+        return supplierSiteCodeMap;
+    }
+
+    public void setSupplierSiteCodeMap(Map<String, Set<String>> supplierSiteCodeMap) {
+        this.supplierSiteCodeMap = supplierSiteCodeMap;
     }
 
     public boolean validate() throws Exception {

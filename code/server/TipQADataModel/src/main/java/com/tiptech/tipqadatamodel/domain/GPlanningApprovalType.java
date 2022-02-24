@@ -1,7 +1,8 @@
-// LINT_TAG 3AF88238DF55C7C9773A10CB1BA16EA2B9801D504B13B92AC09EC770BBF38C54
+// LINT_TAG 5E2A06FBBC1A1F9D880C49C6012C18EEFEA6A6FFF272E79D90918A82280986C9
 
 package com.tiptech.tipqadatamodel.domain;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
@@ -13,7 +14,8 @@ public class GPlanningApprovalType extends DomainBase {
     private long gPlanningApprovalTypePk;
     private String planningApprovalType;
     private String planningApprovalDesc;
-    private String rStatus;
+    @JsonProperty("rStatus")
+    private String RStatus;
     private String businessUnit;
     private String whoModified;
     @JsonSerialize(using = UTCDateSerializer.class)
@@ -28,7 +30,7 @@ public class GPlanningApprovalType extends DomainBase {
         this.gPlanningApprovalTypePk = gPlanningApprovalTypePk;
         this.planningApprovalType = planningApprovalType;
         this.planningApprovalDesc = planningApprovalDesc;
-        this.rStatus = rStatus;
+        this.RStatus = rStatus;
         this.businessUnit = businessUnit;
         this.whoModified = whoModified;
         this.dateModified = dateModified;
@@ -58,12 +60,12 @@ public class GPlanningApprovalType extends DomainBase {
         this.planningApprovalDesc = planningApprovalDesc;
     }
 
-    public String getrStatus() {
-        return rStatus;
+    public String getRStatus() {
+        return RStatus;
     }
 
-    public void setrStatus(String rStatus) {
-        this.rStatus = rStatus;
+    public void setRStatus(String rStatus) {
+        this.RStatus = rStatus;
     }
 
     public String getBusinessUnit() {

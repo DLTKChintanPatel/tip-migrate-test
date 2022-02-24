@@ -1,9 +1,9 @@
-// LINT_TAG 60BDF26BD2FAF88B943E324EEB4F6DB007DFBD042647381BDC19CAEB82ABB934
+// LINT_TAG D2A797E9EF30A4A049CDEEA6E77909BAD639C9FACF9ED89D61DAAF6C4BF00A78
 package com.tiptech.tipqaservices.dto;
 
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 
-public class BaseLoginIdRequestDTO extends BaseDTO {
+public class BaseLoginIdRequestDTO extends BaseRequestDTO {
 
     private String loginId;
     private String businessUnit;

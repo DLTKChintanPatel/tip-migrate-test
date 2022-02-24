@@ -1,3 +1,4 @@
+// LINT_TAG CA2C3AECAC3ECCB95296547CE9603436E7603F8A0583F3EA347A0BEE7F76AB54
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.tiptech.tipqadatamodel.domain.GComplaintCode;
 
 /**
@@ -14,6 +16,8 @@ import com.tiptech.tipqadatamodel.domain.GComplaintCode;
 public class ComplaintCodeUpdateRequestDTO extends BaseRequestDTO{
     private GComplaintCode complaintRecord;
     private boolean isNew;
+    @JsonProperty("isReactivating")
+    private boolean isReactivating;
 
     public GComplaintCode getComplaintRecord() {
         return complaintRecord;
@@ -29,5 +33,13 @@ public class ComplaintCodeUpdateRequestDTO extends BaseRequestDTO{
 
     public void setIsNew(boolean isNew) {
         this.isNew = isNew;
+    }
+
+    public boolean isReactivating() {
+        return isReactivating;
+    }
+
+    public void setReactivating(boolean reactivating) {
+        this.isReactivating = reactivating;
     }
 }

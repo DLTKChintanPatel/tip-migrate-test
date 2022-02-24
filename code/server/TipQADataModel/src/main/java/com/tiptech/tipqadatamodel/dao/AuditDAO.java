@@ -1,4 +1,4 @@
-// LINT_TAG 428EA3E9433EC7111956C8DF94AD5FBD183AF4718017DBB1F3C8C29CAB668A60
+// LINT_TAG 88E050EB9B0E4A035A6C078C7294237300938F43C5A833DB00C997A67B142107
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -79,6 +79,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import static java.util.Objects.isNull;
 
@@ -720,7 +721,9 @@ public class AuditDAO extends BaseDAO{
         return response;
     }
     
-    public List<AuditListResultDTO> getAuditList(List<String> suppliers, String businessUnit, List<String> auditTypes, QueryOptionsDTO qOptions, String rStatus, String customer, int limit) {
+    public List<AuditListResultDTO> getAuditList(List<String> suppliers, String businessUnit, List<String> auditTypes,
+                                                 QueryOptionsDTO qOptions, String rStatus, String customer, int limit,
+                                                 Map<String, Set<String>> supplierSiteCodeMap) {
         
         List<AuditListResultDTO> response = new ArrayList<>();
         List<SelectDTO> selects = qOptions.getSelects();
@@ -790,7 +793,9 @@ public class AuditDAO extends BaseDAO{
         }else{
             sql.append("AND AM_RECORD.R_STATUS = 'A'\n");
         }
-        
+
+        sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "AM_RECORD", "SUPPLIER", "SITE_CODE"));
+
         for ( String crit : qOptions.getCriteria() ) {
             sql.append(crit);
             sql.append("\n");
@@ -1000,14 +1005,11 @@ public class AuditDAO extends BaseDAO{
         return response;
     }
     
-    public List<AmResult> getSavedCriteriaList(long amSn, List<String> businessUnits){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(AmResult.class);
-        cr.add(Restrictions.eq("amsn", amSn));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        List<AmResult> amResultList = cr.list();
-        return amResultList; 
-        
+    public List<AmResult> getSavedCriteriaList(long amSn, String businessUnit){
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "amsn", amSn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return queryList(AmResult.class, conditions);
     }
     
     public AmResult getAmResult(Session session, long amResultPk) {
@@ -2086,7 +2088,7 @@ public class AuditDAO extends BaseDAO{
             temp.setPfCode((String)item[2]);
             temp.setPfCodeDesc((String)item[3]);
             temp.setPfCodeStatus((String)item[4]);
-            temp.setrStatus((String)item[5]);
+            temp.setRStatus((String)item[5]);
             temp.setDateRevised((Date)item[6]);
             temp.setRevisedBy((String)item[7]);
             response.add(temp);
@@ -2144,7 +2146,7 @@ public class AuditDAO extends BaseDAO{
             temp.setWhoModified((String)item[3]);
             temp.setDateModified((Date)item[4]);
             temp.setBusinessUnit((String)item[5]);
-            temp.setrStatus((String)item[6]);
+            temp.setRStatus((String)item[6]);
             temp.setAmObjCommentsPk(((Number)item[7]).longValue());
             response.add(temp);
         }
@@ -2467,7 +2469,9 @@ public class AuditDAO extends BaseDAO{
         if(!StringHelper.isNullorEmpty(req.getDateFrom())){
             sql.append(" and am.DATE_STARTED > :dateFrom \n");
         }
-         
+
+        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "am", "SUPPLIER", "SITE_CODE"));
+
          Session session = sessionFactory.getCurrentSession();
          NativeQuery query = session.createNativeQuery(sql.toString());
          
@@ -2776,7 +2780,8 @@ public class AuditDAO extends BaseDAO{
         return response;
     }
     
-    public List<AuditCompletionDetailGroupsDTO> auditCompletionAuditsReport(AuditCompletionReportDTO req, String businessUnit, List<String> businessUnitList, String loginId){
+    public List<AuditCompletionDetailGroupsDTO> auditCompletionAuditsReport(AuditCompletionReportDTO req, String businessUnit,
+                                                List<String> businessUnitList, String loginId){
         
         StringBuilder sql = new StringBuilder(512);
         if(req.getGroupBy().equals("A")){
@@ -2823,7 +2828,10 @@ public class AuditDAO extends BaseDAO{
                 " AND AM_RESULT.PF_CODE IN (SELECT PF_CODE FROM AM_PF_CODES WHERE (PF_CODE_STATUS = 'P'  or PF_CODE_STATUS = 'F') AND BUSINESS_UNIT IN (:businessUnitList)) \n" +
                 " AND (AM_RECORD.AUDIT_STATUS = 'C') \n" +
                 " AND (AM_RECORD.R_STATUS = 'A') \n");
-        
+
+        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "AM_RECORD", "SUPPLIER", "SITE_CODE"));
+
+
         if(req.getGroupBy().equals("A")){
           sql.append(" GROUP BY  AM_RECORD.AUDIT_TYPE \n");  
         }
@@ -2983,7 +2991,8 @@ public class AuditDAO extends BaseDAO{
         return sql.toString();
     }
     
-    public List<auditScheduleDataDTO> auditScheduleReport(AuditScheduleReportRequestDTO req, List<String> businessUnitList, String loginId, GBusinessUnit buInfo) {
+    public List<auditScheduleDataDTO> auditScheduleReport(AuditScheduleReportRequestDTO req, List<String> businessUnitList,
+                                                          String loginId, GBusinessUnit buInfo) {
         
         StringBuilder sql = new StringBuilder(512);
 
@@ -3128,6 +3137,8 @@ public class AuditDAO extends BaseDAO{
             sql.append(" and SR_STAT.NEW_STATUS <> :excludeStatus \n");
         }
 
+        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "AM_RECORD", "SUPPLIER", "SITE_CODE"));
+
         if(req.getGroupBy().equals("A")){
             sql.append(" ORDER BY AM_RECORD.AUDIT_TYPE , AM_RECORD.AMSN \n");
         }
@@ -3191,7 +3202,8 @@ public class AuditDAO extends BaseDAO{
         return response;
     }
     
-    public List<auditScheduleCalendarDataDTO> auditScheduleCalendarReport(AuditScheduleCalendarReportRequestDTO req, List<String> businessUnitList, String loginId){
+    public List<auditScheduleCalendarDataDTO> auditScheduleCalendarReport(AuditScheduleCalendarReportRequestDTO req,
+                                              List<String> businessUnitList, String loginId){
         
         StringBuilder sql = new StringBuilder(512);
         
@@ -3321,7 +3333,9 @@ public class AuditDAO extends BaseDAO{
         if(req.getFromDate() != null){
             sql.append(" and AM_RECORD.SCHEDULED_DATE > :dateFrom \n");
         }
-        
+
+        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "AM_RECORD", "SUPPLIER", "SITE_CODE"));
+
         if(req.getGroupBy().equals("A")){
             sql.append(" ORDER BY AM_RECORD.AUDIT_TYPE , AM_RECORD.AMSN \n");
         }
@@ -4001,7 +4015,8 @@ public class AuditDAO extends BaseDAO{
         return response;
     }
     
-    public List<AmEscalationDTO> getEscalationList(String bu, String auditType, Long amsn, Date fromDate, Date toDate) {
+    public List<AmEscalationDTO> getEscalationList(String bu, String auditType, Long amsn, Date fromDate, Date toDate,
+                                                   Map<String, Set<String>> supplierSiteCodeMap) {
         Date fd = null;
         Date td = null;
         if(fromDate != null) {
@@ -4041,7 +4056,9 @@ public class AuditDAO extends BaseDAO{
         if(td != null) {
             sql.append("AND AM_RECORD.NEXT_ESC_DATE < :td \n");
         }
-        
+
+        sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "AM_RECORD", "SUPPLIER", "SITE_CODE"));
+
         sql.append("ORDER BY AM_RECORD.AMSN ");
         
         Session session = sessionFactory.getCurrentSession();

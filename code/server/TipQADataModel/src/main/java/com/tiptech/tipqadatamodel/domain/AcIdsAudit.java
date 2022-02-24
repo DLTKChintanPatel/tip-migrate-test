@@ -1,4 +1,4 @@
-// LINT_TAG 36BE918B5CFABBBD06E4478FD3FFB49BA3E754200A18F9DAE39FC40F05755115
+// LINT_TAG E27D364F0258228D41AB3DC2D8972F4C6D3ADBB32F3318EF0EA5127FBD552981
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -59,6 +59,7 @@ public class AcIdsAudit  extends DomainBase {
     private String receiveRskEmail;
     private String receiveCmEmail;
     private String receiveApqEmail;
+    private String receiveSfeEmail;
 
     public String getReceiveFmeEmail() {
         return receiveFmeEmail;
@@ -400,5 +401,13 @@ public class AcIdsAudit  extends DomainBase {
 
     public void setReceiveApqEmail(String receiveApqEmail) {
         this.receiveApqEmail = receiveApqEmail;
+    }
+
+    public String getReceiveSfeEmail() {
+        return receiveSfeEmail;
+    }
+
+    public void setReceiveSfeEmail(String receiveSfeEmail) {
+        this.receiveSfeEmail = receiveSfeEmail;
     }
 }

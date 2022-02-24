@@ -1,4 +1,4 @@
-// LINT_TAG 396B777B72CCB4E292D86257A5D3F97BF4BF601F215519794C96F77433088584
+// LINT_TAG E28F037A4B0F7CE0353F6C6DC80CCDE05A4CBD94C315AE9EDAEB1AAE2D81045F
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -127,6 +127,7 @@ import com.tiptech.tipqadatamodel.dto.IpSpecificCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.IpUpdateDefaultCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LinkedNcDTO;
+import com.tiptech.tipqadatamodel.dto.NCLetterDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeToCommonCriteriaResponseListDTO;
 import com.tiptech.tipqadatamodel.dto.PartGroupToCommonCriteriaListResponseDTO;
@@ -246,6 +247,7 @@ import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.beanutils.BeanUtils;
+import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.tuple.Triple;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
@@ -1075,6 +1077,15 @@ public class InspectionService {
 
         IpType ipType = inspectionDAO.getIpType( reqRec.getTypeCode(), reqRec.getTypeRev(), reqRec.getBusinessUnit() );
 
+        IpRecord recordForValidation = new IpRecord();
+        copyProperties(reqRec, recordForValidation, new String[] {"attachmentGrp", "ipRecordPk", "ipsn", "revision"});
+        String message =  message = validateIpRecord(recordForValidation, ipType, true, req.getUserAcceptedWarnings());
+        if (!isNullorEmpty(message)) {
+            response.setMessage(message);
+            return response;
+        }
+
+        if (!req.getIsFromIpMaintainance()) {
         //traceability validation
         String validationType = isNull(ipType.getIpTypeExt()) ? "P" : ipType.getIpTypeExt().getInvokeTraceabilityControlIp();
         if(!"N".equals(validationType) && !req.getUserAcceptedWarnings().contains("TRACEABLE_WARNING")) {
@@ -1085,6 +1096,7 @@ public class InspectionService {
                 response.setTraceableWarningMessage(ipTraceabilityValidationErrors);
                 return response;
             }
+        }
         }
 
         // Do Defaults for IpRecord
@@ -3398,10 +3410,11 @@ public class InspectionService {
                         ipTransact = new IpTransact();
                         BeanUtils.copyProperties( ipTransact, ipRecord );
                     }
-
-                    copyProperties(serialNumberSaveDTO, ipTransact, PropertyHelper.getNullPropertyNames(serialNumberSaveDTO));
+                    String[] propertiesToIgnore = PropertyHelper.getNullPropertyNames(serialNumberSaveDTO);
+                    propertiesToIgnore =  (String[]) ArrayUtils.addAll(PropertyHelper.getNullPropertyNames(serialNumberSaveDTO), new String[]{"mrpStatus"});
+                    copyProperties(serialNumberSaveDTO, ipTransact, propertiesToIgnore);
                     ipTransact.setDateTransact( currentDBDate );
-                    ipTransact.setMrpStatus( serialNumberSaveDTO.getMrpStatus() );
+
                     ipTransact.setHeatCode( serialNumberSaveDTO.getHeatCode() );
                     ipTransact.setDateCode( serialNumberSaveDTO.getDateCode() );
                     ipTransact.setLotCode( serialNumberSaveDTO.getLotCode() );
@@ -3412,13 +3425,12 @@ public class InspectionService {
                     ipTransact.setUidConfirmed( !isNullorEmpty(serialNumberSaveDTO.getUidConfirmed()) ? serialNumberSaveDTO.getUidConfirmed() : "F");
                     ipTransact.setWhoConfirmed(serialNumberSaveDTO.getWhoConfirmed());
                     ipTransact.setDateConfirmed(serialNumberSaveDTO.getDateConfirmed());
-                    transactionDAO.saveIpTransact( ipTransact );
                     //mwi 4/26/2016 #32380 - added check to see if the MRP Status is N.  If it is, we will write the
                     //SnTrans record when the NC is completed.
                     // WR-II-35481-0098.02 - only create if ipType param enabled
-                    boolean isCurrentRecordMrbAccepted = "N".equals( ipTransact.getMrpStatus()) && "F".equals(ipType.getPrvntCmpltOnNcr());
+                    boolean isCurrentRecordMrbAccepted = "N".equals( serialNumberSaveDTO.getMrpStatus()) && "F".equals(ipType.getPrvntCmpltOnNcr());
                     if ( req.isIsCompleting() && "T".equals( ipType.getCreateSnTransRecord() )
-                            && ((!"N".equals( ipTransact.getMrpStatus())) || isCurrentRecordMrbAccepted ) ) {
+                            && ((!"N".equals( serialNumberSaveDTO.getMrpStatus())) || isCurrentRecordMrbAccepted ) ) {
                         logger.log( Level.DEBUG, "saveInspectionRow WriteSnTestInspectRecord" );
                         writeSnTestInspectRecord( ipRecord, ipTransact, isCurrentRecordMrbAccepted, isFromInterface);
                         if(isCurrentRecordMrbAccepted) {
@@ -3426,6 +3438,8 @@ public class InspectionService {
                         }
                         writeWoUpdates = true;
                     }
+                    ipTransact.setMrpStatus( serialNumberSaveDTO.getMrpStatus() );
+                    transactionDAO.saveIpTransact( ipTransact );
                 }
             } else {
                 // WR-II-35481-0099.1
@@ -4087,6 +4101,7 @@ public class InspectionService {
 
         BaseDTO response = null;
         String businessUnit = ipRecord.getBusinessUnit();
+        List<String> buList = businessUnitService.getBusinessUnitList(businessUnit);
 //        long ncsn = nonconform.getNcsn();
 
         SnProcRequestDTO snProcRequestDTO = new SnProcRequestDTO();
@@ -4127,28 +4142,35 @@ public class InspectionService {
         snProcRequestDTO.setDateCodeQuantity( ipTransact.getQuantity() );
         snProcRequestDTO.setOperator( ipTransact.getWhoResp() );
         snProcRequestDTO.setOperationCode( ipRecord.getOperationCode() );
+        if ( ipRecord.getOperationCode() != null) {
+            GOperation operation = operationDAO.getOperation(ipRecord.getOperationCode(), buList);
+            snProcRequestDTO.setOpControlInspection(operation.getOpControlInspection() != null ? operation.getOpControlInspection() : null);
+        }
 
 // TODO: rjw - scenerio not valid at this time for GE iFrame project, eventually
 //       this will need to be implemented, if NC's can be created before the IP
 //       IP is closed.
 //
-//        if ("N".equals(ipTransact.getMrpStatus())) {
-//            List<NCLetterDTO> ncLetters = nonconformanceClosureDAO.getNonconformanceLetterInfo(businessUnit, masterBusinessUnit, ncsn);
-//            for (NCLetterDTO ncLetter : ncLetters){
+        if ("N".equals(ipTransact.getMrpStatus())) {
+            List<NCLetterDTO> ncLetters = nonconformanceDAO.getNonconformanceLetterInfo(buList, ipTransact.getChildNcsn());
+            if (ncLetters != null && ncLetters.size() > 0) {
+                for (NCLetterDTO ncLetter : ncLetters) {
 //                snProcRequestDTO.setNcnumber(nonconform.getNcnumber());
-//                snProcRequestDTO.setNcsn(ncsn);
-//                snProcRequestDTO.setNcLetter(ncLetter.getNcLetter());
-//                snProcRequestDTO.setDefectCode(dispCode);
-//                response = snProcService.executeSnProc(snProcRequestDTO);
-//            }
-//        } else {
-        if ( "S".equals( ipTransact.getMrpStatus() ) ) {
-            snProcRequestDTO.setDefectCode( "IPSCRAP" );
+                    snProcRequestDTO.setNcsn(ipTransact.getChildNcsn());
+                    snProcRequestDTO.setNcLetter(ncLetter.getNcLetter());
+                    snProcRequestDTO.setDefectCode(ncLetter.getDefectCode());
+                    snProcRequestDTO.setDefectQty(ipTransact.getQuantity());
+                    response = snProcService.executeSnProc(snProcRequestDTO,false, isFromInterface);
+                }
+            }
         } else {
-            snProcRequestDTO.setDefectCode( "0" );
+            if ( "S".equals( ipTransact.getMrpStatus() ) ) {
+                snProcRequestDTO.setDefectCode( "IPSCRAP" );
+            } else {
+                snProcRequestDTO.setDefectCode("0");
+            }
+            response = snProcService.executeSnProc(snProcRequestDTO, false, isFromInterface);
         }
-        response = snProcService.executeSnProc( snProcRequestDTO, false, isFromInterface );
-//        }
 
         /*
         Useless until above TODO is completed and code uncommented.
@@ -7050,6 +7072,9 @@ public class InspectionService {
                         createdIp.getOperationCode(), (createdIp.getStepOrder() != null ? Long.toString(createdIp.getStepOrder()) : "0"),
                         (createdIp.getStepOrderSub() != null ? Long.toString(createdIp.getStepOrderSub()) : "0"), createdIp.getBusinessUnit(), "");
                 if(gWorkOrderOperationSteps != null){
+                    GWorkOrderOperationSteps opStepForEmailSending = null;
+                    boolean isOpStepCompleting = false;
+
                     if("REL".equals(gWorkOrders.getWorkOrderStatus())){
                         gWorkOrders.setWorkOrderStatus("WIP");
                         if(gWorkOrders.getRouteRev() == null) {
@@ -7064,10 +7089,19 @@ public class InspectionService {
                     gWorkOrderOperationSteps.setQtyAccepted(createdIp.getLotQty());
                     if (createdIp.getLotQty().longValue() < gWorkOrders.getOrderQty().longValue()) {
                         gWorkOrderOperationSteps.setOperationStatus("S");
+                        copyProperties(gWorkOrderOperationSteps, opStepForEmailSending);
                     } else {
                         gWorkOrderOperationSteps.setOperationStatus("C");
+                        isOpStepCompleting = true;
+                        opStepForEmailSending = shopFloorService.getNextOperationStep(gWorkOrderOperationSteps.getWorkOrder(),
+                                gWorkOrderOperationSteps.getBusinessUnit(), gWorkOrderOperationSteps.getRouteRev(),
+                                gWorkOrderOperationSteps.getOperationCode(), gWorkOrderOperationSteps.getStepOrder(),
+                                gWorkOrderOperationSteps.getStepOrderSub(), true);
                     }
                     workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
+                    if (!isNull(opStepForEmailSending)) {
+                        shopFloorService.writeEmailRecordsForSfeOpSteps(opStepForEmailSending, isOpStepCompleting, gWorkOrders, null);
+                    }
                 }
             }
         }

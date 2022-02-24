@@ -52,6 +52,21 @@
                 <comment>Base API URL of external Time recording system</comment>
             </column>
         </property>
+        <property name="hostMatConsumption" type="string">
+            <column length="1" name="HOST_MAT_CONSUMPTION" default="'T'" not-null="true" >
+                <comment>Allow an user to select either traceable or project in host material consumption</comment>
+            </column>
+        </property>
+        <property name="sfeActionItemEmailTemplate" type="string">
+            <column name="SFE_ACTION_ITEM_EMAIL_TEMPLT" length="100" not-null="false" default="'SFE Action Item Notification'">
+                <comment>Notification email template to be used for SFE Action Item Notification</comment>
+            </column>
+        </property>
+        <property name="activateAcByProgCode" type="string">
+            <column name="ACTIVATE_AC_BY_PROG_CODE" length="1" not-null="true" default="'F'">
+                <comment>Parameter to check if AC is activated by program code for Document Management Records.</comment>
+            </column>
+        </property>
     </class>
 
     <database-object>

@@ -1,4 +1,4 @@
-// LINT_TAG A985CD5B47ED6AE38C01B3D67F449B169404CEAB4B98307176D7BE6B4C3CD58D
+// LINT_TAG A6CECD6F673F6D1E4258C89EBF57CBBE3EAF50F5F334117A723428ABA9C33FBF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,7 @@ package com.tiptech.tipqadatamodel.dto;
 public class PartGroupUpdateRequestDTO extends BaseRequestDTO{
     private boolean isNew;
     private PartGroupDTO partGroupRecord;
+    private boolean reactivating;
 
     public boolean isIsNew() {
         return isNew;
@@ -28,5 +29,13 @@ public class PartGroupUpdateRequestDTO extends BaseRequestDTO{
 
     public void setPartGroupRecord(PartGroupDTO partGroupRecord) {
         this.partGroupRecord = partGroupRecord;
+    }
+
+    public boolean isReactivating() {
+        return reactivating;
+    }
+
+    public void setReactivating(boolean reactivating) {
+        this.reactivating = reactivating;
     }
 }

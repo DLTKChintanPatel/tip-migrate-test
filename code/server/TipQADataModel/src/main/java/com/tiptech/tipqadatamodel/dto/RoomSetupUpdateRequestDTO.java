@@ -1,4 +1,4 @@
-// LINT_TAG CD57EAAD52CB31F15998B7F8BEEE261997F4E282C608D1CD3C622360175A5412
+// LINT_TAG D4925698D206ECE521D22CC773D6B73D78B6BD0A006B89EA0E7560B277F83E1E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.domain.TmRoomSetup;
 public class RoomSetupUpdateRequestDTO extends BaseRequestDTO {
     private TmRoomSetup roomSetupRecord;
     private boolean isNew;
+    private boolean reactivating;
 
     public TmRoomSetup getRoomSetupRecord() {
         return roomSetupRecord;
@@ -30,5 +31,13 @@ public class RoomSetupUpdateRequestDTO extends BaseRequestDTO {
 
     public void setIsNew(boolean isNew) {
         this.isNew = isNew;
+    }
+
+    public boolean isReactivating() {
+        return reactivating;
+    }
+
+    public void setReactivating(boolean reactivating) {
+        this.reactivating = reactivating;
     }
 }

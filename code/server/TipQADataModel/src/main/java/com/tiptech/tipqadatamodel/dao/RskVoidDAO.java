@@ -1,4 +1,4 @@
-// LINT_TAG 1EBCC848A9C3046F2ED14B07847000BE66B764CE9121FDC912B3C8C9D11D1663
+// LINT_TAG D9AC5CB8C202D3E68D329C657557DC540800414A80A93F8ABABC033D0816B228
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -74,6 +74,9 @@ public class RskVoidDAO extends BaseDAO {
         sql.append(" 	OR (arc.RSK_STATUS   = 'WA'  AND ath.ALW_VD_FROM_WA  = 'T') \n");
         sql.append(" 	OR (arc.RSK_STATUS   = 'WCL' AND ath.ALW_VD_FROM_WCL = 'T') \n");
         sql.append(" 	OR (arc.RSK_STATUS   = 'CLS' AND ath.ALW_VD_FROM_CLS = 'T')) \n");
+
+        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "arc", "RSK_SUPPLIER", "SITE_CODE"));
+
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());

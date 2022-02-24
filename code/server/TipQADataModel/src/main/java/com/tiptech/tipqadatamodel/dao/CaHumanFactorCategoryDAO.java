@@ -1,4 +1,4 @@
-// LINT_TAG 3D8F7C728BE9EF567D1227B0F99B39B7C7356464850194EBC76678F22113F377
+// LINT_TAG 4E6883916D8DA83DDD48D0B4758E7C78BA0776E39F3B7B12BAF98BED75E93606
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -40,15 +40,6 @@ public class CaHumanFactorCategoryDAO {
         return list;
     }
     
-    public CaHumanFactorCategory getCaHumanFactorCategory(String humanFactorCategory, List<String> businessUnitList) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(CaHumanFactorCategory.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("humanFactorCategory", humanFactorCategory));
-        CaHumanFactorCategory caHumanFactorCategory = (CaHumanFactorCategory) cr.uniqueResult();
-        return caHumanFactorCategory;
-    }
-
     public List<CaHumanFactorCategory> getCaHumanFactoryCategoriesByQuery(CaHumanFactoryCategoryListRequestDTO req, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(CaHumanFactorCategory.class);

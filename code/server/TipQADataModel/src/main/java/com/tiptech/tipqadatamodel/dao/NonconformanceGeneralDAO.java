@@ -1,4 +1,4 @@
-// LINT_TAG ED5F5EE18DDFDCE7F7F22AD1534267274713367965B4DA0D286837F3466F5A5A
+// LINT_TAG 3AE69F14C73697CEB50AEDDAAF3567F5758B85CA2AF6B281629E3A50181ECF50
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAgeHours;
@@ -49,6 +49,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -1408,23 +1412,35 @@ public class NonconformanceGeneralDAO extends BaseDAO {
 
     public List<Nonconform> getNonconformanceList(NcListEscalationRequestDTO request, List<String> ncTypeList) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(Nonconform.class);
+
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<Nonconform> criteria = builder.createQuery(Nonconform.class);
+        Root<Nonconform> root = criteria.from(Nonconform.class);
+        final List<Predicate> predicates = new ArrayList<>(11);
+
         if (!StringHelper.isNullorEmpty(request.getNcType())) {
-            cr.add(Restrictions.eq("ncType", request.getNcType()));
+            predicates.add(builder.equal(root.get("ncType"), request.getNcType()));
         } else {
-            cr.add(Restrictions.in("ncType", ncTypeList));
+            predicates.add(builder.in(root.get("ncType")).value(ncTypeList));
         }
         if (!StringHelper.isNullorEmpty(request.getNcnumber())) {
-            cr.add(Restrictions.eq("ncnumber", request.getNcnumber()));
+            predicates.add(builder.equal(root.get("ncnumber"), request.getNcnumber()));
         }
         if (request.getSelectedNcStatus().size() > 0) {
-            cr.add(Restrictions.in("ncStatus", request.getSelectedNcStatus()));
+            predicates.add(builder.in(root.get("ncStatus")).value(request.getSelectedNcStatus()));
         }
         if (!isNull(request.getNextEscDate())) {
-            cr.add(Restrictions.eq("nextEscDate", request.getNextEscDate()));
+            predicates.add(builder.equal(root.get("nextEscDate"), request.getNextEscDate()));
         }
-        cr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
-        List<Nonconform> ncRecord = cr.list();
+        predicates.add(builder.equal(root.get("businessUnit"), request.getBusinessUnit()));
+        Predicate supplierRestrictPredicate = utilDAO.getSupplierRestrictPredicates(root, builder,
+                request.getSupplierSiteCodeMap(), "ncSupplier", "siteCode");
+        if(!isNull(supplierRestrictPredicate)) {
+            predicates.add(supplierRestrictPredicate);
+        }
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<Nonconform> ncRecord = session.createQuery(criteria).getResultList();
         return ncRecord;
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 12EEDBE05F9926D029941BC6ACC32C5EB6C2CE4944697D2C85564BCEF1A796E3
+// LINT_TAG F2D3FE6AD4D5ABB5580197B4736E567D33C497054A4D12A3E0744E24A1740850
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
@@ -10,6 +10,7 @@ import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.query.NativeQuery;
 import org.hibernate.query.Query;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -115,5 +116,19 @@ public class GWorkOrderDAO {
             session.close();
         }
         return response;
+    }
+
+    public void updateLotCodeValueForGWorkOrder(String workOrder, String businessUnit, String lotCode) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("UPDATE G_WORK_ORDERS ");
+        sql.append("SET LOT_CODE = :lotCode ");
+        sql.append("WHERE WORK_ORDER = :workOrder ");
+        sql.append("AND BUSINESS_UNIT = :businessUnit ");
+        Session session = getSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("lotCode", lotCode);
+        query.setParameter("workOrder", workOrder);
+        query.setParameter("businessUnit", businessUnit);
+        query.executeUpdate();
     }
 }

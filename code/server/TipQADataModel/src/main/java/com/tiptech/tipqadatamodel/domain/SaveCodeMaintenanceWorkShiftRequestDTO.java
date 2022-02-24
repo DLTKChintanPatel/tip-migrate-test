@@ -1,9 +1,10 @@
-// LINT_TAG 18E26BD3054C9CE047DFD9B054B53EFC84A175AFC9B8EAB0D41537EAF9BBC2DD
+// LINT_TAG 6DFB3DEC3C07337C677EAEE2AC99134BC71795C6E0C18B545CBC5FDAD987D4B6
 package com.tiptech.tipqadatamodel.domain;
 
 public class SaveCodeMaintenanceWorkShiftRequestDTO {
     private TmWorkShift workShiftRecord;
     private boolean isNew;
+    private boolean reactivate;
 
     public TmWorkShift getWorkShiftRecord() {
         return workShiftRecord;
@@ -23,5 +24,12 @@ public class SaveCodeMaintenanceWorkShiftRequestDTO {
 
     public SaveCodeMaintenanceWorkShiftRequestDTO() {
     }
-    
+
+    public boolean isReactivate() {
+        return reactivate;
+    }
+
+    public void setReactivate(boolean reactivate) {
+        this.reactivate = reactivate;
+    }
 }

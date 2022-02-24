@@ -1,4 +1,4 @@
-// LINT_TAG E7AD6BA3A6E6687B7857990566E11680FC3475FB6B5CB05972AD7A004575DF83
+// LINT_TAG 4507624A53417C7D724B1C94CAAF44E5006789304F70EF34F29A8C35A0C6D27
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2455,11 +2455,22 @@ public class NonconformanceReportService {
 
     public NcTypesForReportResponseDTO getNcTypesForReport(BaseRequestDTO request) {
         NcTypesForReportResponseDTO response = new NcTypesForReportResponseDTO();
+        List<String> allowedNCTypes = utilService.getViewAllowedTypeList("NCTypesView");
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
-        List<NcTypeExtDTO> activeNcTypeRecords = ncTypeDAO.getNcTypeList(businessUnitList);
+        List<NcTypeExtDTO> activeNcTypeRecords = null;
+        if(utilService.isSupplierRestricted()) {
+            activeNcTypeRecords = ncTypeDAO.getNcTypeList(businessUnitList, allowedNCTypes);
+        } else {
+            activeNcTypeRecords = ncTypeDAO.getNcTypeList(businessUnitList);
+        }
         List<String> activeNcTypes = activeNcTypeRecords.stream().map(NcTypeExtDTO::getTypeCode).distinct().sorted().collect(Collectors.toList());
         response.setActiveNcTypes(activeNcTypes);
-        List<NcTypeHist> inactiveNcTypeRecords = ncTypeDAO.getNcTypeHistoryList(businessUnitList);
+        List<NcTypeHist> inactiveNcTypeRecords = null;
+        if(utilService.isSupplierRestricted()) {
+            inactiveNcTypeRecords = ncTypeDAO.getNcTypeHistoryList(businessUnitList, allowedNCTypes);
+        } else {
+            inactiveNcTypeRecords = ncTypeDAO.getNcTypeHistoryList(businessUnitList, null);
+        }
         List<String> inactiveNcTypes = inactiveNcTypeRecords.stream().map(NcTypeHist::getTypeCode).distinct().sorted().collect(Collectors.toList());
         response.setAllNcTypes(inactiveNcTypes);
         return response;

@@ -1,4 +1,4 @@
-// LINT_TAG 343FC546579A3D14EDCAE1D6F018FC572324E4EEDE8791CFC671185703AB90BF
+// LINT_TAG 971C0688A1EE03722EE6E4469A0CEFC0372A1CE17A63D185FB6112BA710CE25F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -156,4 +156,5 @@ public class CaLateLetterRequestDTO extends BaseRequestDTO{
     public void setCaFactoryCode(String caFactoryCode) {
         this.caFactoryCode = caFactoryCode;
     }
+
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 77DEEFAD843AB41F483E48F8D7CF011820EBF60D0056D7E4D825B3EED8EE52B8
+// LINT_TAG A31F8175978725F8A744EBEB842BCFF9F109B29535A62D8D66B70143BE2AADD4
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -52,6 +52,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -76,7 +77,8 @@ public class TcmInventoryDAO extends BaseDAO{
     private DateUtils dateUtils;
     
     @Transactional
-    public List<TCMInventoryRecordDTO> queryTcmInventoryList(List<String> buList, QueryOptionsDTO qOptions, String businessUnit, String rStatus, String containerOpened, int limit) throws Exception {
+    public List<TCMInventoryRecordDTO> queryTcmInventoryList(List<String> buList, QueryOptionsDTO qOptions, String businessUnit, String rStatus,
+                                                             String containerOpened, int limit, Map<String, Set<String>> supplierSiteCodeMap) throws Exception {
         List<SelectDTO> selects = qOptions.getSelects();
         StringBuilder sql = new StringBuilder(6144);
         
@@ -146,7 +148,13 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append(" \n");
         
         sql.append("FROM TCM_INVENTORY \n");
-        sql.append("LEFT JOIN RI_PO_LINE_ITEM ON TCM_INVENTORY.PO_NUMBER = RI_PO_LINE_ITEM.PO_NUMBER AND RI_PO_LINE_ITEM.BUSINESS_UNIT IN ( :buList ) AND TCM_INVENTORY.PO_RELEASE_NUM = RI_PO_LINE_ITEM.RELEASE_NUM AND TCM_INVENTORY.PO_LINE = RI_PO_LINE_ITEM.PO_LINE \n");
+        if(!isNull(supplierSiteCodeMap) && supplierSiteCodeMap.keySet().size() > 0) {
+            sql.append("JOIN RI_PO_LINE_ITEM ON TCM_INVENTORY.PO_NUMBER = RI_PO_LINE_ITEM.PO_NUMBER AND RI_PO_LINE_ITEM.BUSINESS_UNIT IN ( :buList ) ");
+            sql.append(" AND TCM_INVENTORY.PO_RELEASE_NUM = RI_PO_LINE_ITEM.RELEASE_NUM AND TCM_INVENTORY.PO_LINE = RI_PO_LINE_ITEM.PO_LINE \n");
+        } else {
+            sql.append("LEFT JOIN RI_PO_LINE_ITEM ON TCM_INVENTORY.PO_NUMBER = RI_PO_LINE_ITEM.PO_NUMBER ");
+            sql.append(" AND RI_PO_LINE_ITEM.BUSINESS_UNIT IN ( :buList ) AND TCM_INVENTORY.PO_RELEASE_NUM = RI_PO_LINE_ITEM.RELEASE_NUM AND TCM_INVENTORY.PO_LINE = RI_PO_LINE_ITEM.PO_LINE \n");
+        }
         sql.append("LEFT JOIN G_WORK_ORDERS ON G_WORK_ORDERS.WORK_ORDER = TCM_INVENTORY.WORK_ORDER AND G_WORK_ORDERS.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT \n");
         sql.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = TCM_INVENTORY.PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :buList ) \n");
         sql.append("LEFT JOIN G_VENDOR ON G_VENDOR.V_NUMBER = RI_PO_LINE_ITEM.SUPPLIER AND G_VENDOR.BUSINESS_UNIT IN ( :buList ) \n");
@@ -166,6 +174,8 @@ public class TcmInventoryDAO extends BaseDAO{
         } else if(containerOpened == "false") {
             sql.append("  AND TCM_INVENTORY.CONTAINER_OPENED = 'F' \n");
         }
+
+        sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "RI_PO_LINE_ITEM", "SUPPLIER", "SITE_CODE"));
 
         for(String crit : qOptions.getCriteria()) {
             sql.append(crit);
@@ -1363,6 +1373,138 @@ public class TcmInventoryDAO extends BaseDAO{
             response.add(row);
         }
         return response;
+    }
+
+    @Transactional
+    public List<TCMInventoryListFindFormRecordDTO> queryTcmInventoryFindFormListSupRestricted(List<String> buList, TCMInventoryFindFormQueryRequestDTO req) {
+
+        List<TCMInventoryListFindFormRecordDTO> response = new ArrayList<>();
+        String inventoryItemNumber = req.getInventoryItemNumber();
+        String lotCode = req.getLotCode();
+        String container = req.getContainer();
+        String toolNum = req.getToolNum();
+        String inventoryStatus = req.getInventoryStatus();
+        String poNumber = req.getPoNumber();
+        Date dateOfInventory = req.getDateOfInventory();
+        String workOrder = req.getWorkOrder();
+        String receiverNumber = req.getReceiverNumber();
+        String partNumber = req.getPartNumber();
+        StringBuilder sql = new StringBuilder(4096);
+
+        sql.append("  SELECT \n");
+        addSelectedRowsForInvItemFindQuery(sql);
+        sql.append(" FROM TCM_INVENTORY ");
+        sql.append(" JOIN RI_PO_LINE_ITEM ON TCM_INVENTORY.PO_NUMBER = RI_PO_LINE_ITEM.PO_NUMBER AND RI_PO_LINE_ITEM.BUSINESS_UNIT IN ( :buList ) AND TCM_INVENTORY.PO_RELEASE_NUM = RI_PO_LINE_ITEM.RELEASE_NUM AND TCM_INVENTORY.PO_LINE = RI_PO_LINE_ITEM.PO_LINE ");
+        sql.append(" WHERE TCM_INVENTORY.BUSINESS_UNIT IN (:buList)\n");
+
+        if (!isNullOrEmpty(inventoryItemNumber)) {
+            sql.append(" AND TCM_INVENTORY.INVENTORY_ITEM_NUMBER = :inventoryItemNumber ");
+        }
+        if (!isNullOrEmpty(lotCode)) {
+            sql.append(" AND TCM_INVENTORY.TCM_INVENTORY. = :lotCode ");
+        }
+        if (!isNullOrEmpty(container)) {
+            sql.append(" AND TCM_INVENTORY.CONTAINER = :container ");
+        }
+        if (!isNullOrEmpty(toolNum)) {
+            sql.append(" AND TCM_INVENTORY.TOOL_NUM = :toolNum ");
+        }
+        if (!isNullOrEmpty(inventoryStatus)) {
+            sql.append(" AND TCM_INVENTORY.INVENTORY_STATUS = :inventoryStatus ");
+        }
+        if (!isNullOrEmpty(poNumber)) {
+            sql.append(" AND TCM_INVENTORY.PO_NUMBER = :poNumber ");
+        }
+        if (!isNullOrEmpty(dateOfInventory)) {
+            sql.append(" AND TCM_INVENTORY.DATE_OF_INVENTORY = :dateOfInventory ");
+        }
+        if (!isNullOrEmpty(workOrder)) {
+            sql.append(" AND TCM_INVENTORY.WORK_ORDER = :workOrder ");
+        }
+        if (!isNullOrEmpty(receiverNumber)) {
+            sql.append(" AND TCM_INVENTORY.RECEIVER_NUMBER = :receiverNumber ");
+        }
+        if (!isNullOrEmpty(partNumber)) {
+            sql.append(" AND TCM_INVENTORY.PART_NUMBER = :partNumber ");
+        }
+        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "RI_PO_LINE_ITEM", "SUPPLIER", "SITE_CODE"));
+
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameterList("buList", buList);
+        if (!isNullOrEmpty(inventoryItemNumber)) {
+            query.setParameter("inventoryItemNumber", inventoryItemNumber);
+        }
+        if (!isNullOrEmpty(lotCode)) {
+            query.setParameter("lotCode", lotCode);
+        }
+        if (!isNullOrEmpty(container)) {
+            query.setParameter("container", container);
+        }
+        if (!isNullOrEmpty(toolNum)) {
+            query.setParameter("toolNum", toolNum);
+        }
+        if (!isNullOrEmpty(inventoryStatus)) {
+            query.setParameter("inventoryStatus", inventoryStatus);
+        }
+        if (!isNullOrEmpty(poNumber)) {
+            query.setParameter("poNumber", poNumber);
+        }
+        if (!isNullOrEmpty(dateOfInventory)) {
+            query.setParameter("dateOfInventory", dateOfInventory);
+        }
+        if (!isNullOrEmpty(workOrder)) {
+            query.setParameter("workOrder", workOrder);
+        }
+        if (!isNullOrEmpty(receiverNumber)) {
+            query.setParameter("receiverNumber", receiverNumber);
+        }
+        if (!isNullOrEmpty(partNumber)) {
+            query.setParameter("partNumber", partNumber);
+        }
+
+
+        List<Object[]> queryResponse = query.list();
+        if (queryResponse.size() == 0) {
+            return response;
+        }
+
+        for(Object[] item: queryResponse) {
+            TCMInventoryListFindFormRecordDTO row = new TCMInventoryListFindFormRecordDTO();
+            row.setInventoryItemNumber((String) item[0]);
+            row.setLotCode((String) item[1]);
+            row.setContainer((String) item[2]);
+            row.setInventoryStatus((String) item[3]);
+            row.setPoNumber((String) item[4]);
+            row.setDateOfInventory((Date) item[5]);
+            row.setToolNum((String) item[6]);
+            row.setWorkOrder((String) item[7]);
+            row.setReceiverNumber((String) item[8]);
+            row.setPartNumber((String) item[9]);
+            row.setShelfLifeExpirationDate((Date) item[10]);
+            row.setShelfLifeWipExpirationDate((Date) item[11]);
+            row.setRemainingRoomMinutes((Long) item[12]);
+            response.add(row);
+        }
+        return response;
+    }
+
+    public void addSelectedRowsForInvItemFindQuery(StringBuilder sql) {
+        sql.append(" TCM_INVENTORY.INVENTORY_ITEM_NUMBER, ");
+        sql.append(" TCM_INVENTORY.LOT_CODE, ");
+        sql.append(" TCM_INVENTORY.CONTAINER, ");
+        sql.append(" TCM_INVENTORY.INVENTORY_STATUS, ");
+        sql.append(" TCM_INVENTORY.PO_NUMBER, ");
+        sql.append(" TCM_INVENTORY.DATE_OF_INVENTORY, ");
+        sql.append(" TCM_INVENTORY.TOOL_NUM, ");
+        sql.append(" TCM_INVENTORY.WORK_ORDER, ");
+        sql.append(" TCM_INVENTORY.RECEIVER_NUMBER, ");
+        sql.append(" TCM_INVENTORY.PART_NUMBER, ");
+        sql.append(" TCM_INVENTORY.SHELF_LIFE_EXPIRATION_DATE, ");
+        sql.append(" TCM_INVENTORY.SHELF_LIFE_WIP_EXPIRATION_DATE, ");
+        sql.append(" TCM_INVENTORY.REMAINING_ROOM_MINUTES \n");
     }
 
     @Transactional
