@@ -1,4 +1,4 @@
-// LINT_TAG 2A6A2F32986C0CD6E4EDE90943346BB1DEA9ACD72C3AB1EC4119C772AADC5C14
+// LINT_TAG CA79B5039786C8F8E496D7B3E69EDC14ECD64B09BB0D599B5E1F5F8EB85E6CBC
 'use strict';
 import $log from 'hlog';
 
@@ -98,7 +98,6 @@ class IpFaiController extends ComponentController {
 
     partNumberFindFormGridClickOK(rows) {
         this.params.partNumber = rows[0].partNumber;
-        this.params.partRevision = rows[0].partRevision;
     }
 
     workOrderFind() {
