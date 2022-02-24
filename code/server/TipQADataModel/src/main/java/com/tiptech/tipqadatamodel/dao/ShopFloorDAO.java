@@ -1,4 +1,4 @@
-// LINT_TAG A791B314E36F91333E0D9C038F2E0A8999F1DFCCA127615594E950FE4403FB00
+// LINT_TAG 36C729B3905E61D6F21D43C3C5BE32BE4A14B95302BD243FDAB172D410EEE435
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2502,8 +2502,12 @@ public class ShopFloorDAO extends BaseDAO {
         Root<GSnTransactions> root = query.from(GSnTransactions.class);
         List<Predicate> predicates = new ArrayList<>();
         predicates.add(builder.equal(root.get("businessUnit"), requestObject.getBusinessUnit()));
-        predicates.add(builder.equal(root.get("warehouse"), requestObject.getWarehouse()));
         predicates.add(builder.equal(root.get("partNumber"), requestObject.getPartNumber()));
+
+        if(!isNullorEmpty(requestObject.getWarehouse())) {
+            predicates.add(builder.equal(root.get("warehouse"), requestObject.getWarehouse()));
+        }
+
         if(isUsingDeltekInterface) {
             List<Predicate> commonStockOrCustomerCodeCondition = new ArrayList<>();
             commonStockOrCustomerCodeCondition.add(builder.equal(root.get("commonStockFl"), "Y"));
