@@ -1,4 +1,4 @@
-// LINT_TAG 768021BDD4BA860EF0D9D30967FAA0E0A38A88F103282426DF1253581042A8B2
+// LINT_TAG EEB42398FD456A1A05B5238670EDB55897EB4B3006DAFA29DF3610917F921649
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4425,7 +4425,7 @@ public class InterfaceToTipQaDataService {
                                 woOpStep.getStepOrderSub(), true);
 
                         if (!isNull(nextOpStep)) {
-                            shopFloorService.writeEmailRecordsForSfeOpSteps(nextOpStep, true, null, null);
+                            shopFloorService.writeEmailRecordsForSfeOpSteps(nextOpStep, true, null);
                         }
 
                         UpdateWorkOrderOperationStepsRequestDTO mrbUploadReq = new UpdateWorkOrderOperationStepsRequestDTO();

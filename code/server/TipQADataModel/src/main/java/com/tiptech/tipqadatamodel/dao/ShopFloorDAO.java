@@ -1,4 +1,4 @@
-// LINT_TAG 443701B1518D311B908CFB46363568E70E1D638CFECDBBFDCD0EAD33ACFE60BB
+// LINT_TAG 36C729B3905E61D6F21D43C3C5BE32BE4A14B95302BD243FDAB172D410EEE435
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2502,8 +2502,12 @@ public class ShopFloorDAO extends BaseDAO {
         Root<GSnTransactions> root = query.from(GSnTransactions.class);
         List<Predicate> predicates = new ArrayList<>();
         predicates.add(builder.equal(root.get("businessUnit"), requestObject.getBusinessUnit()));
-        predicates.add(builder.equal(root.get("warehouse"), requestObject.getWarehouse()));
         predicates.add(builder.equal(root.get("partNumber"), requestObject.getPartNumber()));
+
+        if(!isNullorEmpty(requestObject.getWarehouse())) {
+            predicates.add(builder.equal(root.get("warehouse"), requestObject.getWarehouse()));
+        }
+
         if(isUsingDeltekInterface) {
             List<Predicate> commonStockOrCustomerCodeCondition = new ArrayList<>();
             commonStockOrCustomerCodeCondition.add(builder.equal(root.get("commonStockFl"), "Y"));
@@ -3697,7 +3701,13 @@ public class ShopFloorDAO extends BaseDAO {
 
     }
 
-    public List<ActionItem> getActionItemList(String workOrder, String operationCode, Long stepOrder, Long stepOrderSub, String businessUnit) throws SQLException {
+    public List<ActionItem> getActionItemList(String workOrder, String operationCode, Long stepOrder, Long stepOrderSub,
+                                              String businessUnit) throws SQLException {
+        return getActionItemList(workOrder, operationCode, stepOrder, stepOrderSub, businessUnit, sessionFactory.getCurrentSession());
+    }
+
+    public List<ActionItem> getActionItemList(String workOrder, String operationCode, Long stepOrder, Long stepOrderSub,
+                                              String businessUnit, Session session) throws SQLException {
         StringBuilder sql = new StringBuilder(2048);
         sql.append(" SELECT \n");
         sql.append(" 	a.* \n");
@@ -3731,7 +3741,6 @@ public class ShopFloorDAO extends BaseDAO {
         sql.append(" 	AND a.BUSINESS_UNIT = :businessUnit \n");
         sql.append(" 	AND a.R_STATUS = 'A' \n");
 
-        Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.addEntity(ActionItem.class);
         query.setParameter("workOrder", workOrder);
