@@ -1,4 +1,4 @@
-// LINT_TAG 18D3A180FF083E871D1B3403CA7F3578F33137E85A62C931263C8E5CE72FEEB3
+// LINT_TAG 24EC2296AA17B358074A282758938609DDBF8A2C3E660B06384F5BBEA6E9E0BF
 
 'use strict';
 import $log from 'hlog';
@@ -190,6 +190,7 @@ class HelpFormController {
             }
 
             fileData = dataOfFile;
+            childScope.modifySourcePathForVideoFiles();
             displayInfo = false;
 
             scope.$apply();
@@ -221,10 +222,47 @@ class HelpFormController {
 
     //This method will reset the focus to the element that called it when the user presses either the close or x button.
     resetFocus() {
+        if (this.hasVideo) {
+            $('video').trigger('pause');
+        }
         setTimeout(() => {
             $('#' + nameForFocus).focus();
             disableMoreInfoButton = false;
         }, 0);
+    }
+
+    modifySourcePathForVideoFiles() {
+        $log.info("MODIFY SOURCE");
+        $log.info(fileData);
+        if (fileData && fileData.includes("<video")) {
+            this.hasVideo = true;
+
+            // Video Element
+            let startIndex = fileData.indexOf("<video");
+            let endIndex = fileData.indexOf("</video>");
+            let videoElement = fileData.substring(startIndex, endIndex);
+            $log.info(videoElement);
+
+            // Video Element Source
+            startIndex = videoElement.indexOf("src=");
+            endIndex = videoElement.indexOf(".mp4");
+            let videoElementSrc = videoElement.substring(startIndex + 5, endIndex + 4);
+            $log.info("OLD SOURCE: " + videoElementSrc);
+
+            let newSrc = videoElementSrc.replaceAll("../", "");
+            if (this.userData.businessUnitObj.webHelpRootDir && this.userData.businessUnitObj.webHelpRootDir.includes("tipqa-help")) {
+                newSrc = this.userData.businessUnitObj.webHelpRootDir + "/helpDoc/WHP/Content/" + newSrc;
+                newSrc = newSrc.replaceAll(" ", "%20");
+            } else {
+                newSrc = "../../tipqa-help/helpDoc/WHP/Content/" + newSrc;
+            }
+
+            $log.info("NEW SOURCE: " + newSrc);
+            fileData = fileData.replace(videoElementSrc, newSrc);
+            $log.info(fileData);
+        } else {
+            this.hasVideo = false;
+        }
     }
 }
 
