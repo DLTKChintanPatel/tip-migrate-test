@@ -1,4 +1,4 @@
-// LINT_TAG D6F71DC980D1F70CB74386BF581F2D472AA817F902763E27BEAF270CFA079EEC
+// LINT_TAG 18D081092705E7F181EF3CE1AACA2D44BF23826B2C262800C5A52574DD8E6FA
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -700,8 +700,14 @@ class FailureModeEffectsController extends ComponentController {
         //Convert String to JSON object
         if (elementToView.attributes) {
             let lData = JSON.parse(elementToView.attributes);
-            for (let key in lData) {
-                elementToView[key] = lData[key];
+            for (var key in lData) {
+                if (key == 'dropdownselection') {
+                    elementToView[key] = lData[key].map(element => {
+                        return element.trim();
+                    });
+                } else {
+                    elementToView[key] = lData[key];
+                }
             }
         }
         elementToView.dataSourceName = 'customElementData';

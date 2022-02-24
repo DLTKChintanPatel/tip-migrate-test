@@ -1,4 +1,4 @@
-// LINT_TAG 523D04199F237170DE29479E4A45723E988EFF5FAD17E56797BD5543F3534242
+// LINT_TAG AD6667720A25288B72CF2C0ECB0F9855B64F7CA01B4C0647A1D081794B98292B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2342,7 +2342,13 @@ class ComplaintHandlingController extends ComponentController {
         if (elementToView.attributes) {
             let lData = JSON.parse(elementToView.attributes);
             for (var key in lData) {
-                elementToView[key] = lData[key];
+                if (key == 'dropdownselection') {
+                    elementToView[key] = lData[key].map(element => {
+                        return element.trim();
+                    });
+                } else {
+                    elementToView[key] = lData[key];
+                }
             }
         }
         elementToView.dataSourceName = 'customElementData';

@@ -1,4 +1,4 @@
-// LINT_TAG 39B6D3952247FF53FFA21A2ED8195544C1FE7E3277A498DDD0E19FB23E841060
+// LINT_TAG DB594623818E8BFEE6A36B5037F48FE86BA7AEB2399DE6CA4F6F2C71B8598768
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -955,7 +955,13 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
         if (elementToView.attributes && elementToView.elementType !== 'timeLapseEvent') {
             let lData = JSON.parse(elementToView.attributes);
             for (var key in lData) {
-                elementToView[key] = lData[key];
+                if (key == 'dropdownselection') {
+                    elementToView[key] = lData[key].map(element => {
+                        return element.trim();
+                    });
+                } else {
+                    elementToView[key] = lData[key];
+                }
             }
         }
         if (elementToView.elementType === 'recordAsset') {

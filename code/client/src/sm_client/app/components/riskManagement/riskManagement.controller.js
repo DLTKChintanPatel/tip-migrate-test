@@ -1,4 +1,4 @@
-// LINT_TAG 8E1B15D8BC4D72C7702B4A059488403F9F11E8693AE7807182C5CE0A2F4DDDA4
+// LINT_TAG 705CBBD9775A770AD1C7CB552614F04E85C2D15BDFB4AC035C8A593CEF848DAF
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -680,8 +680,14 @@ class RiskManagementController extends ComponentController {
         //Convert String to JSON object
         if (elementToView.attributes) {
             let lData = JSON.parse(elementToView.attributes);
-            for (let key in lData) {
-                elementToView[key] = lData[key];
+            for (var key in lData) {
+                if (key == 'dropdownselection') {
+                    elementToView[key] = lData[key].map(element => {
+                        return element.trim();
+                    });
+                } else {
+                    elementToView[key] = lData[key];
+                }
             }
         }
         elementToView.dataSourceName = 'customElementData';

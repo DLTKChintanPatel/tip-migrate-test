@@ -1,4 +1,4 @@
-// LINT_TAG D0A4CF3E525865F3E61403AF5F64CB8EF191EDDC8F64F5E31C45CF1CC8359F6B
+// LINT_TAG AF552075AE874B30AD96D13B96FECE1A77B8510BD08533DF1138597720A6136E
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -5228,8 +5228,14 @@ class TcDetailController extends TraceableConfigurationController {
             lData.tempNumMinValue = angular.copy(lData.numMinValue);
             lData.numMaxValue = null;
             lData.numMinValue = null;
-            for (let key in lData) {
-                elementToView[key] = lData[key];
+            for (var key in lData) {
+                if (key == 'dropdownselection') {
+                    elementToView[key] = lData[key].map(element => {
+                        return element.trim();
+                    });
+                } else {
+                    elementToView[key] = lData[key];
+                }
             }
         }
         elementToView.dataSourceName = 'customElementData';

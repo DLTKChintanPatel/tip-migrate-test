@@ -1,4 +1,4 @@
-// LINT_TAG 7666437EDEF59C6208940F01C5C620A1F2A969F98525DADE14DE58B0EBF79349
+// LINT_TAG E4C34C167F9A12C7164E56E55ED04DFEA17D7E15368FFFB43C9AA70F31F32AB5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -263,7 +263,13 @@ class ReceivingInspectionController extends ComponentController {
         if (elementToView.attributes) {
             let lData = JSON.parse(elementToView.attributes);
             for (var key in lData) {
-                elementToView[key] = lData[key];
+                if (key == 'dropdownselection') {
+                    elementToView[key] = lData[key].map(element => {
+                        return element.trim();
+                    });
+                } else {
+                    elementToView[key] = lData[key];
+                }
             }
         }
         elementToView.dataSourceName = 'domain.customElementData';

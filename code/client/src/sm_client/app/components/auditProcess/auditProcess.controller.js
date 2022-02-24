@@ -1,4 +1,4 @@
-// LINT_TAG B410090D399027F77343BEE3FFA039737CDD6C20CDEEA7F2D14C797795CB0FFF
+// LINT_TAG 6FB34CF56B1E5329A1AC5776A351A5A352C8F7DB48A18EDBBCD564862A409F24
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1019,7 +1019,13 @@ class AuditProcessController extends ComponentController {
         if (elementToView.attributes) {
             let lData = JSON.parse(elementToView.attributes);
             for (var key in lData) {
-                elementToView[key] = lData[key];
+                if (key == 'dropdownselection') {
+                    elementToView[key] = lData[key].map(element => {
+                        return element.trim();
+                    });
+                } else {
+                    elementToView[key] = lData[key];
+                }
             }
         }
         elementToView.dataSourceName = 'customElementData';

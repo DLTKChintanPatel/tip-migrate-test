@@ -1,4 +1,4 @@
-// LINT_TAG 9856816A537773EA5FC63EE34CEDDD10256839B52D70CAF59D96D4A29C80F0FE
+// LINT_TAG 2FB8F9234E25CDE1F8A936D1514F38069D4822D50EDF756D823FF152B97AF6F9
 import * as dx from 'DevExpress/dist/js/dx.all';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1371,7 +1371,13 @@ class CorrectiveActionController extends ComponentController {
         if (elementToView.attributes) {
             let lData = JSON.parse(elementToView.attributes);
             for (var key in lData) {
-                elementToView[key] = lData[key];
+                if (key == 'dropdownselection') {
+                    elementToView[key] = lData[key].map(element => {
+                        return element.trim();
+                    });
+                } else {
+                    elementToView[key] = lData[key];
+                }
             }
         }
         elementToView.dataSourceName = 'customElementData';

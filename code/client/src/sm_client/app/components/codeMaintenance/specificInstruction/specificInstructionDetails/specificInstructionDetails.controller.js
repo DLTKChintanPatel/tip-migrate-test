@@ -1,4 +1,4 @@
-// LINT_TAG 8572D72C9B0498509AB8FC87BCF0E5755E1FAEA78043547ABE299991E7F33691
+// LINT_TAG EAD035A96445A6A6BE0FE6271593269E0BC413A308B4A6CBCB2793651CA1F5E1
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -1409,7 +1409,13 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         if (elementToView.attributes && elementToView.elementType !== 'timeLapseEvent') {
             let lData = JSON.parse(elementToView.attributes);
             for (var key in lData) {
-                elementToView[key] = lData[key];
+                if (key == 'dropdownselection') {
+                    elementToView[key] = lData[key].map(element => {
+                        return element.trim();
+                    });
+                } else {
+                    elementToView[key] = lData[key];
+                }
             }
         }
 

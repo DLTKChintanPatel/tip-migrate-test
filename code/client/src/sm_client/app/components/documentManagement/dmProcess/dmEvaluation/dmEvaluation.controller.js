@@ -1,4 +1,4 @@
-// LINT_TAG 2D718FBC5F57B145871E1594B85C92F5D3BFECD9261B7D062D5BCAD6D5FCCE14
+// LINT_TAG 16315C36B9FA6814C6CB2769FB67C57F93775389068C24B3DB25273342B6AF0E
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -177,7 +177,13 @@ class DmEvaluationController extends dmProcessController {
         if (elementToView.attributes) {
             let lData = JSON.parse(elementToView.attributes);
             for (var key in lData) {
-                elementToView[key] = lData[key];
+                if (key == 'dropdownselection') {
+                    elementToView[key] = lData[key].map(element => {
+                        return element.trim();
+                    });
+                } else {
+                    elementToView[key] = lData[key];
+                }
             }
         }
         elementToView.dataSourceName = 'customElementData';

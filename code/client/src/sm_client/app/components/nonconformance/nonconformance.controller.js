@@ -1,4 +1,4 @@
-// LINT_TAG 4224BD433C711588954FAADC571C52622DAB107FC74CD9C7640FBB1EA1AD8EF2
+// LINT_TAG 48F5D229E14C148D8E9C3A36D7FB937F2626A1C6CB076397FE4E1D5CE8BFDB70
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -2949,7 +2949,13 @@ class NonconformanceController extends ComponentController {
         if (elementToView.attributes) {
             let lData = JSON.parse(elementToView.attributes);
             for (var key in lData) {
-                elementToView[key] = lData[key];
+                if (key == 'dropdownselection') {
+                    elementToView[key] = lData[key].map(element => {
+                        return element.trim();
+                    });
+                } else {
+                    elementToView[key] = lData[key];
+                }
             }
         }
         elementToView.dataSourceName = (isForAuditTrail == true) ? 'auditCustomElementDataObj' : 'customElementData';

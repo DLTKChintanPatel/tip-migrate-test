@@ -1,4 +1,4 @@
-// LINT_TAG 9850EE26FF164DFA3A0CA56B6039D8DC9A94831D3BBF1156DFAB8892149E3134
+// LINT_TAG 170672BF60DC0BC1A07CC684FDEA5CB9D93339E3D32B001310D2D7178987ABDF
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -675,8 +675,14 @@ class AdvProductQualityController extends ComponentController {
         //Convert String to JSON object
         if (elementToView.attributes) {
             let lData = JSON.parse(elementToView.attributes);
-            for (let key in lData) {
-                elementToView[key] = lData[key];
+            for (var key in lData) {
+                if (key == 'dropdownselection') {
+                    elementToView[key] = lData[key].map(element => {
+                        return element.trim();
+                    });
+                } else {
+                    elementToView[key] = lData[key];
+                }
             }
         }
         elementToView.dataSourceName = 'customElementData';

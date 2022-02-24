@@ -1,4 +1,4 @@
-// LINT_TAG 3CE6E59F8CF81D212E6C96A2A2A4E77ECA8901663806BB2500B5CF5669E90472
+// LINT_TAG D692C0271811FBED2F90C234F522AAFE5CFA849D5310F78D2C1688F0BBF38AB6
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -632,8 +632,14 @@ class ChangeManagementController extends ComponentController {
         //Convert String to JSON object
         if (elementToView.attributes) {
             let lData = JSON.parse(elementToView.attributes);
-            for (let key in lData) {
-                elementToView[key] = lData[key];
+            for (var key in lData) {
+                if (key == 'dropdownselection') {
+                    elementToView[key] = lData[key].map(element => {
+                        return element.trim();
+                    });
+                } else {
+                    elementToView[key] = lData[key];
+                }
             }
         }
         elementToView.dataSourceName = 'customElementData';

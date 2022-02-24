@@ -1,4 +1,4 @@
-// LINT_TAG 35FE72705D060E6648F5966AE1E6FBB083C9D2ACE950A4DA063DF26EFFB94FFC
+// LINT_TAG A38F52B98E87F83DE4E52C5810CBACF21E7D858B26698947611FA7A7AADCEBF7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -473,8 +473,14 @@ class SupplierMasterController extends ComponentController {
         //Convert String to JSON object
         if (elementToView.attributes) {
             let lData = JSON.parse(elementToView.attributes);
-            for (let key in lData) {
-                elementToView[key] = lData[key];
+            for (var key in lData) {
+                if (key == 'dropdownselection') {
+                    elementToView[key] = lData[key].map(element => {
+                        return element.trim();
+                    });
+                } else {
+                    elementToView[key] = lData[key];
+                }
             }
         }
         elementToView.dataSourceName = 'customElementData';

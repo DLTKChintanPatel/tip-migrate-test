@@ -1,4 +1,4 @@
-// LINT_TAG D5FAF43234E58954EF38EB9BD414837F624B625155FDAA6C2CB4FA77EA7166FF
+// LINT_TAG F271D2DEE06274CEFC1DCECE5E3843887D7C5CB21CE7974797FA880B52CA8171
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -557,7 +557,13 @@ class IpInspectController extends ComponentController {
         if (elementToView.attributes) {
             let lData = JSON.parse(elementToView.attributes);
             for (var key in lData) {
-                elementToView[key] = lData[key];
+                if (key == 'dropdownselection') {
+                    elementToView[key] = lData[key].map(element => {
+                        return element.trim();
+                    });
+                } else {
+                    elementToView[key] = lData[key];
+                }
             }
         }
         elementToView.zoomMemoEventName = "openZoomMemoForm";

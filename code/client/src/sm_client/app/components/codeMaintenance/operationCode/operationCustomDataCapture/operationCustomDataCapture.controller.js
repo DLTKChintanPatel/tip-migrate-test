@@ -1,4 +1,4 @@
-// LINT_TAG 9A25346F7BA05B734D683A57C9A88A86BE99B054FCDDD12F727919550ED9F008
+// LINT_TAG 986CC0734F07EDBB14FCDF019A90846D86BB4F4E7334189CFEECBE9730FAD9F5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -482,7 +482,13 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         if (elementToView.attributes && elementToView.elementType !== 'timeLapseEvent') {
             let lData = JSON.parse(elementToView.attributes);
             for (var key in lData) {
-                elementToView[key] = lData[key];
+                if (key == 'dropdownselection') {
+                    elementToView[key] = lData[key].map(element => {
+                        return element.trim();
+                    });
+                } else {
+                    elementToView[key] = lData[key];
+                }
             }
         }
         if (elementToView.elementType === 'input' || elementToView.elementType === 'number' || elementToView.elementType === 'spcDataEntry') {

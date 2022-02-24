@@ -1,4 +1,4 @@
-// LINT_TAG 9620DFBC1BE11246A14A86762BCE04DB6B0EFA517AD95DBBF5E13296C6515DDC
+// LINT_TAG 5BC13FDEA2CB24473205C2F838F73A0E70861088602A5FD8B1552397AB6DFD55
 'use strict';
 import $log from 'hlog';
 import LogEventsController from '../logEvents.controller';
@@ -202,7 +202,13 @@ class LogEventsViewEventController extends LogEventsController {
         if (elementToView.attributes) {
             let lData = JSON.parse(elementToView.attributes);
             for (var key in lData) {
-                elementToView[key] = lData[key];
+                if (key == 'dropdownselection') {
+                    elementToView[key] = lData[key].map(element => {
+                        return element.trim();
+                    });
+                } else {
+                    elementToView[key] = lData[key];
+                }
             }
         }
         elementToView.dataSourceName = 'customElementData';
