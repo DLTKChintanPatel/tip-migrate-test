@@ -1,4 +1,4 @@
-// LINT_TAG 60CCAC074DE09EF20D765FD618A5C13E7E6E47378AA304C4F6ED90956260AA3B
+// LINT_TAG 1D3C9A0A00CE5A36F7A090671AC9C51FCD38EBD62A0BDFB256F2D7BB0C89677C
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3285,6 +3285,7 @@ public class InspectionService {
                     fai.setBusinessUnit( ipRecord.getBusinessUnit() );
                     fai.setIpsn( ipRecord.getIpsn() );
                     fai.setPartNumber( ipRecord.getPartNumber() );
+                    fai.setPartRevision( ipRecord.getPartRevision() );
                     if ( !"T".equals(ipSetup.getIgnorePartRev() ) ) {
                         fai.setPartRevision( ipRecord.getPartRevision() );
                     }
