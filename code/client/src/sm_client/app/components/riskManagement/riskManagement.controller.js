@@ -1,4 +1,4 @@
-// LINT_TAG 705CBBD9775A770AD1C7CB552614F04E85C2D15BDFB4AC035C8A593CEF848DAF
+// LINT_TAG 98930E84B5D52E3FC3A9CD3A311E6C21B25CA6DBB2AA6AC64D70E2690629AA63
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1349,7 +1349,7 @@ class RiskManagementController extends ComponentController {
                 this.handleProcessValidationErrors(data.message);
             } else if (data.approvalOrLoginIdRequired) {
                 this.nextTaskAfterApprovalGroupFindFormClickOk = "PROCESS";
-                let supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.domain.getRskRecord().rskSupplier, this.domain.getRskRecord().siteCode, self.domain.supplierRestrictionObj.supplierRestricted, true, true);
+                let supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.domain.getRskRecord().rskSupplier, this.domain.getRskRecord().siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
                 openPersonApprovalGroupModal( this, "SINGLE_LOGIN_OR_APPROVAL_GROUP", false, false, supplierRestObj);
             } else if (data.message) {
                 this.showWarningMessage(data.message);

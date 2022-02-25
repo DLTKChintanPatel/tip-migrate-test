@@ -1,4 +1,4 @@
-// LINT_TAG 170672BF60DC0BC1A07CC684FDEA5CB9D93339E3D32B001310D2D7178987ABDF
+// LINT_TAG DECEE6CA1D543EB9316803CD0E7C92CB0D07598124AED618294C7CA355AF753
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1346,7 +1346,7 @@ class AdvProductQualityController extends ComponentController {
                     this.handleProcessValidationErrors(data.message);
                 } else if (data.approvalOrLoginIdRequired) {
                     this.nextTaskAfterApprovalGroupFindFormClickOk = "PROCESS";
-                    let supplierRestObj = self.getRestrictSupplierParamInfoObj(this, this.domain.getApqRecord().apqSupplier, this.domain.getApqRecord().siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
+                    let supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.domain.getApqRecord().apqSupplier, this.domain.getApqRecord().siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
                     openPersonApprovalGroupModal( this, "SINGLE_LOGIN_OR_APPROVAL_GROUP", false, false, supplierRestObj);
                 } else if (data.message) {
                     this.showWarningMessage(data.message);
