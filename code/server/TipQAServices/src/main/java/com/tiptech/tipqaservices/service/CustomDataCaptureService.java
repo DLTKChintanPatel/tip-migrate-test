@@ -1,4 +1,4 @@
-// LINT_TAG EE7445E850C998C1FBAD875D3834E64E1605326D535AD61F4B6B7B5DB1FD90DB
+// LINT_TAG C776DE3A643BF827239FBEB30B40C41ACF768AF9EEAD5C12DE7D52D26A5EED4E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -595,7 +595,7 @@ public class CustomDataCaptureService {
                 }
                 QChoice newChoice = new QChoice();
                 newChoice.setOpId(opId);
-                newChoice.setqValue(dto.getValue().trim());
+                newChoice.setqValue(dto.getValue().trim().length() > 0 ? dto.getValue().trim() : dto.getValue());
                 newChoice.setDisplayKey(dto.getDisplayKey());
                 order++;
                 newChoice.setqOrder(order);
