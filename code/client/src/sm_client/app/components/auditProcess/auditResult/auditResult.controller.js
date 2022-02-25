@@ -1,4 +1,4 @@
-// LINT_TAG DD0648154A5ED6B9F658A55DBC3DDD6182EE84C83B5FF38961FE64C472EC9872
+// LINT_TAG C6A37400CFB049159EFD9D1CB34A8BF81BFBA9E0FE149E788E7DEF426228787E
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -1504,13 +1504,11 @@ class AuditResultController extends AuditProcessController {
                                 self.setHeaderInfo(self.domain.amRecord, self.parentScope);
                                 self.updateResultSection(self.domain.amRecord);
                                 self.applyMenuItemAccess();
-                                if (self.auditCriteriaAndDetails.amType.freqNumber > 0) {
-                                    self.createFutureAmRecord(angular.copy(self.domain.amRecord),
-                                        angular.copy(data.amAuditToCommCodeTabDTO),
-                                        angular.copy(data.amAuditToPartNumTabDTO),
-                                        angular.copy(data.amAuditToPgrpTabDTO),
-                                        angular.copy(data.amAuditToProcTabDTO));
-                                }
+                                self.createFutureAmRecord(angular.copy(self.domain.amRecord),
+                                    angular.copy(data.amAuditToCommCodeTabDTO),
+                                    angular.copy(data.amAuditToPartNumTabDTO),
+                                    angular.copy(data.amAuditToPgrpTabDTO),
+                                    angular.copy(data.amAuditToProcTabDTO));
                                 self.unlockAudit();
                             });
                         }
@@ -1609,19 +1607,11 @@ class AuditResultController extends AuditProcessController {
         let scheduledDate = new Date(amRecord.dateCompleted);
         if (this.auditCriteriaAndDetails.amType.schedDateRelTo == 'C' && amRecord.scheduledDate) {
             scheduledDate = new Date(amRecord.scheduledDate);
-        }
-        if (this.auditCriteriaAndDetails.amType.freqType == 'D') {
-            scheduledDate.setDate(scheduledDate.getDate() +
-                this.auditCriteriaAndDetails.amType.freqNumber);
-        } else if (this.auditCriteriaAndDetails.amType.freqType == 'W') {
-            scheduledDate.setDate(scheduledDate.getDate() +
-                (this.auditCriteriaAndDetails.amType.freqNumber * 7));
-        } else if (this.auditCriteriaAndDetails.amType.freqType == 'M') {
-            scheduledDate.setMonth(scheduledDate.getMonth() +
-                this.auditCriteriaAndDetails.amType.freqNumber);
-        } else if (this.auditCriteriaAndDetails.amType.freqType == 'Y') {
-            scheduledDate.setFullYear(scheduledDate.getFullYear() +
-                this.auditCriteriaAndDetails.amType.freqNumber);
+            scheduledDate = this.getClonedAmRecordScheduleDate(scheduledDate);
+        } else if (this.auditCriteriaAndDetails.amType.schedDateRelTo == 'T' && amRecord.scheduledDate) {
+            this.dataService.getCurrentDBTime().then(result => {
+                scheduledDate = result.data.currentDate;
+            });
         }
         let delay = null;
         if ((this.auditCriteriaAndDetails.amType.assigneeDelay || this.auditCriteriaAndDetails.amType.assigneeDelay == 0) && (this.auditCriteriaAndDetails.amType.auditedDelay || this.auditCriteriaAndDetails.amType.auditedDelay == 0)) {
@@ -3025,6 +3015,22 @@ class AuditResultController extends AuditProcessController {
         //set auditType record to edited
         self.amTypeDomain.recordEdited = true;
         self.amTypeDomain.saveDataDisable = false;
+    }
+    getClonedAmRecordScheduleDate(scheduledDate) {
+        if (this.auditCriteriaAndDetails.amType.freqType == 'D') {
+            scheduledDate.setDate(scheduledDate.getDate() +
+                this.auditCriteriaAndDetails.amType.freqNumber);
+        } else if (this.auditCriteriaAndDetails.amType.freqType == 'W') {
+            scheduledDate.setDate(scheduledDate.getDate() +
+                (this.auditCriteriaAndDetails.amType.freqNumber * 7));
+        } else if (this.auditCriteriaAndDetails.amType.freqType == 'M') {
+            scheduledDate.setMonth(scheduledDate.getMonth() +
+                this.auditCriteriaAndDetails.amType.freqNumber);
+        } else if (this.auditCriteriaAndDetails.amType.freqType == 'Y') {
+            scheduledDate.setFullYear(scheduledDate.getFullYear() +
+                this.auditCriteriaAndDetails.amType.freqNumber);
+        }
+        return scheduledDate;
     }
 }
 
