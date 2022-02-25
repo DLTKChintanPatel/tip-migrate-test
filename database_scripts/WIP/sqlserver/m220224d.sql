@@ -13,7 +13,7 @@ DECLARE @res int
 DECLARE @cnt int
 select @filename = 'm220224d'
 
-execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.17';
 if @res = 1
 Begin
   PRINT 'skipped ' + @filename 
