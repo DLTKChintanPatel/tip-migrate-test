@@ -1,4 +1,4 @@
-// LINT_TAG A3288E5497290FD3B34AFCA2023FBAEDBC5567C54518F3E51F044D3B173AB8F0
+// LINT_TAG B9A0FCA9F7DCBA868536715C1A539C85B571AD2ACDE2C3BFDAD5C948E74008F7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4626,7 +4626,7 @@ class ShopFloorExecutionController extends ComponentController {
         let toleranceMin = customElement.minimum;
         let toleranceMax = customElement.maximum;
         let customElementData = customElementDataFromDb.find(data => data.elementId == customElement.elementId && data.batchNumber == batchRecord.batchNumber);
-        if (customElementData.textMtsn) {
+        if (customElementData && customElementData.textMtsn) {
             return this.getMemoTextByMtsn(customElementData.textMtsn).then(data => {
                 let spcData = JSON.parse(data.text);
                 let validated = true;
@@ -8744,6 +8744,7 @@ class ShopFloorExecutionController extends ComponentController {
                 if (data.message) {
                     reject(data.message);
                 } else {
+                    let resolvedOrRejected = false;
                     for (let result of data.results) {
                         if (result.wecoResult) {
                             let rulesViolated = [];
@@ -8784,6 +8785,7 @@ class ShopFloorExecutionController extends ComponentController {
                                     };
                                     this.dataService.getLoginIdQueryResult(params_).then(result => result.data).then(data_ => {
                                         if (data_.message) {
+                                            resolvedOrRejected = true;
                                             reject(data_.message);
                                             return;
                                         } else {
@@ -8813,6 +8815,7 @@ class ShopFloorExecutionController extends ComponentController {
                                                 rulesViolatedMessage = this.vari[0].SPC_RULE_VIOLATION_WITH_USER.replace('%1%', rulesViolatedText).replace('%2%', this.spcSetup.shopEmailRecipient);
                                             }
                                             this.domain.messageDialogBoxService.show(rulesViolatedMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                                                resolvedOrRejected = true;
                                                 resolve([]);
                                             });
                                         }
@@ -8820,13 +8823,18 @@ class ShopFloorExecutionController extends ComponentController {
                                 } else {
                                     rulesViolatedMessage = this.vari[0].SPC_RULE_VIOLATION.replace('%1%', rulesViolatedText);
                                     this.domain.messageDialogBoxService.show(rulesViolatedMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                                        resolvedOrRejected = true;
                                         resolve([]);
                                     });
                                 }
                             } else {
+                                resolvedOrRejected = true;
                                 resolve([]);
                             }
                         }
+                    }
+                    if (!resolvedOrRejected) {
+                        resolve([]);
                     }
                 }
             }).catch(err => reject(err));
