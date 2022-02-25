@@ -1,4 +1,4 @@
-// LINT_TAG 835456D16D0501DBC0DDAC7ED8136860F6C7117BACDDD07F280E55C53A7FBFDD
+// LINT_TAG 50C46C4BFDE38DBCC52ED0F243AC0A7653ED3FB1982F33E869AFFA3D40D9DBA0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -591,14 +591,6 @@ public class AuditService {
                     }
 
                     if(isCompleting){
-                        AmRecord clonedAmRecord = new AmRecord();
-                        BeanUtils.copyProperties(amRecord, clonedAmRecord);
-                        clonedAmRecord.setAuditStatus("W");
-                        if ("T".equals(amType.getSchedDateRelTo())) {
-                            clonedAmRecord.setScheduledDate(dateUtils.getCurrentUTCDate());
-                        }
-                        clonedAmRecord.setAmsn(0);
-                        auditDAO.updateAmRecord(clonedAmRecord, true);
                         updateSmPerAudit(amRecord, amType, amRecord.getSupplier(), amRecord.getSiteCode(), businessUnits);
                     }
 
