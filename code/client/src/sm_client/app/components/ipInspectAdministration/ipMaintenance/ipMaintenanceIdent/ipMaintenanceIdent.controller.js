@@ -1,4 +1,4 @@
-// LINT_TAG FDC5807CABA8BEFB5228E6AC0105B29680F0795ED13B3DE0E5B75FD449BA2EF3
+// LINT_TAG 73679AF79C50CBBF970A770E400D4A9AB5FF3DAEBD533612719C7090565B23A6
 'use strict';
 import $log from 'hlog';
 import IpMaintenanceController from '../ipMaintenance.controller';
@@ -1618,7 +1618,7 @@ class IpMaintenanceIdentController extends IpMaintenanceController {
             for (var key in lData) {
                 if (key == 'dropdownselection') {
                     elementToView[key] = lData[key].map(element => {
-                        return element.trim();
+                        return element.trim().length > 0 ? element.trim() : element;
                     });
                 } else {
                     elementToView[key] = lData[key];

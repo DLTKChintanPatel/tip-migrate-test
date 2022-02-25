@@ -1,4 +1,4 @@
-// LINT_TAG EAD035A96445A6A6BE0FE6271593269E0BC413A308B4A6CBCB2793651CA1F5E1
+// LINT_TAG B459B396B8E362F239832FEDF2DE56233CF3D9D10F458A9C34E02762B1B5C9F1
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -1411,7 +1411,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             for (var key in lData) {
                 if (key == 'dropdownselection') {
                     elementToView[key] = lData[key].map(element => {
-                        return element.trim();
+                        return element.trim().length > 0 ? element.trim() : element;
                     });
                 } else {
                     elementToView[key] = lData[key];

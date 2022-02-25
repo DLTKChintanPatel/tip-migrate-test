@@ -1,4 +1,4 @@
-// LINT_TAG 5BC13FDEA2CB24473205C2F838F73A0E70861088602A5FD8B1552397AB6DFD55
+// LINT_TAG 8CF1B47E81BAA5237B0819933DF754FF3EFAE86D765EED13B5E36B05A740EE94
 'use strict';
 import $log from 'hlog';
 import LogEventsController from '../logEvents.controller';
@@ -204,7 +204,7 @@ class LogEventsViewEventController extends LogEventsController {
             for (var key in lData) {
                 if (key == 'dropdownselection') {
                     elementToView[key] = lData[key].map(element => {
-                        return element.trim();
+                        return element.trim().length > 0 ? element.trim() : element;
                     });
                 } else {
                     elementToView[key] = lData[key];

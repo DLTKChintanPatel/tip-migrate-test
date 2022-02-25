@@ -1,4 +1,4 @@
-// LINT_TAG DECEE6CA1D543EB9316803CD0E7C92CB0D07598124AED618294C7CA355AF753
+// LINT_TAG 1547F1CE6B5E05C3AD8F5FE3C79653DB2147342D12434C1B9E3020148BE3D5
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -678,7 +678,7 @@ class AdvProductQualityController extends ComponentController {
             for (var key in lData) {
                 if (key == 'dropdownselection') {
                     elementToView[key] = lData[key].map(element => {
-                        return element.trim();
+                        return element.trim().length > 0 ? element.trim() : element;
                     });
                 } else {
                     elementToView[key] = lData[key];

@@ -1,4 +1,4 @@
-// LINT_TAG DB594623818E8BFEE6A36B5037F48FE86BA7AEB2399DE6CA4F6F2C71B8598768
+// LINT_TAG A157373BA996E53E798E409F94AFBE402B55260AA2B01F95375F820FC1393466
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -957,7 +957,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
             for (var key in lData) {
                 if (key == 'dropdownselection') {
                     elementToView[key] = lData[key].map(element => {
-                        return element.trim();
+                        return element.trim().length > 0 ? element.trim() : element;
                     });
                 } else {
                     elementToView[key] = lData[key];

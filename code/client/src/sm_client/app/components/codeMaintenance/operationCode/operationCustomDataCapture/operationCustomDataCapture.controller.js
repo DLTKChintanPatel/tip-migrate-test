@@ -1,4 +1,4 @@
-// LINT_TAG 986CC0734F07EDBB14FCDF019A90846D86BB4F4E7334189CFEECBE9730FAD9F5
+// LINT_TAG A01090EA2094F82165CE93A2852BF6EB2CAAFFEB8C437AE278D6D50EAC1DAF28
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -484,7 +484,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
             for (var key in lData) {
                 if (key == 'dropdownselection') {
                     elementToView[key] = lData[key].map(element => {
-                        return element.trim();
+                        return element.trim().length > 0 ? element.trim() : element;
                     });
                 } else {
                     elementToView[key] = lData[key];

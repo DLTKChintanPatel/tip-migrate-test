@@ -1,4 +1,4 @@
-// LINT_TAG 16315C36B9FA6814C6CB2769FB67C57F93775389068C24B3DB25273342B6AF0E
+// LINT_TAG 338847FFC752672D48B589D7450C10C63E59106299D29C176408ECF6D998A64A
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -179,7 +179,7 @@ class DmEvaluationController extends dmProcessController {
             for (var key in lData) {
                 if (key == 'dropdownselection') {
                     elementToView[key] = lData[key].map(element => {
-                        return element.trim();
+                        return element.trim().length > 0 ? element.trim() : element;
                     });
                 } else {
                     elementToView[key] = lData[key];

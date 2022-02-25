@@ -1,4 +1,4 @@
-// LINT_TAG 94537CFABF20E936466171791205E839B2BB3AB5FF1BA9BDB780CA84E0BA16DC
+// LINT_TAG EA99C0FDB757264E27A383A2DECFB7D4274FE41A1BC35BA4AA31BAACDFC8CF02
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -3050,7 +3050,7 @@ class ItemMasterPartNumber extends ItemMasterController {
             for (var key in lData) {
                 if (key == 'dropdownselection') {
                     elementToView[key] = lData[key].map(element => {
-                        return element.trim();
+                        return element.trim().length > 0 ? element.trim() : element;
                     });
                 } else {
                     elementToView[key] = lData[key];

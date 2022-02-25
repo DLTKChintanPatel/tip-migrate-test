@@ -1,4 +1,4 @@
-// LINT_TAG C7A643A224927F123C430CA5E7D529D150562F5D5271E8428780D13C7EB004B6
+// LINT_TAG B7C581DABC13FEFC3C35BE7DD11F1ED33A21370AFD5565F0D222109F220C148C
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -867,7 +867,7 @@ class IpInspectCreateUiController extends IpInspectController {
             for (var key in lData) {
                 if (key == 'dropdownselection') {
                     elementToView[key] = lData[key].map(element => {
-                        return element.trim();
+                        return element.trim().length > 0 ? element.trim() : element;
                     });
                 } else {
                     elementToView[key] = lData[key];

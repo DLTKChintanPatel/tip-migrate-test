@@ -1,4 +1,4 @@
-// LINT_TAG 98930E84B5D52E3FC3A9CD3A311E6C21B25CA6DBB2AA6AC64D70E2690629AA63
+// LINT_TAG 8D9359625DC31204214171CE57FF3A99C3248D6B31C09028926D925F976C45E4
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -683,7 +683,7 @@ class RiskManagementController extends ComponentController {
             for (var key in lData) {
                 if (key == 'dropdownselection') {
                     elementToView[key] = lData[key].map(element => {
-                        return element.trim();
+                        return element.trim().length > 0 ? element.trim() : element;
                     });
                 } else {
                     elementToView[key] = lData[key];

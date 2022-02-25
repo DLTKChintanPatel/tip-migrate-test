@@ -1,4 +1,4 @@
-// LINT_TAG AF552075AE874B30AD96D13B96FECE1A77B8510BD08533DF1138597720A6136E
+// LINT_TAG A9EFFDCCFBB86091FCE1C5966978C1C64DCF8E38DB52A75856F20280F9A7F8EF
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -5231,7 +5231,7 @@ class TcDetailController extends TraceableConfigurationController {
             for (var key in lData) {
                 if (key == 'dropdownselection') {
                     elementToView[key] = lData[key].map(element => {
-                        return element.trim();
+                        return element.trim().length > 0 ? element.trim() : element;
                     });
                 } else {
                     elementToView[key] = lData[key];

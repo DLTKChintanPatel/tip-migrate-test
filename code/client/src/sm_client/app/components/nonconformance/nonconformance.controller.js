@@ -1,4 +1,4 @@
-// LINT_TAG 48F5D229E14C148D8E9C3A36D7FB937F2626A1C6CB076397FE4E1D5CE8BFDB70
+// LINT_TAG C69647DAF29044FF5F1B7EBAE502B437764DA4BF2FF8C3789098FD1EDD63FBE3
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -2951,7 +2951,7 @@ class NonconformanceController extends ComponentController {
             for (var key in lData) {
                 if (key == 'dropdownselection') {
                     elementToView[key] = lData[key].map(element => {
-                        return element.trim();
+                        return element.trim().length > 0 ? element.trim() : element;
                     });
                 } else {
                     elementToView[key] = lData[key];

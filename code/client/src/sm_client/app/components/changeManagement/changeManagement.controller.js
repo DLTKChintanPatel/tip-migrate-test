@@ -1,4 +1,4 @@
-// LINT_TAG D692C0271811FBED2F90C234F522AAFE5CFA849D5310F78D2C1688F0BBF38AB6
+// LINT_TAG 4E2F81301310BFA7C42A64DDEFA37DACE6691FFA7895319C89593C29036E068A
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -635,7 +635,7 @@ class ChangeManagementController extends ComponentController {
             for (var key in lData) {
                 if (key == 'dropdownselection') {
                     elementToView[key] = lData[key].map(element => {
-                        return element.trim();
+                        return element.trim().length > 0 ? element.trim() : element;
                     });
                 } else {
                     elementToView[key] = lData[key];

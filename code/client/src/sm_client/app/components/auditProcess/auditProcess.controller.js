@@ -1,4 +1,4 @@
-// LINT_TAG 6FB34CF56B1E5329A1AC5776A351A5A352C8F7DB48A18EDBBCD564862A409F24
+// LINT_TAG 476BF4DFCDDD8865E40E7ABEF160BF97E2C1E6B24ADE0976C4A0ECC65004BEE3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1021,7 +1021,7 @@ class AuditProcessController extends ComponentController {
             for (var key in lData) {
                 if (key == 'dropdownselection') {
                     elementToView[key] = lData[key].map(element => {
-                        return element.trim();
+                        return element.trim().length > 0 ? element.trim() : element;
                     });
                 } else {
                     elementToView[key] = lData[key];

@@ -1,4 +1,4 @@
-// LINT_TAG 2FB8F9234E25CDE1F8A936D1514F38069D4822D50EDF756D823FF152B97AF6F9
+// LINT_TAG 23FEF99BC51A27208C2D4B38852AAE09BCA2A2E2C7A2D9A12C9ACE0BD4FF23EB
 import * as dx from 'DevExpress/dist/js/dx.all';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1373,7 +1373,7 @@ class CorrectiveActionController extends ComponentController {
             for (var key in lData) {
                 if (key == 'dropdownselection') {
                     elementToView[key] = lData[key].map(element => {
-                        return element.trim();
+                        return element.trim().length > 0 ? element.trim() : element;
                     });
                 } else {
                     elementToView[key] = lData[key];

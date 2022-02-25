@@ -1,4 +1,4 @@
-// LINT_TAG AD6667720A25288B72CF2C0ECB0F9855B64F7CA01B4C0647A1D081794B98292B
+// LINT_TAG D26FB6131CC856D885FF3181FE30F83DD31D64369BA2553A93DDB847A4324DC9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2344,7 +2344,7 @@ class ComplaintHandlingController extends ComponentController {
             for (var key in lData) {
                 if (key == 'dropdownselection') {
                     elementToView[key] = lData[key].map(element => {
-                        return element.trim();
+                        return element.trim().length > 0 ? element.trim() : element;
                     });
                 } else {
                     elementToView[key] = lData[key];

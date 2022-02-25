@@ -1,4 +1,4 @@
-// LINT_TAG F271D2DEE06274CEFC1DCECE5E3843887D7C5CB21CE7974797FA880B52CA8171
+// LINT_TAG 8931566B1D9ECEF7DF9BCE7AEA866B7E6D361527DD929686D119B8D6A12BCBCC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -559,7 +559,7 @@ class IpInspectController extends ComponentController {
             for (var key in lData) {
                 if (key == 'dropdownselection') {
                     elementToView[key] = lData[key].map(element => {
-                        return element.trim();
+                        return element.trim().length > 0 ? element.trim() : element;
                     });
                 } else {
                     elementToView[key] = lData[key];

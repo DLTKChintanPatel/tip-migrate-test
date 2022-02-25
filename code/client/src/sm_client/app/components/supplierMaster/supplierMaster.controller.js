@@ -1,4 +1,4 @@
-// LINT_TAG A38F52B98E87F83DE4E52C5810CBACF21E7D858B26698947611FA7A7AADCEBF7
+// LINT_TAG 2CCBC05B98BC59E3F147CF9CF56CD738DACE5232105A8B122C37D28860E14B69
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -476,7 +476,7 @@ class SupplierMasterController extends ComponentController {
             for (var key in lData) {
                 if (key == 'dropdownselection') {
                     elementToView[key] = lData[key].map(element => {
-                        return element.trim();
+                        return element.trim().length > 0 ? element.trim() : element;
                     });
                 } else {
                     elementToView[key] = lData[key];

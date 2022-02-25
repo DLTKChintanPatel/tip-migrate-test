@@ -1,4 +1,4 @@
-// LINT_TAG E4C34C167F9A12C7164E56E55ED04DFEA17D7E15368FFFB43C9AA70F31F32AB5
+// LINT_TAG 344E461170ECFA3CA7D57F8A90BEB200AAD26966F1E34524A8D737538CA0140F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -265,7 +265,7 @@ class ReceivingInspectionController extends ComponentController {
             for (var key in lData) {
                 if (key == 'dropdownselection') {
                     elementToView[key] = lData[key].map(element => {
-                        return element.trim();
+                        return element.trim().length > 0 ? element.trim() : element;
                     });
                 } else {
                     elementToView[key] = lData[key];

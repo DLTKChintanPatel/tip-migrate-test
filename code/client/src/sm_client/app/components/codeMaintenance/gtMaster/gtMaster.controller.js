@@ -1,4 +1,4 @@
-// LINT_TAG B341974926610B7E717CDBBB3F1D420F9292C8889BEDBC7155D1AAD3AACA52C3
+// LINT_TAG C366E35AE485B46A15D409546F5308A6C44316FD68526E8C75379520E1C96A0E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1341,7 +1341,7 @@ class GTMasterController extends CodeMaintenanceController {
             for (var key in lData) {
                 if (key == 'dropdownselection') {
                     elementToView[key] = lData[key].map(element => {
-                        return element.trim();
+                        return element.trim().length > 0 ? element.trim() : element;
                     });
                 } else {
                     elementToView[key] = lData[key];

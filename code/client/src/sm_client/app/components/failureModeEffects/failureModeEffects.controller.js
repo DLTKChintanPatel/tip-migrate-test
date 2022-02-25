@@ -1,4 +1,4 @@
-// LINT_TAG 18D081092705E7F181EF3CE1AACA2D44BF23826B2C262800C5A52574DD8E6FA
+// LINT_TAG AE2E5DAD223B9A5783E005230CF24F744F00A834D77F6124FE3AB4845C6B1AB
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -703,7 +703,7 @@ class FailureModeEffectsController extends ComponentController {
             for (var key in lData) {
                 if (key == 'dropdownselection') {
                     elementToView[key] = lData[key].map(element => {
-                        return element.trim();
+                        return element.trim().length > 0 ? element.trim() : element;
                     });
                 } else {
                     elementToView[key] = lData[key];
