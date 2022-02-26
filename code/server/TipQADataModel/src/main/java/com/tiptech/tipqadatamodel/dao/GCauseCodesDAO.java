@@ -1,4 +1,4 @@
-// LINT_TAG 48BF9A4E62BD0E2B809DD14600B5644D51AFA3CFE8D68EFA01C1DD859CC9F8BE
+// LINT_TAG A81844DA6F020A05B97D1B4E7C29A0DD85A238EFA5D2F28450029AB58869522A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -104,25 +104,23 @@ public class GCauseCodesDAO extends BaseDAO {
     }
 
     public GCauseCodes getCauseCodeByModuleName(String causeCode, List<String> businessUnitList, String moduleType){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GCauseCodes.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("causeCode", causeCode));
-        cr.add(Restrictions.eq("RStatus", "A"));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "causeCode", causeCode));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         if(!StringHelper.isNullorEmpty(moduleType)) {
             switch (moduleType) {
                 case "CA":
-                    cr.add(Restrictions.eq("caTrace", "T"));
+                    conditions.add(new QueryCondition(ConditionType.EQ, "caTrace", "T"));
                     break;
                 case "CH":
-                    cr.add(Restrictions.eq("chTrace", "T"));
+                    conditions.add(new QueryCondition(ConditionType.EQ, "chTrace", "T"));
                     break;
                 default:
                     break;
             }
         }
-        GCauseCodes response = (GCauseCodes) cr.uniqueResult();
-        return response;
+        return querySingle(GCauseCodes.class, conditions);
     }
      
      public List<GCauseCodes> getCauseCodeList(List<String> businessUnitList, String causeCode, String causeLongDesc, String moduleType){

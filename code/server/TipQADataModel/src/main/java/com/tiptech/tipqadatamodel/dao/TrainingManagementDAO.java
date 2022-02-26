@@ -1,4 +1,4 @@
-// LINT_TAG 71C69196BC0519D790F5044552056DA36C5FC847E4ADBA9D91FE44CB6E58A43A
+// LINT_TAG 83DD8B7AB3A37956CC6456639A9CB624B96FD5523BECD6C720092929C8FE0B7B
 package com.tiptech.tipqadatamodel.dao;
 
 
@@ -1446,14 +1446,11 @@ public class TrainingManagementDAO extends BaseDAO {
     }
 
     public TmJobCode getActiveTmJobCode (String jobCode, List<String> businessUnits){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(TmJobCode.class);
-        cr.add(Restrictions.eq("jobCode", jobCode));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("RStatus", "A"));
-
-        TmJobCode tmJobCode = (TmJobCode) cr.uniqueResult();
-        return tmJobCode;
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "jobCode", jobCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        return querySingle(TmJobCode.class, conditions);
     }
     
     public TmPersonnelBum getTmPersonalBum (long pisn, String businessUnit){
