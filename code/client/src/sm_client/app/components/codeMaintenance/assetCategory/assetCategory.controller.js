@@ -1,4 +1,4 @@
-// LINT_TAG D04003F1B26CDB34D63543275A55AC6257323C1A078C22A44C1D27955B516CA4
+// LINT_TAG 69AE581AD6A7F48D048119E3D037262FD9D33EDDA96E27CBD1C1EE6A15A2B103
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -151,7 +151,7 @@ class AssetCategoryController extends CodeMaintenanceController {
                     //DUPLICATE_RECORD_IN_OTHER_BU
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].ASSET_CATEGORY);
-                    angular.element('#warningMessAssetCategoryFormView').modal('show');
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.removeFromGrid();
                 }
