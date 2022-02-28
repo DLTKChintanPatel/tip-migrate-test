@@ -1,4 +1,4 @@
-// LINT_TAG 5737410BF4E1B747E4E534DA68FC1E30232A6E0332C357F97F87AAF8B8578B6A
+// LINT_TAG D9B2BEF23E522F0090AEE5CF6014E59BA26CE3F7E3645519E901113652BDABC9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -265,15 +265,15 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
             hostDate = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "BOM", interfaceTimeZoneId);
             lastRan = hostDate.getDateModified();
-
+            String viewName = "TIPQA_BOM_V";
             SessionFactory sessionFactoryDel = HostConnectionUtils.getHostConnectionFactory(agentInfo);
-            String mainViewName = getFullyQualifiedViewName("TIPQA_BOM_V", getSchemaName(sessionFactoryDel));
+            String mainViewName = getFullyQualifiedViewName(viewName, getSchemaName(sessionFactoryDel));
             if (!isNull(sessionFactoryDel)) {
                 Session session = sessionFactoryDel.openSession();
                 try {
 
 
-                    Boolean isMainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDel, mainViewName, agentInfo);
+                    Boolean isMainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDel, viewName, agentInfo);
 
                     if (!isMainViewPresent) {
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "BOM View: " + mainViewName + " is missing");
@@ -407,8 +407,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             if (!isNull(sessionFactoryDeltek)) {
 
                 try {
-                    String viewName = getFullyQualifiedViewName("TIPQA_COMM_CODE_V", getSchemaName(sessionFactoryDeltek));
-                    Boolean isMainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDeltek, viewName, agentInfo);
+                    String viewStr = "TIPQA_COMM_CODE_V";
+                    String viewName = getFullyQualifiedViewName(viewStr, getSchemaName(sessionFactoryDeltek));
+                    Boolean isMainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDeltek, viewStr, agentInfo);
 
                     if (!isMainViewPresent) {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Commodity View: " + viewName + " is missing", logs);
@@ -565,11 +566,12 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             Date currentCstDate = null;
 
             SessionFactory sessionFactoryDel = HostConnectionUtils.getHostConnectionFactory(agentInfo);
-            String viewName = getFullyQualifiedViewName("TIPQA_ITEM_MASTER_V", getSchemaName(sessionFactoryDel));
+            String viewStr = "TIPQA_ITEM_MASTER_V";
+            String viewName = getFullyQualifiedViewName(viewStr, getSchemaName(sessionFactoryDel));
 
             if(!isNull(sessionFactoryDel)) {
                 try{
-                    Boolean isMainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDel, viewName, agentInfo);
+                    Boolean isMainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDel, viewStr, agentInfo);
 
                     if (!isMainViewPresent) {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Item Master View: " + viewName + " is missing", logs);
@@ -704,7 +706,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
             String[] orgIds = getOrganizationIDFilters(agentOptions);
             String tableName = "WORK_ORDER";
-            String mainViewName = getFullyQualifiedViewName("TIPQA_WORK_ORDER_V", getSchemaName(sessionFactoryDeltek));
+            String viewStr = "TIPQA_WORK_ORDER_V";
+            String mainViewName = getFullyQualifiedViewName(viewStr, getSchemaName(sessionFactoryDeltek));
 
             Date lastRan = null;
             Date hostRecordDate = null;
@@ -716,7 +719,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             businessUnitList.add(agentInfo.getBusinessUnit());
             if (!isNull(sessionFactoryDeltek)) {
                 try {
-                    boolean mainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDeltek, mainViewName, agentInfo);
+                    boolean mainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDeltek, viewStr, agentInfo);
                     if (!mainViewPresent) {
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                                 "Work Order agent Error: " + mainViewName + " not found");
@@ -835,13 +838,15 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             }
             Date currentDate = null;
             SessionFactory sessionFactoryDeltek = HostConnectionUtils.getHostConnectionFactory(agentInfo);
-            String mainViewName = getFullyQualifiedViewName("TIPQA_WOBOM_UPPER_V", getSchemaName(sessionFactoryDeltek));
-            String lowerViewName = getFullyQualifiedViewName("TIPQA_WOBOM_LOWER_V", getSchemaName(sessionFactoryDeltek));
+            String viewStr = "TIPQA_WOBOM_UPPER_V";
+            String mainViewName = getFullyQualifiedViewName(viewStr, getSchemaName(sessionFactoryDeltek));
+            String lowerViewStr = "TIPQA_WOBOM_LOWER_V";
+            String lowerViewName = getFullyQualifiedViewName(lowerViewStr, getSchemaName(sessionFactoryDeltek));
 
             if (!isNull(sessionFactoryDeltek)) {
                 try {
-                    Boolean isMainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDeltek, mainViewName, agentInfo);
-                    Boolean lowerViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDeltek, lowerViewName, agentInfo);
+                    Boolean isMainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDeltek, viewStr, agentInfo);
+                    Boolean lowerViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDeltek, lowerViewStr, agentInfo);
                     if (!isMainViewPresent) {
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                                 "Work Order BOM Upper View: " + mainViewName + " is missing");
@@ -1042,11 +1047,12 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             lastRan = hostDateObj.getDateModified();
 
             SessionFactory sessionFactoryDeltek = HostConnectionUtils.getHostConnectionFactory(agentInfo);
-            String viewName = getFullyQualifiedViewName("TIPQA_WO_TRANSACT_ASSIGN_V", getSchemaName(sessionFactoryDeltek));
+            String viewStr = "TIPQA_WO_TRANSACT_ASSIGN_V";
+            String viewName = getFullyQualifiedViewName(viewStr, getSchemaName(sessionFactoryDeltek));
 
             if(!isNull(sessionFactoryDeltek)) {
                 try {
-                    boolean isViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDeltek, viewName, agentInfo);
+                    boolean isViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDeltek, viewStr, agentInfo);
                     if(!isViewPresent) {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                                 "SN Assign View: " + viewName + " is missing", logs);
@@ -1353,11 +1359,12 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             DeltekToQAOptions agentOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
 
             SessionFactory sessionFactoryDeltek = HostConnectionUtils.getHostConnectionFactory(agentInfo);
-            String mainViewName = getFullyQualifiedViewName("TIPQA_WO_PICK_LIST_V", getSchemaName(sessionFactoryDeltek));
+            String viewStr = "TIPQA_WO_PICK_LIST_V";
+            String mainViewName = getFullyQualifiedViewName(viewStr, getSchemaName(sessionFactoryDeltek));
 
             if (!isNull(sessionFactoryDeltek)) {
                 try {
-                    boolean mainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDeltek, mainViewName, agentInfo);
+                    boolean mainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDeltek, viewStr, agentInfo);
                     if (!mainViewPresent) {
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                                 "Subagent WoPickList Error: " + mainViewName + " not found");
@@ -1466,7 +1473,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         stgWorkOrderRouteHeader.setHostOrganization(StringHelper.getStringValueFromQueryResult(queryResult[1]));
         stgWorkOrderRouteHeader.setWorkOrder(StringHelper.getStringValueFromQueryResult(queryResult[3]));
         stgWorkOrderRouteHeader.setMrpRouteRev(StringHelper.getStringValueFromQueryResult(queryResult[5]));
-        stgWorkOrderRouteHeader.setTemplateRouteNumberUsed(1L);
+        stgWorkOrderRouteHeader.setTemplateRouteNumberUsed(stgWorkOrderRouteHeader.convertToLong(queryResult[8]));
         stgWorkOrderRouteHeader.setWorkOrderStatus("REL");
     }
 
@@ -1521,13 +1528,15 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
             DeltekToQAOptions agentOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
             SessionFactory sessionFactoryDeltek = HostConnectionUtils.getHostConnectionFactory(agentInfo);
-            String mainViewName = getFullyQualifiedViewName("TIPQA_WO_ROUTINGS_V", getSchemaName(sessionFactoryDeltek));
-            String operationStepViewName = getFullyQualifiedViewName("TIPQA_WO_OPERATIONS_V", getSchemaName(sessionFactoryDeltek));
+            String viewStr = "TIPQA_WO_ROUTINGS_V";
+            String mainViewName = getFullyQualifiedViewName(viewStr, getSchemaName(sessionFactoryDeltek));
+            String operationStepViewStr = "TIPQA_WO_OPERATIONS_V";
+            String operationStepViewName = getFullyQualifiedViewName(operationStepViewStr, getSchemaName(sessionFactoryDeltek));
 
             if (!isNull(sessionFactoryDeltek)) {
                 try {
-                    boolean mainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDeltek, mainViewName, agentInfo);
-                    boolean operationStepViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDeltek, operationStepViewName, agentInfo);
+                    boolean mainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDeltek, viewStr, agentInfo);
+                    boolean operationStepViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDeltek, operationStepViewStr, agentInfo);
 
                     if (!mainViewPresent) {
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
@@ -1542,7 +1551,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     }
 
                     List<Object[]> hostWoRouting = interfaceDeltekToTipQaDAO.getHostWorkOrderRoutings(sessionFactoryDeltek,
-                            agentOptions, mainViewName, lastRan, agentInfo);
+                            agentOptions, mainViewName, operationStepViewName, lastRan, agentInfo);
 
                     currentDate = lastRan;
                     Object[] prevHeader = {null, null, null};
@@ -1618,13 +1627,14 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                 return false;
             }
             SessionFactory sessionFactoryDel = HostConnectionUtils.getHostConnectionFactory(agentInfo);
-            String viewName = getFullyQualifiedViewName("TIPQA_APPROVED_SUPPLIER_LIST_V", getSchemaName(sessionFactoryDel));
+            String viewStr = "TIPQA_APPROVED_SUPPLIER_LIST_V";
+            String viewName = getFullyQualifiedViewName(viewStr, getSchemaName(sessionFactoryDel));
 
             GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
 
             if (!isNull(sessionFactoryDel)) {
                 try {
-                    Boolean isMainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDel, viewName, agentInfo);
+                    Boolean isMainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDel, viewStr, agentInfo);
 
                     if (!isMainViewPresent) {
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "ASL View: " + viewName + " is missing");
@@ -1713,8 +1723,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             Date hostRecordDate = null;
             Date currentDate = null;
             try {
-                final String viewName = getFullyQualifiedViewName("TIPQA_VENDOR_V", getSchemaName(sessionFactoryDel));
-                Boolean isMainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDel, viewName, agentInfo);
+                String viewStr = "TIPQA_VENDOR_V";
+                final String viewName = getFullyQualifiedViewName(viewStr, getSchemaName(sessionFactoryDel));
+                Boolean isMainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDel, viewStr, agentInfo);
                 if(!isMainViewPresent) {
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             "Vendor View: " + viewName + " is missing", logs);
@@ -1784,8 +1795,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             Date hostRecordDate = null;
             Date currentDate = null;
             try {
-                final String viewName = getFullyQualifiedViewName("TIPQA_VENDOR_SITES_V", getSchemaName(sessionFactoryDel));
-                Boolean viewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDel, viewName, agentInfo);
+                String viewStr = "TIPQA_VENDOR_SITES_V";
+                final String viewName = getFullyQualifiedViewName(viewStr, getSchemaName(sessionFactoryDel));
+                Boolean viewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDel, viewStr, agentInfo);
                 if (!viewPresent) {
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             "Vendor Sites View: " + viewName + " is missing", logs);
@@ -1885,14 +1897,15 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             Date lastAbbrvTimeStamp = hostLastAbbrvTimeStampObj.getDateModified();
 
             SessionFactory sessionFactoryDeltek = HostConnectionUtils.getHostConnectionFactory(agentInfo);
-            String mainViewName = getFullyQualifiedViewName("TIPQA_PROJECT_V", getSchemaName(sessionFactoryDeltek));
+            String viewStr = "TIPQA_PROJECT_V";
+            String mainViewName = getFullyQualifiedViewName(viewStr, getSchemaName(sessionFactoryDeltek));
 
             if (!isNull(sessionFactoryDeltek)) {
                 Date currentProjTimeStamp = null;
                 Date currentAbbrvTimeStamp = null;
 
                 try {
-                    boolean mainViewExists = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDeltek, mainViewName, agentInfo);
+                    boolean mainViewExists = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDeltek, viewStr, agentInfo);
                     if (!mainViewExists) {
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Project View:" + mainViewName + " is missing");
                         return false;
@@ -2047,14 +2060,16 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             hostDate = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "CUSTOMER", interfaceTimeZoneId);
             lastRan = hostDate.getDateModified();
             SessionFactory sessionFactoryDel = HostConnectionUtils.getHostConnectionFactory(agentInfo);
-            String customerViewName = getFullyQualifiedViewName("TIPQA_CUSTOMER_V", getSchemaName(sessionFactoryDel));
-            String customerSiteViewName = getFullyQualifiedViewName("TIPQA_CUSTOMER_SITES_V", getSchemaName(sessionFactoryDel));
+            String customerViewStr = "TIPQA_CUSTOMER_V";
+            String customerViewName = getFullyQualifiedViewName(customerViewStr, getSchemaName(sessionFactoryDel));
+            String customerSiteViewStr = "TIPQA_CUSTOMER_SITES_V";
+            String customerSiteViewName = getFullyQualifiedViewName(customerSiteViewStr, getSchemaName(sessionFactoryDel));
 
             if (!isNull(sessionFactoryDel)) {
 
                 try {
-                    Boolean isCustomerViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDel, customerViewName, agentInfo);
-                    Boolean isCustomerSiteViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDel, customerSiteViewName, agentInfo);
+                    Boolean isCustomerViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDel, customerViewStr, agentInfo);
+                    Boolean isCustomerSiteViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDel, customerSiteViewStr, agentInfo);
 
                     if (!isCustomerViewPresent || !isCustomerSiteViewPresent) {
                         String message = "Customer View : ";
@@ -2191,8 +2206,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                 Date currentPoLineTimeStamp = null;
                 Date currentHrdNoteTimeStamp = null;
                 Date currentLnNoteTimeStamp = null;
+                String viewStr = "TIPQA_PO_LINE_ITEM_V";
                 try {
-                    Boolean isMainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDel, viewName, agentInfo);
+                    Boolean isMainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDel, viewStr, agentInfo);
 
                     if (!isMainViewPresent) {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Po Line View: " + viewName + " is missing", logs);
@@ -2379,10 +2395,11 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                 return  false;
             }
             SessionFactory sessionFactoryDel = HostConnectionUtils.getHostConnectionFactory(agentInfo);
-
-            String viewName = getFullyQualifiedViewName("TIPQA_PO_LINE_ITEM_V", getSchemaName(sessionFactoryDel));
-            String viewNameForClause = getFullyQualifiedViewName("TIPQA_PO_LINE_CLAUSE_V", getSchemaName(sessionFactoryDel));
-            Boolean isMainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDel, viewName, agentInfo);
+            String viewStr = "TIPQA_PO_LINE_ITEM_V";
+            String viewName = getFullyQualifiedViewName(viewStr, getSchemaName(sessionFactoryDel));
+            String viewStrClause = "TIPQA_PO_LINE_CLAUSE_V";
+            String viewNameForClause = getFullyQualifiedViewName(viewStrClause, getSchemaName(sessionFactoryDel));
+            Boolean isMainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDel, viewStr, agentInfo);
 
             if (!isMainViewPresent) {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Po Line View: " + viewName + " is missing", logs);
@@ -2428,15 +2445,17 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             if (!isNull(sessionFactoryDEL)) {
                 Session session = sessionFactoryDEL.openSession();
                 try {
-                    String routeViewName = getFullyQualifiedViewName("TIPQA_ROUTINGS_V", getSchemaName(sessionFactoryDEL));
-                    boolean mainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDEL, routeViewName, agentInfo);
+                    String viewStr = "TIPQA_ROUTINGS_V";
+                    String routeViewName = getFullyQualifiedViewName(viewStr, getSchemaName(sessionFactoryDEL));
+                    boolean mainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDEL, viewStr, agentInfo);
                     if (!mainViewPresent) {
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                                 "Routing agent Error: " + routeViewName + " not found");
                         return false;
                     }
-                    String operationViewName = getFullyQualifiedViewName("TIPQA_ROUTE_OPERATIONS_V", getSchemaName(sessionFactoryDEL));
-                    mainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDEL, operationViewName, agentInfo);
+                    String operationViewStr = "TIPQA_ROUTE_OPERATIONS_V";
+                    String operationViewName = getFullyQualifiedViewName(operationViewStr, getSchemaName(sessionFactoryDEL));
+                    mainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDEL, operationViewStr, agentInfo);
                     if (!mainViewPresent) {
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                                 "Routing agent Error: " + operationViewName + " not found");
@@ -2529,12 +2548,13 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             String[] orgIds;
 
             SessionFactory sessionFactoryDEL = HostConnectionUtils.getHostConnectionFactory(agentInfo);
-            String mainViewName = getFullyQualifiedViewName("TIPQA_OPERATION_V", getSchemaName(sessionFactoryDEL));
+            String viewStr = "TIPQA_OPERATION_V";
+            String mainViewName = getFullyQualifiedViewName(viewStr, getSchemaName(sessionFactoryDEL));
 
             if (!isNull(sessionFactoryDEL)) {
                 Session session = sessionFactoryDEL.openSession();
                 try {
-                    boolean mainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDEL, mainViewName, agentInfo);
+                    boolean mainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDEL, viewStr, agentInfo);
                     if (!mainViewPresent) {
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                                 "SubAgentOperations Error: " + mainViewName + " not found");
@@ -2606,8 +2626,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
             if (!isNull(sessionFactoryDEL)) {
                 Session session = sessionFactoryDEL.openSession();
-                String viewName = getFullyQualifiedViewName("TIPQA_OPERATION_V", getSchemaName(sessionFactoryDEL));
-                Boolean isViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDEL, viewName, agentInfo);
+                String viewStr = "TIPQA_OPERATION_V";
+                String viewName = getFullyQualifiedViewName(viewStr, getSchemaName(sessionFactoryDEL));
+                Boolean isViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDEL, viewStr, agentInfo);
                 if (!isViewPresent) {
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Operation View: " + viewName + " is missing", logs);
                     session.close();
@@ -2761,8 +2782,10 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
            Date hostRecordDate = null;
            Date currentDate = null;
            SessionFactory sessionFactoryDel = HostConnectionUtils.getHostConnectionFactory(agentInfo);
-            final String viewName = getFullyQualifiedViewName("TIPQA_RECEIVER_V", getSchemaName(sessionFactoryDel));
-            final  String subAgentViewName = getFullyQualifiedViewName("TIPQA_RECEIVER_TRANSACT_V", getSchemaName(sessionFactoryDel));
+            String viewStr = "TIPQA_RECEIVER_V";
+            final String viewName = getFullyQualifiedViewName(viewStr, getSchemaName(sessionFactoryDel));
+            String subAgentViewStr = "TIPQA_RECEIVER_TRANSACT_V";
+            final  String subAgentViewName = getFullyQualifiedViewName(subAgentViewStr, getSchemaName(sessionFactoryDel));
 
             Date startDate = null;
             if(!StringHelper.isNullorEmpty(startDateStr)) {
@@ -2775,8 +2798,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             }
             if (!isNull(sessionFactoryDel)) {
                try {
-                   Boolean isMainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDel, viewName, agentInfo);
-                   Boolean subAgentViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDel, subAgentViewName, agentInfo);
+                   Boolean isMainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDel, viewStr, agentInfo);
+                   Boolean subAgentViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDel, subAgentViewStr, agentInfo);
                    if (!isMainViewPresent) {
                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Receiver View: " + viewName + " is missing", logs);
                        return false;
@@ -2923,12 +2946,13 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             Date hostRecordDate = null;
             Date currentDate = null;
             SessionFactory sessionFactoryDeltek = HostConnectionUtils.getHostConnectionFactory(agentInfo);
-            final String viewName = getFullyQualifiedViewName("TIPQA_DEPARTMENT_V", getSchemaName(sessionFactoryDeltek));
+            String viewStr = "TIPQA_DEPARTMENT_V";
+            final String viewName = getFullyQualifiedViewName(viewStr, getSchemaName(sessionFactoryDeltek));
 
             if(!isNull(sessionFactoryDeltek)) {
 
                 try {
-                    Boolean isMainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDeltek, viewName, agentInfo);
+                    Boolean isMainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDeltek, viewStr, agentInfo);
                     if (!isMainViewPresent) {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Department View: " + viewName + " is missing", logs);
                         return false;
@@ -2993,12 +3017,13 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             Date hostRecordDate = null;
             Date currentDate = null;
             SessionFactory sessionFactoryDeltek = HostConnectionUtils.getHostConnectionFactory(agentInfo);
-            final String viewName = getFullyQualifiedViewName("TIPQA_WORK_CENTER_V", getSchemaName(sessionFactoryDeltek));
+            String viewStr = "TIPQA_WORK_CENTER_V";
+            final String viewName = getFullyQualifiedViewName(viewStr, getSchemaName(sessionFactoryDeltek));
 
             if (!isNull(sessionFactoryDeltek)) {
                 try {
 
-                    Boolean isMainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDeltek, viewName, agentInfo);
+                    Boolean isMainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDeltek, viewStr, agentInfo);
 
                     if (!isMainViewPresent) {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
@@ -3060,9 +3085,10 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         if(!isNull(sessionFactoryDeltek)) {
             try {
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Agent Personnel ");
-                final String viewName = getFullyQualifiedViewName("TIPQA_PERSONNEL_V", getSchemaName(sessionFactoryDeltek));
+                String viewStr = "TIPQA_PERSONNEL_V";
+                final String viewName = getFullyQualifiedViewName(viewStr, getSchemaName(sessionFactoryDeltek));
                 final String tableName = "PERSONNEL";
-                Boolean isMainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDeltek, viewName, agentInfo);
+                Boolean isMainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDeltek, viewStr, agentInfo);
 
                 if (!isMainViewPresent) {
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Personnel View: " + viewName + " is missing", logs);
@@ -3227,9 +3253,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                 return  false;
             }
             SessionFactory sessionFactoryDel = HostConnectionUtils.getHostConnectionFactory(agentInfo);
-
-            String viewNameForClause = getFullyQualifiedViewName("TIPQA_CLAUSE_V", getSchemaName(sessionFactoryDel));
-            Boolean isClauseViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDel, viewNameForClause, agentInfo);
+            String viewStr = "TIPQA_CLAUSE_V";
+            String viewNameForClause = getFullyQualifiedViewName(viewStr, getSchemaName(sessionFactoryDel));
+            Boolean isClauseViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDel, viewStr, agentInfo);
 
             if (!isClauseViewPresent) {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Po Clause View: " + viewNameForClause + " is missing", logs);
@@ -3276,7 +3302,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             String altItemTableName = "ALT_PART";
 
             SessionFactory sessionFactoryDel = HostConnectionUtils.getHostConnectionFactory(agentInfo);
-            String altItemViewName = getFullyQualifiedViewName("TIPQA_ALT_ITEM_V", getSchemaName(sessionFactoryDel));
+            String viewStr = "TIPQA_ALT_ITEM_V";
+            String altItemViewName = getFullyQualifiedViewName(viewStr, getSchemaName(sessionFactoryDel));
 
             Date hostAltItemRecordDate = null;
             Date currentDate = null;
@@ -3286,7 +3313,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
             if (!isNull(sessionFactoryDel)) {
                 try {
-                    Boolean isAltItemViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDel, altItemViewName, agentInfo);
+                    Boolean isAltItemViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDel, viewStr, agentInfo);
 
                     if (!isAltItemViewPresent) {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Alternate Item View: " + altItemViewName + " is missing", logs);
@@ -3484,8 +3511,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             if (!isNull(sessionFactoryDeltek)) {
 
                 try {
-                    String viewName = getFullyQualifiedViewName("TIPQA_INVENTORY_TRANSACTIONS_V", getSchemaName(sessionFactoryDeltek));
-                    Boolean isMainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDeltek, viewName, agentInfo);
+                    String viewStr = "TIPQA_INVENTORY_TRANSACTIONS_V";
+                    String viewName = getFullyQualifiedViewName(viewStr, getSchemaName(sessionFactoryDeltek));
+                    Boolean isMainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDeltek, viewStr, agentInfo);
 
                     if (!isMainViewPresent) {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Inventory View: " + viewName + " is missing", logs);

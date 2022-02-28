@@ -1,1 +1,0 @@
-define({numchunks:1,prefix:'Index_Chunk',terms:[{t:'Features',c:0,$:0},{t:'Information',c:0,$:1},{t:'New features',c:0,$:1}]});

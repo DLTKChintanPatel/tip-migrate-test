@@ -1,4 +1,4 @@
-// LINT_TAG 9107E26CDDE750CBE51409EAC80255B350C17C266E59EAECCDE56D01DA9ADBFF
+// LINT_TAG 2992D7267D93E8D4E2CC4CB85C73B51C29877D7B2B67B57D8C914EC3FD2C25D3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -652,7 +652,7 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
     }
 
     public List<Object[]> getHostWorkOrderRoutings(SessionFactory sessionFactory, DeltekToQAOptions agentOptions,
-                                                   String viewName, Date lastRan, AgentInfoDTO agentInfo) {
+                                                   String viewName, String operationStepViewName, Date lastRan, AgentInfoDTO agentInfo) {
         String dbFields =  "TIME_STAMP, " +
                 " HOST_ORGANIZATION, " +
                 " PART_KEY, " +
@@ -661,7 +661,7 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
                 " MRP_ROUTE_REV, " +
                 " ROUTE_TYPE, " +
                 " ROUTE_RELEASED, " +
-                " ROUTE_NUMBER, " +
+                " ROUTE_NUMBER, " + // 8
                 " ORG_ID, " +
                 " ORG_ABBRV_CD, " +
                 " WHSE_ID, " +
@@ -673,7 +673,8 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         woRoutingSql.append(dbFields);
         woRoutingSql.append(" FROM ( ");
         woRoutingSql.append("select R.*, ROP.STEP_ORDER, ROP.OPERATION_CODE from ");
-        woRoutingSql.append(" TIPQA_ROUTE_OPERATIONS_V ROP, ");
+        woRoutingSql.append(operationStepViewName);
+        woRoutingSql.append("  ROP, ");
         woRoutingSql.append(viewName);
         woRoutingSql.append(" R ");
         woRoutingSql.append(" WHERE 1=1 ");

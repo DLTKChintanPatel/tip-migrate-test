@@ -1,4 +1,4 @@
-// LINT_TAG 5685C4E321A503C27E6E60D0F376F5D62A36DC16A155DA3E2924868790DD0AD2
+// LINT_TAG 4EBA575FF5900847260D4AB7BFF3F60D3E896792B7C089F3E0C3F0C6F9183C0D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -126,22 +126,20 @@ public class GProcessCodesDAO extends BaseDAO {
     }
 
     public GProcessCodes getActiveProcessCode(String processCode, List<String> businessUnitList, MODULE_NAME moduleName){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GProcessCodes.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("processCode", processCode));
-        cr.add(Restrictions.eq("RStatus", "A"));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "processCode", processCode));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         if( moduleName != null ) {
             switch (moduleName) {
                 case CA:
-                    cr.add(Restrictions.eq("appliesToCa", "T"));
+                    conditions.add(new QueryCondition(ConditionType.EQ, "appliesToCa", "T"));
                     break;
                 default:
                     break;
             }
         }
-        GProcessCodes gProcessCode = (GProcessCodes) cr.uniqueResult();
-        return gProcessCode;
+        return querySingle(GProcessCodes.class, conditions);
     }
     
     

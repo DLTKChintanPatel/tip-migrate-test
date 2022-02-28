@@ -1,4 +1,4 @@
-// LINT_TAG 131B89C8B17C82D37F6895A4065EADD60DD7C950299EB98BD38AC1776B7E6527
+// LINT_TAG EDB29C8593F82FA96F8158DE1A576B63B9708D1A45192CCFA022116E59F8D2D7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -49,14 +49,11 @@ public class GComplaintCodeDAO extends BaseDAO {
     }
 
     public GComplaintCode getActiveComplaintCode (String value, List<String> businessUnitList){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GComplaintCode.class);
-        cr.add(Restrictions.eq("complaintCode", value));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("RStatus", "A"));
-
-        GComplaintCode complaintCodes = (GComplaintCode) cr.uniqueResult();
-        return complaintCodes;
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "complaintCode", value));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return querySingle(GComplaintCode.class, conditions);
     }
     
     public List<GComplaintCode> getComplaintCodeBasedOnChType(List<String> businessUnits, String chType){

@@ -1,4 +1,4 @@
-// LINT_TAG 58C0C1F211E7D104D8BAE5D8A135DDBEE188007BACF9AB26DCD81AC2AEA3948B
+// LINT_TAG DC57E97A51517D71A615CDB3AE6D45F928BA0BA2CA321C913C1E00125CC4CEED
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -781,13 +781,14 @@ public class ManufacturingPlanService {
 
     public GManufacturingPlan findDuplicatePlanMatchingHeaders(GManufacturingPlan plan) {
         GManufacturingPlan duplicatePlan = null;
-        List<GManufacturingPlan> matchedPlans = manufacturingPlanDAO.getAllPlanMatchingPartAlternateMrp(
+        List<GManufacturingPlan> matchedPlans = manufacturingPlanDAO.getAllPlanMatchingHeader(
                 plan.getPartNumber(),
                 plan.getPartRevision(),
                 plan.getAlternate(),
                 plan.getMrpRouteRev(),
                 businessUnitService.getBusinessUnitList(plan.getBusinessUnit()),
-                plan.getPlanNumber()
+                plan.getPlanNumber(),
+                plan.getRouteNumber()
         );
         if(matchedPlans != null && !matchedPlans.isEmpty()) {
             duplicatePlan = matchedPlans.get(0);
@@ -824,7 +825,7 @@ public class ManufacturingPlanService {
             plan.setAlternate(routeCode.getAlternate());
         }
         if (plan != null && routeCode != null) {
-            if(isNullorEmpty(routeCode.getMrpRouteRev()) && "NEW".equals(plan.getMrpRouteRev())) {
+            if(!isNullorEmpty(routeCode.getMrpRouteRev()) && "NEW".equals(plan.getMrpRouteRev())) {
                 plan.setMrpRouteRev(routeCode.getMrpRouteRev());
             }
             plan.setRouteNumber(routeCode.getRouteNumber());
@@ -5037,7 +5038,9 @@ public class ManufacturingPlanService {
                 routeCode.getPlanRevision(), businessUnitList, null);
         SaveUpdateManufacturingPlanRequestDTO savePlanReq = new SaveUpdateManufacturingPlanRequestDTO();
         plan.setAlternate(routeCode.getAlternate());
-        plan.setMrpRouteRev(routeCode.getMrpRouteRev());
+        if(!isNullorEmpty(routeCode.getMrpRouteRev()) && "NEW".equals(plan.getMrpRouteRev())) {
+            plan.setMrpRouteRev(routeCode.getMrpRouteRev());
+        }
         if(newRoute) {
             plan.setRouteNumber(routeCode.getRouteNumber());
         }
