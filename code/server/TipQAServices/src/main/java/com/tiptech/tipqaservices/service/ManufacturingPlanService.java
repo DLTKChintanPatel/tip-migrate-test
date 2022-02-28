@@ -1,4 +1,4 @@
-// LINT_TAG EA0E42BE4444AB78591FC099A75DFC312EEB410D74CE5B956B5C375C3AD006DC
+// LINT_TAG DC57E97A51517D71A615CDB3AE6D45F928BA0BA2CA321C913C1E00125CC4CEED
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -5038,7 +5038,9 @@ public class ManufacturingPlanService {
                 routeCode.getPlanRevision(), businessUnitList, null);
         SaveUpdateManufacturingPlanRequestDTO savePlanReq = new SaveUpdateManufacturingPlanRequestDTO();
         plan.setAlternate(routeCode.getAlternate());
-        plan.setMrpRouteRev(routeCode.getMrpRouteRev());
+        if(!isNullorEmpty(routeCode.getMrpRouteRev()) && "NEW".equals(plan.getMrpRouteRev())) {
+            plan.setMrpRouteRev(routeCode.getMrpRouteRev());
+        }
         if(newRoute) {
             plan.setRouteNumber(routeCode.getRouteNumber());
         }
