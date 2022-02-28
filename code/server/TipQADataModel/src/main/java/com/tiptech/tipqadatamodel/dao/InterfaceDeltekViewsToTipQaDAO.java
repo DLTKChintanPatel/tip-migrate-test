@@ -652,7 +652,7 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
     }
 
     public List<Object[]> getHostWorkOrderRoutings(SessionFactory sessionFactory, DeltekToQAOptions agentOptions,
-                                                   String viewName, Date lastRan, AgentInfoDTO agentInfo) {
+                                                   String viewName, String operationStepViewName, Date lastRan, AgentInfoDTO agentInfo) {
         String dbFields =  "TIME_STAMP, " +
                 " HOST_ORGANIZATION, " +
                 " PART_KEY, " +
@@ -673,7 +673,8 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         woRoutingSql.append(dbFields);
         woRoutingSql.append(" FROM ( ");
         woRoutingSql.append("select R.*, ROP.STEP_ORDER, ROP.OPERATION_CODE from ");
-        woRoutingSql.append(" TIPQA_ROUTE_OPERATIONS_V ROP, ");
+        woRoutingSql.append(operationStepViewName);
+        woRoutingSql.append("  ROP, ");
         woRoutingSql.append(viewName);
         woRoutingSql.append(" R ");
         woRoutingSql.append(" WHERE 1=1 ");
