@@ -1,4 +1,4 @@
-// LINT_TAG EEB42398FD456A1A05B5238670EDB55897EB4B3006DAFA29DF3610917F921649
+// LINT_TAG 3C48FB90BE14662FE85C437B036D78CF77EB9928723DC7050D1A7240D50CCD2E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4217,6 +4217,7 @@ public class InterfaceToTipQaDataService {
             if(stgSnList != null) {
                 agentRecordProcessCount = stgSnList.size();
             }
+            Date now = dateUtils.getCurrentUTCDate();
             for (StgSerialAssign stgSn : stgSnList) {
                 if(AgentUtil.shouldForceStopAgent(agentInfo)) {
                     break;
@@ -4226,7 +4227,7 @@ public class InterfaceToTipQaDataService {
                 if(!isNullorEmpty(stgSn.getLotCode())
                         && !isNullorEmpty(stgSn.getWorkOrder())
                         && EnumTypes.MRP_TYPE.DELTEK.getValue().equals(stgSn.getHostMrpType())) {
-                    gWorkOrderDAO.updateLotCodeValueForGWorkOrder(stgSn.getWorkOrder(), stgSn.getBusinessUnit(), stgSn.getLotCode());
+                    updateLotCodeValueForWorkOrder(stgSn.getWorkOrder(), stgSn.getBusinessUnit(), stgSn.getLotCode(), now, EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                     if(!isNull(stgWorkOrder)) {
                         stgWorkOrder.setLotCode(stgSn.getLotCode());
                     }
@@ -4460,6 +4461,17 @@ public class InterfaceToTipQaDataService {
         return response;
     }
 
+    public void updateLotCodeValueForWorkOrder(String workOrder, String businessUnit, String lotCode, Date now, String whoModified) throws Exception {
+        GWorkOrders workOrderObj = workOrderDAO.getGWorkOrder(workOrder, businessUnit);
+        if(workOrderObj != null) {
+            workOrderObj.setLotCode(lotCode);
+            workOrderObj.setDateModifiedRouting(now);
+            workOrderObj.setWhoModifiedRouting(whoModified);
+            workOrderObj.setWorkOrderRevision(workOrderObj.getWorkOrderRevision() + 1);
+            workOrderDAO.saveGWorkOrders(workOrderObj);
+        }
+    }
+
     private boolean createTraceableConfigurationFromSubAgentWoProcessSn(StgSerialAssign transTmp, String partRev, BigDecimal lotQty,
                                                                         AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs,
                                                                         TcmInventory inventory) {
@@ -4513,7 +4525,9 @@ public class InterfaceToTipQaDataService {
         snReqDto.setReworkStep("F");
         snReqDto.setOperationCode(snSetup.getDfltLabelOpCode());
         snReqDto.setWhoModified("system");
-        snReqDto.getSerialnum().add(stgSn.getSerialnum());
+        if(!isNullorEmpty(stgSn.getSerialnum())) {
+            snReqDto.getSerialnum().add(stgSn.getSerialnum());
+        }
 
         return snReqDto;
     }
