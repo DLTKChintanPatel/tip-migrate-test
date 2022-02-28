@@ -371,6 +371,20 @@ public class MainWindowController {
     }
 
     public void mrpVersionChanged() {
+        if(Enums.MRP_VERSION.DeltekCloudV8px.getValue().equals(getMrpVersion())){
+            viewOwnerTextField.setDisable(true);
+            tableOwnerTextField.setDisable(true);
+            indexOwnerTextField.setDisable(true);
+            indexTableSpaceTextField.setDisable(true);
+            viewSelectionMethodGroupBox.setDisable(true);
+        } else {
+            viewOwnerTextField.setDisable(false);
+            tableOwnerTextField.setDisable(false);
+            indexOwnerTextField.setDisable(false);
+            indexTableSpaceTextField.setDisable(false);
+            viewSelectionMethodGroupBox.setDisable(false);
+        }
+
         validateInputFields();
     }
 
@@ -508,10 +522,18 @@ public class MainWindowController {
                     return;
                 }
             }
-            Boolean success = generateTipqaViewFile(sourcePath, primaryStage);
-            if (!success) {
-                return;
+            if(!mrpVersion.equals(Enums.MRP_VERSION.DeltekCloudV8px.getValue())) {
+                Boolean success = generateTipqaViewFile(sourcePath, primaryStage);
+                if (!success) {
+                    return;
+                }
+            } else {
+                Boolean success = generateTipqaViewFileCloud(sourcePath);
+                if (!success) {
+                    return;
+                }
             }
+
             progressBar.setProgress(0);
             barPercent.setText("0%");
 
@@ -632,6 +654,43 @@ public class MainWindowController {
                 "";
     }
 
+    private boolean generateTipqaViewFileCloud(String sourcePath) {
+        //generate TIPQA_VIEW list of sql to run
+        try {
+            String tipqaViewFilePath = sourcePath + File.separator + "TIPQA_VIEW.sql";
+            File tipqaViewFile = new File(tipqaViewFilePath);
+            if (!tipqaViewFile.exists()) {
+                tipqaViewFile.createNewFile();
+            }
+            BufferedWriter tipqaViewSQLFile = new BufferedWriter(new FileWriter(tipqaViewFilePath));
+            tipqaViewSQLFile.write("\n" + "set serveroutput on");
+            tipqaViewSQLFile.write("\n" + "set echo off");
+            tipqaViewSQLFile.write("\n" + "set feedback off");
+            tipqaViewSQLFile.newLine();
+            tipqaViewSQLFile.write("\n" + "WHENEVER SQLERROR EXIT SQL.SQLCODE");
+            tipqaViewSQLFile.newLine();
+            tipqaViewSQLFile.write("\n" + "EXECUTE DBMS_OUTPUT.PUT_LINE ('Creating Tables and Indexes');");
+            File indexFilePath = new File(sourcePath + File.separator + "Indexes");
+            for (final File fileEntry : indexFilePath.listFiles()) {
+                tipqaViewSQLFile.write("\n" + "@Indexes" + File.separator + fileEntry.getName());
+            }
+            tipqaViewSQLFile.write("\n" + "EXECUTE DBMS_OUTPUT.PUT_LINE ('Successfully Completed Creating Tables and Indexes');");
+            tipqaViewSQLFile.newLine();
+            tipqaViewSQLFile.write("\n" + "EXECUTE DBMS_OUTPUT.PUT_LINE ('Creating Views');");
+            File viewsFilePath = new File(sourcePath + File.separator + "Views");
+            for (final File fileEntry : viewsFilePath.listFiles()) {
+                tipqaViewSQLFile.write("\n" + "@Views" + File.separator + fileEntry.getName());
+            }
+            tipqaViewSQLFile.write("\n" + "EXECUTE DBMS_OUTPUT.PUT_LINE ('Successfully Completed Creating Views');");
+            tipqaViewSQLFile.newLine();
+            tipqaViewSQLFile.write("\n" + "EXIT;");
+            tipqaViewSQLFile.close();
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
     private void validateInputFields() {
         String allFields[] = {
                 getDatabaseType(),
@@ -667,6 +726,14 @@ public class MainWindowController {
         indexTableSpaceTextField.setDisable(value);
         defaultViews.setDisable(value);
         customizeViews.setDisable(value);
+        viewSelectionMethodGroupBox.setDisable(value);
+        if(Enums.MRP_VERSION.DeltekCloudV8px.getValue().equals(getMrpVersion())){
+            viewOwnerTextField.setDisable(true);
+            tableOwnerTextField.setDisable(true);
+            indexOwnerTextField.setDisable(true);
+            indexTableSpaceTextField.setDisable(true);
+            viewSelectionMethodGroupBox.setDisable(true);
+        }
     }
 
     private String getSourceDirectory() {
@@ -719,7 +786,8 @@ public class MainWindowController {
         if (Enums.INTERFACE_TYPE.DELTEK.equals(interfaceType)) {
             String mrpVersions[] = {
                     Enums.MRP_VERSION.V7p1p1p42.getValue(),
-                    Enums.MRP_VERSION.V8px.getValue()
+                    Enums.MRP_VERSION.V8px.getValue(),
+                    Enums.MRP_VERSION.DeltekCloudV8px.getValue()
             };
             mrpVersionComboBox.setItems(FXCollections.observableArrayList(mrpVersions));
         } else if (Enums.INTERFACE_TYPE.ORACLE.equals(interfaceType)) {
