@@ -1,4 +1,4 @@
-// LINT_TAG 77930D09D7335AD0E615BA1340E8922030166E83019D1E11DDC872FE5534BBF2
+// LINT_TAG 5737410BF4E1B747E4E534DA68FC1E30232A6E0332C357F97F87AAF8B8578B6A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2797,6 +2797,11 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                                "Receiver Record : " + (String) queryResult[6], logs);
                        StgReceiver stgReceiver = new StgReceiver();
+                       String stgReceiverNum = (String) queryResult[6];
+                       StgReceiver oldStgReceiverRecord = stgReceiverDAO.getStgReceiverRecordforDeltek(stgReceiverNum, agentInfo.getBusinessUnit());
+                       if (oldStgReceiverRecord != null) {
+                           stgReceiver = oldStgReceiverRecord;
+                       }
                        stgReceiver.generateDefaultValues(agentInfo);
                        populateReceiverFromView(stgReceiver, queryResult, unitOfMeasure);
                        stgReceiver.setHostLastImportDate(dateUtils.getCurrentUTCDate());
@@ -2814,7 +2819,11 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                                stgReceiver.setPartNumber(partNumber);
                            }
                        }
-                       response = stgReceiverDAO.saveReceiver(stgReceiver, true, logId, agentInfo, logs);
+                       if (oldStgReceiverRecord != null) {
+                           response = stgReceiverDAO.saveReceiver(stgReceiver, false, logId, agentInfo, logs);
+                       } else {
+                           response = stgReceiverDAO.saveReceiver(stgReceiver, true, logId, agentInfo, logs);
+                       }
                        if (!isNull(hostRecordDate) && canUpdateCurrentDate(hostRecordDate, currentDate)) {
                            currentDate = hostRecordDate;
                        }
