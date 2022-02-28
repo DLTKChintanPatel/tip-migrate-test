@@ -1,4 +1,4 @@
-// LINT_TAG E6116436521696962B27D39D7419B5B6D853348DBC1CAACFC9CFB78801E6C78D
+// LINT_TAG DA80868A8E4B465A0148635C04A3200BCEE0AAB134BC29800025FB67910A8D49
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1109,7 +1109,7 @@ public class QueryService {
             QChoice newq = new QChoice();
             newq.setOpId(choiceOpId);
             newq.setqOrder(idx);
-            newq.setqValue(dto.getValue().trim());
+            newq.setqValue(dto.getValue().trim().length() > 0 ? dto.getValue().trim() : dto.getValue());
             newq.setDisplayKey(dto.getDisplayKey());
             logger.debug("The QChoice" +idx +" to be saved is : "+ newq);
             queryDAO.saveChoice(newq, true, session);

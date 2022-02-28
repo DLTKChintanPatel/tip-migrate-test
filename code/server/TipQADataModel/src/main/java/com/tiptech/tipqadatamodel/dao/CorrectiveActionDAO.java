@@ -1,4 +1,4 @@
-// LINT_TAG 7BD9E3640A473005D0FA690A28E4EA03126773971A348B03545575F30EA4FFC8
+// LINT_TAG EB289AE5997342D5151BE051C0469CAC5C263152A5A77B404B8283BA593D3A05
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2845,22 +2845,20 @@ public class CorrectiveActionDAO extends BaseDAO {
     }
 
     public GCaCode getCaCodeDataByModuleName(String correctCode, List<String> buList, String moduleType) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GCaCode.class);
-        cr.add(Restrictions.eq("correctCode", correctCode));
-        cr.add(Restrictions.in("businessUnit", buList));
-        cr.add(Restrictions.eq("RStatus", "A"));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "correctCode", correctCode));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", buList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         if(!isNullorEmpty(moduleType)) {
             switch (moduleType) {
                 case "CA":
-                    cr.add(Restrictions.eq("caTrace", "T"));
+                    conditions.add(new QueryCondition(ConditionType.EQ, "caTrace", "T"));
                     break;
                 default:
                     break;
             }
         }
-        GCaCode gCaCode = (GCaCode) cr.uniqueResult();
-        return gCaCode;
+        return querySingle(GCaCode.class, conditions);
     }
 
     public List<CaTaskPlanTemplateLower> getCaTaskPlanTemplateLowerData(long templateUlsn, List<String> businessUnits) {

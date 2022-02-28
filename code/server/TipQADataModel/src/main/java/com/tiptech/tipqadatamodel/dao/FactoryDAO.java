@@ -1,4 +1,4 @@
-// LINT_TAG 69C2F7906E7FFC78F03E11AF3FB646E6D09D9E71060BE3236E7730B655114950
+// LINT_TAG 87F95D9246BCEE34F1CEC274EFB99997C59AD27896D0CCDC192DA16D059875E4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -52,23 +52,20 @@ public class FactoryDAO extends BaseDAO {
     }
 
     public GFactoryCode getFactoryByModuleName(String aFactory, List<String> businessUnits, String moduleType) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GFactoryCode.class);
-        cr.add(Restrictions.eq("factoryCode", aFactory));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("RStatus", "A"));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "factoryCode", aFactory));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         if(!StringHelper.isNullorEmpty(moduleType)) {
             switch (moduleType) {
                 case "CA":
-                    cr.add(Restrictions.eq("appliesToCa", "T"));
+                    conditions.add(new QueryCondition(ConditionType.EQ, "appliesToCa", "T"));
                     break;
                 default:
                     break;
             }
         }
-
-        GFactoryCode gFactoryCode = (GFactoryCode) cr.uniqueResult();
-        return gFactoryCode;
+        return querySingle(GFactoryCode.class, conditions);
     }
     
     @Transactional
