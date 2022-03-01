@@ -1,4 +1,4 @@
-// LINT_TAG 2F0B035C60CE51B21C1BFABBA7E145CC30058E3E8F5D78C1EC67A9C64E7EC6EC
+// LINT_TAG D3F3F919592E71D335051C56392D946AFC8641F1BA4FDAD6819CBCF4691B4F0D
 'use strict';
 import $log from 'hlog';
 import MaintenanceController from '../codeMaintenance.controller';
@@ -144,6 +144,7 @@ class DetectionControlController extends MaintenanceController {
         this.dataService.saveUpdateDetectionControl( params )
             .then( data => {
                 if ( data.data.message ) {
+                    this.domain.currentSelectedRecord.RStatus = reactivate ? "I" : "A";
                     let warningMessage = this.getVariMessage(data.data.message);
                     //DUPLICATE_RECORD_IN_OTHER_BU
                     warningMessage = warningMessage.replace("%1%", this.vari[0].DETECTION_CONTROL);

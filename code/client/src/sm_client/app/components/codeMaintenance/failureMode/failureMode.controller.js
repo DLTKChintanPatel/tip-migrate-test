@@ -1,4 +1,4 @@
-// LINT_TAG ACBAEAF256FD788A5FBE578E6F151AF361D5318C08A753E5AD2070774FA83958
+// LINT_TAG 8065B69622FC38106FF5EC1345B581924815B1F9010BD41B6075281C577303BE
 'use strict';
 import $log from 'hlog';
 import MaintenanceController from '../codeMaintenance.controller';
@@ -144,6 +144,7 @@ class FailureModeController extends MaintenanceController {
         this.dataService.saveUpdateFailureMode( params )
             .then( data => {
                 if ( data.data.message ) {
+                    this.domain.currentSelectedRecord.RStatus = reactivate ? "I" : "A";
                     let warningMessage = this.getVariMessage(data.data.message);
                     //DUPLICATE_RECORD_IN_OTHER_BU
                     warningMessage = warningMessage.replace("%1%", this.vari[0].FAILURE_MODE);
