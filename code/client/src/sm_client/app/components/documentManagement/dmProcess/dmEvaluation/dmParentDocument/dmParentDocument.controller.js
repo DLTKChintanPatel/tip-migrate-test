@@ -1,4 +1,4 @@
-// LINT_TAG 1AB916A84CB25D607343C18496F4D00F3F372E2855086B94821949680DC320EE
+// LINT_TAG E06834E8A714EF984A8C81934803AA5AB8AB980EF9A3739B437BB356393315A8
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -806,6 +806,7 @@ class DmParentDocumentController extends dmEvaluationController {
                     // element.drawRedBorder = true;
                     str = this.vari[0].ENTER_VALID_VARIABLE;
                     errorMsg += str.replace("%1%", this.vari[0][element.displayLabelID]) + '\n';
+                    this.focusId = errors[i].fieldName;
                     // if (this.focusId == "") {
                     //     this.focusId = errors[i].fieldName;
                     // }
@@ -817,7 +818,10 @@ class DmParentDocumentController extends dmEvaluationController {
             if (!validData) {
                 // If there are Errors, user cannot continue.
                 savedDataWarningMsgs = [];
-                this.messageDialogBoxService.show(this.getVariMessage(errorMsg), this.enums.MESSAGE_DIALOG_BOX.OK);
+
+                this.messageDialogBoxService.show(this.getVariMessage(errorMsg), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.warningClickOk();
+                });
             } else {
                 // If there are Warnings, user must accept them to continue
                 if (savedDataWarningMsgs && savedDataWarningMsgs.length) {
