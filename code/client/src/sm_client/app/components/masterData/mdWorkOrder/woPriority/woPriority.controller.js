@@ -1,4 +1,4 @@
-// LINT_TAG 8F044DCB484F528CA260EE25529E2734B2DE938A9BE651872CF7DB7853A3E54D
+// LINT_TAG FB489586947DE99BD206124F0C72E2B2F981B36AD9A33337ACC9D852D051F4C2
 'use strict';
 import lodash from 'lodash';
 import MasterDataController from '../../masterData.controller';
@@ -218,6 +218,7 @@ class WoPriorityController extends  MasterDataController {
                     let projectList = data.data.projectList;
                     if (projectList && projectList.length > 0) {
                         this.workOrderData.projectDesc = projectList[0].projectDesc;
+                        this.workOrderData.projectPriorityRating = projectList[0].priorityRating;
                         if (isProjectChanged) {
                             this.workOrderData.contract = projectList[0].contract;
                         }
@@ -239,7 +240,7 @@ class WoPriorityController extends  MasterDataController {
         angular.element('#projectQuery').modal('hide');
         this.workOrderData.project = data[0].project;
         this.workOrderData.contract = data[0].contract;
-        this.workOrderData.woPriority = data[0].priorityRating;
+        this.workOrderData.projectPriorityRating = data[0].priorityRating;
         this.workOrderData.projectDesc = data[0].projectDesc;
         this.dataChangedForWO();
     }
