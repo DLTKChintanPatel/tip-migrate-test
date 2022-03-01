@@ -1,4 +1,4 @@
-// LINT_TAG A9EFFDCCFBB86091FCE1C5966978C1C64DCF8E38DB52A75856F20280F9A7F8EF
+// LINT_TAG 5E30CAB832990EBB0A7C7C7ECE236C4A46DB52B2D922EB0B19DA6E79DD33E908
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -482,14 +482,14 @@ class TcDetailController extends TraceableConfigurationController {
                 "displayLabelID": "UPPER_LEVEL_FILTERS",
                 "isVisible":      true,
             }, {
-                "id":                2,
-                "elementType":       "input",
-                "displayLabelID":    "LOT_CODE",
-                "isVisible":         showTraceCodes,
-                "isReadOnly":        !showTraceCodes || (this.domain.externalDomain == null && this.domain.accessType != 'E'),
-                "ngChangeEventName": "filterChange",
-                "dataSourceName":    "snUpperLevelFilter",
-                "bindValue":         "ulLotCode",
+                "id":              2,
+                "elementType":     "input",
+                "displayLabelID":  "LOT_CODE",
+                "isVisible":       showTraceCodes,
+                "isReadOnly":      !showTraceCodes || (this.domain.externalDomain == null && this.domain.accessType != 'E'),
+                "ngBlurEventName": "filterChange",
+                "dataSourceName":  "snUpperLevelFilter",
+                "bindValue":       "ulLotCode",
             }, {
                 "id":              3,
                 "elementType":     "checkbox",
@@ -498,61 +498,61 @@ class TcDetailController extends TraceableConfigurationController {
                 "isReadOnly":      !showTraceCodes || (this.domain.externalDomain == null && this.domain.accessType != 'E'),
                 "dataSourceName":  "otherFilter",
                 "bindValue":       "opStepSub",
-                "changeEventName": "filterChange"
+                "ngBlurEventName": "filterChange"
             }, {
-                "id":                4,
-                "elementType":       "input",
-                "displayLabelID":    "SERIAL_NUMBER",
-                "isVisible":         showTraceCodes,
-                "isReadOnly":        !showTraceCodes || (this.domain.externalDomain == null && this.domain.accessType != 'E'),
-                "ngChangeEventName": "filterChange",
-                "dataSourceName":    "snUpperLevelFilter",
-                "bindValue":         "ulSerialNumber",
+                "id":              4,
+                "elementType":     "input",
+                "displayLabelID":  "SERIAL_NUMBER",
+                "isVisible":       showTraceCodes,
+                "isReadOnly":      !showTraceCodes || (this.domain.externalDomain == null && this.domain.accessType != 'E'),
+                "ngBlurEventName": "filterChange",
+                "dataSourceName":  "snUpperLevelFilter",
+                "bindValue":       "ulSerialNumber",
             }, {
-                "id":                5,
-                "elementType":       "input",
-                "displayLabelID":    "HEAT_CODE",
-                "isVisible":         showTraceCodes,
-                "isReadOnly":        !showTraceCodes || (this.domain.externalDomain == null && this.domain.accessType != 'E'),
-                "ngChangeEventName": "filterChange",
-                "dataSourceName":    "snUpperLevelFilter",
-                "bindValue":         "ulHeatCode",
+                "id":              5,
+                "elementType":     "input",
+                "displayLabelID":  "HEAT_CODE",
+                "isVisible":       showTraceCodes,
+                "isReadOnly":      !showTraceCodes || (this.domain.externalDomain == null && this.domain.accessType != 'E'),
+                "ngBlurEventName": "filterChange",
+                "dataSourceName":  "snUpperLevelFilter",
+                "bindValue":       "ulHeatCode",
             }, {
-                "id":                6,
-                "elementType":       "input",
-                "displayLabelID":    "DATE_CODE",
-                "isVisible":         showTraceCodes,
-                "isReadOnly":        !showTraceCodes || (this.domain.externalDomain == null && this.domain.accessType != 'E'),
-                "ngChangeEventName": "filterChange",
-                "dataSourceName":    "snUpperLevelFilter",
-                "bindValue":         "ulDateCode",
+                "id":              6,
+                "elementType":     "input",
+                "displayLabelID":  "DATE_CODE",
+                "isVisible":       showTraceCodes,
+                "isReadOnly":      !showTraceCodes || (this.domain.externalDomain == null && this.domain.accessType != 'E'),
+                "ngBlurEventName": "filterChange",
+                "dataSourceName":  "snUpperLevelFilter",
+                "bindValue":       "ulDateCode",
             }, {
-                "id":                7,
-                "elementType":       "input",
-                "displayLabelID":    "WORK_ORDER",
-                "isVisible":         showTraceCodes,
-                "isReadOnly":        !showTraceCodes || (this.domain.externalDomain == null && this.domain.accessType != 'E'),
-                "ngChangeEventName": "filterChange",
-                "dataSourceName":    "snUpperLevelFilter",
-                "bindValue":         "workOrder",
+                "id":              7,
+                "elementType":     "input",
+                "displayLabelID":  "WORK_ORDER",
+                "isVisible":       showTraceCodes,
+                "isReadOnly":      !showTraceCodes || (this.domain.externalDomain == null && this.domain.accessType != 'E'),
+                "ngBlurEventName": "filterChange",
+                "dataSourceName":  "snUpperLevelFilter",
+                "bindValue":       "workOrder",
             }, {
-                "id":                8,
-                "elementType":       "input",
-                "displayLabelID":    "RECEIVER",
-                "isVisible":         showTraceCodes,
-                "isReadOnly":        !showTraceCodes || (this.domain.externalDomain == null && this.domain.accessType != 'E'),
-                "ngChangeEventName": "filterChange",
-                "dataSourceName":    "snUpperLevelFilter",
-                "bindValue":         "ulReceiverNumber",
+                "id":              8,
+                "elementType":     "input",
+                "displayLabelID":  "RECEIVER",
+                "isVisible":       showTraceCodes,
+                "isReadOnly":      !showTraceCodes || (this.domain.externalDomain == null && this.domain.accessType != 'E'),
+                "ngBlurEventName": "filterChange",
+                "dataSourceName":  "snUpperLevelFilter",
+                "bindValue":       "ulReceiverNumber",
             }, {
-                "id":                9,
-                "elementType":       "input",
-                "displayLabelID":    "TRACE_CODE",
-                "isVisible":         showTraceCodes,
-                "isReadOnly":        !showTraceCodes || (this.domain.externalDomain == null && this.domain.accessType != 'E'),
-                "ngChangeEventName": "filterChange",
-                "dataSourceName":    "snUpperLevelFilter",
-                "bindValue":         "ulTraceCode",
+                "id":              9,
+                "elementType":     "input",
+                "displayLabelID":  "TRACE_CODE",
+                "isVisible":       showTraceCodes,
+                "isReadOnly":      !showTraceCodes || (this.domain.externalDomain == null && this.domain.accessType != 'E'),
+                "ngBlurEventName": "filterChange",
+                "dataSourceName":  "snUpperLevelFilter",
+                "bindValue":       "ulTraceCode",
             // }, {
             //     "id":             19,
             //     "elementType":    "input",
@@ -642,7 +642,7 @@ class TcDetailController extends TraceableConfigurationController {
             if ( row.isConfigComplete !== 'T' ) {
                 let changed = false;
                 if ( this.snLowerLevelEntry.lotCode && this.snLowerLevelEntry.lotCode !== row.lotCode ) {
-                    this.handleLotCodeChange(row, this.snLowerLevenEntry.lotCode);
+                    this.handleLotCodeChange(row, this.snLowerLevelEntry.lotCode);
                     row.lotCode = this.snLowerLevelEntry.lotCode;
                     changed = true;
                 }
@@ -845,12 +845,10 @@ class TcDetailController extends TraceableConfigurationController {
         } else {
             if ( self.checkSnUpperLevelFilterChange() ) {
                 self.updateOldSnUpperLevelFilter();
-                self.getTcLowerLevelList().then( () => {
-                    let dataGrid = getGridInstance( self.tcLowerLevelGridContainer );
-                    if ( dataGrid ) {
-                        dataGrid.filter( comboFilter );
-                    }
-                } );
+                let dataGrid = getGridInstance( self.tcLowerLevelGridContainer );
+                if ( dataGrid ) {
+                    dataGrid.filter( comboFilter );
+                }
             } else {
                 let dataGrid = getGridInstance( self.tcLowerLevelGridContainer );
                 if ( dataGrid ) {
@@ -1532,6 +1530,7 @@ class TcDetailController extends TraceableConfigurationController {
                     this.llPartNumberChanged = false;
                 }
                 this.haveChangesBeenMade = this.haveChangesBeenMade || rowdata.isModified;
+                rowdata.isModified = true;
             } );
         };
         // gridConfig.onInitNewRow = ( e ) => {
@@ -2978,6 +2977,7 @@ class TcDetailController extends TraceableConfigurationController {
                         if (data.message) {
                             this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
+                            this.snUpperLevel = data.snUpperLevel;
                             upperLevels.splice( 0, 1 );
                             this.actuallyUpdateRows( upperLevels );
                         }
