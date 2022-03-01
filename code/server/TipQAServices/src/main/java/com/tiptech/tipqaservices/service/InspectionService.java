@@ -3884,7 +3884,9 @@ public class InspectionService {
         snProcRequestDTO.setOperationCode( ipRecord.getOperationCode() );
         if ( ipRecord.getOperationCode() != null) {
             GOperation operation = operationDAO.getOperation(ipRecord.getOperationCode(), buList);
-            snProcRequestDTO.setOpControlInspection(operation.getOpControlInspection() != null ? operation.getOpControlInspection() : null);
+            if (operation != null) {
+                snProcRequestDTO.setOpControlInspection(operation.getOpControlInspection() != null ? operation.getOpControlInspection() : null);
+            }
         }
 
 // TODO: rjw - scenerio not valid at this time for GE iFrame project, eventually
