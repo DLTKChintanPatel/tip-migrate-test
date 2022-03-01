@@ -1,4 +1,4 @@
-// LINT_TAG 62B3F4EBB9B98C34E427A90DEEF383BB7C3D110CB060C67CFC96DF1E48B8CB68
+// LINT_TAG 76470A483830D1B477D5155865DEE438268918B4F9337519E15D32B5335CE967
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -1381,11 +1381,6 @@ public class ItemDAO extends BaseDAO {
             result.setCommodityCode((String)queryResult[1]);            
         }
         return result;
-    }
-
-    @Transactional
-    public List<GItemMaster> findPartNumberList(List<String> buList, FindPartNumberRequestDTO request, long maxRecordCount) {
-        return findPartNumberList(buList, request, maxRecordCount, null, sessionFactory.getCurrentSession());
     }
 
     @Transactional
