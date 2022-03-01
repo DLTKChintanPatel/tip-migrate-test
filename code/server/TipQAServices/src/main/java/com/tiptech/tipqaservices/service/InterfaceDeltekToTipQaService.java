@@ -2820,6 +2820,11 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                                "Receiver Record : " + (String) queryResult[6], logs);
                        StgReceiver stgReceiver = new StgReceiver();
+                       String stgReceiverNum = (String) queryResult[6];
+                       StgReceiver oldStgReceiverRecord = stgReceiverDAO.getStgReceiverRecordforDeltek(stgReceiverNum, agentInfo.getBusinessUnit());
+                       if (oldStgReceiverRecord != null) {
+                           stgReceiver = oldStgReceiverRecord;
+                       }
                        stgReceiver.generateDefaultValues(agentInfo);
                        populateReceiverFromView(stgReceiver, queryResult, unitOfMeasure);
                        stgReceiver.setHostLastImportDate(dateUtils.getCurrentUTCDate());
@@ -2837,7 +2842,11 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                                stgReceiver.setPartNumber(partNumber);
                            }
                        }
-                       response = stgReceiverDAO.saveReceiver(stgReceiver, true, logId, agentInfo, logs);
+                       if (oldStgReceiverRecord != null) {
+                           response = stgReceiverDAO.saveReceiver(stgReceiver, false, logId, agentInfo, logs);
+                       } else {
+                           response = stgReceiverDAO.saveReceiver(stgReceiver, true, logId, agentInfo, logs);
+                       }
                        if (!isNull(hostRecordDate) && canUpdateCurrentDate(hostRecordDate, currentDate)) {
                            currentDate = hostRecordDate;
                        }

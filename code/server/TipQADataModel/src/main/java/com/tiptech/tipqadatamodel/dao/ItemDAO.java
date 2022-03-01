@@ -1,4 +1,4 @@
-// LINT_TAG D21F1DB320EF7A216485FE8D71A85F9BC0904A7C40F489BACADB9CA50CBA34F
+// LINT_TAG 76470A483830D1B477D5155865DEE438268918B4F9337519E15D32B5335CE967
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -1384,11 +1384,6 @@ public class ItemDAO extends BaseDAO {
     }
 
     @Transactional
-    public List<GItemMaster> findPartNumberList(List<String> buList, FindPartNumberRequestDTO request, long maxRecordCount) {
-        return findPartNumberList(buList, request, maxRecordCount, null, sessionFactory.getCurrentSession());
-    }
-
-    @Transactional
     public List<GItemMaster> findPartNumberList(List<String> buList, FindPartNumberRequestDTO request, long maxRecordCount, Map<String, Set<String>> supplierSiteCodeMap) {
         return findPartNumberList(buList, request, maxRecordCount, supplierSiteCodeMap, sessionFactory.getCurrentSession());
     }
@@ -1400,7 +1395,7 @@ public class ItemDAO extends BaseDAO {
         if(!isNull(supplierSiteCodeMap) && supplierSiteCodeMap.keySet().size() > 0) {
             partWithSuppRel = getPartNumberListHavingRelWithSupplier(buList, supplierSiteCodeMap);
             if(isNull(partWithSuppRel) || partWithSuppRel.isEmpty()) {
-                return null;
+                return new ArrayList<>();
             }
             supplierRestricted = true;
         }
