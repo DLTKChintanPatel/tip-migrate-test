@@ -1,4 +1,4 @@
-// LINT_TAG D21F1DB320EF7A216485FE8D71A85F9BC0904A7C40F489BACADB9CA50CBA34F
+// LINT_TAG 62B3F4EBB9B98C34E427A90DEEF383BB7C3D110CB060C67CFC96DF1E48B8CB68
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -1400,7 +1400,7 @@ public class ItemDAO extends BaseDAO {
         if(!isNull(supplierSiteCodeMap) && supplierSiteCodeMap.keySet().size() > 0) {
             partWithSuppRel = getPartNumberListHavingRelWithSupplier(buList, supplierSiteCodeMap);
             if(isNull(partWithSuppRel) || partWithSuppRel.isEmpty()) {
-                return null;
+                return new ArrayList<>();
             }
             supplierRestricted = true;
         }
