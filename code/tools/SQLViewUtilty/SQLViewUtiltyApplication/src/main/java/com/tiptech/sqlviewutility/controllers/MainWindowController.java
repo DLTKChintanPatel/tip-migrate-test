@@ -660,7 +660,7 @@ public class MainWindowController {
                 tipqaViewFile.createNewFile();
             }
             BufferedWriter tipqaViewSQLFile = new BufferedWriter(new FileWriter(tipqaViewFilePath));
-            if(getDatabaseType().equals("ORACLE")) {
+            if("ORACLE".equals(getDatabaseType())) {
                 tipqaViewSQLFile.write("\n" + "set serveroutput on");
                 tipqaViewSQLFile.write("\n" + "set echo off");
                 tipqaViewSQLFile.write("\n" + "set feedback off");
@@ -685,6 +685,24 @@ public class MainWindowController {
                 tipqaViewSQLFile.close();
             } else {
                 //MSSQL Logic
+                tipqaViewSQLFile.write( ":on error exit");
+                tipqaViewSQLFile.newLine();
+                tipqaViewSQLFile.write("\n" + "PRINT ('Creating Tables and Indexes');");
+                tipqaViewSQLFile.write("\n" + "go");
+                File indexFilePath = new File(sourcePath + File.separator + "Indexes");
+                for (final File fileEntry : indexFilePath.listFiles()) {
+                    tipqaViewSQLFile.write("\n" + ":r $(INSTALL_DIR)" + File.separator + "Indexes" + File.separator + fileEntry.getName());
+                }
+                tipqaViewSQLFile.write( "\n" + "PRINT ('Successfully Completed Creating Tables and Indexes');");
+                tipqaViewSQLFile.newLine();
+                tipqaViewSQLFile.write( "\n" + "PRINT ('Creating Views');");
+                tipqaViewSQLFile.write("\n" + "go");
+                File viewsFilePath = new File(sourcePath + File.separator + "Views");
+                for (final File fileEntry : viewsFilePath.listFiles()) {
+                    tipqaViewSQLFile.write("\n" + ":r $(INSTALL_DIR)" + File.separator + "Views" + File.separator + fileEntry.getName());
+                }
+                tipqaViewSQLFile.write( "\n" + "PRINT ('Successfully Completed Creating Views');");
+
             }
             tipqaViewSQLFile.close();
             return true;
