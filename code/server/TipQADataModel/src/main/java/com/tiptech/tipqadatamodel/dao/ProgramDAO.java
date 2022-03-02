@@ -1,4 +1,4 @@
-// LINT_TAG 234D36FC2B02174D51CEF5495B2B8DB1C8C0066D35D737BB087503E3118E66CD
+// LINT_TAG AE97D7CA9D019F67FE809481D8EE47DE6CE81C1D4881FFA1AF3575B982F7789A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,6 +26,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.persistence.NoResultException;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
@@ -272,6 +273,39 @@ public class ProgramDAO extends BaseDAO {
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         GProgramCode response = (GProgramCode) cr.uniqueResult();
 
+        return response;
+    }
+
+    public GProgramCode getProgramCodeDenied(String programCodeAccess, String loginId, String businessUnit, String programCode, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT gpc.*\n");
+        sql.append("FROM G_PROGRAM_CODE gpc\n");
+        sql.append("LEFT JOIN G_PROGRAM_CODE_REL gpcr ON\n");
+        sql.append("gpcr.PROGRAM_CODE = gpc.PROGRAM_CODE\n");
+        sql.append("AND gpcr.LOGINID = :loginId\n");
+        sql.append("AND gpcr.BUSINESS_UNIT = :businessUnit\n");
+        sql.append("WHERE\n");
+        sql.append("gpc.PROGRAM_CODE = :programCode\n");
+        sql.append("AND gpc.BUSINESS_UNIT IN (:businessUnitList)\n");
+        if ("A".equals(programCodeAccess)) {
+            sql.append("AND gpcr.PROGRAM_CODE IS NULL\n");
+        } else {
+            sql.append("AND gpcr.PROGRAM_CODE IS NOT NULL\n");
+        }
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("loginId", loginId);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("programCode", programCode);
+        query.setParameter("businessUnitList", businessUnitList);
+        query.addEntity(GProgramCode.class);
+        GProgramCode response;
+        try {
+            response = (GProgramCode) query.getSingleResult();
+        } catch (NoResultException e) {
+            return null;
+        }
         return response;
     }
 }
