@@ -1,4 +1,4 @@
-// LINT_TAG 2CFE1E5F8B57BE267EE69465FE047686BFB5E9B481A33F726F85FE75982DD507
+// LINT_TAG EAB384129F8E96328E65D91FF3F017987CE2244B6E1D0BB213A997503FAA658B
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -56,6 +56,15 @@ public class GCharMngmntBubblesHist extends DomainBase  {
     @Basic(fetch = FetchType.EAGER)
     @Column(name = "CRIT_RECORD_LIST", columnDefinition = "CLOB", nullable = true)
     private Clob critRecordListClob;
+    private long mappedFieldRelPk;
+
+    public long getMappedFieldRelPk() {
+        return mappedFieldRelPk;
+    }
+
+    public void setMappedFieldRelPk(long mappedFieldRelPk) {
+        this.mappedFieldRelPk = mappedFieldRelPk;
+    }
 
     public long getgCharMngmntBubblesHistPk() {
         return gCharMngmntBubblesHistPk;
