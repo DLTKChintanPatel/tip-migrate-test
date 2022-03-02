@@ -1,4 +1,4 @@
-// LINT_TAG C7803370AA4019C75B6C7C664B308F3B3157079B4FFB2C6333B8C9F2FB8D7F5C
+// LINT_TAG 2E299DC51E8D212C76261D6D42AE6D08B1A55763DF4FA843C819A074D7E5690B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -341,7 +341,7 @@ public class InterfaceService {
             }
         }
         catch (ClassNotFoundException e){
-            response.setMessage(PropertyUtil.getString("PLEASE_COPY_THE_DRIVER_JAR_FILE_IN_TOMCAT_LIB_DIRECTORY"));
+            response.setMessage(PropertyUtil.getString("PLEASE_COPY_THE_DRIVER_JAR_FILE_IN_CLASSPATH_AND_RESTART_SERVER"));
         }
         catch (Exception e) {
             response.setMessage(e.toString());
