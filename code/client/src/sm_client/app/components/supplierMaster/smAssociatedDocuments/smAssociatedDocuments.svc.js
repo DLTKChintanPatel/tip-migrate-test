@@ -1,4 +1,4 @@
-// LINT_TAG D2938084232B2691884A2A3B40487AC45032402070E226E30BC54D2438A1C98
+// LINT_TAG 9817F754AE22B96927C6117F8C1CB2CBD88B59A863B2A9BC9D63EDA4EFA0620A
 'use strict';
 import $log from 'hlog';
 
@@ -20,12 +20,10 @@ class smAssociatedDocumentsService {
     getSmData(data) {
         let userData = this.dataService.getUser().getUserData();
         let request = {
-            "supplierNumber": userData.restrictSupplier,
-            "siteCode":       data.siteCode,
-            "businessUnit":   userData.businessUnit,
-            "smsn":           data.smsn,
-            "typeRev":        data.typeRev,
-            "smType":         data.smType
+            "businessUnit": userData.businessUnit,
+            "smsn":         data.smsn,
+            "typeRev":      data.typeRev,
+            "smType":       data.smType
         };
         return this.dataService.getSmRecord(request).then(result => result.data);
     }

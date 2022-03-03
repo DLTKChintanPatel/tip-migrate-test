@@ -1,4 +1,4 @@
-// LINT_TAG EBE3DAFE3607C602E9C3CAC768EEBB70EABDB7FF3D54D60BA500940ABE6D00E4
+// LINT_TAG D1EAA5B35E4E327B831974572E870776841223A4FAF746D2B7BFF9E80C57AD16
 'use strict';
 import $log from 'hlog';
 
@@ -300,11 +300,9 @@ class supplierQueryService {
     getSmData(data) {
         let userData = this.dataService.getUser().getUserData();
         let request = {
-            "supplierNumber": userData.restrictSupplier,
-            "siteCode":       data.siteCode,
-            "businessUnit":   userData.businessUnit,
-            "loginId":        userData.loginId,
-            "isCaViewOnly":   data.isCaViewOnly
+            "businessUnit": userData.businessUnit,
+            "loginId":      userData.loginId,
+            "isCaViewOnly": data.isCaViewOnly
         };
         return this.dataService.getSMRecord(request).then(result => result.data);
     }

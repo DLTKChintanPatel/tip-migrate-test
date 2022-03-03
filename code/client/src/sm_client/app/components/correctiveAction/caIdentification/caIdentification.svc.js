@@ -1,4 +1,4 @@
-// LINT_TAG 8F97F3965EFE795DFF6272EB9EB8C637DB96D14AA1A84CE59D057C8F9170AE65
+// LINT_TAG C85A58364A139C3E1F59B6F7A13B77F0CE9F1DC10C29336910C62D6A15B49EA9
 'use strict';
 
 class caIdentificationService {
@@ -29,14 +29,12 @@ class caIdentificationService {
     getCaData ( data ) {
         let userData = this.dataService.getUser().getUserData();
         let request = {
-            "supplierNumber": userData.restrictSupplier,
-            "siteCode":       data.siteCode,
-            "businessUnit":   userData.businessUnit,
-            "casn":           data.casn,
-            "typeRev":        data.typeRev,
-            "caType":         data.caType,
-            "loginId":        userData.loginId,
-            "isCaViewOnly":   data.isCaViewOnly
+            "businessUnit": userData.businessUnit,
+            "casn":         data.casn,
+            "typeRev":      data.typeRev,
+            "caType":       data.caType,
+            "loginId":      userData.loginId,
+            "isCaViewOnly": data.isCaViewOnly
         };
         return this.dataService.getCaRecord( request ).then( result => result.data );
     }

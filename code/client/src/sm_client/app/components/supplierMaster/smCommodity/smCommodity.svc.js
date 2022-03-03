@@ -1,4 +1,4 @@
-// LINT_TAG 57406007E9C53D7700B0204815958E151EACD3E556FACFBC9F1F0C835A303B96
+// LINT_TAG 5FA6F84B36489CCEC941C8794E02A5781AC782D0F5EB5FC29CB2973BDDE5F688
 'use strict';
 import $log from 'hlog';
 
@@ -10,7 +10,6 @@ class smCommodityService {
     getSMListData() {
         let userData = this.dataService.getUser().getUserData();
         let request = {
-            "supplier":       userData.restrictSupplier,
             "businessUnit":   userData.businessUnit,
             "securityGroups": userData.securityGroups
         };

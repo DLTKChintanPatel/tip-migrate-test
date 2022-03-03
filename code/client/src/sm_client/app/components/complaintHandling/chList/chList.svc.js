@@ -1,4 +1,4 @@
-// LINT_TAG 236BE5B06513E6F5A93DA36824B0631A668A00FA8DF592F1FDA569298CFC1330
+// LINT_TAG 2682A96540B4131C510C38CFB50BACC47480D5510BB3A9D6514B884757763E8A
 'use strict';
 import $log from 'hlog';
 
@@ -27,8 +27,6 @@ class chListService {
             "chsn":           data.chsn,
             "chnumber":       data.chNumber,
             "securityGroups": userData.securityGroups,
-            "siteCode":       userData.restrictSupplierSite,
-            "supplierNumber": userData.restrictSupplier,
             "isChViewOnly":   data.isChViewOnly
         };
         return this.dataService.getChRecord(request).then(result => result.data);
