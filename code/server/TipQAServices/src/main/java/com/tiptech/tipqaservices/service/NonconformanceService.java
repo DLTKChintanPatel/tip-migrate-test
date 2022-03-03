@@ -1,4 +1,4 @@
-// LINT_TAG 1FEE686ABFB893B08073E5B20DDFF90E9A8BBA59478C86BEC52B2DAC6F7F68FF
+// LINT_TAG 41CCFAEA7EBFDDB45FE795E6FAC02379DB9E61B95852408CD02CED7FC05F01E9
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3521,15 +3521,12 @@ public class NonconformanceService {
         List<GDispCodes> ncPreDispoCodes =  dispositionCodesDAO.getAllDispositionCodesForNc(businessUnits, bu.getBusinessUnit(), ncType.getTypeCode(), ncType.getUseDisToTypRel(), securityGroups);
         List<String> subtierSuppliers = new ArrayList<>();
         String siteCode ="";
-        if(aRequest.getSupplierNumber() != null && aRequest.getSiteCode() != null){
-           siteCode = "T".equals(bu.getActivateSupplierBySiteCode()) ? aRequest.getSiteCode() : bu.getDefaultSiteCode();
-           subtierSuppliers = gVendorDAO.getSubtierSuppliers(aRequest.getSupplierNumber(), siteCode, aRequest.getBusinessUnit());
-        } else {
-            if (nonconformance != null) {
-                siteCode = "T".equals(bu.getActivateSupplierBySiteCode()) ? nonconformance.getSiteCode() : bu.getDefaultSiteCode();
-                subtierSuppliers = gVendorDAO.getSubtierSuppliers(nonconformance.getNcSupplier(), siteCode, bu.getBusinessUnit());
-            }
+
+        if (nonconformance != null) {
+            siteCode = nonconformance.getSiteCode();
+            subtierSuppliers = gVendorDAO.getSubtierSuppliers(nonconformance.getNcSupplier(), siteCode, bu.getBusinessUnit());
         }
+
         if(!isNullorEmpty(aRequest.getSupplierNumber())) {
             GVendor gVendor = gVendorDAO.getGVendor(aRequest.getSupplierNumber(), businessUnits);
             if (!isNull(gVendor)) {

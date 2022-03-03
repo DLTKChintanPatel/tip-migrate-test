@@ -1,4 +1,4 @@
-// LINT_TAG C8B42BB375C1783EF96556DBB6E27FCD470FDEF535B5CA0CFA508ADDD5ABD474
+// LINT_TAG 8BAE96EA65643C8D9A97D415B6C9EE9ECDCA8F8C7E1B43DC8A20D18F64F33BC9
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -281,7 +281,7 @@ public class UserService {
             for(AcIdSupplierRel supplierRel : acIdSupplierRel) {
                 supplierNumber = supplierRel.getSupplierNumber();
                 supplierList.add(supplierNumber);
-                if(supplierRel.getIsDefault().equals("T")) {
+                if(isNull(defaultAcIdSupplierRel)) {
                     defaultAcIdSupplierRel = supplierRel;
                 }
                 //Create map even though sitecode is null

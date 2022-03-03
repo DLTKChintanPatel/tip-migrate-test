@@ -1,4 +1,4 @@
-// LINT_TAG 9DACB5AC1A695F85F9D1A80D13D352A9A387730ACA20AE2AE9F45DB2FAABDE11
+// LINT_TAG A7ED2B5F2FC0366D12B09C762DD3BAC4C525B1A47AD3A4CDC355C2C86032CD6F
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -943,11 +943,7 @@ public class CorrectiveActionService extends BaseDAO {
         CaPwadmin caPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), CaPwadmin.class);
         response.setCaPwadmin(caPwAdmin);
         if (!isNull(caRecords)) {
-            if (request.getSupplierNumber() != null && request.getSiteCode() != null) {
-                subtierSuppliers = gVendorDAO.getSubtierSuppliers(request.getSupplierNumber(), request.getSiteCode(), request.getBusinessUnit());
-            } else {
-                subtierSuppliers = gVendorDAO.getSubtierSuppliers(caRecords.getCaSupplier(), caRecords.getSiteCode(), request.getBusinessUnit());
-            }
+            subtierSuppliers = gVendorDAO.getSubtierSuppliers(caRecords.getCaSupplier(), caRecords.getSiteCode(), request.getBusinessUnit());
 
             if (!isNull(caRecords.getCaPn())) {
                 GItemMaster gItem = itemDAO.getItemMaster(caRecords.getCaPn(), businessUnitList);
