@@ -1,4 +1,4 @@
-// LINT_TAG D4A25FE16CCE5C61956E83524F5342938F7A13267619A6DE9CE3AF56AEA176CA
+// LINT_TAG 1ECBA6310C024EB30F2E73D2BCE26234C40E2B36342FA14FC76B722A7657B630
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,6 +25,7 @@ import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.KeywordDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
+import com.tiptech.tipqadatamodel.dao.ProgramDAO;
 import com.tiptech.tipqadatamodel.dao.PurchasingDetailDAO;
 import com.tiptech.tipqadatamodel.dao.ReceivingDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
@@ -60,6 +61,7 @@ import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GDepartmentToAprovals;
 import com.tiptech.tipqadatamodel.domain.GEmailMsgWeb;
 import com.tiptech.tipqadatamodel.domain.GKeyword;
+import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
@@ -354,6 +356,8 @@ public class DMDocumentService {
 
     @Autowired
     private UtilService utilService;
+    @Autowired
+    private ProgramDAO programDAO;
         
     public List<DmDocumentResultDTO> getDmDocumentList ( DMDocumentQueryRequestDTO req ) throws Exception {
         Map<String, List<String>> allowDenyMap = new HashMap<>();
@@ -1166,7 +1170,10 @@ public class DMDocumentService {
                 req.getDmTypeCode(),
                 req.getUploadedAttachment() != null ? req.getUploadedAttachment().getFilename() : null,
                 req.getDocTitle());
-
+        if (isProgramCodeDenied(req)) {
+            response.setMessage("PLEASE_ENTER_VALID_PROGRAM_CODE_BEFORE_CONTINUING");
+            return response;
+        }
         String saveValidation = getValidationMsg(req, dmType, req.isUserAcceptedWarnings());
         if(!isNullorEmpty(saveValidation)){
             response.setMessage(saveValidation);
@@ -3616,5 +3623,19 @@ public class DMDocumentService {
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(dmType.getBusinessUnit());
         ext.setUseEmailForDm(gBusinessUnit.getUseEmailForDm());
         return ext;
+    }
+    public boolean isProgramCodeDenied(DmDocumentManagementRequestDTO req) throws SQLException {
+        GBusinessUnit busUnit = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit());
+        String loginId = userInfo.getLoginId();
+        String programCodeAccess = programAccess.getProgramCodeAccess(busUnit, loginId);
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        if (!isNullorEmpty(loginId) && !isNullorEmpty(programCodeAccess) && !isNull(busUnit)
+                && "T".equals(busUnit.getgBusinessUnitExt().getActivateAcByProgCode())) {
+            GProgramCode programCodeDenied = programDAO.getProgramCodeDenied(programCodeAccess,loginId,req.getBusinessUnit(),req.getProgramCode(),businessUnitList);
+            if (!isNull(programCodeDenied)) {
+                return true;
+            }
+        }
+        return false;
     }
 }

@@ -1,30 +1,10 @@
 /*
   TIPQA DELTEK V8.X Script
-  Define Indexes and triggers used by TIPQA on Deltek/Costpoint
-  Copyright (C) TIP Technologies, Inc. 1989-2020
-
-  Generated via SqlViewUtility on 4/28/2020
-  Version 7.10.13.153
-
-  Description:
-  lgh 2/8/2017 #34297/34243: Wrapped table creates in EXEC statements where necessary.
-  lgh 2/8/2017 #34259/34297/34243: Corrected syntax of index existence checks. Corrected trigger existence check for TIPQA_RI_SERIAL_LOT_DELETE_TR trigger. Corrected table existence check for TIPQA_RI_SERIAL_LOT_DELETE table.
-  mob 4/1/2016 #33711: Updated TIPQA_RI_SERIAL_LOT_DELETE trigger without the variables syntax.
-  bsb 11/19/15 31288 missing 'END;' from CREATE TABLE &usr.TIPQA_SERIAL_UNASSIGN 
-  mob 9/29/2015 #30754: Split this script for V7.1.  Added CP version 7.1 specific table TIPQA_RI_SERIAL_LOT_DELETE and trigger TIPQA_RI_SERIAL_LOT_DELETE_TR.
-  bsb 06/12/15 30304 Robert move table + trigger create to beginning and drop indexes and recreate no check to see if exists
-  bsb 06/12/15 29337 New indexes from frank
-  bsb 03/05/15 29781 increased part number+ work order to 50 and serial num to 40 in TIPQA_SERIAL_UNASSIGN table  + trigger vars.
-  These indexes and triggers are used by the TipQaDeltek interface when passing data to/from the Costpoint system.
+  Version 16.X
+  Copyright (C) TIP Technologies, Inc. 1989-2022
   
-  mob 06/12/09 #17423: Added new Mfg BOM view.
-  mob 07/26/10 #19719: Added table owner.
-  mob 02/14/11 #20856#issue2: Removed table owner prefix from the index name.
-  lgh 7/21/2011 21725: Added trigger to record serial deletes
-  mob 4/9/2012 #23953: Moved the sql to create the table TIPQA_SERIAL_UNASSIGN from view list to this script just before using in the trigger.  Also moved here grant for this table.
-  qrs 8/13/2013 #26191 Updating to Upper Case
-  bsb 9/06/13 #26576 MSSQL collation requires lower case system tables and uppercase TIP tables and fields
-
+  Description:
+  Define Indexes and triggers used by TIPQA on Deltek/Costpoint
 */
 
 USE []

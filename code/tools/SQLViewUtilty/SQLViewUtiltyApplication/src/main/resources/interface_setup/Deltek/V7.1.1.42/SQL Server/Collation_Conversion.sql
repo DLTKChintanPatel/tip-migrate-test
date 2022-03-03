@@ -1,16 +1,10 @@
 /*
   TIPQA DELTEK V7.1.1.42 Script
-  Optional script for converting/collating a existing database
-  Copyright (C) TIP Technologies, Inc. 1989-2020
-
-  Generated via SqlViewUtility on 4/28/2020
-  Version 7.10.13.153
-
+  Version 16.X
+  Copyright (C) TIP Technologies, Inc. 1989-2022
+  
   Description:
-  lgh 2/23/2017 #34297/34243: Uodated to use an index check that includes the table. Added user to index checks to find correct shema.
-  lgh 2/8/2017 #34297/34243: Changed incorrect NOT NULL fields. Wrapped the table changes in checks for the existence of the relevant table.
-  bsb 03/13/15 - Script to collate tip tables
-
+	Optional script for converting/collating a existing database
 */
 
 /*This section corrects the collation for the <TIPQAWEBVIEW>.TIPQA_SERIAL_UNASSIGN table */

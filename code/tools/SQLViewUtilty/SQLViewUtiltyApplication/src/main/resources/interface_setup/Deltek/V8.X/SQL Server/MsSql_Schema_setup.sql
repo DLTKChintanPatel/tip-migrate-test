@@ -1,26 +1,10 @@
 /*
   TIPQA DELTEK V8.X Script
-  SQL used to create User, Schema, and add VIEW store table
-  Copyright (C) TIP Technologies, Inc. 1989-2020
-
-  Generated via SqlViewUtility on 4/28/2020
-  Version 7.10.13.153
-
-  Description:
-  Core setup on Interface Host systems to allow us to 
-    store information about which TIPQA views have been 
-    created on the database.
-           
-  Scripts should be ran once for each system, but not 
-    recreated on a regular basis due to the loss of information
-    on which views that have previously been created.
+  Version 16.X
+  Copyright (C) TIP Technologies, Inc. 1989-2022
   
-  mob 1/3/17 #34120: Rollback 31905.
-  bsb 6/21/16 3105 Frank  ran into a problem that was an orphaned  users and found running this with the name changed to be correct
-  USE CPADMIN ALTER USER TIPQA79 WITH LOGIN=TIPQA79
-  bsb 6/21/16 31905 added use %tcp which is the CPADMIN access script 
-  mob 09/15/2014: Fixed the mispelled server_principles.
-  bsb 9/06/13 #26576 MSSQL collation requires lower case system tables and uppercase TIP tables and fields
+  Description:
+	SQL used to create User, Schema, and add VIEW store table
 
 */
 

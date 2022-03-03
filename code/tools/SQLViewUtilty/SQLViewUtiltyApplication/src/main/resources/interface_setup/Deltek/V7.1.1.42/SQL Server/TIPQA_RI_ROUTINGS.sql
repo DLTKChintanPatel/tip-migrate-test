@@ -1,18 +1,10 @@
 /*
   TIPQA DELTEK V7.1.1.42 Script
-  SQL used to create optional Table for External Purchase Routings
-  Copyright (C) TIP Technologies, Inc. 1989-2020
-
-  Generated via SqlViewUtility on 4/28/2020
-  Version 7.10.13.153
-
+  Version 16.X
+  Copyright (C) TIP Technologies, Inc. 1989-2022
+  
   Description:
-  lgh 2/8/2017 #34297: improved the existence check TIPQA_RI_ROUTINGS_&bu.
-  bsb 11/4/2014 28814 RDN says blank lines can mess up some customers after create table
-    The table is only necessary if you intend to use the RIROUTINGS cron agent. The RIROUTINGS cron agent will populate this table with the criteria needed to complete a particular receiving inspection before the inspection is started. This is intended to allow a host MRP system to be used for inspection planning or reporting in advance of the actual inspection in TIPQA. Variations exist for this table - database specific tables that will be installed in the host MRP system or views to an external table. 
-  qrs 8/13/2013 #26191 Updating to Upper Case
-  bsb 9/06/13 #26576 MSSQL collation requires lower case system tables and uppercase TIP tables and fields
-
+	SQL used to create optional Table for External Purchase Routings
 */
 
 Begin 

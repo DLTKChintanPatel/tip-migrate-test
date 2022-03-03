@@ -1,32 +1,10 @@
 /*
   TIPQA DELTEK V7.1.1.42 Script
-  Define Indexes and triggers used by TIPQA on Deltek/Costpoint
-  Copyright (C) TIP Technologies, Inc. 1989-2020
-
-  Generated via SqlViewUtility on 4/28/2020
-  Version 7.10.13.153
-
+  Version 16.X
+  Copyright (C) TIP Technologies, Inc. 1989-2022
+  
   Description:
-  mwi 10/16/2020: Added Drop Index calls and exception handling on CREATE INDEX calls
-  mob 10/28/16: Added EXCEPTION on SELECT INTO on behalf of Badri.
-  mob 1/13/2015 #31386: Fixed spelling of COMPANY_ID in trigger TIPQA_RI_SERIAL_LOT_DELETE_TR. Also removed the duplicate scripts for TIPQA_SERIAL_LOT_DELETE_TR and TIPQA_RI_SERIAL_LOT_DELETE.
-  mob 9/29/2015 #30754: Split this script for V7.1.  Added CP version 7.1 specific table TIPQA_RI_SERIAL_LOT_DELETE and trigger TIPQA_RI_SERIAL_LOT_DELETE_TR.
-  mob 07/15/2015 #30092: Updated trigger TIPQA_SERIAL_LOT_DELETE_tr to use the sysdate instead of old.TIME_STAMP to get the current date/time of SN/Lot deletion in Costpoint.
-  bsb 06/12/15 29337 New indexes from frank
-  bsb 03/05/15 29781 increased part number+ work order to 50 and serial num to 40 in TIPQA_SERIAL_UNASSIGN table.
-  These indexes and triggers are used by the TipQaDeltek interface when passing data to/from the Costpoint system.
-  
-  qrs 7/30/2013 #26191:Updated to upper case for possible CP7 implementation issues
-  lgh - 2/1/2013 - 25450: change datatypes and removed if check to make this Oracle compatible.
-  mob 4/9/2012 #23953: Moved the sql to create the table TIPQA_SERIAL_UNASSIGN from view list to this script just before using in the trigger.  Also moved here grant for this table.
-  mob 02/14/11 #20856#issue2: Removed table owner prefix from the index name.
-  mob 07/26/10 #19719: Added table owner.
-  mob 10/16/09 #17005, 16796: Added new Alt Item, PO Line Item, and PO Line Item Clause views.
-  mob 06/12/09 #17423: Added new Mfg BOM view.
-  
-  
-  
-
+	Define Indexes and triggers used by TIPQA on Deltek/Costpoint
 */
 
 DECLARE
