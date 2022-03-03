@@ -1,4 +1,4 @@
-// LINT_TAG D60C496DA0D6184228DFE149C2D2CBFF1C093AA8CB9FF675D6DA4554BBF938EB
+// LINT_TAG A23C0A711E3229386D0807FF7FE1AD60851BBC17635E2A78BEC8A8D85A17499B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -878,7 +878,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.domain.selectedWorkOrderData = {};
         this.domain.clearRevisionChangeWarningData();
         this.QEValue = this.QEValue.toUpperCase().trim();
-        this.domain.current.showRouteOperations = fromDashboard ? true : this.domain.current.showRouteOperation;
+        this.domain.current.showRouteOperations = fromDashboard ? true : this.domain.current.showRouteOperations;
         //clearing originalOperationGridData list to fix a bug.
         //operations list would not clear when selecting a query with no operations
         this.domain.originalOperationGridData = [];
@@ -1169,7 +1169,6 @@ class ShopFloorExecutionController extends ComponentController {
                 let selectedRow = e.data;
                 this.setCurrentOperation(selectedRow, this);
                 this.changeSelectedOpRow(selectedRow);
-                this.addRedBorderToShopDataButton();
             }
         };
         gridConfig.onRowRemoving = (e) => {
@@ -1750,6 +1749,7 @@ class ShopFloorExecutionController extends ComponentController {
         self.domain.currentOperationInfo.hasBeenOverridden = false;
         self.domain.currentOperationInfo.operation = {};
         self.domain.currentOperationInfo.woOperationStepRecord = selectedRow;
+        self.addRedBorderToShopDataButton();
         self.domain.eligibleForPerformingReverse = false;
         self.domain.setSfeInstructionData(null);
         self.domain.opChngEventBroadcastedFromOpSelChange = false;
