@@ -1,4 +1,4 @@
-// LINT_TAG 6EAE505A3E0E257D34BD6220B0054402A87C38E29125935BCFCCC529A3EF732A
+// LINT_TAG 9DACEF414A297995267978C1EAF9A6AC6D6D819EFEBA17FED0292B683F29A9BB
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -30,13 +30,13 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
             if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
                 sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
             }
-            sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "N", "NC_SUPPLIER", "SITE_CODE"));
             sql.append("IN ( :approvers ) \n");
             sql.append("AND N.NC_TYPE IN ( :typeList ) \n");
             sql.append("AND (APPR.APPROVEDBY IS NULL OR APPR.APPROVEDBY = '') \n");
             sql.append("AND N.BUSINESS_UNIT = (:bu) \n");
             sql.append("AND N.NC_STATUS = 'WA' \n");
             sql.append("AND APPR.REVISION = (SELECT MAX(REVISION) FROM NC_APPR APPR2 WHERE APPR2.NCSN = APPR.NCSN AND APPR2.BUSINESS_UNIT = APPR.BUSINESS_UNIT) \n");
+            sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "N", "NC_SUPPLIER", "SITE_CODE"));
             sql.append("GROUP BY N.BUSINESS_UNIT, APPR.PRESP ");
 
             LOGGER.debug("getApprovalGroupNCCounts: " + sql.toString());
