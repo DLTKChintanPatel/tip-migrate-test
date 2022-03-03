@@ -20,16 +20,13 @@ import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
-import javafx.scene.layout.Region;
 import javafx.scene.text.Text;
 import javafx.scene.text.TextAlignment;
 import javafx.stage.DirectoryChooser;
 import javafx.stage.Stage;
-import org.apache.commons.io.FileUtils;
 
 import java.io.*;
 import java.net.URISyntaxException;
-import java.net.URL;
 import java.util.ArrayList;
 import java.util.Enumeration;
 import java.util.List;
@@ -430,8 +427,8 @@ public class MainWindowController {
 
     private String makeSourceDirectory(String interfaceType, String mrpVersion, String databaseType){
         // Updated directory names with case match
-        interfaceType = interfaceType.equals("ORACLE") ? "Oracle" : "Deltek";
-        databaseType = databaseType.equals("ORACLE") ? "Oracle" : "SQL Server";
+        interfaceType = "ORACLE".equals(interfaceType) ? "Oracle" : "Deltek";
+        databaseType = "ORACLE".equals(databaseType) ? "Oracle" : "SQL Server";
 
         return getSourceDirectory() + File.separator + "interface_setup" + File.separator + interfaceType + File.separator + mrpVersion + File.separator + databaseType;
     }
@@ -663,27 +660,50 @@ public class MainWindowController {
                 tipqaViewFile.createNewFile();
             }
             BufferedWriter tipqaViewSQLFile = new BufferedWriter(new FileWriter(tipqaViewFilePath));
-            tipqaViewSQLFile.write("\n" + "set serveroutput on");
-            tipqaViewSQLFile.write("\n" + "set echo off");
-            tipqaViewSQLFile.write("\n" + "set feedback off");
-            tipqaViewSQLFile.newLine();
-            tipqaViewSQLFile.write("\n" + "WHENEVER SQLERROR EXIT SQL.SQLCODE");
-            tipqaViewSQLFile.newLine();
-            tipqaViewSQLFile.write("\n" + "EXECUTE DBMS_OUTPUT.PUT_LINE ('Creating Tables and Indexes');");
-            File indexFilePath = new File(sourcePath + File.separator + "Indexes");
-            for (final File fileEntry : indexFilePath.listFiles()) {
-                tipqaViewSQLFile.write("\n" + "@Indexes" + File.separator + fileEntry.getName());
+            if("ORACLE".equals(getDatabaseType())) {
+                tipqaViewSQLFile.write("\n" + "set serveroutput on");
+                tipqaViewSQLFile.write("\n" + "set echo off");
+                tipqaViewSQLFile.write("\n" + "set feedback off");
+                tipqaViewSQLFile.newLine();
+                tipqaViewSQLFile.write("\n" + "WHENEVER SQLERROR EXIT SQL.SQLCODE");
+                tipqaViewSQLFile.newLine();
+                tipqaViewSQLFile.write("\n" + "EXECUTE DBMS_OUTPUT.PUT_LINE ('Creating Tables and Indexes');");
+                File indexFilePath = new File(sourcePath + File.separator + "Indexes");
+                for (final File fileEntry : indexFilePath.listFiles()) {
+                    tipqaViewSQLFile.write("\n" + "@Indexes" + File.separator + fileEntry.getName());
+                }
+                tipqaViewSQLFile.write("\n" + "EXECUTE DBMS_OUTPUT.PUT_LINE ('Successfully Completed Creating Tables and Indexes');");
+                tipqaViewSQLFile.newLine();
+                tipqaViewSQLFile.write("\n" + "EXECUTE DBMS_OUTPUT.PUT_LINE ('Creating Views');");
+                File viewsFilePath = new File(sourcePath + File.separator + "Views");
+                for (final File fileEntry : viewsFilePath.listFiles()) {
+                    tipqaViewSQLFile.write("\n" + "@Views" + File.separator + fileEntry.getName());
+                }
+                tipqaViewSQLFile.write("\n" + "EXECUTE DBMS_OUTPUT.PUT_LINE ('Successfully Completed Creating Views');");
+                tipqaViewSQLFile.newLine();
+                tipqaViewSQLFile.write("\n" + "EXIT;");
+                tipqaViewSQLFile.close();
+            } else {
+                //MSSQL Logic
+                tipqaViewSQLFile.write( ":on error exit");
+                tipqaViewSQLFile.newLine();
+                tipqaViewSQLFile.write("\n" + "PRINT ('Creating Tables and Indexes');");
+                tipqaViewSQLFile.write("\n" + "go");
+                File indexFilePath = new File(sourcePath + File.separator + "Indexes");
+                for (final File fileEntry : indexFilePath.listFiles()) {
+                    tipqaViewSQLFile.write("\n" + ":r $(INSTALL_DIR)" + File.separator + "Indexes" + File.separator + fileEntry.getName());
+                }
+                tipqaViewSQLFile.write( "\n" + "PRINT ('Successfully Completed Creating Tables and Indexes');");
+                tipqaViewSQLFile.newLine();
+                tipqaViewSQLFile.write( "\n" + "PRINT ('Creating Views');");
+                tipqaViewSQLFile.write("\n" + "go");
+                File viewsFilePath = new File(sourcePath + File.separator + "Views");
+                for (final File fileEntry : viewsFilePath.listFiles()) {
+                    tipqaViewSQLFile.write("\n" + ":r $(INSTALL_DIR)" + File.separator + "Views" + File.separator + fileEntry.getName());
+                }
+                tipqaViewSQLFile.write( "\n" + "PRINT ('Successfully Completed Creating Views');");
+
             }
-            tipqaViewSQLFile.write("\n" + "EXECUTE DBMS_OUTPUT.PUT_LINE ('Successfully Completed Creating Tables and Indexes');");
-            tipqaViewSQLFile.newLine();
-            tipqaViewSQLFile.write("\n" + "EXECUTE DBMS_OUTPUT.PUT_LINE ('Creating Views');");
-            File viewsFilePath = new File(sourcePath + File.separator + "Views");
-            for (final File fileEntry : viewsFilePath.listFiles()) {
-                tipqaViewSQLFile.write("\n" + "@Views" + File.separator + fileEntry.getName());
-            }
-            tipqaViewSQLFile.write("\n" + "EXECUTE DBMS_OUTPUT.PUT_LINE ('Successfully Completed Creating Views');");
-            tipqaViewSQLFile.newLine();
-            tipqaViewSQLFile.write("\n" + "EXIT;");
             tipqaViewSQLFile.close();
             return true;
         } catch (Exception e) {
