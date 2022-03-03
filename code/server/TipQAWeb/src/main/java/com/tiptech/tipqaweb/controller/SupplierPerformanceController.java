@@ -1,4 +1,4 @@
-// LINT_TAG B392075244EE038BD6FAC81207DD12BDAFF5E60EF7C7500E763062882A3E8FF1
+// LINT_TAG 85340B2BDB8A679A70559AC868199494E64C4D4FECD663804FBAC4050621FCB7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -94,7 +94,7 @@ public class SupplierPerformanceController {
         SupplierPerformanceResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
-                response = supplierPerformanceService.calculateSupplierRating(req);
+                response = supplierPerformanceService.calculateSupplierRating(req, false);
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
                 response.setMessage("Supplier Performance Results");
             }
