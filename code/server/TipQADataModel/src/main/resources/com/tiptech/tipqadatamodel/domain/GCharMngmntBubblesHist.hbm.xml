@@ -85,6 +85,9 @@
         <comment>Crit Record List: stores the criteria record list to be created from the bubble. </comment>
       </column>
     </property>
+    <property name="mappedFieldRelPk" type="long">
+      <column name="MAPPED_FIELD_REL_PK" precision="10" scale="0" not-null="true"/>
+    </property>
   </class>
 
   <database-object>

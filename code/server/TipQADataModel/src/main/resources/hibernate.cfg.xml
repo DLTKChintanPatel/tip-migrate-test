@@ -998,5 +998,6 @@
 	<mapping resource="com/tiptech/tipqadatamodel/domain/ActionItem.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GProgramCodeRel.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GProgramCodeRelAudit.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GCharMngmntPartNumRel.hbm.xml"/>
 	</session-factory>
 </hibernate-configuration>
