@@ -1,4 +1,4 @@
-// LINT_TAG 634D75E9B628D39E41B67AF8D1EB27BDFFCBEB93BCFFEB8E525F3226ED51D209
+// LINT_TAG 5F74FD0C7F2721B10F93AF7DFE09D7BD4612CE58D0F4F9F9A90B2FC660BBFF35
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.DeserializationFeature;
@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.CharManagementDAO;
 import com.tiptech.tipqadatamodel.dao.CharManagementDrawingDAO;
 import com.tiptech.tipqadatamodel.dao.GCharMngmntBubbleDAO;
+import com.tiptech.tipqadatamodel.dao.GCharMngmntPartNumberRelDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
@@ -16,6 +17,7 @@ import com.tiptech.tipqadatamodel.dao.RiCriteriaDAO;
 import com.tiptech.tipqadatamodel.domain.GCharManagement;
 import com.tiptech.tipqadatamodel.domain.GCharManagementDrawing;
 import com.tiptech.tipqadatamodel.domain.GCharMngmntBubbles;
+import com.tiptech.tipqadatamodel.domain.GCharMngmntPartNumRel;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.IpCritRequiredTools;
 import com.tiptech.tipqadatamodel.domain.IpCriteria;
@@ -33,15 +35,16 @@ import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.CharManagementBubblesDTO;
+import com.tiptech.tipqaservices.dto.CharManagementCompleteResponseDTO;
 import com.tiptech.tipqaservices.dto.CharManagementDataRequestDTO;
 import com.tiptech.tipqaservices.dto.CharManagementDrawingUploadRequestDTO;
+import com.tiptech.tipqaservices.dto.CharManagementPartNumbersDTO;
 import com.tiptech.tipqaservices.dto.CharManagementQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.CharManagementQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.CharManagementSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
-import com.tiptech.tipqaservices.dto.CharManagementCompleteResponseDTO;
-import org.hibernate.SessionFactory;
 import org.hibernate.Session;
+import org.hibernate.SessionFactory;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -71,6 +74,9 @@ public class CharManagementService {
 
     @Autowired
     private GCharMngmntBubbleDAO gCharMngmntBubbleDAO;
+
+    @Autowired
+    private GCharMngmntPartNumberRelDAO gCharMngmntPartNumberRelDAO;
 
     @Autowired
     private CharManagementDrawingDAO charManagementDrawingDAO;
@@ -109,7 +115,8 @@ public class CharManagementService {
             }
             GCharManagement newRecord = new GCharManagement();
             BeanUtils.copyProperties(recordFromRequest, newRecord);
-            prepareAndSaveRecord(newRecord, true, request.getBubbles());
+            prepareAndSaveRecord(newRecord, true, request.getBubbles(),
+                    request.getPartNumberRelList(),request.isSavePartNumberRelList());
             request.setCharManagement(charManagementDAO.getCharManagementRecord(newRecord.getDrawingNo(),
                     newRecord.getDrawingRev(), newRecord.getPartNumber(), newRecord.getPartRevision(), newRecord.getBusinessUnit()));
         } else {
@@ -120,7 +127,8 @@ public class CharManagementService {
                 return prepareDuplicateResponse(existingRecord);
             }
             BeanUtils.copyProperties(recordFromRequest, existingRecord);
-            prepareAndSaveRecord(existingRecord, false, request.getBubbles());
+            prepareAndSaveRecord(existingRecord, false, request.getBubbles(),
+                    request.getPartNumberRelList(),request.isSavePartNumberRelList());
             request.setCharManagement(existingRecord);
         }
         request.setBubbles(gCharMngmntBubbleDAO.getCharManagementBubbles(request.getCharManagement().getgCharManagementPk(),
@@ -172,7 +180,7 @@ public class CharManagementService {
         return resultDTO;
     }
 
-    private void prepareAndSaveRecord (GCharManagement record, boolean newRecord, List<GCharMngmntBubbles> bubblesList) throws Exception {
+    private void prepareAndSaveRecord (GCharManagement record, boolean newRecord, List<GCharMngmntBubbles> bubblesList, List<GCharMngmntPartNumRel> partNumbersToSave, Boolean savePartNumberRelList) throws Exception {
         Date curDate = dateUtils.getCurrentUTCDate();
         record.setRevision(newRecord ? 1L : record.getRevision() + 1L);
         record.setWhoModified(userInfo.getLoginId());
@@ -183,7 +191,7 @@ public class CharManagementService {
                 bubblesToSave.add(prepareBubbleToSave(bubble, curDate, record.getInspectionType()));
             }
         }
-        charManagementDAO.saveOrUpdateCharManagement(record, newRecord, bubblesToSave);
+        charManagementDAO.saveOrUpdateCharManagement(record, newRecord, bubblesToSave,partNumbersToSave,savePartNumberRelList);
     }
 
     public CharManagementBubblesDTO getCharManagementBubbleList(CharManagementDataRequestDTO request) throws Exception {
@@ -211,7 +219,7 @@ public class CharManagementService {
             record.setWhoModified(userInfo.getLoginId());
             record.setDateModified(dateUtils.getCurrentUTCDate());
             record.setIsComplete("T");
-            charManagementDAO.saveOrUpdateCharManagement(session, record, false, null);
+            charManagementDAO.saveOrUpdateCharManagement(session, record, false, null,null,false);
         }
         response.setCharManagement(record);
         response.setBubbles(gCharMngmntBubbleDAO.getCharManagementBubbles(request.getCharManagement().getgCharManagementPk(),
@@ -552,5 +560,11 @@ public class CharManagementService {
                 ((ObjectNode) critRow).remove(node);
             }
         }
+    }
+
+    public CharManagementPartNumbersDTO getCharManagementPartNumberRelList(CharManagementDataRequestDTO request) throws Exception {
+        CharManagementPartNumbersDTO response = new CharManagementPartNumbersDTO();
+        response.setPartNumberList(gCharMngmntPartNumberRelDAO.getCharManagementPartNumberRelList(request.getCharManagementPk()));
+        return response;
     }
 }
