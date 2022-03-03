@@ -1,4 +1,4 @@
-// LINT_TAG 7E5B3BC1D4970FC1E7032BDFFC12874F848EF555501E4624353A37FB220F4ED3
+// LINT_TAG 7695F5FC6A2CBD342BC79C6FCED1F66FFFFEC5E90423C2F1B16AA593B99CE4FF
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1351,9 +1351,10 @@ class DashboardController extends ComponentController {
 
     loadApprovalGroupGirdData() {
         let params = {
-            "loginid":        this.reqLoginId,
-            "businessUnit":   this.userData.businessUnit,
-            "viewSupervised": false
+            "loginid":             this.reqLoginId,
+            "businessUnit":        this.userData.businessUnit,
+            "viewSupervised":      false,
+            "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
         };
         this.dashboardService.getApprovalGroupGridData(params).then(data => {
             this.approvalGroupAssginedGridData = [];
