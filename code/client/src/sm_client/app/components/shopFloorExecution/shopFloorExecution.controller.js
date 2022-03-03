@@ -1,4 +1,4 @@
-// LINT_TAG B9A0FCA9F7DCBA868536715C1A539C85B571AD2ACDE2C3BFDAD5C948E74008F7
+// LINT_TAG A23C0A711E3229386D0807FF7FE1AD60851BBC17635E2A78BEC8A8D85A17499B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -878,7 +878,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.domain.selectedWorkOrderData = {};
         this.domain.clearRevisionChangeWarningData();
         this.QEValue = this.QEValue.toUpperCase().trim();
-        this.domain.current.showRouteOperations = fromDashboard ? true : this.domain.current.showRouteOperation;
+        this.domain.current.showRouteOperations = fromDashboard ? true : this.domain.current.showRouteOperations;
         //clearing originalOperationGridData list to fix a bug.
         //operations list would not clear when selecting a query with no operations
         this.domain.originalOperationGridData = [];
@@ -1169,7 +1169,6 @@ class ShopFloorExecutionController extends ComponentController {
                 let selectedRow = e.data;
                 this.setCurrentOperation(selectedRow, this);
                 this.changeSelectedOpRow(selectedRow);
-                this.addRedBorderToShopDataButton();
             }
         };
         gridConfig.onRowRemoving = (e) => {
@@ -1750,6 +1749,7 @@ class ShopFloorExecutionController extends ComponentController {
         self.domain.currentOperationInfo.hasBeenOverridden = false;
         self.domain.currentOperationInfo.operation = {};
         self.domain.currentOperationInfo.woOperationStepRecord = selectedRow;
+        self.addRedBorderToShopDataButton();
         self.domain.eligibleForPerformingReverse = false;
         self.domain.setSfeInstructionData(null);
         self.domain.opChngEventBroadcastedFromOpSelChange = false;
@@ -11997,11 +11997,13 @@ class ShopFloorExecutionController extends ComponentController {
                     this.currentLowerRecord = {};
                 }
                 this.currentLowerRecord.availableQuantity = 0;
-                if (filter.serialnum) {
-                    result.snTransactMaterialGridDataList = result.snTransactMaterialGridDataList.filter(material => material.serialnum === filter.serialnum);
-                }
-                if (filter.lotNumber) {
-                    result.gLotTransactMaterialGridDataList = result.gLotTransactMaterialGridDataList.filter(material => material.lotNumber === filter.lotNumber);
+                if (this.userData.businessUnitObj.materialTransaction !== 'T' ||  this.userData.businessUnitObj.gBusinessUnitExt.hostMatConsumption !== 'P') {
+                    if (filter.serialnum) {
+                        result.snTransactMaterialGridDataList = result.snTransactMaterialGridDataList.filter(material => material.serialnum === filter.serialnum);
+                    }
+                    if (filter.lotNumber) {
+                        result.gLotTransactMaterialGridDataList = result.gLotTransactMaterialGridDataList.filter(material => material.lotNumber === filter.lotNumber);
+                    }
                 }
                 if (this.currentLowerRecord.traceBySerialNumber == "T" && result.snTransactMaterialGridDataList && result.snTransactMaterialGridDataList.length > 0) {
                     result.snTransactMaterialGridDataList.forEach(element => {
@@ -12715,10 +12717,17 @@ class ShopFloorExecutionController extends ComponentController {
             lowerRecord.issuedQuantity = (lowerRecord.issuedQuantity ? lowerRecord.issuedQuantity : 0) + this.transactMaterialPartQuantity ;
         }
         if (this.currentSelectedTransactionModalRecord) {
-            let newLotCode = this.currentSelectedTransactionModalRecord.lotNumber ? this.currentSelectedTransactionModalRecord.lotNumber : lowerRecord.lotCode;
+            let newLotCode, newLlSerialNumber;
+
+            if (this.userData.businessUnitObj.materialTransaction === 'T' &&  this.userData.businessUnitObj.gBusinessUnitExt.hostMatConsumption  === 'P') {
+                newLotCode = this.selectedLotCode;
+                newLlSerialNumber = this.selectedSerialNumber;
+            } else {
+                newLotCode = this.currentSelectedTransactionModalRecord.lotNumber ? this.currentSelectedTransactionModalRecord.lotNumber : lowerRecord.lotCode;
+                newLlSerialNumber = this.currentSelectedTransactionModalRecord.serialnum ? this.currentSelectedTransactionModalRecord.serialnum : lowerRecord.llSerialNumber;
+            }
             this.handleLotCodeChange(lowerRecord, newLotCode);
             lowerRecord.lotCode = newLotCode;
-            let newLlSerialNumber = this.currentSelectedTransactionModalRecord.serialnum ? this.currentSelectedTransactionModalRecord.serialnum : lowerRecord.llSerialNumber;
             this.handleLlSerialNumberChange(lowerRecord, newLlSerialNumber);
             lowerRecord.llSerialNumber = newLlSerialNumber;
             if (!this.appliedThroughInventoryItemNumber) {

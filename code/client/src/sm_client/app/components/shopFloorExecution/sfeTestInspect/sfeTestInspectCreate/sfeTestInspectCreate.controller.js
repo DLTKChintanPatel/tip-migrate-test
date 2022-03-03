@@ -1,4 +1,4 @@
-// LINT_TAG 6249ACA4280CC697502712A2D7843E17B2C4ADAE209A92AB7A9CE69265FD4151
+// LINT_TAG AD88E430209AE9B4224CC1C25DB89B1741E70F4E7CCFB107305B3D40253EB76
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -963,6 +963,33 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         if (this.priorStepOrdersIncomplete()) {
             return;
         }
+
+        // SFE Action Item validation
+        if (!this.ignoreActionItemValidationWhenCompleting) {
+            let actionItem = lodash.find(this.domain.workOrderActionItemList, (record) => {
+                return record.status !== 'CLS' &&
+                    record.stepOrder === this.domain.currentOperationInfo.woOperationStepRecord.stepOrder &&
+                    record.stepOrderSub === this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub &&
+                    record.operationCode === this.domain.currentOperationInfo.woOperationStepRecord.operationCode;
+            });
+            if (actionItem) {
+                if (this.domain.currentOperationInfo.operation.alwProcOpenActionItem == 'P') {
+                    this.messageDialogBoxService.show(this.getVariMessage("PLEASE_CLOSE_ACTION_ITEMS"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return;
+                } else if (this.domain.currentOperationInfo.operation.alwProcOpenActionItem == 'M') {
+                    this.messageDialogBoxService.show(this.getVariMessage("ONE_OR_MORE_ACTION_ITEMS_NOT_CLOSED"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.ignoreActionItemValidationWhenCompleting = true;
+                            this.okButtonClick();
+                        }
+                    });
+                    return;
+                }
+            }
+        } else {
+            this.ignoreActionItemValidationWhenCompleting = false;
+        }
+
         if (this.isMissingCompSNPNForFailChain()) {
             this.warningMessage = 'The selected defect code requires a fail chain.  Component serial or part numbers are missing and are required to continue.';
             angular.element('#warningMess').modal('show');

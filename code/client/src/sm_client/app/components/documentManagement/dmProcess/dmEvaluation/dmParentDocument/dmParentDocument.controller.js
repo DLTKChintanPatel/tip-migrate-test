@@ -1,4 +1,4 @@
-// LINT_TAG E06834E8A714EF984A8C81934803AA5AB8AB980EF9A3739B437BB356393315A8
+// LINT_TAG 75144B2B0D58CA41A6EDF5C08E3325B0A7F5BC1D89D1412D117B5202A684E430
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -789,7 +789,12 @@ class DmParentDocumentController extends dmEvaluationController {
 
     handleValidationErrors(message) {
         if (message.indexOf("exception") >= 0 || !this.IsJsonString(message)) {
-            this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                if (message === "PLEASE_ENTER_VALID_PROGRAM_CODE_BEFORE_CONTINUING") {
+                    this.focusId = "programCode";
+                    this.warningClickOk();
+                }
+            });
         } else {
             let savedDataWarningMsgs = [];
             this.userAcceptedAllWarnings = false;

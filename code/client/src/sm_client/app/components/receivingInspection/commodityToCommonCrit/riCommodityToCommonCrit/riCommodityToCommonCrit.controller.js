@@ -1,4 +1,4 @@
-// LINT_TAG 3CB9998301BBDDC406C68E17BE889DF24DE3A1FD66E66C667F7399C3A8A0CB3A
+// LINT_TAG 6B7F198CCD8200A2E4CC1F49DC1369B2790C424906A124C8CFB213B8319EF9BB
 'use strict';
 import $log from 'hlog';
 import CommodityToCommonRelation from '../riCommodityToCommonRelation.controller';
@@ -171,7 +171,6 @@ class RiCommodityToCommonCritController extends CommodityToCommonRelation {
                                 },
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value ? e.value.toUpperCase() : '');
-                                    options.data.warehouse = e.value ? e.value.toUpperCase() : '';
                                     self.relationDataEdited = true;
                                 },
                                 "onFocusOut": (e) => {
@@ -218,6 +217,7 @@ class RiCommodityToCommonCritController extends CommodityToCommonRelation {
                                 },
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    options.data.warehouse = e.value ? e.value.toUpperCase() : '';
                                     self.relationDataEdited = true;
                                 },
                                 "onFocusOut": (e) => {
