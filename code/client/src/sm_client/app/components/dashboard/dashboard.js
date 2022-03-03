@@ -1,4 +1,4 @@
-// LINT_TAG E64738F3A7E92153658B0901983A049A4D18541C95296C0E8221B44AE0CA0A50
+// LINT_TAG D19B2E19A5B19B6E74ECD9EA2AF5C2FCA74A81592F462391379AB692D7F135C3
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -11,9 +11,10 @@ import Grid from '../grid/grid';
 import dashboardComponent from './dashboard.component';
 import DashboardService from './dashboard.svc';
 import DashboardDomain from './dashboard.domain';
+import sfeDashboard from '../sfeDashboard/sfeDashboard';
 
 let dashboardModule = angular.module('dashboard', [
-    'ui.router', 'ui.bootstrap', 'app.common', 'grid', 'dx', 'ui.bootstrap',
+    'ui.router', 'ui.bootstrap', 'app.common', 'grid', 'dx', 'ui.bootstrap', sfeDashboard.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

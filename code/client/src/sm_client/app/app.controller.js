@@ -1,4 +1,4 @@
-// LINT_TAG D6026BDBA9F525BA4C166CE87CAF22C9EC47298F551D96941B40CFCD4741CDB4
+// LINT_TAG 148CC3C86B8CB5175CA2FE3105FEB9781D52300D80337032AD49279A6D29F591
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1326,11 +1326,7 @@ class AppController extends ComponentController {
 
     updateDocumentTitleDefault() {
         document.title = "TIPQA";
-        if (this.userData.moduleId == this.enums.MODULE_NAME.SFE) {
-            this.$state.go("app.sfedashboard");
-        } else {
-            this.$state.go("app.dashboard");
-        }
+        this.$state.go("app.dashboard");
     }
 
     switchApplication(moduleId, confirm) {
