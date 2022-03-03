@@ -10,6 +10,7 @@
                             {{vm.manualScanLabel}}</button>
                         <button class="btn btn-sm btn-primary" style="margin-top: 5px;" ng-disabled="vm.domain.recordEdited || vm.isScreenReadOnly" type="button" name="button" ng-click="vm.resetBubbles()">
                             {{vm.vari[0].RESET}}</button>
+                        <i class="fa fa-spinner fa-spin" style="font-size:24px"></i>
                 </div>
                 <div class="col-sm-2">
                     <fieldset class="scheduler-border">
@@ -89,6 +90,7 @@
                 sortable-obptions="vm.sortableOptionsHeaderDrawer" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
         </div>
         <div id="charDimensionPane" class="char-dimension-pane">
+            <button type="button" class="close pull-right" ng-click="vm.closeCharDimensionPane()">&times;</button>
             <div class="row">
                 <label> {{ vm.vari[0].CHARACTERISTIC_VIEWER }}</label>
             </div>
@@ -739,6 +741,42 @@
                     on-content-ready="vm.getRiCriteriaScope(childScope)"></rispecificcriteriadetail>
                 <specificcriteriadetail ng-show="vm.criteriaModalOpened && vm.charManagementRecord.inspectionType == 'IP'" 
                     on-content-ready="vm.getIpCriteriaScope(childScope)"></specificcriteriadetail>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="autoScanLoadPanel" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="width: 20%;">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="row text-center">
+                    <label>{{vm.vari[0].SCAN_IN_PROGRESS}}</label>
+                </div>
+                <div class="row text-center">
+                    <div
+                        id="small-indicator"
+                        dx-load-indicator="{
+                                height: 30,
+                                width: 30
+                            }"
+                    ></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal3" id="resetRevertModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                <span>{{vm.vari[0].PLEASE_SELECT_EITHER_REVERT_BUBBLE_TO_UNACCAPTED_STATUS_OR_RESTART_COMPLETELY_START_OVER}}</span>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-primary" ng-click="vm.revertBubbles()">{{vm.vari[0].REVERT}}</button>
+                <button type="button" class="btn btn-sm btn-primary" ng-click="vm.resetBubbles()">{{vm.vari[0].RESTART}}</button>
+                <button type="button" class="btn btn-sm btn-primary" data-backdrop="modal">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>
