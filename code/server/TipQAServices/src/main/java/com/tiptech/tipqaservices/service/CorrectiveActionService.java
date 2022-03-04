@@ -1,4 +1,4 @@
-// LINT_TAG 9DACB5AC1A695F85F9D1A80D13D352A9A387730ACA20AE2AE9F45DB2FAABDE11
+// LINT_TAG DFFD1B56B28551C4F84948700F4BF12481B5C06FB53177028C69719606E29525
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -943,11 +943,7 @@ public class CorrectiveActionService extends BaseDAO {
         CaPwadmin caPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), CaPwadmin.class);
         response.setCaPwadmin(caPwAdmin);
         if (!isNull(caRecords)) {
-            if (request.getSupplierNumber() != null && request.getSiteCode() != null) {
-                subtierSuppliers = gVendorDAO.getSubtierSuppliers(request.getSupplierNumber(), request.getSiteCode(), request.getBusinessUnit());
-            } else {
-                subtierSuppliers = gVendorDAO.getSubtierSuppliers(caRecords.getCaSupplier(), caRecords.getSiteCode(), request.getBusinessUnit());
-            }
+            subtierSuppliers = gVendorDAO.getSubtierSuppliers(caRecords.getCaSupplier(), caRecords.getSiteCode(), request.getBusinessUnit());
 
             if (!isNull(caRecords.getCaPn())) {
                 GItemMaster gItem = itemDAO.getItemMaster(caRecords.getCaPn(), businessUnitList);
@@ -3218,8 +3214,16 @@ public class CorrectiveActionService extends BaseDAO {
 
     public CorrectListResponseDTO getCaListForEsca(CaListEscalationRequestDTO request) {
         CorrectListResponseDTO response = new CorrectListResponseDTO();
+        List<String> editAllowedTypeList = null;
+        if(utilService.isSupplierRestricted()) {
+            editAllowedTypeList = utilService.getViewAllowedTypeList("CATypesEdit");
+            if(isNull(editAllowedTypeList) || editAllowedTypeList.isEmpty()) {
+                response.setCaList(new ArrayList<>());
+                return response;
+            }
+        }
         if(request.getSelectedCaType() == null || request.getSelectedCaType().isEmpty()) {
-            List<CaType> types = caTypeDAO.getCaTypeListForBU(request.getBusinessUnit());
+            List<CaType> types = caTypeDAO.getCaTypeListForBU(request.getBusinessUnit(), editAllowedTypeList);
             List<String> typeList = new ArrayList<>();
             for (CaType item : types) {
                 typeList.add(item.getType());

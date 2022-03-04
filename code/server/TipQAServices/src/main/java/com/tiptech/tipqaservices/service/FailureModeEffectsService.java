@@ -1,4 +1,4 @@
-// LINT_TAG 892CCDB54C83D4280576044D3BECE3317CD0C7050052071E5B7C80163EA7E695
+// LINT_TAG A0CD7E585448AF396207637CAD5C83EC92CB90FC0A66FA2477A88F9C524DD4F3
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -843,8 +843,16 @@ public class FailureModeEffectsService extends BaseDAO {
     public FmeListForEscResponseDTO getFmeListForEscFme(FmeListEscalationRequestDTO request) {
         FmeListForEscResponseDTO response = new FmeListForEscResponseDTO();
         List<String> buList = List.of(request.getBusinessUnit());
+        List<String> editAllowedTypeList = null;
+        if(utilService.isSupplierRestricted()) {
+            editAllowedTypeList = utilService.getViewAllowedTypeList("FMETypesEdit");
+            if(isNull(editAllowedTypeList) || editAllowedTypeList.isEmpty()) {
+                response.setFmeList(new ArrayList<>());
+                return response;
+            }
+        }
         if(request.getSelectedFMEType() == null || request.getSelectedFMEType().isEmpty()) {
-            List<FmeType> types = fmeEscalationDAO.getFmeTypeListForBU(buList, utilService.getViewAllowedTypeList("FMETypesView"));
+            List<FmeType> types = fmeEscalationDAO.getFmeTypeListForBU(buList, editAllowedTypeList);
             List<String> typeList = new ArrayList<>();
             for (FmeType item : types) {
                 typeList.add(item.getType());
@@ -860,8 +868,15 @@ public class FailureModeEffectsService extends BaseDAO {
     public FmeTypeListResponseDTO getFmeTypeListForEscFme(BaseRequestDTO request) {
         FmeTypeListResponseDTO responseDTO = new FmeTypeListResponseDTO();
         List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        List<String> viewAllowedTypeList = utilService.getViewAllowedTypeList("FMETypesView");
-        responseDTO.setFmeTypeList(fmeEscalationDAO.getFmeTypeListForBU(buList, viewAllowedTypeList));
+        List<String> editAllowedTypeList = null;
+        if(utilService.isSupplierRestricted()) {
+            editAllowedTypeList = utilService.getViewAllowedTypeList("FMETypesEdit");
+            if(isNull(editAllowedTypeList) || editAllowedTypeList.isEmpty()) {
+                responseDTO.setFmeTypeList(new ArrayList<>());
+                return responseDTO;
+            }
+        }
+        responseDTO.setFmeTypeList(fmeEscalationDAO.getFmeTypeListForBU(buList, editAllowedTypeList));
         return responseDTO;
     }
 

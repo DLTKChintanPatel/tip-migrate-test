@@ -1,4 +1,4 @@
-// LINT_TAG 3C596F15E11DCEF9A302AD5F3089BA666D41ABE475FA6856A26407B50B41871B
+// LINT_TAG 286365AB8D66FD7E73483BF531DC2C4290CBE15F8B120CD46C404440E8632462
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,7 +31,7 @@ public class CmEscalationDAO extends BaseDAO {
         return getCmTypeListForBU(businessUnitList, null);
     }
 
-    public List<CmType> getCmTypeListForBU(List<String> businessUnitList, List<String> viewAllowedCMTypes){
+    public List<CmType> getCmTypeListForBU(List<String> businessUnitList, List<String> viewAllowedCMTypes) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         if(!isNull(viewAllowedCMTypes)) {
