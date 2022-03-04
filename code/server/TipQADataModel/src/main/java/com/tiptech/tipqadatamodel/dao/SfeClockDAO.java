@@ -1,4 +1,4 @@
-// LINT_TAG E5D9C8214455338AD084CC86914E10B34314EA955B98A81972BEB4E873C64515
+// LINT_TAG 3EE40C6FC3BDF78A302884478B92A72023B0C38A69022A2F0BBC78895274CB01
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -490,7 +490,7 @@ public class SfeClockDAO extends BaseDAO {
         return queryList(ExternalClockData.class, conditions);
     }
 
-    public ExternalClockData getExternalClockedInData(String loginId, String businessUnit, String workOrder, Long stepOrder, Long subStep, String timeChargeType) {
+    public ExternalClockData getExternalClockedInData(String loginId, String businessUnit, String workOrder, Long stepOrder, Long stepOrderSub, String timeChargeType) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
@@ -502,8 +502,8 @@ public class SfeClockDAO extends BaseDAO {
         if (!isNull(stepOrder)) {
             conditions.add(new QueryCondition(ConditionType.EQ, "stepOrder", stepOrder));
         }
-        if (!isNull(subStep)) {
-            conditions.add(new QueryCondition(ConditionType.EQ, "subStep", subStep));
+        if (!isNull(stepOrderSub)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "stepOrderSub", stepOrderSub));
         }
         if (!StringHelper.isNullorEmpty(timeChargeType)) {
             conditions.add(new QueryCondition(ConditionType.EQ, "timeChargeType", timeChargeType));

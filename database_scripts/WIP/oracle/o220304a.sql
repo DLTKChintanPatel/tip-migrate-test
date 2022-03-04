@@ -5,7 +5,7 @@
        date: 03/04/2022
    versions: 10.0.0.17
       issue: TWJ-7435
-       desc: Add new column SUB_STEP_ORDER in EXTERNAL_CLOCK_DATA table
+       desc: Add new column STEP_ORDER_SUB in EXTERNAL_CLOCK_DATA table
 */
 
 DECLARE 
@@ -15,7 +15,7 @@ DECLARE
 	PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o220304a';
-  res := update_begin_step(filename, '10.0.0.16');
+  res := update_begin_step(filename, '10.0.0.17');
   if res = 1 then
     Begin
       dbms_output.put_line(concat('skipped ', filename));
@@ -28,7 +28,7 @@ BEGIN
 		--			Put all SQL statements here
 		-- ----------------------------------------------------------------------
 		BEGIN
-			execute immediate 'ALTER TABLE EXTERNAL_CLOCK_DATA ADD SUB_STEP_ORDER number(10,0) DEFAULT 0 NOT NULL';
+			execute immediate 'ALTER TABLE EXTERNAL_CLOCK_DATA ADD STEP_ORDER_SUB number(10,0) DEFAULT 0 NOT NULL';
 		EXCEPTION
 		  WHEN column_exists THEN
 			NULL;
