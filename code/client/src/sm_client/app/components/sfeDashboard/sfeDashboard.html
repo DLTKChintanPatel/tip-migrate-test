@@ -1,15 +1,6 @@
 <div id="print-view-container">
     <div class="Header-drawable-wrapper">
-        <ul class="nav nav-tabs" role="tablist">
-            <li id="dashboardSummaryTab" role="presentation" class="tablinks active"
-                onclick="openTab(event, 'dashboardSummary')">
-                <a id="dashboardSummaryLink" ng-attr-title="{{vm.vari[0].DASHBOARD}}" class="inner_tab wrap-lablel "
-                    aria-controls="">
-                    {{vm.vari[0].DASHBOARD}}
-                </a>
-            </li>
-        </ul>
-        <div id="dashboardSummary" class="tabcontent white-bk"  style="display: block;">
+        <div id="dashboardSfeSummary" class="white-bk" style="display: block;">
             <div class="col-sm-12">
                 <div class="pull-right">
                     <button class="btn btn-default" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="!vm.isGridDataModified"

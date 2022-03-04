@@ -1,4 +1,4 @@
-// LINT_TAG F5C7D6BD407DA34D8DDF8F43EBE8816DFE0B968AF586EF9CC0399F3102E04384
+// LINT_TAG A99655356951EB5E9D0364D48E203F7F773F0EAC805A9298E2FB0F959FBD27BF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -77,6 +77,10 @@ class DashboardService {
 
     getDrillDownData(params) {
         return this.dataservice.getDrillDownData(params).then(result => result.data);
+    }
+
+    getSupervisedLoginIdList(params) {
+        return this.dataservice.getSupervisedLoginIdList(params).then(result => result.data);
     }
 
     navigateToScreen(self, businessUnit, navigateToState, params) {
