@@ -3956,24 +3956,24 @@ public class InspectionService {
 
     // TODO: rjh - this should be refactored to reuse the other 'saveGhostTrans'.
     public void saveGHostTransData ( SaveInspectionRowRequestDTO saveInspectionRowRequestDTO, IpRecord ipRecord, List<IpTransact> oldIpTransactList, IpRecord oldRecord ) throws IllegalAccessException, InvocationTargetException, Exception {
-        if ( isNull( saveInspectionRowRequestDTO ) ) {
-            throw new IllegalArgumentException( DebugUtility.objToString( saveInspectionRowRequestDTO, SaveInspectionRowRequestDTO.class ) );
+        if (isNull(saveInspectionRowRequestDTO)) {
+            throw new IllegalArgumentException(DebugUtility.objToString(saveInspectionRowRequestDTO, SaveInspectionRowRequestDTO.class));
         }
-        if ( isNull( ipRecord ) ) {
-            throw new IllegalArgumentException( DebugUtility.objToString( ipRecord, IpRecord.class ) );
+        if (isNull(ipRecord)) {
+            throw new IllegalArgumentException(DebugUtility.objToString(ipRecord, IpRecord.class));
         }
-        logger.log( Level.DEBUG, "saveGHostTrans" );
+        logger.log(Level.DEBUG, "saveGHostTrans");
         InspectionResponseDTO inspectionResponseDTO = new InspectionResponseDTO();
-        BeanUtils.copyProperties( inspectionResponseDTO, saveInspectionRowRequestDTO );
-        BeanUtils.copyProperties( inspectionResponseDTO, ipRecord );
-        inspectionResponseDTO.setOrderNum( ipRecord.getWorkOrder() );
-        inspectionResponseDTO.setOperation( ipRecord.getOperationCode() );
-        inspectionResponseDTO.setSubStepOrder( ipRecord.getStepOrderSub() );
+        BeanUtils.copyProperties(inspectionResponseDTO, saveInspectionRowRequestDTO);
+        BeanUtils.copyProperties(inspectionResponseDTO, ipRecord);
+        inspectionResponseDTO.setOrderNum(ipRecord.getWorkOrder());
+        inspectionResponseDTO.setOperation(ipRecord.getOperationCode());
+        inspectionResponseDTO.setSubStepOrder(ipRecord.getStepOrderSub());
         List<SerialDTO> snList = new ArrayList();
         SerialDTO sn;
         List<IpTransact> ipTransactsList = new ArrayList<>();
         IpTransact iptrans;
-        logger.log( Level.DEBUG, "saveGHostTrans getSerialNumbers" );
+        logger.log(Level.DEBUG, "saveGHostTrans getSerialNumbers");
 
 
         if (oldIpTransactList != null || !oldIpTransactList.isEmpty()) {
@@ -4013,14 +4013,14 @@ public class InspectionService {
                 }
 
                 if (ipRecordQtyScrap.compareTo(BigDecimal.ZERO) != 0) {
-                    saveGHostTables(BigDecimal.ZERO, BigDecimal.ZERO,ipRecordQtyScrap, BigDecimal.ZERO, inspectionResponseDTO, ipRecord.getIpsn(), ipRecord.getHostOrderNumber(), ipRecord.getDateCompleted());
+                    saveGHostTables(BigDecimal.ZERO, BigDecimal.ZERO, ipRecordQtyScrap, BigDecimal.ZERO, inspectionResponseDTO, ipRecord.getIpsn(), ipRecord.getHostOrderNumber(), ipRecord.getDateCompleted());
                 }
             }
 //        saveGHostTrans( inspectionResponseDTO, ipRecord.getIpsn(), ipRecord.getHostOrderNumber(), ipRecord.getDateCompleted() )
         } else {
             //Handle LOT, SERIAL, etc...
             for (SerialNumberSaveDTO serialDTO : saveInspectionRowRequestDTO.getSerialNumbers()) {
-            sn = new SerialDTO();
+                sn = new SerialDTO();
                 sn.setSerialNum(serialDTO.getSerialNum());
                 sn.setMrpStatus(serialDTO.getMrpStatus());
                 sn.setIpTransactSn(serialDTO.getIpTransactSn());
@@ -4033,7 +4033,7 @@ public class InspectionService {
                 iptrans.setIpTransactSn(serialDTO.getIpTransactSn());
                 iptrans.setQuantity(serialDTO.getQuantity());
                 ipTransactsList.add(iptrans);
-        }
+            }
             inspectionResponseDTO.setSerialList(snList);
 
             logger.log(Level.DEBUG, "callsaveGHostTrans");
@@ -4045,7 +4045,7 @@ public class InspectionService {
                     //Insert MRB qty first so if there is any negative qty, then we meed to insert qty decrement before inserting qty to increment
                     if ("N".equals(disposition)) {
                         saveGHostTables(BigDecimal.ZERO, qty, BigDecimal.ZERO, BigDecimal.ZERO, inspectionResponseDTO, ipRecord.getIpsn(), ipRecord.getHostOrderNumber(), ipRecord.getDateCompleted());
-    }
+                    }
                 }
                 for (String disposition : dispositionToQtyMap.keySet()) {
                     BigDecimal qty = dispositionToQtyMap.get(disposition);
@@ -4349,7 +4349,6 @@ public class InspectionService {
             }
         }
 
-        }
 
 // TODO: rjw - scenerio not valid at this time for GE iFrame project, eventually
 //       this will need to be implemented, if NC's can be created before the IP
