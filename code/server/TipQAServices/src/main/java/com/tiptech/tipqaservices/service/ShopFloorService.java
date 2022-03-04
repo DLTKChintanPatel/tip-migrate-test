@@ -1,4 +1,4 @@
-// LINT_TAG EC39918FA7D6C0B1DB5A3E184AFD9C0D05CB0633D2DB491605AED4CC5CEA50BD
+// LINT_TAG A44743BECBD3E0AEBE04B0D712B73641D4CB9D93CB41FA66804D9A99E8C1A8E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -617,9 +617,11 @@ public class ShopFloorService {
             maxplus = max + 1;
         }
         List<SFEWorkOrderDTO> res = null;
+        Set<Long> stepSnSet = new HashSet<>();
 
         if (req.getIsFromDashboard()) {
             res = shopFloorDAO.getWorkOrderListForDashboardQuery(userInfo.getLoginId(), buList, customer, maxplus, req);
+            stepSnSet = res.stream().map(item -> item.getStepSn()).collect(Collectors.toSet());
         } else {
             QueryOptionsDTO qOptions = queryService.processQuery( req.getQueryType(), req.getConditions() );
             res = shopFloorDAO.getWorkOrderList( userInfo.getLoginId(), buList, customer, qOptions, req.getrStatus(), maxplus );
@@ -645,6 +647,12 @@ public class ShopFloorService {
 
         if(req.isShowRouteOperations() || "T".equals(req.getShowGroupOp())) {
             this.updateRouteOperation(pass, response, req.getShowGroupOp());
+
+            // Filtering sfe records with route operation for dashboard queries
+            if (req.isShowRouteOperations() && req.getIsFromDashboard()) {
+                List<SFEWorkOrderDTO> filteredList = getFilteredSfeListForDashboardQuery(stepSnSet, response.getList());
+                response.setList(filteredList);
+            }
         } else {
             // Done, send the result
             response.setList( pass );
@@ -658,6 +666,20 @@ public class ShopFloorService {
         }
 
         return response;
+    }
+
+    private List<SFEWorkOrderDTO> getFilteredSfeListForDashboardQuery(Set<Long> stepSnSet, List<SFEWorkOrderDTO> listWithRouteInfo) {
+        List<SFEWorkOrderDTO> filteredList = new ArrayList<>();
+        for (long stepSn: stepSnSet) {
+            SFEWorkOrderDTO sfeWorkOrderDTO = listWithRouteInfo.stream()
+                    .filter(item -> item.getStepSn() == stepSn)
+                    .findFirst()
+                    .orElse(null);
+            if (!isNull(sfeWorkOrderDTO)) {
+                filteredList.add(sfeWorkOrderDTO);
+            }
+        }
+        return filteredList;
     }
 
     public SFEWorkOrderListResponseDTO getBatchInformationForWorkOrders(BatchInformationForWorkOrdersRequestDTO req) {
