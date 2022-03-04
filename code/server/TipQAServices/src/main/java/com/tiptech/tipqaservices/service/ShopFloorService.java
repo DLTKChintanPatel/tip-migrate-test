@@ -1,4 +1,4 @@
-// LINT_TAG A44743BECBD3E0AEBE04B0D712B73641D4CB9D93CB41FA66804D9A99E8C1A8E
+// LINT_TAG D5B845B8F7AE1D952140A8D4C945BF64B9E121F428B429360CF432CEA1D3F2EE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -373,6 +373,7 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -2208,6 +2209,25 @@ public class ShopFloorService {
         return response;
     }
 
+    public GWorkOrderOperationSteps getParentOperationStepFromHost(String workOrder, long stepOrder, long stepOrderSub, String businessUnit) {
+        GWorkOrders gWorkOrder = workOrderDAO.getGWorkOrder(workOrder, businessUnit);
+        List<GWorkOrderOperationSteps> operationStepsByStepOrder = 
+                workOrderDAO.getGWorkOrderOperationStepsWithoutAlternateCheck(workOrder, businessUnit, gWorkOrder.getRouteRev());
+        operationStepsByStepOrder = operationStepsByStepOrder.stream().filter(item -> stepOrder == item.getStepOrder()).collect(Collectors.toList());
+        operationStepsByStepOrder.sort(Comparator.comparing(GWorkOrderOperationSteps::getStepOrderSub));
+
+        GWorkOrderOperationSteps immediateParentStep = null; 
+        for (GWorkOrderOperationSteps step : operationStepsByStepOrder) {
+            if ("T".equals(step.getFromHost())) {
+                immediateParentStep = step;
+            }
+            if (stepOrderSub == step.getStepOrderSub()) {
+                return immediateParentStep;
+            }
+        }
+        
+        return null;
+    }
 
     public SfeClockOnOffResponseDTO saveMultiClockOffRecords( SaveClockOffRequestDTO request ) throws Exception {
         SfeClockOnOffResponseDTO response = new SfeClockOnOffResponseDTO();
@@ -7534,21 +7554,33 @@ public class ShopFloorService {
         List<Long> current = new ArrayList<>();
         if (request.getIsClockIn()) {
             ExternalClockData clockIn = request.getExternalClockData();
-            ExternalClockData alreadyClockedIn = sfeClockDAO.getExternalClockedInData(clockIn.getLoginid(), clockIn.getBusinessUnit(),
-                    clockIn.getWorkOrder(), clockIn.getStepOrder(), clockIn.getTimeChargeType());
+            GWorkOrderOperationSteps parentWorkOrderOperationStep =
+                    getParentOperationStepFromHost(clockIn.getWorkOrder(), clockIn.getStepOrder(), clockIn.getSubStep(), clockIn.getBusinessUnit());
+            if (!isNull(parentWorkOrderOperationStep)) {
+                ExternalClockData alreadyClockedIn = sfeClockDAO.getExternalClockedInData(clockIn.getLoginid(), clockIn.getBusinessUnit(),
+                        clockIn.getWorkOrder(), clockIn.getStepOrder(), parentWorkOrderOperationStep.getStepOrderSub(), clockIn.getTimeChargeType());
 
-            if (isNull(alreadyClockedIn)) {
-                String timeZoneId = businessUnitDAO.getBuTimeZone(businessUnitObj);
-                clockIn.setClockedOut("F");
-                clockIn.setEventOffline("F");
-                clockIn.setBuTimeZone(timeZoneId);
-                clockIn.setClockInOutTime(dateUtils.getCurrentUTCDate());
-                clockIn.setRStatus("A");
-                sfeClockDAO.saveOrUpdate(clockIn);
-                current.add(clockIn.getExternalClockDataPk());
+                if (isNull(alreadyClockedIn)) {
+                    String timeZoneId = businessUnitDAO.getBuTimeZone(businessUnitObj);
+                    clockIn.setClockedOut("F");
+                    clockIn.setEventOffline("F");
+                    clockIn.setBuTimeZone(timeZoneId);
+                    clockIn.setClockInOutTime(dateUtils.getCurrentUTCDate());
+                    clockIn.setRStatus("A");
+                    clockIn.setWorkCenter(parentWorkOrderOperationStep.getWorkCenter());
+                    clockIn.setSubStep(parentWorkOrderOperationStep.getStepOrderSub());
+                    sfeClockDAO.saveOrUpdate(clockIn);
+                    current.add(clockIn.getExternalClockDataPk());
+                }
             }
         } else {
             for (ExternalClockData data : request.getExternalClockDataList()) {
+                GWorkOrderOperationSteps parentWorkOrderOperationStep =
+                        getParentOperationStepFromHost(data.getWorkOrder(), data.getStepOrder(), data.getSubStep(), data.getBusinessUnit());
+                if (isNull(parentWorkOrderOperationStep)) {
+                    continue;
+                }
+                
                 ExternalClockData clockOut = new ExternalClockData();
                 PropertyHelper.copyProperties(data, clockOut);
                 clockOut.setExternalClockDataPk(0);
@@ -7556,6 +7588,8 @@ public class ShopFloorService {
                 clockOut.setTransactType("O");
                 clockOut.setRStatus("A");
                 clockOut.setClockInOutTime(dateUtils.getCurrentUTCDate());
+                clockOut.setWorkCenter(parentWorkOrderOperationStep.getWorkCenter());
+                clockOut.setSubStep(parentWorkOrderOperationStep.getStepOrderSub());
                 sfeClockDAO.saveOrUpdate(clockOut);
                 current.add(clockOut.getExternalClockDataPk());
                 // Update clocked out
@@ -7810,6 +7844,9 @@ public class ShopFloorService {
         if (!isNull(data.getStepOrder())) {
             action.put("operationNum", data.getStepOrder());
         }
+        if (!isNull(data.getSubStep())) {
+            action.put("activityNum", data.getSubStep());
+        }
         payloadJson.set("action", action);
         return payloadJson.toString();
     }
@@ -7820,45 +7857,50 @@ public class ShopFloorService {
      * @return returns error message if anything is failed.
      */
     private String saveInExternalClock(SfeClock sfeClock) {
-        ExternalClockData alreadyClockedIn = sfeClockDAO.getExternalClockedInData(
-                sfeClock.getLoginid(),
-                sfeClock.getBusinessUnit(),
-                sfeClock.getWorkOrder(),
-                sfeClock.getStepOrder(),
-                "L" //this function is being used when clocking on/off in SFE work orders hence charge type will be "Labor" only. Other types are "U"(Lunch), "M"(Misc) and "B"(Break) which are not applicable for this function.
-        );
-        if (("I".equals(sfeClock.getTransactType()) && !isNull(alreadyClockedIn))
-                || ("O".equals(sfeClock.getTransactType()) && !isNull(alreadyClockedIn) && "T".equals(alreadyClockedIn.getClockedOut()))) {
-            return null;
-        }
-        GBusinessUnit businessUnit = businessUnitDAO.getGBusinessUnit(sfeClock.getBusinessUnit());
-        ExternalClockData extClock = new ExternalClockData();
-        PropertyHelper.copyProperties(sfeClock, extClock);
-        extClock.setClockInOutTime( dateUtils.getCurrentUTCDate() );
-        extClock.setTimeChargeType("L");
-        extClock.setEventOffline("F");
-        extClock.setClockedOut("F");
-        extClock.setRStatus("A");
-        extClock.setBuTimeZone(businessUnitDAO.getBuTimeZone(businessUnit));
-        if ("O".equals(sfeClock.getTransactType()) && !isNull(alreadyClockedIn)) {
-            alreadyClockedIn.setClockedOut("T");
-            sfeClockDAO.saveOrUpdate(alreadyClockedIn);
-        }
-        sfeClockDAO.saveOrUpdate(extClock);
-
-        if ("T".equals(businessUnit.getgBusinessUnitExt().getSendLaborChargingDataExt())) {
-            List<Long> current = new ArrayList<>();
-            current.add(extClock.getExternalClockDataPk());
-            ExternalClockResponseDTO clockResponse = sendDataToExternalAPI(current);
-            if (!StringHelper.isNullorEmpty(clockResponse.getMessage()) && clockResponse.getExternalClockData() != null && !"T".equals(clockResponse.getExternalClockData().getEventOffline())) {
-                //Display the error to the user only if Event is not offline. This will also fail clock on/off on the screen
-                return clockResponse.getMessage();
-            } else {
+        GWorkOrderOperationSteps parentWorkOrderOperationStep =
+                getParentOperationStepFromHost(sfeClock.getWorkOrder(), sfeClock.getStepOrder(), sfeClock.getStepOrderSub(), sfeClock.getBusinessUnit());
+        if (!isNull(parentWorkOrderOperationStep)) {
+            ExternalClockData alreadyClockedIn = sfeClockDAO.getExternalClockedInData(
+                    sfeClock.getLoginid(),
+                    sfeClock.getBusinessUnit(),
+                    sfeClock.getWorkOrder(),
+                    sfeClock.getStepOrder(),
+                    parentWorkOrderOperationStep.getStepOrderSub(),
+                    "L" //this function is being used when clocking on/off in SFE work orders hence charge type will be "Labor" only. Other types are "U"(Lunch), "M"(Misc) and "B"(Break) which are not applicable for this function.
+            );
+            if (("I".equals(sfeClock.getTransactType()) && !isNull(alreadyClockedIn))
+                    || ("O".equals(sfeClock.getTransactType()) && !isNull(alreadyClockedIn) && "T".equals(alreadyClockedIn.getClockedOut()))) {
                 return null;
             }
-        } else {
-            return null;
+            GBusinessUnit businessUnit = businessUnitDAO.getGBusinessUnit(sfeClock.getBusinessUnit());
+            ExternalClockData extClock = new ExternalClockData();
+            PropertyHelper.copyProperties(sfeClock, extClock);
+            extClock.setClockInOutTime(dateUtils.getCurrentUTCDate());
+            extClock.setTimeChargeType("L");
+            extClock.setEventOffline("F");
+            extClock.setClockedOut("F");
+            extClock.setRStatus("A");
+            extClock.setBuTimeZone(businessUnitDAO.getBuTimeZone(businessUnit));
+            extClock.setWorkCenter(parentWorkOrderOperationStep.getWorkCenter());
+            extClock.setSubStep(parentWorkOrderOperationStep.getStepOrderSub());
+            if ("O".equals(sfeClock.getTransactType()) && !isNull(alreadyClockedIn)) {
+                alreadyClockedIn.setClockedOut("T");
+                sfeClockDAO.saveOrUpdate(alreadyClockedIn);
+            }
+            sfeClockDAO.saveOrUpdate(extClock);
+
+            if ("T".equals(businessUnit.getgBusinessUnitExt().getSendLaborChargingDataExt())) {
+                List<Long> current = new ArrayList<>();
+                current.add(extClock.getExternalClockDataPk());
+                ExternalClockResponseDTO clockResponse = sendDataToExternalAPI(current);
+                if (!StringHelper.isNullorEmpty(clockResponse.getMessage()) && clockResponse.getExternalClockData() != null && !"T".equals(clockResponse.getExternalClockData().getEventOffline())) {
+                    //Display the error to the user only if Event is not offline. This will also fail clock on/off on the screen
+                    return clockResponse.getMessage();
+                }
+            }
         }
+        
+        return null;
     }
 
     private void setMrpObject(UpdateWorkOrderOperationStepsRequestDTO mrpObject,

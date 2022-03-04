@@ -1,4 +1,4 @@
-// LINT_TAG 31DED57777C49A638A422FE52E6CF9E438B233FE140D5B43532A8DFCBA477FB9
+// LINT_TAG 6324761AC39F5C3D520799AF6840F48D622BA7265A98ED8AF89759715BC461AA
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -25,6 +25,7 @@ public class ExternalClockData extends DomainBase {
     private String workOrder;
     private String workCenter;
     private Long stepOrder;
+    private Long subStep;
     private String clockedOut;
     private String RStatus;
     private String errorMsg;
@@ -155,5 +156,13 @@ public class ExternalClockData extends DomainBase {
 
     public void setErrorMsg(String errorMsg) {
         this.errorMsg = errorMsg;
+    }
+
+    public Long getSubStep() {
+        return subStep;
+    }
+
+    public void setSubStep(Long subStep) {
+        this.subStep = subStep;
     }
 }

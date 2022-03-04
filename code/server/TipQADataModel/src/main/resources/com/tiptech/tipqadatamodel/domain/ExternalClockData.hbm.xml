@@ -45,6 +45,9 @@
         <property name="stepOrder" type="java.lang.Long">
             <column name="STEP_ORDER" precision="10" scale="0"/>
         </property>
+        <property name="subStep" type="java.lang.Long">
+            <column name="SUB_STEP_ORDER" precision="10" scale="0"/>
+        </property>
         <property name="clockedOut" type="string">
             <column name="CLOCKED_OUT" length="1" default="'F'" not-null="true" />
         </property>
