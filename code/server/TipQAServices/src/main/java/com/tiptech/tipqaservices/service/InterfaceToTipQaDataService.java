@@ -1,4 +1,4 @@
-// LINT_TAG 3AF5F60182879066CA354C1B444245EB05824513981D1EA8F6F7CDE0C0367148
+// LINT_TAG 70468E886B74F3E5C16DC400011C4648CF0DFC1B3536A53D072A4227310422C5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4290,12 +4290,6 @@ public class InterfaceToTipQaDataService {
                     lotQty = BigDecimal.ONE;
                     if ("T".equals(transTmp.getCreateConfiguration())) {
                         Boolean hasCreatedTraceableConfig = false;
-//                        if (transTmp.getPartRev() == null || transTmp.getPartRev().isEmpty()) {
-//                            partRev = snSetup.getSubstPartRev();
-//                        } else {
-//                            partRev = transTmp.getPartRev();
-//                        }
-
                         Map<String, Object> woInfo = stgWorkOrderDAO.getWoInfoForWoProcessSn(businessUnit,
                                 transTmp.getWorkOrder(), transTmp.getSerialnum(), transTmp.getPartNumber(), partRev);
 
