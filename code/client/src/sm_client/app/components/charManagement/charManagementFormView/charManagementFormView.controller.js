@@ -1,4 +1,4 @@
-// LINT_TAG D85FF0E4F0FAFD15EFCC11A3D27D8CE2EB795A9AED5D2501F6AA7AA645604711
+// LINT_TAG 7E055E0E9F43D075C23CC704A6464701D4032E0C506F9E18231C1B717D5855F
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -1511,30 +1511,11 @@ class CharManagementFormViewController extends CharManagementController {
     }
 
     initNewBubble(text) {
-        this.newBubbleNo = 1;
-        let acceptedBubbles = [];
-
         this.bubbleElements.sort(function(a, b) {
             return a.id - b.id;
         });
 
-        for (let i = this.bubbleElements.length - 1; i >= 0; i--) {
-            let bubbleElement = this.bubbleElements[i];
-            let bubbleAccepted = this.getBubble(bubbleElement.id, this.domain.bubbleList).bubbleState == 'A';
-            if (!bubbleAccepted) {
-                if (this.checkBubbleNoGreater(bubbleElement)) {
-                    let nextId = this.nextNewBubbleId(bubbleElement.id, acceptedBubbles);
-                    this.bubbleUpdated(bubbleElement.id, nextId, false);
-                    bubbleElement.id = nextId;
-                    bubbleElement.text.text = nextId;
-                } else {
-                    this.newBubbleNo = this.nextNewBubbleId(bubbleElement.id, acceptedBubbles);
-                    break;
-                }
-            } else {
-                acceptedBubbles.push(bubbleElement.id);
-            }
-        }
+        this.newBubbleNo = this.getNewBubbleId();
 
         let bubbleLocation = {
             "x":      this.detectionParams.x,
@@ -3299,6 +3280,29 @@ class CharManagementFormViewController extends CharManagementController {
                     break;
             }
         }
+    }
+
+    getNewBubbleId() {
+        let acceptedBubbles = [];
+
+        for (let i = this.bubbleElements.length - 1; i >= 0; i--) {
+            let bubbleElement = this.bubbleElements[i];
+            let bubbleAccepted = this.getBubble(bubbleElement.id, this.domain.bubbleList).bubbleState == 'A';
+            if (!bubbleAccepted) {
+                if (this.checkBubbleNoGreater(bubbleElement)) {
+                    let nextId = this.nextNewBubbleId(bubbleElement.id, acceptedBubbles);
+                    this.bubbleUpdated(bubbleElement.id, nextId, false);
+                    bubbleElement.id = nextId;
+                    bubbleElement.text.text = nextId;
+                } else {
+                    return this.nextNewBubbleId(bubbleElement.id, acceptedBubbles);
+                }
+            } else {
+                acceptedBubbles.push(bubbleElement.id);
+            }
+        }
+
+        return this.nextNewBubbleId(0, acceptedBubbles);
     }
 }
 
