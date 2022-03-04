@@ -1,4 +1,4 @@
-// LINT_TAG 78CA945DC2F9BC2B25BE766F32D928E892896751F7BD3EE38400B88DAA737132
+// LINT_TAG A61EE0A7421F9AC7B57DEADD33C21D5567323243ED35C476B56D1E97C4E48821
 'use strict';
 
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -372,7 +372,7 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
         const messageToDiv = new Map();
         messageToDiv.set('ENTER_VALID_PART_NUMBER', 'partNumber');
         messageToDiv.set('ENTER_MRP_REVISION', 'mrpRouteRev');
-        messageToDiv.set('DUPLICATE_MANUFACTURING_PLAN', 'partRevisionMfg');
+        messageToDiv.set('DUPLICATE_MANUFACTURING_PLAN', 'mfgRouteNumber');
         messageToDiv.set('PLEASE_ENTER_A_NUMERIC_VALUE_IN_THE_ROUTING_NUMBER_FIELD_BEFORE_CONTINUING', 'mfgRouteNumber');
         if (messageToDiv.has(message)) {
             this.showWarningMessage(message, this.enums.MESSAGE_DIALOG_BOX.OK)

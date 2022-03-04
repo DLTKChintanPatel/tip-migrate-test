@@ -1,4 +1,4 @@
-// LINT_TAG 3233390394BDB94D872727B1802764B7B49FA3DFDC09764BE6DF39DEFFF32E6A
+// LINT_TAG 15C8645F86F4333C76F9DB457D23284AF9C25D735EF3F846A4F40C7B536ABDF7
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -328,6 +328,8 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
             "partNumber":            this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.partNumber : null,
             "workOrder":             this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.workOrder : null,
             "partRevision":          this.domain.workInstructions.specificInstructionsHeader  ? this.domain.workInstructions.specificInstructionsHeader.partRevision : null,
+            "routeCode":             this.domain.workInstructions.specificInstructionsHeader  ? this.domain.workInstructions.specificInstructionsHeader.routeCode : null,
+            "routeNumber":           this.domain.workInstructions.specificInstructionsHeader  ? this.domain.workInstructions.specificInstructionsHeader.routeNumber : null,
             "attachmentGrp":         0,
             "attachmentGrpViewable": 0,
             "businessUnit":          this.userData.businessUnit,

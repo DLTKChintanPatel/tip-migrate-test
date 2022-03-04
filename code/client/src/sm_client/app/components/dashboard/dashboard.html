@@ -17,6 +17,9 @@
             </li>
         </ul>
         <div id="dashboardSummary" class="tabcontent white-bk"  style="display: block;">
+            <div ng-if="vm.userData.moduleId == vm.enums.MODULE_NAME.SFE && vm.domain.supervisedLoginIdList.length > 0">
+                <sfedashboard></sfedashboard>
+            </div>
             <br>
             <div class="form-horizontal">
                 <button type="button" class="btn btn-primary ng-binding" ng-click="vm.showDataForCurrentUser();">{{vm.vari[0].CURRENTLY_LOGGED_IN_USER}}</button>
