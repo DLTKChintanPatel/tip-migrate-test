@@ -1,4 +1,4 @@
-// LINT_TAG 7E055E0E9F43D075C23CC704A6464701D4032E0C506F9E18231C1B717D5855F
+// LINT_TAG 973878DBCE19496F9B733E2A5626EC3C44F187F293D4E239D64AA1AAD4A3869
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -2760,7 +2760,7 @@ class CharManagementFormViewController extends CharManagementController {
         critRecord.critSn = 0;
         critRecord.measurementReq = "F";
         critRecord.businessUnit = this.userData.businessUnit;
-        critRecord.critStatus = this.domain.riSetup.reqCritApproval == "F" ? "A" : "W";
+        critRecord.critStatus = this.domain.ipRiSetup.reqCritApproval == "F" ? "A" : "W";
         critRecord.toleranceType = "T";
         critRecord.dateExpires = null;
         critRecord.machineCapable = "F";
