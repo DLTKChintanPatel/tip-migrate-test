@@ -1,4 +1,4 @@
-// LINT_TAG 95D09F6E244B3496DCA7CE018E5806484305E05D3BB846A25915EC1AFC0CF311
+// LINT_TAG C2F4B6FB7675598166028864139713E858AE906934639AF106DEBD4361444DAC
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -135,6 +135,8 @@ import com.tiptech.tipqaservices.dto.SecurityGroupAllBusinessUnitsRequestDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupAuditTrailResponseDTO;
 import com.tiptech.tipqaservices.dto.SetDefaultLoginIdSupplierAccessRequestDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
+import com.tiptech.tipqaservices.dto.SupervisedLoginIdRequestDTO;
+import com.tiptech.tipqaservices.dto.SupervisedLoginIdResponseDTO;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -1671,6 +1673,16 @@ public class AccessControlService {
                 .getLoginIdProgramCodeAccessAllBusinessUnits(loginId);
 
         response.setProgramCodeAccessBusinessUnitList(programCodeAccessBusinessUnitDTOList);
+        return response;
+    }
+
+    public SupervisedLoginIdResponseDTO getSupervisedLoginIdList(SupervisedLoginIdRequestDTO request) {
+        SupervisedLoginIdResponseDTO response = new SupervisedLoginIdResponseDTO();
+        if (isNullorEmpty(request.getLoginId())) {
+            return response;
+        }
+        List<String> supervisedLoginIds = accessControlDAO.getSupervisedLogins(request.getLoginId());
+        response.setSupervisedLoginIdList(supervisedLoginIds);
         return response;
     }
 }

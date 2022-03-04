@@ -1,4 +1,4 @@
-// LINT_TAG FDC6D06A20117E27699497DFC37BF926B1EF4C4DB66C49FA1094401B9F0ED0BC
+// LINT_TAG 8559F0A85277FBAE6A5FE7703448BED4266F346A87331B12502DF11B01B5854E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -1064,6 +1064,25 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
         sql.append(" 	gwoos.BUSINESS_UNIT, goe.INSPECT_APPROVAL_GRP, COUNT(1) AS TOTCNT \n");
         sql.append(" FROM \n");
         sql.append(" 	G_WORK_ORDER_OPERATION_STEPS gwoos \n");
+        sql.append(" INNER JOIN \n");
+        sql.append("    (SELECT \n");
+        sql.append("    gwoos2.WORK_ORDER, \n");
+        sql.append("    gwoos2.BUSINESS_UNIT, \n");
+        sql.append("    gwoos2.STEP_ORDER, \n");
+        sql.append("    gwoos2.STEP_ORDER_SUB, \n");
+        sql.append("    MAX(gwoos2.ROUTE_REV) ROUTE_REV \n");
+        sql.append("    FROM G_WORK_ORDER_OPERATION_STEPS gwoos2 \n");
+        sql.append("    GROUP BY \n");
+        sql.append("    gwoos2.WORK_ORDER, \n");
+        sql.append("    gwoos2.BUSINESS_UNIT, \n");
+        sql.append("    gwoos2.STEP_ORDER, \n");
+        sql.append("    gwoos2.STEP_ORDER_SUB \n");
+        sql.append("    ) gwoos3 ON \n");
+        sql.append("    gwoos3.WORK_ORDER = gwoos.WORK_ORDER \n");
+        sql.append("    AND gwoos3.BUSINESS_UNIT  = gwoos.BUSINESS_UNIT \n");
+        sql.append("    AND gwoos3.STEP_ORDER = gwoos.STEP_ORDER \n");
+        sql.append("    AND gwoos3.STEP_ORDER_SUB = gwoos.STEP_ORDER_SUB \n");
+        sql.append("    AND gwoos3.ROUTE_REV = gwoos.ROUTE_REV \n");
         sql.append(" INNER JOIN G_OPERATION_EXT goe ON \n");
         sql.append(" 	goe.OPERATION_CODE = gwoos.OPERATION_CODE \n");
         sql.append(" 	AND goe.BUSINESS_UNIT IN (:businessUnitList) \n");
@@ -1071,7 +1090,6 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
         sql.append(" INNER JOIN G_WORK_ORDERS gwo ON \n");
         sql.append(" 	gwo.WORK_ORDER = gwoos.WORK_ORDER \n");
         sql.append(" 	AND gwo.BUSINESS_UNIT = :businessUnit \n");
-        sql.append(" 	AND gwo.ROUTE_REV = gwoos.ROUTE_REV \n");
         sql.append(" WHERE \n");
         sql.append(" 	goe.ACTION_ITEM_EMAIL_TEMPLT IS NOT NULL \n");
         sql.append(" 	AND goe.INSPECT_APPROVAL_GRP IN (:approvalGroupList) \n");
@@ -1100,6 +1118,25 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
         sql.append(" 	gwoos.BUSINESS_UNIT, goe.APPROVAL_GROUP, COUNT(1) AS TOTCNT \n");
         sql.append(" FROM \n");
         sql.append(" 	G_WORK_ORDER_OPERATION_STEPS gwoos \n");
+        sql.append(" INNER JOIN \n");
+        sql.append("    (SELECT \n");
+        sql.append("    gwoos2.WORK_ORDER, \n");
+        sql.append("    gwoos2.BUSINESS_UNIT, \n");
+        sql.append("    gwoos2.STEP_ORDER, \n");
+        sql.append("    gwoos2.STEP_ORDER_SUB, \n");
+        sql.append("    MAX(gwoos2.ROUTE_REV) ROUTE_REV \n");
+        sql.append("    FROM G_WORK_ORDER_OPERATION_STEPS gwoos2 \n");
+        sql.append("    GROUP BY \n");
+        sql.append("    gwoos2.WORK_ORDER, \n");
+        sql.append("    gwoos2.BUSINESS_UNIT, \n");
+        sql.append("    gwoos2.STEP_ORDER, \n");
+        sql.append("    gwoos2.STEP_ORDER_SUB \n");
+        sql.append("    ) gwoos3 ON \n");
+        sql.append("    gwoos3.WORK_ORDER = gwoos.WORK_ORDER \n");
+        sql.append("    AND gwoos3.BUSINESS_UNIT  = gwoos.BUSINESS_UNIT \n");
+        sql.append("    AND gwoos3.STEP_ORDER = gwoos.STEP_ORDER \n");
+        sql.append("    AND gwoos3.STEP_ORDER_SUB = gwoos.STEP_ORDER_SUB \n");
+        sql.append("    AND gwoos3.ROUTE_REV = gwoos.ROUTE_REV \n");
         sql.append(" INNER JOIN G_OPERATION_EXT goe ON \n");
         sql.append(" 	goe.OPERATION_CODE = gwoos.OPERATION_CODE \n");
         sql.append(" 	AND goe.BUSINESS_UNIT IN (:businessUnitList) \n");
@@ -1107,7 +1144,6 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
         sql.append(" INNER JOIN G_WORK_ORDERS gwo ON \n");
         sql.append("    gwo.WORK_ORDER = gwoos.WORK_ORDER \n");
         sql.append("    AND gwo.BUSINESS_UNIT = gwoos.BUSINESS_UNIT \n");
-        sql.append("    AND gwo.ROUTE_REV = gwoos.ROUTE_REV \n");
         sql.append(" LEFT JOIN ( \n");
         sql.append("    SELECT \n");
         sql.append("        WORK_ORDER, \n");

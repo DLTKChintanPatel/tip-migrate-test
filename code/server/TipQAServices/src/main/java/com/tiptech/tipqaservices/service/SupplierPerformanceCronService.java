@@ -1,4 +1,4 @@
-// LINT_TAG 4FC24223C708E713949204325E7A299E8010D50B14EB2755F5AAD7429DC9A14B
+// LINT_TAG BE1282A92A4D087E731313200754D79DA8A806EC619FB78EC6143F1AB897342F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -119,7 +119,7 @@ public class SupplierPerformanceCronService {
           //  if (!EPOQUE.equals(supplierMonthlyResultOptions.supplierMonthlyResultConfig.dateGreater)){
           //  }
             
-            spResponse = supplierPerformanceService.calculateSupplierRating(request);
+            spResponse = supplierPerformanceService.calculateSupplierRating(request, false);
         }
      
         return spResponse;
