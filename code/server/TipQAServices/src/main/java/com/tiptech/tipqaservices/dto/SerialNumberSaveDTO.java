@@ -1,4 +1,4 @@
-// LINT_TAG 7291A3396BAFDC56FDAB5638DF2D721A03DAD710B81431CD30177AEEA3165672
+// LINT_TAG EE40A95ECEAA79A12D25D84DEA146A1C70CABC7743EF25ED700A36058F4D8A10
 package com.tiptech.tipqaservices.dto;
 
 import java.math.BigDecimal;
@@ -19,6 +19,7 @@ public class SerialNumberSaveDTO {
     private String whoConfirmed;
     private Date dateConfirmed;
     private BigDecimal quantity;
+    private long ipTransactPk;
 
     public SerialNumberSaveDTO(String serialNum, String mrpStatus, long ipTransactSn) {
         this.serialNum = serialNum;
@@ -27,7 +28,7 @@ public class SerialNumberSaveDTO {
         this.quantity = BigDecimal.ONE;
     }
 
-    public SerialNumberSaveDTO(String serialNum, String mrpStatus, long ipTransactSn, String lotCode, String heatCode, String dateCode) {
+    public SerialNumberSaveDTO(String serialNum, String mrpStatus, long ipTransactSn, String lotCode, String heatCode, String dateCode, long ipTransactPk) {
         this.serialNum = serialNum;
         this.mrpStatus = mrpStatus;
         this.ipTransactSn = ipTransactSn;
@@ -35,6 +36,7 @@ public class SerialNumberSaveDTO {
         this.lotCode = lotCode;
         this.heatCode = heatCode;
         this.dateCode = dateCode;
+        this.ipTransactPk = ipTransactPk;
     }
 
     public SerialNumberSaveDTO(String serialNum, String mrpStatus) {
@@ -148,5 +150,13 @@ public class SerialNumberSaveDTO {
 
     public void setQuantity(BigDecimal quantity) {
         this.quantity = quantity;
+    }
+
+    public long getIpTransactPk() {
+        return ipTransactPk;
+    }
+
+    public void setIpTransactPk(long ipTransactPk) {
+        this.ipTransactPk = ipTransactPk;
     }
 }
