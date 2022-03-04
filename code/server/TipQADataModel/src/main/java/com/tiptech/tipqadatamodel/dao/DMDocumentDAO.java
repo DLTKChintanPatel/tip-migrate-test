@@ -1,4 +1,4 @@
-// LINT_TAG 46AB6C94D81A3DCC450237540DDB57990986EEAB33CE5C703617B82D3560F2E4
+// LINT_TAG B48726B12262DFFF9B96BC2F871E50D5930EE2D039EBCFE92CDC3AF83D05E9F3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2182,7 +2182,7 @@ public class DMDocumentDAO extends BaseDAO {
             }
         }
 
-        if(!isNull(editAllowedTypes)) {
+        if(!isNull(editAllowedTypes) && !editAllowedTypes.isEmpty()) {
             predicates.add(builder.in(root.get("dmTypeCode")).value(editAllowedTypes));
         }
 

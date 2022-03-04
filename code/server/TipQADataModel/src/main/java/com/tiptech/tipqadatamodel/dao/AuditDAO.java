@@ -1,4 +1,4 @@
-// LINT_TAG E9653D215411BEE54D66CAB63D0562A561068FEB1DD583834D070B1E5826118B
+// LINT_TAG C8808DB89BEBDBEFC302636515F162F82D7F05E8C0B4E899401E6C5E8E837531
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -359,7 +359,7 @@ public class AuditDAO extends BaseDAO{
             }
         }
 
-        if(!isNull(editAllowedAudit)) {
+        if(!isNull(editAllowedAudit) && !editAllowedAudit.isEmpty()) {
             cr.add(Restrictions.in("auditTypeCode", editAllowedAudit));
         }
         

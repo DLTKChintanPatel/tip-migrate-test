@@ -1,4 +1,4 @@
-// LINT_TAG E0FD4D142D347B3ABB0CDA1E0DCBA7593EF125EF9ECC62C4A2DB1DF63A8E9139
+// LINT_TAG DFFD1B56B28551C4F84948700F4BF12481B5C06FB53177028C69719606E29525
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3214,12 +3214,16 @@ public class CorrectiveActionService extends BaseDAO {
 
     public CorrectListResponseDTO getCaListForEsca(CaListEscalationRequestDTO request) {
         CorrectListResponseDTO response = new CorrectListResponseDTO();
-        List<String> viewAllowedTypeList = null;
+        List<String> editAllowedTypeList = null;
         if(utilService.isSupplierRestricted()) {
-            viewAllowedTypeList = utilService.getViewAllowedTypeList("CATypesEdit");
+            editAllowedTypeList = utilService.getViewAllowedTypeList("CATypesEdit");
+            if(isNull(editAllowedTypeList) || editAllowedTypeList.isEmpty()) {
+                response.setCaList(new ArrayList<>());
+                return response;
+            }
         }
         if(request.getSelectedCaType() == null || request.getSelectedCaType().isEmpty()) {
-            List<CaType> types = caTypeDAO.getCaTypeListForBU(request.getBusinessUnit(), viewAllowedTypeList);
+            List<CaType> types = caTypeDAO.getCaTypeListForBU(request.getBusinessUnit(), editAllowedTypeList);
             List<String> typeList = new ArrayList<>();
             for (CaType item : types) {
                 typeList.add(item.getType());

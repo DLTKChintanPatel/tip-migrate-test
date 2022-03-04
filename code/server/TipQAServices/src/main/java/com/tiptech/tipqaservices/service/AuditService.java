@@ -1,4 +1,4 @@
-// LINT_TAG AE4EC8EB2CDB005281B3F0CE1FD8C8535E5AE81CEAA630EC6E09C826349EC1FE
+// LINT_TAG D9C9656E8A32CB8A6CC01BF795248DA8480D4EFF1E0A02D9037F756AE584C14B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3617,11 +3617,15 @@ public class AuditService {
     public AmTypeFindFormResponseDTO amTypeFindForm(AmTypeFindFormRequestDTO req){
         AmTypeFindFormResponseDTO response = new AmTypeFindFormResponseDTO();
         List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
-        List<String> editAllowedAudit = null;
+        List<String> editAllowedTypeList = null;
         if(utilService.isSupplierRestricted()) {
-            editAllowedAudit = utilService.getViewAllowedTypeList("AMTypesEdit");
+            editAllowedTypeList = utilService.getViewAllowedTypeList("AMTypesEdit");
+            if(isNull(editAllowedTypeList) || editAllowedTypeList.isEmpty()) {
+                response.setAuditTypeList(new ArrayList<>());
+                return response;
+            }
         }
-        response.setAuditTypeList(auditDAO.getAmType(req.getAuditTypeCode(), req.getTypeDesc(), businessUnitList, editAllowedAudit));
+        response.setAuditTypeList(auditDAO.getAmType(req.getAuditTypeCode(), req.getTypeDesc(), businessUnitList, editAllowedTypeList));
         return response;
     }
     
@@ -3822,6 +3826,11 @@ public class AuditService {
         List<String> editAllowedTypeList = null;
         if(utilService.isSupplierRestricted()) {
             editAllowedTypeList = utilService.getViewAllowedTypeList("AMTypesEdit");
+            if(isNull(editAllowedTypeList) || editAllowedTypeList.isEmpty()) {
+                response.setMaxExceeded(false);
+                response.setEscRecords(new ArrayList<>());
+                return response;
+            }
         }
         
         List<AmEscalationDTO> result = auditDAO.getEscalationList(req.getBusinessUnit(), req.getAuditType(), req.getAmsn(),

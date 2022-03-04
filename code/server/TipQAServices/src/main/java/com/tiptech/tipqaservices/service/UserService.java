@@ -1,4 +1,4 @@
-// LINT_TAG 8BAE96EA65643C8D9A97D415B6C9EE9ECDCA8F8C7E1B43DC8A20D18F64F33BC9
+// LINT_TAG 56B23CCACC5B9E1411DE17C9D6A6E1737517DCA86C87C16FB5F1693F19CC429F
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -273,6 +273,7 @@ public class UserService {
             }
         }
 
+        AcIdSupplierRel alterDefaultAcIdSupplierRel = null;
         if(acIdSupplierRel != null && !acIdSupplierRel.isEmpty()) {
             Set<String> siteCodeSet;
             String supplierNumber;
@@ -281,8 +282,11 @@ public class UserService {
             for(AcIdSupplierRel supplierRel : acIdSupplierRel) {
                 supplierNumber = supplierRel.getSupplierNumber();
                 supplierList.add(supplierNumber);
-                if(isNull(defaultAcIdSupplierRel)) {
+                if(supplierRel.getIsDefault().equals("T")) {
                     defaultAcIdSupplierRel = supplierRel;
+                }
+                if(isNull(alterDefaultAcIdSupplierRel)) {
+                    alterDefaultAcIdSupplierRel = supplierRel;
                 }
                 //Create map even though sitecode is null
                 if(siteCodesBySupplierNum.containsKey(supplierNumber)) {
@@ -296,6 +300,8 @@ public class UserService {
                 }
             }
         }
+
+        defaultAcIdSupplierRel = isNull(defaultAcIdSupplierRel) ? alterDefaultAcIdSupplierRel : defaultAcIdSupplierRel;
 
         if(applicationId.equals(EnumTypes.APPLICATION_ID.SQM)) {
             if(!"A".equals(acIds.getRStatus()) || !validate(loginId, password, acIds)) {

@@ -1,4 +1,4 @@
-// LINT_TAG 5C23424BD24A95EFE460AB29BD9648DE6208DD8D360CF079389E63FBC2099B73
+// LINT_TAG 4CBD1C0733886BDEAC151AF542EA4E72192D9ACC0C3A1C386ACC68F5BA1664F9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,11 +32,11 @@ public class ApqEscalationDAO extends BaseDAO {
         return getApqTypeListForBU( businessUnitList, null);
     }
 
-    public List<ApqType> getApqTypeListForBU(List<String> businessUnitList, List<String> viewAllowedApqTypeList) {
+    public List<ApqType> getApqTypeListForBU(List<String> businessUnitList, List<String> allowedApqTypeList) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
-        if(!isNull(viewAllowedApqTypeList)) {
-            conditions.add(new QueryCondition(ConditionType.IN, "type", viewAllowedApqTypeList));
+        if(!isNull(allowedApqTypeList) && !allowedApqTypeList.isEmpty()) {
+            conditions.add(new QueryCondition(ConditionType.IN, "type", allowedApqTypeList));
         }
         List<ApqType> apqTypeList = queryList(ApqType.class, conditions);
 
