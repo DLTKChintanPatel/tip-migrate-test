@@ -1,4 +1,4 @@
-// LINT_TAG 7C00B763DCB29748D82CD23F96C31CE43800359B569A3476338085F0566898C
+// LINT_TAG BF794659C85068185AFF9F003A0C7C8E1D6F4378AE996E0B7EA3214BF89C3370
 'use strict';
 import $log from 'hlog';
 
@@ -32,12 +32,10 @@ class smPartStatusService {
     getSmData(data) {
         let userData = this.dataService.getUser().getUserData();
         let request = {
-            "supplierNumber": userData.restrictSupplier,
-            "siteCode":       data.siteCode,
-            "businessUnit":   userData.businessUnit,
-            "smsn":           data.smsn,
-            "typeRev":        data.typeRev,
-            "smType":         data.smType
+            "businessUnit": userData.businessUnit,
+            "smsn":         data.smsn,
+            "typeRev":      data.typeRev,
+            "smType":       data.smType
         };
         return this.dataService.getSmRecord(request).then(result => result.data);
     }

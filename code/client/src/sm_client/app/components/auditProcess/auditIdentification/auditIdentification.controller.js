@@ -1,4 +1,4 @@
-// LINT_TAG EC9F0AAA6FED7BF302E60BF575E3785EE97D8ACAE0C7A5738D2C6AA631EB5F90
+// LINT_TAG 704DAC04FC6951E502F35FAF0C416125B9E6A692A65194E366B621A4D87F1E94
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -301,9 +301,7 @@ class AuditIdentificationController extends AuditProcessController {
             "attachmentGrp":       0,
             "viewingDoc":          false
         };
-        if (!this.userData.restrictSupplier) {
-            this.standardAuditObjectiveAttachSettings.isViewOnly = false;
-        }
+        this.standardAuditObjectiveAttachSettings.isViewOnly = false;
         this.setupAttachBars(this.standardAuditObjectiveAttachSettings);
     }
 

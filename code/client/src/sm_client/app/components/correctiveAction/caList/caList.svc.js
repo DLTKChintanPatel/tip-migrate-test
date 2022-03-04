@@ -1,4 +1,4 @@
-// LINT_TAG E9CFBE7F9BAE0CABE9624EF6814973A7F11178D5303F0BD5E1761D96332CE22C
+// LINT_TAG 555A9354D44EDA5C434658687F26B9727D0006371520D408E0DC70C92C3787F5
 'use strict';
 
 class caListService {
@@ -30,14 +30,12 @@ class caListService {
     getCaData ( data, hideLoadPanel ) {
         let userData = this.dataService.getUser().getUserData();
         let request = {
-            "supplierNumber": userData.restrictSupplier,
-            "siteCode":       data.siteCode,
-            "businessUnit":   userData.businessUnit,
-            "casn":           data.casn,
-            "typeRev":        data.typeRev,
-            "caType":         data.caType,
-            "loginId":        userData.loginId,
-            "isCaViewOnly":   data.isCaViewOnly
+            "businessUnit": userData.businessUnit,
+            "casn":         data.casn,
+            "typeRev":      data.typeRev,
+            "caType":       data.caType,
+            "loginId":      userData.loginId,
+            "isCaViewOnly": data.isCaViewOnly
         };
         return this.dataService.getCaRecord( request, hideLoadPanel ).then( result => result.data );
     }
