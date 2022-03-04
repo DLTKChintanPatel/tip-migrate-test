@@ -1,4 +1,4 @@
-// LINT_TAG 41CCFAEA7EBFDDB45FE795E6FAC02379DB9E61B95852408CD02CED7FC05F01E9
+// LINT_TAG 36DB04EA7861008CF7032DEAB9C048698BBE53F9DBDA8135C01C7FEB4F92326F
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2227,9 +2227,13 @@ public class NonconformanceService {
         buList.add(request.getBusinessUnit());
         List<NcTypeExtDTO> ncTypeList = ncTypeDAO.getNcTypeList(buList);
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
-        List<String> viewAllowedNCTypes = null;
+        List<String> editAllowedTypeList = null;
         if(utilService.isSupplierRestricted()) {
-            viewAllowedNCTypes = utilService.getViewAllowedTypeList("NCTypesView");
+            editAllowedTypeList = utilService.getViewAllowedTypeList("NCTypesEdit");
+            if(isNull(editAllowedTypeList) || editAllowedTypeList.isEmpty()) {
+                response.setNcTypeList(new ArrayList<>());
+                return response;
+            }
         }
         if(ncTypeList != null) {
             for(NcTypeExtDTO ncType: ncTypeList) {
@@ -2238,7 +2242,7 @@ public class NonconformanceService {
                 }
             }
         }
-        response.setNcTypeList(ncTypeDAO.getNcTypeList(buList, viewAllowedNCTypes));
+        response.setNcTypeList(ncTypeDAO.getNcTypeList(buList, editAllowedTypeList));
         return response;
     }
     

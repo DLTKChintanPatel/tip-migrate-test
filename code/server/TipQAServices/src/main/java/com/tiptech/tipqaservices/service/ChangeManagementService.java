@@ -1,4 +1,4 @@
-// LINT_TAG A820846CC7DE08B53560295CB30997838F41224B491916E749F74ECA545BD7AB
+// LINT_TAG 1A46E82A3536F21D9C05B7CB703486E6F21612E7FEFCFED42D4AED7579D42566
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -1580,11 +1580,15 @@ public class ChangeManagementService {
     public CmTypeListResponseDTO getCmTypeListForEscCm(BaseRequestDTO request) {
         CmTypeListResponseDTO responseDTO = new CmTypeListResponseDTO();
         List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        List<String> viewAllowedCMTypes = null;
+        List<String> editAllowedTypeList = null;
         if(utilService.isSupplierRestricted()) {
-            viewAllowedCMTypes = utilService.getViewAllowedTypeList("CMTypesView");
+            editAllowedTypeList = utilService.getViewAllowedTypeList("CMTypesEdit");
+            if(isNull(editAllowedTypeList) || editAllowedTypeList.isEmpty()) {
+                responseDTO.setCmTypeList(new ArrayList<>());
+                return responseDTO;
+            }
         }
-        responseDTO.setCmTypeList(cmEscalationDAO.getCmTypeListForBU(buList, viewAllowedCMTypes));
+        responseDTO.setCmTypeList(cmEscalationDAO.getCmTypeListForBU(buList, editAllowedTypeList));
         return responseDTO;
     }
 

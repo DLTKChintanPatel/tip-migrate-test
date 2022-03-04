@@ -1,4 +1,4 @@
-// LINT_TAG 88F5ECC9F176AC8C06D0C16BE254209616033BD5E09FB061F8E1B8F60025778B
+// LINT_TAG E2AC109D4288D5831B7FC6C48F674F99FFE46228332D015EC2287D6A20A80C5
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -880,11 +880,15 @@ public class RiskManagementService extends BaseDAO {
     public RskTypeListResponseDTO getRskTypeListForEscRsk(BaseRequestDTO request) {
         RskTypeListResponseDTO responseDTO = new RskTypeListResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        List<String> viewAllowedTypeList = null;
+        List<String> editAllowedTypeList = null;
         if(utilService.isSupplierRestricted()){
-            viewAllowedTypeList = utilService.getViewAllowedTypeList("RSKTypesView");
+            editAllowedTypeList = utilService.getViewAllowedTypeList("RSKTypesEdit");
+            if(isNull(editAllowedTypeList) || editAllowedTypeList.isEmpty()) {
+                responseDTO.setRskTypeList(new ArrayList<>());
+                return responseDTO;
+            }
         }
-        responseDTO.setRskTypeList(rskEscalationDAO.getRskTypeListForBU(businessUnitList, viewAllowedTypeList));
+        responseDTO.setRskTypeList(rskEscalationDAO.getRskTypeListForBU(businessUnitList, editAllowedTypeList));
         return responseDTO;
     }
 
