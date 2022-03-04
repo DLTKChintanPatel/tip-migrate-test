@@ -1,16 +1,17 @@
-// LINT_TAG 1EA13749A015C6E405B1E3916D31AE1E339E7FF3D5F4083251B4FA8C396B76BC
+// LINT_TAG D5AC9E2B55EE88BD80654F45FFB1E1B5EA20A8C7EAB45EC0A3BBB9370742F85E
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.CharManagementBubblesDTO;
+import com.tiptech.tipqaservices.dto.CharManagementCompleteResponseDTO;
 import com.tiptech.tipqaservices.dto.CharManagementDataRequestDTO;
 import com.tiptech.tipqaservices.dto.CharManagementDrawingUploadRequestDTO;
+import com.tiptech.tipqaservices.dto.CharManagementPartNumbersDTO;
 import com.tiptech.tipqaservices.dto.CharManagementQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.CharManagementQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.CharManagementSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
-import com.tiptech.tipqaservices.dto.CharManagementCompleteResponseDTO;
 import com.tiptech.tipqaservices.service.CharManagementService;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
@@ -128,6 +129,20 @@ public class CharManagementController {
         try {
             if (request != null && request.validate()) {
                 response = charManagementService.completeCharManagement(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    @RequestMapping(value = "/getCharManagementPartNumbers", method = RequestMethod.PUT)
+    public CharManagementPartNumbersDTO getCharManagementPartNumberRelList(@RequestBody CharManagementDataRequestDTO request) {
+        CharManagementPartNumbersDTO response = new CharManagementPartNumbersDTO();
+        try {
+            if (request != null && request.validate()) {
+                response = charManagementService.getCharManagementPartNumberRelList(request);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
