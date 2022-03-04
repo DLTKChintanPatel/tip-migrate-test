@@ -1,4 +1,4 @@
-// LINT_TAG 5F74FD0C7F2721B10F93AF7DFE09D7BD4612CE58D0F4F9F9A90B2FC660BBFF35
+// LINT_TAG 2E576F26ACCE70C9C3371C89B93D42E1752306411116A5CEFDCE37D14F4932AF
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.DeserializationFeature;
@@ -105,7 +105,7 @@ public class CharManagementService {
     public CharManagementSaveRequestDTO saveOrUpdateCharManagement (CharManagementSaveRequestDTO request) throws Exception {
         GCharManagement recordFromRequest = request.getCharManagement();
         GCharManagement existingRecord = charManagementDAO.getCharManagementRecord(recordFromRequest.getDrawingNo(),
-                recordFromRequest.getDrawingRev(), recordFromRequest.getPartNumber(), recordFromRequest.getPartRevision(),
+                recordFromRequest.getDrawingRev(),
                 recordFromRequest.getBusinessUnit());
 
         //TODO: Check duplication and show proper prompt
@@ -118,7 +118,7 @@ public class CharManagementService {
             prepareAndSaveRecord(newRecord, true, request.getBubbles(),
                     request.getPartNumberRelList(),request.isSavePartNumberRelList());
             request.setCharManagement(charManagementDAO.getCharManagementRecord(newRecord.getDrawingNo(),
-                    newRecord.getDrawingRev(), newRecord.getPartNumber(), newRecord.getPartRevision(), newRecord.getBusinessUnit()));
+                    newRecord.getDrawingRev(), newRecord.getBusinessUnit()));
         } else {
             if (isNull(existingRecord)) {
                 existingRecord = charManagementDAO.getCharManagementRecordByPk(recordFromRequest.getgCharManagementPk());
@@ -250,21 +250,8 @@ public class CharManagementService {
                     JsonNode property = propertiesRows.get(i);
                     JsonNode critCode = critRow.get("critCode");
                     RiCriteria riCriteria;
-                    String partRevision = record.getPartRevision();
-                    if ("T".equals(riSetup.getIgnorePartRev())) {
-                        partRevision = isNullorEmpty(riSetup.getSubstPartRev()) ? "N/A" : riSetup.getSubstPartRev();
-                    }
-                    riCriteria = riCriteriaDAO.getRiSpecificCrit(critCode.asText(),record.getPartNumber(), record.getSupplier(),
-                            partRevision, record.getCustomerNumber(), record.getSiteCode(), record.getManufacturer(),
-                            record.getPoNumber(), record.getPoLine(), record.getBusinessUnit(), null);
-                    if(!isNull(riCriteria)){
-                        response.setMessage("CRITERIA_RECROD_ALREADY_EXIST_FOR_BUBBLE");
-                        response.setFailedBubbleNo(bubble.getBubbleNo());
-                        return response;
-                    }
                     riCriteria = new RiCriteria();
                     BeanUtils.copyProperties(record, riCriteria);
-                    riCriteria.setPartRevision(partRevision);
                     riCriteria.setCritCode(critCode.asText());
                     riCriteria.setCharDimensionPropertiesClob(StringHelper.stringToClob(property.toString()));
                     riCriteria.setCritRev(1L);
@@ -274,7 +261,30 @@ public class CharManagementService {
                     RiCriteria criteria = setValuesFromJson(critRow, riCritRequiredTools, RiCriteria.class);
                     criteria.setInstMtsn(saveMemoText(session, critRow, EnumTypes.CHAR_MANAGEMENT_MODULES.RI.getValue(), record.getBusinessUnit()));
                     PropertyHelper.copyProperties(criteria, riCriteria, PropertyHelper.getNullPropertyNames(criteria));
-                    riCriteriaDAO.saveRiSpecCriteria(session, riCriteria, riCritRequiredTools);
+                    JsonNode partNumRelList = JsonHelper.stringToJSON(bubble.getPartNumRelList());
+                    for (int partNumRelIndex = 0; partNumRelIndex < partNumRelList.size(); partNumRelIndex++) {
+                        JsonNode partNumRel = partNumRelList.get(partNumRelIndex);
+                        String partNumber = null;
+                        String partRevision = null;
+                        if (partNumRel.has("partNumber")) {
+                            partNumber = String.valueOf(partNumRel.get("partNumber"));
+                        }
+                        if (partNumRel.has("partRevision")) {
+                            partRevision = String.valueOf(partNumRel.get("partRevision"));
+
+                        }
+                        if ("T".equals(riSetup.getIgnorePartRev())) {
+                            partRevision = isNullorEmpty(riSetup.getSubstPartRev()) ? "N/A" : riSetup.getSubstPartRev();
+                        }
+                        if(isDuplicateRiCriteriaExist(record,partNumber,partRevision,critCode)){
+                            response.setMessage("CRITERIA_RECROD_ALREADY_EXIST_FOR_BUBBLE");
+                            response.setFailedBubbleNo(bubble.getBubbleNo());
+                            return response;
+                        }
+                        riCriteria.setPartNumber(partNumber);
+                        riCriteria.setPartRevision(partRevision);
+                        riCriteriaDAO.saveRiSpecCriteria(session, riCriteria, riCritRequiredTools);
+                    }
                     ((ObjectNode) critRow).put("critSn", riCriteria.getCritSn());
                     critSnList.add(riCriteria.getCritSn());
                     if (i == critRows.size() - 1) {
@@ -309,16 +319,9 @@ public class CharManagementService {
                     }
                     JsonNode property = propertiesRows.get(i);
                     JsonNode critCode = critRow.get("critCode");
-                    String partRevision = "T".equals(ipSetup.getIgnorePartRev()) ? ipSetup.getDfltKeyValue() : record.getPartRevision();
-                    if(!checkDuplicateIpCriteria(record, critCode.asText(), ipSetup, partRevision)){
-                        response.setMessage("CRITERIA_RECROD_ALREADY_EXIST_FOR_BUBBLE");
-                        response.setFailedBubbleNo(bubble.getBubbleNo());
-                        return response;
-                    }
                     IpCriteria ipCriteria = new IpCriteria();
                     List<RiCritRequiredTools> riCritRequiredTools = new ArrayList<>();
                     BeanUtils.copyProperties(record, ipCriteria);
-                    ipCriteria.setPartRevision(partRevision);
                     ipCriteria.setCritCode(critCode.asText());
                     ipCriteria.setCharDimensionPropertiesClob(StringHelper.stringToClob(property.toString()));
                     ipCriteria.setCritRev(1L);
@@ -330,7 +333,27 @@ public class CharManagementService {
                             record.getBusinessUnit()));
                     PropertyHelper.copyProperties(criteria, ipCriteria, PropertyHelper.getNullPropertyNames(criteria));
                     ipCriteria.setRequiredToolsList(convertToolsFromRiToIp(riCritRequiredTools));
-                    inspectionDAO.saveOnlyIpCriteria(session, ipCriteria);
+                    JsonNode partNumRelList = JsonHelper.stringToJSON(bubble.getPartNumRelList());
+                    for (int partNumRelIndex = 0; partNumRelIndex < partNumRelList.size(); partNumRelIndex++) {
+                        JsonNode partNumRel = partNumRelList.get(partNumRelIndex);
+                        String partNumber = null;
+                        String partRevision = null;
+                        if (partNumRel.has("partNumber")) {
+                            partNumber = String.valueOf(partNumRel.get("partNumber"));
+                        }
+                        if (partNumRel.has("partRevision")) {
+                            partRevision = String.valueOf(partNumRel.get("partRevision"));
+                        }
+                        partRevision = "T".equals(ipSetup.getIgnorePartRev()) ? ipSetup.getDfltKeyValue() : partRevision;
+                        if(!checkDuplicateIpCriteria(record, critCode.asText(), ipSetup, partNumber, partRevision)){
+                            response.setMessage("CRITERIA_RECROD_ALREADY_EXIST_FOR_BUBBLE");
+                            response.setFailedBubbleNo(bubble.getBubbleNo());
+                            return response;
+                        }
+                        ipCriteria.setPartNumber(partNumber);
+                        ipCriteria.setPartRevision(partRevision);
+                        inspectionDAO.saveOnlyIpCriteria(session, ipCriteria);
+                    }
                     ((ObjectNode) critRow).put("critSn", ipCriteria.getCritSn());
                     critSnList.add(ipCriteria.getCritSn());
                     if (i == critRows.size() - 1) {
@@ -429,15 +452,15 @@ public class CharManagementService {
         return criteria;
     }
 
-    private boolean checkDuplicateIpCriteria(GCharManagement record, String critCode, IpSetup ipSetup, String partRevision) {
+    private boolean checkDuplicateIpCriteria(GCharManagement record, String critCode, IpSetup ipSetup, String partNumber,String partRevision) {
         IpSpecificCriteriaRequestDTO critRequest = new IpSpecificCriteriaRequestDTO();
         critRequest.setCritCode(critCode);
         critRequest.setOperationCode(record.getOperationCode());
-        critRequest.setPartNumber(record.getPartNumber());
         critRequest.setProcessCode(record.getProcessCode());
         critRequest.setStepOrder(record.getStepOrder());
         critRequest.setStepOrderSub(record.getStepOrderSub());
         critRequest.setCustomer(record.getCustomerNumber());
+        critRequest.setPartNumber(partNumber);
         critRequest.setPartRevision(partRevision);
         critRequest.setBusinessUnit(record.getBusinessUnit());
         String dfltKeyValue = ipSetup.getDfltKeyValue();
@@ -566,5 +589,17 @@ public class CharManagementService {
         CharManagementPartNumbersDTO response = new CharManagementPartNumbersDTO();
         response.setPartNumberList(gCharMngmntPartNumberRelDAO.getCharManagementPartNumberRelList(request.getCharManagementPk()));
         return response;
+    }
+
+    public boolean isDuplicateRiCriteriaExist(GCharManagement record, String partNumber, String partRevision,JsonNode critCode) {
+        RiCriteria riCriteria = riCriteriaDAO.getRiSpecificCrit(critCode.asText(),partNumber, record.getSupplier(),
+                partRevision, record.getCustomerNumber(), record.getSiteCode(), record.getManufacturer(),
+                record.getPoNumber(), record.getPoLine(), record.getBusinessUnit(), null);
+        if(!isNull(riCriteria)) {
+            return true;
+        } else {
+            return false;
+        }
+
     }
 }
