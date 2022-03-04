@@ -1,4 +1,4 @@
-// LINT_TAG 7DBFB78E4D1D045B38630266D83D8DFF4A03958DCCE1C38B868B9092F73E522E
+// LINT_TAG F680D94FDB8B51964B25101B80F4E8343FA6F5D69D8EB8271486A6560DF0DFEC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2130,7 +2130,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                     }
                     req.setRatingMonth(dates.getRatingMonth());
                     req.setRatingYear(dates.getRatingYear());
-                    supplierPerformanceService.calculateSupplierRating(req);
+                    supplierPerformanceService.calculateSupplierRating(req, true);
                     temp = dates;
                     response = true;
                 }

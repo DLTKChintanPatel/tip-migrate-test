@@ -1,4 +1,4 @@
-// LINT_TAG 3C48FB90BE14662FE85C437B036D78CF77EB9928723DC7050D1A7240D50CCD2E
+// LINT_TAG 70468E886B74F3E5C16DC400011C4648CF0DFC1B3536A53D072A4227310422C5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4224,15 +4224,6 @@ public class InterfaceToTipQaDataService {
                 }
 
 
-                if(!isNullorEmpty(stgSn.getLotCode())
-                        && !isNullorEmpty(stgSn.getWorkOrder())
-                        && EnumTypes.MRP_TYPE.DELTEK.getValue().equals(stgSn.getHostMrpType())) {
-                    updateLotCodeValueForWorkOrder(stgSn.getWorkOrder(), stgSn.getBusinessUnit(), stgSn.getLotCode(), now, EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
-                    if(!isNull(stgWorkOrder)) {
-                        stgWorkOrder.setLotCode(stgSn.getLotCode());
-                    }
-                }
-
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Started Serial/Lot assignments: " + stgSn.getLoggableString(), logs);
                 SnProcRequestDTO snReqDto = getSnProcRequestDtoFromStgSn(stgSn, snSetup);
@@ -4283,15 +4274,22 @@ public class InterfaceToTipQaDataService {
                     if(AgentUtil.shouldForceStopAgent(agentInfo)) {
                         break;
                     }
+
+                    GWorkOrders baseWorkOrder = workOrderDAO.getGWorkOrder(transTmp.getWorkOrder(), transTmp.getBusinessUnit());
+                    partRev = !isNull(baseWorkOrder) && !isNullorEmpty(baseWorkOrder.getPartRevision()) ? baseWorkOrder.getPartRevision() : snSetup.getSubstPartRev();
+
+                    if(!isNullorEmpty(transTmp.getLotCode())
+                            && !isNullorEmpty(transTmp.getWorkOrder())
+                            && EnumTypes.MRP_TYPE.DELTEK.getValue().equals(transTmp.getHostMrpType())) {
+                        updateLotCodeValueForWorkOrder(baseWorkOrder, transTmp.getLotCode(), now, EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+                        if(!isNull(stgWorkOrder)) {
+                            stgWorkOrder.setLotCode(transTmp.getLotCode());
+                        }
+                    }
+
                     lotQty = BigDecimal.ONE;
                     if ("T".equals(transTmp.getCreateConfiguration())) {
                         Boolean hasCreatedTraceableConfig = false;
-                        if (transTmp.getPartRev() == null || transTmp.getPartRev().isEmpty()) {
-                            partRev = snSetup.getSubstPartRev();
-                        } else {
-                            partRev = transTmp.getPartRev();
-                        }
-
                         Map<String, Object> woInfo = stgWorkOrderDAO.getWoInfoForWoProcessSn(businessUnit,
                                 transTmp.getWorkOrder(), transTmp.getSerialnum(), transTmp.getPartNumber(), partRev);
 
@@ -4461,14 +4459,13 @@ public class InterfaceToTipQaDataService {
         return response;
     }
 
-    public void updateLotCodeValueForWorkOrder(String workOrder, String businessUnit, String lotCode, Date now, String whoModified) throws Exception {
-        GWorkOrders workOrderObj = workOrderDAO.getGWorkOrder(workOrder, businessUnit);
-        if(workOrderObj != null) {
-            workOrderObj.setLotCode(lotCode);
-            workOrderObj.setDateModifiedRouting(now);
-            workOrderObj.setWhoModifiedRouting(whoModified);
-            workOrderObj.setWorkOrderRevision(workOrderObj.getWorkOrderRevision() + 1);
-            workOrderDAO.saveGWorkOrders(workOrderObj);
+    public void updateLotCodeValueForWorkOrder(GWorkOrders workOrder, String lotCode, Date now, String whoModified) throws Exception {
+        if(workOrder != null) {
+            workOrder.setLotCode(lotCode);
+            workOrder.setDateModifiedRouting(now);
+            workOrder.setWhoModifiedRouting(whoModified);
+            workOrder.setWorkOrderRevision(workOrder.getWorkOrderRevision() + 1);
+            workOrderDAO.saveGWorkOrders(workOrder);
         }
     }
 

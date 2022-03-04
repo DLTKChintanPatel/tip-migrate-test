@@ -1,4 +1,4 @@
-// LINT_TAG 7B06526AC6A17DF9F19EC827D8358F11EE2F001D8E4925C7FD57D97EF6BE3342
+// LINT_TAG 2524474ACEAC19068A983A7873B8E086EF80EA20A697E9B26256A955704D8B5B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -251,7 +251,7 @@ public class SupplierPerformancePoService {
 //    */
 
     private void aggregatePOList(Map.Entry<List<String>, List<SupplierPORecord>> poMap, 
-            List<SupplierPODelivery> poDeliveries, Boolean ratingBySite) throws Exception {
+            List<SupplierPODelivery> poDeliveries, Boolean ratingBySite, boolean isFromInterface) throws Exception {
         
         if (!isNull(poMap.getValue()) && !poMap.getValue().isEmpty()) {
             SupplierPODelivery delivery = new SupplierPODelivery();
@@ -293,7 +293,8 @@ public class SupplierPerformancePoService {
 
             BeanUtils.copyProperties(delivery, poDelivery);
             if (!ratingBySite) {
-                poDelivery.setSiteCode(userInfo.getDefaultSiteCode());
+                String defaultSiteCode = !isFromInterface ? userInfo.getDefaultSiteCode() : "N/A";
+                poDelivery.setSiteCode(defaultSiteCode);
             }
 
             poDeliveryDAO.savePoDelivery(poDelivery);
@@ -304,7 +305,7 @@ public class SupplierPerformancePoService {
     private List<SupplierPODelivery> calculatePODelivery(SpSupplierSearch spSupplierSearch,
             SupplierPerformanceRequestDTO request, SrSetup srSetup, SpRatingResult spSupplierRatingResult,
             List<String> childBusinessUnitList, List<String> businessUnitMBUList, 
-            Date startDateOfMonth, Date endDateOfMonth, boolean includeChildSuppliers) throws Exception {
+            Date startDateOfMonth, Date endDateOfMonth, boolean includeChildSuppliers, boolean isFromInterface) throws Exception {
         
         List<SupplierPODelivery> poDeliveries = new ArrayList<>();
         SpPoDelivery poDeliveryRating = spSupplierRatingResult.getPoDelivery();
@@ -391,7 +392,7 @@ public class SupplierPerformancePoService {
 
             groupByPoMap.entrySet().stream().forEach(poMap -> {
                 try {
-                    aggregatePOList(poMap, poDeliveries, false);
+                    aggregatePOList(poMap, poDeliveries, false, isFromInterface);
                 }
                 catch (Exception e) {
                     logger.error(e.getMessage(), e);
@@ -438,11 +439,11 @@ public class SupplierPerformancePoService {
     public List<SupplierPODelivery> executePoDeliveryRating(SpSupplierSearch spSupplierSearch, 
             SupplierPerformanceRequestDTO request, SrSetup srSetup, SpRatingResult spSupplierRatingResult, 
             List<String> childBusinessUnitList, List<String> businessUnitMBUList,
-            Date startDateOfMonth, Date endDateOfMonth, boolean includeChildSuppliers) throws Exception {
+            Date startDateOfMonth, Date endDateOfMonth, boolean includeChildSuppliers, boolean isFromInterface) throws Exception {
                 
         List<SupplierPODelivery> poDeliveries = calculatePODelivery(spSupplierSearch, request,
                 srSetup, spSupplierRatingResult, childBusinessUnitList, businessUnitMBUList, 
-                startDateOfMonth, endDateOfMonth, includeChildSuppliers);
+                startDateOfMonth, endDateOfMonth, includeChildSuppliers, isFromInterface);
 
         return poDeliveries;
     }

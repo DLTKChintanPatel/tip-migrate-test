@@ -1,4 +1,4 @@
-// LINT_TAG AC6B2D8F449E0268C405C1D70E3A653386FDD8CC5DEC73DDD5F9AC2DA0487587
+// LINT_TAG B73BCB1406C59F3242E9E2CE5413AA89DEFEE94E516ABE3F608B56354D0FDB6D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.FmeApprovals;
@@ -313,7 +313,7 @@ public class FmeTypeDAO extends BaseDAO {
     public List<FmeType> getFmeTypeList(List<String> fmeTypes, List<String> businessUnitList) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
-        if(!isNull(fmeTypes) && !fmeTypes.isEmpty()) {
+        if(!isNull(fmeTypes)) {
             conditions.add(new QueryCondition(ConditionType.IN, "type", fmeTypes));
         }
 
