@@ -1,4 +1,4 @@
-// LINT_TAG 7695F5FC6A2CBD342BC79C6FCED1F66FFFFEC5E90423C2F1B16AA593B99CE4FF
+// LINT_TAG FAB0F3AE5B9E0B6DC19618D5DF18976ABD455EC3518AE20C3D5C1041F1980784
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -154,6 +154,7 @@ class DashboardController extends ComponentController {
         this.loadTrendGrid(params);
         this.refreshTrendData();
         this.initUiSortableOptions();
+        this.getSupervisedLoginIdList();
     }
 
     // stopTheOperation() {
@@ -1717,6 +1718,21 @@ class DashboardController extends ComponentController {
         });
 
         return layoutList;
+    }
+
+    async getSupervisedLoginIdList() {
+        if (lodash.size(this.domain.supervisedLoginIdList) == 0 && this.userData.moduleId == this.enums.MODULE_NAME.SFE) {
+            let params = {
+                "loginId":      this.userData.loginId,
+                "businessUnit": this.userData.businessUnit
+            };
+            let data = await this.dashboardService.getSupervisedLoginIdList(params);
+            if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.supervisedLoginIdList = lodash.get(data, "supervisedLoginIdList", []);
+            }
+        }
     }
 }
 export default DashboardController;

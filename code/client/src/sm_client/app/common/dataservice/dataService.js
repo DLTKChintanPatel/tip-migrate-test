@@ -1,4 +1,4 @@
-// LINT_TAG DF68471B4450E90BC26166F86E6505CA231AB0B83600947A937B32899B1BF507
+// LINT_TAG 4015BC5E8190C398B6012B330C68CF07372C2AA0F1B0C20398F796B92E602799
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11062,6 +11062,10 @@ class DataService {
 
     getInactiveDefectCode(params) {
         return this.doPut('cm/getInactiveDefectCode', params);
+    }
+
+    getSupervisedLoginIdList(params) {
+        return this.doPut('getSupervisedLoginIdList', params);
     }
 
     static factory($q, $http, restService) {

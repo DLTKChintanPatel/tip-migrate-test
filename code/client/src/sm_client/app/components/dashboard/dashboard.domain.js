@@ -1,4 +1,4 @@
-// LINT_TAG 1206173D8B885C68F781DC142957A0325DF1E533EFCC1405E0EBE053230A6B7
+// LINT_TAG 45E0522481E5C0549F5967AE763A4B771E57DF7DAB125828D0E8FF8EEF05D423
 
 import $log from 'hlog';
 
@@ -11,6 +11,7 @@ class DashboardDomain {
         console.log("Domain");
         this.clicked = false;
         this.allowDashboardConfig = false;
+        this.supervisedLoginIdList = [];
     }
 
     setCleanStorage(){

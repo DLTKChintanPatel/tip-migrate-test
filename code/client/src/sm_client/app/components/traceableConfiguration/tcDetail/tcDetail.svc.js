@@ -1,4 +1,4 @@
-// LINT_TAG D352842F050384F24CCDE3FB084871D57564E655FF9E4F6A1CB52C6FEAB8937
+// LINT_TAG 35120FAEA35892D0D231F6A79A1721D1A5765B4E12F4D0F5E2CCAE90D8DFC69E
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -2092,15 +2092,6 @@ class tcDetailService {
             ( e.newData.llRefDesignator || e.newData.llRefDesignator === "" && e.oldData.llRefDesignator !== "" ) ||
             ( e.newData.llQtyType || e.newData.llQtyType === "" && e.oldData.llQtyType !== "" ) ||
             ( e.newData.totalQuantity || e.newData.totalQuantity === "" && e.oldData.totalQuantity !== "" ) ||
-            ( e.newData.traceBySerialNumber || e.newData.traceBySerialNumber === "" && e.oldData.traceBySerialNumber !== "" ) ||
-            ( e.newData.traceByLotCode || e.newData.traceByLotCode === "" && e.oldData.traceByLotCode !== "" ) ||
-            ( e.newData.traceByDateCode || e.newData.traceByDateCode === "" && e.oldData.traceByDateCode !== "" ) ||
-            ( e.newData.traceByReceiverNumber || e.newData.traceByReceiverNumber === "" && e.oldData.traceByReceiverNumber !== "" ) ||
-            ( e.newData.traceByHeatCode || e.newData.traceByHeatCode === "" && e.oldData.traceByHeatCode !== "" ) ||
-            ( e.newData.traceByTraceCode || e.newData.traceByTraceCode === "" && e.oldData.traceByTraceCode !== "" ) ||
-            ( e.newData.traceByWorkOrder || e.newData.traceByWorkOrder === "" && e.oldData.traceByWorkOrder !== "" ) ||
-            ( e.newData.traceByUid || e.newData.traceByUid === "" && e.oldData.traceByUid !== "" ) ||
-            ( e.newData.traceByShelfLife || e.newData.traceByShelfLife === "" && e.oldData.traceByShelfLife !== "" ) ||
             ( e.newData.softwareVersion || e.newData.softwareVersion === "" && e.oldData.softwareVersion !== "" ) ||
             ( e.newData.llCustCode || e.newData.llCustCode === "" && e.oldData.llCustCode !== "" ) ||
             ( e.newData.buildComment || e.newData.buildComment === "" && e.oldData.buildComment !== "" ) ||
@@ -2187,30 +2178,6 @@ class tcDetailService {
             if ( e.newData.softwareCscName === undefined ) {
                 e.newData.softwareCscName = e.oldData.softwareCscName;
             }
-            if ( e.newData.traceByLotCode === undefined ) {
-                e.newData.traceByLotCode = e.oldData.traceByLotCode;
-            }
-            if ( e.newData.traceByDateCode === undefined ) {
-                e.newData.traceByDateCode = e.oldData.traceByDateCode;
-            }
-            if ( e.newData.traceByReceiverNumber === undefined ) {
-                e.newData.traceByReceiverNumber = e.oldData.traceByReceiverNumber;
-            }
-            if ( e.newData.traceByHeatCode === undefined ) {
-                e.newData.traceByHeatCode = e.oldData.traceByHeatCode;
-            }
-            if ( e.newData.traceByTraceCode === undefined ) {
-                e.newData.traceByTraceCode = e.oldData.traceByTraceCode;
-            }
-            if ( e.newData.traceByWorkOrder === undefined ) {
-                e.newData.traceByWorkOrder = e.oldData.traceByWorkOrder;
-            }
-            if ( e.newData.traceByUid === undefined ) {
-                e.newData.traceByUid = e.oldData.traceByUid;
-            }
-            if ( e.newData.traceByShelfLife === undefined ) {
-                e.newData.traceByShelfLife = e.oldData.traceByShelfLife;
-            }
 
             if (e.newData.cureStepOrder === undefined) {
                 e.newData.cureStepOrder = e.oldData.cureStepOrder;
@@ -2296,6 +2263,45 @@ class tcDetailService {
                         }
                     } );
             }
+        }
+        if (( e.newData.traceBySerialNumber || e.newData.traceBySerialNumber === "" && e.oldData.traceBySerialNumber !== "" ) ||
+        ( e.newData.traceByLotCode || e.newData.traceByLotCode === "" && e.oldData.traceByLotCode !== "" ) ||
+        ( e.newData.traceByDateCode || e.newData.traceByDateCode === "" && e.oldData.traceByDateCode !== "" ) ||
+        ( e.newData.traceByReceiverNumber || e.newData.traceByReceiverNumber === "" && e.oldData.traceByReceiverNumber !== "" ) ||
+        ( e.newData.traceByHeatCode || e.newData.traceByHeatCode === "" && e.oldData.traceByHeatCode !== "" ) ||
+        ( e.newData.traceByTraceCode || e.newData.traceByTraceCode === "" && e.oldData.traceByTraceCode !== "" ) ||
+        ( e.newData.traceByWorkOrder || e.newData.traceByWorkOrder === "" && e.oldData.traceByWorkOrder !== "" ) ||
+        ( e.newData.traceByUid || e.newData.traceByUid === "" && e.oldData.traceByUid !== "" ) ||
+        ( e.newData.traceByShelfLife || e.newData.traceByShelfLife === "" && e.oldData.traceByShelfLife !== "" ) ||
+        ( e.newData.traceByInventoryItemNumber || e.newData.traceByInventoryItemNumber === "" && e.oldData.traceByInventoryItemNumber !== "" ) ) {
+            if ( e.newData.traceByLotCode === undefined ) {
+                e.newData.traceByLotCode = e.oldData.traceByLotCode;
+            }
+            if ( e.newData.traceByDateCode === undefined ) {
+                e.newData.traceByDateCode = e.oldData.traceByDateCode;
+            }
+            if ( e.newData.traceByReceiverNumber === undefined ) {
+                e.newData.traceByReceiverNumber = e.oldData.traceByReceiverNumber;
+            }
+            if ( e.newData.traceByHeatCode === undefined ) {
+                e.newData.traceByHeatCode = e.oldData.traceByHeatCode;
+            }
+            if ( e.newData.traceByTraceCode === undefined ) {
+                e.newData.traceByTraceCode = e.oldData.traceByTraceCode;
+            }
+            if ( e.newData.traceByWorkOrder === undefined ) {
+                e.newData.traceByWorkOrder = e.oldData.traceByWorkOrder;
+            }
+            if ( e.newData.traceByUid === undefined ) {
+                e.newData.traceByUid = e.oldData.traceByUid;
+            }
+            if ( e.newData.traceByShelfLife === undefined ) {
+                e.newData.traceByShelfLife = e.oldData.traceByShelfLife;
+            }
+            if ( e.newData.traceByInventoryItemNumber === undefined ) {
+                e.newData.traceByInventoryItemNumber = e.oldData.traceByInventoryItemNumber;
+            }
+            e.newData.traceByModified = true;
         }
     }
 
