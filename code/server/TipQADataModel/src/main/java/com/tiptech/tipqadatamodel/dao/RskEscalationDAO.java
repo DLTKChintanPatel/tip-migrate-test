@@ -1,4 +1,4 @@
-// LINT_TAG 67526C53F120FFBC1C79AC7C80FAABE9A876E015F878A5A71A57AED104B1D20C
+// LINT_TAG 794148A70E158425F6BF03B62B3E663363489FD15A0428F0BC7150437A325AE9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,7 +30,7 @@ public class RskEscalationDAO extends BaseDAO {
     public List<RskType> getRskTypeListForBU(List<String> businessUnitList, List<String> viewAllowedRskTypeList){
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
-        if(!isNull(viewAllowedRskTypeList) && !viewAllowedRskTypeList.isEmpty()) {
+        if(!isNull(viewAllowedRskTypeList)) {
             conditions.add(new QueryCondition(ConditionType.IN, "type", viewAllowedRskTypeList));
         }
         List<RskType> rskTypeList = queryList(RskType.class, conditions);

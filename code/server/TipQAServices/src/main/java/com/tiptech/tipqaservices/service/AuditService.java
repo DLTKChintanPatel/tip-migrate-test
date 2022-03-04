@@ -1,4 +1,4 @@
-// LINT_TAG 50C46C4BFDE38DBCC52ED0F243AC0A7653ED3FB1982F33E869AFFA3D40D9DBA0
+// LINT_TAG AE4EC8EB2CDB005281B3F0CE1FD8C8535E5AE81CEAA630EC6E09C826349EC1FE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3617,7 +3617,11 @@ public class AuditService {
     public AmTypeFindFormResponseDTO amTypeFindForm(AmTypeFindFormRequestDTO req){
         AmTypeFindFormResponseDTO response = new AmTypeFindFormResponseDTO();
         List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
-        response.setAuditTypeList(auditDAO.getAmType(req.getAuditTypeCode(), req.getTypeDesc(), businessUnitList));
+        List<String> editAllowedAudit = null;
+        if(utilService.isSupplierRestricted()) {
+            editAllowedAudit = utilService.getViewAllowedTypeList("AMTypesEdit");
+        }
+        response.setAuditTypeList(auditDAO.getAmType(req.getAuditTypeCode(), req.getTypeDesc(), businessUnitList, editAllowedAudit));
         return response;
     }
     
@@ -3814,9 +3818,14 @@ public class AuditService {
         AmEscalationListResponseDTO response = new AmEscalationListResponseDTO();
         
         GSetup gSetup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+
+        List<String> editAllowedTypeList = null;
+        if(utilService.isSupplierRestricted()) {
+            editAllowedTypeList = utilService.getViewAllowedTypeList("AMTypesEdit");
+        }
         
         List<AmEscalationDTO> result = auditDAO.getEscalationList(req.getBusinessUnit(), req.getAuditType(), req.getAmsn(),
-                req.getFromDate(), req.getToDate(), req.getSupplierSiteCodeMap());
+                req.getFromDate(), req.getToDate(), req.getSupplierSiteCodeMap(), editAllowedTypeList);
         
         int max = (int)gSetup.getMaxRecordCount();
         if(max > 0 && result.size() > max) {

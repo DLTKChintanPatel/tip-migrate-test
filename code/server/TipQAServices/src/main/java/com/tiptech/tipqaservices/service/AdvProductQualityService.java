@@ -1,4 +1,4 @@
-// LINT_TAG 4E167512DCCB68B2C3654202B8151631F72C36CCEE07A1CC252A5BDBFCB5F45C
+// LINT_TAG 9BFE4CDF922B913DA7CC55FF711AC8D7D099C20111E20690BF22C643EFDAC0DB
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -809,8 +809,12 @@ public class AdvProductQualityService extends BaseDAO {
     public ApqListForEscResponseDTO getApqListForEscApq(ApqListEscalationRequestDTO request) {
         ApqListForEscResponseDTO response = new ApqListForEscResponseDTO();
         List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> viewAllowedTypeList = null;
+        if(utilService.isSupplierRestricted()) {
+            viewAllowedTypeList = utilService.getViewAllowedTypeList("APQTypesEdit");
+        }
         if(request.getSelectedAPQType() == null || request.getSelectedAPQType().isEmpty()) {
-            List<ApqType> types = apqEscalationDAO.getApqTypeListForBU(buList);
+            List<ApqType> types = apqEscalationDAO.getApqTypeListForBU(buList, viewAllowedTypeList);
             List<String> typeList = new ArrayList<>();
             for (ApqType item : types) {
                 typeList.add(item.getType());
@@ -826,7 +830,7 @@ public class AdvProductQualityService extends BaseDAO {
     public ApqTypeListResponseDTO getApqTypeListForEscApq(BaseRequestDTO request) {
         ApqTypeListResponseDTO responseDTO = new ApqTypeListResponseDTO();
         List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        List<String> viewAllowedTypeList = utilService.getViewAllowedTypeList("APQTypesView");
+        List<String> viewAllowedTypeList = utilService.getViewAllowedTypeList("APQTypesEdit");
         if(utilService.isSupplierRestricted()) {
             responseDTO.setApqTypeList(apqEscalationDAO.getApqTypeListForBU(buList, viewAllowedTypeList));
         } else {

@@ -1,4 +1,4 @@
-// LINT_TAG EF7B3FCD204101BD024162691C419F431FC41375676FE97A83606D84CAAD53BB
+// LINT_TAG 9DAD7FB53C9ACC5B9BF99A2A4DE1820F6FE557ACD175BFF66616FED91AC1B6C1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1364,7 +1364,11 @@ public class LookupService {
     public FindFormDmTypeResponseDTO getDmTypeList(FindFormDmTypeRequestDTO request) {
         FindFormDmTypeResponseDTO response = new FindFormDmTypeResponseDTO();
         List<String> businessUnitsWithMBU = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        response.setDmTypeList(dmDocumentDao.getDmTypeList(request.getDmTypeCode(), request.getTypeDesc(), businessUnitsWithMBU));
+        List<String> editAllowedType = null;
+        if(utilService.isSupplierRestricted()) {
+            editAllowedType = utilService.getViewAllowedTypeList("DMTypesEdit");
+        }
+        response.setDmTypeList(dmDocumentDao.getDmTypeList(request.getDmTypeCode(), request.getTypeDesc(), businessUnitsWithMBU, editAllowedType));
         return response;
     }
 

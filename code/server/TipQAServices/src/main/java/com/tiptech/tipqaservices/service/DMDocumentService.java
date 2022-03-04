@@ -1,4 +1,4 @@
-// LINT_TAG 1ECBA6310C024EB30F2E73D2BCE26234C40E2B36342FA14FC76B722A7657B630
+// LINT_TAG 9DFA3D5478884EBD683AFF0674705A3195B0EE1C362825B0405C6F36416BD36C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2853,9 +2853,13 @@ public class DMDocumentService {
             GetDmEscalationListRequestDTO req) throws Exception, Throwable {
         GetDmEscalationListResponseDTO response = new GetDmEscalationListResponseDTO();
         List<String> businessUnitsWithMBU = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<String> viewAllowedTypeList = null;
+        if(utilService.isSupplierRestricted()) {
+            viewAllowedTypeList = utilService.getViewAllowedTypeList("APQTypesEdit");
+        }
         List<DmDocument> tlist = dmDocumentDAO.getDmEscalationList(req.getSupplierSiteCodeMap(),  req.getDmTypeCode(), req.getDmsn(),
                 req.getNextEscDateFrom(), req.getNextEscDateTo(), req.getDmStatusList(), businessUnitsWithMBU,
-                userInfo.getLoginId(), req.getBusinessUnit());
+                userInfo.getLoginId(), req.getBusinessUnit(), viewAllowedTypeList);
         
         List<DmDocument> resultList = new ArrayList<>();
         

@@ -1,4 +1,4 @@
-// LINT_TAG D471E633A3195A2976C9CC2471751177F239E7D0E8D66042A4B38E4E4B86309A
+// LINT_TAG 8124FBBC629231CB76DF8A8E73098AAB1A845F645E006A576E53486B52C91A64
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
@@ -171,6 +171,9 @@ public class NonconformanceGeneralService extends BaseDAO {
 
     @Autowired
     private SessionFactory sessionFactory;
+
+    @Autowired
+    private UtilService utilService;
 
     public ContractListResponseDTO getContractList(ContractListRequestDTO request) {
         ContractListResponseDTO response = new ContractListResponseDTO();
@@ -1605,9 +1608,13 @@ public class NonconformanceGeneralService extends BaseDAO {
         List<String> buList = new ArrayList<>();
         buList.add(request.getBusinessUnit());
         List<String> ncTypeList = new ArrayList<>();
+        List<String> viewAllowedTypeList = null;
+        if(utilService.isSupplierRestricted()) {
+            viewAllowedTypeList = utilService.getViewAllowedTypeList("NCTypesEdit");
+        }
         if (isNull(request.getNcType())) {
             NcTypeListResponseDTO ncType = new NcTypeListResponseDTO();
-            ncType.setNcTypeList(ncTypeDAO.getNcTypeList(buList));
+            ncType.setNcTypeList(ncTypeDAO.getNcTypeList(buList, viewAllowedTypeList));
             for (int i = 0; i < ncType.getNcTypeList().size(); i++) {
                 ncTypeList.add(ncType.getNcTypeList().get(i).getTypeCode());
             }

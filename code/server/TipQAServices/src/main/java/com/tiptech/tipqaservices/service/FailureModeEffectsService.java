@@ -1,4 +1,4 @@
-// LINT_TAG 892CCDB54C83D4280576044D3BECE3317CD0C7050052071E5B7C80163EA7E695
+// LINT_TAG F3902DD76998E5BB33149CF4B3897604029E16209A261E563E3019D9F19BB8C5
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -843,8 +843,12 @@ public class FailureModeEffectsService extends BaseDAO {
     public FmeListForEscResponseDTO getFmeListForEscFme(FmeListEscalationRequestDTO request) {
         FmeListForEscResponseDTO response = new FmeListForEscResponseDTO();
         List<String> buList = List.of(request.getBusinessUnit());
+        List<String> viewAllowedTypeList = null;
+        if(utilService.isSupplierRestricted()) {
+            viewAllowedTypeList = utilService.getViewAllowedTypeList("FMETypesEdit");
+        }
         if(request.getSelectedFMEType() == null || request.getSelectedFMEType().isEmpty()) {
-            List<FmeType> types = fmeEscalationDAO.getFmeTypeListForBU(buList, utilService.getViewAllowedTypeList("FMETypesView"));
+            List<FmeType> types = fmeEscalationDAO.getFmeTypeListForBU(buList, viewAllowedTypeList);
             List<String> typeList = new ArrayList<>();
             for (FmeType item : types) {
                 typeList.add(item.getType());
