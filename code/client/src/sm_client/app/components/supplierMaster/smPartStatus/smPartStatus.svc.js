@@ -1,4 +1,4 @@
-// LINT_TAG C008A182882F3422D5336CFBC07D898D049505FB9465DE884B6E9AF261F0D19F
+// LINT_TAG BF794659C85068185AFF9F003A0C7C8E1D6F4378AE996E0B7EA3214BF89C3370
 'use strict';
 import $log from 'hlog';
 
@@ -10,6 +10,7 @@ class smPartStatusService {
     getSMPartStatusData() {
         let userData = this.dataService.getUser().getUserData();
         let request = {
+            "supplier":       userData.restrictSupplier,
             "businessUnit":   userData.businessUnit,
             "securityGroups": userData.securityGroups
         };
