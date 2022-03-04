@@ -1,3 +1,12 @@
+/*
+  TIPQA DELTEK V8.X Script
+  Version 16.X
+  Copyright (C) TIP Technologies, Inc. 1989-2022
+  
+  Description:
+	Define Indexes and triggers used by TIPQA on Deltek/Costpoint
+*/
+
 DECLARE
   object_not_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_not_exists, -1418);

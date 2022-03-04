@@ -1,25 +1,10 @@
 /*
   TIPQA DELTEK V8.X Script
-  Grant necessary privs to TIPQA user account on the Deltek MRP system
-  Copyright (C) TIP Technologies, Inc. 1989-2020
-
-  Generated via SqlViewUtility on 4/28/2020
-  Version 7.10.13.153
-
+  Version 16.X
+  Copyright (C) TIP Technologies, Inc. 1989-2022
+  
   Description:
-  mob 11/22/2017 #34888: Added select grant for PO_LN_DEL_SCH.
-  mob 1/3/17 #34120: Rollback 31905.
-  bsb 04/04/16 31905 grant CPADMIN and CPLINK privs
-  lgh / mob 11/6/2009: Grant necessary privs to TIPQA user account on the MRP system.
-  mob 1/25/2010: Added grant on PC_SUPERVISOR.
-  mob 6/3/2013 #22909: Added grants for routings, operation, and workcenter.
-  bsb 8/9/13 #26305 Added grant to ITEM_UM_CONV 
-  qrs 8/13/2013 #26191 Updating to Upper Case
-  bsb 10/10/13 24800 Grant select for MO_RQMT Deltek pick list
-  bsb 1023/13 24800  GRANT SELECT ON MO_RQMT_ROUTING, INVT_TRN  Deltek pick list
-  mob 9/16/14: Added missing grant for ITEM_VEND
-  mob 12/03/14 #29065: Split-off V7.0;V7.1 from V6.1 because they have table MO_RQMT_ROUTING and V6.1 doesn't.
-
+	Grant necessary privs to TIPQA user account on the Deltek MRP system
 */
 
 GRANT SELECT ON <TIPQAWEBTBL>.ALT_PART TO <TIPQAWEBVIEW>;

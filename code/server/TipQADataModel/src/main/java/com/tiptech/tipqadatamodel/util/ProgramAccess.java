@@ -1,4 +1,4 @@
-// LINT_TAG 90011802DE0C13578CF0DCA872994E82A0C5D16A2E623D8A9B429BD285E147B0
+// LINT_TAG 2CA70178443F9DBE002CA945BA3D4DB8CA5D3274CAB9723E2D7D2BDB4447FA1A
 
 package com.tiptech.tipqadatamodel.util;
 
@@ -106,7 +106,7 @@ public class ProgramAccess {
         }
     }
 
-    private String getProgramCodeAccess(GBusinessUnit busUnit, String loginId) throws SQLException {
+    public String getProgramCodeAccess(GBusinessUnit busUnit, String loginId) throws SQLException {
         AcIdsBum userBuInfo = businessUnitDAO.getAcIdsBumByBusinessUnitAndLoginId(busUnit.getBusinessUnit(), loginId, busUnit.getRevisedBy());
         if ( userBuInfo == null ) {
             return "";

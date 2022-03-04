@@ -602,6 +602,17 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
     </preInstallationActionList>
     <readyToInstallActionList>
         <setInstallerVariable>
+            <name>installdir</name>
+            <value>${installdir}\TIPWEB</value>
+            <ruleList>
+                <compareText>
+                    <logic>does_not_contain</logic>
+                    <text>${installdir}</text>
+                    <value>TIPWEB</value>
+                </compareText>
+            </ruleList>
+        </setInstallerVariable>
+        <setInstallerVariable>
             <name>tomcatDir</name>
             <value>${installdir}\${default_tomcat_directory}</value>
             <ruleList>

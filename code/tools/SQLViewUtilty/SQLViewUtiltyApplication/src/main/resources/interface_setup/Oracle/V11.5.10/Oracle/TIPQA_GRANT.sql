@@ -1,59 +1,10 @@
 /*
   TIPQA ORACLE V11.5.10 Script
-  Grant necessary privs to TIPQA user account on the Oracle MRP system
-  Copyright (C) TIP Technologies, Inc. 1989-2021
-
-  Generated via SqlViewUtility on 4/28/2020
-  Version 7.10.13.153
-
+  Version 16.X
+  Copyright (C) TIP Technologies, Inc. 1989-2022
+  
   Description:
-  cbp 06/10/2021 #TWJ-4835 : Added select grant on APPS.MTL_MATERIAL_TRANSACTIONS_S
-  cbp 06/04/2021 #TWJ-4835 : Added grant select and insert on APPS.RCV_LOTS_INTERFACE and APPS.RCV_SERIALS_INTERFACE
-  mob 2/17/2020 #39285: Changed all the Oracle table schema references to APPS to make TIPQA-Oracle views EBS compliant. Also added missing grant for APPS.PJM_PROJECT_PARAMETERS.
-  mob 2/17/2020 #39285: Added missing grant for PJM.PJM_PROJECT_PARAMETERS.
-  mob 11/6/2018 #36086: Changed the schema owner of vendor tables from PO to APPS.
-  mob 8/20/2018 #36086: Regenerated for V11.5.10
-  mob 1/30/2018 #35433: Added several select grants and removed grants & privs for forms personalization tables/ procs.
-  rjw 12/19/2017 #33478 :Added grant to apps.RCV_VRC_TXS_VENDINT_V for DBupdater Oracle data migration in DBUpdater
-  mob 12/7/2017 #33478: Rename the script to TIPQA_GRANT.sql
-  rjw 10/26/2017 #33478:  Sort all Grants, added new grants for APPLSYS.FND_ATTACHED_DOCUMENTS_A, APPLSYS.FND_DOCUMENTS_A, APPLSYS.FND_LOOKUP_VALUES, APPS.FND_DOCUMENTS_LONG_RAW, APPLSYS.FND_DOCUMENT_CATEGORIES_TL
-  mob 3/24/2017 #32112: Added select grants on APPS.PO_VENDOR_CONTACTS.
-  mob 1/26/2017 #34246: Added select and insert grants on INV.MTL_TRANSACTIONS_INTERFACE.
-  mob 10/6/2016 #33481: Added select grants on HR_LOCATIONS_ALL and PO.PO_REQ_DISTRIBUTIONS_ALL
-  lgh 10/5/2016 33597: Grant select on PO.PO_REQUISITION_HEADERS_ALL and PO.PO_REQUISITION_LINES_ALL
-  lgh 7/29/2016 31272: grant select on PO.RCV_SERIAL_TRANSACTIONS
-  mob 6/24/2016 # Added select grants on PA.PA_TASKS and APPLSYS.FND_ID_FLEX_STRUCTURES
-  bsb 6/17/2016 32274 select and Insert on INV.MTL_ITEM_LOCATIONS_S and INV.MTL_ITEM_LOCATIONS
-  bsb 5/13/2016 32274 execute on APPS.INV_LOC_WMS_PUB and FLEX_SEGMENTS_VL
-  bsb 11/16/15 29999 comment out connect as app need sysdba level connection 
-  bsb 11/16/15 29999 added grants for Oracle form personalization
-  bsb 11/12/15 29999 added BOM.BOM_DELETE_ENTITIES and BOM.BOM_DELETE_SUB_ENTITIES
-  bsb 10/19/15 30772 added 3 APPLSYS.FND_DOCUMENTS tables
-  mob 06/19/15 #28659: Added grants for INV.MTL_ITEM_LOC_DEFAULTS.
-  bsb 06/15/15 30078 grant select and insert for PO.RCV_LOTS_INTERFACE changed to insert and select for INV.MTL_TRANSACTION_LOTS_INTERFACE
-  bsb 5/15/15 #30078 added grant SELECT ON BOM.BOM_COMPONENTS_B for the BOM Stored Procedures
-  mob 05/14/15 #28659: Added grants for inventory locators and flex structures.
-  bsb 4/30/15 #30078 added grant SELECT ON BOM.BOM_COMPONENTS_B for the BOM Stored Procedures
-  jpc 10/8/2014 #28643: Added grant for APPS.BOM_REFERENCE_DESIGNATORS
-  mob 9/10/2014 #28091: Added grant for INV.MTL_TRANSACTION_TYPES.
-  lgh - 5/27/2014: Added requested grants. No idea for what issue.
-  lgh - 11/4/2013 - 26794: Added grant for BOM
-  bsb 9/4/13 #25543 added grant SELECT ON INV.MTL_TRANSACTION_LOT_NUMBERS for TIPQA_WO_PICK_LIST_V
-  lgh - 3/15/2013 - 24133: Added grants for CUSTOMER_NUMBER on TIPQA_WORK_ORDER_V
-  mob 3/8/2013 #25600: Added grant select on INV.MTL_MATERIAL_TRANSACTIONS and INV.MTL_UNIT_TRANSACTIONS.
-  lgh - 2/21/2013 - 24868: Added grants for Repair Orders
-  mob 1/18/2013 #21115: Added grant select on INV.MTL_SERIAL_NUMBERS.
-  mob 7/19/2012 #23297: Added grant select on APPS.BOM_OPERATIONAL_ROUTINGS_V.
-  lgh - 3/9/2012 - 23059: Added grants for inserting ASL
-  lgh - 2/24/2012 - 22542: Grant on WIP_PERIOD_BALANCES
-  jpc - 2/10/2012 Added missing ORG_ORGANIZATION_DEFINITIONS grant.
-  jpc - 2/8/2012 - 23188 Added grants per RDN.
-  lgh - 1/6/2012 -21655: New grants for ASL
-  jpc 12/19/2011 #22684: grant select on WIP.WIP_OPERATIONS
-  mob 10/25/2011 #22215: grant select on APPS.BOM* and WIP.WIP_REQUIREMENT_OPERATIONS tables.
-  jpc 9/19/11 #22204 grant select on INV.MTL_ITEM_REVISIONS_B.
-  lgh - 6/7/2011 - 20179: new grants for PO_LINE_ITEM text
-
+	Grant necessary privs to TIPQA user account on the Oracle MRP system
 */
 
 spool TIPQA_GRANT.log
