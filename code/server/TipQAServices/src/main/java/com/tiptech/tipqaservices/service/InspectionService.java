@@ -288,12 +288,14 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
 import static java.util.Objects.nonNull;
+import static java.util.stream.Collectors.toMap;
 
 //import com.tiptech.tipqaservices.dto.GetIpCriteriaAuditTrailResponseDTO;
 
@@ -1240,6 +1242,17 @@ public class InspectionService {
             inspectionUtilService.updateWOAndWOOperationStepRecords( ipRec.getWorkOrder(), ipRec.getBusinessUnit(), null, ipRec.getOperationCode(), ( ( ipRec.getStepOrder() != null ) ? Math.toIntExact( ipRec.getStepOrder() ) : 0 ), ( ( ipRec.getStepOrderSub() != null ) ? Math.toIntExact( ipRec.getStepOrderSub() ) : 0 ), true, inspectQty, scrapQty, userInfo.getLoginId(), now );
             
         }
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit( ipRec.getBusinessUnit() );
+        if ( "T".equals( gBusinessUnit.getActivateOutboundIpInspect() ) && ( "T".equals( gBusinessUnit.getIpCreateOutboundOnInsert() ) ) ) {
+            //inserting outbound record
+            InspectionResponseDTO inspectionResponseDTO = new InspectionResponseDTO();
+            BeanUtils.copyProperties( inspectionResponseDTO, ipRec );
+            inspectionResponseDTO.setOrderNum( ipRec.getWorkOrder() );
+            inspectionResponseDTO.setOperation( ipRec.getOperationCode() );
+            inspectionResponseDTO.setSubStepOrder( ipRec.getStepOrderSub() );
+            inspectionResponseDTO.setSerialList(response.getSerialList());
+            saveGHostTrans( inspectionResponseDTO, ipRec.getIpsn(), ipRec.getHostOrderNumber(), null );
+        }
 
         if (!isNull(req.getIpSkipLotRecord())) {
             skipIpRecord(req.getIpSkipLotRecord(), response);
@@ -2089,7 +2102,7 @@ public class InspectionService {
         return c;
     }
     
-    private void saveGHostTrans ( InspectionResponseDTO inspectionResponseDTO, long ipsn, String hostOrderNumber, Date dateCompleted ) throws IllegalAccessException, InvocationTargetException, Exception {
+    private void saveGHostTrans ( InspectionResponseDTO inspectionResponseDTO, long ipsn, String hostOrderNumber, Date dateCompleted) throws IllegalAccessException, InvocationTargetException, Exception {
         if ( isNull( inspectionResponseDTO ) ) {
             throw new IllegalArgumentException( DebugUtility.objToString( inspectionResponseDTO, InspectionResponseDTO.class ) );
         }
@@ -2108,6 +2121,7 @@ public class InspectionService {
         logger.log( Level.DEBUG, "set gHostTrans data" );
         gHostTrans.setTranstat( "R" );
         gHostTrans.setModuleCode( "IP" );
+        gHostTrans.setHostOrderNumber(hostOrderNumber);
         gHostTrans.setQaOrderNumber( inspectionResponseDTO.getOrderNum() );
         gHostTrans.setOperationCode( inspectionResponseDTO.getOperation() );
         gHostTrans.setStepOrderSub( inspectionResponseDTO.getSubStepOrder() );
@@ -2151,6 +2165,70 @@ public class InspectionService {
         }
     }
     
+
+    private void saveGHostTables (BigDecimal ipRecordQtyAccepted, BigDecimal ipRecordQtyMrb, BigDecimal ipRecordQtyScrap, BigDecimal ipRecordQtyRejected, InspectionResponseDTO inspectionResponseDTO, long ipsn, String hostOrderNumber, Date dateCompleted ) throws IllegalAccessException, InvocationTargetException, Exception {
+        if ( isNull( inspectionResponseDTO ) ) {
+            throw new IllegalArgumentException( DebugUtility.objToString( inspectionResponseDTO, InspectionResponseDTO.class ) );
+        }
+        if (isNullorEmpty(inspectionResponseDTO.getOrderNum())) {
+            return;
+        }
+        GHostTrans gHostTrans = null;
+        gHostTrans = new GHostTrans();
+        BeanUtils.copyProperties( gHostTrans, inspectionResponseDTO );
+        if (isNullorEmpty(gHostTrans.getHostOrganization()) && !isNullorEmpty(inspectionResponseDTO.getWorkOrder())) {
+            GWorkOrders gWorkOrders = workOrderDAO.getGWorkOrder(inspectionResponseDTO.getWorkOrder(), inspectionResponseDTO.getBusinessUnit());
+            if (gWorkOrders != null && !isNullorEmpty(gWorkOrders.getHostOrganization())) {
+                gHostTrans.setHostOrganization(gWorkOrders.getHostOrganization());
+            }
+        }
+        logger.log( Level.DEBUG, "set gHostTrans data" );
+        gHostTrans.setTranstat( "R" );
+        gHostTrans.setModuleCode( "IP" );
+        gHostTrans.setHostOrderNumber(hostOrderNumber);
+        gHostTrans.setQaOrderNumber( inspectionResponseDTO.getOrderNum() );
+        gHostTrans.setOperationCode( inspectionResponseDTO.getOperation() );
+        gHostTrans.setStepOrderSub( inspectionResponseDTO.getSubStepOrder() );
+        gHostTrans.setPersonnelId(userDAO.getPersonnelId(userInfo.getLoginId()));
+        gHostTrans.setOpControlInspection( "T" );
+        gHostTrans.setOpControlManufacturing( "F" );
+        gHostTrans.setOpControlOsp( "F" );
+        gHostTrans.setQtyAccepted(ipRecordQtyAccepted);
+        gHostTrans.setQtyMrb(ipRecordQtyMrb);
+        gHostTrans.setQtyRejected(ipRecordQtyRejected);
+        gHostTrans.setQtyScrap(ipRecordQtyScrap);
+        gHostTrans.setInspId( ipsn );
+        gHostTrans.setDateModified( dateUtils.getCurrentSQLDate() );
+        if ( "C".equals( inspectionResponseDTO.getInspStatus() ) ) {
+            gHostTrans.setDateCompleted( dateCompleted );
+        }
+        gHostTrans.setInspBy( inspectionResponseDTO.getInspBy() );
+        logger.log( Level.DEBUG, "save gHostTrans data" );
+        long gHostTransPk = inspectionDAO.saveGHostTrans( gHostTrans );
+
+        for ( SerialDTO serialDTO : inspectionResponseDTO.getSerialList() ) {
+            GHostTransDisp gHostTransDisp = null;
+            //gHostTransDisp = inspectionDAO.getGHostTransDisp(gHostTrans.getBusinessUnit(), gHostTrans.getTransId(), serialDTO.getSerialNum());
+            //if (gHostTransDisp == null) {
+            gHostTransDisp = new GHostTransDisp();
+            //}
+            logger.log( Level.DEBUG, "set gHostTransDisp data" );
+            gHostTransDisp.setTranstat( "R" );
+            gHostTransDisp.setModuleCode( "IP" );
+            gHostTransDisp.setinspId( ipsn );
+            gHostTransDisp.setDisposition( serialDTO.getMrpStatus() );
+            gHostTransDisp.setQuantity( new BigDecimal( 1L ) );
+            gHostTransDisp.setBusinessUnit( inspectionResponseDTO.getBusinessUnit() );
+            gHostTransDisp.setQaOrderNumber( inspectionResponseDTO.getOrderNum() );
+            gHostTransDisp.setSerialNum( serialDTO.getSerialNum() );
+            gHostTransDisp.setHostOrderNumber( hostOrderNumber );
+            gHostTransDisp.setdateModified( dateUtils.getCurrentSQLDate() );
+            gHostTransDisp.setgHostTransPk( gHostTransPk );
+            logger.log( Level.DEBUG, "save gHostTransDisp data" );
+            inspectionDAO.saveGHostTransDisp( gHostTransDisp );
+        }
+    }
+
     private Map getInitialCriteria ( Long critSn, String businessUnit, Long critRev, String reqCritApprovalIpSetupFlag ) {
         Map resultMap = new HashMap();
         boolean reqCritApproval = ( "T".equals( reqCritApprovalIpSetupFlag ) );
@@ -3139,7 +3217,8 @@ public class InspectionService {
         Date currentDBDate = dateUtils.getCurrentDBDate();
         
         IpRecord ipRecord = inspectionDAO.getIpRecord(req.getBusinessUnit(), req.getIpsn() );
-        
+        IpRecord origIpRecord = ipRecord.clone();
+
         IpType ipType = inspectionDAO.getIpType( ipRecord.getTypeCode(), ipRecord.getTypeRev(), ipRecord.getBusinessUnit() );
         IpSetup ipSetup = inspectionDAO.getIpSetup( ipRecord.getBusinessUnit() );
         
@@ -3313,6 +3392,9 @@ public class InspectionService {
             }
             
             logger.log( Level.DEBUG, "saveInspectionRow UpdateIpTransact" );
+            List<String> buList = new ArrayList<String>();
+            buList.add(ipRecord.getBusinessUnit());
+            List<IpTransact> oldIpTransactList = inspectionDAO.getIpTransactionData(buList, ipRecord.getIpsn());
             if ( isSerializedInspection ) {
                 for ( SerialNumberSaveDTO serialNumberSaveDTO : req.getSerialNumbers() ) {
                     IpTransact ipTransact = transactionDAO.getIpTransact(req.getBusinessUnit(), serialNumberSaveDTO.getIpTransactSn() );
@@ -3321,7 +3403,7 @@ public class InspectionService {
                         BeanUtils.copyProperties( ipTransact, ipRecord );
                     }
                     String[] propertiesToIgnore = PropertyHelper.getNullPropertyNames(serialNumberSaveDTO);
-                    propertiesToIgnore =  (String[]) ArrayUtils.addAll(PropertyHelper.getNullPropertyNames(serialNumberSaveDTO), new String[]{"mrpStatus"});
+                    propertiesToIgnore =  (String[]) ArrayUtils.addAll(PropertyHelper.getNullPropertyNames(serialNumberSaveDTO), new String[]{"mrpStatus", "ipTransactPk"});
                     copyProperties(serialNumberSaveDTO, ipTransact, propertiesToIgnore);
                     ipTransact.setDateTransact( currentDBDate );
 
@@ -3395,7 +3477,7 @@ public class InspectionService {
             if ( req.isIsCompleting() ) {
                 logger.log( Level.DEBUG, "saveInspectionRow gBusinessUnit ActivateOutboundIpInspect=" + gBusinessUnit.getActivateOutboundIpInspect() + " getIpCreateOutboundOnComplete=" + gBusinessUnit.getIpCreateOutboundOnComplete() );
                 if ( "T".equals( gBusinessUnit.getActivateOutboundIpInspect() ) && ( "T".equals( gBusinessUnit.getIpCreateOutboundOnComplete() ) ) ) {
-                    saveGHostTrans(req, ipRecord );
+                    saveGHostTransData(req, ipRecord, oldIpTransactList, origIpRecord);
                 }
                 //Call ToolUsage service to record tool usage on this completed Inspection.
                 RecordToolUsageRequestDTO reqtool = new RecordToolUsageRequestDTO();
@@ -3429,7 +3511,7 @@ public class InspectionService {
                         || ipInspectionQuantityDelta.getQtyMrbChange().compareTo( BigDecimal.ZERO ) != 0
                         || ipInspectionQuantityDelta.getQtyRejectedChange().compareTo( BigDecimal.ZERO ) != 0 ) ) {
                     //Only create G_HOST_TRANS record if a dispostion has changed. 
-                    saveGHostTrans(req, ipRecord );
+                    saveGHostTransData(req, ipRecord, oldIpTransactList, origIpRecord);
                 }
             }
         }
@@ -3636,14 +3718,13 @@ public class InspectionService {
     }
 
     // TODO: rjh - this should be refactored to reuse the other 'saveGhostTrans'. 
-    public void saveGHostTrans ( SaveInspectionRowRequestDTO saveInspectionRowRequestDTO, IpRecord ipRecord ) throws IllegalAccessException, InvocationTargetException, Exception {
+    public void saveGHostTransData ( SaveInspectionRowRequestDTO saveInspectionRowRequestDTO, IpRecord ipRecord, List<IpTransact> oldIpTransactList, IpRecord oldRecord ) throws IllegalAccessException, InvocationTargetException, Exception {
         if ( isNull( saveInspectionRowRequestDTO ) ) {
             throw new IllegalArgumentException( DebugUtility.objToString( saveInspectionRowRequestDTO, SaveInspectionRowRequestDTO.class ) );
         }
         if ( isNull( ipRecord ) ) {
             throw new IllegalArgumentException( DebugUtility.objToString( ipRecord, IpRecord.class ) );
         }
-        
         logger.log( Level.DEBUG, "saveGHostTrans" );
         InspectionResponseDTO inspectionResponseDTO = new InspectionResponseDTO();
         BeanUtils.copyProperties( inspectionResponseDTO, saveInspectionRowRequestDTO );
@@ -3653,18 +3734,136 @@ public class InspectionService {
         inspectionResponseDTO.setSubStepOrder( ipRecord.getStepOrderSub() );
         List<SerialDTO> snList = new ArrayList();
         SerialDTO sn;
+        List<IpTransact> ipTransactsList = new ArrayList<>();
+        IpTransact iptrans;
         logger.log( Level.DEBUG, "saveGHostTrans getSerialNumbers" );
-        for ( SerialNumberSaveDTO serialDTO : saveInspectionRowRequestDTO.getSerialNumbers() ) {
+
+
+        if (oldIpTransactList != null || !oldIpTransactList.isEmpty()) {
+            // Non traceable
+            BigDecimal ipRecordQtyAccepted = !isNull(ipRecord.getQtyAccepted()) ? ipRecord.getQtyAccepted() : BigDecimal.ZERO;
+            BigDecimal ipRecordQtyRejected = !isNull(ipRecord.getQtyRejected()) ? ipRecord.getQtyRejected() : BigDecimal.ZERO;
+            BigDecimal ipRecordQtyMrb = !isNull(ipRecord.getQtyMrb()) ? ipRecord.getQtyMrb() : BigDecimal.ZERO;
+            BigDecimal ipRecordQtyScrap = !isNull(ipRecord.getQtyScrap()) ? ipRecord.getQtyScrap() : BigDecimal.ZERO;
+
+            //send the difference only
+            if (!isNull(oldRecord.getQtyMrb())) {
+                ipRecordQtyMrb = ipRecordQtyMrb.subtract(oldRecord.getQtyMrb());
+            }
+            if (!isNull(oldRecord.getQtyAccepted())) {
+                ipRecordQtyAccepted = ipRecordQtyAccepted.subtract(oldRecord.getQtyAccepted());
+            }
+            if (!isNull(oldRecord.getQtyRejected())) {
+                ipRecordQtyRejected = ipRecordQtyRejected.subtract(oldRecord.getQtyRejected());
+            }
+            if (!isNull(oldRecord.getQtyScrap())) {
+                ipRecordQtyScrap = ipRecordQtyScrap.subtract(oldRecord.getQtyScrap());
+            }
+
+            //INSERTING IN GHOST_TRANS FOR NON_TRACEABLE RECORD
+            if (!"T".equals(ipRecord.getIsSerialized()) && !"T".equals(ipRecord.getIsLotControlled())) {
+                //Insert each disposition into seperate row of G_HOST_TRANS
+                if (ipRecordQtyMrb.compareTo(BigDecimal.ZERO) != 0) {
+                    saveGHostTables(BigDecimal.ZERO, ipRecordQtyMrb, BigDecimal.ZERO, BigDecimal.ZERO, inspectionResponseDTO, ipRecord.getIpsn(), ipRecord.getHostOrderNumber(), ipRecord.getDateCompleted());
+                }
+
+                if (ipRecordQtyAccepted.compareTo(BigDecimal.ZERO) != 0) {
+                    saveGHostTables(ipRecordQtyAccepted, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, inspectionResponseDTO, ipRecord.getIpsn(), ipRecord.getHostOrderNumber(), ipRecord.getDateCompleted());
+                }
+
+                if (ipRecordQtyRejected.compareTo(BigDecimal.ZERO) != 0) {
+                    saveGHostTables(BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, ipRecordQtyRejected, inspectionResponseDTO, ipRecord.getIpsn(), ipRecord.getHostOrderNumber(), ipRecord.getDateCompleted());
+                }
+
+                if (ipRecordQtyScrap.compareTo(BigDecimal.ZERO) != 0) {
+                    saveGHostTables(BigDecimal.ZERO, BigDecimal.ZERO,ipRecordQtyScrap, BigDecimal.ZERO, inspectionResponseDTO, ipRecord.getIpsn(), ipRecord.getHostOrderNumber(), ipRecord.getDateCompleted());
+                }
+            }
+//        saveGHostTrans( inspectionResponseDTO, ipRecord.getIpsn(), ipRecord.getHostOrderNumber(), ipRecord.getDateCompleted() )
+        } else {
+            //Handle LOT, SERIAL, etc...
+            for (SerialNumberSaveDTO serialDTO : saveInspectionRowRequestDTO.getSerialNumbers()) {
             sn = new SerialDTO();
-            sn.setSerialNum( serialDTO.getSerialNum() );
-            sn.setMrpStatus( serialDTO.getMrpStatus() );
-            sn.setIpTransactSn( serialDTO.getIpTransactSn() );
-            snList.add( sn );
+                sn.setSerialNum(serialDTO.getSerialNum());
+                sn.setMrpStatus(serialDTO.getMrpStatus());
+                sn.setIpTransactSn(serialDTO.getIpTransactSn());
+                snList.add(sn);
+
+                iptrans = new IpTransact();
+                iptrans.setSerialNum(serialDTO.getSerialNum());
+                iptrans.setIpTransactPk(serialDTO.getIpTransactPk());
+                iptrans.setMrpStatus(serialDTO.getMrpStatus());
+                iptrans.setIpTransactSn(serialDTO.getIpTransactSn());
+                iptrans.setQuantity(serialDTO.getQuantity());
+                ipTransactsList.add(iptrans);
         }
-        inspectionResponseDTO.setSerialList( snList );
+            inspectionResponseDTO.setSerialList(snList);
         
-        logger.log( Level.DEBUG, "callsaveGHostTrans" );
-        saveGHostTrans( inspectionResponseDTO, ipRecord.getIpsn(), ipRecord.getHostOrderNumber(), ipRecord.getDateCompleted() );
+            logger.log(Level.DEBUG, "callsaveGHostTrans");
+            Map<String, Map<String, BigDecimal>> hostOrderNumberToQtyMap = mergeIpTransactQuantityByHostOrderNumber(ipTransactsList, oldIpTransactList, ipRecord.getHostOrderNumber());
+            for (String hostOrderNumber : hostOrderNumberToQtyMap.keySet()) {
+                Map<String, BigDecimal> dispositionToQtyMap = hostOrderNumberToQtyMap.get(hostOrderNumber);
+                for (String disposition : dispositionToQtyMap.keySet()) {
+                    BigDecimal qty = dispositionToQtyMap.get(disposition);
+                    //Insert MRB qty first so if there is any negative qty, then we meed to insert qty decrement before inserting qty to increment
+                    if ("N".equals(disposition)) {
+                        saveGHostTables(BigDecimal.ZERO, qty, BigDecimal.ZERO, BigDecimal.ZERO, inspectionResponseDTO, ipRecord.getIpsn(), ipRecord.getHostOrderNumber(), ipRecord.getDateCompleted());
+    }
+                }
+                for (String disposition : dispositionToQtyMap.keySet()) {
+                    BigDecimal qty = dispositionToQtyMap.get(disposition);
+                    switch (disposition) {
+                        case "A":
+                            saveGHostTables(qty, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, inspectionResponseDTO, ipRecord.getIpsn(), ipRecord.getHostOrderNumber(), ipRecord.getDateCompleted());
+                            break;
+                        case "S":
+                            saveGHostTables(BigDecimal.ZERO, BigDecimal.ZERO, qty, BigDecimal.ZERO, inspectionResponseDTO, ipRecord.getIpsn(), ipRecord.getHostOrderNumber(), ipRecord.getDateCompleted());
+                            break;
+                        case "R":
+                            saveGHostTables(BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, qty, inspectionResponseDTO, ipRecord.getIpsn(), ipRecord.getHostOrderNumber(), ipRecord.getDateCompleted());
+                            break;
+                        default:
+                            break;
+                    }
+                }
+            }
+        }
+    }
+
+    private Map< String, Map<String, BigDecimal>> mergeIpTransactQuantityByHostOrderNumber(List<IpTransact> transactList, List<IpTransact> olIpTransactList, String hostOrderNumber) {
+        Map<String, Map<String, BigDecimal>> hostOrderNumberToDispositionMap = new HashMap<>();
+        Map<Long, IpTransact> olRiTransactByPk = olIpTransactList.stream().collect(toMap(IpTransact::getIpTransactPk, Function.identity()));
+        for (IpTransact ipTransact : transactList) {
+            BigDecimal qtySn = !isNull(ipTransact.getQuantity()) ? ipTransact.getQuantity() : BigDecimal.ZERO;
+                String newDisposition = !isNullorEmpty(ipTransact.getMrpStatus()) ? ipTransact.getMrpStatus() : "";
+                String oldDisposition = null;
+                if (olRiTransactByPk.get(ipTransact.getIpTransactPk()) != null) {
+                    oldDisposition = olRiTransactByPk.get(ipTransact.getIpTransactPk()).getMrpStatus();
+                    oldDisposition = !isNullorEmpty(oldDisposition) ? oldDisposition : "";
+                }
+
+                if ((!isNullorEmpty(newDisposition) && !newDisposition.equals(oldDisposition))) {
+                    oldDisposition = isNullorEmpty(oldDisposition) ? "N" : oldDisposition;
+                    BigDecimal qtyToDecrement = qtySn.negate();
+                    addToQtyMap(hostOrderNumberToDispositionMap, oldDisposition, qtyToDecrement, hostOrderNumber);
+                    addToQtyMap(hostOrderNumberToDispositionMap, ipTransact.getMrpStatus(), qtySn, hostOrderNumber);
+            }
+        }
+        return hostOrderNumberToDispositionMap;
+    }
+
+    private void addToQtyMap(Map<String, Map<String, BigDecimal>> ipTransactQtyMap, String mrpStatus, BigDecimal qty, String hostOrderNumber) {
+        if(!ipTransactQtyMap.containsKey(hostOrderNumber)) {
+            Map<String, BigDecimal> dispositionToQty = new HashMap<>();
+            ipTransactQtyMap.put(hostOrderNumber, dispositionToQty);
+        }
+        Map<String, BigDecimal> dispositionToQty = ipTransactQtyMap.get(hostOrderNumber);
+        BigDecimal existingQuantity = BigDecimal.ZERO;
+        if(dispositionToQty.containsKey(mrpStatus)) {
+            existingQuantity = dispositionToQty.get(mrpStatus);
+        }
+        qty = existingQuantity.add(qty);
+        dispositionToQty.put(mrpStatus, qty);
     }
 
     @Transactional
@@ -3887,6 +4086,8 @@ public class InspectionService {
             if (operation != null) {
                 snProcRequestDTO.setOpControlInspection(operation.getOpControlInspection() != null ? operation.getOpControlInspection() : null);
             }
+        }
+
         }
 
 // TODO: rjw - scenerio not valid at this time for GE iFrame project, eventually
@@ -6761,7 +6962,9 @@ public class InspectionService {
                     ipTransact = new IpTransact();
                     BeanUtils.copyProperties( ipTransact, ipRecord );
                 }
-                copyProperties(serialNumberSaveDTO, ipTransact, PropertyHelper.getNullPropertyNames(serialNumberSaveDTO));
+                String[] propertiesToIgnore = PropertyHelper.getNullPropertyNames(serialNumberSaveDTO);
+                propertiesToIgnore =  (String[]) ArrayUtils.addAll(PropertyHelper.getNullPropertyNames(serialNumberSaveDTO), new String[]{"ipTransactPk"});
+                copyProperties(serialNumberSaveDTO, ipTransact, propertiesToIgnore);
                 ipTransact.setDateTransact( curDate );
                 ipTransact.setWhoResp(createdIp.getInspBy() );
                 ipTransact.setUidConfirmed( !isNullorEmpty(serialNumberSaveDTO.getUidConfirmed()) ? serialNumberSaveDTO.getUidConfirmed() : "F");

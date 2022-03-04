@@ -1,4 +1,4 @@
-// LINT_TAG C9B5B112620F5B84CCDBA724D713AE9394200AE6CC87998D44552F88D719343
+// LINT_TAG E1CFA7A2463FF55E1203B9969F44B3DDB5084DD66EEDAF57723E07762672B267
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -7678,6 +7678,7 @@ public class NonconformanceService {
                     temp.setHeatCode(serial.getHeatCode());
                     temp.setQuantity(serial.getQuantity());
                     temp.setIpTransactSn(ipSerial.getIpTransactSn());
+                    temp.setIpTransactPk(ipSerial.getIpTransactPk());
                     serialList.add(temp);
                 }
             }
@@ -7685,7 +7686,7 @@ public class NonconformanceService {
             if (!exists) {
                     SerialNumberSaveDTO temp = new SerialNumberSaveDTO(ipSerial.getSerialNum(),
                             ipSerial.getMrpStatus(), ipSerial.getIpTransactSn(), ipSerial.getLotCode(),
-                            ipSerial.getHeatCode(), ipSerial.getDateCode());
+                        ipSerial.getHeatCode(), ipSerial.getDateCode(), ipSerial.getIpTransactPk());
                     serialList.add(temp);
                 }
             }

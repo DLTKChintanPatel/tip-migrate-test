@@ -1,4 +1,4 @@
-// LINT_TAG E85E05FB1E71E43702B2B6056C421C86A29DBFDDFA33DDE6B08C65C5612CC329
+// LINT_TAG A13E690F1C08A4BA397837DCEEB15B060B87475E825E3AA56958885B7C1CFE4D
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -437,6 +437,7 @@ public class NonconformanceClosureService {
         //Lock the record:
         recordLockingService.lockRecord(nonconformToUpdate.getModLinkSn(), "IP", loginId, businessUnit, false);
         IpRecord ipInspection = inspectionDAO.getIpRecord(businessUnit, nonconformToUpdate.getModLinkSn());
+        IpRecord origIpInspection = ipInspection.clone();
         //mwi 6/9/2015 #31965 - If the inspection is not already completed, check to see if we can complete it
         if(!"C".equals(ipInspection.getInspStatus())){
             BigDecimal openNcCount = nonconformanceClosureDAO.getOpenCriteriaCount(nonconformToUpdate.getModLinkSn(), businessUnit, ipTypeParameters[3]);
@@ -565,6 +566,9 @@ public class NonconformanceClosureService {
         if(canCloseIP){
             SaveInspectionRowRequestDTO inspectionRow = new SaveInspectionRowRequestDTO();
             List<IpTransact> ipTransacts = inspectionDAO.getIpTransactsByMRP(ipInspection.getIpsn(), ipInspection.getBusinessUnit(), "");
+            List<String> buList = new ArrayList<String>();
+            buList.add(ipInspection.getBusinessUnit());
+            List<IpTransact> oldIpTransactList = inspectionDAO.getIpTransactionData(buList, ipInspection.getIpsn());
             List<SerialNumberSaveDTO> snList = new ArrayList();
             for (IpTransact ipTransact: ipTransacts) {
                 SerialNumberSaveDTO serialNumberDto = new SerialNumberSaveDTO();
@@ -587,7 +591,7 @@ public class NonconformanceClosureService {
             inspectionRow.setInspBy(ipInspection.getInspBy());
             inspectionRow.setSerialNumbers(snList);
 
-            inspectionService.saveGHostTrans(inspectionRow, ipInspection);
+            inspectionService.saveGHostTransData(inspectionRow, ipInspection, oldIpTransactList, origIpInspection);
 
             //Call ToolUsage service to record tool usage on this completed Inspection.
             RecordToolUsageRequestDTO req = new RecordToolUsageRequestDTO();
