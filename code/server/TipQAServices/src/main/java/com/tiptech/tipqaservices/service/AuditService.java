@@ -1,4 +1,4 @@
-// LINT_TAG 50C46C4BFDE38DBCC52ED0F243AC0A7653ED3FB1982F33E869AFFA3D40D9DBA0
+// LINT_TAG D9C9656E8A32CB8A6CC01BF795248DA8480D4EFF1E0A02D9037F756AE584C14B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3617,7 +3617,15 @@ public class AuditService {
     public AmTypeFindFormResponseDTO amTypeFindForm(AmTypeFindFormRequestDTO req){
         AmTypeFindFormResponseDTO response = new AmTypeFindFormResponseDTO();
         List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
-        response.setAuditTypeList(auditDAO.getAmType(req.getAuditTypeCode(), req.getTypeDesc(), businessUnitList));
+        List<String> editAllowedTypeList = null;
+        if(utilService.isSupplierRestricted()) {
+            editAllowedTypeList = utilService.getViewAllowedTypeList("AMTypesEdit");
+            if(isNull(editAllowedTypeList) || editAllowedTypeList.isEmpty()) {
+                response.setAuditTypeList(new ArrayList<>());
+                return response;
+            }
+        }
+        response.setAuditTypeList(auditDAO.getAmType(req.getAuditTypeCode(), req.getTypeDesc(), businessUnitList, editAllowedTypeList));
         return response;
     }
     
@@ -3814,9 +3822,19 @@ public class AuditService {
         AmEscalationListResponseDTO response = new AmEscalationListResponseDTO();
         
         GSetup gSetup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+
+        List<String> editAllowedTypeList = null;
+        if(utilService.isSupplierRestricted()) {
+            editAllowedTypeList = utilService.getViewAllowedTypeList("AMTypesEdit");
+            if(isNull(editAllowedTypeList) || editAllowedTypeList.isEmpty()) {
+                response.setMaxExceeded(false);
+                response.setEscRecords(new ArrayList<>());
+                return response;
+            }
+        }
         
         List<AmEscalationDTO> result = auditDAO.getEscalationList(req.getBusinessUnit(), req.getAuditType(), req.getAmsn(),
-                req.getFromDate(), req.getToDate(), req.getSupplierSiteCodeMap());
+                req.getFromDate(), req.getToDate(), req.getSupplierSiteCodeMap(), editAllowedTypeList);
         
         int max = (int)gSetup.getMaxRecordCount();
         if(max > 0 && result.size() > max) {

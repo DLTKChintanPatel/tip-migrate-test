@@ -1,4 +1,4 @@
-// LINT_TAG B4F4680F596D8512465654184C6FC88E2B813C59324EF0D3C9D2A87C892DA1E6
+// LINT_TAG B48726B12262DFFF9B96BC2F871E50D5930EE2D039EBCFE92CDC3AF83D05E9F3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2157,7 +2157,7 @@ public class DMDocumentDAO extends BaseDAO {
         return dmTypeList;
     }
     
-    public List<DmType> getDmTypeList(String dmTypeCode, String typeDesc, List<String> businessUnitList) {
+    public List<DmType> getDmTypeList(String dmTypeCode, String typeDesc, List<String> businessUnitList, List<String> editAllowedTypes) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<DmType> criteria = builder.createQuery(DmType.class);
@@ -2180,6 +2180,10 @@ public class DMDocumentDAO extends BaseDAO {
             } else {
                 predicates.add(builder.equal(root.get("typeDesc"), typeDesc));
             }
+        }
+
+        if(!isNull(editAllowedTypes) && !editAllowedTypes.isEmpty()) {
+            predicates.add(builder.in(root.get("dmTypeCode")).value(editAllowedTypes));
         }
 
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
@@ -2268,7 +2272,7 @@ public class DMDocumentDAO extends BaseDAO {
     
     public List<DmDocument> getDmEscalationList(Map<String, Set<String>> supplierSiteCodeMap,String dmTypeCode, Long dmsn,
                                                 Date nextEscDateFrom, Date nextEscDateTo, List<String> selectedStatus,
-                                                List<String> businessUnitList, String loginId, String businessUnit) {
+                                                List<String> businessUnitList, String loginId, String businessUnit, List<String> viewAllowedTypeList) {
         StringBuilder sql = new StringBuilder(3000);
         sql.append(" SELECT DM_DOCUMENT.DM_DOCUMENT_PK,  \n");
         sql.append(" DM_DOCUMENT.DMSN,  \n");
@@ -2367,6 +2371,10 @@ public class DMDocumentDAO extends BaseDAO {
             }
         }
 
+        if(!isNull(viewAllowedTypeList)) {
+            sql.append(" AND DM_DOCUMENT.DM_TYPE_CODE IN (:viewAllowedTypeList) \n");
+        }
+
         if (dmsn != null) {
             sql.append(" AND DM_DOCUMENT.DMSN = :dmsn \n");
         }
@@ -2401,6 +2409,10 @@ public class DMDocumentDAO extends BaseDAO {
 
         if (!StringHelper.isNullorEmpty(dmTypeCode)) {
             query.setParameter("dmTypeCode", dmTypeCode);
+        }
+
+        if(!isNull(viewAllowedTypeList)) {
+            query.setParameterList("viewAllowedTypeList", viewAllowedTypeList);
         }
 
         if (dmsn != null) {

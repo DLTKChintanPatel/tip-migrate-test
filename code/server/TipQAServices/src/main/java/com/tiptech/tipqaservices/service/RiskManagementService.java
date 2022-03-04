@@ -1,4 +1,4 @@
-// LINT_TAG 8342392374A0B112F1625555269D7E8657F77BC28A69F29702F9C72A37AA7BD3
+// LINT_TAG E2AC109D4288D5831B7FC6C48F674F99FFE46228332D015EC2287D6A20A80C5
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -855,8 +855,16 @@ public class RiskManagementService extends BaseDAO {
     public RskListForEscResponseDTO getRskListForEscRsk(RskListEscalationRequestDTO request) {
         RskListForEscResponseDTO response = new RskListForEscResponseDTO();
         List<String> buList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+        List<String> editAllowedTypeList = null;
+        if(utilService.isSupplierRestricted()) {
+            editAllowedTypeList = utilService.getViewAllowedTypeList("RSKTypesEdit");
+            if(isNull(editAllowedTypeList) || editAllowedTypeList.isEmpty()) {
+                response.setRskList(new ArrayList<>());
+                return response;
+            }
+        }
         if(request.getSelectedRSKType() == null || request.getSelectedRSKType().isEmpty()) {
-            List<RskType> types = rskEscalationDAO.getRskTypeListForBU(buList, null);
+            List<RskType> types = rskEscalationDAO.getRskTypeListForBU(buList, editAllowedTypeList);
             List<String> typeList = new ArrayList<>();
             for (RskType item : types) {
                 typeList.add(item.getType());
@@ -872,11 +880,15 @@ public class RiskManagementService extends BaseDAO {
     public RskTypeListResponseDTO getRskTypeListForEscRsk(BaseRequestDTO request) {
         RskTypeListResponseDTO responseDTO = new RskTypeListResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        List<String> viewAllowedTypeList = null;
+        List<String> editAllowedTypeList = null;
         if(utilService.isSupplierRestricted()){
-            viewAllowedTypeList = utilService.getViewAllowedTypeList("RSKTypesView");
+            editAllowedTypeList = utilService.getViewAllowedTypeList("RSKTypesEdit");
+            if(isNull(editAllowedTypeList) || editAllowedTypeList.isEmpty()) {
+                responseDTO.setRskTypeList(new ArrayList<>());
+                return responseDTO;
+            }
         }
-        responseDTO.setRskTypeList(rskEscalationDAO.getRskTypeListForBU(businessUnitList, viewAllowedTypeList));
+        responseDTO.setRskTypeList(rskEscalationDAO.getRskTypeListForBU(businessUnitList, editAllowedTypeList));
         return responseDTO;
     }
 
