@@ -1840,6 +1840,8 @@ class Enums {
         //IP/RI Charecteristic Management Criteria List
         this.CHAR_MANAGEMENT_CRIT_LIST_CONTAINER = "charManagementCritListContainer";
         this.CHAR_MANAGEMENT_CRIT_LIST_GENERIC_NAME = "charManagementCritListGenericName";
+        this.CHAR_MNG_PART_NUMBER_HEADER_GRID_CONTAINER = "charMngPartNumberHeaderGridContainer";
+        this.CHAR_MNG_PART_NUMBER_HEADER_TO_MAP_GRID_CONTAINER = "charMngPartNumberHeaderToMapGridContainer";
 
         //SM Qualitative Analysis audit grid
         this.SUPPLIER_MASTER_QUALITATIVE_AUDIT_GENERIC_NAME = 'smQualitativeAnalysisAuditGenericName';

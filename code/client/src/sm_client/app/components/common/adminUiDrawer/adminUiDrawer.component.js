@@ -21,7 +21,8 @@ let adminUiComponent = function() {
             'elementsArray':    "=",
             'lang':             "=",
             'isVisible':        "=",
-            'onHandleClicked':  "&"
+            'onHandleClicked':  "&",
+            'pagescope': "="
         },
         "bindToController": true
     };

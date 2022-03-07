@@ -1323,6 +1323,9 @@
 		</span>
 	</span>
 </span>
+
+<!-- embedded HTML5 editor end -->
+
 <div ng-if="vm.element.elementType == 'receiverInterface' && vm.element.isReadOnly && !vm.element.embeddedHtml" ng-show="vm.element.isVisible">
     <div class="row has-feedback">
         <div class="col-sm-12">
@@ -1379,4 +1382,22 @@
 		</div>
 	</div>
 </div>
-<!-- embedded HTML5 editor end -->
+<div ng-if="vm.element.elementType == 'tipgrid' && !vm.element.embeddedHtml" ng-show="vm.element.isVisible">
+	<div class="row">
+		<div class="col-sm-12">
+			<tipqa-ui-label element="vm.element" lang="vm.lang" parent-selector=".col-sm-12" class="tipui-label"></tipqa-ui-label><span ng-show="vm.element.isRequired" class="required">*</span>
+			<button class="btn pull-right" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="!vm.element.isDeleteEnabled || vm.element.isReadOnly" ng-click="vm.element.deleteClickEvent()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+			<button class="btn pull-right" ng-attr-title="{{vm.vari[0].NEW}}" style="margin-right: 5px;" ng-disabled="!vm.element.isAddEnabled || vm.element.isReadOnly" ng-click="vm.element.addClickEvent()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+		</div>
+		<div class="col-sm-12">
+			<tipgrid
+				gridcontainer="vm.element.gridContainer"
+				gridconfig="vm.element.gridConfig"
+				results="vm.element.dataSource[vm.element.bindValue]"
+				gridcanedit="!vm.element.isReadOnly"
+				lang="vm.lang"
+				pagescope="vm.pagescope">
+			</tipgrid>
+		</div>
+	</div>
+</div>

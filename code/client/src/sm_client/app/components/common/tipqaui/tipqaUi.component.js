@@ -17,7 +17,8 @@ let tipqaUiComponent = function(){
 		controllerAs: 'vm',
 		scope: {
             element :"=",
-			lang: "="
+						lang: "=",
+						pagescope: "="
         },
 		bindToController: true
 	};

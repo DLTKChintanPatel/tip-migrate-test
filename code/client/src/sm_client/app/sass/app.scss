@@ -1070,6 +1070,9 @@ a {
   border: 1px solid #DDD;
   box-shadow: 0 0 5px #DDD;
 }
+.characteristic_admin_panel .reorder-panel {
+  width: 350px !important;
+}  
 
 #tab_identification .reorder-panel .scroll-wrapper {
   position: relative;
@@ -1088,6 +1091,10 @@ a {
 #tab_identification .reorder-panel.close-panel {
   right: -260px;
   text-decoration: none;
+}
+
+.characteristic_admin_panel .reorder-panel.close-panel{
+  right: -370px !important;
 }
 
 #tab_identification .reorder-panel .open-ico {

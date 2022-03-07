@@ -38,6 +38,41 @@ class CharManagementFormViewService {
         }
     }
 
+    getPartNumberGridColumns(lang) {
+        let upperCased50Length = {
+            editorOptions: {
+                maxLength: 50,
+                elementAttr: {
+                    class: "uppercase"
+                }
+            },
+        };
+        return [
+            {
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "caption":   lang.PART_NUMBER,
+                ...upperCased50Length
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'partRevision',
+                "caption":   lang.PART_REVISION,
+                ...upperCased50Length
+            },
+        ]
+    }
+
+    getPartNumberHeaderToMapGridColumns(lang) {
+        return [
+            {
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "caption":   lang.PART_NUMBER,
+            },
+        ]
+    }
+
     getCritListGridColumns(lang) {
         let columns = [
             {
