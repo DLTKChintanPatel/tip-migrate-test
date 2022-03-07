@@ -1,4 +1,4 @@
-// LINT_TAG 54F12350CDAAD3FEDBFF7A275D2C4537155F2230000C76B1C1CBA863CF38E59F
+// LINT_TAG 16F7B4838EC8B35B0DAA95086A6318C65B4DBA6ED68AE1D54166A7233A2B13E4
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -56,25 +56,29 @@ public class GCharMngmntBubbles extends DomainBase {
     @Column(name = "CRIT_RECORD_LIST", columnDefinition = "CLOB", nullable = true)
     private Clob critRecordListClob;
     private long mappedFieldRelPk;
-    private String partNumRelList;
-    private Clob partNumRelListClob;
+    private String bubbleAdditionalProperties;
+    @JsonIgnore
+    @Lob
+    @Basic(fetch = FetchType.EAGER)
+    @Column(name = "BUBBLE_ADDITIONAL_PROPERTIES", columnDefinition = "CLOB", nullable = true)
+    private Clob bubbleAdditionalPropertiesClob;
 
-    public Clob getPartNumRelListClob() {
-        return partNumRelListClob;
+    public String getBubbleAdditionalProperties() {
+        return bubbleAdditionalProperties;
     }
 
-    public void setPartNumRelListClob(Clob partNumRelListClob) throws Exception {
-        this.partNumRelListClob = partNumRelListClob;
-        this.partNumRelList = StringHelper.clobToString(partNumRelListClob);
+    public void setBubbleAdditionalProperties(String bubbleAdditionalProperties) throws Exception {
+        this.bubbleAdditionalProperties = bubbleAdditionalProperties;
+        this.bubbleAdditionalPropertiesClob = StringHelper.stringToClob(bubbleAdditionalProperties);
     }
 
-    public String getPartNumRelList() {
-        return partNumRelList;
+    public Clob getBubbleAdditionalPropertiesClob() {
+        return bubbleAdditionalPropertiesClob;
     }
 
-    public void setPartNumRelList(String partNumRelList) throws Exception {
-        this.partNumRelList = partNumRelList;
-        this.partNumRelListClob = StringHelper.stringToClob(partNumRelList);
+    public void setBubbleAdditionalPropertiesClob(Clob bubbleAdditionalPropertiesClob) throws Exception {
+        this.bubbleAdditionalPropertiesClob = bubbleAdditionalPropertiesClob;
+        this.bubbleAdditionalProperties = StringHelper.clobToString(bubbleAdditionalPropertiesClob);
     }
 
     public long getMappedFieldRelPk() {

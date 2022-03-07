@@ -1,4 +1,4 @@
-// LINT_TAG BC1E4877361FC465B64E8861CC0CA8D1E1A3075D6D559A0DB6DD14B8CE38EBB0
+// LINT_TAG 31EF2D90156B21F7E4E490989849FAC25334F272ADD0C25CFAA32C98973A02EC
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -57,23 +57,29 @@ public class GCharMngmntBubblesHist extends DomainBase  {
     @Column(name = "CRIT_RECORD_LIST", columnDefinition = "CLOB", nullable = true)
     private Clob critRecordListClob;
     private long mappedFieldRelPk;
-    private String partNumRelList;
-    private Clob partNumRelListClob;
+    private String bubbleAdditionalProperties;
+    @JsonIgnore
+    @Lob
+    @Basic(fetch = FetchType.EAGER)
+    @Column(name = "BUBBLE_ADDITIONAL_PROPERTIES", columnDefinition = "CLOB", nullable = true)
+    private Clob bubbleAdditionalPropertiesClob;
 
-    public Clob getPartNumRelListClob() {
-        return partNumRelListClob;
+    public String getBubbleAdditionalProperties() {
+        return bubbleAdditionalProperties;
     }
 
-    public void setPartNumRelListClob(Clob partNumRelListClob) {
-        this.partNumRelListClob = partNumRelListClob;
+    public void setBubbleAdditionalProperties(String bubbleAdditionalProperties) throws Exception {
+        this.bubbleAdditionalProperties = bubbleAdditionalProperties;
+        this.bubbleAdditionalPropertiesClob = StringHelper.stringToClob(bubbleAdditionalProperties);
     }
 
-    public String getPartNumRelList() {
-        return partNumRelList;
+    public Clob getBubbleAdditionalPropertiesClob() {
+        return bubbleAdditionalPropertiesClob;
     }
 
-    public void setPartNumRelList(String partNumRelList) {
-        this.partNumRelList = partNumRelList;
+    public void setBubbleAdditionalPropertiesClob(Clob bubbleAdditionalPropertiesClob) throws Exception {
+        this.bubbleAdditionalPropertiesClob = bubbleAdditionalPropertiesClob;
+        this.bubbleAdditionalProperties = StringHelper.clobToString(bubbleAdditionalPropertiesClob);
     }
 
     public long getMappedFieldRelPk() {
