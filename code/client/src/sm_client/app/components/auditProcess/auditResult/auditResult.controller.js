@@ -1,4 +1,4 @@
-// LINT_TAG C6A37400CFB049159EFD9D1CB34A8BF81BFBA9E0FE149E788E7DEF426228787E
+// LINT_TAG 1DF253D40CE1946ED721A8E86BF08679D72DF63C4C3449BDE29639FA497ACA8D
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -1505,10 +1505,10 @@ class AuditResultController extends AuditProcessController {
                                 self.updateResultSection(self.domain.amRecord);
                                 self.applyMenuItemAccess();
                                 self.createFutureAmRecord(angular.copy(self.domain.amRecord),
-                                    angular.copy(data.amAuditToCommCodeTabDTO),
-                                    angular.copy(data.amAuditToPartNumTabDTO),
-                                    angular.copy(data.amAuditToPgrpTabDTO),
-                                    angular.copy(data.amAuditToProcTabDTO));
+                                    data.amAuditToCommCodeTabDTO ? angular.copy(data.amAuditToCommCodeTabDTO) : [],
+                                    data.amAuditToPartNumTabDTO ? angular.copy(data.amAuditToPartNumTabDTO) : [],
+                                    data.amAuditToPgrpTabDTO ? angular.copy(data.amAuditToPgrpTabDTO) : [],
+                                    data.amAuditToProcTabDTO ? angular.copy(data.amAuditToProcTabDTO) : []);
                                 self.unlockAudit();
                             });
                         }
