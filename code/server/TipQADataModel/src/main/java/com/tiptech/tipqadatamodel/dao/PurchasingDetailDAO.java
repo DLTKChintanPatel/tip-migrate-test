@@ -1,4 +1,4 @@
-// LINT_TAG E336541F0E92F6589E8586AE23E8513EE5D4BE6826AA0A3ADE3328C91F722680
+// LINT_TAG 81CA3E88A2D8D9399D658C9FAE8E9913A2969DCBA36087C1978DA067F92F2024
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -130,34 +130,7 @@ public class PurchasingDetailDAO extends BaseDAO {
         Map<String, Set<String>> supplierSiteCodeMap = request.getSupplierSiteCodeMap();
         List<String> supList = request.getSupplier();
         if(!isNull(supplierSiteCodeMap) && !supplierSiteCodeMap.isEmpty()){
-            Set<String> suppliers = supplierSiteCodeMap.keySet();
-            
-            if(suppliers.size() > 0){
-                sql.append(" and(");
-            }
-            int count = 0;
-            for(String supplier : supplierSiteCodeMap.keySet()){
-                StringBuilder siteCodes = new StringBuilder(2048);   
-                List<String> siteCodesList = new ArrayList<>();
-                siteCodesList.addAll(supplierSiteCodeMap.get(supplier));
-                for (int i=0; i<siteCodesList.size(); i++){
-                    if (i<siteCodesList.size()-1){
-                        siteCodes.append("'").append(siteCodesList.get(i)).append("', ");
-                    } else {
-                        siteCodes.append("'").append(siteCodesList.get(i)).append("'");
-                    }
-                }
-            
-                if(count > 0){
-                    sql.append(" OR ");
-                }
-
-                sql.append("(RI.SUPPLIER = '").append(supplier).append("' and RI.SITE_CODE IN (").append(siteCodes).append("))");
-                count++;
-            }
-            if(suppliers.size() > 0){
-                sql.append(") ");
-            }
+            sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "RI", "SUPPLIER", "SITE_CODE"));
         }
 
         if(!isNull(supList) && !supList.isEmpty() && !StringHelper.isNullorEmpty(supList.get(0))) {

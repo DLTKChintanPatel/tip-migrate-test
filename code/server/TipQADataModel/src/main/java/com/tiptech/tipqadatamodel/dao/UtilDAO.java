@@ -1,4 +1,4 @@
-// LINT_TAG 5A55246572E54F2E1027DE620B4463CCE02A1037E15BA3AA156183197C00F306
+// LINT_TAG C4818C1EA0AF32F1077F779D2ECD890A247278C5EB9B7661445E2BB517E8E57F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -26,6 +26,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+
+import static java.util.Objects.isNull;
 
 
 @Repository(value = "UtilDAO")
@@ -229,8 +231,13 @@ public class UtilDAO extends BaseDAO {
             if(hasMultipleSupplier){
                 sql.append(" OR ");
             }
-            sql.append(" (" + tableName + "." + supplierColName + " = '").
-                    append(supplier).append("' and " + tableName + "." + siteCodeColName + " IN ( ").append(siteCodes).append(" )) ");
+            if(!isNull(siteCodesList) && !siteCodesList.isEmpty()) {
+                sql.append(" (" + tableName + "." + supplierColName + " = '").
+                        append(supplier).append("' and " + tableName + "." + siteCodeColName + " IN ( ").append(siteCodes).append(" )) ");
+            } else {
+                sql.append(" (" + tableName + "." + supplierColName + " = '").
+                        append(supplier).append("' ) ");
+            }
             hasMultipleSupplier = true;
         }
         if(suppliers.size() > 0){
@@ -252,8 +259,8 @@ public class UtilDAO extends BaseDAO {
             List<String> siteCodesList = new ArrayList<>();
             siteCodesList.addAll(supplierSiteCodeMap.get(supplier));
             Predicate singleSupplierPredicate = criteriaBuilder.equal(root.get(supplierColName), supplier);
-            Predicate siteCodeListPredicate = criteriaBuilder.in(root.get(siteCodeColName)).value(siteCodesList);
-            Predicate andPredicateForSupplySite = criteriaBuilder.and(singleSupplierPredicate, siteCodeListPredicate);
+            Predicate siteCodeListPredicate = (!isNull(siteCodesList) && !siteCodesList.isEmpty()) ? criteriaBuilder.in(root.get(siteCodeColName)).value(siteCodesList) : null;
+            Predicate andPredicateForSupplySite = !isNull(siteCodeListPredicate) ? criteriaBuilder.and(singleSupplierPredicate, siteCodeListPredicate) : singleSupplierPredicate;
             if(hasMultipleSupplier) {
                 finalPredicate = criteriaBuilder.or(finalPredicate, andPredicateForSupplySite);
             } else {
