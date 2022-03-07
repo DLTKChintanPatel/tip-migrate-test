@@ -610,6 +610,9 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                     <text>${installdir}</text>
                     <value>TIPWEB</value>
                 </compareText>
+                <isFalse>
+                    <value>${preserveSettings}</value>
+                </isFalse>
             </ruleList>
         </setInstallerVariable>
         <setInstallerVariable>
@@ -3191,6 +3194,12 @@ Click "No" to continue for new installation.
                                 </fileExists>
                                 <fileExists>
                                     <path>${installDir}\apache-tomcat\</path>
+                                </fileExists>
+                                <fileExists>
+                                    <path>${pre_installdir}\apache-tomcat-9.0.44\</path>
+                                </fileExists>
+                                <fileExists>
+                                    <path>${pre_installdir}\apache-tomcat\</path>
                                 </fileExists>
                             </ruleList>
                         </ruleGroup>

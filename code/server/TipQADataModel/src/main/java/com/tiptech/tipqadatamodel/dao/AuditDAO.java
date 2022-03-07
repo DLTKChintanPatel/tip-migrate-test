@@ -1,4 +1,4 @@
-// LINT_TAG 88E050EB9B0E4A035A6C078C7294237300938F43C5A833DB00C997A67B142107
+// LINT_TAG C8808DB89BEBDBEFC302636515F162F82D7F05E8C0B4E899401E6C5E8E837531
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -337,7 +337,7 @@ public class AuditDAO extends BaseDAO{
         return amTypeRecord; 
     }
     
-    public List<AmType> getAmType(String auditTypeCode, String typeDesc, List<String> businessUnits){
+    public List<AmType> getAmType(String auditTypeCode, String typeDesc, List<String> businessUnits, List<String> editAllowedAudit){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AmType.class);
         
@@ -357,7 +357,11 @@ public class AuditDAO extends BaseDAO{
             else{
                 cr.add(Restrictions.eq("typeDesc", typeDesc));
             }
-        }       
+        }
+
+        if(!isNull(editAllowedAudit) && !editAllowedAudit.isEmpty()) {
+            cr.add(Restrictions.in("auditTypeCode", editAllowedAudit));
+        }
         
         cr.add(Restrictions.eq("RStatus", "A"));
         cr.add(Restrictions.in("businessUnit", businessUnits));
@@ -451,6 +455,9 @@ public class AuditDAO extends BaseDAO{
                 else{
                     cr.add(Restrictions.eq("typeDesc", description));
                 }
+            }
+            if(!isNull(auditTypesToEdit)){
+                cr.add(Restrictions.in("auditTypeCode", auditTypesToEdit));
             }
             cr.add(Restrictions.in("businessUnit", businessUnit));
 
@@ -4016,7 +4023,7 @@ public class AuditDAO extends BaseDAO{
     }
     
     public List<AmEscalationDTO> getEscalationList(String bu, String auditType, Long amsn, Date fromDate, Date toDate,
-                                                   Map<String, Set<String>> supplierSiteCodeMap) {
+                                                   Map<String, Set<String>> supplierSiteCodeMap, List<String> editAllowedType) {
         Date fd = null;
         Date td = null;
         if(fromDate != null) {
@@ -4049,6 +4056,9 @@ public class AuditDAO extends BaseDAO{
                 sql.append("AND AM_RECORD.AUDIT_TYPE = ").append(StringHelper.stringToSQLString(auditType)).append(" \n");
             }
         }
+        if(!isNull(editAllowedType)) {
+            sql.append(" AND AM_RECORD.AUDIT_TYPE IN (:editAllowedType) ");
+        }
         
         if(fd != null) {
             sql.append("AND AM_RECORD.NEXT_ESC_DATE >= :fd \n");
@@ -4070,6 +4080,10 @@ public class AuditDAO extends BaseDAO{
         }
         if(td != null) {
             query.setParameter("td", td);
+        }
+
+        if(!isNull(editAllowedType)) {
+            query.setParameterList("editAllowedType", editAllowedType);
         }
         
         List<Object[]> queryResult = query.list();
