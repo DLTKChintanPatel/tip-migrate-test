@@ -1,4 +1,4 @@
-// LINT_TAG 973878DBCE19496F9B733E2A5626EC3C44F187F293D4E239D64AA1AAD4A3869
+// LINT_TAG CB723E3DCB749B6CD94AA48AAD7292E6E40800861C85C6F5D56BE1758C30AD71
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -2250,11 +2250,7 @@ class CharManagementFormViewController extends CharManagementController {
                 message = this.getVariMessage("PLEASE_ENTER_A_VALID_SAMPLE_METHOD_BEFORE_CONTINUING");
             }
             if (this.checkIfNoQuantityOrPercentageSpecified(record)) {
-                if (record.planCode == 'F') {
-                    message = this.getVariMessage("SPECIFY_A_VALID_SAMPLING_QUANTITY");
-                } else {
-                    message = this.getVariMessage("SPECIFY_A_VALID_SAMPLING_PERCENTAGE");
-                }
+                message = this.getVariMessage("THE_SAMPLING_METHOD_IS_SET_TO_PERCENTAGE_OR_FIXED_WHICH_REQUIRES_QUANTITY_OR_PCNTG_TO_BE_DEFINED");
             }
             if (!this.isNullOrEmptyString(message)) {
                 this.showAcceptValidationFailedWarning(message, i + 1, true);
@@ -2265,9 +2261,15 @@ class CharManagementFormViewController extends CharManagementController {
     }
 
     showAcceptValidationFailedWarning(message, dimNo, openCriteria) {
-        let dimMessage = this.getVariMessage("ERROR_FOR_DIMENSION");
-        dimMessage = dimMessage.replace("%1%", dimNo);
-        message = dimMessage + "\n\n" + message;
+        if (openCriteria) {
+            let dimMessage = this.getVariMessage("CANNOT_SAVE_DIMENSION");
+            dimMessage = dimMessage.replace("%1%", dimNo);
+            message = dimMessage + "\n\n" + message;
+        } else {
+            let initMessage = this.getVariMessage("BUBBLE_HAS_MULTIPLE_CHARACTERISTICS_DEFINED_THIS_CANNOT_BE_SAVED_FOR_FOLLOWING");
+            let dimMessage = this.getVariMessage("DIMENSION") + " " + dimNo + ": ";
+            message = initMessage + ":\n- " + dimMessage + message;
+        }
         $('#' + this.getCharDimensionTextId(dimNo)).trigger("click");
         this.showWarningMessage(message)
             .then(() => {
