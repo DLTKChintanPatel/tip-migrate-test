@@ -1,4 +1,4 @@
-// LINT_TAG 5E30CAB832990EBB0A7C7C7ECE236C4A46DB52B2D922EB0B19DA6E79DD33E908
+// LINT_TAG D04B33EEE801F0C40C27998B26023331677F09DA02DB4CB2E946019841F9D78E
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -1103,7 +1103,9 @@ class TcDetailController extends TraceableConfigurationController {
 
         gridConfig.onEditingStart = (e) => {
             if (self.haveChangesBeenMade == true || e.component.hasEditData()) {
-                e.cancel = true;
+                if (e.data.id != self.currentLowerRecord.id) {
+                    e.cancel = true;
+                }
             }
             if (e.column && e.column.dataField == 'llSerialNumber' && self.isTraceabilityReadOnly(e.data)) {
                 e.cancel = true;
@@ -1530,7 +1532,6 @@ class TcDetailController extends TraceableConfigurationController {
                     this.llPartNumberChanged = false;
                 }
                 this.haveChangesBeenMade = this.haveChangesBeenMade || rowdata.isModified;
-                rowdata.isModified = true;
             } );
         };
         // gridConfig.onInitNewRow = ( e ) => {
@@ -2916,6 +2917,7 @@ class TcDetailController extends TraceableConfigurationController {
             } else {
                 this.tcModifiedLowerLevelList = [];
                 for (let row of this.tcLowerLevelList) {
+                    row.isModified = row.isModified || row.traceByModified;
                     let lowerLevelRow = this.tcDetailService.convertRow(row, row.isDeleted, row.isModified, row.isInserted);
                     lowerLevelRow.customElementDataMap = this.getUpdatedLowerLevelCustomElementData(row);
                     this.tcModifiedLowerLevelList.push(lowerLevelRow);

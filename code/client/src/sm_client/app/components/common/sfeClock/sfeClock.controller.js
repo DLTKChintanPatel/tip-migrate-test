@@ -1,4 +1,4 @@
-// LINT_TAG B8B6694A1B1B3BBA0B53BF88D04981EE0D2F36A116FBCFA02B20BDCD2D1DF710
+// LINT_TAG 6F073837F8B92C569988CA83355C7B56EA44A26E264507D20BCDF82D490A744A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -1168,7 +1168,8 @@ class SFEClockController extends ComponentController {
                 "workOrder":      this.sfeDomain.selectedWorkOrderData ? this.sfeDomain.selectedWorkOrderData.workOrder : null,
                 "stepOrder":      this.sfeDomain.currentOperationInfo ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrder : null,
                 "workCenter":     this.sfeDomain.currentOperationInfo ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.workCenter : null,
-                "orgId":          this.sfeDomain.selectedWorkOrderData ? this.sfeDomain.selectedWorkOrderData.hostOrganization : null
+                "orgId":          this.sfeDomain.selectedWorkOrderData ? this.sfeDomain.selectedWorkOrderData.hostOrganization : null,
+                "subStep":        this.sfeDomain.currentOperationInfo ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrderSub : null
             }
         };
         this.dataService.externalClockInOut(params).then(result => {

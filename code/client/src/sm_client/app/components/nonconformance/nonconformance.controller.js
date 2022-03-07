@@ -1,4 +1,4 @@
-// LINT_TAG C69647DAF29044FF5F1B7EBAE502B437764DA4BF2FF8C3789098FD1EDD63FBE3
+// LINT_TAG 55B9EDCAC26EA09FEC13C4C7483C68F691CF4CD9E298B2A87257F6B49CB446F4
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -308,8 +308,6 @@ class NonconformanceController extends ComponentController {
                 "ncsn":           row.ncsn,
                 "ncnumber":       row.ncNumber,
                 "securityGroups": this.userData.securityGroups,
-                "siteCode":       this.userData.restrictSupplierSite,
-                "supplierNumber": this.userData.restrictSupplier,
                 "isNcViewOnly":   row.isNcViewOnly
             };
             return this.dataService.getNcRecord(request);

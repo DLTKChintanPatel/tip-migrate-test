@@ -1,4 +1,4 @@
-// LINT_TAG D26FB6131CC856D885FF3181FE30F83DD31D64369BA2553A93DDB847A4324DC9
+// LINT_TAG 9BC8E1926967F7DB67A58578FE988613E2854F6E51D7222C475E15446B23B066
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -258,8 +258,6 @@ class ComplaintHandlingController extends ComponentController {
                 "chsn":           row.chsn,
                 "chnumber":       row.chNumber,
                 "securityGroups": this.userData.securityGroups,
-                "siteCode":       this.userData.restrictSupplierSite,
-                "supplierNumber": this.userData.restrictSupplier,
                 "isChViewOnly":   row.isChViewOnly
             };
             return this.dataService.getChRecord(request);
@@ -955,8 +953,6 @@ class ComplaintHandlingController extends ComponentController {
                 "chsn":           record.chsn,
                 "chnumber":       record.chNumber,
                 "securityGroups": this.userData.securityGroups,
-                "siteCode":       this.userData.restrictSupplierSite,
-                "supplierNumber": this.userData.restrictSupplier,
                 "isChViewOnly":   record.isChViewOnly
             };
             this.dataService.getChRecord(request)

@@ -1,4 +1,4 @@
-// LINT_TAG 89B5429DD7BA18F1FDD5DBEE6F10FDEAB7BC9851079712548498014E929149DA
+// LINT_TAG 77BB861AD57AA51C09512332069DD67C0188B3B0D595A164068EBF34040F5CA
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -975,9 +975,13 @@ export function openReassignModal(parentType, pageScope, fromModule, showCCLogin
     fromModuleScreen = fromModule;
     isApproval = false;
     funcModule = fromModule;
+    thisScope.personOnlyFindForm = false;
     if (pageScope.userData.restrictSupplier) {
+        thisScope.personOnlyFindForm =   true;
         defaultContacts = pageScope.defaultContacts;
-        selectContact = defaultContacts[0].id;
+        if (defaultContacts && defaultContacts.length > 0) {
+            selectContact = defaultContacts[0].id;
+        }
     }
     thisScope.parentType = parentType ? angular.copy(parentType) : {};
     thisScope.showCCLoginFld = false;
