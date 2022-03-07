@@ -1,4 +1,4 @@
-// LINT_TAG 7E055E0E9F43D075C23CC704A6464701D4032E0C506F9E18231C1B717D5855F
+// LINT_TAG 187831BDCF77AC6D512331DEEACA92F123A4DB5ECF7B598E60CD1BC5EAC0F020
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -14,7 +14,7 @@ import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFind
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import GridController from './../../grid/grid.controller';
 import { initGridStateStoring, getToolBarConfig } from './../../grid/grid.controller';
-import lodash from 'lodash';
+import lodash, { set } from 'lodash';
 
 class CharManagementFormViewController extends CharManagementController {
     constructor(charManagementFormViewService, dataService, $state, charManagementDomain, $stateParams, $q, $scope, $timeout, charManagementService, messageDialogBoxService) {
@@ -1378,6 +1378,7 @@ class CharManagementFormViewController extends CharManagementController {
                         if (data.bubblesList && data.bubblesList.length > 0) {
                             self.domain.bubbleList = data.bubblesList;
                             self.drawBubbles();
+                            this.convertbubbleAdditionalPropertiesToObj();
                         }
                         this.hideLoadPanel();
                     }
@@ -1620,6 +1621,8 @@ class CharManagementFormViewController extends CharManagementController {
                     this.removeIfPreviousHeaderExist(this.domain.bubbleList[bubbleIndex].mappedField);
                 }
             }
+            const clonedBubble = lodash.cloneDeep(this.domain.bubbleList[bubbleIndex]);
+            clonedBubble.bubbleAdditionalProperties = JSON.stringify(clonedBubble.bubbleAdditionalProperties);
             let updatedIndex = this.getBubbleIndex(id, this.domain.updatedBubbleList);
             if (updatedIndex > -1) {
                 if (removed && !this.domain.bubbleList[bubbleIndex].gCharMngmntBubblesPk) {
@@ -1628,10 +1631,10 @@ class CharManagementFormViewController extends CharManagementController {
                 } else if (removed) {
                     this.domain.updatedBubbleList[updatedIndex].rStatus = "I";
                 } else {
-                    this.domain.updatedBubbleList[updatedIndex] = lodash.cloneDeep(this.domain.bubbleList[bubbleIndex]);
+                    this.domain.updatedBubbleList[updatedIndex] = clonedBubble;
                 }
             } else {
-                this.domain.updatedBubbleList.push(lodash.cloneDeep(this.domain.bubbleList[bubbleIndex]));
+                this.domain.updatedBubbleList.push(clonedBubble);
             }
         }
     }
@@ -1987,6 +1990,7 @@ class CharManagementFormViewController extends CharManagementController {
             this.updateCharDimProperties(this);
             if (this.preAcceptValidations()) {
                 this.currentBubbleRecord.bubbleState = "A";
+                this.updateBubbleAdditionalProperties(this.currentBubbleRecord.bubbleState);
                 this.bubbleUpdated(this.currentBubbleId, 0, false);
                 if (bubble) {
                     this.colorCircle(bubble.circle, this.acceptedBubbleColor);
@@ -1999,6 +2003,7 @@ class CharManagementFormViewController extends CharManagementController {
             this.charDimEnabled = true;
             this.charDimEdited = true;
             this.currentBubbleRecord.bubbleState = "N";
+            this.updateBubbleAdditionalProperties(this.currentBubbleRecord.bubbleState);
             this.acceptEditLabel = this.getVariMessage("ACCEPT");
             if (bubble) {
                 this.colorCircle(bubble.circle, this.activeBubbleColor);
@@ -2188,6 +2193,7 @@ class CharManagementFormViewController extends CharManagementController {
                 if (data.bubbles && data.bubbles.length > 0) {
                     self.clearBubbles(false);
                     self.domain.bubbleList = data.bubbles;
+                    this.convertbubbleAdditionalPropertiesToObj();
                     self.drawBubbles();
                 }
             });
@@ -3303,6 +3309,61 @@ class CharManagementFormViewController extends CharManagementController {
         }
 
         return this.nextNewBubbleId(0, acceptedBubbles);
+    }
+
+    updateBubbleAdditionalProperties(goingToBubbleState) {
+        if (this.isNullOrUndefined(this.currentBubbleRecord.bubbleAdditionalProperties)) {
+            this.currentBubbleRecord.bubbleAdditionalProperties = {
+                "selectedPartNumberPkList":   [],
+                "deselectedPartNumberPkList": []
+            };
+        } else {
+            if (goingToBubbleState === "A") {
+                let selectDeseletPN = new set(this.currentBubbleRecord.bubbleAdditionalProperties.deselectedPartNumberPkList);
+                this.currentBubbleRecord.bubbleAdditionalProperties.selectedPartNumberPkList = getSelectDeselectPN(selectDeseletPN);
+                additionalProperties.deselectedPartNumberPkList = [];
+            } else {
+                let selectDeseletPN = new set(this.currentBubbleRecord.bubbleAdditionalProperties.selectedPartNumberPkList);
+                this.currentBubbleRecord.bubbleAdditionalProperties.deselectedPartNumberPkList = getSelectDeselectPN(selectDeseletPN);
+                additionalProperties.selectedPartNumberPkList = [];
+            }
+        }
+    }
+
+    getSelectDeselectPN(selectDeselectPnList) {
+        let PNList = [];
+        lodash.forEach(this.partNumberHeaderInfo.partNumberList, (headerPN) => {
+            if (!selectDeselectPnList.has(headerPN.pk)) {
+                PNList.push(headerPN.pk);
+            }
+        });
+        return PNList;
+    }
+
+    convertbubbleAdditionalPropertiesToObj() {
+        lodash.forEach(this.domain.bubbleList, (bubble) => {
+            bubble.bubbleAdditionalProperties = JSON.parse(bubble.bubbleAdditionalProperties);
+        });
+    }
+    getPartNumberRelationGridConfig() {
+        let self = this;
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.loginIdProgramCodeAccessService.getHistoryGridColumns(this.vari[0]);
+        gridConfig.height = 350;
+        gridConfig.stateStoring = initGridStateStoring(self, self.programCodetHistoryGridContainer, self.programCodetHistoryGridGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e,
+                self,
+                self.programCodetHistoryGridContainer,
+                self.programCodetHistoryGenericName,
+                self.gridConfigList,
+                self.vari[0]);
+        };
+        return gridConfig;
+    }
+
+    openPartNumberRelationGrid() {
+        this.partNumberRelationGridConfig = this.getPartNumberRelationGridConfig();
     }
 }
 

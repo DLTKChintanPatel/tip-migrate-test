@@ -99,6 +99,12 @@
                 </div>
             </div>
             <div class="row margin-btn-rows">
+                <div class="float-left">
+                    <button class="btn btn-default" ng-attr-title="{{vm.vari[0].PART_NUMBER}}" ng-disabled="!vm.charDimEnabled"
+                            ng-click="vm.openPartNumberRelationGrid()">
+                            {{ vm.vari[0].PART_NUMBER }}
+                    </button>
+                </div>
                 <div class="col-sm-5">
                     <label class="pull-right"> {{ vm.vari[0].CRITERIA_CODE}}</label>
                 </div>
