@@ -1,4 +1,4 @@
-// LINT_TAG 73A8A0D68DBF2D0B2D8271AB3DAC3BFC50782AD1E782A47A9CB9069995A914A1
+// LINT_TAG 1702D90941216ACE356B25ECCF948E2E5EF320EB07F2A01A7D61356F0A7123F0
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GCharManagement;
@@ -6,9 +6,11 @@ import com.tiptech.tipqadatamodel.domain.GCharManagementHist;
 import com.tiptech.tipqadatamodel.domain.GCharMngmntBubbles;
 import com.tiptech.tipqadatamodel.domain.GCharMngmntBubblesHist;
 import com.tiptech.tipqadatamodel.domain.GCharMngmntPartNumRel;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.commons.collections.map.HashedMap;
 import org.hibernate.Session;
+import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -16,9 +18,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-import static java.util.Objects.isNull;
-
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
+import static java.util.Objects.isNull;
 
 @Repository(value = "CharManagementDAO")
 @Transactional
@@ -80,14 +81,11 @@ public class CharManagementDAO extends BaseDAO {
          session.save(bubbleHist);
      }
 
-    public GCharManagement getCharManagementRecord(String drawingNo, String drawingRev, String partNumber,
-                                                   String partRevision, String businessUnit) {
+    public GCharManagement getCharManagementRecord(String drawingNo, String drawingRev, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> queryConditionList = new ArrayList<>();
         queryConditionList.add(new QueryCondition(ConditionType.EQ, "drawingNo", drawingNo));
         queryConditionList.add(new QueryCondition(ConditionType.EQ, "drawingRev", drawingRev));
-        queryConditionList.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
-        queryConditionList.add(new QueryCondition(ConditionType.EQ, "partRevision", partRevision));
         queryConditionList.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         return querySingle(session, GCharManagement.class, queryConditionList);
     }
@@ -101,36 +99,65 @@ public class CharManagementDAO extends BaseDAO {
 
     public List<GCharManagement> getCharManagementList(String drawingNo, String drawingRev, String partNumber, String rStatus,
                                                        String businessUnit, int limit) {
-        Session session = sessionFactory.getCurrentSession();
-        List<QueryCondition> queryConditionList = new ArrayList<>();
-        if(!StringHelper.isNullorEmpty(drawingNo)){
-            if(drawingNo.contains("%") || drawingNo.contains("_")){
-                queryConditionList.add(new QueryCondition(ConditionType.LIKE, "drawingNo", drawingNo));
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT\n");
+        if(limit > 0 && ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)){
+            sql.append("TOP(:maxRecordCount) \n");
+        }
+        sql.append("g.*\n");
+        sql.append("FROM G_CHAR_MANAGEMENT g\n");
+        if(!StringHelper.isNullorEmpty(partNumber)){
+            sql.append("LEFT JOIN G_CHAR_MNGMNT_PART_NUM_REL gpr\n");
+            sql.append("ON g.G_CHAR_MANAGEMENT_PK = gpr.G_CHAR_MANAGEMENT_PK\n");
+            sql.append("WHERE\n");
+
+            if(partNumber.contains("%") || partNumber.contains("_")){
+                sql.append("gpr.PART_NUMBER LIKE :partNumber\n");
             }else{
-                queryConditionList.add(new QueryCondition(ConditionType.EQ, "drawingNo", drawingNo));
+                sql.append("gpr.PART_NUMBER = :partNumber\n");
+            }
+        } else {
+            sql.append("WHERE 1 == 1\n");
+        }
+        if(!StringHelper.isNullorEmpty(drawingNo)){
+            sql.append("AND\n");
+            if(drawingNo.contains("%") || drawingNo.contains("_")){
+                sql.append("g.DRAWING_NO LIKE :drawingNo\n");
+            }else{
+                sql.append("g.DRAWING_NO = :drawingNo\n");
             }
         }
         if(!StringHelper.isNullorEmpty(drawingRev)){
+            sql.append("AND\n");
             if(drawingRev.contains("%") || drawingRev.contains("_")){
-                queryConditionList.add(new QueryCondition(ConditionType.LIKE, "drawingRev", drawingRev));
+                sql.append("g.DRAWING_REV LIKE :drawingRev\n");
             }else{
-                queryConditionList.add(new QueryCondition(ConditionType.EQ, "drawingRev", drawingRev));
+                sql.append("g.DRAWING_REV = :drawingRev\n");
             }
         }
-        if(!StringHelper.isNullorEmpty(partNumber)){
-            if(partNumber.contains("%") || partNumber.contains("_")){
-                queryConditionList.add(new QueryCondition(ConditionType.LIKE, "partNumber", partNumber));
-            }else{
-                queryConditionList.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
-            }
+        sql.append("AND g.BUSINESS_UNIT = :businessUnit\n");
+        sql.append("AND g.R_STATUS = :rStatus\n");
+        if (limit > 0 && ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+            sql.append("AND ROWNUM < :maxRecordCount \n ");
         }
-        queryConditionList.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        queryConditionList.add(new QueryCondition(ConditionType.EQ, "rStatus", rStatus));
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        if(!StringHelper.isNullorEmpty(partNumber)) {
+            query.setParameter("partNumber", partNumber);
+        }
+        if(!StringHelper.isNullorEmpty(drawingNo)) {
+            query.setParameter("drawingNo", drawingNo);
+        }
+        if(!StringHelper.isNullorEmpty(drawingRev)) {
+            query.setParameter("drawingRev", drawingRev);
+        }
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("rStatus", rStatus);
         if (limit > 0) {
-            return queryList(GCharManagement.class, queryConditionList, session, limit);
-        } else {
-            return queryList(GCharManagement.class, queryConditionList, session);
+            query.setParameter("maxRecordCount", limit);
         }
+        query.addEntity(GCharManagement.class);
+        return query.list();
     }
 
     public List<GCharMngmntPartNumRel> getPartNumRelRecords(Session session, long gCharManagementPk) {

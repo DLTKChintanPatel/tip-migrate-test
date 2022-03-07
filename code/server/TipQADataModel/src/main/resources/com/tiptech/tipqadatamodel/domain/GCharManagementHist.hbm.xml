@@ -23,14 +23,6 @@
           <comment>Custom Popup Field</comment>
       </column>
     </property>
-    <property name="partNumber" type="string">
-      <column length="50" name="PART_NUMBER"/>
-    </property>
-    <property name="partRevision" type="string">
-      <column length="20" name="PART_REVISION">
-        <comment>Part Revision: Revision number for the part number.</comment>
-      </column>
-    </property>
     <property name="supplier" type="string">
       <column length="30" name="SUPPLIER">
         <comment>Supplier: The number denoting the Supplier associated with a material receipt</comment>
@@ -300,7 +292,7 @@
 
   <database-object>
     <create>
-        CREATE UNIQUE INDEX "G_CHAR_MANAGEMENT_HIST001" ON "G_CHAR_MANAGEMENT_HIST" ("DRAWING_NO", "DRAWING_REV", "PART_NUMBER", "PART_REVISION", "BUSINESS_UNIT", "REVISION")
+        CREATE UNIQUE INDEX "G_CHAR_MANAGEMENT_HIST001" ON "G_CHAR_MANAGEMENT_HIST" ("DRAWING_NO", "DRAWING_REV", "BUSINESS_UNIT", "REVISION")
     </create>
     <drop></drop>
   </database-object>
