@@ -261,7 +261,8 @@ public class CharManagementService {
                     RiCriteria criteria = setValuesFromJson(critRow, riCritRequiredTools, RiCriteria.class);
                     criteria.setInstMtsn(saveMemoText(session, critRow, EnumTypes.CHAR_MANAGEMENT_MODULES.RI.getValue(), record.getBusinessUnit()));
                     PropertyHelper.copyProperties(criteria, riCriteria, PropertyHelper.getNullPropertyNames(criteria));
-                    JsonNode partNumRelList = JsonHelper.stringToJSON(bubble.getPartNumRelList());
+                    JsonNode partNumRelList = JsonHelper.stringToJSON(bubble.getBubbleAdditionalProperties());
+                    // TODO: not correct, need to get real part numbers
                     for (int partNumRelIndex = 0; partNumRelIndex < partNumRelList.size(); partNumRelIndex++) {
                         JsonNode partNumRel = partNumRelList.get(partNumRelIndex);
                         String partNumber = null;
@@ -333,7 +334,8 @@ public class CharManagementService {
                             record.getBusinessUnit()));
                     PropertyHelper.copyProperties(criteria, ipCriteria, PropertyHelper.getNullPropertyNames(criteria));
                     ipCriteria.setRequiredToolsList(convertToolsFromRiToIp(riCritRequiredTools));
-                    JsonNode partNumRelList = JsonHelper.stringToJSON(bubble.getPartNumRelList());
+                    JsonNode partNumRelList = JsonHelper.stringToJSON(bubble.getBubbleAdditionalProperties());
+                    // TODO: not correct, need to fix
                     for (int partNumRelIndex = 0; partNumRelIndex < partNumRelList.size(); partNumRelIndex++) {
                         JsonNode partNumRel = partNumRelList.get(partNumRelIndex);
                         String partNumber = null;
