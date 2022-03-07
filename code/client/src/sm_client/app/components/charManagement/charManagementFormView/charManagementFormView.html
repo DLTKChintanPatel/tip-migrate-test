@@ -8,9 +8,8 @@
                             {{vm.autoScanLabel}}</button>
                         <button id="manualScan" class="btn btn-sm btn-primary" ng-disabled="vm.isScreenReadOnly || vm.autoScanOngoing" type="button" name="button" ng-click="vm.manualScanToggle()">
                             {{vm.manualScanLabel}}</button>
-                        <button class="btn btn-sm btn-primary" style="margin-top: 5px;" ng-disabled="vm.domain.recordEdited || vm.isScreenReadOnly" type="button" name="button" ng-click="vm.resetBubbles()">
+                        <button class="btn btn-sm btn-primary" style="margin-top: 5px;" ng-disabled="vm.domain.recordEdited || vm.isScreenReadOnly" type="button" name="button" ng-click="vm.showResetRevertModal()">
                             {{vm.vari[0].RESET}}</button>
-                        <i class="fa fa-spinner fa-spin" style="font-size:24px"></i>
                 </div>
                 <div class="col-sm-2">
                     <fieldset class="scheduler-border">
@@ -774,9 +773,9 @@
                 <span>{{vm.vari[0].PLEASE_SELECT_EITHER_REVERT_BUBBLE_TO_UNACCAPTED_STATUS_OR_RESTART_COMPLETELY_START_OVER}}</span>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-sm btn-primary" ng-click="vm.revertBubbles()">{{vm.vari[0].REVERT}}</button>
-                <button type="button" class="btn btn-sm btn-primary" ng-click="vm.resetBubbles()">{{vm.vari[0].RESTART}}</button>
-                <button type="button" class="btn btn-sm btn-primary" data-backdrop="modal">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" ng-click="vm.revertBubbles()">{{vm.vari[0].REVERT}}</button>
+                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" ng-click="vm.resetBubbles()">{{vm.vari[0].RESTART}}</button>
+                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>

@@ -1,4 +1,4 @@
-// LINT_TAG CB723E3DCB749B6CD94AA48AAD7292E6E40800861C85C6F5D56BE1758C30AD71
+// LINT_TAG 9EF6B7BD639A37F52299212EDBCA099485A42EE3BF2A2559E9C1218FB7DBA6EC
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -2011,27 +2011,6 @@ class CharManagementFormViewController extends CharManagementController {
         this.scopeApply();
     }
 
-    showResetRevertModal() {
-        angular.element("#resetRevertModal").modal("show");
-    }
-
-    resetBubbles() {
-        this.removeBubbles(this.bubbleElements);
-        this.dataModified();
-    }
-
-    revertBubbles() {
-        this.domain.bubbleList.forEach(bubble => {
-            if (bubble.bubbleState == 'A') {
-                bubble.bubbleState = 'N';
-                let bubbleElement = this.getBubbleElement(bubble.id);
-                this.colorCircle(bubbleElement.circle, this.activeBubbleColor);
-                this.bubbleUpdated(bubble.id, 0, false);
-            }
-        });
-        this.stage.update();
-    }
-
     mapToHeaderField() {
         let bubble = this.getBubble(this.currentBubbleId, this.domain.bubbleList);
         if (bubble && bubble.bubbleType == "H") {
@@ -3337,6 +3316,30 @@ class CharManagementFormViewController extends CharManagementController {
         }
 
         return this.nextNewBubbleId(0, acceptedBubbles);
+    }
+
+    showResetRevertModal() {
+        angular.element("#resetRevertModal").modal("show");
+    }
+
+    resetBubbles() {
+        this.removeBubbles(this.bubbleElements);
+        this.dataModified();
+    }
+
+    revertBubbles() {
+        this.domain.bubbleList.forEach(bubble => {
+            if (bubble.bubbleState == 'A') {
+                bubble.bubbleState = 'N';
+                let bubbleElement = this.getBubbleElement(bubble.bubbleNo);
+                if (bubbleElement) {
+                    this.colorCircle(bubbleElement.circle, this.activeBubbleColor);
+                    this.bubbleUpdated(bubble.bubbleNo, 0, false);
+                }
+            }
+        });
+        this.dataModified();
+        this.stage.update();
     }
 }
 
