@@ -1352,9 +1352,10 @@ class DashboardController extends ComponentController {
 
     loadApprovalGroupGirdData() {
         let params = {
-            "loginid":        this.reqLoginId,
-            "businessUnit":   this.userData.businessUnit,
-            "viewSupervised": false
+            "loginid":             this.reqLoginId,
+            "businessUnit":        this.userData.businessUnit,
+            "viewSupervised":      false,
+            "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
         };
         this.dashboardService.getApprovalGroupGridData(params).then(data => {
             this.approvalGroupAssginedGridData = [];

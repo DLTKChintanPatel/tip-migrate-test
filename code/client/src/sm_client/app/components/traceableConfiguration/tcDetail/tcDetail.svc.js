@@ -1,4 +1,4 @@
-// LINT_TAG 15D1B9BD8E412916293644D1E8BAB0018BEFB2508B84A994D01A9DA82E6C1A45
+// LINT_TAG 35120FAEA35892D0D231F6A79A1721D1A5765B4E12F4D0F5E2CCAE90D8DFC69E
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -2272,7 +2272,8 @@ class tcDetailService {
         ( e.newData.traceByTraceCode || e.newData.traceByTraceCode === "" && e.oldData.traceByTraceCode !== "" ) ||
         ( e.newData.traceByWorkOrder || e.newData.traceByWorkOrder === "" && e.oldData.traceByWorkOrder !== "" ) ||
         ( e.newData.traceByUid || e.newData.traceByUid === "" && e.oldData.traceByUid !== "" ) ||
-        ( e.newData.traceByShelfLife || e.newData.traceByShelfLife === "" && e.oldData.traceByShelfLife !== "" )) {
+        ( e.newData.traceByShelfLife || e.newData.traceByShelfLife === "" && e.oldData.traceByShelfLife !== "" ) ||
+        ( e.newData.traceByInventoryItemNumber || e.newData.traceByInventoryItemNumber === "" && e.oldData.traceByInventoryItemNumber !== "" ) ) {
             if ( e.newData.traceByLotCode === undefined ) {
                 e.newData.traceByLotCode = e.oldData.traceByLotCode;
             }
@@ -2297,6 +2298,10 @@ class tcDetailService {
             if ( e.newData.traceByShelfLife === undefined ) {
                 e.newData.traceByShelfLife = e.oldData.traceByShelfLife;
             }
+            if ( e.newData.traceByInventoryItemNumber === undefined ) {
+                e.newData.traceByInventoryItemNumber = e.oldData.traceByInventoryItemNumber;
+            }
+            e.newData.traceByModified = true;
         }
     }
 

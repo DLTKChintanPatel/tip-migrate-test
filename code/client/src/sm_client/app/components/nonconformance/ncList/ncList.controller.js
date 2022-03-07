@@ -1,4 +1,4 @@
-// LINT_TAG 897E283217C1A5E89E5D50BA59D81B1F3A9340F56777E3F831CAA74BF29EF293
+// LINT_TAG 8F9E7D7512AF924EB08A6DD443854D22CC31A1881E076E256A24FA1E7F8114EC
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -606,8 +606,6 @@ class NcListController extends NonconformanceController {
                     "ncsn":           rowData.ncsn,
                     "ncnumber":       rowData.ncNumber,
                     "securityGroups": self.userData.securityGroups,
-                    "siteCode":       self.userData.restrictSupplierSite,
-                    "supplierNumber": self.userData.restrictSupplier,
                     "isNcViewOnly":   rowData.isNcViewOnly
                 };
                 self.dataService.getNcRecord(request, hideLoadPanel)

@@ -1,4 +1,4 @@
-// LINT_TAG DFC3BD4DC81019E8FA9D17CE335827AB1EE75B5E9F8758D9B61D9509A28CDDDA
+// LINT_TAG 9A22959AE70A23155515F969BA8AD4E83CC96ED5D4D74DA3BB1F631674D3E31B
 'use strict';
 import $log from 'hlog';
 
@@ -36,8 +36,6 @@ class ncListService {
             "ncsn":           data.ncsn,
             "ncnumber":       data.ncNumber,
             "securityGroups": userData.securityGroups,
-            "siteCode":       userData.restrictSupplierSite,
-            "supplierNumber": userData.restrictSupplier,
             "isNcViewOnly":   data.isNcViewOnly
         };
         return this.dataService.getNcRecord(request).then(result => result.data);
