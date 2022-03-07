@@ -7708,14 +7708,15 @@ public class ShopFloorService {
                             while ((responseLine = bufferedReader.readLine()) != null) {
                                 response.append(responseLine.trim());
                             }
-                            logger.trace("7417 - The external clock data API response is : " + response.toString());
+                            logger.trace(String.format("7417 - The external clock data API response is : %s for the request : %s ",response.toString(), payloadJsonString));
                             JsonNode responseJson = JsonHelper.stringToJSON(response.toString());
                             ArrayNode errorDetail = (ArrayNode) responseJson.get("errorDetail");
                             //If there is any error then display it to the user but mark the record as inactive
                             logger.debug("Marking the errored record as inactive");
                             if (errorDetail != null) {
                                 //Display error message only for current clock on/in
-                                logger.debug("7422 - Preparing to display the error message for Clock in action. "+response.toString() );
+                                logger.debug(String.format("7422 - Preparing to display the error message for Clock in/out action. " +
+                                        "Response is : %s for the request : %s ",response.toString(), payloadJsonString));
                                 if(current.contains(data.getExternalClockDataPk())) {
                                     for (JsonNode error : errorDetail) {
                                         errorMsg += error.get("message") + "\n";
@@ -7733,7 +7734,7 @@ public class ShopFloorService {
                         sfeClockDAO.saveOrUpdate(data);
                     } else {
                         //If we are here that means our request did not reach the server hence mark the record as Event Offline
-                        logger.debug("External clock data API is offline");
+                        logger.debug("External clock data API is offline. HTTP response code received is :" +responseCode);
                         InputStream stream = con.getErrorStream();
                         if (stream == null) {
                             stream = con.getInputStream();
@@ -7749,7 +7750,8 @@ public class ShopFloorService {
                         String errorMessage = "";
                         if (errorDetail != null) {
                             //Display error message only for current clock on/in
-                            logger.debug("7450 - Preparing to display the error message for Clock in action");
+                            logger.debug(String.format("7450 - Preparing to display the error message for Clock in/out action. " +
+                                    "Response is : %s for the request : %s ",response.toString(), payloadJsonString));
                             if (current.contains(data.getExternalClockDataPk())) {
                                 for (JsonNode error : errorDetail) {
                                     errorMsg += error.get("message") + "\n";
