@@ -1,4 +1,4 @@
-// LINT_TAG F6B79DA463A0715185F2F137F32D113E8175EC7851E01241E0B36EE8DC0C8328
+// LINT_TAG AB9A4B9A1838B183AEE252F2E896EF92B34BD1C896FC5217D9BAD7588122DC03
 'use strict';
 
 class CharManagementFormViewService {
@@ -40,10 +40,10 @@ class CharManagementFormViewService {
 
     getPartNumberGridColumns(lang) {
         let upperCased50Length = {
-            editorOptions: {
-                maxLength: 50,
-                elementAttr: {
-                    class: "uppercase"
+            "editorOptions": {
+                "maxLength":   50,
+                "elementAttr": {
+                    "class": "uppercase"
                 }
             },
         };
@@ -60,7 +60,7 @@ class CharManagementFormViewService {
                 "caption":   lang.PART_REVISION,
                 ...upperCased50Length
             },
-        ]
+        ];
     }
 
     getPartNumberHeaderToMapGridColumns(lang) {
@@ -70,7 +70,7 @@ class CharManagementFormViewService {
                 "dataField": 'partNumber',
                 "caption":   lang.PART_NUMBER,
             },
-        ]
+        ];
     }
 
     getCritListGridColumns(lang) {
@@ -370,6 +370,34 @@ class CharManagementFormViewService {
                 "caption":   lang.BUSINESS_UNIT
             }
         ];
+        return columns;
+    }
+
+    getParNumPartRevGridColumns(lang) {
+        const columns = [
+            {
+                "alignment":          'center',
+                "dataField":          'isPNSelected',
+                "dataType":           'boolean',
+                "caption":            '',
+                "allowEditing":       true,
+                "calculateCellValue": function (data) {
+                    let cellValue = (data.isPNSelected == 'T') ? true : false;
+                    return cellValue;
+                },
+                "setCellValue": function ( rowData, value ) {
+                    let newValue = ( value == true ? true : false ) ;
+                    this.defaultSetCellValue( rowData, newValue );
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'partNumPartRev',
+                "caption":      lang.PART_NUMBER_PART_REVISION,
+                "allowEditing": false
+            }
+        ];
+
         return columns;
     }
 

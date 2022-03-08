@@ -99,13 +99,13 @@
                 </div>
             </div>
             <div class="row margin-btn-rows">
-                <div class="float-left">
-                    <button class="btn btn-default" ng-attr-title="{{vm.vari[0].PART_NUMBER}}" ng-disabled="!vm.charDimEnabled"
-                            ng-click="vm.openPartNumberRelationGrid()">
+                <div class="col-sm-2">
+                    <button class="btn btn-sm btn-primary float-left" ng-attr-title="{{vm.vari[0].PART_NUMBER}}" ng-disabled="!vm.charDimEnabled"
+                            ng-click="vm.openPartNumPartRevGrid()">
                             {{ vm.vari[0].PART_NUMBER }}
                     </button>
                 </div>
-                <div class="col-sm-5">
+                <div class="col-sm-3">
                     <label class="pull-right"> {{ vm.vari[0].CRITERIA_CODE}}</label>
                 </div>
                 <div class="col-sm-7">
@@ -768,6 +768,32 @@
             <div class="modal-footer">
                 <button type="button" class="btn btn-default" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
                 <button type="button" class="btn btn-primary" ng-click="vm.mapToSelectedHeaderPartNumber()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Part number / Part Revision Grid-->
+<div class="modal" id="partNumPartRevGridModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document" style="width: 20%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].ASSOCATED_PART_NUMBERS}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row col-md-12">
+                    <tipgrid 
+                    gridcontainer="vm.partNumPartRevGridContainer" 
+                    gridconfig="vm.partNumPartRevGridConfig" 
+                    results="vm.partNumPartRevGridData"
+                    stategenericname="vm.partNumPartRevGridGenericName"
+                    selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.partNumPartRevGridContainer]"
+                    lang= "vm.vari[0]"
+                    securitygroups= "vm.securityGroups"
+                    savestate="vm.saveGridConfigOkClick"
+                    deletestate="vm.onGridConfigDeleteClick"
+                    pagescope= "vm"></tipgrid>
+                </div>
             </div>
         </div>
     </div>
