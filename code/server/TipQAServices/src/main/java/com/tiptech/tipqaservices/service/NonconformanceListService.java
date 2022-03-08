@@ -1,4 +1,4 @@
-// LINT_TAG 5033C56FB2A95A6C0992B9FA1D63A85DB6983F043CAD942EE9FEDD8871A3E66F
+// LINT_TAG 6EA56B2CEAB1A9343DD536C60F3BDAED4C2682D5D0332B542F75AD5A1D241F2F
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -1045,7 +1045,7 @@ public class NonconformanceListService {
     
     public NcSQMListResponseDTO queryListNc(QueryRequestDTO request) throws Throwable {
         QueryOptionsDTO qOptions = queryService.processQuery(request.getQueryType(), request.getConditions());
-        return queryList(qOptions, request.getIgnoreSupplierRestriction(), request.getShowLine(), request.getShowTrace(), request.getLimitToLevelOne());
+        return queryList(qOptions, request.getIgnoreSupplierRestriction(), request.getShowLine(), request.getShowTrace(), request.getLimitToLevelOne(), request.getSupplierSiteCodeMap());
     }
     
     private String getStringQuery(String name, String val) {

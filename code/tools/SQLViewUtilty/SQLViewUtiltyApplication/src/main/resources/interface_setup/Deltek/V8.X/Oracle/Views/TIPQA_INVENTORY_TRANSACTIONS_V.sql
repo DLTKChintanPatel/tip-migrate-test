@@ -29,8 +29,8 @@ INV.PROJ_ID 			PROJECT_ID,
 NULL 					TASK_ID,				-- Null Due to N/A
 (CASE
 	WHEN WSL.SERIAL_ID IS NULL
-	AND WSL.LOT_ID IS NULL THEN WSL.INVT_ABBRV_CD
-	ELSE INV.INVT_ABBRV_CD
+	AND WSL.LOT_ID IS NULL THEN WHS.INVT_ABBRV_CD
+	ELSE WSL.INVT_ABBRV_CD
 END) AS INV_ABREV,								-- Case statement for when there is no Traceability, 
 												-- we will use the Inventory Abbrev from the Warehouse Location Table
 IPJ.DFLT_RM_IN_ABBR_CD 	RAW_INV,

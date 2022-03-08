@@ -1,4 +1,4 @@
-// LINT_TAG FEEE49E0AAC538C5908D6D49A2B313F59BA78FB4D06ED18448AD523DF287A05F
+// LINT_TAG B4728A75738EEF961ED2CD97DE58E185C51F6A06F792F2E4B3A5498AF40769E5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -386,6 +386,7 @@ import java.util.Set;
 import java.util.TimeZone;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 import java.util.zip.ZipOutputStream;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -3969,8 +3970,19 @@ public class ShopFloorService {
         boolean performMrbUpload = true;
         boolean isUsingDeltekInterface = interfaceService.isMrpTypePresent(userInfo.getBusinessUnit(), EnumTypes.MRP_TYPE.DELTEK);
         boolean hasIncompleteNonHostOperationForSameStepOrderAsOfReq = false;
+        List<WorkOrderOperationsResponseDTO> operationListSegment = new ArrayList<>();
         if (isUsingDeltekInterface) {
-            hasIncompleteNonHostOperationForSameStepOrderAsOfReq = operationList.stream().anyMatch(operation -> operation.getStepOrder() == request.getCurrentWoOperationStep().getStepOrder()
+            for (WorkOrderOperationsResponseDTO item : operationList) {
+                if (item.getStepOrder() == request.getCurrentWoOperationStep().getStepOrder()) {
+                    WorkOrderOperationsResponseDTO opStep = new WorkOrderOperationsResponseDTO();
+                    BeanUtils.copyProperties(item, opStep);
+                    operationListSegment.add(opStep);
+                }
+            }
+            operationListSegment = getParentChildSegmentOfOperationStepsBasedOnHost(operationListSegment, request.getCurrentWoOperationStep().getStepOrder(),
+                    request.getCurrentWoOperationStep().getStepOrderSub());
+            hasIncompleteNonHostOperationForSameStepOrderAsOfReq = operationListSegment.stream().anyMatch(operation ->
+                    operation.getStepOrder() == request.getCurrentWoOperationStep().getStepOrder()
                     && "F".equals(operation.getFromHost()) && !"C".equals(operation.getOperationStatus()));
         }
 
@@ -3998,10 +4010,11 @@ public class ShopFloorService {
 
                 if (!request.getCurrentWoOperationStep().getOperationStatus().equals(request.getWorkOrderOperationStep().getOperationStatus())) {
                     GWorkOrderOperationSteps opStep = new GWorkOrderOperationSteps();
+                     boolean hasNextWoOpStep = !isNull(request.getNextWoOperationStep()) && !isNullorEmpty(request.getNextWoOperationStep().getOperationCode());
                     if ("S".equals(request.getWorkOrderOperationStep().getOperationStatus())) {
                         PropertyHelper.copyProperties(request.getWorkOrderOperationStep(), opStep);
                         writeEmailRecordsForSfeOpSteps(opStep, false, null);
-                    } else if ("C".equals(request.getWorkOrderOperationStep().getOperationStatus())) {
+                    } else if ("C".equals(request.getWorkOrderOperationStep().getOperationStatus()) && hasNextWoOpStep) {
                         PropertyHelper.copyProperties(request.getNextWoOperationStep(), opStep);
                         writeEmailRecordsForSfeOpSteps(opStep, true, null);
                     }
@@ -4020,12 +4033,12 @@ public class ShopFloorService {
                 setMrpObject(mrpObject, operation, request);
             } else if (isUsingDeltekInterface && isSameStepOrderAsOfRequest && isSameSubStepOrderAsOfRequest) {
                 if (checkCommonEligibilityToPerformMrbUpload(operation)
-                        && (operation.getStepOrderSub() == 1 || !hasIncompleteNonHostOperationForSameStepOrderAsOfReq)
+                        && !hasIncompleteNonHostOperationForSameStepOrderAsOfReq
                         && hasSerialsOrNonSerializedWo(request.getSerialNumbers(), request.isSerializedWorkOrder())) {
                     setMrpObject(mrpObject, operation, request);
                 } else if ("F".equals(operation.getFromHost())
                         && !hasIncompleteNonHostOperationForSameStepOrderAsOfReq) {
-                    processPerviouslySuppressedStepsToPerformMrbUpload(request, operationList);
+                    processPerviouslySuppressedStepsToPerformMrbUpload(request, operationListSegment);
                 }
             }
 //            if(operation.getStepOrder() == request.getCurrentWoOperationStep().getStepOrder() && !operation.getOperationStatus().equals("C")) {
@@ -7708,14 +7721,15 @@ public class ShopFloorService {
                             while ((responseLine = bufferedReader.readLine()) != null) {
                                 response.append(responseLine.trim());
                             }
-                            logger.trace("7417 - The external clock data API response is : " + response.toString());
+                            logger.trace(String.format("7417 - The external clock data API response is : %s for the request : %s ",response.toString(), payloadJsonString));
                             JsonNode responseJson = JsonHelper.stringToJSON(response.toString());
                             ArrayNode errorDetail = (ArrayNode) responseJson.get("errorDetail");
                             //If there is any error then display it to the user but mark the record as inactive
                             logger.debug("Marking the errored record as inactive");
                             if (errorDetail != null) {
                                 //Display error message only for current clock on/in
-                                logger.debug("7422 - Preparing to display the error message for Clock in action. "+response.toString() );
+                                logger.debug(String.format("7422 - Preparing to display the error message for Clock in/out action. " +
+                                        "Response is : %s for the request : %s ",response.toString(), payloadJsonString));
                                 if(current.contains(data.getExternalClockDataPk())) {
                                     for (JsonNode error : errorDetail) {
                                         errorMsg += error.get("message") + "\n";
@@ -7733,7 +7747,7 @@ public class ShopFloorService {
                         sfeClockDAO.saveOrUpdate(data);
                     } else {
                         //If we are here that means our request did not reach the server hence mark the record as Event Offline
-                        logger.debug("External clock data API is offline");
+                        logger.debug("External clock data API is offline. HTTP response code received is :" +responseCode);
                         InputStream stream = con.getErrorStream();
                         if (stream == null) {
                             stream = con.getInputStream();
@@ -7749,7 +7763,8 @@ public class ShopFloorService {
                         String errorMessage = "";
                         if (errorDetail != null) {
                             //Display error message only for current clock on/in
-                            logger.debug("7450 - Preparing to display the error message for Clock in action");
+                            logger.debug(String.format("7450 - Preparing to display the error message for Clock in/out action. " +
+                                    "Response is : %s for the request : %s ",response.toString(), payloadJsonString));
                             if (current.contains(data.getExternalClockDataPk())) {
                                 for (JsonNode error : errorDetail) {
                                     errorMsg += error.get("message") + "\n";
@@ -7942,7 +7957,7 @@ public class ShopFloorService {
             boolean isSameStepOrderAsOfRequest = operation.getStepOrder() == request.getCurrentWoOperationStep().getStepOrder();
             if (checkCommonEligibilityToPerformMrbUpload(operation)
                     && isSameStepOrderAsOfRequest
-                    && operation.getStepOrderSub() > 1 && "C".equals(operation.getOperationStatus()) ) {
+                    && "C".equals(operation.getOperationStatus()) ) {
                 UpdateWorkOrderOperationStepsRequestDTO mrpObject = new UpdateWorkOrderOperationStepsRequestDTO();
                 List<String> serialNumbers = new ArrayList<>();
                 if (request.isSerializedWorkOrder()) {
@@ -8014,6 +8029,43 @@ public class ShopFloorService {
             }
         }
         return emailSend;
+    }
+
+    public List<WorkOrderOperationsResponseDTO> getParentChildSegmentOfOperationStepsBasedOnHost(List<WorkOrderOperationsResponseDTO> woOpResponseDtoList,
+                                                                                                 long stepOrder, long subStepOrder) {
+        List<WorkOrderOperationsResponseDTO> operationList = new ArrayList<>();
+        int indexOfReqSubStepInList = IntStream.range(0, woOpResponseDtoList.size())
+                .filter(i -> woOpResponseDtoList.get(i).getStepOrder() == stepOrder && woOpResponseDtoList.get(i).getStepOrderSub() == subStepOrder)
+                .findFirst().orElse(-1);
+
+        int startIndex = indexOfReqSubStepInList;
+        int lastIndex = indexOfReqSubStepInList;
+        boolean hasHostStepForThisSubStep = false;
+        for (int i = indexOfReqSubStepInList; i >= 0; i--) {
+            WorkOrderOperationsResponseDTO opStep = woOpResponseDtoList.get(i);
+            if ("T".equals(opStep.getFromHost())) {
+                startIndex = i;
+                hasHostStepForThisSubStep = true;
+                break;
+            }
+        }
+
+        if (hasHostStepForThisSubStep) {
+            boolean haveNoHostAfterThisSubStep = true;
+            for (int i = indexOfReqSubStepInList + 1; i < woOpResponseDtoList.size(); i++) {
+                WorkOrderOperationsResponseDTO opStep = woOpResponseDtoList.get(i);
+                lastIndex = i;
+                if ("T".equals(opStep.getFromHost())) {
+                    haveNoHostAfterThisSubStep = false;
+                    break;
+                }
+            }
+            if (haveNoHostAfterThisSubStep) {
+                lastIndex = lastIndex + 1;
+            }
+            operationList = woOpResponseDtoList.subList(startIndex, lastIndex);
+        }
+        return operationList;
     }
 }
 
