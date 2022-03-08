@@ -11068,6 +11068,10 @@ class DataService {
         return this.doPut('getSupervisedLoginIdList', params);
     }
 
+    getCharManagementPartNumbers(params) {
+        return this.doPut('getCharManagementPartNumbers', params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

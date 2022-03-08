@@ -85,7 +85,7 @@
             <div>
                 <canvas id="namePlate" style="visibility: hidden;display:none;"></canvas>
             </div>
-            <tipadminuidrawer ng-show="!vm.charDimensionPaneVisible" elements-array="vm.charManageDrawerView" on-handle-clicked="vm.headerPanelClicked(showPanel)"
+            <tipadminuidrawer class="characteristic_admin_panel" ng-show="!vm.charDimensionPaneVisible" elements-array="vm.charManageDrawerView" on-handle-clicked="vm.headerPanelClicked(showPanel)"
                 sortable-obptions="vm.sortableOptionsHeaderDrawer" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
         </div>
         <div id="charDimensionPane" class="char-dimension-pane">
@@ -100,6 +100,12 @@
                 </div>
             </div>
             <div class="row margin-btn-rows">
+                <div class="float-left">
+                    <button class="btn btn-default" ng-attr-title="{{vm.vari[0].PART_NUMBER}}" ng-disabled="!vm.charDimEnabled"
+                            ng-click="vm.openPartNumberRelationGrid()">
+                            {{ vm.vari[0].PART_NUMBER }}
+                    </button>
+                </div>
                 <div class="col-sm-5">
                     <label class="pull-right"> {{ vm.vari[0].CRITERIA_CODE}}</label>
                 </div>
@@ -740,6 +746,29 @@
                     on-content-ready="vm.getRiCriteriaScope(childScope)"></rispecificcriteriadetail>
                 <specificcriteriadetail ng-show="vm.criteriaModalOpened && vm.charManagementRecord.inspectionType == 'IP'" 
                     on-content-ready="vm.getIpCriteriaScope(childScope)"></specificcriteriadetail>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="partNumberListForMappingModal" tabindex="-1" role="dialog" data-backdrop="static" style="overflow-y: auto">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].SELECT_A_PART_NUMBER}}</h5>
+            </div>
+            <div class="modal-body">
+                <tipgrid 
+                    gridcontainer="vm.partNumberHeaderToMapGridContainer"
+                    gridconfig="vm.partNumberHeaderToMapGridConfig"
+                    results="vm.partNumberHeaderInfo.partNumberList"
+                    lang="vm.lang"
+                    pagescope="vm.pagescope"
+                ></tipgrid>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-primary" ng-click="vm.mapToSelectedHeaderPartNumber()">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>

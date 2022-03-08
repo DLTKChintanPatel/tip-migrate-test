@@ -25,18 +25,6 @@ class CharManagementListService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'partNumber',
-                "caption":   lang.PART_NUMBER
-
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'partRevision',
-                "caption":   lang.PART_REVISION
-
-            },
-            {
-                "alignment": 'center',
                 "dataField": 'supplier',
                 "caption":   lang.SUPPLIER
 
