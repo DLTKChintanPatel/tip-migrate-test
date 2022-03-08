@@ -1,4 +1,4 @@
-// LINT_TAG B4728A75738EEF961ED2CD97DE58E185C51F6A06F792F2E4B3A5498AF40769E5
+// LINT_TAG C03A3080666C8BCCEC2E21FBFB358B1F7861679D3BA8D15DC44C8689C237AE10
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7677,7 +7677,7 @@ public class ShopFloorService {
                     ArrayNode errorDetail = (ArrayNode) responseJson.get("errorDetail");
                     String errorMessage = "";
                     if (errorDetail != null) {
-                        logger.debug("7377 - Preparing to display the error message for Clock in action. "+response.toString() );
+                        logger.debug(String.format("%d - Preparing to display the error message for Clock in action. " + response.toString()), new Throwable().getStackTrace()[0].getLineNumber());
                         //Display error message only for current clock on/in
                         if(current.contains(data.getExternalClockDataPk())) {
                             for (JsonNode error : errorDetail) {
@@ -7721,15 +7721,16 @@ public class ShopFloorService {
                             while ((responseLine = bufferedReader.readLine()) != null) {
                                 response.append(responseLine.trim());
                             }
-                            logger.trace(String.format("7417 - The external clock data API response is : %s for the request : %s ",response.toString(), payloadJsonString));
+                            logger.trace(String.format("%d - The external clock data API response is : %s for the request : %s ",
+                                    new Throwable().getStackTrace()[0].getLineNumber(), response.toString(), payloadJsonString));
                             JsonNode responseJson = JsonHelper.stringToJSON(response.toString());
                             ArrayNode errorDetail = (ArrayNode) responseJson.get("errorDetail");
                             //If there is any error then display it to the user but mark the record as inactive
                             logger.debug("Marking the errored record as inactive");
                             if (errorDetail != null) {
                                 //Display error message only for current clock on/in
-                                logger.debug(String.format("7422 - Preparing to display the error message for Clock in/out action. " +
-                                        "Response is : %s for the request : %s ",response.toString(), payloadJsonString));
+                                logger.debug(String.format("%d - Preparing to display the error message for Clock in/out action. " +
+                                        "Response is : %s for the request : %s ", new Throwable().getStackTrace()[0].getLineNumber(), response.toString(), payloadJsonString));
                                 if(current.contains(data.getExternalClockDataPk())) {
                                     for (JsonNode error : errorDetail) {
                                         errorMsg += error.get("message") + "\n";
@@ -7758,13 +7759,13 @@ public class ShopFloorService {
                             response = scanner.next();
                         }
                         JsonNode responseJson = JsonHelper.stringToJSON(response);
-                        logger.trace("7446 - The external clock data API response is : " + response);
+                        logger.trace(String.format("%d - The external clock data API response is : " + response, new Throwable().getStackTrace()[0].getLineNumber()));
                         ArrayNode errorDetail = (ArrayNode) responseJson.get("errorDetail");
                         String errorMessage = "";
                         if (errorDetail != null) {
                             //Display error message only for current clock on/in
-                            logger.debug(String.format("7450 - Preparing to display the error message for Clock in/out action. " +
-                                    "Response is : %s for the request : %s ",response.toString(), payloadJsonString));
+                            logger.debug(String.format("%d - Preparing to display the error message for Clock in/out action. " +
+                                    "Response is : %s for the request : %s ", new Throwable().getStackTrace()[0].getLineNumber(), response.toString(), payloadJsonString));
                             if (current.contains(data.getExternalClockDataPk())) {
                                 for (JsonNode error : errorDetail) {
                                     errorMsg += error.get("message") + "\n";
@@ -7780,7 +7781,7 @@ public class ShopFloorService {
                     con.disconnect();
                 } else {
                     //If there is issue in configuration, set eventoffline to T
-                    logger.debug("Configuration issue detected in the external API recipient. Setting offline to True");
+                    logger.debug("Configuration issue detected in the external API recipient. Setting Event Offline to True");
                     data.setEventOffline("T");
                     data.setErrorMsg("System unresponsive");
                     sfeClockDAO.saveOrUpdate(data);
@@ -7861,6 +7862,7 @@ public class ShopFloorService {
             action.put("activityNum", data.getStepOrderSub());
         }
         payloadJson.set("action", action);
+        logger.debug("Prepared Payload JSON for sending to external API : " + payloadJson.toString());
         return payloadJson.toString();
     }
 
