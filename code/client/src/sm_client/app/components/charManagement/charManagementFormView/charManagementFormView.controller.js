@@ -552,6 +552,25 @@ class CharManagementFormViewController extends CharManagementController {
         this.loadDescriptionListsData();
     }
 
+    enableStageSelection() {
+        if(this.stage) {
+            this.stage.preventSelection  = false;
+        }
+        if(this.panStage) {
+            this.panStage.preventSelection  = false;
+        }
+    }
+
+
+    disableStageSelection() {
+        if(this.stage) {
+            this.stage.preventSelection  = true;
+        }
+        if(this.panStage) {
+            this.panStage.preventSelection  = true;
+        }
+    }
+
     prepareEaselCanvas() {
         let self = this;
         let stageCanvas = document.getElementById('demoCanvas');
@@ -1261,6 +1280,7 @@ class CharManagementFormViewController extends CharManagementController {
                     partNumberList.splice(index, 1);
                     this.removeIfPreviousHeaderExist("partNumber", true, partToDelete.gCharMngmntPartNumRelPk, true);
                     this.removeIfPreviousHeaderExist("partRevision", true, partToDelete.gCharMngmntPartNumRelPk, true);
+                    this.removePartNumberFromDeselectListOfBubbles(partToDelete);
                     this.headerPartNumberRelationGridUpdated();
                 }
             } else {
@@ -3538,23 +3558,20 @@ class CharManagementFormViewController extends CharManagementController {
         }
         gridConfig.onEditorPreparing = (e) => {
             if ((e.dataField == "partNumber" || e.dataField == "partRevision") && e.parentType === "dataRow") {
-                if(this.validateHeaderPartNumberCanBeEdited(e.row.data)) {
+                if(!this.isThePartNumberAssociatedToAcceptedBubbles(e.row.data)) {
                     e.editorOptions.onValueChanged = (args) => {
                         const previousValue = args.previousValue;
                         const newValue = lodash.toUpper(args.value);
                         if(previousValue != newValue) {
-                            const associatedBubbles = this.getBubblesThatAreAssociatedToPartNumber(e.row.data);
-                            if(associatedBubbles && associatedBubbles.length) {
-                                // clear deselect options
-                            }
+                            this.removePartNumberFromDeselectListOfBubbles(e.row.data);
                             this.updatePartDetailsInGridRow(e, newValue);
                         }
                     }
                     e.editorOptions.onFocusOut = () => {
-                        console.log("FocusedOut",e.row.data.partNumber);
+                        this.disableStageSelection();
                     }
                     e.editorOptions.onFocusIn = () => {
-                        console.log("FocusedIn",e.row.data.partNumber);
+                        this.enableStageSelection();
                         e.component.selectRows(e.row.data);
                     }
                 } else {
@@ -3627,15 +3644,26 @@ class CharManagementFormViewController extends CharManagementController {
     }
 
     isThePartNumberAssociatedToAcceptedBubbles(partNumberRow) {
-        return partNumberRow.partNumber.startsWith("B");
+        return this.domain.bubbleList.find(bubble => bubble.rStatus == 'A' &&
+            bubble.bubbleState == 'A' &&
+            lodash
+            .get(bubble, "bubbleAdditionalProperties.selectedPartNumberPkList", [])
+            .includes(partNumberRow.gCharMngmntPartNumRelPk));
     }
 
-    getBubblesThatAreAssociatedToPartNumber(partNumberRow) {
-        return partNumberRow.partNumber.startsWith("C") ? []: [{}];
-    }
-
-    getPartNumberMappedHeaderBubbles(partNumberRow) {
-        return partNumberRow.partNumber.startsWith("B") ? []: [{}];
+    removePartNumberFromDeselectListOfBubbles(partNumberRow) {
+        this.domain.bubbleList.filter(bubble => bubble.rStatus == 'A' &&
+                bubble.bubbleState == 'N' &&
+                lodash
+                .get(bubble, "bubbleAdditionalProperties.deselectedPartNumberPkList", [])
+                .includes(partNumberRow.gCharMngmntPartNumRelPk))
+            .forEach(bubble => {
+                lodash.remove(
+                    lodash.get(bubble, "bubbleAdditionalProperties.deselectedPartNumberPkList", []),
+                    a => a == partNumberRow.gCharMngmntPartNumRelPk
+                );
+                this.bubbleUpdated(bubble.id);
+            })
     }
     
 }
