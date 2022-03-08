@@ -1270,19 +1270,24 @@ class CharManagementFormViewController extends CharManagementController {
     }
 
     deleteHeaderPartNumber() {
-        if(getGridInstance(this.partNumberHeaderGridContainer)) {
+        if (getGridInstance(this.partNumberHeaderGridContainer)) {
             const rows = gridGetSelectedRowsDataAll(this.partNumberHeaderGridContainer);
-            if(rows && rows.length > 0) {
-                const partNumberList = this.partNumberHeaderInfo.partNumberList;
-                const partToDelete = rows[0];
-                const index = partNumberList.findIndex(part => part.gCharMngmntPartNumRelPk == partToDelete.gCharMngmntPartNumRelPk);
-                if(index >= 0 && this.validateHeaderPartNumberCanBeEdited(partToDelete)) {
-                    partNumberList.splice(index, 1);
-                    this.removeIfPreviousHeaderExist("partNumber", true, partToDelete.gCharMngmntPartNumRelPk, true);
-                    this.removeIfPreviousHeaderExist("partRevision", true, partToDelete.gCharMngmntPartNumRelPk, true);
-                    this.removePartNumberFromDeselectListOfBubbles(partToDelete);
-                    this.headerPartNumberRelationGridUpdated();
-                }
+            if (rows && rows.length > 0) {
+                this.messageDialogBoxService.show(this.getVariMessage("ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD"), this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                    .then(res => {
+                        if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            const partNumberList = this.partNumberHeaderInfo.partNumberList;
+                            const partToDelete = rows[0];
+                            const index = partNumberList.findIndex(part => part.gCharMngmntPartNumRelPk == partToDelete.gCharMngmntPartNumRelPk);
+                            if (index >= 0 && this.validateHeaderPartNumberCanBeEdited(partToDelete)) {
+                                partNumberList.splice(index, 1);
+                                this.removeIfPreviousHeaderExist("partNumber", true, partToDelete.gCharMngmntPartNumRelPk, true);
+                                this.removeIfPreviousHeaderExist("partRevision", true, partToDelete.gCharMngmntPartNumRelPk, true);
+                                this.removePartNumberFromDeselectListOfBubbles(partToDelete);
+                                this.headerPartNumberRelationGridUpdated();
+                            }
+                        }
+                    })
             } else {
                 this.showWarningMessage("SELECT_A_RECORD");
             }
@@ -3550,8 +3555,8 @@ class CharManagementFormViewController extends CharManagementController {
             }
         }
         gridConfig.onCellDblClick = (e) => {
-            if((e.dataField == "partNumber" || e.dataField == "partRevision") 
-                && e.parentType === "dataRow" 
+            if((e.column.dataField == "partNumber" || e.column.dataField == "partRevision") 
+                && e.rowType === "data" 
                 && this.isThePartNumberAssociatedToAcceptedBubbles(e.row.data)) {
                 this.showWarningMessage("CANNOT_EDIT_PART_NUMBER_ASSOCIATED_TO_BUBBLE");
             }
@@ -3575,7 +3580,7 @@ class CharManagementFormViewController extends CharManagementController {
                         e.component.selectRows(e.row.data);
                     }
                 } else {
-                    e.cancel = true;
+                    e.editorOptions.readOnly = true;
                 }
             }
         };
