@@ -1,4 +1,4 @@
-// LINT_TAG 6FACF42DAB9C5388CD85AC9E52000670EDE978CE98E44860E4094254E1277C6A
+// LINT_TAG A04028AF74B1C752C68F85B0DA86BE4D78C0A8C5834256DE5D11A84F8E47BDE6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2181,16 +2181,19 @@ public class ShopFloorService {
                 SfeClock newSfeClock = sfeClockDAO.getClockState(session, sfeClock.getLoginid(), sfeClock.getBusinessUnit(), sfeClock.getWorkOrder(), sfeClock.getOperationCode(), sfeClock.getStepOrder(), sfeClock.getStepOrderSub());
                 session.detach(newSfeClock);
                 if ( "O".equals(newSfeClock.getTransactType()) ) {
-                    response.setMessage( "ALREADY_CLOCKED_ON" );
+                    response.setMessage( "ALREADY_CLOCKED_OFF" );
                     return response;
                 }
 
-                String externalApiError = saveInExternalClock(newSfeClock);
-                if (StringHelper.isNullorEmpty(externalApiError)) {
+                if (newSfeClock != null) {
                     newSfeClock.setSfeClockPk(0);
                     newSfeClock.setClockSn(0);
                     newSfeClock.setTransactType("O");
                     newSfeClock.setClockInOutTime(dateUtils.getCurrentUTCDate());
+                }
+
+                String externalApiError = saveInExternalClock(newSfeClock);
+                if (StringHelper.isNullorEmpty(externalApiError)) {
                     sfeClockDAO.saveSfeClockRecord(newSfeClock);
                 } else {
                     response.setMessage( externalApiError );
