@@ -1,4 +1,4 @@
-// LINT_TAG 56FCE264948D0DCFD92BFCB71F5B6CF0B30449A84975913381171AB1FB6AD505
+// LINT_TAG 8C2207C55E2A3E2FA77403B835A285CC437927C4E234FDC7A0CE9E009E03114
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,23 +6,12 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import static com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO.logger;
 import com.tiptech.tipqadatamodel.domain.DmCatToAprovals;
 import com.tiptech.tipqadatamodel.domain.DmCategory;
 import com.tiptech.tipqadatamodel.domain.DmCategoryExt;
 import com.tiptech.tipqadatamodel.domain.DmTypeToCatRel;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.Date;
-
-import java.util.List;
-import static java.util.Objects.isNull;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
 import org.apache.commons.lang.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -31,6 +20,17 @@ import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -149,6 +149,7 @@ public class DMCategoryDAO extends BaseDAO {
         Criteria cr = session.createCriteria(DmCategory.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         cr.add(Restrictions.eq("dmCategory", dmCategory));
+        cr.add(Restrictions.eq("RStatus", "A"));
         DmCategory dmCategoryRecord = (DmCategory) cr.uniqueResult();
         
         return dmCategoryRecord;

@@ -1,4 +1,4 @@
-// LINT_TAG 231D07272F7AE2A9418C4D6B08CA89B8C31AC1B7A7A43C41E5A73E9BEF6A3BF0
+// LINT_TAG 81B510EFC969EA7BD849B00FD6458A9E56A019CBA52FB3D1ECD96E6523E4D528
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -48,6 +48,7 @@ public class GManufacturingPlan extends DomainBase{
     private Long shopFloorHeaderMtsn;
     private long shopFloorHeaderAttachGrp;
     private String shopFloorHeaderEnable;
+    private long routeNumber;
 
     public void setgManufacturingPlanPk(long gManufacturingPlanPk) {
         this.gManufacturingPlanPk = gManufacturingPlanPk;
@@ -287,6 +288,14 @@ public class GManufacturingPlan extends DomainBase{
 
     public void setShopFloorHeaderEnable(String shopFloorHeaderEnable) {
         this.shopFloorHeaderEnable = shopFloorHeaderEnable;
+    }
+
+    public long getRouteNumber() {
+        return routeNumber;
+    }
+
+    public void setRouteNumber(long routeNumber) {
+        this.routeNumber = routeNumber;
     }
 
     @Override

@@ -1,4 +1,4 @@
-// LINT_TAG C885E1027DDE28FB7522ADF4431EB982FA1EEBDB1DEF9790F5552E92797E8897
+// LINT_TAG CDF6D58323A2618177996D97C880198D841C048B2B941376B703B0B16B389AC3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -28,7 +28,6 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import org.apache.commons.lang3.exception.ExceptionUtils;
 import org.apache.commons.lang3.StringUtils;
-import org.apache.commons.lang3.tuple.Pair;
 import org.apache.commons.validator.EmailValidator;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -54,23 +53,17 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
-import javax.activation.DataHandler;
-import javax.activation.DataSource;
 import javax.annotation.PostConstruct;
 import javax.mail.AuthenticationFailedException;
 import javax.mail.Authenticator;
-import javax.mail.BodyPart;
 import javax.mail.Message;
 import javax.mail.MessagingException;
-import javax.mail.Multipart;
 import javax.mail.PasswordAuthentication;
 import javax.mail.SendFailedException;
 import javax.mail.Session;
 import javax.mail.Transport;
 import javax.mail.internet.InternetAddress;
-import javax.mail.internet.MimeBodyPart;
 import javax.mail.internet.MimeMessage;
-import javax.mail.internet.MimeMultipart;
 import java.io.IOException;
 import java.sql.SQLException;
 import java.util.Date;
@@ -349,39 +342,6 @@ public class NotificationService {
             e.printStackTrace();
         }
     }
-    
-    public static void sendMultiPart(Session session, String fromEmail, String fromUser, String toEmail, String toUser, String subject, String body, Date sentDate, List<Pair<DataSource, String>> attachments) throws Exception {
-        MimeMessage msg = new MimeMessage(session);
-        fromEmail = NotificationService.getUpdatedFromEmail(fromEmail);
-        msg.setFrom(new InternetAddress(fromEmail, fromUser));
-        msg.setSubject(subject, "UTF-8");
-        msg.setSentDate(sentDate);
-        InternetAddress[] addresses = InternetAddress.parse(toEmail, false);
-        if (addresses.length == 1) {
-            addresses[0].setPersonal(toUser);
-        }
-        msg.setRecipients(Message.RecipientType.TO, addresses);
-        
-        BodyPart messageBodyPart1 = new MimeBodyPart();
-        messageBodyPart1.setContent(body, "text/html");
-
-        Multipart multipart = new MimeMultipart();
-        multipart.addBodyPart(messageBodyPart1);
-        
-        for(Pair<DataSource, String> attachment : attachments) {
-            MimeBodyPart messageBodyPart2 = new MimeBodyPart();
-            messageBodyPart2.setDataHandler(new DataHandler(attachment.getLeft()));
-            messageBodyPart2.setFileName(attachment.getRight());
-            multipart.addBodyPart(messageBodyPart2);
-        }
-
-        msg.setContent(multipart);
-        
-        msg.saveChanges();
-        
-        Transport.send(msg);
-    }
-    
 
     public static Session createEmailSession(String smtpHost, String smtpPort, String smtpUserName, String smtpPassword) {
         return createEmailSession(smtpHost, smtpPort, smtpUserName, smtpPassword, true, true);

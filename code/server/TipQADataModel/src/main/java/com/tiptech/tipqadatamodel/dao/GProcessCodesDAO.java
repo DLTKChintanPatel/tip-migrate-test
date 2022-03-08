@@ -1,4 +1,4 @@
-// LINT_TAG C5B7E54424A4BEDAD4765CD6BE39A6BB442E4C551197442C9E650D1926E84C67
+// LINT_TAG 4EBA575FF5900847260D4AB7BFF3F60D3E896792B7C089F3E0C3F0C6F9183C0D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,11 +12,6 @@ import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.IpRecordToProc;
 import com.tiptech.tipqadatamodel.dto.ProcessCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MODULE_NAME;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -30,6 +25,13 @@ import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.List;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 
 /**
  *
@@ -121,6 +123,23 @@ public class GProcessCodesDAO extends BaseDAO {
         }
         GProcessCodes gProcessCode = (GProcessCodes) cr.uniqueResult();   
         return gProcessCode;
+    }
+
+    public GProcessCodes getActiveProcessCode(String processCode, List<String> businessUnitList, MODULE_NAME moduleName){
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "processCode", processCode));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        if( moduleName != null ) {
+            switch (moduleName) {
+                case CA:
+                    conditions.add(new QueryCondition(ConditionType.EQ, "appliesToCa", "T"));
+                    break;
+                default:
+                    break;
+            }
+        }
+        return querySingle(GProcessCodes.class, conditions);
     }
     
     
@@ -463,4 +482,11 @@ public class GProcessCodesDAO extends BaseDAO {
         }
         return queryList(GProcessCodes.class, conditions);
     }
+
+    public GProcessCodes getGProcessCode(String processCode, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "processCode", processCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return querySingle(GProcessCodes.class, conditions);
+    } 
 }

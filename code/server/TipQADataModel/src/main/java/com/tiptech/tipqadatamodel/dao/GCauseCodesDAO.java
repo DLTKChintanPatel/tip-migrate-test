@@ -1,4 +1,4 @@
-// LINT_TAG D3289E1CDF9D4EA99C6867CC4A238BFA4EF140A7B7C29AF20E37B1A425397EB6
+// LINT_TAG A81844DA6F020A05B97D1B4E7C29A0DD85A238EFA5D2F28450029AB58869522A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,9 +11,6 @@ import com.tiptech.tipqadatamodel.domain.ChTypeToCause;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.NcTypeCcCdRel;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-
-import java.util.ArrayList;
-import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -26,6 +23,9 @@ import org.hibernate.criterion.Subqueries;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -97,8 +97,30 @@ public class GCauseCodesDAO extends BaseDAO {
         Criteria cr = session.createCriteria(GCauseCodes.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         cr.add(Restrictions.eq("causeCode", causeCode));
-        GCauseCodes response = (GCauseCodes) cr.uniqueResult();   
-        return response;
+        cr.add(Restrictions.eq("RStatus", "A"));
+        
+        GCauseCodes result = (GCauseCodes) cr.uniqueResult();
+        return result;
+    }
+
+    public GCauseCodes getCauseCodeByModuleName(String causeCode, List<String> businessUnitList, String moduleType){
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "causeCode", causeCode));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        if(!StringHelper.isNullorEmpty(moduleType)) {
+            switch (moduleType) {
+                case "CA":
+                    conditions.add(new QueryCondition(ConditionType.EQ, "caTrace", "T"));
+                    break;
+                case "CH":
+                    conditions.add(new QueryCondition(ConditionType.EQ, "chTrace", "T"));
+                    break;
+                default:
+                    break;
+            }
+        }
+        return querySingle(GCauseCodes.class, conditions);
     }
      
      public List<GCauseCodes> getCauseCodeList(List<String> businessUnitList, String causeCode, String causeLongDesc, String moduleType){

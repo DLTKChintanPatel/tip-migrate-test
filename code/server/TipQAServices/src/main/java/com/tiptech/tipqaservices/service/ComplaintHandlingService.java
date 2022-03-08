@@ -1,4 +1,4 @@
-// LINT_TAG 675141D3DBB407DBDB3DEDDBBF9FCF704B6C5172D417215ED5A1B8BF8EA47263
+// LINT_TAG 2F9C9AC293C7AA8D45EA2299FBAEADDEB146EFE9028D506A73AF30EA5ADD523C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -225,6 +225,7 @@ import com.tiptech.tipqaservices.dto.ValidationResponse;
 import com.tiptech.tipqaservices.dto.VoidChIdentificationStatusRequestDTO;
 import com.tiptech.tipqaservices.enums.ComplaintHandlingStatus;
 import com.tiptech.tipqaservices.enums.ValidationType;
+import com.tiptech.tipqaservices.util.CodeMaintenanceUtilService;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import org.apache.commons.lang.StringUtils;
@@ -391,6 +392,9 @@ public class ComplaintHandlingService {
 
     @Autowired
     private GApprovalGroupsDAO gApprovalGroupsDAO;
+    
+    @Autowired
+    private CodeMaintenanceUtilService codeMaintenanceUtilService;
     
     
     public ChCreateAndUpdateRequestDTO createOrUpdateCh(ChCreateAndUpdateRequestDTO req) throws IllegalAccessException, InvocationTargetException, SQLException, Exception{
@@ -652,38 +656,40 @@ public class ComplaintHandlingService {
     }
 
     @Transactional
-    public ProductGroupUpdateResponseDTO saveUpdateProductGroup(ProductGroupUpdateRequestDTO req) throws SQLException {
+    public ProductGroupUpdateResponseDTO saveUpdateProductGroup(ProductGroupUpdateRequestDTO req) throws Exception {
         Session session = sessionFactory.getCurrentSession();
         ProductGroupUpdateResponseDTO response = new ProductGroupUpdateResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
-        List<ChProductGroup> productGroupList = productGroupDAO.getProductGroupList(session, req.getProductGroupRecord().getProductGroup(), null, null, businessUnitList);
 
-        if (!isNull(productGroupList) && !productGroupList.isEmpty() && req.isIsNew()) {
-            if ("A".equals(productGroupList.get(0).getRStatus())) {
-                response.setMessage("DUPLICATE_PRODUCT_GROUP");
-            } else {
-                response.setMessage("REACTIVATE_PRODUCT_GROUP");
-            }
-        } else if ((isNull(productGroupList) || productGroupList.isEmpty()) && !req.isIsNew()) {
-            response.setMessage("RECORD_NOT_FOUND");
-        } else {
-            ChProductGroup productGroup;
-            if (!req.isIsNew()) {
-                productGroup = productGroupList.get(0);
-            } else {
-                productGroup = new ChProductGroup();
-            }
-            PropertyHelper.copyProperties(req.getProductGroupRecord(), productGroup);
-            if(productGroup != null) {
-                productGroup.setDateRevised(dateUtils.getCurrentUTCDate());
-                productGroup.setRevisedBy(userInfo.getLoginId());
-            }
-            productGroupDAO.saveUpdateProductGroup(session, productGroup);
-            productGroupList = productGroupDAO.getProductGroupList(session, req.getProductGroupRecord().getProductGroup(), null, null, businessUnitList);
-            if (!isNull(productGroupList) && !productGroupList.isEmpty()) {
-                response.setProductGroupRecord(productGroupList.get(0));
+        if (req.isIsNew() || req.isReactivating()) {
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
+                    ChProductGroup.class,
+                    "productGroup",
+                    req.getProductGroupRecord().getProductGroup(),
+                    req.getBusinessUnit(),
+                    req.isIsNew(),
+                    req.isReactivating()
+            );
+
+            if (duplicateMessage != null) {
+                response.setMessage(duplicateMessage);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
             }
         }
+        ChProductGroup productGroup;
+        if (!req.isIsNew()) {
+            productGroup = productGroupDAO.getProductGroup(req.getProductGroupRecord().getProductGroup(), req.getBusinessUnit());
+        } else {
+            productGroup = new ChProductGroup();
+        }
+        
+        PropertyHelper.copyProperties(req.getProductGroupRecord(), productGroup);
+        if(productGroup != null) {
+            productGroup.setDateRevised(dateUtils.getCurrentUTCDate());
+            productGroup.setRevisedBy(userInfo.getLoginId());
+        }
+        productGroupDAO.saveUpdateProductGroup(session, productGroup);
+        response.setProductGroupRecord(productGroupDAO.getProductGroup(req.getProductGroupRecord().getProductGroup(), req.getBusinessUnit()));
 
         return response;
     }
@@ -702,38 +708,40 @@ public class ComplaintHandlingService {
     }
 
     @Transactional
-    public ProductSubgroupUpdateResponseDTO saveUpdateProductSubgroup(ProductSubgroupUpdateRequestDTO req) throws SQLException {
+    public ProductSubgroupUpdateResponseDTO saveUpdateProductSubgroup(ProductSubgroupUpdateRequestDTO req) throws Exception {
         Session session = sessionFactory.getCurrentSession();
         ProductSubgroupUpdateResponseDTO response = new ProductSubgroupUpdateResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        List<ChProductSubgroup> productSubgroupList = productGroupDAO.getProductSubgroupList(session, req.getProductSubgroupRecord().getProductSubgroup(), null, null, businessUnits);
 
-        if (!isNull(productSubgroupList) && !productSubgroupList.isEmpty() && req.isIsNew()) {
-            if ("A".equals(productSubgroupList.get(0).getRStatus())) {
-                response.setMessage("DUPLICATE_PRODUCT_SUBGROUP");
-            } else {
-                response.setMessage("REACTIVATE_PRODUCT_SUBGROUP");
-            }
-        } else if ((isNull(productSubgroupList) || productSubgroupList.isEmpty()) && !req.isIsNew()) {
-            response.setMessage("RECORD_NOT_FOUND");
-        } else {
-            ChProductSubgroup productSubgroup;
-            if (!req.isIsNew()) {
-                productSubgroup = productSubgroupList.get(0);
-            } else {
-                productSubgroup = new ChProductSubgroup();
-            }
-            PropertyHelper.copyProperties(req.getProductSubgroupRecord(), productSubgroup);
-            if(productSubgroup != null) {
-                productSubgroup.setDateRevised(dateUtils.getCurrentUTCDate());
-                productSubgroup.setRevisedBy(userInfo.getLoginId());
-            }
-            productGroupDAO.saveUpdateProductSubgroup(session, productSubgroup);
-            productSubgroupList = productGroupDAO.getProductSubgroupList(session, req.getProductSubgroupRecord().getProductSubgroup(), null, null, businessUnits);
-            if (!isNull(productSubgroupList) && !productSubgroupList.isEmpty()) {
-                response.setProductSubgroupRecord(productSubgroupList.get(0));
+        if (req.isIsNew() || req.isReactivating()) {
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
+                    ChProductSubgroup.class,
+                    "productSubgroup",
+                    req.getProductSubgroupRecord().getProductSubgroup(),
+                    req.getBusinessUnit(),
+                    req.isIsNew(),
+                    req.isReactivating()
+            );
+
+            if (duplicateMessage != null) {
+                response.setMessage(duplicateMessage);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
             }
         }
+
+        ChProductSubgroup productSubgroup;
+        if (!req.isIsNew()) {
+            productSubgroup = productGroupDAO.getProductSubGroup(req.getProductSubgroupRecord().getProductSubgroup(), req.getBusinessUnit());
+        } else {
+            productSubgroup = new ChProductSubgroup();
+        }
+        PropertyHelper.copyProperties(req.getProductSubgroupRecord(), productSubgroup);
+        if(productSubgroup != null) {
+            productSubgroup.setDateRevised(dateUtils.getCurrentUTCDate());
+            productSubgroup.setRevisedBy(userInfo.getLoginId());
+        }
+        productGroupDAO.saveUpdateProductSubgroup(session, productSubgroup);
+        response.setProductSubgroupRecord(productGroupDAO.getProductSubGroup(req.getProductSubgroupRecord().getProductSubgroup(), req.getBusinessUnit()));
 
         return response;
     }
@@ -4227,11 +4235,19 @@ public class ComplaintHandlingService {
         
         if(validCauseCodeKeyList.containsAll(causeCodeList)) {
             for (ChTypeToCause chTypeToCause: chTypeToCauseList) {
+                //this is needed for manually entered records which will be saved 1 at a time.  The client side already
+                // correctly populates the originating business unit when using Insert Multiple
+                if (chTypeToCauseList.size() == 1) {
+                    GCauseCodes causeCodeRecord = gCauseCodesDAO.getCauseCodeByModuleName(chTypeToCause.getCauseCode(), businessUnitList, "CH");
+                    if (!isNull(causeCodeRecord)) {
+                        chTypeToCause.setOrigBusinessUnit(causeCodeRecord.getBusinessUnit());
+                    }
+                }
                 chTypeToCause.setBusinessUnit(businessUnit);
             }
             complaintHandlingDAO.saveUpdateChTypeToCauseCode(chTypeToCauseList);
-        response.setChTypeToCauseList(complaintHandlingDAO.getChTypeToCauseCodeList(
-                chTypeToCauseList.get(0).getChType(), causeCodeList, businessUnitList));
+            response.setChTypeToCauseList(complaintHandlingDAO.getChTypeToCauseCodeList(
+                    chTypeToCauseList.get(0).getChType(), causeCodeList, businessUnitList));
         } else {
             response.setMessage("PLEASE_ENTER_VALID_CAUSE_CODE_BEFORE_CONTINUING");
         }
@@ -4279,12 +4295,20 @@ public class ComplaintHandlingService {
                 .collect(Collectors.toList());
         
         if(validApprovalGroupKeyList.containsAll(approvalGroupList)) {
-        for (ChApprovals chTypeToApproval: chTypeToApprovalList) {
-            chTypeToApproval.setBusinessUnit(businessUnit);
-        }
-        complaintHandlingDAO.saveUpdateChTypeToApprovalGroup(chTypeToApprovalList);
-        List<ChTypeToApprovalGroupDTO> chTypeToApprovalGroupList = complaintHandlingDAO.getChTypeToApprovalGroupList(
-                chTypeToApprovalList.get(0).getChType(), approvalGroupList, businessUnitList);
+            for (ChApprovals chTypeToApproval: chTypeToApprovalList) {
+                //this is needed for manually entered records which will be saved 1 at a time.  The client side already
+                // correctly populates the originating business unit when using Insert Multiple
+                if (chTypeToApprovalList.size() == 1) {
+                    GApprGroups gApprGroups = gApprovalGroupsDAO.getGApprovalGroups(businessUnitList, chTypeToApproval.getGroupId());
+                    if (!isNull(gApprGroups)) {
+                        chTypeToApproval.setOrigBusinessUnit(gApprGroups.getBusinessUnit());
+                    }
+                }
+                chTypeToApproval.setBusinessUnit(businessUnit);
+            }
+            complaintHandlingDAO.saveUpdateChTypeToApprovalGroup(chTypeToApprovalList);
+            List<ChTypeToApprovalGroupDTO> chTypeToApprovalGroupList = complaintHandlingDAO.getChTypeToApprovalGroupList(
+                    chTypeToApprovalList.get(0).getChType(), approvalGroupList, businessUnitList);
             response.setChTypeToApprovalGroupList(chTypeToApprovalGroupList);
         } else {
             response.setMessage("PLEASE_ENTER_VALID_APPROVAL_GROUP_BEFORE_CONTINUING");
@@ -4333,6 +4357,14 @@ public class ComplaintHandlingService {
 
         if(validComplaintCodeKeyList.containsAll(complaintCodeList)) {
             for (ChTypeToComplaint chTypeToComplaint: chTypeToComplaintList) {
+                //this is needed for manually entered records which will be saved 1 at a time.  The client side already
+                // correctly populates the originating business unit when using Insert Multiple
+                if (chTypeToComplaintList.size() == 1) {
+                    GComplaintCode gComplaintCode = complaintCodeDao.getActiveComplaintCode(chTypeToComplaint.getComplaintCode(), businessUnitList);
+                    if (!isNull(gComplaintCode)) {
+                        chTypeToComplaint.setOrigBusinessUnit(gComplaintCode.getBusinessUnit());
+                    }
+                }
                 chTypeToComplaint.setBusinessUnit(businessUnit);
             }
             complaintHandlingDAO.saveUpdateChTypeToComplaint(chTypeToComplaintList);
@@ -4383,6 +4415,14 @@ public class ComplaintHandlingService {
 
         if(validSourceCodeKeyList.containsAll(sourceCodeList)) {
             for (ChTypeToSource chTypeToSource: chTypeToSourceList) {
+                //this is needed for manually entered records which will be saved 1 at a time.  The client side already
+                // correctly populates the originating business unit when using Insert Multiple
+                if (chTypeToSourceList.size() == 1) {
+                    ChSource chSource = chSourceDao.getActiveChSource(chTypeToSource.getSourceCode(), businessUnitList);
+                    if (!isNull(chSource)) {
+                        chTypeToSource.setOrigBusinessUnit(chSource.getBusinessUnit());
+                    }
+                }
                 chTypeToSource.setBusinessUnit(businessUnit);
             }
             complaintHandlingDAO.saveUpdateChTypeToSource(chTypeToSourceList);
@@ -4419,7 +4459,7 @@ public class ComplaintHandlingService {
         ChTypeToProgramListResponseDTO response = new ChTypeToProgramListResponseDTO();
         List<ChTypeToProgramCode> chTypeToProgramList = request.getChTypeToProgramList();
         String businessUnit = request.getBusinessUnit();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
 
         List<String> programCodeList = chTypeToProgramList
                 .stream()
@@ -4433,6 +4473,14 @@ public class ComplaintHandlingService {
         
         if(validProgramCodeKeyList.containsAll(programCodeList)) {
             for (ChTypeToProgramCode chTypeToProgram: chTypeToProgramList) {
+                //this is needed for manually entered records which will be saved 1 at a time.  The client side already
+                // correctly populates the originating business unit when using Insert Multiple
+                if (chTypeToProgramList.size() == 1) {
+                    GProgramCode gProgramCode = programDAO.getProgram(chTypeToProgram.getProgramCode(), businessUnitList);
+                    if (!isNull(gProgramCode)) {
+                        chTypeToProgram.setOrigBusinessUnit(gProgramCode.getBusinessUnit());
+                    }
+                }
                 chTypeToProgram.setBusinessUnit(businessUnit);
             }
             complaintHandlingDAO.saveUpdateChTypeToProgram(chTypeToProgramList);
@@ -4483,6 +4531,14 @@ public class ComplaintHandlingService {
         
         if(validProductGroupKeyList.containsAll(productGroupList)) {
             for (ChTypeToProductGroup chTypeToProductGroup: chTypeToProductGroupList) {
+                //this is needed for manually entered records which will be saved 1 at a time.  The client side already
+                // correctly populates the originating business unit when using Insert Multiple
+                if (chTypeToProductGroupList.size() == 1) {
+                    ChProductGroup chProductGroup = productGroupDAO.getActiveProductGroup(chTypeToProductGroup.getProductGroup(), businessUnitList);
+                    if (!isNull(chProductGroup)) {
+                        chTypeToProductGroup.setOrigBusinessUnit(chProductGroup.getBusinessUnit());
+                    }
+                }
                 chTypeToProductGroup.setBusinessUnit(businessUnit);
             }
             complaintHandlingDAO.saveUpdateChTypeToProductGroup(chTypeToProductGroupList);
@@ -4533,10 +4589,18 @@ public class ComplaintHandlingService {
         
         if(validProductSubGroupKeyList.containsAll(productSubgroupList)) {
             for (ChTypeToProductSubgroup chTypeToProductSubgroup: chTypeToProductSubgroupList) {
+                //this is needed for manually entered records which will be saved 1 at a time.  The client side already
+                // correctly populates the originating business unit when using Insert Multiple
+                if (chTypeToProductSubgroupList.size() == 1) {
+                    ChProductSubgroup productSubgroup = productGroupDAO.getActiveProductSubgroup(chTypeToProductSubgroup.getProductSubgroup(), businessUnitList);
+                    if (!isNull(productSubgroup)) {
+                        chTypeToProductSubgroup.setOrigBusinessUnit(productSubgroup.getBusinessUnit());
+                    }
+                }
                 chTypeToProductSubgroup.setBusinessUnit(businessUnit);
             }
             complaintHandlingDAO.saveUpdateChTypeToProductSubgroup(chTypeToProductSubgroupList);
-        List<ChTypeToProductSubgroupDTO> updatedChTypeToProductSubgroupList = complaintHandlingDAO.getChTypeToProductSubgroupList(
+            List<ChTypeToProductSubgroupDTO> updatedChTypeToProductSubgroupList = complaintHandlingDAO.getChTypeToProductSubgroupList(
                 chTypeToProductSubgroupList.get(0).getChType(), productSubgroupList, businessUnitList);
             response.setChTypeToProductSubgroupList(updatedChTypeToProductSubgroupList);    
         } else {

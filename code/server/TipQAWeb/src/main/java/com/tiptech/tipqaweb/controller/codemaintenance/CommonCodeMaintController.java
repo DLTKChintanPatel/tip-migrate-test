@@ -1,4 +1,4 @@
-// LINT_TAG 1230527471F59DA5BCF7CA284130E31F394EBE1BEBB65FCC4CE1DBAEC39D6D52
+// LINT_TAG 420F3117DFC3EE4BF5A7E19534E48AF6F04A62F12F9CC594ADDE1B26D1C60F06
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -77,6 +77,7 @@ import com.tiptech.tipqadatamodel.dto.CriteriaStatusListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaStatusListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaStatusUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaStatusUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DefectCodeFindFormRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DefectCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DefectLocationListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DefectLocationListResponseDTO;
@@ -4597,6 +4598,19 @@ public class CommonCodeMaintController {
         SaveLabelDataResponseDTO response = new SaveLabelDataResponseDTO();
         try{
             response = commonCodeMaintService.saveLabelData(request);
+        } catch(Exception ex) {
+            logger.error(ex.getMessage(), ex);
+            response.setMessage(ex.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/getInactiveDefectCode", method = RequestMethod.PUT)
+    public DefectCodeUpdateResponseDTO getInactiveDefectCode(@RequestBody DefectCodeFindFormRequestDTO request) {
+        DefectCodeUpdateResponseDTO response = new DefectCodeUpdateResponseDTO();
+        try{
+            response = commonCodeMaintService.getInactiveDefectCode(request);
         } catch(Exception ex) {
             logger.error(ex.getMessage(), ex);
             response.setMessage(ex.getMessage());

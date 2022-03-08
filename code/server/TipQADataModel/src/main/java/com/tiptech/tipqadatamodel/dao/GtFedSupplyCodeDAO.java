@@ -1,4 +1,4 @@
-// LINT_TAG 177C70F87C79165F6FBDEFDF4ED81E4C80A4541A54AF79EA2CCFB84D974C37C5
+// LINT_TAG EBAE930913FF345F1EE2AAAD3541D400CC779D898DA7C7A491D80089461E8AA0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,11 +9,8 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GtFedSupplyCode;
 import com.tiptech.tipqadatamodel.domain.GtFedSupplyCodeExt;
-
-
 import com.tiptech.tipqadatamodel.dto.GtFedSupplyCodeRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -23,6 +20,8 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 /**
  *
@@ -78,16 +77,8 @@ public class GtFedSupplyCodeDAO extends BaseDAO{
         GtFedSupplyCode response = (GtFedSupplyCode) cr.uniqueResult();
         return response;
     }
-    public List<GtFedSupplyCode> duplicateFederalSupplyCode(String fedSupplyCode, List<String> businessUnits) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtFedSupplyCode.class);
-        cr.add(Restrictions.eq("fedSupplyCode", fedSupplyCode));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        List<GtFedSupplyCode> response = cr.list();
-        return response;
-    }
     
-    public GtFedSupplyCodeExt getFederalSupplyCodeExt(String fedSupplyCode, List<String> businessUnits) {
+    public GtFedSupplyCodeExt getFederalSupplyCodeExt(String fedSupplyCode, String businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtFedSupplyCodeExt.class);
         cr.add(Restrictions.eq("fedSupplyCode", fedSupplyCode));

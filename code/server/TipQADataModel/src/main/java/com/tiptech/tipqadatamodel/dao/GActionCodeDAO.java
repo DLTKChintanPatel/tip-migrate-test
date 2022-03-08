@@ -1,4 +1,4 @@
-// LINT_TAG 924C114728686D35862DA739C0265338DFF1013691ED878ABDA625DD4796A104
+// LINT_TAG FD89BE6CA1A44192C95AF4B6662D792DF53C5DDD041A8D7F4BE7CDE688B59C3A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,22 +8,21 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GActionCodes;
 import com.tiptech.tipqadatamodel.dto.ActionCodeListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.ActionCodeDeleteOrReactivateRequestDTO;
-import com.tiptech.tipqadatamodel.util.EnumTypes.MESSAGE_TYPE;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.util.ArrayList;
-import java.util.List;
-import static java.util.Objects.isNull;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import java.util.ArrayList;
+import java.util.List;
+
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -32,7 +31,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "GActionDAO")
 @Transactional
-public class GActionCodeDAO {
+public class GActionCodeDAO extends BaseDAO{
     @Autowired
     private SessionFactory sessionFactory;    
     
@@ -79,6 +78,13 @@ public class GActionCodeDAO {
         }
     }
     
+    public GActionCodes getActionCode(String actionCode, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "actionCode", actionCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return querySingle(GActionCodes.class, conditions);
+    }
+    
     public void updateSaveActionCode(GActionCodes actionCode, boolean isNew) {
         Session session = sessionFactory.getCurrentSession();
         if(isNew) {
@@ -89,31 +95,4 @@ public class GActionCodeDAO {
         }
     }
     
-    public BaseDTO deleteOrReactivateActionCode(ActionCodeDeleteOrReactivateRequestDTO request) {
-        BaseDTO response = new BaseDTO();
-        Session session = sessionFactory.getCurrentSession();
-        CriteriaBuilder builder = session.getCriteriaBuilder();
-        CriteriaQuery<GActionCodes> criteria = builder.createQuery(GActionCodes.class);
-        Root<GActionCodes> root = criteria.from(GActionCodes.class);
-        final List<Predicate> predicates = new ArrayList<>(2);
-        predicates.add(builder.equal(root.get("businessUnit"), request.getBusinessUnit()));
-        predicates.add(builder.equal(root.get("actionCode"), request.getActionCode()));
-        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
-        List<GActionCodes> recordList = session.createQuery(criteria).getResultList();
-        if(!isNull(recordList) && !recordList.isEmpty()) {
-            GActionCodes record = recordList.get(0);
-            if("A".equals(record.getRStatus())) {
-                record.setRStatus("I");
-            } else {
-                record.setRStatus("A");
-            }
-            record.setDateRevised(request.getDateRevised());
-            record.setRevisedBy(request.getRevisedBy());
-            session.update(record);
-        } else {
-            response.setMessage("ACTION_CODE_NOT_FOUND");
-            response.setMessageType(MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
 }

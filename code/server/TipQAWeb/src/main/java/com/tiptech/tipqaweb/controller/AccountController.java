@@ -1,8 +1,9 @@
-// LINT_TAG B8246D7C762DF810EADC5C8BC782CBE36533F73B578BA4624485754BF5EEE53
+// LINT_TAG 8F5BE327C48C7B8DB053BCC4A1D4B89E97A264A9E81C79146CD1000D43ADF063
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdMassUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.LoginIdProgramCodeAccessHistoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdRequestDTO;
@@ -11,11 +12,19 @@ import com.tiptech.tipqadatamodel.dto.SaveLoginIdSecurityGroupListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SaveLoginIdSecurityGroupRequest;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.domain.AcIdAssociationAuditResponseDTO;
+import com.tiptech.tipqaservices.dto.AcIdCountryCodeRelAuditResponseDTO;
+import com.tiptech.tipqaservices.dto.AcIdsAuditResponseDTO;
+import com.tiptech.tipqaservices.dto.AcIdsBumAuditResponseDTO;
+import com.tiptech.tipqaservices.dto.AllBusinessUnitResponseDTO;
 import com.tiptech.tipqaservices.dto.BaseLoginIdRequestDTO;
 import com.tiptech.tipqaservices.dto.DeleteLoginIdProjectAccessRequestDTO;
+import com.tiptech.tipqaservices.dto.DeleteLoginIdRequestDTO;
 import com.tiptech.tipqaservices.dto.DeleteLoginIdSupplierAccessRequestDTO;
 import com.tiptech.tipqaservices.dto.DeleteLoginIdSupplierAccessResponseDTO;
 import com.tiptech.tipqaservices.dto.LoginIdExportLicenseResponseDTO;
+import com.tiptech.tipqaservices.dto.LoginIdProgramCodeAccessAllBusinessUnitsResponseDTO;
+import com.tiptech.tipqaservices.dto.LoginIdProgramCodeAccessResponseDTO;
+import com.tiptech.tipqaservices.dto.LoginIdProgramCodeAccessSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.LoginIdProjectAccessAllBusinessUnitsResponseDTO;
 import com.tiptech.tipqaservices.dto.LoginIdProjectAccessHistoryResponseDTO;
 import com.tiptech.tipqaservices.dto.LoginIdProjectAccessResponseDTO;
@@ -26,21 +35,18 @@ import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessAllBusinessUnitsReques
 import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessAllBusinessUnitsResponseDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessHistoryRequestDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessHistoryResponseDTO;
-import com.tiptech.tipqaservices.dto.AcIdCountryCodeRelAuditResponseDTO;
-import com.tiptech.tipqaservices.dto.AcIdsAuditResponseDTO;
-import com.tiptech.tipqaservices.dto.AcIdsBumAuditResponseDTO;
-import com.tiptech.tipqaservices.dto.AllBusinessUnitResponseDTO;
-import com.tiptech.tipqaservices.dto.DeleteLoginIdRequestDTO;
+import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveLoginIdRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveLoginIdResponseDTO;
-import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateLoginIdSupplierAccessRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateLoginIdSupplierAccessResponseDTO;
-import com.tiptech.tipqaservices.dto.SetDefaultLoginIdSupplierAccessRequestDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupAllBusinessUnitResponseDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupAllBusinessUnitsRequestDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupAuditTrailResponseDTO;
+import com.tiptech.tipqaservices.dto.SetDefaultLoginIdSupplierAccessRequestDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
+import com.tiptech.tipqaservices.dto.SupervisedLoginIdRequestDTO;
+import com.tiptech.tipqaservices.dto.SupervisedLoginIdResponseDTO;
 import com.tiptech.tipqaservices.service.AccessControlService;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
@@ -370,6 +376,8 @@ public class AccountController {
         return response;
     }
 
+
+
     @RequestMapping(value = "/getLoginIdProjectAccessAuditTrail", method = RequestMethod.PUT)
     public LoginIdProjectAccessHistoryResponseDTO getLoginIdProjectAccessAuditTrail
             (@RequestBody BaseLoginIdRequestDTO request) {
@@ -470,6 +478,89 @@ public class AccountController {
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
             response = new AcIdAssociationAuditResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    @RequestMapping(value = "/saveOrUpdateLoginIdProgramCodeAccess", method = RequestMethod.PUT)
+    public BaseDTO saveOrUpdateLoginIdProgramCodeAccess(@RequestBody LoginIdProgramCodeAccessSaveRequestDTO request) {
+        BaseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                accessControlService.saveLoginIdProgramCodeAccess(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+
+        return response;
+    }
+
+    @RequestMapping(value = "/getLoginIdProgramCodeAccessAllBusinessUnits", method = RequestMethod.PUT)
+    public LoginIdProgramCodeAccessAllBusinessUnitsResponseDTO getLoginIdProgramCodeAccessAllBusinessUnits
+            (@RequestBody BaseLoginIdRequestDTO request) {
+        LoginIdProgramCodeAccessAllBusinessUnitsResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = accessControlService.getLoginIdProgramCodeAccessAllBusinessUnits(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new LoginIdProgramCodeAccessAllBusinessUnitsResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+
+        return response;
+    }
+    @RequestMapping(value = "/getLoginIdProgramCodeAccessAuditTrail", method = RequestMethod.PUT)
+    public LoginIdProgramCodeAccessHistoryResponseDTO getLoginIdProgramCodeAccessAuditTrail
+            (@RequestBody BaseLoginIdRequestDTO request) {
+        LoginIdProgramCodeAccessHistoryResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = accessControlService.getLoginIdProgramCodeAccessHistory(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new LoginIdProgramCodeAccessHistoryResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+
+        return response;
+    }
+    @RequestMapping(value = "/getLoginIdProgramCodeAccess", method = RequestMethod.PUT)
+    public LoginIdProgramCodeAccessResponseDTO getLoginIdProgramCodeAccess(@RequestBody BaseLoginIdRequestDTO request) {
+        LoginIdProgramCodeAccessResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = accessControlService.getLoginIdProgramCodeAccess(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new LoginIdProgramCodeAccessResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+
+        return response;
+    }
+
+    @RequestMapping(value = "/getSupervisedLoginIdList", method = RequestMethod.PUT)
+    public SupervisedLoginIdResponseDTO getSupervisedLoginIdList(@RequestBody SupervisedLoginIdRequestDTO request) {
+        SupervisedLoginIdResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = accessControlService.getSupervisedLoginIdList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SupervisedLoginIdResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

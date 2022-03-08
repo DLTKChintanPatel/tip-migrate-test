@@ -1,4 +1,4 @@
-// LINT_TAG 262916DBA6A8F1F1F5675569351ED8E19AE3FB13E30DD5EA293F1F80A50035F0
+// LINT_TAG 8621203F7FD01D39E25A8239699FCFB7D2E87A4D27EDB89B765B2EA3C0B43342
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.CmApprovals;
@@ -20,8 +20,9 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.Objects;
 import java.util.stream.Collectors;
+
+import static java.util.Objects.isNull;
 
 @Repository(value = "CmTypeDAO")
 @Transactional
@@ -64,7 +65,7 @@ public class CmTypeDAO extends BaseDAO {
 
     public CmTypeHist getCmTypeHistByMaxTypeRev(String type, List<String> businessUnitList) {
         List<CmTypeHist> cmTypeHistList = getCmTypeHistList(type, businessUnitList);
-        if (!Objects.isNull(cmTypeHistList) && !cmTypeHistList.isEmpty()) {
+        if (!isNull(cmTypeHistList) && !cmTypeHistList.isEmpty()) {
             return cmTypeHistList.get(0);
         }
         return null;
@@ -354,19 +355,34 @@ public class CmTypeDAO extends BaseDAO {
         return response;
     }
 
-    public List<String> getAllCmTypeHist(List<String> buList) {
+    public List<String> getAllCmTypeHist(List<String> buList, List<String> viewAllowedCMTypes) {
         StringBuilder sql = new StringBuilder(512);
         sql.append("SELECT DISTINCT TYPE \n");
         sql.append("FROM CM_TYPE_HIST \n");
         sql.append("WHERE BUSINESS_UNIT IN (:buList) \n");
+        if(!isNull(viewAllowedCMTypes)) {
+            sql.append(" AND TYPE IN (:viewAllowedCMTypes) ");
+        }
         sql.append("ORDER BY TYPE \n");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameterList("buList", buList);
+        if(!isNull(viewAllowedCMTypes)) {
+            query.setParameterList("viewAllowedCMTypes", viewAllowedCMTypes);
+        }
 
         List<String> response = query.list();
         return response;
+    }
+
+    public List<CmType> getCmTypes(List<String> businessUnitList, List<String> viewAllowedCmTypeList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        if(!isNull(viewAllowedCmTypeList)) {
+            conditions.add(new QueryCondition(ConditionType.IN, "type", viewAllowedCmTypeList));
+        }
+        return queryList(CmType.class, conditions);
     }
 }

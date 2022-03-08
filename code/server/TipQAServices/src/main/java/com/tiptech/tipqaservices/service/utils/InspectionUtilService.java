@@ -1,4 +1,4 @@
-// LINT_TAG 3A728A8E62D722BACAD01821AAD9EEC6C63ADFACF4942630B81D12F0908C80A6
+// LINT_TAG 1C5641DE62416EEB6D3034A353B40C394B265D4E03342D19FBAC202D847034A4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -172,6 +172,7 @@ public class InspectionUtilService {
                 gWorkOrderOperationSteps.setOperationStatus("S");
                 woCloseVerificationMsg = workOrderCompleteResponse.getResults() == null ? null : String.join("\n", workOrderCompleteResponse.getResults());
             }
+            shopFloorService.sendSfeOpStepEmail(gWorkOrderOperationSteps, newStatus);
         }
         workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
         if("C".equals(gWorkOrderOperationSteps.getOperationStatus())) {

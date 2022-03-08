@@ -96,6 +96,12 @@
                 <comment>Value used to determine whether or not the Shop Floor Header text will be shown in SFE.</comment>
             </column>
         </property>
+        <property name="routeNumber" type="long">
+            <column name="ROUTE_NUMBER" not-null="true" precision="10" scale="0" default="1">
+                <comment>Route number of the plan, will be populated from route code and user can also edit at status new.
+                    Will be used to match work order and apply the plan to work order.</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>

@@ -1,3 +1,4 @@
+// LINT_TAG 2520094880C244169B3D865CC19F5C3A1C3922523AA7D840B7FCE4845B2A813B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +15,7 @@ public class CodeUpdateRequestDTO {
     private boolean doDeleteCode;
     private String loginId;
     private String allowQueryLbuCodeMaint;
+    private boolean reactivating;
 
     public String getCode() {
         return code;
@@ -69,6 +71,14 @@ public class CodeUpdateRequestDTO {
 
     public void setAllowQueryLbuCodeMaint(String AllowQueryLbuCodeMaint) {
         this.allowQueryLbuCodeMaint = AllowQueryLbuCodeMaint;
+    }
+
+    public boolean isReactivating() {
+        return reactivating;
+    }
+
+    public void setReactivating(boolean reactivating) {
+        this.reactivating = reactivating;
     }
 
     public boolean validate() throws Exception {

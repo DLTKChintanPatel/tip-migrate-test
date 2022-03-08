@@ -1,4 +1,4 @@
-// LINT_TAG 29A7F3310403CFA286B5AF1DB01605433CC13D5072BAF8E07247850628F67E6B
+// LINT_TAG 6EA56B2CEAB1A9343DD536C60F3BDAED4C2682D5D0332B542F75AD5A1D241F2F
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -37,6 +37,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -880,7 +881,13 @@ public class NonconformanceListService {
         }
     }
 
-    private NcSQMListResponseDTO queryList(QueryOptionsDTO qOptions, Boolean ignoreSupplierRestriction, Boolean showLine, Boolean showTrace, Boolean limitToLevelOne) throws Throwable {
+    private NcSQMListResponseDTO queryList(QueryOptionsDTO qOptions, Boolean ignoreSupplierRestriction, Boolean showLine, Boolean showTrace,
+                                           Boolean limitToLevelOne) throws Throwable {
+        return queryList(qOptions, ignoreSupplierRestriction, showLine, showTrace, limitToLevelOne, null);
+    }
+
+    private NcSQMListResponseDTO queryList(QueryOptionsDTO qOptions, Boolean ignoreSupplierRestriction, Boolean showLine, Boolean showTrace,
+                                           Boolean limitToLevelOne, Map<String, Set<String>> supplierSiteCodeMap) throws Throwable {
         logger.debug("queryList start: " + Long.toString(System.currentTimeMillis()));
         
         if(!isNull(ignoreSupplierRestriction)) {}
@@ -925,7 +932,7 @@ public class NonconformanceListService {
         String cond = projectAccess.createProjectSQL("NONCONFORM.NC_PROJECT", userInfo.getLoginId(), userInfo.getBusinessUnit(), true);
         qOptions.getCriteria().add(cond);
 
-        List<NcSQMListDTO> tempNcRecords = nonconformanceListDAO.getListNc(userInfo.getSuppliers(),
+        List<NcSQMListDTO> tempNcRecords = nonconformanceListDAO.getListNc(supplierSiteCodeMap ,
                 userInfo.getRestrictCustomer(), userInfo.getBusinessUnit(), businessUnitList, ncTypesToView, qOptions,
                 maxplus);
         if (!tempNcRecords.isEmpty() && max > 0 && tempNcRecords.size() > max) {
@@ -1038,7 +1045,7 @@ public class NonconformanceListService {
     
     public NcSQMListResponseDTO queryListNc(QueryRequestDTO request) throws Throwable {
         QueryOptionsDTO qOptions = queryService.processQuery(request.getQueryType(), request.getConditions());
-        return queryList(qOptions, request.getIgnoreSupplierRestriction(), request.getShowLine(), request.getShowTrace(), request.getLimitToLevelOne());
+        return queryList(qOptions, request.getIgnoreSupplierRestriction(), request.getShowLine(), request.getShowTrace(), request.getLimitToLevelOne(), request.getSupplierSiteCodeMap());
     }
     
     private String getStringQuery(String name, String val) {
@@ -1121,7 +1128,7 @@ public class NonconformanceListService {
         QueryOptionsDTO qOptions = new QueryOptionsDTO();
         buildQuery(req, qOptions);
 
-        List<NcVoidDTO> list = nonconformanceListDAO.getNcVoidData(businessUnitList, qOptions);
+        List<NcVoidDTO> list = nonconformanceListDAO.getNcVoidData(businessUnitList, qOptions, req.getSupplierSiteCodeMap());
 
         response.setList(list);
 

@@ -1,4 +1,4 @@
-// LINT_TAG 8409E4A55950D3165F9AAD59727AD840040710628EF4D42813A94707CF08D01
+// LINT_TAG 90B736EFA2B024CD21094B1E376622E96B43BB4D990085BB5093EF317853924C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -181,6 +181,7 @@ import com.tiptech.tipqadatamodel.dto.RiPoLineItemDTO;
 import com.tiptech.tipqadatamodel.dto.RouteCodeDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupFindFormRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.ProgramAccess;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.AssigneeRecordDataDTO;
@@ -250,6 +251,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -463,6 +465,11 @@ public class LookupService {
 
     @Autowired
     private GPartGroupDAO gPartGroupDAO;
+    @Autowired
+    private UtilService utilService;
+
+    @Autowired
+    private ProgramAccess programAccess;
 
     final static Logger logger = LogManager.getLogger(LookupService.class);
 
@@ -502,7 +509,7 @@ public class LookupService {
         FindPartNumberResponseDTO response = new FindPartNumberResponseDTO();
         List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         GSetup gSetup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
-        List<GItemMaster> gItemMasterList = itemDao.findPartNumberList(buList, request, gSetup.getMaxRecordCount(), userInfo.getRestrictSupplier());
+        List<GItemMaster> gItemMasterList = itemDao.findPartNumberList(buList, request, gSetup.getMaxRecordCount(), request.getSupplierSiteCodeMap());
         List<GItemMasterExt> itemMasterExt = itemDao.getItemMasterExtList(request.getPartNumber(), buList);
         List<GItemMaster> filteredItemMaster = new ArrayList<>();
         List<ExportItemDTO<GItemMaster>> expitems = new ArrayList<>();
@@ -695,10 +702,11 @@ public class LookupService {
         return response;
     }
 
-    public ProgramCodeListResponseDTO getProgramCodesPerModule(FindFormProgramListRequestDTO req) {
+    public ProgramCodeListResponseDTO getProgramCodesPerModule(FindFormProgramListRequestDTO req) throws SQLException {
         ProgramCodeListResponseDTO response = new ProgramCodeListResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<GProgramCode> programCodes = programDAO.getProgramCodesBasedOnModule(businessUnits, req);
+        List<GProgramCode> programCodes = programDAO.getProgramCodesBasedOnModule(businessUnits, req, userInfo.getLoginId(),
+                req.getBusinessUnit());
         response.setProgramCodes(programCodes);
         return response;
     }
@@ -919,12 +927,10 @@ public class LookupService {
 
     public FindFormReceiverResponseDTO getReceiverList(FindFormReceiverRequestDTO req) {
         FindFormReceiverResponseDTO response = new FindFormReceiverResponseDTO();
-        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit());
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<RiRecord> receiverList = riRecordDAO.getReceiverList(
-                req,
-                "T".equals(gBusinessUnit.getActivateSupplierBySiteCode()),
-                businessUnits);
+                    req,
+                    businessUnits);
         response.setReceiverList(receiverList);
         return response;
     }
@@ -962,7 +968,12 @@ public class LookupService {
     public FindFormAltItemResponseDTO getAltItemList(FindFormAltItemRequestDTO req) {
         FindFormAltItemResponseDTO response = new FindFormAltItemResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<GAltItem> altItemList = itemDao.getAltItemList(businessUnits, req.getPartNumber(), req.getPreferredPart(), req.getSupplier(), req.getSupplierPartNumber(), req.getSupplierPartRev(), req.getManufacturer(), req.getMfgPartNumber(), req.getMfgPartRev());
+        List<GAltItem> altItemList = null;
+        if(utilService.isSupplierRestricted()) {
+            altItemList = itemDao.getAltItemListRestrictedSupplier(req.getSupplierSiteCodeMap(), businessUnits, req.getPartNumber(), req.getPreferredPart(), req.getSupplier(), req.getSupplierPartNumber(), req.getSupplierPartRev(), req.getManufacturer(), req.getMfgPartNumber(), req.getMfgPartRev());
+        } else {
+            altItemList = itemDao.getAltItemList(businessUnits, req.getPartNumber(), req.getPreferredPart(), req.getSupplier(), req.getSupplierPartNumber(), req.getSupplierPartRev(), req.getManufacturer(), req.getMfgPartNumber(), req.getMfgPartRev());
+        }
         List<GAltItem> newAltItemList = new ArrayList<>();
         for(GAltItem altItem : altItemList) {
             if(!exportLicenseSvc.exportRestricted(altItem.getPartNumber(), null, true)) {
@@ -1006,7 +1017,12 @@ public class LookupService {
     public FindFormModelNumberResponseDTO getModelNumberList(FindFormModelNumberRequestDTO req) {
         FindFormModelNumberResponseDTO response = new FindFormModelNumberResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<GModelNumber> modelNumberList = modelNumberDAO.getModelNumberList(businessUnits, req.getModelNumber(), req.getModelDesc());
+        List<GModelNumber> modelNumberList = null;
+        if(utilService.isSupplierRestricted()) {
+            modelNumberList = modelNumberDAO.getModelNumberListSupplierRestricted(businessUnits, req.getModelNumber(), req.getModelDesc(), req.getSupplierSiteCodeMap());
+        } else {
+            modelNumberList = modelNumberDAO.getModelNumberList(businessUnits, req.getModelNumber(), req.getModelDesc());
+        }
         response.setModelNumberList(modelNumberList);
         return response;
     }
@@ -1073,10 +1089,11 @@ public class LookupService {
         return response;
     }
 
-    public ListDMDocumentsResponseDTO findDMDocuments(ListDMDocumentsRequestDTO req) {
+    public ListDMDocumentsResponseDTO findDMDocuments(ListDMDocumentsRequestDTO req) throws SQLException {
         ListDMDocumentsResponseDTO response = new ListDMDocumentsResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<DMDocumentDTO> dmDocumentList = attachmentsDAO.listDMDocuments(businessUnits, req);
+        String programCodeAllowDenySql = programAccess.createProgramAllowDenySQL("d.PROGRAM_CODE", userInfo.getLoginId(), userInfo.getBusinessUnit());
+        List<DMDocumentDTO> dmDocumentList = attachmentsDAO.listDMDocuments(businessUnits, req, programCodeAllowDenySql);
         response.setDmDocumentList(dmDocumentList);
         return response;
     }
@@ -1347,7 +1364,15 @@ public class LookupService {
     public FindFormDmTypeResponseDTO getDmTypeList(FindFormDmTypeRequestDTO request) {
         FindFormDmTypeResponseDTO response = new FindFormDmTypeResponseDTO();
         List<String> businessUnitsWithMBU = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        response.setDmTypeList(dmDocumentDao.getDmTypeList(request.getDmTypeCode(), request.getTypeDesc(), businessUnitsWithMBU));
+        List<String> editAllowedTypeList = null;
+        if(utilService.isSupplierRestricted()) {
+            editAllowedTypeList = utilService.getViewAllowedTypeList("DMTypesEdit");
+            if(isNull(editAllowedTypeList) || editAllowedTypeList.isEmpty()) {
+                response.setDmTypeList(new ArrayList<>());
+                return response;
+            }
+        }
+        response.setDmTypeList(dmDocumentDao.getDmTypeList(request.getDmTypeCode(), request.getTypeDesc(), businessUnitsWithMBU, editAllowedTypeList));
         return response;
     }
 

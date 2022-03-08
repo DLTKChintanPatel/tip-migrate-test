@@ -1,4 +1,4 @@
-// LINT_TAG C0BDE50D3246E440B7A742C3CD0526E6641AB553E6893B45D90B62820E2D9F4D
+// LINT_TAG 9DE8132AB8AA0FA51C92B89106592CEC952F083FB9733DA6B7C38B41AB8BD0B5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -42,12 +42,27 @@ public class ChSourceDAO extends BaseDAO{
         Root<ChSource> root = criteria.from(ChSource.class);
         criteria.select(root).where(
             builder.equal(root.get("sourceCode"), sourceCode),
-            builder.in(root.get("businessUnit")).value(businessUnits)
+            builder.in(root.get("businessUnit")).value(businessUnits),
+                builder.equal(root.get("RStatus"), "A")
         );
         ChSource chSource = session.createQuery(criteria).uniqueResult();
         return chSource;
-    } 
-    
+    }
+
+    public ChSource getActiveChSource(String sourceCode, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ChSource> criteria = builder.createQuery(ChSource.class);
+        Root<ChSource> root = criteria.from(ChSource.class);
+        criteria.select(root).where(
+                builder.equal(root.get("sourceCode"), sourceCode),
+                builder.in(root.get("businessUnit")).value(businessUnits),
+                builder.equal(root.get("RStatus"), "A")
+        );
+        ChSource chSource = session.createQuery(criteria).uniqueResult();
+        return chSource;
+    }
+
     public List<ChSource> getSourceCodeBasedOnChType(List<String> businessUnits, String chType){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(ChSource.class);

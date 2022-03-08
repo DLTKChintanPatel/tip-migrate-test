@@ -1,4 +1,4 @@
-// LINT_TAG 2B1140184265479D61660F83B592E7A471A55BD750B66727E79252D8EF28E6B5
+// LINT_TAG 853280FA41D3B50D5301B5973866C9647C97F60C555C410E06594AA097A4CF33
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAgeHours;
@@ -49,6 +49,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -132,6 +136,14 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         return contractLocationData;
     }
 
+    public GLocationCodes getActiveLocationCodeData(String locateCode, List<String> businessUnits) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "locateCode", locateCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        return querySingle(GLocationCodes.class, conditions);
+    }
+
     public Boolean deleteContractLocationData(Long gContractLocationRelPk) {
         Session session = sessionFactory.getCurrentSession();
 
@@ -187,6 +199,14 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         GProgramCode programData = (GProgramCode) cr.uniqueResult();
         return programData;
+    }
+
+    public GProgramCode getActiveProgramCodeData(String programCode, List<String> businessUnits) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "programCode", programCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        return querySingle(GProgramCode.class, conditions);
     }
 
     public Boolean deleteContractToProgramCode(Long gContractProgramRelPk) {
@@ -299,6 +319,14 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         cr.add(Restrictions.in("businessUnit", businessUnit));
         GDefectCodes gDefectCodes = (GDefectCodes) cr.uniqueResult();
         return gDefectCodes;
+    }
+
+    public GDefectCodes getActiveDefectCodeData(String defectCode, List<String> businessUnits) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "defectCode", defectCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        return querySingle(GDefectCodes.class, conditions);
     }
 
     public List<GDefectLocRel> validateDefectLocationData(Session session, String defectCode, String defectLocation, long gDefectLocRelPk, List<String> businessUnits) {
@@ -551,6 +579,14 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         return defectFactoryData;
     }
 
+    public GFactoryCode getActiveFactoryCodeData(String factoryCode, List<String> businessUnits) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "factoryCode", factoryCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        return querySingle(GFactoryCode.class, conditions);
+    }
+
     public Boolean deleteDefectToFactoryCode(Long getGFctryDfctRelPk) {
         Session session = sessionFactory.getCurrentSession();
 
@@ -663,6 +699,14 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         return factoryDefectData;
     }
 
+    public GDefectCodes getActiveDefectData(String defectCode, List<String> businessUnits) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "defectCode", defectCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        return querySingle(GDefectCodes.class, conditions);
+    }
+
     public List<GFactoryOperationRel> getFactoryOperationData(String factoryCode, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GFactoryOperationRel.class);
@@ -687,6 +731,16 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         cr.add(Restrictions.in("businessUnit", businessUnit));
         GOperation factoryOperationData = (GOperation) cr.uniqueResult();
         return factoryOperationData;
+    }
+
+    public GOperation getActiveOperationCodeData(String operationCode, List<String> businessUnits) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operationCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", 0L));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", 0L));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        return querySingle(GOperation.class, conditions);
     }
 
     public List<GFactoryOperationRel> validateFactoryOperationData(Session session, String factoryCode, String operationCode, long gFactoryOperationRelPk, List<String> businessUnits) {
@@ -909,6 +963,14 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         cr.add(Restrictions.in("businessUnit", businessUnit));
         GProject projectData = (GProject) cr.uniqueResult();
         return projectData;
+    }
+
+    public GProject getActiveProjectCodeData(String project, List<String> businessUnits) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "project", project));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        return querySingle(GProject.class, conditions);
     }
 
     public List<GProgramProjectRel> validateProgramProjData(Session session, String programCode, String project, long gProgramProjectRelPk, List<String> businessUnits) {
@@ -1206,10 +1268,19 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         return dispCommentData;
     }
 
-    public List<NcStdDspToFct> validateFactoryDspData(Session session, String factoryCode, long uniquesn, long ncStdDspToFctPk, List<String> businessUnits) {
+    public GStandardDisp getActiveDispCommentDataByShortDesc(String shortDesc, List<String> businessUnits) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "shortDesc", shortDesc));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        return querySingle(GStandardDisp.class, conditions);
+    }
+
+    public List<NcStdDspToFct> validateFactoryDspData(Session session, String factoryCode, long uniquesn, long ncStdDspToFctPk, String businessUnit, String origBusinessUnit) {
         Criteria cr = session.createCriteria(NcStdDspToFct.class);
         cr.add(Restrictions.eq("factoryCode", factoryCode));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("origBusinessUnit", origBusinessUnit));
         cr.add(Restrictions.eq("uniquesn", uniquesn));
         cr.add(Restrictions.ne("ncStdDspToFctPk", ncStdDspToFctPk));
         List<NcStdDspToFct> result = cr.list();
@@ -1333,23 +1404,35 @@ public class NonconformanceGeneralDAO extends BaseDAO {
 
     public List<Nonconform> getNonconformanceList(NcListEscalationRequestDTO request, List<String> ncTypeList) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(Nonconform.class);
+
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<Nonconform> criteria = builder.createQuery(Nonconform.class);
+        Root<Nonconform> root = criteria.from(Nonconform.class);
+        final List<Predicate> predicates = new ArrayList<>(11);
+
         if (!StringHelper.isNullorEmpty(request.getNcType())) {
-            cr.add(Restrictions.eq("ncType", request.getNcType()));
+            predicates.add(builder.equal(root.get("ncType"), request.getNcType()));
         } else {
-            cr.add(Restrictions.in("ncType", ncTypeList));
+            predicates.add(builder.in(root.get("ncType")).value(ncTypeList));
         }
         if (!StringHelper.isNullorEmpty(request.getNcnumber())) {
-            cr.add(Restrictions.eq("ncnumber", request.getNcnumber()));
+            predicates.add(builder.equal(root.get("ncnumber"), request.getNcnumber()));
         }
         if (request.getSelectedNcStatus().size() > 0) {
-            cr.add(Restrictions.in("ncStatus", request.getSelectedNcStatus()));
+            predicates.add(builder.in(root.get("ncStatus")).value(request.getSelectedNcStatus()));
         }
         if (!isNull(request.getNextEscDate())) {
-            cr.add(Restrictions.eq("nextEscDate", request.getNextEscDate()));
+            predicates.add(builder.equal(root.get("nextEscDate"), request.getNextEscDate()));
         }
-        cr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
-        List<Nonconform> ncRecord = cr.list();
+        predicates.add(builder.equal(root.get("businessUnit"), request.getBusinessUnit()));
+        Predicate supplierRestrictPredicate = utilDAO.getSupplierRestrictPredicates(root, builder,
+                request.getSupplierSiteCodeMap(), "ncSupplier", "siteCode");
+        if(!isNull(supplierRestrictPredicate)) {
+            predicates.add(supplierRestrictPredicate);
+        }
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<Nonconform> ncRecord = session.createQuery(criteria).getResultList();
         return ncRecord;
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 2421D5D23B1D9BA76D75DCDEED85274581A1783410E8604CB7C01727D75DA50
+// LINT_TAG 4AD507E6033BA6942C46745211553B1401F17498567EBB965F35039986265BFB
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
@@ -109,7 +109,10 @@ public class WoCloseUtilService {
         }
 
         String newStatus = getNewOperationStatus(gWorkOrderOperationSteps, orderQty, isFromInterface);
+        Boolean shouldSendEmail = null;
+
         if (!newStatus.equals(gWorkOrderOperationSteps.getOperationStatus())) {
+            shouldSendEmail = "C".equals(newStatus) || "S".equals(newStatus);
             gWorkOrderOperationSteps.setOperationStatus(newStatus);
             GWorkOrders wo = workOrderDAO.getGWorkOrder(gWorkOrderOperationSteps.getWorkOrder(), gWorkOrderOperationSteps.getBusinessUnit());
             WorkOrderCompleteResponse workOrderCompleteResponse = shopFloorService.checkValidationForLastOperationStep(gWorkOrderOperationSteps.getWorkOrder(),
@@ -123,6 +126,9 @@ public class WoCloseUtilService {
         }
 
         workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
+        if (shouldSendEmail) {
+            shopFloorService.sendSfeOpStepEmail(gWorkOrderOperationSteps, newStatus);
+        }
         return woCloseVerificationMsg;
     }
 

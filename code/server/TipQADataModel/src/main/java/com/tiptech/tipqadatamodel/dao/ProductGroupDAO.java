@@ -1,4 +1,4 @@
-// LINT_TAG 829EB4C6C561805CDE40431C449531410F60231719F341195BDD431021A8164A
+// LINT_TAG A09D4ACD554C482F50CC0BA50A3F70B3787305C9C66F20D6D8C1935147B0776D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -63,6 +63,29 @@ public class ProductGroupDAO extends BaseDAO{
     }
 
     @Transactional
+    public ChProductGroup getActiveProductGroup(String productGroup, List<String> buList) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ChProductGroup> criteria = builder.createQuery(ChProductGroup.class);
+        Root<ChProductGroup> root = criteria.from(ChProductGroup.class);
+
+        final List<Predicate> predicates = new ArrayList<>(2);
+
+        predicates.add(builder.equal(root.get("productGroup"), productGroup));
+        predicates.add(builder.in(root.get("businessUnit")).value(buList));
+        predicates.add(builder.equal(root.get("RStatus"), "A"));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        List<ChProductGroup> rlist = session.createQuery(criteria).getResultList();
+        ChProductGroup result = null;
+        if (!rlist.isEmpty()) {
+            result = rlist.get(0);
+        }
+        return result;
+    }
+
+    @Transactional
     public ChProductSubgroup getProductSubgroup(String subGroup, List<String> buList) {
         Session session = sessionFactory.getCurrentSession();
         return getProductSubgroup(session, subGroup, buList);
@@ -77,6 +100,29 @@ public class ProductGroupDAO extends BaseDAO{
 
         predicates.add(builder.equal(root.get("productSubgroup"), subGroup));
         predicates.add(builder.in(root.get("businessUnit")).value(buList));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        List<ChProductSubgroup> rlist = session.createQuery(criteria).getResultList();
+        ChProductSubgroup result = null;
+        if (!rlist.isEmpty()) {
+            result = rlist.get(0);
+        }
+        return result;
+    }
+
+    @Transactional
+    public ChProductSubgroup getActiveProductSubgroup(String subGroup, List<String> buList) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ChProductSubgroup> criteria = builder.createQuery(ChProductSubgroup.class);
+        Root<ChProductSubgroup> root = criteria.from(ChProductSubgroup.class);
+
+        final List<Predicate> predicates = new ArrayList<>(2);
+
+        predicates.add(builder.equal(root.get("productSubgroup"), subGroup));
+        predicates.add(builder.in(root.get("businessUnit")).value(buList));
+        predicates.add(builder.equal(root.get("RStatus"), "A"));
 
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
 
@@ -237,5 +283,19 @@ public class ProductGroupDAO extends BaseDAO{
         cr.addOrder(Order.asc("productSubgroup"));
         List<ChProductSubgroup> productSubGroupList = cr.list();
         return productSubGroupList;
+    }
+    
+    public ChProductGroup getProductGroup(String value, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "productGroup", value));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return querySingle(ChProductGroup.class, conditions);
+    }
+
+    public ChProductSubgroup getProductSubGroup(String value, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "productSubgroup", value));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return querySingle(ChProductSubgroup.class, conditions);
     }
 }

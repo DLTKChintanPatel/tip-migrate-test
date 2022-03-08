@@ -1,10 +1,13 @@
-// LINT_TAG 5DCD3F718955D23AC5C468751CAE6725D8BD8A2942D3D497BEA340AE420BD724
+// LINT_TAG BF77AF6E26AAA9D2491FB8B1C378452C306A8784E4354D8834092938AC9576EE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqadatamodel.dto;
+
+import java.util.Map;
+import java.util.Set;
 
 /**
  *
@@ -30,6 +33,7 @@ public class FindPartNumberRequestDTO {
     private String traceBySerialNumber;
     private String intervalControlledItem;
     private String availableForMtbf;
+    Map<String, Set<String>> supplierSiteCodeMap;
 
     public FindPartNumberRequestDTO() {}
 
@@ -175,6 +179,14 @@ public class FindPartNumberRequestDTO {
 
     public void setSerialNumberUniqueness ( String serialNumberUniqueness ) {
         this.serialNumberUniqueness = serialNumberUniqueness;
+    }
+
+    public Map<String, Set<String>> getSupplierSiteCodeMap() {
+        return supplierSiteCodeMap;
+    }
+
+    public void setSupplierSiteCodeMap(Map<String, Set<String>> supplierSiteCodeMap) {
+        this.supplierSiteCodeMap = supplierSiteCodeMap;
     }
 
     public boolean validate() throws Exception {

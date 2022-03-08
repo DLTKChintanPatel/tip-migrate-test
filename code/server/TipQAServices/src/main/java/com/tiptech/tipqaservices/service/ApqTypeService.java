@@ -1,12 +1,14 @@
-// LINT_TAG 159CD2D8DB2E92B5A8CF9F11A1A29A6222D13462108D95AFEFE294AC5B0BD645
+// LINT_TAG BF4A46783E88DEB15E3011E560C81640F1EED278E9ECBF439D6BD85DE19003E5
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.ApqTypeDAO;
+import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.domain.ApqApprovals;
 import com.tiptech.tipqadatamodel.domain.ApqTaskPlanTmplt;
 import com.tiptech.tipqadatamodel.domain.ApqType;
 import com.tiptech.tipqadatamodel.domain.ApqTypeHist;
+import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.ApqTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.dto.ApqProcessReportTypeRelListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApqProcessReportTypeRelListResponseDTO;
@@ -68,6 +70,12 @@ public class ApqTypeService {
 
     @Autowired
     private SecurityDAO securityDAO;
+
+    @Autowired
+    private UtilService utilService;
+
+    @Autowired
+    private GApprovalGroupsDAO gApprovalGroupsDAO;
 
     public ApqTypeResponseDTO getApqTypeList(BaseRequestDTO request) {
         ApqTypeResponseDTO response = new ApqTypeResponseDTO();
@@ -195,6 +203,11 @@ public class ApqTypeService {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getApqTypeApprGroupRelRecord().getBusinessUnit());
         ApqApprovals approvalRecord = new ApqApprovals();
         BeanUtils.copyProperties(request.getApqTypeApprGroupRelRecord(), approvalRecord);
+        GApprGroups gApprGroups = gApprovalGroupsDAO.getGApprovalGroups(businessUnitList, request.getApqTypeApprGroupRelRecord().getGroupId());
+        if (isNull(gApprGroups)) {
+            response.setMessage("PLEASE_ENTER_VALID_APPROVAL_GROUP");
+            return response;
+        }
         if (approvalRecord.getApqApprovalsPk() == 0) {
             ApqApprovals existingRecord = apqTypeDAO.getApqTypeApprGroupRel(request.getApqTypeApprGroupRelRecord().getApqType(), request.getApqTypeApprGroupRelRecord().getGroupId(), businessUnitList);
             if (!isNull(existingRecord)) {
@@ -205,6 +218,7 @@ public class ApqTypeService {
             response.setMessage("APQ_TYPE_APPR_GROUP_REL_NOT_FOUND");
             return response;
         }
+        approvalRecord.setOrigBusinessUnit(gApprGroups.getBusinessUnit());
         Date now = dateUtils.getCurrentUTCDate();
         approvalRecord.setDateModified(now);
         approvalRecord.setWhoModified(userInfo.getLoginId());
@@ -308,13 +322,24 @@ public class ApqTypeService {
         ApqTypesForReportResponseDTO response = new ApqTypesForReportResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
 
-        List<ApqType> activeApqTypeRecords = apqTypeDAO.getApqTypeList(businessUnitList);
+        List<String> allowedAQPTypes = utilService.getViewAllowedTypeList("APQTypesView");
+        List<ApqType> activeApqTypeRecords = null;
+        if(utilService.isSupplierRestricted()) {
+            activeApqTypeRecords = apqTypeDAO.getApqTypeList(allowedAQPTypes, businessUnitList);
+        } else {
+            activeApqTypeRecords = apqTypeDAO.getApqTypeList(businessUnitList);
+        }
         List<String> activeApqTypes = activeApqTypeRecords.stream().map(ApqType::getType).distinct().sorted().collect(Collectors.toList());
         response.setActiveApqTypes(activeApqTypes);
-
-        List<String> allApqTypes = apqTypeDAO.getAllApqTypeHist(businessUnitList);
+        List<String> allApqTypes = null;
+        if(utilService.isSupplierRestricted()) {
+            allApqTypes = apqTypeDAO.getAllApqTypeHist(businessUnitList, allowedAQPTypes);
+        } else {
+            allApqTypes = apqTypeDAO.getAllApqTypeHist(businessUnitList);
+        }
         response.setAllApqTypes(allApqTypes);
 
         return response;
     }
+
 }

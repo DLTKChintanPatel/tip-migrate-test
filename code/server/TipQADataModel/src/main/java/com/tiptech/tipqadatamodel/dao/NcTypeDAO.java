@@ -1,4 +1,4 @@
-// LINT_TAG D911C703B006E5B3C58F841663A350040930693D32F6A3889A36997567A68412
+// LINT_TAG FBEA30BC2B4BF408FB6BF3AFA0DB658C1E4E50B70072B6C22EC2CB024C76E4C9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -191,10 +191,17 @@ public class NcTypeDAO extends BaseDAO {
         return response;
     }
 
-    public List<NcTypeExtDTO> getNcTypeList(List<String> businessUnitList){
+    public List<NcTypeExtDTO> getNcTypeList(List<String> businessUnitList) {
+        return  getNcTypeList(businessUnitList, null);
+    }
+
+    public List<NcTypeExtDTO> getNcTypeList(List<String> businessUnitList, List<String> allowedNcTypes) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NcType.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
+        if(!isNull(allowedNcTypes) && !allowedNcTypes.isEmpty()) {
+            cr.add(Restrictions.in("typeCode", allowedNcTypes));
+        }
         cr.addOrder(Order.asc("typeOrder").nulls(org.hibernate.NullPrecedence.LAST));
         cr.addOrder(Order.asc("typeCode"));
 
@@ -329,11 +336,14 @@ public class NcTypeDAO extends BaseDAO {
         return ncTypeHistList;
     }
 
-    public List<NcTypeHist> getNcTypeHistoryList(List<String> businessUnitList){
+    public List<NcTypeHist> getNcTypeHistoryList(List<String> businessUnitList, List<String> viewAllowedNcTypes) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NcTypeHist.class);
 
         cr.add(Restrictions.in("businessUnit", businessUnitList));
+        if(!isNull(viewAllowedNcTypes)) {
+            cr.add(Restrictions.in("typeCode", viewAllowedNcTypes));
+        }
         List<NcTypeHist> ncTypeHistList = cr.list();
 
         return ncTypeHistList;
@@ -530,7 +540,8 @@ public class NcTypeDAO extends BaseDAO {
         return (List<NcType>) cr.list();
     }
     
-    public List<NcTypeExtDTO> getNcTypesToCreate(List<String> ncTypesToCreate, List<String> businessUnitList, String modLinkFrom, String typeSrClass) throws Exception {
+    public List<NcTypeExtDTO> getNcTypesToCreate(List<String> ncTypesToCreate, List<String> businessUnitList, String modLinkFrom,
+                                                 String typeSrClass, List<String> viewAllowedNcTypes) throws Exception {
         List<NcType> NcTypesForNc = null;
         
         try {
@@ -538,6 +549,9 @@ public class NcTypeDAO extends BaseDAO {
             Criteria cr = session.createCriteria(NcType.class);
             cr.add(Restrictions.in("typeCode", ncTypesToCreate));
             cr.add(Restrictions.in("businessUnit", businessUnitList));
+            if(!isNull(viewAllowedNcTypes)) {
+                cr.add(Restrictions.in("typeCode", viewAllowedNcTypes));
+            }
             if (modLinkFrom == null) {
                 modLinkFrom = "";
             }

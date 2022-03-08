@@ -100,7 +100,7 @@
 					<property name="com.jaspersoft.studio.unit.barHeight" value="px"/>
 					<printWhenExpression><![CDATA[AND($P{workOrderBar} != null, $P{workOrderBar}.length() <= 17, $P{workOrderBar}.length() > 0)]]></printWhenExpression>
 				</reportElement>
-				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code39" drawText="false" checksumRequired="false" barWidth="3">
+				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code128" drawText="false" checksumRequired="false" barWidth="3">
 					<jr:codeExpression><![CDATA[$P{workOrderBar}]]></jr:codeExpression>
 				</jr:barbecue>
 			</componentElement>
@@ -112,7 +112,7 @@
 					<property name="com.jaspersoft.studio.unit.barHeight" value="px"/>
 					<printWhenExpression><![CDATA[AND($P{partNumberBar} != null, $P{partNumberBar}.length() <= 17, $P{partNumberBar}.length() > 0)]]></printWhenExpression>
 				</reportElement>
-				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code39" drawText="false" checksumRequired="false" barWidth="3" evaluationTime="Report">
+				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code128" drawText="false" checksumRequired="false" barWidth="3" evaluationTime="Report">
 					<jr:codeExpression><![CDATA[$P{partNumberBar}]]></jr:codeExpression>
 				</jr:barbecue>
 			</componentElement>
@@ -160,7 +160,7 @@
 					<property name="com.jaspersoft.studio.unit.barHeight" value="px"/>
 					<printWhenExpression><![CDATA[AND($P{qtyAccept} != null, $P{qtyAccept}.length() > 0)]]></printWhenExpression>
 				</reportElement>
-				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code39 (Extended)" drawText="false" checksumRequired="false" barWidth="3">
+				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code128" drawText="false" checksumRequired="false" barWidth="3">
 					<jr:codeExpression><![CDATA[$P{qtyAccept}]]></jr:codeExpression>
 				</jr:barbecue>
 			</componentElement>
@@ -192,7 +192,7 @@
 					<property name="com.jaspersoft.studio.unit.barHeight" value="px"/>
 					<printWhenExpression><![CDATA[AND($P{qtyLot} != null, $P{qtyLot}.length() > 0)]]></printWhenExpression>
 				</reportElement>
-				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code39 (Extended)" drawText="false" checksumRequired="false" barWidth="3">
+				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code128" drawText="false" checksumRequired="false" barWidth="3">
 					<jr:codeExpression><![CDATA[$P{qtyLot}]]></jr:codeExpression>
 				</jr:barbecue>
 			</componentElement>
@@ -222,7 +222,7 @@
 					<property name="com.jaspersoft.studio.unit.barHeight" value="px"/>
 					<printWhenExpression><![CDATA[AND($P{projectBar} != null, $P{projectBar}.length() <= 17, $P{projectBar}.length() > 0)]]></printWhenExpression>
 				</reportElement>
-				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code39" drawText="false" checksumRequired="false" barWidth="3">
+				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code128" drawText="false" checksumRequired="false" barWidth="3">
 					<jr:codeExpression><![CDATA[$P{projectBar}]]></jr:codeExpression>
 				</jr:barbecue>
 			</componentElement>
@@ -266,7 +266,7 @@
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					<printWhenExpression><![CDATA[AND($P{inspectBy} != null, $P{inspectBy}.length() > 0)]]></printWhenExpression>
 				</reportElement>
-				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code39 (Extended)" drawText="false" checksumRequired="false" barWidth="3">
+				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code128" drawText="false" checksumRequired="false" barWidth="3">
 					<jr:codeExpression><![CDATA[$P{inspectBy}.toUpperCase()]]></jr:codeExpression>
 				</jr:barbecue>
 			</componentElement>

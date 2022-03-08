@@ -1,4 +1,4 @@
-// LINT_TAG 6A907EB14747DF1BD1E5633BE43ABF8B9D8A0E631277B7FD47379AD631AD4B8C
+// LINT_TAG B37C0AAE81087B484E839144201FAD84EC29D110A478CE1586C990EB1B4D412A
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.CmProcessReportDAO;
@@ -231,6 +231,7 @@ public class CmTypeService {
             response.setMessage("DUPLICATE_CM_TYPE_TO_APPR_GROUP_REL");
             return response;
         }
+        approvalRecord.setOrigBusinessUnit(gApprGroups.getBusinessUnit());
         Date now = dateUtils.getCurrentUTCDate();
         approvalRecord.setDateModified(now);
         approvalRecord.setWhoModified(utilService.getCurrentLoginId());
@@ -429,8 +430,11 @@ public class CmTypeService {
     public CmTypesForReportResponseDTO getCmTypesForReport(BaseRequestDTO request) {
         CmTypesForReportResponseDTO response = new CmTypesForReportResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
-
-        List<CmType> activeCmTypeRecords = cmTypeDAO.getCmTypeList(businessUnitList);
+        List<String> viewAllowedCMTypes = null;
+        if(utilService.isSupplierRestricted()) {
+            viewAllowedCMTypes = utilService.getViewAllowedTypeList("CMTypesView");
+        }
+        List<CmType> activeCmTypeRecords = cmTypeDAO.getCmTypes(businessUnitList, viewAllowedCMTypes);
         List<String> activeCmTypes = activeCmTypeRecords.stream()
                 .map(CmType::getType)
                 .distinct()
@@ -439,7 +443,7 @@ public class CmTypeService {
 
         response.setActiveCmTypes(activeCmTypes);
 
-        List<String> allCmTypes = cmTypeDAO.getAllCmTypeHist(businessUnitList);
+        List<String> allCmTypes = cmTypeDAO.getAllCmTypeHist(businessUnitList, viewAllowedCMTypes);
         response.setAllCmTypes(allCmTypes);
 
         return response;

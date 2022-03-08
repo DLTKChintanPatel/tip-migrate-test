@@ -1,4 +1,4 @@
-// LINT_TAG 803E9E888BA02A490BD0005342A3F52036DA006193C6CBEFD75DAB5C146D6A36
+// LINT_TAG 9168FA83B20FC28138341465B23D9953927ACB8B5611FDA5FC8374F9269BC852
 package com.tiptech.tipqadatamodel.dto;
 
 /**
@@ -42,6 +42,7 @@ public class DashboardActionCountDTO {
     private int workOrderCount;
     /*private String approvalGroup;
     private String groupName;*/
+    private int sfeActionItemCount;
 
 
     public DashboardActionCountDTO() {
@@ -326,5 +327,13 @@ public class DashboardActionCountDTO {
 
     public void setCmTaskCount(int cmTaskCount) {
         this.cmTaskCount = cmTaskCount;
+    }
+
+    public int getSfeActionItemCount() {
+        return sfeActionItemCount;
+    }
+
+    public void setSfeActionItemCount(int sfeActionItemCount) {
+        this.sfeActionItemCount = sfeActionItemCount;
     }
 }

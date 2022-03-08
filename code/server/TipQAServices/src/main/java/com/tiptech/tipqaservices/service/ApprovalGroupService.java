@@ -1,4 +1,4 @@
-// LINT_TAG 34FFC2F202608B8A962ADB1858288B8FDB5118833E828041EDFE3035A9BF392F
+// LINT_TAG 141C1F28148F22CE1A29CDEE8E83D82001850F12C9D9EBFA8F725C08F6A26D65
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -47,6 +47,7 @@ import com.tiptech.tipqaservices.dto.ValidateApprovedGrpResponseDTO;
 import com.tiptech.tipqaservices.dto.ValidatePermissionToDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidatePermissionToDeleteResponseDTO;
 import com.tiptech.tipqaservices.dto.removeApprGroupRelRequestDTO;
+import com.tiptech.tipqaservices.util.CodeMaintenanceUtilService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
@@ -56,6 +57,7 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -113,6 +115,9 @@ public class ApprovalGroupService {
 
     @Autowired
     private ProjectDAO projectDAO;
+    
+    @Autowired
+    private CodeMaintenanceUtilService codeMaintenanceUtilService;
 
     public ValidateApprovedGrpResponseDTO validateApprovedGrp ( ValidateApprovedGrpRequestDTO req ) throws Throwable {
         ValidateApprovedGrpResponseDTO response = new ValidateApprovedGrpResponseDTO();
@@ -402,6 +407,11 @@ public class ApprovalGroupService {
                         loginIdToNotify = loginIdToCheckForNotification;
                     }
                     break;
+                case SFE:
+                    if ( "T".equals( acidsRec.getReceiveSfeEmail() ) ) {
+                        loginIdToNotify = loginIdToCheckForNotification;
+                    }
+                    break;
                 default:
                     throw new IllegalStateException( "Unsupported module name :" + moduleName.toString() );
 
@@ -447,6 +457,7 @@ public class ApprovalGroupService {
         approvalGrpByModule.put( EnumTypes.MODULE_NAME.FME.toString(), new HashSet<>() );;
         approvalGrpByModule.put( EnumTypes.MODULE_NAME.RSK.toString(), new HashSet<>() );
         approvalGrpByModule.put( EnumTypes.MODULE_NAME.CM.toString(), new HashSet<>() );
+        approvalGrpByModule.put( EnumTypes.MODULE_NAME.SFE.toString(), new HashSet<>() );
     }
 
     public List<String> getApprovalGroupsModulePrimaryUsers ( String group, String businessUnit, String module ) {
@@ -511,16 +522,24 @@ public class ApprovalGroupService {
 
     public ResultDTO updateApprovalGroup(ApprGroupsRequestDTO req) throws Exception {
         ResultDTO response = new ResultDTO();
-
-        List<String> buList = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
-        boolean isNew = false;
-        GApprGroups group = gApprovalGroupsDAO.getGApprovalGroups(buList, req.getApprovalGroup(), null);
-        if (group == null) {
+        if (req.isIsCreating() || req.isReactivating()) {
+            String duplicateCodeFoundMessage = codeMaintenanceUtilService.isDuplicateCodeFound(GApprGroups.class,
+                    "approvalGroup", req.getApprovalGroup(), req.getBusinessUnit(), req.isIsCreating(), req.isReactivating());
+            if (!isNullorEmpty(duplicateCodeFoundMessage)) {
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                response.setMessage(duplicateCodeFoundMessage);
+                return response;
+            }
+        }
+        
+        GApprGroups group = null;
+        if (req.isIsCreating()) {
             group = new GApprGroups();
             PropertyHelper.copyProperties(req, group);
-            isNew = true;
         } else {
-            if(req.getBeingUpdatedFromAgent() || req.isIsCreating()) {
+            List<String> buList = Arrays.asList(req.getBusinessUnit());
+            group = gApprovalGroupsDAO.getGApprovalGroups(buList, req.getApprovalGroup(), null);
+            if(req.getBeingUpdatedFromAgent()) {
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 response.setMessage("Duplicate Approval Group Already Exists.");
                 return response;
@@ -533,7 +552,7 @@ public class ApprovalGroupService {
                 group.setSendReminderEmail(req.getSendReminderEmail());
             }
         }
-        if(req.getRStatus() == null || isNew) {
+        if(req.getRStatus() == null || req.isIsCreating()) {
             group.setRStatus("A");
         } else if(req.getRStatus() != null) {
             group.setRStatus(req.getRStatus());
@@ -543,11 +562,11 @@ public class ApprovalGroupService {
                 response.setMessage("CANNOT_FORCE_LOGINID_TO_BE_USED");
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             } else {
-                boolean res = gApprovalGroupsDAO.saveGAppGroups(group, isNew);
+                boolean res = gApprovalGroupsDAO.saveGAppGroups(group, req.isIsCreating());
                 response.setSuccess(res);
             }
         } else {
-            boolean res = gApprovalGroupsDAO.saveGAppGroups(group, isNew);
+            boolean res = gApprovalGroupsDAO.saveGAppGroups(group, req.isIsCreating());
             response.setSuccess(res);
         }
         return response;
@@ -615,6 +634,9 @@ public class ApprovalGroupService {
             case "CM":
                 result = "T";   // todo: Need to remove this line and un-comment the line below.
                 //result = loginIdObj.getReceiveCmEmail();
+                break;
+            case "SFE":
+                result = loginIdObj.getReceiveSfeEmail();
                 break;
             default:
                 break;

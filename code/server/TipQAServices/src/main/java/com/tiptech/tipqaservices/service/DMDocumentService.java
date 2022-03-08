@@ -1,4 +1,4 @@
-// LINT_TAG D7F424C6AC2C2FFDD9F2D98C12B2EC59B47B65D6F697EF325BB9546F51215F42
+// LINT_TAG 23F88872AEB2AB457ACEBB2B7ECBF64A9E30D2CC550C903D1620DC0B6881F0DF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,6 +25,7 @@ import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.KeywordDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
+import com.tiptech.tipqadatamodel.dao.ProgramDAO;
 import com.tiptech.tipqadatamodel.dao.PurchasingDetailDAO;
 import com.tiptech.tipqadatamodel.dao.ReceivingDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
@@ -60,6 +61,7 @@ import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GDepartmentToAprovals;
 import com.tiptech.tipqadatamodel.domain.GEmailMsgWeb;
 import com.tiptech.tipqadatamodel.domain.GKeyword;
+import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
@@ -126,6 +128,7 @@ import com.tiptech.tipqadatamodel.dto.validationAssignToDataResponseDTO;
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.ProgramAccess;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
@@ -187,6 +190,7 @@ import java.lang.reflect.InvocationTargetException;
 import java.sql.Blob;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Comparator;
 import java.util.Date;
 import java.util.HashMap;
@@ -343,9 +347,17 @@ public class DMDocumentService {
 
     @Autowired
     private ApprovalGroupService approvalGroupService;
+
+    @Autowired
+    private ProgramAccess programAccess;
         
 //    @Autowired
 //    private GDepartmentToAprovalsDAO gDepartmentToAprovalsDAO;
+
+    @Autowired
+    private UtilService utilService;
+    @Autowired
+    private ProgramDAO programDAO;
         
     public List<DmDocumentResultDTO> getDmDocumentList ( DMDocumentQueryRequestDTO req ) throws Exception {
         Map<String, List<String>> allowDenyMap = new HashMap<>();
@@ -367,12 +379,13 @@ public class DMDocumentService {
             if (acIdsBum != null && !isNullorEmpty(acIdsBum.getDmViewerOnly()) && "T".equals(acIdsBum.getDmViewerOnly())) {
                 limitedTypes = true;
             }
-            businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+            businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         } else {
             businessUnitList = req.getBusinessUnits();
             limitedTypes = true;
         }
-        List<DmDocumentResultDTO> dmRecordsWithPartNumbers = dmDocumentDAO.getDmDocumentQueryList( req, businessUnitList, dmTypes, dmPwAdmin, limitedTypes);
+        String programCodeAllowDenySql = programAccess.createProgramAllowDenySQL("d.PROGRAM_CODE", userInfo.getLoginId(), userInfo.getBusinessUnit());
+        List<DmDocumentResultDTO> dmRecordsWithPartNumbers = dmDocumentDAO.getDmDocumentQueryList( req, businessUnitList, dmTypes, dmPwAdmin, limitedTypes,programCodeAllowDenySql);
 
         List<ExportItemDTO<DmDocumentResultDTO>> expItems = new ArrayList<>();
         Map<Pair<Long,String>, Integer> dmsnCnt = new HashMap<>();
@@ -469,7 +482,10 @@ public class DMDocumentService {
 
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         DMTypeListResponseDTO response = new DMTypeListResponseDTO();
-
+        List<String> viewAllowedTypeList = null;
+        if(utilService.isSupplierRestricted()){
+            viewAllowedTypeList = allowDenyMap.get("DMTypesView");
+        }
         if (request.getForDmViewerQuery()) {
             List<String> businessUnitList = new ArrayList<>();
             if (!isNullorEmpty(request.getBusinessUnit())) {
@@ -478,14 +494,14 @@ public class DMDocumentService {
                 List<GBusinessUnit> allBUs = businessUnitDAO.getAllBusinessUnitList();
                 businessUnitList = allBUs.stream().map(x -> x.getBusinessUnit()).toList();
             }
-            List<DmType> dmTypeList = dmTypeDAO.getDmTypeListForDMViewerQuery(businessUnitList, true);
+            List<DmType> dmTypeList = dmTypeDAO.getDmTypeListForDMViewerQuery(businessUnitList, true, viewAllowedTypeList);
             response.setDmTypeList(dmTypeList);
         } else {
             List<String> dmTypes = allowDenyMap.get("DMTypesCreate");
             if (dmTypes == null || dmTypes.isEmpty()) {
                 throw new IllegalStateException(PropertyUtil.getString("NO_DOCUMENT_TYPES_HAVE_BEEN_CONFIGURED_FOR_DOCUMENT_SUBMITTAL"));
             }
-            List<DmType> dmTypeList = dmTypeDAO.getDmTypeList(request.getBusinessUnit(), dmTypes);
+            List<DmType> dmTypeList = dmTypeDAO.getDmTypeList(request.getBusinessUnit(), dmTypes, viewAllowedTypeList);
             response.setDmTypeList(dmTypeList);
         }
 
@@ -1154,7 +1170,10 @@ public class DMDocumentService {
                 req.getDmTypeCode(),
                 req.getUploadedAttachment() != null ? req.getUploadedAttachment().getFilename() : null,
                 req.getDocTitle());
-
+        if (isProgramCodeDenied(req)) {
+            response.setMessage("PLEASE_ENTER_VALID_PROGRAM_CODE_BEFORE_CONTINUING");
+            return response;
+        }
         String saveValidation = getValidationMsg(req, dmType, req.isUserAcceptedWarnings());
         if(!isNullorEmpty(saveValidation)){
             response.setMessage(saveValidation);
@@ -1559,6 +1578,12 @@ public class DMDocumentService {
              fails.add(new ValidationResponse("project", validation.getText(), null));
          }
 
+        validation = ValidationType.fromString(dmType.getDmTypeExt().getProgramValidate());
+        resultPair = validationService.validateProgram(req.getProgramCode(), req.getBusinessUnit(), validation, "F", null,null,null);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.add(new ValidationResponse("programCode", validation.getText(), null));
+        }
+
          validation = ValidationType.fromString(dmType.getContractValidate());
         resultPair = validationService.validateContract(req.getContract(), req.getBusinessUnit(), businessUnits,
                 validation);
@@ -1728,8 +1753,8 @@ public class DMDocumentService {
     public DmDocumentNextStatusResponseDTO saveOrUpdateDmAppr(DmApprRequestDTO req) throws Exception, Throwable {
         DmDocumentNextStatusResponseDTO response = new DmDocumentNextStatusResponseDTO();
         Date currentDateTime = dateUtils.getCurrentUTCDate();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        List<DmAppr> dmApprList = dmApprDAO.getDmAppr( businessUnits,req.getDmsn());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<DmAppr> dmApprList = dmApprDAO.getDmAppr(Arrays.asList(req.getBusinessUnit()), req.getDmsn());
         boolean isUpdate = false;
         DmAppr dmApprovalRow = null;
         String validation = updateApprovalValidate(req);
@@ -1799,7 +1824,7 @@ public class DMDocumentService {
                 break;
         }
 
-        dmApprList = dmApprDAO.getDmAppr( businessUnits,req.getDmsn());
+        dmApprList = dmApprDAO.getDmAppr(Arrays.asList(req.getBusinessUnit()), req.getDmsn());
 
         if(isUpdate){
             DmDocument dmRecord = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn());
@@ -1880,7 +1905,7 @@ public class DMDocumentService {
       
      public DmDocumentNextStatusResponseDTO documentProcessToNextStatus(DmDocumentRequestDTO req) throws Throwable {
         DmDocumentNextStatusResponseDTO response = new DmDocumentNextStatusResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
          
         DmDocument dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn());
         DmType dmType = dmDocumentDAO.getDmType(dmDocument.getDmTypeCode(), businessUnits);
@@ -1956,7 +1981,7 @@ public class DMDocumentService {
 
                     for(DmAppr tempGrp : approvalList){
                         DmAppr existAppr = dmApprDAO.getDmAppr(tempGrp.getDmsn(), tempGrp.getPresp(),
-                                tempGrp.getDocRev(), businessUnits);
+                                tempGrp.getDocRev(), Arrays.asList(tempGrp.getBusinessUnit()));
                         if(isNull(existAppr)){
                            dmApprDAO.saveOrUpdate(tempGrp);
                            if(isParallelEmailAllowed(dmType) && sendEmailAllowed) { // skipping sending email for first record since code already existed to send email to the first record
@@ -1968,7 +1993,7 @@ public class DMDocumentService {
                         }
                           
                     }
-                    List<DmAppr> approvalResponse = dmApprDAO.getDmAppr(businessUnits, dmDocument.getDmsn());
+                    List<DmAppr> approvalResponse = dmApprDAO.getDmAppr(Arrays.asList(dmDocument.getBusinessUnit()), dmDocument.getDmsn());
                     if(!approvalList.get(0).getPresp().equals(approvalList.get(0).getPresp().toUpperCase())) {//Not approval group
                         dmDocument.setWhoResp(approvalResponse.get(0).getPresp());
                     }
@@ -2405,7 +2430,7 @@ public class DMDocumentService {
      
     public List<DmAppr> getDmWaApprovalList(String typeCode, long dmsn, String docRev, String businessUnit,
                                             String deptNumber) {
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
         DmDocument dmDocument = dmDocumentDAO.getDmDocument(businessUnit, dmsn);
         
         Comparator<Pair<DmAppr, Integer>> comparator = new Comparator<Pair<DmAppr, Integer>>() {
@@ -2762,6 +2787,10 @@ public class DMDocumentService {
                 userInfo.getBusinessUnit(), true);
         qOptions.getCriteria().add(cond);
 
+        String programCodeAllowDenySql = programAccess.createProgramAllowDenySQL("DM_DOCUMENT.PROGRAM_CODE", userInfo.getLoginId(), userInfo.getBusinessUnit());
+        if (!isNullorEmpty(programCodeAllowDenySql)) {
+            qOptions.getCriteria().add(programCodeAllowDenySql);
+        }
         if("F".equals(dmPwAdmin.getAlwObsoleteDocPrint())) {
             qOptions.getCriteria().add("AND DM_DOCUMENT.DM_STATUS NOT IN ( 'OBS', 'VD' )");
         }
@@ -2769,7 +2798,7 @@ public class DMDocumentService {
         List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         
         List<DmDocumentResultDTO> tlist = dmDocumentDAO.getDmDocumentList(buList, dmTypesToView, qOptions,
-                (isNullorEmpty(userInfo.getRestrictSupplier()) ? null: userInfo.getSuppliers()), maxplus);
+                maxplus, req.getSupplierSiteCodeMap());
         if (!tlist.isEmpty() && max > 0 && tlist.size() > max) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
@@ -2824,9 +2853,17 @@ public class DMDocumentService {
             GetDmEscalationListRequestDTO req) throws Exception, Throwable {
         GetDmEscalationListResponseDTO response = new GetDmEscalationListResponseDTO();
         List<String> businessUnitsWithMBU = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        List<DmDocument> tlist = dmDocumentDAO.getDmEscalationList(req.getDmTypeCode(), req.getDmsn(),
+        List<String> editAllowedTypeList = null;
+        if(utilService.isSupplierRestricted()) {
+            editAllowedTypeList = utilService.getViewAllowedTypeList("DMTypesEdit");
+            if(isNull(editAllowedTypeList) || editAllowedTypeList.isEmpty()) {
+                response.setDmDocumentList(new ArrayList<>());
+                return response;
+            }
+        }
+        List<DmDocument> tlist = dmDocumentDAO.getDmEscalationList(req.getSupplierSiteCodeMap(),  req.getDmTypeCode(), req.getDmsn(),
                 req.getNextEscDateFrom(), req.getNextEscDateTo(), req.getDmStatusList(), businessUnitsWithMBU,
-                userInfo.getLoginId(), req.getBusinessUnit());
+                userInfo.getLoginId(), req.getBusinessUnit(), editAllowedTypeList);
         
         List<DmDocument> resultList = new ArrayList<>();
         
@@ -2877,8 +2914,7 @@ public class DMDocumentService {
         getNcRecordForDm(dmRecord);
         getCmRecordForDm(dmRecord);
         response.setDmRecord(dmRecord);
-        
-        List<DmAppr> approvals = dmApprDAO.getDmAppr(businessUnits, dmRecord.getDmsn());
+        List<DmAppr> approvals = dmApprDAO.getDmAppr(Arrays.asList(req.getRowBu()), dmRecord.getDmsn());
         List<DmChildDocsResponseDTO> childDocs = dmDocumentDAO.getDmChildDocsList(dmRecord.getDmsn(),
                 dmRecord.getBusinessUnit());
         List<DmCustomersDTO> customers = dmDocumentDAO.getDmCustomerList(dmRecord.getDmDocumentPk(),
@@ -3595,5 +3631,19 @@ public class DMDocumentService {
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(dmType.getBusinessUnit());
         ext.setUseEmailForDm(gBusinessUnit.getUseEmailForDm());
         return ext;
+    }
+    public boolean isProgramCodeDenied(DmDocumentManagementRequestDTO req) throws SQLException {
+        GBusinessUnit busUnit = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit());
+        String loginId = userInfo.getLoginId();
+        String programCodeAccess = programAccess.getProgramCodeAccess(busUnit, loginId);
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        if (!isNullorEmpty(loginId) && !isNullorEmpty(programCodeAccess) && !isNull(busUnit)
+                && "T".equals(busUnit.getgBusinessUnitExt().getActivateAcByProgCode())) {
+            GProgramCode programCodeDenied = programDAO.getProgramCodeDenied(programCodeAccess,loginId,req.getBusinessUnit(),req.getProgramCode(),businessUnitList);
+            if (!isNull(programCodeDenied)) {
+                return true;
+            }
+        }
+        return false;
     }
 }

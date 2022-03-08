@@ -1,4 +1,4 @@
-// LINT_TAG 6417025A54621D29389FD4C6135986B81A0B5C2614607243011C36337F3EC598
+// LINT_TAG 87F95D9246BCEE34F1CEC274EFB99997C59AD27896D0CCDC192DA16D059875E4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,9 +10,6 @@ import com.tiptech.tipqadatamodel.domain.GFactoryCode;
 import com.tiptech.tipqadatamodel.dto.FindFormFactoryCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ListFactoryCodeRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-
-import java.util.ArrayList;
-import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -23,6 +20,9 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -49,6 +49,23 @@ public class FactoryDAO extends BaseDAO {
         
         GFactoryCode gFactoryCode = (GFactoryCode) cr.uniqueResult();
         return gFactoryCode;
+    }
+
+    public GFactoryCode getFactoryByModuleName(String aFactory, List<String> businessUnits, String moduleType) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "factoryCode", aFactory));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        if(!StringHelper.isNullorEmpty(moduleType)) {
+            switch (moduleType) {
+                case "CA":
+                    conditions.add(new QueryCondition(ConditionType.EQ, "appliesToCa", "T"));
+                    break;
+                default:
+                    break;
+            }
+        }
+        return querySingle(GFactoryCode.class, conditions);
     }
     
     @Transactional
@@ -223,5 +240,13 @@ public class FactoryDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.IN, "factoryCode", factoryCodes));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         return queryList(GFactoryCode.class, conditions);
+    }
+
+    public GFactoryCode getFactoryCode(String factoryCode, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "factoryCode", factoryCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        
+        return querySingle(GFactoryCode.class, conditions);
     }
 }

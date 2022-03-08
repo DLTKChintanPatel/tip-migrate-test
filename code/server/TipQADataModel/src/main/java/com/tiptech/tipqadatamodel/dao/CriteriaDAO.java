@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.domain.AmCommToCrit;
 import com.tiptech.tipqadatamodel.domain.AmCommToCritHist;
 import com.tiptech.tipqadatamodel.domain.AmCriteria;
 import com.tiptech.tipqadatamodel.domain.AmPgrpToCrit;
+import com.tiptech.tipqadatamodel.domain.AmPgrpToCritHist;
 import com.tiptech.tipqadatamodel.domain.AmProcessToCrit;
 import com.tiptech.tipqadatamodel.domain.AmProcessToCritHist;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
@@ -56,6 +57,7 @@ import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
 import org.hibernate.query.NativeQuery;
+import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -927,8 +929,8 @@ public class CriteriaDAO extends BaseDAO{
         tx.setTimeout(10000);
 
         try {
-//            AmProcessToCritHist amProcessToCritHist = new AmProcessToCritHist();
-//            BeanUtils.copyProperties(amProcessToCrit, amProcessToCritHist);
+            AmPgrpToCritHist amPgrpToCritHist = new AmPgrpToCritHist();
+            BeanUtils.copyProperties(amPartGroupToCrit, amPgrpToCritHist);
             if (isNewRecord) {
                 session.save(amPartGroupToCrit);
             } else {
@@ -939,7 +941,7 @@ public class CriteriaDAO extends BaseDAO{
                 }
 
             }
-//            session.save(amProcessToCritHist);
+            session.save(amPgrpToCritHist);
             tx.commit();
             session.close();
         } catch (Exception e) {

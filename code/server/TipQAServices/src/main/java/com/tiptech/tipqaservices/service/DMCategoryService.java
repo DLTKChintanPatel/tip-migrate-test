@@ -1,4 +1,4 @@
-// LINT_TAG 234448A153BA50E566B3FBBA52FD1CD355F75F72D156CB38C59EFBF9DDFC2108
+// LINT_TAG E8291FA5758A58AFB9DF679AE6266F22FE5D1C935EFBF07122A1C13A7D90F7A3
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -24,6 +24,7 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.DMCategoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.DMCategoryRequestDTO;
 import com.tiptech.tipqaservices.dto.DmCatToApprovalsRequestDTO;
+import com.tiptech.tipqaservices.util.CodeMaintenanceUtilService;
 import org.apache.maven.shared.utils.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -71,6 +72,9 @@ public class DMCategoryService {
     @Autowired
     private GApprGroupsToLoginRelDAO gApprGroupsToLoginRelDAO;
 
+    @Autowired
+    private CodeMaintenanceUtilService codeMaintenanceUtilService;
+
     //#DM CATEGORY CRUDE
     public DMCategoryListResponseDTO getDmCategory(DMCategoryRequestDTO req) {
         DMCategoryListResponseDTO response = new DMCategoryListResponseDTO();
@@ -104,8 +108,18 @@ public class DMCategoryService {
     }
 
     public BaseDTO deleteOrReactivateDmCategory(DmCategoryDeleteOrReactivateRequestDTO request) throws Exception{
-
-        return dmCategoryDAO.deleteOrReactivateDmCategory(request.getDmCategoryPk(), dateUtils.getCurrentUTCDate(), userInfo.getLoginId());
+        BaseDTO response = new BaseDTO();
+        if (request.isIsReactivating()) {
+            String duplicateCodeFoundMessage = codeMaintenanceUtilService.isDuplicateCodeFound(DmCategory.class, "dmCategory",
+                    request.getDmCategory().getDmCategory(), request.getBusinessUnit(), request.isIsNew(), request.isIsReactivating());
+            if (!StringHelper.isNullorEmpty(duplicateCodeFoundMessage)) {
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                response.setMessage(duplicateCodeFoundMessage);
+                return response;
+            }
+        }
+        return dmCategoryDAO.deleteOrReactivateDmCategory(request.getDmCategory().getDmCategoryPk(), dateUtils.getCurrentUTCDate(),
+                userInfo.getLoginId());
     }
 
     public DmCategoryUpdateResponseDTO updateDMCategory(DMCategoryUpdateRequestDTO request) throws Throwable {
@@ -128,16 +142,13 @@ public class DMCategoryService {
 
         //Prevent duplicate on new
         if (request.isIsNew()) {
-            //Check for duplicate
-            List<DmCategory> dmCategoryRecored = dmCategoryDAO.getDmCategoryList(
-                    businessUnits,
-                    dmCategory.getDmCategory());
-
-            if (dmCategoryRecored != null && !dmCategoryRecored.isEmpty() && request.isIsNew()) {
-                response.setMessage("DUPLICATE_RECORD_EXIST");
-                return response;
-            }
-
+                String duplicateCodeFoundMessage = codeMaintenanceUtilService.isDuplicateCodeFound(DmCategory.class, "dmCategory",
+                        request.getDmCategory().getDmCategory(), request.getBusinessUnit(), request.isIsNew(), request.isIsReactivating());
+                if (!StringHelper.isNullorEmpty(duplicateCodeFoundMessage)) {
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                    response.setMessage(duplicateCodeFoundMessage);
+                    return response;
+                }
             dmCategory.setRStatus(rstat);
         }
 
@@ -336,6 +347,11 @@ public class DMCategoryService {
                     break;
                 case APQ:
                     if ("T".equals(acidsRec.getReceiveApqEmail())) {
+                        loginIdToNotify = loginIdToCheckForNotification;
+                    }
+                    break;
+                case SFE:
+                    if ("T".equals(acidsRec.getReceiveSfeEmail())) {
                         loginIdToNotify = loginIdToCheckForNotification;
                     }
                     break;

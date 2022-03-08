@@ -1,4 +1,4 @@
-// LINT_TAG A46B756D4DE82368B227DA0E9E9DF3CEBD250C9A45848A80974659E1E610C440
+// LINT_TAG 98F8BA87E6F2E3F63703A6A127B0777A80C43DF4475CEFCB9D6081129F4CC856
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -1442,4 +1442,5 @@ public class GBusinessUnit  extends DomainBase {
     public void setgBusinessUnitExt(GBusinessUnitExt gBusinessUnitExt) {
         this.gBusinessUnitExt = gBusinessUnitExt;
     }
+
 }

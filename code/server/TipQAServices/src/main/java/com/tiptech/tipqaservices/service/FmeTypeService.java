@@ -1,8 +1,9 @@
-// LINT_TAG B49A98CA2A44999C4F19A925FD7B6DAE76D7B2F0BC829562B168875E8C3DDCA9
+// LINT_TAG F5DDC846FCAE2E3CF1F2D2ED3337C9515B93F1A8DC64AD5AE9663050D6453EA7
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
 import com.tiptech.tipqadatamodel.dao.FmeTypeDAO;
+import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.domain.CaType;
 import com.tiptech.tipqadatamodel.domain.FmeApprovals;
@@ -11,6 +12,7 @@ import com.tiptech.tipqadatamodel.domain.FmeType;
 import com.tiptech.tipqadatamodel.domain.FmeTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.FmeTypeHist;
 import com.tiptech.tipqadatamodel.domain.FmeTypeRptTypeRel;
+import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FmeCaTypeRelListRequestDTO;
@@ -79,6 +81,12 @@ public class FmeTypeService {
 
     @Autowired
     private CaTypeDAO caTypeDAO;
+
+    @Autowired
+    private GApprovalGroupsDAO gApprovalGroupsDAO;
+
+    @Autowired
+    private UtilService utilService;
 
     public FmeTypeResponseDTO getFmeTypeList(BaseRequestDTO request) {
         FmeTypeResponseDTO response = new FmeTypeResponseDTO();
@@ -186,6 +194,11 @@ public class FmeTypeService {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getFmeTypeApprGroupRelRecord().getBusinessUnit());
         FmeApprovals approvalRecord = new FmeApprovals();
         BeanUtils.copyProperties(request.getFmeTypeApprGroupRelRecord(), approvalRecord);
+        GApprGroups gApprGroups = gApprovalGroupsDAO.getGApprovalGroups(businessUnitList, request.getFmeTypeApprGroupRelRecord().getGroupId());
+        if (isNull(gApprGroups)) {
+            response.setMessage("PLEASE_ENTER_VALID_APPROVAL_GROUP");
+            return response;
+        }
         if (approvalRecord.getFmeApprovalsPk() == 0) {
             FmeApprovals existingRecord = fmeTypeDAO.getFmeTypeApprGroupRel(request.getFmeTypeApprGroupRelRecord().getFmeType(), request.getFmeTypeApprGroupRelRecord().getGroupId(), businessUnitList);
             if (!isNull(existingRecord)) {
@@ -196,6 +209,7 @@ public class FmeTypeService {
             response.setMessage("FME_TYPE_APPR_GROUP_REL_NOT_FOUND");
             return response;
         }
+        approvalRecord.setOrigBusinessUnit(gApprGroups.getBusinessUnit());
         Date now = dateUtils.getCurrentUTCDate();
         approvalRecord.setDateModified(now);
         approvalRecord.setWhoModified(userInfo.getLoginId());
@@ -337,12 +351,16 @@ public class FmeTypeService {
     public FmeTypesForReportResponseDTO getFmeTypesForReport(BaseRequestDTO request) {
         FmeTypesForReportResponseDTO response = new FmeTypesForReportResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+        List<String> viewAllowedTypeList = null;
+        if(utilService.isSupplierRestricted()){
+            viewAllowedTypeList = utilService.getViewAllowedTypeList("FMETypesView");
+        }
 
-        List<FmeType> activeFmeTypeRecords = fmeTypeDAO.getFmeTypeList(businessUnitList);
+        List<FmeType> activeFmeTypeRecords = fmeTypeDAO.getFmeTypeList(viewAllowedTypeList, businessUnitList);
         List<String> activeFmeTypes = activeFmeTypeRecords.stream().map(FmeType::getType).distinct().sorted().collect(Collectors.toList());
         response.setActiveFmeTypes(activeFmeTypes);
 
-        List<String> allFmeTypes = fmeTypeDAO.getAllFmeTypeHist(businessUnitList);
+        List<String> allFmeTypes = fmeTypeDAO.getAllFmeTypeHist(businessUnitList, viewAllowedTypeList);
         response.setAllFmeTypes(allFmeTypes);
 
         return response;

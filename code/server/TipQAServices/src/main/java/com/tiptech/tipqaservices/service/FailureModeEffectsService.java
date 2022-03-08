@@ -1,4 +1,4 @@
-// LINT_TAG B11EB74E306369963B37AD948AFC2D5EE31606EADFB0014E9AD0C971AC958F55
+// LINT_TAG A0CD7E585448AF396207637CAD5C83EC92CB90FC0A66FA2477A88F9C524DD4F3
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -211,6 +211,9 @@ public class FailureModeEffectsService extends BaseDAO {
     @Autowired
     private CorrectiveActionDAO correctiveActionDAO;
 
+    @Autowired
+    private UtilService utilService;
+
     public FmeListResponseDTO queryFmeList(QueryRequestDTO request) throws Throwable {
         FmeListResponseDTO response = new FmeListResponseDTO();
 
@@ -231,7 +234,9 @@ public class FailureModeEffectsService extends BaseDAO {
         List<String> fmeTypesToView = allowDenyMap.get("FMETypesView");
         List<String> fmeTypesToEdit = allowDenyMap.get("FMETypesEdit");
 
-        List<FmeListResultDTO> fmeRecords = failureModeEffectsDAO.getFmeList(userInfo.getSuppliers(), userInfo.getRestrictCustomer(), userInfo.getBusinessUnit(), businessUnitList, fmeTypesToView, qOptions, maxplus);
+        List<FmeListResultDTO> fmeRecords = failureModeEffectsDAO.getFmeList(null, userInfo.getSuppliers(), userInfo.getRestrictCustomer(),
+                userInfo.getBusinessUnit(), businessUnitList, fmeTypesToView, qOptions, maxplus, 0, null,
+                request.getSupplierSiteCodeMap());
         if (!fmeRecords.isEmpty() && max > 0 && fmeRecords.size() > max) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
@@ -290,7 +295,7 @@ public class FailureModeEffectsService extends BaseDAO {
     }
 
     private void validateFmeRecordIdentification(Session session, FmeRecord fmeRecord, FmeTypeHist fmeTypeHist, boolean userAcceptAllWarning,
-                                                 Map<String, String> fails, List<String> businessUnitList) {
+                                                 Map<String, String> fails, List<String> businessUnitList) throws SQLException {
 
         String businessUnit = fmeRecord.getBusinessUnit();
         ResultAndMessage resultPair;
@@ -392,7 +397,7 @@ public class FailureModeEffectsService extends BaseDAO {
     }
 
     private String validateFmeRecord(Session session, FmeRecord fmeRecord, FmeTypeHist fmeTypeHist,
-                                     boolean userAcceptAllWarning, boolean fromIdentification, boolean onSave) throws JsonProcessingException {
+                                     boolean userAcceptAllWarning, boolean fromIdentification, boolean onSave) throws JsonProcessingException, SQLException {
         Map<String, String> fails = new HashMap();
         String businessUnit = fmeRecord.getBusinessUnit();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
@@ -709,7 +714,7 @@ public class FailureModeEffectsService extends BaseDAO {
         buList.add(request.getBusinessUnit());
         FmePwadmin fmePwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), FmePwadmin.class);
         List<GCategory> categoryList = gCategoryDAO.getGCategoryList(new GCategoryListRequestDTO(null, null,
-                "A", null, null, null, "T", null), buList);
+                "A", null, null, null, "T", null,null), buList);
         response.setFmePwadmin(fmePwAdmin);
         response.setCategoryList(categoryList);
         return response;
@@ -838,8 +843,16 @@ public class FailureModeEffectsService extends BaseDAO {
     public FmeListForEscResponseDTO getFmeListForEscFme(FmeListEscalationRequestDTO request) {
         FmeListForEscResponseDTO response = new FmeListForEscResponseDTO();
         List<String> buList = List.of(request.getBusinessUnit());
+        List<String> editAllowedTypeList = null;
+        if(utilService.isSupplierRestricted()) {
+            editAllowedTypeList = utilService.getViewAllowedTypeList("FMETypesEdit");
+            if(isNull(editAllowedTypeList) || editAllowedTypeList.isEmpty()) {
+                response.setFmeList(new ArrayList<>());
+                return response;
+            }
+        }
         if(request.getSelectedFMEType() == null || request.getSelectedFMEType().isEmpty()) {
-            List<FmeType> types = fmeEscalationDAO.getFmeTypeListForBU(buList);
+            List<FmeType> types = fmeEscalationDAO.getFmeTypeListForBU(buList, editAllowedTypeList);
             List<String> typeList = new ArrayList<>();
             for (FmeType item : types) {
                 typeList.add(item.getType());
@@ -855,7 +868,15 @@ public class FailureModeEffectsService extends BaseDAO {
     public FmeTypeListResponseDTO getFmeTypeListForEscFme(BaseRequestDTO request) {
         FmeTypeListResponseDTO responseDTO = new FmeTypeListResponseDTO();
         List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        responseDTO.setFmeTypeList(fmeEscalationDAO.getFmeTypeListForBU(buList));
+        List<String> editAllowedTypeList = null;
+        if(utilService.isSupplierRestricted()) {
+            editAllowedTypeList = utilService.getViewAllowedTypeList("FMETypesEdit");
+            if(isNull(editAllowedTypeList) || editAllowedTypeList.isEmpty()) {
+                responseDTO.setFmeTypeList(new ArrayList<>());
+                return responseDTO;
+            }
+        }
+        responseDTO.setFmeTypeList(fmeEscalationDAO.getFmeTypeListForBU(buList, editAllowedTypeList));
         return responseDTO;
     }
 

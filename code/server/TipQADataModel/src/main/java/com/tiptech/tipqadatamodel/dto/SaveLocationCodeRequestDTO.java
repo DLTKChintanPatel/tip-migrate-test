@@ -1,4 +1,4 @@
-// LINT_TAG CF1D89EB0D539944CB077FA5FC043AA50CC0630304A2C47670B453D316C0A89
+// LINT_TAG 8A0C0FA01FBDA09A42AFD16C435FC1F2966C112586A9DC3EDAA32F07626FC661
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.tiptech.tipqadatamodel.domain.GLocationCodes;
 
 /**
@@ -15,6 +16,8 @@ import com.tiptech.tipqadatamodel.domain.GLocationCodes;
 public class SaveLocationCodeRequestDTO extends BaseRequestDTO{
     private GLocationCodes locCode;
     private boolean isNew;
+    @JsonProperty("isReactivating")
+    private boolean isReactivating;
 
     public GLocationCodes getLocCode() {
         return locCode;
@@ -30,5 +33,13 @@ public class SaveLocationCodeRequestDTO extends BaseRequestDTO{
 
     public void setIsNew(boolean isNew) {
         this.isNew = isNew;
+    }
+
+    public boolean isReactivating() {
+        return isReactivating;
+    }
+
+    public void setReactivating(boolean reactivating) {
+        this.isReactivating = reactivating;
     }
 }

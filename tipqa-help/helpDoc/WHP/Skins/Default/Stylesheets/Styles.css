@@ -1652,7 +1652,7 @@ a.activityText
 
 .needs-pie
 {
-	behavior: url('Resources/Scripts/PIE-no-motw.htc');
+	behavior: url('../../../Content/Resources/Scripts/PIE-no-motw.htc');
 }
 
 .toc-icon

@@ -1,4 +1,4 @@
-// LINT_TAG C20B2AD74ACE35D280F831E64134BDC07D71AF12C7EEFA84DBB1604D9A84C58E
+// LINT_TAG 9F224C691214BA2B1FB94B226E3EE9A92E4C968995247EDAF09EC5E9D17EE504
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -304,7 +304,7 @@ public class TCMInventoryMasterService {
         if (max > 0) {
             maxplus = max + 1;
         }
-        List<TCMInventoryRecordDTO> tList = tcmInventoryDAO.queryTcmInventoryList(buList, qOptions, req.getBusinessUnit(), req.getrStatus(), req.getContainerOpened(), maxplus);
+        List<TCMInventoryRecordDTO> tList = tcmInventoryDAO.queryTcmInventoryList(buList, qOptions, req.getBusinessUnit(), req.getrStatus(), req.getContainerOpened(), maxplus, req.getSupplierSiteCodeMap());
         if (tList != null && max > 0 && tList.size() > max) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
@@ -317,7 +317,12 @@ public class TCMInventoryMasterService {
     public TCMInventoryListFindFormResponseDTO queryTcmInventoryListFindForm(TCMInventoryFindFormQueryRequestDTO req) throws Throwable {
         TCMInventoryListFindFormResponseDTO response = new TCMInventoryListFindFormResponseDTO();
         List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
-        List<TCMInventoryListFindFormRecordDTO> tList = tcmInventoryDAO.queryTcmInventoryFindFormList(buList, req);
+        List<TCMInventoryListFindFormRecordDTO> tList = null;
+        if (!isNull(req.getSupplierSiteCodeMap()) && req.getSupplierSiteCodeMap().keySet().size() > 0 ) {
+            tList = tcmInventoryDAO.queryTcmInventoryFindFormListSupRestricted(buList, req);
+        } else {
+            tList = tcmInventoryDAO.queryTcmInventoryFindFormList(buList, req);
+        }
         response.setInventoryList(tList);
         return response;
     }
@@ -1932,7 +1937,8 @@ public class TCMInventoryMasterService {
         System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
         String split[] = label.getInventoryItemNumber().split("/");
-        reportService.exportToPdf(jasperPrint, response,  split[0] + "_" + split[1] + ".pdf");
+        String fileName = reportService.removeSpecialCharacters(split[0] + "_" + split[1]);
+        reportService.exportToPdf(jasperPrint, response,  fileName + ".pdf");
         return response;
     }
     
@@ -2043,7 +2049,8 @@ public class TCMInventoryMasterService {
         System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
 
         String split[] = inventoryNumber.split("/");
-        reportService.exportToPdf(reportList, response,  split[0] + "_" + split[1] + ".pdf");
+        String fileName = reportService.removeSpecialCharacters(split[0] + "_" + split[1]);
+        reportService.exportToPdf(reportList, response,  fileName + ".pdf");
         return response;
     }
 

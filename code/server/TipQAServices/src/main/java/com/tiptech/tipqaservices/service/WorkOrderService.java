@@ -1,4 +1,4 @@
-// LINT_TAG F73BCB34C1892432079FB90CB3BF731296ED834B8D26D8645C2AA802A0FCF008
+// LINT_TAG E311193BFFCE4EDE8839001E82A6567308410CB61C9B1420502840E8CCB10008
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -33,6 +33,7 @@ import com.tiptech.tipqadatamodel.dao.SnSpecInstDAO;
 import com.tiptech.tipqadatamodel.dao.TransactionDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderOperationStepsDAO;
+import com.tiptech.tipqadatamodel.domain.ActionItem;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
@@ -603,6 +604,7 @@ public class WorkOrderService {
         }
 
         response.setWorkOrderOperationsList(resultList);
+        response.setActionItemList(shopFloorDAO.getActionItemList(request.getWorkOrder(), null, null, null, request.getBusinessUnit()));
 
         return response;
 
@@ -728,7 +730,10 @@ public class WorkOrderService {
     public SaveWorkOrderResponseDTO saveOrUpdateWorkOrderData(SaveWorkOrderDataRequestDTO request) throws Exception, Throwable {
         SaveWorkOrderResponseDTO response = new SaveWorkOrderResponseDTO();
         GWorkOrders workOrderNew = request.getWorkOrderRecord();
-
+        if(workOrderNew.getRouteNumber() < 1) { 
+            response.setMessage("PLEASE_ENTER_A_NUMERIC_VALUE_IN_THE_ROUTING_NUMBER_FIELD_BEFORE_CONTINUING");
+            return response;
+        }
         //Sending workOrderRevision = -1 from Work Instruction screen so that
         //Work order can be update by latest revision
         if(workOrderNew.getWorkOrderRevision() < 0) {
@@ -902,6 +907,7 @@ public class WorkOrderService {
                             request.getWorkOrderRecord().getPartRevision(), 
                             request.getWorkOrderRecord().getAlternate(), 
                             request.getWorkOrderRecord().getMrpRouteRev(), 
+                            request.getWorkOrderRecord().getRouteNumber(), 
                             businessUnits);
                     if (woManufacturingList.isEmpty()) {
                         response.setWorkOrderManufacturingPlan(new WorkOrderManufacturingDTO("AN_APPROVED_MANUFACTURING_PLAN_REQUIRED_BY_THE_PART_NUMBER_CANNOT_BE_FOUND"));
@@ -1028,6 +1034,19 @@ public class WorkOrderService {
                         gWorkOrderOperationSteps.setChangeEventNum(workOrderNew.getChangeEventNum());
                         gWorkOrderOperationSteps.setStepSn(0L);
                         workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, true);
+                        if ("I".equals(gWorkOrderOperationSteps.getRStatus())) {
+                            List<ActionItem> actionItemList = shopFloorDAO.getActionItemList(
+                                    gWorkOrderOperationSteps.getWorkOrder(),
+                                    gWorkOrderOperationSteps.getOperationCode(),
+                                    gWorkOrderOperationSteps.getStepOrder(),
+                                    gWorkOrderOperationSteps.getStepOrderSub(),
+                                    gWorkOrderOperationSteps.getBusinessUnit()
+                            );
+                            for (ActionItem actionItem : actionItemList) {
+                                actionItem.setRStatus("I");
+                            }
+                            shopFloorDAO.saveOrUpdateObjects(actionItemList);
+                        }
 
                         // cloning specific instructions
                         if (request.isCloneInstructions()) {
@@ -1395,6 +1414,7 @@ public class WorkOrderService {
         } else {
             reportName = "Traveler Report.pdf";
         }
+        reportName = reportService.removeSpecialCharacters(reportName);
         reportService.exportToPdf(reportList, response, reportName);
         return response;
     }
@@ -2591,6 +2611,7 @@ public class WorkOrderService {
                 req.getPartRevision(),
                 req.getAlternate(),
                 req.getMrpRouteRev(),
+                req.getRouteNumber(),
                 businessUnits
         );
 

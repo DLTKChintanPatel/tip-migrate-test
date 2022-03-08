@@ -1,7 +1,8 @@
-// LINT_TAG 4A559DDAAE706346DAA9D1D0270A786F004C649F1D3DB063398EDA41AA837CEB
+// LINT_TAG 7F9AB20AB183F5380C2945CC60EE43E0887C7E57A3D8CC7E843CCEAF2FF2A9D2
 package com.tiptech.dbupdaterapplication;
 
 import com.tiptech.dbupdaterapplication.entities.TriggerDTO;
+import com.tiptech.dbupdaterapplication.utils.Enums;
 import org.w3c.dom.Document;
 import org.w3c.dom.NodeList;
 
@@ -75,7 +76,10 @@ public class TriggerService {
     }
 
     private List<TriggerDTO> getTriggerListToDisable(ConnectionSettings connectionSettings, Connection connection) throws Exception {
-        List<TriggerDTO> databaseTriggers = getDatabaseActiveTriggers(connectionSettings, connection);
+        List<TriggerDTO> databaseTriggers = getActiveTriggers(connectionSettings, connection, false);
+        if (connectionSettings.getDatabaseType().equals(Enums.DATABASE_TYPE.MSSQL.getValue())) {
+            databaseTriggers.addAll(getActiveTriggers(connectionSettings, connection, true));
+        }
         if("oracle".equalsIgnoreCase(connectionSettings.getDatabaseType())) {
             List<String> ignoredTriggerList = getIgnoredTriggerList();
             List<String> tipqaTriggers = getTipqaTriggers();
@@ -142,25 +146,30 @@ public class TriggerService {
     }
 
 
-    public List<TriggerDTO> getDatabaseActiveTriggers(ConnectionSettings connectionSettings, Connection connection) throws Exception {
+    public List<TriggerDTO> getActiveTriggers(ConnectionSettings connectionSettings, Connection connection, boolean isServerTriggers) throws Exception {
         List<TriggerDTO> databaseTriggers = new ArrayList<>();
-        ResultSet sqlResult = DatabaseConnection.runSqlQuery(connection, getSqlForTrigger(connectionSettings));
+        ResultSet sqlResult = DatabaseConnection.runSqlQuery(connection, getSqlForTrigger(connectionSettings, isServerTriggers));
         while(sqlResult.next()) {
             String triggerName = sqlResult.getString(1);
             String tableName = sqlResult.getString(2);
+            if (connectionSettings.getDatabaseType().equals(Enums.DATABASE_TYPE.MSSQL.getValue()) && tableName == null) {
+                String triggerParentType = sqlResult.getString(3);
+                tableName = "DATABASE".equals(triggerParentType) ? "DATABASE" : "ALL SERVER";
+            }
             databaseTriggers.add(new TriggerDTO(triggerName, tableName));
         }
         return databaseTriggers;
     }
 
-    public String getSqlForTrigger(ConnectionSettings connectionSettings) {
+    public String getSqlForTrigger(ConnectionSettings connectionSettings, boolean isServerTriggers) {
         String sql = null;
         if(connectionSettings.getDatabaseType().equalsIgnoreCase("oracle")) {
             sql = "SELECT TRIGGER_NAME, TABLE_NAME FROM ALL_TRIGGERS " +
                     "WHERE OWNER = '" + connectionSettings.getUserName().toUpperCase() + "'" +
                     " AND STATUS = 'ENABLED'";
         } else {
-            sql = "SELECT NAME, OBJECT_NAME(PARENT_ID) FROM sys.triggers" +
+            String triggerTable = isServerTriggers ? "sys.server_triggers" : "sys.triggers";
+            sql = "SELECT NAME, OBJECT_NAME(PARENT_ID), PARENT_CLASS_DESC  FROM " + triggerTable +
                     " WHERE IS_DISABLED = 0";
         }
         return sql;

@@ -1,4 +1,4 @@
-// LINT_TAG 2C9F62E3F2E5CB95F99A03A8395BC868630F3DC55F6D0E2D1FAC7B97EA265FFC
+// LINT_TAG 6EDE10B46DFA25ECC577FE2DDD62F9C709B8E39A751C7E390FD948E2A222D031
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -61,6 +61,7 @@ import com.tiptech.tipqadatamodel.dto.UserSavedQueriesResponseDTO;
 import com.tiptech.tipqadatamodel.dto.UserSavedQueryDTO;
 import com.tiptech.tipqadatamodel.dto.UserSavedQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ValidateGVendorsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.VendorContactDTO;
 import com.tiptech.tipqadatamodel.dto.VendorReportSetupRequestDTO;
 import com.tiptech.tipqadatamodel.dto.VendorReportSetupResponseDTO;
 import com.tiptech.tipqadatamodel.dto.VendorReportSetupSaveRequestDTO;
@@ -105,6 +106,7 @@ import com.tiptech.tipqaservices.dto.SupplierSiteCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierStatusListResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierStatusUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidateGVendorsResponseDTO;
+import com.tiptech.tipqaservices.dto.VendorContactInfoRequestDTO;
 import com.tiptech.tipqaservices.service.AttachmentsService;
 import com.tiptech.tipqaservices.service.SupplierMasterService;
 import com.tiptech.tipqaservices.service.SupplierPartCertificationsService;
@@ -1471,6 +1473,21 @@ public class SupplierMasterController {
             }
         } catch (Exception e) {
             response = new BaseSupplierHistoryListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sm/getVendorContactInfo", method = RequestMethod.PUT)
+    public VendorContactDTO getVendorContactInfo(@RequestBody VendorContactInfoRequestDTO req) {
+        VendorContactDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = supplierMasterService.getVendorContactInfo(req);
+            }
+        } catch (Exception e) {
+            response = new VendorContactDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

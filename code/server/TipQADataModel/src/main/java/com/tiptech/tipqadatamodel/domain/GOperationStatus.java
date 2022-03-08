@@ -1,7 +1,8 @@
-// LINT_TAG C0227532D02C35568C645ED1566489813D6B338D0736A0CD8362C91B4C49E927
+// LINT_TAG 7B7CA7557BA123221D08924163D02937D16A9540FB71F2E5E5772F48695B80C0
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
@@ -34,7 +35,8 @@ public class GOperationStatus extends DomainBase {
     private String suppressCriteriaMeasureGt;
     private String suppressCriteriaMeasureIp;
     private String suppressCriteriaMeasureRi;
-    private String rStatus;
+    @JsonProperty("rStatus")
+    private String RStatus;
     private String whoModified;
     @JsonSerialize(using = UTCDateSerializer.class)
     @JsonDeserialize(using = UTCDateDeserializer.class)
@@ -64,7 +66,7 @@ public class GOperationStatus extends DomainBase {
         this.suppressCriteriaMeasureGt = suppressCriteriaMeasureGt;
         this.suppressCriteriaMeasureIp = suppressCriteriaMeasureIp;
         this.suppressCriteriaMeasureRi = suppressCriteriaMeasureRi;
-        this.rStatus = rStatus;
+        this.RStatus = rStatus;
         this.whoModified = whoModified;
         this.dateModified = dateModified;
         this.revision = revision;
@@ -91,7 +93,7 @@ public class GOperationStatus extends DomainBase {
         this.suppressCriteriaMeasureGt = suppressCriteriaMeasureGt;
         this.suppressCriteriaMeasureIp = suppressCriteriaMeasureIp;
         this.suppressCriteriaMeasureRi = suppressCriteriaMeasureRi;
-        this.rStatus = rStatus;
+        this.RStatus = rStatus;
         this.whoModified = whoModified;
         this.dateModified = dateModified;
         this.revision = revision;
@@ -258,11 +260,11 @@ public class GOperationStatus extends DomainBase {
     }
 
     public String getrStatus() {
-        return this.rStatus;
+        return this.RStatus;
     }
 
     public void setrStatus(String rStatus) {
-        this.rStatus = rStatus;
+        this.RStatus = rStatus;
     }
 
     public String getWhoModified() {
@@ -290,16 +292,16 @@ public class GOperationStatus extends DomainBase {
     }
     
     public String getRStatus() {
-        return this.rStatus;
+        return this.RStatus;
     }
     
     public void setRStatus(String rStatus) {
-        this.rStatus = rStatus;
+        this.RStatus = rStatus;
     }
 
     @Override
     public String toString() {
-        return "GOperationStatus{" + "gOperationStatusPk=" + gOperationStatusPk + ", statusCode=" + statusCode + ", statusCodeDesc=" + statusCodeDesc + ", riComplete=" + riComplete + ", ipComplete=" + ipComplete + ", gtComplete=" + gtComplete + ", amComplete=" + amComplete + ", businessUnit=" + businessUnit + ", appliesToAm=" + appliesToAm + ", appliesToGt=" + appliesToGt + ", appliesToIp=" + appliesToIp + ", appliesToRi=" + appliesToRi + ", excludeCriteriaReportsAm=" + excludeCriteriaReportsAm + ", excludeCriteriaReportsGt=" + excludeCriteriaReportsGt + ", excludeCriteriaReportsIp=" + excludeCriteriaReportsIp + ", excludeCriteriaReportsRi=" + excludeCriteriaReportsRi + ", suppressCriteriaMeasureAm=" + suppressCriteriaMeasureAm + ", suppressCriteriaMeasureGt=" + suppressCriteriaMeasureGt + ", suppressCriteriaMeasureIp=" + suppressCriteriaMeasureIp + ", suppressCriteriaMeasureRi=" + suppressCriteriaMeasureRi + ", rStatus=" + rStatus + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", revision=" + revision + '}';
+        return "GOperationStatus{" + "gOperationStatusPk=" + gOperationStatusPk + ", statusCode=" + statusCode + ", statusCodeDesc=" + statusCodeDesc + ", riComplete=" + riComplete + ", ipComplete=" + ipComplete + ", gtComplete=" + gtComplete + ", amComplete=" + amComplete + ", businessUnit=" + businessUnit + ", appliesToAm=" + appliesToAm + ", appliesToGt=" + appliesToGt + ", appliesToIp=" + appliesToIp + ", appliesToRi=" + appliesToRi + ", excludeCriteriaReportsAm=" + excludeCriteriaReportsAm + ", excludeCriteriaReportsGt=" + excludeCriteriaReportsGt + ", excludeCriteriaReportsIp=" + excludeCriteriaReportsIp + ", excludeCriteriaReportsRi=" + excludeCriteriaReportsRi + ", suppressCriteriaMeasureAm=" + suppressCriteriaMeasureAm + ", suppressCriteriaMeasureGt=" + suppressCriteriaMeasureGt + ", suppressCriteriaMeasureIp=" + suppressCriteriaMeasureIp + ", suppressCriteriaMeasureRi=" + suppressCriteriaMeasureRi + ", rStatus=" + RStatus + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", revision=" + revision + '}';
     }
 
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 44BB7BC2159A7CAB9EFD7CD8F39902FC20911BC584F8D4BA7E94E993FE6C9072
+// LINT_TAG AE97D7CA9D019F67FE809481D8EE47DE6CE81C1D4881FFA1AF3575B982F7789A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.GContractProgramRel;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GProjectProgramRel;
 import com.tiptech.tipqadatamodel.dto.FindFormProgramListRequestDTO;
+import com.tiptech.tipqadatamodel.util.ProgramAccess;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -21,11 +22,15 @@ import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
 import org.hibernate.query.NativeQuery;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.persistence.NoResultException;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+
 
 /**
  *
@@ -35,6 +40,9 @@ import java.util.List;
 @Repository(value = "ProgramDAO")
 @Transactional
 public class ProgramDAO extends BaseDAO {
+
+    @Autowired
+    private ProgramAccess programAccess;
     
     @Transactional
     public GProgramCode getProgram(String program, List<String> businessUnits) {
@@ -49,12 +57,14 @@ public class ProgramDAO extends BaseDAO {
     }
     
     @Transactional
-    public List<GProgramCode> getProgramCodesBasedOnModule(List<String> businessUnits, FindFormProgramListRequestDTO req){
+    public List<GProgramCode> getProgramCodesBasedOnModule(List<String> businessUnits, FindFormProgramListRequestDTO req,String loginId ,
+                                                           String busUnit) throws SQLException {
         Session session = sessionFactory.getCurrentSession();
-        return getProgramCodesBasedOnModule(session, businessUnits, req);
+        return getProgramCodesBasedOnModule(session, businessUnits, req, loginId, busUnit);
     }
     
-    public List<GProgramCode> getProgramCodesBasedOnModule(Session session, List<String> businessUnits, FindFormProgramListRequestDTO req){
+    public List<GProgramCode> getProgramCodesBasedOnModule(Session session, List<String> businessUnits, FindFormProgramListRequestDTO req,
+                                                           String loginId, String busUnit) throws SQLException {
         
         
         Criteria cr = session.createCriteria(GProgramCode.class);
@@ -107,6 +117,7 @@ public class ProgramDAO extends BaseDAO {
         if(!StringHelper.isNullorEmpty(req.getAppliesToFracas())){
             cr.add(Restrictions.eq("appliesToFracas", req.getAppliesToFracas()));
         }
+        programAccess.addProgramAccessCriteriaQuery(cr, "programCode", loginId, busUnit, businessUnits);
         cr.addOrder(Order.asc("programCode"));
         List<GProgramCode> programCodes = cr.list();
         
@@ -254,14 +265,47 @@ public class ProgramDAO extends BaseDAO {
         return queryList(GProgramCode.class, conditions);
     }
 
-    public List<GProgramCode> getProgramCodeListForSaveUpdate(String program, List<String> businessUnits) {
+    public GProgramCode getProgramCode(String program, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
 
         Criteria cr = session.createCriteria(GProgramCode.class);
         cr.add(Restrictions.eq("programCode", program));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        List<GProgramCode> response = cr.list();
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        GProgramCode response = (GProgramCode) cr.uniqueResult();
 
+        return response;
+    }
+
+    public GProgramCode getProgramCodeDenied(String programCodeAccess, String loginId, String businessUnit, String programCode, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT gpc.*\n");
+        sql.append("FROM G_PROGRAM_CODE gpc\n");
+        sql.append("LEFT JOIN G_PROGRAM_CODE_REL gpcr ON\n");
+        sql.append("gpcr.PROGRAM_CODE = gpc.PROGRAM_CODE\n");
+        sql.append("AND gpcr.LOGINID = :loginId\n");
+        sql.append("AND gpcr.BUSINESS_UNIT = :businessUnit\n");
+        sql.append("WHERE\n");
+        sql.append("gpc.PROGRAM_CODE = :programCode\n");
+        sql.append("AND gpc.BUSINESS_UNIT IN (:businessUnitList)\n");
+        if ("A".equals(programCodeAccess)) {
+            sql.append("AND gpcr.PROGRAM_CODE IS NULL\n");
+        } else {
+            sql.append("AND gpcr.PROGRAM_CODE IS NOT NULL\n");
+        }
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("loginId", loginId);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("programCode", programCode);
+        query.setParameter("businessUnitList", businessUnitList);
+        query.addEntity(GProgramCode.class);
+        GProgramCode response;
+        try {
+            response = (GProgramCode) query.getSingleResult();
+        } catch (NoResultException e) {
+            return null;
+        }
         return response;
     }
 }

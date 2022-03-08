@@ -1,4 +1,4 @@
-// LINT_TAG EDBC2B7692548A5DF1C14ED3C2FA9AB9F32D244BE28C8B7B4284E160993DFFA2
+// LINT_TAG 18984C113C704314622F38731F760BB7A695768B318EE873F6C6AC0DB2143B10
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,6 +20,7 @@ public class FracasIdentifierRequestDTO extends RequestDTO {
     private String description;
     private String rStatus;
     private String businessUnit;
+    private boolean reactivating;
     
     public FracasIdentifierRequestDTO() {}
 
@@ -63,6 +64,14 @@ public class FracasIdentifierRequestDTO extends RequestDTO {
         this.businessUnit = businessUnit;
     }
     
+    public boolean isReactivating() {
+        return reactivating;
+    }
+
+    public void setReactivating(boolean reactivating) {
+        this.reactivating = reactivating;
+    }
+
     @Override
     protected StringBuffer validateMsg() {
         StringBuffer message = null;

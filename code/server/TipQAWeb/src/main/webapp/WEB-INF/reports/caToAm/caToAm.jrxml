@@ -15,7 +15,7 @@
 		<groupHeader>
 			<band height="63">
 				<textField isBlankWhenNull="true">
-					<reportElement mode="Opaque" x="100" y="10" width="76" height="20" backcolor="#A1A1A1" uuid="c759a31e-80a4-4f09-9a88-7bc62a4e4a18"/>
+					<reportElement mode="Opaque" x="100" y="10" width="129" height="20" backcolor="#A1A1A1" uuid="c759a31e-80a4-4f09-9a88-7bc62a4e4a18"/>
 					<textElement verticalAlignment="Middle">
 						<font size="12"/>
 					</textElement>
@@ -29,7 +29,7 @@
 					<text><![CDATA[CA Number]]></text>
 				</staticText>
 				<staticText>
-					<reportElement mode="Opaque" x="0" y="40" width="100" height="16" backcolor="#FFFFFF" uuid="5f8c5d37-0209-46a5-82c2-ad9cf1c26d6a"/>
+					<reportElement mode="Opaque" x="0" y="40" width="120" height="16" backcolor="#FFFFFF" uuid="5f8c5d37-0209-46a5-82c2-ad9cf1c26d6a"/>
 					<textElement textAlignment="Center">
 						<font size="12"/>
 					</textElement>
@@ -43,7 +43,7 @@
 					<text><![CDATA[Schedule Date]]></text>
 				</staticText>
 				<staticText>
-					<reportElement mode="Opaque" x="138" y="40" width="67" height="16" backcolor="#FFFFFF" uuid="20265286-cb53-4747-86f3-a3ba7e53944e"/>
+					<reportElement mode="Opaque" x="129" y="40" width="120" height="16" backcolor="#FFFFFF" uuid="20265286-cb53-4747-86f3-a3ba7e53944e"/>
 					<textElement textAlignment="Center">
 						<font size="12"/>
 					</textElement>
@@ -81,28 +81,28 @@
 	</pageHeader>
 	<detail>
 		<band height="21" splitType="Stretch">
-			<textField isBlankWhenNull="true">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement x="0" y="0" width="112" height="20" uuid="19a6015c-5b4b-4545-938e-b8b86e4ec09c"/>
 				<textElement textAlignment="Center">
 					<font size="12"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{amsn}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement x="129" y="0" width="100" height="20" uuid="0f08fbbf-2b61-4316-b8bb-5238f19517c5"/>
 				<textElement textAlignment="Center">
 					<font size="12"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{auditStatus}]]></textFieldExpression>
 			</textField>
-			<textField pattern="M/d/yy" isBlankWhenNull="true">
+			<textField textAdjust="StretchHeight" pattern="M/d/yy" isBlankWhenNull="true">
 				<reportElement x="259" y="0" width="126" height="20" uuid="dc96af58-701d-4f9c-8426-c6680ea8c0eb"/>
 				<textElement textAlignment="Center">
 					<font size="12"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{scheduleDate}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement x="416" y="0" width="100" height="20" uuid="d4ad68be-9cd3-43fb-8231-4a4d2f648ff1"/>
 				<textElement textAlignment="Center">
 					<font size="12"/>
@@ -139,10 +139,10 @@
 		</band>
 	</pageFooter>
 	<summary>
-		<band height="194">
+		<band height="219">
 			<printWhenExpression><![CDATA[new Boolean($P{sqlString} != "" && $P{sqlString} != null)]]></printWhenExpression>
 			<rectangle>
-				<reportElement x="10" y="44" width="540" height="137" uuid="cdbc76ce-8b52-41a1-bddf-1dd47b2dda71"/>
+				<reportElement x="10" y="44" width="540" height="166" uuid="cdbc76ce-8b52-41a1-bddf-1dd47b2dda71"/>
 			</rectangle>
 			<staticText>
 				<reportElement x="14" y="44" width="68" height="26" uuid="18459a67-5bcd-4f17-b095-d48b4cbcbe41">
@@ -154,7 +154,7 @@
 				<text><![CDATA[Query]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="10" y="70" width="540" height="111" uuid="e1e4f55a-e5d6-4147-a84d-c40c13a083af"/>
+				<reportElement x="10" y="70" width="540" height="140" uuid="e1e4f55a-e5d6-4147-a84d-c40c13a083af"/>
 				<textElement>
 					<font size="10"/>
 				</textElement>

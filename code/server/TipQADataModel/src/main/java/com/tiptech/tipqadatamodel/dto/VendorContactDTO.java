@@ -1,4 +1,4 @@
-// LINT_TAG 8A737687F5D324524EC49B7D365F0D2CCEA5373E92E1485C7719B2444B0D7AAF
+// LINT_TAG 73AFE179BEE1BAA5B9E4FD0AA90C32230F12FD74F2334C5AB64A10B5915C2A46
 /*
  */
 package com.tiptech.tipqadatamodel.dto;
@@ -7,7 +7,7 @@ package com.tiptech.tipqadatamodel.dto;
  *
  * @author Paul
  */
-public class VendorContactDTO {
+public class VendorContactDTO extends BaseDTO{
 
     private String useForReports;
     private String siteCode;

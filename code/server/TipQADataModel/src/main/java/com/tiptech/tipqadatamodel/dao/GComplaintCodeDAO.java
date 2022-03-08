@@ -1,4 +1,4 @@
-// LINT_TAG A5861DE68B6C1A6B94D85C87C6A0A5D7552DAE55F7CFA421EC2FB22211D9FF8C
+// LINT_TAG EDB29C8593F82FA96F8158DE1A576B63B9708D1A45192CCFA022116E59F8D2D7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,12 +9,9 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.ChTypeToComplaint;
 import com.tiptech.tipqadatamodel.domain.GComplaintCode;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-
-import java.util.ArrayList;
-import java.util.List;
 import org.hibernate.Criteria;
-import org.hibernate.SessionFactory;
 import org.hibernate.Session;
+import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
 import org.hibernate.criterion.Order;
@@ -24,6 +21,9 @@ import org.hibernate.criterion.Subqueries;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -42,9 +42,18 @@ public class GComplaintCodeDAO extends BaseDAO {
         Criteria cr = session.createCriteria(GComplaintCode.class);
         cr.add(Restrictions.eq("complaintCode", value));
         cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        
+        GComplaintCode complaintCode = (GComplaintCode) cr.uniqueResult();
+        return complaintCode;
+    }
 
-        GComplaintCode complaintCodes = (GComplaintCode) cr.uniqueResult();   
-        return complaintCodes;        
+    public GComplaintCode getActiveComplaintCode (String value, List<String> businessUnitList){
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "complaintCode", value));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return querySingle(GComplaintCode.class, conditions);
     }
     
     public List<GComplaintCode> getComplaintCodeBasedOnChType(List<String> businessUnits, String chType){

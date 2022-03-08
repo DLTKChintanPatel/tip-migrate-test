@@ -1,4 +1,4 @@
-// LINT_TAG 45E3641912C705CB91D34B832F5EDC8A6C22E9AB2160FC60B2E659E83565AF35
+// LINT_TAG E0B5AB79CB6987A893E591784267BA71FDA8467B2939362BB63DDF06A4255CFC
 
 package com.tiptech.tipqaservices.dto;
 
@@ -7,6 +7,7 @@ import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderQueryResult;
 
 
 public class SavePlanApprovalCommentsRequestDTO extends BaseRequestDTO{
@@ -16,6 +17,7 @@ public class SavePlanApprovalCommentsRequestDTO extends BaseRequestDTO{
     private SnSpecInstructions snSpecInstructions;
     private GRouteCode gRouteCode;
     private GManufacturingPlan gManufacturingPlan;
+    private WorkOrderQueryResult gWorkOrder;
 
     public String getApprovalDescription() {
         return approvalDescription;
@@ -64,5 +66,12 @@ public class SavePlanApprovalCommentsRequestDTO extends BaseRequestDTO{
     public void setgManufacturingPlan(GManufacturingPlan gManufacturingPlan) {
         this.gManufacturingPlan = gManufacturingPlan;
     }
-    
+
+    public WorkOrderQueryResult getgWorkOrder() {
+        return gWorkOrder;
+    }
+
+    public void setgWorkOrder(WorkOrderQueryResult gWorkOrder) {
+        this.gWorkOrder = gWorkOrder;
+    }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 693B4A7A227085C2DD75783113AFF9C97F3CAE89B374DCB289AF2D74B82B1BEB
+// LINT_TAG 8D9B1C8481419876B32DC6CD15F01D9338DC90B82A31A78F1E1FCC783C8BC7B2
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -628,6 +628,13 @@ public class SerialNumberRangeService {
         return new ImmutableTriple<String, String, String>(sbSnPattern.toString(), sbStartingSn.toString(), !isNull(sbEndingSn) ? sbEndingSn.toString() : null);
     }
 
+    public boolean validateWoSnPattern(String snPattern) {
+        // The Dash Number needs to be able to increment the dash number value. Example: SN###
+        // Will end up being concatenation of WO and Dash Number
+        String[] pattern = snPattern.split("#", 2);
+        return pattern.length == 2 && pattern[1].matches("[#]+") && pattern[1].length() >= 2;
+    }
+
     public boolean serialPatternMatch ( String snPattern, String serialNumber ) {
         boolean serialPassed = true;
         int pos = 0;
@@ -892,6 +899,18 @@ public class SerialNumberRangeService {
                 break;
         }
 
+    }
+
+    public String getWoFirstSn(String pattern) {
+        char[] charPattern = pattern.toCharArray();
+        for (int i=0; i<pattern.length(); i++) {
+            if(charPattern[i] == '#' && i < pattern.length()-1){
+                charPattern[i] = '0';
+            } else if (charPattern[i] == '#' && i == pattern.length()-1) {
+                charPattern[i] = '1';
+            }
+        }
+        return String.valueOf(charPattern);
     }
 
 }

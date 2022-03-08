@@ -1,4 +1,4 @@
-// LINT_TAG 778301482C15DC40F106353946744A372490F226E1C80829D727C271C97483A
+// LINT_TAG 5DC0B4BC0F15D7AC164B6581E8D6DD545D2BBBE5ED2766F368548057A0176D8C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -210,16 +210,13 @@ public class ReportService {
         long start = System.currentTimeMillis();
         ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
         JRXlsExporter exporter = new JRXlsExporter();
-
-//      exporter.setParameter(JRExporterParameter.JASPER_PRINT, jasperPrint);
-//      exporter.setParameter(JRXlsExporterParameter.OUTPUT_STREAM, outputStream);
-//	exporter.setParameter(JRExporterParameter.OUTPUT_FILE_NAME, outPutFileName);
-//	exporter.setParameter(JRXlsExporterParameter.IS_ONE_PAGE_PER_SHEET, Boolean.TRUE);
+        String oldName = jasperPrint.getName();
+        jasperPrint.setName("Report");
 
         exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
         exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outputStream));
         SimpleXlsReportConfiguration configuration = new SimpleXlsReportConfiguration();
-        configuration.setOnePagePerSheet(true);
+        configuration.setOnePagePerSheet(false);
         configuration.setDetectCellType(false);
         configuration.setCollapseRowSpan(false);
         exporter.setConfiguration(configuration);
@@ -231,6 +228,7 @@ public class ReportService {
         }
         response.setFilename(outPutFileName);
         logger.info("Excel creation time : "+ (System.currentTimeMillis() - start));
+        jasperPrint.setName(oldName);
         return success;
     }
 
@@ -651,7 +649,8 @@ public class ReportService {
         if (StringHelper.isNullorEmpty(fileName)) {
             return null;
         }
-        String []specialCharecters = {"/", "\\", ":", "*", "?", "<", ">", "|"};
+        // reserved characters for filename: https://en.wikipedia.org/wiki/Filename#Reserved_characters_and_words
+        String []specialCharecters = {"/", "\\", ":", "*", "?", "<", ">", "|", ";", ",", "="};
         for (String specialCharecter : specialCharecters) {
             fileName = fileName.replace(specialCharecter, "-");
         }
@@ -1327,7 +1326,7 @@ public class ReportService {
                 JsonNode option = optionsList.get(i);
                 RadioOptionsSubReportDTO radioOption = new RadioOptionsSubReportDTO();
                 radioOption.setRadioOptionValue(option != null ? option.asText() : "");
-                radioOption.setRadioOptionCheckedBool(selectedOption.equals(radioOption.getRadioOptionValue()));
+                radioOption.setRadioOptionCheckedBool(selectedOption.trim().equals(radioOption.getRadioOptionValue().trim()));
                 radioOptionList.add(radioOption);
             }
         }

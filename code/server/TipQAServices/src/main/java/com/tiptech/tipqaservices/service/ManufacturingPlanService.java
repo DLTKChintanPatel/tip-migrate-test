@@ -1,4 +1,4 @@
-// LINT_TAG D6D00721B74FBB1BE859F1634054782D60884C78E57F763135782E9CC885CE7
+// LINT_TAG DC57E97A51517D71A615CDB3AE6D45F928BA0BA2CA321C913C1E00125CC4CEED
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -145,6 +145,7 @@ import com.tiptech.tipqaservices.dto.SnSpecInstructionsReportDTO;
 import com.tiptech.tipqaservices.dto.UpdateReadyForApprovalStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateReadyForApprovalStatusResponseDTO;
 import com.tiptech.tipqaservices.dto.helper.AttachmentManager;
+import com.tiptech.tipqaservices.util.CodeMaintenanceUtilService;
 import com.tiptech.tipqaservices.util.TimeZoneConvertService;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JRException;
@@ -306,6 +307,9 @@ public class ManufacturingPlanService {
 
     @Autowired
     private ChangeManagementDAO changeManagementDAO;
+    
+    @Autowired
+    private CodeMaintenanceUtilService codeMaintenanceUtilService;
 
     public GdProgramToLoginListResponseDTO getGdProgramToLoginList(GdProgramToLoginListRequestDTO request) {
         GdProgramToLoginListResponseDTO response = new GdProgramToLoginListResponseDTO();
@@ -380,29 +384,40 @@ public class ManufacturingPlanService {
         return response;
     }
     
-    public GPlanningTypeResponseDTO saveOrUpdateGPlanningType(GPlanningTypeUpdateRequestDTO request) throws SQLException{
+    public GPlanningTypeResponseDTO saveOrUpdateGPlanningType(GPlanningTypeUpdateRequestDTO request) throws Exception{
         GPlanningTypeResponseDTO response = new GPlanningTypeResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        GPlanningType gPlanningType = gPlanningTypeDAO.getGPlanningType(request.getGPlanningType().getPlanningType(), businessUnitList);
-        if(gPlanningType != null && request.isIsNew()) {
-            response.setMessage("DUPLICATE_RECORD");
-        } else {
-            List<GPlanningType> gPlanningTypes = new ArrayList();
-            if(request.getGPlanningType().getrStatus().equals("A") && request.getGPlanningType().getIsDefault().equals("T")) {
-                GPlanningType defaultPlanningType = gPlanningTypeDAO.getDefaultGPlanningType();
-                if(defaultPlanningType != null && defaultPlanningType.getgPlanningTypePk() != request.getGPlanningType().getgPlanningTypePk()){
-                    defaultPlanningType.setIsDefault("F");
-                    defaultPlanningType.setWhoModified(userInfo.getLoginId());
-                    defaultPlanningType.setDateModified(dateUtils.getCurrentUTCDate());
-                    gPlanningTypes.add(defaultPlanningType);
-                }
+
+        if (request.isIsNew() || request.isReactivating()) {
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
+                    GPlanningType.class,
+                    "planningType",
+                    request.getGPlanningType().getPlanningType(),
+                    request.getBusinessUnit(),
+                    request.isIsNew(),
+                    request.isReactivating()
+            );
+
+            if (duplicateMessage != null) {
+                response.setMessage(duplicateMessage);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
             }
-            request.getGPlanningType().setWhoModified(userInfo.getLoginId());
-            request.getGPlanningType().setDateModified(dateUtils.getCurrentUTCDate());
-            gPlanningTypes.add(request.getGPlanningType());
-            gPlanningTypeDAO.saveOrUpdateObjects(gPlanningTypes);
-            response.setGPlanningType(gPlanningTypeDAO.getGPlanningType(request.getGPlanningType().getPlanningType(), businessUnitList));
         }
+        List<GPlanningType> gPlanningTypes = new ArrayList();
+        if(request.getGPlanningType().getRStatus().equals("A") && request.getGPlanningType().getIsDefault().equals("T")) {
+            GPlanningType defaultPlanningType = gPlanningTypeDAO.getDefaultGPlanningType();
+            if(defaultPlanningType != null && defaultPlanningType.getgPlanningTypePk() != request.getGPlanningType().getgPlanningTypePk()){
+                defaultPlanningType.setIsDefault("F");
+                defaultPlanningType.setWhoModified(userInfo.getLoginId());
+                defaultPlanningType.setDateModified(dateUtils.getCurrentUTCDate());
+                gPlanningTypes.add(defaultPlanningType);
+            }
+        }
+        request.getGPlanningType().setWhoModified(userInfo.getLoginId());
+        request.getGPlanningType().setDateModified(dateUtils.getCurrentUTCDate());
+        gPlanningTypes.add(request.getGPlanningType());
+        gPlanningTypeDAO.saveOrUpdateObjects(gPlanningTypes);
+        response.setGPlanningType(gPlanningTypeDAO.getGPlanningType(request.getGPlanningType().getPlanningType(), request.getBusinessUnit()));
         return response;
     }
     
@@ -766,13 +781,14 @@ public class ManufacturingPlanService {
 
     public GManufacturingPlan findDuplicatePlanMatchingHeaders(GManufacturingPlan plan) {
         GManufacturingPlan duplicatePlan = null;
-        List<GManufacturingPlan> matchedPlans = manufacturingPlanDAO.getAllPlanMatchingPartAlternateMrp(
+        List<GManufacturingPlan> matchedPlans = manufacturingPlanDAO.getAllPlanMatchingHeader(
                 plan.getPartNumber(),
                 plan.getPartRevision(),
                 plan.getAlternate(),
                 plan.getMrpRouteRev(),
                 businessUnitService.getBusinessUnitList(plan.getBusinessUnit()),
-                plan.getPlanNumber()
+                plan.getPlanNumber(),
+                plan.getRouteNumber()
         );
         if(matchedPlans != null && !matchedPlans.isEmpty()) {
             duplicatePlan = matchedPlans.get(0);
@@ -808,13 +824,16 @@ public class ManufacturingPlanService {
         if(req.isOverwritePlanAlternate()) {
             plan.setAlternate(routeCode.getAlternate());
         }
-        if (plan != null && routeCode != null && !isNullorEmpty(routeCode.getMrpRouteRev()) && "NEW".equals(plan.getMrpRouteRev())) {
-            plan.setMrpRouteRev(routeCode.getMrpRouteRev());
+        if (plan != null && routeCode != null) {
+            if(!isNullorEmpty(routeCode.getMrpRouteRev()) && "NEW".equals(plan.getMrpRouteRev())) {
+                plan.setMrpRouteRev(routeCode.getMrpRouteRev());
+            }
+            plan.setRouteNumber(routeCode.getRouteNumber());
         }
 
         GManufacturingPlan duplicateManufacturingPlan = findDuplicatePlanMatchingHeaders(plan);
         if(duplicateManufacturingPlan != null) { // means found
-            response.setMessage("DUPLICATE_PLAN_EXISTS_WITH_PART_NUMBER_PART_REVISION_ALTERNATE_AND_MRP_REVISION");
+            response.setMessage("DUPLICATE_PLAN_EXISTS_WITH_PART_NUMBER_PART_REVISION_ALTERNATE_MRP_REVISION_AND_ROUTE_NUMBER");
             response.setDuplicatePlanDetails(duplicateManufacturingPlan);
             return response;
         }
@@ -980,6 +999,7 @@ public class ManufacturingPlanService {
         gManufacturingPlan.setWhoModified(userInfo.getLoginId());
         gManufacturingPlan.setDateModified(dateUtils.getCurrentUTCDate());
         manufacturingPlanDAO.saveOrUpdateManufacturingPlan(gManufacturingPlan, null);
+        response.setUpdatedPlan(new ManufacturingPlanDTO(gManufacturingPlan));
         logger.error("TEMP : After saving MfgPlan");
         for (Map.Entry<Long, SnSpecInstructions> entry : instuctionRelList.entrySet()) {
              SnSpecInstructions newInst = snSpecInstDAO.getSpecificInstructionDetails(entry.getKey(), gManufacturingPlan.getBusinessUnit(), null);
@@ -1722,6 +1742,10 @@ public class ManufacturingPlanService {
             errorMessage = "ENTER_MRP_REVISION";
         }
 
+        if (manufacturingPlan.getRouteNumber() <= 0) {
+           errorMessage = "PLEASE_ENTER_A_NUMERIC_VALUE_IN_THE_ROUTING_NUMBER_FIELD_BEFORE_CONTINUING";
+        }
+
         if(isNullorEmpty(errorMessage) && "A".equals(manufacturingPlan.getrStatus())) { // TWJ-1511: Allow deletion of duplication records
             List<GManufacturingPlan> plansWithSimilarHeader = manufacturingPlanDAO.getManufacturingPlans(
                     null,
@@ -1732,7 +1756,8 @@ public class ManufacturingPlanService {
                     manufacturingPlan.getAlternate(),
                     null,
                     "A",
-                    businessUnitList);
+                    businessUnitList,
+                    manufacturingPlan.getRouteNumber());
             boolean duplicatePlanExists = false;
             for(GManufacturingPlan similarPlan: plansWithSimilarHeader) {
                 if(similarPlan.getPlanNumber() != manufacturingPlan.getPlanNumber()) {
@@ -1769,7 +1794,7 @@ public class ManufacturingPlanService {
         boolean fetchLatestRevision = decideWhetherToFetchLatestRevision(useCase);
         boolean ignoreFirstPlanRevisionForCm = useCase != null && useCase == EnumTypes.FIND_FORM_USE_CASE.CM_TYPE_SELECT;
         List<GManufacturingPlan> mfgPlanList = manufacturingPlanDAO.getManufacturingPlans(req.getPlanNumber(), req.getPlanRevision(), req.getPartNumber(), req.getPartRevision(), req.getMrbRevision(),
-                req.getAlternate(), req.getPlanningApprovalType(), req.getrStatus(), businessUnitList,  req.getPlanApprovalStatus(), fetchLatestRevision, ignoreFirstPlanRevisionForCm);
+                req.getAlternate(), req.getPlanningApprovalType(), req.getrStatus(), businessUnitList,  req.getPlanApprovalStatus(), fetchLatestRevision, ignoreFirstPlanRevisionForCm, null);
         response.setManufacturingPlanList(mfgPlanList);
         return response;
     }
@@ -1902,11 +1927,7 @@ public class ManufacturingPlanService {
             manufacturingPlanDAO.cancelManufacturingPlanRevision(objectsToSaveOrUpdate, objectsToDelete, operationToInactive);
             response.setManufacturingPlan(manufacturingPlanDAO.getLatestManufacturingPlan(manufacturingPlanToCancel.getPlanNumber(), manufacturingPlanToCancel.getBusinessUnit(), businessUnitList));
 
-            SFEFindWorkOrderRequestDTO workOrderDTORequest = new SFEFindWorkOrderRequestDTO();
-            workOrderDTORequest.setPartNumber(request.getManufacturingPlan().getPartNumber());
-            workOrderDTORequest.setPartRevision(request.getManufacturingPlan().getPartRevision());
-            workOrderDTORequest.setExcludeWorkOrderOpSteps(true);
-            workOrderDTORequest.setAlternate(request.getManufacturingPlan().getAlternate());
+            SFEFindWorkOrderRequestDTO workOrderDTORequest = getFindRequestDTOForApplyingPlanToWorkOrder(request.getManufacturingPlan());
             List<String> workOrders = shopFloorService.findWorkOrderList(workOrderDTORequest).getList()
                     .stream().map(SFEWorkOrderDTO::getWorkOrder).collect(Collectors.toList());
             if(workOrders != null && workOrders.size() > 0) {
@@ -2416,16 +2437,22 @@ public class ManufacturingPlanService {
         return applyPlanRoutingToWorkOrders(planNumber, planRevision, businessUnitList, false);
     }
 
-    private List<String> applyPlanRoutingToWorkOrders(Long planNumber, Long planRevision, List<String> businessUnitList, boolean increment) throws SQLException {
+    private SFEFindWorkOrderRequestDTO getFindRequestDTOForApplyingPlanToWorkOrder(GManufacturingPlan plan) {
         SFEFindWorkOrderRequestDTO findWorkOrderReqDto = new SFEFindWorkOrderRequestDTO();
-        GManufacturingPlan plan = manufacturingPlanDAO.getManufacturingPlan(planNumber, planRevision, businessUnitList, null);
         findWorkOrderReqDto.setPartNumber(plan.getPartNumber());
         findWorkOrderReqDto.setPartRevision(plan.getPartRevision());
         findWorkOrderReqDto.setAlternate(plan.getAlternate());
         findWorkOrderReqDto.setCheckAlternate(true);
         findWorkOrderReqDto.setMrpRouteRev(plan.getMrpRouteRev());
+        findWorkOrderReqDto.setRouteNumber(plan.getRouteNumber());
         findWorkOrderReqDto.setCheckMrpRouteRev(true);
         findWorkOrderReqDto.setExcludeWorkOrderOpSteps(true);
+        return findWorkOrderReqDto;
+    }
+
+    private List<String> applyPlanRoutingToWorkOrders(Long planNumber, Long planRevision, List<String> businessUnitList, boolean increment) throws SQLException {
+        GManufacturingPlan plan = manufacturingPlanDAO.getManufacturingPlan(planNumber, planRevision, businessUnitList, null);
+        SFEFindWorkOrderRequestDTO findWorkOrderReqDto = getFindRequestDTOForApplyingPlanToWorkOrder(plan);
         SFEWorkOrderListResponseDTO findResponse = shopFloorService.findWorkOrderList(findWorkOrderReqDto);
         List<SFEWorkOrderDTO> findWorkList = findResponse.getList();
         List<String> workOrderStringList = findWorkList.stream().map( e -> e.getWorkOrder()).collect(Collectors.toList());
@@ -2531,7 +2558,7 @@ public class ManufacturingPlanService {
         return req;
     }
     
-    public SavePlanApprovalCommentsRequestDTO saveUpdateApprovalComments(SavePlanApprovalCommentsRequestDTO request) throws SQLException{
+    public SavePlanApprovalCommentsRequestDTO saveUpdateApprovalComments(SavePlanApprovalCommentsRequestDTO request) throws Exception {
         SavePlanApprovalCommentsRequestDTO response = new SavePlanApprovalCommentsRequestDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         if( ("OPERATION CODE").equals(request.getPlanItem()) && request.getgOperation() != null){
@@ -2586,6 +2613,17 @@ public class ManufacturingPlanService {
             objectsToSave.add(plan);
             objectsToSave.add(hist);
             manufacturingPlanDAO.saveOrUpdateObjects(objectsToSave);
+            response.setgManufacturingPlan(plan);
+        } else if ("WORK ORDER".equals(request.getPlanItem()) && !isNull(request.getgWorkOrder())) {
+            GWorkOrders workOrder = workOrderDAO.getGWorkOrder(request.getgWorkOrder().getWorkOrder(), request.getgWorkOrder().getBusinessUnit());
+            workOrder.setWhoModifiedRouting(userInfo.getLoginId());
+            workOrder.setDateModifiedRouting(dateUtils.getCurrentUTCDate());
+            workOrder.setWorkOrderRevision(workOrder.getWorkOrderRevision() + 1);
+            workOrder.setApprovalMtsn(memoService.saveMemo("G", request.getBusinessUnit(), request.getApprovalDescription(), workOrder.getApprovalMtsn()));
+            workOrder.setAttachGrpAppr(request.getgWorkOrder().getAttachGrpAppr());
+            workOrderDAO.saveGWorkOrders(workOrder);
+            BeanUtils.copyProperties(workOrder, request.getgWorkOrder());
+            response.setgWorkOrder(request.getgWorkOrder());
         }
         
         return response;
@@ -2833,6 +2871,8 @@ public class ManufacturingPlanService {
                         session.saveOrUpdate(newRecord);
                     }
                 } else if("INSTRUCTIONS".equals(request.getPlanItem())) {
+                    SnSpecInstructions snInstruction = snSpecInstDAO.getSpecificInstructionDetails(request.getSpecInstSn(), request.getBusinessUnit(), session);
+                    response.setSnSpecInstructionsResponse(snInstruction);
                     GManufacturingChangeRecord changeRecord = updateChangeEventForAll(
                             session,
                             request.getPlanNumber(),
@@ -4909,7 +4949,7 @@ public class ManufacturingPlanService {
         mfgPlanPageHeaderInfo.setMrpRouteRev(manufacturingPlan.getMrpRouteRev());
         mfgPlanPageHeaderInfo.setAlternate(manufacturingPlan.getAlternate() != null ? manufacturingPlan.getAlternate() : "");
         mfgPlanPageHeaderInfo.setRouteCode(manufacturingPlan.getRouteCode());
-        mfgPlanPageHeaderInfo.setRouteNumber(manufacturingPlan.getRouteNumber());
+        mfgPlanPageHeaderInfo.setRouteNumber(manufacturingPlan.getRouteNumber()); // it is the route number of mfg plan not route code
     }
 
     private String getMfgPageHeaderInfoString(PageHeaderInfoMfgPlanReportDTO mfgPlanPageHeaderInfo) {
@@ -4983,6 +5023,36 @@ public class ManufacturingPlanService {
 
     private boolean canClonePlanZeroSpecificInstAssociatedWithOpCode(GOperation operation) {
         return !isNull(operation) && "A".equals(operation.getRStatus()) && ((!"T".equals(operation.getCommonOperation()) && operation.getPlanNumber() == 0) || ("T".equals(operation.getCommonOperation()) && "T".equals(operation.getCloneAssociatedSpecInst())));
+    }
+    
+    public SaveUpdateManufacturingPlanResponseDTO updatePlanFromUpdatedRoute(GRouteCode routeCode, List<String> businessUnitList) throws SQLException, IOException {
+        return updatePlanFromRoute(routeCode, businessUnitList, false);
+    }
+
+    public SaveUpdateManufacturingPlanResponseDTO updatePlanFromNewRoute(GRouteCode routeCode, List<String> businessUnitList) throws SQLException, IOException {
+        return updatePlanFromRoute(routeCode, businessUnitList, true);
+    }
+
+    private SaveUpdateManufacturingPlanResponseDTO updatePlanFromRoute(GRouteCode routeCode, List<String> businessUnitList, boolean newRoute) throws SQLException, IOException {
+        GManufacturingPlan plan = manufacturingPlanDAO.getManufacturingPlan(routeCode.getPlanNumber(),
+                routeCode.getPlanRevision(), businessUnitList, null);
+        SaveUpdateManufacturingPlanRequestDTO savePlanReq = new SaveUpdateManufacturingPlanRequestDTO();
+        plan.setAlternate(routeCode.getAlternate());
+        if(!isNullorEmpty(routeCode.getMrpRouteRev()) && "NEW".equals(plan.getMrpRouteRev())) {
+            plan.setMrpRouteRev(routeCode.getMrpRouteRev());
+        }
+        if(newRoute) {
+            plan.setRouteNumber(routeCode.getRouteNumber());
+        }
+        savePlanReq.setManufacturingPlan(plan);
+        savePlanReq.setActivateOrInactivate(false);
+        SaveUpdateManufacturingPlanResponseDTO savePlanResp = saveUpdateManufacturingPlan(savePlanReq);
+        if (!savePlanResp.hasMessage()) {
+            manufacturingPlanDAO.saveOrUpdate(
+                    updateChangeEventForRouting(routeCode, routeCode.getPlanNumber(), routeCode.getPlanRevision(), businessUnitList)
+            );
+        }
+        return savePlanResp;
     }
 }
 

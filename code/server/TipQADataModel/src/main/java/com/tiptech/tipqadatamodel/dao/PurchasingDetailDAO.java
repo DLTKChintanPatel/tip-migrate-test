@@ -1,4 +1,4 @@
-// LINT_TAG 5898DF11AADE45E23DF3F8A3E69C9D843413A1F45F2CADD6E7B0EE70BE310C43
+// LINT_TAG 81CA3E88A2D8D9399D658C9FAE8E9913A2969DCBA36087C1978DA067F92F2024
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -130,55 +130,22 @@ public class PurchasingDetailDAO extends BaseDAO {
         Map<String, Set<String>> supplierSiteCodeMap = request.getSupplierSiteCodeMap();
         List<String> supList = request.getSupplier();
         if(!isNull(supplierSiteCodeMap) && !supplierSiteCodeMap.isEmpty()){
-            Set<String> suppliers = supplierSiteCodeMap.keySet();
-            
-            if(suppliers.size() > 0){
-                sql.append("and(");
+            sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "RI", "SUPPLIER", "SITE_CODE"));
+        }
+
+        if(!isNull(supList) && !supList.isEmpty() && !StringHelper.isNullorEmpty(supList.get(0))) {
+            if ((supList.get(0).contains("%") || supList.get(0).contains("_"))) {
+                sql.append("and RI.SUPPLIER like :supplier ");
+            } else {
+                sql.append("and RI.SUPPLIER = :supplier ");
             }
-            int count = 0;
-            for(String supplier : supplierSiteCodeMap.keySet()){
-                StringBuilder siteCodes = new StringBuilder(2048);   
-                List<String> siteCodesList = new ArrayList<>();
-                siteCodesList.addAll(supplierSiteCodeMap.get(supplier));
-                for (int i=0; i<siteCodesList.size(); i++){
-                    if (i<siteCodesList.size()-1){
-                        siteCodes.append("'").append(siteCodesList.get(i)).append("', ");
-                    } else {
-                        siteCodes.append("'").append(siteCodesList.get(i)).append("'");
-                    }
-                }
-            
-                if(count > 0){
-                    sql.append(" OR ");
-                }
-                if(request.isManageSupplierBySiteCode()){
-                    sql.append("(RI.SUPPLIER = '").append(supplier).append("' and RI.SITE_CODE IN (").append(siteCodes).append("))");
-                }else{
-                    sql.append("(RI.SUPPLIER = '").append(supplier).append("')");
-                }
-                count++;
-            }
-            if(suppliers.size() > 0){
-                sql.append(") ");
-            }
-        } else {
-            if (supList != null && supList.size() > 0) {
-                if (supList.size() > 1) {
-                    sql.append("and RI.SUPPLIER IN (:supplier) ");
-                } else if (!StringHelper.isNullorEmpty(supList.get(0))) {
-                    if ((supList.get(0).contains("%") || supList.get(0).contains("_"))) {
-                        sql.append("and RI.SUPPLIER like :supplier ");
-                    } else {
-                        sql.append("and RI.SUPPLIER = :supplier ");
-                    }
-                }
-            } 
-            if (!StringHelper.isNullorEmpty(request.getSiteCode())) {
-                if (request.getSiteCode().contains("%") || request.getSiteCode().contains("_")) {
-                    sql.append("and RI.SITE_CODE like :siteCode ");
-                } else {
-                    sql.append("and RI.SITE_CODE = :siteCode ");
-                }
+        }
+
+        if (!StringHelper.isNullorEmpty(request.getSiteCode())) {
+            if (request.getSiteCode().contains("%") || request.getSiteCode().contains("_")) {
+                sql.append("and RI.SITE_CODE like :siteCode ");
+            } else {
+                sql.append("and RI.SITE_CODE = :siteCode ");
             }
         }
   
@@ -321,18 +288,12 @@ public class PurchasingDetailDAO extends BaseDAO {
             query.setParameter("supplierPartNumber", request.getSupplierPartNumber());
         }
         
-        if (isNull(supplierSiteCodeMap) || supplierSiteCodeMap.isEmpty()){
-            if (supList != null && supList.size() > 0) {
-                    if (supList.size() > 1) {
-                        query.setParameterList("supplier", supList);
-                    } else if (!StringHelper.isNullorEmpty(supList.get(0))) {
-                        query.setParameter("supplier", supList.get(0));
-                    }
-            }
+        if (supList != null && supList.size() > 0 && !StringHelper.isNullorEmpty(supList.get(0))) {
+            query.setParameter("supplier", supList.get(0));
+        }
 
-            if (!StringHelper.isNullorEmpty(request.getSiteCode())) {
-                query.setParameter("siteCode", request.getSiteCode());
-            } 
+        if (!StringHelper.isNullorEmpty(request.getSiteCode())) {
+            query.setParameter("siteCode", request.getSiteCode());
         }
         
         if (!StringHelper.isNullorEmpty(request.getRouteCode())) {

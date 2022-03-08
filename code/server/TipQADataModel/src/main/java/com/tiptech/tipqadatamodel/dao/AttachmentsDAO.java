@@ -1,4 +1,4 @@
-// LINT_TAG F5ECB40CEE0042CA82361FEFAD219CCBF814F2BF169606846C4A4B8529BA8F44
+// LINT_TAG F4D6A0F8C813D2161D802C2F6DA5FB9A3A6590C34372B4E6D35582AD55F967CA
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcCritAttach;
@@ -309,6 +309,13 @@ public class AttachmentsDAO extends BaseDAO {
             responseDTO.setDocViewed((String) attachment[11]);
             responseDTO.setCritAttachPk((BigDecimal) attachment[12]);
             responseDTO.setPage(!isNull(attachment[13]) ? ((Number)attachment[13]).longValue() : null);
+            GSetup gSetup = gSetupDAO.getGSetup(session, TipUtils.TIPWEB_IDENTIFIER);
+            if(shouldFetchAttachmentFromFileStorage(gSetup, responseDTO)) {
+                boolean isSuccess = loadAttachmentFromFile(gSetup.getFileStoragePath(), getCritToAttachTableNameForModule(aRequest.getModuleType()), responseDTO);
+                if(!isSuccess) {
+                    responseDTO.setMessage("Failure: Attachment not found in file storage");
+                }
+            }
             responseList.add( responseDTO );
         }
         return responseList;
@@ -658,7 +665,7 @@ public class AttachmentsDAO extends BaseDAO {
     }
     
     @Transactional
-    public List<DMDocumentDTO> listDMDocuments(List<String> businessUnits, ListDMDocumentsRequestDTO req) {
+    public List<DMDocumentDTO> listDMDocuments(List<String> businessUnits, ListDMDocumentsRequestDTO req,String programCodeAllowDenySql) {
         StringBuilder sql = new StringBuilder(1000);
         EnumTypes.FIND_FORM_USE_CASE useCase = req.getUseCase() != null ? EnumTypes.FIND_FORM_USE_CASE.from(req.getUseCase()) : null;
         sql.append("SELECT d.DMSN, ");
@@ -847,6 +854,9 @@ public class AttachmentsDAO extends BaseDAO {
             sql.append("         WHERE CUSTOMER_NUMBER = :customer ");
             sql.append("         AND  BUSINESS_UNIT = d.BUSINESS_UNIT) ");
             sql.append("       AND DD.DM_DOCUMENT_PK = DCL.DM_DOCUMENT_PK) ");
+        }
+        if (!isNullorEmpty(programCodeAllowDenySql)) {
+            sql.append(programCodeAllowDenySql);
         }
         sql.append(" ORDER BY d.DMSN ASC \n");
 

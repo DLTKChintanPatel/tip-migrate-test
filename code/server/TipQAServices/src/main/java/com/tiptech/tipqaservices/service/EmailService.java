@@ -1,4 +1,4 @@
-// LINT_TAG FBCA1ABAE2EF6DAFBB4C2913714342AD7F33734C9048172E2A1F00D1D86C8AFC
+// LINT_TAG 485B8DCAE434BB2178147C5183F273406EA015566EAC55351B2E1C2059ED622A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -38,6 +38,7 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.mail.SendFailedException;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.*;
@@ -708,6 +709,10 @@ public class EmailService {
             emailRecord.setSubject(req.getEmailSubject());
         }
 
+        if(!StringHelper.isNullorEmpty(req.getEmailFrom())) {
+            emailRecord.setFromEmail(req.getEmailFrom());
+        }
+
         AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(session, req.getBusinessUnit(), "CRONS", "EMAIL", "CRONS");
         TEmailOptions emailOptions = new TEmailOptions();
         if (agentInfo != null && agentInfo.getAgentOptions() != null && agentInfo.getAgentOptions().tEmailOptions != null) {
@@ -715,14 +720,21 @@ public class EmailService {
         } else {
             return false;
         }
+        try {
+            InterfaceReportsMailDAO.sendMail(reportResponse.getAttachment(), reportResponse.getFilename(),
+                    req.getEmailTo(), req.getEmailCc(), dateUtils.getCurrentUTCDate(), emailOptions, req.getEmailBody(),
+                    agentInfo.getBusinessUnit(), req.getEmailSubject(), req.getEmailFrom());
+            emailRecord.setrStatus("D");
+            emailRecord.setBothMessageText("Successfully Sent");
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            emailRecord.setBothMessageText("Error processing Report email.\n" + ex.getMessage());
+            emailRecord.setrStatus("E");
+        }
 
-        boolean emailResult = InterfaceReportsMailDAO.sendMail(reportResponse.getAttachment(), reportResponse.getFilename(), req.getEmailTo(), req.getEmailCc(), dateUtils.getCurrentUTCDate(), emailOptions, req.getEmailBody(), agentInfo.getBusinessUnit(), req.getEmailSubject());
-        emailRecord.setrStatus("D");
         emailRecord.setSentDate(today);
-        emailRecord.setBothMessageText(emailResult ? "Successfully Sent" : "Message Failed");
         emailDAO.insertEmailMsg(session, emailRecord);
         attachmentsDAO.insertEmailAttachment(session, emailRecord.getMsgId(), reportResponse.getAttachment(), reportResponse.getFilename(), emailRecord.getBusinessUnit());
-
         return true;
 
     }
@@ -756,7 +768,18 @@ public class EmailService {
         } else {
             return false;
         }
-        return  InterfaceReportsMailDAO.sendMail(reportResponse.getAttachment(), reportResponse.getFilename(), req.getEmailTo(), req.getEmailCc(),
-                dateUtils.getCurrentUTCDate(), emailOptions, req.getEmailBody(), agentInfo.getBusinessUnit(), req.getEmailSubject());
+        try {
+            return InterfaceReportsMailDAO.sendMail(reportResponse.getAttachment(), reportResponse.getFilename(), req.getEmailTo(), req.getEmailCc(),
+                    dateUtils.getCurrentUTCDate(), emailOptions, req.getEmailBody(), agentInfo.getBusinessUnit(), req.getEmailSubject(), null);
+        } catch (Exception ex) {
+            if (ex.getClass() == SendFailedException.class) {
+                SendFailedException sendFailedException = (SendFailedException) ex;
+                if (sendFailedException.getInvalidAddresses() != null && sendFailedException.getInvalidAddresses().length > 0) {
+                    System.out.println(sendFailedException.getInvalidAddresses()[0].toString());
+                }
+                return false;
+            }
+        }
+        return true;
     }
 }

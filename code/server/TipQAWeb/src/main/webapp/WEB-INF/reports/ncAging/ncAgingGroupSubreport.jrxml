@@ -70,7 +70,10 @@
 				<textFieldExpression><![CDATA["After Status"]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="140" y="37" width="96" height="23" uuid="24908c17-082c-495a-9306-7deeccbc4af3"/>
+				<reportElement x="140" y="37" width="96" height="23" uuid="24908c17-082c-495a-9306-7deeccbc4af3">
+					<property name="net.sf.jasperreports.export.xls.auto.fit.row" value="true"/>
+					<property name="net.sf.jasperreports.export.xls.auto.fit.column" value="true"/>
+				</reportElement>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
@@ -90,7 +93,10 @@
 				<textFieldExpression><![CDATA["Delay Time"]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="320" y="37" width="110" height="23" uuid="d5503b71-c255-464a-8b29-83f0eb0f197c"/>
+				<reportElement x="320" y="37" width="110" height="23" uuid="d5503b71-c255-464a-8b29-83f0eb0f197c">
+					<property name="net.sf.jasperreports.export.xls.auto.fit.row" value="true"/>
+					<property name="net.sf.jasperreports.export.xls.auto.fit.column" value="true"/>
+				</reportElement>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
@@ -100,7 +106,10 @@
 				<textFieldExpression><![CDATA["Average Hours Delay"]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="440" y="37" width="110" height="23" uuid="d9b0cced-5ad1-4b74-9065-794fbb922371"/>
+				<reportElement x="440" y="37" width="110" height="23" uuid="d9b0cced-5ad1-4b74-9065-794fbb922371">
+					<property name="net.sf.jasperreports.export.xls.auto.fit.row" value="true"/>
+					<property name="net.sf.jasperreports.export.xls.auto.fit.column" value="true"/>
+				</reportElement>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>

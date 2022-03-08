@@ -63,25 +63,45 @@
 		<groupExpression><![CDATA[new Boolean($F{newGroup} == false)]]></groupExpression>
 		<groupHeader>
 			<band height="67">
-				<rectangle>
-					<reportElement x="-4" y="5" width="591" height="24" backcolor="#CCCCCC" uuid="ead205c8-8770-43f4-9d1d-f55c6b546762"/>
-				</rectangle>
 				<textField isBlankWhenNull="true">
-					<reportElement x="-4" y="9" width="69" height="20" uuid="7a9ef900-30e8-4df7-a905-251f6c01618e"/>
+					<reportElement mode="Opaque" x="4" y="7" width="118" height="20" backcolor="#CCCCCC" uuid="7a9ef900-30e8-4df7-a905-251f6c01618e">
+						<property name="net.sf.jasperreports.export.xls.shrink.to.fit" value="true"/>
+					</reportElement>
+					<box>
+						<pen lineWidth="0.5"/>
+						<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
 					<textElement textAlignment="Center">
 						<font size="12" isBold="true"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$P{groupByName}]]></textFieldExpression>
 				</textField>
 				<textField isBlankWhenNull="true">
-					<reportElement x="70" y="9" width="290" height="20" uuid="9075ec2b-ae18-4a4f-8220-caa5634399d5"/>
+					<reportElement mode="Opaque" x="122" y="7" width="238" height="20" backcolor="#CCCCCC" uuid="9075ec2b-ae18-4a4f-8220-caa5634399d5"/>
+					<box>
+						<pen lineWidth="0.5"/>
+						<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
 					<textElement>
 						<font size="12"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{grouByField}]]></textFieldExpression>
 				</textField>
 				<textField isBlankWhenNull="true">
-					<reportElement positionType="Float" x="360" y="9" width="227" height="20" uuid="b02e6377-31ee-4497-9bec-2d25dcab0719"/>
+					<reportElement positionType="Float" mode="Opaque" x="360" y="7" width="227" height="20" backcolor="#CCCCCC" uuid="b02e6377-31ee-4497-9bec-2d25dcab0719"/>
+					<box>
+						<pen lineWidth="0.5"/>
+						<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					</box>
 					<textElement>
 						<font size="12"/>
 					</textElement>
@@ -120,7 +140,10 @@
 					<textFieldExpression><![CDATA["Status"]]></textFieldExpression>
 				</textField>
 				<textField>
-					<reportElement positionType="Float" x="-4" y="40" width="69" height="20" uuid="45296151-26aa-4e5b-9892-964a5a3f984a"/>
+					<reportElement positionType="Float" x="-4" y="40" width="69" height="20" uuid="45296151-26aa-4e5b-9892-964a5a3f984a">
+						<property name="net.sf.jasperreports.export.xls.auto.fit.row" value="true"/>
+						<property name="net.sf.jasperreports.export.xls.auto.fit.column" value="true"/>
+					</reportElement>
 					<box>
 						<bottomPen lineWidth="1.0"/>
 					</box>
@@ -133,6 +156,8 @@
 					<reportElement positionType="Float" x="135" y="30" width="90" height="29" uuid="624bf091-e823-4c4b-8994-173331913448">
 						<property name="com.jaspersoft.studio.unit.y" value="px"/>
 						<property name="com.jaspersoft.studio.unit.x" value="px"/>
+						<property name="net.sf.jasperreports.export.xls.auto.fit.row" value="true"/>
+						<property name="net.sf.jasperreports.export.xls.auto.fit.column" value="true"/>
 					</reportElement>
 					<box>
 						<bottomPen lineWidth="1.0"/>
@@ -170,6 +195,8 @@
 				<textField pattern="M/d/yy">
 					<reportElement positionType="Float" x="700" y="31" width="60" height="29" isRemoveLineWhenBlank="true" uuid="330559f1-39cf-481c-94c8-0c7b947e3068">
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="net.sf.jasperreports.export.xls.auto.fit.row" value="true"/>
+						<property name="net.sf.jasperreports.export.xls.auto.fit.column" value="true"/>
 						<printWhenExpression><![CDATA[new Boolean($P{groupBy}.equals("supplier"))]]></printWhenExpression>
 					</reportElement>
 					<box>
@@ -189,7 +216,9 @@
 				<reportElement x="70" y="26" width="419" height="18" uuid="b04d3b61-7480-40e4-99c9-c1156682f2ed"/>
 			</rectangle>
 			<staticText>
-				<reportElement x="320" y="28" width="70" height="21" uuid="09acb3b7-5a2e-472e-b70e-fd62a67a7df9">
+				<reportElement x="330" y="27" width="59" height="21" uuid="09acb3b7-5a2e-472e-b70e-fd62a67a7df9">
+					<property name="net.sf.jasperreports.export.xls.auto.fit.row" value="true"/>
+					<property name="net.sf.jasperreports.export.xls.auto.fit.column" value="true"/>
 					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1)]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Right">
@@ -197,8 +226,10 @@
 				</textElement>
 				<text><![CDATA[Group By: ]]></text>
 			</staticText>
-			<textField isBlankWhenNull="true">
-				<reportElement x="148" y="27" width="180" height="21" uuid="2de99bc0-8fd4-4271-a09c-cf257b421d58">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement x="151" y="27" width="179" height="21" uuid="2de99bc0-8fd4-4271-a09c-cf257b421d58">
+					<property name="net.sf.jasperreports.export.xls.auto.fit.row" value="true"/>
+					<property name="net.sf.jasperreports.export.xls.auto.fit.column" value="true"/>
 					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1)]]></printWhenExpression>
 				</reportElement>
 				<textElement>
@@ -214,7 +245,9 @@
 				<textFieldExpression><![CDATA[$P{reportHeader}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="74" y="28" width="79" height="22" uuid="a5c88cc8-2068-4241-8fcf-ec1746b9c8c3">
+				<reportElement x="72" y="27" width="79" height="22" uuid="a5c88cc8-2068-4241-8fcf-ec1746b9c8c3">
+					<property name="net.sf.jasperreports.export.xls.auto.fit.row" value="true"/>
+					<property name="net.sf.jasperreports.export.xls.auto.fit.column" value="true"/>
 					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1)]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Left">
@@ -222,8 +255,8 @@
 				</textElement>
 				<text><![CDATA[Date Range: ]]></text>
 			</staticText>
-			<textField isBlankWhenNull="true">
-				<reportElement x="390" y="28" width="96" height="21" uuid="4894db92-1a44-4589-8e35-c3d7b3788ca2">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement x="390" y="27" width="96" height="21" uuid="4894db92-1a44-4589-8e35-c3d7b3788ca2">
 					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1)]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center">
@@ -323,10 +356,10 @@
 		</band>
 	</pageFooter>
 	<summary>
-		<band height="90">
+		<band height="190">
 			<printWhenExpression><![CDATA[new Boolean($P{sqlString} != "" && $P{sqlString} != null)]]></printWhenExpression>
 			<rectangle>
-				<reportElement stretchType="RelativeToTallestObject" x="-4" y="10" width="545" height="66" uuid="cdbc76ce-8b52-41a1-bddf-1dd47b2dda71"/>
+				<reportElement stretchType="RelativeToTallestObject" x="-4" y="10" width="584" height="180" uuid="cdbc76ce-8b52-41a1-bddf-1dd47b2dda71"/>
 			</rectangle>
 			<staticText>
 				<reportElement x="2" y="11" width="68" height="19" uuid="18459a67-5bcd-4f17-b095-d48b4cbcbe41">
@@ -338,7 +371,7 @@
 				<text><![CDATA[Query]]></text>
 			</staticText>
 			<textField textAdjust="StretchHeight">
-				<reportElement stretchType="RelativeToTallestObject" x="2" y="30" width="539" height="37" uuid="e1e4f55a-e5d6-4147-a84d-c40c13a083af"/>
+				<reportElement stretchType="RelativeToTallestObject" x="2" y="30" width="568" height="160" uuid="e1e4f55a-e5d6-4147-a84d-c40c13a083af"/>
 				<textElement textAlignment="Left">
 					<font size="10"/>
 				</textElement>

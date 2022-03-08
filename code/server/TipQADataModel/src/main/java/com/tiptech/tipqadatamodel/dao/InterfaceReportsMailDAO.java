@@ -1,4 +1,4 @@
-// LINT_TAG 3A3A122E35ECCAA491C5EE45BE5F34F0A931858F4A5E10F932A9EC27323DE232
+// LINT_TAG C337BFD87C5871C0497536428DCD3E8B70DC58BCB4C3FB3888665177FB25AD25
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.TEmailOptions;
@@ -111,7 +111,9 @@ public class InterfaceReportsMailDAO {
         return fromEmail;
     }
 
-    public static boolean sendMail(byte[] bytearray, String title, String emailRecipients, String ccRecipients, Date currentDate, TEmailOptions emailOptions, String bodyText, String businessUnit, String subject) throws MessagingException, JRException {
+    public static boolean sendMail(byte[] bytearray, String title, String emailRecipients, String ccRecipients,
+                                   Date currentDate, TEmailOptions emailOptions, String bodyText, String businessUnit,
+                                   String subject, String fromEmail) throws Exception {
         //byte[] bytearray = exportReportToByteArray(attachment);
         // Create a multipar message
         Multipart multipart = new MimeMultipart();
@@ -137,7 +139,8 @@ public class InterfaceReportsMailDAO {
             MimeMessage msg = new MimeMessage(session);
             msg.addHeader("format", "flowed");
             //        msg.addHeader("Content-Transfer-Encoding", "8bit");
-            msg.setFrom(getUpdatedFromEmail(!isNullorEmpty(emailOptions.smtpUserName) ? emailOptions.smtpUserName : defaultFrom));
+            fromEmail = getUpdatedFromEmail(!isNullorEmpty(fromEmail) ? fromEmail : emailOptions.smtpUserName);
+            msg.setFrom(new InternetAddress(fromEmail, fromEmail));
             msg.setSubject(subject, "UTF-8");
 
             // Set the complete message parts
@@ -155,14 +158,7 @@ public class InterfaceReportsMailDAO {
             //msg.setRecipients((Message.RecipientType.CC, emailRecipients);
             Transport.send(msg);
         } catch (Exception ex) {
-            ex.printStackTrace();
-            if (ex.getClass() == SendFailedException.class) {
-                SendFailedException sendFailedException = (SendFailedException) ex;
-                if (sendFailedException.getInvalidAddresses() != null && sendFailedException.getInvalidAddresses().length > 0) {
-                    System.out.println(sendFailedException.getInvalidAddresses()[0].toString());
-                }
-                return false;
-            }
+            throw ex;
         }
 
 

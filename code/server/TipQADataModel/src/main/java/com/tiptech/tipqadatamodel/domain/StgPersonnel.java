@@ -1,4 +1,4 @@
-// LINT_TAG 688FBB45F9E7524FB6A23B3105404293E9CDB36E2D062939FF0126599F867114
+// LINT_TAG A27B3D90F199832DA7725FCBF3C3428F42D545B16390C9C861804A7EA8E35B55
 package com.tiptech.tipqadatamodel.domain;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -51,6 +51,7 @@ public class StgPersonnel extends StgMasterBase {
     private String receiveRskEmail;
     private String receiveCmEmail;
     private String receiveApqEmail;
+    private String receiveSfeEmail;
     private String approvalGroup;
     @JsonIgnore
     @Lob
@@ -423,5 +424,13 @@ public class StgPersonnel extends StgMasterBase {
 
     public void setDistinguishedName(String distinguishedName) {
         this.distinguishedName = distinguishedName;
+    }
+
+    public String getReceiveSfeEmail() {
+        return receiveSfeEmail;
+    }
+
+    public void setReceiveSfeEmail(String receiveSfeEmail) {
+        this.receiveSfeEmail = receiveSfeEmail;
     }
 }

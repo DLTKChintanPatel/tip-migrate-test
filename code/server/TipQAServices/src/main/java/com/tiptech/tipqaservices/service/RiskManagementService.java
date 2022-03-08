@@ -1,4 +1,4 @@
-// LINT_TAG CC1CCAEF5A16DD81A564CEF32AF2FF2C913415D5C74425385EA3AA5E8E5BC117
+// LINT_TAG E2AC109D4288D5831B7FC6C48F674F99FFE46228332D015EC2287D6A20A80C5
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -57,6 +57,7 @@ import com.tiptech.tipqadatamodel.dto.RskVoidDataResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RskVoidRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveRskEscalationDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
+import com.tiptech.tipqadatamodel.util.CodeMaintenanceUtilDAO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
@@ -92,6 +93,7 @@ import com.tiptech.tipqaservices.dto.RskTaskPlanListRequestDTO;
 import com.tiptech.tipqaservices.dto.RskTaskPlanListResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTaskPlanSaveRequestDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
+import com.tiptech.tipqaservices.util.CodeMaintenanceUtilService;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import net.sf.jasperreports.engine.JasperFillManager;
@@ -220,6 +222,15 @@ public class RiskManagementService extends BaseDAO {
     @Autowired
     private CorrectiveActionDAO correctiveActionDAO;
 
+    @Autowired
+    private CodeMaintenanceUtilService codeMaintenanceUtilService;
+
+    @Autowired
+    private CodeMaintenanceUtilDAO codeMaintenanceUtilDAO;
+
+    @Autowired
+    private UtilService utilService;
+
     public RskListResponseDTO queryRskList(QueryRequestDTO request) throws Throwable {
         RskListResponseDTO response = new RskListResponseDTO();
 
@@ -240,7 +251,9 @@ public class RiskManagementService extends BaseDAO {
         List<String> rskTypesToView = allowDenyMap.get("RSKTypesView");
         List<String> rskTypesToEdit = allowDenyMap.get("RSKTypesEdit");
 
-        List<RskListResultDTO> rskRecords = riskManagementDAO.getRskList(userInfo.getSuppliers(), userInfo.getRestrictCustomer(), userInfo.getBusinessUnit(), businessUnitList, rskTypesToView, qOptions, maxplus);
+        List<RskListResultDTO> rskRecords = riskManagementDAO.getRskList(null, userInfo.getSuppliers(), userInfo.getRestrictCustomer(),
+                userInfo.getBusinessUnit(), businessUnitList, rskTypesToView, qOptions, maxplus,0, null,
+                request.getSupplierSiteCodeMap());
         if (!rskRecords.isEmpty() && max > 0 && rskRecords.size() > max) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
@@ -299,7 +312,7 @@ public class RiskManagementService extends BaseDAO {
     }
 
     private void validateRskRecordIdentification(Session session, RskRecord rskRecord, RskTypeHist rskTypeHist, boolean userAcceptAllWarning,
-                                                 Map<String, String> fails, List<String> businessUnitList) {
+                                                 Map<String, String> fails, List<String> businessUnitList) throws SQLException {
 
         String businessUnit = rskRecord.getBusinessUnit();
         ResultAndMessage resultPair;
@@ -395,7 +408,7 @@ public class RiskManagementService extends BaseDAO {
     }
 
     private String validateRskRecord(Session session, RskRecord rskRecord, RskTypeHist rskTypeHist,
-                                     boolean userAcceptAllWarning, boolean fromIdentification) throws JsonProcessingException {
+                                     boolean userAcceptAllWarning, boolean fromIdentification) throws JsonProcessingException, SQLException {
         Map<String, String> fails = new HashMap();
         String businessUnit = rskRecord.getBusinessUnit();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
@@ -709,7 +722,7 @@ public class RiskManagementService extends BaseDAO {
         buList.add(request.getBusinessUnit());
         RskPwadmin rskPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), RskPwadmin.class);
         List<GCategory> categoryList = gCategoryDAO.getGCategoryList(new GCategoryListRequestDTO(null, null,
-                "A", null, null, "T", null, null), buList);
+                "A", null, null, "T", null, null,null), buList);
         response.setRskPwadmin(rskPwAdmin);
         response.setCategoryList(categoryList);
         return response;
@@ -842,8 +855,16 @@ public class RiskManagementService extends BaseDAO {
     public RskListForEscResponseDTO getRskListForEscRsk(RskListEscalationRequestDTO request) {
         RskListForEscResponseDTO response = new RskListForEscResponseDTO();
         List<String> buList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+        List<String> editAllowedTypeList = null;
+        if(utilService.isSupplierRestricted()) {
+            editAllowedTypeList = utilService.getViewAllowedTypeList("RSKTypesEdit");
+            if(isNull(editAllowedTypeList) || editAllowedTypeList.isEmpty()) {
+                response.setRskList(new ArrayList<>());
+                return response;
+            }
+        }
         if(request.getSelectedRSKType() == null || request.getSelectedRSKType().isEmpty()) {
-            List<RskType> types = rskEscalationDAO.getRskTypeListForBU(buList);
+            List<RskType> types = rskEscalationDAO.getRskTypeListForBU(buList, editAllowedTypeList);
             List<String> typeList = new ArrayList<>();
             for (RskType item : types) {
                 typeList.add(item.getType());
@@ -859,7 +880,15 @@ public class RiskManagementService extends BaseDAO {
     public RskTypeListResponseDTO getRskTypeListForEscRsk(BaseRequestDTO request) {
         RskTypeListResponseDTO responseDTO = new RskTypeListResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        responseDTO.setRskTypeList(rskEscalationDAO.getRskTypeListForBU(businessUnitList));
+        List<String> editAllowedTypeList = null;
+        if(utilService.isSupplierRestricted()){
+            editAllowedTypeList = utilService.getViewAllowedTypeList("RSKTypesEdit");
+            if(isNull(editAllowedTypeList) || editAllowedTypeList.isEmpty()) {
+                responseDTO.setRskTypeList(new ArrayList<>());
+                return responseDTO;
+            }
+        }
+        responseDTO.setRskTypeList(rskEscalationDAO.getRskTypeListForBU(businessUnitList, editAllowedTypeList));
         return responseDTO;
     }
 
@@ -1548,33 +1577,44 @@ public class RiskManagementService extends BaseDAO {
         return response;
     }
 
-    public PotentialAreasOfImpactSaveUpdateResponseDTO saveUpdateRskPotentialAreasOfImpactRecord(PotentialAreasOfImpactSaveUpdateRequestDTO request) {
+    public PotentialAreasOfImpactSaveUpdateResponseDTO saveUpdateRskPotentialAreasOfImpactRecord(PotentialAreasOfImpactSaveUpdateRequestDTO request) throws Exception {
         PotentialAreasOfImpactSaveUpdateResponseDTO response = new PotentialAreasOfImpactSaveUpdateResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        RskPotAreaOfImpact rskPotAreaOfImpact = riskManagementDAO.getPotentialAreasOfImpact(request.getRskPotAreaOfImpact().getPotAreaOfImpactName(), businessUnitList);
-        if (request.getRskPotAreaOfImpact().getRskPotAreaOfImpactPk() == 0) {
-            if (!isNull(rskPotAreaOfImpact)) {
-                response.setMessage("DUPLICATE");
+
+        RskPotAreaOfImpact rskPotAreaOfImpact = null;
+        boolean newCode = request.getRskPotAreaOfImpact().getRskPotAreaOfImpactPk() == 0;
+        if (request.getRskPotAreaOfImpact().getRskPotAreaOfImpactPk() > 0) {
+            rskPotAreaOfImpact = riskManagementDAO.getPotentialAreasOfImpact(request.getRskPotAreaOfImpact().getRskPotAreaOfImpactPk());
+            if(rskPotAreaOfImpact == null) {
+                response.setMessage("RECORD_NOT_FOUND");
                 return response;
             } else {
-                rskPotAreaOfImpact = request.getRskPotAreaOfImpact();
-            }
-        } else {
-            if (!isNull(rskPotAreaOfImpact)) {
-                if (rskPotAreaOfImpact.getRskPotAreaOfImpactPk() != request.getRskPotAreaOfImpact().getRskPotAreaOfImpactPk()) {
-                    response.setMessage("DUPLICATE");
-                    return response;
-                } else {
-                    copyProperties(request.getRskPotAreaOfImpact(), rskPotAreaOfImpact, new String[]{ "rskPotAreaOfImpactPk" });
+                if (!rskPotAreaOfImpact.getPotAreaOfImpactName().equals(request.getRskPotAreaOfImpact().getPotAreaOfImpactName())) {
+                    newCode = true;
                 }
-            } else {
-                rskPotAreaOfImpact = request.getRskPotAreaOfImpact();
             }
         }
+
+        if (newCode || request.isReactivate()) {
+            String duplicateCodeFoundMessage = codeMaintenanceUtilService.isDuplicateCodeFound(RskPotAreaOfImpact.class,
+                    "potAreaOfImpactName", request.getRskPotAreaOfImpact().getPotAreaOfImpactName(),
+                    request.getBusinessUnit(), newCode, request.isReactivate());
+            if (!isNullorEmpty(duplicateCodeFoundMessage)) {
+                response.setMessage(duplicateCodeFoundMessage);
+                return response;
+            }
+        }
+
+        if (request.getRskPotAreaOfImpact().getRskPotAreaOfImpactPk() > 0 && !isNull(rskPotAreaOfImpact)) {
+            copyProperties(request.getRskPotAreaOfImpact(), rskPotAreaOfImpact, new String[]{ "rskPotAreaOfImpactPk" });
+        } else {
+            rskPotAreaOfImpact = request.getRskPotAreaOfImpact();
+        }
+        
         rskPotAreaOfImpact.setDateRevised(dateUtils.getCurrentUTCDate());
         rskPotAreaOfImpact.setRevisedBy(userInfo.getLoginId());
         riskManagementDAO.saveOrUpdate(rskPotAreaOfImpact);
-        response.setRskPotAreaOfImpact(riskManagementDAO.getPotentialAreasOfImpact(rskPotAreaOfImpact.getPotAreaOfImpactName(), businessUnitList));
+        response.setRskPotAreaOfImpact(codeMaintenanceUtilDAO.querySingleCode(RskPotAreaOfImpact.class, 
+                "potAreaOfImpactName", rskPotAreaOfImpact.getPotAreaOfImpactName(), request.getBusinessUnit()));
         return response;
     }
 

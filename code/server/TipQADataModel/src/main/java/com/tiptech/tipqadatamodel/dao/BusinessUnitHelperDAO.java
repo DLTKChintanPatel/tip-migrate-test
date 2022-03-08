@@ -1,4 +1,4 @@
-// LINT_TAG 34B156D68963321051426B5E238AAA19F1CFE5F954B34914F385212F608C0812
+// LINT_TAG 1E0F2B07A56632E0E5FA2C8C89D4F04F1559031D7F077C028AB27C6CEFD5E0E0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,7 +9,6 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.AcIdsBumAudit;
-import com.tiptech.tipqadatamodel.domain.GAgentOptions;
 import com.tiptech.tipqadatamodel.domain.GAgentServers;
 import com.tiptech.tipqadatamodel.domain.GAgents;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
@@ -37,7 +36,6 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.Date;
-import java.util.List;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
@@ -903,7 +901,7 @@ public class BusinessUnitHelperDAO {
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.executeUpdate();
         
-        query.setParameter("CONFIG_NAME", "DEFAULT");
+        query.setParameter("CONFIG_NAME", "LTACTION");
         query.setParameter("INTRO_MTSN", new Long(0));
         query.setParameter("CLOSE_MTSN", new Long(0));
         query.setParameter("BUSINESS_UNIT", businessUnit);
@@ -953,7 +951,8 @@ public class BusinessUnitHelperDAO {
             {"DELTEK", "V7.0"}, {"DELTEK", "V7.1"}, 
             {"DELTEK", "V7.1.1.42"}, {"DELTEK", "V8.0"},
             {"SAP", "S/4 HANA - 1909 Cloud"}, {"SAP", "ECC6.0-EhP7"},
-            {"MSDAX", "R2CU7"}            
+            {"D365", "Finance & Operations"},
+            {"MSDAX", "R2CU7"}
         };
                 
         sb.append("INSERT INTO G_HOST_INFO (MRP_TYPE, MRP_VERSION, BUSINESS_UNIT) \n" +
@@ -2162,21 +2161,7 @@ public class BusinessUnitHelperDAO {
         }
         
     }
-    
-    private GAgentOptions getSapOptions(Session session){ //NOPMD
-        StringBuilder sql = new StringBuilder(2048);
-        sql.append(" SELECT * FROM G_AGENT_OPTIONS WHERE AGENT_OPTIONS LIKE :sapOptions \n");          
-        NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameter("sapOptions", "%TSAPOptions%");
-        query.addEntity(GAgentOptions.class);
-        List<GAgentOptions> results = query.list();
-        GAgentOptions result = null;
-        if (results != null && !results.isEmpty()) {
-            result = (GAgentOptions) results.get(0);
-        }
-        return result;
-    }
-    
+
     public void insertDefaultTipQaInboundAgents(Session session, String businessUnit, Long agentServerPk, Connection conn, java.sql.Timestamp creationDate) throws SQLException{
         StringBuilder sb = new StringBuilder(2000);
         

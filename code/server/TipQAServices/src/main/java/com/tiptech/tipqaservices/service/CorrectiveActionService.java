@@ -1,4 +1,4 @@
-// LINT_TAG 262A6CB69D4A4E0C854CE926A3E3E2E37E599461A0032A63C943E5C84592A97F
+// LINT_TAG DFFD1B56B28551C4F84948700F4BF12481B5C06FB53177028C69719606E29525
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -167,6 +167,7 @@ import com.tiptech.tipqadatamodel.dto.caPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.caSupplierRecoverySaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.dto.validationAssignToDataResponseDTO;
+import com.tiptech.tipqadatamodel.util.CodeMaintenanceUtilDAO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
@@ -226,6 +227,7 @@ import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.enums.CorrectiveActionStatus;
 import com.tiptech.tipqaservices.enums.ValidationType;
+import com.tiptech.tipqaservices.util.CodeMaintenanceUtilService;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import org.apache.commons.lang3.ArrayUtils;
@@ -243,7 +245,6 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.sql.SQLException;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -432,6 +433,12 @@ public class CorrectiveActionService extends BaseDAO {
 
     @Autowired
     private ChangeManagementDAO changeManagementDAO;
+
+    @Autowired
+    private CodeMaintenanceUtilService codeMaintenanceUtilService;
+
+    @Autowired
+    private CodeMaintenanceUtilDAO codeMaintenanceUtilDAO;
     
     public List<PortalCorrectiveActionResponseDTO> getPortalCorrectiveActionRecords(PortalRequestDTO dto) throws Exception {
 //        String businessUnit = null, custNum = null, supplier = null, supplierSite = null, caWhoResp = null;
@@ -781,7 +788,8 @@ public class CorrectiveActionService extends BaseDAO {
         List<String> caTypesToView = allowDenyMap.get("CATypesView");
         List<String> caTypesToEdit = allowDenyMap.get("CATypesEdit");
         
-        List<CAListResultDTO> tempCaRecords = correctiveActionDAO.getCAList(userInfo.getSuppliers(), userInfo.getRestrictCustomer(), userInfo.getBusinessUnit(), businessUnitList, caTypesToView, qOptions, maxplus);
+        List<CAListResultDTO> tempCaRecords = correctiveActionDAO.getCAList(userInfo.getSuppliers(), userInfo.getRestrictCustomer(),
+                userInfo.getBusinessUnit(), businessUnitList, caTypesToView, qOptions, maxplus, request.getSupplierSiteCodeMap());
         if (!tempCaRecords.isEmpty() && max > 0 && tempCaRecords.size() > max) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
@@ -935,11 +943,7 @@ public class CorrectiveActionService extends BaseDAO {
         CaPwadmin caPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), CaPwadmin.class);
         response.setCaPwadmin(caPwAdmin);
         if (!isNull(caRecords)) {
-            if (request.getSupplierNumber() != null && request.getSiteCode() != null) {
-                subtierSuppliers = gVendorDAO.getSubtierSuppliers(request.getSupplierNumber(), request.getSiteCode(), request.getBusinessUnit());
-            } else {
-                subtierSuppliers = gVendorDAO.getSubtierSuppliers(caRecords.getCaSupplier(), caRecords.getSiteCode(), request.getBusinessUnit());
-            }
+            subtierSuppliers = gVendorDAO.getSubtierSuppliers(caRecords.getCaSupplier(), caRecords.getSiteCode(), request.getBusinessUnit());
 
             if (!isNull(caRecords.getCaPn())) {
                 GItemMaster gItem = itemDAO.getItemMaster(caRecords.getCaPn(), businessUnitList);
@@ -3210,8 +3214,16 @@ public class CorrectiveActionService extends BaseDAO {
 
     public CorrectListResponseDTO getCaListForEsca(CaListEscalationRequestDTO request) {
         CorrectListResponseDTO response = new CorrectListResponseDTO();
+        List<String> editAllowedTypeList = null;
+        if(utilService.isSupplierRestricted()) {
+            editAllowedTypeList = utilService.getViewAllowedTypeList("CATypesEdit");
+            if(isNull(editAllowedTypeList) || editAllowedTypeList.isEmpty()) {
+                response.setCaList(new ArrayList<>());
+                return response;
+            }
+        }
         if(request.getSelectedCaType() == null || request.getSelectedCaType().isEmpty()) {
-            List<CaType> types = caTypeDAO.getCaTypeListForBU(request.getBusinessUnit());
+            List<CaType> types = caTypeDAO.getCaTypeListForBU(request.getBusinessUnit(), editAllowedTypeList);
             List<String> typeList = new ArrayList<>();
             for (CaType item : types) {
                 typeList.add(item.getType());
@@ -3322,13 +3334,17 @@ public class CorrectiveActionService extends BaseDAO {
 
     public ResultDTO saveUpdateCaHumanFactoryCategoryData(CAHumanFactoryCategorySaveUpdateRequestDTO request) throws Exception {
         ResultDTO response = new ResultDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        //Save or Update
-        if (request.getCaHumanFactorCategoryPk() == 0) {
-            CaHumanFactorCategory caHumanFactorCategory = caHumanFactorCategoryDAO.getCaHumanFactorCategory(request.getHumanFactorCategory(), businessUnitList);
-            if (caHumanFactorCategory != null) {
-                response.setMessage(PropertyUtil.getString("DUPLICATE_HUMAN_FACTORY_CATEGORY_EXISTS"));
-                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        if (request.isNewRecord() || request.isReactivating()) {
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
+                    CaHumanFactorCategory.class,
+                    "humanFactorCategory",
+                    request.getHumanFactorCategory(),
+                    request.getBusinessUnit(),
+                    request.isNewRecord(),
+                    request.isReactivating()
+            );
+            if (!isNullorEmpty(duplicateMessage)) {
+                response.setMessage(duplicateMessage);
                 return response;
             }
         }
@@ -3340,7 +3356,7 @@ public class CorrectiveActionService extends BaseDAO {
         
         response.setSuccess(isSuccess);
         if (isSuccess) {
-            caHumanFactorCategory = caHumanFactorCategoryDAO.getCaHumanFactorCategory(request.getHumanFactorCategory(), businessUnitList);
+            caHumanFactorCategory = codeMaintenanceUtilDAO.querySingleCode(CaHumanFactorCategory.class, "humanFactorCategory", request.getHumanFactorCategory(), request.getBusinessUnit());
             response.setPkValue(caHumanFactorCategory.getCaHumanFactorCategoryPk());
             response.setDateRevised(caHumanFactorCategory.getDateRevised());
             response.setRevisedBy(caHumanFactorCategory.getRevisedBy());
@@ -3363,19 +3379,27 @@ public class CorrectiveActionService extends BaseDAO {
 
     public RiskAssessmentLevelSaveUpdateRequestDTO saveUpdateRiskAssessmentLevelData(RiskAssessmentLevelSaveUpdateRequestDTO request) throws Exception {
         RiskAssessmentLevelSaveUpdateRequestDTO response = new RiskAssessmentLevelSaveUpdateRequestDTO();
-        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+        
+        if (request.getGRiskAssessmentLevelPk() == 0 || request.isReactivating()) {
+            String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
+                    GRiskAssessmentLevel.class,
+                    "riskAssessmentLevel",
+                    request.getRiskAssessmentLevel(),
+                    request.getBusinessUnit(),
+                    request.getGRiskAssessmentLevelPk() == 0 ? true : false,
+                    request.isReactivating()
+            );
 
-        //Save or Update
-        if (request.getGRiskAssessmentLevelPk() == 0) {
-            List <GRiskAssessmentLevel> riskAssessmentLevels = gRiskAssessmentLevelDAO.getRiskAssessmentLevelList(request.getRiskAssessmentLevel(), businessUnitList);
-            if (!riskAssessmentLevels.isEmpty()) {
-                response.setMessage("DUPLICATE_RISK_ASSESSMENT_LEVEL_EXISTS");
+            if (duplicateMessage != null) {
+                response.setMessage(duplicateMessage);
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 return response;
             }
         }
+        
         GRiskAssessmentLevel riskAssessmentLevel = new GRiskAssessmentLevel();
-        copyProperties(request, riskAssessmentLevel);
+        String[] excluded = { "reactivating" };
+        copyProperties(request, riskAssessmentLevel, excluded);
         riskAssessmentLevel.setDateRevised(dateUtils.getCurrentUTCDate());
         riskAssessmentLevel.setRevisedBy(userInfo.getLoginId());
         boolean isSuccess = gRiskAssessmentLevelDAO.updateRiskAssessmentLevelRecord(riskAssessmentLevel);
@@ -3384,7 +3408,7 @@ public class CorrectiveActionService extends BaseDAO {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             return response;
         }
-        riskAssessmentLevel = gRiskAssessmentLevelDAO.getRiskAssessmentLevel(request.getRiskAssessmentLevel(), Arrays.asList(request.getBusinessUnit()));
+        riskAssessmentLevel = gRiskAssessmentLevelDAO.getRiskAssessmentLevel(request.getRiskAssessmentLevel(), request.getBusinessUnit());
         if(riskAssessmentLevel == null) {
             response.setMessage("SAVING_UPDATING_RISK_ASSESSMENT_LEVEL_FAILED");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
@@ -3600,7 +3624,7 @@ public class CorrectiveActionService extends BaseDAO {
         BetterQueryOptionsDTO qOptions = new BetterQueryOptionsDTO();
         buildQuery(req, qOptions);
 
-        List<CaVoidDTO> list = correctiveActionDAO.getCaVoidData(businessUnitList, qOptions);
+        List<CaVoidDTO> list = correctiveActionDAO.getCaVoidData(req.getSupplierSiteCodeMap(), businessUnitList, qOptions);
 
         response.setList(list);
 
@@ -3667,7 +3691,7 @@ public class CorrectiveActionService extends BaseDAO {
             ca.setDateModified(now);
 
             if("AM".equals(ca.getModLinkFrom())) {
-                List<AmResult> results = auditDAO.getSavedCriteriaList(ca.getModLinkSn(), businessUnitList);
+                List<AmResult> results = auditDAO.getSavedCriteriaList(ca.getModLinkSn(), req.getBusinessUnit());
                 for(AmResult result : results) {
                     result.setCaNumber(null);
                     result.setCaRequired("F");
