@@ -39,6 +39,7 @@ public class CharManagementDAO extends BaseDAO {
         Map<Integer,Integer> partNumberRelPkMap = new HashedMap();
         Map<Integer,GCharMngmntPartNumRel> partNumExistMap = new HashedMap();
         if (savePartNumberRelList && !isNull(partNumbersToSave) && !partNumbersToSave.isEmpty()) {
+            List<GCharMngmntPartNumRel> existingPartNumRel = getPartNumRelRecords(session,charManagement.getgCharManagementPk());
             for (GCharMngmntPartNumRel partNumberRel : partNumbersToSave) {
                 partNumberRel.setgCharManagementPk(charManagement.getgCharManagementPk());
                 if (partNumberRel.getgCharMngmntPartNumRelPk() > 0) {
@@ -50,7 +51,6 @@ public class CharManagementDAO extends BaseDAO {
                     partNumberRelPkMap.put((int) currentPk, (int) partNumberRel.getgCharMngmntPartNumRelPk());
                 }
             }
-            List<GCharMngmntPartNumRel> existingPartNumRel = getPartNumRelRecords(session,charManagement.getgCharManagementPk());
             if (!isNull(existingPartNumRel) && !existingPartNumRel.isEmpty()) {
                 for (GCharMngmntPartNumRel  partNumberRel : existingPartNumRel) {
                     if (partNumExistMap.containsKey(partNumberRel.getgCharMngmntPartNumRelPk())) {
@@ -106,18 +106,16 @@ public class CharManagementDAO extends BaseDAO {
         }
         sql.append("g.*\n");
         sql.append("FROM G_CHAR_MANAGEMENT g\n");
+        sql.append("LEFT JOIN G_CHAR_MNGMNT_PART_NUM_REL gpr\n");
+        sql.append("ON g.G_CHAR_MANAGEMENT_PK = gpr.G_CHAR_MANAGEMENT_PK\n");
+        sql.append("WHERE 1 = 1\n");
         if(!StringHelper.isNullorEmpty(partNumber)){
-            sql.append("LEFT JOIN G_CHAR_MNGMNT_PART_NUM_REL gpr\n");
-            sql.append("ON g.G_CHAR_MANAGEMENT_PK = gpr.G_CHAR_MANAGEMENT_PK\n");
-            sql.append("WHERE\n");
-
+            sql.append("AND\n");
             if(partNumber.contains("%") || partNumber.contains("_")){
                 sql.append("gpr.PART_NUMBER LIKE :partNumber\n");
             }else{
                 sql.append("gpr.PART_NUMBER = :partNumber\n");
             }
-        } else {
-            sql.append("WHERE 1 == 1\n");
         }
         if(!StringHelper.isNullorEmpty(drawingNo)){
             sql.append("AND\n");

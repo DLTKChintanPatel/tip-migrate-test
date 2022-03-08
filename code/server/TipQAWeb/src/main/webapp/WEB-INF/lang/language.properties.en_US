@@ -11372,6 +11372,7 @@ DENY_ACCESS_TO_THESE_PROGRAM_CODES=Deny Access to These Program Codes
 DUPLICATE_PROGRAM_CODE_FOR_LOGIN=A duplication Program Code record exists.
 ACTION_ITEM_ASSIGNMENT_NOTIFICATION = Action Assignment/Notification
 ACTION_ITEM_EMAIL_TEMPLATE = Action Item Email Template
+CANNOT_EDIT_PART_NUMBER_ASSOCIATED_TO_BUBBLE = You cannot edit this Part Number once there are Accepted Characteristics associated, please review and unaccept any bubbles linked before making further changes to this Part Number.
 SCAN_IN_PROGRESS=Scan in Progress
 PLEASE_SELECT_EITHER_REVERT_BUBBLE_TO_UNACCAPTED_STATUS_OR_RESTART_COMPLETELY_START_OVER=Please select either Revert to set all bubbles back to their unaccepted status or Restart to completely start over.
 NOTE=Note

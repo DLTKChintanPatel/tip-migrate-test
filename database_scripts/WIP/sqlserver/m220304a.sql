@@ -5,8 +5,8 @@
        date: 03/04/2022
    versions: 10.0.0.17
       issue: TWJ-7641
-       desc: Added PART_NUM_REL_LIST to G_CHAR_MNGMNT_BUBBLES and G_CHAR_MNGMNT_BUBBLES_HIST
- New Field: PART_NUM_REL_LIST
+       desc: Added BUBBLE_ADDITIONAL_PROPERTIES to G_CHAR_MNGMNT_BUBBLES and G_CHAR_MNGMNT_BUBBLES_HIST
+ New Field: BUBBLE_ADDITIONAL_PROPERTIES
 			 
 */
 
@@ -29,16 +29,16 @@ Else
         --			Put all SQL statements here
         -- ----------------------------------------------------------------------
 
-        set @ex = dbo.columnExists('G_CHAR_MNGMNT_BUBBLES', 'PART_NUM_REL_LIST');
+        set @ex = dbo.columnExists('G_CHAR_MNGMNT_BUBBLES', 'BUBBLE_ADDITIONAL_PROPERTIES');
             if @ex < 1
         begin
-                ALTER TABLE G_CHAR_MNGMNT_BUBBLES ADD PART_NUM_REL_LIST NVARCHAR(MAX) NULL;
+                ALTER TABLE G_CHAR_MNGMNT_BUBBLES ADD BUBBLE_ADDITIONAL_PROPERTIES NVARCHAR(MAX) NULL;
         end;
 
-        set @ex = dbo.columnExists('G_CHAR_MNGMNT_BUBBLES_HIST', 'PART_NUM_REL_LIST');
+        set @ex = dbo.columnExists('G_CHAR_MNGMNT_BUBBLES_HIST', 'BUBBLE_ADDITIONAL_PROPERTIES');
             if @ex < 1
         begin
-                ALTER TABLE G_CHAR_MNGMNT_BUBBLES_HIST ADD PART_NUM_REL_LIST NVARCHAR(MAX) NULL;
+                ALTER TABLE G_CHAR_MNGMNT_BUBBLES_HIST ADD BUBBLE_ADDITIONAL_PROPERTIES NVARCHAR(MAX) NULL;
         end;
 
         -- ----------------------------------------------------------------------
