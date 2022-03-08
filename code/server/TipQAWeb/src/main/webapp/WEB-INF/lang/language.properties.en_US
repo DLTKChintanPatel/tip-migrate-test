@@ -11374,3 +11374,4 @@ ACTION_ITEM_ASSIGNMENT_NOTIFICATION = Action Assignment/Notification
 ACTION_ITEM_EMAIL_TEMPLATE = Action Item Email Template
 CANNOT_EDIT_PART_NUMBER_ASSOCIATED_TO_BUBBLE = You cannot edit this Part Number once there are Accepted Characteristics associated, please review and unaccept any bubbles linked before making further changes to this Part Number.
 SELECT_A_PART_NUMBER = Select a part number
+PART_NUMBER_PART_REVISION = Part Number /Rev

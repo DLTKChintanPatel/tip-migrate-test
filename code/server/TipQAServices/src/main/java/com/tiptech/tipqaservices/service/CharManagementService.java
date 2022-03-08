@@ -1,4 +1,4 @@
-// LINT_TAG 512BE24F8F8CB3C35241CE65139EA4CCE5574E119AEBF1B403FEC4140F51F4BD
+// LINT_TAG CABD17C03B7967C1E5325A55BA880C94E393D2BF58FA6FBC5FFDDB3A9308488E
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.DeserializationFeature;
@@ -592,11 +592,9 @@ public class CharManagementService {
         List<GCharMngmntPartNumRel> partNumRelList = new ArrayList<>();
         for (int partNumPKIndx = 0; partNumPKIndx < selectedPartNumberPkList.size(); partNumPKIndx++) {
             JsonNode partNumPk = selectedPartNumberPkList.get(partNumPKIndx);
-            if (partNumPk.has("pk")) {
-                Long pk = Long.valueOf(String.valueOf(partNumPk.get("pk")));
-                if (charMngmntPartNumRelMap.containsKey(pk)) {
-                    partNumRelList.add(charMngmntPartNumRelMap.get(pk));
-                }
+            long pk = partNumPk.asLong();
+            if (charMngmntPartNumRelMap.containsKey(pk)) {
+                partNumRelList.add(charMngmntPartNumRelMap.get(pk));
             }
         }
         return partNumRelList;

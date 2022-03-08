@@ -1,4 +1,4 @@
-// LINT_TAG B4F4680F596D8512465654184C6FC88E2B813C59324EF0D3C9D2A87C892DA1E6
+// LINT_TAG 381C614A2A0459445FE3828F5D59935317679AFDBED9A5A507113FE6610FF2EF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -197,7 +197,8 @@ public class DMDocumentDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery( sql.toString() );
         query.setParameter( "businessUnit", businessUnit );
         query.setParameter( "supplier", supplier );
-        
+
+        logger.debug(String.format("%d - LINE:", new Throwable().getStackTrace()[0].getLineNumber()));
         if(siteCode != null && !siteCode.isEmpty()) {
             query.setParameter( "siteCode", siteCode );
         }
