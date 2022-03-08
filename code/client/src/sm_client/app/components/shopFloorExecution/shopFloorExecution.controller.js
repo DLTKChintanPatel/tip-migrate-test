@@ -1,4 +1,4 @@
-// LINT_TAG A23C0A711E3229386D0807FF7FE1AD60851BBC17635E2A78BEC8A8D85A17499B
+// LINT_TAG D552E92C7C32272953824E12538C7E659EE206285FDF7DB0FF8E451DACAF7709
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11974,6 +11974,8 @@ class ShopFloorExecutionController extends ComponentController {
 
     getLowerLevelTransactMaterialGridData(filter = { "lotNumber": null, "serialnum": null }) {
         let upperRecordWorkOrder = this.domain.selectedWorkOrderData;
+        let checkCustomerCode = this.userData.businessUnitObj.gBusinessUnitExt.hostMatConsumption === "P"
+            && this.userData.businessUnitObj.materialTransaction === "T";
         let params = {
             "partNumber":             this.currentLowerRecord ? this.currentLowerRecord.llPartNumber : '',
             "projectId":              upperRecordWorkOrder.projectId,
@@ -11986,7 +11988,7 @@ class ShopFloorExecutionController extends ComponentController {
             "workOrder":              this.currentLowerRecord ? this.currentLowerRecord.ulWorkOrder : upperRecordWorkOrder.workOrder,
             "serialnum":              filter.serialnum,
             "llCustCode":             this.currentLowerRecord ? this.currentLowerRecord.llCustCode : null,
-            "checkCustomerCode":      this.userData.businessUnitObj.gBusinessUnitExt.hostMatConsumption === "P" & this.userData.businessUnitObj.materialTransaction === "T" ? true : false
+            "checkCustomerCode":      checkCustomerCode ? true : false
         };
         return this.shopFloorExecutionService.getLowerLevelTransactMaterialGridData(params).then(result => {
             if (result.message) {
@@ -11997,28 +11999,44 @@ class ShopFloorExecutionController extends ComponentController {
                     this.currentLowerRecord = {};
                 }
                 this.currentLowerRecord.availableQuantity = 0;
-                if (this.userData.businessUnitObj.materialTransaction !== 'T' ||  this.userData.businessUnitObj.gBusinessUnitExt.hostMatConsumption !== 'P') {
+                if (!checkCustomerCode) {
                     if (filter.serialnum) {
                         result.snTransactMaterialGridDataList = result.snTransactMaterialGridDataList.filter(material => material.serialnum === filter.serialnum);
                     }
                     if (filter.lotNumber) {
                         result.gLotTransactMaterialGridDataList = result.gLotTransactMaterialGridDataList.filter(material => material.lotNumber === filter.lotNumber);
                     }
-                }
-                if (this.currentLowerRecord.traceBySerialNumber == "T" && result.snTransactMaterialGridDataList && result.snTransactMaterialGridDataList.length > 0) {
-                    result.snTransactMaterialGridDataList.forEach(element => {
-                        element.isLotTransaction = false;
-                        element.transactionType = "P";
-                        this.lowerLevelTransactMaterialGridData.push(element);
-                        this.currentLowerRecord.availableQuantity += element.transactionQuantity;
-                    });
-                } else if (this.currentLowerRecord.traceByLotCode == "T"  && result.gLotTransactMaterialGridDataList && result.gLotTransactMaterialGridDataList.length > 0) {
-                    result.gLotTransactMaterialGridDataList.forEach(element => {
-                        element.isLotTransaction = true;
-                        element.transactionType = "P";
-                        this.lowerLevelTransactMaterialGridData.push(element);
-                        this.currentLowerRecord.availableQuantity += element.transactionQuantity;
-                    });
+
+                    if (this.currentLowerRecord.traceBySerialNumber == "T"
+                        && result.snTransactMaterialGridDataList
+                        && result.snTransactMaterialGridDataList.length > 0) {
+                        result.snTransactMaterialGridDataList.forEach(element => {
+                            element.isLotTransaction = false;
+                            element.transactionType = "P";
+                            this.lowerLevelTransactMaterialGridData.push(element);
+                            this.currentLowerRecord.availableQuantity += element.transactionQuantity;
+                        });
+                    } else if (this.currentLowerRecord.traceByLotCode == "T"
+                        && result.gLotTransactMaterialGridDataList
+                        && result.gLotTransactMaterialGridDataList.length > 0) {
+                        result.gLotTransactMaterialGridDataList.forEach(element => {
+                            element.isLotTransaction = true;
+                            element.transactionType = "P";
+                            this.lowerLevelTransactMaterialGridData.push(element);
+                            this.currentLowerRecord.availableQuantity += element.transactionQuantity;
+                        });
+                    }
+                } else {
+                    // Get Material from G_Lot_Transactions when Inventory Consumption is at Project Level
+                    if (result.gLotTransactMaterialGridDataList
+                        && result.gLotTransactMaterialGridDataList.length > 0 ) {
+                        result.gLotTransactMaterialGridDataList.forEach(element => {
+                            element.isLotTransaction = true;
+                            element.transactionType = "P";
+                            this.lowerLevelTransactMaterialGridData.push(element);
+                            this.currentLowerRecord.availableQuantity += element.transactionQuantity;
+                        });
+                    }
                 }
                 // result.woPickListTransactMaterialGridDataList.forEach(element => {
                 //     element.transactionType = "N";
