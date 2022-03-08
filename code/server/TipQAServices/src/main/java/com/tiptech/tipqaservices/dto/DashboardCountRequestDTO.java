@@ -1,8 +1,11 @@
-// LINT_TAG 5EF377596F478BC2EDC5F0998BFDFA15B8A446DE24385F934B95D1B280C10040
+// LINT_TAG BDF717424AC351F54539FAD8228E55F59D16FC47AD8EDB56844256CD3769E27E
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.RequestDTO;
 import org.apache.commons.lang3.StringUtils;
+
+import java.util.Map;
+import java.util.Set;
 
 /**
  *
@@ -13,6 +16,7 @@ public class DashboardCountRequestDTO extends RequestDTO {
     private String loginid;
     private boolean viewSupervised;
     private String businessUnit;
+    private Map<String, Set<String>> supplierSiteCodeMap;
 
     public DashboardCountRequestDTO() {
     }
@@ -39,6 +43,14 @@ public class DashboardCountRequestDTO extends RequestDTO {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public Map<String, Set<String>> getSupplierSiteCodeMap() {
+        return supplierSiteCodeMap;
+    }
+
+    public void setSupplierSiteCodeMap(Map<String, Set<String>> supplierSiteCodeMap) {
+        this.supplierSiteCodeMap = supplierSiteCodeMap;
     }
 
     @Override
