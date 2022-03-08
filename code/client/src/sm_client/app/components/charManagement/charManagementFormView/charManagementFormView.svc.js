@@ -1,4 +1,4 @@
-// LINT_TAG AB9A4B9A1838B183AEE252F2E896EF92B34BD1C896FC5217D9BAD7588122DC03
+// LINT_TAG D8E377C3A16036AD5ECE2E15A9E4C56DE2FEA41BE1CCACAA57848B8BA549C383
 'use strict';
 
 class CharManagementFormViewService {
@@ -382,7 +382,7 @@ class CharManagementFormViewService {
                 "caption":            '',
                 "allowEditing":       true,
                 "calculateCellValue": function (data) {
-                    let cellValue = (data.isPNSelected == 'T') ? true : false;
+                    let cellValue = (data.isPNSelected == true) ? true : false;
                     return cellValue;
                 },
                 "setCellValue": function ( rowData, value ) {

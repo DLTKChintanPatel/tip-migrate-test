@@ -1,4 +1,4 @@
-// LINT_TAG BA75E7A218E4AF2195EE389FBAE1383A0247D933C072A89E48335FFDD60BDC3
+// LINT_TAG 55D65A1200B07F17439C1324F8D3F6F952A1DAEADC2108E6E0B0F5F730432A9F
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -1292,7 +1292,7 @@ class CharManagementFormViewController extends CharManagementController {
                                 this.headerPartNumberRelationGridUpdated();
                             }
                         }
-                    })
+                    });
             } else {
                 this.showWarningMessage("SELECT_A_RECORD");
             }
@@ -3465,12 +3465,12 @@ class CharManagementFormViewController extends CharManagementController {
         } else {
             if (goingToBubbleState === "A") {
                 let selectDeSelectPN = new Set(this.currentBubbleRecord.bubbleAdditionalProperties.deselectedPartNumberPkList);
-                this.currentBubbleRecord.bubbleAdditionalProperties.selectedPartNumberPkList = getSelectDeselectPN(selectDeSelectPN);
-                additionalProperties.deselectedPartNumberPkList = [];
+                this.currentBubbleRecord.bubbleAdditionalProperties.selectedPartNumberPkList = this.getSelectDeselectPN(selectDeSelectPN);
+                this.currentBubbleRecord.bubbleAdditionalProperties.deselectedPartNumberPkList = [];
             } else {
                 let selectDeSelectPN = new Set(this.currentBubbleRecord.bubbleAdditionalProperties.selectedPartNumberPkList);
-                this.currentBubbleRecord.bubbleAdditionalProperties.deselectedPartNumberPkList = getSelectDeselectPN(selectDeSelectPN);
-                additionalProperties.selectedPartNumberPkList = [];
+                this.currentBubbleRecord.bubbleAdditionalProperties.deselectedPartNumberPkList = this.getSelectDeselectPN(selectDeSelectPN);
+                this.currentBubbleRecord.bubbleAdditionalProperties.selectedPartNumberPkList = [];
             }
         }
     }
@@ -3483,12 +3483,6 @@ class CharManagementFormViewController extends CharManagementController {
             }
         });
         return PNList;
-    }
-
-    convertBubbleAdditionalPropertiesToObj() {
-        lodash.forEach(this.domain.bubbleList, (bubble) => {
-            bubble.bubbleAdditionalProperties = this.isNullOrEmptyString(bubble.bubbleAdditionalProperties) ? this.getDefaultBubbleAdditionalProperties() : JSON.parse(bubble.bubbleAdditionalProperties);
-        });
     }
 
     getDefaultBubbleAdditionalProperties() {
@@ -3527,7 +3521,7 @@ class CharManagementFormViewController extends CharManagementController {
             if ( e.parentType === "dataRow" && e.dataField == "isPNSelected" ) {
                 e.editorOptions.onValueChanged = function ( args ) {
                     $log.info( 'onValueChanged', args );
-                    e.row.data.isPNSelected = args.value == true ? 'T' : 'F';
+                    e.row.data.isPNSelected = args.value;
                     let index = self.partNumPartRevGridData.indexOf(e.row.data);
                     e.component.selectRowsByIndexes(index);
                     if (args.value) {
@@ -3612,8 +3606,8 @@ class CharManagementFormViewController extends CharManagementController {
             }
         };
         gridConfig.onCellDblClick = (e) => {
-            if((e.column.dataField == "partNumber" || e.column.dataField == "partRevision") 
-                && e.rowType === "data" 
+            if ((e.column.dataField == "partNumber" || e.column.dataField == "partRevision")
+                && e.rowType === "data"
                 && this.isThePartNumberAssociatedToAcceptedBubbles(e.row.data)) {
                 this.showWarningMessage("CANNOT_EDIT_PART_NUMBER_ASSOCIATED_TO_BUBBLE");
             }
