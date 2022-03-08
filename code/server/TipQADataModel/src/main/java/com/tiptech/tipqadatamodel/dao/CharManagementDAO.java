@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.domain.GCharManagementHist;
 import com.tiptech.tipqadatamodel.domain.GCharMngmntBubbles;
 import com.tiptech.tipqadatamodel.domain.GCharMngmntBubblesHist;
 import com.tiptech.tipqadatamodel.domain.GCharMngmntPartNumRel;
+import com.tiptech.tipqadatamodel.dto.GCharMangMentQueryDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.commons.collections.map.HashedMap;
@@ -36,24 +37,25 @@ public class CharManagementDAO extends BaseDAO {
         session.saveOrUpdate(charManagement);
         copyProperties(charManagement, charManagementHist);
         session.save(charManagementHist);
-        Map<Integer,Integer> partNumberRelPkMap = new HashedMap();
-        Map<Integer,GCharMngmntPartNumRel> partNumExistMap = new HashedMap();
+        Map<Long,Long> partNumberRelPkMap = new HashedMap();
+        Map<Long,GCharMngmntPartNumRel> partNumExistMap = new HashedMap();
         if (savePartNumberRelList && !isNull(partNumbersToSave) && !partNumbersToSave.isEmpty()) {
             List<GCharMngmntPartNumRel> existingPartNumRel = getPartNumRelRecords(session,charManagement.getgCharManagementPk());
             for (GCharMngmntPartNumRel partNumberRel : partNumbersToSave) {
                 partNumberRel.setgCharManagementPk(charManagement.getgCharManagementPk());
                 if (partNumberRel.getgCharMngmntPartNumRelPk() > 0) {
-                    partNumExistMap.put((int) partNumberRel.getgCharMngmntPartNumRelPk(), partNumberRel);
+                    partNumExistMap.put(partNumberRel.getgCharMngmntPartNumRelPk(), partNumberRel);
                 } else {
                     long currentPk = partNumberRel.getgCharMngmntPartNumRelPk();
                     partNumberRel.setgCharMngmntPartNumRelPk(0);
                     session.saveOrUpdate(partNumberRel);
-                    partNumberRelPkMap.put((int) currentPk, (int) partNumberRel.getgCharMngmntPartNumRelPk());
+                    partNumberRelPkMap.put(currentPk, partNumberRel.getgCharMngmntPartNumRelPk());
                 }
             }
             if (!isNull(existingPartNumRel) && !existingPartNumRel.isEmpty()) {
                 for (GCharMngmntPartNumRel  partNumberRel : existingPartNumRel) {
                     if (partNumExistMap.containsKey(partNumberRel.getgCharMngmntPartNumRelPk())) {
+                        session.detach(partNumberRel);
                         session.saveOrUpdate(partNumExistMap.get(partNumberRel.getgCharMngmntPartNumRelPk()));
                     } else {
                         session.delete(partNumberRel);
@@ -97,14 +99,68 @@ public class CharManagementDAO extends BaseDAO {
         return querySingle(session, GCharManagement.class, queryConditionList);
     }
 
-    public List<GCharManagement> getCharManagementList(String drawingNo, String drawingRev, String partNumber, String rStatus,
-                                                       String businessUnit, int limit) {
+    public List<GCharMangMentQueryDTO> getCharManagementList(String drawingNo, String drawingRev, String partNumber, String rStatus,
+                                                             String businessUnit, int limit) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT\n");
         if(limit > 0 && ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)){
             sql.append("TOP(:maxRecordCount) \n");
         }
-        sql.append("g.*\n");
+        sql.append(" g.DRAWING_NO, ");
+        sql.append("g.DRAWING_REV, ");
+        sql.append("gpr.PART_NUMBER, ");
+        sql.append("gpr.PART_REVISION, ");
+        sql.append("g.SUPPLIER, ");
+        sql.append("g.SITE_CODE, ");
+        sql.append("g.CUSTOMER_NUMBER, ");
+        sql.append("g.MANUFACTURER, ");
+        sql.append("g.PO_NUMBER, ");
+        sql.append("g.PO_LINE, ");
+        sql.append("g.OPERATION_CODE, ");
+        sql.append("g.STEP_ORDER, ");
+        sql.append("g.STEP_ORDER_SUB, ");
+        sql.append("g.PROCESS_CODE, ");
+        sql.append("g.CRIT_STATUS, ");
+        sql.append("g.CRIT_DESC, ");
+        sql.append("g.UNITS2, ");
+        sql.append("g.FIRSTARTICLE, ");
+        sql.append("g.ENGINEERING, ");
+        sql.append("g.LOT_BY_LOT, ");
+        sql.append("g.PERIODIC_INSP, ");
+        sql.append("g.APPLIES_TO_CERTIFY, ");
+        sql.append("g.SOURCE_INSP, ");
+        sql.append("g.IS_COMPLETE, ");
+        sql.append("g.PLAN_CODE, ");
+        sql.append("g.PERCENT_QTY, ");
+        sql.append("g.AQL, ");
+        sql.append("g.CLASSIFICATION, ");
+        sql.append("g.INSPECTION_LEVEL, ");
+        sql.append("g.PERIOD_TYPE, ");
+        sql.append("g.FREQUENCY_TYPE, ");
+        sql.append("g.FREQUENCY, ");
+        sql.append("g.QUANTITY_TYPE, ");
+        sql.append("g.QUANTITY, ");
+        sql.append("g.DATE_EXPIRES, ");
+        sql.append("g.FILE_NAME, ");
+        sql.append("g.BUSINESS_UNIT, ");
+        sql.append("g.DATE_MODIFIED, ");
+        sql.append("g.WHO_MODIFIED, ");
+        sql.append("g.REVISION, ");
+        sql.append("g.R_STATUS, ");
+        sql.append("g.G_CHAR_MANAGEMENT_PK, ");
+        sql.append("g.DECIMAL_TOL, ");
+        sql.append("g.DECIMAL_TOL_X, ");
+        sql.append("g.DECIMAL_TOL_XX, ");
+        sql.append("g.DECIMAL_TOL_XXX, ");
+        sql.append("g.ANGLE_TOL, ");
+        sql.append("g.ANGLE_TOL_X, ");
+        sql.append("g.X_AXIS_SEGMENT_START, ");
+        sql.append("g.X_AXIS_SEGMENT_END, ");
+        sql.append("g.Y_AXIS_SEGMENT_START, ");
+        sql.append("g.Y_AXIS_SEGMENT_END, ");
+        sql.append("g.INSPECTION_TYPE, ");
+        sql.append("g.UOM_TYPE ");
+//        sql.append(",g.SENSITIVITY_LEVEL ");
         sql.append("FROM G_CHAR_MANAGEMENT g\n");
         sql.append("LEFT JOIN G_CHAR_MNGMNT_PART_NUM_REL gpr\n");
         sql.append("ON g.G_CHAR_MANAGEMENT_PK = gpr.G_CHAR_MANAGEMENT_PK\n");
@@ -154,8 +210,12 @@ public class CharManagementDAO extends BaseDAO {
         if (limit > 0) {
             query.setParameter("maxRecordCount", limit);
         }
-        query.addEntity(GCharManagement.class);
-        return query.list();
+        List<Object[]> list = query.list();
+        List<GCharMangMentQueryDTO> results = new ArrayList<>();
+        for(Object[] element: list) {
+            results.add(new GCharMangMentQueryDTO(element));
+        }
+        return results;
     }
 
     public List<GCharMngmntPartNumRel> getPartNumRelRecords(Session session, long gCharManagementPk) {

@@ -25,6 +25,7 @@ import com.tiptech.tipqadatamodel.domain.IpSetup;
 import com.tiptech.tipqadatamodel.domain.RiCritRequiredTools;
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
 import com.tiptech.tipqadatamodel.domain.RiSetup;
+import com.tiptech.tipqadatamodel.dto.GCharMangMentQueryDTO;
 import com.tiptech.tipqadatamodel.dto.GetIpCriteriaHistAuditTrailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.IpSpecificCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -162,7 +163,7 @@ public class CharManagementService {
         if (max > 0) {
             maxplus = max + 1;
         }
-        List<GCharManagement> charManagementList = charManagementDAO.getCharManagementList(request.getDrawingNo(), request.getDrawingRev(),
+        List<GCharMangMentQueryDTO> charManagementList = charManagementDAO.getCharManagementList(request.getDrawingNo(), request.getDrawingRev(),
                 request.getPartNumber(), request.getrStatus(), request.getBusinessUnit(), maxplus);
 
         if (charManagementList != null && max > 0 && charManagementList.size() > max) {
