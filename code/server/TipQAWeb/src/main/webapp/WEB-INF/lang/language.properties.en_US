@@ -11387,3 +11387,6 @@ THE_SAMPLING_METHOD_IS_SET_TO_PERCENTAGE_OR_FIXED_WHICH_REQUIRES_QUANTITY_OR_PCN
 CANNOT_SAVE_DIMENSION=Cannot Save Dimension: %1%
 BUBBLE_HAS_MULTIPLE_CHARACTERISTICS_DEFINED_THIS_CANNOT_BE_SAVED_FOR_FOLLOWING=This bubble has multiple characteristics defined. The bubble cannot be saved due to the following reasons
 DIMENSION=Dimension
+WOULD_YOU_LIKE_TO_RESEQUENCE_ALL_COMPLETED_BUBBLES=Would you like to resequence all completed bubbles?
+NOTE_THIS_WILL_UPDATE_ALL_BUBBLES_PUT_INTO_SEQUENTIAL_ORDER_AND_UPDATE_THE_REF_LOCATION_WITH_NEW_VALUE=Note: this will update all bubbles to be put into sequential order and update the Reference Locations values with the new values
+THE_RESEQUENCING_PROCESS_COMPLETED_WOULD_YOU_REVIEW_THE_RESULTS_BEFORE_FINALIZING_COMPLETION=The resequencing process has completed, would you like to review the results before finalizing completion?
