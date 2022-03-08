@@ -1457,7 +1457,7 @@ class CharManagementFormViewController extends CharManagementController {
                         if (data.bubblesList && data.bubblesList.length > 0) {
                             self.domain.bubbleList = data.bubblesList;
                             self.drawBubbles();
-                            this.convertbubbleAdditionalPropertiesToObj();
+                            this.convertBubbleAdditionalPropertiesToObj();
                         }
                         this.hideLoadPanel();
                     }
@@ -1611,7 +1611,8 @@ class CharManagementFormViewController extends CharManagementController {
             "bubbleText":        text,
             "businessUnit":      this.userData.businessUnit,
             "rStatus":           "A",
-            "pageNo":            this.currentPage
+            "pageNo":            this.currentPage,
+            bubbleAdditionalProperties: this.getDefaultBubbleAdditionalProperties()
         };
         this.initCharDimProperties(text, bubble);
         this.domain.bubbleList.push(bubble);
@@ -2230,8 +2231,8 @@ class CharManagementFormViewController extends CharManagementController {
     }
 
     getBubbleAssociatedWithHeaderField(mappedField, mappedFieldRelPk) {
-        return this.domain.bubbleElements
-            .find(bubble => bubble.rStatus == "A" && bubble.mappedField == mappedField && mappedFieldRelPk == mappedFieldRelPk)
+        return this.domain.bubbleList
+            .find(bubble => bubble.rStatus == "A" && bubble.mappedField == mappedField && bubble.mappedFieldRelPk == mappedFieldRelPk)
     }
 
     isPartRelatedHeader(headerField) {
@@ -2311,7 +2312,7 @@ class CharManagementFormViewController extends CharManagementController {
                 if (data.bubbles && data.bubbles.length > 0) {
                     self.clearBubbles(false);
                     self.domain.bubbleList = data.bubbles;
-                    this.convertbubbleAdditionalPropertiesToObj();
+                    this.convertBubbleAdditionalPropertiesToObj();
                     self.drawBubbles();
                 }
             });
@@ -3435,11 +3436,11 @@ class CharManagementFormViewController extends CharManagementController {
             };
         } else {
             if (goingToBubbleState === "A") {
-                let selectDeseletPN = new set(this.currentBubbleRecord.bubbleAdditionalProperties.deselectedPartNumberPkList);
+                let selectDeseletPN = new Set(this.currentBubbleRecord.bubbleAdditionalProperties.deselectedPartNumberPkList);
                 this.currentBubbleRecord.bubbleAdditionalProperties.selectedPartNumberPkList = getSelectDeselectPN(selectDeseletPN);
                 additionalProperties.deselectedPartNumberPkList = [];
             } else {
-                let selectDeseletPN = new set(this.currentBubbleRecord.bubbleAdditionalProperties.selectedPartNumberPkList);
+                let selectDeseletPN = new Set(this.currentBubbleRecord.bubbleAdditionalProperties.selectedPartNumberPkList);
                 this.currentBubbleRecord.bubbleAdditionalProperties.deselectedPartNumberPkList = getSelectDeselectPN(selectDeseletPN);
                 additionalProperties.selectedPartNumberPkList = [];
             }
@@ -3456,10 +3457,17 @@ class CharManagementFormViewController extends CharManagementController {
         return PNList;
     }
 
-    convertbubbleAdditionalPropertiesToObj() {
+    convertBubbleAdditionalPropertiesToObj() {
         lodash.forEach(this.domain.bubbleList, (bubble) => {
-            bubble.bubbleAdditionalProperties = JSON.parse(bubble.bubbleAdditionalProperties);
+            bubble.bubbleAdditionalProperties = this.isNullOrEmptyString(bubble.bubbleAdditionalProperties) ? this.getDefaultBubbleAdditionalProperties() : JSON.parse(bubble.bubbleAdditionalProperties);
         });
+    }
+
+    getDefaultBubbleAdditionalProperties() {
+        return {
+            selectedPartNumberPkList: [],
+            deselectedPartNumberPkList: []
+        }
     }
     getPartNumberRelationGridConfig() {
         let self = this;
@@ -3515,7 +3523,7 @@ class CharManagementFormViewController extends CharManagementController {
         delete gridConfig.height;
         const superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            superOnContentReady();
+            superOnContentReady(e);
             let selectedKeys = e.component.getSelectedRowKeys();
             if (selectedKeys.length == 0 && this.partNumberHeaderInfo.partNumberList.length > 0) {
                 e.component.selectRows(this.partNumberHeaderInfo.partNumberList[0]);
@@ -3574,7 +3582,7 @@ class CharManagementFormViewController extends CharManagementController {
         gridConfig.height = 300;
         const superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            superOnContentReady();
+            superOnContentReady(e);
             let selectedKeys = e.component.getSelectedRowKeys();
             if (selectedKeys.length == 0 && this.partNumberHeaderInfo.partNumberList.length > 0) {
                 e.component.selectRows(this.partNumberHeaderInfo.partNumberList[0]);
@@ -3601,6 +3609,7 @@ class CharManagementFormViewController extends CharManagementController {
             const row = rows[0];
             row.partRevision = headerValue;
             this.headerPartNumberRelationGridUpdated();
+            $('#partNumberListForMappingModal').modal('hide');
             this.mapBubbleToHeaderAndLink(row.gCharMngmntPartNumRelPk);
         }
     }
