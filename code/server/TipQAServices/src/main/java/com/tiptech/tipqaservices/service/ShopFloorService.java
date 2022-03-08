@@ -7677,7 +7677,7 @@ public class ShopFloorService {
                     ArrayNode errorDetail = (ArrayNode) responseJson.get("errorDetail");
                     String errorMessage = "";
                     if (errorDetail != null) {
-                        logger.debug(String.format("%d - Preparing to display the error message for Clock in action. " + response.toString()), new Throwable().getStackTrace()[0].getLineNumber());
+                        logger.debug(String.format("7680 - Preparing to display the error message for Clock in action. " + response.toString()));
                         //Display error message only for current clock on/in
                         if(current.contains(data.getExternalClockDataPk())) {
                             for (JsonNode error : errorDetail) {
@@ -7721,16 +7721,15 @@ public class ShopFloorService {
                             while ((responseLine = bufferedReader.readLine()) != null) {
                                 response.append(responseLine.trim());
                             }
-                            logger.trace(String.format("%d - The external clock data API response is : %s for the request : %s ",
-                                    new Throwable().getStackTrace()[0].getLineNumber(), response.toString(), payloadJsonString));
+                            logger.trace(String.format("7724 - The external clock data API response is : %s for the request : %s ", response.toString(), payloadJsonString));
                             JsonNode responseJson = JsonHelper.stringToJSON(response.toString());
                             ArrayNode errorDetail = (ArrayNode) responseJson.get("errorDetail");
                             //If there is any error then display it to the user but mark the record as inactive
                             logger.debug("Marking the errored record as inactive");
                             if (errorDetail != null) {
                                 //Display error message only for current clock on/in
-                                logger.debug(String.format("%d - Preparing to display the error message for Clock in/out action. " +
-                                        "Response is : %s for the request : %s ", new Throwable().getStackTrace()[0].getLineNumber(), response.toString(), payloadJsonString));
+                                logger.debug(String.format("7732 - Preparing to display the error message for Clock in/out action. " +
+                                        "Response is : %s for the request : %s ", response.toString(), payloadJsonString));
                                 if(current.contains(data.getExternalClockDataPk())) {
                                     for (JsonNode error : errorDetail) {
                                         errorMsg += error.get("message") + "\n";
@@ -7759,13 +7758,13 @@ public class ShopFloorService {
                             response = scanner.next();
                         }
                         JsonNode responseJson = JsonHelper.stringToJSON(response);
-                        logger.trace(String.format("%d - The external clock data API response is : " + response, new Throwable().getStackTrace()[0].getLineNumber()));
+                        logger.trace(String.format("7762 - The external clock data API response is : " + response));
                         ArrayNode errorDetail = (ArrayNode) responseJson.get("errorDetail");
                         String errorMessage = "";
                         if (errorDetail != null) {
                             //Display error message only for current clock on/in
-                            logger.debug(String.format("%d - Preparing to display the error message for Clock in/out action. " +
-                                    "Response is : %s for the request : %s ", new Throwable().getStackTrace()[0].getLineNumber(), response.toString(), payloadJsonString));
+                            logger.debug(String.format("7767 - Preparing to display the error message for Clock in/out action. " +
+                                    "Response is : %s for the request : %s ", response.toString(), payloadJsonString));
                             if (current.contains(data.getExternalClockDataPk())) {
                                 for (JsonNode error : errorDetail) {
                                     errorMsg += error.get("message") + "\n";
