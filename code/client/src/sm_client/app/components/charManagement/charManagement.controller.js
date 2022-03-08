@@ -1,4 +1,4 @@
-// LINT_TAG 9D902ED82CBE2CA287BDD192C04A179A4EA5D640B60815E899BF1D8DFBCFB309
+// LINT_TAG 7D7E46BE4EFA8AF8B10F69071E6399387D1BD6803EFA460C9A831FC7CCA9617E
 'use strict';
 import ComponentController from '../components.controller';
 import lodash from 'lodash';
@@ -31,9 +31,7 @@ class CharManagementController extends ComponentController {
             this.fromModule = "IP";
         }
 
-        if ($stateParams)
-
-            this.getRiSetup();
+        this.getIpRiSetup();
 
         let self = this;
         this.scope.$on('UPDATE_LANG', function (event, arg) {
@@ -107,10 +105,10 @@ class CharManagementController extends ComponentController {
             "periodicInsp":     "F",
             "appliesToCertify": "F",
             "sourceInsp":       "F",
-            "planCode":         this.domain.riSetup.sampMthdDflt ? this.domain.riSetup.sampMthdDflt : "",
-            "classification":   this.domain.riSetup.dfltClassification ? this.domain.riSetup.dfltClassification : "",
-            "aql":              this.domain.riSetup.aqlDflt ? this.domain.riSetup.aqlDflt : "",
-            "inspectionLevel":  this.domain.riSetup.inspLevelDflt ? this.domain.riSetup.inspLevelDflt : "",
+            "planCode":         this.domain.ipRiSetup.sampMthdDflt ? this.domain.ipRiSetup.sampMthdDflt : "",
+            "classification":   this.domain.ipRiSetup.dfltClassification ? this.domain.ipRiSetup.dfltClassification : "",
+            "aql":              this.domain.ipRiSetup.aqlDflt ? this.domain.ipRiSetup.aqlDflt : "",
+            "inspectionLevel":  this.domain.ipRiSetup.inspLevelDflt ? this.domain.ipRiSetup.inspLevelDflt : "",
             "isComplete":       "F",
             "periodType":       "N",
             "rStatus":          "A",
@@ -390,7 +388,27 @@ class CharManagementController extends ComponentController {
         return true;
     }
 
-    getRiSetup() {
+    getIpRiSetup() {
+        if (this.objectIsEmpty(this.domain.ipRiSetup)) {
+            if (this.fromModule == "IP") {
+                this.getIpSetup();
+            } else {
+                this.getRiSetup();
+            }
+        }
+    }
+
+    getIpSetup () {
+        this.dataService.getIpSetup({}).then( data => {
+            if (data.data.message) {
+                this.showWarningMessage(data.data.message);
+            } else {
+                this.domain.ipRiSetup = data.data.ipSetup;
+            }
+        });
+    }
+
+    getRiSetup () {
         let params = {
             "businessUnit": this.userData.businessUnit
         };
@@ -398,7 +416,7 @@ class CharManagementController extends ComponentController {
             if (data.data.message) {
                 this.showWarningMessage(data.data.message);
             } else {
-                this.domain.riSetup = data.data.riSetup;
+                this.domain.ipRiSetup = data.data.riSetup;
             }
         });
     }
