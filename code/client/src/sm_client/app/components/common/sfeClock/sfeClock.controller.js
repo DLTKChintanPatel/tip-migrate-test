@@ -1,4 +1,4 @@
-// LINT_TAG D1402F3B969A9A82C5AE455DAFF63A6BA7FCAB7FB395E7DB89116D9A818E6F70
+// LINT_TAG 3CBA1E6D6A7AFFEA91177EF90D32E6C415D96B30C24CA4FC0284D1C186CD5EB6
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -605,6 +605,7 @@ class SFEClockController extends ComponentController {
 
     multiClockOkButtonDisable() {
         if (!this.isForExternalDataSend
+            && parentScope && parentScope.domain
             && parentScope.domain.sfeClockState
             && parentScope.domain.sfeClockState.transactType == 'I'
             && this.onFlag && this.sfeClockGridData) {
@@ -612,6 +613,12 @@ class SFEClockController extends ComponentController {
         }
 
         return false;
+    }
+
+    refreshMultiClockState() {
+        if (parentScope && parentScope.refreshMultiClockState) {
+            parentScope.refreshMultiClockState();
+        }
     }
 
     checkState(openMultiClockModalBeforeClockOn) {
@@ -696,7 +703,7 @@ class SFEClockController extends ComponentController {
                                             };
                                             self.deferred.resolve(val);
                                             angular.element('#sfeClockMultiModal').modal('hide');
-                                            parentScope.refreshMultiClockState();
+                                            this.refreshMultiClockState();
                                         });
                                     } else {
                                         if (data.data.clockedOnOperationStatusChanged && data.data.clockedOnOperationStatus && ( data.data.clockedOnOperation == self.sfeDomain.currentOperationInfo.woOperationStepRecord.operationCode )) {
@@ -710,7 +717,7 @@ class SFEClockController extends ComponentController {
                                         };
                                         self.deferred.resolve(val);
                                         angular.element('#sfeClockMultiModal').modal('hide');
-                                        parentScope.refreshMultiClockState();
+                                        this.refreshMultiClockState();
                                     }
                                 });
                             } else {
@@ -743,7 +750,7 @@ class SFEClockController extends ComponentController {
                                         };
                                         self.deferred.resolve(val);
                                         angular.element('#sfeClockMultiModal').modal('hide');
-                                        parentScope.refreshMultiClockState();
+                                        this.refreshMultiClockState();
                                     });
                                 } else {
                                     if (data.data.clockedOnOperationStatusChanged && data.data.clockedOnOperationStatus && ( data.data.clockedOnOperation == this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationCode )) {
@@ -757,7 +764,7 @@ class SFEClockController extends ComponentController {
                                     };
                                     this.deferred.resolve(val);
                                     angular.element('#sfeClockMultiModal').modal('hide');
-                                    parentScope.refreshMultiClockState();
+                                    this.refreshMultiClockState();
                                 }
                             });
                         }
@@ -779,7 +786,7 @@ class SFEClockController extends ComponentController {
                             };
                             this.deferred.resolve(val);
                             angular.element('#sfeClockMultiModal').modal('hide');
-                            parentScope.refreshMultiClockState();
+                            this.refreshMultiClockState();
                         }
                     });
                 } else {
@@ -791,7 +798,7 @@ class SFEClockController extends ComponentController {
                     };
                     this.deferred.resolve(val);
                     angular.element('#sfeClockMultiModal').modal('hide');
-                    parentScope.refreshMultiClockState();896;
+                    this.refreshMultiClockState();
                 }
             }
         }
