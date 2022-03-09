@@ -1,4 +1,4 @@
-// LINT_TAG DA21D9F796F3AB530374EBA16C498DC65271823525EE921FF43E08A992174576
+// LINT_TAG 99E05E124F5A1F16FD6B8519FEE60720DC7E48FCF86FF3F14CC9D4EFA19F2A38
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3967,34 +3967,41 @@ public class ShopFloorService {
 
     private WoOperationStepCompletionQtyUpdateResponseDTO performCompletionUpdates(WoOperationStepCompletionQtyUpdateRequestDTO request, WoOperationStepCompletionQtyUpdateResponseDTO response) throws SQLException, Exception{
         boolean success = workOrderDAO.updateMfgQtyForWOCompletion(request.getWorkOrderOperationStep());
-        boolean lastSubStep = checkUpdateParentOperation(request.getWorkOrderOperationStep());
+        UpdateWorkOrderOperationStepsRequestDTO completedParentOpStep = checkUpdateParentOperation(request.getWorkOrderOperationStep());
+        boolean isParentOpStepCompleted = !isNullorEmpty(completedParentOpStep.getOperationCode()) && "C".equals(completedParentOpStep.getOperationStatus());
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         List<WorkOrderOperationsResponseDTO> operationList = workOrderDAO.getWorkOrderOperationsItems(request.getWorkOrderOperationStep().getWorkOrder(), userInfo.getBusinessUnit(), businessUnitList, request.getRouteRev(), false, request.getPlanNumber(), request.getPlanRevision(), 0, "F");
+        boolean lastSubStep = isLastSubStepForReqStepOrder(request.getWorkOrderOperationStep().getStepOrder(),
+                request.getWorkOrderOperationStep().getStepOrderSub(), operationList);
 
         boolean allOperationsComplete = true;
         boolean performMrbUpload = true;
         boolean isUsingDeltekInterface = interfaceService.isMrpTypePresent(userInfo.getBusinessUnit(), EnumTypes.MRP_TYPE.DELTEK);
         boolean hasIncompleteNonHostOperationForSameStepOrderAsOfReq = false;
-        List<WorkOrderOperationsResponseDTO> operationListSegment = new ArrayList<>();
+        boolean hasIncompleteNonHostOperationForCompletedParentStep = false;
+
+        List<WorkOrderOperationsResponseDTO> opStepListSegmentForRequstedStepAndSubStepOrder = new ArrayList<>();
+        List<WorkOrderOperationsResponseDTO> opStepListSegmentForCompletedParentStep = new ArrayList<>();
         if (isUsingDeltekInterface) {
-            for (WorkOrderOperationsResponseDTO item : operationList) {
-                if (item.getStepOrder() == request.getCurrentWoOperationStep().getStepOrder()) {
-                    WorkOrderOperationsResponseDTO opStep = new WorkOrderOperationsResponseDTO();
-                    BeanUtils.copyProperties(item, opStep);
-                    operationListSegment.add(opStep);
+            opStepListSegmentForRequstedStepAndSubStepOrder = getOpStepsSegmentBasedOnHost(operationList,
+                    request.getCurrentWoOperationStep().getStepOrder(), request.getCurrentWoOperationStep().getStepOrderSub());
+            hasIncompleteNonHostOperationForSameStepOrderAsOfReq = hasIncompleteNonHostOpStep(opStepListSegmentForRequstedStepAndSubStepOrder);
+
+            if (isParentOpStepCompleted) {
+                opStepListSegmentForCompletedParentStep = getOpStepsSegmentBasedOnHost(operationList, completedParentOpStep.getStepOrder(), completedParentOpStep.getStepOrderSub());
+                if (!opStepListSegmentForCompletedParentStep.isEmpty()) {
+                    clearSegOfParentStepIfBothReqStepAndParentStepAreNonHostAndHaveSameSegList(opStepListSegmentForCompletedParentStep,
+                            opStepListSegmentForRequstedStepAndSubStepOrder, completedParentOpStep.getFromHost(), request.getCurrentWoOperationStep().getFromHost());
                 }
+                hasIncompleteNonHostOperationForCompletedParentStep = hasIncompleteNonHostOpStep(opStepListSegmentForCompletedParentStep);
             }
-            operationListSegment = getParentChildSegmentOfOperationStepsBasedOnHost(operationListSegment, request.getCurrentWoOperationStep().getStepOrder(),
-                    request.getCurrentWoOperationStep().getStepOrderSub());
-            hasIncompleteNonHostOperationForSameStepOrderAsOfReq = operationListSegment.stream().anyMatch(operation ->
-                    operation.getStepOrder() == request.getCurrentWoOperationStep().getStepOrder()
-                    && "F".equals(operation.getFromHost()) && !"C".equals(operation.getOperationStatus()));
         }
 
         UpdateWorkOrderOperationStepsRequestDTO mrpObject = new UpdateWorkOrderOperationStepsRequestDTO();
         for(WorkOrderOperationsResponseDTO operation : operationList){
             boolean isSameStepOrderAsOfRequest = operation.getStepOrder() == request.getCurrentWoOperationStep().getStepOrder();
             boolean isSameSubStepOrderAsOfRequest = operation.getStepOrderSub() == request.getCurrentWoOperationStep().getStepOrderSub();
+            boolean isThisStepCompletedParentStep = isParentOpStepCompleted && operation.getStepOrder() == completedParentOpStep.getStepOrder() && operation.getStepOrderSub() == completedParentOpStep.getStepOrderSub();
             if(!operation.getOperationStatus().equals("C")) {
                 if ("Y".equals(operation.getAltOperation()) && operation.getAlternateGrp() == null) {
                     //consider it as complete
@@ -4036,15 +4043,14 @@ public class ShopFloorService {
             if (checkCommonEligibilityToPerformMrbUpload(operation) && isSameStepOrderAsOfRequest
                     && lastSubStep && !isUsingDeltekInterface && hasSerialsOrNonSerializedWo(request.getSerialNumbers(), request.isSerializedWorkOrder())) {
                 setMrpObject(mrpObject, operation, request);
-            } else if (isUsingDeltekInterface && isSameStepOrderAsOfRequest && isSameSubStepOrderAsOfRequest) {
-                if (checkCommonEligibilityToPerformMrbUpload(operation)
-                        && !hasIncompleteNonHostOperationForSameStepOrderAsOfReq
-                        && hasSerialsOrNonSerializedWo(request.getSerialNumbers(), request.isSerializedWorkOrder())) {
-                    setMrpObject(mrpObject, operation, request);
-                } else if ("F".equals(operation.getFromHost())
-                        && !hasIncompleteNonHostOperationForSameStepOrderAsOfReq) {
-                    processPerviouslySuppressedStepsToPerformMrbUpload(request, operationListSegment);
-            }
+            } else if (isUsingDeltekInterface) {
+                if (isThisStepCompletedParentStep) {
+                    processToCreateOutboundRecord(request, operation, opStepListSegmentForCompletedParentStep,
+                            hasIncompleteNonHostOperationForCompletedParentStep);
+                } else if (isSameStepOrderAsOfRequest && isSameSubStepOrderAsOfRequest) {
+                    processToCreateOutboundRecord(request, operation, opStepListSegmentForRequstedStepAndSubStepOrder,
+                            hasIncompleteNonHostOperationForSameStepOrderAsOfReq);
+                }
             }
 //            if(operation.getStepOrder() == request.getCurrentWoOperationStep().getStepOrder() && !operation.getOperationStatus().equals("C")) {
 //                performMrbUpload = false;
@@ -4074,12 +4080,13 @@ public class ShopFloorService {
         return response;
     }
 
-    public boolean checkUpdateParentOperation(UpdateWorkOrderOperationStepsRequestDTO request) throws Exception {
+    public UpdateWorkOrderOperationStepsRequestDTO checkUpdateParentOperation(UpdateWorkOrderOperationStepsRequestDTO request) throws Exception {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         List<WorkOrderOperationsResponseDTO> operationList = workOrderDAO.getWorkOrderOperationsItems(request.getWorkOrder(), userInfo.getBusinessUnit(), businessUnitList, request.getRouteRev(), false, 0,0,request.getStepOrder(), "F");
+        operationList = getOpStepsSegmentFromPTypeLaunchToNextPType(operationList, request.getStepOrder(), request.getStepOrderSub());
+
         boolean stepComplete = true;
         boolean parentOperation = false;
-        boolean lastSubStep = false;
         UpdateWorkOrderOperationStepsRequestDTO parentOperationObject = new UpdateWorkOrderOperationStepsRequestDTO();
         long scrapQty = 0;
         for(WorkOrderOperationsResponseDTO op : operationList) {
@@ -4130,10 +4137,7 @@ public class ShopFloorService {
                 workOrderDAO.updateMfgQtyForWOCompletion(parentOperationObject);
             }
         }
-        if(operationList.size() == 1 || request.getStepOrderSub() == operationList.get(operationList.size()-1).getStepOrderSub()) {
-            lastSubStep = true;
-        }
-        return lastSubStep;
+        return parentOperationObject;
     }
 
     public GWorkOrderOperationSteps getNextOperationStep(String workOrder, String businessUnit, long routeRev,
@@ -7967,16 +7971,10 @@ public class ShopFloorService {
                 UpdateWorkOrderOperationStepsRequestDTO mrpObject = new UpdateWorkOrderOperationStepsRequestDTO();
                 List<String> serialNumbers = new ArrayList<>();
                 if (request.isSerializedWorkOrder()) {
-                    List<SnTransHist> transactionList = shopFloorDAO.getSnTransHistListForAOpStep(operation.getWorkOrder(), operation.getOperationCode(),
-                            operation.getStepOrder(), operation.getStepOrderSub(), userInfo.getBusinessUnit());
-                    serialNumbers = transactionList.stream()
-                            .map(SnTransHist::getSerialnum)
-                            .filter(serialNum -> !isNullorEmpty(serialNum))
-                            .distinct().collect(Collectors.toList());
+                    serialNumbers = getNotEmptyAndDistinctSerialNumbersOfWO(operation.getWorkOrder(), operation.getBusinessUnit());
                 }
                 if (hasSerialsOrNonSerializedWo(serialNumbers, request.isSerializedWorkOrder())) {
-                    setMrpObject(mrpObject, operation, request);
-                    doMrbUploadCreate(mrpObject, serialNumbers);
+                    setAndCreateOutboundRecord(mrpObject, operation, request, serialNumbers);
                 }
             }
         }
@@ -8037,17 +8035,15 @@ public class ShopFloorService {
         return emailSend;
     }
 
-    public List<WorkOrderOperationsResponseDTO> getParentChildSegmentOfOperationStepsBasedOnHost(List<WorkOrderOperationsResponseDTO> woOpResponseDtoList,
+    public List<WorkOrderOperationsResponseDTO> getOpStepsSegmentFromOneHostToNextHostStep(List<WorkOrderOperationsResponseDTO> woOpResponseDtoList,
                                                                                                  long stepOrder, long subStepOrder) {
         List<WorkOrderOperationsResponseDTO> operationList = new ArrayList<>();
-        int indexOfReqSubStepInList = IntStream.range(0, woOpResponseDtoList.size())
-                .filter(i -> woOpResponseDtoList.get(i).getStepOrder() == stepOrder && woOpResponseDtoList.get(i).getStepOrderSub() == subStepOrder)
-                .findFirst().orElse(-1);
+        int indexOfReqStepInList = getIndexOfRequestedStepAndSubStepOrderInList(woOpResponseDtoList, stepOrder, subStepOrder);
 
-        int startIndex = indexOfReqSubStepInList;
-        int lastIndex = indexOfReqSubStepInList;
+        int startIndex = indexOfReqStepInList;
+        int lastIndex = indexOfReqStepInList;
         boolean hasHostStepForThisSubStep = false;
-        for (int i = indexOfReqSubStepInList; i >= 0; i--) {
+        for (int i = indexOfReqStepInList; i >= 0; i--) {
             WorkOrderOperationsResponseDTO opStep = woOpResponseDtoList.get(i);
             if ("T".equals(opStep.getFromHost())) {
                 startIndex = i;
@@ -8058,7 +8054,7 @@ public class ShopFloorService {
 
         if (hasHostStepForThisSubStep) {
             boolean haveNoHostAfterThisSubStep = true;
-            for (int i = indexOfReqSubStepInList + 1; i < woOpResponseDtoList.size(); i++) {
+            for (int i = indexOfReqStepInList + 1; i < woOpResponseDtoList.size(); i++) {
                 WorkOrderOperationsResponseDTO opStep = woOpResponseDtoList.get(i);
                 lastIndex = i;
                 if ("T".equals(opStep.getFromHost())) {
@@ -8072,6 +8068,139 @@ public class ShopFloorService {
             operationList = woOpResponseDtoList.subList(startIndex, lastIndex);
         }
         return operationList;
+    }
+
+    public List<WorkOrderOperationsResponseDTO> getOpStepsSegmentFromPTypeLaunchToNextPType(List<WorkOrderOperationsResponseDTO> woOpResponseDtoList,
+                                                                                              long stepOrder, long subStepOrder) {
+        List<WorkOrderOperationsResponseDTO> operationList = new ArrayList<>();
+        int indexOfReqStepInList = getIndexOfRequestedStepAndSubStepOrderInList(woOpResponseDtoList, stepOrder, subStepOrder);
+
+        int startIndex = indexOfReqStepInList;
+        int lastIndex = indexOfReqStepInList;
+        boolean hasParentStepForThisSubStep = false;
+        for (int i = indexOfReqStepInList; i >= 0; i--) {
+            WorkOrderOperationsResponseDTO opStep = woOpResponseDtoList.get(i);
+            if ("P".equals(opStep.getLaunchExternalType())) {
+                startIndex = i;
+                hasParentStepForThisSubStep = true;
+                break;
+            }
+        }
+
+        if (hasParentStepForThisSubStep) {
+            boolean haveNoParentAfterThisSubStep = true;
+            for (int i = indexOfReqStepInList + 1; i < woOpResponseDtoList.size(); i++) {
+                WorkOrderOperationsResponseDTO opStep = woOpResponseDtoList.get(i);
+                lastIndex = i;
+                if ("P".equals(opStep.getLaunchExternalType())) {
+                    haveNoParentAfterThisSubStep = false;
+                    break;
+                }
+            }
+            if (haveNoParentAfterThisSubStep) {
+                lastIndex = lastIndex + 1;
+            }
+
+            operationList = woOpResponseDtoList.subList(startIndex, lastIndex);
+        }
+        return operationList;
+    }
+
+    private int getIndexOfRequestedStepAndSubStepOrderInList(List<WorkOrderOperationsResponseDTO> woOpResponseDtoList,
+                                                             long stepOrder, long subStepOrder) {
+        return IntStream.range(0, woOpResponseDtoList.size())
+                .filter(i -> woOpResponseDtoList.get(i).getStepOrder() == stepOrder && woOpResponseDtoList.get(i).getStepOrderSub() == subStepOrder)
+                .findFirst().orElse(-1);
+    }
+
+    public boolean isLastSubStepForReqStepOrder(long stepOrder, long subStepOrder, List<WorkOrderOperationsResponseDTO> operationList) {
+        List<WorkOrderOperationsResponseDTO> operationListOfSameStepOrderAsOfReq = operationList.stream()
+                .filter(item -> item.getStepOrder()== stepOrder)
+                .collect(Collectors.toList());
+        int lastIndex = operationListOfSameStepOrderAsOfReq.size() - 1;
+        return operationListOfSameStepOrderAsOfReq.size() == 1 || subStepOrder == operationListOfSameStepOrderAsOfReq.get(lastIndex).getStepOrderSub();
+    }
+
+
+    public List<WorkOrderOperationsResponseDTO> getOpStepsSegmentBasedOnHost(List<WorkOrderOperationsResponseDTO> operationList,
+                                                                            long stepOrder, long subStepOrder) {
+        List<WorkOrderOperationsResponseDTO> opStepListSegmentFromOneHostToNextHostStep = new ArrayList<>();
+        for (WorkOrderOperationsResponseDTO item : operationList) {
+            if (item.getStepOrder() == stepOrder) {
+                WorkOrderOperationsResponseDTO opStep = new WorkOrderOperationsResponseDTO();
+                BeanUtils.copyProperties(item, opStep);
+                opStepListSegmentFromOneHostToNextHostStep.add(opStep);
+            }
+        }
+        opStepListSegmentFromOneHostToNextHostStep = getOpStepsSegmentFromOneHostToNextHostStep(opStepListSegmentFromOneHostToNextHostStep,
+                stepOrder, subStepOrder);
+        return opStepListSegmentFromOneHostToNextHostStep;
+    }
+
+
+    public boolean hasIncompleteNonHostOpStep(List<WorkOrderOperationsResponseDTO> opStepList) {
+        return opStepList.stream().anyMatch(operation -> "F".equals(operation.getFromHost()) && !"C".equals(operation.getOperationStatus()));
+    }
+
+    public void processToCreateOutboundRecord(WoOperationStepCompletionQtyUpdateRequestDTO request,
+                                              WorkOrderOperationsResponseDTO operationStep,
+                                              List<WorkOrderOperationsResponseDTO> opStepListSegment,
+                                              boolean hasIncompleteNonHostOperation) throws Exception {
+
+        UpdateWorkOrderOperationStepsRequestDTO mrpObject = new UpdateWorkOrderOperationStepsRequestDTO();
+        if ("C".equals(operationStep.getOperationStatus()) && !hasIncompleteNonHostOperation) {
+            if (checkCommonEligibilityToPerformMrbUpload(operationStep)) {
+                List<String> serialNumbers = new ArrayList<>();
+                if (request.isSerializedWorkOrder()) {
+                    serialNumbers = getNotEmptyAndDistinctSerialNumbersOfWO(operationStep.getWorkOrder(), operationStep.getBusinessUnit());
+                }
+                if (hasSerialsOrNonSerializedWo(serialNumbers, request.isSerializedWorkOrder())) {
+                    setAndCreateOutboundRecord(mrpObject, operationStep, request, serialNumbers);
+                }
+            } else if ("F".equals(operationStep.getFromHost())) {
+                processPerviouslySuppressedStepsToPerformMrbUpload(request, opStepListSegment);
+            }
+        }
+    }
+
+    private List<String> getNotEmptyAndDistinctSerialNumbersOfWO(String workOrder, String businessUnit) {
+        List<GSerialAssign> serialAssignList = gSerialAssignDAO.getGSerialAssignRecords(workOrder, businessUnit);
+        List<String> serialNumbers = serialAssignList.stream()
+                .map(GSerialAssign::getSerialnum)
+                .filter(serialNum -> !isNullorEmpty(serialNum))
+                .distinct().collect(Collectors.toList());
+        return serialNumbers;
+    }
+
+    public void setAndCreateOutboundRecord(UpdateWorkOrderOperationStepsRequestDTO mrpObject,
+                                            WorkOrderOperationsResponseDTO opStep,
+                                            WoOperationStepCompletionQtyUpdateRequestDTO request,
+                                            List<String> serialNumbers) throws Exception {
+        setMrpObject(mrpObject, opStep, request);
+        doMrbUploadCreate(mrpObject, serialNumbers);
+    }
+
+    private void clearSegOfParentStepIfBothReqStepAndParentStepAreNonHostAndHaveSameSegList(List<WorkOrderOperationsResponseDTO> opStepsSegForParentStep,
+                                                                                                           List<WorkOrderOperationsResponseDTO> opStepsSegForReqStep,
+                                                                                                           String fromHostOfParentStep,
+                                                                                                           String fromHostOfReqStep) {
+        int lastIndexOfparentSegment = opStepsSegForParentStep.size() - 1;
+        long parentSegmentStartStepOrder = opStepsSegForParentStep.get(0).getStepOrder();
+        long parentSegmentStartSubStepOrder = opStepsSegForParentStep.get(0).getStepOrderSub();
+        long parentSegmentEndStepOrder = opStepsSegForParentStep.get(lastIndexOfparentSegment).getStepOrder();
+        long parentSegmentEndSubStepOrder = opStepsSegForParentStep.get(lastIndexOfparentSegment).getStepOrderSub();
+
+        int lastIndexOfReqStepSegment = opStepsSegForReqStep.size() - 1;
+        long reqStepSegmentStartStepOrder = opStepsSegForReqStep.get(0).getStepOrder();
+        long reqStepSegmentStartSubStepOrder = opStepsSegForReqStep.get(0).getStepOrderSub();
+        long reqStepSegmentEndStepOrder = opStepsSegForReqStep.get(lastIndexOfReqStepSegment).getStepOrder();
+        long reqStepSegmentEndSubStepOrder = opStepsSegForReqStep.get(lastIndexOfReqStepSegment).getStepOrderSub();
+
+        boolean isBothSegmentsStartFromSameOpStep = (parentSegmentStartStepOrder == reqStepSegmentStartStepOrder && parentSegmentStartSubStepOrder == reqStepSegmentStartSubStepOrder);
+        boolean isBothSegmentsEndAtSameOpStep = (parentSegmentEndStepOrder == reqStepSegmentEndStepOrder && parentSegmentEndSubStepOrder == reqStepSegmentEndSubStepOrder);
+        if ("F".equals(fromHostOfParentStep) && "F".equals(fromHostOfReqStep) && isBothSegmentsStartFromSameOpStep && isBothSegmentsEndAtSameOpStep) {
+            opStepsSegForParentStep.clear();
+        }
     }
 }
 
