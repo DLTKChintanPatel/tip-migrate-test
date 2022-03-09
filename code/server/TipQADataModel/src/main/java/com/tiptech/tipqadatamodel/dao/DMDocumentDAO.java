@@ -1,4 +1,4 @@
-// LINT_TAG B48726B12262DFFF9B96BC2F871E50D5930EE2D039EBCFE92CDC3AF83D05E9F3
+// LINT_TAG 7993D79FA294C7CAB56D313017D213E4652F0DEC9B3B7E06B2E111B3FA2F8A9E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2404,7 +2404,9 @@ public class DMDocumentDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameterList("businessUnitList", businessUnitList);
-        query.setParameter("businessUnit", businessUnit);
+        if(!StringHelper.isNullorEmpty(cond)) {
+            query.setParameter("businessUnit", businessUnit);
+        }
         query.setParameterList("typeList", typeList);
 
         if (!StringHelper.isNullorEmpty(dmTypeCode)) {
@@ -2431,7 +2433,7 @@ public class DMDocumentDAO extends BaseDAO {
             query.setParameter("selectedStatus", selectedStatus);
         }
 
-        if (!StringHelper.isNullorEmpty(loginId)) {
+        if (!StringHelper.isNullorEmpty(loginId) && !StringHelper.isNullorEmpty(cond)) {
             query.setParameter("loginId", loginId);
         }
 
@@ -2652,7 +2654,7 @@ public class DMDocumentDAO extends BaseDAO {
             query.setParameterList("dmTypeList", req.getDmTypeList());
         }
 
-        if (!StringHelper.isNullorEmpty(req.getLoginId())) {
+        if (!StringHelper.isNullorEmpty(req.getLoginId()) && !StringHelper.isNullorEmpty(cond)) {
             query.setParameter("loginId", req.getLoginId());
         }
 
