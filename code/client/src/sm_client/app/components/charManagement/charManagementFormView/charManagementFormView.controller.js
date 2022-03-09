@@ -2301,7 +2301,7 @@ class CharManagementFormViewController extends CharManagementController {
             "charManagement": this.charManagementRecord,
             "newRecord":      false,
             "businessUnit":   this.userData.businessUnit,
-            "bubbles":        bubbleList.map(r => {
+            "bubbles":        bubbleList.map(bubble => {
                 const clonedBubble = lodash.cloneDeep(bubble);
                 clonedBubble.bubbleAdditionalProperties = JSON.stringify(clonedBubble.bubbleAdditionalProperties);
                 return clonedBubble
