@@ -3566,10 +3566,13 @@ class CharManagementFormViewController extends CharManagementController {
 
     openPartNumPartRevGrid() {
         this.partNumPartRevGridData = [];
-        let selectDeSelectPN = new Set(this.currentBubbleRecord.bubbleAdditionalProperties.selectedPartNumberPkList);
+        let selectedPkList = new Set(this.currentBubbleRecord.bubbleAdditionalProperties.selectedPartNumberPkList);
+        let deSelectedPkList = new Set(this.currentBubbleRecord.bubbleAdditionalProperties.deselectedPartNumberPkList);
+        const acceptedBubble = this.currentBubbleRecord.bubbleState == 'A';
         lodash.forEach(this.partNumberHeaderInfo.partNumberList, (headerPN) => {
             let data = {};
-            if (selectDeSelectPN.has(headerPN.gCharMngmntPartNumRelPk)) {
+            if ((acceptedBubble && selectedPkList.has(headerPN.gCharMngmntPartNumRelPk))
+                || (!acceptedBubble && !deSelectedPkList.has(headerPN.gCharMngmntPartNumRelPk))) {
                 data.isPNSelected = true;
             } else {
                 data.isPNSelected = false;
@@ -3706,7 +3709,7 @@ class CharManagementFormViewController extends CharManagementController {
     updatePartDetailsInGridRow(e, newValue) {
         const field = e.dataField;
         if (field == "partNumber" && this.partNumberHeaderInfo.partNumberList
-            .find(r => r.partNumber == newValue && r.gCharMngmntPartNumRelPk == e.row.data.gCharMngmntPartNumRelPk)) {
+            .find(r => r.partNumber == newValue && r.gCharMngmntPartNumRelPk != e.row.data.gCharMngmntPartNumRelPk)) {
             this.showWarningMessage("DUPLICATE_PART_NUMBER_REL_EXIST");
         } else {
             e.setValue(newValue);
