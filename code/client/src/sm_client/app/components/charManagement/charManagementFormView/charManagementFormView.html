@@ -2,18 +2,17 @@
     <div class="row">
         <div class="col-sm-12 pull-right">
             <div class="row margin-btn-rows">
-                <div class="col-sm-3" style="margin-left: 0px;margin-right: 0px">
-                        <div id="autoScanCircle" class="bordered-circle" style="height:24px;width: 24px;background-color: red;"></div>
-                        <button class="btn btn-sm btn-primary" style="margin-top: 5px;" ng-disabled="vm.isScreenReadOnly || vm.manualMode" type="button" name="button" ng-click="vm.autoScan()">
+                <div class="col-sm-4" style="margin-left: 0px;margin-right: 0px">
+                        <button class="btn btn-sm btn-primary" ng-disabled="vm.isScreenReadOnly || vm.manualMode || vm.selectionMode" type="button" name="button" ng-click="vm.autoScan()">
                             {{vm.autoScanLabel}}</button>
-                        <button id="manualScan" class="btn btn-sm btn-primary" ng-disabled="vm.isScreenReadOnly || vm.autoScanOngoing" type="button" name="button" ng-click="vm.manualScanToggle()">
+                        <button id="manualScan" class="btn btn-sm btn-primary" ng-disabled="vm.isScreenReadOnly || vm.autoScanOngoing || vm.selectionMode" type="button" name="button" ng-click="vm.manualScanToggle()">
                             {{vm.manualScanLabel}}</button>
-                        <button class="btn btn-sm btn-primary" style="margin-top: 5px;" ng-disabled="vm.domain.recordEdited || vm.isScreenReadOnly" type="button" name="button" ng-click="vm.showResetRevertModal()">
+                        <button class="btn btn-sm btn-primary" ng-disabled="vm.domain.recordEdited || vm.isScreenReadOnly || vm.selectionMode" type="button" name="button" ng-click="vm.showResetRevertModal()">
                             {{vm.vari[0].RESET}}</button>
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STATUS}}">{{vm.vari[0].STATUS}}:</label>
-                </div>
-                <div class="col-sm-1">
-                    <input type="text" class="form-control uppercase" ng-value="vm.getCharManagementStatus()" name="none" autocomplete="off" style="width: 60px !important;" readonly/>
+                        <input type="text" class="text-center uppercase" ng-value="vm.getCharManagementStatus()" name="none" autocomplete="off" style="width: 45px;background-color: #e2e2e2;" readonly/>
+                        <button id="selectionButton" class="btn btn-sm"style="background-color: #f2f2f2;margin-left:10px" title="{{vm.vari[0].SELECTION_TOOL}}" 
+                            ng-disabled="vm.isScreenReadOnly || vm.manualMode" ng-click="vm.selectionModeClicked()"><img src="images/icons/selection_icon.png" /></button>
                 </div>
                 <div class="col-sm-2">
                     <fieldset class="scheduler-border">
@@ -56,8 +55,8 @@
             
             <div style="overflow: hidden;">
                 <ul id="rightClickMenu" class="bubbleRightClickOptions">
-                    <li ng-click="vm.mapToHeaderField()" ng-if="vm.showAllListItem">{{vm.mapHeaderLabel}}</li>
-                    <li ng-click="vm.changeCombineMode()" ng-if="vm.showAllListItem">{{vm.mergeLabel}}</li>
+                    <li ng-click="vm.mapToHeaderField()" ng-if="vm.showAllListItem && !vm.selectionMode">{{vm.mapHeaderLabel}}</li>
+                    <li ng-click="vm.changeCombineMode()" ng-if="vm.showAllListItem && !vm.selectionMode">{{vm.mergeLabel}}</li>
                     <li ng-click="vm.removeBubbles()" ng-if="vm.showAllListItem">{{vm.vari[0].DELETE}}</li>
                     <li ng-click="vm.resetCanvasSize()">{{vm.vari[0].RESET_CANVAS_SIZE}}</li>
                 </ul>
@@ -783,9 +782,9 @@
         <div class="modal-content">
             <div class="modal-body">
                 <div class="row text-center">
-                    <label>{{vm.vari[0].SCAN_IN_PROGRESS}}</label>
+                    <label style="font-size: 16px;">{{vm.vari[0].SCAN_IN_PROGRESS}}</label>
                 </div>
-                <div class="row text-center">
+                <div class="row text-center" style="margin: 15px;">
                     <div
                         id="small-indicator"
                         dx-load-indicator="{
@@ -793,6 +792,9 @@
                                 width: 30
                             }"
                     ></div>
+                </div>
+                <div class="row text-center">
+                    <button type="button" class="btn btn-sm btn-primary" ng-click="vm.stopAutoScan(true)" data-dismiss="modal">{{vm.vari[0].STOP_SCAN}}</button>
                 </div>
             </div>
         </div>
