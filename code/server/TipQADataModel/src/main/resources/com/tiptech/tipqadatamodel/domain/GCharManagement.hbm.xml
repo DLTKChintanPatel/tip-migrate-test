@@ -277,6 +277,12 @@
               <comment>UoM Type: Denotes if UoM type is Metric or Imperial.</comment>
           </column>
       </property>
+      <property name="sensitivityLevel" type="string">
+          <column length="1" name="SENSITIVITY_LEVEL" not-null="true" default="'M'">
+              <comment>Sensitivity Level: affect the Auto-scan capabilities on detecting fonts and character.
+                  Choices are 'L' for Low, 'M' for Medium, 'H' for High</comment>
+          </column>
+      </property>
   </class>
 
   <database-object>

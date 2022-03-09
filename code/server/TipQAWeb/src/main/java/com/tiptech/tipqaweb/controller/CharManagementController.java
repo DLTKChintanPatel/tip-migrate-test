@@ -1,4 +1,4 @@
-// LINT_TAG D5AC9E2B55EE88BD80654F45FFB1E1B5EA20A8C7EAB45EC0A3BBB9370742F85E
+// LINT_TAG B1184E32CD81FB1DE9F5A2FC1E88C4012F938B37A1E8B6E3DF415E2A597752EB
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -8,7 +8,7 @@ import com.tiptech.tipqaservices.dto.CharManagementCompleteResponseDTO;
 import com.tiptech.tipqaservices.dto.CharManagementDataRequestDTO;
 import com.tiptech.tipqaservices.dto.CharManagementDrawingUploadRequestDTO;
 import com.tiptech.tipqaservices.dto.CharManagementPartNumbersDTO;
-import com.tiptech.tipqaservices.dto.CharManagementQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CharManagementQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.CharManagementQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.CharManagementSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;

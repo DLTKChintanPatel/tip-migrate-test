@@ -1,4 +1,4 @@
-// LINT_TAG FB4D193B9AA90D936C560D598269CCA6479E1736B966A85C4DB4D5AFF4F8DD0C
+// LINT_TAG E513C098DD68349E86C2CB3873723C4F6E3D88D84277062240BB6FBA7DD749CF
 package com.tiptech.tipqadatamodel.domain;
 
 
@@ -70,6 +70,7 @@ public class GCharManagement  extends DomainBase {
     private String yAxisSegmentEnd;
     private String inspectionType;
     private String uomType;
+    private String sensitivityLevel;
 
     public long getgCharManagementPk() {
         return gCharManagementPk;
@@ -485,6 +486,14 @@ public class GCharManagement  extends DomainBase {
 
     public void setUomType(String uomType) {
         this.uomType = uomType;
+    }
+
+    public String getSensitivityLevel() {
+        return sensitivityLevel;
+    }
+
+    public void setSensitivityLevel(String sensitivityLevel) {
+        this.sensitivityLevel = sensitivityLevel;
     }
 }
 
