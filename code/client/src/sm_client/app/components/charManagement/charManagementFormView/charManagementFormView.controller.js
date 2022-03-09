@@ -1,4 +1,4 @@
-// LINT_TAG E5437EC7AFA762EA4C0A9FB90929B57BFAC7561B99A5CA3E415CEC055B20CB58
+// LINT_TAG DEA4DC43D9C7CC046D861C23C59CF045C34BD2FBC5C6A505321E0D3DF496DE00
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -508,8 +508,7 @@ class CharManagementFormViewController extends CharManagementController {
             { "id": "H", "name": this.getVariMessage("HIGH") }
         ];
 
-	this.charManagementStatus = this.getCharManagementStatus();
-
+        this.charManagementStatus = this.getCharManagementStatus();
     }
 
     initDetectionParams() {
@@ -2346,11 +2345,14 @@ class CharManagementFormViewController extends CharManagementController {
         if (!this.checkInspectionTypePopulated()) {
             return;
         }
-        let message = this.getVariMessage("BEGIN_THE_CRITERIA_CREATION_PROCESS");
-        this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        let message = this.getVariMessage("WOULD_YOU_LIKE_TO_RESEQUENCE_ALL_COMPLETED_BUBBLES") + "\n"
+            + this.getVariMessage("NOTE_THIS_WILL_UPDATE_ALL_BUBBLES_PUT_INTO_SEQUENTIAL_ORDER_AND_UPDATE_THE_REF_LOCATION_WITH_NEW_VALUE");
+        this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNOCANCEL)
             .then(response => {
-                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
                     this.completeYes();
+                } else if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.resequenceAcceptedBubbles();
                 }
             });
     }
@@ -3883,7 +3885,7 @@ class CharManagementFormViewController extends CharManagementController {
     }
 
     getBubblesInArea(x1, x2, y1, y2) {
-        return this.bubbleElements.filter(bubble => 
+        return this.bubbleElements.filter(bubble =>
             bubble.rStatus == "A" && bubble.pageNo == this.currentPage && bubble.bubbleState == 'N' && this.checkBubbleInArea(bubble, x1, x2, y1, y2));
     }
 
@@ -3903,7 +3905,7 @@ class CharManagementFormViewController extends CharManagementController {
             this.selectionMode = true;
             $("#selectionButton").css("background-color", this.selectionButtonActiveColor);
         }
-        $("#selectionButton").blur(); 
+        $("#selectionButton").blur();
         this.scopeApply();
     }
 
@@ -3937,6 +3939,56 @@ class CharManagementFormViewController extends CharManagementController {
 
     checkDragged(width, height) {
         return this.selectDragStarted && Math.abs(width) > 10 || Math.abs(height) > 10;
+    }
+
+    resequenceAcceptedBubbles() {
+        this.sortBubblesByPosition();
+        let newId = 1;
+        let newBubbleList = [];
+        this.bubbleElements.forEach(elem => {
+            let oldBubble = this.getBubble(elem.id, this.domain.bubbleList);
+            if (oldBubble) {
+                let newBubble = lodash.cloneDeep(oldBubble);
+                newBubble.bubbleNo = newId;
+                newBubbleList.push(newBubble);
+                this.updateReferenceLocation(newBubble);
+            }
+            elem.id = newId;
+            elem.text.text = newId;
+            newId++;
+        });
+
+        this.domain.bubbleList = newBubbleList;
+        this.domain.updatedBubbleList = lodash.cloneDeep(newBubbleList);
+
+        this.domain.bubbleList.forEach(bubble => this.bubbleUpdated(bubble.bubbleNo, bubble.bubbleNo, ));
+
+        this.stage.update();
+        this.saveRecord(this.charManagementRecord).then(() => {
+            let message = this.getVariMessage("THE_RESEQUENCING_PROCESS_COMPLETED_WOULD_YOU_REVIEW_THE_RESULTS_BEFORE_FINALIZING_COMPLETION");
+            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                        this.completeYes();
+                    }
+                });
+        });
+    }
+
+    sortBubblesByPosition() {
+        this.bubbleElements.sort((a, b) => {
+            if (a.pageNo == b.pageNo && a.location.y == b.location.y) {
+                return a.location.circleX - b.location.circleX;
+            } else if (a.pageNo == b.pageNo) {
+                return a.location.y - b.location.y;
+            } else {
+                return a.pageNo - b.pageNo;
+            }
+        });
+    }
+
+    updateBubbleNo(bubbleElement, newId) {
+        this.bubbleUpdated(bubbleElement.id, newId, false);
     }
 }
 
