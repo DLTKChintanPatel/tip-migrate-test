@@ -1047,7 +1047,7 @@
                                 <button class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.canEditActionItem() || vm.recordEditedActionItem" ng-click="vm.openPersonApprovalGroupModal()">{{vm.vari[0].REASSIGN}}</button>
                                 <button class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.canEditActionItem() || vm.recordEditedActionItem" ng-click="vm.reassignActionItem(vm.selectedActionItem.author)">{{vm.vari[0].REASSIGN_TO_AUTHOR}}</button>
                                 <button class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.canEditActionItem() || vm.recordEditedActionItem" ng-click="vm.markActionItemResolved()">{{vm.vari[0].MARK_AS_RESOLVED}}</button>
-                                <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.recordEditedActionItem" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                                <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.recordEditedActionItem" ng-click="vm.okShopDataCollection()">{{vm.vari[0].OK}}</button>
                             </div>
                         </div>
                     </div>

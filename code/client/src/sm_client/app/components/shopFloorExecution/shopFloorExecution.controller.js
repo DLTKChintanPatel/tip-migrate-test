@@ -1,4 +1,4 @@
-// LINT_TAG D552E92C7C32272953824E12538C7E659EE206285FDF7DB0FF8E451DACAF7709
+// LINT_TAG 9CEB5F4F83A00BC6EB8B124FDC7E1EA0826C3EAA141441AA3A535AF7677BA773
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9022,6 +9022,7 @@ class ShopFloorExecutionController extends ComponentController {
         let operationStepObj = !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo : this.domain.currentOperationInfo.woOperationStepRecord;
         if (operationStepObj) {
             this.operationAttachSettings.attachmentGrp = operationStepObj.stepOrderAttachmentGrp;
+            this.domain.savedAttachmentGroupForCurrentOpStep = this.operationAttachSettings.attachmentGrp;
             let request = {
                 "stepSn":       operationStepObj.stepSn,
                 "businessUnit": this.userData.businessUnit
@@ -9044,10 +9045,20 @@ class ShopFloorExecutionController extends ComponentController {
     cancelOperationData () {
         cancelAttachmentBars([ this.operationAttachSettings ]).then(() => {
             this.timeout(() => {
+                this.restorePreviousAttachMentsOnOperationNoteChangeCancel();
                 let groupManagementInfo = this.domain.shopDataOpenedFromGroupManagement ? this.domain.selectedGroupManagementWoTabListingRow : null;
                 this.getOperationNotesData(groupManagementInfo);
             }, 0);
         });
+    }
+
+    restorePreviousAttachMentsOnOperationNoteChangeCancel() {
+        let operationStepObj = this.domain.shopDataOpenedFromGroupManagement ? lodash.get(this, "domain.selectedGroupManagementWoTabListingRow", null)
+            : lodash.get(this, "domain.currentOperationInfo.woOperationStepRecord", null);
+
+        if (!this.objectIsEmpty(operationStepObj)) {
+            operationStepObj.stepOrderAttachmentGrp = this.domain.savedAttachmentGroupForCurrentOpStep;
+        }
     }
 
     saveOperationData() {
@@ -9069,6 +9080,7 @@ class ShopFloorExecutionController extends ComponentController {
                         this.domain.setSfeOperationNotesData(data);
                         let groupManagementInfo = this.domain.shopDataOpenedFromGroupManagement ? this.domain.selectedGroupManagementWoTabListingRow : null;
                         this.startOperationIfNotStarted(groupManagementInfo);
+                        this.domain.savedAttachmentGroupForCurrentOpStep = operationStepObj.stepOrderAttachmentGrp;
                         this.isOperationNotesEdited = false;
                     }
                 });
