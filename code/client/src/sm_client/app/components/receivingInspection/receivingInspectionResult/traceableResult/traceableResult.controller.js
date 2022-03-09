@@ -1,4 +1,4 @@
-// LINT_TAG 46F1984A6B1A5B86C0BEAAC30DD8F19D028CCB023D1CFF79C09BBE4170C91D99
+// LINT_TAG 2756F192E204F4A6043194AB1666AC8F16D5B996B1F52FD3B6B1F380F1D3190A
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -1060,7 +1060,7 @@ class TraceableResultController extends RIResultController {
             this.lookUpUIElementById.tccTraceCode.isReadOnly = false;
         }
         this.tccData.useTraceBom = 'T';
-        this.tccData.usePickList = 'F';
+        this.tccData.usePickList = 'T';
         this.tccData.ulComments = '';
         let self = this;
         this.defaultOperationWarningMessage = self.vari[0].USE_DEFAULT_OPERATION_CODE_FOR_TC;
