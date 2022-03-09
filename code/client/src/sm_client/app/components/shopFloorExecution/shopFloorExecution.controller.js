@@ -1,4 +1,4 @@
-// LINT_TAG D552E92C7C32272953824E12538C7E659EE206285FDF7DB0FF8E451DACAF7709
+// LINT_TAG 94235B740A9991E145AC112C37259701F3374951546727D6973B03E0C5F1478F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1733,6 +1733,36 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
+    refreshMultiClockState() {
+        if (this.domain.currentOperationInfo.woOperationStepRecord) {
+            this.updateSfeClockStateForCurrentSelectedOperationStep(this.domain.currentOperationInfo.woOperationStepRecord,
+                this);
+        }
+    }
+
+    updateSfeClockStateForCurrentSelectedOperationStep(currentSelectedRow, self) {
+        if (currentSelectedRow) {
+            let params =  {};
+            params.loginId = self.userData.loginId;
+            params.businessUnit = self.userData.businessUnit;
+            params.workOrder = currentSelectedRow.workOrder;
+            params.operationCode = currentSelectedRow.operationCode;
+            params.stepOrder = currentSelectedRow.stepOrder ? currentSelectedRow.stepOrder : 0;
+            params.stepOrderSub = currentSelectedRow.stepOrderSub ? currentSelectedRow.stepOrderSub : 0;
+
+            self.dataService.getSfeClockState(params).then(data => {
+                $log.info('getClockState: ', data);
+                if (data.data.message) {
+                    self.domain.sfeClockState = null;
+                    self.warningMessage = data.data.message;
+                    angular.element('#sfeWarningMess').modal('show');
+                } else {
+                    self.domain.sfeClockState = data.data.clock;
+                }
+            });
+        }
+    }
+
     setCurrentOperation(selectedRow, self) {
         $log.info("setCurrentOperation enter");
         let changedRecord = false;
@@ -1743,6 +1773,7 @@ class ShopFloorExecutionController extends ComponentController {
         } else {
             changedRecord = true;
         }
+        self.updateSfeClockStateForCurrentSelectedOperationStep(selectedRow, self);
         self.domain.currentOperationInfo = {};
         self.domain.currentOperationInfo.isOperationEditable = false;
         self.domain.currentOperationInfo.isOperationReadOnly = false;
