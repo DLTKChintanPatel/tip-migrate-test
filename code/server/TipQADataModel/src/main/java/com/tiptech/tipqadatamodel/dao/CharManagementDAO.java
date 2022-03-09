@@ -70,6 +70,8 @@ public class CharManagementDAO extends BaseDAO {
                 }
                 if (partNumberRelPkMap.containsKey(bubble.getMappedFieldRelPk())) {
                     bubble.setMappedFieldRelPk(partNumberRelPkMap.get(bubble.getMappedFieldRelPk()));
+                } else if (bubble.getMappedFieldRelPk() < 0) {
+                    bubble.setMappedFieldRelPk(0);
                 }
                 saveOrUpdateBubble(session, bubble);
             }
