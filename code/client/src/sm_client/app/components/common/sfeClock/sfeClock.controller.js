@@ -1,4 +1,4 @@
-// LINT_TAG 6F073837F8B92C569988CA83355C7B56EA44A26E264507D20BCDF82D490A744A
+// LINT_TAG 3CBA1E6D6A7AFFEA91177EF90D32E6C415D96B30C24CA4FC0284D1C186CD5EB6
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -603,6 +603,24 @@ class SFEClockController extends ComponentController {
             && this.clockState.stepOrderSub == this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrderSub);
     }
 
+    multiClockOkButtonDisable() {
+        if (!this.isForExternalDataSend
+            && parentScope && parentScope.domain
+            && parentScope.domain.sfeClockState
+            && parentScope.domain.sfeClockState.transactType == 'I'
+            && this.onFlag && this.sfeClockGridData) {
+            return this.sfeClockGridData.find(item => item.loginid == this.loginid);
+        }
+
+        return false;
+    }
+
+    refreshMultiClockState() {
+        if (parentScope && parentScope.refreshMultiClockState) {
+            parentScope.refreshMultiClockState();
+        }
+    }
+
     checkState(openMultiClockModalBeforeClockOn) {
         if (this.onFlag && !this.multiFlag) {
             // clock on
@@ -685,6 +703,7 @@ class SFEClockController extends ComponentController {
                                             };
                                             self.deferred.resolve(val);
                                             angular.element('#sfeClockMultiModal').modal('hide');
+                                            this.refreshMultiClockState();
                                         });
                                     } else {
                                         if (data.data.clockedOnOperationStatusChanged && data.data.clockedOnOperationStatus && ( data.data.clockedOnOperation == self.sfeDomain.currentOperationInfo.woOperationStepRecord.operationCode )) {
@@ -698,6 +717,7 @@ class SFEClockController extends ComponentController {
                                         };
                                         self.deferred.resolve(val);
                                         angular.element('#sfeClockMultiModal').modal('hide');
+                                        this.refreshMultiClockState();
                                     }
                                 });
                             } else {
@@ -730,6 +750,7 @@ class SFEClockController extends ComponentController {
                                         };
                                         self.deferred.resolve(val);
                                         angular.element('#sfeClockMultiModal').modal('hide');
+                                        this.refreshMultiClockState();
                                     });
                                 } else {
                                     if (data.data.clockedOnOperationStatusChanged && data.data.clockedOnOperationStatus && ( data.data.clockedOnOperation == this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationCode )) {
@@ -743,6 +764,7 @@ class SFEClockController extends ComponentController {
                                     };
                                     this.deferred.resolve(val);
                                     angular.element('#sfeClockMultiModal').modal('hide');
+                                    this.refreshMultiClockState();
                                 }
                             });
                         }
@@ -764,6 +786,7 @@ class SFEClockController extends ComponentController {
                             };
                             this.deferred.resolve(val);
                             angular.element('#sfeClockMultiModal').modal('hide');
+                            this.refreshMultiClockState();
                         }
                     });
                 } else {
@@ -775,6 +798,7 @@ class SFEClockController extends ComponentController {
                     };
                     this.deferred.resolve(val);
                     angular.element('#sfeClockMultiModal').modal('hide');
+                    this.refreshMultiClockState();
                 }
             }
         }
@@ -885,19 +909,23 @@ class SFEClockController extends ComponentController {
             angular.element('#sfeClockWarning').modal('show');
         } else {
             if (!alreadyWarn) {
-                this.messageDialogBoxService.show(this.vari[0].BEGIN_CHARGING_FOR_OPERATION, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                    .then(response => {
-                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                            this.clockMulti(true, this.deferred);
-                        } else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
-                            let val = {
-                                "userId":    this.userId,
-                                "message":   null,
-                                "clockedOn": false
-                            };
-                            this.deferred.resolve(val);
-                        }
-                    });
+                if (this.userData.businessUnitObj.activateTimeCharging == "T") {
+                    this.clockMulti(true, this.deferred);
+                } else {
+                    this.messageDialogBoxService.show(this.vari[0].BEGIN_CHARGING_FOR_OPERATION, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                        .then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                this.clockMulti(true, this.deferred);
+                            } else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                                let val = {
+                                    "userId":    this.userId,
+                                    "message":   null,
+                                    "clockedOn": false
+                                };
+                                this.deferred.resolve(val);
+                            }
+                        });
+                }
             } else {
                 let params = {
                     "businessUnit":              this.userData.businessUnit,
@@ -1222,7 +1250,7 @@ class SFEClockController extends ComponentController {
         if (gridInstance) {
             gridInstance.deselectAll();
             this.messageDialogBoxService.show("CLOCKED_OFF_RECORDS_SUCCESS", this.enums.MESSAGE_DIALOG_BOX.OK);
-            for (let i=0; i < rows.length; i++ ) {
+            for (let i = 0; i < rows.length; i++ ) {
                 // rows[row].highlightGray = true;
                 let index = this.sfeClockGridData.indexOf(rows[i]);
                 if (index > -1) {

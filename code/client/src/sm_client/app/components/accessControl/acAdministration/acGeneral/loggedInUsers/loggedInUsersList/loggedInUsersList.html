@@ -71,21 +71,6 @@
                         <input type="text" id="userCountTotal" class="form-control uppercase" ng-model="vm.totalUserCount" ng-readonly="true"  autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].TOTAL_USER_COUNT, 'User_Count_Info_GB', 'ee358b425cd01e79ef52c2750a7fd506e4995b61bd385b68f560b34665c04094:12')">
                     </div>
                 </fieldset>
-                <fieldset class="scheduler-border">
-                    <legend class="scheduler-border">{{vm.vari[0].NUMBER_OF_LICENSED_USERS}}</legend>
-                    <div class="equal-margin">
-                        <label>{{vm.vari[0].MODULE_LICENSE}}</label>
-                        <input type="text" class="form-control" ng-model="vm.userData.licenseInfo.modSeats" ng-focus="vm.helpModalListener(vm.vari[0].MODULE_LICENSE, 'Module_License', 'ee358b425cd01e79ef52c2750a7fd506e4995b61bd385b68f560b34665c04094:13')" ng-readonly="true"/>
-                    </div>
-                    <div class="equal-margin">
-                        <label>{{vm.vari[0].SHOP_FLOOR_LICESNCE}}</label>
-                        <input type="text" class="form-control" ng-model="vm.userData.licenseInfo.sfeSeats" ng-focus="vm.helpModalListener(vm.vari[0].SHOP_FLOOR_LICESNCE, 'Shop_Floor_License', 'ee358b425cd01e79ef52c2750a7fd506e4995b61bd385b68f560b34665c04094:14')" ng-readonly="true"/>
-                    </div>
-                    <div class="equal-margin">
-                        <label>{{vm.vari[0].PORTAL_LICENSE}}</label>
-                        <input type="text" class="form-control" ng-model="vm.userData.licenseInfo.psSeats" ng-focus="vm.helpModalListener(vm.vari[0].PORTAL_LICENSE, 'Portal_License', 'ee358b425cd01e79ef52c2750a7fd506e4995b61bd385b68f560b34665c04094:15')" ng-readonly="true"/>
-                    </div>
-                </fieldset>
             </div>
         </div>
     </div>

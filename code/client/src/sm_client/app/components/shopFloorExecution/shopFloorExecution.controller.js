@@ -1,4 +1,4 @@
-// LINT_TAG 862B5F01A605712EA59AAA2F118EDF3F5770B00D78A4B797E3AD7F477CBC72D7
+// LINT_TAG 94235B740A9991E145AC112C37259701F3374951546727D6973B03E0C5F1478F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1733,6 +1733,36 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
+    refreshMultiClockState() {
+        if (this.domain.currentOperationInfo.woOperationStepRecord) {
+            this.updateSfeClockStateForCurrentSelectedOperationStep(this.domain.currentOperationInfo.woOperationStepRecord,
+                this);
+        }
+    }
+
+    updateSfeClockStateForCurrentSelectedOperationStep(currentSelectedRow, self) {
+        if (currentSelectedRow) {
+            let params =  {};
+            params.loginId = self.userData.loginId;
+            params.businessUnit = self.userData.businessUnit;
+            params.workOrder = currentSelectedRow.workOrder;
+            params.operationCode = currentSelectedRow.operationCode;
+            params.stepOrder = currentSelectedRow.stepOrder ? currentSelectedRow.stepOrder : 0;
+            params.stepOrderSub = currentSelectedRow.stepOrderSub ? currentSelectedRow.stepOrderSub : 0;
+
+            self.dataService.getSfeClockState(params).then(data => {
+                $log.info('getClockState: ', data);
+                if (data.data.message) {
+                    self.domain.sfeClockState = null;
+                    self.warningMessage = data.data.message;
+                    angular.element('#sfeWarningMess').modal('show');
+                } else {
+                    self.domain.sfeClockState = data.data.clock;
+                }
+            });
+        }
+    }
+
     setCurrentOperation(selectedRow, self) {
         $log.info("setCurrentOperation enter");
         let changedRecord = false;
@@ -1743,6 +1773,7 @@ class ShopFloorExecutionController extends ComponentController {
         } else {
             changedRecord = true;
         }
+        self.updateSfeClockStateForCurrentSelectedOperationStep(selectedRow, self);
         self.domain.currentOperationInfo = {};
         self.domain.currentOperationInfo.isOperationEditable = false;
         self.domain.currentOperationInfo.isOperationReadOnly = false;
@@ -9022,6 +9053,7 @@ class ShopFloorExecutionController extends ComponentController {
         let operationStepObj = !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo : this.domain.currentOperationInfo.woOperationStepRecord;
         if (operationStepObj) {
             this.operationAttachSettings.attachmentGrp = operationStepObj.stepOrderAttachmentGrp;
+            this.domain.savedAttachmentGroupForCurrentOpStep = this.operationAttachSettings.attachmentGrp;
             let request = {
                 "stepSn":       operationStepObj.stepSn,
                 "businessUnit": this.userData.businessUnit
@@ -9044,10 +9076,20 @@ class ShopFloorExecutionController extends ComponentController {
     cancelOperationData () {
         cancelAttachmentBars([ this.operationAttachSettings ]).then(() => {
             this.timeout(() => {
+                this.restorePreviousAttachMentsOnOperationNoteChangeCancel();
                 let groupManagementInfo = this.domain.shopDataOpenedFromGroupManagement ? this.domain.selectedGroupManagementWoTabListingRow : null;
                 this.getOperationNotesData(groupManagementInfo);
             }, 0);
         });
+    }
+
+    restorePreviousAttachMentsOnOperationNoteChangeCancel() {
+        let operationStepObj = this.domain.shopDataOpenedFromGroupManagement ? lodash.get(this, "domain.selectedGroupManagementWoTabListingRow", null)
+            : lodash.get(this, "domain.currentOperationInfo.woOperationStepRecord", null);
+
+        if (!this.objectIsEmpty(operationStepObj)) {
+            operationStepObj.stepOrderAttachmentGrp = this.domain.savedAttachmentGroupForCurrentOpStep;
+        }
     }
 
     saveOperationData() {
@@ -9069,6 +9111,7 @@ class ShopFloorExecutionController extends ComponentController {
                         this.domain.setSfeOperationNotesData(data);
                         let groupManagementInfo = this.domain.shopDataOpenedFromGroupManagement ? this.domain.selectedGroupManagementWoTabListingRow : null;
                         this.startOperationIfNotStarted(groupManagementInfo);
+                        this.domain.savedAttachmentGroupForCurrentOpStep = operationStepObj.stepOrderAttachmentGrp;
                         this.isOperationNotesEdited = false;
                     }
                 });
@@ -12738,8 +12781,8 @@ class ShopFloorExecutionController extends ComponentController {
             let newLotCode, newLlSerialNumber;
 
             if (this.userData.businessUnitObj.materialTransaction === 'T' &&  this.userData.businessUnitObj.gBusinessUnitExt.hostMatConsumption  === 'P') {
-                newLotCode = this.selectedLotCode;
-                newLlSerialNumber = this.selectedSerialNumber;
+                newLotCode = this.selectedLotCode ? this.selectedLotCode : lowerRecord.lotCode;
+                newLlSerialNumber = this.selectedSerialNumber ? this.selectedSerialNumber : lowerRecord.llSerialNumber;
             } else {
                 newLotCode = this.currentSelectedTransactionModalRecord.lotNumber ? this.currentSelectedTransactionModalRecord.lotNumber : lowerRecord.lotCode;
                 newLlSerialNumber = this.currentSelectedTransactionModalRecord.serialnum ? this.currentSelectedTransactionModalRecord.serialnum : lowerRecord.llSerialNumber;
