@@ -1,4 +1,4 @@
-// LINT_TAG 7D7E46BE4EFA8AF8B10F69071E6399387D1BD6803EFA460C9A831FC7CCA9617E
+// LINT_TAG 40731ABF5896F64E39F0F1391961DD0B765CF3DE236634FFE4402BB5699B8576
 'use strict';
 import ComponentController from '../components.controller';
 import lodash from 'lodash';
@@ -113,7 +113,8 @@ class CharManagementController extends ComponentController {
             "periodType":       "N",
             "rStatus":          "A",
             "fileName":         fileName,
-            "businessUnit":     self.userData.businessUnit
+            "businessUnit":     self.userData.businessUnit,
+            "sensitivityLevel": "M"
         };
 
         self.setOriginalSelectedRecord(self.domain.currentSelectedRecord);
@@ -334,6 +335,7 @@ class CharManagementController extends ComponentController {
         } else {
             this.resetEditFlags();
             this.domain.currentSelectedRecord =  angular.copy(this.domain.originalSelectedRecord);
+            this.domain.charManagementListGridData[this.domain.currentRecordIndex] = this.domain.currentSelectedRecord;
             this.scope.$broadcast('RECORD_CHANGED');
         }
     }
@@ -436,10 +438,10 @@ class CharManagementController extends ComponentController {
     convertBubbleAdditionalPropertiesToObj() {
         lodash.forEach(this.domain.bubbleList, (bubble) => {
             bubble.bubbleAdditionalProperties = this.isNullOrEmptyString(bubble.bubbleAdditionalProperties) ? this.getDefaultBubbleAdditionalProperties() : JSON.parse(bubble.bubbleAdditionalProperties);
-            if(!bubble.bubbleAdditionalProperties.selectedPartNumberPkList){
+            if (!bubble.bubbleAdditionalProperties.selectedPartNumberPkList) {
                 bubble.bubbleAdditionalProperties.selectedPartNumberPkList = [];
             }
-            if(!bubble.bubbleAdditionalProperties.deselectedPartNumberPkList){
+            if (!bubble.bubbleAdditionalProperties.deselectedPartNumberPkList) {
                 bubble.bubbleAdditionalProperties.deselectedPartNumberPkList = [];
             }
         });

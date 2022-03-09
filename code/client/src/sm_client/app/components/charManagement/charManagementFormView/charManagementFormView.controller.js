@@ -1,4 +1,4 @@
-// LINT_TAG 2C7066C6FC1B831ACAEECFA169C085081C4F5D0238721393215BC1646D216D95
+// LINT_TAG F78F6DB2985645863671118655D412E997C37C7B77105D773640F7812BDADF1B
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -442,7 +442,7 @@ class CharManagementFormViewController extends CharManagementController {
         this.headerFields = [];
 
         this.charManageDrawerView.forEach(fields => {
-            if(fields.id == "partNumberGrid") {
+            if (fields.id == "partNumberGrid") {
                 this.headerFields.push({
                     "id":   "partNumber",
                     "name": this.getVariMessage("PART_NUMBER")
@@ -493,14 +493,21 @@ class CharManagementFormViewController extends CharManagementController {
             { "label": "F - Functional Test", "value": "F" },
             { "label": "P - Product", "value": "P" }
         ];
+
+        this.charManagementRecord.sensitivityLevelList = [
+            { "id": "L", "name": this.getVariMessage("LOW") },
+            { "id": "M", "name": this.getVariMessage("MEDIUM") },
+            { "id": "H", "name": this.getVariMessage("HIGH") }
+        ];
     }
 
     initDetectionParams() {
         this.autoScanDetectionParams = {
-            "whiteSpaceParam":       20,
-            "maxFontLineWidthParam": 10,
-            "minTextWidthParam":     40,
-            "greyScaleParam":        100
+            //populating autoScanDetectionParams from system properties
+            "whiteSpaceParam":       lodash.get(this.vari[0], 'autoScanDetectionParams.WHITE_SPACE_PARAM', 20),
+            "maxFontLineWidthParam": lodash.get(this.vari[0], 'autoScanDetectionParams.MAX_FONTLINE_WIDTH_PARAM', 10),
+            "minTextWidthParam":     lodash.get(this.vari[0], 'autoScanDetectionParams.MIN_TEXT_WIDTH_PARAM', 40),
+            "greyScaleParam":        this.getGreyScaleValueForAutoScan()
         };
         this.nameplateDetectionParams = {
             "whiteSpaceParam":       25,
@@ -1234,8 +1241,24 @@ class CharManagementFormViewController extends CharManagementController {
                 "bindValue":         "units2",
                 "ngChangeEventName": "dataModified",
                 "maxlength":         4
+            },
+            {
+                "id":                "sensitivityLevel",
+                "elementType":       "dropdownExtended",
+                "displayLabelID":    "SENSITIVITY_LEVEL",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "dataSourceName":    "charManagementRecord",
+                "bindValue":         "sensitivityLevel",
+                "ngChangeEventName": "sensitivityLevelModified",
+                "dropdownselection": "sensitivityLevelList"
             }
         ];
+    }
+
+    sensitivityLevelModified() {
+        this.dataModified();
+        this.initDetectionParams();
     }
 
     openZoomMemoForm(element) {
@@ -1266,15 +1289,15 @@ class CharManagementFormViewController extends CharManagementController {
                 const index = partNumberList.findIndex(part => part.gCharMngmntPartNumRelPk == partToDelete.gCharMngmntPartNumRelPk);
                 if (index >= 0 && this.validateHeaderPartNumberCanBeEdited(partToDelete)) {
                     this.messageDialogBoxService.show(this.getVariMessage("ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD"), this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                    .then(res => {
-                        if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                            partNumberList.splice(index, 1);
-                            this.removeIfPreviousHeaderExist("partNumber", true, partToDelete.gCharMngmntPartNumRelPk, true);
-                            this.removeIfPreviousHeaderExist("partRevision", true, partToDelete.gCharMngmntPartNumRelPk, true);
-                            this.removePartNumberFromDeselectListOfBubbles(partToDelete);
-                            this.headerPartNumberRelationGridUpdated();
-                        }
-                    });
+                        .then(res => {
+                            if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                partNumberList.splice(index, 1);
+                                this.removeIfPreviousHeaderExist("partNumber", true, partToDelete.gCharMngmntPartNumRelPk, true);
+                                this.removeIfPreviousHeaderExist("partRevision", true, partToDelete.gCharMngmntPartNumRelPk, true);
+                                this.removePartNumberFromDeselectListOfBubbles(partToDelete);
+                                this.headerPartNumberRelationGridUpdated();
+                            }
+                        });
                 }
             } else {
                 this.showWarningMessage("SELECT_A_RECORD");
@@ -2304,9 +2327,9 @@ class CharManagementFormViewController extends CharManagementController {
             "bubbles":        bubbleList.map(bubble => {
                 const clonedBubble = lodash.cloneDeep(bubble);
                 clonedBubble.bubbleAdditionalProperties = JSON.stringify(clonedBubble.bubbleAdditionalProperties);
-                return clonedBubble
+                return clonedBubble;
             }),
-            "moduleType":     this.charManagementRecord.inspectionType
+            "moduleType": this.charManagementRecord.inspectionType
         };
         this.charManagementFormViewService.completeCharManagement(params)
             .then(data => {
@@ -3738,6 +3761,28 @@ class CharManagementFormViewController extends CharManagementController {
     hidePartNumPartRevModal() {
         this.partNumPartRevModalOpen = false;
         $('#partNumPartRevGridModal').modal('hide');
+    }
+
+    getGreyScaleValueForAutoScan() {
+        let greyScaleValueFromSystem = lodash.get(this.vari[0], 'autoScanDetectionParams.GREY_SCALE_PARAM', null);
+        if (greyScaleValueFromSystem) {
+            return greyScaleValueFromSystem;
+        }
+
+        let sensitivityLevel = lodash.get(this.charManagementRecord, 'sensitivityLevel');
+        let greyScaleValue;
+        switch (sensitivityLevel) {
+            case 'L':
+                greyScaleValue = 50;
+                break;
+            case 'H':
+                greyScaleValue = 200;
+                break;
+            default:
+                greyScaleValue = 100;
+                break;
+        }
+        return greyScaleValue;
     }
     bubblePartNumRelChanged() {
         this.bubbleUpdated(this.currentBubbleId, 0, false);
