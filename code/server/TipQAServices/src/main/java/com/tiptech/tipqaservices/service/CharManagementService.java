@@ -1,4 +1,4 @@
-// LINT_TAG 512BE24F8F8CB3C35241CE65139EA4CCE5574E119AEBF1B403FEC4140F51F4BD
+// LINT_TAG CABD17C03B7967C1E5325A55BA880C94E393D2BF58FA6FBC5FFDDB3A9308488E
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.DeserializationFeature;
@@ -25,6 +25,7 @@ import com.tiptech.tipqadatamodel.domain.IpSetup;
 import com.tiptech.tipqadatamodel.domain.RiCritRequiredTools;
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
 import com.tiptech.tipqadatamodel.domain.RiSetup;
+import com.tiptech.tipqadatamodel.dto.GCharMangMentQueryDTO;
 import com.tiptech.tipqadatamodel.dto.GetIpCriteriaHistAuditTrailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.IpSpecificCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -162,7 +163,7 @@ public class CharManagementService {
         if (max > 0) {
             maxplus = max + 1;
         }
-        List<GCharManagement> charManagementList = charManagementDAO.getCharManagementList(request.getDrawingNo(), request.getDrawingRev(),
+        List<GCharMangMentQueryDTO> charManagementList = charManagementDAO.getCharManagementList(request.getDrawingNo(), request.getDrawingRev(),
                 request.getPartNumber(), request.getrStatus(), request.getBusinessUnit(), maxplus);
 
         if (charManagementList != null && max > 0 && charManagementList.size() > max) {
@@ -591,11 +592,9 @@ public class CharManagementService {
         List<GCharMngmntPartNumRel> partNumRelList = new ArrayList<>();
         for (int partNumPKIndx = 0; partNumPKIndx < selectedPartNumberPkList.size(); partNumPKIndx++) {
             JsonNode partNumPk = selectedPartNumberPkList.get(partNumPKIndx);
-            if (partNumPk.has("pk")) {
-                Long pk = Long.valueOf(String.valueOf(partNumPk.get("pk")));
-                if (charMngmntPartNumRelMap.containsKey(pk)) {
-                    partNumRelList.add(charMngmntPartNumRelMap.get(pk));
-                }
+            long pk = partNumPk.asLong();
+            if (charMngmntPartNumRelMap.containsKey(pk)) {
+                partNumRelList.add(charMngmntPartNumRelMap.get(pk));
             }
         }
         return partNumRelList;
