@@ -257,7 +257,7 @@ class CharManagementController extends ComponentController {
         }
     }
 
-    saveRecord(record, {savePartNumberRelList, partNumberRelList, partNumberListUpdateCallback} = {}) {
+    saveRecord(record, { savePartNumberRelList, partNumberRelList, partNumberListUpdateCallback } = {}) {
         let self = this;
         if (this.validateHeader(record)) {
             record.dateExpires = this.dateToFrmtDate(record.dateExpires);
@@ -291,7 +291,7 @@ class CharManagementController extends ComponentController {
                         }
                     } else {
                         if (data.charManagement) {
-                            if(partNumberRelList && savePartNumberRelList && partNumberListUpdateCallback && data.partNumberRelList) {
+                            if (partNumberRelList && savePartNumberRelList && partNumberListUpdateCallback && data.partNumberRelList) {
                                 partNumberListUpdateCallback(data.partNumberRelList);
                             }
                             if (self.domain.newRecord) {
@@ -315,6 +315,7 @@ class CharManagementController extends ComponentController {
                         }
                         this.domain.updatedBubbleList = [];
                         this.domain.bubbleList = data.bubbles ? data.bubbles : [];
+                        this.convertBubbleAdditionalPropertiesToObj();
                     }
                 });
         }
@@ -374,8 +375,8 @@ class CharManagementController extends ComponentController {
     }
 
     validateHeader(record) {
-        let fields = [ "drawingNo", "drawingRev"];
-        let displayKey = [ "DRAWING_NO", "DRAWING_REV"];
+        let fields = [ "drawingNo", "drawingRev" ];
+        let displayKey = [ "DRAWING_NO", "DRAWING_REV" ];
         for (let i = 0; i < fields.length; i++) {
             if (this.isNullOrEmptyString(record[fields[i]])) {
                 let message = this.getVariMessage("CAN_NOT_BE_BLANK_WARNING");
@@ -430,6 +431,12 @@ class CharManagementController extends ComponentController {
 
     hideLoadPanel() {
         this.dataService.hideLoadPanel();
+    }
+
+    convertBubbleAdditionalPropertiesToObj() {
+        lodash.forEach(this.domain.bubbleList, (bubble) => {
+            bubble.bubbleAdditionalProperties = this.isNullOrEmptyString(bubble.bubbleAdditionalProperties) ? this.getDefaultBubbleAdditionalProperties() : JSON.parse(bubble.bubbleAdditionalProperties);
+        });
     }
 }
 

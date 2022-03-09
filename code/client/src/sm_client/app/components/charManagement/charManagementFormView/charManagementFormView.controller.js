@@ -37,10 +37,13 @@ class CharManagementFormViewController extends CharManagementController {
         this.currentBubbleRecord = {};
         this.charMangementCritListContainer = this.enums.CHAR_MANAGEMENT_CRIT_LIST_CONTAINER;
         this.charMangementCritListGenericName = this.enums.CHAR_MANAGEMENT_CRIT_LIST_GENERIC_NAME;
+        this.partNumPartRevGridContainer = this.enums.PART_NUM_PART_REV_CONTAINER;
+        this.partNumPartRevGridGenericName = this.enums.PART_NUM_PART_REV_GENERIC_NAME;
         this.charMangementCritListConfig = this.getCharManagementCritListGridConfigs(self);
-
+        this.partNumPartRevGridConfig = this.getPartNumPartRevGridConfig();
+        this.partNumPartRevGridData = [];
         let self = this;
-
+        this.gridcanedit = true;
         if (this.domain.fileRef) {
             self.loadFile(self);
         }
@@ -68,9 +71,9 @@ class CharManagementFormViewController extends CharManagementController {
                 self.closeCharDimensionPane();
             }
             self.saveRecord(self.charManagementRecord, {
-                savePartNumberRelList: self.partNumberHeaderInfo.savePartNumberRelList,
-                partNumberRelList: self.partNumberHeaderInfo.partNumberList,
-                partNumberListUpdateCallback: (updatedPartNumbers) => {
+                "savePartNumberRelList":        self.partNumberHeaderInfo.savePartNumberRelList,
+                "partNumberRelList":            self.partNumberHeaderInfo.partNumberList,
+                "partNumberListUpdateCallback": (updatedPartNumbers) => {
                     this.partNumberHeaderInfo.savePartNumberRelList = false;
                     this.partNumberHeaderInfo.partNumberList = updatedPartNumbers;
                 }
@@ -86,13 +89,13 @@ class CharManagementFormViewController extends CharManagementController {
     loadPartNumbersOfHeader() {
         if (!this.objectIsEmpty(this.charManagementRecord) && this.charManagementRecord.gCharManagementPk) {
             let params = {
-                charManagementPk: this.charManagementRecord.gCharManagementPk,
-                businessUnit: this.charManagementRecord.businessUnit,
+                "charManagementPk": this.charManagementRecord.gCharManagementPk,
+                "businessUnit":     this.charManagementRecord.businessUnit,
             };
             this.dataService.getCharManagementPartNumbers(params)
                 .then(result => result.data)
                 .then(data => {
-                    if(data.message) {
+                    if (data.message) {
                         this.showWarningMessage(data.message);
                     } else {
                         this.partNumberHeaderInfo.partNumberList = data.partNumberList;
@@ -116,9 +119,9 @@ class CharManagementFormViewController extends CharManagementController {
     initUi() {
         this.setOriginalSelectedRecord(this.domain.currentSelectedRecord);
         this.partNumberHeaderInfo = {
-            partNumberList: [],
-            savePartNumberRelList: false
-        }
+            "partNumberList":        [],
+            "savePartNumberRelList": false
+        };
         this.charManagementRecord = this.domain.currentSelectedRecord ? this.domain.currentSelectedRecord : {};
         this.charManagementRecord.dateExpires = this.frmtDateToDateWithoutTime(this.charManagementRecord.dateExpires);
         this.initInspectionType();
@@ -508,6 +511,24 @@ class CharManagementFormViewController extends CharManagementController {
         this.loadDescriptionListsData();
     }
 
+    enableStageSelection() {
+        if (this.stage) {
+            this.stage.preventSelection  = false;
+        }
+        if (this.panStage) {
+            this.panStage.preventSelection  = false;
+        }
+    }
+
+    disableStageSelection() {
+        if (this.stage) {
+            this.stage.preventSelection  = true;
+        }
+        if (this.panStage) {
+            this.panStage.preventSelection  = true;
+        }
+    }
+
     prepareEaselCanvas() {
         let self = this;
         let stageCanvas = document.getElementById('demoCanvas');
@@ -550,6 +571,9 @@ class CharManagementFormViewController extends CharManagementController {
         });
 
         bitmap.on('pressup', (event) => {
+            if (this.partNumPartRevModalOpen) {
+                this.hidePartNumPartRevModal();
+            }
             if (this.charDimensionPaneVisible) {
                 this.closeCharDimensionPane();
             }
@@ -1020,20 +1044,20 @@ class CharManagementFormViewController extends CharManagementController {
                 "bindValue":         "drawingRev",
                 "ngChangeEventName": "dataModified",
                 "maxlength":         10,
-            },{
-                "id":                "partNumberGrid",
-                "elementType":       "tipgrid",
-                "displayLabelID":    "ASSOCIATED_PART_NUMBERS",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "dataSourceName":    "partNumberHeaderInfo",
-                "bindValue":         "partNumberList",
-                "isDeleteEnabled": true,
-                "isAddEnabled": true,
-                "addClickEventName": "insertHeaderPartNumber",
+            }, {
+                "id":                   "partNumberGrid",
+                "elementType":          "tipgrid",
+                "displayLabelID":       "ASSOCIATED_PART_NUMBERS",
+                "isVisible":            true,
+                "isReadOnly":           false,
+                "dataSourceName":       "partNumberHeaderInfo",
+                "bindValue":            "partNumberList",
+                "isDeleteEnabled":      true,
+                "isAddEnabled":         true,
+                "addClickEventName":    "insertHeaderPartNumber",
                 "deleteClickEventName": "deleteHeaderPartNumber",
-                gridConfig: this.partNumberHeaderGridConfig,
-                gridContainer: this.partNumberHeaderGridContainer,
+                "gridConfig":           this.partNumberHeaderGridConfig,
+                "gridContainer":        this.partNumberHeaderGridContainer,
             },
             {
                 "id":                "supplier",
@@ -1224,18 +1248,24 @@ class CharManagementFormViewController extends CharManagementController {
     }
 
     deleteHeaderPartNumber() {
-        if(getGridInstance(this.partNumberHeaderGridContainer)) {
+        if (getGridInstance(this.partNumberHeaderGridContainer)) {
             const rows = gridGetSelectedRowsDataAll(this.partNumberHeaderGridContainer);
-            if(rows && rows.length > 0) {
-                const partNumberList = this.partNumberHeaderInfo.partNumberList;
-                const partToDelete = rows[0];
-                const index = partNumberList.findIndex(part => part.gCharMngmntPartNumRelPk == partToDelete.gCharMngmntPartNumRelPk);
-                if(index >= 0 && this.validateHeaderPartNumberCanBeEdited(partToDelete)) {
-                    partNumberList.splice(index, 1);
-                    this.removeIfPreviousHeaderExist("partNumber", true, partToDelete.gCharMngmntPartNumRelPk, true);
-                    this.removeIfPreviousHeaderExist("partRevision", true, partToDelete.gCharMngmntPartNumRelPk, true);
-                    this.headerPartNumberRelationGridUpdated();
-                }
+            if (rows && rows.length > 0) {
+                this.messageDialogBoxService.show(this.getVariMessage("ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD"), this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                    .then(res => {
+                        if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            const partNumberList = this.partNumberHeaderInfo.partNumberList;
+                            const partToDelete = rows[0];
+                            const index = partNumberList.findIndex(part => part.gCharMngmntPartNumRelPk == partToDelete.gCharMngmntPartNumRelPk);
+                            if (index >= 0 && this.validateHeaderPartNumberCanBeEdited(partToDelete)) {
+                                partNumberList.splice(index, 1);
+                                this.removeIfPreviousHeaderExist("partNumber", true, partToDelete.gCharMngmntPartNumRelPk, true);
+                                this.removeIfPreviousHeaderExist("partRevision", true, partToDelete.gCharMngmntPartNumRelPk, true);
+                                this.removePartNumberFromDeselectListOfBubbles(partToDelete);
+                                this.headerPartNumberRelationGridUpdated();
+                            }
+                        }
+                    });
             } else {
                 this.showWarningMessage("SELECT_A_RECORD");
             }
@@ -1250,11 +1280,9 @@ class CharManagementFormViewController extends CharManagementController {
     }
 
     validateHeaderPartNumbersAndAdd(partNumbers) {
-        const commonParts = lodash.intersection(
-            this.partNumberHeaderInfo.partNumberList.map(r=>r.partNumber),
-            partNumbers.map(r => r.partNumber)
-        );
-        if(commonParts.length > 0) {
+        const commonParts = lodash.intersection(this.partNumberHeaderInfo.partNumberList.map(r=>r.partNumber),
+            partNumbers.map(r => r.partNumber));
+        if (commonParts.length > 0) {
             this.showWarningMessage("DUPLICATE_PART_NUMBER_REL_EXIST");
             return [];
         }
@@ -1263,14 +1291,14 @@ class CharManagementFormViewController extends CharManagementController {
         return newIds;
     }
 
-    addPartNumberToHeader({partNumber, partRevision}) {
+    addPartNumberToHeader({ partNumber, partRevision }) {
         const id = this.getNegativeIndex();
         this.partNumberHeaderInfo.partNumberList.push({
             partNumber,
             partRevision,
-            gCharManagementPk: this.charManagementRecord.gCharManagementPk,
-            businessUnit: this.charManagementRecord.businessUnit,
-            gCharMngmntPartNumRelPk: id
+            "gCharManagementPk":       this.charManagementRecord.gCharManagementPk,
+            "businessUnit":            this.charManagementRecord.businessUnit,
+            "gCharMngmntPartNumRelPk": id
         });
         return id;
     }
@@ -1430,7 +1458,7 @@ class CharManagementFormViewController extends CharManagementController {
                         if (data.bubblesList && data.bubblesList.length > 0) {
                             self.domain.bubbleList = data.bubblesList;
                             self.drawBubbles();
-                            this.convertbubbleAdditionalPropertiesToObj();
+                            this.convertBubbleAdditionalPropertiesToObj();
                         }
                         this.hideLoadPanel();
                     }
@@ -1578,14 +1606,15 @@ class CharManagementFormViewController extends CharManagementController {
             "circleX": this.detectionParams.circleX
         };
         let bubble = {
-            "gCharManagementPk": this.domain.currentSelectedRecord.gCharManagementPk,
-            "bubbleNo":          this.newBubbleNo,
-            "bubbleLocation":    JSON.stringify(bubbleLocation),
-            "bubbleState":       "N",
-            "bubbleText":        text,
-            "businessUnit":      this.userData.businessUnit,
-            "rStatus":           "A",
-            "pageNo":            this.currentPage
+            "gCharManagementPk":          this.domain.currentSelectedRecord.gCharManagementPk,
+            "bubbleNo":                   this.newBubbleNo,
+            "bubbleLocation":             JSON.stringify(bubbleLocation),
+            "bubbleState":                "N",
+            "bubbleText":                 text,
+            "businessUnit":               this.userData.businessUnit,
+            "rStatus":                    "A",
+            "pageNo":                     this.currentPage,
+            "bubbleAdditionalProperties": this.getDefaultBubbleAdditionalProperties()
         };
         this.initCharDimProperties(text, bubble);
         this.domain.bubbleList.push(bubble);
@@ -2108,11 +2137,11 @@ class CharManagementFormViewController extends CharManagementController {
 
     mapToHeaderOkClicked() {
         let bubble = this.getBubble(this.currentBubbleId, this.domain.bubbleList);
-        let headerValue = bubble ? bubble.bubbleText.replaceAll("\n", ""): null;
-        if(this.headerToMap && bubble && headerValue) {
-            if(this.headerToMap == 'partNumber') {
-                const ids = this.validateHeaderPartNumbersAndAdd([{partNumber: headerValue}]);
-                if(ids.length) {
+        let headerValue = bubble ? bubble.bubbleText.replaceAll("\n", "") : null;
+        if (this.headerToMap && bubble && headerValue) {
+            if (this.headerToMap == 'partNumber') {
+                const ids = this.validateHeaderPartNumbersAndAdd([ { "partNumber": headerValue } ]);
+                if (ids.length) {
                     this.mapBubbleToHeaderAndLink(ids[0]);
                 }
             } else if (this.headerToMap == 'partRevision') {
@@ -2139,13 +2168,13 @@ class CharManagementFormViewController extends CharManagementController {
             if (this.headerToMap == "siteCode") {
                 this.charManagementRecord.siteCodeList.push(headerValue);
             }
-            if(!this.isPartRelatedHeader(this.headerToMap)) {
+            if (!this.isPartRelatedHeader(this.headerToMap)) {
                 this.charManagementRecord[this.headerToMap] = headerValue;
                 this.mappedHeaderList.push({
-                    "headerField": this.headerToMap,
-                    "headerValue": headerValue,
-                    "bubbleNo":    self.currentBubbleId,
-                    mappedFieldRelPk: mappedFieldRelPk,
+                    "headerField":      this.headerToMap,
+                    "headerValue":      headerValue,
+                    "bubbleNo":         self.currentBubbleId,
+                    "mappedFieldRelPk": mappedFieldRelPk,
                 });
             }
             bubble.bubbleType = "H";
@@ -2201,16 +2230,16 @@ class CharManagementFormViewController extends CharManagementController {
     }
 
     getBubbleAssociatedWithHeaderField(mappedField, mappedFieldRelPk) {
-        return this.domain.bubbleElements
-            .find(bubble => bubble.rStatus == "A" && bubble.mappedField == mappedField && mappedFieldRelPk == mappedFieldRelPk)
+        return this.domain.bubbleList
+            .find(bubble => bubble.rStatus == "A" && bubble.mappedField == mappedField && bubble.mappedFieldRelPk == mappedFieldRelPk);
     }
 
     isPartRelatedHeader(headerField) {
-        return headerField == "partNumber" || headerField == "partRevision"
+        return headerField == "partNumber" || headerField == "partRevision";
     }
 
     removeIfPreviousHeaderExist(headerField, keepText, mappedFieldRelPk, warn) {
-        const partAssociatedHeader = this.isPartRelatedHeader(headerField)
+        const partAssociatedHeader = this.isPartRelatedHeader(headerField);
         let bubble = partAssociatedHeader
             ? this.getBubbleAssociatedWithHeaderField(headerField, mappedFieldRelPk)
             : this.domain.bubbleList.find(b => b.mappedField == headerField && b.rStatus == 'A');
@@ -2219,7 +2248,7 @@ class CharManagementFormViewController extends CharManagementController {
             bubble.mappedField = null;
             this.bubbleUpdated(bubble.bubbleNo, 0, false);
             let element = this.getBubbleElement(bubble.bubbleNo);
-            if(!partAssociatedHeader) {
+            if (!partAssociatedHeader) {
                 if (!keepText) {
                     this.charManagementRecord[headerField] = null;
                 }
@@ -2228,7 +2257,7 @@ class CharManagementFormViewController extends CharManagementController {
                     this.mappedHeaderList.splice(index, 1);
                 }
             }
-            if(warn) {
+            if (warn) {
                 let message = this.getVariMessage("BUBBLE_UNLINKED_DUE_TO_MANUAL_EDIT").replace("%1%", bubble.bubbleNo);
                 this.showWarningMessage(message);
             }
@@ -2282,7 +2311,7 @@ class CharManagementFormViewController extends CharManagementController {
                 if (data.bubbles && data.bubbles.length > 0) {
                     self.clearBubbles(false);
                     self.domain.bubbleList = data.bubbles;
-                    this.convertbubbleAdditionalPropertiesToObj();
+                    this.convertBubbleAdditionalPropertiesToObj();
                     self.drawBubbles();
                 }
             });
@@ -3448,13 +3477,13 @@ class CharManagementFormViewController extends CharManagementController {
             };
         } else {
             if (goingToBubbleState === "A") {
-                let selectDeseletPN = new set(this.currentBubbleRecord.bubbleAdditionalProperties.deselectedPartNumberPkList);
-                this.currentBubbleRecord.bubbleAdditionalProperties.selectedPartNumberPkList = getSelectDeselectPN(selectDeseletPN);
-                additionalProperties.deselectedPartNumberPkList = [];
+                let selectDeSelectPN = new Set(this.currentBubbleRecord.bubbleAdditionalProperties.deselectedPartNumberPkList);
+                this.currentBubbleRecord.bubbleAdditionalProperties.selectedPartNumberPkList = this.getSelectDeselectPN(selectDeSelectPN);
+                this.currentBubbleRecord.bubbleAdditionalProperties.deselectedPartNumberPkList = [];
             } else {
-                let selectDeseletPN = new set(this.currentBubbleRecord.bubbleAdditionalProperties.selectedPartNumberPkList);
-                this.currentBubbleRecord.bubbleAdditionalProperties.deselectedPartNumberPkList = getSelectDeselectPN(selectDeseletPN);
-                additionalProperties.selectedPartNumberPkList = [];
+                let selectDeSelectPN = new Set(this.currentBubbleRecord.bubbleAdditionalProperties.selectedPartNumberPkList);
+                this.currentBubbleRecord.bubbleAdditionalProperties.deselectedPartNumberPkList = this.getSelectDeselectPN(selectDeSelectPN);
+                this.currentBubbleRecord.bubbleAdditionalProperties.selectedPartNumberPkList = [];
             }
         }
     }
@@ -3462,45 +3491,100 @@ class CharManagementFormViewController extends CharManagementController {
     getSelectDeselectPN(selectDeselectPnList) {
         let PNList = [];
         lodash.forEach(this.partNumberHeaderInfo.partNumberList, (headerPN) => {
-            if (!selectDeselectPnList.has(headerPN.pk)) {
-                PNList.push(headerPN.pk);
+            if (!selectDeselectPnList.has(headerPN.gCharMngmntPartNumRelPk)) {
+                PNList.push(headerPN.gCharMngmntPartNumRelPk);
             }
         });
         return PNList;
     }
 
-    convertbubbleAdditionalPropertiesToObj() {
-        lodash.forEach(this.domain.bubbleList, (bubble) => {
-            bubble.bubbleAdditionalProperties = JSON.parse(bubble.bubbleAdditionalProperties);
-        });
+    getDefaultBubbleAdditionalProperties() {
+        return {
+            "selectedPartNumberPkList":   [],
+            "deselectedPartNumberPkList": []
+        };
     }
-    getPartNumberRelationGridConfig() {
+    getPartNumPartRevGridConfig() {
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.loginIdProgramCodeAccessService.getHistoryGridColumns(this.vari[0]);
-        gridConfig.height = 350;
-        gridConfig.stateStoring = initGridStateStoring(self, self.programCodetHistoryGridContainer, self.programCodetHistoryGridGenericName);
-        gridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(e,
-                self,
-                self.programCodetHistoryGridContainer,
-                self.programCodetHistoryGenericName,
-                self.gridConfigList,
-                self.vari[0]);
+        gridConfig.columns = self.charManagementFormViewService.getParNumPartRevGridColumns(self.vari[0]);
+        gridConfig.export = { "enabled": false };
+        gridConfig.columnChooser = {
+            "visible": false,
+            "enabled": false,
         };
+        gridConfig.groupPanel = {
+            "visible": false
+        };
+        gridConfig.editing = {
+            "mode":          'cell',
+            "allowUpdating": true
+        };
+        delete gridConfig.height;
+        const superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            superOnContentReady(e);
+            let selectedKeys = e.component.getSelectedRowKeys();
+            if (selectedKeys.length == 0 && lodash.size(self.partNumPartRevGridData) > 0) {
+                e.component.selectRows(self.partNumPartRevGridData[0]);
+            }
+        };
+        gridConfig.onEditorPreparing = ( e ) => {
+            $log.info( 'onEditorPreparing', e );
+            if ( e.parentType === "dataRow" && e.dataField == "isPNSelected" ) {
+                e.editorOptions.onValueChanged = function ( args ) {
+                    $log.info( 'onValueChanged', args );
+                    e.row.data.isPNSelected = args.value;
+                    let index = self.partNumPartRevGridData.indexOf(e.row.data);
+                    e.component.selectRowsByIndexes(index);
+                    if (args.value) {
+                        lodash.remove(self.currentBubbleRecord.bubbleAdditionalProperties.deselectedPartNumberPkList,
+                            function(obj) {
+                                return obj === self.partNumPartRevGridData[index].gCharMngmntPartNumRelPk;
+                            });
+                        self.currentBubbleRecord.bubbleAdditionalProperties.selectedPartNumberPkList.push(self.partNumPartRevGridData[index].gCharMngmntPartNumRelPk);
+                    } else {
+                        lodash.remove(self.currentBubbleRecord.bubbleAdditionalProperties.selectedPartNumberPkList,
+                            function(obj) {
+                                return obj === self.partNumPartRevGridData[index].gCharMngmntPartNumRelPk;
+                            });
+                        self.currentBubbleRecord.bubbleAdditionalProperties.deselectedPartNumberPkList.push(self.partNumPartRevGridData[index].gCharMngmntPartNumRelPk);
+                    }
+                };
+            }
+        };
+        gridConfig.onCellClick = (e) => {
+            let index = self.partNumPartRevGridData.indexOf(e.data);
+            e.component.selectRowsByIndexes(index);
+        };
+
         return gridConfig;
     }
 
-    openPartNumberRelationGrid() {
-        this.partNumberRelationGridConfig = this.getPartNumberRelationGridConfig();
+    openPartNumPartRevGrid() {
+        this.partNumPartRevGridData = [];
+        let selectDeSelectPN = new Set(this.currentBubbleRecord.bubbleAdditionalProperties.selectedPartNumberPkList);
+        lodash.forEach(this.partNumberHeaderInfo.partNumberList, (headerPN) => {
+            let data = {};
+            if (selectDeSelectPN.has(headerPN.gCharMngmntPartNumRelPk)) {
+                data.isPNSelected = true;
+            } else {
+                data.isPNSelected = false;
+            }
+            data.partNumPartRev = headerPN.partNumber + "/" + headerPN.partRevision;
+            data.gCharMngmntPartNumRelPk = headerPN.gCharMngmntPartNumRelPk;
+            this.partNumPartRevGridData.push(data);
+        });
+        angular.element("#partNumPartRevGridModal").modal('show');
+        this.partNumPartRevModalOpen = true;
     }
-     headerPartNumberRelationGridUpdated() {
+    headerPartNumberRelationGridUpdated() {
         this.partNumberHeaderInfo.savePartNumberRelList = true;
         this.dataModified();
     }
 
     validateHeaderPartNumberCanBeEdited(partNumberRow) {
-        if(this.isThePartNumberAssociatedToAcceptedBubbles(partNumberRow)) {
+        if (this.isThePartNumberAssociatedToAcceptedBubbles(partNumberRow)) {
             this.showWarningMessage("CANNOT_EDIT_PART_NUMBER_ASSOCIATED_TO_BUBBLE");
             return false;
         }
@@ -3510,60 +3594,57 @@ class CharManagementFormViewController extends CharManagementController {
     getPartNumberHeaderGridConfig() {
         const gridConfig = new GridController().getGridDefaultConfig();
         gridConfig.columns = this.charManagementFormViewService.getPartNumberGridColumns(this.vari[0]);
-        gridConfig.export = {enabled: false};
+        gridConfig.export = { "enabled": false };
         gridConfig.columnChooser = {
-            visible : false,
-           enabled : false,
+            "visible": false,
+            "enabled": false,
         };
         gridConfig.groupPanel = {
-            visible: false
+            "visible": false
         };
         gridConfig.editing = {
-            mode: "cell",
+            "mode": "cell",
         };
         gridConfig.bindingOptions = {
-            "dataSource": 'vm.results',
+            "dataSource":            'vm.results',
             'editing.allowUpdating': 'vm.gridcanedit',
         };
         delete gridConfig.height;
         const superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            superOnContentReady();
+            superOnContentReady(e);
             let selectedKeys = e.component.getSelectedRowKeys();
             if (selectedKeys.length == 0 && this.partNumberHeaderInfo.partNumberList.length > 0) {
                 e.component.selectRows(this.partNumberHeaderInfo.partNumberList[0]);
             }
-        }
+        };
         gridConfig.onCellDblClick = (e) => {
-            if((e.dataField == "partNumber" || e.dataField == "partRevision") 
-                && e.parentType === "dataRow" 
+            if ((e.column.dataField == "partNumber" || e.column.dataField == "partRevision")
+                && e.rowType === "data"
                 && this.isThePartNumberAssociatedToAcceptedBubbles(e.row.data)) {
                 this.showWarningMessage("CANNOT_EDIT_PART_NUMBER_ASSOCIATED_TO_BUBBLE");
             }
-        }
+        };
         gridConfig.onEditorPreparing = (e) => {
             if ((e.dataField == "partNumber" || e.dataField == "partRevision") && e.parentType === "dataRow") {
-                if(this.validateHeaderPartNumberCanBeEdited(e.row.data)) {
+                if (!this.isThePartNumberAssociatedToAcceptedBubbles(e.row.data)) {
                     e.editorOptions.onValueChanged = (args) => {
                         const previousValue = args.previousValue;
                         const newValue = lodash.toUpper(args.value);
-                        if(previousValue != newValue) {
-                            const associatedBubbles = this.getBubblesThatAreAssociatedToPartNumber(e.row.data);
-                            if(associatedBubbles && associatedBubbles.length) {
-                                // clear deselect options
-                            }
+                        if (previousValue != newValue) {
+                            this.removePartNumberFromDeselectListOfBubbles(e.row.data);
                             this.updatePartDetailsInGridRow(e, newValue);
                         }
-                    }
+                    };
                     e.editorOptions.onFocusOut = () => {
-                        console.log("FocusedOut",e.row.data.partNumber);
-                    }
+                        this.disableStageSelection();
+                    };
                     e.editorOptions.onFocusIn = () => {
-                        console.log("FocusedIn",e.row.data.partNumber);
+                        this.enableStageSelection();
                         e.component.selectRows(e.row.data);
-                    }
+                    };
                 } else {
-                    e.cancel = true;
+                    e.editorOptions.readOnly = true;
                 }
             }
         };
@@ -3573,13 +3654,13 @@ class CharManagementFormViewController extends CharManagementController {
     getPartNumberHeaderToMapGridConfig() {
         const gridConfig = new GridController().getGridDefaultConfig();
         gridConfig.columns = this.charManagementFormViewService.getPartNumberHeaderToMapGridColumns(this.vari[0]);
-        gridConfig.export = {enabled: false};
+        gridConfig.export = { "enabled": false };
         gridConfig.columnChooser = {
-            visible : false,
-            enabled : false,
+            "visible": false,
+            "enabled": false,
         };
         gridConfig.groupPanel = {
-            visible: false
+            "visible": false
         };
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results',
@@ -3587,17 +3668,17 @@ class CharManagementFormViewController extends CharManagementController {
         gridConfig.height = 300;
         const superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            superOnContentReady();
+            superOnContentReady(e);
             let selectedKeys = e.component.getSelectedRowKeys();
             if (selectedKeys.length == 0 && this.partNumberHeaderInfo.partNumberList.length > 0) {
                 e.component.selectRows(this.partNumberHeaderInfo.partNumberList[0]);
             }
-        }
+        };
         gridConfig.onCellDblClick = (e) => {
-            if(e.parentType === "dataRow") {
+            if (e.parentType === "dataRow") {
                 this.mapToSelectedHeaderPartNumber();
             }
-        }
+        };
         return gridConfig;
     }
 
@@ -3608,20 +3689,21 @@ class CharManagementFormViewController extends CharManagementController {
     mapToSelectedHeaderPartNumber() {
         const rows = gridGetSelectedRowsDataAll(this.partNumberHeaderGridContainer);
         let bubble = this.getBubble(this.currentBubbleId, this.domain.bubbleList);
-        let headerValue = bubble ? bubble.bubbleText.replaceAll("\n", ""): null;
-        if(rows && rows.length > 0 && bubble && headerValue) {
+        let headerValue = bubble ? bubble.bubbleText.replaceAll("\n", "") : null;
+        if (rows && rows.length > 0 && bubble && headerValue) {
             // validate accepted bubbles
             const row = rows[0];
             row.partRevision = headerValue;
             this.headerPartNumberRelationGridUpdated();
+            $('#partNumberListForMappingModal').modal('hide');
             this.mapBubbleToHeaderAndLink(row.gCharMngmntPartNumRelPk);
         }
     }
 
     updatePartDetailsInGridRow(e, newValue) {
         const field = e.dataField;
-        if(field == "partNumber" && this.partNumberHeaderInfo.partNumberList
-                .find(r => r.partNumber == newValue && r.gCharMngmntPartNumRelPk == e.row.data.gCharMngmntPartNumRelPk)) {
+        if (field == "partNumber" && this.partNumberHeaderInfo.partNumberList
+            .find(r => r.partNumber == newValue && r.gCharMngmntPartNumRelPk == e.row.data.gCharMngmntPartNumRelPk)) {
             this.showWarningMessage("DUPLICATE_PART_NUMBER_REL_EXIST");
         } else {
             e.setValue(newValue);
@@ -3631,39 +3713,28 @@ class CharManagementFormViewController extends CharManagementController {
     }
 
     isThePartNumberAssociatedToAcceptedBubbles(partNumberRow) {
-        return partNumberRow.partNumber.startsWith("B");
+        return this.domain.bubbleList.find(bubble => bubble.rStatus == 'A' &&
+            bubble.bubbleState == 'A' &&
+            lodash
+                .get(bubble, "bubbleAdditionalProperties.selectedPartNumberPkList", [])
+                .includes(partNumberRow.gCharMngmntPartNumRelPk));
     }
 
-    getBubblesThatAreAssociatedToPartNumber(partNumberRow) {
-        return partNumberRow.partNumber.startsWith("C") ? []: [{}];
+    removePartNumberFromDeselectListOfBubbles(partNumberRow) {
+        this.domain.bubbleList.filter(bubble => bubble.rStatus == 'A' &&
+                bubble.bubbleState == 'N' &&
+                lodash
+                    .get(bubble, "bubbleAdditionalProperties.deselectedPartNumberPkList", [])
+                    .includes(partNumberRow.gCharMngmntPartNumRelPk))
+            .forEach(bubble => {
+                lodash.remove(lodash.get(bubble, "bubbleAdditionalProperties.deselectedPartNumberPkList", []),
+                    a => a == partNumberRow.gCharMngmntPartNumRelPk);
+                this.bubbleUpdated(bubble.id);
+            });
     }
-
-    getPartNumberMappedHeaderBubbles(partNumberRow) {
-        return partNumberRow.partNumber.startsWith("B") ? []: [{}];
-    }
-
-    showResetRevertModal() {
-        angular.element("#resetRevertModal").modal("show");
-    }
-
-    resetBubbles() {
-        this.removeBubbles(this.bubbleElements);
-        this.dataModified();
-    }
-
-    revertBubbles() {
-        this.domain.bubbleList.forEach(bubble => {
-            if (bubble.bubbleState == 'A') {
-                bubble.bubbleState = 'N';
-                let bubbleElement = this.getBubbleElement(bubble.bubbleNo);
-                if (bubbleElement) {
-                    this.colorCircle(bubbleElement.circle, this.activeBubbleColor);
-                    this.bubbleUpdated(bubble.bubbleNo, 0, false);
-                }
-            }
-        });
-        this.dataModified();
-        this.stage.update();
+    hidePartNumPartRevModal() {
+        this.partNumPartRevModalOpen = false;
+        $('#partNumPartRevGridModal').modal('hide');
     }
     
 }
