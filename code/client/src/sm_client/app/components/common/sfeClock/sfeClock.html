@@ -58,7 +58,7 @@
                             <button type="button" class="btn btn-sm btn-default btn-primary" ng-disabled="vm.sfeMultiClockScreenViewOnly" ng-click="vm.sfeClockMultiOn()">{{vm.vari[0].CLOCK_ON}}</button>
                             <button type="button" ng-disabled="vm.sfeClockGridData.length < 1 || vm.sfeMultiClockScreenViewOnly" class="btn btn-sm btn-default btn-primary" ng-click="vm.sfeClockMultiOff()">{{vm.vari[0].CLOCK_OFF}}</button>
                             <button type="button" class="btn btn-sm btn-default btn-primary" ng-click="vm.sfeClockMultiCancel()">{{vm.vari[0].CANCEL}}</button>
-                            <button type="button" ng-disabled="!vm.loginid || (vm.loginAuthenticated != vm.loginid && !vm.canClockOffAnyUser) || vm.sfeMultiClockScreenViewOnly" class="btn btn-sm btn-default btn-primary" ng-click="vm.sfeClockMultiOK()">{{vm.vari[0].OK}}</button>
+                            <button type="button" ng-disabled="!vm.loginid || (vm.loginAuthenticated != vm.loginid && !vm.canClockOffAnyUser) || vm.multiClockOkButtonDisable() || vm.sfeMultiClockScreenViewOnly" class="btn btn-sm btn-default btn-primary" ng-click="vm.sfeClockMultiOK()">{{vm.vari[0].OK}}</button>
                         </div>
                     </div>
                     <div ng-if="vm.isForExternalDataSend" class="col-md-3">
