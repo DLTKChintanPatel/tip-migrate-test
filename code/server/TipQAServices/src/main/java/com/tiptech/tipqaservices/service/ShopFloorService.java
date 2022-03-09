@@ -1,4 +1,4 @@
-// LINT_TAG B4728A75738EEF961ED2CD97DE58E185C51F6A06F792F2E4B3A5498AF40769E5
+// LINT_TAG C03A3080666C8BCCEC2E21FBFB358B1F7861679D3BA8D15DC44C8689C237AE10
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -625,7 +625,7 @@ public class ShopFloorService {
             res = shopFloorDAO.getWorkOrderListForDashboardQuery(userInfo.getLoginId(), buList, customer, maxplus, req);
             stepSnSet = res.stream().map(item -> item.getStepSn()).collect(Collectors.toSet());
         } else {
-            QueryOptionsDTO qOptions = queryService.processQuery( req.getQueryType(), req.getConditions() );
+        QueryOptionsDTO qOptions = queryService.processQuery( req.getQueryType(), req.getConditions() );
             res = shopFloorDAO.getWorkOrderList( userInfo.getLoginId(), buList, customer, qOptions, req.getrStatus(), maxplus );
         }
 
@@ -2239,16 +2239,19 @@ public class ShopFloorService {
                 SfeClock newSfeClock = sfeClockDAO.getClockState(session, sfeClock.getLoginid(), sfeClock.getBusinessUnit(), sfeClock.getWorkOrder(), sfeClock.getOperationCode(), sfeClock.getStepOrder(), sfeClock.getStepOrderSub());
                 session.detach(newSfeClock);
                 if ( "O".equals(newSfeClock.getTransactType()) ) {
-                    response.setMessage( "ALREADY_CLOCKED_ON" );
+                    response.setMessage( "ALREADY_CLOCKED_OFF" );
                     return response;
                 }
 
-                String externalApiError = saveInExternalClock(newSfeClock);
-                if (StringHelper.isNullorEmpty(externalApiError)) {
+                if (newSfeClock != null) {
                     newSfeClock.setSfeClockPk(0);
                     newSfeClock.setClockSn(0);
                     newSfeClock.setTransactType("O");
                     newSfeClock.setClockInOutTime(dateUtils.getCurrentUTCDate());
+                }
+
+                String externalApiError = saveInExternalClock(newSfeClock);
+                if (StringHelper.isNullorEmpty(externalApiError)) {
                     sfeClockDAO.saveSfeClockRecord(newSfeClock);
                 } else {
                     response.setMessage( externalApiError );
@@ -2684,7 +2687,7 @@ public class ShopFloorService {
 
                     if (!isNull(nextOpStep)) {
                         writeEmailRecordsForSfeOpSteps(nextOpStep, true, null, session);
-                    }
+                }
                 }
             } else {
                 if(!"S".equals(assignStep.getOperationStatus())) {
@@ -3055,17 +3058,17 @@ public class ShopFloorService {
                     startingSerial = request.getWorkOrder() + "-" + serialNumberRangeService.getWoFirstSn(gItemMasterExt.getWoSnSuffPattern());
                 }
             } else {
-                serialPattern = gItemMaster.getPatternNumber();
-                if (!isNullorEmpty(gItemMaster.getLastSerialNumberUsed())) {
-                    startingSerial = gItemMaster.getLastSerialNumberUsed();
-                    removeStarting = true;
-                } else if (!isNullorEmpty(gItemMaster.getStartingSerialNumber())) {
-                    startingSerial = gItemMaster.getStartingSerialNumber();
-                }
-                if (isNullorEmpty(serialPattern) || isNullorEmpty(startingSerial)) {
-                    result.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                }
+            serialPattern = gItemMaster.getPatternNumber();
+            if (!isNullorEmpty(gItemMaster.getLastSerialNumberUsed())) {
+                startingSerial = gItemMaster.getLastSerialNumberUsed();
+                removeStarting = true;
+            } else if (!isNullorEmpty(gItemMaster.getStartingSerialNumber())) {
+                startingSerial = gItemMaster.getStartingSerialNumber();
             }
+            if (isNullorEmpty(serialPattern) || isNullorEmpty(startingSerial)) {
+                result.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            }
+        }
         }
 
         if (result.getMessageType() == EnumTypes.MESSAGE_TYPE.ERROR) {
@@ -3150,7 +3153,7 @@ public class ShopFloorService {
 
         if (removeStarting) {
             rangeDTO.setQuantity(request.getLotQuantity().intValue() + 1);
-        }  else {
+        } else {
             rangeDTO.setQuantity(request.getLotQuantity().intValue());
         }
 
@@ -4017,7 +4020,7 @@ public class ShopFloorService {
                     } else if ("C".equals(request.getWorkOrderOperationStep().getOperationStatus()) && hasNextWoOpStep) {
                         PropertyHelper.copyProperties(request.getNextWoOperationStep(), opStep);
                         writeEmailRecordsForSfeOpSteps(opStep, true, null);
-                    }
+            }
                 }
             }
 //            if( ((operation.getOperationCode()).equals(request.getCurrentWoOperationStep().getOperationCode()))
@@ -4039,7 +4042,7 @@ public class ShopFloorService {
                 } else if ("F".equals(operation.getFromHost())
                         && !hasIncompleteNonHostOperationForSameStepOrderAsOfReq) {
                     processPerviouslySuppressedStepsToPerformMrbUpload(request, operationListSegment);
-                }
+            }
             }
 //            if(operation.getStepOrder() == request.getCurrentWoOperationStep().getStepOrder() && !operation.getOperationStatus().equals("C")) {
 //                performMrbUpload = false;
@@ -5159,23 +5162,23 @@ public class ShopFloorService {
                    JsonNode assetInputType = attributesJson.get("assetInputType");
                    EnumTypes.RECORD_ASSET_INPUT_TYPE recAssetInputType = EnumTypes.RECORD_ASSET_INPUT_TYPE.from(assetInputType.toString());
                    if(!recAssetInputType.equals(EnumTypes.RECORD_ASSET_INPUT_TYPE.UNDEFINED)) {
-                       JsonNode recordAssetGroupGrid = attributesJson.get("recordAssetGroupsGrid");
-                       List<GUiAssetSpecData> assetSpecDataList = new ArrayList<>();
+                   JsonNode recordAssetGroupGrid = attributesJson.get("recordAssetGroupsGrid");
+                   List<GUiAssetSpecData> assetSpecDataList = new ArrayList<>();
                        for (int i = 0; i < recordAssetGroupGrid.size(); i++) {
-                           JsonNode gridRow = recordAssetGroupGrid.get(i);
-                           GUiAssetSpecData assetSpecData = new GUiAssetSpecData();
+                       JsonNode gridRow = recordAssetGroupGrid.get(i);
+                       GUiAssetSpecData assetSpecData = new GUiAssetSpecData();
                            assetSpecData.setGroupNo(gridRow.get("groupNo") != null ? gridRow.get("groupNo").asLong() : 0L);
-                           assetSpecData.setRowId(gridRow.get("rowId") != null ? gridRow.get("rowId").asLong() : 0L);
-                           assetSpecData.setGroupName(gridRow.get("groupName") != null ? gridRow.get("groupName").asText() : "");
-                           assetSpecData.setAssetValue(gridRow.get("assetValue") != null ? gridRow.get("assetValue").asText() : null);
-                           assetSpecData.setIsRequired(gridRow.get("isRequired") != null ? gridRow.get("isRequired").asText() : "F");
-                           assetSpecData.setGUiElementsId(element.getElementId());
-                           assetSpecData.setScreenName("specificInstructions");
-                           assetSpecDataList.add(assetSpecData);
-                       }
-                       elementSpec.setRecordAssetGroupsGrid(assetSpecDataList);
+                       assetSpecData.setRowId(gridRow.get("rowId") != null ? gridRow.get("rowId").asLong() : 0L);
+                       assetSpecData.setGroupName(gridRow.get("groupName") != null ? gridRow.get("groupName").asText() : "");
+                       assetSpecData.setAssetValue(gridRow.get("assetValue") != null ? gridRow.get("assetValue").asText() : null);
+                       assetSpecData.setIsRequired(gridRow.get("isRequired") != null ? gridRow.get("isRequired").asText() : "F");
+                       assetSpecData.setGUiElementsId(element.getElementId());
+                       assetSpecData.setScreenName("specificInstructions");
+                       assetSpecDataList.add(assetSpecData);
                    }
+                   elementSpec.setRecordAssetGroupsGrid(assetSpecDataList);
                }
+           }
            }
            elementSpecData.add(elementSpec);
        }
@@ -7568,21 +7571,21 @@ public class ShopFloorService {
             GWorkOrderOperationSteps immediateOperationStepFromHost =
                     getImmediateOperationStepFromHost(clockIn.getWorkOrder(), clockIn.getStepOrder(), clockIn.getStepOrderSub(), clockIn.getBusinessUnit());
             if (!isNull(immediateOperationStepFromHost)) {
-                ExternalClockData alreadyClockedIn = sfeClockDAO.getExternalClockedInData(clockIn.getLoginid(), clockIn.getBusinessUnit(),
+            ExternalClockData alreadyClockedIn = sfeClockDAO.getExternalClockedInData(clockIn.getLoginid(), clockIn.getBusinessUnit(),
                         clockIn.getWorkOrder(), clockIn.getStepOrder(), immediateOperationStepFromHost.getStepOrderSub(), clockIn.getTimeChargeType());
 
-                if (isNull(alreadyClockedIn)) {
-                    String timeZoneId = businessUnitDAO.getBuTimeZone(businessUnitObj);
-                    clockIn.setClockedOut("F");
-                    clockIn.setEventOffline("F");
-                    clockIn.setBuTimeZone(timeZoneId);
-                    clockIn.setClockInOutTime(dateUtils.getCurrentUTCDate());
-                    clockIn.setRStatus("A");
+            if (isNull(alreadyClockedIn)) {
+                String timeZoneId = businessUnitDAO.getBuTimeZone(businessUnitObj);
+                clockIn.setClockedOut("F");
+                clockIn.setEventOffline("F");
+                clockIn.setBuTimeZone(timeZoneId);
+                clockIn.setClockInOutTime(dateUtils.getCurrentUTCDate());
+                clockIn.setRStatus("A");
                     clockIn.setWorkCenter(immediateOperationStepFromHost.getWorkCenter());
                     clockIn.setStepOrderSub(immediateOperationStepFromHost.getStepOrderSub());
-                    sfeClockDAO.saveOrUpdate(clockIn);
-                    current.add(clockIn.getExternalClockDataPk());
-                }
+                sfeClockDAO.saveOrUpdate(clockIn);
+                current.add(clockIn.getExternalClockDataPk());
+            }
             }
         } else {
             for (ExternalClockData data : request.getExternalClockDataList()) {
@@ -7677,7 +7680,7 @@ public class ShopFloorService {
                     ArrayNode errorDetail = (ArrayNode) responseJson.get("errorDetail");
                     String errorMessage = "";
                     if (errorDetail != null) {
-                        logger.debug("7377 - Preparing to display the error message for Clock in action. "+response.toString() );
+                        logger.debug(String.format("7680 - Preparing to display the error message for Clock in action. " + response.toString()));
                         //Display error message only for current clock on/in
                         if(current.contains(data.getExternalClockDataPk())) {
                             for (JsonNode error : errorDetail) {
@@ -7721,15 +7724,15 @@ public class ShopFloorService {
                             while ((responseLine = bufferedReader.readLine()) != null) {
                                 response.append(responseLine.trim());
                             }
-                            logger.trace(String.format("7417 - The external clock data API response is : %s for the request : %s ",response.toString(), payloadJsonString));
+                            logger.trace(String.format("7724 - The external clock data API response is : %s for the request : %s ", response.toString(), payloadJsonString));
                             JsonNode responseJson = JsonHelper.stringToJSON(response.toString());
                             ArrayNode errorDetail = (ArrayNode) responseJson.get("errorDetail");
                             //If there is any error then display it to the user but mark the record as inactive
                             logger.debug("Marking the errored record as inactive");
                             if (errorDetail != null) {
                                 //Display error message only for current clock on/in
-                                logger.debug(String.format("7422 - Preparing to display the error message for Clock in/out action. " +
-                                        "Response is : %s for the request : %s ",response.toString(), payloadJsonString));
+                                logger.debug(String.format("7732 - Preparing to display the error message for Clock in/out action. " +
+                                        "Response is : %s for the request : %s ", response.toString(), payloadJsonString));
                                 if(current.contains(data.getExternalClockDataPk())) {
                                     for (JsonNode error : errorDetail) {
                                         errorMsg += error.get("message") + "\n";
@@ -7758,13 +7761,13 @@ public class ShopFloorService {
                             response = scanner.next();
                         }
                         JsonNode responseJson = JsonHelper.stringToJSON(response);
-                        logger.trace("7446 - The external clock data API response is : " + response);
+                        logger.trace(String.format("7762 - The external clock data API response is : " + response));
                         ArrayNode errorDetail = (ArrayNode) responseJson.get("errorDetail");
                         String errorMessage = "";
                         if (errorDetail != null) {
                             //Display error message only for current clock on/in
-                            logger.debug(String.format("7450 - Preparing to display the error message for Clock in/out action. " +
-                                    "Response is : %s for the request : %s ",response.toString(), payloadJsonString));
+                            logger.debug(String.format("7767 - Preparing to display the error message for Clock in/out action. " +
+                                    "Response is : %s for the request : %s ", response.toString(), payloadJsonString));
                             if (current.contains(data.getExternalClockDataPk())) {
                                 for (JsonNode error : errorDetail) {
                                     errorMsg += error.get("message") + "\n";
@@ -7780,7 +7783,7 @@ public class ShopFloorService {
                     con.disconnect();
                 } else {
                     //If there is issue in configuration, set eventoffline to T
-                    logger.debug("Configuration issue detected in the external API recipient. Setting offline to True");
+                    logger.debug("Configuration issue detected in the external API recipient. Setting Event Offline to True");
                     data.setEventOffline("T");
                     data.setErrorMsg("System unresponsive");
                     sfeClockDAO.saveOrUpdate(data);
@@ -7861,6 +7864,7 @@ public class ShopFloorService {
             action.put("activityNum", data.getStepOrderSub());
         }
         payloadJson.set("action", action);
+        logger.debug("Prepared Payload JSON for sending to external API : " + payloadJson.toString());
         return payloadJson.toString();
     }
 
@@ -7873,48 +7877,48 @@ public class ShopFloorService {
         GWorkOrderOperationSteps immediateOperationStepFromHost =
                 getImmediateOperationStepFromHost(sfeClock.getWorkOrder(), sfeClock.getStepOrder(), sfeClock.getStepOrderSub(), sfeClock.getBusinessUnit());
         if (!isNull(immediateOperationStepFromHost)) {
-            ExternalClockData alreadyClockedIn = sfeClockDAO.getExternalClockedInData(
-                    sfeClock.getLoginid(),
-                    sfeClock.getBusinessUnit(),
-                    sfeClock.getWorkOrder(),
-                    sfeClock.getStepOrder(),
+        ExternalClockData alreadyClockedIn = sfeClockDAO.getExternalClockedInData(
+                sfeClock.getLoginid(),
+                sfeClock.getBusinessUnit(),
+                sfeClock.getWorkOrder(),
+                sfeClock.getStepOrder(),
                     immediateOperationStepFromHost.getStepOrderSub(),
-                    "L" //this function is being used when clocking on/off in SFE work orders hence charge type will be "Labor" only. Other types are "U"(Lunch), "M"(Misc) and "B"(Break) which are not applicable for this function.
-            );
-            if (("I".equals(sfeClock.getTransactType()) && !isNull(alreadyClockedIn))
-                    || ("O".equals(sfeClock.getTransactType()) && !isNull(alreadyClockedIn) && "T".equals(alreadyClockedIn.getClockedOut()))) {
-                return null;
-            }
-            GBusinessUnit businessUnit = businessUnitDAO.getGBusinessUnit(sfeClock.getBusinessUnit());
-            ExternalClockData extClock = new ExternalClockData();
-            PropertyHelper.copyProperties(sfeClock, extClock);
+                "L" //this function is being used when clocking on/off in SFE work orders hence charge type will be "Labor" only. Other types are "U"(Lunch), "M"(Misc) and "B"(Break) which are not applicable for this function.
+        );
+        if (("I".equals(sfeClock.getTransactType()) && !isNull(alreadyClockedIn))
+                || ("O".equals(sfeClock.getTransactType()) && !isNull(alreadyClockedIn) && "T".equals(alreadyClockedIn.getClockedOut()))) {
+            return null;
+        }
+        GBusinessUnit businessUnit = businessUnitDAO.getGBusinessUnit(sfeClock.getBusinessUnit());
+        ExternalClockData extClock = new ExternalClockData();
+        PropertyHelper.copyProperties(sfeClock, extClock);
             extClock.setClockInOutTime(dateUtils.getCurrentUTCDate());
-            extClock.setTimeChargeType("L");
-            extClock.setEventOffline("F");
-            extClock.setClockedOut("F");
-            extClock.setRStatus("A");
-            extClock.setBuTimeZone(businessUnitDAO.getBuTimeZone(businessUnit));
+        extClock.setTimeChargeType("L");
+        extClock.setEventOffline("F");
+        extClock.setClockedOut("F");
+        extClock.setRStatus("A");
+        extClock.setBuTimeZone(businessUnitDAO.getBuTimeZone(businessUnit));
             extClock.setWorkCenter(immediateOperationStepFromHost.getWorkCenter());
             extClock.setStepOrderSub(immediateOperationStepFromHost.getStepOrderSub());
-            if ("O".equals(sfeClock.getTransactType()) && !isNull(alreadyClockedIn)) {
-                alreadyClockedIn.setClockedOut("T");
-                sfeClockDAO.saveOrUpdate(alreadyClockedIn);
-            }
-            sfeClockDAO.saveOrUpdate(extClock);
+        if ("O".equals(sfeClock.getTransactType()) && !isNull(alreadyClockedIn)) {
+            alreadyClockedIn.setClockedOut("T");
+            sfeClockDAO.saveOrUpdate(alreadyClockedIn);
+        }
+        sfeClockDAO.saveOrUpdate(extClock);
 
-            if ("T".equals(businessUnit.getgBusinessUnitExt().getSendLaborChargingDataExt())) {
-                List<Long> current = new ArrayList<>();
-                current.add(extClock.getExternalClockDataPk());
-                ExternalClockResponseDTO clockResponse = sendDataToExternalAPI(current);
-                if (!StringHelper.isNullorEmpty(clockResponse.getMessage()) && clockResponse.getExternalClockData() != null && !"T".equals(clockResponse.getExternalClockData().getEventOffline())) {
-                    //Display the error to the user only if Event is not offline. This will also fail clock on/off on the screen
-                    return clockResponse.getMessage();
+        if ("T".equals(businessUnit.getgBusinessUnitExt().getSendLaborChargingDataExt())) {
+            List<Long> current = new ArrayList<>();
+            current.add(extClock.getExternalClockDataPk());
+            ExternalClockResponseDTO clockResponse = sendDataToExternalAPI(current);
+            if (!StringHelper.isNullorEmpty(clockResponse.getMessage()) && clockResponse.getExternalClockData() != null && !"T".equals(clockResponse.getExternalClockData().getEventOffline())) {
+                //Display the error to the user only if Event is not offline. This will also fail clock on/off on the screen
+                return clockResponse.getMessage();
                 }
             }
         }
         
-        return null;
-    }
+                return null;
+            }
 
     private void setMrpObject(UpdateWorkOrderOperationStepsRequestDTO mrpObject,
                               WorkOrderOperationsResponseDTO operation, WoOperationStepCompletionQtyUpdateRequestDTO request) {
@@ -7994,7 +7998,7 @@ public class ShopFloorService {
         if ("CLS".equals(actionItem.getStatus())) {
             actionItem.setDateResolved(now);
             actionItem.setResolvedBy(userInfo.getLoginId());
-        }
+    }
         if (request.getActionItemUpdated()) {
             actionItem.setActionItemMtsn(memoService.saveMemo("SN", actionItem.getBusinessUnit(), actionItem.getActionItemText(), actionItem.getActionItemMtsn()));
         }
