@@ -1,4 +1,4 @@
-// LINT_TAG D552E92C7C32272953824E12538C7E659EE206285FDF7DB0FF8E451DACAF7709
+// LINT_TAG E86143CF5FD25BCE1CE53AB09877AAE33C338D18629848E36FB0C4EABECD795D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -12738,8 +12738,8 @@ class ShopFloorExecutionController extends ComponentController {
             let newLotCode, newLlSerialNumber;
 
             if (this.userData.businessUnitObj.materialTransaction === 'T' &&  this.userData.businessUnitObj.gBusinessUnitExt.hostMatConsumption  === 'P') {
-                newLotCode = this.selectedLotCode;
-                newLlSerialNumber = this.selectedSerialNumber;
+                newLotCode = this.selectedLotCode ? this.selectedLotCode : lowerRecord.lotCode;
+                newLlSerialNumber = this.selectedSerialNumber ? this.selectedSerialNumber : lowerRecord.llSerialNumber;
             } else {
                 newLotCode = this.currentSelectedTransactionModalRecord.lotNumber ? this.currentSelectedTransactionModalRecord.lotNumber : lowerRecord.lotCode;
                 newLlSerialNumber = this.currentSelectedTransactionModalRecord.serialnum ? this.currentSelectedTransactionModalRecord.serialnum : lowerRecord.llSerialNumber;
