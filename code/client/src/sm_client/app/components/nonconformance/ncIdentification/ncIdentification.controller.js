@@ -1,4 +1,4 @@
-// LINT_TAG 1FB3AD47F28BA9777C0E8B23EADD6991025F890AC7BE7DD03F4F0145E3D0ECF3
+// LINT_TAG B39BFCC5CF359FBCF10F05DB1BB6AF706138FAB7A9EE0B8528CE39DC815B706A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2354,7 +2354,7 @@ class NcIdentificationController extends NonconformanceController {
                     if (this.userData.restrictCustomer) {
                         this.lookUpUIElementById['customerNumber'].showSearch = false;
                     } else if (this.ncType.lockCustomerNumber != 'T') {
-                        this.lookUpUIElementById['customerNumber'].isReadOnly = this.isFieldReadOnly('editCustomerWoReverse');
+                        this.lookUpUIElementById['customerNumber'].isReadOnly = this.isFieldReadOnly('editCustomerWoReverse') || this.readOnlyBasedOnSupplier('customerNumber');
                     }
                     if (this.ncType.lockDueDate != 'T') {
                         this.lookUpUIElementById['dueDate'].isReadOnly = this.isDueDateReadOnly();
