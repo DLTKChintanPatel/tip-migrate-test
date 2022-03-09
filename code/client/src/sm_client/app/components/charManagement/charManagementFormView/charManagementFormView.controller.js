@@ -442,10 +442,21 @@ class CharManagementFormViewController extends CharManagementController {
         this.headerFields = [];
 
         this.charManageDrawerView.forEach(fields => {
-            this.headerFields.push({
-                "id":   fields.id,
-                "name": this.getVariMessage(fields.displayLabelID)
-            });
+            if(fields.id == "partNumberGrid") {
+                this.headerFields.push({
+                    "id":   "partNumber",
+                    "name": this.getVariMessage("PART_NUMBER")
+                });
+                this.headerFields.push({
+                    "id":   "partRevision",
+                    "name": this.getVariMessage("PART_REVISION")
+                });
+            } else {
+                this.headerFields.push({
+                    "id":   fields.id,
+                    "name": this.getVariMessage(fields.displayLabelID)
+                });
+            }
         });
 
         this.headerFields = this.headerFields.concat([
@@ -2290,7 +2301,11 @@ class CharManagementFormViewController extends CharManagementController {
             "charManagement": this.charManagementRecord,
             "newRecord":      false,
             "businessUnit":   this.userData.businessUnit,
-            "bubbles":        bubbleList,
+            "bubbles":        bubbleList.map(r => {
+                const clonedBubble = lodash.cloneDeep(bubble);
+                clonedBubble.bubbleAdditionalProperties = JSON.stringify(clonedBubble.bubbleAdditionalProperties);
+                return clonedBubble
+            }),
             "moduleType":     this.charManagementRecord.inspectionType
         };
         this.charManagementFormViewService.completeCharManagement(params)
@@ -3663,7 +3678,7 @@ class CharManagementFormViewController extends CharManagementController {
             }
         };
         gridConfig.onCellDblClick = (e) => {
-            if (e.parentType === "dataRow") {
+            if (e.rowType === "data") {
                 this.mapToSelectedHeaderPartNumber();
             }
         };
@@ -3675,7 +3690,7 @@ class CharManagementFormViewController extends CharManagementController {
     }
 
     mapToSelectedHeaderPartNumber() {
-        const rows = gridGetSelectedRowsDataAll(this.partNumberHeaderGridContainer);
+        const rows = gridGetSelectedRowsDataAll(this.partNumberHeaderToMapGridContainer);
         let bubble = this.getBubble(this.currentBubbleId, this.domain.bubbleList);
         let headerValue = bubble ? bubble.bubbleText.replaceAll("\n", "") : null;
         if (rows && rows.length > 0 && bubble && headerValue) {
