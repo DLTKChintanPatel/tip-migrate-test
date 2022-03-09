@@ -1,4 +1,4 @@
-// LINT_TAG 9EF6B7BD639A37F52299212EDBCA099485A42EE3BF2A2559E9C1218FB7DBA6EC
+// LINT_TAG 77AF0E1DDA613943EE1B1FFC45D0C89378B748A2BFFD1A7B3E5B275AA17EB346
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -483,6 +483,8 @@ class CharManagementFormViewController extends CharManagementController {
             { "label": "F - Functional Test", "value": "F" },
             { "label": "P - Product", "value": "P" }
         ];
+
+        this.charManagementStatus = this.getCharManagementStatus();
     }
 
     initDetectionParams() {
@@ -3736,7 +3738,15 @@ class CharManagementFormViewController extends CharManagementController {
         this.partNumPartRevModalOpen = false;
         $('#partNumPartRevGridModal').modal('hide');
     }
-    
+
+    getCharManagementStatus() {
+        if (this.domain.newRecord) {
+            return "NEW";
+        } else if (this.domain.currentSelectedRecord.isComplete === 'T') {
+            return "CMP";
+        }
+        return "WIP";
+    }
 }
 
 export default CharManagementFormViewController;

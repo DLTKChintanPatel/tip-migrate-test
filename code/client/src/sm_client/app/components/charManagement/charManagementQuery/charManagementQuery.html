@@ -1,18 +1,22 @@
 <div id="reporting" class="white-bk" style="padding:20px">
     <div class="row">
-        <div class="col-md-8">
+        <div class="col-md-3">
             <div class="row">
                 <div class="col-md-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DRAWING_NO}}">{{vm.vari[0].DRAWING_NO}}</label>
                     <input type="text" class="form-control uppercase" ng-model="vm.domain.queryData.drawingNo" name="none" autocomplete="off"/>
                 </div>
             </div>
+        </div>
+        <div class="col-md-3">
             <div class="row">
                 <div class="col-md-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DRAWING_REV}}">{{vm.vari[0].DRAWING_REV}}</label>
                     <input type="text" class="form-control uppercase" ng-model="vm.domain.queryData.drawingRev" name="none" autocomplete="off"/>
                 </div>
             </div>
+        </div>
+        <div class="col-md-3">
             <div class="row">
                 <div class="col-md-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
@@ -23,7 +27,7 @@
                 </div>
             </div>
         </div>
-        <div class="col-md-4">
+        <div class="col-md-3">
             <div class="pull-right">
                 <div dx-check-box='{value: true}' ng-model="vm.domain.active"></div>
                 <label> {{vm.vari[0].ACTIVE}}</label>
@@ -32,8 +36,118 @@
             </div>
         </div>
     </div>
-    <br /> <b> {{vm.vari[0].NOTE}}: </b>{{vm.vari[0].MINIMUM_DRAWING_RESOLUTION_SUPPORTED_IS_1024_768_AND_HAS_TO_BE_OF_300_DPI}}<br />
+
+    <div class="row">
+        <div class="col-md-4">
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_REVISION}}">{{vm.vari[0].PART_REVISION}}</label>
+            <input type="text" class="form-control uppercase" ng-model="vm.domain.queryData.partRevision" name="none" autocomplete="off"/>
+        </div>
+        <div class="col-md-4">
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUPPLIER}}">{{vm.vari[0].SUPPLIER}}</label>
+            <input type="text" class="form-control uppercase" ng-model="vm.domain.queryData.supplier" name="none" autocomplete="off"/>
+            <span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
+                <i class="fa fa-ellipsis-v"></i>
+            </span>       
+        </div>
+        <div class="col-md-4">
+       	    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SITE_CODE}}">{{vm.vari[0].SITE_CODE}}</label>
+            <select ng-model="vm.domain.queryData.siteCode" ng-options = "siteCodeList for siteCodeList in vm.queryDropDown.siteCodeList" class="form-control input-sm"  ></select>       
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4">
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER}}">{{vm.vari[0].CUSTOMER}}</label>
+            <input type="text" class="form-control uppercase" ng-model="vm.domain.queryData.customerNumber" name="none" autocomplete="off"/>
+            <span ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
+                <i class="fa fa-ellipsis-v"></i>
+            </span>   
+        </div>
+        <div class="col-md-4">
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MANUFACTURER}}">{{vm.vari[0].MANUFACTURER}}</label>
+            <input type="text" class="form-control uppercase" ng-model="vm.domain.queryData.manufacturer" name="none" autocomplete="off"/>	
+            <span ng-click="vm.openManufacturerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
+                <i class="fa fa-ellipsis-v"></i>
+            </span>   	
+        </div>
+        <div class="col-md-4">
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PO_NUMBER}}">{{vm.vari[0].PO_NUMBER}}</label>
+            <input type="text" class="form-control uppercase" ng-model="vm.domain.queryData.poNumber" name="none" autocomplete="off"/>       
+            <span ng-click="vm.insertPoNumber()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
+                <i class="fa fa-ellipsis-v"></i>
+            </span>   
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4">
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PO_LINE}}">{{vm.vari[0].PO_LINE}}</label>
+            <input type="text" class="form-control uppercase" ng-model="vm.domain.queryData.poLine" name="none" autocomplete="off"/>       
+        </div>
+
+        <div class="col-md-4">
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}">{{vm.vari[0].OPERATION_CODE}}</label>
+            <input type="text" class="form-control uppercase" ng-model="vm.domain.queryData.operationCode" name="none" autocomplete="off"/>
+            <span ng-click="vm.openOperationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
+                <i class="fa fa-ellipsis-v"></i>
+            </span> 		
+        </div>
+        <div class="col-md-4">
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STEP_ORDER}}">{{vm.vari[0].STEP_ORDER}}</label>
+            <input type="text" class="form-control uppercase" ng-model="vm.domain.queryData.stepOrder" name="none" autocomplete="off"/>         
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4">
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROCESS_CODE}}">{{vm.vari[0].PROCESS_CODE}}</label>
+            <input type="text" class="form-control uppercase" ng-model="vm.domain.queryData.processCode" name="none" autocomplete="off"/>    
+            <span ng-click="vm.openProcessCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
+                <i class="fa fa-ellipsis-v"></i>
+            </span>    
+        </div>
+        <div class="col-md-4">
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CRITERIA_STATUS}}">{{vm.vari[0].CRITERIA_STATUS}}</label>
+            <input type="text" class="form-control uppercase" ng-model="vm.domain.queryData.critStatus" name="none" autocomplete="off"/>		
+        </div>
+        <div class="col-md-4">
+        	<label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+            <input type="text" class="form-control uppercase" ng-model="vm.domain.queryData.critDesc" name="none" autocomplete="off"/>		
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4">
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].UOM_TYPE}}">{{vm.vari[0].UOM_TYPE}}</label>
+            <select ng-model="vm.domain.queryData.uomType" class="form-control input-sm" ng-options="uomType.id as uomType.name for uomType in vm.queryDropDown.uomTypeList track by uomType.id" ></select>       
+        </div>
+        <div class="col-md-4">
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].UOM}}">{{vm.vari[0].UOM}}</label>
+            <input type="text" class="form-control uppercase" ng-model="vm.domain.queryData.units2" name="none" autocomplete="off"/>       
+        </div>
+        <div class="col-md-4">
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STATUS}}">{{vm.vari[0].STATUS}}</label>
+            <select ng-model="vm.domain.queryData.charManagementStatus" class="form-control input-sm" ng-options="status.id as status.name for status in vm.queryDropDown.statusList track by status.id" ></select>              
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4">
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUB_STEP_ORDER}}">{{vm.vari[0].SUB_STEP_ORDER}}</label>
+            <input type="text" class="form-control uppercase" ng-model="vm.domain.queryData.stepOrderSub" name="none" autocomplete="off"/>     
+        </div>
+        <div class="col-md-4">
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUB_STEP_ORDER}}">{{vm.vari[0].CRITERIA_CODE}}</label>
+            <input type="text" class="form-control uppercase" ng-model="vm.domain.queryData.critCode" name="none" autocomplete="off"/>     
+        </div>
+        <div class="col-md-4">
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUB_STEP_ORDER}}">{{vm.vari[0].REFERENCE_LOCATION}}</label>
+            <input type="text" class="form-control uppercase" ng-model="vm.domain.queryData.refLocation" name="none" autocomplete="off"/>     
+        </div>
+    </div>
+
+   <br /> <b> {{vm.vari[0].NOTE}}: </b>{{vm.vari[0].MINIMUM_DRAWING_RESOLUTION_SUPPORTED_IS_1024_768_AND_HAS_TO_BE_OF_300_DPI}}<br />
     {{vm.vari[0].THE_DRAWING_FILE_TYPES_SUPPORTED_ARE_PDF_PNG_JPEG}}<br />
     {{vm.vari[0].BRIGHTNESS_SETTINGS_THAT_ARE_TOO_HIGH_OR_LOW_MAY_HAVE_NEGATIVE_IMPACT}}<br />
     {{vm.vari[0].BRIGHTNESS_OF_50_PCNT_IS_RECOMMENDED}}
+
 </div>

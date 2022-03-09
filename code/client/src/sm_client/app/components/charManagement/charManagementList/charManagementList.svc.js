@@ -1,4 +1,4 @@
-// LINT_TAG 37C93B1050CAF0D2015AF3CE5DD640874C286EAE69E736FA6E91F0BB0E66948E
+// LINT_TAG FDCAFF1058DD3BB387972ABCF1DD446084CF9891FF30CE97702495DFC3F8463F
 'use strict';
 
 class CharManagementListService {
@@ -40,7 +40,89 @@ class CharManagementListService {
                 "dataField": 'supplier',
                 "caption":   lang.SUPPLIER
 
-            }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'siteCode',
+                "caption":   lang.SITE_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'customerNumber',
+                "caption":   lang.CUSTOMER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'manufacturer',
+                "caption":   lang.MANUFACTURER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'poNumber',
+                "caption":   lang.PO_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'poLine',
+                "caption":   lang.PO_LINE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'operationCode',
+                "caption":   lang.OPERATION_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrder',
+                "caption":   lang.STEP_ORDER
+
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'processCode',
+                "caption":   lang.PROCESS_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'critStatus',
+                "caption":   lang.CRITERIA_STATUS
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'critDesc',
+                "caption":   lang.DESCRIPTION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'uomType',
+                "caption":   lang.UOM_TYPE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'units2',
+                "caption":   lang.UOM
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'isComplete',
+                "caption":            lang.STATUS,
+                "calculateCellValue": function (data) {
+                    let cellvalue;
+                    if (data.isComplete === 'T') {
+                        cellvalue = 'CMP';
+                    } else if (data.isComplete === 'F') {
+                        cellvalue = 'WIP';
+                    } else {
+                        cellvalue = 'NEW';
+                    }
+                    return cellvalue;
+                },
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrderSub',
+                "caption":   lang.SUB_STEP_ORDER
+            },
         ];
         return columns;
     }

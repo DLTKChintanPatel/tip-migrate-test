@@ -10,6 +10,10 @@
                             {{vm.manualScanLabel}}</button>
                         <button class="btn btn-sm btn-primary" style="margin-top: 5px;" ng-disabled="vm.domain.recordEdited || vm.isScreenReadOnly" type="button" name="button" ng-click="vm.showResetRevertModal()">
                             {{vm.vari[0].RESET}}</button>
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STATUS}}">{{vm.vari[0].STATUS}}:</label>
+                </div>
+                <div class="col-sm-1">
+                    <input type="text" class="form-control uppercase" ng-value="vm.getCharManagementStatus()" name="none" autocomplete="off" style="width: 60px !important;" readonly/>
                 </div>
                 <div class="col-sm-2">
                     <fieldset class="scheduler-border">
@@ -29,7 +33,7 @@
                         </div>
                     </fieldset>
                 </div>
-                <div class="col-sm-7" style="margin-left: 0px;margin-right: 0px">
+                <div class="col-sm-6" style="margin-left: 0px;margin-right: 0px">
                     <button class="btn btn-sm btn-primary" style="margin-top: 5px;" type="button" name="button" ng-click="vm.globalTolerances()">
                         {{vm.vari[0].GLOBAL_TOLERANCES}}</button>
                     <button class="btn btn-sm btn-primary" style="margin-top: 5px;" type="button" name="button" ng-click="vm.default()">
