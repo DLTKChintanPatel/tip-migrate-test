@@ -1222,10 +1222,14 @@ class SFEClockController extends ComponentController {
         if (gridInstance) {
             gridInstance.deselectAll();
             this.messageDialogBoxService.show("CLOCKED_OFF_RECORDS_SUCCESS", this.enums.MESSAGE_DIALOG_BOX.OK);
-            for (let row in rows) {
-                rows[row].highlightGray = true;
+            for (let i=0; i < rows.length; i++ ) {
+                // rows[row].highlightGray = true;
+                let index = this.sfeClockGridData.indexOf(rows[i]);
+                if (index > -1) {
+                    this.sfeClockGridData.splice(index, 1);
+                }
             }
-            gridInstance.repaint();
+            gridInstance.refresh();
         }
     }
 
