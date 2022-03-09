@@ -1,6 +1,16 @@
+
+
 <div id="reporting" class="white-bk" style="padding:20px">
     <div class="row">
-        <div class="col-md-3">
+        <div class="pull-right">
+            <div dx-check-box='{value: true}' ng-model="vm.domain.active"></div>
+            <label> {{vm.vari[0].ACTIVE}}</label>
+            <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
+            <button class="btn btn-md btn-primary" ng-click="vm.queryCharManagementList()">{{vm.vari[0].OK}}</button>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4">
             <div class="row">
                 <div class="col-md-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DRAWING_NO}}">{{vm.vari[0].DRAWING_NO}}</label>
@@ -8,7 +18,7 @@
                 </div>
             </div>
         </div>
-        <div class="col-md-3">
+        <div class="col-md-4">
             <div class="row">
                 <div class="col-md-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DRAWING_REV}}">{{vm.vari[0].DRAWING_REV}}</label>
@@ -16,7 +26,7 @@
                 </div>
             </div>
         </div>
-        <div class="col-md-3">
+        <div class="col-md-4">
             <div class="row">
                 <div class="col-md-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
@@ -25,14 +35,6 @@
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
                 </div>
-            </div>
-        </div>
-        <div class="col-md-3">
-            <div class="pull-right">
-                <div dx-check-box='{value: true}' ng-model="vm.domain.active"></div>
-                <label> {{vm.vari[0].ACTIVE}}</label>
-                <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" ng-click="vm.queryCharManagementList()">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>
