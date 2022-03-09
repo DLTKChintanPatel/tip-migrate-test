@@ -1,4 +1,4 @@
-// LINT_TAG 1BDCD125D743868CBE1C0943D22F5C83FE001C70DD0A9E55598CBEE6C5E834E9
+// LINT_TAG 9CEB5F4F83A00BC6EB8B124FDC7E1EA0826C3EAA141441AA3A535AF7677BA773
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8733,6 +8733,7 @@ class ShopFloorExecutionController extends ComponentController {
     getOperationNotesData() {
         if (this.domain.currentOperationInfo.woOperationStepRecord) {
             this.operationAttachSettings.attachmentGrp = this.domain.currentOperationInfo.woOperationStepRecord.stepOrderAttachmentGrp;
+            this.domain.savedAttachmentGroupForCurrentOpStep = this.operationAttachSettings.attachmentGrp;
             let request = {
                 "stepSn":       this.domain.currentOperationInfo.woOperationStepRecord.stepSn,
                 "businessUnit": this.userData.businessUnit
@@ -8768,6 +8769,7 @@ class ShopFloorExecutionController extends ComponentController {
                     this.operationNotes = data;
                     this.domain.setSfeOperationNotesData(data);
                     this.startOperationIfNotStarted();
+                        this.domain.savedAttachmentGroupForCurrentOpStep = operationStepObj.stepOrderAttachmentGrp;
                     this.isOperationNotesEdited = false;
                 }
             });
