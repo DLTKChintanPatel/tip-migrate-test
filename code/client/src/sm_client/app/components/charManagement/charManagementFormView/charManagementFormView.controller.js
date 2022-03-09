@@ -1,4 +1,4 @@
-// LINT_TAG 9EF6B7BD639A37F52299212EDBCA099485A42EE3BF2A2559E9C1218FB7DBA6EC
+// LINT_TAG 2C7066C6FC1B831ACAEECFA169C085081C4F5D0238721393215BC1646D216D95
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -1617,7 +1617,9 @@ class CharManagementFormViewController extends CharManagementController {
         };
         this.initCharDimProperties(text, bubble);
         this.domain.bubbleList.push(bubble);
-        this.domain.updatedBubbleList.push(lodash.cloneDeep(bubble));
+        let clonedBubble = lodash.cloneDeep(bubble);
+        clonedBubble.bubbleAdditionalProperties = JSON.stringify(clonedBubble.bubbleAdditionalProperties);
+        this.domain.updatedBubbleList.push(clonedBubble);
         this.stage.update();
         this.dataModified();
     }
@@ -1733,11 +1735,13 @@ class CharManagementFormViewController extends CharManagementController {
             this.domain.bubbleList[bubbleIndex].bubbleText = text;
             this.domain.bubbleList[bubbleIndex].bubbleLocation = JSON.stringify(bubbleLocation);
             this.initCharDimProperties(text, this.domain.bubbleList[bubbleIndex]);
+            const clonedBubble = lodash.cloneDeep(this.domain.bubbleList[bubbleIndex]);
+            clonedBubble.bubbleAdditionalProperties = JSON.stringify(clonedBubble.bubbleAdditionalProperties);
             let updatedIndex = this.getBubbleIndex(id, this.domain.updatedBubbleList);
             if (updatedIndex > -1) {
-                this.domain.updatedBubbleList[updatedIndex] = lodash.cloneDeep(this.domain.bubbleList[bubbleIndex]);
+                this.domain.updatedBubbleList[updatedIndex] = clonedBubble;
             } else {
-                this.domain.updatedBubbleList.push(lodash.cloneDeep(this.domain.bubbleList[bubbleIndex]));
+                this.domain.updatedBubbleList.push(clonedBubble);
             }
             let index = this.bubbleElements.findIndex(b => b.id == id && b.rStatus == 'I');
             this.bubbleElements.splice(index, 1);
@@ -3076,10 +3080,12 @@ class CharManagementFormViewController extends CharManagementController {
     updateBubbleCritRecordList(bubble, critRecordList) {
         bubble.critRecordList = JSON.stringify(critRecordList);
         let updatedIndex = this.getBubbleIndex(bubble.bubbleNo, this.domain.updatedBubbleList);
+        const clonedBubble = lodash.cloneDeep(bubble);
+        clonedBubble.bubbleAdditionalProperties = JSON.stringify(clonedBubble.bubbleAdditionalProperties);
         if (updatedIndex > -1) {
-            this.domain.updatedBubbleList[updatedIndex] = lodash.cloneDeep(bubble);
+            this.domain.updatedBubbleList[updatedIndex] = clonedBubble;
         } else {
-            this.domain.updatedBubbleList.push(lodash.cloneDeep(bubble));
+            this.domain.updatedBubbleList.push(clonedBubble);
         }
     }
 
@@ -3487,16 +3493,6 @@ class CharManagementFormViewController extends CharManagementController {
         }
     }
 
-    getSelectDeselectPN(selectDeselectPnList) {
-        let PNList = [];
-        lodash.forEach(this.partNumberHeaderInfo.partNumberList, (headerPN) => {
-            if (!selectDeselectPnList.has(headerPN.gCharMngmntPartNumRelPk)) {
-                PNList.push(headerPN.gCharMngmntPartNumRelPk);
-            }
-        });
-        return PNList;
-    }
-
     getDefaultBubbleAdditionalProperties() {
         return {
             "selectedPartNumberPkList":   [],
@@ -3542,17 +3538,13 @@ class CharManagementFormViewController extends CharManagementController {
                     e.component.selectRowsByIndexes(index);
                     if (args.value) {
                         lodash.remove(self.currentBubbleRecord.bubbleAdditionalProperties.deselectedPartNumberPkList,
-                            (obj) => {
+                            function(obj) {
                                 return obj === self.partNumPartRevGridData[index].gCharMngmntPartNumRelPk;
                             });
-                        self.currentBubbleRecord.bubbleAdditionalProperties.selectedPartNumberPkList.push(self.partNumPartRevGridData[index].gCharMngmntPartNumRelPk);
                     } else {
-                        lodash.remove(self.currentBubbleRecord.bubbleAdditionalProperties.selectedPartNumberPkList,
-                            (obj) => {
-                                return obj === self.partNumPartRevGridData[index].gCharMngmntPartNumRelPk;
-                            });
                         self.currentBubbleRecord.bubbleAdditionalProperties.deselectedPartNumberPkList.push(self.partNumPartRevGridData[index].gCharMngmntPartNumRelPk);
                     }
+                    self.bubblePartNumRelChanged();
                 };
             }
         };
@@ -3742,7 +3734,19 @@ class CharManagementFormViewController extends CharManagementController {
         this.partNumPartRevModalOpen = false;
         $('#partNumPartRevGridModal').modal('hide');
     }
-    
+    bubblePartNumRelChanged() {
+        this.bubbleUpdated(this.currentBubbleId, 0, false);
+        this.dataModified();
+    }
+    getSelectDeselectPN(selectDeselectPnList) {
+        let PNList = [];
+        lodash.forEach(this.partNumberHeaderInfo.partNumberList, (headerPN) => {
+            if (!selectDeselectPnList.has(headerPN.gCharMngmntPartNumRelPk)) {
+                PNList.push(headerPN.gCharMngmntPartNumRelPk);
+            }
+        });
+        return PNList;
+    }
 }
 
 export default CharManagementFormViewController;
