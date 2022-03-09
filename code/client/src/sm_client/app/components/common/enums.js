@@ -2187,8 +2187,7 @@ class Enums {
         this.ACTION_ITEMS_HISTORY_GRID_GENERIC_NAME = "actionItemHistoryListGridGenericName";
 
         // char management part num/part rev grid
-        this.PART_NUM_PART_REV_CONTAINER = "partNumPartRevGridContainer";
-        this.PART_NUM_PART_REV_GENERIC_NAME = "partNumPartRevGridGenericName";
+        this.PART_NUM_PART_REV_CONTAINER = "charMangCritPartNumPartRevGridContainer";
     }
 }
 

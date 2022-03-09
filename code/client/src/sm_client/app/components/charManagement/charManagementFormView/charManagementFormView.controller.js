@@ -38,7 +38,6 @@ class CharManagementFormViewController extends CharManagementController {
         this.charMangementCritListContainer = this.enums.CHAR_MANAGEMENT_CRIT_LIST_CONTAINER;
         this.charMangementCritListGenericName = this.enums.CHAR_MANAGEMENT_CRIT_LIST_GENERIC_NAME;
         this.partNumPartRevGridContainer = this.enums.PART_NUM_PART_REV_CONTAINER;
-        this.partNumPartRevGridGenericName = this.enums.PART_NUM_PART_REV_GENERIC_NAME;
         this.charMangementCritListConfig = this.getCharManagementCritListGridConfigs(self);
         this.partNumPartRevGridConfig = this.getPartNumPartRevGridConfig();
         this.partNumPartRevGridData = [];
@@ -3520,6 +3519,10 @@ class CharManagementFormViewController extends CharManagementController {
             "mode":          'cell',
             "allowUpdating": true
         };
+        gridConfig.bindingOptions = {
+            "dataSource":            'vm.results',
+            'editing.allowUpdating': 'vm.gridcanedit',
+        };
         delete gridConfig.height;
         const superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -3532,20 +3535,20 @@ class CharManagementFormViewController extends CharManagementController {
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
             if ( e.parentType === "dataRow" && e.dataField == "isPNSelected" ) {
-                e.editorOptions.onValueChanged = function ( args ) {
+                e.editorOptions.onValueChanged =  ( args ) => {
                     $log.info( 'onValueChanged', args );
                     e.row.data.isPNSelected = args.value;
                     let index = self.partNumPartRevGridData.indexOf(e.row.data);
                     e.component.selectRowsByIndexes(index);
                     if (args.value) {
                         lodash.remove(self.currentBubbleRecord.bubbleAdditionalProperties.deselectedPartNumberPkList,
-                            function(obj) {
+                            (obj) => {
                                 return obj === self.partNumPartRevGridData[index].gCharMngmntPartNumRelPk;
                             });
                         self.currentBubbleRecord.bubbleAdditionalProperties.selectedPartNumberPkList.push(self.partNumPartRevGridData[index].gCharMngmntPartNumRelPk);
                     } else {
                         lodash.remove(self.currentBubbleRecord.bubbleAdditionalProperties.selectedPartNumberPkList,
-                            function(obj) {
+                            (obj) => {
                                 return obj === self.partNumPartRevGridData[index].gCharMngmntPartNumRelPk;
                             });
                         self.currentBubbleRecord.bubbleAdditionalProperties.deselectedPartNumberPkList.push(self.partNumPartRevGridData[index].gCharMngmntPartNumRelPk);
