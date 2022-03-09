@@ -1,4 +1,4 @@
-// LINT_TAG 7D7E46BE4EFA8AF8B10F69071E6399387D1BD6803EFA460C9A831FC7CCA9617E
+// LINT_TAG 5593708C6473C7F434689C991FEC249A3848FF3C01412D74F3D5203D5B056F41
 'use strict';
 import ComponentController from '../components.controller';
 import lodash from 'lodash';
@@ -113,7 +113,8 @@ class CharManagementController extends ComponentController {
             "periodType":       "N",
             "rStatus":          "A",
             "fileName":         fileName,
-            "businessUnit":     self.userData.businessUnit
+            "businessUnit":     self.userData.businessUnit,
+            "sensitivityLevel": "M"
         };
 
         self.setOriginalSelectedRecord(self.domain.currentSelectedRecord);
@@ -334,6 +335,7 @@ class CharManagementController extends ComponentController {
         } else {
             this.resetEditFlags();
             this.domain.currentSelectedRecord =  angular.copy(this.domain.originalSelectedRecord);
+            this.domain.charManagementListGridData[this.domain.currentRecordIndex] = this.domain.currentSelectedRecord;
             this.scope.$broadcast('RECORD_CHANGED');
         }
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 77AF0E1DDA613943EE1B1FFC45D0C89378B748A2BFFD1A7B3E5B275AA17EB346
+// LINT_TAG 9EF6B7BD639A37F52299212EDBCA099485A42EE3BF2A2559E9C1218FB7DBA6EC
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -484,15 +484,23 @@ class CharManagementFormViewController extends CharManagementController {
             { "label": "P - Product", "value": "P" }
         ];
 
-        this.charManagementStatus = this.getCharManagementStatus();
+        this.charManagementRecord.sensitivityLevelList = [
+            { "id": "L", "name": this.getVariMessage("LOW") },
+            { "id": "M", "name": this.getVariMessage("MEDIUM") },
+            { "id": "H", "name": this.getVariMessage("HIGH") }
+        ];
+
+	this.charManagementStatus = this.getCharManagementStatus();
+
     }
 
     initDetectionParams() {
         this.autoScanDetectionParams = {
-            "whiteSpaceParam":       20,
-            "maxFontLineWidthParam": 10,
-            "minTextWidthParam":     40,
-            "greyScaleParam":        100
+            //populating autoScanDetectionParams from system properties
+            "whiteSpaceParam":       lodash.get(this.vari[0], 'autoScanDetectionParams.WHITE_SPACE_PARAM', 20),
+            "maxFontLineWidthParam": lodash.get(this.vari[0], 'autoScanDetectionParams.MAX_FONTLINE_WIDTH_PARAM', 10),
+            "minTextWidthParam":     lodash.get(this.vari[0], 'autoScanDetectionParams.MIN_TEXT_WIDTH_PARAM', 40),
+            "greyScaleParam":        this.getGreyScaleValueForAutoScan()
         };
         this.nameplateDetectionParams = {
             "whiteSpaceParam":       25,
@@ -1226,8 +1234,24 @@ class CharManagementFormViewController extends CharManagementController {
                 "bindValue":         "units2",
                 "ngChangeEventName": "dataModified",
                 "maxlength":         4
+            },
+            {
+                "id":                "sensitivityLevel",
+                "elementType":       "dropdownExtended",
+                "displayLabelID":    "SENSITIVITY_LEVEL",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "dataSourceName":    "charManagementRecord",
+                "bindValue":         "sensitivityLevel",
+                "ngChangeEventName": "sensitivityLevelModified",
+                "dropdownselection": "sensitivityLevelList"
             }
         ];
+    }
+
+    sensitivityLevelModified() {
+        this.dataModified();
+        this.initDetectionParams();
     }
 
     openZoomMemoForm(element) {
@@ -3737,6 +3761,28 @@ class CharManagementFormViewController extends CharManagementController {
     hidePartNumPartRevModal() {
         this.partNumPartRevModalOpen = false;
         $('#partNumPartRevGridModal').modal('hide');
+    }
+
+    getGreyScaleValueForAutoScan() {
+        let greyScaleValueFromSystem = lodash.get(this.vari[0], 'autoScanDetectionParams.GREY_SCALE_PARAM', null);
+        if (greyScaleValueFromSystem) {
+            return greyScaleValueFromSystem;
+        }
+
+        let sensitivityLevel = lodash.get(this.charManagementRecord, 'sensitivityLevel');
+        let greyScaleValue;
+        switch (sensitivityLevel) {
+            case 'L':
+                greyScaleValue = 50;
+                break;
+            case 'H':
+                greyScaleValue = 200;
+                break;
+            default:
+                greyScaleValue = 100;
+                break;
+        }
+        return greyScaleValue;
     }
 
     getCharManagementStatus() {
