@@ -1,4 +1,4 @@
-// LINT_TAG B48726B12262DFFF9B96BC2F871E50D5930EE2D039EBCFE92CDC3AF83D05E9F3
+// LINT_TAG 3E208B1F13DF6ED6C15360D5E692EDC2D31D78D4DE4472C244A77C035FC1F37
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2274,6 +2274,7 @@ public class DMDocumentDAO extends BaseDAO {
                                                 Date nextEscDateFrom, Date nextEscDateTo, List<String> selectedStatus,
                                                 List<String> businessUnitList, String loginId, String businessUnit, List<String> viewAllowedTypeList) {
         StringBuilder sql = new StringBuilder(3000);
+        boolean clean = false;
         sql.append(" SELECT DM_DOCUMENT.DM_DOCUMENT_PK,  \n");
         sql.append(" DM_DOCUMENT.DMSN,  \n");
         sql.append(" DM_DOCUMENT.REVISION,  \n");
@@ -2359,7 +2360,7 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append(" AND DM_DOCUMENT.BUSINESS_UNIT = GDVR.BUSINESS_UNIT  \n");
         sql.append(" WHERE (DM_DOCUMENT.BUSINESS_UNIT IN (:businessUnitList)) \n ");
 
-        String cond = projectAccess.createProjectSQL("DM_DOCUMENT.PROJECT", loginId, businessUnit, false);
+        String cond = projectAccess.createProjectSQL("DM_DOCUMENT.PROJECT", loginId, businessUnit, clean);
         sql.append(cond);
         sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap , "GDVR", "SUPPLIER", "SITE_CODE"));
 
@@ -2404,7 +2405,9 @@ public class DMDocumentDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameterList("businessUnitList", businessUnitList);
-        query.setParameter("businessUnit", businessUnit);
+        if(!StringHelper.isNullorEmpty(cond) && !clean) {
+            query.setParameter("businessUnit", businessUnit);
+        }
         query.setParameterList("typeList", typeList);
 
         if (!StringHelper.isNullorEmpty(dmTypeCode)) {
@@ -2431,7 +2434,7 @@ public class DMDocumentDAO extends BaseDAO {
             query.setParameter("selectedStatus", selectedStatus);
         }
 
-        if (!StringHelper.isNullorEmpty(loginId)) {
+        if (!StringHelper.isNullorEmpty(loginId) && !StringHelper.isNullorEmpty(cond) && !clean) {
             query.setParameter("loginId", loginId);
         }
 
@@ -2443,6 +2446,7 @@ public class DMDocumentDAO extends BaseDAO {
     public List<DmDocument> getDmVoidDocumentList(GEscalationDocumentQueryRequestDTO req) {
 
         StringBuilder sql = new StringBuilder(3000);
+        boolean clean = false;
         sql.append(" SELECT DM_DOCUMENT.DM_DOCUMENT_PK,  \n");
         sql.append(" DM_DOCUMENT.DMSN,  \n");
         sql.append(" DM_DOCUMENT.REVISION,  \n");
@@ -2528,7 +2532,7 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append(" AND DM_DOCUMENT.BUSINESS_UNIT = GDVR.BUSINESS_UNIT  \n");
         sql.append(" WHERE (DM_DOCUMENT.BUSINESS_UNIT = (:businessUnit)) AND  DM_DOCUMENT.DM_STATUS IN :dmStatusList \n ");
 
-        String cond = projectAccess.createProjectSQL("DM_DOCUMENT.PROJECT", req.getLoginId(), req.getBusinessUnit(), false);
+        String cond = projectAccess.createProjectSQL("DM_DOCUMENT.PROJECT", req.getLoginId(), req.getBusinessUnit(), clean);
         sql.append(cond);
         sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap() , "GDVR", "SUPPLIER", "SITE_CODE"));
 
@@ -2652,7 +2656,7 @@ public class DMDocumentDAO extends BaseDAO {
             query.setParameterList("dmTypeList", req.getDmTypeList());
         }
 
-        if (!StringHelper.isNullorEmpty(req.getLoginId())) {
+        if (!StringHelper.isNullorEmpty(req.getLoginId()) && !StringHelper.isNullorEmpty(cond) && !clean) {
             query.setParameter("loginId", req.getLoginId());
         }
 
