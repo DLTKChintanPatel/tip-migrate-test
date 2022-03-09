@@ -1,3 +1,4 @@
+// LINT_TAG 9961978BDE0E15EC9778A82903C2553BB19B669E162A2F23236A130605A1AFB8
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.GCharManagement;
@@ -64,7 +65,7 @@ public class GCharMangMentQueryDTO extends GCharManagement {
         setyAxisSegmentEnd(StringHelper.getStringValueFromQueryResult(element[idx++]));
         setInspectionType(StringHelper.getStringValueFromQueryResult(element[idx++]));
         setUomType(StringHelper.getStringValueFromQueryResult(element[idx++]));
-// TODO:       setSensitivityLevel(StringHelper.getStringValueFromQueryResult(element[idx++]));
+        setSensitivityLevel(StringHelper.getStringValueFromQueryResult(element[idx++]));
     }
 
     public String getPartNumber() {

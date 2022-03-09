@@ -1,4 +1,4 @@
-// LINT_TAG 166BF1CC954D43AF7BE8C9D4CAD85CD6A4FA5B9DD855207FE84E7FAC1D3F36A0
+// LINT_TAG 8E9597415A3F8A1AC5E95E807F556BF697186E4AC5EEF5017ECDEFCD8AE92377
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GCharManagement;
@@ -162,8 +162,8 @@ public class CharManagementDAO extends BaseDAO {
         sql.append("g.Y_AXIS_SEGMENT_START, ");
         sql.append("g.Y_AXIS_SEGMENT_END, ");
         sql.append("g.INSPECTION_TYPE, ");
-        sql.append("g.UOM_TYPE ");
-//        sql.append(",g.SENSITIVITY_LEVEL ");
+        sql.append("g.UOM_TYPE, ");
+        sql.append("g.SENSITIVITY_LEVEL ");
         sql.append("FROM G_CHAR_MANAGEMENT g\n");
         sql.append("LEFT JOIN G_CHAR_MNGMNT_PART_NUM_REL gpr\n");
         sql.append("ON g.G_CHAR_MANAGEMENT_PK = gpr.G_CHAR_MANAGEMENT_PK\n");
