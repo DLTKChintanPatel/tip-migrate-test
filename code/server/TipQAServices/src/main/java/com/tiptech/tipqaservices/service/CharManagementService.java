@@ -1,4 +1,4 @@
-// LINT_TAG CABD17C03B7967C1E5325A55BA880C94E393D2BF58FA6FBC5FFDDB3A9308488E
+// LINT_TAG 403174A3AE64FACC2B9E19E29DD8AC66EDED0554E4632D4872950F7E3F9B51A7
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.DeserializationFeature;
@@ -40,7 +40,7 @@ import com.tiptech.tipqaservices.dto.CharManagementCompleteResponseDTO;
 import com.tiptech.tipqaservices.dto.CharManagementDataRequestDTO;
 import com.tiptech.tipqaservices.dto.CharManagementDrawingUploadRequestDTO;
 import com.tiptech.tipqaservices.dto.CharManagementPartNumbersDTO;
-import com.tiptech.tipqaservices.dto.CharManagementQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CharManagementQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.CharManagementQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.CharManagementSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
@@ -163,8 +163,7 @@ public class CharManagementService {
         if (max > 0) {
             maxplus = max + 1;
         }
-        List<GCharMangMentQueryDTO> charManagementList = charManagementDAO.getCharManagementList(request.getDrawingNo(), request.getDrawingRev(),
-                request.getPartNumber(), request.getrStatus(), request.getBusinessUnit(), maxplus);
+        List<GCharMangMentQueryDTO> charManagementList = charManagementDAO.getCharManagementList(request, maxplus);
 
         if (charManagementList != null && max > 0 && charManagementList.size() > max) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);

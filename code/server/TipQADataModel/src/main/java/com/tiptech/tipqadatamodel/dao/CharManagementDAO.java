@@ -1,4 +1,4 @@
-// LINT_TAG 1702D90941216ACE356B25ECCF948E2E5EF320EB07F2A01A7D61356F0A7123F0
+// LINT_TAG 166BF1CC954D43AF7BE8C9D4CAD85CD6A4FA5B9DD855207FE84E7FAC1D3F36A0
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GCharManagement;
@@ -21,6 +21,8 @@ import java.util.Map;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static java.util.Objects.isNull;
+
+import com.tiptech.tipqadatamodel.dto.CharManagementQueryRequestDTO;
 
 @Repository(value = "CharManagementDAO")
 @Transactional
@@ -99,8 +101,7 @@ public class CharManagementDAO extends BaseDAO {
         return querySingle(session, GCharManagement.class, queryConditionList);
     }
 
-    public List<GCharMangMentQueryDTO> getCharManagementList(String drawingNo, String drawingRev, String partNumber, String rStatus,
-                                                             String businessUnit, int limit) {
+    public List<GCharMangMentQueryDTO> getCharManagementList(CharManagementQueryRequestDTO request, int limit) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT\n");
         if(limit > 0 && ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)){
@@ -165,15 +166,17 @@ public class CharManagementDAO extends BaseDAO {
         sql.append("LEFT JOIN G_CHAR_MNGMNT_PART_NUM_REL gpr\n");
         sql.append("ON g.G_CHAR_MANAGEMENT_PK = gpr.G_CHAR_MANAGEMENT_PK\n");
         sql.append("WHERE 1 = 1\n");
-        if(!StringHelper.isNullorEmpty(partNumber)){
+        if(!StringHelper.isNullorEmpty(request.getPartNumber())){
             sql.append("AND\n");
+            String partNumber = request.getPartNumber();
             if(partNumber.contains("%") || partNumber.contains("_")){
                 sql.append("gpr.PART_NUMBER LIKE :partNumber\n");
             }else{
                 sql.append("gpr.PART_NUMBER = :partNumber\n");
             }
         }
-        if(!StringHelper.isNullorEmpty(drawingNo)){
+        if(!StringHelper.isNullorEmpty(request.getDrawingNo())){
+            String drawingNo = request.getDrawingNo();
             sql.append("AND\n");
             if(drawingNo.contains("%") || drawingNo.contains("_")){
                 sql.append("g.DRAWING_NO LIKE :drawingNo\n");
@@ -181,7 +184,8 @@ public class CharManagementDAO extends BaseDAO {
                 sql.append("g.DRAWING_NO = :drawingNo\n");
             }
         }
-        if(!StringHelper.isNullorEmpty(drawingRev)){
+        if(!StringHelper.isNullorEmpty(request.getDrawingRev())){
+            String drawingRev = request.getDrawingRev();
             sql.append("AND\n");
             if(drawingRev.contains("%") || drawingRev.contains("_")){
                 sql.append("g.DRAWING_REV LIKE :drawingRev\n");
@@ -189,6 +193,136 @@ public class CharManagementDAO extends BaseDAO {
                 sql.append("g.DRAWING_REV = :drawingRev\n");
             }
         }
+        if(!StringHelper.isNullorEmpty(request.getPartRevision())){
+            String partRevision = request.getPartRevision();
+            sql.append("AND\n");
+            if(partRevision.contains("%") || partRevision.contains("_")){
+                sql.append("g.PART_REVISION LIKE :partRevision\n");
+            }else{
+                sql.append("g.PART_REVISION = :partRevision\n");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(request.getSupplier())){
+            String supplier = request.getSupplier();
+            sql.append("AND\n");
+            if(supplier.contains("%") || supplier.contains("_")){
+                sql.append("g.SUPPLIER LIKE :supplier\n");
+            }else{
+                sql.append("g.SUPPLIER = :supplier\n");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(request.getSiteCode())){
+            String siteCode = request.getSiteCode();
+            sql.append("AND\n");
+            if(siteCode.contains("%") || siteCode.contains("_")){
+                sql.append("g.SITE_CODE LIKE :siteCode\n");
+            }else{
+                sql.append("g.SITE_CODE = :siteCode\n");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(request.getCustomerNumber())){
+            String customerNumber = request.getCustomerNumber();
+            sql.append("AND\n");
+            if(customerNumber.contains("%") || customerNumber.contains("_")){
+                sql.append("g.CUSTOMER_NUMBER LIKE :customerNumber\n");
+            }else{
+                sql.append("g.CUSTOMER_NUMBER = :customerNumber\n");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(request.getManufacturer())){
+            String manufacturer = request.getManufacturer();
+            sql.append("AND\n");
+            if(manufacturer.contains("%") || manufacturer.contains("_")){
+                sql.append("g.MANUFACTURER LIKE :manufacturer\n");
+            }else{
+                sql.append("g.MANUFACTURER = :manufacturer\n");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(request.getPoNumber())){
+            String poNumber = request.getPoNumber();
+            sql.append("AND\n");
+            if(poNumber.contains("%") || poNumber.contains("_")){
+                sql.append("g.PO_NUMBER LIKE :poNumber\n");
+            }else{
+                sql.append("g.PO_NUMBER = :poNumber\n");
+            }
+        }
+        if(!isNull(request.getPoLine())){
+            sql.append("AND\n");
+            sql.append("g.PO_LINE = :poLine\n");
+        }
+        if(!StringHelper.isNullorEmpty(request.getOperationCode())){
+            String operationCode = request.getOperationCode();
+            sql.append("AND\n");
+            if(operationCode.contains("%") || operationCode.contains("_")){
+                sql.append("g.OPERATION_CODE LIKE :operationCode\n");
+            }else{
+                sql.append("g.OPERATION_CODE = :operationCode\n");
+            }
+        }
+        if(!isNull(request.getStepOrder())){
+            sql.append("AND\n");
+            sql.append("g.STEP_ORDER = :stepOrder\n");
+        }
+        if(!StringHelper.isNullorEmpty(request.getProcessCode())){
+            String processCode = request.getProcessCode();
+            sql.append("AND\n");
+            if(processCode.contains("%") || processCode.contains("_")){
+                sql.append("g.PROCESS_CODE LIKE :processCode\n");
+            }else{
+                sql.append("g.PROCESS_CODE = :processCode\n");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(request.getCritStatus())){
+            String critStatus = request.getCritStatus();
+            sql.append("AND\n");
+            if(critStatus.contains("%") || critStatus.contains("_")){
+                sql.append("g.CRIT_STATUS LIKE :critStatus\n");
+            }else{
+                sql.append("g.CRIT_STATUS = :critStatus\n");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(request.getCritDesc())){
+            String critDesc = request.getCritDesc();
+            sql.append("AND\n");
+            if(critDesc.contains("%") || critDesc.contains("_")){
+                sql.append("g.CRIT_DESC LIKE :critDesc\n");
+            }else{
+                sql.append("g.CRIT_DESC = :critDesc\n");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(request.getUomType()) && "A".equals(request.getUomType()) == false){
+            String uomType = request.getUomType();
+            sql.append("AND\n");
+            if(uomType.contains("%") || uomType.contains("_")){
+                sql.append("g.UOM_TYPE LIKE :uomType\n");
+            }else{
+                sql.append("g.UOM_TYPE = :uomType\n");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(request.getUnits2())){
+            String units2 = request.getUnits2();
+            sql.append("AND\n");
+            if(units2.contains("%") || units2.contains("_")){
+                sql.append("g.UNITS2 LIKE :units2\n");
+            }else{
+                sql.append("g.UNITS2 = :units2\n");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(request.getIsComplete())){
+            String isComplete = request.getIsComplete();
+            sql.append("AND\n");
+            if(isComplete.contains("%") || isComplete.contains("_")){
+                sql.append("g.IS_COMPLETE LIKE :isComplete\n");
+            }else{
+                sql.append("g.IS_COMPLETE = :isComplete\n");
+            }
+        }
+        if(!isNull(request.getStepOrderSub())){
+            sql.append("AND\n");
+            sql.append("g.STEP_ORDER_SUB = :stepOrderSub\n");
+        }
+
         sql.append("AND g.BUSINESS_UNIT = :businessUnit\n");
         sql.append("AND g.R_STATUS = :rStatus\n");
         if (limit > 0 && ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
@@ -196,17 +330,66 @@ public class CharManagementDAO extends BaseDAO {
         }
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
-        if(!StringHelper.isNullorEmpty(partNumber)) {
-            query.setParameter("partNumber", partNumber);
+        if(!StringHelper.isNullorEmpty(request.getPartNumber())) {
+            query.setParameter("partNumber", request.getPartNumber());
         }
-        if(!StringHelper.isNullorEmpty(drawingNo)) {
-            query.setParameter("drawingNo", drawingNo);
+        if(!StringHelper.isNullorEmpty(request.getDrawingNo())) {
+            query.setParameter("drawingNo", request.getDrawingNo());
         }
-        if(!StringHelper.isNullorEmpty(drawingRev)) {
-            query.setParameter("drawingRev", drawingRev);
+        if(!StringHelper.isNullorEmpty(request.getDrawingRev())) {
+            query.setParameter("drawingRev", request.getDrawingRev());
         }
-        query.setParameter("businessUnit", businessUnit);
-        query.setParameter("rStatus", rStatus);
+        if(!StringHelper.isNullorEmpty(request.getPartRevision())) {
+            query.setParameter("partRevision", request.getPartRevision());
+        }
+        if(!StringHelper.isNullorEmpty(request.getSupplier())) {
+            query.setParameter("supplier", request.getSupplier());
+        }
+        if(!StringHelper.isNullorEmpty(request.getSiteCode())) {
+            query.setParameter("siteCode", request.getSiteCode());
+        }
+        if(!StringHelper.isNullorEmpty(request.getCustomerNumber())) {
+            query.setParameter("customerNumber", request.getCustomerNumber());
+        }
+        if(!StringHelper.isNullorEmpty(request.getManufacturer())) {
+            query.setParameter("manufacturer", request.getManufacturer());
+        }
+        if(!StringHelper.isNullorEmpty(request.getPoNumber())) {
+            query.setParameter("poNumber", request.getPoNumber());
+        }
+        if(!isNull(request.getPoLine())) {
+            query.setParameter("poLine", request.getPoLine());
+        }
+        if(!StringHelper.isNullorEmpty(request.getOperationCode())) {
+            query.setParameter("operationCode", request.getOperationCode());
+        }
+        if(!isNull(request.getStepOrder())) {
+            query.setParameter("stepOrder", request.getStepOrder());
+        }
+        if(!StringHelper.isNullorEmpty(request.getProcessCode())) {
+            query.setParameter("processCode", request.getProcessCode());
+        }
+        if(!StringHelper.isNullorEmpty(request.getCritStatus())) {
+            query.setParameter("critStatus", request.getCritStatus());
+        }
+        if(!StringHelper.isNullorEmpty(request.getCritDesc())) {
+            query.setParameter("critDesc", request.getCritDesc());
+        }
+        if(!StringHelper.isNullorEmpty(request.getUomType()) && "A".equals(request.getUomType()) == false) {
+            query.setParameter("uomType", request.getUomType());
+        }
+        if(!StringHelper.isNullorEmpty(request.getUnits2())) {
+            query.setParameter("units2", request.getUnits2());
+        }
+        if(!StringHelper.isNullorEmpty(request.getIsComplete())) {
+            query.setParameter("isComplete", request.getIsComplete());
+        }
+        if(!isNull(request.getStepOrderSub())) {
+            query.setParameter("stepOrderSub", request.getStepOrderSub());
+        }
+
+        query.setParameter("businessUnit", request.getBusinessUnit());
+        query.setParameter("rStatus", request.getrStatus());
         if (limit > 0) {
             query.setParameter("maxRecordCount", limit);
         }
