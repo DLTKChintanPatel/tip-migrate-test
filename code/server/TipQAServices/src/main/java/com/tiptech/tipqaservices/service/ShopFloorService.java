@@ -1,4 +1,4 @@
-// LINT_TAG C03A3080666C8BCCEC2E21FBFB358B1F7861679D3BA8D15DC44C8689C237AE10
+// LINT_TAG DA21D9F796F3AB530374EBA16C498DC65271823525EE921FF43E08A992174576
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2210,18 +2210,20 @@ public class ShopFloorService {
         return response;
     }
 
-    public GWorkOrderOperationSteps getImmediateOperationStepFromHost(String workOrder, long stepOrder, long stepOrderSub, String businessUnit) {
-        GWorkOrders gWorkOrder = workOrderDAO.getGWorkOrder(workOrder, businessUnit);
-        List<GWorkOrderOperationSteps> operationStepsByStepOrder = 
-                workOrderDAO.getGWorkOrderOperationStepsByWorkOrderStepOrder(workOrder, stepOrder, businessUnit, gWorkOrder.getRouteRev());
+    public GWorkOrderOperationSteps getImmediateOperationStepFromHost(String workOrder, Long stepOrder, Long stepOrderSub, String businessUnit) {
+        if (!isNullorEmpty(workOrder) && !isNull(stepOrder) && !isNull(stepOrderSub)) {
+            GWorkOrders gWorkOrder = workOrderDAO.getGWorkOrder(workOrder, businessUnit);
+            List<GWorkOrderOperationSteps> operationStepsByStepOrder =
+                    workOrderDAO.getGWorkOrderOperationStepsByWorkOrderStepOrder(workOrder, stepOrder, businessUnit, gWorkOrder.getRouteRev());
 
-        GWorkOrderOperationSteps immediateParentStep = null; 
-        for (GWorkOrderOperationSteps step : operationStepsByStepOrder) {
-            if ("T".equals(step.getFromHost())) {
-                immediateParentStep = step;
-            }
-            if (stepOrderSub == step.getStepOrderSub()) {
-                return immediateParentStep;
+            GWorkOrderOperationSteps immediateParentStep = null;
+            for (GWorkOrderOperationSteps step : operationStepsByStepOrder) {
+                if ("T".equals(step.getFromHost())) {
+                    immediateParentStep = step;
+                }
+                if (stepOrderSub == step.getStepOrderSub()) {
+                    return immediateParentStep;
+                }
             }
         }
         
