@@ -3476,10 +3476,7 @@ class CharManagementFormViewController extends CharManagementController {
 
     updateBubbleAdditionalProperties(goingToBubbleState) {
         if (this.isNullOrUndefined(this.currentBubbleRecord.bubbleAdditionalProperties)) {
-            this.currentBubbleRecord.bubbleAdditionalProperties = {
-                "selectedPartNumberPkList":   [],
-                "deselectedPartNumberPkList": []
-            };
+            this.currentBubbleRecord.bubbleAdditionalProperties = this.getDefaultBubbleAdditionalProperties();
         } else {
             if (goingToBubbleState === "A") {
                 let selectDeSelectPN = new Set(this.currentBubbleRecord.bubbleAdditionalProperties.deselectedPartNumberPkList);
@@ -3491,13 +3488,6 @@ class CharManagementFormViewController extends CharManagementController {
                 this.currentBubbleRecord.bubbleAdditionalProperties.selectedPartNumberPkList = [];
             }
         }
-    }
-
-    getDefaultBubbleAdditionalProperties() {
-        return {
-            "selectedPartNumberPkList":   [],
-            "deselectedPartNumberPkList": []
-        };
     }
     getPartNumPartRevGridConfig() {
         let self = this;

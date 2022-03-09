@@ -436,7 +436,20 @@ class CharManagementController extends ComponentController {
     convertBubbleAdditionalPropertiesToObj() {
         lodash.forEach(this.domain.bubbleList, (bubble) => {
             bubble.bubbleAdditionalProperties = this.isNullOrEmptyString(bubble.bubbleAdditionalProperties) ? this.getDefaultBubbleAdditionalProperties() : JSON.parse(bubble.bubbleAdditionalProperties);
+            if(!bubble.bubbleAdditionalProperties.selectedPartNumberPkList){
+                bubble.bubbleAdditionalProperties.selectedPartNumberPkList = [];
+            }
+            if(!bubble.bubbleAdditionalProperties.deselectedPartNumberPkList){
+                bubble.bubbleAdditionalProperties.deselectedPartNumberPkList = [];
+            }
         });
+    }
+
+    getDefaultBubbleAdditionalProperties() {
+        return {
+            "selectedPartNumberPkList":   [],
+            "deselectedPartNumberPkList": []
+        };
     }
 }
 
