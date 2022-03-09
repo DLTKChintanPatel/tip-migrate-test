@@ -1,4 +1,4 @@
-// LINT_TAG D552E92C7C32272953824E12538C7E659EE206285FDF7DB0FF8E451DACAF7709
+// LINT_TAG 862B5F01A605712EA59AAA2F118EDF3F5770B00D78A4B797E3AD7F477CBC72D7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10426,7 +10426,7 @@ class ShopFloorExecutionController extends ComponentController {
             this.lookUpUIElementById.tccTraceCode.isReadOnly = false;
         }
         this.tccData.useTraceBom = 'T';
-        this.tccData.usePickList = 'F';
+        this.tccData.usePickList = 'T';
         this.tccData.ulComments = '';
         let self = this;
         this.defaultOperationWarningMessage = self.vari[0].USE_DEFAULT_OPERATION_CODE_FOR_TC;
