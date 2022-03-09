@@ -211,7 +211,7 @@ public class CharManagementService {
         GCharManagement record = request.getCharManagement();
         List<GCharMngmntBubbles> bubblesList = request.getBubbles();
         List<GCharMngmntPartNumRel> charMngmntPartNumRel = gCharMngmntPartNumberRelDAO.getCharManagementPartNumberRelList(record.getgCharManagementPk());
-        Map<Long,GCharMngmntPartNumRel> charMngmntPartNumRelMap = charMngmntPartNumRel.stream()
+        Map<Long, GCharMngmntPartNumRel> charMngmntPartNumRelMap = charMngmntPartNumRel.stream()
                 .collect(Collectors.toMap(GCharMngmntPartNumRel::getgCharMngmntPartNumRelPk, Function.identity()));
         if (EnumTypes.CHAR_MANAGEMENT_MODULES.RI.getValue().equals(request.getModuleType())) {
             response = createRiCriteriaRecords(session, bubblesList, record, curDate, charMngmntPartNumRelMap);
@@ -266,23 +266,27 @@ public class CharManagementService {
                     RiCriteria criteria = setValuesFromJson(critRow, riCritRequiredTools, RiCriteria.class);
                     criteria.setInstMtsn(saveMemoText(session, critRow, EnumTypes.CHAR_MANAGEMENT_MODULES.RI.getValue(), record.getBusinessUnit()));
                     PropertyHelper.copyProperties(criteria, riCriteria, PropertyHelper.getNullPropertyNames(criteria));
-                    List<GCharMngmntPartNumRel> partNumRelList = getCharManagementPartNumberRelList(bubble,charMngmntPartNumRelMap);
+                    List<GCharMngmntPartNumRel> partNumRelList = getCharManagementPartNumberRelList(bubble, charMngmntPartNumRelMap);
+                    List<RiCriteria> criteriaListToSave = new ArrayList<>();
                     for (GCharMngmntPartNumRel partNumRel : partNumRelList) {
                         String partNumber = partNumRel.getPartNumber();
                         String partRevision = partNumRel.getPartRevision();
                         if ("T".equals(riSetup.getIgnorePartRev())) {
                             partRevision = isNullorEmpty(riSetup.getSubstPartRev()) ? "N/A" : riSetup.getSubstPartRev();
                         }
-                        if(isDuplicateRiCriteriaExist(record,partNumber,partRevision,critCode)){
+                        if (isDuplicateRiCriteriaExist(record, partNumber, partRevision, critCode)) {
                             response.setMessage("CRITERIA_RECROD_ALREADY_EXIST_FOR_BUBBLE");
                             response.setFailedBubbleNo(bubble.getBubbleNo());
                             return response;
                         }
                         RiCriteria riCriteriaCpy = new RiCriteria();
-                        BeanUtils.copyProperties(riCriteria,riCriteriaCpy);
+                        BeanUtils.copyProperties(riCriteria, riCriteriaCpy);
                         riCriteriaCpy.setPartNumber(partNumber);
                         riCriteriaCpy.setPartRevision(partRevision);
-                        riCriteriaDAO.saveRiSpecCriteria(session, riCriteriaCpy, riCritRequiredTools);
+                        criteriaListToSave.add(riCriteriaCpy);
+                    }
+                    for(RiCriteria criteriaToSave: criteriaListToSave) {
+                        riCriteriaDAO.saveRiSpecCriteria(session, criteriaToSave, riCritRequiredTools);
                     }
                     ((ObjectNode) critRow).put("critSn", riCriteria.getCritSn());
                     critSnList.add(riCriteria.getCritSn());
@@ -333,6 +337,8 @@ public class CharManagementService {
                     PropertyHelper.copyProperties(criteria, ipCriteria, PropertyHelper.getNullPropertyNames(criteria));
                     ipCriteria.setRequiredToolsList(convertToolsFromRiToIp(riCritRequiredTools));
                     List<GCharMngmntPartNumRel> partNumRelList = getCharManagementPartNumberRelList(bubble,charMngmntPartNumRelMap);
+
+                    List<IpCriteria> criteriaListToSave = new ArrayList<>();
                     for (GCharMngmntPartNumRel partNumRel : partNumRelList) {
                         String partNumber = partNumRel.getPartNumber();
                         String partRevision = partNumRel.getPartRevision();
@@ -347,6 +353,10 @@ public class CharManagementService {
                         criteriaCpy.setPartNumber(partNumber);
                         criteriaCpy.setPartRevision(partRevision);
                         inspectionDAO.saveOnlyIpCriteria(session, criteriaCpy);
+                        criteriaListToSave.add(criteriaCpy);
+                    }
+                    for(IpCriteria criteriaToSave: criteriaListToSave) {
+                        inspectionDAO.saveOnlyIpCriteria(session, criteriaToSave);
                     }
                     ((ObjectNode) critRow).put("critSn", ipCriteria.getCritSn());
                     critSnList.add(ipCriteria.getCritSn());
@@ -585,25 +595,30 @@ public class CharManagementService {
         return response;
     }
 
-    public List<GCharMngmntPartNumRel> getCharManagementPartNumberRelList(GCharMngmntBubbles bubble, Map<Long,GCharMngmntPartNumRel> charMngmntPartNumRelMap) throws Exception {
+    public List<GCharMngmntPartNumRel> getCharManagementPartNumberRelList(GCharMngmntBubbles bubble, Map<Long, GCharMngmntPartNumRel> charMngmntPartNumRelMap) throws Exception {
         JsonNode bubbleAdditionalProperties = JsonHelper.stringToJSON(bubble.getBubbleAdditionalProperties());
-        JsonNode selectedPartNumberPkList = JsonHelper.stringToJSON(String.valueOf(bubbleAdditionalProperties.get("selectedPartNumberPkList")));
+        String selectedPartNumberPkListFieldName = "selectedPartNumberPkList";
         List<GCharMngmntPartNumRel> partNumRelList = new ArrayList<>();
-        for (int partNumPKIndx = 0; partNumPKIndx < selectedPartNumberPkList.size(); partNumPKIndx++) {
-            JsonNode partNumPk = selectedPartNumberPkList.get(partNumPKIndx);
-            long pk = partNumPk.asLong();
-            if (charMngmntPartNumRelMap.containsKey(pk)) {
-                partNumRelList.add(charMngmntPartNumRelMap.get(pk));
+        if(bubbleAdditionalProperties.has(selectedPartNumberPkListFieldName)) {
+            JsonNode selectedPartNumberPkList = JsonHelper.stringToJSON(
+                    String.valueOf(bubbleAdditionalProperties.get(selectedPartNumberPkListFieldName))
+            );
+            for (int partNumPKIndx = 0; partNumPKIndx < selectedPartNumberPkList.size(); partNumPKIndx++) {
+                JsonNode partNumPk = selectedPartNumberPkList.get(partNumPKIndx);
+                long pk = partNumPk.asLong();
+                if (charMngmntPartNumRelMap.containsKey(pk)) {
+                    partNumRelList.add(charMngmntPartNumRelMap.get(pk));
+                }
             }
         }
         return partNumRelList;
     }
 
-    public boolean isDuplicateRiCriteriaExist(GCharManagement record, String partNumber, String partRevision,JsonNode critCode) {
-        RiCriteria riCriteria = riCriteriaDAO.getRiSpecificCrit(critCode.asText(),partNumber, record.getSupplier(),
+    public boolean isDuplicateRiCriteriaExist(GCharManagement record, String partNumber, String partRevision, JsonNode critCode) {
+        RiCriteria riCriteria = riCriteriaDAO.getRiSpecificCrit(critCode.asText(), partNumber, record.getSupplier(),
                 partRevision, record.getCustomerNumber(), record.getSiteCode(), record.getManufacturer(),
                 record.getPoNumber(), record.getPoLine(), record.getBusinessUnit(), null);
-        if(!isNull(riCriteria)) {
+        if (!isNull(riCriteria)) {
             return true;
         } else {
             return false;
