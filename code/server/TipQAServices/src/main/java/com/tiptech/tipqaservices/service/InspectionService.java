@@ -1,4 +1,4 @@
-// LINT_TAG 1D3C9A0A00CE5A36F7A090671AC9C51FCD38EBD62A0BDFB256F2D7BB0C89677C
+// LINT_TAG 4614EA98CA78F45D510D6ECFAF53327756E540706E245313CEEBC0D2A5C486E9
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3976,7 +3976,7 @@ public class InspectionService {
         logger.log(Level.DEBUG, "saveGHostTrans getSerialNumbers");
 
 
-        if (oldIpTransactList != null || !oldIpTransactList.isEmpty()) {
+        if (oldIpTransactList == null || oldIpTransactList.isEmpty()) {
             // Non traceable
             BigDecimal ipRecordQtyAccepted = !isNull(ipRecord.getQtyAccepted()) ? ipRecord.getQtyAccepted() : BigDecimal.ZERO;
             BigDecimal ipRecordQtyRejected = !isNull(ipRecord.getQtyRejected()) ? ipRecord.getQtyRejected() : BigDecimal.ZERO;
