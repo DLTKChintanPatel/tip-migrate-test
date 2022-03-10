@@ -14,7 +14,7 @@
 	<field name="dateOfInventory" class="java.lang.String"/>
 	<field name="lotCode" class="java.lang.String"/>
 	<field name="container" class="java.lang.String"/>
-	<field name="expirationDate" class="java.lang.String"/>
+	<field name="dateOfExpiration" class="java.lang.String"/>
 	<field name="partNumber" class="java.lang.String"/>
 	<field name="remainingRoomMinutes" class="java.lang.String"/>
 	<field name="qrCode" class="java.lang.String"/>
@@ -170,7 +170,7 @@
 				<textElement textAlignment="Center">
 					<font size="26" isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{expirationDate}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{dateOfExpiration}]]></textFieldExpression>
 			</textField>
 			<rectangle>
 				<reportElement mode="Opaque" x="1" y="330" width="752" height="35" forecolor="#000000" backcolor="#A7A8A3" uuid="5a183984-d9f1-4e74-b42b-30c83ad7c04c"/>
