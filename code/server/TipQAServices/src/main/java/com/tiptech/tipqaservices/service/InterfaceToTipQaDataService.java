@@ -1,4 +1,4 @@
-// LINT_TAG 70468E886B74F3E5C16DC400011C4648CF0DFC1B3536A53D072A4227310422C5
+// LINT_TAG D1A4C5781AD42D52078372934FB687FF76387968F70472F984D4BD6831A159E7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -285,6 +285,7 @@ import com.tiptech.tipqadatamodel.dto.TcCreateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TcCreateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WoOpStepResultDTO;
+import com.tiptech.tipqadatamodel.dto.WorkInstChangeEventRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderManufacturingDTO;
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
 import com.tiptech.tipqadatamodel.util.AgentLog;
@@ -298,6 +299,7 @@ import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqaservices.dto.ApprGroupsRequestDTO;
+import com.tiptech.tipqaservices.dto.CancelPlanApprovalRequestDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterRequestDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterResponseDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSecurityGroupListRequestDTO;
@@ -786,6 +788,9 @@ public class InterfaceToTipQaDataService {
 
     @Autowired
     private ShopFloorService shopFloorService;
+
+    @Autowired
+    private ManufacturingPlanService manufacturingPlanService;
 
     private Map<Class, Map<String, Boolean> > timezoneConversionFieldMap = new HashMap();
 
@@ -2855,6 +2860,7 @@ public class InterfaceToTipQaDataService {
 
             List<StgWorkOrder> stgWorkOrders = stgWorkOrderDAO.getWorkOrders(businessUnit);
             List<Pair<StgWorkOrder,Boolean>> stgWorkOrdersPairForSn = new ArrayList<>();
+            List<String> workOrderUpdateList = new ArrayList<>();
             if(stgWorkOrders != null) {
                 agentRecordProcessCount = stgWorkOrders.size();
             }
@@ -2869,6 +2875,9 @@ public class InterfaceToTipQaDataService {
                 boolean responseStgWorkOrder = false;
                 GWorkOrders workOrder = stgWorkOrderDAO.getWorkOrder(businessUnit, stgWorkOrder.getWorkOrder());
                 Boolean newRecord = !(workOrder.getGWorkOrdersPk() > 0L);
+                if (!newRecord) {
+                    workOrderUpdateList.add(workOrder.getWorkOrder());
+                }
                 if ("A".equals(workOrder.getRStatus())) {
                     /** transType -
                      A=Add
@@ -2964,7 +2973,7 @@ public class InterfaceToTipQaDataService {
             // WO Routing
             boolean shouldProcessWoRouting = shouldRunWoRouting(agentInfo, oracleAgentOptions, hostToQaOptions, sapOptions, deltekToQAOptions);
             if (shouldProcessWoRouting) {
-                response = processSubAgentWoOrderRouting(interfaceAgentLogDTO);
+                response = processSubAgentWoOrderRouting(interfaceAgentLogDTO, workOrderUpdateList);
             }
 
             boolean shouldProcessWoBom = shouldRunWoBom(agentInfo, oracleAgentOptions, hostToQaOptions, sapOptions, deltekToQAOptions);
@@ -3025,7 +3034,7 @@ public class InterfaceToTipQaDataService {
         gWorkOrder.setRouteRev(routeRev == null ? 1L : routeRev + 1L);
     }
 
-    private Boolean processSubAgentWoOrderRouting(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+    private Boolean processSubAgentWoOrderRouting(InterfaceAgentLogDTO interfaceAgentLogDTO, List<String> workOrderUpdateList) throws Exception {
         Boolean response = false;AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
         List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
         String businessUnit = agentInfo.getBusinessUnit();
@@ -3080,9 +3089,13 @@ public class InterfaceToTipQaDataService {
 
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Work Order Routing gItemMaster record(2074): " + gItemMaster.toString(), logs);
-                boolean shouldAssociateERPRoutingAndSteps = shouldRunWoRoutingForMfg(gWorkOrder, gItemMaster, stgWorkOrderRouteHeader, 
-                        true, agentInfo, logId);
-                if (!shouldAssociateERPRoutingAndSteps || gWorkOrder.getPlanNumber() != 0) {
+
+                boolean isWorkOrderUpdating = workOrderUpdateList.contains(stgWorkOrderRouteHeader.getWorkOrder());
+                boolean isMfgPlanWOUpdating = isWorkOrderUpdating && gWorkOrder.getPlanNumber() > 0L;
+                boolean shouldAssociateERPRoutingAndSteps = shouldRunWoRoutingForMfg(gWorkOrder, gItemMaster, stgWorkOrderRouteHeader,
+                        true, agentInfo, logId) || isMfgPlanWOUpdating;
+
+                if ((!shouldAssociateERPRoutingAndSteps || (!isWorkOrderUpdating && gWorkOrder.getPlanNumber() > 0L))) {
                     statusUpdateForRouteHeader(stgWorkOrderRouteHeader, logId, agentInfo, logs);
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                             "Work Order Routing record: " + stgWorkOrderRouteHeader.getWorkOrder() + "SUPPRESSING " +
@@ -3091,10 +3104,12 @@ public class InterfaceToTipQaDataService {
                     continue;
                 }
 
-                if(!("REL".equals(gWorkOrder.getWorkOrderStatus()))) {
+                if ("CLS".equals(gWorkOrder.getWorkOrderStatus())
+                        || !(isMfgPlanWOUpdating || "REL".equals(gWorkOrder.getWorkOrderStatus()))) {
                     statusUpdateForRouteHeader(stgWorkOrderRouteHeader, logId, agentInfo, logs);
                     continue;
                 }
+
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Work Order Routing record: " + stgWorkOrderRouteHeader.getWorkOrder() + "associating ERP " +
                          "routing and steps",
@@ -3126,7 +3141,7 @@ public class InterfaceToTipQaDataService {
                 stgWorkOrderRouteHeaderDAO.saveWorkOrderRouteHeader(stgWorkOrderRouteHeader, false, logId, agentInfo,
                         logs);
                 processWorkOrderOperationSteps(gWorkOrder, stgWorkOrderRouteHeader, businessUnit, agentInfo, logId,
-                        logs);
+                        logs, isMfgPlanWOUpdating);
 
                 if(!saveResult){
                     StgWorkOrder latestParentStgWorkOrder = stgWorkOrderDAO.getStgWorkOrder(businessUnit, stgWorkOrderRouteHeader.getWorkOrder());
@@ -3241,10 +3256,11 @@ public class InterfaceToTipQaDataService {
 
     private void processWorkOrderOperationSteps(GWorkOrders gWorkOrder, StgWorkOrderRouteHeader stgWorkOrderRouteHeader,
                                                 String businessUnit, AgentInfoDTO agentInfo, long logId,
-                                                List<AgentLogDTO> logs) throws Exception {
+                                                List<AgentLogDTO> logs, boolean isMfgPlanWOUpdating) throws Exception {
         List<StgWorkOrderOperationSteps> stgWoOperationSteps = stgWorkOrderOperationStepsDAO.getStgWoOperationSteps(
                 stgWorkOrderRouteHeader.getWorkOrderRouteHeaderId(), businessUnit);
         boolean saveResult = true;
+        boolean newOpStepFound = false;
 
         for (StgWorkOrderOperationSteps stgWoOpStep : stgWoOperationSteps) {
 
@@ -3286,6 +3302,15 @@ public class InterfaceToTipQaDataService {
                 propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames),
                         Arrays.stream(defaultProperties)).toArray(String[]::new);
 
+                if (isMfgPlanWOUpdating) {
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                            "Operation Step update skipping for duplicate Operation Steps associated with a Manufacturing Plan " +
+                                    "for Operation Steps: " + stgWoOpStep.getStepOrder() + "/" + stgWoOpStep.getOperationCode(), logs);
+                    stgWoOpStep.setrStatus("C");
+                    stgWorkOrderOperationStepsDAO.saveWorkOrderOperationSteps(stgWoOpStep, false, logId, agentInfo, logs);
+                    continue;
+                }
+
                 if (!woRoutingOperationStepsChanged(stgWoOpStep, gWoOpSteps) && !"D".equals(
                         stgWoOpStep.getTransType())) {
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
@@ -3323,6 +3348,37 @@ public class InterfaceToTipQaDataService {
                 setErrorStatusInParentStgTable(logId, logs, stgWorkOrderRouteHeader, stgWorkOrderRouteHeaderDAO, agentInfo, "InterfaceToTipQaDataService.processAgentWorkOrderOperationSteps Exception: ");//why not design as base?
                 StgWorkOrder latestParentStgWorkOrder = stgWorkOrderDAO.getStgWorkOrder(businessUnit, stgWorkOrderRouteHeader.getWorkOrder());
                 setErrorStatusInParentStgTable(logId, logs, latestParentStgWorkOrder, stgWorkOrderDAO, agentInfo, "InterfaceToTipQaDataService.processAgentWorkOrderOperationSteps Exception: ");
+            }
+
+            if (saveResult) {
+                newOpStepFound = newOpStepFound || newOpStepsRecord;
+            }
+        }
+
+        if (newOpStepFound && isMfgPlanWOUpdating) {
+            handleChangeEventForWorkOrderWithMfgPlan(gWorkOrder);
+        }
+    }
+
+    private void handleChangeEventForWorkOrderWithMfgPlan(GWorkOrders gWorkOrder) throws Exception {
+
+        if (EnumTypes.PLAN_APPROVAL_STATUS.APPROVED.getValue().equals(gWorkOrder.getPlanApprovalStatus())) {
+            WorkInstChangeEventRequestDTO workInstChangeEventRequestDTO = new WorkInstChangeEventRequestDTO();
+            copyProperties(gWorkOrder, workInstChangeEventRequestDTO.getQryResult());
+            workInstChangeEventRequestDTO.setBusinessUnit(gWorkOrder.getBusinessUnit());
+            workOrderService.workInstChangeEvent(workInstChangeEventRequestDTO);
+        } else if (EnumTypes.PLAN_APPROVAL_STATUS.WAITING.getValue().equals(gWorkOrder.getPlanApprovalStatus())) {
+            CancelPlanApprovalRequestDTO cancelPlanApprovalRequestDTO = new CancelPlanApprovalRequestDTO();
+            cancelPlanApprovalRequestDTO.setItemValue(gWorkOrder.getWorkOrder());
+            cancelPlanApprovalRequestDTO.setBusinessUnit(gWorkOrder.getBusinessUnit());
+            cancelPlanApprovalRequestDTO.setPlanNumber(gWorkOrder.getPlanNumber());
+            cancelPlanApprovalRequestDTO.setPlanRevision(gWorkOrder.getPlanRevision());
+            cancelPlanApprovalRequestDTO.setPlanItem("WORK ORDER");
+            try {
+                manufacturingPlanService.cancelPlanApproval(cancelPlanApprovalRequestDTO);
+            } catch (Throwable th) {
+                Exception ex = new Exception(th);
+                throw ex;
             }
         }
     }
