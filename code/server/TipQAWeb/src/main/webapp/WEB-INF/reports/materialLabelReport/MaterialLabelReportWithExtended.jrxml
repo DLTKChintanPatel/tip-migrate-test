@@ -145,10 +145,10 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{dateOfInventory}]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="110" y="284" width="192" height="41" uuid="433af590-a560-4d6c-b057-80c56902a1f0"/>
-				<textElement textAlignment="Justified">
-					<font size="26" isBold="true"/>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="274" width="400" height="56" uuid="433af590-a560-4d6c-b057-80c56902a1f0"/>
+				<textElement textAlignment="Center">
+					<font size="14" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{lotCode}]]></textFieldExpression>
 			</textField>
