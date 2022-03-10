@@ -1,15 +1,19 @@
-// LINT_TAG 9961978BDE0E15EC9778A82903C2553BB19B669E162A2F23236A130605A1AFB8
+// LINT_TAG 68794FBC18857C6D25EB0E74EE1268EA27AB5A0650741ACFE2333787CE5AE8F8
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.GCharManagement;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
+
+import java.sql.Clob;
 
 public class GCharMangMentQueryDTO extends GCharManagement {
     String partNumber;
     String partRevision;
+    String critRecordList;
 
-    public GCharMangMentQueryDTO(Object[] element) {
+    public GCharMangMentQueryDTO(Object[] element, boolean hasCriteria) throws Exception {
         int idx = 0;
         setDrawingNo(StringHelper.getStringValueFromQueryResult(element[idx++]));
         setDrawingRev(StringHelper.getStringValueFromQueryResult(element[idx++]));
@@ -66,6 +70,14 @@ public class GCharMangMentQueryDTO extends GCharManagement {
         setInspectionType(StringHelper.getStringValueFromQueryResult(element[idx++]));
         setUomType(StringHelper.getStringValueFromQueryResult(element[idx++]));
         setSensitivityLevel(StringHelper.getStringValueFromQueryResult(element[idx++]));
+        if (hasCriteria) {
+            if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                setCritRecordList(StringHelper.clobToString((Clob) element[idx]));
+            } else {
+                setCritRecordList(StringHelper.getStringValueFromQueryResult(element[idx]));
+            }
+            idx++;
+        }
     }
 
     public String getPartNumber() {
@@ -82,5 +94,13 @@ public class GCharMangMentQueryDTO extends GCharManagement {
 
     public void setPartRevision(String partRevision) {
         this.partRevision = partRevision;
+    }
+
+    public String getCritRecordList() {
+        return critRecordList;
+    }
+
+    public void setCritRecordList(String critRecordList) {
+        this.critRecordList = critRecordList;
     }
 }
