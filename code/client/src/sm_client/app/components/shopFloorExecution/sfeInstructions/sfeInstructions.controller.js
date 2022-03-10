@@ -1,4 +1,4 @@
-// LINT_TAG F27CDC03CC2BF441A564134951CB346F51888B4FE793764153376622A689FF43
+// LINT_TAG B34AEBC53C189966B88E56B2B0EC3596758C58C8C9855B29E11B93D95C348F40
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -1140,6 +1140,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                         //this.domain.externalDomain.refreshData = true;
                         this.$scope.$emit('UPDATE_OP_STATUS');
                         // this.materialExpirSupOverrides = [];
+                        this.getSavedElementsInstData();
                     }
                 });
             }
