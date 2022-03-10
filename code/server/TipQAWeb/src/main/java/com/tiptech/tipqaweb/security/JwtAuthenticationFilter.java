@@ -28,7 +28,8 @@ public class JwtAuthenticationFilter extends AbstractAuthenticationProcessingFil
     @Override
     protected boolean requiresAuthentication(HttpServletRequest request, HttpServletResponse response) {
         boolean requiresAuth = true;
-        if(request.getRequestURL().toString().contains("generateToken")) {
+        String requestURL = request.getRequestURL().toString();
+        if(requestURL != null && requestURL.contains("generateToken")) {
             requiresAuth = false;
         }
         return requiresAuth;
