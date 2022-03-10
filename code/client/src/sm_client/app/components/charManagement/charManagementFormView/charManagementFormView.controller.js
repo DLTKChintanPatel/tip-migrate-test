@@ -1,4 +1,4 @@
-// LINT_TAG 37562770ABCEBA37EDF72E2E952C949A5F04D85864FDDAC189F865626391331C
+// LINT_TAG EE62171CED5CE9AC2C53657FD2028DADAFF6C77A33175E5A7B3BBA02CA43DBAC
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -14,7 +14,7 @@ import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFind
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import GridController, { getGridInstance, gridGetSelectedRowsDataAll } from './../../grid/grid.controller';
 import { initGridStateStoring, getToolBarConfig } from './../../grid/grid.controller';
-import lodash, { truncate, set } from 'lodash';
+import lodash from 'lodash';
 
 class CharManagementFormViewController extends CharManagementController {
     constructor(charManagementFormViewService, dataService, $state, charManagementDomain, $stateParams, $q, $scope, $timeout, charManagementService, messageDialogBoxService) {
@@ -3903,7 +3903,7 @@ class CharManagementFormViewController extends CharManagementController {
 
     getBubblesInArea(x1, x2, y1, y2) {
         return this.bubbleElements.filter(bubble =>
-            bubble.rStatus == "A" && bubble.pageNo == this.currentPage && bubble.bubbleState == 'N' && this.checkBubbleInArea(bubble, x1, x2, y1, y2));
+            bubble.rStatus == "A" && bubble.pageNo == this.currentPage && bubble.bubbleState != 'C' && this.checkBubbleInArea(bubble, x1, x2, y1, y2));
     }
 
     checkBubbleInArea(bubble, x1, x2, y1, y2) {
@@ -3929,7 +3929,7 @@ class CharManagementFormViewController extends CharManagementController {
     deselectBubbles() {
         if (this.selectedBubbles && this.selectedBubbles.length > 0) {
             this.selectedBubbles.forEach(bubble => {
-                this.colorCircle(bubble.circle, this.activeBubbleColor);
+                this.colorCircle(bubble.circle, bubble.bubbleState == 'A' ? this.acceptedBubbleColor : this.activeBubbleColor);
             });
         }
         this.selectedBubbles = [];
@@ -3955,18 +3955,22 @@ class CharManagementFormViewController extends CharManagementController {
     }
 
     checkDragged(width, height) {
-        return this.selectDragStarted && Math.abs(width) > 10 || Math.abs(height) > 10;
+        return this.selectDragStarted && Math.abs(width) > 15 || Math.abs(height) > 15;
     }
 
     resequenceAcceptedBubbles() {
         this.sortBubblesByPosition();
         let newId = 1;
         let newBubbleList = [];
+        let updatedBubbles = [];
         this.bubbleElements.forEach(elem => {
             let oldBubble = this.getBubble(elem.id, this.domain.bubbleList);
             if (oldBubble) {
                 let newBubble = lodash.cloneDeep(oldBubble);
-                newBubble.bubbleNo = newId;
+                if (newBubble.bubbleNo != newId) {
+                    newBubble.bubbleNo = newId;
+                    updatedBubbles.push(newBubble);
+                }
                 newBubbleList.push(newBubble);
                 this.updateReferenceLocation(newBubble);
             }
@@ -3976,9 +3980,8 @@ class CharManagementFormViewController extends CharManagementController {
         });
 
         this.domain.bubbleList = newBubbleList;
-        this.domain.updatedBubbleList = lodash.cloneDeep(newBubbleList);
 
-        this.domain.bubbleList.forEach(bubble => this.bubbleUpdated(bubble.bubbleNo, bubble.bubbleNo, ));
+        updatedBubbles.forEach(bubble => this.bubbleUpdated(bubble.bubbleNo, bubble.bubbleNo, false));
 
         this.stage.update();
         this.saveRecord(this.charManagementRecord).then(() => {
