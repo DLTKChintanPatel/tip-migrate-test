@@ -7692,7 +7692,7 @@ public class ShopFloorService {
                                 errorMessage += error.get("message") + "\n";
                             }
                             logger.error(errorMessage);
-                            data.setErrorMsg(errorMessage);
+                            data.setErrorMsgFromString(errorMessage);
                         }
                     }
                 }
@@ -7732,7 +7732,7 @@ public class ShopFloorService {
                             JsonNode responseJson = JsonHelper.stringToJSON(response.toString());
                             ArrayNode errorDetail = (ArrayNode) responseJson.get("errorDetail");
                             //If there is any error then display it to the user but mark the record as inactive
-                            logger.debug("7737 - Marking the errored record as inactive. Response is : %s for the request : %s ", response.toString(), payloadJsonString)");
+                            logger.debug("7737 - Marking the errored record as inactive. Response is : %s for the request : %s ", response.toString(), payloadJsonString));
                             if (errorDetail != null) {
                                 //Display error message only for current clock on/in
                                 logger.debug(String.format("7740 - Preparing to display the error message for Clock in/out action. " +
@@ -7777,7 +7777,7 @@ public class ShopFloorService {
                                     errorMessage += error.get("message") + "\n";
                                 }
                                 logger.error(errorMessage);
-                                data.setErrorMsg(errorMessage);
+                                data.setErrorMsgFromString(errorMessage);
                             }
                         }
                         data.setEventOffline("T");
@@ -7788,7 +7788,7 @@ public class ShopFloorService {
                     //If there is issue in configuration, set eventoffline to T
                     logger.debug("Configuration issue detected in the external API recipient. Setting Event Offline to True");
                     data.setEventOffline("T");
-                    data.setErrorMsg("System unresponsive");
+                    data.setErrorMsgFromString("System unresponsive");
                     sfeClockDAO.saveOrUpdate(data);
                 }
             } catch (Exception e) {
