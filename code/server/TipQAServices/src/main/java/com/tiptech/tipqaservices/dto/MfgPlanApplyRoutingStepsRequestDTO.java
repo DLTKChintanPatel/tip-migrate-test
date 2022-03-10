@@ -1,4 +1,4 @@
-// LINT_TAG B063702EE671435D9DE4555426BF8C78A19027801B7EB57B7797BEB26F7E553C
+// LINT_TAG 184B5F9E26A0DA0DA919381EF5F8E07F087BB2C5E73031FF9E638563848C7D3F
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
@@ -17,6 +17,8 @@ public class MfgPlanApplyRoutingStepsRequestDTO extends BaseRequestDTO{
     private List<GRouteOperationSteps> initOperationSteps;
     private List<String> forceCloneOperationList;
     private boolean overwritePlanAlternate;
+    private String copyAsHostForNonMatchingStepsFromHost;
+    private List<GRouteOperationSteps> nonMatchingStepsFromHost;
 
     public Long getPlanNumber() {
         return (planNumber != null ? planNumber : 0L);
@@ -96,6 +98,22 @@ public class MfgPlanApplyRoutingStepsRequestDTO extends BaseRequestDTO{
 
     public void setOverwritePlanAlternate(boolean overwritePlanAlternate) {
         this.overwritePlanAlternate = overwritePlanAlternate;
+    }
+
+    public String getCopyAsHostForNonMatchingStepsFromHost() {
+        return copyAsHostForNonMatchingStepsFromHost;
+    }
+
+    public void setCopyAsHostForNonMatchingStepsFromHost(String copyAsHostForNonMatchingStepsFromHost) {
+        this.copyAsHostForNonMatchingStepsFromHost = copyAsHostForNonMatchingStepsFromHost;
+    }
+
+    public List<GRouteOperationSteps> getNonMatchingStepsFromHost() {
+        return nonMatchingStepsFromHost;
+    }
+
+    public void setNonMatchingStepsFromHost(List<GRouteOperationSteps> nonMatchingStepsFromHost) {
+        this.nonMatchingStepsFromHost = nonMatchingStepsFromHost;
     }
 
     @Override

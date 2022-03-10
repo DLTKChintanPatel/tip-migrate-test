@@ -11372,3 +11372,4 @@ DENY_ACCESS_TO_THESE_PROGRAM_CODES=Deny Access to These Program Codes
 DUPLICATE_PROGRAM_CODE_FOR_LOGIN=A duplication Program Code record exists.
 ACTION_ITEM_ASSIGNMENT_NOTIFICATION = Action Assignment/Notification
 ACTION_ITEM_EMAIL_TEMPLATE = Action Item Email Template
+YOU_HAVE_SELECTED_HOST_STEP_RECORDS_TO_COPY_DO_YOU_WANT_TO_COPY_THEM_AS_HOST_RECORDS = You have selected Host Step Records to Copy. Do you want to copy them into the Plan as Host Records?
