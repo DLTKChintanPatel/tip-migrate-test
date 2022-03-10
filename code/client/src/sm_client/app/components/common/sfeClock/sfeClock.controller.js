@@ -1,4 +1,4 @@
-// LINT_TAG 6827FF77A82B160BF50389AEDACE1777A98984BCAF9558AD0A88398E6A87C15A
+// LINT_TAG A283C4C45817B081B3EDC6188A1273AD8C889C02DB51785897C63A57B85493AD
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -46,6 +46,7 @@ class SFEClockController extends ComponentController {
 
     sfeClockMultiCancel() {
         angular.element("#sfeClockMultiModal").modal("hide");
+        this.refreshMultiClockState();
         let val = {
             "userId":    null,
             "message":   null,
@@ -87,6 +88,7 @@ class SFEClockController extends ComponentController {
                         "message":   null,
                         "clockedOn": true
                     };
+                    this.refreshMultiClockState();
                     this.deferred.resolve(val);
                 }
             });
@@ -514,6 +516,7 @@ class SFEClockController extends ComponentController {
                             "message":    "",
                             "clockedOff": true
                         };
+                        this.refreshMultiClockState();
                         this.deferred.resolve(val);
                     }
                 });
@@ -525,6 +528,7 @@ class SFEClockController extends ComponentController {
                         self.failOnWarn = true;
                         angular.element('#sfeClockWarning').modal('show');
                     } else {
+                        this.refreshMultiClockState();
                         self.openSfeClockOnModal();
                     }
                 });
@@ -561,6 +565,7 @@ class SFEClockController extends ComponentController {
                                 };
                                 self.deferred.resolve(val);
                                 angular.element('#sfeClockMultiModal').modal('hide');
+                                this.refreshMultiClockState();
                             }
                         });
                     }
@@ -702,7 +707,6 @@ class SFEClockController extends ComponentController {
                                             };
                                             self.deferred.resolve(val);
                                             angular.element('#sfeClockMultiModal').modal('hide');
-                                            this.refreshMultiClockState();
                                         });
                                     } else {
                                         if (data.data.clockedOnOperationStatusChanged && data.data.clockedOnOperationStatus && ( data.data.clockedOnOperation == self.sfeDomain.currentOperationInfo.woOperationStepRecord.operationCode )) {
@@ -749,7 +753,6 @@ class SFEClockController extends ComponentController {
                                         };
                                         self.deferred.resolve(val);
                                         angular.element('#sfeClockMultiModal').modal('hide');
-                                        this.refreshMultiClockState();
                                     });
                                 } else {
                                     if (data.data.clockedOnOperationStatusChanged && data.data.clockedOnOperationStatus && ( data.data.clockedOnOperation == this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationCode )) {
@@ -797,7 +800,6 @@ class SFEClockController extends ComponentController {
                     };
                     this.deferred.resolve(val);
                     angular.element('#sfeClockMultiModal').modal('hide');
-                    this.refreshMultiClockState();
                 }
             }
         }

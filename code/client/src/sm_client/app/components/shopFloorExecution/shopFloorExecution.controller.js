@@ -1,4 +1,4 @@
-// LINT_TAG 94235B740A9991E145AC112C37259701F3374951546727D6973B03E0C5F1478F
+// LINT_TAG 26C5E0C43E37CB97082BF3D239CA085A6BFA616560B633D1D4B22EFC207B5C31
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -839,12 +839,12 @@ class ShopFloorExecutionController extends ComponentController {
                     self.warningMessage = data.data.message;
                     angular.element('#sfeWarningMess').modal('show');
                 } else {
-                    self.domain.sfeClockState = data.data.clock;
-                    if (self.domain.sfeClockState && self.domain.sfeClockState.transactType == 'O') {
+                    let sfeClockState = data.data.clock;
+                    if (sfeClockState && sfeClockState.transactType == 'O') {
                         this.domain.assignedSerialNumbers = [];
                         this.clockOnActive = false;
                     }
-                    if (self.domain.sfeClockState && self.domain.sfeClockState.transactType == 'I') {
+                    if (sfeClockState && sfeClockState.transactType == 'I') {
                         this.clockOnActive = true;
                     }
                 }
@@ -1735,8 +1735,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     refreshMultiClockState() {
         if (this.domain.currentOperationInfo.woOperationStepRecord) {
-            this.updateSfeClockStateForCurrentSelectedOperationStep(this.domain.currentOperationInfo.woOperationStepRecord,
-                this);
+            this.updateSfeClockStateForCurrentSelectedOperationStep(this.domain.currentOperationInfo.woOperationStepRecord, this);
         }
     }
 
