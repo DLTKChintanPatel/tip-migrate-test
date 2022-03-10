@@ -2,8 +2,8 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2022
     mods by: Enosis
-       date: 3/4/2022
-   versions: WEB
+       date: 03/09/2022
+   versions: 10.0.0.17
       issue: TWJ-7641
        desc: Drop PART_NUMBER and PART_REVISION column from G_CHAR_MANAGEMENT and G_CHAR_MANAGEMENT_HIST table
              Drop index G_CHAR_MANAGEMENT001 and G_CHAR_MANAGEMENT_HIST001 from G_CHAR_MANAGEMENT and G_CHAR_MANAGEMENT_HIST table
@@ -20,7 +20,7 @@ DECLARE
   PRAGMA EXCEPTION_INIT(object_exists, -955);
   PRAGMA EXCEPTION_INIT(object_not_exists, -1418);
 BEGIN
-  filename := 'o220304b';
+  filename := 'o220309e';
   res := update_begin_step(filename, '10.0.0.17');
   if res = 1 then
     Begin

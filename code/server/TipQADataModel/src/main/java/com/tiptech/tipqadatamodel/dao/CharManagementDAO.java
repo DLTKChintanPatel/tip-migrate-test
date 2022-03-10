@@ -1,28 +1,30 @@
-// LINT_TAG F5B4A873D775C36E5573A137DBA495E937627845D198C03050014E0DC028CD5E
+// LINT_TAG C29B9F2EA95D09AA78C880ED6F641672A35CAD438CF33EFF02EC9CACA66A0628
 package com.tiptech.tipqadatamodel.dao;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.domain.GCharManagement;
 import com.tiptech.tipqadatamodel.domain.GCharManagementHist;
 import com.tiptech.tipqadatamodel.domain.GCharMngmntBubbles;
 import com.tiptech.tipqadatamodel.domain.GCharMngmntBubblesHist;
 import com.tiptech.tipqadatamodel.domain.GCharMngmntPartNumRel;
+import com.tiptech.tipqadatamodel.dto.CharManagementQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GCharMangMentQueryDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import com.tiptech.tipqadatamodel.util.JsonHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import org.apache.commons.collections.map.HashedMap;
 import org.hibernate.Session;
 import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static java.util.Objects.isNull;
-
-import com.tiptech.tipqadatamodel.dto.CharManagementQueryRequestDTO;
 
 @Repository(value = "CharManagementDAO")
 @Transactional
@@ -39,9 +41,9 @@ public class CharManagementDAO extends BaseDAO {
         session.saveOrUpdate(charManagement);
         copyProperties(charManagement, charManagementHist);
         session.save(charManagementHist);
-        Map<Long,Long> partNumberRelPkMap = new HashedMap();
-        Map<Long,GCharMngmntPartNumRel> partNumExistMap = new HashedMap();
-        if (savePartNumberRelList && !isNull(partNumbersToSave) && !partNumbersToSave.isEmpty()) {
+        Map<Long,Long> partNumberRelPkMap = new HashMap<>();
+        Map<Long,GCharMngmntPartNumRel> partNumExistMap = new HashMap<>();
+        if (savePartNumberRelList && !isNull(partNumbersToSave)) {
             List<GCharMngmntPartNumRel> existingPartNumRel = getPartNumRelRecords(session,charManagement.getgCharManagementPk());
             for (GCharMngmntPartNumRel partNumberRel : partNumbersToSave) {
                 partNumberRel.setgCharManagementPk(charManagement.getgCharManagementPk());
@@ -66,13 +68,26 @@ public class CharManagementDAO extends BaseDAO {
             }
         }
         if (!isNull(bubblesToSave) && !bubblesToSave.isEmpty()) {
-            for (GCharMngmntBubbles bubble : bubblesToSave) {
+            Map<Long, GCharMngmntBubbles> bubblesMap = new HashMap<>();
+            List<GCharMngmntBubbles> uniqueBubbles = new ArrayList<>();
+            for(GCharMngmntBubbles bubble : bubblesToSave) {
+                if(bubble.getgCharMngmntBubblesPk() == 0) {
+                    uniqueBubbles.add(bubble);
+                } else {
+                    bubblesMap.put(bubble.getgCharMngmntBubblesPk(), bubble);
+                }
+            }
+            uniqueBubbles.addAll(bubblesMap.values());
+            for (GCharMngmntBubbles bubble : uniqueBubbles) {
                 if (newRecord) {
                     bubble.setgCharManagementPk(charManagement.getgCharManagementPk());
                 }
                 if (partNumberRelPkMap.containsKey(bubble.getMappedFieldRelPk())) {
                     bubble.setMappedFieldRelPk(partNumberRelPkMap.get(bubble.getMappedFieldRelPk()));
+                } else if (bubble.getMappedFieldRelPk() < 0) {
+                    bubble.setMappedFieldRelPk(0);
                 }
+                updateBubbleAdditionalProperties(bubble,partNumberRelPkMap);
                 saveOrUpdateBubble(session, bubble);
             }
         }
@@ -412,6 +427,51 @@ public class CharManagementDAO extends BaseDAO {
         List<QueryCondition> queryConditionList = new ArrayList<>();
         queryConditionList.add(new QueryCondition(ConditionType.EQ, "gCharManagementPk", gCharManagementPk));
         return queryList(GCharMngmntPartNumRel.class, queryConditionList, session);
+    }
+
+    public void updateBubbleAdditionalProperties(GCharMngmntBubbles bubble,Map<Long,Long> partNumberRelPkMap) {
+        try {
+            JsonNode bubbleAdditionalProperties = JsonHelper.stringToJSON(bubble.getBubbleAdditionalProperties());
+            String selectedPartNumberPkListFieldName = "selectedPartNumberPkList";
+            String deselectedPartNumberPkListFieldName = "deselectedPartNumberPkList";
+            Map<String, List<Long>> updatedBubbleProperties = new HashMap<>();
+            boolean update = isBubbleAdditionalPropertiesUpdatedForPartNumPk(bubbleAdditionalProperties,
+                    selectedPartNumberPkListFieldName,partNumberRelPkMap,updatedBubbleProperties);
+            update = update | isBubbleAdditionalPropertiesUpdatedForPartNumPk(bubbleAdditionalProperties,
+                    deselectedPartNumberPkListFieldName,partNumberRelPkMap,updatedBubbleProperties);
+
+            if(update) {
+                bubble.setBubbleAdditionalProperties(new ObjectMapper().writeValueAsString(updatedBubbleProperties));
+            }
+        } catch (Exception ex) {
+
+        }
+    }
+
+    public boolean isBubbleAdditionalPropertiesUpdatedForPartNumPk(JsonNode bubbleAdditionalProperties,
+                                                                  String selectDeSelectPartNumberPkListFieldName,Map<Long,Long> partNumberRelPkMap,Map<String, List<Long>> updatedBubbleProperties) throws Exception {
+        List<Long> selectDeselectPartNumbers = new ArrayList<>();
+        boolean update = false;
+
+        if(bubbleAdditionalProperties.has(selectDeSelectPartNumberPkListFieldName)) {
+            JsonNode selectDeselectPartNumberPkList = JsonHelper.stringToJSON(
+                    String.valueOf(bubbleAdditionalProperties.get(selectDeSelectPartNumberPkListFieldName))
+            );
+            for(int i=0;i<selectDeselectPartNumberPkList.size();i++) {
+                JsonNode partNumPk = selectDeselectPartNumberPkList.get(i);
+                long pk = partNumPk.asLong();
+                if(pk >= 0) {
+                    selectDeselectPartNumbers.add(pk);
+                } else if (partNumberRelPkMap.containsKey(pk)) {
+                    selectDeselectPartNumbers.add(partNumberRelPkMap.get(pk));
+                    update = true;
+                } else {
+                    update = true;
+                }
+            }
+            updatedBubbleProperties.put(selectDeSelectPartNumberPkListFieldName, selectDeselectPartNumbers);
+        }
+        return update;
     }
 }
 

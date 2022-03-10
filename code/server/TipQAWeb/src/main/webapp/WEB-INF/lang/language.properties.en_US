@@ -11393,3 +11393,4 @@ SELECT_A_PART_NUMBER = Select a part number
 PART_NUMBER_PART_REVISION = Part Number /Rev
 THE_RESEQUENCING_PROCESS_COMPLETED_WOULD_YOU_REVIEW_THE_RESULTS_BEFORE_FINALIZING_COMPLETION=The resequencing process has completed, would you like to review the results before finalizing completion?
 SENSITIVITY_LEVEL = Sensitivity Level
+PART_NUMBERS = Part Numbers
