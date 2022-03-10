@@ -1,4 +1,4 @@
-// LINT_TAG 99E05E124F5A1F16FD6B8519FEE60720DC7E48FCF86FF3F14CC9D4EFA19F2A38
+// LINT_TAG 64ECCD146734918AA7E2FA3B1491A88B6FC8A098CF3CBCF7D55ED21D46CE049A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3979,7 +3979,7 @@ public class ShopFloorService {
         boolean isUsingDeltekInterface = interfaceService.isMrpTypePresent(userInfo.getBusinessUnit(), EnumTypes.MRP_TYPE.DELTEK);
         boolean hasIncompleteNonHostOperationForSameStepOrderAsOfReq = false;
         boolean hasIncompleteNonHostOperationForCompletedParentStep = false;
-
+        boolean isCompletedParentStepPerformOutbound = isParentOpStepCompleted && "T".equals(request.getCurrentWoOperationStep().getFromHost());
         List<WorkOrderOperationsResponseDTO> opStepListSegmentForRequstedStepAndSubStepOrder = new ArrayList<>();
         List<WorkOrderOperationsResponseDTO> opStepListSegmentForCompletedParentStep = new ArrayList<>();
         if (isUsingDeltekInterface) {
@@ -3987,12 +3987,8 @@ public class ShopFloorService {
                     request.getCurrentWoOperationStep().getStepOrder(), request.getCurrentWoOperationStep().getStepOrderSub());
             hasIncompleteNonHostOperationForSameStepOrderAsOfReq = hasIncompleteNonHostOpStep(opStepListSegmentForRequstedStepAndSubStepOrder);
 
-            if (isParentOpStepCompleted) {
+            if (isCompletedParentStepPerformOutbound) {
                 opStepListSegmentForCompletedParentStep = getOpStepsSegmentBasedOnHost(operationList, completedParentOpStep.getStepOrder(), completedParentOpStep.getStepOrderSub());
-                if (!opStepListSegmentForCompletedParentStep.isEmpty()) {
-                    clearSegOfParentStepIfBothReqStepAndParentStepAreNonHostAndHaveSameSegList(opStepListSegmentForCompletedParentStep,
-                            opStepListSegmentForRequstedStepAndSubStepOrder, completedParentOpStep.getFromHost(), request.getCurrentWoOperationStep().getFromHost());
-                }
                 hasIncompleteNonHostOperationForCompletedParentStep = hasIncompleteNonHostOpStep(opStepListSegmentForCompletedParentStep);
             }
         }
@@ -4001,7 +3997,9 @@ public class ShopFloorService {
         for(WorkOrderOperationsResponseDTO operation : operationList){
             boolean isSameStepOrderAsOfRequest = operation.getStepOrder() == request.getCurrentWoOperationStep().getStepOrder();
             boolean isSameSubStepOrderAsOfRequest = operation.getStepOrderSub() == request.getCurrentWoOperationStep().getStepOrderSub();
-            boolean isThisStepCompletedParentStep = isParentOpStepCompleted && operation.getStepOrder() == completedParentOpStep.getStepOrder() && operation.getStepOrderSub() == completedParentOpStep.getStepOrderSub();
+            boolean isThisStepCompletedParentStep = isCompletedParentStepPerformOutbound
+                    && operation.getStepOrder() == completedParentOpStep.getStepOrder()
+                    && operation.getStepOrderSub() == completedParentOpStep.getStepOrderSub();
             if(!operation.getOperationStatus().equals("C")) {
                 if ("Y".equals(operation.getAltOperation()) && operation.getAlternateGrp() == null) {
                     //consider it as complete
@@ -4083,7 +4081,7 @@ public class ShopFloorService {
     public UpdateWorkOrderOperationStepsRequestDTO checkUpdateParentOperation(UpdateWorkOrderOperationStepsRequestDTO request) throws Exception {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         List<WorkOrderOperationsResponseDTO> operationList = workOrderDAO.getWorkOrderOperationsItems(request.getWorkOrder(), userInfo.getBusinessUnit(), businessUnitList, request.getRouteRev(), false, 0,0,request.getStepOrder(), "F");
-        operationList = getOpStepsSegmentFromPTypeLaunchToNextPType(operationList, request.getStepOrder(), request.getStepOrderSub());
+        operationList = getOpStepsSegmentBasedOnLaunchTypeAndHost(operationList, request.getStepOrder(), request.getStepOrderSub());
 
         boolean stepComplete = true;
         boolean parentOperation = false;
@@ -8069,7 +8067,7 @@ public class ShopFloorService {
         return operationList;
     }
 
-    public List<WorkOrderOperationsResponseDTO> getOpStepsSegmentFromPTypeLaunchToNextPType(List<WorkOrderOperationsResponseDTO> woOpResponseDtoList,
+    public List<WorkOrderOperationsResponseDTO> getOpStepsSegmentBasedOnLaunchTypeAndHost(List<WorkOrderOperationsResponseDTO> woOpResponseDtoList,
                                                                                               long stepOrder, long subStepOrder) {
         List<WorkOrderOperationsResponseDTO> operationList = new ArrayList<>();
         int indexOfReqStepInList = getIndexOfRequestedStepAndSubStepOrderInList(woOpResponseDtoList, stepOrder, subStepOrder);
@@ -8084,6 +8082,9 @@ public class ShopFloorService {
                 hasParentStepForThisSubStep = true;
                 break;
             }
+            if ("T".equals(opStep.getFromHost())) {
+                break;
+            }
         }
 
         if (hasParentStepForThisSubStep) {
@@ -8091,7 +8092,7 @@ public class ShopFloorService {
             for (int i = indexOfReqStepInList + 1; i < woOpResponseDtoList.size(); i++) {
                 WorkOrderOperationsResponseDTO opStep = woOpResponseDtoList.get(i);
                 lastIndex = i;
-                if ("P".equals(opStep.getLaunchExternalType())) {
+                if ("P".equals(opStep.getLaunchExternalType()) || "T".equals(opStep.getFromHost()) ) {
                     haveNoParentAfterThisSubStep = false;
                     break;
                 }
@@ -8177,29 +8178,6 @@ public class ShopFloorService {
                                             List<String> serialNumbers) throws Exception {
         setMrpObject(mrpObject, opStep, request);
         doMrbUploadCreate(mrpObject, serialNumbers);
-    }
-
-    private void clearSegOfParentStepIfBothReqStepAndParentStepAreNonHostAndHaveSameSegList(List<WorkOrderOperationsResponseDTO> opStepsSegForParentStep,
-                                                                                                           List<WorkOrderOperationsResponseDTO> opStepsSegForReqStep,
-                                                                                                           String fromHostOfParentStep,
-                                                                                                           String fromHostOfReqStep) {
-        int lastIndexOfparentSegment = opStepsSegForParentStep.size() - 1;
-        long parentSegmentStartStepOrder = opStepsSegForParentStep.get(0).getStepOrder();
-        long parentSegmentStartSubStepOrder = opStepsSegForParentStep.get(0).getStepOrderSub();
-        long parentSegmentEndStepOrder = opStepsSegForParentStep.get(lastIndexOfparentSegment).getStepOrder();
-        long parentSegmentEndSubStepOrder = opStepsSegForParentStep.get(lastIndexOfparentSegment).getStepOrderSub();
-
-        int lastIndexOfReqStepSegment = opStepsSegForReqStep.size() - 1;
-        long reqStepSegmentStartStepOrder = opStepsSegForReqStep.get(0).getStepOrder();
-        long reqStepSegmentStartSubStepOrder = opStepsSegForReqStep.get(0).getStepOrderSub();
-        long reqStepSegmentEndStepOrder = opStepsSegForReqStep.get(lastIndexOfReqStepSegment).getStepOrder();
-        long reqStepSegmentEndSubStepOrder = opStepsSegForReqStep.get(lastIndexOfReqStepSegment).getStepOrderSub();
-
-        boolean isBothSegmentsStartFromSameOpStep = (parentSegmentStartStepOrder == reqStepSegmentStartStepOrder && parentSegmentStartSubStepOrder == reqStepSegmentStartSubStepOrder);
-        boolean isBothSegmentsEndAtSameOpStep = (parentSegmentEndStepOrder == reqStepSegmentEndStepOrder && parentSegmentEndSubStepOrder == reqStepSegmentEndSubStepOrder);
-        if ("F".equals(fromHostOfParentStep) && "F".equals(fromHostOfReqStep) && isBothSegmentsStartFromSameOpStep && isBothSegmentsEndAtSameOpStep) {
-            opStepsSegForParentStep.clear();
-        }
     }
 }
 
