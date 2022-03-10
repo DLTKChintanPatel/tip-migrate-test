@@ -1,4 +1,4 @@
-// LINT_TAG E12396A42B650FDCF50814C4A67F27737A6BC12BD02F9941CB3A0961C32EEF3
+// LINT_TAG B4D1139570079D4AFEA705F08CF506E3CC2AB94EECFA262E967E95A7A265D59D
 'use strict';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -930,7 +930,7 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
 
         let existingOperationSteps = lodash.get(this, "domain.routingData.operationSteps", null);
 
-        if (lodash.isEmpty(routeStepsToBeCopiedFrom) || lodash.isEmpty(existingOperationSteps)) {
+        if (lodash.isEmpty(routeStepsToBeCopiedFrom)) {
             deferred.resolve(copyStepsAsHostObj);
             return deferred.promise;
         }
@@ -956,6 +956,10 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
     }
 
     hasAnyNonMatchingStepsFromHostToBeCopied(routeStepsToBeCopiedFrom, existingOperationSteps) {
+        if (lodash.isEmpty(existingOperationSteps)) {
+            return routeStepsToBeCopiedFrom.filter(routeStep => routeStep.fromHost == "T");
+        }
+
         let nonMatchingStepsFromHost = [];
         routeStepsToBeCopiedFrom.forEach(routeStep => {
             if (!existingOperationSteps.some(step => step.stepOrder == routeStep.stepOrder && step.stepOrderSub == routeStep.stepOrderSub)
