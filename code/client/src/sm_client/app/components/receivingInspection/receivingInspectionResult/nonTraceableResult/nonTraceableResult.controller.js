@@ -1,4 +1,4 @@
-// LINT_TAG B41B9A01EF9D62B1EA16F79DA26CDBF459C258411349C4051DC0B0D1C9B59B85
+// LINT_TAG A44E83E766BE42B503C73DA72800E905862C218A06635EC581B1100C81113C2C
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -15,6 +15,7 @@ import {
 import { openRiAuditTrailModal } from '../../receivingInspectionModals/RiAuditTrail/RiAuditTrail.controller';
 import { openRIAssociatedSubTierSuppliersListingModal } from './../../receivingInspectionModals/riAssociatedSubTierSuppliersListing/riAssociatedSubTierSuppliersListing.controller';
 import { openRiLabelModal } from '../../receivingInspectionModals/riLabel/riLabel.controller';
+import { openOperationFindForm } from '../../../common/operationFindForm/operationFindForm.controller';
 import { openLocationFindForm } from '../../../common/locationFindForm/locationFindForm.controller';
 import lodash from 'lodash';
 
@@ -1352,6 +1353,20 @@ class NonTraceableResultController extends RIResultController {
         }
         canCreate = (this.domain.riPwAdmin.allowConfigUpdate === 'T' && this.domain.riSetup.enableConfigUpdate == 'T') ? true : false;
         return canCreate ;
+    }
+
+    openOperationFind () {
+        let opFindParams = {};
+        opFindParams.appliesTo = [ "APPLIES_TO_ROUTING" ];
+        angular.element( '#OperationFind' ).modal( 'show' );
+        openOperationFindForm ( this, opFindParams );
+    }
+
+    selectOperationFind ( selectedRow ) {
+        angular.element( '#OperationFind' ).modal( 'hide' );
+        if ( selectedRow ) {
+            this.tccData.operationCode = selectedRow[0].operationCode;
+        }
     }
 }
 
