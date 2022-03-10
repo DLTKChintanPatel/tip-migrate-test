@@ -1,4 +1,4 @@
-// LINT_TAG 3CBA1E6D6A7AFFEA91177EF90D32E6C415D96B30C24CA4FC0284D1C186CD5EB6
+// LINT_TAG 6827FF77A82B160BF50389AEDACE1777A98984BCAF9558AD0A88398E6A87C15A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -284,7 +284,6 @@ class SFEClockController extends ComponentController {
         this.onFlag = true;
         this.isPwDisabled = false;
         this.loginid = this.userData.loginId;
-        this.loginAuthenticated = this.loginid;
         this.isPwDisabled = true;
         this.isLoginDisabled = false;
         this.laborTypeDisable = false;
