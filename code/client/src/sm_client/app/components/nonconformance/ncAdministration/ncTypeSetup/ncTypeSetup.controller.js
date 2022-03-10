@@ -1,4 +1,4 @@
-// LINT_TAG 4ACBDC4752647653301B2709845A7490B5711364D30E46883E25E16CC2AE362E
+// LINT_TAG C2D5E36A88DDB08EEF2D94772DFB8525896FA30E273E80B7E0A382388150412F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -352,11 +352,9 @@ class NcTypeSetupController extends ComponentController {
             this.domain.ncType.fillDisSpr == "T" || this.domain.ncType.fillDisWd == "T") {
             return true;
         }
-        this.warningMessage = this.vari[0].DISPOSITION_CODE_REQUIRED;
-        angular.element("#parentWarningMess").modal("show");
-        this.preventWarningMessageClickOk = function() {
+        this.showWarningMessage('DISPOSITION_CODE_REQUIRED').then(() => {
             this.$state.go( 'app.nctypesetup.nctypesetupcodeusage.force');
-        };
+        });
         return false;
     }
 
