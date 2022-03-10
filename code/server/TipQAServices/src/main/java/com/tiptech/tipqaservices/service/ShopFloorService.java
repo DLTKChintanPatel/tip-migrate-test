@@ -7734,7 +7734,7 @@ public class ShopFloorService {
                             JsonNode responseJson = JsonHelper.stringToJSON(response.toString());
                             ArrayNode errorDetail = (ArrayNode) responseJson.get("errorDetail");
                             //If there is any error then display it to the user but mark the record as inactive
-                            logger.debug("7737 - Marking the errored record as inactive. Response is : %s for the request : %s \", response.toString(), payloadJsonString)");
+                            logger.debug("7737 - Marking the errored record as inactive. Response is : %s for the request : %s ", response.toString(), payloadJsonString)");
                             if (errorDetail != null) {
                                 //Display error message only for current clock on/in
                                 logger.debug(String.format("7740 - Preparing to display the error message for Clock in/out action. " +
