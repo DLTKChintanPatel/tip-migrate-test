@@ -116,7 +116,7 @@ public class CharManagementDAO extends BaseDAO {
         return querySingle(session, GCharManagement.class, queryConditionList);
     }
 
-    public List<GCharMangMentQueryDTO> getCharManagementList(CharManagementQueryRequestDTO request, int limit) {
+    public List<GCharMangMentQueryDTO> getCharManagementList(CharManagementQueryRequestDTO request, int limit, boolean checkCriteria) throws Exception {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT\n");
         if(limit > 0 && ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)){
@@ -177,9 +177,16 @@ public class CharManagementDAO extends BaseDAO {
         sql.append("g.INSPECTION_TYPE, ");
         sql.append("g.UOM_TYPE, ");
         sql.append("g.SENSITIVITY_LEVEL ");
+        if(checkCriteria) {
+            sql.append(",gcb.CRIT_RECORD_LIST ");
+        }
         sql.append("FROM G_CHAR_MANAGEMENT g\n");
         sql.append("LEFT JOIN G_CHAR_MNGMNT_PART_NUM_REL gpr\n");
         sql.append("ON g.G_CHAR_MANAGEMENT_PK = gpr.G_CHAR_MANAGEMENT_PK\n");
+        if (checkCriteria) {
+            sql.append("LEFT JOIN G_CHAR_MNGMNT_BUBBLES gcb\n");
+            sql.append("ON g.G_CHAR_MANAGEMENT_PK = gcb.G_CHAR_MANAGEMENT_PK\n");
+        }
         sql.append("WHERE 1 = 1\n");
         if(!StringHelper.isNullorEmpty(request.getPartNumber())){
             sql.append("AND\n");
@@ -411,7 +418,7 @@ public class CharManagementDAO extends BaseDAO {
         List<Object[]> list = query.list();
         List<GCharMangMentQueryDTO> results = new ArrayList<>();
         for(Object[] element: list) {
-            results.add(new GCharMangMentQueryDTO(element));
+            results.add(new GCharMangMentQueryDTO(element, checkCriteria));
         }
         return results;
     }

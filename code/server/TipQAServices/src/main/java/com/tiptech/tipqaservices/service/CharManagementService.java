@@ -1,4 +1,4 @@
-// LINT_TAG 403174A3AE64FACC2B9E19E29DD8AC66EDED0554E4632D4872950F7E3F9B51A7
+// LINT_TAG 17F4A7C8F6FF1B88C38E04A7ABEC81174FE6AEF35BD2977CD87F8E88A37D42A6
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.DeserializationFeature;
@@ -55,11 +55,7 @@ import org.springframework.web.multipart.MultipartFile;
 import java.io.IOException;
 import java.sql.Blob;
 import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.Date;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
@@ -155,7 +151,7 @@ public class CharManagementService {
         charManagementDrawingDAO.saveObject(newDrawing);
     }
 
-    public CharManagementQueryResponseDTO getCharManagementList (CharManagementQueryRequestDTO request) {
+    public CharManagementQueryResponseDTO getCharManagementList (CharManagementQueryRequestDTO request) throws Exception {
         CharManagementQueryResponseDTO response = new CharManagementQueryResponseDTO();
         GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
         int max = (int) setup.getMaxRecordCount();
@@ -163,7 +159,12 @@ public class CharManagementService {
         if (max > 0) {
             maxplus = max + 1;
         }
-        List<GCharMangMentQueryDTO> charManagementList = charManagementDAO.getCharManagementList(request, maxplus);
+        boolean checkCriteria = !isNullorEmpty(request.getCritCode()) || !isNullorEmpty(request.getRefLocation());
+        List<GCharMangMentQueryDTO> charManagementList = charManagementDAO.getCharManagementList(request, maxplus, checkCriteria);
+
+	    if (checkCriteria) {
+            charManagementList = filterByCritCodeRefLocation(charManagementList, request.getCritCode(), request.getRefLocation());
+        }
 
         if (charManagementList != null && max > 0 && charManagementList.size() > max) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
@@ -623,6 +624,48 @@ public class CharManagementService {
         } else {
             return false;
         }
+    }
 
+    public List<GCharMangMentQueryDTO> filterByCritCodeRefLocation(List<GCharMangMentQueryDTO> charManagementList, String critCode, String refLocation) {
+        Set<GCharMangMentQueryDTO> resultSet = new HashSet<>();
+
+        charManagementList.stream().forEach(record -> {
+            try {
+                if (!isNullorEmpty(record.getCritRecordList()) && recordMatchesCriteriaQuery(record.getCritRecordList(), critCode, refLocation)) {
+                    record.setCritRecordList(null);
+                    resultSet.add(record);
+                }
+            } catch (Exception e) {
+                throw new RuntimeException(e);
+            }
+        });
+        return new ArrayList<>(resultSet);
+    }
+
+    boolean recordMatchesCriteriaQuery(String critRecordList, String critCode, String refLocation) throws Exception {
+        JsonNode critRows = JsonHelper.stringToJSON(critRecordList);
+
+        for (int i = 0; i < critRows.size(); i++) {
+            JsonNode critRow = critRows.get(i);
+            if (!isNullorEmpty(critCode) && critRow.has("critCode") &&
+                    matchStrings(critCode, critRow.get("critCode").asText(""))) {
+                return true;
+            }
+            if (!isNullorEmpty(refLocation) && critRow.has("referenceLocation") &&
+                    matchStrings(refLocation, critRow.get("referenceLocation").asText(""))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    boolean matchStrings(String string1, String string2) {
+        if (string1.contains("%") || string1.contains("_")) {
+            string1 = string1.replace(".", "\\.").replace("*", "\\*");
+            string1 = string1.replace("_", ".").replace("%", ".*");
+            return string2.matches(string1);
+        } else {
+            return string1.equals(string2);
+        }
     }
 }
