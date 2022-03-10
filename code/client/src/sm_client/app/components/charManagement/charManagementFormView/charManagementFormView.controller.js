@@ -1,4 +1,4 @@
-// LINT_TAG DEA4DC43D9C7CC046D861C23C59CF045C34BD2FBC5C6A505321E0D3DF496DE00
+// LINT_TAG 37562770ABCEBA37EDF72E2E952C949A5F04D85864FDDAC189F865626391331C
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -215,10 +215,9 @@ class CharManagementFormViewController extends CharManagementController {
         this.bubbleClicked = false;
         this.selectionButtonActiveColor = "#e2e2e2";
         this.selectionButtonInactiveColor = "#f2f2f2";
-        this.selectedBubbles = [];
-        this.selectionMode = false;
         this.selectDragStarted = false;
         this.selectPressedUpOnce = false;
+        this.selectedBubbles = [];
 
         if (!this.pageChanging) {
             this.bubbleElements = [];
@@ -230,6 +229,8 @@ class CharManagementFormViewController extends CharManagementController {
             this.manualScanLabel = this.getVariMessage("MANUAL_MODE");
             this.autoScanLabel = this.getVariMessage(this.autoScanActiveLabel);
             this.mappedHeaderList = [];
+            this.selectionMode = false;
+            $("#selectionButton").css("background-color", this.selectionButtonInactiveColor);
         }
     }
 
@@ -2178,7 +2179,7 @@ class CharManagementFormViewController extends CharManagementController {
             this.acceptEditLabel = this.getVariMessage("ACCEPT");
             this.bubbleUpdated(this.currentBubbleId, 0, false);
             if (bubble) {
-                bubble.bubbleState = "A";
+                bubble.bubbleState = "N";
                 this.colorCircle(bubble.circle, this.activeBubbleColor);
                 this.stage.update();
             }
@@ -3876,14 +3877,14 @@ class CharManagementFormViewController extends CharManagementController {
     revertBubbles() {
         this.domain.bubbleList.forEach(bubble => {
             if (bubble.bubbleState == 'A') {
-                bubble.bubbleState = 'N';
-                let bubbleElement = this.getBubbleElement(bubble.bubbleNo);
-                if (bubbleElement) {
-                    this.colorCircle(bubbleElement.circle, this.activeBubbleColor);
-                    this.bubbleUpdated(bubble.bubbleNo, 0, false);
-                }
+                this.currentBubbleId = bubble.bubbleNo;
+                this.currentBubbleRecord = bubble;
+                this.charDimEnabled = false;
+                this.bubbleAcceptEdit();
             }
         });
+        this.currentBubbleId = -1;
+        this.currentBubbleRecord = null;
         this.dataModified();
         this.stage.update();
     }
