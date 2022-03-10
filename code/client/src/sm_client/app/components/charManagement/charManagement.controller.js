@@ -1,4 +1,4 @@
-// LINT_TAG 5593708C6473C7F434689C991FEC249A3848FF3C01412D74F3D5203D5B056F41
+// LINT_TAG 40731ABF5896F64E39F0F1391961DD0B765CF3DE236634FFE4402BB5699B8576
 'use strict';
 import ComponentController from '../components.controller';
 import lodash from 'lodash';
@@ -438,7 +438,20 @@ class CharManagementController extends ComponentController {
     convertBubbleAdditionalPropertiesToObj() {
         lodash.forEach(this.domain.bubbleList, (bubble) => {
             bubble.bubbleAdditionalProperties = this.isNullOrEmptyString(bubble.bubbleAdditionalProperties) ? this.getDefaultBubbleAdditionalProperties() : JSON.parse(bubble.bubbleAdditionalProperties);
+            if (!bubble.bubbleAdditionalProperties.selectedPartNumberPkList) {
+                bubble.bubbleAdditionalProperties.selectedPartNumberPkList = [];
+            }
+            if (!bubble.bubbleAdditionalProperties.deselectedPartNumberPkList) {
+                bubble.bubbleAdditionalProperties.deselectedPartNumberPkList = [];
+            }
         });
+    }
+
+    getDefaultBubbleAdditionalProperties() {
+        return {
+            "selectedPartNumberPkList":   [],
+            "deselectedPartNumberPkList": []
+        };
     }
 }
 
