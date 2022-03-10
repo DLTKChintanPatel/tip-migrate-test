@@ -3,9 +3,11 @@ package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
+import java.sql.Clob;
 import java.util.Date;
 
 public class ExternalClockData extends DomainBase {
@@ -28,7 +30,8 @@ public class ExternalClockData extends DomainBase {
     private Long stepOrderSub;
     private String clockedOut;
     private String RStatus;
-    private String errorMsg;
+
+    private Clob errorMsg;
 
     public long getExternalClockDataPk() {
         return externalClockDataPk;
@@ -150,12 +153,12 @@ public class ExternalClockData extends DomainBase {
         this.RStatus = RStatus;
     }
 
-    public String getErrorMsg() {
-        return errorMsg;
+    public String getErrorMsgAsString() throws Exception {
+        return ((errorMsg == null) ? null : StringHelper.clobToString(errorMsg));
     }
 
-    public void setErrorMsg(String errorMsg) {
-        this.errorMsg = errorMsg;
+    public void setErrorMsgFromString(String errorMsg) throws Exception {
+        this.errorMsg = ((errorMsg == null) ? null : StringHelper.stringToClob(errorMsg));
     }
 
     public Long getStepOrderSub() {
@@ -165,4 +168,13 @@ public class ExternalClockData extends DomainBase {
     public void setStepOrderSub(Long stepOrderSub) {
         this.stepOrderSub = stepOrderSub;
     }
+
+    public Clob getErrorMsg() {
+        return errorMsg;
+    }
+
+    public void setErrorMsg(Clob errorMsg) {
+        this.errorMsg = errorMsg;
+    }
+
 }
