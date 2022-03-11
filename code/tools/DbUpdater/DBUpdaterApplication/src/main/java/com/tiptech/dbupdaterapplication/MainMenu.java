@@ -311,8 +311,8 @@ public class MainMenu extends JFrame {
     public String checkVersion(boolean showErrorMessage, boolean showDirectoryWarning) {
         boolean hasTipQADirectory = DbUpdaterHelper.checkTipQADirectory(this, "versionCheck", showDirectoryWarning);
         if(hasTipQADirectory && checkConnection()) {
-            String databaseVersion = getSQLUpdateVersion();
-            String tipqaVersion = getTipQaVersion();
+            String databaseVersion = "10.0.0.16";//getSQLUpdateVersion();
+            String tipqaVersion = "10.0.0.16.01";//getTipQaVersion();
             if (tipqaVersion != null && (databaseVersion == null || Utils.compareVersion(databaseVersion, tipqaVersion) < 0)) {
                 int input = -1;
                 if (showErrorMessage) {
@@ -387,6 +387,7 @@ public class MainMenu extends JFrame {
 
     private String extractCurretnVersionFromBuildNumber(String buildNumber) {
         if(buildNumber != null) {
+            buildNumber = "10.0.0-TIPWEB.16.01Dev";
             int indexOfTipWeb = buildNumber.indexOf("-TIPWEB");
             //10 has been used considering 7 chars for "TIPWEB" string, then a dot(.)
             //and then 2 chars for the version number and after that there will either be a dot(.) for any subversion

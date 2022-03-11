@@ -1,4 +1,4 @@
-// LINT_TAG DC57E97A51517D71A615CDB3AE6D45F928BA0BA2CA321C913C1E00125CC4CEED
+// LINT_TAG E911940E4F9F1438A9BFFA9DB7025807B21B6CBB11783ED79E367BE104C1FFBE
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1111,7 +1111,17 @@ public class ManufacturingPlanService {
         Map<String, String> toDeleteStepsMap = new HashMap<>();
         if (toDeleteSteps != null) {
             for (GRouteOperationSteps step : toDeleteSteps) {
-                toDeleteStepsMap.put(step.getStepOrder() + "#" + step.getStepOrderSub(), step.getFromHost());
+                toDeleteStepsMap.put(getUniqueKeysForRouteOperationStep(step), step.getFromHost());
+            }
+        }
+
+        List<String> nonMatchingStepKeysFromHost = new ArrayList<>();
+        if(req.getNonMatchingStepsFromHost() != null) {
+            for(GRouteOperationSteps stepsFromHost : req.getNonMatchingStepsFromHost()) {
+                nonMatchingStepKeysFromHost.add(getUniqueKeysForRouteOperationStep(stepsFromHost));
+            }
+            if(isNullorEmpty(req.getCopyAsHostForNonMatchingStepsFromHost())) {
+                req.setCopyAsHostForNonMatchingStepsFromHost("F");
             }
         }
 
@@ -1222,9 +1232,11 @@ public class ManufacturingPlanService {
             newstep.setMrpRouteRev(routeCode.getMrpRouteRev());
             newstep.setAlternate(routeCode.getAlternate());
 
-            String key = addstep.getStepOrder() + "#" + addstep.getStepOrderSub();
+            String key = getUniqueKeysForRouteOperationStep(addstep);
             if (toDeleteStepsMap.get(key) != null) {
                 newstep.setFromHost(toDeleteStepsMap.get(key));
+            } else if(nonMatchingStepKeysFromHost.contains(key)) {
+                newstep.setFromHost(req.getCopyAsHostForNonMatchingStepsFromHost());
             } else {
                 newstep.setFromHost("F");
             }
@@ -1279,6 +1291,10 @@ public class ManufacturingPlanService {
                 newRouteCode.getPlanNumber(), newRouteCode.getPlanRevision(), newRouteCode.getMrpRouteRev(), newRouteCode.getAlternate()));
         
         return response;
+    }
+
+    public String getUniqueKeysForRouteOperationStep(GRouteOperationSteps step) {
+        return step.getStepOrder() + "#" + step.getStepOrderSub();
     }
     
     public RoutingUpdateResponseDTO copyPlanRouteSteps(MfgPlanApplyRoutingStepsRequestDTO req, List<Object> saveObjectList, boolean fromUpdatePlan) throws SQLException, Throwable {

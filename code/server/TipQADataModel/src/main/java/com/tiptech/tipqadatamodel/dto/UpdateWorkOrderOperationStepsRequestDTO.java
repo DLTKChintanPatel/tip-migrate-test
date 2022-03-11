@@ -1,4 +1,4 @@
-// LINT_TAG 7F9CFD3983CAE1737501A2FF305DA4E24E67E9DA86D0F408A3A61F8443F2C24B
+// LINT_TAG D81BA4BAC2390505D9A42281C31907CE36446234285C4B7D16EC07D05ADC9559
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -37,6 +37,7 @@ public class UpdateWorkOrderOperationStepsRequestDTO extends BaseRequestDTO{
     private String traceCode;
     private BigDecimal qtyAccepted;
     private String altOperation;
+    private String fromHost;
     
     public String getWorkOrder() {
         return workOrder;
@@ -220,5 +221,13 @@ public class UpdateWorkOrderOperationStepsRequestDTO extends BaseRequestDTO{
 
     public void setAltOperation(String altOperation) {
         this.altOperation = altOperation;
+    }
+
+    public String getFromHost() {
+        return fromHost;
+    }
+
+    public void setFromHost(String fromHost) {
+        this.fromHost = fromHost;
     }
 }
