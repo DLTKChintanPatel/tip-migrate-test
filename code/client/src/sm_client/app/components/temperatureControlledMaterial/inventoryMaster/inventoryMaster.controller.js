@@ -1,4 +1,4 @@
-// LINT_TAG E680CADA578F647ACDC0E327368164D9CE7C8BB9B5A4239E857D74FFE552D04B
+// LINT_TAG 8E2426C8008C81FED1D0534B275DAD25357BD28A9AE5F685E5081D4FC52FFAD5
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -119,10 +119,10 @@ class InventoryMasterController extends ComponentController {
         params.supplier = this.domain.currentSelectedIM.supplier ? this.domain.currentSelectedIM.supplier : '';
         params.siteCode = this.domain.currentSelectedIM.siteCode ? this.domain.currentSelectedIM.siteCode : '';
         params.partNumber = this.domain.currentSelectedIM.partNumber ? this.domain.currentSelectedIM.partNumber : '';
-        params.dateOfInventory = this.domain.currentSelectedIM.dateOfInventory ? this.domain.currentSelectedIM.dateOfInventory : '';
+        params.dateOfInventory = this.domain.currentSelectedIM.dateOfInventory ? moment(this.domain.currentSelectedIM.dateOfInventory).format("MM/DD/YYYY").toString() : '';
         params.supplierLotCode = this.domain.currentSelectedIM.lotCode ? this.domain.currentSelectedIM.lotCode : '';
         params.container = this.domain.currentSelectedIM.container ? this.domain.currentSelectedIM.container : '';
-        params.materialExpirationDate = this.domain.currentSelectedIM.shelfLifeExpirationDate ? moment(this.domain.currentSelectedIM.shelfLifeExpirationDate).format("MM/DD/YYYY HH:mm:ss").toString() : '';
+        params.materialExpirationDate = this.domain.currentSelectedIM.shelfLifeExpirationDate ? moment(this.domain.currentSelectedIM.shelfLifeExpirationDate).format("MM/DD/YYYY").toString() : '';
         params.businessUnit = this.userData.businessUnit;
         params.remainingRoomMinutes = this.domain.currentSelectedIM.remainingRoomMinutes;
         return params;
