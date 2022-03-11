@@ -1,4 +1,4 @@
-// LINT_TAG A8F9C493990C403D76CCC0E1F79C9B35E65FC83098F3C2468AE0B304875E4657
+// LINT_TAG D573BC7BF3424456E54E15723DC8CDC71FF940296DC69712186F7D1222D8CAA2
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -3981,7 +3981,7 @@ class CharManagementFormViewController extends CharManagementController {
     }
 
     resequenceAcceptedBubbles() {
-        fthis.sortedBubblesByPosition(this.bubbleElements);
+        this.sortedBubblesByPosition(this.bubbleElements);
         let newId = 1;
         let newBubbleList = [];
         let updatedBubbles = [];
