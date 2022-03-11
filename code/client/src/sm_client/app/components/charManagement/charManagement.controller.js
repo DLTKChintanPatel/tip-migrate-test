@@ -1,4 +1,4 @@
-// LINT_TAG 40731ABF5896F64E39F0F1391961DD0B765CF3DE236634FFE4402BB5699B8576
+// LINT_TAG 8FBE1E4A13721428E31FEA4EE2D073B42A6AF304C135C48AFC3CD1E70A2F4EFD
 'use strict';
 import ComponentController from '../components.controller';
 import lodash from 'lodash';
@@ -428,11 +428,16 @@ class CharManagementController extends ComponentController {
     }
 
     showLoadPanel() {
+        this.domain.loadCounter++;
         this.dataService.showLoadPanel();
     }
 
     hideLoadPanel() {
-        this.dataService.hideLoadPanel();
+        this.domain.loadCounter--;
+        if (this.domain.loadCounter <= 0) {
+            this.dataService.hideLoadPanel();
+            this.domain.loadCounter = 0;
+        }
     }
 
     convertBubbleAdditionalPropertiesToObj() {
@@ -452,6 +457,15 @@ class CharManagementController extends ComponentController {
             "selectedPartNumberPkList":   [],
             "deselectedPartNumberPkList": []
         };
+    }
+
+    exportBubbleDraw() {
+        this.domain.exporting = true;
+        this.navigateToFormView('EXPORT_BUBBLE_DRAW');
+    }
+
+    canExport() {
+        return this.domain.userHasEditAccess && this.domain.currentSelectedRecord && !this.$state.current.name.includes("charmanagementquery");
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 5C04F6BE81EBA743CE588917128160FA5C4750884A1887A9777F563ED30D47ED
+// LINT_TAG A8F9C493990C403D76CCC0E1F79C9B35E65FC83098F3C2468AE0B304875E4657
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -93,6 +93,10 @@ class CharManagementFormViewController extends CharManagementController {
 
         self.scope.$on('DEL_BUTTON_PRESSED', () => {
             self.removeBubbles();
+        });
+
+        self.scope.$on('EXPORT_BUBBLE_DRAW', () => {
+            self.exportDrawing();
         });
     }
 
@@ -823,7 +827,7 @@ class CharManagementFormViewController extends CharManagementController {
         pdfjsLib.GlobalWorkerOptions.workerSrc = './scripts/pdf.worker.min.js';
 
         let loadingTask = pdfjsLib.getDocument(typedarray);
-        loadingTask.promise.then(function(pdf) {
+        loadingTask.promise.then((pdf) => {
             console.log('PDF loaded');
             self.totalPage = pdf.numPages;
             self.pdf = pdf;
@@ -1544,6 +1548,9 @@ class CharManagementFormViewController extends CharManagementController {
                             this.convertBubbleAdditionalPropertiesToObj();
                         }
                         this.hideLoadPanel();
+                        if (this.domain.exporting) {
+                            this.exportDrawing();
+                        }
                     }
                 });
         } else if (this.pageChanging) {
@@ -1553,6 +1560,9 @@ class CharManagementFormViewController extends CharManagementController {
                 this.autoScan(this.pageChanging);
             }
             this.pageChanging = false;
+            if (this.domain.exporting) {
+                this.exportCurrentPage();
+            }
         } else if (!this.domain.newRecord) {
             this.hideLoadPanel();
         }
@@ -2636,7 +2646,7 @@ class CharManagementFormViewController extends CharManagementController {
     loadPage(pageNumber) {
         let self = this;
         this.showLoadPanel();
-        this.pdf.getPage(pageNumber).then(function(page) {
+        this.pdf.getPage(pageNumber).then((page) => {
             let testViewport = page.getViewport({ "scale": 1 });
 
             if (self.checkMinResolution(testViewport.height, testViewport.width)) {
@@ -2658,7 +2668,7 @@ class CharManagementFormViewController extends CharManagementController {
             };
             let renderTask = page.render(renderContext);
 
-            renderTask.promise.then(function () {
+            renderTask.promise.then(() => {
                 console.log('Page rendered');
                 self.updatePage(pageNumber);
                 //preparing easel canvus when pdf render complete
@@ -4031,6 +4041,71 @@ class CharManagementFormViewController extends CharManagementController {
             id++;
         }
         return true;
+    }
+
+    finallyExport() {
+        let opt = {
+            "margin":      0,
+            "filename":    this.charManagementRecord.fileName,
+            "image":       { "type": 'png', "quality": 1.0 },
+            "html2canvas": { "scale": .5 },
+            "jsPDF":       { "unit": 'px', "format": [ this.originalCanvas.width, this.originalCanvas.height + 20 ], "orientation": 'l' },
+            "pagebreak":   { "mode": "avoid-all" }
+        };
+
+        setTimeout(() => {
+            const ele = html2pdf().set(opt).from(this.pdfElement);
+            ele.save().then(()=> {
+                this.clearPdfElement();
+                this.domain.exporting = false;
+                if (this.currentPage != this.pageBeforeExporting) {
+                    this.currentPage = this.pageBeforeExporting - 1;
+                    this.nextPage();
+                }
+                this.hideLoadPanel();
+            });
+        });
+    }
+
+    exportDrawing () {
+        this.showLoadPanel();
+        this.pdfElement = document.getElementById("pdfDiv");
+        this.pageBeforeExporting = this.currentPage;
+        if (this.currentPage == 1) {
+            this.exportCurrentPage();
+        } else {
+            this.currentPage = 0;
+            this.nextPage();
+        }
+    }
+
+    exportCurrentPage() {
+        let newPageCanvas = document.createElement("canvas");
+        newPageCanvas = this.preparePageCanvas(newPageCanvas);
+        this.pdfElement.appendChild(newPageCanvas);
+        if (this.currentPage == this.totalPage) {
+            this.finallyExport();
+        } else {
+            this.pdfElement.appendChild(document.createElement('br'));
+            this.nextPage();
+        }
+    }
+
+    preparePageCanvas (pageCanvas) {
+        let demoCanvas = document.getElementById('demoCanvas');
+        let pageContext = pageCanvas.getContext('2d');
+        pageCanvas.width = this.originalCanvas.width;
+        pageCanvas.height = this.originalCanvas.height;
+        pageContext.clearRect(0, 0, pageCanvas.width, pageCanvas.height);
+        pageContext.drawImage(demoCanvas, 0, 0,
+            demoCanvas.width, demoCanvas.height, 0, 0, this.originalCanvas.width, this.originalCanvas.height);
+        return pageCanvas;
+    }
+
+    clearPdfElement() {
+        while (this.pdfElement.firstChild) {
+            this.pdfElement.firstChild.remove();
+        }
     }
 }
 

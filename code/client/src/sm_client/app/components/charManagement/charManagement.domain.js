@@ -1,4 +1,4 @@
-// LINT_TAG B54E14C06FC37032CEB500B4533D1D1B2365082F3DE73E8A3B40CF5068409106
+// LINT_TAG CAFD4235AB288D1D2D5D85C6FC6CCFA7BE9F802B5576CEBBFD10E923BB2640E3
 'use strict';
 import $log from 'hlog';
 
@@ -26,6 +26,8 @@ class CharManagementDomain {
         this.updatedBubbleList = [];
         this.tesseractWorker = null;
         this.ipRiSetup = {};
+        this.exporting = false;
+        this.loadCounter = 0;
     }
 
     clear () {
