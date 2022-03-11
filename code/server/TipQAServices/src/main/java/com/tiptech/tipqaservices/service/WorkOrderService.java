@@ -1,4 +1,4 @@
-// LINT_TAG E311193BFFCE4EDE8839001E82A6567308410CB61C9B1420502840E8CCB10008
+// LINT_TAG CF42E1F868CF3AFFE659AC2F5F03DA00F640E3F00D3D1E5A636E8265525E5570
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2064,7 +2064,7 @@ public class WorkOrderService {
             workOrder.setRouteRev(workOrder.getRouteRev() + 1L);
             workOrder.setWorkOrderRevision(workOrder.getWorkOrderRevision() + 1L);
             workOrder.setDateModifiedRouting(dateUtils.getCurrentUTCDate());
-            workOrder.setWhoModifiedRouting(userInfo.getLoginId());
+            workOrder.setWhoModifiedRouting(utilService.getCurrentLoginId());
             workOrderDAO.saveGWorkOrders(workOrder);
             //updated -- should not increase rev if change event is happened.
             //update operation steps
