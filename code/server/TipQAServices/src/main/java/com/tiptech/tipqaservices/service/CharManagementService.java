@@ -1,4 +1,4 @@
-// LINT_TAG 17F4A7C8F6FF1B88C38E04A7ABEC81174FE6AEF35BD2977CD87F8E88A37D42A6
+// LINT_TAG 7453FA8F956E2CFE7C55CC4C410F653030345014BC3B78C670357549B8EF0914
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.DeserializationFeature;
@@ -288,9 +288,8 @@ public class CharManagementService {
                     }
                     for(RiCriteria criteriaToSave: criteriaListToSave) {
                         riCriteriaDAO.saveRiSpecCriteria(session, criteriaToSave, riCritRequiredTools);
+                        critSnList.add(riCriteria.getCritSn());
                     }
-                    ((ObjectNode) critRow).put("critSn", riCriteria.getCritSn());
-                    critSnList.add(riCriteria.getCritSn());
                     if (i == critRows.size() - 1) {
                         bubble.setBubbleState("C");
                         bubble.setCritRecordList(critRows.toString());
@@ -358,9 +357,8 @@ public class CharManagementService {
                     }
                     for(IpCriteria criteriaToSave: criteriaListToSave) {
                         inspectionDAO.saveOnlyIpCriteria(session, criteriaToSave);
+                        critSnList.add(criteriaToSave.getCritSn());
                     }
-                    ((ObjectNode) critRow).put("critSn", ipCriteria.getCritSn());
-                    critSnList.add(ipCriteria.getCritSn());
                     if (i == critRows.size() - 1) {
                         bubble.setBubbleState("C");
                         bubble.setCritRecordList(critRows.toString());
