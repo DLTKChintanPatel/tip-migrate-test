@@ -1,4 +1,4 @@
-// LINT_TAG F6B79DA463A0715185F2F137F32D113E8175EC7851E01241E0B36EE8DC0C8328
+// LINT_TAG B73A540DE9A6D120C51F2127CF6F3FE50B81418D6F7C9E76B4132695716D7350
 'use strict';
 
 class CharManagementFormViewService {
@@ -36,6 +36,41 @@ class CharManagementFormViewService {
         } else {
             return this.dataService.getIpDefaultCriteria(params).then(result => result.data);
         }
+    }
+
+    getPartNumberGridColumns(lang) {
+        let upperCased50Length = {
+            "editorOptions": {
+                "maxLength":   50,
+                "elementAttr": {
+                    "class": "uppercase"
+                }
+            },
+        };
+        return [
+            {
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "caption":   lang.PART_NUMBER,
+                ...upperCased50Length
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'partRevision',
+                "caption":   lang.PART_REVISION,
+                ...upperCased50Length
+            },
+        ];
+    }
+
+    getPartNumberHeaderToMapGridColumns(lang) {
+        return [
+            {
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "caption":   lang.PART_NUMBER,
+            },
+        ];
     }
 
     getCritListGridColumns(lang) {
@@ -335,6 +370,34 @@ class CharManagementFormViewService {
                 "caption":   lang.BUSINESS_UNIT
             }
         ];
+        return columns;
+    }
+
+    getParNumPartRevGridColumns(lang) {
+        const columns = [
+            {
+                "alignment":          'center',
+                "dataField":          'isPNSelected',
+                "dataType":           'boolean',
+                "caption":            '',
+                "allowEditing":       true,
+                "calculateCellValue": function (data) {
+                    let cellValue = (data.isPNSelected == true) ? true : false;
+                    return cellValue;
+                },
+                "setCellValue": function ( rowData, value ) {
+                    let newValue = ( value == true ? true : false ) ;
+                    this.defaultSetCellValue( rowData, newValue );
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'partNumPartRev',
+                "caption":      lang.PART_NUMBER_PART_REVISION,
+                "allowEditing": false
+            }
+        ];
+
         return columns;
     }
 

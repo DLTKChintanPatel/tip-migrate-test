@@ -1,4 +1,4 @@
-// LINT_TAG 5D980A982D6C018B418311FA723BD6B59472BF649E486B63935E540161F9A96
+// LINT_TAG 9BF1335022546CBD6E49BF79F5632E5BFA4C95BD71A01C673F26D8DFE00D2BB2
 'use strict';
 import ComponentController from '../components.controller';
 import lodash from 'lodash';
@@ -31,9 +31,7 @@ class CharManagementController extends ComponentController {
             this.fromModule = "IP";
         }
 
-        if ($stateParams)
-
-            this.getRiSetup();
+        this.getIpRiSetup();
 
         let self = this;
         this.scope.$on('UPDATE_LANG', function (event, arg) {
@@ -107,15 +105,16 @@ class CharManagementController extends ComponentController {
             "periodicInsp":     "F",
             "appliesToCertify": "F",
             "sourceInsp":       "F",
-            "planCode":         this.domain.riSetup.sampMthdDflt ? this.domain.riSetup.sampMthdDflt : "",
-            "classification":   this.domain.riSetup.dfltClassification ? this.domain.riSetup.dfltClassification : "",
-            "aql":              this.domain.riSetup.aqlDflt ? this.domain.riSetup.aqlDflt : "",
-            "inspectionLevel":  this.domain.riSetup.inspLevelDflt ? this.domain.riSetup.inspLevelDflt : "",
+            "planCode":         this.domain.ipRiSetup.sampMthdDflt ? this.domain.ipRiSetup.sampMthdDflt : "",
+            "classification":   this.domain.ipRiSetup.dfltClassification ? this.domain.ipRiSetup.dfltClassification : "",
+            "aql":              this.domain.ipRiSetup.aqlDflt ? this.domain.ipRiSetup.aqlDflt : "",
+            "inspectionLevel":  this.domain.ipRiSetup.inspLevelDflt ? this.domain.ipRiSetup.inspLevelDflt : "",
             "isComplete":       "F",
             "periodType":       "N",
             "rStatus":          "A",
             "fileName":         fileName,
-            "businessUnit":     self.userData.businessUnit
+            "businessUnit":     self.userData.businessUnit,
+            "sensitivityLevel": "M"
         };
 
         self.setOriginalSelectedRecord(self.domain.currentSelectedRecord);
@@ -259,7 +258,7 @@ class CharManagementController extends ComponentController {
         }
     }
 
-    saveRecord(record) {
+    saveRecord(record, { savePartNumberRelList, partNumberRelList, partNumberListUpdateCallback } = {}) {
         let self = this;
         if (this.validateHeader(record)) {
             record.dateExpires = this.dateToFrmtDate(record.dateExpires);
@@ -267,7 +266,9 @@ class CharManagementController extends ComponentController {
                 "charManagement": record,
                 "newRecord":      this.domain.newRecord,
                 "businessUnit":   this.userData.businessUnit,
-                "bubbles":        this.domain.updatedBubbleList
+                "bubbles":        this.domain.updatedBubbleList,
+                savePartNumberRelList,
+                partNumberRelList
             };
 
             return this.charManagementService.saveOrUpdateCharManagement(params)
@@ -291,6 +292,9 @@ class CharManagementController extends ComponentController {
                         }
                     } else {
                         if (data.charManagement) {
+                            if (partNumberRelList && savePartNumberRelList && partNumberListUpdateCallback && data.partNumberRelList) {
+                                partNumberListUpdateCallback(data.partNumberRelList);
+                            }
                             if (self.domain.newRecord) {
                                 let uploadParams = {
                                     "charManagementPk": data.charManagement.gCharManagementPk,
@@ -312,6 +316,7 @@ class CharManagementController extends ComponentController {
                         }
                         this.domain.updatedBubbleList = [];
                         this.domain.bubbleList = data.bubbles ? data.bubbles : [];
+                        this.convertBubbleAdditionalPropertiesToObj();
                     }
                 });
         }
@@ -330,6 +335,7 @@ class CharManagementController extends ComponentController {
         } else {
             this.resetEditFlags();
             this.domain.currentSelectedRecord =  angular.copy(this.domain.originalSelectedRecord);
+            this.domain.charManagementListGridData[this.domain.currentRecordIndex] = this.domain.currentSelectedRecord;
             this.scope.$broadcast('RECORD_CHANGED');
         }
     }
@@ -371,8 +377,8 @@ class CharManagementController extends ComponentController {
     }
 
     validateHeader(record) {
-        let fields = [ "drawingNo", "drawingRev", "partNumber", "partRevision" ];
-        let displayKey = [ "DRAWING_NO", "DRAWING_REV", "PART_NUMBER", "PART_REVISION" ];
+        let fields = [ "drawingNo", "drawingRev" ];
+        let displayKey = [ "DRAWING_NO", "DRAWING_REV" ];
         for (let i = 0; i < fields.length; i++) {
             if (this.isNullOrEmptyString(record[fields[i]])) {
                 let message = this.getVariMessage("CAN_NOT_BE_BLANK_WARNING");
@@ -384,7 +390,27 @@ class CharManagementController extends ComponentController {
         return true;
     }
 
-    getRiSetup() {
+    getIpRiSetup() {
+        if (this.objectIsEmpty(this.domain.ipRiSetup)) {
+            if (this.fromModule == "IP") {
+                this.getIpSetup();
+            } else {
+                this.getRiSetup();
+            }
+        }
+    }
+
+    getIpSetup () {
+        this.dataService.getIpSetup({}).then( data => {
+            if (data.data.message) {
+                this.showWarningMessage(data.data.message);
+            } else {
+                this.domain.ipRiSetup = data.data.ipSetup;
+            }
+        });
+    }
+
+    getRiSetup () {
         let params = {
             "businessUnit": this.userData.businessUnit
         };
@@ -392,7 +418,7 @@ class CharManagementController extends ComponentController {
             if (data.data.message) {
                 this.showWarningMessage(data.data.message);
             } else {
-                this.domain.riSetup = data.data.riSetup;
+                this.domain.ipRiSetup = data.data.riSetup;
             }
         });
     }
@@ -402,11 +428,44 @@ class CharManagementController extends ComponentController {
     }
 
     showLoadPanel() {
+        this.domain.loadCounter++;
         this.dataService.showLoadPanel();
     }
 
     hideLoadPanel() {
-        this.dataService.hideLoadPanel();
+        this.domain.loadCounter--;
+        if (this.domain.loadCounter <= 0) {
+            this.dataService.hideLoadPanel();
+            this.domain.loadCounter = 0;
+        }
+    }
+
+    convertBubbleAdditionalPropertiesToObj() {
+        lodash.forEach(this.domain.bubbleList, (bubble) => {
+            bubble.bubbleAdditionalProperties = this.isNullOrEmptyString(bubble.bubbleAdditionalProperties) ? this.getDefaultBubbleAdditionalProperties() : JSON.parse(bubble.bubbleAdditionalProperties);
+            if (!bubble.bubbleAdditionalProperties.selectedPartNumberPkList) {
+                bubble.bubbleAdditionalProperties.selectedPartNumberPkList = [];
+            }
+            if (!bubble.bubbleAdditionalProperties.deselectedPartNumberPkList) {
+                bubble.bubbleAdditionalProperties.deselectedPartNumberPkList = [];
+            }
+        });
+    }
+
+    getDefaultBubbleAdditionalProperties() {
+        return {
+            "selectedPartNumberPkList":   [],
+            "deselectedPartNumberPkList": []
+        };
+    }
+
+    exportBubbleDraw() {
+        this.domain.exporting = true;
+        this.navigateToFormView('EXPORT_BUBBLE_DRAW');
+    }
+
+    canExport() {
+        return this.domain.userHasEditAccess && this.domain.currentSelectedRecord && !this.$state.current.name.includes("charmanagementquery");
     }
 }
 

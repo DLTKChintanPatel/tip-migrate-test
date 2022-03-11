@@ -1,4 +1,4 @@
-// LINT_TAG 4E505FF977D4B1A90F042FDB5B2659C4A8DACEA15060708A308FBEC5DF18761A
+// LINT_TAG 780260D4639B32C7FB074002A6EDFBE7511E08436A636076B7461373F60A2B6D
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -3811,7 +3811,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
             }
             if (index != -1) {
                 this.chProductComplaint.product.project = this.projectList[index].project;
-                if (this.isNullOrEmptyString(this.projectList[index].contract) && !this.isNullOrEmptyString(this.chProductComplaint.product.contract) && field == 'project') {
+                if ((this.isNullOrEmptyString(this.projectList[index].contract) || this.projectList[index].contract.trim() == '') && !this.isNullOrEmptyString(this.chProductComplaint.product.contract) && field == 'project') {
                     this.messageDialogBoxService.show(this.getVariMessage("PROJECT_NOT_ASSOCIATED_WTIH_CONTRACT"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                             this.chProductComplaint.product.contract = this.projectList[index].contract;

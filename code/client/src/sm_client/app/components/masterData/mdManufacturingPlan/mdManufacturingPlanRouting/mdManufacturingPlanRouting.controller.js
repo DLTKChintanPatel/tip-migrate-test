@@ -1,4 +1,4 @@
-// LINT_TAG 35809E3034716408D38D1711E934F182E4C7F7FCCD072FD568EEB4325DE57038
+// LINT_TAG 78E96BB2EC210EFC2CEB1521AD7FCAE9884E552A64820F381948D545BFF8B4B7
 'use strict';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -530,12 +530,15 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
             "cssClass":     'readonly'
         },
         {
-            "alignment":    'center',
-            "dataField":    'fromHost',
-            "caption":      lang.FROM_HOST,
-            "dataType":     'boolean',
-            "allowEditing": false,
-            "cssClass":     'readonly'
+            "alignment":          'center',
+            "dataField":          'fromHost',
+            "caption":            lang.FROM_HOST,
+            "dataType":           'boolean',
+            "allowEditing":       false,
+            "cssClass":           'readonly',
+            "calculateCellValue": function (data) {
+                return (data.fromHost == 'T');
+            },
         },
         {
             "alignment":    'center',
@@ -906,22 +909,79 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
             if ( hasDup ) {
                 this.messageDialogBoxService.show("STEP_EXIST_MFG_PLAN_COPY_OVER", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                        this.doCopy(routeSteps);
+                        this.initiateCopyRoute(routeSteps);
                     } else {
                         angular.element("#selectRouteStepsGrid").modal('show');
                     }
                 });
             } else {
-                this.doCopy(routeSteps);
+                this.initiateCopyRoute(routeSteps);
             }
         }
     }
 
-    doCopy(routeSteps) {
+    initiateCopyRoute(routeSteps) {
+        this.getUserDecisionOnFromHostValue(routeSteps).then(copyStepsAsHostObj => {
+            this.doCopy(routeSteps, copyStepsAsHostObj);
+        });
+    }
+
+    getUserDecisionOnFromHostValue(routeStepsToBeCopiedFrom) {
+        let deferred = this.$q.defer();
+
+        let copyStepsAsHostObj = this.getDefaultCopySetpsAsHostObj();
+
+        let existingOperationSteps = lodash.get(this, "domain.routingData.operationSteps", null);
+
+        if (lodash.isEmpty(routeStepsToBeCopiedFrom)) {
+            deferred.resolve(copyStepsAsHostObj);
+            return deferred.promise;
+        }
+
+        let nonMatchingStepsFromHost = this.hasAnyNonMatchingStepsFromHostToBeCopied(routeStepsToBeCopiedFrom, existingOperationSteps);
+
+        copyStepsAsHostObj.nonMatchingStepsFromHost = nonMatchingStepsFromHost;
+
+        if (!lodash.isEmpty(nonMatchingStepsFromHost)) {
+            this.messageDialogBoxService.show(this.getVariMessage("YOU_HAVE_SELECTED_HOST_STEP_RECORDS_TO_COPY_DO_YOU_WANT_TO_COPY_THEM_AS_HOST_RECORDS"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    copyStepsAsHostObj.copyAsHostForNonMatchingStepsFromHost = "T";
+                    deferred.resolve(copyStepsAsHostObj);
+                } else {
+                    deferred.resolve(copyStepsAsHostObj);
+                }
+            });
+        } else {
+            deferred.resolve(copyStepsAsHostObj);
+        }
+
+        return deferred.promise;
+    }
+
+    hasAnyNonMatchingStepsFromHostToBeCopied(routeStepsToBeCopiedFrom, existingOperationSteps) {
+        if (lodash.isEmpty(existingOperationSteps)) {
+            return routeStepsToBeCopiedFrom.filter(routeStep => routeStep.fromHost == "T");
+        }
+
+        let nonMatchingStepsFromHost = [];
+        routeStepsToBeCopiedFrom.forEach(routeStep => {
+            if (!existingOperationSteps.some(step => step.stepOrder == routeStep.stepOrder && step.stepOrderSub == routeStep.stepOrderSub)
+                && routeStep.fromHost == "T") {
+                nonMatchingStepsFromHost.push(routeStep);
+            }
+        });
+        return nonMatchingStepsFromHost;
+    }
+
+    doCopy(routeSteps, copyStepsAsHostObj) {
         let self = this;
         routeSteps.forEach(routeStep => {
             routeStep.operationCode = routeStep.operationCode.toUpperCase();
         });
+
+        if (this.objectIsEmpty(copyStepsAsHostObj)) {
+            copyStepsAsHostObj = this.getDefaultCopySetpsAsHostObj();
+        }
 
         let params = {
             "businessUnit":       this.userData.businessUnit,
@@ -930,6 +990,7 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
             "initOperationSteps": this.originalSelectCopySteps,
             "planNumber":         this.domain.currentSelectedRecord.planNumber,
             "planRevision":       this.domain.currentSelectedRecord.planRevision,
+            ...copyStepsAsHostObj
         };
         this.dataService.copyPlanRouteStepsForMfg(params).then(result => result.data).then(data => {
             if (data.message) {
@@ -945,6 +1006,13 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
                 this.loadRoutingOperationsData(this.domain.routingData.gRouteCode);
             }
         });
+    }
+
+    getDefaultCopySetpsAsHostObj() {
+        return {
+            "nonMatchingStepsFromHost":              [],
+            "copyAsHostForNonMatchingStepsFromHost": "F"
+        };
     }
 
     goToMfgSpecificCriteria() {

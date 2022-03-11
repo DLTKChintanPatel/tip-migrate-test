@@ -1,4 +1,4 @@
-// LINT_TAG 94E393EEA9D4AC1CA2E231574D28A4F471C53883A0B65516EA5EF9E8CFBE3DA7
+// LINT_TAG 6615DE21BE3F32956AA9ED1B0A7DEF24FF71BF204320B4DCB032855E6C4BE397
 'use strict';
 import $log from 'hlog';
 import RiParametersController from '../../riParameters.controller';
@@ -35,7 +35,7 @@ class AutomaticSamplingController extends RiParametersController {
                 .filter(level => level.sampleType == 'AUTO')
                 .map(level => {
                     return {
-                        "label": level.autoLevel + ' - ' + level.autoLevelDesc,
+                        "label": level.autoLevel + (this.isNullOrEmpty(level.autoLevelDesc) ? "" : ' - ' + level.autoLevelDesc),
                         "level": level.autoLevel
                     };
                 }));

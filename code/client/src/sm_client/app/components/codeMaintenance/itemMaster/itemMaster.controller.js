@@ -1,4 +1,4 @@
-// LINT_TAG D38BE1DDF7ECF376FD6DF8A83A2D7944900A98E67875763871E40A1676E73632
+// LINT_TAG 346F209EC0DFDA10502DF8788E220906A16AEB806408883F1A3A6C57A15E7F5B
 
 'use strict';
 import $log from 'hlog';
@@ -279,6 +279,9 @@ class ItemMasterController extends ComponentController {
                         } else if ( data.data.message.includes("ENTER_VALID_WO_DASH_NUMBER") ) {
                             this.messageDialogBoxService.show(this.vari[0][data.data.message], this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                                 this.itemMasterScope.$broadcast( 'ERROR_ON_SAVE', data.data.message );
+                                setTimeout( function () {
+                                    angular.element("#dashNumSuff").trigger('focus');
+                                }, 0);
                             });
                         } else if (data.data.message.includes("A_DUPLICATE_PART_NUMBER_RECORD_ALREADY_EXISTS")) {
                             let key = data.data.message.substr(0, 45);

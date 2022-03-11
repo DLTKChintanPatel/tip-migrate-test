@@ -7,7 +7,7 @@
             </a>
             <div class="tipitem" ui-sortable="vm.sortableObptions" ng-model="vm.elementsArray" style="padding:10px; height: inherit;" ng-show="vm.isVisible">
                 <div class="form-group col-md-12" ng-repeat="element in vm.elementsArray">
-                    <tipqaui element="element" lang="vm.lang"></tipqaui>
+                    <tipqaui element="element" lang="vm.lang" pagescope="vm.pagescope"></tipqaui>
                 </div>
                 <div style="clear: both;"></div>
             </div>

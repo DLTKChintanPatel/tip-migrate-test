@@ -1,4 +1,4 @@
-// LINT_TAG 4015BC5E8190C398B6012B330C68CF07372C2AA0F1B0C20398F796B92E602799
+// LINT_TAG B3D4D03F523587976C8DB4235ADC9C568070C138898C7D54B0D17DEA1EC757E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11066,6 +11066,10 @@ class DataService {
 
     getSupervisedLoginIdList(params) {
         return this.doPut('getSupervisedLoginIdList', params);
+    }
+
+    getCharManagementPartNumbers(params) {
+        return this.doPut('getCharManagementPartNumbers', params);
     }
 
     static factory($q, $http, restService) {

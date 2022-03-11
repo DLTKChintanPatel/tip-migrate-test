@@ -1,4 +1,4 @@
-// LINT_TAG 148CC3C86B8CB5175CA2FE3105FEB9781D52300D80337032AD49279A6D29F591
+// LINT_TAG 97A802DF6B7C17E3290C6976CD6A60229C9EB2F3CAF25C85A990332370883DC3
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -223,6 +223,9 @@ class AppController extends ComponentController {
                             e.keyCode = 0;
                             return false;
                         }
+                        break;
+                    case 46: //DEL Button
+                        self.$scope.$parent.$broadcast('DEL_BUTTON_PRESSED');
                         break;
                     case 81:    //Q key
                         if (e.altKey) {

@@ -1,4 +1,4 @@
-// LINT_TAG A176EDC69F474ABE509D33F244FAAF0F73AC0719815843F6C50A27AB51C9922E
+// LINT_TAG A3417A103C655B2DFBC63D035DE270BB1536E5FC153CF2E30D27599C31710A37
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -46,6 +46,7 @@ class SFEClockController extends ComponentController {
 
     sfeClockMultiCancel() {
         angular.element("#sfeClockMultiModal").modal("hide");
+        this.refreshMultiClockState();
         let val = {
             "userId":    null,
             "message":   null,
@@ -87,6 +88,7 @@ class SFEClockController extends ComponentController {
                         "message":   null,
                         "clockedOn": true
                     };
+                    this.refreshMultiClockState();
                     this.deferred.resolve(val);
                 }
             });
@@ -516,6 +518,7 @@ class SFEClockController extends ComponentController {
                             "message":    "",
                             "clockedOff": true
                         };
+                        this.refreshMultiClockState();
                         this.deferred.resolve(val);
                     }
                 });
@@ -527,6 +530,7 @@ class SFEClockController extends ComponentController {
                         self.failOnWarn = true;
                         angular.element('#sfeClockWarning').modal('show');
                     } else {
+                        this.refreshMultiClockState();
                         self.openSfeClockOnModal();
                     }
                 });
@@ -563,6 +567,7 @@ class SFEClockController extends ComponentController {
                                 };
                                 self.deferred.resolve(val);
                                 angular.element('#sfeClockMultiModal').modal('hide');
+                                this.refreshMultiClockState();
                             }
                         });
                     }
@@ -704,7 +709,6 @@ class SFEClockController extends ComponentController {
                                             };
                                             self.deferred.resolve(val);
                                             angular.element('#sfeClockMultiModal').modal('hide');
-                                            this.refreshMultiClockState();
                                         });
                                     } else {
                                         if (data.data.clockedOnOperationStatusChanged && data.data.clockedOnOperationStatus && ( data.data.clockedOnOperation == self.sfeDomain.currentOperationInfo.woOperationStepRecord.operationCode )) {
@@ -751,7 +755,6 @@ class SFEClockController extends ComponentController {
                                         };
                                         self.deferred.resolve(val);
                                         angular.element('#sfeClockMultiModal').modal('hide');
-                                        this.refreshMultiClockState();
                                     });
                                 } else {
                                     if (data.data.clockedOnOperationStatusChanged && data.data.clockedOnOperationStatus && ( data.data.clockedOnOperation == this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationCode )) {
@@ -799,7 +802,6 @@ class SFEClockController extends ComponentController {
                     };
                     this.deferred.resolve(val);
                     angular.element('#sfeClockMultiModal').modal('hide');
-                    this.refreshMultiClockState();
                 }
             }
         }
@@ -1198,7 +1200,7 @@ class SFEClockController extends ComponentController {
                 "stepOrder":      this.sfeDomain.currentOperationInfo ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrder : null,
                 "workCenter":     this.sfeDomain.currentOperationInfo ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.workCenter : null,
                 "orgId":          this.sfeDomain.selectedWorkOrderData ? this.sfeDomain.selectedWorkOrderData.hostOrganization : null,
-                "subStep":        this.sfeDomain.currentOperationInfo ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrderSub : null
+                "stepOrderSub":   this.sfeDomain.currentOperationInfo ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrderSub : null
             }
         };
         this.dataService.externalClockInOut(params).then(result => {

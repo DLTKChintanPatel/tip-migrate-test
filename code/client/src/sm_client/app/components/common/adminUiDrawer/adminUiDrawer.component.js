@@ -1,4 +1,4 @@
-// LINT_TAG D9AFD3779A98FCEF7FBA56DE1EB2387A3832C12C025963262A8973C4CC627718
+// LINT_TAG 4E4A3BCE41F23A47454D47FBD6F580B10F65439B4581ED04A481FE29EB7BFAB3
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -21,7 +21,8 @@ let adminUiComponent = function() {
             'elementsArray':    "=",
             'lang':             "=",
             'isVisible':        "=",
-            'onHandleClicked':  "&"
+            'onHandleClicked':  "&",
+            'pagescope':        "="
         },
         "bindToController": true
     };
