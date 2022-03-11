@@ -27,7 +27,12 @@ public class JwtAuthenticationFilter extends AbstractAuthenticationProcessingFil
 
     @Override
     protected boolean requiresAuthentication(HttpServletRequest request, HttpServletResponse response) {
-        return true;
+        boolean requiresAuth = true;
+        String requestURL = request.getRequestURL().toString();
+        if(requestURL != null && requestURL.contains("generateToken")) {
+            requiresAuth = false;
+        }
+        return requiresAuth;
     }
 
     @Override
@@ -35,6 +40,8 @@ public class JwtAuthenticationFilter extends AbstractAuthenticationProcessingFil
 
         String header = request.getHeader("Authorization");
 
+        System.out.println(request.getHeaderNames());
+        System.out.println(request.getRequestURL());
         if (header == null || !header.startsWith("Bearer ")) {
 //            throw new JwtTokenMissingException("No JWT token found in request headers");
             throw new JwtException("No JWT token found in request headers");

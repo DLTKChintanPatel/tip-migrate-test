@@ -139,6 +139,8 @@ import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.lang3.StringUtils;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -176,6 +178,8 @@ import static java.util.Objects.isNull;
  */
 @Service(value = "TCMInventoryMasterService")
 public class TCMInventoryMasterService {
+
+    final static Logger logger = LogManager.getLogger(TCMInventoryMasterService.class);
     @Autowired
     private TcmInventoryDAO tcmInventoryDAO;
     
@@ -1649,17 +1653,22 @@ public class TCMInventoryMasterService {
         }
         label.setPartNumber(request.getPartNumber());
         label.setInventoryItemNumber(request.getInventoryItemNumber());
+        logger.debug("Mat Expiration Date: "+ request.getMaterialExpirationDate());
         Date materialExpirationDate = null;
+        Date inventoryDate = null;
         try {
-            materialExpirationDate = StringHelper.isNullorEmpty(request.getMaterialExpirationDate()) == true ? null : new SimpleDateFormat("MM/DD/YYYY HH:mm:ss").parse(request.getMaterialExpirationDate());
+            materialExpirationDate = StringHelper.isNullorEmpty(request.getMaterialExpirationDate()) == true ? null : new SimpleDateFormat("MM/dd/yyyy").parse(request.getMaterialExpirationDate());
+            inventoryDate = StringHelper.isNullorEmpty(request.getDateOfInventory()) == true ? null : new SimpleDateFormat("MM/dd/yyyy").parse(request.getDateOfInventory());
         } catch (ParseException e) {
             e.printStackTrace();
         }
-        DateFormat df = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss");
+        DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
         String expirationDate = materialExpirationDate == null ? "" : df.format(materialExpirationDate);
         label.setExpirationDate(expirationDate);
+
         df = new SimpleDateFormat("MM/dd/yyyy");
-        String dateOfInventory = materialExpirationDate == null ? "" : df.format(materialExpirationDate);
+        logger.debug("Inv Date: "+ request.getDateOfInventory());
+        String dateOfInventory = ((inventoryDate == null) ? "" : df.format(inventoryDate));
         label.setDateOfInventory(dateOfInventory);
         label.setContainer(request.getContainer());
         label.setDescription(request.getDescription());
