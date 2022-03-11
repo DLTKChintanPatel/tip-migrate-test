@@ -279,6 +279,9 @@ class ItemMasterController extends ComponentController {
                         } else if ( data.data.message.includes("ENTER_VALID_WO_DASH_NUMBER") ) {
                             this.messageDialogBoxService.show(this.vari[0][data.data.message], this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                                 this.itemMasterScope.$broadcast( 'ERROR_ON_SAVE', data.data.message );
+                                setTimeout( function () {
+                                    angular.element("#dashNumSuff").trigger('focus');
+                                }, 0);
                             });
                         } else if (data.data.message.includes("A_DUPLICATE_PART_NUMBER_RECORD_ALREADY_EXISTS")) {
                             let key = data.data.message.substr(0, 45);

@@ -281,7 +281,13 @@
         <button id="batchManagementButton" class="btn btn-md btn-sm btn-primary" ng-disabled="vm.disableGroupManagement() || vm.domain.readonlyOpSteps"  ng-click="vm.groupManagementClicked()" ng-hide="vm.userData.businessUnitObj.activateWoGroupProcessing != 'T'"> {{ vm.vari[0].GROUP_MANAGEMENT }}</button>
 	    <button id="reverseButton" class="btn btn-md btn-sm btn-primary" ng-disabled="vm.disableReverseFunction()"  ng-click="vm.performReversedOperationStatusFromStarted()"> {{ vm.vari[0].REVERSE }}</button>
         <div class="pull-right" style="display: -webkit-inline-box">
-            <button id="multiTimeClockOnButton" class="btn btn-md btn-sm btn-default " ng-disabled="vm.domain.originalOperationGridData.length < 1 || vm.domain.disableWOButtons || vm.domain.readonlyOpSteps" ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F' || (vm.userData.businessUnitObj.allowMultiTime != 'T' && vm.userData.businessUnitObj.allowClockMultipleOp != 'T')"  ng-if="!vm.domain.sfeViewOnly" ng-attr-title="{{vm.vari[0].CLOCK_ON}}" ng-click="vm.initiateMultiClock()"> <span class="glyphicon glyphicon-time"></button>
+            <button id="multiTimeClockOnButton" class="btn btn-md btn-sm" 
+                ng-class="vm.domain.sfeClockState && vm.domain.sfeClockState.transactType == 'I' ? 'btn-primary' : 'btn-default'" 
+                ng-disabled="vm.domain.originalOperationGridData.length < 1 || vm.domain.disableWOButtons || vm.domain.readonlyOpSteps" 
+                ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F' || (vm.userData.businessUnitObj.allowMultiTime != 'T' && vm.userData.businessUnitObj.allowClockMultipleOp != 'T')"  
+                ng-if="!vm.domain.sfeViewOnly" 
+                ng-attr-title="{{vm.domain.sfeClockState && vm.domain.sfeClockState.transactType == 'I' ? vm.vari[0].CLOCK_OFF : vm.vari[0].CLOCK_ON}}"
+                ng-click="vm.initiateMultiClock()"> <span class="glyphicon glyphicon-time"></button>
             <button id="clockOffButton" class="btn btn-md btn-sm btn-primary " ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F'|| vm.userData.businessUnitObj.allowMultiTime == 'T' ||  vm.userData.businessUnitObj.allowClockMultipleOp == 'T' || !vm.domain.sfeClockState || vm.domain.sfeClockState.transactType == 'O'" ng-if="!vm.domain.sfeViewOnly" ng-attr-title="{{vm.vari[0].CLOCK_OFF}}" ng-click="vm.initiateClockOff()" ng-disabled="!vm.domain.userHasSkill"> <span class="glyphicon glyphicon-time"></button>
             <button id="clockOnButton" class="btn btn-md btn-sm btn-default " ng-disabled="vm.domain.originalOperationGridData.length < 1 || vm.domain.disableWOButtons || !vm.domain.userHasSkill || vm.domain.readonlyOpSteps" ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F'|| vm.userData.businessUnitObj.allowMultiTime == 'T' ||  vm.userData.businessUnitObj.allowClockMultipleOp == 'T' || (vm.domain.sfeClockState && vm.domain.sfeClockState.transactType != 'O')"  ng-if="!vm.domain.sfeViewOnly" ng-attr-title="{{vm.vari[0].CLOCK_ON}}" ng-click="vm.initiateClockOn()"> <span class="glyphicon glyphicon-time"></button>
             <button id="viewTimeButton" class="btn btn-md btn-sm btn-primary" ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F'" ng-disabled="vm.viewTimeDisabled" ng-click="vm.getViewTimeData()"> {{ vm.vari[0].VIEW_TIME }}</button>
@@ -1047,7 +1053,7 @@
                                 <button class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.canEditActionItem() || vm.recordEditedActionItem" ng-click="vm.openPersonApprovalGroupModal()">{{vm.vari[0].REASSIGN}}</button>
                                 <button class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.canEditActionItem() || vm.recordEditedActionItem" ng-click="vm.reassignActionItem(vm.selectedActionItem.author)">{{vm.vari[0].REASSIGN_TO_AUTHOR}}</button>
                                 <button class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.canEditActionItem() || vm.recordEditedActionItem" ng-click="vm.markActionItemResolved()">{{vm.vari[0].MARK_AS_RESOLVED}}</button>
-                                <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.recordEditedActionItem" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                                <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.recordEditedActionItem" ng-click="vm.okShopDataCollection()">{{vm.vari[0].OK}}</button>
                             </div>
                         </div>
                     </div>
