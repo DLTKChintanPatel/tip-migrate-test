@@ -153,4 +153,22 @@ public final class TipUtils {
     public static long denull(Long obj) {
         return obj == null ? 0 : obj;
     }
+    
+    public static <T> T nullSafeCast(Object obj) {
+        return obj == null ? null: (T) obj;
+    }
+    public static Long convertObjectToLong(Object obj) {
+        if(obj == null) {
+            return null;
+        }
+        if(obj instanceof BigDecimal) {
+            return ((BigDecimal) obj).longValueExact();
+        }
+        return (Long) obj;
+    }
+    
+    public static long convertObjectToPrimitiveLong(Object obj) {
+        if(obj == null) return 0;
+        return convertObjectToLong(obj);
+    }
 }

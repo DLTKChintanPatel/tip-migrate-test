@@ -197,7 +197,8 @@ public class DMDocumentDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery( sql.toString() );
         query.setParameter( "businessUnit", businessUnit );
         query.setParameter( "supplier", supplier );
-        
+
+        logger.debug(String.format("%d - LINE:", new Throwable().getStackTrace()[0].getLineNumber()));
         if(siteCode != null && !siteCode.isEmpty()) {
             query.setParameter( "siteCode", siteCode );
         }
