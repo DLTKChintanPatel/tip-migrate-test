@@ -1,4 +1,4 @@
-// LINT_TAG 6CEC3DA4548724C453A64C0FEA10A0D2837DDCD374502C955A5A855F6EC3D902
+// LINT_TAG 6C7A45FCD170A133D99DDBAC02A15F107193AC225EF3B3158AF124E4E050AACE
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -952,7 +952,7 @@ public class ReceivingInspectionService {
                 } else {
                     gas = gAqlSampleDAO.getGAqlSample(businessUnit, aql, planCode, letter, null);
                 }
-                rejectQty = (gas != null ? BigDecimal.valueOf(gas.getRejectQty()) : BigDecimal.ZERO);
+                rejectQty = (gas != null && gas.getRejectQty() != null ? BigDecimal.valueOf(gas.getRejectQty()) : BigDecimal.ZERO);
                 break;
         }
         return rejectQty;
