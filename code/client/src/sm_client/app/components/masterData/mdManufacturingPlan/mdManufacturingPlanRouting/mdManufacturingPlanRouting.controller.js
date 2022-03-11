@@ -1,4 +1,4 @@
-// LINT_TAG B4D1139570079D4AFEA705F08CF506E3CC2AB94EECFA262E967E95A7A265D59D
+// LINT_TAG CC13A19C017FBB6B374E0B503ED273F122BAC42F9B064F33DAB59D208C3225C4
 'use strict';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -530,12 +530,15 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
             "cssClass":     'readonly'
         },
         {
-            "alignment":    'center',
-            "dataField":    'fromHost',
-            "caption":      lang.FROM_HOST,
-            "dataType":     'boolean',
-            "allowEditing": false,
-            "cssClass":     'readonly'
+            "alignment":          'center',
+            "dataField":          'fromHost',
+            "caption":            lang.FROM_HOST,
+            "dataType":           'boolean',
+            "allowEditing":       false,
+            "cssClass":           'readonly',
+            "calculateCellValue": function (data) {
+                return (data.fromHost == 'T');
+            },
         },
         {
             "alignment":    'center',
