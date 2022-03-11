@@ -1,4 +1,4 @@
-// LINT_TAG D573BC7BF3424456E54E15723DC8CDC71FF940296DC69712186F7D1222D8CAA2
+// LINT_TAG 84123F6D61456AA18EDAA8310AB1CF947D854E18231459F500F4CC79DB96B45F
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -524,7 +524,9 @@ class CharManagementFormViewController extends CharManagementController {
             { "id": "H", "name": this.getVariMessage("HIGH") }
         ];
 
-        this.charManagementStatus = this.getCharManagementStatus();
+        if (this.domain.currentSelectedRecord) {
+            this.charManagementStatus = this.getCharManagementStatus();
+        }
     }
 
     initDetectionParams() {
