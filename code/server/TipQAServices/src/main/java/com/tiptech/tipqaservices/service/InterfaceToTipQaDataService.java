@@ -1,4 +1,4 @@
-// LINT_TAG F6279B861B1D87AFCA649D68740D63D3DDD6EAC0AEF803E333C23750963E857C
+// LINT_TAG 4B78DDF92807012FFFDFA169E801B61E43FFA70514478CC9E1528E35A666F74A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -287,6 +287,7 @@ import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WoOpStepResultDTO;
 import com.tiptech.tipqadatamodel.dto.WorkInstChangeEventRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderManufacturingDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderQueryResult;
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.AgentUtil;
@@ -3364,6 +3365,7 @@ public class InterfaceToTipQaDataService {
 
         if (EnumTypes.PLAN_APPROVAL_STATUS.APPROVED.getValue().equals(gWorkOrder.getPlanApprovalStatus())) {
             WorkInstChangeEventRequestDTO workInstChangeEventRequestDTO = new WorkInstChangeEventRequestDTO();
+            workInstChangeEventRequestDTO.setQryResult(new WorkOrderQueryResult());
             copyProperties(gWorkOrder, workInstChangeEventRequestDTO.getQryResult());
             workInstChangeEventRequestDTO.setBusinessUnit(gWorkOrder.getBusinessUnit());
             workOrderService.workInstChangeEvent(workInstChangeEventRequestDTO);
