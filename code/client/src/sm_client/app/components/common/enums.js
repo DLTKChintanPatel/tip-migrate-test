@@ -1,4 +1,4 @@
-// LINT_TAG F8812764648CCC9ABE32CDA13CD328EB6FE2E880EAB3B96EB43C8911036C5A57
+// LINT_TAG F95C8D8EB94FD65F38EEE990C22FF3FE8324777E31C108127F0779D5EE510693
 'use strict';
 
 class Enums {
@@ -1840,6 +1840,8 @@ class Enums {
         //IP/RI Charecteristic Management Criteria List
         this.CHAR_MANAGEMENT_CRIT_LIST_CONTAINER = "charManagementCritListContainer";
         this.CHAR_MANAGEMENT_CRIT_LIST_GENERIC_NAME = "charManagementCritListGenericName";
+        this.CHAR_MNG_PART_NUMBER_HEADER_GRID_CONTAINER = "charMngPartNumberHeaderGridContainer";
+        this.CHAR_MNG_PART_NUMBER_HEADER_TO_MAP_GRID_CONTAINER = "charMngPartNumberHeaderToMapGridContainer";
 
         //SM Qualitative Analysis audit grid
         this.SUPPLIER_MASTER_QUALITATIVE_AUDIT_GENERIC_NAME = 'smQualitativeAnalysisAuditGenericName';
@@ -2183,6 +2185,9 @@ class Enums {
         // SFE Action Items History List
         this.ACTION_ITEMS_HISTORY_GRID_CONTAINER = "actionItemHistoryListGridContainer";
         this.ACTION_ITEMS_HISTORY_GRID_GENERIC_NAME = "actionItemHistoryListGridGenericName";
+
+        // char management part num/part rev grid
+        this.PART_NUM_PART_REV_CONTAINER = "charMangCritPartNumPartRevGridContainer";
     }
 }
 
