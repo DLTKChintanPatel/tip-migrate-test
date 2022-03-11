@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2022
     mods by: Enosis
-       date: 03/09/2022
+       date: 03/11/2022
    versions: 10.0.0.17
       issue: TWJ-7641
        desc: Added BUBBLE_ADDITIONAL_PROPERTIES to G_CHAR_MNGMNT_BUBBLES and G_CHAR_MNGMNT_BUBBLES_HIST
@@ -16,7 +16,7 @@ DECLARE
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o220309d';
+  filename := 'o220311d';
   res := update_begin_step(filename, '10.0.0.17');
   if res = 1 then
     Begin

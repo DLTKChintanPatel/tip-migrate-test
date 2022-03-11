@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2022
    mods by: Enosis
-   date: 03/09/2022
+   date: 03/11/2022
    versions: 10.0.0.17
    issue: TWJ-7641
    desc:  Create new table G_CHAR_MNGMNT_PART_NUM_REL if not exists
@@ -11,7 +11,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm220309c'
+select @filename = 'm220311c'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.17';
 if @res = 1
