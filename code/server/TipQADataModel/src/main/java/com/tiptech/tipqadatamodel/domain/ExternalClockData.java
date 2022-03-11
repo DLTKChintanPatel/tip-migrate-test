@@ -1,12 +1,17 @@
-// LINT_TAG 5E3C27A1F53F90074785B18FC4D99D843981F1990FBCC001803164C6E5023E4E
+// LINT_TAG 4E8B36154D0BCAA15171469394B413E7572C62540C7CBB888162A754DB00AE8D
 package com.tiptech.tipqadatamodel.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
+import javax.persistence.Basic;
+import javax.persistence.Column;
+import javax.persistence.FetchType;
+import javax.persistence.Lob;
 import java.sql.Clob;
 import java.util.Date;
 
@@ -31,7 +36,14 @@ public class ExternalClockData extends DomainBase {
     private String clockedOut;
     private String RStatus;
 
+    @JsonIgnore
+    @Lob
+    @Basic(fetch = FetchType.EAGER)
+    @Column(name = "ERROR_MSG", columnDefinition = "CLOB", nullable = true)
     private Clob errorMsg;
+
+    // Non-DB field
+    private String errorMsgStr;
 
     public long getExternalClockDataPk() {
         return externalClockDataPk;
@@ -152,15 +164,7 @@ public class ExternalClockData extends DomainBase {
     public void setRStatus(String RStatus) {
         this.RStatus = RStatus;
     }
-
-    public String getErrorMsgAsString() throws Exception {
-        return ((errorMsg == null) ? null : StringHelper.clobToString(errorMsg));
-    }
-
-    public void setErrorMsgFromString(String errorMsg) throws Exception {
-        this.errorMsg = ((errorMsg == null) ? null : StringHelper.stringToClob(errorMsg));
-    }
-
+    
     public Long getStepOrderSub() {
         return stepOrderSub;
     }
@@ -173,8 +177,18 @@ public class ExternalClockData extends DomainBase {
         return errorMsg;
     }
 
-    public void setErrorMsg(Clob errorMsg) {
+    public void setErrorMsg(Clob errorMsg) throws Exception {
         this.errorMsg = errorMsg;
+        this.errorMsgStr = StringHelper.clobToString(errorMsg);
+    }
+
+    public String getErrorMsgStr() {
+        return errorMsgStr;
+    }
+
+    public void setErrorMsgStr(String errorMsgStr) throws Exception {
+        this.errorMsgStr = errorMsgStr;
+        this.errorMsg = StringHelper.stringToClob(errorMsgStr);
     }
 
 }
