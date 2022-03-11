@@ -1,4 +1,4 @@
-// LINT_TAG 634B8000FEFE06D5AC5324629F8F8CDC476A69C141FB10329831F6A089A8B96
+// LINT_TAG A3417A103C655B2DFBC63D035DE270BB1536E5FC153CF2E30D27599C31710A37
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -286,6 +286,7 @@ class SFEClockController extends ComponentController {
         this.onFlag = true;
         this.isPwDisabled = false;
         this.loginid = this.userData.loginId;
+        this.password = "";
         this.isPwDisabled = true;
         this.isLoginDisabled = false;
         this.laborTypeDisable = false;
@@ -373,6 +374,7 @@ class SFEClockController extends ComponentController {
                 }, 0);
             } else {
                 this.loginAuthenticated = data.loginId;
+                this.password = "";
             }
         });
     }

@@ -58,7 +58,9 @@
                             <button type="button" class="btn btn-sm btn-default btn-primary" ng-disabled="vm.sfeMultiClockScreenViewOnly" ng-click="vm.sfeClockMultiOn()">{{vm.vari[0].CLOCK_ON}}</button>
                             <button type="button" ng-disabled="vm.sfeClockGridData.length < 1 || vm.sfeMultiClockScreenViewOnly" class="btn btn-sm btn-default btn-primary" ng-click="vm.sfeClockMultiOff()">{{vm.vari[0].CLOCK_OFF}}</button>
                             <button type="button" class="btn btn-sm btn-default btn-primary" ng-click="vm.sfeClockMultiCancel()">{{vm.vari[0].CANCEL}}</button>
-                            <button type="button" ng-disabled="!vm.loginid || (vm.userData.businessUnitObj.allowMultiTime == 'T' && vm.loginAuthenticated != vm.loginid && vm.loginid != vm.userData.loginId && !vm.canClockOffAnyUser) || vm.multiClockOkButtonDisable() || vm.sfeMultiClockScreenViewOnly" class="btn btn-sm btn-default btn-primary" ng-click="vm.sfeClockMultiOK()">{{vm.vari[0].OK}}</button>
+                            <button type="button" ng-disabled="!vm.loginid || (vm.onFlag && vm.userData.businessUnitObj.allowMultiTime == 'T' && vm.loginAuthenticated != vm.loginid && vm.loginid != vm.userData.loginId) ||
+                                    (!vm.onFlag && !vm.canClockOffAnyUser && vm.loginid != vm.userData.loginId) || (!vm.onFlag && vm.canClockOffAnyUser && vm.loginAuthenticated != vm.loginid) || vm.multiClockOkButtonDisable() || vm.sfeMultiClockScreenViewOnly"
+                                    class="btn btn-sm btn-default btn-primary" ng-click="vm.sfeClockMultiOK()">{{vm.vari[0].OK}}</button>
                         </div>
                     </div>
                     <div ng-if="vm.isForExternalDataSend" class="col-md-3">
@@ -75,21 +77,21 @@
                         <div>
                             <label>{{vm.vari[0].LOGIN_ID}}</label>
                             <input type="text" ng-model="vm.loginid" class="form-control input-sm" ng-disabled="vm.isLoginDisabled || !vm.onFlag ||
-                                vm.sfeMultiClockScreenViewOnly || vm.userData.businessUnitObj.allowMultiTime == 'F'" name="none" autocomplete="off" ng-change="vm.loginChanged()"/>
+                                vm.sfeMultiClockScreenViewOnly || vm.userData.businessUnitObj.allowMultiTime == 'F' || (!vm.onFlag && !vm.canClockOffAnyUser && vm.loginid != vm.userData.loginId)" name="none" autocomplete="off" ng-change="vm.loginChanged()"/>
                         </div>
                     </div>
                     <div class="col-md-5 col-sm-12">
                         <div>
                             <label>{{vm.vari[0].PASSWORD}}</label>
                             <input id="pwInput" type="password" ng-model="vm.password" class="form-control input-sm" ng-disabled="vm.isPwDisabled || (vm.loginid && vm.loginAuthenticated == vm.loginid) ||
-                                vm.sfeMultiClockScreenViewOnly || vm.userData.businessUnitObj.allowMultiTime == 'F'" name="none" autocomplete="off"/>
+                                vm.sfeMultiClockScreenViewOnly || vm.userData.businessUnitObj.allowMultiTime == 'F' || (!vm.onFlag && !vm.canClockOffAnyUser && vm.loginid != vm.userData.loginId)" name="none" autocomplete="off"/>
                         </div>
                     </div>
                     <div class="col-md-3 col-sm-12">
                         <div>
                             <label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</label>
                             <button type="button" class="btn btn-sm btn-default" ng-disabled="!vm.loginid || vm.loginAuthenticated == vm.loginid || vm.sfeMultiClockScreenViewOnly"
-                                    ng-hide="vm.loginid == vm.userData.loginId || vm.userData.businessUnitObj.allowMultiTime == 'F'" ng-click="vm.sfeClockAuth()">{{vm.vari[0].AUTHENTICATE}}</button>
+                                    ng-hide="vm.loginid == vm.userData.loginId || vm.userData.businessUnitObj.allowMultiTime == 'F' || (!vm.onFlag && !vm.canClockOffAnyUser && vm.loginid != vm.userData.loginId)" ng-click="vm.sfeClockAuth()">{{vm.vari[0].AUTHENTICATE}}</button>
                         </div>
                     </div>
                 </div>
