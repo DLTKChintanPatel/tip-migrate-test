@@ -1,4 +1,4 @@
-// LINT_TAG 36DB04EA7861008CF7032DEAB9C048698BBE53F9DBDA8135C01C7FEB4F92326F
+// LINT_TAG 6CAE7044B266F671E81A642EAF8683636A1B8A221119D4DFB4CB6C861908BD1E
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -157,6 +157,7 @@ import com.tiptech.tipqadatamodel.dto.NcWorkflowHoldSerialsDTO;
 import com.tiptech.tipqadatamodel.dto.NcWorkflowHoldStatusRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcWorkflowHoldStatusResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NonconformListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PhysicalQtyAndPhysicalQtyLeftDTO;
 import com.tiptech.tipqadatamodel.dto.PortalNonconformanceResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ReceiverTracebilityDTO;
@@ -5742,6 +5743,7 @@ public class NonconformanceService {
         if(nclineCList == null || nclineCList.isEmpty()){
             insertIntoNclineCFromNcline(nclineList, ncCauseCodes, ncTypeHistObj);
         }
+        boolean isNclineModifiedByReverse = false;
         List<NclineD> nclineDList = nonconformanceDAO.getNclinesD(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());
         if(nclineDList == null || nclineDList.isEmpty()){
             for(Ncline ncline: nclineList){
@@ -5770,10 +5772,12 @@ public class NonconformanceService {
             for(Ncline ncline: nclineList) {
                 List<NclineD> letterSpecificNclineDList = nclineDList.stream().filter(nclineD -> nclineD.getNcLetter().equals(ncline.getNcLetter())).collect(Collectors.toList());
                 if (letterSpecificNclineDList.isEmpty()) {
+                    isNclineModifiedByReverse = true;
                     //insert into NcLineD
                     saveNclineDFromNcline(ncline, nclineDList);
                 } else if (letterSpecificNclineDList.size() == 1 && !isEqualLineQtyOfNclineAndNclineD(letterSpecificNclineDList.get(0), ncline.getLineQty())) {
                     //update NcLineD
+                    isNclineModifiedByReverse = true;
                     NclineD previousNclineD = letterSpecificNclineDList.get(0);
                     NclineD nclineD = new NclineD();
                     BeanUtils.copyProperties(previousNclineD, nclineD);
@@ -5793,26 +5797,38 @@ public class NonconformanceService {
         }
 
         List<NclineCls> nclineClsList = nonconformanceDAO.getNclinesCls(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());
+        boolean isNonSerialized = "F".equals(aNonconformance.getNcSerials()) && "F".equals(aNonconformance.getNcLotControlled());
         if(nclineClsList == null || nclineClsList.isEmpty()){
-            boolean isNonSerialized = "F".equals(aNonconformance.getNcSerials()) && "F".equals(aNonconformance.getNcLotControlled());
             insertIntoNclineClsFromNclineD(nclineDList, insertNcSerialClsIfBlank, aNonconformance.getNcQtyNc(), isNonSerialized);
         } else {
+            BigDecimal physicalQtyLeft = aNonconformance.getNcQtyNc();
             for (NclineD nclineD: nclineDList){
                 NclineCls nclineCls = nonconformanceDAO.getNclineClsByLetterA(nclineD.getNcsn(),nclineD.getBusinessUnit(),nclineD.getNcLetter(),nclineD.getLineNumber());
+                BigDecimal physicalQty = BigDecimal.ZERO;
+                if (isNclineModifiedByReverse) {
+                    PhysicalQtyAndPhysicalQtyLeftDTO physicalQtyAndPhysicalQtyLeftDTO = getPhysicalQuantityForNclineCls(physicalQtyLeft,
+                            nclineD, nclineDList.size(), isNonSerialized, insertNcSerialClsIfBlank);
+                    physicalQty = physicalQtyAndPhysicalQtyLeftDTO.getPhysicalQty();
+                    physicalQtyLeft = physicalQtyAndPhysicalQtyLeftDTO.getPhysicalQtyLeft();
+                }
+
                 if(isNull(nclineCls)){
                     nclineCls = new NclineCls();
-                    setFildsInNclineCls(nclineCls, nclineD, BigDecimal.ZERO);
-//                    nclineCls.setNcsn(nclineD.getNcsn());
-//                    nclineCls.setNcLetter(nclineD.getNcLetter());
-//                    nclineCls.setBusinessUnit(nclineD.getBusinessUnit());
-//                    nclineCls.setRevision(1);
-//                    setDefaultValuesNclineCls(nclineCls);
+                    setFildsInNclineCls(nclineCls, nclineD, physicalQty);
                     nclineCls.setClsCommentsText(nclineD.getClosureComments());
                     nclineCls.setIsTextRevised("T");
                     this.updateNclineClsMemoText(nclineCls);
                     nclineCls.setIsTextRevised("F");
                     nclineCls.setAttachmentGrp(nclineD.getClsAttachmentGrp());
                     nonconformanceDAO.saveNcLineCls(nclineCls);
+                } else if(isNclineModifiedByReverse && !physicalQty.equals(nclineCls.getPhysicalQty())) {
+                    NclineCls newNclineCls = new NclineCls();
+                    BeanUtils.copyProperties(nclineCls, newNclineCls);
+                    newNclineCls.setPhysicalQty(physicalQty);
+                    newNclineCls.setRevision(nclineCls.getRevision() + 1);
+                    newNclineCls.setLoginid(userInfo.getLoginId());
+                    newNclineCls.setNdate(dateUtils.getCurrentUTCDate());
+                    nonconformanceDAO.saveNcLineCls(newNclineCls);
                 }
             }
         }
@@ -5859,17 +5875,10 @@ public class NonconformanceService {
             //If NC is non serialized 
             //Has multiple letter 
             //WCL is not skipped
-            if(isNonSerializedNc && nclineDList.size() > 1 && !insertNcSerialCls) {
-                physicalQty = BigDecimal.ZERO;  //Then set physical qty to ZERO, then let user to enter the value
-            } else {
-            if(nclineD.getLineQty().compareTo(physicalQtyLeft) < 0) {
-                physicalQty = nclineD.getLineQty();
-                physicalQtyLeft = physicalQtyLeft.subtract(nclineD.getLineQty());
-            } else {
-                physicalQty = physicalQtyLeft;
-                physicalQtyLeft = BigDecimal.ZERO;
-            }
-            }
+            PhysicalQtyAndPhysicalQtyLeftDTO physicalQtyAndPhysicalQtyLeftDTO = getPhysicalQuantityForNclineCls(physicalQtyLeft,
+                    nclineD, nclineDList.size(), isNonSerializedNc, insertNcSerialCls);
+            physicalQty = physicalQtyAndPhysicalQtyLeftDTO.getPhysicalQty();
+            physicalQtyLeft = physicalQtyAndPhysicalQtyLeftDTO.getPhysicalQtyLeft();
             
             if(checkModifyNclineD(req).isModifiable()) {
                 NclineCls nclineCls = new NclineCls();
@@ -8621,5 +8630,22 @@ public class NonconformanceService {
 
     private boolean isEqualLineQtyOfNclineAndNclineD(NclineD nclineD, BigDecimal lineQtyOfNcline) {
         return nclineD.getLineQty().equals(lineQtyOfNcline);
+    }
+
+    public PhysicalQtyAndPhysicalQtyLeftDTO getPhysicalQuantityForNclineCls(BigDecimal physicalQtyLeft, NclineD nclineD,
+                                                                            int numberOfNclineD, boolean isNonSerializedNc, boolean insertNcSerialCls) {
+        BigDecimal physicalQty;
+        if(isNonSerializedNc && numberOfNclineD > 1 && !insertNcSerialCls) {
+            physicalQty = BigDecimal.ZERO;  //Then set physical qty to ZERO, then let user to enter the value
+        } else {
+            if(nclineD.getLineQty().compareTo(physicalQtyLeft) < 0) {
+                physicalQty = nclineD.getLineQty();
+                physicalQtyLeft = physicalQtyLeft.subtract(nclineD.getLineQty());
+            } else {
+                physicalQty = physicalQtyLeft;
+                physicalQtyLeft = BigDecimal.ZERO;
+            }
+        }
+        return new PhysicalQtyAndPhysicalQtyLeftDTO(physicalQty, physicalQtyLeft);
     }
 }

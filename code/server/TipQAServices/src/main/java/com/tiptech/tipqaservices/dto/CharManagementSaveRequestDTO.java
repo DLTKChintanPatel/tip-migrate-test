@@ -1,8 +1,9 @@
-// LINT_TAG 1E0A39CA0DEA565FE9EC4C61268CAA81D92FBBAFA9E66D98D6C6C98C08265563
+// LINT_TAG 32724C312C9DCBB98B171D699647D11B1FC472830197DD103EB18E594BB653A9
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GCharManagement;
 import com.tiptech.tipqadatamodel.domain.GCharMngmntBubbles;
+import com.tiptech.tipqadatamodel.domain.GCharMngmntPartNumRel;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 
 import java.util.List;
@@ -12,6 +13,8 @@ public class CharManagementSaveRequestDTO extends BaseRequestDTO {
     private List<GCharMngmntBubbles> bubbles;
     private Boolean newRecord;
     private String moduleType;
+    private List<GCharMngmntPartNumRel> partNumberRelList;
+    private boolean savePartNumberRelList;
 
     public GCharManagement getCharManagement() {
         return charManagement;
@@ -43,5 +46,21 @@ public class CharManagementSaveRequestDTO extends BaseRequestDTO {
 
     public void setModuleType(String moduleType) {
         this.moduleType = moduleType;
+    }
+
+    public List<GCharMngmntPartNumRel> getPartNumberRelList() {
+        return partNumberRelList;
+    }
+
+    public void setPartNumberRelList(List<GCharMngmntPartNumRel> partNumberRelList) {
+        this.partNumberRelList = partNumberRelList;
+    }
+
+    public boolean isSavePartNumberRelList() {
+        return savePartNumberRelList;
+    }
+
+    public void setSavePartNumberRelList(boolean savePartNumberRelList) {
+        this.savePartNumberRelList = savePartNumberRelList;
     }
 }

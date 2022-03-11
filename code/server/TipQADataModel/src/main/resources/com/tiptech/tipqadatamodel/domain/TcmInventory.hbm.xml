@@ -14,7 +14,7 @@ and open the template in the editor.
             </generator>
         </id>
         <property name="inventoryItemNumber" type="string">
-            <column name="INVENTORY_ITEM_NUMBER" length="60" not-null="true"/>
+            <column name="INVENTORY_ITEM_NUMBER" length="101" not-null="true"/>
         </property>
         <property name="lotCode" type="string">
             <column name="LOT_CODE" length="50" not-null="true"/>
