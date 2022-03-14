@@ -1,4 +1,4 @@
-// LINT_TAG 826D98CD277DDC9F4DE5735D1815A5BF3C0FDED55DDDB620B24C431C8FEC3F98
+// LINT_TAG 1B2C1CF644B6AE8088B12D3A29835F78FB1C2AC49AF80F14003FB0727860F4E3
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -519,7 +519,7 @@ class CharManagementFormViewController extends CharManagementController {
             { "label": "P - Product", "value": "P" }
         ];
 
-        this.charManagementRecord.sensitivityLevelList = [
+        this.sensitivityLevelList = [
             { "id": "L", "name": this.getVariMessage("LOW") },
             { "id": "M", "name": this.getVariMessage("MEDIUM") },
             { "id": "H", "name": this.getVariMessage("HIGH") }
@@ -1303,17 +1303,6 @@ class CharManagementFormViewController extends CharManagementController {
                 "bindValue":         "units2",
                 "ngChangeEventName": "dataModified",
                 "maxlength":         4
-            },
-            {
-                "id":                "sensitivityLevel",
-                "elementType":       "dropdownExtended",
-                "displayLabelID":    "SENSITIVITY_LEVEL",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "dataSourceName":    "charManagementRecord",
-                "bindValue":         "sensitivityLevel",
-                "ngChangeEventName": "sensitivityLevelModified",
-                "dropdownselection": "sensitivityLevelList"
             }
         ];
     }
