@@ -1,4 +1,4 @@
-// LINT_TAG C93AD0AC0645501C074C868B370D0B8E25905B0D63BBDBEA45B4B297AE8B58BC
+// LINT_TAG 826D98CD277DDC9F4DE5735D1815A5BF3C0FDED55DDDB620B24C431C8FEC3F98
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -223,6 +223,7 @@ class CharManagementFormViewController extends CharManagementController {
         this.selectDragStarted = false;
         this.selectPressedUpOnce = false;
         this.selectedBubbles = [];
+        this.segmentsDetected = false;
 
         if (!this.pageChanging) {
             this.bubbleElements = [];
@@ -733,7 +734,7 @@ class CharManagementFormViewController extends CharManagementController {
         if (this.detectionParams.x == 0) {
             alert("0 params for text: " + text + "\nparams: " + this.detectionParams);
         }
-        if (!loading && !this.combineMode) {
+        if (!loading && !this.combineMode && !this.selectionMode) {
             this.checkToleranceText(text);
             this.initNewBubble(text);
         } else {
@@ -815,7 +816,7 @@ class CharManagementFormViewController extends CharManagementController {
             self.updatePage(1);
             self.initPanCanvas();
             self.prepareEaselCanvas();
-            if (self.domain.newRecord && self.currentPage == 1) {
+            if (self.domain.newRecord && !self.segmentsDetected) {
                 self.getHighestSegments();
             }
         };
@@ -951,6 +952,9 @@ class CharManagementFormViewController extends CharManagementController {
     }
 
     combineBubbles() {
+        if (this.selectionMode) {
+            this.bubblesToCombine = this.selectedBubbles.map(b => b.id);
+        }
         this.bubblesToCombine.sort(function(a, b) {
             return b - a;
         });
@@ -1013,7 +1017,9 @@ class CharManagementFormViewController extends CharManagementController {
     }
 
     changeCombineMode() {
-        if (this.combineMode) {
+        if (this.selectionMode) {
+            this.combineBubbles();
+        } else if (this.combineMode) {
             this.mergeLabel = this.vari[0].MERGE;
             this.combineBubbles();
         } else {
@@ -1831,6 +1837,7 @@ class CharManagementFormViewController extends CharManagementController {
             };
             this.domain.bubbleList[bubbleIndex].bubbleText = text;
             this.domain.bubbleList[bubbleIndex].bubbleLocation = JSON.stringify(bubbleLocation);
+            this.domain.bubbleList[bubbleIndex].bubbleAdditionalProperties = this.getDefaultBubbleAdditionalProperties();
             this.initCharDimProperties(text, this.domain.bubbleList[bubbleIndex], id);
             const clonedBubble = lodash.cloneDeep(this.domain.bubbleList[bubbleIndex]);
             clonedBubble.bubbleAdditionalProperties = JSON.stringify(clonedBubble.bubbleAdditionalProperties);
@@ -2682,7 +2689,7 @@ class CharManagementFormViewController extends CharManagementController {
                 //preparing easel canvus when pdf render complete
                 self.initPanCanvas();
                 self.prepareEaselCanvas();
-                if (self.domain.newRecord && self.currentPage == 1) {
+                if (self.domain.newRecord && !self.segmentsDetected) {
                     self.getHighestSegments();
                 }
                 self.scopeApply();
@@ -3134,6 +3141,7 @@ class CharManagementFormViewController extends CharManagementController {
     }
 
     openDrawingSegments() {
+        this.segmentsDetected = true;
         angular.element('#drawingSegmentsModal').modal('show');
     }
 
@@ -3943,16 +3951,12 @@ class CharManagementFormViewController extends CharManagementController {
 
     selectionModeClicked() {
         if (this.selectionMode && !this.selectPressedUpOnce) {
-            this.selectionMode = false;
-            this.selectDragStarted = false;
-            this.selectPressedUpOnce = false;
-            $("#selectionButton").css("background-color", this.selectionButtonInactiveColor);
-            this.deselectBubbles();
+            this.stopSelectionMode();
         } else if (!this.selectionMode) {
             this.selectionMode = true;
-            $("#selectionButton").css("background-color", this.selectionButtonActiveColor);
+            this.selectionModeUiChanges(false);
         }
-        $("#selectionButton").blur();
+        $("#selectionButton").trigger('blur');
         this.scopeApply();
     }
 
@@ -4114,6 +4118,19 @@ class CharManagementFormViewController extends CharManagementController {
         while (this.pdfElement.firstChild) {
             this.pdfElement.firstChild.remove();
         }
+    }
+
+    stopSelectionMode() {
+        this.selectionMode = false;
+        this.selectDragStarted = false;
+        this.selectPressedUpOnce = false;
+        this.selectionModeUiChanges(true);
+        this.deselectBubbles();
+    }
+
+    selectionModeUiChanges(stop) {
+        $("#selectionButton").css("background-color", stop ? this.selectionButtonInactiveColor : this.selectionButtonActiveColor);
+        this.mergeLabel = stop ? this.vari[0].MERGE : this.vari[0].MERGE_ALL_SELECTED;
     }
 }
 

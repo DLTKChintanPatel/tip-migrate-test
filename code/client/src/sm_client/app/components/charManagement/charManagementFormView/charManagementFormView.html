@@ -56,7 +56,7 @@
             <div style="overflow: hidden;">
                 <ul id="rightClickMenu" class="bubbleRightClickOptions">
                     <li ng-click="vm.mapToHeaderField()" ng-if="vm.showAllListItem && !vm.selectionMode">{{vm.mapHeaderLabel}}</li>
-                    <li ng-click="vm.changeCombineMode()" ng-if="vm.showAllListItem && !vm.selectionMode">{{vm.mergeLabel}}</li>
+                    <li ng-click="vm.changeCombineMode()" ng-if="vm.showAllListItem">{{vm.mergeLabel}}</li>
                     <li ng-click="vm.removeBubbles()" ng-if="vm.showAllListItem">{{vm.vari[0].DELETE}}</li>
                     <li ng-click="vm.resetCanvasSize()">{{vm.vari[0].RESET_CANVAS_SIZE}}</li>
                 </ul>
