@@ -1,4 +1,4 @@
-// LINT_TAG AD88E430209AE9B4224CC1C25DB89B1741E70F4E7CCFB107305B3D40253EB76
+// LINT_TAG 63C046CE6B911E9D1AA1E6735CB19B2A88A7165F3DA3686DB9A88FE6E46264CA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -431,7 +431,6 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         this.domain.selectedWorkOrderData.partNumber = null;
         this.dataObject.resultRemarks = '';
         this.resultAttachSettings.attachmentGrp = 0;
-        this.dataObject.itemMasterPartRev = null;
         this.dataObject.inspQty = 0;
         this.dataObject.defectQty = 0;
         this.dataObject.selectedDefectCode = 0; //ng-change sets the codeDesc field
@@ -945,7 +944,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             "inspectionQty":       this.dataObject.isTraceBySerialNumber ? 1 : this.dataObject.inspQty,
             "snPopupType":         this.dataObject.operation.snPopupType,
             "customPopupRevision": customPopupRevision,
-            "itemMasterPartRev":   this.dataObject.itemMasterPartRev,
+            "itemMasterPartRev":   this.dataObject.gWorkOrders.partRevision,
             // "customElementsData": this.getCustomElementDataToSave(),
         };
         let fullParams = angular.merge(params, extendParms);
