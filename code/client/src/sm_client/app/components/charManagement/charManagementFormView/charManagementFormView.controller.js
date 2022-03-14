@@ -1,4 +1,4 @@
-// LINT_TAG 522069CF9B411558C3AA6CFFEE80BFD08034E5CF6596AD6A26A8ABB63AA03D53
+// LINT_TAG C93AD0AC0645501C074C868B370D0B8E25905B0D63BBDBEA45B4B297AE8B58BC
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -1874,6 +1874,8 @@ class CharManagementFormViewController extends CharManagementController {
         let textRows = text.split('\n');
         let charDimList = [];
         let critRecordList = [];
+        let hasMultiple = textRows.length > 1;
+        let index = 1;
         textRows.forEach(textRow => {
             let row = textRow.replaceAll(/\s/g, '');
             if (row.length > 0) {
@@ -1895,6 +1897,9 @@ class CharManagementFormViewController extends CharManagementController {
                     "referenceLocation":  referenceLocation,
                     "critCode":           referenceLocation
                 };
+                if (hasMultiple) {
+                    propertyRow.critCode += "." + index;
+                }
                 if (propertyRow.characteristic == '#') {
                     propertyRow.toleranceType = 'P';
                 }
@@ -1903,6 +1908,7 @@ class CharManagementFormViewController extends CharManagementController {
                 }
                 charDimList.push(propertyRow);
                 critRecordList.push(this.initNewCritRecord(propertyRow));
+                index++;
             }
         });
         bubble.charDimProperties = JSON.stringify(charDimList);
