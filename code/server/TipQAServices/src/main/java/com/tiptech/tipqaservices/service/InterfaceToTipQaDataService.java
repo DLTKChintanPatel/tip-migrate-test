@@ -1,4 +1,4 @@
-// LINT_TAG 4B78DDF92807012FFFDFA169E801B61E43FFA70514478CC9E1528E35A666F74A
+// LINT_TAG 5E331DBE29308780D9DC6AEDD8E7F11156F99CDBF7A46DCE43EF32A29D24321B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3293,6 +3293,11 @@ public class InterfaceToTipQaDataService {
                 propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames),
                         Arrays.stream(ignoreProperties)).toArray(String[]::new);
                 copyProperties(stgWoOpStep, gWoOpSteps, propertiesToSkip);
+
+                if (isMfgPlanWOUpdating) {
+                    updateOpStepMfgWoChangeEventFields(gWorkOrder, gWoOpSteps);
+                }
+
                 GOperation operation = stgOperationDAO.getGOperationWithMBU(stgWoOpStep.getOperationCode(),
                         businessUnitDAO.getBusinessUnitList(agentInfo.getBusinessUnit()));
                 if (!isNull(operation)) {
@@ -3358,6 +3363,20 @@ public class InterfaceToTipQaDataService {
 
         if (newOpStepFound && isMfgPlanWOUpdating) {
             handleChangeEventForWorkOrderWithMfgPlan(gWorkOrder);
+        }
+    }
+
+    private void updateOpStepMfgWoChangeEventFields(GWorkOrders gWorkOrder, GWorkOrderOperationSteps gWoOpSteps) {
+        if (EnumTypes.PLAN_APPROVAL_STATUS.APPROVED.getValue().equals(gWorkOrder.getPlanApprovalStatus())) {
+            gWoOpSteps.setPlanApprovalStatus(EnumTypes.PLAN_APPROVAL_STATUS.NEW.getValue());
+            // Change Event updates the following field values in Work Order but not in Operation Step
+            gWoOpSteps.setChangeEventNum(gWorkOrder.getChangeEventNum() + 1L);
+            gWoOpSteps.setRouteRev(gWorkOrder.getRouteRev() + 1L);
+        } else {
+            // Planning Approval Status WAITING: Cancel Approval function updates operation steps based on Status WAITING
+            // Planning Approval Status NEW: Syncing Operation Step with Work Order Change Event fields is sufficient
+            gWoOpSteps.setPlanApprovalStatus(gWorkOrder.getPlanApprovalStatus());
+            gWoOpSteps.setChangeEventNum(gWorkOrder.getChangeEventNum());
         }
     }
 
