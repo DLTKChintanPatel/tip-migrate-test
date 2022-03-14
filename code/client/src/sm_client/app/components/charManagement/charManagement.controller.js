@@ -1,4 +1,4 @@
-// LINT_TAG 9BF1335022546CBD6E49BF79F5632E5BFA4C95BD71A01C673F26D8DFE00D2BB2
+// LINT_TAG DEA569CC7D805DB114F70E6C3FFB9F1C1CC69C5D0F257DE2D4E0C72B686540F8
 'use strict';
 import ComponentController from '../components.controller';
 import lodash from 'lodash';
@@ -279,9 +279,7 @@ class CharManagementController extends ComponentController {
                             let message = self.getVariMessage("EXISTING_PRIOR_REVISION_DRAWING_EXIST_VIEW_DIFFERENCES");
                             self.messageDialogBoxService.show(message, self.enums.MESSAGE_DIALOG_BOX.YESNOCANCEL)
                                 .then(response => {
-                                    if (response == self.enums.MESSAGE_DIALOG_BOX.CANCEL) {
-                                        self.cancelChanges();
-                                    } else if (response == self.enums.MESSAGE_DIALOG_BOX.YES) {
+                                    if (response == self.enums.MESSAGE_DIALOG_BOX.YES) {
                                         self.compareDrawings(data.bubbles);
                                     } else {
                                         self.showWarningMessage("PLEASE_UPDATE_THE_DRAWING_REV_BEFORE_SAVING");
