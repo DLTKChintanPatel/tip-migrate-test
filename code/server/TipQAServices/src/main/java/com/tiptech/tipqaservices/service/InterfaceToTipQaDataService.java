@@ -1,4 +1,4 @@
-// LINT_TAG 28EE9347A4D1C9AB7EE72EFC64C83B59E3D68FDA74137EB10D38657C0BBE2477
+// LINT_TAG 5E331DBE29308780D9DC6AEDD8E7F11156F99CDBF7A46DCE43EF32A29D24321B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3372,12 +3372,10 @@ public class InterfaceToTipQaDataService {
             // Change Event updates the following field values in Work Order but not in Operation Step
             gWoOpSteps.setChangeEventNum(gWorkOrder.getChangeEventNum() + 1L);
             gWoOpSteps.setRouteRev(gWorkOrder.getRouteRev() + 1L);
-        } else if (EnumTypes.PLAN_APPROVAL_STATUS.WAITING.getValue().equals(gWorkOrder.getPlanApprovalStatus())) {
-            // Cancel Approval function updates steps based on Planning Approval Status WAITING
-            gWoOpSteps.setPlanApprovalStatus(EnumTypes.PLAN_APPROVAL_STATUS.WAITING.getValue());
-            gWoOpSteps.setChangeEventNum(gWorkOrder.getChangeEventNum());
-        } else if (EnumTypes.PLAN_APPROVAL_STATUS.NEW.getValue().equals(gWorkOrder.getPlanApprovalStatus())) {
-            gWoOpSteps.setPlanApprovalStatus(EnumTypes.PLAN_APPROVAL_STATUS.NEW.getValue());
+        } else {
+            // Planning Approval Status WAITING: Cancel Approval function updates operation steps based on Status WAITING
+            // Planning Approval Status NEW: Syncing Operation Step with Work Order Change Event fields is sufficient
+            gWoOpSteps.setPlanApprovalStatus(gWorkOrder.getPlanApprovalStatus());
             gWoOpSteps.setChangeEventNum(gWorkOrder.getChangeEventNum());
         }
     }
