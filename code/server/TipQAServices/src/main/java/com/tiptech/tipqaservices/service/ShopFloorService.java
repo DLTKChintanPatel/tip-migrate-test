@@ -1,4 +1,4 @@
-// LINT_TAG 64ECCD146734918AA7E2FA3B1491A88B6FC8A098CF3CBCF7D55ED21D46CE049A
+// LINT_TAG 4CABB6D77A6BF56BFCFE77C245FD915C9C29780F15295BF5298F07A8A6501B69
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7692,7 +7692,7 @@ public class ShopFloorService {
                                 errorMessage += error.get("message") + "\n";
                             }
                             logger.error(errorMessage);
-                            data.setErrorMsgFromString(errorMessage);
+                            data.setErrorMsgStr(errorMessage);
                         }
                     }
                 }
@@ -7777,7 +7777,7 @@ public class ShopFloorService {
                                     errorMessage += error.get("message") + "\n";
                                 }
                                 logger.error(errorMessage);
-                                data.setErrorMsgFromString(errorMessage);
+                                data.setErrorMsgStr(errorMessage);
                             }
                         }
                         data.setEventOffline("T");
@@ -7788,7 +7788,7 @@ public class ShopFloorService {
                     //If there is issue in configuration, set eventoffline to T
                     logger.debug("Configuration issue detected in the external API recipient. Setting Event Offline to True");
                     data.setEventOffline("T");
-                    data.setErrorMsgFromString("System unresponsive");
+                    data.setErrorMsgStr("System unresponsive");
                     sfeClockDAO.saveOrUpdate(data);
                 }
             } catch (Exception e) {
