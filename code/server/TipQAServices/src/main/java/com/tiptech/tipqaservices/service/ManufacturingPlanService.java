@@ -1,4 +1,4 @@
-// LINT_TAG 43365FDACBC833C5B9CBC7DCF2E5A4D1B2FB038715ADC4288043B3D925A4B4D
+// LINT_TAG 5DC0296E837D05A4AA469134CD6DE6805A74C38077B2842D40A249E2C2F53AE8
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -4438,17 +4438,27 @@ public class ManufacturingPlanService {
             stepListToCopy = req.getWoStepsToCopy();
         }
 
+        if(isNullorEmpty(req.getCopyAsHostForNonMatchingStepsFromHost())) {
+            req.setCopyAsHostForNonMatchingStepsFromHost("F");
+        }
+
         for (GWorkOrderOperationSteps oldStep: stepListToCopy) {
             GWorkOrderOperationSteps newStep = new GWorkOrderOperationSteps();
             copyProperties(oldStep, newStep);
             newStep.setFromHost("F");
             newStep.setGroupId(0);
+            boolean doesSourceStepOverlapToAnyExistingStep = false;
             for(GWorkOrderOperationSteps oldWoStep: oldWoSteps) {
                 if(newStep.getStepOrder() == oldWoStep.getStepOrder() && newStep.getStepOrderSub() == oldWoStep.getStepOrderSub()) {
                     newStep.setGroupId(oldWoStep.getGroupId());
                     newStep.setFromHost(oldWoStep.getFromHost());
+                    doesSourceStepOverlapToAnyExistingStep = true;
                     break;
                 }
+            }
+
+            if(!doesSourceStepOverlapToAnyExistingStep && "T".equals(oldStep.getFromHost())) {
+                newStep.setFromHost(req.getCopyAsHostForNonMatchingStepsFromHost());
             }
 
             GOperation operation;

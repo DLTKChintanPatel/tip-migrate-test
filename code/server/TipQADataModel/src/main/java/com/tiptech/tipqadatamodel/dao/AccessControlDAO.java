@@ -1,4 +1,4 @@
-// LINT_TAG 7978301ADDB06B88637A9B69B48A10F4E929A23586197D0C6B9B7FFFDEE839BB
+// LINT_TAG FE2BC3ABE2F567078C168CA4DBEC19433054D0B287FA68D2959B3596D51F10B3
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcExportClassification;
@@ -1038,7 +1038,7 @@ public class AccessControlDAO extends BaseDAO {
             acIdsBumExt.setFmeAccess(login.getFmeAccess());
             acIdsBumExt.setCmAccess(login.getCmAccess());
             acIdsBumExt.setDmViewerOnly(login.getDmViewerOnly());
-            acIdsBumExt.setProgramCodeAccess(login.getProgramCodeAccess());
+            acIdsBumExt.setProgramCodeAccess(login.getProgramCodeAccess() == null ? "D" : login.getProgramCodeAccess());
             session.update(acIdsBumExt);
         } else {
             acIdsBumExt = new AcIdsBumExt();
@@ -1051,7 +1051,7 @@ public class AccessControlDAO extends BaseDAO {
             acIdsBumExt.setFmeAccess(login.getFmeAccess());
             acIdsBumExt.setCmAccess(login.getCmAccess());
             acIdsBumExt.setDmViewerOnly(login.getDmViewerOnly());
-            acIdsBumExt.setProgramCodeAccess(login.getProgramCodeAccess());
+            acIdsBumExt.setProgramCodeAccess(login.getProgramCodeAccess() == null ? "D" : login.getProgramCodeAccess());
             session.save(acIdsBumExt);
         }
     }
