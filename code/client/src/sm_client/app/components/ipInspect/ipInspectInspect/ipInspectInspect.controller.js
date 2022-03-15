@@ -1,4 +1,4 @@
-// LINT_TAG AFFD9B21ABA6257DAEB66344F0D9A37FC1B899FA7CCF057E45C55685772CEBDE
+// LINT_TAG 73B1DEBB0A36D41055B071DD2DA8DC5F75891A40845F32625C2164529C4E93C7
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -409,6 +409,7 @@ class IpInspectInspectController extends IpInspectController {
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
+            this.tmpSelectedCriteria = e.component.getSelectedRowsData()[0];
             this.handleSelection(e.component.getSelectedRowsData());
         };
         gridConfig.onRowClick = ( e ) => {
@@ -598,14 +599,25 @@ class IpInspectInspectController extends IpInspectController {
                         }
                         if (e.dataField == "faiComplete") {
                             $log.info('onValueChanged', args);
+                            if (e.component.hasEditData()) {
+                                e.component.saveEditData();
+                            }
+                            for (let c = 0; c < self.ipInspectInspectionGridData.length; c++) {
+                                if (self.ipInspectInspectionGridData[c].ipNumResultPk == e.row.data.ipNumResultPk) {
+                                    self.selectedCriteria = angular.copy(self.ipInspectInspectionGridData[self.selectedRowIndex]);
+                                    e.component.selectRowsByIndexes(c);
+                                    self.selectedRowIndex = c;
+                                    break;
+                                }
+                            }
                             e.row.data.faiComplete = args.value ? 'T' : 'F';
-                            self.dataModified();
-                            self.setHasChanged();
                             for ( let i = 0; i < self.ipInspectInspectionGridData.length; i++ ) {
-                                if ( self.ipInspectInspectionGridData[i].pk == e.row.data.pk ) {
+                                if ( self.ipInspectInspectionGridData[i].ipNumResultPk == e.row.data.ipNumResultPk ) {
                                     self.ipInspectInspectionGridData[i].defectCode = args.value;
                                 }
                             }
+                            self.dataModified();
+                            self.setHasChanged();
                         }
                     } else {
                         if (!self.hasTriedValidation(e.row.data.critCode, e.row.data.pk) && (self.domain.inspectDetails.ipRec.inspStatus != 'C' || self.domain.inspectDetails.ipPwadmin.editClosedInsp != 'F')) {
@@ -749,10 +761,10 @@ class IpInspectInspectController extends IpInspectController {
             // dxdatagrid.selectRowsByIndexes(this.selectedRowIndex);
             let futureRowIndex = this.ipInspectInspectionGridData.indexOf(selectedRowsData[0]);
             if (futureRowIndex != this.selectedRowIndex) {
-                if (this.selectedCriteria.pk != this.ipInspectInspectionGridData[futureRowIndex].pk) {
+                if (this.selectedCriteria.ipNumResultPk != this.ipInspectInspectionGridData[futureRowIndex].ipNumResultPk) {
                     let rows = [];
                     for (var i = 0; i < this.ipInspectInspectionGridData.length; i++) {
-                        if (this.ipInspectInspectionGridData[i].pk == this.selectedCriteria.pk) {
+                        if (this.ipInspectInspectionGridData[i].ipNumResultPk == this.selectedCriteria.ipNumResultPk) {
                             rows.push(this.ipInspectInspectionGridData[i]);
                         }
                     }
@@ -2120,11 +2132,13 @@ class IpInspectInspectController extends IpInspectController {
                             this.messageDialogBoxService.show(milStd1916Message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         }
                     }
-                    this.domain.setFlagChange(false);
-                    this.unlockIP( false );
-                    this.resetSaveChecks();
-                    super.ipDataWasSaved();
-                    this.isInAutoAcceptMode = false;
+                    if (rowData.length > 0 && this.tmpSelectedCriteria && this.tmpSelectedCriteria.ipNumResultPk == rowData[0].ipNumResultPk) {
+                        this.domain.setFlagChange(false);
+                        this.unlockIP( false );
+                        this.resetSaveChecks();
+                        super.ipDataWasSaved();
+                        this.isInAutoAcceptMode = false;
+                    }
                 }
             } );
         });
