@@ -1,4 +1,4 @@
-// LINT_TAG 7453FA8F956E2CFE7C55CC4C410F653030345014BC3B78C670357549B8EF0914
+// LINT_TAG 22FA93C13E01C79314DA286DCD961E7CF194674AAC5C26F727E79B7F835ECB0C
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.DeserializationFeature;
@@ -25,6 +25,7 @@ import com.tiptech.tipqadatamodel.domain.IpSetup;
 import com.tiptech.tipqadatamodel.domain.RiCritRequiredTools;
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
 import com.tiptech.tipqadatamodel.domain.RiSetup;
+import com.tiptech.tipqadatamodel.dto.CharManagementQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GCharMangMentQueryDTO;
 import com.tiptech.tipqadatamodel.dto.GetIpCriteriaHistAuditTrailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.IpSpecificCriteriaRequestDTO;
@@ -40,7 +41,6 @@ import com.tiptech.tipqaservices.dto.CharManagementCompleteResponseDTO;
 import com.tiptech.tipqaservices.dto.CharManagementDataRequestDTO;
 import com.tiptech.tipqaservices.dto.CharManagementDrawingUploadRequestDTO;
 import com.tiptech.tipqaservices.dto.CharManagementPartNumbersDTO;
-import com.tiptech.tipqadatamodel.dto.CharManagementQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.CharManagementQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.CharManagementSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
@@ -55,7 +55,13 @@ import org.springframework.web.multipart.MultipartFile;
 import java.io.IOException;
 import java.sql.Blob;
 import java.sql.SQLException;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.Date;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
@@ -248,8 +254,11 @@ public class CharManagementService {
                 for (int i = 0; i < critRows.size(); i++) {
                     JsonNode critRow = critRows.get(i);
                     if ("H".equals(bubble.getBubbleType()) || "C".equals(bubble.getBubbleState())) {
-                        if (critRow.has("critSn")) {
-                            critSnList.add(critRow.get("critSn").asLong());
+                        if (critRow.has("savedCritSnList")) {
+                            JsonNode savedCritSns = critRow.get("savedCritSnList");
+                            for (int j = 0; j < savedCritSns.size(); j++) {
+                                critSnList.add(savedCritSns.get(j).asLong());
+                            }
                         }
                         continue;
                     }
@@ -286,10 +295,14 @@ public class CharManagementService {
                         riCriteriaCpy.setPartRevision(partRevision);
                         criteriaListToSave.add(riCriteriaCpy);
                     }
+                    List<Long> savedCritSNList = new ArrayList<>();
                     for(RiCriteria criteriaToSave: criteriaListToSave) {
                         riCriteriaDAO.saveRiSpecCriteria(session, criteriaToSave, riCritRequiredTools);
-                        critSnList.add(riCriteria.getCritSn());
+                        savedCritSNList.add(criteriaToSave.getCritSn());
+                        critSnList.add(criteriaToSave.getCritSn());
                     }
+                    JsonNode savedCritSn = JsonHelper.stringToJSON(String.valueOf(savedCritSNList));
+                    ((ObjectNode) critRow).put("savedCritSnList", savedCritSn);
                     if (i == critRows.size() - 1) {
                         bubble.setBubbleState("C");
                         bubble.setCritRecordList(critRows.toString());
@@ -315,8 +328,11 @@ public class CharManagementService {
                 for (int i = 0; i < critRows.size(); i++) {
                     JsonNode critRow = critRows.get(i);
                     if ("H".equals(bubble.getBubbleType()) || "C".equals(bubble.getBubbleState())) {
-                        if (critRow.has("critSn")) {
-                            critSnList.add(critRow.get("critSn").asLong());
+                        if (critRow.has("savedCritSnList")) {
+                            JsonNode savedCritSns = critRow.get("savedCritSnList");
+                            for (int j = 0; j < savedCritSns.size(); j++) {
+                                critSnList.add(savedCritSns.get(j).asLong());
+                            }
                         }
                         continue;
                     }
@@ -352,13 +368,16 @@ public class CharManagementService {
                         BeanUtils.copyProperties(ipCriteria, criteriaCpy);
                         criteriaCpy.setPartNumber(partNumber);
                         criteriaCpy.setPartRevision(partRevision);
-                        inspectionDAO.saveOnlyIpCriteria(session, criteriaCpy);
                         criteriaListToSave.add(criteriaCpy);
                     }
+                    List<Long> savedCritSNList = new ArrayList<>();
                     for(IpCriteria criteriaToSave: criteriaListToSave) {
                         inspectionDAO.saveOnlyIpCriteria(session, criteriaToSave);
+                        savedCritSNList.add(criteriaToSave.getCritSn());
                         critSnList.add(criteriaToSave.getCritSn());
                     }
+                    JsonNode savedCritSn = JsonHelper.stringToJSON(String.valueOf(savedCritSNList));
+                    ((ObjectNode) critRow).put("savedCritSnList", savedCritSn);
                     if (i == critRows.size() - 1) {
                         bubble.setBubbleState("C");
                         bubble.setCritRecordList(critRows.toString());
