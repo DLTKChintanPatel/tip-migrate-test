@@ -1,4 +1,4 @@
-// LINT_TAG 6CAE7044B266F671E81A642EAF8683636A1B8A221119D4DFB4CB6C861908BD1E
+// LINT_TAG C25BFBF7F37607EC183E09F47435D7B9355D35FA5B95D6BE28E8D100C5C0C4B8
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -7003,10 +7003,13 @@ public class NonconformanceService {
 
     private void assignToNextApproval(NcProcessToNextStatusRequestDTO request, Nonconform ncRecord, NcAppr appr) throws Exception {
         List<NcAppr> approvalGroups = nonconformanceDAO.getNcApprovals(request.getNcsn(), request.getBusinessUnit());
-        //NcTypeHistDTO ncTypeObj = ncTypeDAO.getNcTypeHistForBu(ncRecord.getNcType(), ncRecord.getNcTypeRev(), businessUnit);
+        NcTypeHistDTO ncTypeObj = ncTypeDAO.getNcTypeHistRecord(ncRecord.getNcType(), ncRecord.getNcTypeRev(), businessUnitService.getBusinessUnitList(ncRecord.getBusinessUnit()));
         for(NcAppr apprList : approvalGroups){
             if(apprList.getDatetimeAppr() == null && apprList.getRevision().equals(ncRecord.getNcRev()) && (appr.getNcApprPk() != apprList.getNcApprPk() || "REJ".equals(request.getApprovalStatus()))){
                 //reassignNc(null, ncRecord, request.getBusinessUnit(), ncTypeObj, apprList.getPresp(), null, false);
+                if(!isNull(ncTypeObj) && "T".equals(ncTypeObj.getResetEscIfReassign())){
+                    setNCEscalationInfo(null, ncTypeObj, ncRecord);
+                }
                 ncRecord.setNcWhoResp(apprList.getPresp());
                 break;
             }
