@@ -1,4 +1,4 @@
-// LINT_TAG 63F3F06C43D12D44D5866C5B79F43370D291F1A233ABA110B4E49322EBE6C96E
+// LINT_TAG 5FCFC18BE03D0938F5F580669DE3B09B068B96127E3BDEBA7B2F5639443F4EC4
 'use strict';
 import GTMasterController from '../gtMaster.controller';
 import $log from 'hlog';
@@ -38,6 +38,7 @@ class GTMasterIdentificationController extends GTMasterController {
 
         if (this.$state.current.name.includes('gttypeuiconfig')) {
             this.isFromGtMasterUIConfig = true;
+            this.domain.initialize();
             this.gttypedomain = gttypedomain;
             this.gtType = gttypedomain.gtType;
             this.setLanguageFromUiConfiguration();
@@ -2198,8 +2199,9 @@ class GTMasterIdentificationController extends GTMasterController {
             return;
         }
         let self = this;
-        this.getStockRoomLocationsList();
-
+        if (!this.isFromGtMasterUIConfig) {
+            this.getStockRoomLocationsList();
+        }
         if (!this.domain.gtCategoryList) {
             let params = {
                 "status":       "A",

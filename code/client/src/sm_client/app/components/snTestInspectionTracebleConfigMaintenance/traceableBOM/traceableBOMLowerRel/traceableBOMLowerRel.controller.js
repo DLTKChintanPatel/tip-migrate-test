@@ -1,4 +1,4 @@
-// LINT_TAG 50C774BE22AD08CA112CEC665D0C75E0B5508CC51DD067917BF79621F0CCBA3A
+// LINT_TAG CC004491E40D4EAB036AD3632722286BF49A7DB7E08FF4DF0E407FCC60CC8A9C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -460,10 +460,10 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
             this.domain.traceableBOMLowerRelGridData.push(newRecord);
             this.domain.traceableBOMLowerGridResults.push(newRecord);
             this.domain.currentRecordLowerIndex = this.domain.traceableBOMLowerGridResults.length - 1;
-            this.domain.currentSelectedLowerRecord = newRecord;
             // this.domain.lowerRelDataEdited = false;
             this.domain.lowerRelSaveDeleteEnabled = false;
             this.loadMapSource();
+            this.domain.currentSelectedLowerRecord = newRecord;
             this.changeSelectedRow();
         }
     }

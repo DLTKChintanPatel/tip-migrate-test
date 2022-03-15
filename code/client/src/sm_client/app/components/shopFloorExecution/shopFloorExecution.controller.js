@@ -1,4 +1,4 @@
-// LINT_TAG 9C4BE2A4F3DA35307353EE534413FA8F7D24B3648D871449819EB9978F6BDE68
+// LINT_TAG AE21EC586A6907D3E9814334CC5298870ECB46A430778A6D60CB5059C30BD58C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -19219,7 +19219,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     multiOpClockModalClickNo() {
-        if (this.isNullOrEmpty(this.domain.clockMode)) {
+        if (this.isNullOrEmpty(this.domain.clockMode) || this.userData.businessUnitObj.allowClockMultipleOp == 'T') {
             this.sfeClockMultiOpCheckOverMethod(true);
         }
     }

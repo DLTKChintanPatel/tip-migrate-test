@@ -150,7 +150,7 @@
                 <div class="col-lg-4 col-md-4 col-sm-12">
                     <div>
                         <label for="" ng-hide="vm.hidePartRevision">{{vm.vari[0].PART_REVISION}}</label>
-                        <input class="form-control input-sm" id="partRev" size="20" ng-model="vm.dataObject.itemMasterPartRev" readonly ng-hide="vm.hidePartRevision" ng-disabled="vm.inspectionViewOnly">
+                        <input class="form-control input-sm" id="partRev" size="20" ng-model="vm.dataObject.gWorkOrders.partRevision" readonly ng-hide="vm.hidePartRevision" ng-disabled="vm.inspectionViewOnly">
                     </div>
                     <div>
                         <label for="">{{vm.vari[0].INSPECTION_QTY}}</label>
@@ -682,6 +682,7 @@
                     </div>
                     <div class="col-sm-5">
                         <button type="button" class="btn input-sm" id="cancel" ng-class="{true: 'btn-primary', false: 'btn-default'}" ng-click="vm.clickCancelBOMRevision()">
+                            <div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL}}</div>
                             <div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL}}</div>
                         </button>
                         <button type="button" class="btn input-sm" ng-hide="vm.fromGridPartRev == 'true'" ng-class="{true: 'btn-primary', false: 'btn-default'}"

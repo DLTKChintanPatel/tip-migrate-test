@@ -1,4 +1,4 @@
-// LINT_TAG 624F2392B0BFC9A564F591165F7F4C86ED3B2DE38B8E3089FA3905D134D9466B
+// LINT_TAG 5F4CC51908FFAB02732111108CB9F4BD5496957C1C1AA994C1C06E06DDD35C07
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -3675,7 +3675,7 @@ class CharManagementFormViewController extends CharManagementController {
         this.partNumPartRevGridData = [];
         let selectedPkList = new Set(lodash.get(this, "currentBubbleRecord.bubbleAdditionalProperties.selectedPartNumberPkList", []));
         let deSelectedPkList = new Set(lodash.get(this, "currentBubbleRecord.bubbleAdditionalProperties.deselectedPartNumberPkList", []));
-        const acceptedBubble = this.currentBubbleRecord.bubbleState == 'A';
+        const acceptedBubble = this.currentBubbleRecord.bubbleState == 'A' || this.currentBubbleRecord.bubbleState == 'C';
         lodash.forEach(this.partNumberHeaderInfo.partNumberList, (headerPN) => {
             let data = {};
             if ((acceptedBubble && selectedPkList.has(headerPN.gCharMngmntPartNumRelPk))
@@ -3684,7 +3684,7 @@ class CharManagementFormViewController extends CharManagementController {
             } else {
                 data.isPNSelected = false;
             }
-            data.partNumPartRev = headerPN.partNumber + "/" + headerPN.partRevision;
+            data.partNumPartRev = headerPN.partNumber + "/" + (this.isNullOrEmptyString(headerPN.partRevision) ? "" : headerPN.partRevision);
             data.gCharMngmntPartNumRelPk = headerPN.gCharMngmntPartNumRelPk;
             this.partNumPartRevGridData.push(data);
         });

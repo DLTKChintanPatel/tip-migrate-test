@@ -1,4 +1,4 @@
-// LINT_TAG DFC96BCC0203AA205A30E3C3DC74F7F1854100C4BC1240510FF7DB91DE1A0BA6
+// LINT_TAG 4F89684685131F9414445D058E5E67C7D6FCCA2AE1B3CC9CA7A0715EDB5E78CD
 'use strict';
 import $log from 'hlog';
 import SfeTestInspectController from '../sfetestinspect.controller';
@@ -117,6 +117,10 @@ class SfeTestInspectListController extends SfeTestInspectController {
 
     getGridAndData() {
         if (this.domain.step) {
+            if (this.domain.step.launchExternalType != 'S') {
+                this.$state.go('app.shopfloorexecution.sfeinstructions');
+                return Promise.resolve();
+            }
             let parms = {
                 "workOrder":          this.domain.step.workOrder,
                 "operationCode":      this.domain.step.operationCode,
@@ -156,6 +160,9 @@ class SfeTestInspectListController extends SfeTestInspectController {
 
                     return (this.hasMoreThanOneRow(data.testInspectList));
                 });
+        } else {
+            this.$state.go('app.shopfloorexecution.sfeinstructions');
+            return Promise.resolve();
         }
     }
     modalContinue() {
