@@ -43,6 +43,8 @@ class CharManagementFormViewController extends CharManagementController {
         this.partNumPartRevGridData = [];
         let self = this;
         this.gridcanedit = true;
+        this.pdfWidth = 0;
+        this.pdfHeight = 0;
 
         if (this.domain.fileRef) {
             self.loadFile(self);
@@ -4045,32 +4047,23 @@ class CharManagementFormViewController extends CharManagementController {
     }
 
     finallyExport() {
-        let opt = {
-            "margin":      0,
-            "filename":    this.charManagementRecord.fileName,
-            "image":       { "type": 'png', "quality": 1.0 },
-            "html2canvas": { "scale": .5 },
-            "jsPDF":       { "unit": 'px', "format": [ this.originalCanvas.width, this.originalCanvas.height + 20 ], "orientation": 'l' },
-            "pagebreak":   { "mode": "avoid-all" }
-        };
-
-        setTimeout(() => {
-            const ele = html2pdf().set(opt).from(this.pdfElement);
-            ele.save().then(()=> {
-                this.clearPdfElement();
-                this.domain.exporting = false;
-                if (this.currentPage != this.pageBeforeExporting) {
-                    this.currentPage = this.pageBeforeExporting - 1;
-                    this.nextPage();
-                }
-                this.hideLoadPanel();
-            });
+        this.jspdf.save(this.charManagementRecord.fileName, { "returnPromise": true }).then(() => {
+            this.domain.exporting = false;
+            if (this.currentPage != this.pageBeforeExporting) {
+                this.currentPage = this.pageBeforeExporting - 1;
+                this.nextPage();
+            }
+            this.hideLoadPanel();
         });
     }
 
     exportDrawing () {
         this.showLoadPanel();
-        this.pdfElement = document.getElementById("pdfDiv");
+
+        this.jspdf = new jsPDF("l", "px", [ this.originalCanvas.width / this.scale,
+            this.originalCanvas.height / this.scale ], true);
+        this.pdfWidth = this.jspdf.internal.pageSize.getWidth();
+        this.pdfHeight = this.jspdf.internal.pageSize.getHeight();
         this.pageBeforeExporting = this.currentPage;
         if (this.currentPage == 1) {
             this.exportCurrentPage();
@@ -4081,31 +4074,14 @@ class CharManagementFormViewController extends CharManagementController {
     }
 
     exportCurrentPage() {
-        let newPageCanvas = document.createElement("canvas");
-        newPageCanvas = this.preparePageCanvas(newPageCanvas);
-        this.pdfElement.appendChild(newPageCanvas);
+        let demoCanvas = document.getElementById('demoCanvas');
+        let imgData = demoCanvas.toDataURL("image/jpeg", 1.0);
+        this.jspdf.addImage(imgData, 'JPG', 0, 0, this.pdfWidth, this.pdfHeight);
         if (this.currentPage == this.totalPage) {
             this.finallyExport();
         } else {
-            this.pdfElement.appendChild(document.createElement('br'));
+            this.jspdf.addPage();
             this.nextPage();
-        }
-    }
-
-    preparePageCanvas (pageCanvas) {
-        let demoCanvas = document.getElementById('demoCanvas');
-        let pageContext = pageCanvas.getContext('2d');
-        pageCanvas.width = this.originalCanvas.width;
-        pageCanvas.height = this.originalCanvas.height;
-        pageContext.clearRect(0, 0, pageCanvas.width, pageCanvas.height);
-        pageContext.drawImage(demoCanvas, 0, 0,
-            demoCanvas.width, demoCanvas.height, 0, 0, this.originalCanvas.width, this.originalCanvas.height);
-        return pageCanvas;
-    }
-
-    clearPdfElement() {
-        while (this.pdfElement.firstChild) {
-            this.pdfElement.firstChild.remove();
         }
     }
 
