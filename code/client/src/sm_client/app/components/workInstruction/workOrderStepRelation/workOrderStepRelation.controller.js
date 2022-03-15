@@ -1,4 +1,4 @@
-// LINT_TAG 813ED074364E4AA23F87F32C74C77BA964F64F063460C3FFBA3AB0D3B3901F24
+// LINT_TAG AD199EBDAC771FA7DC03BBBC410E1BDD7487605D95F2BC4470590B3D670CBAE0
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -13,6 +13,7 @@ import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderF
 import lodash from 'lodash';
 import { hideFirstPane, showFirstPane, hideSecondPane, showSecondPane } from '../../splitter/splitter';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
+import { getUserDecisionOnFromHostValue } from '../../../components/masterData/mdManufacturingPlan/mdManufacturingPlanRouting/mdManufacturingPlanRouting.svc';
 
 class WOOpStepRelController extends WorkInstructionController {
     constructor(dataService, workinstructiondomain, workOrderStepRelationService, $state, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService) {
@@ -1548,22 +1549,32 @@ class WOOpStepRelController extends WorkInstructionController {
             } else if ( hasDup ) {
                 this.messageDialogBoxService.show("STEP_EXIST_WORK_ORDER_COPY_OVER", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                        this.doCopy(stepsToCopy);
+                        this.initiateCopyStep(stepsToCopy);
                     } else {
                         angular.element("#selectCopyStepsGridForWo").modal('show');
                     }
                 });
             } else {
-                this.doCopy(stepsToCopy);
+                this.initiateCopyStep(stepsToCopy);
             }
         }
     }
 
-    doCopy(stepsToCopy) {
+    initiateCopyStep(stepsToCopy) {
+        getUserDecisionOnFromHostValue(this, stepsToCopy, this.opStepListGridData, this.messageDialogBoxService).then(copyStepsAsHostObj => {
+            this.doCopy(stepsToCopy, copyStepsAsHostObj);
+        });
+    }
+
+    doCopy(stepsToCopy, copyStepsAsHostObj) {
         let self = this;
+        if (this.objectIsEmpty(copyStepsAsHostObj)) {
+            copyStepsAsHostObj = this.getDefaultCopythisSetpsAsHostObj();
+        }
         let params = {
-            "businessUnit": this.userData.businessUnit,
-            "workOrder":    this.convertDatesForServer(this.domain.workInstructions.selectedWo),
+            "businessUnit":                          this.userData.businessUnit,
+            "workOrder":                             this.convertDatesForServer(this.domain.workInstructions.selectedWo),
+            "copyAsHostForNonMatchingStepsFromHost": copyStepsAsHostObj.copyAsHostForNonMatchingStepsFromHost
         };
 
         if (this.copyStepsOption === 'routing') {
@@ -1732,12 +1743,16 @@ class WOOpStepRelController extends WorkInstructionController {
             "cssClass":     'readonly'
         },
         {
-            "alignment":    'center',
-            "dataField":    'fromHost',
-            "caption":      lang.FROM_HOST,
-            "dataType":     'boolean',
-            "allowEditing": false,
-            "cssClass":     'readonly'
+            "alignment":          'center',
+            "dataField":          'fromHost',
+            "caption":            lang.FROM_HOST,
+            "dataType":           'boolean',
+            "allowEditing":       false,
+            "calculateCellValue": function (data) {
+                let cellvalue = data.fromHost == 'T';
+                return cellvalue;
+            },
+            "cssClass": 'readonly'
         },
         {
             "alignment":    'center',

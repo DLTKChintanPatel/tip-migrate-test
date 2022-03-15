@@ -1,4 +1,4 @@
-// LINT_TAG 78E96BB2EC210EFC2CEB1521AD7FCAE9884E552A64820F381948D545BFF8B4B7
+// LINT_TAG 4742EE2289EC588DDDD0B7499BF291D07192C7B4AE7E7C97D9930E93BADEDBAC
 'use strict';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -6,6 +6,7 @@ import $log from 'hlog';
 import { openMassUpdateWorkOrder } from '../../mdRouting/mdRoutingOpStep/massUpdateWorkOrder/massUpdateWorkOrder.controller';
 import { openRouteCodeFindForm } from '../../../common/routeCodeFindForm/routeCodeFindForm.controller';
 import lodash from 'lodash';
+import { getUserDecisionOnFromHostValue } from './mdManufacturingPlanRouting.svc';
 
 class MdManufacturingPlanRoutingController extends MdManufacturingPlanController {
     constructor ( name, dataService, mdManufacturingPlanDomain, mdManufacturingPlanService, mdManufacturingPlanRoutingService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -921,56 +922,10 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
     }
 
     initiateCopyRoute(routeSteps) {
-        this.getUserDecisionOnFromHostValue(routeSteps).then(copyStepsAsHostObj => {
+        let existingOperationSteps = lodash.get(this, "domain.routingData.operationSteps", null);
+        getUserDecisionOnFromHostValue(this, routeSteps, existingOperationSteps, this.messageDialogBoxService).then(copyStepsAsHostObj => {
             this.doCopy(routeSteps, copyStepsAsHostObj);
         });
-    }
-
-    getUserDecisionOnFromHostValue(routeStepsToBeCopiedFrom) {
-        let deferred = this.$q.defer();
-
-        let copyStepsAsHostObj = this.getDefaultCopySetpsAsHostObj();
-
-        let existingOperationSteps = lodash.get(this, "domain.routingData.operationSteps", null);
-
-        if (lodash.isEmpty(routeStepsToBeCopiedFrom)) {
-            deferred.resolve(copyStepsAsHostObj);
-            return deferred.promise;
-        }
-
-        let nonMatchingStepsFromHost = this.hasAnyNonMatchingStepsFromHostToBeCopied(routeStepsToBeCopiedFrom, existingOperationSteps);
-
-        copyStepsAsHostObj.nonMatchingStepsFromHost = nonMatchingStepsFromHost;
-
-        if (!lodash.isEmpty(nonMatchingStepsFromHost)) {
-            this.messageDialogBoxService.show(this.getVariMessage("YOU_HAVE_SELECTED_HOST_STEP_RECORDS_TO_COPY_DO_YOU_WANT_TO_COPY_THEM_AS_HOST_RECORDS"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    copyStepsAsHostObj.copyAsHostForNonMatchingStepsFromHost = "T";
-                    deferred.resolve(copyStepsAsHostObj);
-                } else {
-                    deferred.resolve(copyStepsAsHostObj);
-                }
-            });
-        } else {
-            deferred.resolve(copyStepsAsHostObj);
-        }
-
-        return deferred.promise;
-    }
-
-    hasAnyNonMatchingStepsFromHostToBeCopied(routeStepsToBeCopiedFrom, existingOperationSteps) {
-        if (lodash.isEmpty(existingOperationSteps)) {
-            return routeStepsToBeCopiedFrom.filter(routeStep => routeStep.fromHost == "T");
-        }
-
-        let nonMatchingStepsFromHost = [];
-        routeStepsToBeCopiedFrom.forEach(routeStep => {
-            if (!existingOperationSteps.some(step => step.stepOrder == routeStep.stepOrder && step.stepOrderSub == routeStep.stepOrderSub)
-                && routeStep.fromHost == "T") {
-                nonMatchingStepsFromHost.push(routeStep);
-            }
-        });
-        return nonMatchingStepsFromHost;
     }
 
     doCopy(routeSteps, copyStepsAsHostObj) {
@@ -1006,13 +961,6 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
                 this.loadRoutingOperationsData(this.domain.routingData.gRouteCode);
             }
         });
-    }
-
-    getDefaultCopySetpsAsHostObj() {
-        return {
-            "nonMatchingStepsFromHost":              [],
-            "copyAsHostForNonMatchingStepsFromHost": "F"
-        };
     }
 
     goToMfgSpecificCriteria() {
