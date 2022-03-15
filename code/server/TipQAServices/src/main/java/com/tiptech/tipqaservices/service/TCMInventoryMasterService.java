@@ -1,4 +1,4 @@
-// LINT_TAG 9F224C691214BA2B1FB94B226E3EE9A92E4C968995247EDAF09EC5E9D17EE504
+// LINT_TAG B436F555864BE4D850FD83D4E5C376FFC30A8D96A5AD307B5F82A8066DBF4EC0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1674,7 +1674,7 @@ public class TCMInventoryMasterService {
         label.setDescription(request.getDescription());
         Date printDate = dateUtils.getCurrentUTCDate();
         label.setDate(df.format(printDate));
-        label.setRemainingRoomMinutes(request.getRemainingRoomMinutes());
+        label.setRemainingRoomMinutes(request.getRemainingRoomMinutes() != null ? request.getRemainingRoomMinutes() : "");
         String qrCodeString = "";
         qrCodeString += "PN:" + label.getPartNumber() + "; ";
         qrCodeString += "RR:" + label.getLotCode() + "; ";
