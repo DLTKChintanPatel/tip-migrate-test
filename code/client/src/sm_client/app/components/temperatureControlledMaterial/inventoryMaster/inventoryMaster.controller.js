@@ -1,4 +1,4 @@
-// LINT_TAG BD2A79EAEDFF4F0DE071F6199FDF7698BD5B22B6D5334128716196E18F29956F
+// LINT_TAG 4742985161CC18DCB6827C28A11F8A36BEC3C7367DA3EEB604FDE465AA006AE
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -6,6 +6,7 @@ import { downloadFileFromServer } from '../../common/downloadFile/downloadFile.c
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 import moment from 'moment';
 import QRCode from 'qrcode';
+
 class InventoryMasterController extends ComponentController {
     constructor(name, dataService, $state, $q, $scope, inventoryMasterDomain, inventoryMasterService, $stateParams, $compile, $timeout, messageDialogBoxService) {
         super(name, dataService, $state, $q, $scope, inventoryMasterDomain);
@@ -124,7 +125,7 @@ class InventoryMasterController extends ComponentController {
         params.container = this.domain.currentSelectedIM.container ? this.domain.currentSelectedIM.container : '';
         params.materialExpirationDate = this.domain.currentSelectedIM.shelfLifeExpirationDate ? moment(this.domain.currentSelectedIM.shelfLifeExpirationDate).format("MM/DD/YYYY").toString() : '';
         params.businessUnit = this.userData.businessUnit;
-        params.remainingRoomMinutes = this.domain.currentSelectedIM.remainingRoomMinutes;
+        params.remainingRoomMinutes = this.domain.currentSelectedIM.remainingRoomMinutes === null ? '' : this.domain.currentSelectedIM.remainingRoomMinutes;
         return params;
     }
 
