@@ -1,4 +1,4 @@
-// LINT_TAG 4CABB6D77A6BF56BFCFE77C245FD915C9C29780F15295BF5298F07A8A6501B69
+// LINT_TAG 6FC2DF6693AFD46CA486BF98A611D55165364DF94F10A67F4F84B7D12DBF8E07
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4209,7 +4209,7 @@ public class ShopFloorService {
         BaseDTO response = new BaseDTO();
         List<String> buList = businessUnitDAO.getBusinessUnitList(request.getBusinessUnit());
         GWorkOrders record = woStatusDAO.getWorkOrderStatusRecord( request.getWorkOrder(), buList);
-        if("REL".equals(record.getWorkOrderStatus())) {
+        if(!isNull(record) && "REL".equals(record.getWorkOrderStatus())) {
             record.setWorkOrderStatus( "WIP" );
             woStatusDAO.updateWorkOrderStatusRecord( record );
         }
