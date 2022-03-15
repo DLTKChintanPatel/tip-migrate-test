@@ -1,4 +1,4 @@
-// LINT_TAG 5E331DBE29308780D9DC6AEDD8E7F11156F99CDBF7A46DCE43EF32A29D24321B
+// LINT_TAG DBF72101A03D38CAF8849B469A5A501ACE2B17584D9D7A0D42A026ED2A5511BD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5652,7 +5652,7 @@ public class InterfaceToTipQaDataService {
                         routeNumber,
                         stgRouting.getStepOrder(), stgRouting.getStepOrderSub(), 0L,
                         stgRouting.getRoutingSequenceId(), businessUnit, stgRouting.getMrpRouteRev(),
-                        stgRouting.getAlternate());
+                        stgRouting.getAlternate(), gRouting.getRouteRev());
 
                 Boolean newRecord = !(gRouting.getGRouteCodePk() > 0L);
 
