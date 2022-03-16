@@ -1,4 +1,4 @@
-// LINT_TAG F216E8221263131A51D5FAD7463851CCE6C86BFB1806730D7DB27F867C5B2A80
+// LINT_TAG 440021E49E7D7DA6624EB64B2D75273CCC7F9D8407F06F514485ACF9CC49927E
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -1876,6 +1876,7 @@ class CharManagementFormViewController extends CharManagementController {
         let textRows = text.split('\n');
         let charDimList = [];
         let critRecordList = [];
+        textRows = textRows.filter(row => !this.isNullOrEmptyString(row));
         let hasMultiple = textRows.length > 1;
         let index = 1;
         textRows.forEach(textRow => {
