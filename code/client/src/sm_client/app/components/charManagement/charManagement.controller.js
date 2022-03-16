@@ -1,4 +1,4 @@
-// LINT_TAG 8D3F8A0B6315CDB56C57F83FCDF77D02BDC5D7C056F7E065313FB1B3016F9C7B
+// LINT_TAG 46497411EF5022CA10801982609A7775469B462F299A12CD9DD27EFA643BE781
 'use strict';
 import ComponentController from '../components.controller';
 import lodash from 'lodash';
@@ -472,9 +472,13 @@ class CharManagementController extends ComponentController {
     updatePartRevBeforeSave(inspectionType, partNumberRelList) {
         partNumberRelList.forEach(rel => {
             if (this.domain.getIpRiSetup(inspectionType).ignorePartRev == "T") {
-                rel.partRevision = inspectionType == "RI" ? this.domain.riSetup.substPartRev : null;
+                rel.partRevision = this.getSubstPartRev(inspectionType);
             }
         });
+    }
+
+    getSubstPartRev(inspectionType) {
+        return inspectionType == "IP" ? null : this.domain.riSetup.substPartRev;
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 1C53C72DAF43C6096AF548218C9A39D1DBD94B2CD43113A753FDE68D63BB52A1
+// LINT_TAG F216E8221263131A51D5FAD7463851CCE6C86BFB1806730D7DB27F867C5B2A80
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -1374,7 +1374,7 @@ class CharManagementFormViewController extends CharManagementController {
             return [];
         }
         const newIds = partNumbers.map(part => {
-            part.partRevision = this.checkPartRevNotPopulate() ? null : part.partRevision;
+            part.partRevision = this.checkIgnorePartRev() ? this.getSubstPartRev(this.charManagementRecord.inspectionType) : part.partRevision;
             return this.addPartNumberToHeader(part);
         });
         this.headerPartNumberRelationGridUpdated();
@@ -3750,7 +3750,8 @@ class CharManagementFormViewController extends CharManagementController {
         };
         gridConfig.onEditorPreparing = (e) => {
             if ((e.dataField == "partNumber" || e.dataField == "partRevision") && e.parentType === "dataRow") {
-                if (!this.isThePartNumberAssociatedToAcceptedBubbles(e.row.data)) {
+                if (!this.isThePartNumberAssociatedToAcceptedBubbles(e.row.data)
+                        && !(e.dataField == "partRevision" && this.checkIgnorePartRev())) {
                     e.editorOptions.onValueChanged = (args) => {
                         const previousValue = args.previousValue;
                         const newValue = lodash.toUpper(args.value);
@@ -4125,8 +4126,8 @@ class CharManagementFormViewController extends CharManagementController {
     }
 
     getPartRevisionForPartNumber(partNumber) {
-        if (this.checkPartRevNotPopulate()) {
-            return Promise.resolve(null);
+        if (this.checkIgnorePartRev()) {
+            return Promise.resolve(this.getSubstPartRev(this.charManagementRecord.inspectionType));
         }
         let params = {
             "partNumber":   partNumber,
@@ -4156,8 +4157,8 @@ class CharManagementFormViewController extends CharManagementController {
         }
     }
 
-    checkPartRevNotPopulate() {
-        return this.charManagementRecord.inspectionTyp == "IP" && this.domain.getIpRiSetup(this.charManagementRecord.inspectionType).ignorePartRev == "T";
+    checkIgnorePartRev() {
+        return this.domain.getIpRiSetup(this.charManagementRecord.inspectionType).ignorePartRev == "T";
     }
 }
 
