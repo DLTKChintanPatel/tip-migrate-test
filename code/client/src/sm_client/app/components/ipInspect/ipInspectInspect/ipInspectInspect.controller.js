@@ -1,4 +1,4 @@
-// LINT_TAG 73B1DEBB0A36D41055B071DD2DA8DC5F75891A40845F32625C2164529C4E93C7
+// LINT_TAG FC5A5A7A0675DA5BC3FC08247DEE589378B0B44BBDF510824E5D63FB04A9AE65
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -2204,6 +2204,7 @@ class IpInspectInspectController extends IpInspectController {
     }
 
     resetSaveChecks () {
+        this.ipInspectInspectionGridData = this.inspectionData.specificCriteriaDTOList;
         for ( var i = 0;i < this.ipInspectInspectionGridData.length;i++ ) {
             var saveChecks = {
                 "isNewCriteriaRow":             false,

@@ -1,4 +1,4 @@
-// LINT_TAG 233864EE0E9B2E489D3A860DF42097687E72B9BE11432032B06AF9EA5E3DAD68
+// LINT_TAG 8A8C89A577DA00039D538AB05CEB094F6F935762032F0E48CD0FF5CF73FD7D
 'use strict';
 import $log from 'hlog';
 
@@ -429,7 +429,7 @@ class ipInspectInspectService {
                 "caption":            lang.FAI_COMPLETE,
                 "visible":            ( ipType && ipType.activateFaiButton && ipType.activateFaiButton == 'T' && ipType.faiProcessType == 'A') ? true : false,
                 "allowEditing":       true,
-                "cssClass":           '',
+                "dataType":           'boolean',
                 "calculateCellValue": function (rdata) {
                     let isCritPassed = false;
                     let isCritFailedOrPassValEmpty = false;
