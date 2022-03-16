@@ -1,4 +1,4 @@
-// LINT_TAG 853D0AC756A6C9D7BF783D8366CF41492E18CAA1C927A313A13E0669381C6A12
+// LINT_TAG 5C44750D6D92BBE9B7ECD82FD71B5C1BE469E980805945972DD2F0C012844810
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -728,6 +728,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
                                    snLowerLevel.setDateCode(pickList.get(0).getDateCode());
                                    snLowerLevel.setLotCode(pickList.get(0).getBatchLotCode());
                                    snLowerLevel.setReceiverNumber(pickList.get(0).getReceiverNumber());
+                                   snLowerLevel.setLlSerialNumber(pickList.get(0).getSerialNumber());
                                }
                             }
 
@@ -835,6 +836,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
                                 snLowerLevel.setDateCode(pickList.get(0).getDateCode());
                                 snLowerLevel.setLotCode(pickList.get(0).getBatchLotCode());
                                 snLowerLevel.setReceiverNumber(pickList.get(0).getReceiverNumber());
+                                snLowerLevel.setLlSerialNumber(pickList.get(0).getSerialNumber());
                             }
                         }
 

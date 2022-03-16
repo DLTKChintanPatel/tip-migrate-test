@@ -1,4 +1,4 @@
-// LINT_TAG F7DAAAB84A3C556855266A851C948C5E5C89EAA0DC3B4239681B82FF62A61D7B
+// LINT_TAG 8D7A3F9E002D2AF863B5AED38D9BEA5A1DE6199CF70DDDBCAC62E1C14B12FCA6
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -3045,6 +3045,7 @@ public class TraceableConfigurationListService {
                             snLowerLevel.setDateCode(pickList.get(0).getDateCode());
                             snLowerLevel.setLotCode(pickList.get(0).getBatchLotCode());
                             snLowerLevel.setReceiverNumber(pickList.get(0).getReceiverNumber());
+                            snLowerLevel.setLlSerialNumber(pickList.get(0).getSerialNumber());
                         }
                     }
                     snLowerLevelExt.setSnLowerLevelPk(snLowerLevel.getSnLowerLevelPk());
