@@ -1,4 +1,4 @@
-// LINT_TAG D9B2BEF23E522F0090AEE5CF6014E59BA26CE3F7E3645519E901113652BDABC9
+// LINT_TAG 617F044AF49715962E4A313BE47F6E8198061702EA0A9ADEA632C7A9C6416415
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -334,7 +334,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         stgBomLower.setLlComponentReleaseDate((Date) queryResult[18]);
                         stgBomLower.setLlEffectStartDate((Date) queryResult[21]);
                         stgBomLower.setLlEffectEndDate((Date) queryResult[22]);
-                        stgBomLower.setLlRefDesignator(StringHelper.getStringValueFromQueryResult(queryResult[9]));
+                        stgBomLower.setLlRefDesignator(StringHelper.trimAndGetNullOrNonBlankStringFromQueryResult(queryResult[9]));
                         stgBomLower.setLlQtyType(StringHelper.getStringValueFromQueryResult(queryResult[7]));
                         stgBomLower.setLlMakeBuy(StringHelper.getStringValueFromQueryResult(queryResult[20]));
                         stgBomLower.setLlComponentType(StringHelper.getStringValueFromQueryResult(queryResult[16]));
@@ -936,7 +936,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             stgBomLower.setLlPartRev(StringHelper.getStringValueFromQueryResult(lowerQueryResult[2]));
             stgBomLower.setLlQuantity(lowerQueryResult[3] == null ? BigDecimal.ZERO: (BigDecimal) lowerQueryResult[3]);
             stgBomLower.setLlCustCode((lowerQueryResult[41] != null) ? String.valueOf(lowerQueryResult[41]) : null);
-            stgBomLower.setLlRefDesignator(StringHelper.getStringValueFromQueryResult(lowerQueryResult[5]));
+            stgBomLower.setLlRefDesignator(StringHelper.trimAndGetNullOrNonBlankStringFromQueryResult(lowerQueryResult[5]));
             stgBomLower.setLlQtyType(StringHelper.getStringValueFromQueryResult(lowerQueryResult[10]));
             stgBomLower.setLlComponentFindNumber(StringHelper.getStringValueFromQueryResult(lowerQueryResult[11]));
             stgBomLower.setLlComponentLnNumber(lowerQueryResult[12] == null ? null : Long.valueOf(String.valueOf(lowerQueryResult[12])));
