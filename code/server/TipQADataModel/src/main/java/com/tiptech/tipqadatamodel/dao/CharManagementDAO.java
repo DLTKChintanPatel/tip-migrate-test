@@ -1,4 +1,4 @@
-// LINT_TAG C29B9F2EA95D09AA78C880ED6F641672A35CAD438CF33EFF02EC9CACA66A0628
+// LINT_TAG 59B54615FB375A33BA1E180897BB6E85D6971DAA87F47F9940DD49354C7D0E2A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -219,9 +219,9 @@ public class CharManagementDAO extends BaseDAO {
             String partRevision = request.getPartRevision();
             sql.append("AND\n");
             if(partRevision.contains("%") || partRevision.contains("_")){
-                sql.append("g.PART_REVISION LIKE :partRevision\n");
+                sql.append("gpr.PART_REVISION LIKE :partRevision\n");
             }else{
-                sql.append("g.PART_REVISION = :partRevision\n");
+                sql.append("gpr.PART_REVISION = :partRevision\n");
             }
         }
         if(!StringHelper.isNullorEmpty(request.getSupplier())){
