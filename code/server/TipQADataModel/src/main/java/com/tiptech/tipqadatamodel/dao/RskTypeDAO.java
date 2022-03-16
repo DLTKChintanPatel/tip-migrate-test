@@ -1,4 +1,4 @@
-// LINT_TAG AAAFB3FA139E8259B2987F2CAEB1D989BDD5FB242EF1B8E66C74FCA23C9BADAD
+// LINT_TAG C2FFB4C96932DCA6F76734269B64712BEF3269452E6ADC5C7B4ADFB8580B5F0D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RskApprovals;
@@ -391,7 +391,7 @@ public class RskTypeDAO extends BaseDAO {
         sql.append("FROM RSK_TYPE_HIST \n");
         sql.append("WHERE BUSINESS_UNIT IN (:buList) \n");
         if(!isNull(allowedRskTypeList) && !allowedRskTypeList.isEmpty()) {
-            sql.append("AND TYPE IN (:viewAllowedFmeTypeList) \n");
+            sql.append("AND TYPE IN (:allowedRskTypeList) \n");
         }
         sql.append("ORDER BY TYPE \n");
 
@@ -400,7 +400,7 @@ public class RskTypeDAO extends BaseDAO {
 
         query.setParameterList("buList", buList);
         if(!isNull(allowedRskTypeList) && !allowedRskTypeList.isEmpty()) {
-            query.setParameterList("viewAllowedFmeTypeList", allowedRskTypeList);
+            query.setParameterList("allowedRskTypeList", allowedRskTypeList);
         }
 
         List<String> response = query.list();
