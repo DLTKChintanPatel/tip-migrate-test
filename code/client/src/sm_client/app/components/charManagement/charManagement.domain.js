@@ -1,4 +1,4 @@
-// LINT_TAG 2FCE1555F5BD8CC900A706AFFAD4676BFA224B9FFEEE6587609A9411A588CC4C
+// LINT_TAG BCE77E8598CEDAE304C0B08B4E19B6E7600B84F0485C3844C3378FE4A65AD1FA
 'use strict';
 import $log from 'hlog';
 
@@ -25,9 +25,14 @@ class CharManagementDomain {
         this.bubbleList = [];
         this.updatedBubbleList = [];
         this.tesseractWorker = null;
-        this.ipRiSetup = {};
+        this.ipSetup = null;
+        this.riSetup = null;
         this.exporting = false;
         this.loadCounter = 0;
+    }
+
+    getIpRiSetup(inspectionType) {
+        return inspectionType == "IP" ? this.ipSetup : this.riSetup;
     }
 
     clear () {

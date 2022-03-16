@@ -1,4 +1,4 @@
-// LINT_TAG 5F4CC51908FFAB02732111108CB9F4BD5496957C1C1AA994C1C06E06DDD35C07
+// LINT_TAG 1C53C72DAF43C6096AF548218C9A39D1DBD94B2CD43113A753FDE68D63BB52A1
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -1139,6 +1139,7 @@ class CharManagementFormViewController extends CharManagementController {
                 "deleteClickEventName": "deleteHeaderPartNumber",
                 "gridConfig":           this.partNumberHeaderGridConfig,
                 "gridContainer":        this.partNumberHeaderGridContainer,
+                "isRequired":           true
             },
             {
                 "id":                "supplier",
@@ -1372,7 +1373,10 @@ class CharManagementFormViewController extends CharManagementController {
             this.showWarningMessage("DUPLICATE_PART_NUMBER_REL_EXIST");
             return [];
         }
-        const newIds = partNumbers.map(part => this.addPartNumberToHeader(part));
+        const newIds = partNumbers.map(part => {
+            part.partRevision = this.checkPartRevNotPopulate() ? null : part.partRevision;
+            return this.addPartNumberToHeader(part);
+        });
         this.headerPartNumberRelationGridUpdated();
         return newIds;
     }
@@ -2247,10 +2251,12 @@ class CharManagementFormViewController extends CharManagementController {
         let headerValue = bubble ? bubble.bubbleText.replaceAll("\n", "") : null;
         if (this.headerToMap && bubble && headerValue) {
             if (this.headerToMap == 'partNumber') {
-                const ids = this.validateHeaderPartNumbersAndAdd([ { "partNumber": headerValue } ]);
-                if (ids.length) {
-                    this.mapBubbleToHeaderAndLink(ids[0]);
-                }
+                this.getPartRevisionForPartNumber(headerValue).then((partRevision) => {
+                    const ids = this.validateHeaderPartNumbersAndAdd([ { "partNumber": headerValue, "partRevision": partRevision } ]);
+                    if (ids.length) {
+                        this.mapBubbleToHeaderAndLink(ids[0]);
+                    }
+                });
             } else if (this.headerToMap == 'partRevision') {
                 this.showPartNumberToMapModal();
             } else {
@@ -2374,7 +2380,7 @@ class CharManagementFormViewController extends CharManagementController {
     }
 
     complete() {
-        if (!this.checkInspectionTypePopulated()) {
+        if (!this.completeValidation()) {
             return;
         }
         if (this.areBubbleSequenced()) {
@@ -2514,7 +2520,7 @@ class CharManagementFormViewController extends CharManagementController {
                 return false;
             }
         }
-        return true;
+        return this.checkAtLeastOnePartNumberAssociated();
     }
 
     showAcceptValidationFailedWarning(message, dimNo, openCriteria) {
@@ -3015,7 +3021,7 @@ class CharManagementFormViewController extends CharManagementController {
         critRecord.critSn = 0;
         critRecord.measurementReq = "F";
         critRecord.businessUnit = this.userData.businessUnit;
-        critRecord.critStatus = this.domain.ipRiSetup.reqCritApproval == "F" ? "A" : "W";
+        critRecord.critStatus = this.domain.getIpRiSetup(this.charManagementRecord.inspectionType).reqCritApproval == "F" ? "A" : "W";
         critRecord.toleranceType = "T";
         critRecord.dateExpires = null;
         critRecord.machineCapable = "F";
@@ -3648,18 +3654,22 @@ class CharManagementFormViewController extends CharManagementController {
             if ( e.parentType === "dataRow" && e.dataField == "isPNSelected" ) {
                 e.editorOptions.onValueChanged =  ( args ) => {
                     $log.info( 'onValueChanged', args );
-                    e.row.data.isPNSelected = args.value;
-                    let index = self.partNumPartRevGridData.indexOf(e.row.data);
-                    e.component.selectRowsByIndexes(index);
-                    if (args.value) {
-                        lodash.remove(self.currentBubbleRecord.bubbleAdditionalProperties.deselectedPartNumberPkList,
-                            function(obj) {
-                                return obj === self.partNumPartRevGridData[index].gCharMngmntPartNumRelPk;
-                            });
+                    if (args.value || self.countSelectedPartNumber() > 1) {
+                        e.row.data.isPNSelected = args.value;
+                        let index = self.partNumPartRevGridData.indexOf(e.row.data);
+                        e.component.selectRowsByIndexes(index);
+                        if (args.value) {
+                            lodash.remove(self.currentBubbleRecord.bubbleAdditionalProperties.deselectedPartNumberPkList,
+                                function(obj) {
+                                    return obj === self.partNumPartRevGridData[index].gCharMngmntPartNumRelPk;
+                                });
+                        } else {
+                            self.currentBubbleRecord.bubbleAdditionalProperties.deselectedPartNumberPkList.push(self.partNumPartRevGridData[index].gCharMngmntPartNumRelPk);
+                        }
+                        self.bubblePartNumRelChanged();
                     } else {
-                        self.currentBubbleRecord.bubbleAdditionalProperties.deselectedPartNumberPkList.push(self.partNumPartRevGridData[index].gCharMngmntPartNumRelPk);
+                        e.setValue(!args.value);
                     }
-                    self.bubblePartNumRelChanged();
                 };
             }
         };
@@ -3820,6 +3830,9 @@ class CharManagementFormViewController extends CharManagementController {
             this.showWarningMessage("DUPLICATE_PART_NUMBER_REL_EXIST");
         } else {
             e.setValue(newValue);
+            if (field == "partNumber") {
+                this.getPartRevisionForPartNumber(newValue).then(partRevision => this.updatePartRevision(e.row.data.gCharMngmntPartNumRelPk, partRevision));
+            }
             this.removeIfPreviousHeaderExist(field, true, e.row.data.gCharMngmntPartNumRelPk, true);
             this.headerPartNumberRelationGridUpdated();
         }
@@ -4096,6 +4109,55 @@ class CharManagementFormViewController extends CharManagementController {
     selectionModeUiChanges(stop) {
         $("#selectionButton").css("background-color", stop ? this.selectionButtonInactiveColor : this.selectionButtonActiveColor);
         this.mergeLabel = stop ? this.vari[0].MERGE : this.vari[0].MERGE_ALL_SELECTED;
+    }
+
+    completeValidation() {
+        return this.checkInspectionTypePopulated() && this.checkAtLeastOnePartNumberAssociated();
+    }
+
+    checkAtLeastOnePartNumberAssociated() {
+        if (!this.partNumberHeaderInfo.partNumberList || this.partNumberHeaderInfo.partNumberList.length == 0) {
+            this.showWarningMessage("DRAWING_REQUIRES_AT_LEAST_ONE_PART_NUMBER");
+            return false;
+        } else {
+            return true;
+        }
+    }
+
+    getPartRevisionForPartNumber(partNumber) {
+        if (this.checkPartRevNotPopulate()) {
+            return Promise.resolve(null);
+        }
+        let params = {
+            "partNumber":   partNumber,
+            "businessUnit": this.userData.businessUnit
+        };
+        return this.dataService.getItemMaster(params).then(data => {
+            if (data.data.message) {
+                this.showWarningMessage(data.data.message);
+                return null;
+            } else if (this.objectIsEmpty(data.data.itemMaster)) {
+                this.showWarningMessage("PART_NUMBER_NOT_FOUND_PART_REV_NOT_AUTOMATICALLY_SET");
+                return null;
+            } else {
+                return data.data.itemMaster.partRevision;
+            }
+        });
+    }
+
+    countSelectedPartNumber() {
+        return this.partNumPartRevGridData.filter(row => row.isPNSelected).length;
+    }
+
+    updatePartRevision(gCharMngmntPartNumRelPk, partRevision) {
+        let rowIndex = this.partNumberHeaderInfo.partNumberList.findIndex(row => row.gCharMngmntPartNumRelPk == gCharMngmntPartNumRelPk);
+        if (rowIndex > -1) {
+            this.partNumberHeaderInfo.partNumberList[rowIndex].partRevision = partRevision;
+        }
+    }
+
+    checkPartRevNotPopulate() {
+        return this.charManagementRecord.inspectionTyp == "IP" && this.domain.getIpRiSetup(this.charManagementRecord.inspectionType).ignorePartRev == "T";
     }
 }
 

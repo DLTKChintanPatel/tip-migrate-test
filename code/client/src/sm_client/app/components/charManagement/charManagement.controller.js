@@ -1,4 +1,4 @@
-// LINT_TAG DEA569CC7D805DB114F70E6C3FFB9F1C1CC69C5D0F257DE2D4E0C72B686540F8
+// LINT_TAG 8D3F8A0B6315CDB56C57F83FCDF77D02BDC5D7C056F7E065313FB1B3016F9C7B
 'use strict';
 import ComponentController from '../components.controller';
 import lodash from 'lodash';
@@ -96,6 +96,7 @@ class CharManagementController extends ComponentController {
     }
 
     initNewRecord(self, fileName) {
+        let setupParams = this.domain.getIpRiSetup(this.fromModule);
         self.charManagementRecord = {
             "drawingNo":        "",
             "drawingRev":       "",
@@ -105,10 +106,10 @@ class CharManagementController extends ComponentController {
             "periodicInsp":     "F",
             "appliesToCertify": "F",
             "sourceInsp":       "F",
-            "planCode":         this.domain.ipRiSetup.sampMthdDflt ? this.domain.ipRiSetup.sampMthdDflt : "",
-            "classification":   this.domain.ipRiSetup.dfltClassification ? this.domain.ipRiSetup.dfltClassification : "",
-            "aql":              this.domain.ipRiSetup.aqlDflt ? this.domain.ipRiSetup.aqlDflt : "",
-            "inspectionLevel":  this.domain.ipRiSetup.inspLevelDflt ? this.domain.ipRiSetup.inspLevelDflt : "",
+            "planCode":         setupParams.sampMthdDflt ? setupParams.sampMthdDflt : "",
+            "classification":   setupParams.dfltClassification ? setupParams.dfltClassification : "",
+            "aql":              setupParams.aqlDflt ? setupParams.aqlDflt : "",
+            "inspectionLevel":  setupParams.inspLevelDflt ? setupParams.inspLevelDflt : "",
             "isComplete":       "F",
             "periodType":       "N",
             "rStatus":          "A",
@@ -261,7 +262,10 @@ class CharManagementController extends ComponentController {
     saveRecord(record, { savePartNumberRelList, partNumberRelList, partNumberListUpdateCallback } = {}) {
         let self = this;
         if (this.validateHeader(record)) {
-            record.dateExpires = this.dateToFrmtDate(record.dateExpires);
+            if (savePartNumberRelList && partNumberRelList && partNumberRelList.length > 0) {
+                this.updatePartRevBeforeSave(record.inspectionType, partNumberRelList);
+            }
+            record.dateExpires = this.dateToFrmtDate(record.inspectionType, record.dateExpires);
             let params = {
                 "charManagement": record,
                 "newRecord":      this.domain.newRecord,
@@ -389,12 +393,11 @@ class CharManagementController extends ComponentController {
     }
 
     getIpRiSetup() {
-        if (this.objectIsEmpty(this.domain.ipRiSetup)) {
-            if (this.fromModule == "IP") {
-                this.getIpSetup();
-            } else {
-                this.getRiSetup();
-            }
+        if (this.objectIsEmpty(this.domain.ipSetup)) {
+            this.getIpSetup();
+        }
+        if (this.objectIsEmpty(this.domain.riSetup)) {
+            this.getRiSetup();
         }
     }
 
@@ -403,7 +406,7 @@ class CharManagementController extends ComponentController {
             if (data.data.message) {
                 this.showWarningMessage(data.data.message);
             } else {
-                this.domain.ipRiSetup = data.data.ipSetup;
+                this.domain.ipSetup = data.data.ipSetup;
             }
         });
     }
@@ -416,7 +419,7 @@ class CharManagementController extends ComponentController {
             if (data.data.message) {
                 this.showWarningMessage(data.data.message);
             } else {
-                this.domain.ipRiSetup = data.data.riSetup;
+                this.domain.riSetup = data.data.riSetup;
             }
         });
     }
@@ -464,6 +467,14 @@ class CharManagementController extends ComponentController {
 
     canExport() {
         return this.domain.userHasEditAccess && this.domain.currentSelectedRecord && !this.$state.current.name.includes("charmanagementquery");
+    }
+
+    updatePartRevBeforeSave(inspectionType, partNumberRelList) {
+        partNumberRelList.forEach(rel => {
+            if (this.domain.getIpRiSetup(inspectionType).ignorePartRev == "T") {
+                rel.partRevision = inspectionType == "RI" ? this.domain.riSetup.substPartRev : null;
+            }
+        });
     }
 }
 
