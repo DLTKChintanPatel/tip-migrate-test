@@ -1,4 +1,4 @@
-// LINT_TAG C71755226BA904072CCE91A1F70706BB4307E8C09FFB9163222D324ECCE644BA
+// LINT_TAG 79A7DEAF5EA78E9D747A844814FF72C5589017642DB128BB85F1C989C46FE78C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GtIntervalResult;
@@ -412,7 +412,7 @@ public class ToolDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.IN, "gtStatusCode", gtStatusCodes));
-        conditions.add(new QueryCondition(ConditionType.IN, "RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         return queryList(GtStatus.class, conditions);
     }
 
