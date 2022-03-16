@@ -1,4 +1,4 @@
-// LINT_TAG 59B54615FB375A33BA1E180897BB6E85D6971DAA87F47F9940DD49354C7D0E2A
+// LINT_TAG D8B28C4BBF9FD0AD0316F4DEEE8B6784D91FFE416E40A5A6DD8A52A4544C6C98
 package com.tiptech.tipqadatamodel.dao;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -30,13 +30,13 @@ import static java.util.Objects.isNull;
 @Transactional
 public class CharManagementDAO extends BaseDAO {
 
-    public void saveOrUpdateCharManagement(GCharManagement charManagement, boolean newRecord, List<GCharMngmntBubbles> bubblesToSave, List<GCharMngmntPartNumRel> partNumbersToSave, Boolean savePartNumberRelList) {
+    public void saveOrUpdateCharManagement(GCharManagement charManagement, boolean newRecord, List<GCharMngmntBubbles> bubblesToSave, List<GCharMngmntPartNumRel> partNumbersToSave, Boolean savePartNumberRelList) throws Exception {
         Session session = sessionFactory.getCurrentSession();
         saveOrUpdateCharManagement(session, charManagement, newRecord, bubblesToSave,partNumbersToSave,savePartNumberRelList);
     }
 
     public void saveOrUpdateCharManagement(Session session, GCharManagement charManagement, boolean newRecord, List<GCharMngmntBubbles> bubblesToSave,
-                                           List<GCharMngmntPartNumRel> partNumbersToSave, Boolean savePartNumberRelList) {
+                                           List<GCharMngmntPartNumRel> partNumbersToSave, Boolean savePartNumberRelList) throws Exception {
         GCharManagementHist charManagementHist = new GCharManagementHist();
         session.saveOrUpdate(charManagement);
         copyProperties(charManagement, charManagementHist);
@@ -429,22 +429,19 @@ public class CharManagementDAO extends BaseDAO {
         return queryList(GCharMngmntPartNumRel.class, queryConditionList, session);
     }
 
-    public void updateBubbleAdditionalProperties(GCharMngmntBubbles bubble,Map<Long,Long> partNumberRelPkMap) {
-        try {
-            JsonNode bubbleAdditionalProperties = JsonHelper.stringToJSON(bubble.getBubbleAdditionalProperties());
-            String selectedPartNumberPkListFieldName = "selectedPartNumberPkList";
-            String deselectedPartNumberPkListFieldName = "deselectedPartNumberPkList";
-            Map<String, List<Long>> updatedBubbleProperties = new HashMap<>();
-            boolean update = isBubbleAdditionalPropertiesUpdatedForPartNumPk(bubbleAdditionalProperties,
-                    selectedPartNumberPkListFieldName,partNumberRelPkMap,updatedBubbleProperties);
-            update = update | isBubbleAdditionalPropertiesUpdatedForPartNumPk(bubbleAdditionalProperties,
-                    deselectedPartNumberPkListFieldName,partNumberRelPkMap,updatedBubbleProperties);
+    public void updateBubbleAdditionalProperties(GCharMngmntBubbles bubble,Map<Long,Long> partNumberRelPkMap) throws Exception {
 
-            if(update) {
-                bubble.setBubbleAdditionalProperties(new ObjectMapper().writeValueAsString(updatedBubbleProperties));
-            }
-        } catch (Exception ex) {
+        JsonNode bubbleAdditionalProperties = JsonHelper.stringToJSON(bubble.getBubbleAdditionalProperties());
+        String selectedPartNumberPkListFieldName = "selectedPartNumberPkList";
+        String deselectedPartNumberPkListFieldName = "deselectedPartNumberPkList";
+        Map<String, List<Long>> updatedBubbleProperties = new HashMap<>();
+        boolean update = isBubbleAdditionalPropertiesUpdatedForPartNumPk(bubbleAdditionalProperties,
+                selectedPartNumberPkListFieldName,partNumberRelPkMap,updatedBubbleProperties);
+        update = update | isBubbleAdditionalPropertiesUpdatedForPartNumPk(bubbleAdditionalProperties,
+                deselectedPartNumberPkListFieldName,partNumberRelPkMap,updatedBubbleProperties);
 
+        if(update) {
+            bubble.setBubbleAdditionalProperties(new ObjectMapper().writeValueAsString(updatedBubbleProperties));
         }
     }
 
