@@ -1,4 +1,4 @@
-// LINT_TAG 79808ED7D64154D042EDDE576196022ED3D416DD88381CE4293495E8AAD37C59
+// LINT_TAG D8E83F9284FAD5C11F153C2E7B3C3CE483449F1BF94BFE456990EF03945147AC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -360,6 +360,11 @@ public final class StringHelper {
 
     public static String getStringValueFromQueryResult(Object queryResult, String replacedStr) {
         return queryResult == null ? replacedStr : (String) queryResult;
+    }
+
+    public static String trimAndGetNullOrNonBlankStringFromQueryResult(Object queryResult) {
+        String strResult = getStringValueFromQueryResult(queryResult);
+        return strResult == null || isNullorEmpty(strResult.trim()) ? null : strResult.trim();
     }
 
     public static String filterHtmlAddBodyHtml(String memoHtml) {

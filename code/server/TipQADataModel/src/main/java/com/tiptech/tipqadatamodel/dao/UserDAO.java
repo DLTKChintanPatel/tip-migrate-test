@@ -1,4 +1,4 @@
-// LINT_TAG AD5F5ED66AF7E48EB1F1C1108F4BF7BC3EB4FDDBA6E68837FBB0B1C79DAB870
+// LINT_TAG 698F136C6F12FA85F9CA3F5F77649A3FEEF35DEDA3FF136FF849209491261A5D
 package com.tiptech.tipqadatamodel.dao;
 
 
@@ -475,11 +475,12 @@ public class UserDAO extends BaseDAO {
                    " LEFT JOIN AC_ID_SECGRP_REL SG ON (SG.BUSINESS_UNIT = AB.BUSINESS_UNIT) ");
 
         if(req.getIncludeInternalContact()) {
-            sql.append(" LEFT JOIN G_VENDOR_SITES VS ON (AC.LOGINID = VS.DEFAULT_INTERNAL_CONTACT1 OR AC.LOGINID = VS.DEFAULT_INTERNAL_CONTACT2) ");
+            sql.append(" LEFT JOIN G_VENDOR_SITES VS ON ((AC.LOGINID = VS.DEFAULT_INTERNAL_CONTACT1 OR AC.LOGINID = VS.DEFAULT_INTERNAL_CONTACT2)");
+            sql.append(" AND AB.BUSINESS_UNIT = VS.BUSINESS_UNIT ) ");
         }
         if(!StringHelper.isNullorEmpty(req.getSupplier())
                 || (!isNull(req.getSupplierSiteCodeMap()) && req.getSupplierSiteCodeMap().keySet().size() > 0)) {
-            sql.append(" LEFT JOIN AC_ID_SUPPLIER_REL SUP on (AC.LOGINID = SUP.LOGINID) ");
+            sql.append(" LEFT JOIN AC_ID_SUPPLIER_REL SUP on (AC.LOGINID = SUP.LOGINID AND AB.BUSINESS_UNIT = SUP.BUSINESS_UNIT) ");
         }
         sql.append(
                    " WHERE (AB.LOGINID = AC.LOGINID) "+
@@ -489,9 +490,17 @@ public class UserDAO extends BaseDAO {
                    " AND AB.ALLOW_BU_ACCESS = 'T'");
 
         if(req.getIncludeInternalContact()) {
-            sql.append(" AND ((SUP.SITE_CODE = :siteCode and SUP.SUPPLIER_NUMBER = :supplierNumber) AND (VS.SITE_CODE = :siteCode and VS.V_NUMBER = :supplierNumber) ) ");
+            if(!StringHelper.isNullorEmpty(req.getSiteCode())) {
+                sql.append(" AND ((SUP.SITE_CODE = :siteCode and SUP.SUPPLIER_NUMBER = :supplierNumber) AND (VS.SITE_CODE = :siteCode and VS.V_NUMBER = :supplierNumber) ) ");
+            } else {
+                sql.append(" AND ( SUP.SUPPLIER_NUMBER = :supplierNumber AND VS.V_NUMBER = :supplierNumber ) ");
+            }
         } else if(!StringHelper.isNullorEmpty(req.getSupplier())) {
-            sql.append(" AND ( SUP.SITE_CODE = :siteCode and SUP.SUPPLIER_NUMBER = :supplierNumber) ");
+            if(!StringHelper.isNullorEmpty(req.getSiteCode())) {
+                sql.append(" AND ( SUP.SITE_CODE = :siteCode and SUP.SUPPLIER_NUMBER = :supplierNumber) ");
+            } else {
+                sql.append(" AND ( SUP.SUPPLIER_NUMBER = :supplierNumber ) ");
+            }
         } else if((!isNull(req.getSupplierSiteCodeMap()) && req.getSupplierSiteCodeMap().keySet().size() > 0)) {
             sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "SUP", "SUPPLIER_NUMBER", "SITE_CODE"));
         }
@@ -567,7 +576,9 @@ public class UserDAO extends BaseDAO {
 
         if(!StringHelper.isNullorEmpty(req.getSupplier()) || req.getIncludeInternalContact()) {
             query.setParameter("supplierNumber", req.getSupplier());
-            query.setParameter("siteCode", req.getSiteCode());
+            if(!StringHelper.isNullorEmpty(req.getSiteCode())) {
+                query.setParameter("siteCode", req.getSiteCode());
+            }
         }
         
         if(!StringHelper.isNullorEmpty(req.getLoginId())){

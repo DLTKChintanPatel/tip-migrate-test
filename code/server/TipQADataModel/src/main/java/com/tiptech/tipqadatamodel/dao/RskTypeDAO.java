@@ -1,4 +1,4 @@
-// LINT_TAG 1FE838AFC39C7B9993E0CD8D2EE863BE92E20B2CCADED8FF2AFD98F0DDEAC817
+// LINT_TAG C2FFB4C96932DCA6F76734269B64712BEF3269452E6ADC5C7B4ADFB8580B5F0D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RskApprovals;
@@ -385,13 +385,13 @@ public class RskTypeDAO extends BaseDAO {
             return null;
         }
     }
-    public List<String> getAllRskTypeHist(List<String> buList, List<String> viewAllowedFmeTypeList) {
+    public List<String> getAllRskTypeHist(List<String> buList, List<String> allowedRskTypeList) {
         StringBuilder sql = new StringBuilder(512);
         sql.append("SELECT DISTINCT TYPE \n");
         sql.append("FROM RSK_TYPE_HIST \n");
         sql.append("WHERE BUSINESS_UNIT IN (:buList) \n");
-        if(!isNull(viewAllowedFmeTypeList) && !viewAllowedFmeTypeList.isEmpty()) {
-            sql.append("AND TYPE IN (:viewAllowedFmeTypeList) \n");
+        if(!isNull(allowedRskTypeList) && !allowedRskTypeList.isEmpty()) {
+            sql.append("AND TYPE IN (:allowedRskTypeList) \n");
         }
         sql.append("ORDER BY TYPE \n");
 
@@ -399,8 +399,8 @@ public class RskTypeDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameterList("buList", buList);
-        if(!isNull(viewAllowedFmeTypeList) && !viewAllowedFmeTypeList.isEmpty()) {
-            query.setParameterList("viewAllowedFmeTypeList", viewAllowedFmeTypeList);
+        if(!isNull(allowedRskTypeList) && !allowedRskTypeList.isEmpty()) {
+            query.setParameterList("allowedRskTypeList", allowedRskTypeList);
         }
 
         List<String> response = query.list();

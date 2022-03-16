@@ -6514,7 +6514,6 @@ ROUTE_CODE_HISTORY=Route Code History
 DUPLICATE_COUNTRY_CODE_RECORD_EXPORT_REL_EXIST=The Following Country Codes were duplicate and were not added\: (%1%)
 SAMPLING_WILL_EVALUATE_NC_WITH_A_STATUS_GREATER_EQUAL=Sampling Will Evaluate NC With a Status >\=
 PM_COMPLETE=PM Complete
-WORK_ORDER_AS_LOT_CODE=Assign Work Order Number as Lot Code
 CUSTOMER_SITE_CONTACT_FAX_TYPE=Customer Site Contact Fax Type
 NCTYPE_ACTIVATE_OUTBOUND_WORKFLOW=Create Outbound Workflow Records
 PREVIOUS_MONTH=Previous Month
