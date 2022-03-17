@@ -3141,9 +3141,9 @@ class CharManagementFormViewController extends CharManagementController {
     openDrawingSegments() {
         this.segmentsDetected = true;
         if (this.autoScanOngoing && this.autoScanOngoing === true) {
-            angular.element('#drawingSegmentsModal').modal('show');
-        } else {
             angular.element('#drawingSegmentsModal').modal('hide');
+        } else {
+            angular.element('#drawingSegmentsModal').modal('show');
         }
         
     }
