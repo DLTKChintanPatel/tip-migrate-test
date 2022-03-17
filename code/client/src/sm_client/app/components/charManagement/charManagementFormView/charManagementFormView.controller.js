@@ -1,4 +1,4 @@
-// LINT_TAG 440021E49E7D7DA6624EB64B2D75273CCC7F9D8407F06F514485ACF9CC49927E
+// LINT_TAG C0E32BF18D6BD732C470AC40ECE5063AD3949D15CE5336D2477DA486693BEE80
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -2687,7 +2687,7 @@ class CharManagementFormViewController extends CharManagementController {
                 //preparing easel canvus when pdf render complete
                 self.initPanCanvas();
                 self.prepareEaselCanvas();
-                if (self.domain.newRecord && !self.segmentsDetected) {
+                if (self.domain.newRecord && !self.segmentsDetected && !self.autoScanOngoing) {
                     self.getHighestSegments();
                 }
                 self.scopeApply();
