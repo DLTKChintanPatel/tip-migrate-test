@@ -11394,3 +11394,4 @@ THE_RESEQUENCING_PROCESS_COMPLETED_WOULD_YOU_REVIEW_THE_RESULTS_BEFORE_FINALIZIN
 SENSITIVITY_LEVEL = Sensitivity Level
 PART_NUMBERS = Part Numbers
 ALREADY_EXISTING_DOCUMENT_TYPE=Warning\: You are attempting to add a document with a file name that already exists for a document of this type. This operation will be canceled
+DRAWING_REQUIRES_AT_LEAST_ONE_PART_NUMBER = The drawing requires atleast one part number association.
