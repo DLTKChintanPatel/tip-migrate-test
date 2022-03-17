@@ -1,4 +1,4 @@
-// LINT_TAG C0E32BF18D6BD732C470AC40ECE5063AD3949D15CE5336D2477DA486693BEE80
+// LINT_TAG 51C6BD413409F9CEE7758DA8BACCBC1C459C6732F55D9623B1F25C01AE6FDCF6
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -818,7 +818,7 @@ class CharManagementFormViewController extends CharManagementController {
             self.updatePage(1);
             self.initPanCanvas();
             self.prepareEaselCanvas();
-            if (self.domain.newRecord && !self.segmentsDetected) {
+            if (self.domain.newRecord && !self.segmentsDetected && !self.autoScanOngoing) {
                 self.getHighestSegments();
             }
         };
