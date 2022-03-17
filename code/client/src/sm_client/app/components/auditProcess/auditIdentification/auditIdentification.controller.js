@@ -1,4 +1,4 @@
-// LINT_TAG 704DAC04FC6951E502F35FAF0C416125B9E6A692A65194E366B621A4D87F1E94
+// LINT_TAG D791ECC742A9FF1BEFCFEF4D656C37DAB1C80456DCDEB3FE53FDF389B4BE800A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -27,6 +27,7 @@ class AuditIdentificationController extends AuditProcessController {
         this.name = 'auditIdentification';
         this.auditParams = $stateParams.auditDTO;
         this.auditamsn = $stateParams.amsn;
+        this.stateName = $state.current.name;
         this.showRecordLinkData = false;
         //if redirected from an am-link
         let url = new URL(window.location.href);
@@ -155,7 +156,11 @@ class AuditIdentificationController extends AuditProcessController {
         });
 
         $scope.$on('AM_TYPE_RECORD_CHANGED', () =>{
-            self.reflectChangesInAmTypeRecord();
+            // self.reflectChangesInAmTypeRecord();
+        });
+
+        $scope.$on('AM_TYPE_RECORD_CHANGED_CHILD', () =>{
+            self.$state.go( this.stateName, {}, { "reload": this.stateName } );
         });
 
         var displayAdminPane = false;

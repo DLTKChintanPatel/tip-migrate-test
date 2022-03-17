@@ -1,4 +1,4 @@
-// LINT_TAG 1DF253D40CE1946ED721A8E86BF08679D72DF63C4C3449BDE29639FA497ACA8D
+// LINT_TAG CB27B8592B988681D797C69D0E9AE8A6D35E39029B5977897D3C185267A05A96
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -38,6 +38,7 @@ class AuditResultController extends AuditProcessController {
         this.hasRequiredSkill = true;
         this.state = $state;
         this.stateParams = $stateParams;
+        this.stateName = $state.current.name;
         this.defaultContacts = [];
         this.unsavedDataIsOk = false;
         this.dataChanged = false;
@@ -178,7 +179,11 @@ class AuditResultController extends AuditProcessController {
         });
 
         $scope.$on('AM_TYPE_RECORD_CHANGED', () =>{
-            self.reflectChangesInAmTypeRecord();
+            // self.reflectChangesInAmTypeRecord();
+        });
+
+        $scope.$on('AM_TYPE_RECORD_CHANGED_CHILD', () =>{
+            self.$state.go( this.stateName, {}, { "reload": this.stateName } );
         });
 
         $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {

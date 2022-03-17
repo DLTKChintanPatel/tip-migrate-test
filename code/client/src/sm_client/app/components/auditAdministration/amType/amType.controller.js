@@ -1,4 +1,4 @@
-// LINT_TAG 4B30A36EB845621D9564BCD979E85B3586B0DCA730FE05B397AD85D307DA2C57
+// LINT_TAG 76004C0711A918BE0EA35F0E88F7760CA4376638D9109FF7397CD520714AF5F8
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -50,6 +50,7 @@ class AmTypeController extends ComponentController {
         this.setScreenAccess();
         this.domain.isScreenReadOnly = this.isScreenReadOnly;
         this.Scope.$broadcast('AM_TYPE_RECORD_CHANGED');
+        this.Scope.$broadcast('AM_TYPE_RECORD_CHANGED_CHILD');
     }
 
     setScreenAccess() {
