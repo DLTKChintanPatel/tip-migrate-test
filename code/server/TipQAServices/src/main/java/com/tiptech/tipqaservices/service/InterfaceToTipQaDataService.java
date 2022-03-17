@@ -1071,8 +1071,9 @@ public class InterfaceToTipQaDataService {
                     propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames), defaultProperties.stream())
                             .toArray(String[]::new);
 
-                    GItemMaster itemMaster = itemDAO.getItemMaster(stgBomUpper.getUlPartNumber(), stgBomUpper.getBusinessUnit());
-
+                    //GItemMaster itemMaster = itemDAO.getItemMaster(stgBomUpper.getUlPartNumber(), stgBomUpper.getBusinessUnit());
+                    // We need to check with business unit list
+                    GItemMaster itemMaster = itemDAO.getItemMaster(stgBomUpper.getUlPartNumber(),  businessUnitService.getBusinessUnitList(stgBomUpper.getBusinessUnit()));
                     if (itemMaster == null) {
                         String missingPartNumber = "Part Number " + stgBomUpper.getUlPartNumber() + " is missing";
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, missingPartNumber, logs);
@@ -1258,7 +1259,9 @@ public class InterfaceToTipQaDataService {
             if (EnumTypes.MRP_TYPE.ORACLE.getValue().equals(agentInfo.getMrpType())) {
                 hostItemId = 0L;
             }
-            GItemMaster itemMasterForBom = itemDAO.getItemMaster(stgBomlower.getLlPartNumber(), businessUnit);
+
+            //GItemMaster itemMasterForBom = itemDAO.getItemMaster(stgBomlower.getLlPartNumber(), businessUnit);
+            GItemMaster itemMasterForBom = itemDAO.getItemMaster(stgBomlower.getLlPartNumber(), businessUnitService.getBusinessUnitList(businessUnit));
 
             if (itemMasterForBom == null) {
                 String missingPartNumber = "Part Number " + stgBomlower.getLlPartNumber() + " is missing";
