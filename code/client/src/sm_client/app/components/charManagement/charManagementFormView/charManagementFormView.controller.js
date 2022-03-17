@@ -1,4 +1,4 @@
-// LINT_TAG 85C2B1D9EC601B55D59C32C197DCB33E8E6C6A10639F23A997680C99CE7A833F
+// LINT_TAG 40B72CC484CCE1FE524487D1F5C479206589015612E77AC205390BBB8C9D081B
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -818,7 +818,7 @@ class CharManagementFormViewController extends CharManagementController {
             self.updatePage(1);
             self.initPanCanvas();
             self.prepareEaselCanvas();
-            if (self.domain.newRecord && !self.segmentsDetected) {
+            if (self.domain.newRecord && !self.segmentsDetected && !self.autoScanOngoing) {
                 self.getHighestSegments();
             }
         };
@@ -2687,7 +2687,7 @@ class CharManagementFormViewController extends CharManagementController {
                 //preparing easel canvus when pdf render complete
                 self.initPanCanvas();
                 self.prepareEaselCanvas();
-                if (self.domain.newRecord && !self.segmentsDetected) {
+                if (self.domain.newRecord && !self.segmentsDetected && !self.autoScanOngoing) {
                     self.getHighestSegments();
                 }
                 self.scopeApply();
@@ -3145,7 +3145,6 @@ class CharManagementFormViewController extends CharManagementController {
         } else {
             angular.element('#drawingSegmentsModal').modal('show');
         }
-        
     }
 
     drawingSegmentAccept() {
