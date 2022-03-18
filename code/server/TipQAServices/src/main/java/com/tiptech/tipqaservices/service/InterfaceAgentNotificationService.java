@@ -81,20 +81,22 @@ public class InterfaceAgentNotificationService {
         if (!StringHelper.isNullorEmpty(adminLoginId)) {
             AcIds acIds = businessUnitDAO.getAcIds(adminLoginId);
             GNotificationTemplate template =  notificationTemplateDAO.getNotificationTemplate(interfaceProfile.getNotifiTemplt(), "INTERFACE", List.of(businessUnit));
-            template.setSubject(populateValues(template.getSubject(), interfaceProfile, agentInfo, true));
-            template.setContentText(populateValues(template.getContentText(), interfaceProfile, agentInfo, false));
+            if (template!= null) {
+                template.setSubject(populateValues(template.getSubject(), interfaceProfile, agentInfo, true));
+                template.setContentText(populateValues(template.getContentText(), interfaceProfile, agentInfo, false));
 
-            String errorMsgKey = generateKeyForFields(false, "ERROR_MSG");
-            if (template.getContentText().contains(errorMsgKey)) {
-                template.setContentText(template.getContentText().replace(errorMsgKey, concatErrorLogs("", notifications, agentInfo)));
-            } else {
-                template.setContentText(concatErrorLogs(template.getContentText(), notifications, agentInfo));
+                String errorMsgKey = generateKeyForFields(false, "ERROR_MSG");
+                if (template.getContentText().contains(errorMsgKey)) {
+                    template.setContentText(template.getContentText().replace(errorMsgKey, concatErrorLogs("", notifications, agentInfo)));
+                } else {
+                    template.setContentText(concatErrorLogs(template.getContentText(), notifications, agentInfo));
+                }
+
+                GEmailMsgWeb gEmailMsg = notificationTemplateService.createEmailMsgWeb(template, acIds, List.of(acIds.getEmail()), currentDate, false);
+                String header = "Interface Error Notification Mail";
+                String successMessage = "Successfully sent " + header;
+                notificationTemplateService.sendEmailAndInsertLogEmail(gEmailMsg, currentDate, header, successMessage, emailOptions);
             }
-
-            GEmailMsgWeb gEmailMsg = notificationTemplateService.createEmailMsgWeb(template, acIds, List.of(acIds.getEmail()), currentDate, false);
-            String header = "Interface Error Notification Mail";
-            String successMessage = "Successfully sent " + header;
-            notificationTemplateService.sendEmailAndInsertLogEmail(gEmailMsg, currentDate, header, successMessage, emailOptions);
         }
     }
 
