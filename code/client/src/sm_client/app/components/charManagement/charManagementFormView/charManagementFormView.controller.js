@@ -1,4 +1,4 @@
-// LINT_TAG C5A889E43C62534041038FFC8855CFD35ADA5D334883000411080334C0C77DCB
+// LINT_TAG C7A4737DC312A012448B7F80AFE70C83A1E18FF3D9A2D1E52077FD1E3EFAFA9C
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -134,10 +134,12 @@ class CharManagementFormViewController extends CharManagementController {
 
     initUi() {
         this.setOriginalSelectedRecord(this.domain.currentSelectedRecord);
-        this.partNumberHeaderInfo = {
-            "partNumberList":        [],
-            "savePartNumberRelList": false
-        };
+        if (!this.pageChanging) {
+            this.partNumberHeaderInfo = {
+                "partNumberList":        [],
+                "savePartNumberRelList": false
+            };
+        }
         this.charManagementRecord = this.domain.currentSelectedRecord ? this.domain.currentSelectedRecord : {};
         this.charManagementRecord.dateExpires = this.frmtDateToDateWithoutTime(this.charManagementRecord.dateExpires);
         this.initInspectionType();
