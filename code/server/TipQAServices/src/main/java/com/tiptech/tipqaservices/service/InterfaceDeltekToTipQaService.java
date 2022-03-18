@@ -657,7 +657,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Work Order Agent is now running the SNAssign Agent");
         }
         response &= processAgentSnAssignHost(interfaceAgentLogDTO);
-        
+
         return  response;
     }
 
@@ -690,13 +690,14 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
     public Boolean processAgentWorkOrder(InterfaceAgentLogDTO interfaceAgentLogDTO, String subAgentWorkOrder)      // subAgentWorkOrder is not null if its run from its subagent
             throws Exception {
         Boolean response = false;
-        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        //List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        logger.trace("Deltek Work order agent info DTO is : "+agentInfo.toString());
         long logId = interfaceAgentLogDTO.getLogId();
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order");
             DeltekToQAOptions agentOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
-
+            logger.trace("Deltek Work order agent to QA Options are : "+agentOptions.toString());
             if(agentOptions.companyID.isEmpty()) {
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Work Order filter 'companyID' is empty");
                 return false;
@@ -705,6 +706,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             SessionFactory sessionFactoryDeltek = HostConnectionUtils.getHostConnectionFactory(agentInfo);
 
             String[] orgIds = getOrganizationIDFilters(agentOptions);
+            logger.trace("Deltek Work order agent organization IDs are : "+ (orgIds != null ? Arrays.toString(orgIds): "Empty"));
             String tableName = "WORK_ORDER";
             String viewStr = "TIPQA_WORK_ORDER_V";
             String mainViewName = getFullyQualifiedViewName(viewStr, getSchemaName(sessionFactoryDeltek));
@@ -714,6 +716,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             Date currentDate = null;
             String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), tableName, interfaceTimeZoneId);
+            logger.trace("Deltek Work order GHostTable Dates are : "+ (hostDateObj != null ? hostDateObj: "NULL"));
             lastRan = hostDateObj.getDateModified();
             List<String> businessUnitList = new ArrayList<>();
             businessUnitList.add(agentInfo.getBusinessUnit());
@@ -726,8 +729,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         return false;
                     }
 
-
                     SnSetup snSetup = stgWorkOrderDAO.getSnSetup(agentInfo.getBusinessUnit());
+                    logger.trace("Deltek Work order agent SNSETUP details retrieved are : "+ (snSetup != null ? snSetup: "NULL"));
 
                     List<Object[]> hostWorkOrders = interfaceDeltekToTipQaDAO.getHostWorkOrder(sessionFactoryDeltek, agentOptions, mainViewName,
                             lastRan, subAgentWorkOrder, agentInfo);
@@ -1022,7 +1025,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         }
         return true;
     }
-    
+
     public Boolean processAgentSnAssignHost(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
 
         Boolean response = false;
@@ -3620,6 +3623,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         if(schemaUserName != null && schemaUserName.trim().length() > 0) {
             result = schemaUserName.trim() + "." + viewName.trim();
         }
+        logger.trace("Deltek view fully qualified name is : "+ result);
         return result;
     }
 

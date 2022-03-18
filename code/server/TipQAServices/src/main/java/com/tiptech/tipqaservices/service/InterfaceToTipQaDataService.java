@@ -1036,6 +1036,7 @@ public class InterfaceToTipQaDataService {
             }
                 OracleToQAOptions oracleAgentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
                 boolean shouldExplodeBom = !isNull(oracleAgentOptions) && oracleAgentOptions.explodeBOM && agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue());
+                List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
                 for (StgBomUpper stgBomUpper : stgBomUppers) {
                     if(AgentUtil.shouldForceStopAgent(agentInfo)) {
                         break;
@@ -1073,7 +1074,7 @@ public class InterfaceToTipQaDataService {
 
                     //GItemMaster itemMaster = itemDAO.getItemMaster(stgBomUpper.getUlPartNumber(), stgBomUpper.getBusinessUnit());
                     // We need to check with business unit list
-                    GItemMaster itemMaster = itemDAO.getItemMaster(stgBomUpper.getUlPartNumber(),  businessUnitService.getBusinessUnitList(stgBomUpper.getBusinessUnit()));
+                    GItemMaster itemMaster = itemDAO.getItemMaster(stgBomUpper.getUlPartNumber(), businessUnitList);
                     if (itemMaster == null) {
                         String missingPartNumber = "Part Number " + stgBomUpper.getUlPartNumber() + " is missing";
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, missingPartNumber, logs);
@@ -1245,7 +1246,7 @@ public class InterfaceToTipQaDataService {
         SnSetup snSetup = stgWorkOrderDAO.getSnSetup(businessUnit);
         String templateWorkOrder = snSetup.getSubstWorkOrder() != null ? snSetup.getSubstWorkOrder() : "N/A";
         Boolean shouldProcessLowerExt = !templateWorkOrder.equals(snBomUpper.getWorkOrder());
-
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
         if(isWOSubAgent && shouldProcessLowerExt){
             templateBomUpper = itemDAO.getsnBomUpper(snBomUpper.getUlPartNumber(), snBomUpper.getUlPartRev(), templateWorkOrder,
                     businessUnit, snBomUpper.getAlternate(), snBomUpper.getHostOrganization());
@@ -1261,7 +1262,7 @@ public class InterfaceToTipQaDataService {
             }
 
             //GItemMaster itemMasterForBom = itemDAO.getItemMaster(stgBomlower.getLlPartNumber(), businessUnit);
-            GItemMaster itemMasterForBom = itemDAO.getItemMaster(stgBomlower.getLlPartNumber(), businessUnitService.getBusinessUnitList(businessUnit));
+            GItemMaster itemMasterForBom = itemDAO.getItemMaster(stgBomlower.getLlPartNumber(), businessUnitList);
 
             if (itemMasterForBom == null) {
                 String missingPartNumber = "Part Number " + stgBomlower.getLlPartNumber() + " is missing";

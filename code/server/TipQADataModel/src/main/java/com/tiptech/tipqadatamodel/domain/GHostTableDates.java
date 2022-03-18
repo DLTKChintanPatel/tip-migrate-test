@@ -61,9 +61,15 @@ public class GHostTableDates  extends DomainBase {
         this.businessUnit = businessUnit;
     }
 
-
-
-
+    @Override
+    public String toString() {
+        return "GHostTableDates{" +
+                "GHostTableDatesPk=" + GHostTableDatesPk +
+                ", tableName='" + tableName + '\'' +
+                ", dateModified=" + dateModified +
+                ", businessUnit='" + businessUnit + '\'' +
+                '}';
+    }
 }
 
 

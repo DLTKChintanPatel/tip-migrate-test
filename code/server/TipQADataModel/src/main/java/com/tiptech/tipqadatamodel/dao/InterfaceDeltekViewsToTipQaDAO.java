@@ -579,6 +579,7 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         sql = appendLastRun(sql);
         addOrganizationIdFilter(agentOptions, sql, agentInfo);
         addWareHouseFilter(agentOptions, sql);
+        logger.trace("Deltek Work order SQL : "+sql);
         Session session = null;
         List<Object[]> hostWorkOrders;
         try {
