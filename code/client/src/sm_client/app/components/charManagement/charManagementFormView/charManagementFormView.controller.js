@@ -1,4 +1,4 @@
-// LINT_TAG C7A4737DC312A012448B7F80AFE70C83A1E18FF3D9A2D1E52077FD1E3EFAFA9C
+// LINT_TAG A40809C30D11E7142ECBCD34AE04E950DC1BC29DE4667BDCB73FC3989404A3A4
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -9,7 +9,6 @@ import { openOperationFindForm } from '../../common/operationFindForm/operationF
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openPoNumberFindForm } from '../../common/poNumberFindForm/poNumberFindForm.controller';
 import { openProcessCodeFindForm } from '../../common/processCodeFindForm/processCodeFindForm.controller';
-import { openStepOrderFindForm } from '../../common/stepOrderFindForm/stepOrderFindForm.controller';
 import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import GridController, { getGridInstance, gridGetSelectedRowsDataAll } from './../../grid/grid.controller';
@@ -558,6 +557,7 @@ class CharManagementFormViewController extends CharManagementController {
     getAdditionalDropdownValues() {
         this.getAqlSampleListByPlanCode();
         this.loadDescriptionListsData();
+        this.validateSupplierAndGetSiteCodes();
     }
 
     enableStageSelection() {
@@ -1227,26 +1227,24 @@ class CharManagementFormViewController extends CharManagementController {
             },
             {
                 "id":                "stepOrder",
-                "elementType":       "numbersearchable",
+                "elementType":       "number",
                 "displayLabelID":    "STEP_ORDER",
                 "isVisible":         true,
                 "isReadOnly":        false,
                 "dataSourceName":    "charManagementRecord",
                 "bindValue":         "stepOrder",
-                "ngClickEventName":  "openStepOrderFindForm",
                 "ngChangeEventName": "dataModified",
                 "integerLen":        10,
                 "floatLen":          0
             },
             {
                 "id":                "stepOrderSub",
-                "elementType":       "numbersearchable",
+                "elementType":       "number",
                 "displayLabelID":    "SUB_STEP_ORDER",
                 "isVisible":         true,
                 "isReadOnly":        false,
                 "dataSourceName":    "charManagementRecord",
                 "bindValue":         "stepOrderSub",
-                "ngClickEventName":  "openStepOrderFindForm",
                 "ngChangeEventName": "dataModified",
                 "integerLen":        10,
                 "floatLen":          0
@@ -1406,22 +1404,6 @@ class CharManagementFormViewController extends CharManagementController {
         angular.element('#processCodeQuery').modal('hide');
         this.charManagementRecord.processCode = selectedRow[0].processCode;
         this.dataModified();
-    }
-
-    openStepOrderFindForm() {
-        this.domain.findFormLoaded.stepOrder = true;
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            openStepOrderFindForm(this, null, this.charManagementRecord.operationCode);
-        }, 0);
-    }
-
-    stepOrderFindFormGridClickOK(selectedRow) {
-        if (selectedRow.length > 0 && selectedRow[0].workOrder) {
-            this.charManagementRecord.stepOrder = selectedRow[0].stepOrder;
-            this.charManagementRecord.operationCode = selectedRow[0].operationCode;
-            this.charManagementRecord.stepOrderSub = selectedRow[0].stepOrderSub;
-            this.dataModified();
-        }
     }
 
     openOperationFindForm() {
@@ -2206,6 +2188,7 @@ class CharManagementFormViewController extends CharManagementController {
                 this.colorCircle(bubble.circle, this.activeBubbleColor);
                 this.stage.update();
             }
+            this.initiateCritInstructionElement();
         }
     }
 
@@ -2477,7 +2460,7 @@ class CharManagementFormViewController extends CharManagementController {
 
     setViewOnly() {
         this.isScreenReadOnly = false;
-        if (this.charManagementRecord.isComplete == "T" || !this.domain.userHasEditAccess) {
+        if (!this.domain.currentSelectedRecord || this.charManagementRecord.isComplete == "T" || !this.domain.userHasEditAccess) {
             this.setScreenViewOnly([ this.charManageDrawerView ]);
             this.isScreenReadOnly = true;
         }
@@ -3382,7 +3365,7 @@ class CharManagementFormViewController extends CharManagementController {
     initiateCritInstructionElement() {
         this.critInstructionElement = {
             "id":         "critInstruction",
-            "isReadOnly": false,
+            "isReadOnly": !this.charDimEnabled,
             "dataSource": this.currentBubbleRow,
             "bindValue":  "critInstruction"
         };
@@ -3497,10 +3480,10 @@ class CharManagementFormViewController extends CharManagementController {
                 this.charDimensionsList[0] : {};
             this.currentBubbleRowIndex = 0;
             this.critRecordList = JSON.parse(this.currentBubbleRecord.critRecordList);
-            this.initiateCritInstructionElement();
             this.charDimEnabled = this.currentBubbleRecord.bubbleState == "N" && !this.isScreenReadOnly;
             this.acceptEditLabel = this.charDimEnabled ? this.getVariMessage("ACCEPT") : this.getVariMessage("EDIT");
             this.updateCharDim(this, this.charDimensionsList);
+            this.initiateCritInstructionElement();
             if (!this.charDimensionPaneVisible) {
                 this.showCharDimensionPanel();
             } else {
