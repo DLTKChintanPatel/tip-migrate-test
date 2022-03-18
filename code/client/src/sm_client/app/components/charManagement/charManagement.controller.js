@@ -1,4 +1,4 @@
-// LINT_TAG 46497411EF5022CA10801982609A7775469B462F299A12CD9DD27EFA643BE781
+// LINT_TAG 684B6B701E3278DACFB0B4488A1F3DE7E138C146516E4971D9B03102F60E633E
 'use strict';
 import ComponentController from '../components.controller';
 import lodash from 'lodash';
@@ -122,6 +122,7 @@ class CharManagementController extends ComponentController {
         self.domain.currentSelectedRecord = angular.copy(self.charManagementRecord);
         self.domain.newRecord = true;
         self.domain.recordEdited = true;
+        self.domain.segmentsDetected = false;
         self.navigateToFormView({}, 'CREATE_NEW');
         self.scope.$broadcast('CREATE_NEW');
     }

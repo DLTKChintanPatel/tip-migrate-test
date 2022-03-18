@@ -1,4 +1,4 @@
-// LINT_TAG 40B72CC484CCE1FE524487D1F5C479206589015612E77AC205390BBB8C9D081B
+// LINT_TAG C5A889E43C62534041038FFC8855CFD35ADA5D334883000411080334C0C77DCB
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -225,7 +225,6 @@ class CharManagementFormViewController extends CharManagementController {
         this.selectDragStarted = false;
         this.selectPressedUpOnce = false;
         this.selectedBubbles = [];
-        this.segmentsDetected = false;
 
         if (!this.pageChanging) {
             this.bubbleElements = [];
@@ -818,7 +817,7 @@ class CharManagementFormViewController extends CharManagementController {
             self.updatePage(1);
             self.initPanCanvas();
             self.prepareEaselCanvas();
-            if (self.domain.newRecord && !self.segmentsDetected && !self.autoScanOngoing) {
+            if (self.domain.newRecord && !self.domain.segmentsDetected) {
                 self.getHighestSegments();
             }
         };
@@ -2687,7 +2686,7 @@ class CharManagementFormViewController extends CharManagementController {
                 //preparing easel canvus when pdf render complete
                 self.initPanCanvas();
                 self.prepareEaselCanvas();
-                if (self.domain.newRecord && !self.segmentsDetected && !self.autoScanOngoing) {
+                if (self.domain.newRecord && !self.domain.segmentsDetected) {
                     self.getHighestSegments();
                 }
                 self.scopeApply();
@@ -3139,12 +3138,8 @@ class CharManagementFormViewController extends CharManagementController {
     }
 
     openDrawingSegments() {
-        this.segmentsDetected = true;
-        if (this.autoScanOngoing && this.autoScanOngoing === true) {
-            angular.element('#drawingSegmentsModal').modal('hide');
-        } else {
-            angular.element('#drawingSegmentsModal').modal('show');
-        }
+        this.domain.segmentsDetected = true;
+        angular.element('#drawingSegmentsModal').modal('show');
     }
 
     drawingSegmentAccept() {
