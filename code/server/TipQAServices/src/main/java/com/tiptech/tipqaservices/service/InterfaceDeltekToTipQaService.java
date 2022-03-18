@@ -690,7 +690,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
     public Boolean processAgentWorkOrder(InterfaceAgentLogDTO interfaceAgentLogDTO, String subAgentWorkOrder)      // subAgentWorkOrder is not null if its run from its subagent
             throws Exception {
         Boolean response = false;
-        //List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
         logger.trace("Deltek Work order agent info DTO is : "+agentInfo.toString());
         long logId = interfaceAgentLogDTO.getLogId();
