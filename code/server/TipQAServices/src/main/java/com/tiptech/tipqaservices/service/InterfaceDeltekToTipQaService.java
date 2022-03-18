@@ -735,6 +735,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     List<Object[]> hostWorkOrders = interfaceDeltekToTipQaDAO.getHostWorkOrder(sessionFactoryDeltek, agentOptions, mainViewName,
                             lastRan, subAgentWorkOrder, agentInfo);
 
+                    logger.trace("No. of Deltek Work orders  retrieved from ERP is : "+ hostWorkOrders.size());
                     currentDate = lastRan;
                     for (Object[] queryResult : hostWorkOrders) {
                         if(AgentUtil.shouldForceStopAgent(agentInfo)) {
@@ -748,16 +749,18 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         stgWorkOrder.generateDefaultValues(agentInfo);
                         stgWorkOrder.setHostLastImportDate(dateUtils.getDateTime());
                         stgWorkOrder.setHostLastModifiedDate(hostRecordDate);
+                        logger.trace("Deltek WO Agent : About to check the Project details for the WorkOrder");
                         GProject gContract = stgProjectDAO.getProject(agentInfo.getBusinessUnit() ,stgWorkOrder.getProject());
                         stgWorkOrder.setContract(gContract.getContract());
-
+                        logger.trace("About to save the WO record in STG WORK_ORDER Table : "+ stgWorkOrder);
                         response = stgWorkOrderDAO.saveWorkOrder(stgWorkOrder, true, logId, agentInfo, logs);
-
+                        logger.trace("About to process WO Subagent as lot code. And the STG WO Save response is : "+ response);
                         processSubAgentWoAsLotCode(snSetup, stgWorkOrder, interfaceAgentLogDTO);
-
+                        logger.trace("Done reviewing and processing WO Subagent as lot code and about to review and process WOSNAssign");
                         // WO SN Assign
                         if (agentOptions != null && agentOptions.activateWorkOrderSNAssign != null && agentOptions.activateWorkOrderSNAssign && isNull(subAgentWorkOrder)) {
                             processSubAgentWoSNAssign(snSetup, stgWorkOrder, orgIds, interfaceAgentLogDTO);
+                            logger.trace("Done reviewing and processing WO Subagent as for SN Assignments");
                         }
 
                         if (!isNull(hostRecordDate) && canUpdateCurrentDate(hostRecordDate, currentDate)) {
@@ -766,6 +769,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     }
                 } catch (Exception ex) {
                     logExceptionForAgent(ex, "InterfaceDeltekToTipQAService.processAgentWorkOrder", interfaceAgentLogDTO);
+                    logger.error(ex);
                 }  finally {
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
 
@@ -1000,11 +1004,12 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         long logId = interfaceAgentLogDTO.getLogId();
         List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
 
-        GItemMaster itemMaster = stgWorkOrderDAO.getRouteInfo(workOrder.getPartNumber(), agentInfo.getBusinessUnit());
         GBusinessUnit buObject = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
         List<String> buList = new ArrayList<>();
         buList.add(buObject.getBusinessUnit());
         buList.add(buObject.getParentBu());
+
+        GItemMaster itemMaster = stgWorkOrderDAO.getRouteInfo(workOrder.getPartNumber(), agentInfo.getBusinessUnit(), buList);
 
         List<GWorkOrderType> typeList = stgWorkOrderDAO.getWorkOrderType(workOrder.getWorkOrderType(), buList);
         GWorkOrderType workOrderType = null;
@@ -1041,6 +1046,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                 return false;
             }
             GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
+            List<String> businessUnitList = businessUnitDAO.getBusinessUnitList(agentInfo.getBusinessUnit());
             String tableName = "SNAssign";
             Date lastRan = null;
             Date hostRecordDate = null;
@@ -1083,7 +1089,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         String partNumber = stgSerialAssign.getPartNumber();
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                                 "Sn Assign record, Part Number : "+partNumber, logs);
-                        GItemMaster itemMaster = itemDAO.getItemMaster(partNumber, agentInfo.getBusinessUnit());
+                        GItemMaster itemMaster = itemDAO.getItemMaster(partNumber, businessUnitList);
                         if(itemMaster == null) {
                             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                                     "No item master record is found for Part Number : "+ partNumber, logs);
@@ -1440,8 +1446,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
         try {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order as LotCode", logs);
-
-            GItemMaster itemMaster = stgWorkOrderDAO.getRouteInfo(workOrder.getPartNumber(), agentInfo.getBusinessUnit());
+            List<String> businessUnitList = businessUnitDAO.getBusinessUnitList(agentInfo.getBusinessUnit());
+            GItemMaster itemMaster = stgWorkOrderDAO.getRouteInfo(workOrder.getPartNumber(), agentInfo.getBusinessUnit(), businessUnitList);
             GBusinessUnit buObject = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
             boolean shouldRunLotCodeAgent = "T".equals(buObject.getAutoCreateLotConfiguration()) &&
                     "T".equals(buObject.getWorkOrderAsLotCode()) &&

@@ -2026,7 +2026,8 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         StgSerialAssign stgSerialAssign = new StgSerialAssign();
         GBusinessUnit buObject = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
         SnSetup snSetup = stgWorkOrderDAO.getSnSetup(agentInfo.getBusinessUnit());
-        GItemMaster itemMaster = stgWorkOrderDAO.getRouteInfo(stgWorkOrder.getPartNumber(), agentInfo.getBusinessUnit());
+        List<String> businessUnitList = businessUnitDAO.getBusinessUnitList(agentInfo.getBusinessUnit());
+        GItemMaster itemMaster = stgWorkOrderDAO.getRouteInfo(stgWorkOrder.getPartNumber(), agentInfo.getBusinessUnit(), businessUnitList);
         List<GWorkOrderType> typeList = stgWorkOrderDAO.getWorkOrderType(stgWorkOrder.getWorkOrderType(),
                 businessUnitDAO.getBusinessUnitList(agentInfo.getBusinessUnit()));
         GWorkOrderType workOrderType = null;

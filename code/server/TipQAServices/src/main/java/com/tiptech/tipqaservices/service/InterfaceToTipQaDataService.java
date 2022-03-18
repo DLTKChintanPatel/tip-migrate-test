@@ -2869,6 +2869,7 @@ public class InterfaceToTipQaDataService {
             if(stgWorkOrders != null) {
                 agentRecordProcessCount = stgWorkOrders.size();
             }
+            List<String> businessUnitList = businessUnitDAO.getBusinessUnitList(agentInfo.getBusinessUnit());
             for (StgWorkOrder stgWorkOrder : stgWorkOrders) {
                 if(AgentUtil.shouldForceStopAgent(agentInfo)) {
                     break;
@@ -2895,7 +2896,7 @@ public class InterfaceToTipQaDataService {
                     StgWorkOrderRouteHeader routeHeader = getWoRoutingHeader(agentInfo, logId, logs, stgWorkOrder.getWorkOrder(),
                             businessUnit);
                     routingExists = routeHeader != null;
-                    GItemMaster gItemMaster = stgWorkOrderDAO.getRouteInfo(stgWorkOrder.getPartNumber(), businessUnit);
+                    GItemMaster gItemMaster = stgWorkOrderDAO.getRouteInfo(stgWorkOrder.getPartNumber(), businessUnit, businessUnitList);
                     GItemMasterExt gItemMasterExt = itemDAO.getItemMasterExt(stgWorkOrder.getPartNumber(),
                             stgWorkOrder.getBusinessUnit());
 
@@ -3056,6 +3057,7 @@ public class InterfaceToTipQaDataService {
             if(stgWorkOrderRouteHeaders != null) {
                 agentRecordProcessCount = stgWorkOrderRouteHeaders.size();
             }
+            List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
             for (StgWorkOrderRouteHeader stgWorkOrderRouteHeader : stgWorkOrderRouteHeaders) {
                 if(AgentUtil.shouldForceStopAgent(agentInfo)) {
                     break;
@@ -3081,7 +3083,7 @@ public class InterfaceToTipQaDataService {
                     interfaceAgentNotificationService.handleAgentNotifications(stgWorkOrderRouteHeader, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
                     continue;
                 }
-                GItemMaster gItemMaster = stgWorkOrderDAO.getRouteInfo(gWorkOrder.getPartNumber(), businessUnit);
+                GItemMaster gItemMaster = stgWorkOrderDAO.getRouteInfo(gWorkOrder.getPartNumber(), businessUnit, businessUnitList);
 
                 if (gItemMaster == null) {
                     errorMessage = String.format("Work Order Routing Error: Item Master record (%s) is null", gWorkOrder.getPartNumber());
