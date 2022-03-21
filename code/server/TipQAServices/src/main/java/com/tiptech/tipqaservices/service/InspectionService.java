@@ -4031,57 +4031,57 @@ public class InspectionService {
     }
 
     public BaseDTO writeSnTestInspectRecord ( IpRecord ipRecord, IpTransact ipTransact, boolean mrbQtyHasBeenAccepted) throws Exception {
-        if ( isNull( ipRecord ) || isNull( ipRecord.getQtyAccepted() ) ) {
-            throw new IllegalArgumentException( DebugUtility.objToString( ipRecord, IpRecord.class ) );
+        if (isNull(ipRecord) || isNull(ipRecord.getQtyAccepted())) {
+            throw new IllegalArgumentException(DebugUtility.objToString(ipRecord, IpRecord.class));
         }
-        if ( isNull( ipTransact ) ) {
-            throw new IllegalArgumentException( DebugUtility.objToString( ipTransact, IpTransact.class ) );
+        if (isNull(ipTransact)) {
+            throw new IllegalArgumentException(DebugUtility.objToString(ipTransact, IpTransact.class));
         }
-        
+
         BaseDTO response = null;
         String businessUnit = ipRecord.getBusinessUnit();
         List<String> buList = businessUnitService.getBusinessUnitList(businessUnit);
 //        long ncsn = nonconform.getNcsn();
 
         SnProcRequestDTO snProcRequestDTO = new SnProcRequestDTO();
-        boolean isReinspect = ( "T".equals( ipRecord.getReinspect() ) || (ipTransact.getChildNcsn() != null && !mrbQtyHasBeenAccepted) );
-        if ( !"".equals( ipTransact.getSerialNum() ) ) {
-            snProcRequestDTO.getSerialnum().add( ipTransact.getSerialNum() );
-            if ( isReinspect ) {
-                isReinspect = snProcService.getIsReinspect( ipRecord.getWorkOrder(),
+        boolean isReinspect = ("T".equals(ipRecord.getReinspect()) || (ipTransact.getChildNcsn() != null && !mrbQtyHasBeenAccepted));
+        if (!"".equals(ipTransact.getSerialNum())) {
+            snProcRequestDTO.getSerialnum().add(ipTransact.getSerialNum());
+            if (isReinspect) {
+                isReinspect = snProcService.getIsReinspect(ipRecord.getWorkOrder(),
                         ipRecord.getOperationCode(), ipRecord.getStepOrder(),
                         ipRecord.getStepOrderSub(), ipTransact.getSerialNum(),
-                        businessUnit );
+                        businessUnit);
             }
         }
-        snProcRequestDTO.setBusinessUnit( businessUnit );
-        snProcRequestDTO.setPartNumber( ipRecord.getPartNumber() );
-        snProcRequestDTO.setWorkOrder( ipRecord.getWorkOrder() );
-        snProcRequestDTO.setOperationCode( ipRecord.getOperationCode() );
-        snProcRequestDTO.setWorkCenter( ipRecord.getWorkCenter() );
+        snProcRequestDTO.setBusinessUnit(businessUnit);
+        snProcRequestDTO.setPartNumber(ipRecord.getPartNumber());
+        snProcRequestDTO.setWorkOrder(ipRecord.getWorkOrder());
+        snProcRequestDTO.setOperationCode(ipRecord.getOperationCode());
+        snProcRequestDTO.setWorkCenter(ipRecord.getWorkCenter());
         //mwi 4/26/2016 #32380 added check for Child NCSN.  For failed crit rows, we will write the SnTrans record 
         //out when the NC is completed at which point the reinspect is True for the SnTrans record.  The IpRecord 
         //should not be updated.
         // WR-II-35481-0098.04
-        snProcRequestDTO.setReinspect( isReinspect );
-        snProcRequestDTO.setStepOrder( ipRecord.getStepOrder() );
-        snProcRequestDTO.setStepOrderSub( ipRecord.getStepOrderSub() );
+        snProcRequestDTO.setReinspect(isReinspect);
+        snProcRequestDTO.setStepOrder(ipRecord.getStepOrder());
+        snProcRequestDTO.setStepOrderSub(ipRecord.getStepOrderSub());
         // since when mrb qty is transforming to accepted qty
-        if ( ipRecord.getQtyAccepted().compareTo( BigDecimal.ZERO ) == 1 || mrbQtyHasBeenAccepted) {
-            snProcRequestDTO.setAccepted( Boolean.TRUE );
+        if (ipRecord.getQtyAccepted().compareTo(BigDecimal.ZERO) == 1 || mrbQtyHasBeenAccepted) {
+            snProcRequestDTO.setAccepted(Boolean.TRUE);
         } else {
-            snProcRequestDTO.setAccepted( Boolean.FALSE );
+            snProcRequestDTO.setAccepted(Boolean.FALSE);
         }
-        
-        snProcRequestDTO.setHeatCode( ipTransact.getHeatCode() );
-        snProcRequestDTO.setDateCode( ipTransact.getDateCode() );
-        snProcRequestDTO.setLotCode( ipTransact.getLotCode() );
-        snProcRequestDTO.setNcQtyNc( ipTransact.getQuantity() );
+
+        snProcRequestDTO.setHeatCode(ipTransact.getHeatCode());
+        snProcRequestDTO.setDateCode(ipTransact.getDateCode());
+        snProcRequestDTO.setLotCode(ipTransact.getLotCode());
+        snProcRequestDTO.setNcQtyNc(ipTransact.getQuantity());
         snProcRequestDTO.setNcsn(ipTransact.getChildNcsn());
-        snProcRequestDTO.setDateCodeQuantity( ipTransact.getQuantity() );
-        snProcRequestDTO.setOperator( ipTransact.getWhoResp() );
-        snProcRequestDTO.setOperationCode( ipRecord.getOperationCode() );
-        if ( ipRecord.getOperationCode() != null) {
+        snProcRequestDTO.setDateCodeQuantity(ipTransact.getQuantity());
+        snProcRequestDTO.setOperator(ipTransact.getWhoResp());
+        snProcRequestDTO.setOperationCode(ipRecord.getOperationCode());
+        if (ipRecord.getOperationCode() != null) {
             GOperation operation = operationDAO.getOperation(ipRecord.getOperationCode(), buList);
             if (operation != null) {
                 snProcRequestDTO.setOpControlInspection(operation.getOpControlInspection() != null ? operation.getOpControlInspection() : null);
@@ -4102,16 +4102,16 @@ public class InspectionService {
                     snProcRequestDTO.setNcLetter(ncLetter.getNcLetter());
                     snProcRequestDTO.setDefectCode(ncLetter.getDefectCode());
                     snProcRequestDTO.setDefectQty(ipTransact.getQuantity());
-                    response = snProcService.executeSnProc(snProcRequestDTO,false);
+                    response = snProcService.executeSnProc(snProcRequestDTO, false);
                 }
             }
         } else {
-        if ( "S".equals( ipTransact.getMrpStatus() ) ) {
-            snProcRequestDTO.setDefectCode( "IPSCRAP" );
-        } else {
+            if ("S".equals(ipTransact.getMrpStatus())) {
+                snProcRequestDTO.setDefectCode("IPSCRAP");
+            } else {
                 snProcRequestDTO.setDefectCode("0");
-        }
-        response = snProcService.executeSnProc( snProcRequestDTO, false );
+            }
+            response = snProcService.executeSnProc(snProcRequestDTO, false);
 //        }
 
         /*
@@ -4120,7 +4120,8 @@ public class InspectionService {
             response = new BaseDTO();
         }
          */
-        return response;
+        }
+            return response;
     }
 
     //31945 begin

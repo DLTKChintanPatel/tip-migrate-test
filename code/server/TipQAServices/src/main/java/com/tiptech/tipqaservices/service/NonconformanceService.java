@@ -7760,7 +7760,7 @@ public class NonconformanceService {
                         snTransHist.setDefectQty(0L);
                         snTransHist.setNcsn(0L);
                         snTransHist.setNcLetter(null);
-                        snProcService.writeSnTestInspectRecord(snTransHist, isFromInterface);
+                        snProcService.writeSnTestInspectRecord(snTransHist);
                     }
                 }
             }

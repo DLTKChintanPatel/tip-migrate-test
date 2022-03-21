@@ -765,7 +765,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
             // create tc record for non serialize IP or RI
             boolean success = false;
             SnUpperLevel snUpperLevel = new SnUpperLevel();
-            snUpperLevel.setWorkOrder(!isNullorEmpty(requestDTO.getWorkOrder()) ? requestDTO.getWorkOrder() : substWO);
+            snUpperLevel.setWorkOrder(!isNullorEmpty(requestDTO.getWorkOrder()) ? requestDTO.getWorkOrder() : "N/A");
             snUpperLevel.setUlPartNumber(requestDTO.getPartNumber());
             snUpperLevel.setUlPartRev(requestDTO.getPartRevision());
             snUpperLevel.setUlReceiverNumber(requestDTO.getReceiverNum());
@@ -817,7 +817,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
                         snLowerLevel.setUidConfirmed("F");
                         snLowerLevel.setAllowRevDifference("F");
                         snLowerLevel.setWhoModified(requestDTO.getLoginId());
-                        snLowerLevel.setDateModified(dateUtils.getCurrentUTCDate());
+                        snLowerLevel.setDateModified(dateUtils.getCurrentDBDate());
                         snLowerLevel.setQaConfirmed("F");
                         if (snLowerLevel.getLlQuantity() != null && snUpperLevel.getUlQuantity() != null) {
                             snLowerLevel.setTotalQuantity(snLowerLevel.getLlQuantity().multiply(snUpperLevel.getUlQuantity()));
