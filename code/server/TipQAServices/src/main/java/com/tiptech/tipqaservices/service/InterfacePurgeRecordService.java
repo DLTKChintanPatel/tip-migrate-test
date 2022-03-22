@@ -7,6 +7,8 @@ import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -295,11 +297,11 @@ public class InterfacePurgeRecordService {
 
         }
         for(String table : relatedTables) {
-            purgeChildRecords(session ,table, agentInfo, logId, logs);
+            purgeChildRecords(session ,table, tableName, agentInfo, logId, logs);
         }
     }
 
-    private void purgeChildRecords(Session session, String tableName, AgentInfoDTO agentInfo, Long logId, List<AgentLogDTO> logs) {
+    private void purgeChildRecords(Session session, String tableName, String parentTable, AgentInfoDTO agentInfo, Long logId, List<AgentLogDTO> logs) {
 
 
         //List<String> joinColumns = getJoinColumns(parentTable);
@@ -307,9 +309,16 @@ public class InterfacePurgeRecordService {
         StringBuilder sql = new StringBuilder(1024);
         sql.append("DELETE FROM ").append(tableName).append(" WHERE ");
         sql.append(" R_STATUS IN ('C','D') ");
-        //TWJ-6158 - Temporary solution until dates are added to child tables.
-//        sql.append(joinColumnsOn).append(" NOT IN ( ");
-//        sql.append(" SELECT ").append(joinColumnsOn).append(" FROM ").append(parentTable).append(" WHERE BUSINESS_UNIT = :businessUnit ) ");
+
+        // Temporary solution by adding system properties key
+        String doNotPurgeRecord = PropertyUtil.getSystemPropertiesValue("DO_NOT_PURGE_RECORDS");
+        if (!StringHelper.isNullorEmpty(doNotPurgeRecord) && doNotPurgeRecord.equals("TRUE")) {
+            List<String> joinColumns = getJoinColumns(parentTable);
+            String joinColumnsOn = joinColumns.get(0);
+            sql.append(joinColumnsOn).append(" NOT IN ( ");
+            sql.append(" SELECT ").append(joinColumnsOn).append(" FROM ").append(parentTable).append(" WHERE BUSINESS_UNIT = :businessUnit ) ");
+        }
+
         sql.append(" AND BUSINESS_UNIT = :businessUnit ");
 
         List<String> relatedTables = getChildTables(tableName);
