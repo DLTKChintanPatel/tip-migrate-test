@@ -8,10 +8,10 @@
                 <button class="btn btn-primary" type="button" ng-click="vm.openFileConversion()" ng-attr-title="Test" ng-if="vm.showTest">
                     <div class="fixed-length" style="width: 60px;">Test </div>
                 </button>
-                <button class="btn" title="Beginning" ng-disabled="!vm.domain.saveDataDisable" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" ng-disabled="!vm.domain.saveDataDisable" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" ng-disabled="!vm.domain.saveDataDisable" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" ng-disabled="!vm.domain.saveDataDisable" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
 
                 <button class="btn" title="New" ng-disabled="!vm.domain.saveDataDisable || vm.readOnly" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'" ng-click="vm.createNewWorkShift()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
                 <button class="btn" title="Delete" ng-disabled="!vm.domain.saveDataDisable || vm.readOnly || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'" ng-click="vm.openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>

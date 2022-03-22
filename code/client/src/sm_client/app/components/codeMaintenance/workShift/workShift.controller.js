@@ -1,4 +1,4 @@
-// LINT_TAG AC415FE823799909BE8CD485A9A3CF3D54068DEEC4A9822D375462BC409A9503
+// LINT_TAG AA971EF3F28F8ABC703F667767E88605895F2C004E01FE12E5F2856FB6A36106
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -218,6 +218,14 @@ class WorkShiftController extends ComponentController {
                 this.messageDialogBoxService.show("Success", this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
+    }
+
+    allowPrev() {
+        return this.domain.originalGridData && this.domain.originalGridData.length && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0;
+    }
+
+    allowNext() {
+        return this.domain.originalGridData && this.domain.originalGridData.length && this.domain.saveDataDisable && this.domain.currentRecordIndex < (this.domain.originalGridData.length - 1);
     }
 }
 
