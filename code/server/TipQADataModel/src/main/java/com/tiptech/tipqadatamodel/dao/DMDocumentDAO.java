@@ -1,4 +1,4 @@
-// LINT_TAG 6ADDEA7CD3C40636F8DDC89A7BD11CB5B1B66715B0FF234D0A0A6CA560BEFEFB
+// LINT_TAG 7DFFAB0892E11B6EFC798020CC95E196BE4674BCEECEDB2CE2DF1ABB5B6F0A07
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -409,7 +409,12 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append( " COALESCE(dcd.owned_by_parent, 'F') as OWNED_BY_PARENT, \n");
         sql.append( " dimr.part_number, \n");
         sql.append( " gim.country_code, \n");
-        sql.append( " gim.proprietary \n");
+        sql.append( " gim.proprietary, \n");
+        sql.append( " dcd.DMSN as parentDMSN, \n");
+        sql.append( " dcd.DOC_REV as parentDocRev, \n");
+        sql.append( " d.PO_LINE, \n" );
+        sql.append( " d.PO_NUMBER, \n" );
+        sql.append( " d.RELEASE_NUM \n" );
         sql.append( "FROM DM_DOCUMENT_HIST d \n");
         sql.append( "inner join dm_document dd on dd.business_unit = d.business_unit and dd.dmsn = d.dmsn \n");
         sql.append( "left join DM_CHILD_DOCS dcd on dcd.business_unit = d.business_unit and dcd.child_dmsn = d.dmsn and dcd.owned_by_parent = 'T'\n");
@@ -780,6 +785,17 @@ public class DMDocumentDAO extends BaseDAO {
             record.setPartNumber(StringHelper.getStringValueFromQueryResult(element[40]));
             record.setCountryCode(StringHelper.getStringValueFromQueryResult(element[41]));
             record.setProprietary(StringHelper.getStringValueFromQueryResult(element[42]));
+            if (element[43] != null) {
+                record.setParentDmsn(((BigDecimal) element[43]).longValueExact());
+            }
+            record.setParentDocRev(StringHelper.getStringValueFromQueryResult(element[44]));
+            if (element[45] != null) {
+                record.setPoLine(((BigDecimal) element[45]).longValueExact());
+            }
+            record.setPoNumber(StringHelper.getStringValueFromQueryResult(element[46]));
+            if (element[47] != null) {
+                record.setReleaseNum(((BigDecimal) element[47]).longValueExact());
+            }
             response.add( record );
         }
         return response;
