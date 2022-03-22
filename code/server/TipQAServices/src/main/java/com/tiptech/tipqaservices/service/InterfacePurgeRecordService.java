@@ -315,7 +315,7 @@ public class InterfacePurgeRecordService {
         if (!StringHelper.isNullorEmpty(doNotPurgeRecord) && doNotPurgeRecord.equals("TRUE")) {
             List<String> joinColumns = getJoinColumns(parentTable);
             String joinColumnsOn = joinColumns.get(0);
-            sql.append(joinColumnsOn).append(" NOT IN ( ");
+            sql.append("AND ").append(joinColumnsOn).append(" NOT IN ( ");
             sql.append(" SELECT ").append(joinColumnsOn).append(" FROM ").append(parentTable).append(" WHERE BUSINESS_UNIT = :businessUnit ) ");
         }
 
