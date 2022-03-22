@@ -329,7 +329,7 @@ public class InterfacePurgeRecordService {
                      "Purging Records From " + tableName , logs);
          }
         for(String table : relatedTables) {
-            purgeChildRecords(session ,table, agentInfo, logId, logs);
+            purgeChildRecords(session ,table, tableName, agentInfo, logId, logs);
         }
 
     }
