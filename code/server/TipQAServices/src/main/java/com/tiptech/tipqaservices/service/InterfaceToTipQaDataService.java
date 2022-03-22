@@ -6986,11 +6986,15 @@ public class InterfaceToTipQaDataService {
             if (previouslyCombined) {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
                         "Receipt sent for HOST_ORDER_NUMBER: " + stgReceiver.getHostOrderNumber() + ", " +
-                                "PARENT_TRANSACTION_ID: " + stgReceiver.getParentTransactionId() + ". Unable to process because it has already been processed with another Combined Receiver.",
+                                "PARENT_TRANSACTION_ID: " + stgReceiver.getParentTransactionId() +
+                                ", Receiver Num: " + stgReceiver.getReceiverNum() +
+                                ". Unable to process because it has already been processed with another Combined Receiver.",
                         logs);
             } else {
                 String errorMsg = "Receipt sent for HOST_ORDER_NUMBER: " + stgReceiver.getHostOrderNumber() + ", " +
-                        "PARENT_TRANSACTION_ID: " + stgReceiver.getParentTransactionId() + ". Unable to process since the receiving inspection has already been started.";
+                        "PARENT_TRANSACTION_ID: " + stgReceiver.getParentTransactionId() +
+                        ", Receiver Num: " + stgReceiver.getReceiverNum() +
+                        ". Unable to process since the receiving inspection has already been started.";
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, errorMsg, logs);
                 interfaceAgentNotificationService.handleAgentNotifications(errorMsg, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
             }
