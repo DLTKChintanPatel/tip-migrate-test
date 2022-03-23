@@ -1,4 +1,4 @@
-// LINT_TAG F4C5A8401152D21B31889151C216F23270C3C4363DA884F999761E8E6C9E4746
+// LINT_TAG 4E051F86722824AF712C01045671AAB9BAD0B4082BA9E9D0EBB828F2E15EFC0A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -150,16 +150,28 @@ public class CorrectiveActionDAO extends BaseDAO {
                 " AND AM_RESULT.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n" +
                 " AND (CORRECT.BUSINESS_UNIT = :businessUnit) ");
         sb.append(" AND (CORRECT.CA_TYPE IN (:caTypes)) \n");
-        if(req.getCaNumber() != null && !req.getCaNumber().isEmpty()){           
-            sb.append(" AND (CORRECT.CANUMBER = :caNumber) \n");
+        if(req.getCaNumber() != null && !req.getCaNumber().isEmpty()){
+            if(req.getCaNumber().contains("%") || req.getCaNumber().contains("_")){
+                sb.append(" AND (CORRECT.CANUMBER Like :caNumber) \n");
+            } else {
+                sb.append("  AND (CORRECT.CANUMBER = :caNumber) \n");
+            }
         }
         
-        if(req.getCaLocation() != null && !req.getCaLocation().isEmpty()){           
-            sb.append(" AND (CORRECT.CA_LOCATION = :caLocation) \n");
+        if(req.getCaLocation() != null && !req.getCaLocation().isEmpty()){
+            if(req.getCaLocation().contains("%") || req.getCaLocation().contains("_")){
+                sb.append(" AND (CORRECT.CA_LOCATION Like :caLocation) \n");
+            } else {
+                sb.append(" AND (CORRECT.CA_LOCATION = :caLocation) \n");
+            }
         }
         
-        if(req.getCaPartNumber() != null && !req.getCaPartNumber().isEmpty()){           
-            sb.append(" AND (CORRECT.CA_PN = :caPartNumber) \n");
+        if(req.getCaPartNumber() != null && !req.getCaPartNumber().isEmpty()){
+            if(req.getCaPartNumber().contains("%") || req.getCaPartNumber().contains("_")){
+                sb.append(" AND (CORRECT.CA_PN Like :caPartNumber) \n");
+            } else {
+                sb.append(" AND (CORRECT.CA_PN = :caPartNumber) \n");
+            }
         }
 
         sb.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "CORRECT", "CA_SUPPLIER", "SITE_CODE"));
