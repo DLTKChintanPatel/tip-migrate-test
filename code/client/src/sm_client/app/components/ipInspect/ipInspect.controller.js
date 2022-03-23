@@ -1,4 +1,4 @@
-// LINT_TAG 8931566B1D9ECEF7DF9BCE7AEA866B7E6D361527DD929686D119B8D6A12BCBCC
+// LINT_TAG 5DF10CF63D2ABF0880A29469FC6107C28CE5CBD5051BCA52B8B4E8E9037AD3D6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1699,6 +1699,7 @@ class IpInspectController extends ComponentController {
     leaveHistoryModal () {
         if (this.savingNewIpRecord) {
             this.savingNewIpRecord = false;
+            this.domain.alreadyWarnedForClockOn = true;
             this.continueSaveNewIpRecord();
         } else {
             this.navigateToTab();

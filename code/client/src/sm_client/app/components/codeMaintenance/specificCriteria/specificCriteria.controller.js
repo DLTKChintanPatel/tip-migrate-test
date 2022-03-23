@@ -1,4 +1,4 @@
-// LINT_TAG 49671A822ABC87AA9C2D59B27C9BB1CBB25165A9933C1B62B35F381617ECF3F3
+// LINT_TAG 1E9DB2ADF704B5CFAE708939C9370ED14F721DF0BC12BE39C07B2653A239E64A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -302,7 +302,9 @@ class SpecificCriteriaController extends ComponentController {
         if (rowData && rowData.length > 0 && rowData[0] && rowData[0].partNumber) {
             if (this.findFormTarget == 'main') {
                 this.domain.headerData.partNumber = rowData[0].partNumber;
-                this.domain.headerData.partRevision = rowData[0].partRevision;
+                if (this.domain.ipSetup.ignorePartRev != 'T') {
+                    this.domain.headerData.partRevision = rowData[0].partRevision;
+                }
             } else if (this.findFormTarget == 'copyCriteria') {
                 this.copyWizQuery.partNumber = rowData[0].partNumber;
                 //this.copyWizQuery.partRevision = rowData[0].partRevision;
@@ -316,15 +318,17 @@ class SpecificCriteriaController extends ComponentController {
     }
 
     populateForPartNumber () {
-        let params = {
-            "partNumber":   this.domain.headerData.partNumber,
-            "businessUnit": this.userData.businessUnit,
-        };
-        this.dataService.getItemMaster(params).then(result => result.data).then(data => {
-            if (!data.message && data.itemMaster) {
-                this.domain.headerData.partRevision = data.itemMaster.partRevision;
-            }
-        });
+        if (this.domain.ipSetup.ignorePartRev != 'T') {
+            let params = {
+                "partNumber":   this.domain.headerData.partNumber,
+                "businessUnit": this.userData.businessUnit,
+            };
+            this.dataService.getItemMaster(params).then(result => result.data).then(data => {
+                if (!data.message && data.itemMaster) {
+                    this.domain.headerData.partRevision = data.itemMaster.partRevision;
+                }
+            });
+        }
     }
 
     populateNewHeaderForPartNumber () {

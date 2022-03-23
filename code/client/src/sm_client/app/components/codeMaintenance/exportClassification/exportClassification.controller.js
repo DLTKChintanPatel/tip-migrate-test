@@ -1,4 +1,4 @@
-// LINT_TAG 2FE716E4865A0DF2750ED3299CE5041EC19AFA4FED207A835753B4DFB7E11C85
+// LINT_TAG 287957D12AE4B6E892168F72FF15867EF69523549349B4CBC634A3907194797B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -198,6 +198,14 @@ class ExportClassificationController extends ComponentController {
     openSaveCancelWarningModal() {
         let warningMessage = this.vari[0].SAVE_DATA_WARNING;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
+
+    allowPrev() {
+        return this.domain.originalGridData && this.domain.originalGridData.length && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0;
+    }
+
+    allowNext() {
+        return this.domain.originalGridData && this.domain.originalGridData.length && this.domain.saveDataDisable && this.domain.currentRecordIndex < (this.domain.originalGridData.length - 1);
     }
 }
 

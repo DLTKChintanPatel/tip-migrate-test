@@ -1,4 +1,4 @@
-// LINT_TAG EFA5E53832020DD36182B180B070D18E8604ACF01215C7FB1813A0BE867B2212
+// LINT_TAG 704A9C444B7DB6E970127285E0B2ABD2000B6BF593EAA8258F499263B03523A6
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -201,6 +201,14 @@ class SubscriptionIdentifierController extends ComponentController {
     openSaveCancelWarningModal() {
         let warningMessage = this.vari[0].SAVE_DATA_WARNING;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
+
+    allowPrev() {
+        return this.domain.originalGridData && this.domain.originalGridData.length && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0;
+    }
+
+    allowNext() {
+        return this.domain.originalGridData && this.domain.originalGridData.length && this.domain.saveDataDisable && this.domain.currentRecordIndex < (this.domain.originalGridData.length - 1);
     }
 }
 
