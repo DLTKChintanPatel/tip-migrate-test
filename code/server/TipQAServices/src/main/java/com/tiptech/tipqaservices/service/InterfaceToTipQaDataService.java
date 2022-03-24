@@ -1,4 +1,4 @@
-// LINT_TAG DBF72101A03D38CAF8849B469A5A501ACE2B17584D9D7A0D42A026ED2A5511BD
+// LINT_TAG 5F0632DB3B5A47A88FC65DC3BD4D6D83EA6C55E3DEBCE468F68E32EC36872E43
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6609,7 +6609,7 @@ public class InterfaceToTipQaDataService {
             lotQtyQuery.setParameter("transactionType", "RETURN TO RECEIVING");
 
             List<Object> lotQtyRecords = lotQtyQuery.list();
-            Number lotQtyRecord = ((Number)lotQtyRecords.get(0));
+            Number lotQtyRecord = (lotQtyRecords.size() != 0) ? ((Number)lotQtyRecords.get(0)) : BigDecimal.ZERO;
 
             Number poDistID = (Number)receiverDistRecord[0];
             long poDistributionId = poDistID != null ? poDistID.longValue() : 0L;
@@ -6623,7 +6623,7 @@ public class InterfaceToTipQaDataService {
                         logs);
                 return;
             } else {
-                if(lotQtyRecord != null) {
+                if(lotQtyRecord != null && lotQtyRecord.intValue() != 0) {
                     BigDecimal lotQty = (BigDecimal) lotQtyRecord;
                     BigDecimal qtyReturned = riPoDistribution.getQtyReturned();
                     BigDecimal newValue = qtyReturned == null ? lotQty : qtyReturned.add(lotQty);
