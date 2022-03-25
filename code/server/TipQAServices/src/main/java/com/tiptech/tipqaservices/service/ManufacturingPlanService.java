@@ -1225,6 +1225,7 @@ public class ManufacturingPlanService {
             GRouteOperationSteps newstep = new GRouteOperationSteps();
             copyProperties(addstep, newstep);
             newstep.setGRouteOperationStepsPk(0);
+            newstep.setBusinessUnit(routeCode.getBusinessUnit());
             newstep.setRouteCode(routeCode.getRouteCode());
             newstep.setRouteNumber(routeCode.getRouteNumber());
             newstep.setRouteRev(newRouteRev);
