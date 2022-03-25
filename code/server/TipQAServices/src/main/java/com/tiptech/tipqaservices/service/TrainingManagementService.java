@@ -1,4 +1,4 @@
-// LINT_TAG 933173B466DBCC726D3600A0E08A943DCCFB6FFB8D82E7E395E88B43D87AA1D6
+// LINT_TAG 5B5ADF6AFC2D465D9CF6A1D63C47544C034CF89ED91434593130986E70C53F59
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -199,7 +199,12 @@ public class TrainingManagementService {
 
     public InspectionSkillLevelResponseDTO getInspSkillLevelQueryResult(InspSkillLevelQueryRequestDTO req){
         InspectionSkillLevelResponseDTO response = new InspectionSkillLevelResponseDTO();
-        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<String> buList;
+        if(req.getQueryLbu()) {
+            buList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        } else {
+            buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        }
         GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
         int max = (int) setup.getMaxRecordCount();
         int maxplus = 0;
@@ -1166,7 +1171,12 @@ public class TrainingManagementService {
     public PersonnelToSkillRelationQueryResponseDTO queryPersonnelToSkillRel(QueryRequestDTO req) throws Throwable {
         PersonnelToSkillRelationQueryResponseDTO response = new PersonnelToSkillRelationQueryResponseDTO();
 
-        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
+        List<String> buList;
+        if(userInfo.getConsolidatedSecurityGroup() != null && "T".equals(userInfo.getConsolidatedSecurityGroup().getAllowQueryLbuCodeMaint())) {
+            buList = businessUnitService.getChildParentBusinessUnitList(userInfo.getBusinessUnit());
+        } else {
+            buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+        }
 
         QueryOptionsDTO qOptions = queryService.processQuery(req.getQueryType(), req.getConditions());
 
@@ -1816,8 +1826,13 @@ public class TrainingManagementService {
 
     public TmPersonnelMasterQueryListResponseDTO queryPersonnelMaster(QueryRequestDTO req) throws Throwable {
         TmPersonnelMasterQueryListResponseDTO response = new TmPersonnelMasterQueryListResponseDTO();
+        List<String> buList;
+        if(userInfo.getConsolidatedSecurityGroup() != null && "T".equals(userInfo.getConsolidatedSecurityGroup().getAllowQueryLbuCodeMaint())) {
+            buList = businessUnitService.getChildParentBusinessUnitList(userInfo.getBusinessUnit());
+        } else {
+            buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+        }
 
-        List<String> buList = businessUnitService.getChildParentBusinessUnitList(userInfo.getBusinessUnit());
         TmPwadmin tmPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), buList.get(0), TmPwadmin.class);
 
         GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);

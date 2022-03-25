@@ -1,4 +1,4 @@
-// LINT_TAG C25BFBF7F37607EC183E09F47435D7B9355D35FA5B95D6BE28E8D100C5C0C4B8
+// LINT_TAG 129EEB6CE56F8DA9A8FC1338C90D5A266FDA77079A99363646FEE37146BFD8DC
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -7671,7 +7671,12 @@ public class NonconformanceService {
 
     public NcProcessReportTypeListResponseDTO getNcProcessReportTypeList(BaseRequestDTO req){
         NcProcessReportTypeListResponseDTO response = new NcProcessReportTypeListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits;
+        if(req.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        }
         response.setProcessReportList(nonconformanceDAO.getNcProcessReportTypeList(businessUnits));
         return response;
     }
