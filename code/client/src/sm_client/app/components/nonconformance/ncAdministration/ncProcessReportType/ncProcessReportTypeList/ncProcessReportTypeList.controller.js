@@ -1,4 +1,4 @@
-// LINT_TAG 4844A6934595AFBBC14E72FEF593344C3D7D71B97ABF2B40080536FA7BE223B4
+// LINT_TAG 8A0F018E48EEAE759BAB582469DBBC9B43B1F7A00266567B4A8BDB674DE2307C
 'use strict';
 import $log from 'hlog';
 import ncProcessReportTypeController from '../ncProcessReportType.controller';
@@ -362,7 +362,9 @@ class ncProcessReportTypeListController extends ncProcessReportTypeController {
         let params = {
             "businessUnit": this.userData.businessUnit,
         };
-
+        if (this.showChildBUCheckBox()) {
+            params.queryLbu = true;
+        }
         this.dataService.getNcProcessReportTypeList( params )
             .then( data => {
                 $log.info( 'getNcProcessReportTypeList: ', data );
