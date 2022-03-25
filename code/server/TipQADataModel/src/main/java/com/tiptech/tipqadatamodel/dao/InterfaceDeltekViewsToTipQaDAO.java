@@ -687,7 +687,10 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
 
         woRoutingSql.append("AND (R.TIME_STAMP > :lastRan) ");  //or LAST_UPDATE_DATE_SETS > :lastRan
 
-
+        if (!agentOptions.warehouses.isEmpty()) {
+            woRoutingSql.append(" AND R.WHSE_ID IN :warehouseFilter ");
+            woRoutingSql.append(" AND R.WHSE_ID = ROP.WHSE_ID ");
+        }
         addWareHouseFilter(agentOptions, woRoutingSql);
 
         woRoutingSql.append(") T ");
