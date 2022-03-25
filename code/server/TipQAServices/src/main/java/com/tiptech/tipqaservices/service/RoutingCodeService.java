@@ -1,4 +1,4 @@
-// LINT_TAG 7DE42C99558AD7038CEACB2AB2010CCEDB9AF3B0CEC8D37BDCEDB3852255FF13
+// LINT_TAG F598BE431FA7984F41F1CAE81387150A5898A5EB1050BA827FBAC8F35897877A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -133,7 +133,7 @@ public class RoutingCodeService {
        if(gRouteCode != null) {
            List<String> buForRoutings = new ArrayList<>();
            buForRoutings.add(gRouteCode.getBusinessUnit());
-           List<GRouteOperationSteps> operationSteps = routeCodeDAO.getRouteOperationDetail(req.getRouteCode(), req.getRouteRev(), req.getRoutingSequenceId(), buForRoutings, gRouteCode.getRouteNumber(),
+           List<GRouteOperationSteps> operationSteps = routeCodeDAO.getRouteOperationDetail(req.getRouteCode(), req.getRouteRev(), req.getRoutingSequenceId(), businessUnitList, gRouteCode.getRouteNumber(),
                    req.getPlanNumber(), req.getPlanRevision(), gRouteCode.getMrpRouteRev(), gRouteCode.getAlternate(), req.getLaunchExternalTypeList());
 
            sortOperationStepsBasedOnStepOrderAndStepOrderSub(operationSteps);
