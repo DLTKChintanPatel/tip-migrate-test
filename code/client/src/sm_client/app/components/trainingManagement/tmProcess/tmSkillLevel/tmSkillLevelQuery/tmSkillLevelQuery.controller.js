@@ -1,4 +1,4 @@
-// LINT_TAG 1E7BAAACCC3319558044103C320578FB58DEA852581BB5B57A0B3A4363656D82
+// LINT_TAG DAFD61AAD952B466750DD18455376CC8D13FEAD6F9E3A0C90016F9C9FC42CE2
 'use strict';
 import $log from 'hlog';
 import TmSkillLevelController from '../tmSkillLevel.controller';
@@ -54,6 +54,7 @@ class TmSkillLevelQueryController extends TmSkillLevelController {
         this.domain.queryObject.appliesToSn = undefined;
         this.domain.queryObject.appliesToIp = undefined;
         this.domain.queryObject.appliesToTm = undefined;
+        this.domain.queryObject.usingChildren = false;
 
         // this.domain.deleteDisable = true;
         // this.domain.createNewDisable = true;
@@ -75,6 +76,7 @@ class TmSkillLevelQueryController extends TmSkillLevelController {
             "appliesToSn":   this.domain.queryObject.appliesToSn ? (this.domain.queryObject.appliesToSn == true ? "T" : "F") :  this.domain.queryObject.appliesToSn == false ? 'F' : this.domain.queryObject.appliesToSn,
             "appliesToIp":   this.domain.queryObject.appliesToIp ? (this.domain.queryObject.appliesToIp == true ? "T" : "F") :  this.domain.queryObject.appliesToIp == false ? 'F' : this.domain.queryObject.appliesToIp,
             "appliesToTm":   this.domain.queryObject.appliesToTm ? (this.domain.queryObject.appliesToTm == true ? "T" : "F") :  this.domain.queryObject.appliesToTm == false ? 'F' : this.domain.queryObject.appliesToTm,
+            "queryLbu":      this.domain.queryObject.usingChildren,
         };
         $log.info(`getTmSkillLevelQueryResult start: ${new Date().getTime() - this.domain.startMs}`);
         this.tmSkillLevelQueryService.getTmSkillLevelQueryResult(params).then(data =>{
