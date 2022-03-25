@@ -1,4 +1,4 @@
-// LINT_TAG 5DC0296E837D05A4AA469134CD6DE6805A74C38077B2842D40A249E2C2F53AE8
+// LINT_TAG 5B74EBD37F8D1AEA3C321D0F5EE1F8CDAE2D749D2F382BE2597DDD90FCB25BE1
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -712,7 +712,7 @@ public class ManufacturingPlanService {
             if(shouldSaveOrUpdateOperation) {
                 gOp = operationDAO.cloneOperationCodeForPlan(step, businessUnitList,
                         req.getPlanNumber(), req.getPlanRevision(), userInfo.getLoginId(),
-                        true, saveObjectList, customRecords, req.getForceCloneOperationList().contains(step.getOperationCode()));
+                        true, saveObjectList, customRecords, req.getForceCloneOperationList().contains(step.getOperationCode()), userInfo.getBusinessUnit());
             } else {
                 gOp = gOperationByPlanCheck;
             }
@@ -931,7 +931,7 @@ public class ManufacturingPlanService {
             if (shouldSaveOrUpdateOperation) {
                 gOp = operationDAO.cloneOperationCodeForPlan(step, businessUnitList,
                         planNumber, planRevision, userInfo.getLoginId(),
-                        true, saveObjectList, customRecords);
+                        true, saveObjectList, customRecords, userInfo.getBusinessUnit());
                 logger.error("TEMP : cloneOperationCodeForPlan retrieved from DB is : "+gOp);
             } else {
                 gOp = gOperationByPlanCheck;
@@ -942,6 +942,7 @@ public class ManufacturingPlanService {
                 step.setOperationCode(gOp.getOperationCode());
                 step.setOpcodeRevision(gOp.getRevision());
                 step.setGOperationHistPk(gOp.getGOperationHistPk());
+                step.setBusinessUnit(gOp.getBusinessUnit());
                 if(shouldSaveOrUpdateOperation) {
                     operationList.add(gOp);
                     updatedOperationByStep.put(stepKey, gOp);
@@ -960,6 +961,7 @@ public class ManufacturingPlanService {
 
         routeCode.setPlanNumber(planNumber);
         routeCode.setPlanRevision(planRevision);
+        routeCode.setBusinessUnit(userInfo.getBusinessUnit());
         routeCode.setPlanApprovalStatus("NEW");
 
         RoutingUpdateRequestDTO applyReqDto = new RoutingUpdateRequestDTO();
@@ -1367,7 +1369,7 @@ public class ManufacturingPlanService {
                 if(!"T".equals(origOperation.getCommonOperation())) {
                     gOp = operationDAO.cloneOperationCodeForPlan(step, businessUnitList,
                         req.getPlanNumber(), req.getPlanRevision(), userInfo.getLoginId(),
-                        true, saveObjectList, customRecords);
+                        true, saveObjectList, customRecords, userInfo.getBusinessUnit());
                 } else {
                     step.setGOperationHistPk(origOperation.getGOperationHistPk());
                     step.setOpcodeRevision(origOperation.getRevision());
@@ -2121,7 +2123,7 @@ public class ManufacturingPlanService {
         List<GUiCustomRecords> captureList = new ArrayList<>();
         
         // We will clone the operation code when add to plan as per discussion on 10 Sept 2019 (TQ-592)
-        operation = operationDAO.cloneOperationCodeForPlan(operation, businessUnitList, planNumber, planRevision, userInfo.getLoginId(), true, saveObjectList, captureList);
+        operation = operationDAO.cloneOperationCodeForPlan(operation, businessUnitList, planNumber, planRevision, userInfo.getLoginId(), true, saveObjectList, captureList, userInfo.getBusinessUnit());
         if(operation != null) {
             List<GOperation> existingList = operationDAO.getOperationCodeListByPlanNumber(businessUnitList, planNumber, planRevision, operation.getOperationCode());
             if(existingList != null && existingList.size() > 0) {

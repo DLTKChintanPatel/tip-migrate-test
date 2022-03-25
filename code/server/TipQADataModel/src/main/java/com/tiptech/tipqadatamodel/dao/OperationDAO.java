@@ -1,4 +1,4 @@
-// LINT_TAG 83B1385A1DF0E9A5B0CAA853E763B2F21DBB63E41281E220D06EC71FEA1C54FA
+// LINT_TAG 437AB3127578AA1D646C9A1427FA2F54EFCF765DECAA6D2AB7450841B45CFD83
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -1166,13 +1166,13 @@ public class OperationDAO extends BaseDAO {
     
     public GOperation cloneOperationCodeForPlan(GOperation gOp, List<String> businessUnitList, 
             Long planNumber, Long planRevision, String whoModified,
-            boolean cloneRelations, List<Object> saveObjectList, List<GUiCustomRecords> captureList) throws SQLException {
+            boolean cloneRelations, List<Object> saveObjectList, List<GUiCustomRecords> captureList, String currentBu) throws SQLException {
         GRouteOperationSteps operationStepMock = new GRouteOperationSteps();
         operationStepMock.setOperationCode(gOp.getOperationCode());
         operationStepMock.setPlanNumber(gOp.getPlanNumber());
         operationStepMock.setPlanRevision(gOp.getPlanRevision());
         operationStepMock.setGOperationHistPk(gOp.getGOperationHistPk());
-        return cloneOperationCodeForPlan(operationStepMock, businessUnitList, planNumber, planRevision, whoModified, cloneRelations, saveObjectList, captureList);
+        return cloneOperationCodeForPlan(operationStepMock, businessUnitList, planNumber, planRevision, whoModified, cloneRelations, saveObjectList, captureList, currentBu);
     }
     
     public GOperationToSnDefect getOperationToDefect(String operationCode, Long planNumber, Long planRevision, 
@@ -1216,8 +1216,8 @@ public class OperationDAO extends BaseDAO {
      */
     public GOperation cloneOperationCodeForPlan(GRouteOperationSteps opStep, List<String> businessUnitList,
             Long planNumber, Long planRevision, String whoModified,
-            boolean cloneRelations, List<Object> saveObjectList, List<GUiCustomRecords> captureList) throws SQLException {
-        return cloneOperationCodeForPlan(opStep, businessUnitList, planNumber, planRevision, whoModified, cloneRelations, saveObjectList, captureList, false);
+            boolean cloneRelations, List<Object> saveObjectList, List<GUiCustomRecords> captureList, String currentBu) throws SQLException {
+        return cloneOperationCodeForPlan(opStep, businessUnitList, planNumber, planRevision, whoModified, cloneRelations, saveObjectList, captureList, false, currentBu);
     }
     
     /**
@@ -1243,7 +1243,7 @@ public class OperationDAO extends BaseDAO {
      */
     public GOperation cloneOperationCodeForPlan(GRouteOperationSteps opStep, List<String> businessUnitList,
             Long planNumber, Long planRevision, String whoModified,
-            boolean cloneRelations, List<Object> saveObjectList, List<GUiCustomRecords> captureList, boolean cloneCommon) throws SQLException {
+            boolean cloneRelations, List<Object> saveObjectList, List<GUiCustomRecords> captureList, boolean cloneCommon, String currentBu) throws SQLException {
         // If cloneOperation is true then it will clone the operation even if the operaiton is common and will set the common operation value to false for the new operation
         if("N/A".equals(opStep.getOperationCode())) {
             return null;
@@ -1293,6 +1293,7 @@ public class OperationDAO extends BaseDAO {
             newOperation.setPlanRevision(planRevision);
             newOperation.setPlanApprovalStatus("NEW");
             newOperation.setWhoModified(whoModified);
+            newOperation.setBusinessUnit(currentBu);
             newOperation.setDateModified(dateUtils.getCurrentUTCDate());
             newOperation.setGOperationPk(0);
             newOperation.setGOperationHistPk(null); // we do not know the histPk, as we are creating
