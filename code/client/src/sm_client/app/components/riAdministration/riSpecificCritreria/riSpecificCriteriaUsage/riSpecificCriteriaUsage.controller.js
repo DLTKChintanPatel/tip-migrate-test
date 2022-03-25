@@ -1,4 +1,4 @@
-// LINT_TAG DC91663E36AB319776537781BFE35D7D83749160A552FBB6B1565FAC06E907DF
+// LINT_TAG 5BB3FCB9041F402FCC7013A9D3834A235CC853F60CD1ACE9B2E81CB17E817B68
 'use strict';
 import $log from 'hlog';
 import RiSpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -82,6 +82,7 @@ class RiSpecificCriteriaUsageController extends RiSpecificCriteriaController {
     loadListData() {
         this.critRecord = this.specificcriteriadomain.modifiedCritRecord ? angular.copy( this.specificcriteriadomain.modifiedCritRecord ) : angular.copy( this.specificcriteriadomain.selectedListRow );
         if (this.critRecord && this.critRecord.critSn > 0) {
+            this.updateHeaderInfo(this.critRecord);
             let params = {
                 "businessUnit": this.critRecord.businessUnit,
                 "critSn":       this.critRecord.critSn,
