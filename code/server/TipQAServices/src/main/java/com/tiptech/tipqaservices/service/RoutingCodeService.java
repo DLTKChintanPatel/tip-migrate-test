@@ -484,7 +484,7 @@ public class RoutingCodeService {
             op.setRoutingSequenceId(routeNew.getRoutingSequenceId());
             op.setMrpRouteRev(routeNew.getMrpRouteRev());
             op.setAlternate(routeNew.getAlternate());
-            op.setBusinessUnit(routeNew.getBusinessUnit());
+            op.setBusinessUnit(req.getBusinessUnit());
             op.setGRouteOperationStepsPk(0);
             operationSteps.add(op);
         }
