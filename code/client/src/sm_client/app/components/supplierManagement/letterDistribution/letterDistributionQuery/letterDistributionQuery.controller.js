@@ -1,4 +1,4 @@
-// LINT_TAG E26D3DB17F6AE4E1F8EBA9B17468A9B52749256EF429A6FDB8964E7F5526B884
+// LINT_TAG F5747BCAF8F63889CDB288A11CC82E5273E649524267F583A4C5EE6B2E995D82
 'use strict';
 import $log from 'hlog';
 import LetterDistributionController from '../letterDistribution.controller';
@@ -48,6 +48,7 @@ class LetterDistributionQueryController extends LetterDistributionController {
             "printGroup":           "",
             "mrpStatus":            "",
             "automateDistribution": undefined,
+            "usingChildren":        false
         };
     }
 
@@ -77,7 +78,8 @@ class LetterDistributionQueryController extends LetterDistributionController {
                 || this.domain.queryData.automateDistribution == false)
                 ? ((this.domain.queryData.automateDistribution == true) ? "T" : "F")
                 : undefined,
-            "allowMaxRecordsLimit": true
+            "allowMaxRecordsLimit": true,
+            "queryLbu":             this.domain.queryData.usingChildren,
         };
         this.letterDistributionQueryService.getLetterDistributionList( params )
             .then( data => {
