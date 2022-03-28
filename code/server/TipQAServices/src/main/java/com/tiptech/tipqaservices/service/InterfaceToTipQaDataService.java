@@ -1,4 +1,4 @@
-// LINT_TAG 5F0632DB3B5A47A88FC65DC3BD4D6D83EA6C55E3DEBCE468F68E32EC36872E43
+// LINT_TAG DBAC80C41ED7C67DD051B194FCB7F43DBF75C5EA152A894F186111B49F51F1EF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2992,7 +2992,7 @@ public class InterfaceToTipQaDataService {
             // Wo Operations
             boolean shouldProcessWoOperations = shouldRunWoOperations(agentInfo, oracleAgentOptions, hostToQaOptions, deltekToQAOptions);
             if (shouldProcessWoOperations) {
-                processSubAgentOperations(interfaceAgentLogDTO);
+                processSubAgentOperations(interfaceAgentLogDTO, "Work Order");
             }
             // process Work Oder Sn
             if (stgWorkOrdersPairForSn.size() > 0 && ((agentInfo.getMrpType().equals(
@@ -5590,7 +5590,7 @@ public class InterfaceToTipQaDataService {
                     "Started Routing");
 
             // Operations
-            processSubAgentOperations(interfaceAgentLogDTO);
+            processSubAgentOperations(interfaceAgentLogDTO, "Routing");
 
             List<StgRouting> stgRoutingList = stgRoutingDAO.getRoutingList(businessUnit);
             long currentRouteCodePk = -1L;
@@ -5881,7 +5881,7 @@ public class InterfaceToTipQaDataService {
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Started Operation");
-            response = processSubAgentOperations(interfaceAgentLogDTO);
+            response = processSubAgentOperations(interfaceAgentLogDTO, "");
         } catch (Exception e) {
             logExceptionForAgent(e, "InterfaceToTipQaDataService.processAgentOperation", null,interfaceAgentLogDTO);
         } finally {
@@ -5892,7 +5892,7 @@ public class InterfaceToTipQaDataService {
         return response;
     }
 
-    private boolean processSubAgentOperations(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+    private boolean processSubAgentOperations(InterfaceAgentLogDTO interfaceAgentLogDTO, String parentAgent) throws Exception {
         String[] propertiesToSkip = null;
         boolean response = false;
         int agentRecordProcessCount = 0;
@@ -6014,10 +6014,11 @@ public class InterfaceToTipQaDataService {
         } catch (Exception e) {
             logExceptionForAgent(e, "InterfaceToTipQaDataService.processSubAgentOperations", uniqueIdentifier, interfaceAgentLogDTO);
         } finally {
+            String parentAgentString = isNullorEmpty(parentAgent) ? " " : " " + parentAgent + " ";
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Completed Operation Subagent", logs);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                    agentRecordProcessCount + " Records have been processed by the Work Order Operation Agent", logs);
+                    agentRecordProcessCount + " Records have been processed by the" + parentAgentString + "Operation Agent", logs);
         }
         return response;
     }
