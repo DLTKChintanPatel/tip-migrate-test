@@ -780,11 +780,6 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     response = processSubAgentWoPicklist(interfaceAgentLogDTO);
                 }
 
-                // process Operations SubAgent
-                if (agentOptions.activateWORouting != null && agentOptions.activateWORouting && isNull(subAgentWorkOrder)) {
-                    processSubAgentOperations(interfaceAgentLogDTO);
-                }
-
                 // WO Routing // this is WOOperation Subagent
                 if (agentOptions.activateWORouting != null && agentOptions.activateWORouting && isNull(subAgentWorkOrder)) {
                     processSubAgentWoRouting(interfaceAgentLogDTO);
