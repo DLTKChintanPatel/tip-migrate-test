@@ -662,6 +662,26 @@
                     </div>
                 </fieldset>
             </div> -->
+            <div ng-if="vm.queryData.agentType == 'Contract'">
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border">{{vm.vari[0].PROJECT_RELATED}}</legend>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-12">
+                            <label
+                                ng-attr-title="{{vm.vari[0].ALLOW_ORGANIOZATION_FILTERING}}">
+                                {{vm.vari[0].ALLOW_ORGANIOZATION_FILTERING}}
+                                <input
+                                    type="checkbox"
+                                    ng-attr-title="{{vm.vari[0].ALLOW_ORGANIOZATION_FILTERING}}"
+                                    ng-model="vm.interfaceAgentOptionsData.AllowOrgIdFilteringProject"
+                                    ng-disabled="vm.screenIsViewOnly"
+                                    ng-change="vm.valueChanged()"
+                                />
+                            </label>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
         </div>
     </div>
     <div class="row" ng-if="vm.queryData.mrpType == 'TIPQA'">
