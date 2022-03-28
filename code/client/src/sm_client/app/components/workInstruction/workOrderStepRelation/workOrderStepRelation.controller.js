@@ -1416,7 +1416,7 @@ class WOOpStepRelController extends WorkInstructionController {
                 this.launchExternalTypeList = this.domain.alwEditRouteInspStepOnly ? this.domain.allowedOpMethods : null;
                 if (this.copyStepsOption === 'routing') {
                     angular.element("#routeCodeQuery").modal('show');
-                    openRouteCodeFindForm(this, false, true);
+                    openRouteCodeFindForm(this, false, false);
                 } else {
                     angular.element('#WorkOrderFind').modal('show');
                     openWorkOrderFindForm(this, null, null, null, null, null, null, 'WoCopySteps');
