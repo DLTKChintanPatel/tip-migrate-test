@@ -11388,3 +11388,4 @@ NO_CHANGES_HAVE_BEEN_APPLIED_DO_YOU_WISH_TO_CONTINUE=No Changes have been applie
 
 ############################### ALL NEW OR UPDATED PROPERTIES TO BE ADDED BELOW #########################
 PART_NUMBER_NOT_FOUND_PART_REV_NOT_AUTOMATICALLY_SET=Part Number could not found and Part Revision was not automatically set.
+PROJECT_RELATED = Project Related
