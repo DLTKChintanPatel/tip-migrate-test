@@ -1,4 +1,4 @@
-// LINT_TAG 2992D7267D93E8D4E2CC4CB85C73B51C29877D7B2B67B57D8C914EC3FD2C25D3
+// LINT_TAG 4FBEA93AE63B2565FD4D3A0978BE2EDDDF7FFCB94AC8D66495CC4B64124C56A5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1369,6 +1369,10 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
         sql.append("FROM ").append(viewName).append(" \n");
         sql.append("WHERE HOST_ORGANIZATION IN (:hostOrganizationFilter) \n");
 
+        if (agentOptions.allowOrgIdFilteringProject) {
+            addOrganizationIdFilter(agentOptions, sql, agentInfo);
+        }
+
         List<String> lastRanCondtion = new ArrayList<>();
 
         lastRanCondtion.add(" PROJ_TIME_STAMP > :lastProjTimeStamp \n");
@@ -1386,6 +1390,9 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
             session = sessionFactory.openSession();
             NativeQuery query = session.createNativeQuery(sql.toString());
             query.setParameterList("hostOrganizationFilter", agentOptions.companyID.split(";"));
+            if (agentOptions.allowOrgIdFilteringProject) {
+                setOrganizationIdFilterParameter(agentOptions, query);
+            }
 
             Map<String, Object> queryParams = new HashMap<>();
             queryParams.put("lastProjTimeStamp", lastProjTimeStamp);

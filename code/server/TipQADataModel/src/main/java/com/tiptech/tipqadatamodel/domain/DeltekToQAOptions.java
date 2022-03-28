@@ -1,4 +1,4 @@
-// LINT_TAG 6ED59D8FA60D92A10C0E765B6E1000F73F68B90C0429AD13E4ED6A500BC13386
+// LINT_TAG 69FE0C880C1D3F93E312B573DBBB9DECA03802B6044B05EEA7DA62F20BF7E156
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -96,6 +96,9 @@ public class DeltekToQAOptions {
     @JsonProperty("ActivateCPADMIN")
     public Boolean activateCPADMIN;
 
+    @JsonProperty("AllowOrgIdFilteringProject")
+    public Boolean allowOrgIdFilteringProject;
+
     @Override
     public String toString() {
         return "DeltekToQAOptions{" +
@@ -129,6 +132,7 @@ public class DeltekToQAOptions {
                 ", activateSecurityGroup=" + activateSecurityGroup +
                 ", activateLoginCP=" + activateLoginCP +
                 ", activateCPADMIN=" + activateCPADMIN +
+                ", allowOrgIdFilteringProject=" + allowOrgIdFilteringProject +
                 '}';
     }
 }
