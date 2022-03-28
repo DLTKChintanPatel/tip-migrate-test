@@ -4582,7 +4582,7 @@ public class ManufacturingPlanService {
                                                                 String routeCode,
                                                                 Long routeNumber,
                                                                 long stepOrder,
-                                                                long stepOrderSub) {
+                                                                long stepOrderSub) throws Exception {
         Date currentDBDate = dateUtils.getCurrentUTCDate();
         SnSetupDTO snSetup = snSetUpDAO.getSnSetup(toPlan.getBusinessUnit());
         List<SnSpecInstructions> existingSpecInstForCurrentPlan = manufacturingPlanDAO.getSpecificInstructionsForMfgPlan(
@@ -4682,6 +4682,9 @@ public class ManufacturingPlanService {
             instruction.setStepOrderSub(step.getStepOrderSub());
             instruction.setRouteCode(routeCode);
             instruction.setRouteNumber(routeNumber);
+            if(!instruction.getBusinessUnit().equals(toPlan.getBusinessUnit())) {
+                specInstructionService.changeBusinessUnitOfSpecificInstruction(instruction, toPlan.getBusinessUnit());
+            }
             instructionsList.add(instruction);
         }
         return false;
@@ -4751,7 +4754,7 @@ public class ManufacturingPlanService {
             String routeCode,
             Long routeNumber,
             long stepOrder,
-            long stepOrderSub) {
+            long stepOrderSub) throws Exception {
         // Cases:
         // If cloning from another plan, then clone all instructions related to the source plan despite of the common operation check
         // If not and the operation is common, then cloning only if the operation allows
