@@ -1,4 +1,4 @@
-// LINT_TAG 4FBEA93AE63B2565FD4D3A0978BE2EDDDF7FFCB94AC8D66495CC4B64124C56A5
+// LINT_TAG B4A2CD3F020C898964ACBD61C5AE0681CFD9A19ED8045F4FF57CA6B401A1C457
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -691,7 +691,6 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
             woRoutingSql.append(" AND R.WHSE_ID IN :warehouseFilter ");
             woRoutingSql.append(" AND R.WHSE_ID = ROP.WHSE_ID ");
         }
-        addWareHouseFilter(agentOptions, woRoutingSql);
 
         woRoutingSql.append(") T ");
         woRoutingSql.append("ORDER BY T.HOST_ORGANIZATION, T.ROUTE_CODE, T.WORK_ORDER ");
