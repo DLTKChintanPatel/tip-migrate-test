@@ -473,6 +473,7 @@ public class RoutingCodeService {
             saveObjectList.add(routeRelatedToUpdatingPlan);
             routeNew.setRouteRev(routeRelatedToUpdatingPlan.getRouteRev() + 1);
         }
+        routeNew.setBusinessUnit(req.getBusinessUnit());
         routeNew.setGRouteCodePk(0);
         saveObjectList.add(routeNew);
 
