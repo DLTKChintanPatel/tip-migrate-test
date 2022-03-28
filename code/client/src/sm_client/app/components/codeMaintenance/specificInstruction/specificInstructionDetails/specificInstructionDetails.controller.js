@@ -786,7 +786,8 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                         "snSpecificInstruction":              this.domain.currentSelectedSpecificInstructionRecord,
                         "isSpecificInstructionDetailUpdated": true,
                         "businessUnit":                       this.userData.businessUnit,
-                        "isFromManufacturingPlan":            true
+                        "isFromManufacturingPlan":            true,
+                        "mfgPlanBusinessUnit": this.mdManufacturingPlanDomain.currentSelectedRecord.businessUnit,
                     };
                 } else {
                     if (this.isSpecificInstructionCommentUpdated) {
