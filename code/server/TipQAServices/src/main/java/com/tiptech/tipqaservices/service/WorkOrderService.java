@@ -3010,7 +3010,7 @@ public class WorkOrderService {
                                                                 String routeCode,
                                                                 Long routeNumber,
                                                                 long stepOrder,
-                                                                long stepOrderSub, Map<Long, Long> prevSpecInstPkToUpdatedSpecInstSn) throws SQLException {
+                                                                long stepOrderSub, Map<Long, Long> prevSpecInstPkToUpdatedSpecInstSn) throws Exception {
         Date currentDBDate = dateUtils.getCurrentUTCDate();
         SnSetupDTO snSetup = snSetUpDAO.getSnSetup(workOrder.getBusinessUnit());
         List<SnSpecInstructions> existingSpecInstForCurrentPlan = manufacturingPlanDAO.getSpecificInstructionsForMfgPlan(
@@ -3137,6 +3137,9 @@ public class WorkOrderService {
             instruction.setStepOrderSub(step.getStepOrderSub());
             instruction.setRouteCode(routeCode);
             instruction.setRouteNumber(routeNumber);
+            if(!instruction.getBusinessUnit().equals(workOrder.getBusinessUnit())) {
+                specInstructionService.changeBusinessUnitOfSpecificInstruction(instruction, workOrder.getBusinessUnit());
+            }
             instructionsList.add(instruction);
 
             if (dataSegments.size() > 0) {
@@ -3155,7 +3158,7 @@ public class WorkOrderService {
             Map<Long, List<ElementSpecificDataDTO>> dataSegmentsOfPlanZeroInsts,
             Long stepOrder,
             Long subStepOrder,
-            Map<Long, Long> previousSpecInstPkToUpdateSpecInstSn) throws SQLException, IOException {
+            Map<Long, Long> previousSpecInstPkToUpdateSpecInstSn) throws Exception {
         List <SnSpecInstructions> instructions = new ArrayList<>();
         boolean ignoreCloningSpecInst = ignoreCloningSpecInstForThisOperation(operation);
 
@@ -3166,7 +3169,7 @@ public class WorkOrderService {
 
             if(clonePlanZeroInstruction && (operation.getPlanNumber() == 0 && !"T".equals(operation.getCommonOperation()) || ("T".equals(operation.getCommonOperation()) && !ignoreCloningSpecInst))){
                 specInstructionService.cloneSpecicInstForOpStepWithPlanZero(operation.getOperationCode(), woOpStepResult.getStepOrder(), woOpStepResult.getStepOrderSub(), workOrder.getPartNumber(),
-                        workOrder.getPartRevision(), woOpStepResult.getPlanNumber(), woOpStepResult.getPlanRevision(), workOrder.getMrpRouteRev(), workOrder.getAlternate(), operation.getBusinessUnit(),
+                        workOrder.getPartRevision(), woOpStepResult.getPlanNumber(), woOpStepResult.getPlanRevision(), workOrder.getMrpRouteRev(), workOrder.getAlternate(), workOrder.getBusinessUnit(),
                         instructions, dataSegmentsOfPlanZeroInsts, businessUnits, null, null, previousSpecInstPkToUpdateSpecInstSn);
 
             }

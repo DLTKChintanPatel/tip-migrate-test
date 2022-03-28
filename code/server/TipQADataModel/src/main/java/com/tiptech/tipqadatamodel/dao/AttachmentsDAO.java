@@ -1625,8 +1625,17 @@ public class AttachmentsDAO extends BaseDAO {
         }
         return null;
     }
-    
+
     public long copyAttachmentGroup(Session session, String srcModule, long srcAttachmentGrp, String srcBusinessUnit, String dstModule, String dstBusinessUnit) throws Exception {
+        return copyAttachmentGroup(session, srcModule, srcAttachmentGrp, srcBusinessUnit, dstModule, dstBusinessUnit, 0);
+    }
+
+    @Transactional
+    public long copyAttachmentGroup(String srcModule, long srcAttachmentGrp, String srcBusinessUnit, String dstModule, String dstBusinessUnit, long dstAttachmentGrp) throws Exception {
+        return copyAttachmentGroup(sessionFactory.getCurrentSession(), srcModule, srcAttachmentGrp, srcBusinessUnit, dstModule, dstBusinessUnit, dstAttachmentGrp);
+    }
+
+    public long copyAttachmentGroup(Session session, String srcModule, long srcAttachmentGrp, String srcBusinessUnit, String dstModule, String dstBusinessUnit, long dstAttachmentGrp) throws Exception {
         String dstGrpTable = dstModule + "_GRP_TO_ATTACH";
         String dstCritTable = dstModule + "_CRIT_ATTACH";
         
@@ -1655,7 +1664,7 @@ public class AttachmentsDAO extends BaseDAO {
         );
         List<GrpToAttach> grpList = session.createQuery(criteria).getResultList();
         
-        long newAtGrp = getNextAttachmentGrp(dstGrpTable, dstBusinessUnit);
+        long newAtGrp = dstAttachmentGrp == 0 ? getNextAttachmentGrp(dstGrpTable, dstBusinessUnit): dstAttachmentGrp;
 
         GSetup gSetup= gSetupDAO.getGSetup(session, TipUtils.TIPWEB_IDENTIFIER);
         

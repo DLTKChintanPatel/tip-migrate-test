@@ -1313,6 +1313,7 @@ public class OperationDAO extends BaseDAO {
                         newSkill.setOperationCode(newOperation.getOperationCode());
                         newSkill.setPlanNumber(planNumber);
                         newSkill.setPlanRevision(planRevision);
+                        newSkill.setBusinessUnit(currentBu);
                         newSkill.setGOperationToSkillPk(0);
                         saveObjectList.add(newSkill);
                     }
@@ -1329,6 +1330,7 @@ public class OperationDAO extends BaseDAO {
                         newDefect.setPlanNumber(planNumber);
                         newDefect.setPlanRevision(planRevision);
                         newDefect.setGOperationToSnDefectPk(0);
+                        newDefect.setBusinessUnit(currentBu);
                         saveObjectList.add(newDefect);
                     }
                 });

@@ -129,6 +129,26 @@ public class SpecInstructionService {
         }
     }
 
+    public void changeBusinessUnitOfSpecificInstruction(SnSpecInstructions snSpecInstructions, String toBusinessUnit) throws Exception {
+        if(snSpecInstructions.getSpecInstMtsn() > 0) {
+            snSpecInstructions.setSpecInstMtsn(memoService.copyMemo(
+                    "SN", snSpecInstructions.getSpecInstMtsn(), snSpecInstructions.getBusinessUnit(),
+                    "SN", toBusinessUnit));
+        }
+        if(snSpecInstructions.getAttachmentGrp() > 0) {
+            snSpecInstructions.setAttachmentGrp(attachmentsDAO.copyAttachmentGroup(
+                    "SN", snSpecInstructions.getAttachmentGrp(), snSpecInstructions.getBusinessUnit(),
+                    "SN", toBusinessUnit));
+        }
+        if(snSpecInstructions.getAttachmentGrpViewable() > 0) {
+            snSpecInstructions.setAttachmentGrpViewable(attachmentsDAO.copyAttachmentGroup(
+                    "SN", snSpecInstructions.getAttachmentGrpViewable(), snSpecInstructions.getBusinessUnit(),
+                    "SN", toBusinessUnit));
+        }
+        // approval mtsn and attachmentGrp are ignored since the operation will happen on NEW
+        snSpecInstructions.setBusinessUnit(toBusinessUnit);
+    }
+
     public void cloneSpecicInstForOpStepWithPlanZero(
                                                     //GRouteOperationSteps step,
                                                     String operationCode,
@@ -147,7 +167,7 @@ public class SpecInstructionService {
                                                      List<String> businessUnitList,
                                                      String routeCode,
                                                      Long routeNumber,
-                                                     Map<Long, Long> prevSpecInstPkToUpdatedSpecInstSn) throws SQLException, IOException {
+                                                     Map<Long, Long> prevSpecInstPkToUpdatedSpecInstSn) throws Exception {
 
 
         String memoTextConcatenated = "";
@@ -156,6 +176,8 @@ public class SpecInstructionService {
         Set<Long> dataSegmentAlreadyAdded = new HashSet<>();
         List<ElementSpecificDataDTO> dataSegments = new ArrayList<>();
         SnSetupDTO snSetup = snSetUpDAO.getSnSetup(userInfo.getBusinessUnit());
+        long concatenatedAttachmentGrp = 0;
+        long concatenatedAttachmentGrpViewable = 0;
 
         List<SnSpecInstructions> instructionsToBeCopied = manufacturingPlanDAO.getSpecificInstructionsForMfgPlan(
                 operationCode,
@@ -177,7 +199,10 @@ public class SpecInstructionService {
                 continue;
             }
 
-            copyInstructionAttachmentsSns(instruction, attachmentSns, attachmentSnsViewableOnly);
+            concatenatedAttachmentGrp = attachmentsDAO.copyAttachmentGroup("SN", instruction.getAttachmentGrp(), instruction.getBusinessUnit(),
+                    "SN", currentBU, concatenatedAttachmentGrp);
+            concatenatedAttachmentGrpViewable = attachmentsDAO.copyAttachmentGroup("SN", instruction.getAttachmentGrpViewable(), instruction.getBusinessUnit(),
+                    "SN", currentBU, concatenatedAttachmentGrpViewable);
 
             // Don't need to go through instruction logic if instruction is blank.
             if(instruction.getSpecInstMtsn() == null) {
@@ -248,8 +273,8 @@ public class SpecInstructionService {
             concatenatedInstruction.setRStatus("A");
             concatenatedInstruction.setBusinessUnit(currentBU);
             concatenatedInstruction.setSpecInstMtsn(memoService.saveMemoHtml("SN", currentBU, memoTextConcatenated, null));
-            concatenatedInstruction.setAttachmentGrp(updateAttachmentGrpsOfInstruction(attachmentSns, currentBU, 0L));
-            concatenatedInstruction.setAttachmentGrpViewable(updateAttachmentGrpsOfInstruction(attachmentSnsViewableOnly, currentBU, 0L));
+            concatenatedInstruction.setAttachmentGrp(concatenatedAttachmentGrp);
+            concatenatedInstruction.setAttachmentGrpViewable(concatenatedAttachmentGrpViewable);
             instructionsList.add(concatenatedInstruction);
             if (dataSegments.size() > 0) {
                 dataSegmentsOfPlanZeroInsts.put(concatenatedInstruction.getSpecInstSn(), dataSegments);

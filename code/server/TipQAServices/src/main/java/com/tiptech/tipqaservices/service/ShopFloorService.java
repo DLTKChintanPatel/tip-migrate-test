@@ -1419,6 +1419,7 @@ public class ShopFloorService {
                 businessUnit = userInfo.getBusinessUnit();
             }
             List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(specificInstructionToSave.getBusinessUnit());
+            String mfgPlanBusinessUnit = isNullorEmpty(request.getMfgPlanBusinessUnit()) ? specificInstructionToSave.getBusinessUnit(): request.getMfgPlanBusinessUnit();
 
             SnSetupDTO snSetup = snSetUpDAO.getSnSetup(specificInstructionToSave.getBusinessUnit());
             
@@ -1456,7 +1457,7 @@ public class ShopFloorService {
                                                                                                       specificInstructionToSave.getSpecInstRev());
                 
                 if(!isNull(specificInstructionToSave.getPlanNumber()) && isNull(specificInstructionToSave.getPlanRevision())){
-                    existingManufacturingPlanDto = manufacturingPlanDAO.getLatestManufacturingPlan(specificInstructionToSave.getPlanNumber(), specificInstructionToSave.getBusinessUnit(), businessUnits);
+                    existingManufacturingPlanDto = manufacturingPlanDAO.getLatestManufacturingPlan(specificInstructionToSave.getPlanNumber(), mfgPlanBusinessUnit, businessUnits);
                     if(isNull(existingManufacturingPlanDto)){
                         response.setMessage("INVALID_PLAN_NUMBER");
                         return response;
@@ -1630,6 +1631,10 @@ public class ShopFloorService {
             }
             if(workOrder != null && workOrder.getChangeEventNum() != 0) {
                 specificInstructionToSave.setChangeEventNum(workOrder.getChangeEventNum());
+            }
+            if (request.isIsFromManufacturingPlan() && !mfgPlanBusinessUnit.equals(specificInstructionToSave.getBusinessUnit())) {
+                // update at the end to avoid relational loading issue
+                specInstructionService.changeBusinessUnitOfSpecificInstruction(specificInstructionToSave, mfgPlanBusinessUnit);
             }
             shopFloorDAO.saveOrUpdateSpecificInstruction(specificInstructionToSave, true, changeEvent);
             if (!isNull(specificInstructionToSave.getOperationCode()) && !isNull(specificInstructionToSave.getStepOrder()) && !isNull(specificInstructionToSave.getStepOrderSub())) {

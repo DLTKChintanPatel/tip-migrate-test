@@ -19,6 +19,7 @@ public class SaveSpecificInstructionRequestDTO {
     private SnSpecInstructions snSpecificInstruction;
     private List<Long> attachmentGrpList;
     private List<Long> visibleAttachmentGrpList;
+    private String mfgPlanBusinessUnit;
 
     public void setIsSpecificInstructionDetailUpdated(boolean isSpecificInstructionDetailUpdated) {
         this.isSpecificInstructionDetailUpdated = isSpecificInstructionDetailUpdated;
@@ -74,5 +75,13 @@ public class SaveSpecificInstructionRequestDTO {
 
     public void setVisibleAttachmentGrpList(List<Long> visibleAttachmentGrpList) {
         this.visibleAttachmentGrpList = visibleAttachmentGrpList;
+    }
+
+    public String getMfgPlanBusinessUnit() {
+        return mfgPlanBusinessUnit;
+    }
+
+    public void setMfgPlanBusinessUnit(String mfgPlanBusinessUnit) {
+        this.mfgPlanBusinessUnit = mfgPlanBusinessUnit;
     }
 }
