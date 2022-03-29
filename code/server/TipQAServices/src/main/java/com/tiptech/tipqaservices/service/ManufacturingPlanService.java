@@ -1,4 +1,4 @@
-// LINT_TAG 5B74EBD37F8D1AEA3C321D0F5EE1F8CDAE2D749D2F382BE2597DDD90FCB25BE1
+// LINT_TAG 76804FD314A6B729DAA41055D9391047FEBA9D09EB3F03D876BC99C80AE94350
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -515,6 +515,9 @@ public class ManufacturingPlanService {
                             opstep.setCommonOperation(operationCode.getCommonOperation());
                             opstep.setCloneAssociatedSpecInst(operationCode.getCloneAssociatedSpecInst());
                         }
+                    }
+                    if (isNull(opstep.getOperationHours())) {
+                        opstep.setOperationHours(BigDecimal.ZERO);
                     }
                 }
             }
@@ -3390,7 +3393,7 @@ public class ManufacturingPlanService {
                     null,
                     session);
             
-            String associatedCmValidationMessage = validateManufacturingPlanForAssociatedCompletedCm(gManufactoringPlanResponse);
+            String associatedCmValidationMessage = validateManufacturingPlanForAssociatedCompletedCm(gManufactoringPlanResponse, businessUnitList);
             if(associatedCmValidationMessage != null) {
                 session.close();
                 response.setMessage(associatedCmValidationMessage);
@@ -3588,8 +3591,9 @@ public class ManufacturingPlanService {
         return response;
     }
     
-    private String validateManufacturingPlanForAssociatedCompletedCm(GManufacturingPlan mfgPlan) {
-        GPlanningApprovalType planningApprovalType = gPlanningApprovalTypeDAO.getGPlanningApprovalType(mfgPlan.getPlanningApprovalType(), mfgPlan.getBusinessUnit());
+    private String validateManufacturingPlanForAssociatedCompletedCm(GManufacturingPlan mfgPlan, List<String> buList) {
+        GPlanningApprovalType planningApprovalType =
+                gPlanningApprovalTypeDAO.getGPlanningApprovalType(mfgPlan.getPlanningApprovalType(), buList);
         if("T".equals(planningApprovalType.getRequireCompleteCm()) && mfgPlan.getPlanRevision() > 1) {
             String message = "THE_MANUFACTURING_PLAN_CANNOT_BE_MOVED_TO_APPROVAL_STATUS_WAITING_AT_THIS_TIME_AS_ASSOCIATED_CM_IS_NOT_COMPLETE";
             if(mfgPlan.getCmRecordPk() != null) {
