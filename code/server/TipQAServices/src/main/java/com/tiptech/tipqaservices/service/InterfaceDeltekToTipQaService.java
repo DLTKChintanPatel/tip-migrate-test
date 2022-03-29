@@ -1,4 +1,4 @@
-// LINT_TAG 617F044AF49715962E4A313BE47F6E8198061702EA0A9ADEA632C7A9C6416415
+// LINT_TAG D2D792F36711D9DBDD81339C27C498D6A13D8B73C68A4D63D2A9AAE447CA74CC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -809,7 +809,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         stgBomUpper.setUlBomMtsn((upperQueryResult[3] != null)? Long.valueOf(String.valueOf(upperQueryResult[3])) : null);
         stgBomUpper.setAttachmentGrp((upperQueryResult[4] != null)? Long.valueOf(String.valueOf(upperQueryResult[4])) : 0L);
         try {
-            stgBomUpper.setBomConfigId((upperQueryResult[10] != null) ? Long.parseLong((String) upperQueryResult[10]) : null);
+            stgBomUpper.setBomConfigId(StringHelper.getStringValueFromQueryResult(upperQueryResult[10]));
         }catch (Exception e) {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     e.getMessage(), logs);

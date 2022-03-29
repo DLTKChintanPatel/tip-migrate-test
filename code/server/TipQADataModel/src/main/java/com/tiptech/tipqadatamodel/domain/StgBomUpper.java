@@ -1,4 +1,4 @@
-// LINT_TAG 6BB21E50E1246116BB450DE1B6050E57CD874B37B808C63E781CC93CE68AA6A9
+// LINT_TAG 312A49FE7563AF879693E4B89F8976A8F42EF19C059023081FE54682C185FE11
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -12,7 +12,7 @@ public class StgBomUpper extends StgMasterBase {
     private Long ulBomMtsn;
     private long attachmentGrp;
     private String alternate;
-    private Long bomConfigId;
+    private String bomConfigId;
 
     public long getBomUpperId() {
         return bomUpperId;
@@ -80,11 +80,11 @@ public class StgBomUpper extends StgMasterBase {
         this.alternate = alternate;
     }
 
-    public Long getBomConfigId() {
+    public String getBomConfigId() {
         return bomConfigId;
     }
 
-    public void setBomConfigId(Long bomConfigId) {
+    public void setBomConfigId(String bomConfigId) {
         this.bomConfigId = bomConfigId;
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 960D60220B1A9C80012B9C9C638BA32B913E613348224B5CAA75682DA826A2C8
+// LINT_TAG 144B02E1223CA9A08D1657597365EAF57D9A6B451C01456B64BB7E590256E718
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -4202,7 +4202,7 @@ public class ItemDAO extends BaseDAO {
     }
 
     @Transactional
-    public SnBomUpper getsnBomUpper(String ulPartNumber,  String ulPartRev, String workOrder, Long bomConfigId, String businessUnit) {
+    public SnBomUpper getsnBomUpper(String ulPartNumber,  String ulPartRev, String workOrder, String bomConfigId, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
 
         Criteria cr = session.createCriteria(SnBomUpper.class);
