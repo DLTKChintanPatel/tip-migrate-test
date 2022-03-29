@@ -1,4 +1,4 @@
-// LINT_TAG D8671859A0AEA3EAC985E42EE6D4760FCED8F5D1A55B269D4189632D8B7A39DC
+// LINT_TAG 332ECBD92CDFBC3640DF1F1EB89EE124196B9BF76335712C2F1AB2A91ECEED1D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -749,13 +749,16 @@ class ncDispositionController extends NonconformanceController {
     }
 
     dataModified () {
-        if ( this.ncRecord.ncsn && !this.dataLoading ) {
+        if ( this.ncRecord.ncsn && !this.dataLoading && !this.navigateBtnClick ) {
             this.domain.isNcUpdating = true;
             //Lock the record
             if (this.domain.lockedNcsn != this.ncRecord.ncsn) {
                 super.lockNc(this.ncRecord.ncsn);
             }
         }
+        setTimeout(() => {
+            this.navigateBtnClick = false;
+        }, 200);
     }
 
     dispCodeModified() {
@@ -2927,18 +2930,22 @@ class ncDispositionController extends NonconformanceController {
     }
 
     clickPrevious () {
+        this.navigateBtnClick = true;
         this.setActiveRecord( this.scope.currentNumber - 1 );
     }
 
     clickNext () {
+        this.navigateBtnClick = true;
         this.setActiveRecord( this.scope.currentNumber + 1 );
     }
 
     clickFirst () {
+        this.navigateBtnClick = true;
         this.setActiveRecord( 0 );
     }
 
     clickLast () {
+        this.navigateBtnClick = true;
         this.setActiveRecord( this.ncData.nclinesD.length - 1 );
     }
 
