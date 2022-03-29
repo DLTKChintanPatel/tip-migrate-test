@@ -1,4 +1,4 @@
-// LINT_TAG 617F044AF49715962E4A313BE47F6E8198061702EA0A9ADEA632C7A9C6416415
+// LINT_TAG 8D1628F0060FC3BB5957DC4EFE81C3036ED814D6DCB853F59F9DD5480CE654F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -809,7 +809,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         stgBomUpper.setUlBomMtsn((upperQueryResult[3] != null)? Long.valueOf(String.valueOf(upperQueryResult[3])) : null);
         stgBomUpper.setAttachmentGrp((upperQueryResult[4] != null)? Long.valueOf(String.valueOf(upperQueryResult[4])) : 0L);
         try {
-            stgBomUpper.setBomConfigId((upperQueryResult[10] != null) ? Long.parseLong((String) upperQueryResult[10]) : null);
+            stgBomUpper.setBomConfigId(StringHelper.getStringValueFromQueryResult(upperQueryResult[10]));
         }catch (Exception e) {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     e.getMessage(), logs);
@@ -2508,6 +2508,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         stgRouting.setHostLastImportDate(dateUtils.getCurrentUTCDate());
                         stgRouting.setStepOrderSub((queryResult[13] != null)? ((Number)queryResult[13]).longValue() : 1L);
                         stgRouting.setWorkCenter(Objects.toString(queryResult[14], null));
+                        stgRouting.setOperationHours((BigDecimal) queryResult[16]);
                         response = stgRoutingDAO.saveRouting(stgRouting, true, logId, agentInfo, logs);
                         if (canUpdateCurrentDate(hostRecordDate, currentDate)) {
                             currentDate = hostRecordDate;
