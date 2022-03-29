@@ -1,4 +1,4 @@
-// LINT_TAG B71CE614162EEC43F55F36BECD1B216229D2A903E4A562E954DFB55DD61AA91A
+// LINT_TAG 97009DBFF7188DAA96CBCD0A088EB812BC7E511079D573012EAB80FE63864473
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -973,8 +973,8 @@ class RIResultController extends ReceivingInspectionController {
             params.riRecord.qtyDestroyed = this.quantities.qtyDestroyedNew;
             params.riRecord.qtyOpen = this.quantities.qtyOpenNew;
         }
-        params.riRecord.dateInsp = this.dateToFrmtDateDetailed(new Date(params.riRecord.dateInsp));
-        params.riRecord.dateCreated = this.dateToFrmtDateDetailed(new Date(params.riRecord.dateCreated));
+        params.riRecord.dateInsp = this.dateToFrmtDateDetailedWithoutAmPm(new Date(params.riRecord.dateInsp));
+        params.riRecord.dateCreated = this.dateToFrmtDateDetailedWithoutAmPm(new Date(params.riRecord.dateCreated));
         if (this.domain.modifiedRiIdentRec.riRecord.resultText != this.domain.riIdentRec.riRecord.resultText) {
             params.inspectorMemoText = this.domain.modifiedRiIdentRec.riRecord.resultText;
             params.inspectorMemoChanged = true;
