@@ -809,7 +809,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         stgBomUpper.setUlBomMtsn((upperQueryResult[3] != null)? Long.valueOf(String.valueOf(upperQueryResult[3])) : null);
         stgBomUpper.setAttachmentGrp((upperQueryResult[4] != null)? Long.valueOf(String.valueOf(upperQueryResult[4])) : 0L);
         try {
-            stgBomUpper.setBomConfigId((upperQueryResult[10] != null) ? Long.parseLong((String) upperQueryResult[10]) : null);
+            stgBomUpper.setBomConfigId(StringHelper.getStringValueFromQueryResult(upperQueryResult[10]));
         }catch (Exception e) {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     e.getMessage(), logs);

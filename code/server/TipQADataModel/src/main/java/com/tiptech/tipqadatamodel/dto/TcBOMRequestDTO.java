@@ -1,4 +1,4 @@
-// LINT_TAG BAB26E2FEBEBBA07C3C1C2EE64A0ABFD973D69AED919174BA19BC2FF1CD2269
+// LINT_TAG D30F5B5276E5DA15B873E7479FD534106F08DA3DC2BF1F887121E87D4DDA7A19
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,7 +19,7 @@ public class TcBOMRequestDTO extends BaseRequestDTO {
     private Long bomRevision;
     private String ulPartRev;
     private String workOrder;
-    private Long bomConfigId;
+    private String bomConfigId;
 
     public TcBOMRequestDTO() {
     }
@@ -81,11 +81,11 @@ public class TcBOMRequestDTO extends BaseRequestDTO {
         this.workOrder = workOrder;
     }
 
-    public Long getBomConfigId() {
+    public String getBomConfigId() {
         return bomConfigId;
     }
 
-    public void setBomConfigId(Long bomConfigId) {
+    public void setBomConfigId(String bomConfigId) {
         this.bomConfigId = bomConfigId;
     }
     

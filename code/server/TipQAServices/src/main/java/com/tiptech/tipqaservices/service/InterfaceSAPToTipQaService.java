@@ -1,4 +1,4 @@
-// LINT_TAG 71424F6BFB01ED6B707CB8523B71188246DFF78F642B556ED8DB208BF33A8D9D
+// LINT_TAG 5AF0C321271B5935A36DE63103A2E051FDC65236F7F68BF59ED09AC05FBED943
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -1825,7 +1825,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         Date hostLastCreatedDate = parseDateFromJSON(lowerBomObject.get("Andat").asText());
         Date hostLastUpdateDate = parseDateFromJSON(lowerBomObject.get("Aedat").asText());
         stgBomUpper.setHostLastModifiedDate(getMaxDate(hostLastCreatedDate,hostLastUpdateDate));
-        stgBomUpper.setBomConfigId(lowerBomObject.get("Stlnr").asLong());
+        stgBomUpper.setBomConfigId((lowerBomObject.get("Stlnr").asText()));
         return stgBomUpper;
     }
 
@@ -2282,7 +2282,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                             break;
                         }
                         ArrayNode hostWorkOrderBOMList = (ArrayNode) workOrderObject.get("NavBOMWOAssociation").get("results");
-                        Long bomConfigId = workOrderObject.get("BomConfigId").asLong();
+                        String bomConfigId = workOrderObject.get("BomConfigId").asText();
                         Date hostRecordDate = parseDateFromJSON(workOrderObject.get("Aedat").asText());
                         StgBomUpper previouslyProcessedBomUpper = null;
                         for(JsonNode hostWoBOM : hostWorkOrderBOMList) {
