@@ -3267,7 +3267,7 @@ public class InterfaceToTipQaDataService {
                 stgWorkOrderRouteHeader.getWorkOrderRouteHeaderId(), businessUnit);
         boolean saveResult = true;
         boolean newOpStepFound = false;
-
+        List<String> businessUnits = businessUnitDAO.getBusinessUnitList(agentInfo.getBusinessUnit());
         for (StgWorkOrderOperationSteps stgWoOpStep : stgWoOperationSteps) {
 
             GWorkOrderOperationSteps gWoOpSteps = stgWorkOrderOperationStepsDAO.getGWoOperationSteps(
@@ -3279,7 +3279,7 @@ public class InterfaceToTipQaDataService {
                     0L,
                     businessUnit);
             boolean newOpStepsRecord = !(gWoOpSteps.getGWorkOrderOperStepsPk() > 0L);
-            if(!newOpStepsRecord && !"W".equals(gWoOpSteps.getOperationStatus()) && !"A".equals(gWoOpSteps.getOperationStatus())) {
+            if (!newOpStepsRecord && !"W".equals(gWoOpSteps.getOperationStatus()) && !"A".equals(gWoOpSteps.getOperationStatus())) {
                 stgWoOpStep.setrStatus("C");
                 stgWorkOrderOperationStepsDAO.saveWorkOrderOperationSteps(stgWoOpStep, false, logId, agentInfo, logs);
                 continue;
@@ -3304,7 +3304,7 @@ public class InterfaceToTipQaDataService {
                 }
 
                 GOperation operation = stgOperationDAO.getGOperationWithMBU(stgWoOpStep.getOperationCode(),
-                        businessUnitDAO.getBusinessUnitList(agentInfo.getBusinessUnit()), agentInfo.getBusinessUnit());
+                        businessUnits, agentInfo.getBusinessUnit());
                 if (!isNull(operation)) {
                     gWoOpSteps.setGOperationHistPk(operation.getGOperationHistPk());
                 }
@@ -3339,7 +3339,11 @@ public class InterfaceToTipQaDataService {
                 gWoOpSteps.setOperationStatus(("Y".equals(gWoOpSteps.getAltOperation())) ? "A" : "W");
             }
 
-            GOperation gOperation = stgOperationDAO.getGOperation(gWoOpSteps.getOperationCode(), businessUnit);
+            GOperation gOperation = stgOperationDAO.getGOperation(gWoOpSteps.getOperationCode(), businessUnits, businessUnit, false);
+            if (gOperation == null) {
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                        "Defaults used since GOperation record does not exist for the operation step: " + stgWoOpStep.getStepOrder() + "/" + stgWoOpStep.getOperationCode(), logs);
+            }
             populateOperationStepsFromOperation(gWoOpSteps, gOperation);
             try {
                 logger.debug(
@@ -5901,6 +5905,7 @@ public class InterfaceToTipQaDataService {
         List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
         String businessUnit = agentInfo.getBusinessUnit();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
         long logId = interfaceAgentLogDTO.getLogId();
         String uniqueIdentifier = "";
         Pair<String, String> operationAgentLogStrings = getOperationAgentLogStrings(agentInfo);
@@ -5926,7 +5931,7 @@ public class InterfaceToTipQaDataService {
 
                 String errorMessage = null;
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, uniqueIdentifier, logs);
-                GOperation gOperation = stgOperationDAO.getGOperation(stgOperation.getOperationCode(), businessUnit);
+                GOperation gOperation = stgOperationDAO.getGOperation(stgOperation.getOperationCode(), businessUnits, businessUnit, true);
                 GOperationExt gOperationExt = gOperationDAO.getGRoutingExt(gOperation);
                 Boolean newRecord = !(gOperation.getGOperationPk() > 0L);
                 if ("A".equals(gOperation.getRStatus())) {
