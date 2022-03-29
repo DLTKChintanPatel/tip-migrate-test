@@ -1,4 +1,4 @@
-// LINT_TAG 2F48368EF32B1EBDEACD5898A39FB1F940E321BCDD3923703BB26CF4326BB732
+// LINT_TAG 4C53B848FBE1202237A8AE6DCD8D75AC5ABEC095FE16312D0802914306D6C003
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqadatamodel.domain;
 
 import lombok.AllArgsConstructor;
 
+import java.math.BigDecimal;
 import java.util.Comparator;
 import java.util.Date;
 
@@ -48,6 +49,7 @@ public class StgRouting extends StgMasterBase {
     private String alternate;
     private Long stepOrderSub;
     private long routeNumber;
+    private BigDecimal operationHours;
 
     public StgRouting() {
         this.routeNumber = 1L;
@@ -303,6 +305,14 @@ public class StgRouting extends StgMasterBase {
 
     public Long getStepOrderSub() {
         return stepOrderSub;
+    }
+
+    public BigDecimal getOperationHours() {
+        return operationHours;
+    }
+
+    public void setOperationHours(BigDecimal operationHours) {
+        this.operationHours = operationHours;
     }
 
     public void setStepOrderSub(Long stepOrderSub) {

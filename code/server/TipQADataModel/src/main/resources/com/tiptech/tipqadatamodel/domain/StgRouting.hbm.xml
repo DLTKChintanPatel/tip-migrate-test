@@ -137,6 +137,11 @@
                 <comment>Route Number: Used to uniquely identify records</comment>
             </column>
         </property>
+        <property name="operationHours" type="big_decimal">
+            <column name="OPERATION_HOURS" precision="10" scale="4">
+                <comment>The standard time that it takes to perform this routing operation</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>
