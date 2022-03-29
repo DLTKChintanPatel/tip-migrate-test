@@ -1,4 +1,4 @@
-// LINT_TAG 40952FE3AA79D7E4FAB629E73675D9CF1FDDC4888F701823A3EDB54504960C1C
+// LINT_TAG 1C283C831AF9290BAA4B447A0CCFE0475776189B05CFB352D5D24EF791CBDA11
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6027,7 +6027,7 @@ public class InterfaceToTipQaDataService {
         return response;
     }
 
-    Pair<String, String> getOperationAgentLogStrings(AgentInfoDTO agentInfo) {
+    private Pair<String, String> getOperationAgentLogStrings(AgentInfoDTO agentInfo) {
 
         String agentType = agentInfo.getAgentType();
         String agentString;
