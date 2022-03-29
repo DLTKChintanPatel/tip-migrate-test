@@ -1,11 +1,11 @@
-// LINT_TAG E3BBDC2E2AFF46BF1F0009D707C370B5E343D5CD58FC7DDF5017F6839D45C8F8
+// LINT_TAG 634C89D1DA3753E12C14D828D786DC65DA5821BCA0D4469EAA32A9F43500084
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
 
 class NcProcessReportTypeController extends ComponentController {
     constructor(name, dataService, ncprocessreporttypedomain, ncprocessreporttypeservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super(name, dataService, $state, $q, $scope);
+        super(name, dataService, $state, $q, $scope, ncprocessreporttypedomain);
         this.domain = ncprocessreporttypedomain;
         this.ncprocessreporttypeservice = ncprocessreporttypeservice;
         this.dataService = dataService;

@@ -1,4 +1,4 @@
-// LINT_TAG C2D5E36A88DDB08EEF2D94772DFB8525896FA30E273E80B7E0A382388150412F
+// LINT_TAG 703862EFD8F68D6DEA56848364A10F243326698FA60871CA1775FC86604C59C2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -279,6 +279,9 @@ class NcTypeSetupController extends ComponentController {
             let params = {
                 "businessUnit": this.domain.ncType.businessUnit
             };
+            if (this.showChildBUCheckBox()) {
+                params.queryLbu = true;
+            }
             this.dataService.getNcProcessReportTypeRecordsList(params).then(data =>{
                 if (data.data.message) {
                     this.warningMessage = data.data.message;

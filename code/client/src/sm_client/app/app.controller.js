@@ -1,4 +1,4 @@
-// LINT_TAG 97A802DF6B7C17E3290C6976CD6A60229C9EB2F3CAF25C85A990332370883DC3
+// LINT_TAG 1370D61AF36A48C0C188513C4F35D6E05E6134842412A498F9DD058F1FB6A0E1
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2417,7 +2417,7 @@ class AppController extends ComponentController {
 
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('SFEfrmGWorkOrders822'),
+                                        "isVisible":  this.userCanViewPage('SFEfrmGWorkOrders822') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                                         "name":       lang.WORK_ORDER,
                                         "url":        "app.masterdata.mdworkorder.woquery",
                                         "parentName": "app.masterdata.mdworkorder",
@@ -5887,7 +5887,7 @@ class AppController extends ComponentController {
                                         "accessType": this.userData && this.userData.menuAccessMap.MDfrmWarehouse953 ? this.userData.menuAccessMap.MDfrmWarehouse953.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('MDfrmWorkOrder953'),
+                                        "isVisible":  this.userCanViewPage('MDfrmWorkOrder953') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                                         "name":       lang.WORK_ORDER,
                                         "url":        "app.masterdata.mdworkorder.woquery",
                                         "parentName": "app.masterdata.mdworkorder",

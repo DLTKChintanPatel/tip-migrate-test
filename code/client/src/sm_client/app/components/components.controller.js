@@ -1,4 +1,4 @@
-// LINT_TAG 5FE860DC88D05645B01FEEA6BCAEE06606D069D7DEAE74571E113D572A3D0800
+// LINT_TAG 1F14DA36B44FD8765148A0924ABC6EEF46DB19CA0718C643CDA03F90E2100366
 /**
  * Base controller class
  */
@@ -1370,7 +1370,7 @@ class ComponentController {
         }
     }
 
-    //Convert date object into detailed date string (mm/dd/yyy hh:mm:ss)
+    //Convert date object into detailed date string (mm/dd/yyy hh:mm:ss am/pm)
     dateToFrmtDateDetailed(dateObj) {
         if (dateObj) {
             let date = new Date(dateObj);
