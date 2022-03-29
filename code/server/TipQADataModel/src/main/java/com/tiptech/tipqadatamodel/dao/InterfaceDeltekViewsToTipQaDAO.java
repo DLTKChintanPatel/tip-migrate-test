@@ -691,7 +691,6 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
             woRoutingSql.append(" AND R.WHSE_ID IN :warehouseFilter ");
             woRoutingSql.append(" AND R.WHSE_ID = ROP.WHSE_ID ");
         }
-        addWareHouseFilter(agentOptions, woRoutingSql);
 
         woRoutingSql.append(") T ");
         woRoutingSql.append("ORDER BY T.HOST_ORGANIZATION, T.ROUTE_CODE, T.WORK_ORDER ");

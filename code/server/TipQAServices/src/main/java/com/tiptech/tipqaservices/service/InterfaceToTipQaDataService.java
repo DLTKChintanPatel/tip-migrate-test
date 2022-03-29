@@ -1,4 +1,4 @@
-// LINT_TAG 8948E0FF44F5F5C6F1582B029B816CAB66FE66320C35F59F39337B623224E859
+// LINT_TAG 40952FE3AA79D7E4FAB629E73675D9CF1FDDC4888F701823A3EDB54504960C1C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2805,9 +2805,8 @@ public class InterfaceToTipQaDataService {
     }
 
     private boolean shouldRunWoOperations(AgentInfoDTO agentInfo, OracleToQAOptions oracleAgentOptions,
-                                          HostToQAOptions hostToQaOptions, DeltekToQAOptions deltekToQAOptions) {
-        return (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) && deltekToQAOptions != null && deltekToQAOptions.activateWORouting != null && deltekToQAOptions.activateWORouting == true) ||
-                (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) && oracleAgentOptions != null && oracleAgentOptions.activateWORouting != null && oracleAgentOptions.activateWORouting == true) ||
+                                          HostToQAOptions hostToQaOptions) {
+        return (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) && oracleAgentOptions != null && oracleAgentOptions.activateWORouting != null && oracleAgentOptions.activateWORouting == true) ||
                 (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) && hostToQaOptions != null && hostToQaOptions.activateWORouting != null && hostToQaOptions.activateWORouting == true);
     }
 
@@ -2990,7 +2989,7 @@ public class InterfaceToTipQaDataService {
             }
 
             // Wo Operations
-            boolean shouldProcessWoOperations = shouldRunWoOperations(agentInfo, oracleAgentOptions, hostToQaOptions, deltekToQAOptions);
+            boolean shouldProcessWoOperations = shouldRunWoOperations(agentInfo, oracleAgentOptions, hostToQaOptions);
             if (shouldProcessWoOperations) {
                 processSubAgentOperations(interfaceAgentLogDTO);
             }
@@ -3305,7 +3304,7 @@ public class InterfaceToTipQaDataService {
                 }
 
                 GOperation operation = stgOperationDAO.getGOperationWithMBU(stgWoOpStep.getOperationCode(),
-                        businessUnitDAO.getBusinessUnitList(agentInfo.getBusinessUnit()));
+                        businessUnitDAO.getBusinessUnitList(agentInfo.getBusinessUnit()), agentInfo.getBusinessUnit());
                 if (!isNull(operation)) {
                     gWoOpSteps.setGOperationHistPk(operation.getGOperationHistPk());
                 }
@@ -5589,8 +5588,10 @@ public class InterfaceToTipQaDataService {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Started Routing");
 
-            // Operations
-            processSubAgentOperations(interfaceAgentLogDTO);
+            if (!EnumTypes.MRP_TYPE.DELTEK.getValue().equals(agentInfo.getMrpType())) {
+                // Operations
+                processSubAgentOperations(interfaceAgentLogDTO);
+            }
 
             List<StgRouting> stgRoutingList = stgRoutingDAO.getRoutingList(businessUnit);
             long currentRouteCodePk = -1L;
@@ -5618,7 +5619,7 @@ public class InterfaceToTipQaDataService {
                 boolean add = true;
                 for(StgRouting stgRouting : stgRoutingEntry.getValue()) {
                     GOperation gOperation = stgOperationDAO.getGOperationWithMBU(stgRouting.getOperationCode(),
-                            businessUnitDAO.getBusinessUnitList(agentInfo.getBusinessUnit()));
+                            businessUnitDAO.getBusinessUnitList(agentInfo.getBusinessUnit()), agentInfo.getBusinessUnit());
                     if(isNull(gOperation) || gOperation.getGOperationPk() == 0L) {
                         add = false;
                         break;
@@ -5753,7 +5754,7 @@ public class InterfaceToTipQaDataService {
                             }
 
                             GOperation gOperation = stgOperationDAO.getGOperationWithMBU(stgRouting.getOperationCode(),
-                                    businessUnitDAO.getBusinessUnitList(agentInfo.getBusinessUnit()));
+                                    businessUnitDAO.getBusinessUnitList(agentInfo.getBusinessUnit()), agentInfo.getBusinessUnit());
 
                             if (gOperation != null && gOperation.getGOperationPk() > 0L) {
                                 op.setLaunchExternalType(gOperation.getLaunchExternalType());
@@ -5902,10 +5903,13 @@ public class InterfaceToTipQaDataService {
         String businessUnit = agentInfo.getBusinessUnit();
         long logId = interfaceAgentLogDTO.getLogId();
         String uniqueIdentifier = "";
+        Pair<String, String> operationAgentLogStrings = getOperationAgentLogStrings(agentInfo);
+        String agentString = operationAgentLogStrings.getLeft();
+        String parentAgentString = operationAgentLogStrings.getRight();
 
         try {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                    "Started Operation Subagent", logs);
+                    "Started Operation " + agentString, logs);
             List<StgOperation> stgOperationList = stgOperationDAO.getOperationList(businessUnit);
             if(stgOperationList != null) {
                 agentRecordProcessCount = stgOperationList.size();
@@ -6016,11 +6020,27 @@ public class InterfaceToTipQaDataService {
             logExceptionForAgent(e, "InterfaceToTipQaDataService.processSubAgentOperations", uniqueIdentifier, interfaceAgentLogDTO);
         } finally {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                    "Completed Operation Subagent", logs);
+                    "Completed Operation " + agentString, logs);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                    agentRecordProcessCount + " Records have been processed by the Work Order Operation Agent", logs);
+                    agentRecordProcessCount + " Records have been processed by the" + parentAgentString + "Operation Agent", logs);
         }
         return response;
+    }
+
+    Pair<String, String> getOperationAgentLogStrings(AgentInfoDTO agentInfo) {
+
+        String agentType = agentInfo.getAgentType();
+        String agentString;
+        String parentAgentString;
+        if (EnumTypes.BACKGROUND_AGENT.OPERATION.getValue().equals(agentType)) {
+            agentString = "Agent";
+            parentAgentString = " ";
+        } else {
+            agentString = "Subagent";
+            parentAgentString = " " + agentType + " ";
+        }
+
+        return new Pair<String, String> (agentString, parentAgentString);
     }
 
     private boolean processWorkOrderCustomerAgent(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
