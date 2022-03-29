@@ -1,4 +1,4 @@
-// LINT_TAG 76470A483830D1B477D5155865DEE438268918B4F9337519E15D32B5335CE967
+// LINT_TAG 960D60220B1A9C80012B9C9C638BA32B913E613348224B5CAA75682DA826A2C8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -2118,8 +2118,7 @@ public class ItemDAO extends BaseDAO {
         snBomUpper.setWorkOrder((String) queryResult[index++]);
         snBomUpper.setUlRev(queryResult[index] != null ? new BigDecimal(queryResult[index].toString()) : null);
         index++;
-        snBomUpper.setBomConfigId(queryResult[index] != null ? ((BigDecimal) queryResult[index]).longValue() : null);
-        index++;
+        snBomUpper.setBomConfigId((String) queryResult[index++]);
         snBomUpper.setLineReplaceableUnit((String) queryResult[index++]);
         snBomUpper.setCustomerReportable((String) queryResult[index++]);
         snBomUpper.setUlPartPlanner((String) queryResult[index++]);
@@ -3827,9 +3826,7 @@ public class ItemDAO extends BaseDAO {
             result.setHostOrganization((String) temp[8]);
             result.setAlternate((String) temp[9]);
             result.setWorkOrder((String) temp[10]);
-            if(temp[11] != null){
-              result.setBomConfigId(((Number) temp[11]).longValue());  
-            }
+            result.setBomConfigId((String) temp[11]);
             result.setLineReplaceableUnit((String) temp[12]);
             result.setCustomerReportable((String) temp[13]);
             result.setUlPartPlanner((String) temp[14]);
