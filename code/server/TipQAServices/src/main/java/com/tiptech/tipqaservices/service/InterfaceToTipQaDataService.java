@@ -1,4 +1,4 @@
-// LINT_TAG B0196A1C39CAD4A87A6C316F05836FC8875DD50E55A296D0C2E45FA1DE3204
+// LINT_TAG 40952FE3AA79D7E4FAB629E73675D9CF1FDDC4888F701823A3EDB54504960C1C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3304,7 +3304,7 @@ public class InterfaceToTipQaDataService {
                 }
 
                 GOperation operation = stgOperationDAO.getGOperationWithMBU(stgWoOpStep.getOperationCode(),
-                        businessUnitDAO.getBusinessUnitList(agentInfo.getBusinessUnit()));
+                        businessUnitDAO.getBusinessUnitList(agentInfo.getBusinessUnit()), agentInfo.getBusinessUnit());
                 if (!isNull(operation)) {
                     gWoOpSteps.setGOperationHistPk(operation.getGOperationHistPk());
                 }
@@ -5619,7 +5619,7 @@ public class InterfaceToTipQaDataService {
                 boolean add = true;
                 for(StgRouting stgRouting : stgRoutingEntry.getValue()) {
                     GOperation gOperation = stgOperationDAO.getGOperationWithMBU(stgRouting.getOperationCode(),
-                            businessUnitDAO.getBusinessUnitList(agentInfo.getBusinessUnit()));
+                            businessUnitDAO.getBusinessUnitList(agentInfo.getBusinessUnit()), agentInfo.getBusinessUnit());
                     if(isNull(gOperation) || gOperation.getGOperationPk() == 0L) {
                         add = false;
                         break;
@@ -5754,7 +5754,7 @@ public class InterfaceToTipQaDataService {
                             }
 
                             GOperation gOperation = stgOperationDAO.getGOperationWithMBU(stgRouting.getOperationCode(),
-                                    businessUnitDAO.getBusinessUnitList(agentInfo.getBusinessUnit()));
+                                    businessUnitDAO.getBusinessUnitList(agentInfo.getBusinessUnit()), agentInfo.getBusinessUnit());
 
                             if (gOperation != null && gOperation.getGOperationPk() > 0L) {
                                 op.setLaunchExternalType(gOperation.getLaunchExternalType());
