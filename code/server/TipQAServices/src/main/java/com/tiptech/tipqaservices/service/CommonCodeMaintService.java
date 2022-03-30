@@ -1,4 +1,4 @@
-// LINT_TAG 7016013489F61CA149DD05DBB35A3053ECE5009A8EBC014FC6766D4E816378C7
+// LINT_TAG EC2B26348160659A38CB53E9243F5F99163005D026297DB708ADE10AB2F59834
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6703,44 +6703,44 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GtStdUsed> gtStdUsed = gtStdUsedDAO.getGtStdUsed(businessUnits, req.getToolNum());
         List<GtStdUsedResponeDTO> gtStdUsedList = new ArrayList<GtStdUsedResponeDTO>();
-        GtMaster gtMaster = null;
-        gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), req.getToolNum());
+        GtMaster stdGtMaster = null;
         for(GtStdUsed gtstdused : gtStdUsed) {
             GtStdUsedResponeDTO response = new GtStdUsedResponeDTO();
+            stdGtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), gtstdused.getStdToolNum());
             response.setToolNum(gtstdused.getToolNum());
             response.setStdToolNum(gtstdused.getStdToolNum());
             response.setAppliesToCalibration(gtstdused.getAppliesToCalibration());
             response.setAppliesToPm(gtstdused.getAppliesToPm());
             response.setBusinessUnit(gtstdused.getBusinessUnit());
-            response.setToolNumDesc(gtMaster.getToolNumDesc());
-            response.setGtype(gtMaster.getGtype());
-            response.setStockRoom(gtMaster.getStockRoom());
-            response.setLocation(gtMaster.getLocation());
-            response.setCalDueDate(gtMaster.getCalDueDate());
-            response.setGtStatusCode(gtMaster.getGtStatusCode());
-            response.setManufacturerSn(gtMaster.getManufacturerSn());
-            response.setPartNumber(gtMaster.getPartNumber());
-            response.setLocationCode(gtMaster.getLocationCode());
-            response.setCustodian(gtMaster.getCustodian());
-            response.setOwningOrganization(gtMaster.getOwningOrganization());
-            response.setOwningDepartment(gtMaster.getOwningDepartment());
-            response.setOwningContract(gtMaster.getOwningContract());
-            response.setLocationCmnts(gtMaster.getLocationCmnts());
-            response.setModelNum(gtMaster.getModelNum());
-            response.setRangeNum(gtMaster.getRangeNum());
-            response.setCategory(gtMaster.getCategory());
-            response.setCalUses(gtMaster.getCalUses());
-            response.setCalIntOrExt(gtMaster.getCalIntOrExt());
-            response.setRecalcCalStatusDate(gtMaster.getRecalcCalStatusDate());
-            response.setLastCalBy(gtMaster.getLastCalBy());
-            response.setFixedAssetNumber(gtMaster.getFixedAssetNumber());
-            response.setCalStatus(gtMaster.getCalStatus());
-            response.setUseAsTstStation(gtMaster.getUseAsTstStation());
-            response.setToolFamily(gtMaster.getToolFamily());
-            response.setSkillLevel(gtMaster.getSkillLevel());
-            response.setStatusCodeDate(gtMaster.getStatusCodeDate());
-            response.setLastCalBy(gtMaster.getLastCalBy());
-            response.setPartRevision(gtMaster.getPartRevision());
+            response.setToolNumDesc(stdGtMaster.getToolNumDesc());
+            response.setGtype(stdGtMaster.getGtype());
+            response.setStockRoom(stdGtMaster.getStockRoom());
+            response.setLocation(stdGtMaster.getLocation());
+            response.setCalDueDate(stdGtMaster.getCalDueDate());
+            response.setGtStatusCode(stdGtMaster.getGtStatusCode());
+            response.setManufacturerSn(stdGtMaster.getManufacturerSn());
+            response.setPartNumber(stdGtMaster.getPartNumber());
+            response.setLocationCode(stdGtMaster.getLocationCode());
+            response.setCustodian(stdGtMaster.getCustodian());
+            response.setOwningOrganization(stdGtMaster.getOwningOrganization());
+            response.setOwningDepartment(stdGtMaster.getOwningDepartment());
+            response.setOwningContract(stdGtMaster.getOwningContract());
+            response.setLocationCmnts(stdGtMaster.getLocationCmnts());
+            response.setModelNum(stdGtMaster.getModelNum());
+            response.setRangeNum(stdGtMaster.getRangeNum());
+            response.setCategory(stdGtMaster.getCategory());
+            response.setCalUses(stdGtMaster.getCalUses());
+            response.setCalIntOrExt(stdGtMaster.getCalIntOrExt());
+            response.setRecalcCalStatusDate(stdGtMaster.getRecalcCalStatusDate());
+            response.setLastCalBy(stdGtMaster.getLastCalBy());
+            response.setFixedAssetNumber(stdGtMaster.getFixedAssetNumber());
+            response.setCalStatus(stdGtMaster.getCalStatus());
+            response.setUseAsTstStation(stdGtMaster.getUseAsTstStation());
+            response.setToolFamily(stdGtMaster.getToolFamily());
+            response.setSkillLevel(stdGtMaster.getSkillLevel());
+            response.setStatusCodeDate(stdGtMaster.getStatusCodeDate());
+            response.setLastCalBy(stdGtMaster.getLastCalBy());
+            response.setPartRevision(stdGtMaster.getPartRevision());
             gtStdUsedList.add(response);
 
         }
