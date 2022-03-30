@@ -1,4 +1,4 @@
-// LINT_TAG D68114633D13291175E9E0F583D4369956D4185C19B3869981904DA3DFA9F264
+// LINT_TAG F8B8171B6F11A319624E22F09F9268BA65D84695C0628579FA91D2B7BB0C66FA
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../grid/grid.controller';
@@ -405,18 +405,15 @@ class RiFaiInspectController extends RiFaiController {
             let str = "";
             let errorMsg = "";
             let ekey = "";
-            let dkey = "";
 
             Object.keys( errors ).forEach( key => {
                 let valType = errors[key][0];
                 if ( valType == 'V' || valType == 'N' ) {
                     self.validData = false;
-                    self.lookUpUIElementById[key].drawRedBorder = true;
                     //
                     ekey = errors[key][1];
                     str = self.vari[0][ekey];
-                    dkey = self.lookUpUIElementById[key].displayLabelID;
-                    errorMsg += ( str.replace( "%1%", self.vari[0][dkey] ) + '\n' );
+                    errorMsg += ( str.replace( "%1%", self.vari[0][key] ) + '\n' );
                     if ( self.focusId == "" ) {
                         self.focusId = key;
                     }
@@ -445,11 +442,10 @@ class RiFaiInspectController extends RiFaiController {
         if ( this.savedDataWarningMsgs.length ) {
             let key = this.savedDataWarningMsgs[0][0];
             let ekey = this.savedDataWarningMsgs[0][1];
-            let dkey = this.getLookupObj()[key].displayLabelID;
 
             this.focusId = key;
             let createWarningMessage = this.vari[0][ekey];
-            this.warningMessage = createWarningMessage.replace( "%1%", this.vari[0][dkey] );
+            this.warningMessage = createWarningMessage.replace( "%1%", this.vari[0][key] );
             angular.element( '#warningMessYesNo' ).modal( 'show' );
             return false;
         } else {

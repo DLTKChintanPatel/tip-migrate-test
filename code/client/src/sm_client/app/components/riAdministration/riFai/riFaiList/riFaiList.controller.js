@@ -1,4 +1,4 @@
-// LINT_TAG 69B3FC672553BFE59A17B101E3CC80C82B2425F6BD2F09C1A7A4CB6A1EB26870
+// LINT_TAG A34F1987E56769D226C67B225D179D17926CE1A1BB403F149BEA490601015A24
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../grid/grid.controller';
@@ -97,8 +97,12 @@ class RiFaiListController extends RiFaiController {
                     self.setCurrentRecordFromSelected();
                 }
             } else if ( lastSelectedRow ) {
-                self.domain.riFaiListIdx = e.component.getRowIndexByKey( lastSelectedRow );
-                e.component.selectRowsByIndexes( [ self.domain.riFaiListIdx ] );
+                self.domain.riFaiListIdx = e.component.getRowIndexByKey(lastSelectedRow);
+                if (self.domain.riFaiListIdx == -1 && self.domain.riFaiListData && self.domain.riFaiListData.length > 0) {
+                    self.domain.riFaiListIdx = 0;
+                    self.domain.selectedRow = self.domain.riFaiListData[0];
+                }
+                e.component.selectRowsByIndexes([ self.domain.riFaiListIdx ]);
             }
 
             this.domain.mapSource.filter( filter ? filter : null );
