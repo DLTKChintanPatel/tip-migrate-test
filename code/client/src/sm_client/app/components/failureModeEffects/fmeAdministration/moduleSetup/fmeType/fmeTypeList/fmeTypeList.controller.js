@@ -1,4 +1,4 @@
-// LINT_TAG 935181622FC0630711264A93DCCB025CD1B878E246523243302B9DA75E3149C4
+// LINT_TAG 679D532A2C8FCA0716B935A0A8DC8CCFD4FE9BF3A53044CA08915660D5922B61
 'use strict';
 
 import FmeTypeController from '../fmeType.controller';
@@ -33,8 +33,30 @@ class FmeTypeListController extends FmeTypeController {
         });
     }
 
+    compareByDisplayOrderIgnoringNull(displayOrder1, displayOrder2) {
+        if (displayOrder1 === null) {
+            return 1;
+        }
+
+        if (displayOrder2 === null) {
+            return -1;
+        }
+
+        if (displayOrder1 === displayOrder2) {
+            return 0;
+        }
+
+        return displayOrder1 < displayOrder2 ? -1 : 1;
+    }
+
+    sortGridDataByDisplayOrder() {
+        this.domain.fmeTypeGridOriginalData.sort((fmeType1, fmeType2) => this.compareByDisplayOrderIgnoringNull(fmeType1.typeOrder, fmeType2.typeOrder));
+        this.domain.fmeTypeGridData.sort((fmeType1, fmeType2) => this.compareByDisplayOrderIgnoringNull(fmeType1.typeOrder, fmeType2.typeOrder));
+        this.domain.fmeTypeGridResults.sort((fmeType1, fmeType2) => this.compareByDisplayOrderIgnoringNull(fmeType1.typeOrder, fmeType2.typeOrder));
+    }
+
     loadData() {
-        if (this.domain.fmeTypeGridData.length == 0 && !this.domain.showHistory) {
+        if (!this.domain.showHistory) {
             let params = {
                 "businessUnit": this.userData.businessUnit
             };
@@ -50,6 +72,7 @@ class FmeTypeListController extends FmeTypeController {
                         });
                         this.domain.fmeTypeGridOriginalData = angular.copy(dateModifiedData);
                         this.domain.fmeTypeGridData = angular.copy(dateModifiedData);
+                        this.sortGridDataByDisplayOrder();
                         this.domain.createMapSource();
                     } else {
                         this.domain.fmeTypeGridData = [];

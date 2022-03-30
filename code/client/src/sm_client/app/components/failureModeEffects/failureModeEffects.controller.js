@@ -1,4 +1,4 @@
-// LINT_TAG AE2E5DAD223B9A5783E005230CF24F744F00A834D77F6124FE3AB4845C6B1AB
+// LINT_TAG CB31E12817C5E0E72893DBD3586266E432335E1CEA3462CD784CA8A24F7B6950
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -152,12 +152,28 @@ class FailureModeEffectsController extends ComponentController {
         this.navigateFmeRecord( this.domain.currentGridResults.length );
     }
 
+    compareByDisplayOrderIgnoringNull(displayOrder1, displayOrder2) {
+        if (displayOrder1 === null) {
+            return 1;
+        }
+
+        if (displayOrder2 === null) {
+            return -1;
+        }
+
+        if (displayOrder1 === displayOrder2) {
+            return 0;
+        }
+
+        return displayOrder1 < displayOrder2 ? -1 : 1;
+    }
+
     createFmeRecord() {
         this.failureModeEffectsService.getFmeTypesToCreate().then( data => {
             if (data.message) {
                 this.showWarningMessage(data.message);
             } else {
-                this.fmeTypeListGridData = data.fmeTypeList;
+                this.fmeTypeListGridData = data.fmeTypeList.sort((fmeType1, fmeType2) => this.compareByDisplayOrderIgnoringNull(fmeType1.typeOrder, fmeType2.typeOrder));
             }
         });
         this.showFmeTypeModal();
