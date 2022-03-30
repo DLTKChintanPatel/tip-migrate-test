@@ -1,4 +1,4 @@
-// LINT_TAG 332ECBD92CDFBC3640DF1F1EB89EE124196B9BF76335712C2F1AB2A91ECEED1D
+// LINT_TAG 73574FC6317095B465FE44ACF9D5F088612CA302EEAD4435FDAC959E3348D0F0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -756,7 +756,7 @@ class ncDispositionController extends NonconformanceController {
                 super.lockNc(this.ncRecord.ncsn);
             }
         }
-        setTimeout(() => {
+        this.timeout(() => {
             this.navigateBtnClick = false;
         }, 200);
     }
