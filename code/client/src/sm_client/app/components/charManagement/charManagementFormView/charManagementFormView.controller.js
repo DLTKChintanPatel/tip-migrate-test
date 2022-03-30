@@ -1,4 +1,4 @@
-// LINT_TAG A40809C30D11E7142ECBCD34AE04E950DC1BC29DE4667BDCB73FC3989404A3A4
+// LINT_TAG 56B5341F8560C2107A5633A4D29C45C9DBBE1E9BC35D727A16ECD4219681DB87
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -1978,12 +1978,6 @@ class CharManagementFormViewController extends CharManagementController {
             }
         };
         $('#charBody').append(html);
-
-        // let gg = new createjs.DOMElement(html);
-        // gg.x = 20;
-        // gg.y = self.charDimHeight;
-        // self.charDimHeight += Math.ceil(text.length / 35) * 25;
-        // self.charDimStage.addChild(gg);
     }
 
     replaceSpanTags(text) {
@@ -2189,6 +2183,7 @@ class CharManagementFormViewController extends CharManagementController {
                 this.stage.update();
             }
             this.initiateCritInstructionElement();
+            this.makeCharDimTextEditable();
         }
     }
 
@@ -4144,6 +4139,17 @@ class CharManagementFormViewController extends CharManagementController {
 
     checkIgnorePartRev() {
         return this.domain.getIpRiSetup(this.charManagementRecord.inspectionType).ignorePartRev == "T";
+    }
+
+    makeCharDimTextEditable() {
+        let charDimensionTextRows = document.getElementById('charBody').children;
+        if (charDimensionTextRows && charDimensionTextRows.length > 0) {
+            for (let element of charDimensionTextRows) {
+                if (lodash.startsWith(element.id, "charDimText")) {
+                    element.contentEditable = true;
+                }
+            }
+        }
     }
 }
 
