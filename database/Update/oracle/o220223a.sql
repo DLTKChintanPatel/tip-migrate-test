@@ -37,6 +37,7 @@ BEGIN
 	    WHEN column_not_exists THEN
 		  NULL;
 	    WHEN duplicate_column_name THEN
+        Execute Immediate 'ALTER TABLE G_OPERATION_EXT DROP COLUMN INSPECT_EMAIL_TEMPLT';
 		  NULL;
 	  END;
 
