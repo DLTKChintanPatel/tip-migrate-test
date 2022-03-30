@@ -1,4 +1,4 @@
-// LINT_TAG 22844F063FD47D71AE875CC26B109D1F4CF182B299A0BF644084D3878DEA1F8C
+// LINT_TAG 80E8A0F1ED4B5ED1CF789EDED011C5A47D3A6763A420190EE84C187D2082B826
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,7 +29,7 @@ public class TcBOMUpperQueryRequestDTO extends BaseRequestDTO{
     private String ulAlternate;
     private String ulHostOrg;
     private String ulWorkOrder;
-    private Long ulBomConfigId;
+    private String ulBomConfigId;
     private String ulPartCriticalityCode;
     private String ulPlanner;
     private String ulExternallyManaged;
@@ -143,11 +143,11 @@ public class TcBOMUpperQueryRequestDTO extends BaseRequestDTO{
         this.ulWorkOrder = ulWorkOrder;
     }
 
-    public Long getUlBomConfigId() {
+    public String getUlBomConfigId() {
         return ulBomConfigId;
     }
 
-    public void setUlBomConfigId(Long ulBomConfigId) {
+    public void setUlBomConfigId(String ulBomConfigId) {
         this.ulBomConfigId = ulBomConfigId;
     }
 
