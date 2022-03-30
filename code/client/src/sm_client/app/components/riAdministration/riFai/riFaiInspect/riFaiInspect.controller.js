@@ -1,4 +1,4 @@
-// LINT_TAG F8B8171B6F11A319624E22F09F9268BA65D84695C0628579FA91D2B7BB0C66FA
+// LINT_TAG 2819BFA220DC4F0890E8E6A4D7F6E533045909F4956EB5E16E7ED8FCD2594CF3
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../grid/grid.controller';
@@ -14,8 +14,8 @@ import { openStandardTextFindForm } from '../../../common/standardTextFindForm/s
 import RiFaiController from '../riFai.controller';
 
 class RiFaiInspectController extends RiFaiController {
-    constructor ( riFaiInspectService, dataService, $state, rifaidomain, $stateParams, $q, $scope, $timeout ) {
-        super( 'riFaiInspect', dataService, rifaidomain, riFaiInspectService, $state, $stateParams, $q, $scope, $timeout );
+    constructor ( riFaiInspectService, dataService, $state, rifaidomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService ) {
+        super( 'riFaiInspect', dataService, rifaidomain, riFaiInspectService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService );
 
         this.$stateParams = $stateParams;
         this.gridContainer = this.enums.RI_FAI_LIST_GRID_CONTAINER;
@@ -457,44 +457,21 @@ class RiFaiInspectController extends RiFaiController {
 
     clickWarningYes () {
         angular.element( '#warningMessYesNo' ).modal( 'hide' );
-        switch ( this.ynSelect ) {
-            case "clearReview":
-                this.clearReview();
-                break;
-            case "setReview":
-                this.setReview();
-                break;
-            default: {
-                var self = this;
-                let index = this.savedDataWarningMsgs.findIndex( function ( element ) {
-                    return element[0] == self.focusId;
-                } );
+        var self = this;
+        let index = this.savedDataWarningMsgs.findIndex( function ( element ) {
+            return element[0] == self.focusId;
+        } );
 
-                if ( index > -1 ) {
-                    this.savedDataWarningMsgs.splice( index, 1 );
-                    this.domain.currentRecord.userAcceptedWarnings.push( this.domain.focusId );
-                }
-                this.showNextWarningMessage();
-                break;
-            }
+        if ( index > -1 ) {
+            this.savedDataWarningMsgs.splice( index, 1 );
+            this.domain.currentRecord.userAcceptedWarnings.push( this.domain.focusId );
         }
-        this.ynSelect = "";
+        this.showNextWarningMessage();
     }
 
     clickWarningNo () {
         angular.element( '#warningMessYesNo' ).modal( 'hide' );
-        switch ( this.ynSelect ) {
-            case "clearReview":
-                this.clearReview();
-                break;
-            case "setReview":
-                this.setReview();
-                break;
-            default:
-                this.doFocus();
-                break;
-        }
-        this.ynSelect = "";
+        this.doFocus();
     }
 
     doFocus () {
@@ -515,14 +492,18 @@ class RiFaiInspectController extends RiFaiController {
 
     doReview () {
         $log.info( "doReview" );
+        let warningMessage;
         if ( this.domain.currentRecord.reviewedBy ) {
-            this.warningMessage = this.vari[0].FAI_UNREVIEW_QUESTION;
-            this.ynSelect = "clearReview";
+            warningMessage = this.vari[0].FAI_UNREVIEW_QUESTION;
         } else {
-            this.warningMessage = this.vari[0].FAI_REVIEW_QUESTION;
-            this.ynSelect = "setReview";
+            warningMessage = this.vari[0].FAI_REVIEW_QUESTION;
         }
-        angular.element( '#warningMessYesNo' ).modal( 'show' );
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    warningMessage === this.vari[0].FAI_UNREVIEW_QUESTION ? this.clearReview() : this.setReview();
+                }
+            });
     }
 
     clearReview () {

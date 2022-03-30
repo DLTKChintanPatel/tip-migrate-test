@@ -1,13 +1,13 @@
 
-// LINT_TAG 95DD215A34E4DA70AEFF3D7A218219AD3F3AABE7AF011B19A2744813897FA3DF
+// LINT_TAG BE5CD0D0C0141937EB1A6AA8EB68036A0504EE0051D7FDC128306B190DAC102
 'use strict';
 import RiFaiController from './riFai.controller';
 
 //This controller is used by the shopFloorExecution directive.  It just passes the name to shopFloorExecutionController
 //Place any required functionality for shopFloorExecution state in shopFloorExecutionController, not here.
 class RiFaiStateController extends RiFaiController {
-    constructor ( dataService, rifaidomain, riFaiService, $state, $stateParams, $q, $scope, $timeout ) {
-        super( 'fai', dataService, rifaidomain, riFaiService, $state, $stateParams, $q, $scope, $timeout );
+    constructor ( dataService, rifaidomain, riFaiService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super( 'fai', dataService, rifaidomain, riFaiService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService );
         this.scope = $scope;
         this.activate();
     }

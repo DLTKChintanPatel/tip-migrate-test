@@ -1,4 +1,4 @@
-// LINT_TAG E1E7FB54A61BFE279A26876E3935674C22F894DCDE18C24EF55D0B45C859D7D9
+// LINT_TAG 9C90E4B2AF0A140B00003386BDF02B1F437AB6055E487A5C245E50BC438DCA56
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -18,13 +18,15 @@ import riFaiService from './riFai.svc';
 import riFaiQuery from './riFaiQuery/riFaiQuery';
 import riFaiList from './riFaiList/riFaiList';
 import riFaiInspect from './riFaiInspect/riFaiInspect';
+import messageDialogBox from '../../messageDialogBox/messageDialogBox';
 
 //'warehousefindform',
 let riFaiModule = angular.module( 'app.rifai', [
     'ui.router', 'ui.bootstrap', 'partnumberfindform', 'supplierfindform', 'infodrilldownform',
     riFaiQuery.name,
     riFaiList.name,
-    riFaiInspect.name
+    riFaiInspect.name,
+    messageDialogBox.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

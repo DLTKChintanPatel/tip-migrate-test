@@ -1,4 +1,4 @@
-// LINT_TAG A34F1987E56769D226C67B225D179D17926CE1A1BB403F149BEA490601015A24
+// LINT_TAG 5A836DEEE220BD5B840049A21F064AE244789C4C76F47BD48CEE4BB88B7ACC26
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../grid/grid.controller';
@@ -7,8 +7,8 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClic
 import RiFaiController from '../riFai.controller';
 
 class RiFaiListController extends RiFaiController {
-    constructor ( riFaiListService, dataService, $state, rifaidomain, $stateParams, $q, $scope, $timeout ) {
-        super( 'riFaiList', dataService, rifaidomain, riFaiListService, $state, $stateParams, $q, $scope, $timeout );
+    constructor ( riFaiListService, dataService, $state, rifaidomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService ) {
+        super( 'riFaiList', dataService, rifaidomain, riFaiListService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
 
         this.riFaiListSvc = riFaiListService;
         this.gridContainer = this.enums.FAI_LIST_GRID_CONTAINER;
