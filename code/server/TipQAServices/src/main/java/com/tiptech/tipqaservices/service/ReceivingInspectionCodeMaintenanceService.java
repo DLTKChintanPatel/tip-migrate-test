@@ -1,4 +1,4 @@
-// LINT_TAG 47D018AC6CF6F3D2F0FC68589F190582AC9CB33738B908FB1DEB58EA37E23DEE
+// LINT_TAG 2BD461B707406674CEA02E8DDB7D30676383543B28B678D46F6C339A5F5F0C4C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1066,19 +1066,19 @@ public class ReceivingInspectionCodeMaintenanceService {
 
         // validate required
         resultPair = validationService.validatePart( rec.getPartNumber(), businessUnit, validationType );
-        addThisFailure( fails, resultPair, validationType, "partNumber", warningsAccepted );
+        addThisFailure(fails, resultPair, validationType, "PART_NUMBER", warningsAccepted);
 
         if ( StringUtils.isEmpty( rec.getFaiType() ) || "X".equals( rec.getFaiType() ) ) {
             resultPair = new ResultAndMessage();
             resultPair.setIsSuccessful( false );
             resultPair.setMessage( "FAITYPE_REQUIRED" );
-            addThisFailure( fails, resultPair, validationType, "faiType", warningsAccepted );
+            addThisFailure(fails, resultPair, validationType, "FAI_TYPE", warningsAccepted);
         }
         if ( StringUtils.isEmpty( rec.getPartType() ) || "X".equals( rec.getPartType() ) ) {
             resultPair = new ResultAndMessage();
             resultPair.setIsSuccessful( false );
             resultPair.setMessage( "PARTTYPE_REQUIRED" );
-            addThisFailure( fails, resultPair, validationType, "partType", warningsAccepted );
+            addThisFailure(fails, resultPair, validationType, "PART_TYPE", warningsAccepted);
         }
         if ( StringUtils.isEmpty( rec.getPartRevision() ) ) {
             RiSetup riSetup = riCriteriaDAO.getRiSetup( rec.getBusinessUnit() );
@@ -1087,7 +1087,7 @@ public class ReceivingInspectionCodeMaintenanceService {
                 resultPair = new ResultAndMessage();
                 resultPair.setIsSuccessful( false );
                 resultPair.setMessage( "PARTREV_REQUIRED" );
-                addThisFailure( fails, resultPair, validationType, "partRevision", warningsAccepted );
+                addThisFailure(fails, resultPair, validationType, "PART_REVISION", warningsAccepted);
             }
         }
 
