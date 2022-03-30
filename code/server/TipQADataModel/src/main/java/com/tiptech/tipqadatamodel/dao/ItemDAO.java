@@ -1,4 +1,4 @@
-// LINT_TAG 144B02E1223CA9A08D1657597365EAF57D9A6B451C01456B64BB7E590256E718
+// LINT_TAG 91D59E3B3D352BADF426C5D4C21E9A6F4922694D5E9476D89622165118633D04
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -3911,7 +3911,7 @@ public class ItemDAO extends BaseDAO {
         if(req.getUlBomRevision() != null && req.getUlBomRevision() != 0) {
             sql.append(" and up.BOM_REVISION = '" + req.getUlBomRevision() + "' \n");
         }
-        if(req.getUlBomConfigId()!= null && req.getUlBomConfigId() != 0) {
+        if(!isNullorEmpty(req.getUlBomConfigId())) {
             sql.append(" and up.BOM_CONFIG_ID = '" + req.getUlBomConfigId() + "' \n");
         }
         if(req.getUlDateRevised()!= null) {

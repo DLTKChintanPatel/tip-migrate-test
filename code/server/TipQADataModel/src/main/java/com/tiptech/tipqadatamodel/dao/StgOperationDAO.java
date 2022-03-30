@@ -113,13 +113,13 @@ public class StgOperationDAO {
 //        }
         return operation;
     }
-    public GOperation getGOperation(String operationCode, String businessUnit){
+    public GOperation getGOperation(String operationCode, List<String> businessUnits, String currentBu, boolean createIfNotExisting){
         Session session = sessionFactory.getCurrentSession();
 //        DetachedCriteria maxRev = DetachedCriteria.forClass(GOperation.class)
 //                .setProjection(Projections.max("routeRev"));
         
         Criteria cr = session.createCriteria(GOperation.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("RStatus", "A"));
         cr.add(Restrictions.eq("operationCode", operationCode));
         // plan details do not exist in bg process yet
@@ -127,16 +127,26 @@ public class StgOperationDAO {
         cr.add(Restrictions.eq("planRevision", 0L));
 //        cr.add(Property.forName("routeRev").eq(maxRev));
 //        cr.add(Restrictions.eq("routingSequenceId", routingSequenceId)); 
-//        cr.add(Restrictions.eq("routeNumber", routeNumber)); 
-        GOperation operation = (GOperation) cr.uniqueResult();
-        
-        if (isNull(operation)) {
+//        cr.add(Restrictions.eq("routeNumber", routeNumber));
+        //
+        List<GOperation> operationList = cr.list();
+        GOperation operation = null;
+        if (!isNull(operationList) && !operationList.isEmpty()) {
+            operation = operationList.get(0);
+            for (GOperation gOp: operationList) {
+                if (currentBu.equals(gOp.getBusinessUnit())) {
+                    operation = gOp;
+                    break;
+                }
+            }
+        }
+        if (isNull(operation) && createIfNotExisting) {
             operation = new GOperation();
             operation.setOperationCode(operationCode);
 //            operation.setRoutingSequenceId(routingSequenceId);
 //            routing.setRouteNumber(routeNumber);
 //            operation.setRouteRev(1);  // new route
-            operation.setBusinessUnit(businessUnit);
+            operation.setBusinessUnit(currentBu);
             operation.setRStatus("A");
         }
         return operation;
