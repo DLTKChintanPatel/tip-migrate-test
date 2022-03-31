@@ -1,4 +1,4 @@
-// LINT_TAG 23F88872AEB2AB457ACEBB2B7ECBF64A9E30D2CC550C903D1620DC0B6881F0DF
+// LINT_TAG A08AAA787294DB4C8CD72C72086D118495619D2A846841E085FB822FD296131B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,6 +20,7 @@ import com.tiptech.tipqadatamodel.dao.DmApprDAO;
 import com.tiptech.tipqadatamodel.dao.DmNotificationDAO;
 import com.tiptech.tipqadatamodel.dao.DmProcessReportDAO;
 import com.tiptech.tipqadatamodel.dao.DmReleasedDAO;
+import com.tiptech.tipqadatamodel.dao.DmTaskCodeDAO;
 import com.tiptech.tipqadatamodel.dao.EmailDAO;
 import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
@@ -63,6 +64,7 @@ import com.tiptech.tipqadatamodel.domain.GEmailMsgWeb;
 import com.tiptech.tipqadatamodel.domain.GKeyword;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GSetup;
+import com.tiptech.tipqadatamodel.domain.GTaskPlan;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
@@ -350,6 +352,9 @@ public class DMDocumentService {
 
     @Autowired
     private ProgramAccess programAccess;
+
+    @Autowired
+    private DmTaskCodeDAO dmTaskCodeDAO;
         
 //    @Autowired
 //    private GDepartmentToAprovalsDAO gDepartmentToAprovalsDAO;
@@ -2107,6 +2112,11 @@ public class DMDocumentService {
                     }
                     dmDocument.setDocReviewDate( revDate );
                 }
+                String taskPlanValidation = validateTaskPlanCompleted(dmDocument, "WR");
+                if(!isNullorEmpty(taskPlanValidation)){
+                    response.setMessage(taskPlanValidation);
+                    return response;
+                }
                 
                 dmDocument.setDmStatus("REL");
                 dmDocument.setRevision(dmDocument.getRevision() + 1);  
@@ -2278,6 +2288,8 @@ public class DMDocumentService {
                 return response;
             }
         }
+
+        response = validateTaskPlanCompleted(dmDocument, "WE");
         
         return response;
     }
@@ -3645,5 +3657,21 @@ public class DMDocumentService {
             }
         }
         return false;
+    }
+
+    public String validateTaskPlanCompleted(DmDocument dmDocument, String state) {
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(dmDocument.getBusinessUnit());
+        List<GTaskPlan> taskPlanList = dmTaskCodeDAO.dmTaskPlanList(dmDocument.getDmsn(), businessUnitList);
+        if("T".equals(dmDocument.getDetailTaskPlanReq())) {
+            for (GTaskPlan task : taskPlanList) {
+                if (task.getDateVerified() == null && "P".equals(task.getTaskCompletion()) && "WE".equals(state)) {
+                    return "THE_DOCUMENT_HAS_PRE_APPROVAL_TASKS_INCOMPLETE";
+                } else if (task.getDateVerified() == null && "WR".equals(state)) {
+                    //All Tasks need to be complete
+                    return "THE_DOCUMENT_HAS_TASKS_INCOMPLETE";
+                }
+            }
+        }
+        return null;
     }
 }
