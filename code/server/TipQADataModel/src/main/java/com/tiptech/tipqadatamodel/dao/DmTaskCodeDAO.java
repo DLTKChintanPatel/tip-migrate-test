@@ -1,4 +1,4 @@
-// LINT_TAG CC384F5574561312491D2D28C52FE4E5C83AB470E90D44ECA3057F0B1F702614
+// LINT_TAG 56E3017082AC3E963F814BCBCB751187D5B28E29B3A352F4763F349A51675EEB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -94,7 +94,8 @@ public class DmTaskCodeDAO extends BaseDAO{
             String header,
             String riskAssesmentRequired,
             String alwScheduleStatImpactApq,
-            String appliesToCM) {
+            String appliesToCM,
+            String taskApprovalRequired) {
 
         Session session = sessionFactory.getCurrentSession();
 //        Session session = sessionFactory.withOptions().interceptor(new DmInterceptor()).openSession();
@@ -143,6 +144,10 @@ public class DmTaskCodeDAO extends BaseDAO{
 
         if (!StringHelper.isNullorEmpty((alwScheduleStatImpactApq))) {
             cr.add(Restrictions.eq("alwScheduleStatImpactApq", alwScheduleStatImpactApq));
+        }
+
+        if (!StringHelper.isNullorEmpty((taskApprovalRequired))) {
+            cr.add(Restrictions.eq("taskApprovalRequired", taskApprovalRequired));
         }
 
             if (!StringHelper.isNullorEmpty((appliesToCM))) {

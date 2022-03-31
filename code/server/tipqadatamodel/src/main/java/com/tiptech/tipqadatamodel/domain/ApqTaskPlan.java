@@ -68,6 +68,11 @@ public class ApqTaskPlan extends DomainBase {
     private long apqTaskPlanPk;
     private String scheduleStatus;
     private String riskAssessmentReq;
+    private String approvalRequired;
+    private String approvedBy;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
+    private Date dateApproved;
 
     public String getRiskAssessmentReq() {
         return riskAssessmentReq;
@@ -419,5 +424,29 @@ public class ApqTaskPlan extends DomainBase {
 
     public void setScheduleStatus(String scheduleStatus) {
         this.scheduleStatus = scheduleStatus;
+    }
+
+    public String getApprovalRequired() {
+        return approvalRequired;
+    }
+
+    public void setApprovalRequired(String approvalRequired) {
+        this.approvalRequired = approvalRequired;
+    }
+
+    public String getApprovedBy() {
+        return approvedBy;
+    }
+
+    public void setApprovedBy(String approvedBy) {
+        this.approvedBy = approvedBy;
+    }
+
+    public Date getDateApproved() {
+        return dateApproved;
+    }
+
+    public void setDateApproved(Date dateApproved) {
+        this.dateApproved = dateApproved;
     }
 }

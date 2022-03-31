@@ -78,6 +78,11 @@ and open the template in the editor.
         <comment>One character field indicating if the record applies to CM Module.</comment>
       </column>
     </property>
+    <property name="taskApprovalRequired" type="string">
+      <column length="1" name="TASK_APPROVAL_REQUIRED" default="'F'">
+        <comment>One character field indicating if approval is required for the record.</comment>
+      </column>
+    </property>
   </class>
 
   <database-object>
