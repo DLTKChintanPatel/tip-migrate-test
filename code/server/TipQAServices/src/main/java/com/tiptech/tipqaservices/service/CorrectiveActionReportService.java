@@ -1,4 +1,4 @@
-// LINT_TAG 2CF682EC57F9DE16D64F3D7CCF9316B73E396F564D8F8D07000ED04589865683
+// LINT_TAG 9FB4B489F4507817502562BA5CD7B1342209A19F73A3E3101B835DBA80902651
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1575,7 +1575,7 @@ public class CorrectiveActionReportService {
                                                CaParetoRequestDTO request) throws IOException, JRException,
                                                 IllegalArgumentException, IllegalAccessException, SQLException {
         if (!"causeCode".equals(request.getGroupBy()) && !"caCode".equals(request.getGroupBy())) {
-            request.setShowBlank(false);
+            request.setShowBlank(true);
         }
         //get map of joins and column headers
         Map<String, String> groupMap = setCaParetoGroupBy(request.getGroupBy());
