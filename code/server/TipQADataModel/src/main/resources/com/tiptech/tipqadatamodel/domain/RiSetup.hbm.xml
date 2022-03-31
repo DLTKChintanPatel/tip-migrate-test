@@ -1151,6 +1151,22 @@
               <comment>To validate Acceptance Location with values.</comment>
           </column>
       </property>
+      <property name="lockPartCritCodeFld" type="string">
+          <column length="1" name="LOCK_PART_CRIT_CODE_FLD" default="'F'">
+              <comment>Lock Part Criticality Code Field: When checked (true), this parameter prevents changes to the Part Criticality Code field within TIPQA(TM). Generally, this data field is passed
+                  over from the Host system and is owned by that system. Preventing changes within TIPQA(TM) keeps the two systems in sync.</comment>
+          </column>
+      </property>
+      <property name="partCritCodeValidate" type="string">
+          <column length="1" name="PART_CRIT_CODE_VALIDATE" default="'O'">
+              <comment>To validate Part Criticality Code with values.</comment>
+          </column>
+      </property>
+      <property name="appliesToSiPartCritCode" type="string">
+          <column length="1" name="APPLIES_TO_SI_PART_CRIT_CODE" default="'F'">
+              <comment>Applies to Source Inspection: When checked (true), denotes whether the Part Criticality Code validation can apply to source inspections.</comment>
+          </column>
+      </property>
   </class>
 
   <database-object>

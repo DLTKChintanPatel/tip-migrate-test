@@ -1,4 +1,4 @@
-// LINT_TAG 6C7A45FCD170A133D99DDBAC02A15F107193AC225EF3B3158AF124E4E050AACE
+// LINT_TAG 9D0C3F48212FDB81176C0B94347EFCB1713340687B3BFA40B668BED4521E09D7
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4053,6 +4053,12 @@ public class ReceivingInspectionService {
             addThisFailure(fails, resultPair, validationType, "warehouse", warningsAccepted);
         }
 
+        if(!"O".equals(rec.getIitype()) || "T".equals(riSetup.getAppliesToSiPartCritCode())) {
+            validationType = ValidationType.fromString(riSetup.getPartCritCodeValidate());
+            resultPair = validationService.validatePartCriticality(rec.getPartCriticalityCode(), businessUnit, validationType);
+            addThisFailure(fails, resultPair, validationType, "partCriticalityCode", warningsAccepted);
+        }
+
         if(StringUtils.isNotEmpty(rec.getPartRevision()) && !"T".equals(riSetup.getIgnorePartRev())) {
 
             validationType = validationService.convertNMPtoValidationType(riSetup.getCheckPartRev());
@@ -4405,6 +4411,17 @@ public class ReceivingInspectionService {
             riSetup.setNumNcStopSampOverride(1);
         }
 
+        if (StringUtils.isEmpty(riSetup.getLockPartCritCodeFld())) {
+            riSetup.setLockPartCritCodeFld("F");
+        }
+
+        if (StringUtils.isEmpty(riSetup.getPartCritCodeValidate())) {
+            riSetup.setPartCritCodeValidate("O");
+        }
+
+        if (StringUtils.isEmpty(riSetup.getAppliesToSiPartCritCode())) {
+            riSetup.setAppliesToSiPartCritCode("F");
+        }
     }
 
     private void setRiSetupRequired(RiSetup riSetup) {
