@@ -1,4 +1,4 @@
-// LINT_TAG 7E42F40F84F338FF4FD51ADEF9571D9654328846030524ADA111F183784A9E6B
+// LINT_TAG D0855F95FE85165AE34DD1304BB274E03F14A0DAB5A7AACB5EF233D42CFEA4E4
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -95,7 +95,7 @@ class DmTaskPlanController extends dmProcessController {
             this.dmTaskCodeList = data.dmTaskCodeList;
         });
         if (this.domain.dmData.dmRecord) {
-            if (!this.gridCanEdit || this.domain.dmData.dmRecord.dmStatus == 'WR' || this.domain.dmData.dmRecord.dmStatus == 'REL' || this.dmPwadmin.allowTaskPlanSequence == "F" || this.domain.screenViewOnly) {
+            if (!this.gridCanEdit || this.domain.dmData.dmRecord.dmStatus == 'REL' || this.dmPwadmin.allowTaskPlanSequence == "F" || this.domain.screenViewOnly) {
                 this.addDeleteDisable = true;
             }
             if (this.dmPwadmin.allowTaskPlanSequence == "F") {
