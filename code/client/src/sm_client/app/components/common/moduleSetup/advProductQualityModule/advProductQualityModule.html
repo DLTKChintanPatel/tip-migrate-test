@@ -34,6 +34,14 @@
                                 </label>
                             </div>
                         </div>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <label>
+                                    <div dx-check-box="{value: false, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.advProductQuality.allowPerformTaskApproval"></div>
+                                    {{vm.vari[0].ALLOW_PERFORM_TASK_APPROVAL}}
+                                </label>
+                            </div>
+                        </div>
                     </div>
                 </fieldset>
 
@@ -60,7 +68,7 @@
                 </fieldset>
 
                 <fieldset>
-                    <legend>{{vm.vari[0].CORRECTIVE_ACTION_PRIVILEGE_AFTER_DATA_IS_PROCESSED}}</legend>
+                    <legend>{{vm.vari[0].ADV_PRODUCT_QUALITY_PRIVILEGE_AFTER_DATA_IS_PROCESSED}}</legend>
                     <div>
                         <div class="row">
                             <div class="col-sm-6">
