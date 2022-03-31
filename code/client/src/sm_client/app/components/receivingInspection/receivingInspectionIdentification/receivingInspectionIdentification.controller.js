@@ -1,4 +1,4 @@
-// LINT_TAG 7F35DCD1098588FC6E240237A7AABDBE0BC47836096E7902AE59F31A94E53D8A
+// LINT_TAG 5459171F586141B37F7061CD5642B3E6BE9B0A69C818BF52EA949B18D2B281AB
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -245,6 +245,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
             self.domain.lookUpUIElementById.lineNumber.isLocked = self.domain.riSetup.lockPoLineFld == 'T' ? true : false;
             self.domain.lookUpUIElementById.wdsProject.isLocked = self.domain.riSetup.lockProjectFld == 'T' ? true : false;
             self.domain.lookUpUIElementById.contract.isLocked = self.domain.riSetup.lockContractFld == 'T' ? true : false;
+            self.domain.lookUpUIElementById.partCriticalityCode.isLocked = self.domain.riSetup.lockPartCritCodeFld == 'T' ? true : false;
 
             self.domain.lookUpUIElementById.supplier.validationType = self.domain.riSetup.supplierValidate;
             self.domain.lookUpUIElementById.poNumber.validationType = self.domain.riSetup.poNumberValidate;
@@ -264,6 +265,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
             self.domain.lookUpUIElementById.mfgProcessRef.validationType = self.domain.riSetup.manProcessRefValidate;
             self.domain.lookUpUIElementById.mfgPartNumber.validationType = self.domain.riSetup.manPartNumValidate;
             self.domain.lookUpUIElementById.partFamily.validationType = self.domain.riSetup.partFamilyValidate;
+            self.domain.lookUpUIElementById.partCriticalityCode.validationType = self.domain.riSetup.partCritCodeValidate;
 
             // applies to SI
             self.domain.lookUpUIElementById.location.appliesToSi = self.domain.riSetup.appliesToSiLoc == 'T' ? true : false;
@@ -275,6 +277,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
             self.domain.lookUpUIElementById.programCode.appliesToSi = self.domain.riSetup.appliesToSiProgram == 'T' ? true : false;
             self.domain.lookUpUIElementById.partFamily.appliesToSi = self.domain.riSetup.appliesToSiPartFamily == 'T' ? true : false;
             self.domain.lookUpUIElementById.contract.appliesToSi = self.domain.riSetup.appliesToSiContract == 'T' ? true : false;
+            self.domain.lookUpUIElementById.partCriticalityCode.appliesToSi = self.domain.riSetup.appliesToSiPartCritCode == 'T' ? true : false;
         }
     }
 
@@ -291,6 +294,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
         self.domain.riSetup.lockPoLineFld = self.domain.lookUpUIElementById.lineNumber.isLocked ? 'T' : 'F';
         self.domain.riSetup.lockProjectFld = self.domain.lookUpUIElementById.wdsProject.isLocked ? 'T' : 'F';
         self.domain.riSetup.lockContractFld = self.domain.lookUpUIElementById.contract.isLocked ? 'T' : 'F';
+        self.domain.riSetup.lockPartCritCodeFld = self.domain.lookUpUIElementById.partCriticalityCode.isLocked ? 'T' : 'F';
 
         self.domain.riSetup.supplierValidate = self.domain.lookUpUIElementById.supplier.validationType;
         self.domain.riSetup.poNumberValidate = self.domain.lookUpUIElementById.poNumber.validationType;
@@ -310,6 +314,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
         self.domain.riSetup.manProcessRefValidate = self.domain.lookUpUIElementById.mfgProcessRef.validationType;
         self.domain.riSetup.manPartNumValidate = self.domain.lookUpUIElementById.mfgPartNumber.validationType;
         self.domain.riSetup.partFamilyValidate = self.domain.lookUpUIElementById.partFamily.validationType;
+        self.domain.riSetup.partCritCodeValidate = self.domain.lookUpUIElementById.partCriticalityCode.validationType;
 
         // applies to SI
         self.domain.riSetup.appliesToSiLoc = self.domain.lookUpUIElementById.location.appliesToSi ? 'T' : 'F';
@@ -321,6 +326,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
         self.domain.riSetup.appliesToSiProgram = self.domain.lookUpUIElementById.programCode.appliesToSi ? 'T' : 'F';
         self.domain.riSetup.appliesToSiPartFamily = self.domain.lookUpUIElementById.partFamily.appliesToSi ? 'T' : 'F';
         self.domain.riSetup.appliesToSiContract = self.domain.lookUpUIElementById.contract.appliesToSi ? 'T' : 'F';
+        self.domain.riSetup.appliesToSiPartCritCode = self.domain.lookUpUIElementById.partCriticalityCode.appliesToSi ? 'T' : 'F';
     }
 
     loadUILayout() {
@@ -753,24 +759,25 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "helpdoc_key":             "PRIORITY"
             },
             {
-                "id":                      "partCriticalityCode",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "PART_CRITICALITY_CODE",
-                "isVisible":               true,
-                "isReadOnly":              this.isFieldsReadOnly,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
-                "maxlength":               15,
-                "bindValue":               "partCriticalityCode",
-                "ngChangeEventName":       "valueChanged",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
-                "isValidationIconVisible": false,
-                "ngClickEventName":        "openPartCriticalityFindForm",
-                "helpdoc_key":             "PART_CRITICALITY"
+                "id":                       "partCriticalityCode",
+                "elementType":              "searchableinput",
+                "displayLabelID":           "PART_CRITICALITY_CODE",
+                "isVisible":                true,
+                "isReadOnly":               this.isFieldsReadOnly || this.domain.riSetup.lockPartCritCodeFld == 'T',
+                "isRequired":               this.domain.riSetup.partCritCodeValidate == 'V',
+                "drawRedBorder":            this.domain.drawRedBorderRiIdent['partCriticalityCode'],
+                "dataSourceName":           "domain.modifiedRiIdentRec.riRecord",
+                "maxlength":                15,
+                "bindValue":                "partCriticalityCode",
+                "ngChangeEventName":        "handlePartCriticalityCodeUpdate",
+                "isLockIconVisible":        true,
+                "isRequiredIconVisible":    false,
+                "isLookupIconVisible":      true,
+                "isNullIconVisible":        true,
+                "isValidationIconVisible":  true,
+                "isAppliesToSiIconVisible": true,
+                "ngClickEventName":         "openPartCriticalityFindForm",
+                "helpdoc_key":              "PART_CRITICALITY"
             },
             {
                 "id":                       "poNumber",
@@ -2290,6 +2297,26 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
         this.criticalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
         this.revisionView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
         return attachmentSettingsArray.filter(settings => settings);
+    }
+
+    handlePartCriticalityCodeUpdate () {
+        this.valueChanged();
+        if (this.domain.modifiedRiIdentRec.riRecord.partCriticalityCode) {
+            let params = {
+                "partCriticalityCode": this.domain.modifiedRiIdentRec.riRecord.partCriticalityCode,
+                "description":         null,
+                "businessUnit":        this.domain.modifiedRiIdentRec.riRecord.businessUnit
+            };
+            this.dataService.findPartCriticality(params, true).then(data => {
+                if (!data.data.message && data.data.partCriticalityList && data.data.partCriticalityList.length > 0) {
+                    this.domain.modifiedRiIdentRec.partCriticalityDesc = data.data.partCriticalityList[0].description;
+                } else {
+                    this.domain.modifiedRiIdentRec.partCriticalityDesc = null;
+                }
+            });
+        } else {
+            this.domain.modifiedRiIdentRec.partCriticalityDesc = null;
+        }
     }
 }
 
