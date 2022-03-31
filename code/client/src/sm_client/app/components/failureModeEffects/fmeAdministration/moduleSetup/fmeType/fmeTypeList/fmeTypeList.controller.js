@@ -1,4 +1,4 @@
-// LINT_TAG 679D532A2C8FCA0716B935A0A8DC8CCFD4FE9BF3A53044CA08915660D5922B61
+// LINT_TAG 513F694C888CABDA290C51E4DC05414BB112577033BD9A69CAA9D6D3D84CDA7B
 'use strict';
 
 import FmeTypeController from '../fmeType.controller';
@@ -33,53 +33,42 @@ class FmeTypeListController extends FmeTypeController {
         });
     }
 
-    compareByDisplayOrderIgnoringNull(displayOrder1, displayOrder2) {
-        if (displayOrder1 === null) {
-            return 1;
-        }
-
-        if (displayOrder2 === null) {
-            return -1;
-        }
-
-        if (displayOrder1 === displayOrder2) {
-            return 0;
-        }
-
-        return displayOrder1 < displayOrder2 ? -1 : 1;
-    }
-
     sortGridDataByDisplayOrder() {
-        this.domain.fmeTypeGridOriginalData.sort((fmeType1, fmeType2) => this.compareByDisplayOrderIgnoringNull(fmeType1.typeOrder, fmeType2.typeOrder));
-        this.domain.fmeTypeGridData.sort((fmeType1, fmeType2) => this.compareByDisplayOrderIgnoringNull(fmeType1.typeOrder, fmeType2.typeOrder));
-        this.domain.fmeTypeGridResults.sort((fmeType1, fmeType2) => this.compareByDisplayOrderIgnoringNull(fmeType1.typeOrder, fmeType2.typeOrder));
+        this.domain.fmeTypeGridOriginalData.sort((fmeType1, fmeType2) => this.compareNumericIgnoringNull(fmeType1.typeOrder, fmeType2.typeOrder));
+        this.domain.fmeTypeGridData.sort((fmeType1, fmeType2) => this.compareNumericIgnoringNull(fmeType1.typeOrder, fmeType2.typeOrder));
+        this.domain.fmeTypeGridResults.sort((fmeType1, fmeType2) => this.compareNumericIgnoringNull(fmeType1.typeOrder, fmeType2.typeOrder));
     }
 
     loadData() {
         if (!this.domain.showHistory) {
-            let params = {
-                "businessUnit": this.userData.businessUnit
-            };
-            this.fmeTypeListService.getFmeTypeList(params).then(data => {
-                if (data.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    if (data.fmeTypeList) {
-                        let dateModifiedData = data.fmeTypeList.map(row => {
-                            this.convertDataForUi(row);
-                            row.dateModified = this.dateToFrmtDateDetailed(row.dateModified);
-                            return row;
-                        });
-                        this.domain.fmeTypeGridOriginalData = angular.copy(dateModifiedData);
-                        this.domain.fmeTypeGridData = angular.copy(dateModifiedData);
-                        this.sortGridDataByDisplayOrder();
-                        this.domain.createMapSource();
+            if (this.domain.fmeTypeGridData.length == 0) {
+                let params = {
+                    "businessUnit": this.userData.businessUnit
+                };
+                this.fmeTypeListService.getFmeTypeList(params).then(data => {
+                    if (data.message) {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        this.domain.fmeTypeGridData = [];
+                        if (data.fmeTypeList) {
+                            let dateModifiedData = data.fmeTypeList.map(row => {
+                                this.convertDataForUi(row);
+                                row.dateModified = this.dateToFrmtDateDetailed(row.dateModified);
+                                return row;
+                            });
+                            this.domain.fmeTypeGridOriginalData = angular.copy(dateModifiedData);
+                            this.domain.fmeTypeGridData = angular.copy(dateModifiedData);
+                            this.sortGridDataByDisplayOrder();
+                            this.domain.createMapSource();
+                        } else {
+                            this.domain.fmeTypeGridData = [];
+                        }
+                        this.domain.firstLoad = true;
                     }
-                    this.domain.firstLoad = true;
-                }
-            });
+                });
+            } else {
+                this.sortGridDataByDisplayOrder();
+                this.domain.createMapSource();
+            }
         }
     }
 
