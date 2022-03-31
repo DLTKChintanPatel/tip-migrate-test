@@ -1,4 +1,4 @@
-// LINT_TAG 3CF76CFE63060FE7CBD0724922DD35FF52FA9FB1BD9B6E76DD72E83402353FCD
+// LINT_TAG 2DB4AF50CEE49A243152DE960F5E019D3C22524AFF4820A0ED43165DB487B8C9
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -848,6 +848,12 @@ class CheckOutTransactionController extends ComponentController {
             return false;
         } else if (!this.domain.outToCustomerInfo.customer) {
             this.showWarningMessage(this.vari[0].WARRING_PLEASE_ENTER_CUSTOMER);
+            return false;
+        } else if (this.domain.gtSetup.allowNullDateOfReturn === "F" && !this.domain.outToCustomerInfo.dateOfExpectedReturnForUI) {
+            //this.showWarningMessage(this.vari[0].WARRING_PLEASE_ENTER_DATE_OF_EXPECTED_RETURN);
+            this.showWarningMessage(this.getVariMessage("Please enter a Date of Expected Return")).then(()=>{
+                this.doFocus("dateOfExpectedReturnForUI");
+            });
             return false;
         }
         this.domain.outToCustomerInfo.dateOfShipperDocument = this.frmtDateDetailedToDate(this.domain.outToCustomerInfo.dateOfShipperDocumentForUI, true);
