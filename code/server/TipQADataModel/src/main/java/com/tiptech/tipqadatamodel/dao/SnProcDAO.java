@@ -1,4 +1,4 @@
-// LINT_TAG E8B396B9613B8F8D38A4D7DD467AC1E10DBF13E3C3516C7CE467149EE1845886
+// LINT_TAG BCDBF42405484CCED2469C99A76900467DF30B8F9594FABB653ECC9B2C8C147F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2089,8 +2089,14 @@ public class SnProcDAO extends BaseDAO {
         snTransCurr.setOperator(aRequest.getOperator());
         snTransCurr.setLastOperation(aRequest.getOperationCode());
         snTransCurr.setNextOperation(nextOp.getOperationCode());
-        snTransCurr.setNextOperationStepOrder(nextOp.getOperationCode().equals(EnumTypes.SERIAL_ASSIGNMENT_OPERATIONS.NOOP_FOUND.getValue()) ? 0: nextOp.getStepOrder());
-        snTransCurr.setNextOperationStepOrderSub(nextOp.getOperationCode().equals(EnumTypes.SERIAL_ASSIGNMENT_OPERATIONS.NOOP_FOUND.getValue()) ? 0: nextOp.getStepOrderSub());
+        if (EnumTypes.SERIAL_ASSIGNMENT_OPERATIONS.NOOP_FOUND.getValue().equals(nextOp.getOperationCode())
+                || isNullorEmpty(nextOp.getOperationCode())) {
+            snTransCurr.setNextOperationStepOrder(0L);
+            snTransCurr.setNextOperationStepOrderSub(0L);
+        } else {
+            snTransCurr.setNextOperationStepOrder(nextOp.getStepOrder());
+            snTransCurr.setNextOperationStepOrderSub(nextOp.getStepOrderSub());
+        }
         if (Objects.equals(true, aRequest.getAccepted())) {
             snTransCurr.setAccepted("T");
         } else {

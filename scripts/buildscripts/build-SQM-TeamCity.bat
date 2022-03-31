@@ -61,6 +61,11 @@ copy /B SQLViewUtiltyApplication\target\SQLViewUtility.jar ..\sqm_installer\sm_i
 
 
 cd ..
+zip -r -p tipqa-help.zip tipqa-help
+copy /B tipqa-help.zip .\sqm_installer\sm_installation_root\tipqa-help.zip
+copy /B tipqa-help.zip .\product\tipqa-help.zip
+del .\tipqa-help.zip
+
 cd sqm_installer
 call builder-cli build TIPQA.xml --setvars project.outputDirectory=../product/ project.version="10.0.0-TIPWEB.16.02Dev"
 cd ..
@@ -69,10 +74,7 @@ REM xcopy /s .\database_scripts\Done .\product\DBscripts
 REM cd .\product\DBscripts
 REM for /d %%a in (*) do (zip -r -p "%%~na.zip" ".\%%a\*")
 REM RMDIR /S /Q .\oracle .\sqlserver
-zip -r -p tipqa-help.zip tipqa-help
-copy /B tipqa-help.zip .\sqm_installer\sm_installation_root\tipqa-help.zip
-copy /B tipqa-help.zip .\product\tipqa-help.zip
-del .\tipqa-help.zip
+
 
 cd product
 mkdir domainXmlFiles
