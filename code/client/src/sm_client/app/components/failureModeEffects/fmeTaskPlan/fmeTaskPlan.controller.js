@@ -1,4 +1,4 @@
-// LINT_TAG E1EBBCD701B4C98AB4EE2E5101F9CA7F169CAC4BEB231D9CA232300F0413751
+// LINT_TAG 648F9F2864CED2C35481B541DC9A78C8215EFF295CE9489F89EB7134EFF1B49E
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
@@ -141,7 +141,7 @@ class FmeTaskPlanController extends FailureModeEffectsController {
             "visible": false,
             "enabled": false
         };
-        gridConfig.height = 400;
+        gridConfig.height = 580;
         gridConfig.wordWrapOption = true;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
