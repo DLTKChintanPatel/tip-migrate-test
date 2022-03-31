@@ -1,4 +1,4 @@
-// LINT_TAG E0C9512354FCFBA9B841C47C0AEAA0799BDE4AB8719FC871D420EF1D12035357
+// LINT_TAG 8F67975FDB8C9B87FA5B325717827BBAB2F7C30AB4BAA132421663CE426EBE97
 'use strict';
 import $log from 'hlog';
 import ViewTransactionsController from '../viewTransactions.controller';
@@ -261,7 +261,7 @@ class ViewTransactionsListController extends ViewTransactionsController {
             {
                 "alignment": 'center',
                 "dataField": 'dateOfInventory',
-                "dataType":  'date',
+                "dataType":  'datetime',
                 "caption":   lang.DATE_OF_INVENTORY
             },
             {
@@ -371,7 +371,7 @@ class ViewTransactionsListController extends ViewTransactionsController {
             {
                 "alignment": 'center',
                 "dataField": 'shelfLifeWipExpirationDate',
-                "dataType":  'date',
+                "dataType":  'datetime',
                 "caption":   lang.SHELF_LIFE_WIP_EXPIRATION_DATE
             },
             {
@@ -393,7 +393,7 @@ class ViewTransactionsListController extends ViewTransactionsController {
             {
                 "alignment": 'center',
                 "dataField": 'dateRevised',
-                "dataType":  'date',
+                "dataType":  'datetime',
                 "caption":   lang.DATE_OF_TRANSACTION
             }
         ];
