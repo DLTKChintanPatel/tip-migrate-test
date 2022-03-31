@@ -1,4 +1,4 @@
-// LINT_TAG F76ACE58AF139BF1EFD9261B22606C278438B138B78D6CBB3090F0D518DD1D57
+// LINT_TAG C8D51E1E1521FF73A054559846E94FA306A303757402D8075E0349BA7A6A1425
 'use strict';
 import CheckOutTransactionController from '../checkOutTransaction.controller';
 import { getTreeListInstance } from "../../../../../treeList/treeList.controller";
@@ -31,6 +31,7 @@ class OutToCustomerController extends CheckOutTransactionController {
         this.currentCustomerFindFormField = '';
         this.domain.screenName = "OutToCustomer";
         this.domain.outToCustomerInfo = {};
+        this.domain.outToCustomerInfo.dateOfExpectedReturnForUI = this.domain.dateOfExpectedReturn ? this.domain.dateOfExpectedReturn : null;
         this.domain.outToCustomerInfo.sendNotifToProgram = (this.domain.gtSetup && this.domain.gtSetup.sendProgramNotification == 'T') ? true : false;
         this.domain.outToCustomerInfo.dateSentForUI = this.domain.transactionDate;
         this.loadTreeList();
