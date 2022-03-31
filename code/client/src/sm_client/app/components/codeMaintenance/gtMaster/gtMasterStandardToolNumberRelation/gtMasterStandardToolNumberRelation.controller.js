@@ -1,4 +1,4 @@
-// LINT_TAG F955484EC9696A5FD1108DF8A66281D3EEDDFE88D2696969F6CEC506FCAA37CF
+// LINT_TAG 7DA67E056673D16D6437FE2D877FC22A432EF1905E2DEF8340AE0E03B64C1957
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -830,7 +830,7 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
                     this.LocationGridkey.gtype = data[0].gtype;
                     this.LocationGridkey.stockRoom = data[0].stockRoom;
                     this.LocationGridkey.location = data[0].location;
-                    this.LocationGridkey.toolNum = data[0].toolNum;
+                    this.LocationGridkey.toolNum = this.domain.currentSelectedRecord.toolNum;
                     this.LocationGridkey.calDueDate = data[0].calDueDate;
                     this.LocationGridkey.gtStatusCode = data[0].gtStatusCode;
                     this.LocationGridkey.manufacturerSn = data[0].manufacturerSn;
