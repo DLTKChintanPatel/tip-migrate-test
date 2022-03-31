@@ -1,4 +1,4 @@
-// LINT_TAG 5850CDAB3B7CA5FF93F69ADAB6F15D5A8B61F59399BC3C57AC5ABEE6A973AAB1
+// LINT_TAG A8DD303B14A350E7B4FD5819082A8140360CF58AC2627843A66E43B9CE024295
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -1330,7 +1330,7 @@ class TcDetailController extends TraceableConfigurationController {
                         let formattedDateTime = '';
                         if (options.data.shelfLifeWipExpiration) {
                             let dateObj = self.frmtDateToDate(options.data.shelfLifeWipExpiration);
-                            formattedDateTime = moment(dateObj).format("MM/DD/YYYY, hh:mm A");
+                            formattedDateTime = moment(dateObj).format("M/D/YYYY, h:mm A");
                         }
 
                         container.append(formattedDateTime);
