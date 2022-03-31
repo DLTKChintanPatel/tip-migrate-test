@@ -120,6 +120,9 @@
     <property name="reworkStep" type="string">
       <column length="1" name="REWORK_STEP" not-null="true"/>
     </property>
+    <property name="useForFaiProcessing" type="string">
+      <column length="1" name="USE_FOR_FAI_PROCESSING" default="'T'"/>
+    </property>
     <property name="planNumber" type="java.lang.Long">
       <column name="PLAN_NUMBER" precision="10" scale="0" not-null="true" default="0"/>
     </property>

@@ -26,8 +26,7 @@ copy /B TipQAWeb\target\TipQAWeb.war ..\product\TipQAWeb.war
 copy /B TipQAWeb\target\TipQAWeb_obf.war ..\product\TipQAWeb_obf.war
 copy TipQAWeb\target\obfuscateusage.txt ..\product\obfuscateusage.txt
 copy TipQAWeb\target\mappingfile.txt ..\product\mappingfile.txt
-REM copy /B TipQAWeb\target\TipQAWeb_obf.war ..\sqm_installer\sm_installation_root\TipQAWeb.war
-copy /B TipQAWeb\target\TipQAWeb.war ..\sqm_installer\sm_installation_root\TipQAWeb.war
+copy /B TipQAWeb\target\TipQAWeb_obf.war ..\sqm_installer\sm_installation_root\TipQAWeb.war
 
 
 MKDIR ..\product\TipQAWeb\WEB-INF\database_scripts
@@ -61,6 +60,11 @@ copy /B SQLViewUtiltyApplication\target\SQLViewUtility.jar ..\sqm_installer\sm_i
 
 
 cd ..
+zip -r -p tipqa-help.zip tipqa-help
+copy /B tipqa-help.zip .\sqm_installer\sm_installation_root\tipqa-help.zip
+copy /B tipqa-help.zip .\product\tipqa-help.zip
+del .\tipqa-help.zip
+
 cd sqm_installer
 call builder-cli build TIPQA.xml --setvars project.outputDirectory=../product/ project.version="10.0.0-TIPWEB.16.02Dev"
 cd ..
@@ -69,10 +73,7 @@ REM xcopy /s .\database_scripts\Done .\product\DBscripts
 REM cd .\product\DBscripts
 REM for /d %%a in (*) do (zip -r -p "%%~na.zip" ".\%%a\*")
 REM RMDIR /S /Q .\oracle .\sqlserver
-zip -r -p tipqa-help.zip tipqa-help
-copy /B tipqa-help.zip .\sqm_installer\sm_installation_root\tipqa-help.zip
-copy /B tipqa-help.zip .\product\tipqa-help.zip
-del .\tipqa-help.zip
+
 
 cd product
 mkdir domainXmlFiles
