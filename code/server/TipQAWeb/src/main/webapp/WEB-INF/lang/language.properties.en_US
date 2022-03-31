@@ -10315,6 +10315,7 @@ ACCOUNTED_FOR_DURING_AT_INVENTORY=Accounted For During At Inventory
 DUPLICATE_CRITERIA_RECORD=A duplicate active or inactive Criteria record with a matching header already exists in the database.
 INFOR_COMMODITY_CODE=Infor Commodity Code
 WARRING_PLEASE_ENTER_CUSTOMER=Please enter a Customer before continuing
+WARRING_PLEASE_ENTER_DATE_OF_EXPECTED_RETURN= Please enter a Date of Expected Return
 UPPER_LEVEL_LINE_REPLACEABLE_UNIT=Upper Level Line Replaceable Unit
 CANNOT_DELETE_ASSET_NUMBER_IS_CURRENTLY_TRANSFERRED_OUT=Asset Number %1% is currently Transferred Out. Cannot Delete.
 PLEASE_ENTER_A_VALID_RECORD_COUNT_VALUE_BEFORE_CONTINUING=Please enter a valid Max Record Count Value before continuing.
