@@ -1,4 +1,4 @@
-// LINT_TAG 81A249AEBFA9E1161B312B44073986AA0512AA12E51382F69C5738CDA6787089
+// LINT_TAG 8EA0657020BFD0E42D2B80ACF8CED80E37F8BF618033BC5208747D01FDB58591
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -71,7 +71,7 @@ public class DmTaskCodeService {
     public SaveOrUpdateDmTaskCodeResponseDTO updateDmTaskCode(SaveOrUpdateDmTaskCodeRequestDTO request) throws Exception {
         SaveOrUpdateDmTaskCodeResponseDTO response = new SaveOrUpdateDmTaskCodeResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
-        List<GTaskCode> dmTaskCodeList = dmTaskCodeDAO.getDMTaskCode(businessUnitList, request.getGTaskCode().getTaskCode(), null, null, null, null,null, null, null, null, null);
+        List<GTaskCode> dmTaskCodeList = dmTaskCodeDAO.getDMTaskCode(businessUnitList, request.getGTaskCode().getTaskCode(), null, null, null, null,null, null, null, null, null, null);
         if(request.isIsReactivating()  || request.isIsNew() ) {
             String duplicateCodeFoundMessage = codeMaintenanceUtilService.isDuplicateCodeFoundWithCompositeKeyField(
                     GTaskCode.class,
@@ -122,7 +122,7 @@ public class DmTaskCodeService {
         }
         List<GTaskCode> result = dmTaskCodeDAO.getDMTaskCode(buList, req.getTaskCode(), req.getTaskDesc(),
                 req.getTaskPlanCompletion(), req.getAppliesToDM(), rstat, req.getAppliesToAPQ(), req.getHeader(),
-                req.getRiskAssesmentRequired(), req.getAlwScheduleStatImpactApq(), req.getAppliesToCM());
+                req.getRiskAssesmentRequired(), req.getAlwScheduleStatImpactApq(), req.getAppliesToCM(), req.getTaskApprovalRequired());
         if(result.size()>0){
             for(GTaskCode gTaskCodeObj:result){
                 gTaskCodeObj.setStringTaskPlanMtsn(getConvertedTextOfMemo("G", gTaskCodeObj.getBusinessUnit(), gTaskCodeObj.getTaskPlanMtsn(), gTaskCodeObj.getRStatus()));
@@ -139,7 +139,7 @@ public class DmTaskCodeService {
     public DmTaskCodeResponseDTO getDmTaskCodeList(GTaskCodeRequestDTO req) {
         DmTaskCodeResponseDTO response = new DmTaskCodeResponseDTO();
         List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<GTaskCode> dmTaskCodeList = dmTaskCodeDAO.getDMTaskCode(buList, null, null, null, req.getAppliesToDM(), "A", req.getAppliesToAPQ(), null, null, null, req.getAppliesToCM());
+        List<GTaskCode> dmTaskCodeList = dmTaskCodeDAO.getDMTaskCode(buList, null, null, null, req.getAppliesToDM(), "A", req.getAppliesToAPQ(), null, null, null, req.getAppliesToCM(), req.getTaskApprovalRequired());
         response.setDmTaskCodeList(dmTaskCodeList);
         return response;
     }

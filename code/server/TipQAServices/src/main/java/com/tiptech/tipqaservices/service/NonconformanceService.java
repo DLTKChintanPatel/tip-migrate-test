@@ -1,4 +1,4 @@
-// LINT_TAG 129EEB6CE56F8DA9A8FC1338C90D5A266FDA77079A99363646FEE37146BFD8DC
+// LINT_TAG 485CC1DCE06FC693F0B9B2CA7CF4755735948DD99DC610308735A0E1E4D0D853
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3581,6 +3581,15 @@ public class NonconformanceService {
                 GWorkCenter wcRec = workCenterDAO.getWorkCenter(nonconformance.getWorkCenter(), businessUnits);
                 if (nonNull(wcRec)) {
                     nonconformance.setWorkCenterDesc(wcRec.getWcDesc());
+                }
+            }
+            
+            if(!isNullorEmpty(nonconformance.getNcProject())) {
+                //In case of project find form, user can find project from both current and parent business unit
+                GProject gProject = projectDAO.getProject(nonconformance.getNcProject(), 
+                        businessUnitService.getBusinessUnitList(nonconformance.getBusinessUnit()));
+                if(gProject != null) {
+                    nonconformance.setNcProjectDesc(gProject.getProjectDesc());
                 }
             }
 
