@@ -1,4 +1,4 @@
-// LINT_TAG EA40758F71CE0A6A20B0D262653616C8B11693A3FE9ED6D5B0D5EA66A7E220D1
+// LINT_TAG 20CEC647F544638CBD2083BEDD194BD8DF4BC06DEA96D1A2CCED7BB3CDA56EFB
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller';
@@ -1059,6 +1059,7 @@ class GtProcessPmResultsController extends GtResultController {
     }
 
     generateNc() {
+        this.findFormLoaded.linkedNcCreationPrompt = true;
         let record = Object.assign({}, this.currentPrevMaintRec);
 
         record.partNumber = this.gtMaster.partNumber;
@@ -1068,6 +1069,8 @@ class GtProcessPmResultsController extends GtResultController {
         record.location = this.gtMaster.location;
         record.poNumber = this.gtMaster.poNumber;
         record.lineNumber = this.gtMaster.lineNumber;
+        record.commRefNum = this.gtMaster.commRefNum;
+        record.toolNumDesc = this.gtMaster.toolNumDesc;
         this.generateNcInfo(record);
     }
 
@@ -1107,7 +1110,7 @@ class GtProcessPmResultsController extends GtResultController {
     generateNcInfo(record) {
         let propertyMap = {
             // "ncRecNum":      "toolNum",
-            "ncPn":          "toolNum",
+            "ncPn":          "partNumber",
             "ncPnRev":       "partRevision",
             "ncSupplier":    "supplier",
             "siteCode":      "siteCode",
@@ -1119,7 +1122,10 @@ class GtProcessPmResultsController extends GtResultController {
             "modLinkSn":     "gtsn",
             "ncLotQty":      "1",
             "ncQtyNc":       "1",
-            "ncQtyInsp":     "1"
+            "ncQtyInsp":     "1",
+            "ncToolNum":     "toolNum",
+            "ncToolDesc":    "toolNumDesc",
+            "gtCommRefNum":  "commRefNum"
         };
 
         let evaluations = [];
@@ -1164,7 +1170,6 @@ class GtProcessPmResultsController extends GtResultController {
                 "isSerialized":                false,
                 "selectLinesNotSerialNumbers": true
             };
-            this.findFormLoaded.linkedNcCreationPrompt = true;
             this.timeout(() => {
                 openLinkedNcCreationPrompt(this, params);
             }, 0);
