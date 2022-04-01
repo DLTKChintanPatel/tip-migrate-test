@@ -1,4 +1,4 @@
-// LINT_TAG 47E41B6884F7AC4DF04660494B018274E83D2A3BE0F05192DDDCA1049D84378E
+// LINT_TAG 6D27285226B9B648139DD4935C8C20F805C1A034BF2EF5F88709DE4FBBB32AE4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1899,7 +1899,9 @@ public class GageAndToolService {
                 gtMaster = updateTransactionInCommonData(gtMaster, currentDbDate);
                 gtMaster.setGtStatusCode("IS");
                 gtMaster.setCalDueDate(transaction.getCalDueDate());
-                gtMaster.setCalibrationCost(transaction.getCalibrationCost());
+                if (transaction.getCalibrationCost() != null) {
+                    gtMaster.setCalibrationCost((gtMaster.getCalibrationCost() == null) ? transaction.getCalibrationCost() : gtMaster.getCalibrationCost().add(transaction.getCalibrationCost()));
+                }
                 gtMaster.setCertificateNum(transaction.getCertificateNum());
                 gtMaster.setLastCalDate(transaction.getInDateCompleted());
                 gtMaster.setLocation(transaction.getLocation());
@@ -3418,6 +3420,8 @@ public class GageAndToolService {
                 gtMaster.setCertificateNum(gtCalRecordFromReq.getCertificateNum());
                 gtMaster.setEscCalibLoginid("");
                 gtMaster.setPassFail(gtCalRecordFromReq.getCalPassFail());
+                gtMaster.setCalibrationCost((gtMaster.getCalibrationCost() == null) ? gtCalRecordFromReq.getCalibrationCost()
+                        : gtMaster.getCalibrationCost().add(gtCalRecordFromReq.getCalibrationCost()));
 
                 if(request.getRecordType().equals(EnumTypes.GT_RECORD_TYPE.CALIBRATION.toString())){
                     Date baseDate = null;

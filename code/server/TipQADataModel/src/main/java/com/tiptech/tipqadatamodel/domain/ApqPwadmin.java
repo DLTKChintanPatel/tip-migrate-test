@@ -1,4 +1,4 @@
-// LINT_TAG 618C90504BE8ADBF121E367E3C55100043BAC36DCFFAC6D92E6B3D8C12653952
+// LINT_TAG EAC8D10CB4DCCFA9047DB65C069311E6A8E5EF68D54472169811328CF873D57C
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -27,8 +27,9 @@ public class ApqPwadmin extends DomainBase implements Pwadmin {
      private String allowSubscribeOwnLogin;
      private String allowSubscribeAllLogin;
      private String allowReassignEmailCc;
+     private String allowPerformTaskApproval;
 
-    public void update(long apqPwadminPk, String securityGroup, String businessUnit, String modSpecificMotd, String allowDocumentCreation, String alwApprGroupAdd, String apprOverride, String alwReassign, String alwRvrsRvsOther, String alwRvrsRvsCls, String allowProcNew, String allowProcWp, String allowProcWcl, String allowSubscribeOwnLogin, String allowSubscribeAllLogin, String allowReassignEmailCc) {
+    public void update(long apqPwadminPk, String securityGroup, String businessUnit, String modSpecificMotd, String allowDocumentCreation, String alwApprGroupAdd, String apprOverride, String alwReassign, String alwRvrsRvsOther, String alwRvrsRvsCls, String allowProcNew, String allowProcWp, String allowProcWcl, String allowSubscribeOwnLogin, String allowSubscribeAllLogin, String allowReassignEmailCc, String allowPerformTaskApproval) {
         this.apqPwadminPk = apqPwadminPk;
         this.securityGroup = securityGroup;
         this.businessUnit = businessUnit;
@@ -45,6 +46,7 @@ public class ApqPwadmin extends DomainBase implements Pwadmin {
         this.allowSubscribeOwnLogin = allowSubscribeOwnLogin;
         this.allowSubscribeAllLogin = allowSubscribeAllLogin;
         this.allowReassignEmailCc = allowReassignEmailCc;
+        this.allowPerformTaskApproval = allowPerformTaskApproval;
     }
 
     public long getApqPwadminPk() {
@@ -177,6 +179,14 @@ public class ApqPwadmin extends DomainBase implements Pwadmin {
 
     public void setAllowReassignEmailCc(String allowReassignEmailCc) {
         this.allowReassignEmailCc = allowReassignEmailCc;
+    }
+
+    public String getAllowPerformTaskApproval() {
+        return allowPerformTaskApproval;
+    }
+
+    public void setAllowPerformTaskApproval(String allowPerformTaskApproval) {
+        this.allowPerformTaskApproval = allowPerformTaskApproval;
     }
 }
 
