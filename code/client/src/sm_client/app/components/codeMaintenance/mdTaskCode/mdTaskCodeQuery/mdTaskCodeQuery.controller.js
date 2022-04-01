@@ -1,4 +1,4 @@
-// LINT_TAG C3084E6C1A84B6A3C0A6748360A6A081A5F72BE050EEFACCCCC75EA0B5A333D5
+// LINT_TAG 2576E2D1786456DBDD72E72917A71B03F48AE86A1EF655897814E6CF589EEF66
 'use strict';
 import $log from 'hlog';
 import MDTaskCodeController from './../mdTaskCode.controller';
@@ -47,7 +47,8 @@ class MDTaskCodeQueryController extends MDTaskCodeController {
             "header":                   this.domain.queryData.header ? this.domain.queryData.header === true ? "T" : "F" : this.domain.queryData.header === false ? "F" : null,
             "riskAssesmentRequired":    this.domain.queryData.riskAssesmentRequired ? this.domain.queryData.riskAssesmentRequired === true ? "T" : "F" : this.domain.queryData.riskAssesmentRequired === false ? "F" : null,
             "alwScheduleStatImpactApq": this.domain.queryData.alwScheduleStatImpactApq ? this.domain.queryData.alwScheduleStatImpactApq === true ? "T" : "F" : this.domain.queryData.alwScheduleStatImpactApq === false ? "F" : null,
-            "queryLbu":                 this.domain.queryData.usingChildren
+            "queryLbu":                 this.domain.queryData.usingChildren,
+            "taskApprovalRequired":     this.domain.queryData.taskApprovalRequired ? this.domain.queryData.taskApprovalRequired === true ? "T" : "F" : this.domain.queryData.taskApprovalRequired === false ? "F" : null,
         };
         this.dataService.getMDTaskCode( params )
             .then( data => {

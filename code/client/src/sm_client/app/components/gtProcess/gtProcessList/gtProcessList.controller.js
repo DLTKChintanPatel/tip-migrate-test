@@ -1,4 +1,4 @@
-// LINT_TAG F4B2CBA14CD356CB6C0D147187DFC7E147AC0E92D67051EE7F9C6AC28FECFD96
+// LINT_TAG 7232115BBC6F3A18C6627299FC2FC7A7A74F30AF3D872A3E6F342FA4900F6F16
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -151,6 +151,12 @@ class GtProcessListController extends GtProcessController {
                 }
             }
         });
+    }
+
+    buildAdditionalGridColumns() {
+        let dataGrid = getGridInstance(this.gtProcessGridContainer);
+        let columns = this.gtProcessListService.getGtProcessListColumns( self.vari[0] );
+        this.getAdditionalGridColumns(dataGrid, this.domain.gtProcessListGridData, columns, []);
     }
 
     buildProcessChoices(self) {
@@ -419,6 +425,9 @@ class GtProcessListController extends GtProcessController {
                     self.domain.currentGtRecordIndex = 0;
                     this.listGridSelect(self.domain.gtProcessListGridData[0], false);
                 }
+                self.timeout(() => {
+                    self.buildAdditionalGridColumns();
+                }, 100);
             }
         });
     }

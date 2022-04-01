@@ -1,4 +1,4 @@
-// LINT_TAG A32CA764D8BC3E99997E1C9FDAFB9587FE1D6AD939EF2B41AE405528130C3BBC
+// LINT_TAG 211BFD319D2D33575C1781993A55E174A5B3BFD40732A5D370C2BB5BFBC54F05
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -599,8 +599,8 @@ class ApqProcessingController extends AdvProductQualityController {
         let deferred = this.$q.defer();
         let valid = true;
         let errorMessage = '';
-        if (this.isNotCompletedTaskPlanExist(this.domain.apqTaskPlanGridData)) {
-            errorMessage += this.getVariMessage('RISK_ASSESSMENT_CANNOT_BE_COMPLETED_AS_ONE_OR_MORE_TASK_PLAN_NOT_COMPLETE') + '\n';
+        if (this.isNotCompletedTaskPlanExist(this.domain.apqTaskPlanGridData) || this.isNotTaskPlansApproved(this.domain.apqTaskPlanGridData)) {
+            errorMessage += this.getVariMessage('RISK_ASSESMENT_CANNOT_COMPLETED_AS_TASK_PLAN_NOT_COMPLETED_OR_APPROVED') + '\n';
             this.focusId = 'riskCompleted';
         }
         if (!this.isTaskExist(this.domain.apqTaskPlanGridData)) {
@@ -617,6 +617,13 @@ class ApqProcessingController extends AdvProductQualityController {
 
     isNotCompletedTaskPlanExist(apqTaskPlanList) {
         return apqTaskPlanList.filter(item => item.taskComplete != 'T').length > 0;
+    }
+
+    isNotTaskPlansApproved(apqTaskPlanList) {
+        let self = this;
+        return lodash.find(apqTaskPlanList, function(item) {
+            return item.approvalRequired == 'T' && self.isNullOrEmpty(item.dateApproved);
+        }) != undefined;
     }
 
     isTaskExist(apqTaskPlanList) {

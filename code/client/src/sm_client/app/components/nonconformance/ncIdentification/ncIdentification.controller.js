@@ -1,4 +1,4 @@
-// LINT_TAG B39BFCC5CF359FBCF10F05DB1BB6AF706138FAB7A9EE0B8528CE39DC815B706A
+// LINT_TAG A4058BED236DF1BAE2C9339C822DD436BACB530F8D5514540E2AC0AF2A512450
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2962,7 +2962,24 @@ class NcIdentificationController extends NonconformanceController {
 
     defaultUiFields() {
         this.NCDrawerView = [
-
+            {
+                "id":                      "ncProjectDesc",
+                "elementType":             "input",
+                "displayLabelID":          "PROJECT_DESC",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              true,
+                "dataSourceName":          "ncRecord",
+                "bindValue":               "ncProjectDesc",
+                "ngChangeEventName":       "dataModified",
+                "maxlength":               60,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "PROJECT_DESC"
+            },
         ];
         this.popupView = [
 
@@ -3848,6 +3865,7 @@ class NcIdentificationController extends NonconformanceController {
             "dataSourceName":          "ncRecord",
             "bindValue":               "ncProject",
             "ngChangeEventName":       "dataModified",
+            "ngBlurEventName":         "lookUpProject",
             "ngClickEventName":        "openProjectFindForm",
             "maxlength":               50,
             "isLockIconVisible":       true,
@@ -5780,12 +5798,40 @@ class NcIdentificationController extends NonconformanceController {
 
     projectFindFormGridClickOK(selectedRow) {
         angular.element('#projectQuery').modal('hide');
-        this.ncRecord.ncProject = selectedRow[0].project;
-        if (selectedRow[0].contract) {
-            this.ncRecord.ncContract = selectedRow[0].contract;
-            this.ncRecord.ncPriority = selectedRow[0].priorityRating;
+        this.populateProjectRelatedFields(selectedRow[0]);
+    }
+
+    lookUpProject() {
+        let project = lodash.get(this, "ncRecord.ncProject", null);
+        if (!this.isNullOrEmpty(project)) {
+            let params = {
+                "project":      project,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getProjectList(params).then(data =>{
+                if (data.data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.data.projectList && data.data.projectList.length > 0) {
+                    this.populateProjectRelatedFields(data.data.projectList[0]);
+                } else {
+                    this.populateProjectRelatedFields({});
+                }
+            });
+        } else {
+            this.populateProjectRelatedFields({});
         }
-        this.dataModified();
+    }
+
+    populateProjectRelatedFields(projectRecord) {
+        if (this.ncRecord) {
+            this.ncRecord.ncProject = projectRecord.project;
+            this.ncRecord.ncProjectDesc = projectRecord.projectDesc;
+            if (projectRecord.contract) {
+                this.ncRecord.ncContract = projectRecord.contract;
+                this.ncRecord.ncPriority = projectRecord.priorityRating;
+            }
+            this.dataModified();
+        }
     }
 
     openContractFindForm() {
