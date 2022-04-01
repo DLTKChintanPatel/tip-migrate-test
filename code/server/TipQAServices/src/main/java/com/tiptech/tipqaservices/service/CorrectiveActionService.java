@@ -1,4 +1,4 @@
-// LINT_TAG DFFD1B56B28551C4F84948700F4BF12481B5C06FB53177028C69719606E29525
+// LINT_TAG CF142E486EF32D80037EB9A55DD4725ACD7BB162D078D3AC07B92BA674B3996E
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -36,6 +36,7 @@ import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.PartCriticalityDAO;
+import com.tiptech.tipqadatamodel.dao.ProjectDAO;
 import com.tiptech.tipqadatamodel.dao.RiskManagementDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
@@ -85,6 +86,7 @@ import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GPartCriticality;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
+import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GRiskAssessmentLevel;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
@@ -439,6 +441,9 @@ public class CorrectiveActionService extends BaseDAO {
 
     @Autowired
     private CodeMaintenanceUtilDAO codeMaintenanceUtilDAO;
+    
+    @Autowired
+    private ProjectDAO projectDAO;
     
     public List<PortalCorrectiveActionResponseDTO> getPortalCorrectiveActionRecords(PortalRequestDTO dto) throws Exception {
 //        String businessUnit = null, custNum = null, supplier = null, supplierSite = null, caWhoResp = null;
@@ -954,6 +959,13 @@ public class CorrectiveActionService extends BaseDAO {
                 }
             }
 
+            if (!isNull(caRecords.getCaProject())) {
+                GProject gProject = projectDAO.getProject(caRecords.getCaProject(), businessUnitList);
+                if(gProject != null) {
+                    caRecords.setCaProjectDesc(gProject.getProjectDesc());
+                }
+            }
+
             if (!isNull(caRecords.getWorkOrder())) {
                 GWorkOrders gWorkOrder = workOrderDAO.getGWorkOrder(caRecords.getWorkOrder(), businessUnitList);
                 if (!isNull(gWorkOrder)) {
@@ -1455,6 +1467,7 @@ public class CorrectiveActionService extends BaseDAO {
                     response.setSubtierSuppliers(caData.getSubtierSuppliers());
                     response.getCaRecord().setPartDescription(caData.getCaResults().getPartDescription());
                     response.getCaRecord().setMslLevel(caData.getCaResults().getPartDescription());
+                    response.getCaRecord().setCaProjectDesc(caData.getCaResults().getCaProjectDesc());
                     
                     if(request.isIsCaCreating()) {
                         //Lock custom element revisions
