@@ -13,6 +13,8 @@ DECLARE
   res NUMBER;
   column_not_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_not_exists, -904);
+  duplicate_column_name EXCEPTION;
+  PRAGMA EXCEPTION_INIT(duplicate_column_name, -957);
   
 BEGIN
   filename := 'o220223a';
@@ -33,6 +35,9 @@ BEGIN
 		Execute Immediate 'ALTER TABLE G_OPERATION_EXT RENAME COLUMN INSPECT_EMAIL_TEMPLT TO ACTION_ITEM_EMAIL_TEMPLT';
 	  EXCEPTION
 	    WHEN column_not_exists THEN
+		  NULL;
+	    WHEN duplicate_column_name THEN
+        Execute Immediate 'ALTER TABLE G_OPERATION_EXT DROP COLUMN INSPECT_EMAIL_TEMPLT';
 		  NULL;
 	  END;
 
