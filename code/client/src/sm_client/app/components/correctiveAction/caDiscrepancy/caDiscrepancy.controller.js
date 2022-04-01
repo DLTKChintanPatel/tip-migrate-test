@@ -1,4 +1,4 @@
-// LINT_TAG 316FBAA981BAF7BB71696576042D4DBF6F3F6FDB74F70B531ACF656DAB21D998
+// LINT_TAG 68D5B9AB5F6FF11268F940449FBE4F22BEDC34F5060588B220E3CA5D889607ED
 
 'use strict';
 import $log from 'hlog';
@@ -1175,71 +1175,73 @@ class caDiscrepancyController extends CorrectiveActionController {
             angular.element( '#warningMessCaDis' ).modal( 'show' );
             return;
         }
-        this.saveData(false, true).then( (flag) => {
-            if (flag) {
-                this.scope.currentNumber = this.scope.currentNumber != -1 ? this.getNumberFromLetter( this.scope.letterHighest ) + 1 : 0;
-                this.caLineItem =
-                {
-                    "casn":                       this.caRecord.casn,
-                    "caLetter":                   this.getLetterFromNumber( this.scope.currentNumber ),
-                    "discrepMtsn":                0,
-                    "revisedBy":                  null,
-                    "revisedDate":                null,
-                    "popupComplete":              'F',
-                    "attachmentGrp":              0,
-                    "caCategory":                 '',
-                    "businessUnit":               this.userData.businessUnit,
-                    "revision":                   1,
-                    "isTextRevised":              'F',
-                    "processCode":                '',
-                    "caLetterOrd":                0,
-                    "isPopupRevised":             'F',
-                    "isAttachmentRevised":        'F',
-                    "eraImplemented":             'F',
-                    "eraPerformedBy":             '',
-                    "dateEraComplete":            null,
-                    "eraMtsn":                    0,
-                    "eraAttachmentGrp":           0,
-                    "isEraTextRevised":           'F',
-                    "isEraAttachmentRevised":     'F',
-                    "containImplemented":         'F',
-                    "containPerformedBy":         '',
-                    "dateContainComplete":        null,
-                    "containMtsn":                0,
-                    "containAttachmentGrp":       0,
-                    "isContainTextRevised":       'F',
-                    "isContainAttachmentRevised": 'F',
-                    "d2ProblemDefined":           'F',
-                    "dateContainmentDue":         this.caData.caTypes.containment == 'T' ? (this.caData.caTypes.defaultContainDays ? this.getNextDateInRange() : new Date()) : null,
-                    "isLetterDeleted":            'F',
-                    "defectLocation":             '',
-                    "riskCompleted":              'F',
-                    "riskCompletedBy":            '',
-                    "dateRiskCompleted":          null,
-                    "riskMtsn":                   0,
-                    "riskAttachmentGrp":          0,
-                    "isRiskTextRevised":          'F',
-                    "isRiskAttachmentRevised":    'F',
-                    "riskAssessmentLevel":        ''
-                };
+        this.getNextDateInRange().then(date => {
+            this.saveData(false, true).then( (flag) => {
+                if (flag) {
+                    this.scope.currentNumber = this.scope.currentNumber != -1 ? this.getNumberFromLetter( this.scope.letterHighest ) + 1 : 0;
+                    this.caLineItem =
+                    {
+                        "casn":                       this.caRecord.casn,
+                        "caLetter":                   this.getLetterFromNumber( this.scope.currentNumber ),
+                        "discrepMtsn":                0,
+                        "revisedBy":                  null,
+                        "revisedDate":                null,
+                        "popupComplete":              'F',
+                        "attachmentGrp":              0,
+                        "caCategory":                 '',
+                        "businessUnit":               this.userData.businessUnit,
+                        "revision":                   1,
+                        "isTextRevised":              'F',
+                        "processCode":                '',
+                        "caLetterOrd":                0,
+                        "isPopupRevised":             'F',
+                        "isAttachmentRevised":        'F',
+                        "eraImplemented":             'F',
+                        "eraPerformedBy":             '',
+                        "dateEraComplete":            null,
+                        "eraMtsn":                    0,
+                        "eraAttachmentGrp":           0,
+                        "isEraTextRevised":           'F',
+                        "isEraAttachmentRevised":     'F',
+                        "containImplemented":         'F',
+                        "containPerformedBy":         '',
+                        "dateContainComplete":        null,
+                        "containMtsn":                0,
+                        "containAttachmentGrp":       0,
+                        "isContainTextRevised":       'F',
+                        "isContainAttachmentRevised": 'F',
+                        "d2ProblemDefined":           'F',
+                        "dateContainmentDue":         date,
+                        "isLetterDeleted":            'F',
+                        "defectLocation":             '',
+                        "riskCompleted":              'F',
+                        "riskCompletedBy":            '',
+                        "dateRiskCompleted":          null,
+                        "riskMtsn":                   0,
+                        "riskAttachmentGrp":          0,
+                        "isRiskTextRevised":          'F',
+                        "isRiskAttachmentRevised":    'F',
+                        "riskAssessmentLevel":        ''
+                    };
 
-                if (this.shouldLoadDefaultDiscrepancyText()) {
-                    this.handleCaDiscrepancyLineLoad();
-                    this.handleDefaultDiscrepanyDesc(this.caType.caTypeExt).then(()=>{
+                    if (this.shouldLoadDefaultDiscrepancyText()) {
+                        this.handleCaDiscrepancyLineLoad();
+                        this.handleDefaultDiscrepanyDesc(this.caType.caTypeExt).then(()=>{
+                            this.userAcceptedAllWarnings = true;
+                            this.saveData().then(() => {
+                                this.userAcceptedAllWarnings = false;
+                            });
+                        });
+                    } else {
+                        this.handleCaDiscrepancyLineLoad();
                         this.userAcceptedAllWarnings = true;
                         this.saveData().then(() => {
                             this.userAcceptedAllWarnings = false;
                         });
-                    });
-                } else {
-                    this.handleCaDiscrepancyLineLoad();
-                    this.userAcceptedAllWarnings = true;
-                    this.saveData().then(() => {
-                        this.userAcceptedAllWarnings = false;
-                    });
+                    }
                 }
-            }
-        } );
+            } );
+        });
     }
 
     handleCaDiscrepancyLineLoad () {
@@ -2316,16 +2318,25 @@ class caDiscrepancyController extends CorrectiveActionController {
     }
 
     getNextDateInRange () {
-        let params = {
-            "businessUnit": this.userData.businessUnit,
-            "indexDate":    this.caRecord.caExtension ? this.caRecord.caExtension : this.dateToFrmtDate(this.caRecord.caDateCreat),
-            "offset":       this.caData.caTypes.defaultContainDays
-        };
-        this.caDiscrepancyService.getNextDateInRange( params )
-            .then( data => {
-                this.caLineItem.dateContainmentDue = data.nextDateInRange;
-                this.formatDate();
-            } );
+        if (this.caData.caTypes.containment === 'T') {
+            if (this.caData.caTypes.defaultContainDays) {
+                let params = {
+                    "businessUnit": this.userData.businessUnit,
+                    "indexDate":    this.caRecord.caExtension ? this.caRecord.caExtension : this.dateToFrmtDate(this.caRecord.caDateCreat),
+                    "offset":       this.caData.caTypes.defaultContainDays
+                };
+                return  this.caDiscrepancyService.getNextDateInRange( params )
+                    .then( data => {
+                        this.caLineItem.dateContainmentDue = data.nextDateInRange;
+                        this.formatDate();
+                        return this.caLineItem.dateContainmentDue;
+                    });
+            } else {
+                return  Promise.resolve(new Date());
+            }
+        } else {
+            return  Promise.resolve(null);
+        }
     }
 
     /** Convert all string date into javascript object to display in UI*/

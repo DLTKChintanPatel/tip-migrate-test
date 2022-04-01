@@ -1,4 +1,4 @@
-// LINT_TAG 1F14DA36B44FD8765148A0924ABC6EEF46DB19CA0718C643CDA03F90E2100366
+// LINT_TAG 4E6B7F12BFA50C75A3E524A0ED9DDDB3726FA1A80656F8014A6502E179728316
 /**
  * Base controller class
  */
@@ -3031,6 +3031,22 @@ class ComponentController {
         supplierParamObj.includeInternalContact = includeInternalContact;
         supplierParamObj.forceCloseOperationWhenNoData = forceCloseWhenNoData;
         return supplierParamObj;
+    }
+
+    compareNumericIgnoringNull(value1, value2) {
+        if (value1 === null) {
+            return 1;
+        }
+
+        if (value2 === null) {
+            return -1;
+        }
+
+        if (value1 === value2) {
+            return 0;
+        }
+
+        return value1 < value2 ? -1 : 1;
     }
 }
 

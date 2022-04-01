@@ -1,4 +1,4 @@
-// LINT_TAG D80B202D094A082F4C73B571EFFE19ADC019ECA216A48936BD9A89570EAB800
+// LINT_TAG B80B40F22B6CC6A48A7CCF7259D3AD6DFF092CD3BCFC1DD21FD72089D1B42CED
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -384,6 +384,9 @@ class RiParametersController extends ComponentController {
             "enableRiCriteriaImport":    'F',
             "autoCritExpInstr":          'F',
             "reqApprPriorComplete":      'F',
+            "lockPartCritCodeFld":       'F',
+            "partCritCodeValidate":      'O',
+            "appliesToSiPartCritCode":   'F'
         };
         return defaultValue;
     }
