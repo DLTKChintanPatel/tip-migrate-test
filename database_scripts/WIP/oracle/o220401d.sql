@@ -4,8 +4,8 @@
     mods by: mwi
        date: 04/01/2022
    versions: 10.0.0.17
-      issue: Update Deltek to use the generic table names.
-       desc: 
+      issue: TWJ-7809
+       desc: Update Deltek to use the generic table names.
  New Fields:
 
 */
