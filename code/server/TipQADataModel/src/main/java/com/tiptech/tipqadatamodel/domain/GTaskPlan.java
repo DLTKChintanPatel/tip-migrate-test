@@ -1,4 +1,4 @@
-// LINT_TAG 1988C791344A52CE542D10ABAF2AD68694333CEC1444854099891CBD01F1DCB0
+// LINT_TAG C47D195B86D6D9D4368A08C2FE46C91A714112AF00E88415297779B14708CF15
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -60,6 +60,8 @@ public class GTaskPlan extends DomainBase {
     private long attachGrpTaskResult;
     private String isTaskResultTextRevised;
     private String header;
+    //nonDB
+    private String taskCompletion;
 
     public GTaskPlan() {
     }
@@ -335,5 +337,13 @@ public class GTaskPlan extends DomainBase {
 
     public void setHeader(String header) {
         this.header = header;
+    }
+
+    public String getTaskCompletion() {
+        return taskCompletion;
+    }
+
+    public void setTaskCompletion(String taskCompletion) {
+        this.taskCompletion = taskCompletion;
     }
 }
