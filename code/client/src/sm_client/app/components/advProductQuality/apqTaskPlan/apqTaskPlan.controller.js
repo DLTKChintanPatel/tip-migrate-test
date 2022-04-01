@@ -1,4 +1,4 @@
-// LINT_TAG 9328B97B462477CB52491260CAEA7E825DCAEC3807A67F46DB8D65229A48D05B
+// LINT_TAG 8BC899E311F291659F3CC5C7897F5F3EAD26E46E1322C51F97CFC831E5755F47
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -1454,15 +1454,16 @@ class ApqTaskPlanController extends AdvProductQualityController {
         let btnDisabled = false;
         if (this.isScreenViewOnly || "T" != this.domain.apqPwadmin.allowPerformTaskApproval) {
             btnDisabled = true;
-        }
-        let dataGrid = getGridInstance(this.apqTaskPlanGridContainer);
-        if (dataGrid) {
-            let rows = dataGrid.getSelectedRowsData();
-            if (rows.length != 1 || "T" != rows[0].approvalRequired || this.isNullOrEmpty(rows[0].dateCompleted)) {
+        } else {
+            let dataGrid = getGridInstance(this.apqTaskPlanGridContainer);
+            if (dataGrid) {
+                let rows = dataGrid.getSelectedRowsData();
+                if (rows.length != 1 || "T" != rows[0].approvalRequired || this.isNullOrEmpty(rows[0].dateCompleted)) {
+                    btnDisabled = true;
+                }
+            } else {
                 btnDisabled = true;
             }
-        } else {
-            btnDisabled = true;
         }
         return btnDisabled;
     }
@@ -1501,7 +1502,7 @@ class ApqTaskPlanController extends AdvProductQualityController {
         if (key) {
             datagrid.byKey(key).then(data => {
                 this.findFormLoaded.infoDrillDown = true;
-                setTimeout(() => { // Timeout will push the execution until find form is loaded in DOM
+                this.timeout(() => { // Timeout will push the execution until find form is loaded in DOM
                     this.viewInfoDrilldown(data[field], this.vari[0].APPROVED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
                 }, 0);
             });

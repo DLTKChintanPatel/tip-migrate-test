@@ -1,4 +1,4 @@
-// LINT_TAG 30638FE2B8DB9E0F3F4DA172265E59E71958E6D5E77BBC06C0E6047D05AA5B
+// LINT_TAG D8D4519B68E36CBB30A8064719AB075A79D44CB9C1A5AC29F79C39AFC676EBE
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -620,7 +620,9 @@ class ApqProcessingController extends AdvProductQualityController {
     }
 
     isNotTaskPlansApproved(apqTaskPlanList) {
-        return apqTaskPlanList.filter(item => item.approvalRequired == 'T' && this.isNullOrEmpty(item.dateApproved)).length > 0;
+        return lodash.find(users, function(item) {
+            return item.approvalRequired == 'T' && this.isNullOrEmpty(item.dateApproved);
+        }) != undefined;
     }
 
     isTaskExist(apqTaskPlanList) {
