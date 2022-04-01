@@ -1,4 +1,4 @@
-// LINT_TAG 1659234FBF0F34C779206E7A4A364230FF5B2E06D9C588C9FA43B44E4297AC3B
+// LINT_TAG 5F7355E34CC9500DB9DE9DBE720AD458E85490A8CED100C36AE7090293B0C06C
 'use strict';
 import $log from 'hlog';
 
@@ -83,6 +83,12 @@ class gaApprovalsService {
                 "alignment": 'center',
                 "dataField": 'planApprovalStatus',
                 "caption":   lang.APPROVAL_STATUS,
+                ...defaultColumnConfig
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'asmntOrder',
+                "caption":   lang.ASSIGN_ORDER,
                 ...defaultColumnConfig
             }
         ];
