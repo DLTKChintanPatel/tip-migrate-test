@@ -1,4 +1,4 @@
-// LINT_TAG B86387BC112CE6146EBD907EDC5705654B0BC2BA62DB379A9F30D784E57CBD9E
+// LINT_TAG 8BC899E311F291659F3CC5C7897F5F3EAD26E46E1322C51F97CFC831E5755F47
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -479,6 +479,25 @@ class ApqTaskPlanController extends AdvProductQualityController {
         }
     }
 
+    clickApproveDisapprove() {
+        let row = this.getSelectedRow();
+        if (row) {
+            if (this.isNullOrEmpty(row.approvedBy)) {
+                row.approvedBy = this.userData.loginId;
+                row.dateApproved = this.getCurrentDatetime();
+            } else {
+                row.approvedBy = "";
+                row.dateApproved = null;
+            }
+            this.saveTaskPlans();
+        }
+    }
+
+    getCurrentDatetime() {
+        let currentDate = new Date();
+        return this.dateToFrmtDateDetailed(currentDate);
+    }
+
     populateManualCompletionTaskCompleteFlag() {
         this.apqTaskPlanGridData = this.apqTaskPlanGridData.map( (taskPlan) => {
             if ( taskPlan.dateCompleted && taskPlan.taskComplete != 'T' ) {
@@ -896,6 +915,7 @@ class ApqTaskPlanController extends AdvProductQualityController {
                 "escsn":                 1,
                 "scheduleStatus":        "",
                 "riskAssessmentReq":     this.isNullOrEmpty(selectedRows[i].riskAssessmentReq ) || selectedRows[i].riskAssessmentReq != "T" ? "F" : "T",
+                "approvalRequired":      selectedRows[i].taskApprovalRequired,
             };
             //coming from single task select using fully spelled out name
             if (selectedRows[i].riskAssesmentRequired && selectedRows[i].riskAssesmentRequired == "T" ) {
@@ -1306,6 +1326,7 @@ class ApqTaskPlanController extends AdvProductQualityController {
             this.apqTaskPlanGridData[index].taskCode = taskCodeData.taskCode;
             this.apqTaskPlanGridData[index].taskDesc = taskCodeData.taskDesc;
             this.apqTaskPlanGridData[index].isHeader = taskCodeData.header;
+            this.apqTaskPlanGridData[index].approvalRequired = taskCodeData.taskApprovalRequired;
             this.isModified = true;
         }
     }
@@ -1429,6 +1450,24 @@ class ApqTaskPlanController extends AdvProductQualityController {
         }
     }
 
+    approveDisapproveDisabled() {
+        let btnDisabled = false;
+        if (this.isScreenViewOnly || "T" != this.domain.apqPwadmin.allowPerformTaskApproval) {
+            btnDisabled = true;
+        } else {
+            let dataGrid = getGridInstance(this.apqTaskPlanGridContainer);
+            if (dataGrid) {
+                let rows = dataGrid.getSelectedRowsData();
+                if (rows.length != 1 || "T" != rows[0].approvalRequired || this.isNullOrEmpty(rows[0].dateCompleted)) {
+                    btnDisabled = true;
+                }
+            } else {
+                btnDisabled = true;
+            }
+        }
+        return btnDisabled;
+    }
+
     getTaskPlanDateFields() {
         return [ 'dateCompleted', 'dateModified', 'dateActionDue', 'dateExtended', 'scheduledStartDate' ];
     }
@@ -1452,6 +1491,19 @@ class ApqTaskPlanController extends AdvProductQualityController {
                 this.findFormLoaded.infoDrillDown = true;
                 this.timeout(() => {
                     this.viewInfoDrilldown(data.assignTo, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                }, 0);
+            });
+        }
+    }
+
+    drillDownInfo(index, field) {
+        let datagrid = getGridInstance(this.apqTaskPlanGridContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            datagrid.byKey(key).then(data => {
+                this.findFormLoaded.infoDrillDown = true;
+                this.timeout(() => { // Timeout will push the execution until find form is loaded in DOM
+                    this.viewInfoDrilldown(data[field], this.vari[0].APPROVED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
                 }, 0);
             });
         }
