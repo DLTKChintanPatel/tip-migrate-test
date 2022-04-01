@@ -1,4 +1,4 @@
-// LINT_TAG 76804FD314A6B729DAA41055D9391047FEBA9D09EB3F03D876BC99C80AE94350
+// LINT_TAG FDD442349E591657F27F578372D717DC69CC71C92B8E39B6EAB7B56B5020AB26
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -2344,15 +2344,19 @@ public class ManufacturingPlanService {
                             approval.getItemValue(),
                             approval.getSpecInstSn());
                     boolean isDuplicate = false;
+                    Long maxAsmtOrder = 0L;
                     for (GPlanAppr existedApp : existedList) {
                         if (existedApp.getApprovedBy().equals(approval.getApprovedBy())) {
                             isDuplicate = true;
                             break;
                         }
+                        if(existedApp.getRevision().equals(approval.getRevision())) {
+                            maxAsmtOrder = Math.max(maxAsmtOrder, existedApp.getAsmntOrder());
+                        }
                     }
                     if (!isDuplicate) {
                         approval.setgPlanApprPk(0);
-                        approval.setAsmntOrder(0L);
+                        approval.setAsmntOrder(maxAsmtOrder+1);
                         approval.setPlanApprovalStatus(null);
                         saveObjectList.add(approval);
                     } else {
@@ -2403,7 +2407,7 @@ public class ManufacturingPlanService {
                 }
                 CreateUpdatePlanApprovalRequestDTO sortReqDto = new CreateUpdatePlanApprovalRequestDTO();
                 sortReqDto.setApprovalList(newApprovalList);
-                sortPlanApprovals(sortReqDto); // fixing the display order
+                manufacturingPlanDAO.saveOrUpdateObjects(newApprovalList);
             }
             //updateing custom data element relation that were moved to approved
             if(specificInstResponse != null 
@@ -2579,7 +2583,7 @@ public class ManufacturingPlanService {
         manufacturingPlanDAO.saveOrUpdateObjects(approvalList);
         return req;
     }
-    
+
     public SavePlanApprovalCommentsRequestDTO saveUpdateApprovalComments(SavePlanApprovalCommentsRequestDTO request) throws Exception {
         SavePlanApprovalCommentsRequestDTO response = new SavePlanApprovalCommentsRequestDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
@@ -2927,20 +2931,22 @@ public class ManufacturingPlanService {
             }
 
              response.setgPlanApprResponse(responsePlanAppr);
+            Long asmntOrd = 0L;
             for(GPlanApprTypeApprGrp object: objectList){
                 GPlanAppr obj = new GPlanAppr();
+                asmntOrd++;
                 //obj.setTransactionCompleted(dateUtils.getCurrentUTCDate());
                 obj.setPlanItem(request.planItem);
                 obj.setPlanNumber(request.planNumber);
                 obj.setPlanRevision(request.planRevision);
                 obj.setBusinessUnit(request.businessUnit);
                 obj.setItemValue(request.itemValue);
-                obj.setAsmntOrder(object.getAsmntOrder());
+//                obj.setAsmntOrder(object.getAsmntOrder());
+                obj.setAsmntOrder(asmntOrd);
                 obj.setApprovedBy(object.getApprovalGroup());
                 obj.setSpecInstSn(request.getSpecInstSn());
                 obj.setRevision(rivision);
                 session.saveOrUpdate(obj);
-               
             }
       
             
@@ -2977,7 +2983,8 @@ public class ManufacturingPlanService {
                         request.getSpecInstSn());
                 CreateUpdatePlanApprovalRequestDTO sortReqDto = new CreateUpdatePlanApprovalRequestDTO();
                 sortReqDto.setApprovalList(newApprovalList);
-                sortPlanApprovals(sortReqDto); 
+                sortPlanApprovals(sortReqDto);
+                manufacturingPlanDAO.saveOrUpdateObjects(newApprovalList);
 
         return response;
     }
