@@ -1,4 +1,4 @@
-// LINT_TAG BB4856D014802F59C93998AC9096F41C4DE72004B5939CDBAE391EDFD1F22D62
+// LINT_TAG 9356CCB78869FCE40DCF7BD89D619D82B1E358261263D194E50792E5624FBE9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1270,6 +1270,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "dataSourceName":          "caRecord",
                 "bindValue":               "caProject",
                 "ngClickEventName":        "projectFindForm",
+                "ngBlurEventName":         "lookUpProject",
                 "ngChangeEventName":       "dataModified",
                 "maxlength":               50,
                 "isLockIconVisible":       true,
@@ -2954,15 +2955,42 @@ class CaIdentificationController extends CorrectiveActionController {
     projectFindFormGridClickOK(projectRowData) {
         angular.element('#projectQuery').modal('hide');
         if (this.caRecord) {
-            this.caRecord.caProject = projectRowData[0].project;
-            this.caRecord.caPriority = projectRowData[0].priorityRating;
-            this.caRecord.caProjectDesc = projectRowData[0].projectDesc;
-            if (projectRowData[0].contract) {
-                this.caRecord.caContract = projectRowData[0].contract;
-            }
-            this.dataModified();
+            this.populateProjectRelatedFields(projectRowData[0]);
             // this.focusId = "caProject";
             // this.doFocus();
+        }
+    }
+
+    lookUpProject() {
+        let project = lodash.get(this, "caRecord.caProject", null);
+        if (!this.isNullOrEmpty(project)) {
+            let params = {
+                "project":      project,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getProjectList(params).then(data =>{
+                if (data.data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.data.projectList && data.data.projectList.length > 0) {
+                    this.populateProjectRelatedFields(data.data.projectList[0]);
+                } else {
+                    this.populateProjectRelatedFields({});
+                }
+            });
+        } else {
+            this.populateProjectRelatedFields({});
+        }
+    }
+
+    populateProjectRelatedFields(projectRecord) {
+        if (this.caRecord) {
+            this.caRecord.caProject = projectRecord.project;
+            this.caRecord.caPriority = projectRecord.priorityRating;
+            this.caRecord.caProjectDesc = projectRecord.projectDesc;
+            if (projectRecord.contract) {
+                this.caRecord.caContract = projectRecord.contract;
+            }
+            this.dataModified();
         }
     }
 
