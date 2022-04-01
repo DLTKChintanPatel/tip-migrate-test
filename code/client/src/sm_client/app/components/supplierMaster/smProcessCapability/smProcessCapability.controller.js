@@ -1,4 +1,4 @@
-// LINT_TAG FB8BB61201C042D277CAC330B6403101B0E661035B1F4AB854680729AD538B79
+// LINT_TAG 782173A6A1BB5A9EDD956CC0B73AF3476CB32E1BFC5C348FB8FEC39F76FE6CCD
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -306,7 +306,7 @@ class SmProcessCapabilityController extends SupplierMasterController {
         let request = {
             "loginId":             this.userData.loginId,
             "businessUnit":        this.userData.businessUnit,
-            "supplierNumber":      this.suppliermasterSelectedRow.supplier,
+            "supplierNumber":      this.domain.currentSupplier.supplier,
             "siteCode":            this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
             "processCapabilities": this.smProcessCapabilityGridData
         };
@@ -506,7 +506,7 @@ class SmProcessCapabilityController extends SupplierMasterController {
             let processCapabilityObject = {
                 "srPCodesPk":          0,
                 "processCode":         selectedRows[i].processCode,
-                "supplierNumber":      this.suppliermasterSelectedRow.supplier,
+                "supplierNumber":      this.domain.currentSupplier.supplier,
                 "siteCode":            this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
                 "addDate":             null,
                 "status":              null,
@@ -549,7 +549,7 @@ class SmProcessCapabilityController extends SupplierMasterController {
         let request = {
             "loginId":             this.userData.loginId,
             "businessUnit":        this.userData.businessUnit,
-            "supplierNumber":      this.suppliermasterSelectedRow.supplier,
+            "supplierNumber":      this.currentSupplier.supplier,
             "siteCode":            this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
             "processCapabilities": this.smProcessCapabilityGridData
         };
