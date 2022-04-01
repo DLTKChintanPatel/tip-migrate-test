@@ -1,4 +1,4 @@
-// LINT_TAG 97A802DF6B7C17E3290C6976CD6A60229C9EB2F3CAF25C85A990332370883DC3
+// LINT_TAG 5DD782E14353C82572017BC77812D2CC94F4881F77437630E0F6583E1A4B9B81
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2499,7 +2499,7 @@ class AppController extends ComponentController {
                                         "accessType": this.userData && this.userData.menuAccessMap.SNfrmSnTestInsp5 ? this.userData.menuAccessMap.SNfrmSnTestInsp5.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('SNfrmSnBOM5') && this.userData.businessUnitObj.buIsMasterBu == 'F',
+                                        "isVisible":  this.userCanViewPage('SNfrmSnBOM5'),
                                         "name":       lang.TRACEABLE_BOM,
                                         "url":        "app.traceablebom.traceablebomquery",
                                         "parentName": "app.traceablebom",
