@@ -1,4 +1,4 @@
-// LINT_TAG F8DCBB2FECCE93E3A2FCDC9737E293A76F6A14A2FE18F96CE1ADDDB54F759DF7
+// LINT_TAG BB4856D014802F59C93998AC9096F41C4DE72004B5939CDBAE391EDFD1F22D62
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -388,7 +388,24 @@ class CaIdentificationController extends CorrectiveActionController {
 
     defaultUiFields() {
         this.adminDrawerView = [
-
+            {
+                "id":                      "caProjectDesc",
+                "elementType":             "input",
+                "displayLabelID":          "PROJECT_DESC",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "caProjectDesc",
+                "maxlength":               60,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "PROJECT_DESC"
+            },
         ];
         this.popupView = [];
         this.criticalView = [
@@ -2939,6 +2956,7 @@ class CaIdentificationController extends CorrectiveActionController {
         if (this.caRecord) {
             this.caRecord.caProject = projectRowData[0].project;
             this.caRecord.caPriority = projectRowData[0].priorityRating;
+            this.caRecord.caProjectDesc = projectRowData[0].projectDesc;
             if (projectRowData[0].contract) {
                 this.caRecord.caContract = projectRowData[0].contract;
             }

@@ -1,4 +1,4 @@
-// LINT_TAG B39BFCC5CF359FBCF10F05DB1BB6AF706138FAB7A9EE0B8528CE39DC815B706A
+// LINT_TAG 749105A41E668FE6AE9FBE324C04B9BEA025DDC53A7741B444DEB648354A96EA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2962,7 +2962,24 @@ class NcIdentificationController extends NonconformanceController {
 
     defaultUiFields() {
         this.NCDrawerView = [
-
+            {
+                "id":                      "ncProjectDesc",
+                "elementType":             "input",
+                "displayLabelID":          "PROJECT_DESC",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "ncRecord",
+                "bindValue":               "ncProjectDesc",
+                "ngChangeEventName":       "dataModified",
+                "maxlength":               60,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "PROJECT_DESC"
+            },
         ];
         this.popupView = [
 
@@ -5781,6 +5798,7 @@ class NcIdentificationController extends NonconformanceController {
     projectFindFormGridClickOK(selectedRow) {
         angular.element('#projectQuery').modal('hide');
         this.ncRecord.ncProject = selectedRow[0].project;
+        this.ncRecord.ncProjectDesc = selectedRow[0].projectDesc;
         if (selectedRow[0].contract) {
             this.ncRecord.ncContract = selectedRow[0].contract;
             this.ncRecord.ncPriority = selectedRow[0].priorityRating;
