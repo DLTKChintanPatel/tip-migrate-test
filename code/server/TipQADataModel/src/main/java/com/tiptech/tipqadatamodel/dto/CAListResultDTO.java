@@ -1,4 +1,4 @@
-// LINT_TAG 2BFAA1F2F6182176FA33AD67FB753D7E0318C4C0A76FFC0CB095A4C3D948C7C
+// LINT_TAG AB339CB3D94D5B80D558ECE175FF3589E5B540BD99ACAB157BAF06B0EF4D065B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -97,6 +97,8 @@ public class CAListResultDTO extends Correct{
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateEffectivenessDue;
+
+    private String caProjectDesc;
 
     public String getWorkCenterDesc() {
         return workCenterDesc;
@@ -861,6 +863,14 @@ public class CAListResultDTO extends Correct{
 
     public void setAdditionalFields(List<CustomDataDTO> additionalFields) {
         this.additionalFields = additionalFields;
+    }
+
+    public String getCaProjectDesc() {
+        return caProjectDesc;
+    }
+
+    public void setCaProjectDesc(String caProjectDesc) {
+        this.caProjectDesc = caProjectDesc;
     }
     
 }

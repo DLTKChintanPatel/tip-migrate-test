@@ -1,4 +1,4 @@
-// LINT_TAG C3D32CD27598313B8C8D197F8862A4F97FC12EF27772DF7803DD40C3266554A8
+// LINT_TAG 7595FEABD64704CAF1D47C5623535DF02F0D09A45D5A7DC31B455E7685605A12
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -195,6 +195,7 @@ public class Correct  extends DomainBase {
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateEffectivenessDue;
+    private String caProjectDesc;
 
     public Correct() {
         super();
@@ -1235,6 +1236,14 @@ public class Correct  extends DomainBase {
 
     public void setWorkOrderCost(BigDecimal workOrderCost) {
         this.workOrderCost = workOrderCost;
+    }
+
+    public String getCaProjectDesc() {
+        return caProjectDesc;
+    }
+
+    public void setCaProjectDesc(String caProjectDesc) {
+        this.caProjectDesc = caProjectDesc;
     }
 
     @Override
