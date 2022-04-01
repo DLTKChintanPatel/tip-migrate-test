@@ -1,4 +1,4 @@
-// LINT_TAG FE2BC3ABE2F567078C168CA4DBEC19433054D0B287FA68D2959B3596D51F10B3
+// LINT_TAG 3A85AA09C8CF7F6C4462BE4CA02665D189EA0E2A136848640DAAD91BB87ADD5
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcExportClassification;
@@ -2322,6 +2322,19 @@ public class AccessControlDAO extends BaseDAO {
         
         List<AcModuleAccess> response = session.createQuery(criteria).getResultList();
 
+        return response;
+    }
+
+    public AcModuleAccess getAcModuleAccessForCopyWizard(String securityGroup, long menuId, Long acGtsn, String moduleType, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AcModuleAccess.class);
+        cr.add(Restrictions.eq("securityGroup", securityGroup));
+        cr.add(Restrictions.eq("menuId", menuId));
+        cr.add(Restrictions.eq("acGtsn", acGtsn));
+        cr.add(Restrictions.eq("moduleType", moduleType));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+
+        AcModuleAccess response = (AcModuleAccess) cr.uniqueResult();
         return response;
     }
 
