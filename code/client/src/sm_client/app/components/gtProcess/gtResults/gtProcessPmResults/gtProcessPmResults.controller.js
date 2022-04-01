@@ -1,4 +1,4 @@
-// LINT_TAG 635FABCC47F23650B60856B203D59272537C9CEDBC37F53B184B1863FE42E7B
+// LINT_TAG 20CEC647F544638CBD2083BEDD194BD8DF4BC06DEA96D1A2CCED7BB3CDA56EFB
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller';
@@ -1059,6 +1059,7 @@ class GtProcessPmResultsController extends GtResultController {
     }
 
     generateNc() {
+        this.findFormLoaded.linkedNcCreationPrompt = true;
         let record = Object.assign({}, this.currentPrevMaintRec);
 
         record.partNumber = this.gtMaster.partNumber;
@@ -1169,7 +1170,6 @@ class GtProcessPmResultsController extends GtResultController {
                 "isSerialized":                false,
                 "selectLinesNotSerialNumbers": true
             };
-            this.findFormLoaded.linkedNcCreationPrompt = true;
             this.timeout(() => {
                 openLinkedNcCreationPrompt(this, params);
             }, 0);
