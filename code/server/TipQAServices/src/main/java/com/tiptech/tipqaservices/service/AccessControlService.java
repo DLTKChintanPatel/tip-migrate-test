@@ -1,4 +1,4 @@
-// LINT_TAG C7F2A3AE69F62A808270FBEA4B12924A58D4F4621B3155CE309B83CACE9A4699
+// LINT_TAG 9BF6BAC291508A0B025BEB0273B3F523551E39EBBFD06C9DC4EA60CA23B5B9D3
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1460,9 +1460,16 @@ public class AccessControlService {
                             if (!isNullorEmpty(source.getGtype()) && !isNullorEmpty(source.getStockRoom())) {
                                 AcGtAccess gtAcc = gtStockRoomDAO.getGtAccess(session, newRec.getSecurityGroup(), source.getStockRoom(), source.getGtype(), newRec.getBusinessUnit());
                                 if (!isNull(gtAcc)) {
+                                    AcModuleAccess oldAcModuleAccess =  accessControlDAO.getAcModuleAccessForCopyWizard(req.getTargetGroup(), source.getMenuId(),gtAcc.getAcGtsn(), source.getModuleType(), req.getTargetBusUnit());
+                                    if (oldAcModuleAccess != null) {
+                                        // existing record
+                                        oldAcModuleAccess.setAccessType(source.getAccessType());
+                                        session.saveOrUpdate(oldAcModuleAccess);
+                                    } else {
                                     newRec.setAcGtsn(gtAcc.getAcGtsn());
                                     session.saveOrUpdate(newRec);
                                 }
+                            }
                             }
                         } else {
                             session.saveOrUpdate(newRec);
