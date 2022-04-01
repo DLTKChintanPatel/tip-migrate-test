@@ -1,4 +1,4 @@
-// LINT_TAG 1166303660DB80FC9CB331916382534AB706012FC000999152CB6D644417FF54
+// LINT_TAG 81CEB515BF61FE2AC40B647CC9D0A6604CF3B954B12CBA128C907757EBCB1D63
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,6 +31,7 @@ public class GTaskCodeRequestDTO extends RequestDTO {
      private String riskAssesmentRequired;
      private String alwScheduleStatImpactApq;
      private String appliesToCM;
+     private String taskApprovalRequired;
     private Boolean queryLbu = false;
 
     public Boolean getQueryLbu() {
@@ -167,6 +168,14 @@ public class GTaskCodeRequestDTO extends RequestDTO {
 
     public void setAppliesToCM(String appliesToCM) {
         this.appliesToCM = appliesToCM;
+    }
+
+    public String getTaskApprovalRequired() {
+        return taskApprovalRequired;
+    }
+
+    public void setTaskApprovalRequired(String taskApprovalRequired) {
+        this.taskApprovalRequired = taskApprovalRequired;
     }
 
     @Override
