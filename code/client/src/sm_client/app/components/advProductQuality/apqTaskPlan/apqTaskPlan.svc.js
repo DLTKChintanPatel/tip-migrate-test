@@ -1,4 +1,4 @@
-// LINT_TAG E7B6312646D9698F8657E4F48558A195906058751522ABE404387FF3029BDBBA
+// LINT_TAG 20B01B13C839C38DCAB4B571EEA51CBB0927D431E1BF593A50E061813F833DE3
 'use strict';
 
 class ApqTaskPlanService {
@@ -346,7 +346,41 @@ class ApqTaskPlanService {
                         }
                     }
                 }
-            }
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'approvalRequired',
+                "caption":            lang.APPROVAL_REQUIRED,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.approvalRequired == 'T') ? true : false;
+                    return cellvalue;
+                },
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'approvedBy',
+                "dataType":     'string',
+                "caption":      lang.APPROVED_BY,
+                "cellTemplate": (container, options) => {
+                    if (options.data.approvedBy) {
+                        container.append(`${options.data.approvedBy} `);
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign pull-right" ng-click="vm.drillDownInfo(${options.rowIndex}, 'approvedBy')"></i>`)($scope));
+                    }
+                },
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'dateApproved',
+                "caption":      lang.DATE_APPROVED,
+                "dataType":     'datetime',
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
         ];
         return columns;
     }
