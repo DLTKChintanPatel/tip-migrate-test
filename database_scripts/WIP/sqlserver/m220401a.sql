@@ -2,19 +2,19 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2022
     mods by: Enosis
-       date: 03/30/2022
+       date: 04/01/2022
    versions: 10.0.0.17
       issue: TWJ-7446
        desc: New column ALLOW_PERFORM_TASK_APPROVAL in table APQ_PWADMIN
 			 New column TASK_APPROVAL_REQUIRED in table G_TASK_CODE
-			 New column APPROVAL_REQUIRED, APPROVED_BY, DATE_APPROVED in table APQ_TASK_PLAN
-			 New column APPROVAL_REQUIRED, APPROVED_BY, DATE_APPROVED in table APQ_TASK_PLAN_HIST
+			 New columns APPROVAL_REQUIRED, APPROVED_BY, DATE_APPROVED in table APQ_TASK_PLAN
+			 New columns APPROVAL_REQUIRED, APPROVED_BY, DATE_APPROVED in table APQ_TASK_PLAN_HIST
 */
 
-DECLARE @filename varchar(10)
+DECLARE @filename varchars(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm220330a'
+select @filename = 'm220401a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.17';
 if @res = 1
