@@ -110,6 +110,12 @@ class TraceableBOMController extends ComponentController {
         super.activate();
     }
 
+    isReadOnly() {
+        this.domain.isScreenReadOnly = (this.domain.accessType != 'E' || 
+            (this.domain && this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit));
+
+    }
+
     getAllAttachmentBarSettings() {
         let allAttachmentBarSettings = this.domain.upperAttachmentBarSettings.slice();
         allAttachmentBarSettings.splice(allAttachmentBarSettings.length, 0, ...this.domain.lowerAttachmentBarSettings);
@@ -717,6 +723,7 @@ class TraceableBOMController extends ComponentController {
 
     loadTraceableConfiguration () {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.ulsn ) {
+            this.isReadOnly();
             const params = {
                 "ulsn":         this.domain.currentSelectedRecord.ulsn,
                 "rev":          this.domain.currentSelectedRecord.ulRev,
@@ -748,20 +755,11 @@ class TraceableBOMController extends ComponentController {
                     this.loadUlMemoText('#ulCommentsMemo');
                     this.domain.ulCommentsAttachSettings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
                     this.domain.ulCommentsAttachSettings.isViewOnly = this.upperCommentsDisabled();
+                    this.isReadOnly();
                     this.Scope.$broadcast('TRACEABLE_BOM_LOWER_CHANGED');
                 }
             });
         }
-        // else{
-        //     this.domain.currentTraceableBOMConfig = [];
-        //     this.domain.traceableBOMUpperListGridData = [];
-        //     this.domain.traceableBOMUpperListOriginalGridData = angular.copy([]);
-        //     this.domain.traceableBOMLowerRelGridData = [];
-        //     this.domain.traceableBOMLowerRelOriginalGridData = angular.copy(this.domain.traceableBOMLowerRelGridData);
-        //     this.domain.currentSelectedRecord = null;
-        //     this.domain.currentSelectedLowerRecord = null;
-        //     this.domain.memoText =  "";
-        // }
     }
 
     getEditorConfigUlCommentsMemo() {
