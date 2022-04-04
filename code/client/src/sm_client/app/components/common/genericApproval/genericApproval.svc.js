@@ -1,4 +1,4 @@
-// LINT_TAG 5F7355E34CC9500DB9DE9DBE720AD458E85490A8CED100C36AE7090293B0C06C
+// LINT_TAG C1D2BD82FAF618F5AA0BFCA5C0BCADA7CCB0C26FBCBDF473949CC9D4478BDD08
 'use strict';
 import $log from 'hlog';
 
@@ -47,7 +47,7 @@ class gaApprovalsService {
         return this.dataService.getWoApprovalValidationResult(request).then(result => result.data);
     }
 
-    getApprovalsGridColumns(lang, $scope, $compile, planItem) {
+    getApprovalsGridColumns(lang, $scope, $compile, planItem, showAssignOrder) {
         let defaultColumnConfig = {
             "allowFiltering": false,
             "allowGrouping":  false,
@@ -89,6 +89,7 @@ class gaApprovalsService {
                 "alignment": 'center',
                 "dataField": 'asmntOrder',
                 "caption":   lang.ASSIGN_ORDER,
+                "isVisible": showAssignOrder,
                 ...defaultColumnConfig
             }
         ];
