@@ -1,4 +1,4 @@
-// LINT_TAG CE15A2F9A0DB89188B0537813C6F5B8384F373AA57CA566A04CA14767107514B
+// LINT_TAG AC35FE6E9618E72AE1443EBB877276016C2D7CBC29373EB54408A54F9A1FE9BF
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -4091,6 +4091,61 @@ public class ItemDAO extends BaseDAO {
         }
         
         SnBomUpper upper = (SnBomUpper) cr.uniqueResult();
+        return upper;
+    }
+
+    @Transactional
+    public SnBomUpper getBomUpper(TcBOMRequestDTO request, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SnBomUpper.class);
+        //cr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("ulsn", request.getUlsn()));
+
+        if(request.getRev() != null){
+            cr.add(Restrictions.eq("ulRev",  request.getRev()));
+        }
+
+        if(request.getBomConfigId() != null){
+            cr.add(Restrictions.eq("bomConfigId",  request.getBomConfigId()));
+        }
+
+        if(request.getBomRevision()!= null){
+            cr.add(Restrictions.eq("bomRevision",  request.getBomRevision()));
+        }
+
+        if(request.getUlPartNumber()!= null){
+            cr.add(Restrictions.eq("ulPartNumber",  request.getUlPartNumber()));
+        }
+
+        if(request.getUlPartRev()!= null){
+            cr.add(Restrictions.eq("ulPartRev",  request.getUlPartRev()));
+        }
+
+        if(request.getWorkOrder()!= null){
+            cr.add(Restrictions.eq("workOrder",  request.getWorkOrder()));
+        }
+
+        if(request.getrStatus() == null){
+            cr.add(Restrictions.eq("RStatus", "A"));
+        } else {
+            cr.add(Restrictions.eq("RStatus", request.getrStatus()));
+        }
+
+        List<SnBomUpper> upperList = cr.list();
+
+        SnBomUpper upper = null;
+
+        //Unknown if Traceable Bom lets you make duplicate MBU/LBU Data
+        if (!isNull(upperList) && !upperList.isEmpty()) {
+            upper = upperList.get(0);
+            for(SnBomUpper up : upperList) {
+                if(request.getBusinessUnit().equals(up.getBusinessUnit())) {
+                    upper = up;
+                    break;
+                }
+            }
+        }
         return upper;
     }
     
