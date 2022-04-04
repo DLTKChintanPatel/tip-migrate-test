@@ -11,7 +11,7 @@
 			 New columns APPROVAL_REQUIRED, APPROVED_BY, DATE_APPROVED in table APQ_TASK_PLAN_HIST
 */
 
-DECLARE @filename varchars(10)
+DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
 select @filename = 'm220401a'
