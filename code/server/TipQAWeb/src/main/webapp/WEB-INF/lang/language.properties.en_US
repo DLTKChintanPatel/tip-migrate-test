@@ -11391,3 +11391,4 @@ PROJECT_RELATED = Project Related
 TRAVELER_REPORT_OPTIONS_FOR_GENEALOGY = Traveler Report Options for Genealogy
 THE_DOCUMENT_HAS_PRE_APPROVAL_TASKS_INCOMPLETE=The Document cannot be processed from a Status of 'WE'. Not all Task Plan rows marked as "Pre Approval" have been completed.
 THE_DOCUMENT_HAS_TASKS_INCOMPLETE=The Document cannot be processed from a Status of 'WR'. Not all Task Plan rows have been completed.
+SLD_WD_CHILDNUM=WD - NC Child Number
