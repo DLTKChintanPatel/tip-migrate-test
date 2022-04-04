@@ -1,4 +1,4 @@
-// LINT_TAG 532F5C9C29FC027FE7CC71EA2BF2C1D6E55F4765C9A820DD5241655D9C041F31
+// LINT_TAG 7BEF889A47D1FC32756ED46B916532BF7A24C3EF6238D23112DFFF90749A9EFC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5978,7 +5978,7 @@ public class InterfaceToTipQaDataService {
                         , "setAttachmentGrpTemplate", "setUseAsDevhistRec", "setPreventIfPriorIncomplete",
                         "setPassFail", "setWarnOfOpenNc", "setAllowProWOpennc", "setAllowModsByUsr", "setReqToolUsage"
                         , "setMinToolsRequired", "setLimitConfigAccess", "setLaunchExternalType",
-                        "setOpControlFromHost", "setRevision", "setReworkStep"};
+                        "setOpControlFromHost", "setRevision", "setReworkStep", "businessUnit"};
                         propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames),
                                 Arrays.stream(defaultProperties)).toArray(String[]::new);
                     }
@@ -5989,6 +5989,7 @@ public class InterfaceToTipQaDataService {
                         ignorePropertiesForExtList.add("GOperationPk");
                         ignorePropertiesForExtList.add("revision");
                         ignorePropertiesForExtList.add("GOperationHistPk");
+                        ignorePropertiesForExtList.add("businessUnit");
                         String[] ignorePropertiesForExt = ignorePropertiesForExtList.toArray(new String[0]);
                         copyProperties(gOperationExt, gOperation, ignorePropertiesForExt);
                     }
