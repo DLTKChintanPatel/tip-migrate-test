@@ -1,4 +1,4 @@
-// LINT_TAG CF42E1F868CF3AFFE659AC2F5F03DA00F640E3F00D3D1E5A636E8265525E5570
+// LINT_TAG 238C5C54B08D342BCB3763172C1CAB2380936112418D2B12E51A663B979C8EA4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1119,7 +1119,11 @@ public class WorkOrderService {
         req.setUpper(upper);
         // Making the BOM current WO specific WOBOM
         req.getUpper().setWorkOrder(workOrder.getWorkOrder());
+        req.getUpper().setBusinessUnit(workOrder.getBusinessUnit());
         req.setLowerList(currentBom.getLowerLevels());
+        for(SnBomLower lList : req.getLowerList()) {
+            lList.setBusinessUnit(workOrder.getBusinessUnit());
+        }
         req.setBusinessUnit(workOrder.getBusinessUnit());
         if (!isNullorEmpty(memo.getMemoHtml())) {
             req.setUlMemoTextEdited(true);
