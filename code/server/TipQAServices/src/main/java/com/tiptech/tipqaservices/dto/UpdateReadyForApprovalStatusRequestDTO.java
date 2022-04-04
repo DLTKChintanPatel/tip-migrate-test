@@ -1,4 +1,4 @@
-// LINT_TAG 933189746D9EF3C11E81D9DCBD77F6F0B4AC0782854C16490CC9F8CF38A47A50
+// LINT_TAG F006A0A12C5CC8FC2A166A5486B8486ED77331087B5EE68A12ACBA8A317487C2
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -15,6 +15,8 @@ public class UpdateReadyForApprovalStatusRequestDTO extends BaseDTO{
     public String itemValue;
     public String gPlanningApprovalType;
     public Long planRevision;
+    public String screenName;
+
 
     public long getSpecInstSn() {
         return specInstSn;
@@ -72,7 +74,11 @@ public class UpdateReadyForApprovalStatusRequestDTO extends BaseDTO{
         this.gPlanningApprovalType = gPlanningApprovalType;
     }
 
-    public void setPlanRevision(long planRevision) {
-        this.planRevision = planRevision;
+    public void setScreenName(String screenName) {
+        this.screenName = screenName;
+    }
+
+    public String getScreenName() {
+        return screenName;
     }
 }
