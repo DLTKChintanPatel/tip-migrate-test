@@ -1,4 +1,4 @@
-// LINT_TAG DBCA62CA498CDF078AE719E6D65C5922D28BA25FBB3549EE63246F80F948C37C
+// LINT_TAG FF3DFC0B672E4099BFFF02EFA6052C4B1B524361D08CB6D689020E281513F176
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -381,7 +381,7 @@ class TraceableBOMController extends ComponentController {
         const params = {
             "ulsn":         this.domain.currentSelectedRecord.ulsn,
             "rev":          this.domain.currentSelectedRecord.ulRev,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
 
         this.traceableBOMUpperHistoryData = [];
@@ -410,7 +410,7 @@ class TraceableBOMController extends ComponentController {
             const params = {
                 "ulsn":         this.currentSelectedUpperHistoryRecord.ulsn,
                 "rev":          this.currentSelectedUpperHistoryRecord.ulRev,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": this.currentSelectedUpperHistoryRecord.businessUnit
             };
 
             return this.traceableBOMService.getTraceableBOM(params).then(data => {
@@ -634,7 +634,7 @@ class TraceableBOMController extends ComponentController {
             "moduleType":   "SN",
             "rStatus":      "A",
             "mtsn":         this.domain.currentSelectedRecord ? this.domain.currentSelectedRecord.ulBomMtsn : 0,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.domain.currentSelectedRecord ? this.domain.currentSelectedRecord : this.userData.businessUnit
         };
 
         if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
@@ -664,7 +664,7 @@ class TraceableBOMController extends ComponentController {
             "moduleType":   "SN",
             "rStatus":      "A",
             "mtsn":         this.currentSelectedUpperHistoryRecord.ulBomMtsn,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.currentSelectedUpperHistoryRecord.businessUnit
         };
 
         if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
@@ -693,7 +693,7 @@ class TraceableBOMController extends ComponentController {
             "moduleType":   "SN",
             "rStatus":      "A",
             "mtsn":         this.currentSelectedLowerHistoryRecord.llCustMtsn,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.currentSelectedLowerHistoryRecord.businessUnit
         };
 
         if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
@@ -725,7 +725,7 @@ class TraceableBOMController extends ComponentController {
                 "ulPartRev":    this.domain.currentSelectedRecord.ulPartRev,
                 "workOrder":    this.domain.currentSelectedRecord.workOrder,
                 "rStatus":      this.domain.currentSelectedRecord.rstatus,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": this.domain.currentSelectedRecord.businessUnit
             };
 
             return this.traceableBOMService.getTraceableConfiguration(params).then(data => {
@@ -846,7 +846,7 @@ class TraceableBOMController extends ComponentController {
     }
 
     upperCommentsDisabled() {
-        return this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRecord) || !this.domain.currentSelectedRecord.ulsn;
+        return this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRecord) || !this.domain.currentSelectedRecord.ulsn || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit;
     }
 }
 

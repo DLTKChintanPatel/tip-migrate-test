@@ -1,4 +1,4 @@
-// LINT_TAG CC004491E40D4EAB036AD3632722286BF49A7DB7E08FF4DF0E407FCC60CC8A9C
+// LINT_TAG 116889932B70116084FBBC51713F772CC15071A33CEE0992BEA7B4E456C4FFBE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -241,7 +241,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
                         } else {
                             container.append(`${""} `);
                         }
-                        container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-hide="vm.domain.isScreenReadOnly" ng-click="vm.${lookupMethodMap[col.dataField]}(${options.rowIndex})"></i>`)(self.scope));
+                        container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-hide="vm.domain.isScreenReadOnly || vm.domain.currentSelectedLowerRecord.businessUnit != vm.userData.businessUnit" ng-click="vm.${lookupMethodMap[col.dataField]}(${options.rowIndex})"></i>`)(self.scope));
                     };
                     col.editCellTemplate = (cellElement, options) => {
                         $('<div>')
@@ -276,7 +276,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
                             });
                         let template = "";
                         template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
-                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-hide="vm.domain.isScreenReadOnly" ng-click="vm.${lookupMethodMap[col.dataField]}(${options.rowIndex})">`;
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-hide="vm.domain.isScreenReadOnly || vm.domain.currentSelectedLowerRecord.businessUnit != vm.userData.businessUnit" ng-click="vm.${lookupMethodMap[col.dataField]}(${options.rowIndex})">`;
                         template += `</i>`;
                         cellElement.append(self.$compile(template)(self.scope));
                     };
@@ -645,7 +645,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
                 "moduleType":   "SN",
                 "rStatus":      "A",
                 "mtsn":         this.domain.currentSelectedLowerRecord ? this.domain.currentSelectedLowerRecord.llCustMtsn : 0,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": this.domain.currentSelectedLowerRecord.businessUnit
             };
 
             if (memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
@@ -741,7 +741,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
     }
 
     lowerCommentsDisabled() {
-        return this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedLowerRecord) || !this.domain.currentSelectedLowerRecord.llsn;
+        return this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedLowerRecord) || !this.domain.currentSelectedLowerRecord.llsn || this.domain.currentSelectedLowerRecord.businessUnit != this.userData.businessUnit;
     }
 }
 
