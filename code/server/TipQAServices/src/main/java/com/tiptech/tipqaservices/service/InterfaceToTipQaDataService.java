@@ -1249,7 +1249,7 @@ public class InterfaceToTipQaDataService {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
         if(isWOSubAgent && shouldProcessLowerExt){
             templateBomUpper = itemDAO.getsnBomUpper(snBomUpper.getUlPartNumber(), snBomUpper.getUlPartRev(), templateWorkOrder,
-                    businessUnit, snBomUpper.getAlternate(), snBomUpper.getHostOrganization());
+                    businessUnit, businessUnitList, snBomUpper.getAlternate(), snBomUpper.getHostOrganization());
         }
         List<StgBomLower> stgBomLowers = stgBomDAO.getBomLowers(businessUnit, stgBomUpper.getBomUpperId());
         for (StgBomLower stgBomlower : stgBomLowers) {
