@@ -1,10 +1,12 @@
-// LINT_TAG 20EDD24291DEA06223CB03801750F3BFEF22E6C882D7377A490BF0AFEE84DC7D
+// LINT_TAG C3ECBB7DDAD70128783094C38DD57B4E4DF2560E667C203322A180669740126
 package com.tiptech.tipqaservices.service;
 
+import org.apache.http.impl.client.HttpClientBuilder;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.client.HttpComponentsClientHttpRequestFactory;
 import org.springframework.web.client.RestTemplate;
 
 import javax.ws.rs.core.MediaType;
@@ -18,10 +20,13 @@ public class InterfaceRestService {
     private final String _SAP_AIR_TIPWEB_KEY_VALUE = "5ic1y3am";
 
     public InterfaceRestService() {
-        restTemplate = new RestTemplate();
+        HttpComponentsClientHttpRequestFactory clientHttpRequestFactory = new HttpComponentsClientHttpRequestFactory(
+                HttpClientBuilder.create().build());
+        restTemplate = new RestTemplate(clientHttpRequestFactory);
         httpHeaders = new HttpHeaders();
         httpHeaders.add("Content-Type", MediaType.APPLICATION_JSON);
         httpHeaders.add("Accept", MediaType.APPLICATION_JSON);
+        httpHeaders.add("Accept-Encoding", "gzip");
         httpHeaders.add(_SAP_AIR_KEY, _SAP_AIR_TIPWEB_KEY_VALUE);
     }
 
