@@ -3764,7 +3764,7 @@ public class ItemDAO extends BaseDAO {
                 " WHERE 1 = 1 \n " +
                 " AND up.BOM_REVISION = (SELECT MAX(BOM_REVISION) FROM SN_BOM_UPPER up2 WHERE up2.ULSN = up.ULSN AND up2.BUSINESS_UNIT = up.BUSINESS_UNIT)" +
                 " AND up.R_STATUS = :rStatus \n ");
-        sql.append(" AND up.BUSINESS_UNIT IN :businessUnits \n ");
+        sql.append(" AND up.BUSINESS_UNIT in (:businessUnits) \n ");
         String llQuery = getBOMUpperLevelQueryListLL(req);
         if(!isNullorEmpty(llQuery)) {
            sql.append(" AND (up.ULSN IN ( SELECT lw.LL_ULSN FROM SN_BOM_LOWER lw \n " +
@@ -3772,7 +3772,7 @@ public class ItemDAO extends BaseDAO {
            if(req.getCureStepOrder() != null) {
                sql.append(" LEFT JOIN SN_BOM_LOWER_EXT lwext ON lw.SN_BOM_LOWER_PK = lwext.SN_BOM_LOWER_PK \n ");
            }
-           sql.append(" WHERE 1=1 AND lw.BUSINESS_UNIT = up.BUSINESS_UNIT \n ");
+           sql.append(" WHERE 1=1 AND lw.BUSINESS_UNIT in (:businessUnits) \n ");
            sql.append( llQuery );
            sql.append(" ) ) \n ");
         }
@@ -4507,7 +4507,6 @@ public class ItemDAO extends BaseDAO {
             predicates.add(builder.equal(root.get("llPnRev"), llPnRev));
         }
         predicates.add(builder.equal(root.get("workOrder"), ulWorkOrder));
-        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
 
 
         if (llRefDesignator == null) {
@@ -4548,12 +4547,12 @@ public class ItemDAO extends BaseDAO {
     }
 
     @Transactional
-    public SnBomUpper getsnBomUpper(String ulPartNumber,  String ulPartRev, String workOrder,
-                                    String businessUnit, String alternate, String hostOrganization) {
+    public SnBomUpper getsnBomUpper(String ulPartNumber,  String ulPartRev, String workOrder, String currentBU,
+                                    List<String> businessUnits, String alternate, String hostOrganization) {
         Session session = sessionFactory.getCurrentSession();
 
         Criteria cr = session.createCriteria(SnBomUpper.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("ulPartNumber", ulPartNumber));
         cr.add(Restrictions.eq("ulPartRev", ulPartRev));
         cr.add(Restrictions.eq("workOrder", workOrder));
@@ -4573,11 +4572,12 @@ public class ItemDAO extends BaseDAO {
         SnBomUpper snBomUpper = null;
         if (isNull(snBomUpperList) || snBomUpperList.isEmpty()) {
             snBomUpper = new SnBomUpper();
-            snBomUpper.setBusinessUnit(businessUnit);
+            snBomUpper.setBusinessUnit(currentBU);
             //defaults for new record
             snBomUpper.setRStatus("A");
         } else {
             snBomUpper = snBomUpperList.get(0);
+
         }
         return snBomUpper;
     }
