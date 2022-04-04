@@ -100,7 +100,8 @@ class TraceableBOMController extends ComponentController {
         if ($stateParams && $stateParams.accessType) {
             this.domain.accessType = $stateParams.accessType;
         }
-        this.domain.isScreenReadOnly = this.domain.accessType != 'E';
+        this.domain.isScreenReadOnly = (this.domain.accessType != 'E' || 
+            (this.domain && this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit));
 
         if (name == 'traceableBOM') {
             this.initAttachmentBars();

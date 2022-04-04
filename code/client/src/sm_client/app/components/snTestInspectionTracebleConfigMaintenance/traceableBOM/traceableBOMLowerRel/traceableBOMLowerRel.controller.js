@@ -596,7 +596,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
     }
 
     filterTraceable() {
-        if (this.traceableOnly) {
+        if (this.traceableOnly && this.domain && this.domain.traceableBOMLowerRelGridData) {
             const filteredItems = this.domain.traceableBOMLowerRelGridData.filter(itemData => {
                 const traceFields = [
                     'traceBySerialNumber',
