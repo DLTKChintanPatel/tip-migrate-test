@@ -1,4 +1,4 @@
-// LINT_TAG 91D59E3B3D352BADF426C5D4C21E9A6F4922694D5E9476D89622165118633D04
+// LINT_TAG CE15A2F9A0DB89188B0537813C6F5B8384F373AA57CA566A04CA14767107514B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -3764,7 +3764,7 @@ public class ItemDAO extends BaseDAO {
                 " WHERE 1 = 1 \n " +
                 " AND up.BOM_REVISION = (SELECT MAX(BOM_REVISION) FROM SN_BOM_UPPER up2 WHERE up2.ULSN = up.ULSN AND up2.BUSINESS_UNIT = up.BUSINESS_UNIT)" +
                 " AND up.R_STATUS = :rStatus \n ");
-        sql.append(" AND up.BUSINESS_UNIT = :businessUnit \n ");
+        sql.append(" AND up.BUSINESS_UNIT IN :businessUnits \n ");
         String llQuery = getBOMUpperLevelQueryListLL(req);
         if(!isNullorEmpty(llQuery)) {
            sql.append(" AND (up.ULSN IN ( SELECT lw.LL_ULSN FROM SN_BOM_LOWER lw \n " +
@@ -3772,7 +3772,7 @@ public class ItemDAO extends BaseDAO {
            if(req.getCureStepOrder() != null) {
                sql.append(" LEFT JOIN SN_BOM_LOWER_EXT lwext ON lw.SN_BOM_LOWER_PK = lwext.SN_BOM_LOWER_PK \n ");
            }
-           sql.append(" WHERE 1=1 AND lw.BUSINESS_UNIT = :businessUnit \n ");
+           sql.append(" WHERE 1=1 AND lw.BUSINESS_UNIT = up.BUSINESS_UNIT \n ");
            sql.append( llQuery );
            sql.append(" ) ) \n ");
         }
@@ -3788,7 +3788,7 @@ public class ItemDAO extends BaseDAO {
             query.setParameter( "ulDateRevisedTo", dateUtils.addDay(dateRevised, 1));
         }
 
-        query.setParameter("businessUnit", req.getBusinessUnit());
+        //query.setParameter("businessUnit", req.getBusinessUnit());
         if(req.getLlSoftwareType() != null && req.getLlSoftwareType().size() > 0){
             query.setParameterList("softwareType", req.getLlSoftwareType());
         }
@@ -3796,7 +3796,7 @@ public class ItemDAO extends BaseDAO {
         if(req.getLlItemType() != null && req.getLlItemType().size() > 0){
             query.setParameterList("itemType", req.getLlItemType());
         }
-//        query.setParameterList("businessUnits", businessUnitList);
+        query.setParameterList("businessUnits", businessUnitList);
         
         if(req.getActive() != null && req.getActive() == false){
             query.setParameter("rStatus", "I");
