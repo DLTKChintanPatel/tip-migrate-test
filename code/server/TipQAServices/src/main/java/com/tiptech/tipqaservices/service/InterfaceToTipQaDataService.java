@@ -1,4 +1,4 @@
-// LINT_TAG 1C283C831AF9290BAA4B447A0CCFE0475776189B05CFB352D5D24EF791CBDA11
+// LINT_TAG 532F5C9C29FC027FE7CC71EA2BF2C1D6E55F4765C9A820DD5241655D9C041F31
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7756,7 +7756,7 @@ public class InterfaceToTipQaDataService {
                                     EnumTypes.ASSOCIATION_TYPE.BUYER, logId, agentInfo, logs);
                             insertNewAcIdAssociation(acIds.getLoginid(), stgPersonnel.getPartPlanner(),
                                     EnumTypes.ASSOCIATION_TYPE.PLANNER, logId, agentInfo, logs);
-                            if(businessUnitObject != null && !isNullorEmpty(businessUnitObject.getSecurityGroupDefault()) && !isIntegratingActiveDirectory(agentInfo)) {
+                            if (newRecord && !isIntegratingActiveDirectory(agentInfo)) {
                                 insertNewAcIdSecgroupRelation(acIds.getLoginid(), businessUnitObject.getSecurityGroupDefault(),
                                         businessUnitObject.getBusinessUnit());
                             }
