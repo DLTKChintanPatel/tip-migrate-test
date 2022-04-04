@@ -1,4 +1,4 @@
-// LINT_TAG 116889932B70116084FBBC51713F772CC15071A33CEE0992BEA7B4E456C4FFBE
+// LINT_TAG 5D121E550AD924B36D49C043FD75BB592CE638ED1A44616342EC15A5CF9FB962
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -596,7 +596,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
     }
 
     filterTraceable() {
-        if (this.traceableOnly && this.domain && this.domain.traceableBOMLowerRelGridData) {
+        if (!this.traceableOnly && this.domain && this.domain.traceableBOMLowerRelGridData) {
             const filteredItems = this.domain.traceableBOMLowerRelGridData.filter(itemData => {
                 const traceFields = [
                     'traceBySerialNumber',
