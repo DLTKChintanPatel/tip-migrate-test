@@ -1,4 +1,4 @@
-// LINT_TAG 4E051F86722824AF712C01045671AAB9BAD0B4082BA9E9D0EBB828F2E15EFC0A
+// LINT_TAG CFAA2C4BC119980FCA18CD0D3439DC8C0ED9CE934E67182F539736CE5E87DDED
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -741,7 +741,8 @@ public class CorrectiveActionDAO extends BaseDAO {
             sql.append("G_ITEM_MASTER.COUNTRY_CODE, \n");
             sql.append("CORRECT.OWNER, \n");
             sql.append("CORRECT.PROCESS_DATE_APPR, \n");
-            sql.append(" CORRECT.DATE_EFFECTIVENESS_DUE ");
+            sql.append(" CORRECT.DATE_EFFECTIVENESS_DUE, \n");
+            sql.append(" G_PROJECT.PROJECT_DESC ");
 
             // handle selection additions here
             for(SelectDTO s : selects) {
@@ -779,6 +780,7 @@ public class CorrectiveActionDAO extends BaseDAO {
             sql.append("LEFT JOIN G_CAUSE_CODES G_CAUSE_CODES ON CALINE_CA_CO.CAUSE_CODE = G_CAUSE_CODES.CAUSE_CODE AND G_CAUSE_CODES.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n");
             sql.append("LEFT JOIN G_CA_CODE G_CA_CODE ON CALINE_CA_CO.CORRECT_CODE = G_CA_CODE.CORRECT_CODE AND G_CA_CODE.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n");
             sql.append("LEFT JOIN CA_SUPREC_POP_HEADER SUPREC ON CORRECT.CASN = SUPREC.CASN AND CALINE_D.CA_LETTER = SUPREC.CA_LETTER AND SUPREC.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n");
+            sql.append("LEFT JOIN G_PROJECT G_PROJECT ON CORRECT.CA_PROJECT = G_PROJECT.PROJECT AND G_PROJECT.BUSINESS_UNIT IN ( :buList ) \n");
             sql.append("WHERE (CORRECT.CA_TYPE IN (:caTypes)) \n");
             sql.append("AND (CORRECT.BUSINESS_UNIT = :businessUnit) \n");
             if (suppliers != null && !suppliers.isEmpty()){
@@ -988,10 +990,11 @@ public class CorrectiveActionDAO extends BaseDAO {
                 ca.setOwner((String) item[139]);
                 ca.setProcessDateAppr((Date) item[140]);
                 ca.setDateEffectivenessDue((Date) item[141]);
+                ca.setCaProjectDesc((String) item[142]);
                 // additional fields?
                 List<CustomDataDTO> addFields = new ArrayList<>();
                 if ( selects.size() > 0 ) {
-                    int i = 141;
+                    int i = 142;
                     for ( SelectDTO s : selects ) {
                         i++;
                         CustomDataDTO data = new CustomDataDTO();

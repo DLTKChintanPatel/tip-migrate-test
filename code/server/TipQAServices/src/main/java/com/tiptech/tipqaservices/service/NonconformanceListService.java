@@ -1,4 +1,4 @@
-// LINT_TAG 6EA56B2CEAB1A9343DD536C60F3BDAED4C2682D5D0332B542F75AD5A1D241F2F
+// LINT_TAG 72544F3DE4886256DC7D84D2980EA174CCBC08CE57D580AA2946D054E6FD26A5
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -381,6 +381,13 @@ public class NonconformanceListService {
         dto.setDbField("NCLINE_D.CUSTOMER_REPORTABLE");
         dto.setSelectAs("WD_CUSTOMER_REPORTABLE");
         dto.setDisplayKey("SLD_WD_CUSTOMER_REPORTABLE");
+        selects.add(i, dto);
+
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("NCLINE_D.CHILD_DOC_NCSN");
+        dto.setSelectAs("WD_CHILD_DOC_NCSN");
+        dto.setDisplayKey("SLD_WD_CHILDNUM");
         selects.add(i, dto);
 
         // NCLINE_C
@@ -934,7 +941,7 @@ public class NonconformanceListService {
 
         List<NcSQMListDTO> tempNcRecords = nonconformanceListDAO.getListNc(supplierSiteCodeMap ,
                 userInfo.getRestrictCustomer(), userInfo.getBusinessUnit(), businessUnitList, ncTypesToView, qOptions,
-                maxplus);
+                maxplus, businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit()));
         if (!tempNcRecords.isEmpty() && max > 0 && tempNcRecords.size() > max) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");

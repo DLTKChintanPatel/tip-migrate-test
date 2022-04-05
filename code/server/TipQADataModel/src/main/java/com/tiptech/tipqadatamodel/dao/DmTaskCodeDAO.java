@@ -99,7 +99,8 @@ public class DmTaskCodeDAO extends BaseDAO{
             String header,
             String riskAssesmentRequired,
             String alwScheduleStatImpactApq,
-            String appliesToCM) {
+            String appliesToCM,
+            String taskApprovalRequired) {
 
         Session session = sessionFactory.getCurrentSession();
 //        Session session = sessionFactory.withOptions().interceptor(new DmInterceptor()).openSession();
@@ -148,6 +149,10 @@ public class DmTaskCodeDAO extends BaseDAO{
 
         if (!StringHelper.isNullorEmpty((alwScheduleStatImpactApq))) {
             cr.add(Restrictions.eq("alwScheduleStatImpactApq", alwScheduleStatImpactApq));
+        }
+
+        if (!StringHelper.isNullorEmpty((taskApprovalRequired))) {
+            cr.add(Restrictions.eq("taskApprovalRequired", taskApprovalRequired));
         }
 
             if (!StringHelper.isNullorEmpty((appliesToCM))) {

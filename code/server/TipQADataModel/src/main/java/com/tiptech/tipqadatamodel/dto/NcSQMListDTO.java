@@ -1,4 +1,4 @@
-// LINT_TAG B1BF677E963FE6E5C3A0C88D1563CB65B9B7079F2739B751DD8F4406BF9D9B5B
+// LINT_TAG 7625271E79EC062EDF8689527EECE28E79C8E32AAE52DDAEC043AF464F18D40
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -129,6 +129,7 @@ public class NcSQMListDTO {
     private BigDecimal ncQtyInsp;
     private String srCauseCodeUsedFromTab;
     private String typeSrRate;
+    private String ncProjectDesc;
 
     public BigDecimal getNcQtyInsp() {
         return ncQtyInsp;
@@ -790,5 +791,13 @@ public class NcSQMListDTO {
 
     public void setTypeSrRate(String typeSrRate) {
         this.typeSrRate = typeSrRate;
+    }
+
+    public String getNcProjectDesc() {
+        return ncProjectDesc;
+    }
+
+    public void setNcProjectDesc(String ncProjectDesc) {
+        this.ncProjectDesc = ncProjectDesc;
     }
 }

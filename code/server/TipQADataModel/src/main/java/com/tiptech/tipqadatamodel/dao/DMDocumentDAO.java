@@ -1,4 +1,4 @@
-// LINT_TAG 7DFFAB0892E11B6EFC798020CC95E196BE4674BCEECEDB2CE2DF1ABB5B6F0A07
+// LINT_TAG 4FC2649887F6283AE5652DA715E7C8705E928033F26DA71AA6733711179E9842
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -141,7 +141,10 @@ public class DMDocumentDAO extends BaseDAO {
         if (isFromDMDocument) {
             sql.append(",");
             sql.append( "  DM_DOCUMENT.ALLOW_VIEW_FROM_PORTAL, \n" );
-            sql.append( "  G_DM_VENDOR_REL.SUPPLIER \n" );
+            sql.append( "  G_DM_VENDOR_REL.SUPPLIER, \n" );
+            sql.append( "  DM_DOCUMENT.PO_LINE, \n" );
+            sql.append( "  DM_DOCUMENT.PO_NUMBER, \n" );
+            sql.append( "  DM_DOCUMENT.RELEASE_NUM \n" );
         }
 
         if(!StringHelper.isNullorEmpty(extraSelects)) {
@@ -177,7 +180,10 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append( "       DM_DOCUMENT.DOC_REVIEW_DATE, \n" );
         sql.append( "       DM_DOCUMENT.DMRSN, \n" );
         sql.append( "       DM_DOCUMENT.ALLOW_VIEW_FROM_PORTAL, \n" );
-        sql.append( "       G_DM_VENDOR_REL.SUPPLIER \n" );
+        sql.append( "       G_DM_VENDOR_REL.SUPPLIER, \n" );
+        sql.append( "       DM_DOCUMENT.PO_LINE, \n" );
+        sql.append( "       DM_DOCUMENT.PO_NUMBER, \n" );
+        sql.append( "       DM_DOCUMENT.RELEASE_NUM \n" );
         sql.append( "FROM DM_DOCUMENT \n" );
         sql.append( "INNER JOIN G_DM_VENDOR_REL ON G_DM_VENDOR_REL.DMSN = DM_DOCUMENT.DMSN \n" );
         sql.append( "    AND G_DM_VENDOR_REL.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT \n" );
@@ -224,6 +230,9 @@ public class DMDocumentDAO extends BaseDAO {
             document.setDmrsn( ( (BigDecimal) item[13] ).longValueExact() );
             document.setAllowViewFromPortal( (String) item[14]);
             document.setAssociatedSupplier((String) item[15]);
+            document.setPoLine(item[16] != null ? ((BigDecimal)item[16]).longValueExact() : null);
+            document.setPoNumber(StringHelper.getStringValueFromQueryResult(item[17]));
+            document.setReleaseNum(item[18] != null ? ((BigDecimal)item[18]).longValueExact() : null);
             response.add( document );
         }
 

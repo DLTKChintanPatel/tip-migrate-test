@@ -1,4 +1,4 @@
-// LINT_TAG 1C283C831AF9290BAA4B447A0CCFE0475776189B05CFB352D5D24EF791CBDA11
+// LINT_TAG 7BEF889A47D1FC32756ED46B916532BF7A24C3EF6238D23112DFFF90749A9EFC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1249,7 +1249,7 @@ public class InterfaceToTipQaDataService {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
         if(isWOSubAgent && shouldProcessLowerExt){
             templateBomUpper = itemDAO.getsnBomUpper(snBomUpper.getUlPartNumber(), snBomUpper.getUlPartRev(), templateWorkOrder,
-                    businessUnit, snBomUpper.getAlternate(), snBomUpper.getHostOrganization());
+                    businessUnit, businessUnitList, snBomUpper.getAlternate(), snBomUpper.getHostOrganization());
         }
         List<StgBomLower> stgBomLowers = stgBomDAO.getBomLowers(businessUnit, stgBomUpper.getBomUpperId());
         for (StgBomLower stgBomlower : stgBomLowers) {
@@ -5978,7 +5978,7 @@ public class InterfaceToTipQaDataService {
                         , "setAttachmentGrpTemplate", "setUseAsDevhistRec", "setPreventIfPriorIncomplete",
                         "setPassFail", "setWarnOfOpenNc", "setAllowProWOpennc", "setAllowModsByUsr", "setReqToolUsage"
                         , "setMinToolsRequired", "setLimitConfigAccess", "setLaunchExternalType",
-                        "setOpControlFromHost", "setRevision", "setReworkStep"};
+                        "setOpControlFromHost", "setRevision", "setReworkStep", "businessUnit"};
                         propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames),
                                 Arrays.stream(defaultProperties)).toArray(String[]::new);
                     }
@@ -5989,6 +5989,7 @@ public class InterfaceToTipQaDataService {
                         ignorePropertiesForExtList.add("GOperationPk");
                         ignorePropertiesForExtList.add("revision");
                         ignorePropertiesForExtList.add("GOperationHistPk");
+                        ignorePropertiesForExtList.add("businessUnit");
                         String[] ignorePropertiesForExt = ignorePropertiesForExtList.toArray(new String[0]);
                         copyProperties(gOperationExt, gOperation, ignorePropertiesForExt);
                     }
@@ -7756,7 +7757,7 @@ public class InterfaceToTipQaDataService {
                                     EnumTypes.ASSOCIATION_TYPE.BUYER, logId, agentInfo, logs);
                             insertNewAcIdAssociation(acIds.getLoginid(), stgPersonnel.getPartPlanner(),
                                     EnumTypes.ASSOCIATION_TYPE.PLANNER, logId, agentInfo, logs);
-                            if(businessUnitObject != null && !isNullorEmpty(businessUnitObject.getSecurityGroupDefault()) && !isIntegratingActiveDirectory(agentInfo)) {
+                            if (newRecord && !isIntegratingActiveDirectory(agentInfo)) {
                                 insertNewAcIdSecgroupRelation(acIds.getLoginid(), businessUnitObject.getSecurityGroupDefault(),
                                         businessUnitObject.getBusinessUnit());
                             }
