@@ -2,14 +2,14 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2022
     mods by: Enosis
-       date: 04/01/2022
+       date: 04/05/2022
    versions: 10.0.0.17
       issue: TWJ-7690
-       desc: set default value for HOST_LAST_IMPORT_DATE of STG_GT_TST_STATION table
+       desc: Set default value for HOST_LAST_IMPORT_DATE of STG_GT_TST_STATION table
 */
 
 DECLARE @filename varchar(10)
-select @filename = 'm220401a'
+select @filename = 'm220405a'
 DECLARE @res int
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.17';
