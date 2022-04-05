@@ -1,4 +1,4 @@
-// LINT_TAG 485CC1DCE06FC693F0B9B2CA7CF4755735948DD99DC610308735A0E1E4D0D853
+// LINT_TAG 7ADF9D639E7699AF38F1238C8C9EF7B17AAE93742EBFE042DF7017F82DB5F124
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -6299,6 +6299,7 @@ public class NonconformanceService {
             nonconformanceTaskDAO.deleteNcTaskPlan(taskToDelete);
         }
     }
+
 
     private void checkAutoFillDisposition(NclineD nclineD, NcTypeExtDTO ncType, Nonconform ncRecord, String loginId) throws Exception{
          List<NcTypeTaskPlanTemplate> ncTaskPlanTemplateList = nonconformanceTaskDAO.getTaskPlanTemplate(ncRecord.getNcType(), nclineD.getDisposition(), ncRecord.getBusinessUnit());
