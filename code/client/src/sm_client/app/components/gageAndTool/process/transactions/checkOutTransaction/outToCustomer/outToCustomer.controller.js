@@ -1,4 +1,4 @@
-// LINT_TAG C8D51E1E1521FF73A054559846E94FA306A303757402D8075E0349BA7A6A1425
+// LINT_TAG D4608825EE25D8B68F5328700DF550A6E699F56D3CC412F8A76AA9D3CBF571E2
 'use strict';
 import CheckOutTransactionController from '../checkOutTransaction.controller';
 import { getTreeListInstance } from "../../../../../treeList/treeList.controller";
@@ -36,6 +36,9 @@ class OutToCustomerController extends CheckOutTransactionController {
         this.domain.outToCustomerInfo.dateSentForUI = this.domain.transactionDate;
         this.loadTreeList();
         this.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU");
+        $scope.$on('DATE_OF_EXPECTED_RETURN', () => {
+            self.domain.outToCustomerInfo.dateOfExpectedReturnForUI = self.domain.dateOfExpectedReturn ? self.domain.dateOfExpectedReturn : null;
+        });
         // this.loadAssetStatus();
         // this.domain.header.loginId = this.userData.loginId;
         // this.priorityList = [ 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 ];
