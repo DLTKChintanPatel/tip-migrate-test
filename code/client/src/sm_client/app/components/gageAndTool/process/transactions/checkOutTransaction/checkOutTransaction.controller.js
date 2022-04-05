@@ -1,4 +1,4 @@
-// LINT_TAG 2DB4AF50CEE49A243152DE960F5E019D3C22524AFF4820A0ED43165DB487B8C9
+// LINT_TAG D9076822B062401F207C8006F6C886D6D64BD0F5B7A6A9EED23AB82907D9328C
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -859,6 +859,7 @@ class CheckOutTransactionController extends ComponentController {
         this.domain.outToCustomerInfo.dateOfShipperDocument = this.frmtDateDetailedToDate(this.domain.outToCustomerInfo.dateOfShipperDocumentForUI, true);
         this.domain.outToCustomerInfo.dateSent = this.frmtDateDetailedToDate(this.domain.outToCustomerInfo.dateSentForUI, true);
         this.domain.outToCustomerInfo.shipperAuthDate = this.frmtDateDetailedToDate(this.domain.outToCustomerInfo.shipperAuthDateForUI, true);
+        this.domain.outToCustomerInfo.dateOfExpectedReturn = this.frmtDateDetailedToDate(this.domain.outToCustomerInfo.dateOfExpectedReturnForUI);
         return true;
     }
 
@@ -1130,6 +1131,7 @@ class CheckOutTransactionController extends ComponentController {
         this.domain.outToCustomerInfo = {};
         this.domain.outToCustomerInfo.dateSentForUI = this.domain.transactionDate;
         this.domain.outToCustomerInfo.commentsText = "";
+        this.domain.outToCustomerInfo.dateOfExpectedReturnForUI = this.domain.dateOfExpectedReturn ? this.domain.dateOfExpectedReturn : null;
         this.domain.outToCustomerInfo.sendNotifToProgram = (this.domain.gtSetup && this.domain.gtSetup.sendProgramNotification == 'T') ? true : false;
 
         this.domain.outToTransferInfo = {};
