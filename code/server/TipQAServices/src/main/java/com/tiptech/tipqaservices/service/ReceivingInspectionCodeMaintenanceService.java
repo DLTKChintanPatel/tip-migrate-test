@@ -1,4 +1,4 @@
-// LINT_TAG 90A517CFBA377F4A3997DA90DF731A85909C4D569E74C687CDAB2D3D08BB2923
+// LINT_TAG 4D976DD1685CDDCA50B75EB1C72B9024E5A26067A3CA8129759A58405DC9BF7D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1982,7 +1982,7 @@ public class ReceivingInspectionCodeMaintenanceService {
                         criteria.setResultCommentsDTO(utilService.getMemoTextForReportDTO(resultComment));
                         criteria.setInstructionCommentsDTO(utilService.getMemoTextForReportDTO(instructionComment));
                         if (criteria.getResultAttachmentGrp() != 0) {
-                            criteria.setResultAttList(fillAttachments(request, BigDecimal.valueOf(criteria.getResultAttachmentGrp()), "G"));
+                            criteria.setResultAttList(fillAttachments(request, BigDecimal.valueOf(criteria.getResultAttachmentGrp()), "RI"));
                             if(request.isIncludeInspectionCriteria()) {
                                 AttachmentRequestDTO atReq = new AttachmentRequestDTO();
                                 atReq.setAttachmentGrp(criteria.getResultAttachmentGrp());
@@ -1995,6 +1995,15 @@ public class ReceivingInspectionCodeMaintenanceService {
                             if(request.isIncludeInspectionCriteria()) {
                                 AttachmentRequestDTO atReq = new AttachmentRequestDTO();
                                 atReq.setAttachmentGrp(criteria.getAttachmentGrpViewable());
+                                atReq.setModuleType("RI");
+                                attachmentList.add(atReq);
+                            }
+                        }
+                        if (criteria.getInstAttachmentGrp() != 0) {
+                            criteria.setInstructionAttList(fillAttachments(request, BigDecimal.valueOf(criteria.getInstAttachmentGrp()), "RI"));
+                            if(request.isIncludeInspectionCriteria()) {
+                                AttachmentRequestDTO atReq = new AttachmentRequestDTO();
+                                atReq.setAttachmentGrp(criteria.getInstAttachmentGrp());
                                 atReq.setModuleType("RI");
                                 attachmentList.add(atReq);
                             }
