@@ -1,4 +1,4 @@
-// LINT_TAG ED139F6C04A6A39F11AE1F2F5AA61A98F13A76DA214B461CDA905DEA59AAD46C
+// LINT_TAG 7BDD7D8840536576806B4E094DBF5A3FFA9B5426FF86C86385A7A8EBDA622260
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -153,7 +153,7 @@ class ncDiscrepancyController extends NonconformanceController {
         });
 
         $scope.$on( 'NC_RECORD_PROCESS', () => {
-            this.process();
+            self.process();
         } );
 
         this.ncStdDisElement = {
@@ -1164,6 +1164,10 @@ class ncDiscrepancyController extends NonconformanceController {
                     this.setElementState("detailTaskPlanReq", (this.ncPwAdmin.allowEditTaskPlanReq == 'F') ? "T" : "F", validate, "F");
                     if (this.ncType.activateDis == 'T' && (this.ncRecord.ncStatus == 'SPR' || this.ncRecord.ncStatus == 'WPD')) {
                         this.lookUpUIElementById.detailTaskPlanReq.isVisible = false;
+                    } else  if (this.ncLineItem.detailTaskPlanReq === 'T' && this.isNCDescriptionTaskPlanTextRequired(this.ncLineItem.detailTaskPlanReq, this.ncLineItem.disposition)
+                        && validate != 'D' && this.lookUpUIElementById.detailTaskPlanReq.isVisible) {
+                        this.ncLineItem.ncDesc = this.vari[0].NC_DESCRIPTION_TASK_PLAN;
+                        this.ncLineItem.isTextRevised = 'T';
                     }
                 }
 
@@ -1782,7 +1786,8 @@ class ncDiscrepancyController extends NonconformanceController {
                     if (ncLineList[i].ncDesc) {
                         ncLineList[i].ncDesc = ncLineList[i].ncDesc.replace(new RegExp("&lt;blank&gt;", 'g'), "<blank>");
                     }
-                    if (ncLineList[i].detailTaskPlanReq === 'T' && this.isNCDescriptionTaskPlanTextRequired(ncLineList[i].detailTaskPlanReq, ncLineList[i].disposition)) {
+                    if (ncLineList[i].detailTaskPlanReq === 'T' && this.isNCDescriptionTaskPlanTextRequired(ncLineList[i].detailTaskPlanReq, ncLineList[i].disposition)
+                    && self.lookUpUIElementById['detailTaskPlanReq'].validationType != 'D' && self.lookUpUIElementById['detailTaskPlanReq'].isVisible) {
                         ncLineList[i].ncDesc = this.vari[0].NC_DESCRIPTION_TASK_PLAN;
                         ncLineList[i].isTextRevised = 'T';
                     }
