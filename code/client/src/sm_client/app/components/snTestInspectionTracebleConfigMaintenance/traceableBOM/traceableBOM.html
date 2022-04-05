@@ -29,7 +29,7 @@
                     ng-show="vm.domain.query.active">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" title="Delete" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.recordEdited || !vm.domain.isUpperListState || vm.domain.lowerRelDataEdited || !vm.domain.lowerRelSaveDeleteEnabled" ng-click="vm.openDeleteConfirmModal()" ng-show="vm.domain.query.active"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button class="btn" title="Delete" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.recordEdited || !vm.domain.isUpperListState || vm.domain.lowerRelDataEdited || !vm.domain.lowerRelSaveDeleteEnabled || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit" ng-click="vm.openDeleteConfirmModal()" ng-show="vm.domain.query.active"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 <button class="btn" title="Save" ng-disabled="!vm.domain.recordEdited || vm.domain.isScreenReadOnly" ng-click="vm.saveUpperLevelRecord()" ng-show="vm.domain.query.active"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button class="btn" title="Cancel" ng-disabled="!vm.domain.recordEdited || vm.domain.isScreenReadOnly" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'" ng-mousedown="vm.cancelChanges()" ng-show="vm.domain.query.active"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                 <button class="btn btn-primary" title="{{vm.vari[0].REACTIVATE}}" 
@@ -79,7 +79,7 @@
                 <div class="col-sm-3">
                     <button class="btn btn-primary btn-block" title="{{vm.vari[0].MODIFY_KEY_DATA}}" 
                         ng-click="vm.openModifyKeyDataModal()"
-                        ng-disabled="!vm.domain.currentSelectedRecord.ulsn || vm.domain.isScreenReadOnly || vm.domain.recordEdited || vm.domain.snPwadmin.allowModifyKeyDataBom == 'F'"
+                        ng-disabled="!vm.domain.currentSelectedRecord.ulsn || vm.domain.isScreenReadOnly || vm.domain.recordEdited || vm.domain.snPwadmin.allowModifyKeyDataBom == 'F' || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit"
                         ng-hide="vm.domain.isLowerRelState"
                     >
                         {{vm.vari[0].MODIFY_KEY_DATA}}
@@ -188,7 +188,7 @@
                     <attachmentbar class="dropdown" 
                         settings="vm.domain.ulCommentsAttachSettings" 
                         save-parent="vm.commentAttachmentSaveEvent(attachmentGrp)" 
-                        ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.newRecord" ng-focus="vm.helpModalListener(vm.vari[0].COMMENTS, 'Comments_Global', 'ce94f9ff4cb29e80b8e6220cc04bf2eccb95068a70f5179c19e5e98555bf9c4e:7')">
+                        ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.newRecord || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit" ng-focus="vm.helpModalListener(vm.vari[0].COMMENTS, 'Comments_Global', 'ce94f9ff4cb29e80b8e6220cc04bf2eccb95068a70f5179c19e5e98555bf9c4e:7')">
                     </attachmentbar>
                 </div>
             </div>

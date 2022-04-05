@@ -1,4 +1,4 @@
-// LINT_TAG 97009DBFF7188DAA96CBCD0A088EB812BC7E511079D573012EAB80FE63864473
+// LINT_TAG EE706C34FAF435B577C899FEFE35C009E7B4D79362AFA9BA0D1E010A4E69D963
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1522,10 +1522,10 @@ class RIResultController extends ReceivingInspectionController {
 
             sameCriteriaRows.forEach(row => {
                 text += "<p>" + this.vari[0].SN_ + colon +
-                        (!criterion.serialNum || criterion.serialNum.length == 0 ?
-                            "<blank>" : criterion.serialNum) + separator +
-                        this.vari[0].PIECE + colon + criterion.piece + separator +
-                        this.vari[0].VARIABLE_SLASH_ACTUAL + colon + criterion.measure + "</p>\n";
+                        (!row.serialNum || row.serialNum.length == 0 ?
+                            "<blank>" : row.serialNum) + separator +
+                        this.vari[0].PIECE + colon + row.piece + separator +
+                        this.vari[0].VARIABLE_SLASH_ACTUAL + colon + row.measure + "</p>\n";
             });
 
             return text + "\n";
