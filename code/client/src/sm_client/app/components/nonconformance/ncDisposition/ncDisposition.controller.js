@@ -1,4 +1,4 @@
-// LINT_TAG 39E0609DB5D7562FAEF5FBDABEFEF5139B3F5F356E8125EB7B9790439B18F5B2
+// LINT_TAG C3112F18F82BB0A2A019FD6EA78D0E9C4A23C8C25BEC1010B3C93FD214085196
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -279,6 +279,9 @@ class ncDispositionController extends NonconformanceController {
         //     this.ncData = this.dataService.tempNcData;
         // }else{
         this.ncData = this.domain.getNcData();
+        this.getNcTypeTaskPlanTemplates().then(ncTypeTaskPlanTemplates => {
+            this.ncTypeTaskPlanTemplates = ncTypeTaskPlanTemplates;
+        });
         // }
         this.ncRecord = this.ncData.ncRecord;
         this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
@@ -720,7 +723,7 @@ class ncDispositionController extends NonconformanceController {
     enableDisableTaskPlanButton () {
         if ( !super.objectIsEmpty( this.ncLineItem ) && this.ncLineItem.detailTaskPlanReq == 'T' ) {
             this.taskPlanEnable = true;
-            let isNCDescriptionTaskPlanTextReq = this.isNCDescriptionTaskPlanTextRequired(this.ncLineItem.detailTaskPlanReq, this.ncLineItem.disposition);
+            let isNCDescriptionTaskPlanTextReq = this.isNCDescriptionTaskPlanTextRequired(this.ncLineItem.detailTaskPlanReq, this.ncLineItem.disposition, this.ncTypeTaskPlanTemplates);
             if (this.isNullOrEmpty(this.ncLineItem.dispDescription)) {
                 if (!this.isStandardTextUsed || isNCDescriptionTaskPlanTextReq) {
                     this.ncLineItem.dispDescription = this.vari[0].NC_DESCRIPTION_TASK_PLAN;
@@ -3099,7 +3102,7 @@ class ncDispositionController extends NonconformanceController {
 
         this.sortLines();
         this.customElementData = {};
-        if ( this.ncType.ncShowDisDesc == 'T' && this.ncLineItem.disposition != '' && !this.isNCDescriptionTaskPlanTextRequired(this.ncLineItem.detailTaskPlanReq, this.ncLineItem.disposition)) {
+        if ( this.ncType.ncShowDisDesc == 'T' && this.ncLineItem.disposition != '' && !this.isNCDescriptionTaskPlanTextRequired(this.ncLineItem.detailTaskPlanReq, this.ncLineItem.disposition, this.ncTypeTaskPlanTemplates)) {
             this.getDispCodeDesc();
         }
         // this.ncData.nclinesD.push(this.ncLineItem);
@@ -3363,7 +3366,7 @@ class ncDispositionController extends NonconformanceController {
 
             if (memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
                 let memoText = this.domain.getMemoText(memoTextReqDto.mtsn);
-                if (this.isNCDescriptionTaskPlanTextRequired(this.ncLineItem.detailTaskPlanReq, this.ncLineItem.disposition)) {
+                if (this.isNCDescriptionTaskPlanTextRequired(this.ncLineItem.detailTaskPlanReq, this.ncLineItem.disposition, this.ncTypeTaskPlanTemplates)) {
                     memoText = this.vari[0].NC_DESCRIPTION_TASK_PLAN;
                 }
                 if (memoText != null) {
@@ -6252,7 +6255,7 @@ class ncDispositionController extends NonconformanceController {
     }
     detailTaskPlanReqValue(disposition) {
         return this.ncType.activateDispositionManager == 'T' ? "F" : ((this.ncType.activateTaskPlanningDis === 'T') ? 'T'
-            : this.checkDispositionCodeTaskPlanRelExists(disposition));
+            : this.checkDispositionCodeTaskPlanRelExists(disposition, this.ncTypeTaskPlanTemplates));
     }
 }
 

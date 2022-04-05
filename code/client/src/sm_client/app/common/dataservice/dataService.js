@@ -1,4 +1,4 @@
-// LINT_TAG B3D4D03F523587976C8DB4235ADC9C568070C138898C7D54B0D17DEA1EC757E
+// LINT_TAG 51999B5A243496C7015AC635972B8341B3653DCA800DECC1618B22908CB0E38E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3396,6 +3396,9 @@ class DataService {
 
     getNcTaskPlanTemplate(params) {
         return this.doPut('nc/getNcTaskPlanTemplate', params);
+    }
+    getNcTypeTaskPlanTemplates(params) {
+        return this.doPut('nc/getNcTypeTaskPlanTemplateList', params);
     }
 
     getNcTaskPlanTemplateList(params) {

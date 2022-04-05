@@ -1,4 +1,4 @@
-// LINT_TAG 3FBCB4996F769774590AF9ABB8FCFE1B8210FF56D394129CC3BD52399384BB19
+// LINT_TAG 975D3F963C4952103033EA3A63A1503273EEEF18F2C91F1ED9772B86E598C959
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -5470,15 +5470,40 @@ class NonconformanceController extends ComponentController {
                 }
             } );
     }
-    checkDispositionCodeTaskPlanRelExists(disposition) {
-        let currTaskPlanTemplates = disposition ? this.getTaskPlanTemplates(disposition)
-            : [];
-        return (lodash.size(currTaskPlanTemplates) > 0) ? 'T' : 'F';
+    getNcTypeTaskPlanTemplates() {
+        this.ncData = this.domain.getNcData();
+        let request = {
+            "ncType":           this.ncData.ncType,
+            "dispositionCodes": [],
+            "businessUnit":     this.userData.businessUnit
+        };
+        lodash.forEach(this.ncData.ncPreDispCodes, (dispCodes) => {
+            request.dispositionCodes.push(dispCodes.disCode);
+        });
+        return this.nonconformanceservice.getNcTypeTaskPlanTemplates( request )
+            .then( data => {
+                if ( data.message ) {
+                    let warningMessage = data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return [];
+                } else {
+                    return data.ncTypeTaskPlanTemplates;
+                }
+            } );
     }
-    isNCDescriptionTaskPlanTextRequired(detailTaskPlanReq, disposition) {
+    checkDispositionCodeTaskPlanRelExists(disposition, ncTypeTaskPlanTemplates) {
+        let dispCodeRelExist = 'F';
+        lodash.forEach(ncTypeTaskPlanTemplates, (property) => {
+            if (lodash.get(property, "disposition") === disposition) {
+                dispCodeRelExist =  'T';
+            }
+        });
+        return dispCodeRelExist;
+    }
+    isNCDescriptionTaskPlanTextRequired(detailTaskPlanReq, disposition, ncTypeTaskPlanTemplates) {
         this.ncRecord = this.domain.getNcData().ncRecord;
         return detailTaskPlanReq === 'T' && (!this.ncRecord.ncType.activateTaskPlanningDis || this.ncRecord.ncType.activateTaskPlanningDis === 'F')
-        && this.checkDispositionCodeTaskPlanRelExists(disposition) === 'T';
+        && this.checkDispositionCodeTaskPlanRelExists(disposition, ncTypeTaskPlanTemplates) === 'T';
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG B23E219C85D9BC7C8DAA72A047D73AADD4921492352A58B3F1B2E1A28F922268
+// LINT_TAG 679CBF5F0C332C2B58C5727F01E0D819421211EF9E3EC38708954F01C4A0E75F
 'use strict';
 import $log from 'hlog';
 
@@ -41,6 +41,9 @@ class ncDispositionService {
 
     getTaskPlanTemplate(request) {
         return this.dataService.getNcTaskPlanTemplate(request).then(result => result.data);
+    }
+    getNcTypeTaskPlanTemplates(request) {
+        return this.dataService.getNcTypeTaskPlanTemplates(request).then(result => result.data);
     }
 
     // validatePartNum(request){
