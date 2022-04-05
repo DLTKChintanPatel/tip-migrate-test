@@ -8,6 +8,7 @@ import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
 import com.tiptech.tipqadatamodel.domain.TCMAllocationStatus;
 import com.tiptech.tipqadatamodel.domain.TcmInventory;
 import com.tiptech.tipqadatamodel.domain.TcmInventoryHist;
+import com.tiptech.tipqadatamodel.domain.UserTimeZoneInfo;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRecordDTO;
 import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRequestDTO;
@@ -1021,7 +1022,7 @@ public class TcmInventoryDAO extends BaseDAO{
     }
     
     @Transactional
-    public List<ViewAllocationDTO> getViewAllocationQueryList(QueryOptionsDTO qOptions, String rStatus, String businessUnit, List<String> businessUnitList, int limit) {
+    public List<ViewAllocationDTO> getViewAllocationQueryList(QueryOptionsDTO qOptions, String rStatus, String businessUnit, List<String> businessUnitList, int limit, String timeZone) {
         StringBuilder sql = new StringBuilder(4096);
         sql.append("SELECT IM_MATERIAL_ALLOCATION.IM_MATERIAL_ALLOCATION_PK, ");
         sql.append("        IM_MATERIAL_ALLOCATION.WORK_ORDER, ");
@@ -1140,6 +1141,14 @@ public class TcmInventoryDAO extends BaseDAO{
         
         for(Object[] element : queryResponse) {
             ViewAllocationDTO viewTransactionDTO = new ViewAllocationDTO(element);
+            viewTransactionDTO.setDateCured(dateUtils.convertToBuTimeZone(viewTransactionDTO.getDateCured(), timeZone));
+            viewTransactionDTO.setMatHandlingExpLifeDate(dateUtils.convertToBuTimeZone(viewTransactionDTO.getMatHandlingExpLifeDate(), timeZone));
+            viewTransactionDTO.setDateOfInventory(dateUtils.convertToBuTimeZone(viewTransactionDTO.getDateOfInventory(), timeZone));
+            viewTransactionDTO.setShelfLifeExpirationDate(dateUtils.convertToBuTimeZone(viewTransactionDTO.getShelfLifeExpirationDate(), timeZone));
+            viewTransactionDTO.setDateReceiverCompleted(dateUtils.convertToBuTimeZone(viewTransactionDTO.getDateReceiverCompleted(), timeZone));
+            viewTransactionDTO.setShelfLifeWipExpirationDate(dateUtils.convertToBuTimeZone(viewTransactionDTO.getShelfLifeWipExpirationDate(), timeZone));
+            viewTransactionDTO.setCoolerExpirationDate(dateUtils.convertToBuTimeZone(viewTransactionDTO.getCoolerExpirationDate(), timeZone));
+            viewTransactionDTO.setRoomTemperatureExpirationDate(dateUtils.convertToBuTimeZone(viewTransactionDTO.getRoomTemperatureExpirationDate(), timeZone));
             response.add(viewTransactionDTO);
         }
         
