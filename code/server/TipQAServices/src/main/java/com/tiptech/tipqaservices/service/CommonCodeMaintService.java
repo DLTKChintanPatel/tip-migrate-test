@@ -1,4 +1,4 @@
-// LINT_TAG EC2B26348160659A38CB53E9243F5F99163005D026297DB708ADE10AB2F59834
+// LINT_TAG 845392C6609ADC7EF269E3A093633D34C40C951ED2F391A5D2F16264DCF04672
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5014,7 +5014,14 @@ public class CommonCodeMaintService {
 
     public GtToolFamilyResponseListDTO getGtToolFamily(GtToolFamilyRequestDTO req) {
         GtToolFamilyResponseListDTO response = new GtToolFamilyResponseListDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<String> businessUnits;
+
+        if("F".equals(userInfo.getConsolidatedSecurityGroup().getAllowQueryLbuCodeMaint())) {
+            businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        } else{
+            businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+        }
+
         List<GtToolFamily> gtToolFamily = gtToolFamilyDAO.getGtToolFamily(businessUnits, req);
         List<GtToolFamilyResponseDTO> gtToolFamilytList = new ArrayList<GtToolFamilyResponseDTO>();
         for(GtToolFamily gtToolFam : gtToolFamily) {
@@ -5226,7 +5233,14 @@ public class CommonCodeMaintService {
 
     public GtTypeResponseDTO getGtType(GtTypeRequestDTO req) {
         GtTypeResponseDTO response = new GtTypeResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<String> businessUnits;
+
+        if("F".equals(userInfo.getConsolidatedSecurityGroup().getAllowQueryLbuCodeMaint())) {
+            businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        } else{
+            businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+        }
+
         if(req.isCurrentBUOnly()) {
             businessUnits = Arrays.asList(req.getBusinessUnit());
         }
