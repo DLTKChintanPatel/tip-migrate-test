@@ -1,4 +1,4 @@
-// LINT_TAG BF4A46783E88DEB15E3011E560C81640F1EED278E9ECBF439D6BD85DE19003E5
+// LINT_TAG 3161DFEF1E815F0A627A0A6EF4D6AE0FD8184BE81BF027073B784479B0286D23
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.ApqTypeDAO;
@@ -8,8 +8,8 @@ import com.tiptech.tipqadatamodel.domain.ApqApprovals;
 import com.tiptech.tipqadatamodel.domain.ApqTaskPlanTmplt;
 import com.tiptech.tipqadatamodel.domain.ApqType;
 import com.tiptech.tipqadatamodel.domain.ApqTypeHist;
-import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.ApqTypeRptTypeRel;
+import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.dto.ApqProcessReportTypeRelListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApqProcessReportTypeRelListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ApqProcessReportTypeRelSaveUpdateRequestDTO;
@@ -79,7 +79,12 @@ public class ApqTypeService {
 
     public ApqTypeResponseDTO getApqTypeList(BaseRequestDTO request) {
         ApqTypeResponseDTO response = new ApqTypeResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList;
+        if ("T".equals(userInfo.getConsolidatedSecurityGroup().getAllowQueryLbuCodeMaint())) {
+            businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+        } else {
+            businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         List<ApqType> apqTypeList = apqTypeDAO.getApqTypeList(businessUnitList);
         response.setApqTypeList(apqTypeList);
         return response;

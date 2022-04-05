@@ -1,4 +1,4 @@
-// LINT_TAG 2F9C9AC293C7AA8D45EA2299FBAEADDEB146EFE9028D506A73AF30EA5ADD523C
+// LINT_TAG 4AE37296CC463052FC657FEF32F791DB1C67F8E4C0CB2DBE67D3058C5543C6AA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2722,7 +2722,12 @@ public class ComplaintHandlingService {
     
     public GetChLetterTypeListResponseDTO getChLetterTypeList(BaseRequestDTO request){
         GetChLetterTypeListResponseDTO response = new GetChLetterTypeListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnitList;
+        if(request.getQueryLbu()) {
+            businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+        } else {
+            businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         response.setChLetterTypeList(complaintHandlingDAO.getChLetterTypeList(businessUnitList));
         return response;
     }
@@ -2758,7 +2763,12 @@ public class ComplaintHandlingService {
     
     public ChProcessReportListResponseDTO getChProcessReportList(ChProcessReportListRequestDTO request) {
         ChProcessReportListResponseDTO response = new ChProcessReportListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList;
+        if(request.getQueryLbu()) {
+            businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+        } else {
+            businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         response.setChProcessReportList(complaintHandlingDAO.getChProcessReportList(null, businessUnitList));
         return response;
     }

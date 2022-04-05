@@ -1,4 +1,4 @@
-// LINT_TAG 3A85AA09C8CF7F6C4462BE4CA02665D189EA0E2A136848640DAAD91BB87ADD5
+// LINT_TAG 1E249C22AAAD115AC5B2C6CF6AA14DC308D0C8E81D151BB07DEC13B0FB69CFA4
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcExportClassification;
@@ -216,6 +216,10 @@ public class AccessControlDAO extends BaseDAO {
 
         if (!isNullorEmpty(request.getrStatus())) {
             sql.append(" AND (AC_IDS.R_STATUS = :rStatus)");
+        }
+        //TWJ-7626-Requirement-3
+        if(!isNullorEmpty(request.getrStatus()) && "A".equals(request.getrStatus()) && isNullorEmpty((request.getAccesToBusinessUnit()))) {
+            sql.append(" AND (AC_IDS_BUM.ALLOW_BU_ACCESS = 'T')");
         }
         //sql.append(" AND (AC_IDS_BUM.ALLOW_BU_ACCESS = 'T')");
 
