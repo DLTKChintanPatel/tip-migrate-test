@@ -1,4 +1,4 @@
-// LINT_TAG 55B9EDCAC26EA09FEC13C4C7483C68F691CF4CD9E298B2A87257F6B49CB446F4
+// LINT_TAG 3FBCB4996F769774590AF9ABB8FCFE1B8210FF56D394129CC3BD52399384BB19
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -5451,6 +5451,34 @@ class NonconformanceController extends ComponentController {
                     openEmailReport(this, this.prepParamsForReport(), 'NcReportRequestDTO', emailData);
                 }
             } );
+    }
+    getTaskPlanTemplates(disposition) {
+        this.ncRecord = this.domain.getNcData().ncRecord;
+        let request = {
+            "ncType":       this.ncRecord.ncType,
+            "disposition":  disposition,
+            "businessUnit": this.userData.businessUnit
+        };
+        return this.nonconformanceservice.getTaskPlanTemplate( request )
+            .then( data => {
+                if ( data.message ) {
+                    let warningMessage = data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return [];
+                } else {
+                    return data.taskPlanTemplates;
+                }
+            } );
+    }
+    checkDispositionCodeTaskPlanRelExists(disposition) {
+        let currTaskPlanTemplates = disposition ? this.getTaskPlanTemplates(disposition)
+            : [];
+        return (lodash.size(currTaskPlanTemplates) > 0) ? 'T' : 'F';
+    }
+    isNCDescriptionTaskPlanTextRequired(detailTaskPlanReq, disposition) {
+        this.ncRecord = this.domain.getNcData().ncRecord;
+        return detailTaskPlanReq === 'T' && (!this.ncRecord.ncType.activateTaskPlanningDis || this.ncRecord.ncType.activateTaskPlanningDis === 'F')
+        && this.checkDispositionCodeTaskPlanRelExists(disposition) === 'T';
     }
 }
 

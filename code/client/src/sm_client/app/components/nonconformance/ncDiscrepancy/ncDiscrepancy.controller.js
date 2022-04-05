@@ -1,4 +1,4 @@
-// LINT_TAG 1AED55F20538DB83C3BD493899095C44C908B1CC445EFC3B1587DDF9DAB0ADB4
+// LINT_TAG ED139F6C04A6A39F11AE1F2F5AA61A98F13A76DA214B461CDA905DEA59AAD46C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -579,7 +579,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 // "inputBindValue":    "preDispCodeDescription",
                 "codePropertyName":        "disCode",
                 "descriptionPropertyName": "disLongDesc",
-                "ngChangeEventName":       "dataModified",
+                "ngChangeEventName":       "changeDisposition",
                 "drawRedBorder":           false,
                 "helpdoc_key":             "PREDISPOSITION"
             },
@@ -1156,7 +1156,7 @@ class ncDiscrepancyController extends NonconformanceController {
 
                 let validate = "O";
                 validate = (this.ncType.activateDis == 'T'
-                    || (this.domain.ncType.activateTaskPlanningDis == "T" && this.ncRecord.ncStatus == 'WPD')
+                    || ((this.domain.ncType.activateTaskPlanningDis == "T" || this.ncLineItem.detailTaskPlanReq === 'T') && this.ncRecord.ncStatus == 'WPD')
                     || this.ncType.activateDispositionManager == 'T') ? "O" : "D";
                 if (this.ncRecord.ncStatus == "WD") {
                     this.setElementState("detailTaskPlanReq", (this.ncPwAdmin.allowEditTaskPlanReq == 'F') ? "T" : "F", "D", "F");
@@ -1782,6 +1782,10 @@ class ncDiscrepancyController extends NonconformanceController {
                     if (ncLineList[i].ncDesc) {
                         ncLineList[i].ncDesc = ncLineList[i].ncDesc.replace(new RegExp("&lt;blank&gt;", 'g'), "<blank>");
                     }
+                    if (ncLineList[i].detailTaskPlanReq === 'T' && this.isNCDescriptionTaskPlanTextRequired(ncLineList[i].detailTaskPlanReq, ncLineList[i].disposition)) {
+                        ncLineList[i].ncDesc = this.vari[0].NC_DESCRIPTION_TASK_PLAN;
+                        ncLineList[i].isTextRevised = 'T';
+                    }
                     if (this.domain.isNcUpdating && this.ncLineItem.ncLetter == ncLineList[i].ncLetter) {
                         ncLineList[i].isLetterUpdating = "T";
                     }
@@ -2362,7 +2366,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 "processCode":                '',
                 "isPopupRevised":             'F',
                 "isAttachmentRevised":        'F',
-                "detailTaskPlanReq":          ((this.ncType.activatePre == 'T')) ? this.ncType.activateTaskPlanningDis : 'F',
+                "detailTaskPlanReq":          'F',
                 "isLetterDeleted":            'F',
                 "referenceDesignator":        null,
                 "investigationMtsn":          0,
@@ -5116,6 +5120,20 @@ class ncDiscrepancyController extends NonconformanceController {
     lineItemDefectCodeNotInDropdown() {
         return this.ncLineItem.defectCode &&
             this.ncLineItem.ncDefectCodes.findIndex(code => code.defectCode == this.ncLineItem.defectCode) == -1;
+    }
+    detailTaskPlanReqValue(disposition) {
+        return (this.ncType.activatePre === 'F') ? 'F'
+            : ((this.ncType.activateTaskPlanningDis === 'T') ? 'T'
+                : this.checkDispositionCodeTaskPlanRelExists(disposition));
+    }
+    changeDisposition() {
+        this.ncLineItem.detailTaskPlanReq = this.detailTaskPlanReqValue(this.ncLineItem.disposition);
+        if (this.lookUpUIElementById.detailTaskPlanReq.validationType != 'D'
+        && this.isNCDescriptionTaskPlanTextRequired(this.ncLineItem.detailTaskPlanReq, this.ncLineItem.disposition))  {
+            this.ncLineItem.ncDesc = this.vari[0].NC_DESCRIPTION_TASK_PLAN;
+            this.ncLineItem.isTextRevised = 'T';
+        }
+        this.dataModified();
     }
 }
 

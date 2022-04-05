@@ -1,4 +1,4 @@
-// LINT_TAG 9FC1A6C6511549454A5BBD87988F3030BA4220407B408DE34C12EF704677A442
+// LINT_TAG CE0A70D858ED6E8B938103BAE8E09E3F70567D81221FCE8C13E3030B13CC96B9
 'use strict';
 
 class ncDiscrepancyService {
@@ -90,6 +90,9 @@ class ncDiscrepancyService {
             "typeSrClass":  typeSrClass ? typeSrClass : "",
         };
         return this.dataService.getNcTypeList( request ).then( result => result.data );
+    }
+    getTaskPlanTemplate(request) {
+        return this.dataService.getNcTaskPlanTemplate(request).then(result => result.data);
     }
 
     getSerialAssignGridColumns(lang) {
