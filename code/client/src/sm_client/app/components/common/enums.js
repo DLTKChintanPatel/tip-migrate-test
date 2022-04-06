@@ -1,4 +1,4 @@
-// LINT_TAG 3533E2F38F0E109AFCE342958C316C8D9542DDE366ACAC82F9A74E61774D1A8A
+// LINT_TAG 85794C45228F3DAD17441D3DA8C44822877810940DEF3E359C5BDC31F659755
 'use strict';
 
 class Enums {
@@ -2188,6 +2188,10 @@ class Enums {
 
         // char management part num/part rev grid
         this.PART_NUM_PART_REV_CONTAINER = "charMangCritPartNumPartRevGridContainer";
+
+        // AC Ttile Occupation List
+        this.TITLE_OCCUPATION_GRID_CONTAINER = "titleOccupationGridContainer";
+        this.TITLE_OCCUPATION_GRID_GENERIC_NAME = "titleOccupationGridGenericName";
     }
 }
 

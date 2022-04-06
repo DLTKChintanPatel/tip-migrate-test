@@ -1,10 +1,10 @@
-// LINT_TAG B016610658E612AAD80D509BC00C2FF62908AA705D4E15BBD5BA92B45C3CE542
+// LINT_TAG 4F4AA3DE3D978B4BF98681B802598FDC7A61C8DBE620CDFF5198AC5A298E75E4
 import $log from 'hlog';
 
 const OC = new WeakMap();
 
 class TitleOccupationDomain {
-    constructor(){
+    constructor() {
         OC.set(this, {});
         this.initializeDomain();
     }
@@ -13,7 +13,7 @@ class TitleOccupationDomain {
         this.titleOccupationGridData = [];
         this.firstLoad = true;
         this.currentRecordIndex = 0;
-        this.currentSelectedTitleOccupationRecord = {};
+        this.currentSelectedTitleOccupationRecord = null;
         this.currentTitleOccupationGridResults = [];
         this.saveDataDisable = true;
         this.isDataModified = false;
@@ -24,6 +24,7 @@ class TitleOccupationDomain {
         this.auditTrailDisable = true;
         this.isCreatingNewTitleOccupation = false;
         this.snSetupObj = {};
+        this.gridSettings = {};
     }
 
     clearDomain() {
@@ -39,6 +40,12 @@ class TitleOccupationDomain {
         this.createNewDisable = true;
         this.deleteDisable = true;
         this.saveDataDisable = false;
+    }
+
+    saveCancel() {
+        this.recordEdited = false;
+        this.newRecord = false;
+        this.saveDataDisable = true;
     }
 
     static factory () {

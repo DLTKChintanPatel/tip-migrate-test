@@ -1,4 +1,4 @@
-// LINT_TAG 69B525A911D9FB625D7DE1C483F890DDD06581042D1604994B6ED73A3BEDE4B8
+// LINT_TAG 93A277535EAB2BF7901AA2532245903D8D8D53F26CBB4B289DB8A5A37D82395D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -36,31 +36,39 @@ class TitleOccupationController extends ComponentController {
 
     // Navigation
     prevRecord() {
-        if (this.domain.titleOccupationGridData && this.domain.titleOccupationGridData.length > 1 && this.domain.currentRecordIndex > 0) {
+        if (this.domain.currentTitleOccupationGridResults && this.domain.currentTitleOccupationGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.titleOccupationGridData[this.domain.currentRecordIndex], this.Scope);
+            this.setRecord(this.domain.currentTitleOccupationGridResults[this.domain.currentRecordIndex], this.Scope);
         }
     }
 
     nextRecord() {
-        if (this.domain.titleOccupationGridData && this.domain.titleOccupationGridData.length > 1 && this.domain.currentRecordIndex < this.domain.titleOccupationGridData.length - 1) {
+        if (this.domain.currentTitleOccupationGridResults && this.domain.currentTitleOccupationGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentTitleOccupationGridResults.length - 1) {
             this.domain.currentRecordIndex++;
-            this.setRecord(this.domain.titleOccupationGridData[this.domain.currentRecordIndex], this.Scope);
+            this.setRecord(this.domain.currentTitleOccupationGridResults[this.domain.currentRecordIndex], this.Scope);
         }
     }
 
     firstRecord() {
-        if (this.domain.titleOccupationGridData && this.domain.titleOccupationGridData.length > 1) {
+        if (this.domain.currentTitleOccupationGridResults && this.domain.currentTitleOccupationGridResults.length > 1) {
             this.domain.currentRecordIndex = 0;
-            this.setRecord(this.domain.titleOccupationGridData[this.domain.currentRecordIndex], this.Scope);
+            this.setRecord(this.domain.currentTitleOccupationGridResults[this.domain.currentRecordIndex], this.Scope);
         }
     }
 
     lastRecord() {
-        if (this.domain.titleOccupationGridData && this.domain.titleOccupationGridData.length > 1) {
-            this.domain.currentRecordIndex = this.domain.titleOccupationGridData.length - 1;
-            this.setRecord(this.domain.titleOccupationGridData[this.domain.currentRecordIndex], this.Scope);
+        if (this.domain.currentTitleOccupationGridResults && this.domain.currentTitleOccupationGridResults.length > 1) {
+            this.domain.currentRecordIndex = this.domain.currentTitleOccupationGridResults.length - 1;
+            this.setRecord(this.domain.currentTitleOccupationGridResults[this.domain.currentRecordIndex], this.Scope);
         }
+    }
+
+    allowPrev () {
+        return ( this.domain.currentTitleOccupationGridResults && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 );
+    }
+
+    allowNext () {
+        return ( this.domain.currentTitleOccupationGridResults && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.currentTitleOccupationGridResults.length - 1 ) );
     }
 
     createNewTitleOccupation() {
@@ -78,7 +86,23 @@ class TitleOccupationController extends ComponentController {
     }
 
     deleteRecord() {
-        this.titleOccupationScope.$broadcast('DELETE_TITLE_OCCUPATION');
+        let rStatus = "I";
+        let record = this.domain.currentSelectedTitleOccupationRecord;
+        let params = {
+            "acPersonnelTitlePk": record.acPersonnelTitlePk,
+            "personnelTitle":     record.personnelTitle,
+            "personnelTitleDesc": record.personnelTitleDesc,
+            "rStatus":            rStatus,
+            "reactivate":         false
+        };
+        this.dataService.saveOrUpdateTitleOccupationData(params).then(data => {
+            if (data.data.message) {
+                let warningMessage = data.data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.removeFromGrid();
+            }
+        });
     }
 
     saveData() {
@@ -99,6 +123,27 @@ class TitleOccupationController extends ComponentController {
                     this.reactivateRecord(this.domain.currentSelectedTitleOccupationRecord, "A");
                 }
             });
+    }
+
+    removeFromGrid() {
+        let index = this.domain.titleOccupationGridData.findIndex(item => item.personnelTitle === this.domain.currentSelectedTitleOccupationRecord.personnelTitle);
+        if (index != -1) {
+            this.domain.titleOccupationGridData.splice(index, 1);
+        }
+        if (this.domain.currentTitleOccupationGridResults.length > 0) {
+            this.domain.currentTitleOccupationGridResults.splice(this.domain.currentRecordIndex, 1);
+            if (this.domain.currentRecordIndex > 0) {
+                this.domain.currentRecordIndex--;
+            }
+            this.domain.currentSelectedTitleOccupationRecord = this.domain.currentTitleOccupationGridResults[this.domain.currentRecordIndex];
+            this.domain.saveCancel();
+            this.titleOccupationScope.$broadcast('DELETE_TITLE_OCCUPATION');
+        }
+        if (this.domain.titleOccupationGridData.length === 0) {
+            this.domain.currentSelectedTitleOccupationRecord = null;
+            this.domain.saveCancel();
+            this.$state.go("app.codemaintenance.titleoccupation.titleoccupationquery");
+        }
     }
 
     openPartNumber() {

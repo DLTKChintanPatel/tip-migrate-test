@@ -1,9 +1,9 @@
-// LINT_TAG 28C89D15DCF18CA41F8BE1490F5B15DFDF5480306CA6450CE5A6709546134CB6
+// LINT_TAG 93B633D9D29C9E1D0D85110C92E6D908C67405F0D27A3E0AC96D4B37A232BE86
 'use strict';
 import $log from 'hlog';
 import TitleOccupationController from '../titleOccupation.controller';
 import GridController from '../../../grid/grid.controller';
-import { gridGetSelectedRowKeys , getGridInstance } from '../../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance } from '../../../grid/grid.controller';
 
 class TitleOccupationQueryController extends TitleOccupationController {
     constructor(titleOccupationQueryService, dataService, $state, titleOccupationDomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
@@ -41,7 +41,7 @@ class TitleOccupationQueryController extends TitleOccupationController {
             self.vari = self.dataService.returnLanguage();
         } );
 
-        if(!this.$state.previousState.name.includes("app.codemaintenance.titleoccupation")){
+        if (!this.$state.previousState.name.includes("app.codemaintenance.titleoccupation")) {
             this.domain.clearDomain();
         }
         this.initializeVariables();
@@ -49,8 +49,8 @@ class TitleOccupationQueryController extends TitleOccupationController {
 
     initializeVariables() {
         this.titleOccupationQuery = {
-            activeRecords: true,
-            includeChildBU: false
+            "activeRecords":  true,
+            "includeChildBU": false
         };
     }
 
@@ -60,26 +60,27 @@ class TitleOccupationQueryController extends TitleOccupationController {
 
     performQuery() {
         let params = {
-            personnelTitle: this.titleOccupationQuery.personnelTitle,
-	        personnelTitleDesc: this.titleOccupationQuery.personnelTitleDesc,
-            rStatus: this.titleOccupationQuery.activeRecords == true
+            "personnelTitle":     this.titleOccupationQuery.personnelTitle,
+            "personnelTitleDesc": this.titleOccupationQuery.personnelTitleDesc,
+            "rStatus":            this.titleOccupationQuery.activeRecords == true
                 ? "A"
                 : (this.titleOccupationQuery.activeRecords == false ? "I" : this.titleOccupationQuery.activeRecords),
-            includeChildBU: this.titleOccupationQuery.includeChildBU
-        }
+            "includeChildBU": this.titleOccupationQuery.includeChildBU
+        };
 
         this.titleOccupationQueryService.getTitleOccupationQueryResult(params).then(data => {
-            if(data.message) {
-                let warningMessage = data.message
+            if (data.message) {
+                let warningMessage = data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                if(data.personnelTitleList) {
+                if (data.personnelTitleList) {
                     this.domain.titleOccupationGridData = data.personnelTitleList;
                 } else {
                     this.domain.titleOccupationGridData = [];
                 }
                 this.domain.firstLoad = true;
-                if(this.domain.titleOccupationGridData.length == 1 && !this.titleOccupationQuery.activeRecords) {
+                this.domain.gridSettings = {};
+                if (this.domain.titleOccupationGridData.length == 1 && !this.titleOccupationQuery.activeRecords) {
                     this.domain.currentSelectedTitleOccupationRecord = this.domain.titleOccupationGridData[0];
                     this.$state.go("app.codemaintenance.titleoccupation.titleoccupationdetails");
                 } else {
@@ -87,9 +88,8 @@ class TitleOccupationQueryController extends TitleOccupationController {
                     this.$state.go("app.codemaintenance.titleoccupation.titleoccupationlist");
                 }
             }
-        })
+        });
     }
-
 }
 
-export default TitleOccupationQueryController
+export default TitleOccupationQueryController;
