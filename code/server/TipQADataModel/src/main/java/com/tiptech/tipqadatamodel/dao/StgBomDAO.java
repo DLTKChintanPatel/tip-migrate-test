@@ -197,7 +197,8 @@ public class StgBomDAO {
 
         StgBomUpper stgBomUpper = new StgBomUpper();
 
-        stgBomUpper.setBomConfigId((String) queryResult[3]);
+        Number bomConfigIdStr = (Number)queryResult[3];
+        stgBomUpper.setBomConfigId(bomConfigIdStr != null ? bomConfigIdStr.toString(): null);
         stgBomUpper.setWorkOrder(queryResult[4] == null ? null: queryResult[4].toString());
         String orgId = queryResult[5].toString();
         stgBomUpper.setHostOrganization(orgMap.get(orgId));
