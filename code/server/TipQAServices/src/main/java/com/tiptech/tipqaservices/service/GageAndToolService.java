@@ -1,4 +1,4 @@
-// LINT_TAG B55FB80F84EB027C3BEC408F415CEF72DFDF32C5974FFE55856F71AA2CAA7340
+// LINT_TAG 15E2093872578CC3DD5A1DEF4FDAC6C19574533D0A8E6709E0A0B2DA1A1B46FB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2494,13 +2494,6 @@ public class GageAndToolService {
         }
         gtMaster.setEscCalibLoginid(null);
         gtMaster.setEscTransDate(assetManagementService.getEscTransectionDate(gtMaster.getBusinessUnit(), gtMaster, gtType));
-//        if(trasnactionType != ASSET_TRANSACTION_TYPE.CHECK_OUT_CUSTOMER) {
-//            //We don't need to send notification/escalation since there is no Date of Expected Return for Customer Check out transaction
-//            gtMaster.setEscTransDate(assetManagementService.getEscTransectionDate(gtMaster.getBusinessUnit(), gtMaster, gtType));
-//        } else {
-//            gtMaster.setEscTransDate(null);
-//        }
-
         if(gtPreventMaintenance != null && !gtPreventMaintenance.isEmpty()) {
             for(GtPreventMaintenance gtPmRecord : gtPreventMaintenance) {
                 gtPmRecord.setEscPmDate(assetManagementService.getEscPmDate(gtPmRecord.getBusinessUnit(), gtPmRecord, gtType));
@@ -2650,7 +2643,6 @@ public class GageAndToolService {
                     GtType gtType = getGtType(gtMaster.getGtype(), businessUnits);
                     Date newDueDate = request.getCustomerScreenInfo().getDateOfExpectedReturn();
                     //Date newDueDate =  assetManagementService.calculateToolDueDate(gtMaster.getBusinessUnit(), gtMaster, gtType);
-                   // Date newDueDate =  isNull(request.getCustomerScreenInfo().getDateOfExpectedReturn()) ? assetManagementService.calculateToolDueDate(gtMaster.getBusinessUnit(), gtMaster, gtType) : request.getSupplierScreenInfo().getDateOfExpectedReturn();
                     this.insertGtToolUsageRecordForCheckOut(request, currentDbDate, newDueDate, stockRoom, gtMaster, ASSET_TRANSACTION_TYPE.CHECK_OUT_CUSTOMER, gtType);
                     this.updateGtMasterForCheckOut(request, currentDbDate, newDueDate, gtType, gtMaster, businessUnitList, ASSET_TRANSACTION_TYPE.CHECK_OUT_CUSTOMER);
                     if(!isNullorEmpty(gtMaster.getTransOutDisplayMessage())){
