@@ -1,4 +1,4 @@
-// LINT_TAG 4885104B7928AE06B54F1A2D8ECF3EA2FE698214F7A32E53EB4BBD8A076AE6A5
+// LINT_TAG 98E810250590D916468049F9C68DCE57BC64D977AC9E1B812C9A93512D701272
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -435,7 +435,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                     Date dateEscalationDue = null;
                     Integer escOverdue = getEscOverdueByNcStatus(ncTypeHist, ncStatus);
                     if ( escOverdue != null && escOverdue != 0 ) {
-                        dateEscalationDue = dateUtils.addDay(currentDate, escOverdue.intValue());
+                        dateEscalationDue = nextDateInRange.calculateNextDate(currentDate, escOverdue.intValue(), nonconformRecord.getBusinessUnit());
                     }
                     if (nonconformRecord.getNextEscDate() != null && nonconformRecord.getNextEscDate().compareTo(currentDate) < 1) {
                         if (!StringHelper.isNullorEmpty(nonconformRecord.getLastEscLoginid())) {
