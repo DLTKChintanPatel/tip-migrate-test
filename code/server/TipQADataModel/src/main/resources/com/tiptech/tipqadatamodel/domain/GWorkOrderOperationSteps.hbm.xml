@@ -190,6 +190,11 @@
         <comment>Associated G_OPERATION_HIST_PK</comment>
       </column>
     </property>
+    <property name="stepQty" type="java.lang.Long">
+      <column name="STEP_QTY" precision="10" scale="0">
+        <comment>Step Quantity: The quantity assigned for this step.</comment>
+      </column>
+    </property>
 
   </class>
 

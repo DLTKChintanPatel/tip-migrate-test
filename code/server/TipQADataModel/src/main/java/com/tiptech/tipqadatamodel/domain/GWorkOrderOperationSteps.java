@@ -1,4 +1,4 @@
-// LINT_TAG CD6F515056A911F243D37BC3CFE65008DBB381D7F8D065A9DADED4698FEEA1AE
+// LINT_TAG 3645D465D7FDA820DD9FAF98A2A98767A703EEF5F34A2FDBB9441DADF99D4F54
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -59,6 +59,7 @@ public class GWorkOrderOperationSteps extends DomainBase {
     private Long alternateGrp;
     private String operator;
     private Long GOperationHistPk;
+    private Long stepQty;
 
     public Long getGOperationHistPk() {
         return GOperationHistPk;
@@ -604,6 +605,14 @@ public class GWorkOrderOperationSteps extends DomainBase {
 
     public void setOperator(String operator) {
         this.operator = operator;
+    }
+
+    public Long getStepQty() {
+        return stepQty;
+    }
+
+    public void setStepQty(Long stepQty) {
+        this.stepQty = stepQty;
     }
 }
 
