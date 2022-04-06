@@ -1,4 +1,4 @@
-// LINT_TAG EE67EE7694D33D1B4C10F76882A13B7AB24F53601B99F0E053148357384398EB
+// LINT_TAG 5E43597097C8A6476EB20953100C06136604AB8B04E22681B86C2103CDB04733
 'use strict';
 
 import TmReportsController from "../tmReports.controller";
@@ -13,8 +13,9 @@ class TmSkillsExpirationController extends TmReportsController {
         this.dataService = dataService;
         this.scope = $scope;
         this.domain = tmreportsdomain;
-        this.initObject();
+        this.timeout = $timeout;
         this.getTmPwadmin();
+        this.initObject();
         this.vari = this.dataService.returnLanguage();
         let self = this;
         $scope.$on('tip:logout', () => {
@@ -40,6 +41,13 @@ class TmSkillsExpirationController extends TmReportsController {
             "dateSkillExpiresTo":   dateSkillExpiresTo,
             "groupBy":              "loginId"
         };
+        this.timeout(() => {
+            if (this.domain.tmPwadmin.personnelAccess == 0) {
+                this.record.loginId = this.userData.loginId;
+            } else if (this.domain.tmPwadmin.personnelAccess == 1) {
+                this.record.departmentNumber = this.userData.deptResp;
+            }
+        }, 100);
     }
 
     openLoginIdFindForm() {

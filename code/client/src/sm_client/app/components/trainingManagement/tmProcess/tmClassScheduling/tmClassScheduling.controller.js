@@ -1,4 +1,4 @@
-// LINT_TAG 47118A7A921E3E8D8C03929E2E865E3969C31765374031D1721FE7F0C1565547
+// LINT_TAG EFCFB123915191E86603E0B7BD7358A1725E9EE18FF56E76A90949A2073E26DE
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
@@ -414,7 +414,23 @@ class TmClassSchedulingController extends ComponentController {
         record.dateModified = this.frmtDateToDate( record.dateModified );
         this.domain.currentSelectedRecord = record;
         this.domain.originalRecord = angular.copy(this.domain.currentSelectedRecord);
+        this.getInstructorsDeptNum();
         this.segmentScope.$broadcast('RECORD_CHANGED');
+    }
+
+    getInstructorsDeptNum() {
+        this.domain.deptNum = null;
+        let params = {
+            "personnelId":  this.domain.currentSelectedRecord ? this.domain.currentSelectedRecord.instructorId : "",
+            "businessUnit": this.domain.currentSelectedRecord ? this.domain.currentSelectedRecord.businessUnit : "",
+        };
+        this.dataService.getPersonnelIdDeptNum(params).then(data => {
+            if (data.data.message) {
+                this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.deptNum = data.data.deptNum;
+            }
+        });
     }
 
     allowPrev () {
