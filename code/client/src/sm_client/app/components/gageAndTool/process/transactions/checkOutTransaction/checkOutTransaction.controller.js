@@ -1,4 +1,4 @@
-// LINT_TAG D9076822B062401F207C8006F6C886D6D64BD0F5B7A6A9EED23AB82907D9328C
+// LINT_TAG 574805EC6C8D9B846337D23C59ECE95FE658E5D733C85BCCF102366D12B591B9
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -851,7 +851,7 @@ class CheckOutTransactionController extends ComponentController {
             return false;
         } else if (this.domain.gtSetup.allowNullDateOfReturn === "F" && !this.domain.outToCustomerInfo.dateOfExpectedReturnForUI) {
             //this.showWarningMessage(this.vari[0].WARRING_PLEASE_ENTER_DATE_OF_EXPECTED_RETURN);
-            this.showWarningMessage(this.getVariMessage("Please enter a Date of Expected Return")).then(()=>{
+            this.showWarningMessage(this.vari[0].PLEASE_ENTER_DATE_OF_EXPECTED_RETURN).then(()=>{
                 this.doFocus("dateOfExpectedReturnForUI");
             });
             return false;
@@ -859,7 +859,7 @@ class CheckOutTransactionController extends ComponentController {
         this.domain.outToCustomerInfo.dateOfShipperDocument = this.frmtDateDetailedToDate(this.domain.outToCustomerInfo.dateOfShipperDocumentForUI, true);
         this.domain.outToCustomerInfo.dateSent = this.frmtDateDetailedToDate(this.domain.outToCustomerInfo.dateSentForUI, true);
         this.domain.outToCustomerInfo.shipperAuthDate = this.frmtDateDetailedToDate(this.domain.outToCustomerInfo.shipperAuthDateForUI, true);
-        this.domain.outToCustomerInfo.dateOfExpectedReturn = this.frmtDateDetailedToDate(this.domain.outToCustomerInfo.dateOfExpectedReturnForUI);
+        this.domain.outToCustomerInfo.dateOfExpectedReturn = this.frmtDateDetailedToDate(this.domain.outToCustomerInfo.dateOfExpectedReturnForUI, true);
         return true;
     }
 
