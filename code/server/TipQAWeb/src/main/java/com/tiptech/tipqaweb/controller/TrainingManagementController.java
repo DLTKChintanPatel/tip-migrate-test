@@ -1,4 +1,4 @@
-// LINT_TAG 475065E4026BAC46AEA287C4125B238F8DC2B2ABCC08DC39E6729B5ED13C32BC
+// LINT_TAG 91049D4C81C1559C6F85B81E44CBF90D3C59D36ECD6F65D3167AD3B895BAC5E1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -28,6 +28,8 @@ import com.tiptech.tipqadatamodel.dto.TmPersonnelMasterQueryListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TmPersonnelMasterQueryListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TmPersonnelMasterSaveUpdateDTO;
 import com.tiptech.tipqadatamodel.dto.TmSkillsReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PersonnelToDeptNumRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PersonnelToDeptNumResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.EmployeeToSkillRelationHistoryResponseDTO;
 import com.tiptech.tipqaservices.dto.GetSkillTrainingGridDataResponseDTO;
@@ -155,6 +157,26 @@ public class TrainingManagementController {
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new TmClassListResponseDTO();
+            String message = StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(message);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/tm/getPersonnelIdDeptNum", method = RequestMethod.PUT)
+    public PersonnelToDeptNumResponseDTO getPersonnelIdDeptNum(@RequestBody PersonnelToDeptNumRequestDTO request) {
+        PersonnelToDeptNumResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = trainingManagementService.getDeptNumByPersonnelId(request);
+            } else if (request == null) {
+                response = new PersonnelToDeptNumResponseDTO();
+                response.setMessage("No request body received.");
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new PersonnelToDeptNumResponseDTO();
             String message = StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
             response.setMessage(message);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
