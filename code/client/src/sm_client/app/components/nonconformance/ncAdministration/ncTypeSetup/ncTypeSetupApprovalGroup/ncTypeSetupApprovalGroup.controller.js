@@ -1,4 +1,4 @@
-// LINT_TAG A2B73FEE748B13D7856D523BFFABA6AA1E711ADE0CCD5B018A1070E80514865A
+// LINT_TAG B0F11F788E14FCE2DD9D5493FAD4CFA8AF9B322F67C0479049170D9997421554
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -689,6 +689,7 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
     }
 
     enableApprovalRelationEdit(val) {
+        this.domain.setEditedNcType('enableApprovalRelation', val);
         if (val == 'T') {
             angular.element('#activateApprovalRelationCheckedModal').modal('show');
         } else if (val == 'F') {

@@ -1,4 +1,4 @@
-// LINT_TAG 975D3F963C4952103033EA3A63A1503273EEEF18F2C91F1ED9772B86E598C959
+// LINT_TAG 3D8B6F0289C4A0C46494D5DF8049A62AB590E7D80026847F9D981D18C2F92B34
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -1789,6 +1789,7 @@ class NonconformanceController extends ComponentController {
     }
 
     checkClockOn() {
+        this.doExtendChecks = true;
         runClockOn(this.userData.loginId, this.domain.externalDomain, this).then(result => {
             $log.info("checkClockOn: ", result.clockedOn);
             if (result.clockedOn) {

@@ -1,9 +1,10 @@
-// LINT_TAG 4B782B7566E6B9184F7EE17B08FD2499591E34788D65551E9C1F4632629EC168
+// LINT_TAG 80646A1F5F377E1FC53C2FD7B3DCB181D46B5EC90241F2D976A2B9DB0CF37F21
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
 import { openPersonnelIdFindForm } from '../../common/personnelIdFindForm/personnelIdFindForm.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
+import  lodash from "lodash";
 
 class LoginIdController extends ComponentController {
     constructor ( name, dataService, loginIdDomain, loginIdService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -662,7 +663,9 @@ class LoginIdController extends ComponentController {
                 let rowIndex = this.domain.loginIdGridData.indexOf( this.domain.currentSelectedLoginIdRecord );
                 if ( rowIndex > -1 ) {
                     if ( this.domain.currentSelectedLoginIdDetail.rstatus != this.domain.currentLoginIdRStatus ) {
-                        this.domain.loginIdGridData.splice( rowIndex, 1 );
+                        let deletedLoginId =  this.domain.currentSelectedLoginIdRecord.loginid;
+                        let loginIdData = this.domain.loginIdGridData.filter( loginId => loginId.loginid != deletedLoginId);
+                        this.domain.loginIdGridData = lodash.cloneDeep(loginIdData);
                     }
                 }
             }
@@ -670,8 +673,10 @@ class LoginIdController extends ComponentController {
                 let rowIndex = this.domain.currentLoginIdGridResults.indexOf( this.domain.currentSelectedLoginIdRecord );
                 if ( rowIndex > -1 ) {
                     if ( this.domain.currentSelectedLoginIdDetail.rstatus != this.domain.currentLoginIdRStatus ) {
-                        this.domain.currentLoginIdGridResults.splice( rowIndex, 1 );
-                        if (this.domain.currentLoginIdGridResults.length == rowIndex && this.domain.currentLoginIdGridResults.length > 0) {
+                        let deletedLoginId =  this.domain.currentSelectedLoginIdRecord.loginid;
+                        let loginIdData = this.domain.currentLoginIdGridResults.filter( loginId => loginId.loginid != deletedLoginId);
+                        this.domain.currentLoginIdGridResults = lodash.cloneDeep(loginIdData);
+                        if (this.domain.currentLoginIdGridResults.length <= rowIndex && this.domain.currentLoginIdGridResults.length > 0) {
                             rowIndex = 0;
                         }
                         if (rowIndex < this.domain.currentLoginIdGridResults.length) {
