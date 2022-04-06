@@ -1,4 +1,4 @@
-// LINT_TAG 7ADF9D639E7699AF38F1238C8C9EF7B17AAE93742EBFE042DF7017F82DB5F124
+// LINT_TAG 6621DEA18D88F0E0F33F9D9B4CFEB919B1EDDE4CFA19633B15FCE50357A4A74C
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -7781,28 +7781,21 @@ public class NonconformanceService {
 //            }
 //        }
 
-
         for (SerialDTO ipSerial : ipResponse.getSerialList()) {
+            //Add all ip serial numbers to serialList -- This will give us correct calculation when updating ip
+            SerialNumberSaveDTO temp = new SerialNumberSaveDTO(ipSerial.getSerialNum(),
+                    ipSerial.getMrpStatus(), ipSerial.getIpTransactSn(), ipSerial.getLotCode(),
+                    ipSerial.getHeatCode(), ipSerial.getDateCode(), ipSerial.getIpTransactPk());
+
+            //Find all matching serial numbers that exist in NC
             for (NcSerialDataDTO serial : ncSerialClsList) {
                 NcLineDataDTO lineD = nonconformanceLineDAO.getOrderedNCLineDispByLineLetter(nonconformRec.getNcsn(), serial.getNcLetter(), serial.getLineNumber(), serial.getBusinessUnit(), buList);
                 if (checkIfNcSerialMatchWithIpTransact(serial, ipSerial)) {
-                    SerialNumberSaveDTO temp = new SerialNumberSaveDTO(serial.getSn(), lineD.getMrpDisCode());
-                    temp.setLotCode(serial.getLotCode());
-                    temp.setDateCode(serial.getDateCode());
-                    temp.setHeatCode(serial.getHeatCode());
-                    temp.setQuantity(serial.getQuantity());
-                    temp.setIpTransactSn(ipSerial.getIpTransactSn());
-                    temp.setIpTransactPk(ipSerial.getIpTransactPk());
-                    serialList.add(temp);
+                    temp.setMrpStatus(lineD.getMrpDisCode());
                 }
             }
-            boolean exists = serialList.stream().anyMatch(item -> ipSerial.getSerialNum().equals(item.getSerialNum()));
-            if (!exists) {
-                SerialNumberSaveDTO temp = new SerialNumberSaveDTO(ipSerial.getSerialNum(),
-                        ipSerial.getMrpStatus(), ipSerial.getIpTransactSn(), ipSerial.getLotCode(),
-                        ipSerial.getHeatCode(), ipSerial.getDateCode(), ipSerial.getIpTransactPk());
-                serialList.add(temp);
-            }
+            // Add Serial to List
+            serialList.add(temp);
         }
 
         //update quantitys

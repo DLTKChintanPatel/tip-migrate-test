@@ -103,7 +103,7 @@ public class ViewAllocationDTO {
         i++;
         this.workOrder = (String)element[i++];
         this.cureLoginId = (String)element[i++];
-        this.dateCured = (Date)element[i++];
+        this.dateCured  = (Date)element[i++];
         this.ovenAutoclave = (String)element[i++];
         this.lotCode = (String)element[i++];
         this.container = (String)element[i++];
