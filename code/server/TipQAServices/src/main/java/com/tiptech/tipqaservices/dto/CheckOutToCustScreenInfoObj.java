@@ -1,4 +1,4 @@
-// LINT_TAG DC50635387E20FD4A740FEDE611C7B5FDE33851182797C672956F8EFCBDA0D0B
+// LINT_TAG 86A3F977A2E67F287E257EC76D9E00E0437D56918FCBBF2DEE16D75E19A780C4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -33,6 +33,7 @@ public class CheckOutToCustScreenInfoObj {
     private Date dateSent;
     @JsonSerialize(using = UTCDateSerializer.class)
     @JsonDeserialize(using = UTCDateDeserializer.class)
+    private Date dateOfExpectedReturn;
     private Date shipperAuthDate;
     private String commentsText;
     private boolean sendNotifToProgram;
@@ -67,6 +68,13 @@ public class CheckOutToCustScreenInfoObj {
 
     public void setPackingSlipMsNumDD250(String packingSlipMsNumDD250) {
         this.packingSlipMsNumDD250 = packingSlipMsNumDD250;
+    }
+    public Date getDateOfExpectedReturn() {
+        return dateOfExpectedReturn;
+    }
+
+    public void setDateOfExpectedReturn(Date dateOfExpectedReturn) {
+        this.dateOfExpectedReturn = dateOfExpectedReturn;
     }
 
     public String getPackingSlipMsNumDD1149() {
