@@ -1,4 +1,4 @@
-// LINT_TAG F680D94FDB8B51964B25101B80F4E8343FA6F5D69D8EB8271486A6560DF0DFEC
+// LINT_TAG 55492515DFB55974F222E61CA180B2EC463DD0EAA18636E4DCDF927523F293B5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1004,6 +1004,7 @@ public class InterfaceCronsService extends InterfaceERPService {
         List<String> gtStatusListForTrans = new ArrayList<>();
         gtStatusListForTrans.add("OE");
         gtStatusListForTrans.add("OS");
+		gtStatusListForTrans.add("OC");
         List<String> buList = new ArrayList<>();
         buList.add(agentInfo.getBusinessUnit());
         agentLog.addAgentLogDetails(agentInfo, logId,
