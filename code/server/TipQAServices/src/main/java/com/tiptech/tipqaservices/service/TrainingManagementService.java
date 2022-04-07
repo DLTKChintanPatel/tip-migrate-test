@@ -1,4 +1,4 @@
-// LINT_TAG 93A05EA2A56AC1CB8F3BA955C66458C04521FE4C653B67D35825B30ADDF6EE04
+// LINT_TAG 4BFBCEB97ABDD22A8C597E40A15BA265F7A5255E7CD9991F9CF96DBE53C8D0D1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1970,6 +1970,7 @@ public class TrainingManagementService {
 
         List<String> additionalCriteria = new ArrayList<>();
 
+        TmPwadmin tmPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), buList.get(0), TmPwadmin.class);
         GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
         int max = (int) setup.getMaxRecordCount();
         int maxplus = 0;
@@ -1978,6 +1979,26 @@ public class TrainingManagementService {
         }
 
         // no special handling at this time
+        int personnelAccess = (int) tmPwadmin.getPersonnelAccess();
+        StringBuilder sb;
+        switch(personnelAccess) {
+            case 0:
+                AcIds acIds = accessControlDAO.getLoginId(userInfo.getLoginId());
+                sb = new StringBuilder(128);
+                if (StringUtils.isNotEmpty(acIds.getPersonnelId())) {
+                    sb.append("AND (TM_TRAINING_CLASS.INSTRUCTOR_ID = ").append(stringToSQLString(acIds.getPersonnelId())).append(" AND TM_TRAINING_CLASS.INSTRUCTOR_ID IS NOT NULL )");
+                }
+                additionalCriteria.add(sb.toString());
+                break;
+            case 1:
+                // No action on Department Access
+                break;
+            case 2:
+                // no restrictions
+                break;
+            default:
+                break;
+        }
 
         String active = StringUtils.isNotEmpty(req.getrStatus()) ? req.getrStatus() : "A";
 
