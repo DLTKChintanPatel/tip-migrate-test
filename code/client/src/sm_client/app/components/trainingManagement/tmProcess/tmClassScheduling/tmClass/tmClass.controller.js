@@ -1,4 +1,4 @@
-// LINT_TAG E37BCAE56CD5D1A60A80F789FDEE83504B87DE64C3BA4846A95EAC733EE1627D
+// LINT_TAG 15880BBBA5EBBA0782BF3F1632EABCE0611B0645DB7B617F6220C495A82BE66B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -83,7 +83,7 @@ class TmClassController extends TmClassSchedulingController {
     }
 
     isTmClassReadOnly() {
-        return this.isScreenReadOnly() || (this.domain.tmPwadmin.personnelAccess == 0 && this.userData.personnelId != this.domain.currentSelectedRecord.instructorId && !this.domain.newRecord)
+        return this.isScreenReadOnly() || (this.domain.tmPwadmin.personnelAccess == 0 && this.userData.personnelId.toUpperCase() != this.domain.currentSelectedRecord.instructorId.toUpperCase() && !this.domain.newRecord)
         || (this.domain.tmPwadmin.personnelAccess == 1 && this.userData.deptResp != this.domain.deptNum && !this.domain.newRecord);
     }
 
