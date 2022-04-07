@@ -1,4 +1,4 @@
-// LINT_TAG 326F172E9B3E1C8607E6D6EC1D4012B3EA230A5A729B4D1F0F806C639586A6B0
+// LINT_TAG 12196FB8EB753563C75383E24D1804DFC85AE09EB1751FFE29817D33BEEBCD4C
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../components/grid/grid.controller';
@@ -26,6 +26,7 @@ class GaApprovalsController extends ComponentController {
         this.moduleInfo = this.parentVm.moduleInfo;
         this.$timeout = $timeout;
         this.messageDialogBoxService = messageDialogBoxService;
+        this.screenName = this.stateName.includes("workinstruction") ? "workInstruction" : null;
         let self = this;
 
         this.$onInit = ()=>{
@@ -214,7 +215,8 @@ class GaApprovalsController extends ComponentController {
 
     getApprovalsGridConfig ( vari ) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.gaApprovalsService.getApprovalsGridColumns(vari, this.$scope, this.$compile, this.planItem);
+        let showAssignOrder = this.screenName == "workInstruction" ? true : false;
+        gridConfig.columns = this.gaApprovalsService.getApprovalsGridColumns(vari, this.$scope, this.$compile, this.planItem, showAssignOrder);
         gridConfig.columnAutoWidth = true;
         gridConfig.height = 300;
         gridConfig.paging = {
@@ -288,6 +290,7 @@ class GaApprovalsController extends ComponentController {
                 "businessUnit":          this.businessUnit,
                 "itemValue":             this.itemValue,
                 "gPlanningApprovalType": this.planApprovalType,
+                "screenName":            this.screenName
             };
             this.dateCompleted = null;
             this.whoCompleted = null;
@@ -383,7 +386,8 @@ class GaApprovalsController extends ComponentController {
             "planRevision":       this.planRevision,
             "businessUnit":       this.businessUnit,
             "planApprovalStatus": "NULL",
-            "approvalList":       [ newApproval ]
+            "approvalList":       [ newApproval ],
+            "screenName":         this.screenName
         };
         angular.element('#findAssigneeModel').modal('hide');
         this.gaApprovalsService.createUpdatePlanApprovals(params).then(data => {
@@ -529,7 +533,8 @@ class GaApprovalsController extends ComponentController {
             "planApprovalStatus": status,
             "businessUnit":       this.businessUnit,
             "approvalList":       [ this.selectedRowData ],
-            "workOrder":          this.planItem === "WORK ORDER" ? this.parentObject.workOrder : null
+            "workOrder":          this.planItem === "WORK ORDER" ? this.parentObject.workOrder : null,
+            "screenName":         this.screenName
         };
         this.gaApprovalsService.createUpdatePlanApprovals(params)
             .then(data => {

@@ -1,4 +1,4 @@
-// LINT_TAG D62910095F2101756E82D1F84526E7F494CD03697565EC1C4E4ECB78EFFE9D93
+// LINT_TAG 94BED202A5633467F6CC1C54175D549F72408628BB88B2967E86C3528524522D
 'use strict';
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
@@ -11,6 +11,7 @@ import {
     updatePivotGridConfig
 } from '../../grid/grid.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
+import lodash from 'lodash';
 
 class PurchasingDetailController extends SupplierManagementController {
     constructor(purchasingDetailService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -65,10 +66,10 @@ class PurchasingDetailController extends SupplierManagementController {
             this.warningMessage = "You are not authorized to access Purchasing Detail";
             this.$state.go('error', { "data": this.warningMessage });
         } else {
-            if (this.userData.menuAccessMap.RIfrmRiPoLineItem2.accessType == "E") {
-                this.pdService.userCanEdit = true;
+            if (this.pdService.origPoLine && this.pdService.origPoLine.businessUnit !== this.userData.businessUnit) {
+                this.setUserCanEditWithCBUMenuAccess(this.pdService.origPoLine);
             } else {
-                this.pdService.userCanEdit = false;
+                this.pdService.userCanEdit = this.userData.menuAccessMap.RIfrmRiPoLineItem2.accessType == "E";
             }
             if (this.userData.menuAccessMap.RIfrmRiPoLineItem2) {
                 $log.info("RIfrmRiPoLineItem2: " + this.userData.menuAccessMap.RIfrmRiPoLineItem2.accessType);
@@ -160,8 +161,7 @@ class PurchasingDetailController extends SupplierManagementController {
         this.pdService.purchaseData.releaseNumber = rowData.releaseNumber;
         this.pdService.purchaseData.poLine = rowData.poLine;
         this.pdService.purchaseData.businessUnit = rowData.businessUnit;
-
-        this.pdService.getPurchaseLineData(rowData);
+        this.getPurchaseLineData(rowData);
     }
 
     needToSaveOrCancel() {
@@ -400,7 +400,7 @@ class PurchasingDetailController extends SupplierManagementController {
             this.pdService.purchaseData.poLine = rowData.poLine;
             //this.pdService.purchaseData.shipmentNumber = rowData.shipmentNumber;
             this.pdService.purchaseData.businessUnit = rowData.businessUnit;
-            this.pdService.getPurchaseLineData(rowData);
+            this.getPurchaseLineData(rowData);
             this.pdService.origPoLine = angular.copy(rowData);
             this.pdService.currentPOLine = rowData;
             if (this.$state.current.name.indexOf('gridview') != -1) {
@@ -668,6 +668,41 @@ class PurchasingDetailController extends SupplierManagementController {
                     }
                 });
         }
+    }
+
+    getPurchaseLineData(rowData) {
+        this.pdService.getPurchaseLineData(rowData).then(() => {
+            if (rowData.businessUnit != this.userData.businessUnit) {
+                this.getMenuItemAccessMap(rowData).then(() => {
+                    this.setUserCanEditWithCBUMenuAccess(rowData);
+                    this.pdService.scope.$broadcast('PO_RECORD_CHANGED');
+                });
+            } else {
+                this.pdService.userCanEdit = this.userData.menuAccessMap.RIfrmRiPoLineItem2.accessType == "E";
+                this.pdService.scope.$broadcast('PO_RECORD_CHANGED');
+            }
+        });
+    }
+
+    getMenuItemAccessMap(rowData) {
+        if (this.domain.businessUnitToMenuItemAcessMap[rowData.businessUnit]) {
+            return Promise.resolve();          
+        } else {
+            let params = {
+                "loginId":      this.userData.loginId,
+                "businessUnit": rowData.businessUnit
+            };
+            return this.pdService.getMenuItemAccessMap(params).then(data => {
+                this.domain.businessUnitToMenuItemAcessMap[rowData.businessUnit] = data.menuAccessMap;
+                this.setUserCanEditWithCBUMenuAccess(rowData);
+                this.pdService.scope.$broadcast('PO_RECORD_CHANGED');
+            });
+        }
+    }
+
+    setUserCanEditWithCBUMenuAccess(rowData) {
+        let menuAccessMap = this.domain.businessUnitToMenuItemAcessMap[rowData.businessUnit];
+        this.pdService.userCanEdit = this.userData.menuAccessMap.RIfrmRiPoLineItem2.accessType == "E" && lodash.get(menuAccessMap, "RIfrmRiPoLineItem2.accessType", "N") == "E";
     }
 }
 

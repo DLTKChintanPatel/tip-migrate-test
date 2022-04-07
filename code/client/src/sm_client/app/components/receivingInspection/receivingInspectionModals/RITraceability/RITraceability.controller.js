@@ -1,4 +1,4 @@
-// LINT_TAG 551CB2E7BB4D9D89A864D4C0DC6359DE1288C8E45AE8C829059602C277BD98D
+// LINT_TAG 4B3B07E91F47E686F3D3DACEFD68F4C2A328F0BAF1B60982E2C671DC63EFF474
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -101,31 +101,33 @@ class RITraceabilityController extends ReceivingInspectionController {
                 this.timeout(function () {
                     let dataGrid = getGridInstance(self.RTraceabilityGridContainer);
 
-                    dataGrid.beginUpdate();
+                    if (dataGrid) {
+                        dataGrid.beginUpdate();
 
-                    if (self.isSerialized()) {
-                        dataGrid.columnOption("beginningSn", "visible", true);
-                        // dataGrid.columnOption("manufacturer", "visible", false);
-                        // dataGrid.columnOption("manufacturerDesc", "visible", false);
-                        // dataGrid.columnOption("systemLot", "visible", false);
-                        // dataGrid.columnOption("traceCode", "visible", false);
-                    } else {
-                        dataGrid.columnOption("beginningSn", "visible", false);
-                        // dataGrid.columnOption("manufacturer", "visible", true);
-                        // dataGrid.columnOption("manufacturerDesc", "visible", true);
-                        // dataGrid.columnOption("systemLot", "visible", true);
-                        // dataGrid.columnOption("traceCode", "visible", true);
+                        if (self.isSerialized()) {
+                            dataGrid.columnOption("beginningSn", "visible", true);
+                            // dataGrid.columnOption("manufacturer", "visible", false);
+                            // dataGrid.columnOption("manufacturerDesc", "visible", false);
+                            // dataGrid.columnOption("systemLot", "visible", false);
+                            // dataGrid.columnOption("traceCode", "visible", false);
+                        } else {
+                            dataGrid.columnOption("beginningSn", "visible", false);
+                            // dataGrid.columnOption("manufacturer", "visible", true);
+                            // dataGrid.columnOption("manufacturerDesc", "visible", true);
+                            // dataGrid.columnOption("systemLot", "visible", true);
+                            // dataGrid.columnOption("traceCode", "visible", true);
+                        }
+                        dataGrid.columnOption("dateCode", "allowEditing", !self.hostDate);
+                        dataGrid.columnOption("heatCode", "allowEditing", !self.hostHeat);
+                        dataGrid.columnOption("inventoryItemNumber", "allowEditing", !self.hostInventoryItemNumber);
+                        dataGrid.columnOption("lotCode", "allowEditing", !self.hostLot);
+                        dataGrid.columnOption("traceCode", "allowEditing", !self.hostTrace);
+                        dataGrid.columnOption("systemLot", "allowEditing", !self.hostSystem);
+                        dataGrid.columnOption("shelfLifeExpire", "allowEditing", self.domain.riSetup.editExpirDate == 'T' ? true : false);
+
+                        dataGrid.endUpdate();
+                        dataGrid.refresh();
                     }
-                    dataGrid.columnOption("dateCode", "allowEditing", !self.hostDate);
-                    dataGrid.columnOption("heatCode", "allowEditing", !self.hostHeat);
-                    dataGrid.columnOption("inventoryItemNumber", "allowEditing", !self.hostInventoryItemNumber);
-                    dataGrid.columnOption("lotCode", "allowEditing", !self.hostLot);
-                    dataGrid.columnOption("traceCode", "allowEditing", !self.hostTrace);
-                    dataGrid.columnOption("systemLot", "allowEditing", !self.hostSystem);
-                    dataGrid.columnOption("shelfLifeExpire", "allowEditing", self.domain.riSetup.editExpirDate == 'T' ? true : false);
-
-                    dataGrid.endUpdate();
-                    dataGrid.refresh();
 
                     self.clearTraceableFields();
                 }, 0);

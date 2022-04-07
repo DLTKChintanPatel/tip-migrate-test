@@ -22,7 +22,7 @@
         <button class="btn" ng-disabled="!vm.pdService.anyPurchaseOrders || !vm.allowPrev()" title="Previous" ng-click="vm.movePrev()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
         <button class="btn" ng-disabled="!vm.pdService.anyPurchaseOrders || !vm.allowNext()" title="Next" ng-click="vm.moveNext()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
         <button class="btn" ng-disabled="!vm.pdService.anyPurchaseOrders || !vm.allowNext()" title="Last" ng-click="vm.moveToLast()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>  
-        <button class="btn" ng-disabled="!vm.pdService.canDelete || vm.pdService.canSave" ng-show="vm.pdService.currentlyActive" title="Delete" ng-click="vm.openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+        <button class="btn" ng-disabled="!vm.pdService.canDelete || vm.pdService.canSave || !vm.pdService.userCanEdit" ng-show="vm.pdService.currentlyActive" title="Delete" ng-click="vm.openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
         <button class="btn" ng-disabled="!vm.pdService.canSave" title="Save" ng-click="vm.savePO()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
         <button class="btn" ng-disabled="!vm.pdService.canSave" title="Save" ng-mousedown="vm.cancelPO()"><i class="glyphicon glyphicon-remove noMargin"></i></button>   </button>  
         <button class="btn" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" ng-disabled="!vm.pdService.currentPOLine" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-click="vm.displayAuditTrail()"><i class="fa fa-history"></i></button>
