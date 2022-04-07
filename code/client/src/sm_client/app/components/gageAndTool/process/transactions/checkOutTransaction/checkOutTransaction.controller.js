@@ -1,4 +1,4 @@
-// LINT_TAG 574805EC6C8D9B846337D23C59ECE95FE658E5D733C85BCCF102366D12B591B9
+// LINT_TAG 20952675E432E54C1891B1D5F66E13819ECD74F57AABD87C68B5966915E8B71C
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -850,8 +850,7 @@ class CheckOutTransactionController extends ComponentController {
             this.showWarningMessage(this.vari[0].WARRING_PLEASE_ENTER_CUSTOMER);
             return false;
         } else if (this.domain.gtSetup.allowNullDateOfReturn === "F" && !this.domain.outToCustomerInfo.dateOfExpectedReturnForUI) {
-            //this.showWarningMessage(this.vari[0].WARRING_PLEASE_ENTER_DATE_OF_EXPECTED_RETURN);
-            this.showWarningMessage(this.vari[0].PLEASE_ENTER_DATE_OF_EXPECTED_RETURN).then(()=>{
+            this.showWarningMessage(this.getVariMessage("PLEASE_ENTER_DATE_OF_EXPECTED_RETURN")).then(()=>{
                 this.doFocus("dateOfExpectedReturnForUI");
             });
             return false;
