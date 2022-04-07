@@ -1,4 +1,4 @@
-// LINT_TAG 163357F860D7CBBE673A6781F9DA28A7731096EDE4CDEE144B281A47C10276E9
+// LINT_TAG EEDACD804F264FE52F1D5B51B46CDFE0AA48BBE3E74377034E4E0C7CAB26C45F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1212,40 +1212,6 @@ public class TrainingManagementService {
 
         return response;
     }
-    
-    public List<String> getCriteriaWithPersonnelAccess(String businessUnit, BaseDTO response) throws Exception {
-        List<String> additionalCriteria = new ArrayList<>();
-        TmPwadmin tmPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), businessUnit, TmPwadmin.class);
-        int personnelAccess = (int) tmPwadmin.getPersonnelAccess();
-        StringBuilder sb;
-        switch(personnelAccess) {
-            case 0:
-                AcIds acIds = accessControlDAO.getLoginId(userInfo.getLoginId());
-                sb = new StringBuilder(128);
-                sb.append("AND ((TM_PERSONNEL.LOGINID = ").append(stringToSQLString(acIds.getLoginid())).append(" AND TM_PERSONNEL.LOGINID IS NOT NULL) ");
-                if (StringUtils.isNotEmpty(acIds.getPersonnelId())) {
-                    sb.append("OR (TM_PERSONNEL.PERSONNEL_ID = ").append(stringToSQLString(acIds.getPersonnelId())).append(" AND TM_PERSONNEL.PERSONNEL_ID IS NOT NULL )");
-                }
-                sb.append(")");
-                additionalCriteria.add(sb.toString());
-                break;
-            case 1:
-                AcIdsBum acIdsBum = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(userInfo.getLoginId(), businessUnit);
-                if(acIdsBum == null || StringUtils.isEmpty(acIdsBum.getDeptNum())) {
-                    response.setMessage("Department required but you do not have a department assigned.");
-                }
-                sb = new StringBuilder(128);
-                sb.append("AND (TM_PERSONNEL_BUM.DEPT_NUM = ").append(stringToSQLString(acIdsBum.getDeptNum())).append(" AND TM_PERSONNEL_BUM.DEPT_NUM IS NOT NULL )");
-                additionalCriteria.add(sb.toString());
-                break;
-            case 2:
-                // no restrictions
-                break;
-            default:
-                break;
-        }
-        return additionalCriteria;
-    }
 
     public PersonnelToSkillRelationQueryResponseDTO getPersonnelToSkillRaltionQueryResult(PersonnelToSkillRelationQueryRequestDTO req){
         PersonnelToSkillRelationQueryResponseDTO result =  tmPersonnelDAO.getPersonnelToSkillRelQueryResult(req.getBusinessUnit(), req.getLoginId(), req.getPersonnelId(), req.getFirstName(), req.getLastName(), req.getDepartmentNumber(), req.getSupervisor(), req.getSkillLevel(), req.getDateSkillObtained(), req.getDateSkillExpires(), req.getSkillRequired(), req.getDesignatorAchieved(), req.getDocumentAchieved(), req.getAppliesToAm(), req.getAppliesToNc(), req.getAppliesToCa(), req.getAppliesToRi(), req.getAppliesToGt(), req.getAppliesToSn(), req.getAppliesToIp(), req.getAppliesToTm(), req.getrStatus());
@@ -2156,5 +2122,40 @@ public class TrainingManagementService {
             }
         }
         return response;
+    }
+
+    public List<String> getCriteriaWithPersonnelAccess(String businessUnit, BaseDTO response) throws Exception {
+        List<String> additionalCriteria = new ArrayList<>();
+        TmPwadmin tmPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), businessUnit, TmPwadmin.class);
+        int personnelAccess = (int) tmPwadmin.getPersonnelAccess();
+        StringBuilder sb;
+        switch(personnelAccess) {
+            case 0:
+                AcIds acIds = accessControlDAO.getLoginId(userInfo.getLoginId());
+                sb = new StringBuilder(128);
+                sb.append("AND ((TM_PERSONNEL.LOGINID = ").append(stringToSQLString(acIds.getLoginid())).append(" AND TM_PERSONNEL.LOGINID IS NOT NULL) ");
+                if (StringUtils.isNotEmpty(acIds.getPersonnelId())) {
+                    sb.append("OR (TM_PERSONNEL.PERSONNEL_ID = ").append(stringToSQLString(acIds.getPersonnelId())).append(" AND TM_PERSONNEL.PERSONNEL_ID IS NOT NULL )");
+                }
+                sb.append(")");
+                additionalCriteria.add(sb.toString());
+                break;
+            case 1:
+                AcIdsBum acIdsBum = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(userInfo.getLoginId(), businessUnit);
+                if(acIdsBum == null || StringUtils.isEmpty(acIdsBum.getDeptNum())) {
+                    response.setMessage("Department required but you do not have a department assigned.");
+                    return additionalCriteria;
+                }
+                sb = new StringBuilder(128);
+                sb.append("AND (TM_PERSONNEL_BUM.DEPT_NUM = ").append(stringToSQLString(acIdsBum.getDeptNum())).append(" AND TM_PERSONNEL_BUM.DEPT_NUM IS NOT NULL )");
+                additionalCriteria.add(sb.toString());
+                break;
+            case 2:
+                // no restrictions
+                break;
+            default:
+                break;
+        }
+        return additionalCriteria;
     }
 }
