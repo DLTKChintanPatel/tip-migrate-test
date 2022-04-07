@@ -1,4 +1,4 @@
-// LINT_TAG 784A2140E734A90ED15E22239960D68B8A8A269EDB9B97EAF03E1975D2A9565E
+// LINT_TAG F698813138568AC067F94D814ADA16229D2A0A88277C495EA69C3DEF57776A07
 'use strict';
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
@@ -45,6 +45,8 @@ class PoLineController extends PurchasingDetailController {
 
         $scope.$on('PO_RECORD_CHANGED', (event, arg) => {
             this.timeout(() => {
+                this.poLineService.activeNew = this.poLineService.userCanEdit;
+                this.canEditAndIsActivePO = this.poLineService.userCanEdit && this.poLineService.activeStatusToggle;
                 this.initAttachmentBars();
                 this.selectedClauseNote.descriptionText = "";
                 this.assignUILayoutDataSources(this.purchaseOrderLineNotes);
