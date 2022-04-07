@@ -1,4 +1,4 @@
-// LINT_TAG 2D8D537AA4060C4BEB94A7BC45444B487DAFEE1992056F4FDDCE2756C967BD39
+// LINT_TAG 8B56CD2C06446C6A7767935968FD67173628900048B4489910D4D75482A0DDCC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -45,6 +45,7 @@ import com.tiptech.tipqadatamodel.dto.SFEUpdateOperationNotesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWitnessTransSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveClockOffRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveDataClockOnClockOffRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SerialNumberByStepRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SfeProductIdentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransHistReponseDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransactionsRequestDTO;
@@ -239,10 +240,10 @@ public class ShopFloorController {
 
     @RequestMapping(value = "sf/getAssignedSerialNumbersForWO", method = RequestMethod.PUT)
     public @ResponseBody
-    AssignedSerialNumberForWorkOrderResponseDTO getAssignedSerialNumbersForWorkOrder(@RequestBody WorkOrderRequestDTO req) {
+    AssignedSerialNumberForWorkOrderResponseDTO getAssignedSerialNumbersForWorkOrder(@RequestBody SerialNumberByStepRequestDTO req) {
         AssignedSerialNumberForWorkOrderResponseDTO response = null;
         try {
-            response = shopFloorService.getAssignedSerialNumberForWO(req);
+            response = shopFloorService.getAssignedSerialNumberForWOByStep(req);
         } catch (Exception e) {
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);

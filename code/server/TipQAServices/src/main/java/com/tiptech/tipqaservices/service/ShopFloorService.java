@@ -1,4 +1,4 @@
-// LINT_TAG 7BC14925AE9F9CC61CE2B6C1713D25F903E4CE090E2720012BEE6DEB84CBAB59
+// LINT_TAG F459F78478D92BCF81EB504AA54B7098718C5370505D11264E7FEDC4A2B1649E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -754,9 +754,9 @@ public class ShopFloorService {
                     for(SfeBatchRecords stepBatch : batchesCreatedForStep) {
                         totalAssignedQty += stepBatch.getQuantity();
                     }
-                    availableQty = operationData.getWorkOrderQty().subtract(new BigDecimal(totalAssignedQty));
+                    availableQty = new BigDecimal(operationData.getStepQty()).subtract(new BigDecimal(totalAssignedQty));
                 } else {
-                    availableQty = operationData.getWorkOrderQty();
+                    availableQty =  new BigDecimal(operationData.getStepQty());
                 }
                 operationData.setAvailableQuantity(availableQty);
                 List<SfeWorkOrderGroups> groupInfo = shopFloorDAO.getWorkOrderGroupBySnsnAndBu(operationData.getMinStepSn(), operationData.getBusinessUnit());
@@ -6617,11 +6617,11 @@ public class ShopFloorService {
                                 }
                                 Collections.sort(batchNumbers);
                                 batchDto.setLastCreatedBatchNumber(batchNumbers.get(batchNumbers.size() - 1));
-                                BigDecimal availableQty = workOrderData.getOrderQty().subtract(new BigDecimal(totalAssignedQty));
+                                BigDecimal availableQty = new BigDecimal(operationStep.getStepQty()).subtract(new BigDecimal(totalAssignedQty));
                                 batchDto.setAvailableQtyForStep(availableQty.longValue());
                                 batchDto.setConsumedSerialPks(consumedSerialPks);
                             } else {
-                                batchDto.setAvailableQtyForStep(batchDto.getWorkOrderQty().longValue());
+                                batchDto.setAvailableQtyForStep(operationStep.getStepQty());
                                 batchDto.setLastCreatedBatchNumber("000");
                             }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 1DE9D2193A9C1D5E2032E3611D3C32D6665B133FCD1EA73BD95260D0663FEEFA
+// LINT_TAG E4C96601006FC6D292A701C343E49AC08B036AD64D7E0C803DE73DD2ACF2EE6A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -113,6 +113,7 @@ public class WorkOrderOperationsResponseDTO {
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date roomTemperatureExpirationDate;
     private Long imMaterialAllocationPk;
+    private Long stepQty;
 
     public WorkOrderOperationsResponseDTO () {
 
@@ -181,6 +182,7 @@ public class WorkOrderOperationsResponseDTO {
         this.changeEventNum = ( element[59] != null ) ? ( (BigDecimal) element[59] ).longValue() : 0;
         this.GOperationHistPk = ( element[60] == null ) ? null : ((BigDecimal) element[60]).longValue();
         this.operator = (String) element[61];
+        this.stepQty = ( element[62] == null ) ? null : ((BigDecimal) element[62]).longValue();
     }
 
     public long getGWorkOrderOperStepsPk () {
@@ -798,5 +800,13 @@ public class WorkOrderOperationsResponseDTO {
 
     public void setGWorkOrderPk(Long GWorkOrderPk) {
         this.GWorkOrderPk = GWorkOrderPk;
+    }
+
+    public Long getStepQty() {
+        return stepQty;
+    }
+
+    public void setStepQty(Long stepQty) {
+        this.stepQty = stepQty;
     }
 }

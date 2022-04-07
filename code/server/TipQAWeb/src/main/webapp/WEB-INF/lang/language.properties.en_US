@@ -11400,3 +11400,4 @@ THE_DOCUMENT_HAS_TASKS_INCOMPLETE=The Document cannot be processed from a Status
 SLD_WD_CHILDNUM=WD - NC Child Number
 ENABLE_ADDITIONAL_NC_TYPE_TO_APPROVAL=Enable Additional NC Type To Approval Relations
 STEP_QTY=Step Qty
+STEP_QUANTITY=Step Quantity

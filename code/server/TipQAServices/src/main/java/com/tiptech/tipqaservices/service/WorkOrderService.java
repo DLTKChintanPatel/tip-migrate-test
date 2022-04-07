@@ -1,4 +1,4 @@
-// LINT_TAG 66D57529070C64218A2F00657FA65FFD6D95B43487558E76064F9755CF05505C
+// LINT_TAG F101AEA5460BF25637B656159AB23950FCDA0BBCFD0CB1ECFE20B4BD2ED10D44
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -634,7 +634,8 @@ public class WorkOrderService {
             }
         }
         
-        List<String> gSerialUnassigned = gSerialAssignDAO.getGSerialUnassigned(request.getWorkOrder(), request.getBusinessUnit(), request.getOperation(), request.getStepOrder(), request.getSubStepOrder(), request.getControlMfg());
+        List<String> gSerialUnassigned = gSerialAssignDAO.getGSerialUnassigned(request.getWorkOrder(), request.getBusinessUnit(),
+                request.getOperation(), request.getStepOrder(), request.getSubStepOrder(), request.getControlMfg(), request.getMinStepSn());
 
         boolean serializedWorkOrder = (!gSerialAssignList.isEmpty() || !gSerialUnassigned.isEmpty());
 
