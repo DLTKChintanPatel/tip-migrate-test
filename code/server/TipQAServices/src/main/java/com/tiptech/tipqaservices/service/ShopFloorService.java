@@ -1,4 +1,4 @@
-// LINT_TAG 6FC2DF6693AFD46CA486BF98A611D55165364DF94F10A67F4F84B7D12DBF8E07
+// LINT_TAG 7BC14925AE9F9CC61CE2B6C1713D25F903E4CE090E2720012BEE6DEB84CBAB59
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -178,6 +178,7 @@ import com.tiptech.tipqadatamodel.dto.SFEWitnessTransSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.SaveClockOffRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveDataClockOnClockOffRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SerialNumberByStepRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SfeBatchRecordsDTO;
 import com.tiptech.tipqadatamodel.dto.SfeClockApiDTO;
 import com.tiptech.tipqadatamodel.dto.SfeClockSubDTO;
@@ -2451,10 +2452,19 @@ public class ShopFloorService {
         return response;
     }
 
+    public AssignedSerialNumberForWorkOrderResponseDTO getAssignedSerialNumberForWOByStep ( SerialNumberByStepRequestDTO request ) throws Exception {
+        return getAssignedSerialNumberForWOByStepOrWo(request);
+    }
+
     public AssignedSerialNumberForWorkOrderResponseDTO getAssignedSerialNumberForWO ( WorkOrderRequestDTO request ) throws Exception {
+        return getAssignedSerialNumberForWOByStepOrWo(new SerialNumberByStepRequestDTO(request.getWorkOrder(), null,
+                request.getBusinessUnit()));
+    }
+
+    public AssignedSerialNumberForWorkOrderResponseDTO getAssignedSerialNumberForWOByStepOrWo (SerialNumberByStepRequestDTO request) throws Exception {
         AssignedSerialNumberForWorkOrderResponseDTO response;
         List<String> buList = businessUnitService.getBusinessUnitList( request.getBusinessUnit() );
-        response = gSerialAssignDAO.getActuallyAssignedSerialNumberForWO( buList, request.getBusinessUnit(), request.getWorkOrder() );
+        response = gSerialAssignDAO.getActuallyAssignedSerialNumberForWO( buList, request.getBusinessUnit(), request.getWorkOrder(), request.getMinStepSn());
         List<AssignedSerialNumberForWorkOrderDTO> assignedSerialNumberList = response.getAssignedSerialNumberList();
         if(!assignedSerialNumberList.isEmpty()) {
             String partNumber = assignedSerialNumberList.get(0).getPartNumber();

@@ -1,4 +1,4 @@
-// LINT_TAG D88D0D8CC89737811B370A3283046A1E2A9B2E67B3C897E2BEBE1403C6A83501
+// LINT_TAG F644E2D36C3F95AA06DC6CA12FA4A15D298C182816511815836C0AFC46A9D66A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,6 +20,7 @@ public class GetGSerialAssignRecordsRequestDTO {
     private String startingSerial;
     private String endingSerial;
     private String partNumber;
+    private Long minStepSn;
 
     public String getOperation() {
         return operation;
@@ -91,5 +92,13 @@ public class GetGSerialAssignRecordsRequestDTO {
 
     public void setPartNumber(String partNumber) {
         this.partNumber = partNumber;
+    }
+
+    public Long getMinStepSn() {
+        return minStepSn;
+    }
+
+    public void setMinStepSn(Long minStepSn) {
+        this.minStepSn = minStepSn;
     }
 }

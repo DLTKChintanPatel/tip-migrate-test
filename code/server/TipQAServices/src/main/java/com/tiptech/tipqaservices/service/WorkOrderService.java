@@ -1,4 +1,4 @@
-// LINT_TAG 238C5C54B08D342BCB3763172C1CAB2380936112418D2B12E51A663B979C8EA4
+// LINT_TAG 66D57529070C64218A2F00657FA65FFD6D95B43487558E76064F9755CF05505C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -614,7 +614,12 @@ public class WorkOrderService {
     public GetGSerialAssignRecordsResponseDTO getGSerialAssignRecords(GetGSerialAssignRecordsRequestDTO request) throws Exception {
         Session session = sessionFactory.getCurrentSession();
         GetGSerialAssignRecordsResponseDTO response = new GetGSerialAssignRecordsResponseDTO();
-        List<GSerialAssign> gSerialAssignList = gSerialAssignDAO.getGSerialAssignRecords(session, request.getWorkOrder(), request.getBusinessUnit());
+        List<GSerialAssign> gSerialAssignList;
+        if (!isNull(request.getMinStepSn())) {
+            gSerialAssignList = gSerialAssignDAO.getSerialNumbersByStep(session, request.getMinStepSn(), request.getBusinessUnit());
+        } else {
+            gSerialAssignList = gSerialAssignDAO.getGSerialAssignRecords(session, request.getWorkOrder(), request.getBusinessUnit());
+        }
         if(!gSerialAssignList.isEmpty()) {
             String partNumber = gSerialAssignList.get(0).getPartNumber();
             List<String> assignedSerials = gSerialAssignList.stream().map(GSerialAssign::getSerialnum).collect(Collectors.toList());
