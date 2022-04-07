@@ -1,4 +1,4 @@
-// LINT_TAG 15880BBBA5EBBA0782BF3F1632EABCE0611B0645DB7B617F6220C495A82BE66B
+// LINT_TAG 5C420C2DD397D7D26580857DFB99815BE01F5870E1ED300BFF4F2A3870BA2752
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -83,8 +83,21 @@ class TmClassController extends TmClassSchedulingController {
     }
 
     isTmClassReadOnly() {
-        return this.isScreenReadOnly() || (this.domain.tmPwadmin.personnelAccess == 0 && this.userData.personnelId.toUpperCase() != this.domain.currentSelectedRecord.instructorId.toUpperCase() && !this.domain.newRecord)
-        || (this.domain.tmPwadmin.personnelAccess == 1 && this.userData.deptResp != this.domain.deptNum && !this.domain.newRecord);
+        let readOnly = false;
+        if (this.isScreenReadOnly()) {
+            readOnly = true;
+        } else if (this.domain.personnelAccess == 0 && !this.domain.newRecord) {
+            if (this.isNullOrEmpty(this.userData.personnelId) || this.isNullOrEmpty(this.domain.currentSelectedRecord.instructorId)) {
+                readOnly = true;
+            } else if (this.userData.personnelId.toUpperCase() != this.domain.currentSelectedRecord.instructorId.toUpperCase()) {
+                readOnly = true;
+            }
+        } else if (this.domain.tmPwadmin.personnelAccess == 1 && !this.domain.newRecord) {
+            if (this.userData.deptResp != this.domain.deptNum) {
+                readOnly = true;
+            }
+        }
+        return readOnly;
     }
 
     initializeAttachmentSetting() {
