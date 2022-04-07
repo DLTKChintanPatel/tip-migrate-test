@@ -1,4 +1,4 @@
-// LINT_TAG B7648444F3F617F31C7C79C7A4081E84EE3F132155B8088A80E65C96E484B40F
+// LINT_TAG E009E5A3DAF7B4F031C6431F67332637C9561073BE70FD29E0D101C282C40A1C
 'use strict';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller';
 import GridController from './../../../../grid/grid.controller';
@@ -71,6 +71,9 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
                 "validDl":        "F",
                 "devPlanCreated": "F",
             };
+            if (self.domain.tmPwadmin.personnelAccess == 1 && !self.isNullOrEmpty(self.userData.deptResp)) {
+                self.domain.currentRecord.deptNum = self.userData.deptResp;
+            }
             self.tmBusinessUnitListData = [];
             self.domain.currentSelectedRecord = self.domain.currentRecord;
             self.domain.recordEdited = true;

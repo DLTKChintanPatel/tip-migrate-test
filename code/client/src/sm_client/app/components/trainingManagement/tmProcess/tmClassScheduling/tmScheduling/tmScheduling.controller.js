@@ -1,4 +1,4 @@
-// LINT_TAG 5F8545E6D5897349D5B2F2F5431D170B039BECB77E5D44B16EB85826A3B3779D
+// LINT_TAG 4B38F57BEE28B683C5D8063649DBEFB05BC800A6B44E9067D26B0EEBC2C5CB46
 'use strict';
 import $log from 'hlog';
 import { openExpiredSkillSearchForm } from '../../../../common/expiredSkillSearchForm/expiredSkillSearchForm.controller';
@@ -233,7 +233,9 @@ class TmSchedulingController extends TmClassSchedulingController {
                 }
                 if (self.gridcanedit == true) {
                     self.disableDeleteButton = false;
-                    e.component.columnOption("personnelId", "allowEditing", this.newRelation);
+                    if (this.domain.tmPwadmin.personnelAccess != 1) {
+                        e.component.columnOption("personnelId", "allowEditing", this.newRelation);
+                    }
                     e.component.columnOption("scheduled", "allowEditing", true);
                     e.component.columnOption("confirmed", "allowEditing", true);
                     e.component.columnOption("attendance", "allowEditing", true);
@@ -539,10 +541,11 @@ class TmSchedulingController extends TmClassSchedulingController {
     getLocationCodeBinLocationGridColumns(lang, readOnlyScaFields) {
         let columns = [
             {
-                "alignment": 'center',
-                "dataField": 'personnelId',
-                "dataType":  'string',
-                "caption":   lang.PERSONNEL_ID
+                "alignment":    'center',
+                "dataField":    'personnelId',
+                "dataType":     'string',
+                "caption":      lang.PERSONNEL_ID,
+                "allowEditing": this.domain.tmPwadmin.personnelAccess != 1
             },
             {
                 "allowEditing": false,
