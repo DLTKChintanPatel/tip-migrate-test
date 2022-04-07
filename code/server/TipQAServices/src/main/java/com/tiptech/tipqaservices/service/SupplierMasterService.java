@@ -176,6 +176,7 @@ import com.tiptech.tipqaservices.dto.SupplierStatusListResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierStatusUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidateGVendorsResponseDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
+import com.tiptech.tipqaservices.util.NextDateInRange;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JRException;
@@ -355,6 +356,9 @@ public class SupplierMasterService {
     private InterfaceService interfaceService;
     @Autowired
     private SecurityDAO securityDAO;
+
+    @Autowired
+    private NextDateInRange nextDateInRange;
 
     private void enterpriseId(StringBuilder sql, QuerySpecificDTO curr, Map<String, List> variables, int varArg) {
         List<String> columns = new ArrayList<>();
@@ -2174,7 +2178,7 @@ public class SupplierMasterService {
                 }
                 int notify = ires != null ? ires : 0;
 
-                Date warnDate = dateUtils.addDay( baseDate, notify );
+                Date warnDate = nextDateInRange.calculateNextDate( baseDate, notify, document.getBusinessUnit() );
                 if ( warnDate.before( now ) ) {
                     warnDate = now;
                 }
