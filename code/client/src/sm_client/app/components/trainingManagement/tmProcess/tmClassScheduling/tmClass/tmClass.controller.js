@@ -1,4 +1,4 @@
-// LINT_TAG 7F86FDE0C2ADB4197F81792667F2741A4C9D9658942A2255DEE998647725DE35
+// LINT_TAG E37BCAE56CD5D1A60A80F789FDEE83504B87DE64C3BA4846A95EAC733EE1627D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -83,8 +83,8 @@ class TmClassController extends TmClassSchedulingController {
     }
 
     isTmClassReadOnly() {
-        return this.isScreenReadOnly() || (this.domain.tmPwadmin.personnelAccess == 0 && this.userData.personnelId != this.domain.currentSelectedRecord.instructorId)
-        || (this.domain.tmPwadmin.personnelAccess == 1 && this.userData.deptResp != this.domain.deptNum);
+        return this.isScreenReadOnly() || (this.domain.tmPwadmin.personnelAccess == 0 && this.userData.personnelId != this.domain.currentSelectedRecord.instructorId && !this.domain.newRecord)
+        || (this.domain.tmPwadmin.personnelAccess == 1 && this.userData.deptResp != this.domain.deptNum && !this.domain.newRecord);
     }
 
     initializeAttachmentSetting() {
