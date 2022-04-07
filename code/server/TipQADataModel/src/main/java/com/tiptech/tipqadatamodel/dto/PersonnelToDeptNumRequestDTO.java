@@ -1,7 +1,7 @@
-// LINT_TAG 61010D520B0B40ABA8DFA5F65F81370E9946ED4AB01C00F112570428E52B515D
+// LINT_TAG C47C18480F902BD749AFE0FB5A2A1BFDF41ABF132A4C07E51D717F5DC5C0F801
 package com.tiptech.tipqadatamodel.dto;
 
-public class PersonnelToDeptNumRequestDTO extends BaseDTO{
+public class PersonnelToDeptNumRequestDTO extends BaseRequestDTO{
     private String personnelId;
     private String businessUnit;
 
