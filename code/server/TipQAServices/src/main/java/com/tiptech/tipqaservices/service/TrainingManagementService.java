@@ -1,4 +1,4 @@
-// LINT_TAG 5B5ADF6AFC2D465D9CF6A1D63C47544C034CF89ED91434593130986E70C53F59
+// LINT_TAG EEDACD804F264FE52F1D5B51B46CDFE0AA48BBE3E74377034E4E0C7CAB26C45F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -72,6 +72,8 @@ import com.tiptech.tipqadatamodel.dto.TmPersonnelMasterSaveUpdateDTO;
 import com.tiptech.tipqadatamodel.dto.TmSchedulingDTO;
 import com.tiptech.tipqadatamodel.dto.TmValidateDTO;
 import com.tiptech.tipqadatamodel.dto.TmpersonnelJobDTO;
+import com.tiptech.tipqadatamodel.dto.PersonnelToDeptNumRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PersonnelToDeptNumResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
@@ -1186,8 +1188,10 @@ public class TrainingManagementService {
         if (max > 0) {
             maxplus = max + 1;
         }
-        List<String> additionalCriteria = new ArrayList<>();
-
+        List<String> additionalCriteria = getCriteriaWithPersonnelAccess(buList.get(0), response);
+        if(!isNullorEmpty(response.getMessage())) {
+            return response;
+        }
         // special handling at this time
         if(!qOptions.getSpecialRequests().isEmpty()) {
             specialPtoSHandling(qOptions);
@@ -1832,9 +1836,7 @@ public class TrainingManagementService {
         } else {
             buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         }
-
-        TmPwadmin tmPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), buList.get(0), TmPwadmin.class);
-
+        
         GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
         int max = (int) setup.getMaxRecordCount();
         int maxplus = 0;
@@ -1842,37 +1844,10 @@ public class TrainingManagementService {
             maxplus = max + 1;
         }
         QueryOptionsDTO qOptions = queryService.processQuery(req.getQueryType(), req.getConditions());
-        int personnelAccess = (int) tmPwadmin.getPersonnelAccess();
 
-        List<String> additionalCriteria = new ArrayList<>();
-
-        StringBuilder sb;
-        switch(personnelAccess) {
-            case 0:
-                AcIds acIds = accessControlDAO.getLoginId(userInfo.getLoginId());
-                sb = new StringBuilder(128);
-                sb.append("AND ((TM_PERSONNEL.LOGINID = ").append(stringToSQLString(acIds.getLoginid())).append(" AND TM_PERSONNEL.LOGINID IS NOT NULL) ");
-                if (StringUtils.isNotEmpty(acIds.getPersonnelId())) {
-                    sb.append("OR (TM_PERSONNEL.PERSONNEL_ID = ").append(stringToSQLString(acIds.getPersonnelId())).append(" AND TM_PERSONNEL.PERSONNEL_ID IS NOT NULL )");
-                }
-                sb.append(")");
-                additionalCriteria.add(sb.toString());
-                break;
-            case 1:
-                AcIdsBum acIdsBum = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(userInfo.getLoginId(), buList.get(0));
-                if(acIdsBum == null || StringUtils.isEmpty(acIdsBum.getDeptNum())) {
-                    response.setMessage("Department required but you do not have a department assigned.");
-                    return response;
-                }
-                sb = new StringBuilder(128);
-                sb.append("AND (TM_PERSONNEL_BUM.DEPT_NUM = ").append(stringToSQLString(acIdsBum.getDeptNum())).append(" AND TM_PERSONNEL_BUM.DEPT_NUM IS NOT NULL )");
-                additionalCriteria.add(sb.toString());
-                break;
-            case 2:
-                // no restrictions
-                break;
-            default:
-                break;
+        List<String> additionalCriteria = getCriteriaWithPersonnelAccess(buList.get(0), response);
+        if(!isNullorEmpty(response.getMessage())) {
+            return response;
         }
 
         // no special handling at this time
@@ -1938,6 +1913,7 @@ public class TrainingManagementService {
 
         List<String> additionalCriteria = new ArrayList<>();
 
+        TmPwadmin tmPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), buList.get(0), TmPwadmin.class);
         GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
         int max = (int) setup.getMaxRecordCount();
         int maxplus = 0;
@@ -1946,6 +1922,26 @@ public class TrainingManagementService {
         }
 
         // no special handling at this time
+        int personnelAccess = (int) tmPwadmin.getPersonnelAccess();
+        StringBuilder sb;
+        switch(personnelAccess) {
+            case 0:
+                AcIds acIds = accessControlDAO.getLoginId(userInfo.getLoginId());
+                sb = new StringBuilder(128);
+                if (StringUtils.isNotEmpty(acIds.getPersonnelId())) {
+                    sb.append("AND (TM_TRAINING_CLASS.INSTRUCTOR_ID = ").append(stringToSQLString(acIds.getPersonnelId())).append(" AND TM_TRAINING_CLASS.INSTRUCTOR_ID IS NOT NULL )");
+                }
+                additionalCriteria.add(sb.toString());
+                break;
+            case 1:
+                // No action on Department Access
+                break;
+            case 2:
+                // no restrictions
+                break;
+            default:
+                break;
+        }
 
         String active = StringUtils.isNotEmpty(req.getrStatus()) ? req.getrStatus() : "A";
 
@@ -2114,5 +2110,52 @@ public class TrainingManagementService {
             }
         }
         return response;
+    }
+    
+    public PersonnelToDeptNumResponseDTO getDeptNumByPersonnelId(PersonnelToDeptNumRequestDTO req) {
+        PersonnelToDeptNumResponseDTO response = new PersonnelToDeptNumResponseDTO();
+        if (!isNullorEmpty(req.getPersonnelId())) {
+            TmPersonnel personnelId = trainingManagementDAO.getActiveTmPersonnelByPersonnelId(req.getPersonnelId(), userInfo.getLoginId());
+            if(personnelId != null) {
+                TmPersonnelBum tmPersonnelBum = trainingManagementDAO.getTmPersonalBum(personnelId.getPisn(), req.getBusinessUnit());
+                response.setDeptNum(tmPersonnelBum.getDeptNum());
+            }
+        }
+        return response;
+    }
+
+    public List<String> getCriteriaWithPersonnelAccess(String businessUnit, BaseDTO response) throws Exception {
+        List<String> additionalCriteria = new ArrayList<>();
+        TmPwadmin tmPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), businessUnit, TmPwadmin.class);
+        int personnelAccess = (int) tmPwadmin.getPersonnelAccess();
+        StringBuilder sb;
+        switch(personnelAccess) {
+            case 0:
+                AcIds acIds = accessControlDAO.getLoginId(userInfo.getLoginId());
+                sb = new StringBuilder(128);
+                sb.append("AND ((TM_PERSONNEL.LOGINID = ").append(stringToSQLString(acIds.getLoginid())).append(" AND TM_PERSONNEL.LOGINID IS NOT NULL) ");
+                if (StringUtils.isNotEmpty(acIds.getPersonnelId())) {
+                    sb.append("OR (TM_PERSONNEL.PERSONNEL_ID = ").append(stringToSQLString(acIds.getPersonnelId())).append(" AND TM_PERSONNEL.PERSONNEL_ID IS NOT NULL )");
+                }
+                sb.append(")");
+                additionalCriteria.add(sb.toString());
+                break;
+            case 1:
+                AcIdsBum acIdsBum = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(userInfo.getLoginId(), businessUnit);
+                if(acIdsBum == null || StringUtils.isEmpty(acIdsBum.getDeptNum())) {
+                    response.setMessage("Department required but you do not have a department assigned.");
+                    return additionalCriteria;
+                }
+                sb = new StringBuilder(128);
+                sb.append("AND (TM_PERSONNEL_BUM.DEPT_NUM = ").append(stringToSQLString(acIdsBum.getDeptNum())).append(" AND TM_PERSONNEL_BUM.DEPT_NUM IS NOT NULL )");
+                additionalCriteria.add(sb.toString());
+                break;
+            case 2:
+                // no restrictions
+                break;
+            default:
+                break;
+        }
+        return additionalCriteria;
     }
 }
