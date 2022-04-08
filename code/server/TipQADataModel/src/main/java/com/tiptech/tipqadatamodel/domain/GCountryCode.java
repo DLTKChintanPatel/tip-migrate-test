@@ -1,4 +1,4 @@
-// LINT_TAG 45E1ED609D4EAAEDC3F1E254B6DC499A6AA3DC0C22831B37F18EC7C29B917393
+// LINT_TAG 6A9CAF8C267650369F60C9D9D82EB96DB06BAE63D4342386F58B1FA27BC27049
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -24,8 +24,6 @@ public class GCountryCode  extends DomainBase {
      private Date dateModified;
      private String whoModified;
      private String RStatus;
-     //Test column
-     private String colEncTest;
 
     public GCountryCode() {
     }
@@ -86,14 +84,6 @@ public class GCountryCode  extends DomainBase {
     
     public void setRStatus(String RStatus) {
         this.RStatus = RStatus;
-    }
-
-    public String getColEncTest() {
-        return colEncTest;
-    }
-
-    public void setColEncTest(String colEncTest) {
-        this.colEncTest = colEncTest;
     }
 
 

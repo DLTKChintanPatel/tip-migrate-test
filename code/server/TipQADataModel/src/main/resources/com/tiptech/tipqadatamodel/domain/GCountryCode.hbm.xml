@@ -33,10 +33,6 @@
     <property name="RStatus" type="string">
       <column length="1" name="R_STATUS" not-null="true"/>
     </property>
-    <!-- Test column with a custom converter as property type !-->
-    <property name="colEncTest" type="converted::com.tiptech.tipqadatamodel.util.DataEncryptionAttributeConverter">
-      <column length="10" name="COL_ENC_TEST"/>
-    </property>
   </class>
 
   <database-object>
