@@ -1,4 +1,4 @@
-// LINT_TAG 94BED202A5633467F6CC1C54175D549F72408628BB88B2967E86C3528524522D
+// LINT_TAG D360BBF73CA345E55C8768057F9E58A85CD5C5C238DE303426C0B4E5EA7BCFDA
 'use strict';
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
@@ -686,7 +686,7 @@ class PurchasingDetailController extends SupplierManagementController {
 
     getMenuItemAccessMap(rowData) {
         if (this.domain.businessUnitToMenuItemAcessMap[rowData.businessUnit]) {
-            return Promise.resolve();          
+            return Promise.resolve();
         } else {
             let params = {
                 "loginId":      this.userData.loginId,
