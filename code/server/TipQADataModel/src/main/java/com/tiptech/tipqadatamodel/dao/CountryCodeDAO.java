@@ -1,4 +1,4 @@
-// LINT_TAG 785C408EC887FC79D0D4B827322B23151956BC94C00EE6625BB51CC60C47C36B
+// LINT_TAG 91C68F328AC42DD9F636EB7808B5DAE09FCD56B90665DDAA12D7EA883243607
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GCountryCode;
+import com.tiptech.tipqadatamodel.util.DataEncryptionAttributeConverter;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -16,11 +17,14 @@ import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
 /**
@@ -36,6 +40,9 @@ public class CountryCodeDAO extends BaseDAO {
 
     @Autowired
     private SessionFactory sessionFactory;
+    
+    @Autowired
+    private DataEncryptionAttributeConverter dataEncryptionAttributeConverter;
     
     public List<GCountryCode> getCountryCodeList(String countryCode, String countryName) {
         Session session = sessionFactory.getCurrentSession();
@@ -66,6 +73,42 @@ public class CountryCodeDAO extends BaseDAO {
         cr.add(Restrictions.eq("countryCode", countryCodeName));
         GCountryCode countryCode = (GCountryCode) cr.uniqueResult();
         return countryCode;
+    }
+    
+    //Dummy dao to mock native query
+    public List<GCountryCode> getCountryCodes(String countryCode) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT * \n");
+        sql.append(" FROM G_COUNTRY_CODE\n");
+        sql.append(" WHERE 1=1 \n");
+        if(countryCode != null) {
+            sql.append(" AND COUNTRY_CODE = :countryCode\n");
+        }
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        
+        if(countryCode != null) {
+            query.setParameter("countryCode", countryCode);
+        }
+        
+        List<Object[]> queryList = query.list();
+        
+        List<GCountryCode> countryCodeList = new ArrayList<>();
+        
+        for(Object[] queryObject : queryList) {
+            GCountryCode countryCodeObj = new GCountryCode();
+            countryCodeObj.setCountryCode((String) queryObject[0]);
+            countryCodeObj.setCountryName((String) queryObject[1]);
+            countryCodeObj.setDateModified((Date) queryObject[2]);
+            countryCodeObj.setWhoModified((String) queryObject[3]);
+            countryCodeObj.setRStatus((String) queryObject[4]);
+            countryCodeObj.setGCountryCodePk(((BigDecimal) queryObject[5]).longValue());
+            countryCodeObj.setColEncTest(dataEncryptionAttributeConverter.convertToEntityAttribute((String) queryObject[6]));
+            countryCodeList.add(countryCodeObj);
+        }
+        
+        return countryCodeList;
+        
     }
     
     public List<GCountryCode> getCountryCodeList(String countryCode, String countryName, String rStatus) {

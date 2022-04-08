@@ -1,4 +1,4 @@
-// LINT_TAG 845392C6609ADC7EF269E3A093633D34C40C951ED2F391A5D2F16264DCF04672
+// LINT_TAG 42FF6E004F4816F28FA26F0B5AB88310EDBE10A5A662EA07210C099A0B137AD8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3248,7 +3248,9 @@ public class CommonCodeMaintService {
 
     public CountryCodeQueryResponseDTO getCountryCodeQueryResult(CountryCodeQueryRequestDTO request) {
         CountryCodeQueryResponseDTO response = new CountryCodeQueryResponseDTO();
-        response.setCountryCodeList(countryCodeDAO.getCountryCodeList(request.getCountryCode(), request.getCountryName(), request.getRStatus()));
+//        response.setCountryCodeList(countryCodeDAO.getCountryCodeList(request.getCountryCode(), request.getCountryName(), request.getRStatus()));
+        //dummy dao call
+        response.setCountryCodeList(countryCodeDAO.getCountryCodes(request.getCountryCode()));
         return response;
     }
 
