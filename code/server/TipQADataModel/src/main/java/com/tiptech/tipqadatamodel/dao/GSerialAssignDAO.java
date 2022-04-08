@@ -1,4 +1,4 @@
-// LINT_TAG 66752A0C164A3012CC7E892EB007F445FCC7EBEEC5E5F9F9717B6FAB118E626C
+// LINT_TAG FF0D4F64D6377D9A90160CB203288894B1C515792AA79ACBAE5A2CC03A4A3139
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,6 +21,7 @@ import com.tiptech.tipqadatamodel.dto.SerialNumberAssignmentsQueryResultObj;
 import com.tiptech.tipqadatamodel.dto.TraceElemTransactionsQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TraceElemTransactionsQueryResponseObj;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -40,6 +41,7 @@ import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -1993,6 +1995,9 @@ public class GSerialAssignDAO extends BaseDAO {
 
         query.addEntity(GSerialAssign.class);
         List<GSerialAssign> result = query.list();
+
+        gSerialAssignSort(result);
+
         return result;
     }
 
@@ -2005,5 +2010,32 @@ public class GSerialAssignDAO extends BaseDAO {
         sql.append( "   AND (G_WO_OP_STEP_SERIAL_REL.OP_MIN_STEP_SN = :minStepSn)\n" );
         sql.append( "   AND (G_WO_OP_STEP_SERIAL_REL.BUSINESS_UNIT = :businessUnit)\n" );
         sql.append("    AND (G_WO_OP_STEP_SERIAL_REL.R_STATUS = 'A') \n");
+    }
+
+
+    public List<Long> getSerialPkListByStep(long minStepSn, String businessUnit) {
+        List<Long> response = new ArrayList<>();
+        Session session = sessionFactory.getCurrentSession();
+
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append( " SELECT G_WO_OP_STEP_SERIAL_REL.G_SERIAL_ASSIGN_PK \n" );
+        sql.append(" FROM G_WO_OP_STEP_SERIAL_REL \n");
+        sql.append(" WHERE G_WO_OP_STEP_SERIAL_REL.BUSINESS_UNIT = :businessUnit \n");
+        sql.append("        AND G_WO_OP_STEP_SERIAL_REL.OP_MIN_STEP_SN = :minStepSn \n");
+        sql.append("        AND G_WO_OP_STEP_SERIAL_REL.R_STATUS = 'A' \n");
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("minStepSn", minStepSn);
+
+        List<Object> result = query.list();
+
+        if (!ListUtils.isListNullOrEmpty(result)) {
+            for (Object res : result) {
+                response.add(((BigDecimal) res).longValue());
+            }
+//            result.forEach(res -> response.add(((BigDecimal) res).longValue()));
+        }
+
+        return response;
     }
 }

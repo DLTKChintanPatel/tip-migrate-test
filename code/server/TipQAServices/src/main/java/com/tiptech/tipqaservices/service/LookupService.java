@@ -1,4 +1,4 @@
-// LINT_TAG 3B0245CF5861E26715A252778A8C708E1D86C97D5B12227CB1C1027EE21C96AC
+// LINT_TAG E9DD45F104437A734709B352DFD0951EA3CE764EAA58FECE53E81E96E7DE4598
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -55,6 +55,7 @@ import com.tiptech.tipqadatamodel.dao.RecordLockingDAO;
 import com.tiptech.tipqadatamodel.dao.RiRecordDAO;
 import com.tiptech.tipqadatamodel.dao.RiTransactDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
 import com.tiptech.tipqadatamodel.dao.StandardRemarkDAO;
 import com.tiptech.tipqadatamodel.dao.SubscriptionDAO;
 import com.tiptech.tipqadatamodel.dao.TmCodeMaintDAO;
@@ -182,6 +183,7 @@ import com.tiptech.tipqadatamodel.dto.RiPoLineItemDTO;
 import com.tiptech.tipqadatamodel.dto.RouteCodeDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupFindFormRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.ProgramAccess;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
@@ -471,6 +473,9 @@ public class LookupService {
 
     @Autowired
     private ProgramAccess programAccess;
+
+    @Autowired
+    private ShopFloorDAO shopFloorDAO;
 
     final static Logger logger = LogManager.getLogger(LookupService.class);
 
@@ -800,6 +805,15 @@ public class LookupService {
         FindFormSerialAssignResponseDTO response = new FindFormSerialAssignResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GSerialAssign> serialAssignList = serialAssignDAO.getSerialAssignList(req, businessUnits);
+
+        if (req.hasStepInfo()) {
+            long minStepSn = shopFloorDAO.getMinStepSn(req.getWorkOrder(), req.getOperationCode(), req.getStepOrder(),
+                    req.getStepOrderSub(), req.getBusinessUnit());
+            List<Long> serialPkList = serialAssignDAO.getSerialPkListByStep(minStepSn, req.getBusinessUnit());
+            if (!ListUtils.isListNullOrEmpty(serialPkList)) {
+                serialAssignList = serialAssignList.stream().filter(serial -> serialPkList.contains(serial.getGSerialAssignPk())).collect(Collectors.toList());
+            }
+        }
         if(!serialAssignList.isEmpty()) {
             String partNumber = serialAssignList.get(0).getPartNumber();
             List<String> assignedSerials = serialAssignList.stream().map(GSerialAssign::getSerialnum).collect(Collectors.toList());
