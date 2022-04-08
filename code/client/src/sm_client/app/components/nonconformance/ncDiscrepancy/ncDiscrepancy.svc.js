@@ -1,4 +1,4 @@
-// LINT_TAG 2FB84364D7376A88B06D91C8F57C1EDD3036A510B878948965B846D0678B490C
+// LINT_TAG 26E626986B7C4E016F5D17965B03661F57F2E1C57DF644D0A5069F6DDB5B0D14
 'use strict';
 
 class ncDiscrepancyService {
@@ -302,6 +302,57 @@ class ncDiscrepancyService {
         ];
         return columns;
     }
+    getTaskPlanGridTemplateUpperColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'ncTaskPlanTemplateUpper.templateName',
+                "caption":   lang.TASK_PLAN_TEMPLATES_NAME
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncTaskPlanTemplateUpper.templateDesc',
+                "caption":   lang.TASK_PLAN_DESCRIPTION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncTaskPlanTemplateUpper.businessUnit',
+                "caption":   lang.BUSINESS_UNIT
+            }
+        ];
+        return columns;
+    }
+
+    getTaskPlanGridTemplateLowerColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'taskCode',
+                "caption":   lang.TASK_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'taskDesc',
+                "caption":   lang.DESCRIPTION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'taskSequence',
+                "caption":   lang.TASK_SEQUENCE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'taskSquence',
+                "caption":   lang.TASK_SEQUENCE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
+            }
+        ];
+        return columns;
+    }
 
     // getStandardText(request){
     //     return this.dataService.getStandardText(request).then(result => result.data);
@@ -357,6 +408,56 @@ class ncDiscrepancyService {
 
     static factory(dataService) {
         return new ncDiscrepancyService(dataService);
+    }
+    saveNcTaskPlans(request, hideLoadPanel) {
+        return this.dataService.saveNcTaskPlans(request, hideLoadPanel).then(result => {
+            for (let i = 0; i < result.data.ncTaskPlans.length; i++) {
+                let taskPlan =  result.data.ncTaskPlans[i];
+                //Database handles taskComplete and inspectComplete as strings, but we want grid functionality of a boolean cell, so mapping strings to boolean values.
+                // taskPlan.taskCompleteBool = (taskPlan.taskComplete == 'T' ? true : false);
+                // taskPlan.taskCompleteOriginal = taskPlan.taskComplete;
+                taskPlan.taskCompleteIsEditable = this.isTaskCompleteEditable(taskPlan.taskPlanType, request);
+
+                // taskPlan.inspectCompleteBool = (taskPlan.inspectComplete == 'T' ? true : false);
+                // taskPlan.inspectCompleteOriginal = taskPlan.inspectComplete;
+                taskPlan.inspectCompleteIsEditable = this.isInspectionCompleteEditable(taskPlan.taskPlanType, request);
+            }
+            return result.data;
+        });
+    }
+    isTaskCompleteEditable(taskPlanType, request) {
+        if ( (request.ncStatus.toLowerCase() == 'wpd' || request.ncStatus.toLowerCase() == 'wd' || request.ncStatus.toLowerCase() == 'wca' || request.ncStatus.toLowerCase() == 'wcl') ) {//&& request.ncPwadmin.allowMarkTaskComplete == 'T') {
+            switch (taskPlanType.toLowerCase()) {
+                case 't':
+                    return true;
+                case 'i':
+                    return false;
+                case 'b':
+                    return true;
+                default:
+                    $log.error('isTaskCompleteEditable - invalid case: ', taskPlanType);
+                    return false;
+            }
+        } else {
+            return false;
+        }
+    }
+    isInspectionCompleteEditable(taskCode) {
+        if (taskCode != null) {
+            switch (taskCode.toLowerCase()) {
+                case 'a':
+                    return false;
+                case 'i':
+                    return true;
+                case 'b':
+                    return true;
+                default:
+                    $log.error('isInspectionCompleteEditable - invalid case: ', taskCode);
+                    return false;
+            }
+        } else {
+            return false;
+        }
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG C3112F18F82BB0A2A019FD6EA78D0E9C4A23C8C25BEC1010B3C93FD214085196
+// LINT_TAG C938172D1F34F229E200F9F8805BB49DF7EE98050A153E673BAC1D0239420466
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11,7 +11,7 @@ import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/re
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
-import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
+import { cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class ncDispositionController extends NonconformanceController {
     constructor ( ncDispositionService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain, messageDialogBoxService, notificationService ) {
@@ -731,6 +731,9 @@ class ncDispositionController extends NonconformanceController {
                 this.ncLineItem.isTextRevised = 'T';
             } else if (isNCDescriptionTaskPlanTextReq) {
                 this.ncLineItem.dispDescription = this.vari[0].NC_DESCRIPTION_TASK_PLAN;
+                this.ncLineItem.isTextRevised = 'T';
+            } else if (this.ncLineItem.dispDescription === this.vari[0].NC_DESCRIPTION_TASK_PLAN) {
+                this.ncLineItem.dispDescription = "";
                 this.ncLineItem.isTextRevised = 'T';
             }
             this.ncLineItem.deleteTaskPlans = false;
