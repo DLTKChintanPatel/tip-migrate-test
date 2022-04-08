@@ -4750,7 +4750,7 @@ public class NonconformanceService {
             
             //Set next escalation date
             if(ncTypeHistObj.getEscNotifySpr()!= null){
-                aNonconformance.setNextEscDate(nextDateInRange.calculateNextDate(dateUtils.getCurrentUTCDate(), ncTypeHistObj.getEscNotifySpr(), aNonconformance.getBusinessUnit()));
+                aNonconformance.setNextEscDate(nextDateInRange.calculateNextDate(dateUtils.getCurrentDBDate(), ncTypeHistObj.getEscNotifySpr(), aNonconformance.getBusinessUnit()));
                 aNonconformance.setLastEscLoginid("");
             } else {
                 aNonconformance.setNextEscDate(null);
@@ -4778,7 +4778,7 @@ public class NonconformanceService {
             aNonconformance.setNcStatus("WCA");
             //Set next escalation date
             if(ncTypeHistObj.getEscNotifyWca()!= null){
-                aNonconformance.setNextEscDate(nextDateInRange.calculateNextDate(dateUtils.getCurrentUTCDate(), ncTypeHistObj.getEscNotifyWca(), aNonconformance.getBusinessUnit()));
+                aNonconformance.setNextEscDate(nextDateInRange.calculateNextDate(dateUtils.getCurrentDBDate(), ncTypeHistObj.getEscNotifyWca(), aNonconformance.getBusinessUnit()));
                 aNonconformance.setLastEscLoginid("");
             } else {
                 aNonconformance.setNextEscDate(null);
@@ -4811,7 +4811,7 @@ public class NonconformanceService {
             //aNonconformance.setNcWhoResp(acIdsBumObj.getSupervisor());
             //Set next escalation date
             if(ncTypeHistObj.getEscNotifyWpd()!= null){
-                aNonconformance.setNextEscDate(nextDateInRange.calculateNextDate(dateUtils.getCurrentUTCDate(), ncTypeHistObj.getEscNotifyWpd(), aNonconformance.getBusinessUnit()));
+                aNonconformance.setNextEscDate(nextDateInRange.calculateNextDate(dateUtils.getCurrentDBDate(), ncTypeHistObj.getEscNotifyWpd(), aNonconformance.getBusinessUnit()));
                 aNonconformance.setLastEscLoginid("");
             } else {
                 aNonconformance.setNextEscDate(null);
@@ -4858,7 +4858,7 @@ public class NonconformanceService {
     //        aNonconformance.setNcWhoResp(acIdsBumObj.getSupervisor());
             //Set next escalation date
             if(ncTypeHistObj.getEscNotifyWd()!= null){
-                aNonconformance.setNextEscDate(nextDateInRange.calculateNextDate(dateUtils.getCurrentUTCDate(), ncTypeHistObj.getEscNotifyWd(), aNonconformance.getBusinessUnit()));
+                aNonconformance.setNextEscDate(nextDateInRange.calculateNextDate(dateUtils.getCurrentDBDate(), ncTypeHistObj.getEscNotifyWd(), aNonconformance.getBusinessUnit()));
                 aNonconformance.setLastEscLoginid("");
             } else {
                 aNonconformance.setNextEscDate(null);
@@ -5144,7 +5144,7 @@ public class NonconformanceService {
 //                        }
                 }
                 if(ncTypeHistObj.getEscNotifyWa()!= null){
-                    aNonconformance.setNextEscDate(nextDateInRange.calculateNextDate(dateUtils.getCurrentUTCDate(), ncTypeHistObj.getEscNotifyWa(), aNonconformance.getBusinessUnit()));
+                    aNonconformance.setNextEscDate(nextDateInRange.calculateNextDate(dateUtils.getCurrentDBDate(), ncTypeHistObj.getEscNotifyWa(), aNonconformance.getBusinessUnit()));
                     aNonconformance.setLastEscLoginid("");
                 } else {
                     aNonconformance.setNextEscDate(null);
@@ -5248,7 +5248,7 @@ public class NonconformanceService {
         }
         //Set next escalation date
         if(ncTypeHistObj.getEscNotifyWcl()!= null){
-            aNonconformance.setNextEscDate(nextDateInRange.calculateNextDate(dateUtils.getCurrentUTCDate(), ncTypeHistObj.getEscNotifyWcl(), aNonconformance.getBusinessUnit()));
+            aNonconformance.setNextEscDate(nextDateInRange.calculateNextDate(dateUtils.getCurrentDBDate(), ncTypeHistObj.getEscNotifyWcl(), aNonconformance.getBusinessUnit()));
             aNonconformance.setLastEscLoginid("");
         } else {
             aNonconformance.setNextEscDate(null);
