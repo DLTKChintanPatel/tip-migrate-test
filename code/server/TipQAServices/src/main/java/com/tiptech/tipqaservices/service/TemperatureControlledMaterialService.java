@@ -1,4 +1,4 @@
-// LINT_TAG 27CC5751E05D268E5FE35701114F5EB805AC8621AD76679209BBBC84D13E0AAF
+// LINT_TAG F9F43608DF18D3D2A21F9A6DB478DDF09397BF97A16F0E386370A130055D3201
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -315,7 +315,7 @@ public class TemperatureControlledMaterialService {
         List<String> invalidInventoryItems = new ArrayList<>();
         for (IMInventoryTransactionRecordDTO record : records) {
 
-            TcmInventory inventoryRecord = tcmInventoryDAO.getTCMInventoryRecord(buList, record.getInventoryItemNumber(), "A");
+            TcmInventory inventoryRecord = tcmInventoryDAO.getTCMInventoryRecord(buList, record.getPartNumber(),record.getInventoryItemNumber(), "A");
 
             //Clearing Cooler Expiration Date and updating Remaining Cooler Minutes
             List<ImMaterialAllocation> materialAllocationRecords = tcmInventoryDAO.getMaterialAllocationByWorkOrder(record.getWorkOrder(), req.getBusinessUnit());
@@ -624,7 +624,7 @@ public class TemperatureControlledMaterialService {
                 TCMInventoryStatus invStatus = temperatureControlledMaterialDAO.getInventoryStatus(req.getInventoryStatus(), buList);
 //                TcmInventory inventoryRecord = new TcmInventory();
 //                BeanUtils.copyProperties(record, inventoryRecord);
-                TcmInventory inventoryRecord = tcmInventoryDAO.getTCMInventoryRecord(buList, record.getInventoryItemNumber(), "A");
+                TcmInventory inventoryRecord = tcmInventoryDAO.getTCMInventoryRecord(buList, record.getPartNumber(),record.getInventoryItemNumber(), "A");
                 if (inventoryRecord != null) {
                     inventoryRecord.setInventoryStatus(req.getInventoryStatus());
                     inventoryRecord.setRevisedBy(req.getLoginId());
