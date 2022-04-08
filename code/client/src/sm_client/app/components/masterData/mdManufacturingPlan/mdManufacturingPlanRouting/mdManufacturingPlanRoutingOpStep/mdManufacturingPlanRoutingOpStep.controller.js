@@ -1,4 +1,4 @@
-// LINT_TAG FD26D515FF03D6738F79F220AED8455CE58A8F5BE80E71948390B7436233C2C4
+// LINT_TAG 767EE78BE08368DB9DF4587E4C977758A54651C9DC98D63F030C281299EA79D0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -738,7 +738,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                         if (self.opRecordedEdited == false)  {
                             self.selectedStepCopy = angular.copy(self.selectedStep);
                         }
-                        e.setValue(args.value.toUpperCase());
+                        e.setValue(args.value);
                         self.opRecordedEdited = true;
                     };
                 } else if ( e.dataField == 'altOperation' ) {
@@ -873,9 +873,6 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
             if ( e.newData.reworkType ) {
                 e.newData.reworkType = e.newData.reworkType ? e.newData.reworkType.toUpperCase() : null;
             }
-            if ( e.newData.operationHours ) {
-                e.newData.operationHours = e.newData.operationHours ? e.newData.operationHours.toUpperCase() : null;
-            }
             if ( e.newData.altOperation ) {
                 e.newData.altOperation = e.newData.altOperation ? e.newData.altOperation.toUpperCase() : null;
             }
@@ -902,9 +899,6 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
             }
             if ( e.data.reworkType ) {
                 e.data.reworkType = e.data.reworkType ? e.data.reworkType.toUpperCase() : null;
-            }
-            if ( e.data.operationHours ) {
-                e.data.operationHours = e.data.operationHours ? e.data.operationHours.toUpperCase() : null;
             }
             if ( e.data.altOperation ) {
                 e.data.altOperation = e.data.altOperation ? e.data.altOperation.toUpperCase() : null;

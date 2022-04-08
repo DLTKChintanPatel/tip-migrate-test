@@ -1,4 +1,4 @@
-// LINT_TAG DBCA62CA498CDF078AE719E6D65C5922D28BA25FBB3549EE63246F80F948C37C
+// LINT_TAG CEC5009A0B393955E61E1999F33F897AB9C8EA8F7FDF975779F814F3F345C581
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -100,13 +100,19 @@ class TraceableBOMController extends ComponentController {
         if ($stateParams && $stateParams.accessType) {
             this.domain.accessType = $stateParams.accessType;
         }
-        this.domain.isScreenReadOnly = this.domain.accessType != 'E';
+        this.domain.isScreenReadOnly = (this.domain.accessType != 'E' ||
+            (this.domain && this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit));
 
         if (name == 'traceableBOM') {
             this.initAttachmentBars();
         }
 
         super.activate();
+    }
+
+    isReadOnly() {
+        this.domain.isScreenReadOnly = (this.domain.accessType != 'E' ||
+            (this.domain && this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit));
     }
 
     getAllAttachmentBarSettings() {
@@ -381,7 +387,7 @@ class TraceableBOMController extends ComponentController {
         const params = {
             "ulsn":         this.domain.currentSelectedRecord.ulsn,
             "rev":          this.domain.currentSelectedRecord.ulRev,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
 
         this.traceableBOMUpperHistoryData = [];
@@ -410,7 +416,7 @@ class TraceableBOMController extends ComponentController {
             const params = {
                 "ulsn":         this.currentSelectedUpperHistoryRecord.ulsn,
                 "rev":          this.currentSelectedUpperHistoryRecord.ulRev,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": this.currentSelectedUpperHistoryRecord.businessUnit
             };
 
             return this.traceableBOMService.getTraceableBOM(params).then(data => {
@@ -634,7 +640,7 @@ class TraceableBOMController extends ComponentController {
             "moduleType":   "SN",
             "rStatus":      "A",
             "mtsn":         this.domain.currentSelectedRecord ? this.domain.currentSelectedRecord.ulBomMtsn : 0,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.domain.currentSelectedRecord ? this.domain.currentSelectedRecord : this.userData.businessUnit
         };
 
         if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
@@ -664,7 +670,7 @@ class TraceableBOMController extends ComponentController {
             "moduleType":   "SN",
             "rStatus":      "A",
             "mtsn":         this.currentSelectedUpperHistoryRecord.ulBomMtsn,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.currentSelectedUpperHistoryRecord.businessUnit
         };
 
         if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
@@ -693,7 +699,7 @@ class TraceableBOMController extends ComponentController {
             "moduleType":   "SN",
             "rStatus":      "A",
             "mtsn":         this.currentSelectedLowerHistoryRecord.llCustMtsn,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.currentSelectedLowerHistoryRecord.businessUnit
         };
 
         if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
@@ -716,6 +722,7 @@ class TraceableBOMController extends ComponentController {
 
     loadTraceableConfiguration () {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.ulsn ) {
+            this.isReadOnly();
             const params = {
                 "ulsn":         this.domain.currentSelectedRecord.ulsn,
                 "rev":          this.domain.currentSelectedRecord.ulRev,
@@ -725,7 +732,7 @@ class TraceableBOMController extends ComponentController {
                 "ulPartRev":    this.domain.currentSelectedRecord.ulPartRev,
                 "workOrder":    this.domain.currentSelectedRecord.workOrder,
                 "rStatus":      this.domain.currentSelectedRecord.rstatus,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": this.domain.currentSelectedRecord.businessUnit
             };
 
             return this.traceableBOMService.getTraceableConfiguration(params).then(data => {
@@ -747,20 +754,11 @@ class TraceableBOMController extends ComponentController {
                     this.loadUlMemoText('#ulCommentsMemo');
                     this.domain.ulCommentsAttachSettings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
                     this.domain.ulCommentsAttachSettings.isViewOnly = this.upperCommentsDisabled();
+                    this.isReadOnly();
                     this.Scope.$broadcast('TRACEABLE_BOM_LOWER_CHANGED');
                 }
             });
         }
-        // else{
-        //     this.domain.currentTraceableBOMConfig = [];
-        //     this.domain.traceableBOMUpperListGridData = [];
-        //     this.domain.traceableBOMUpperListOriginalGridData = angular.copy([]);
-        //     this.domain.traceableBOMLowerRelGridData = [];
-        //     this.domain.traceableBOMLowerRelOriginalGridData = angular.copy(this.domain.traceableBOMLowerRelGridData);
-        //     this.domain.currentSelectedRecord = null;
-        //     this.domain.currentSelectedLowerRecord = null;
-        //     this.domain.memoText =  "";
-        // }
     }
 
     getEditorConfigUlCommentsMemo() {
@@ -846,7 +844,7 @@ class TraceableBOMController extends ComponentController {
     }
 
     upperCommentsDisabled() {
-        return this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRecord) || !this.domain.currentSelectedRecord.ulsn;
+        return this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRecord) || !this.domain.currentSelectedRecord.ulsn || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit;
     }
 }
 

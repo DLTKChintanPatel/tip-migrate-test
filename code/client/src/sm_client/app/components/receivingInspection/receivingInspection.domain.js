@@ -1,4 +1,4 @@
-// LINT_TAG 229EACECCBF75A0451B3B7AE0A8E59B5BE093CDD06499738750DABC11A727025
+// LINT_TAG 52384898D70958AAC2FB0E875F5FD79C3BE0A56A5926D740385C547A7C0AF937
 'use strict';
 import $log from 'hlog';
 
@@ -44,20 +44,21 @@ class ReceivingInspectionDomain {
         this.lookUpUIElementById = {};
         this.allAttachmentBarSettings = [];
         this.displayLabelID = {
-            "supplier":           'SUPPLIER',
-            "siteCode":           'SITE_CODE',
-            "manufacturer":       'MANUFACTURER',
-            "location":           'LOCATION_CODE',
-            "factoryCode":        'FACTORY_CODE',
-            "programCode":        'PROGRAM_CODE',
-            "wdsProject":         'PROJECT',
-            "contract":           'CONTRACT',
-            "poNumber":           'PO_NUMBER',
-            "partFamily":         'PART_FAMILY',
-            "partRevision":       'PART_REVISION',
-            "lotResult":          'INSPECTORS_REMARKS',
-            "acceptanceLocation": "ACCEPTANCE_LOCATION",
-            "warehouse":          'WAREHOUSE',
+            "supplier":            'SUPPLIER',
+            "siteCode":            'SITE_CODE',
+            "manufacturer":        'MANUFACTURER',
+            "location":            'LOCATION_CODE',
+            "factoryCode":         'FACTORY_CODE',
+            "programCode":         'PROGRAM_CODE',
+            "wdsProject":          'PROJECT',
+            "contract":            'CONTRACT',
+            "poNumber":            'PO_NUMBER',
+            "partFamily":          'PART_FAMILY',
+            "partRevision":        'PART_REVISION',
+            "lotResult":           'INSPECTORS_REMARKS',
+            "acceptanceLocation":  "ACCEPTANCE_LOCATION",
+            "warehouse":           'WAREHOUSE',
+            "partCriticalityCode": 'PART_CRITICALITY_CODE'
         };
         this.savedDataConfirmMsgs = [];
         this.suffixFocusId = '';

@@ -1,4 +1,4 @@
-// LINT_TAG 4EA78100222BD4179387F73B418B3370FBEAC78A08B8C3C002F54DC62444084E
+// LINT_TAG D578F3B886B112BC0E352C4D0DBA8862C36E7B7A7B204069A11028FAB79811CE
 'use strict';
 import $log from 'hlog';
 
@@ -53,12 +53,12 @@ class riFaiListService {
             },
             {
                 "alignment": "center",
-                "dataField": 'reviewedBy',
+                "dataField": 'whoModified',
                 "caption":   lang.REVISED_BY,
             },
             {
                 "alignment": "center",
-                "dataField": 'reviewDate',
+                "dataField": 'dateModified',
                 "caption":   lang.DATE_REVISED,
                 "dataType":  "date"
             },
@@ -110,17 +110,6 @@ class riFaiListService {
             },
             {
                 "alignment": "center",
-                "dataField": 'whoModified',
-                "caption":   lang.REVISED_BY
-            },
-            {
-                "alignment": "center",
-                "dataField": 'dateModified',
-                "caption":   lang.DATE_REVISED,
-                "dataType":  "date"
-            },
-            {
-                "alignment": "center",
                 "dataField": 'completedBy',
                 "caption":   lang.COMPLETED_BY,
             },
@@ -128,7 +117,7 @@ class riFaiListService {
                 "alignment": "center",
                 "dataField": 'dateCompleted',
                 "caption":   lang.DATE_COMPLETED,
-                "dataType": "date"
+                "dataType":  "date"
             },
             {
                 "alignment": "center",

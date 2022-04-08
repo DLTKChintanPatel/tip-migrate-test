@@ -1,4 +1,4 @@
-// LINT_TAG 99195E09F6950E2C59BCC19F0C8047716230276613ECE89733E6B3EF581791E1
+// LINT_TAG F93A642FA7E4C75688C3677DECE02C1CCF3AB19FB735BFA2792143B3AB5DC7C8
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -1098,7 +1098,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             let power = Math.pow(10, 6);
             newValue = (Math.round(parseFloat(newValue) * power) / power).toFixed(6);
         }
-        return Number(newValue);
+        return this.isNullOrUndefined(newValue) ? newValue : Number(newValue);
     }
 
     openRiCriteriaHistory() {

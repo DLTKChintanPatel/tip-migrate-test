@@ -1,4 +1,4 @@
-// LINT_TAG B22D3DA30FFAFDFBE23C08635BA25941E0927074EF207912D949DB39037938FE
+// LINT_TAG 884C16194E8729B43B6A2C7F640D805A2977390D1AC3559313786BBD4AA1B932
 'use strict';
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
@@ -148,11 +148,11 @@ class GridViewController extends PurchasingDetailController {
                     this.gridViewService.opLineIndex = self.gridViewService.sortedFilteredGpoLineList.findIndex( (rec) => {
                         return rec.riPoLineItemPk == e.data.riPoLineItemPk;
                     });
-                    this.gridViewService.getPurchaseLineData(e.data);
+                    this.getPurchaseLineData(e.data);
                     this.$state.go('app.suppliermanagement.purchasingdetail.poline', {});
                 } else {
                     this.timeout(() => {
-                        this.gridViewService.getPurchaseLineData(e.data);
+                        this.getPurchaseLineData(e.data);
                     }, 350);
                     this.gridViewService.opLineIndex = self.gridViewService.sortedFilteredGpoLineList.findIndex( (rec) => {
                         return rec.riPoLineItemPk == e.data.riPoLineItemPk;

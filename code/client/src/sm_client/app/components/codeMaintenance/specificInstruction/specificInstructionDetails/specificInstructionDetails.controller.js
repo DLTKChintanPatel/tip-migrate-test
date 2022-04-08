@@ -1,4 +1,4 @@
-// LINT_TAG B459B396B8E362F239832FEDF2DE56233CF3D9D10F458A9C34E02762B1B5C9F1
+// LINT_TAG 86EAAD18C15FDA64D7861FB6283B8B048613724BEEF55109E8EB5AAB35209DB6
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -786,7 +786,8 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                         "snSpecificInstruction":              this.domain.currentSelectedSpecificInstructionRecord,
                         "isSpecificInstructionDetailUpdated": true,
                         "businessUnit":                       this.userData.businessUnit,
-                        "isFromManufacturingPlan":            true
+                        "isFromManufacturingPlan":            true,
+                        "mfgPlanBusinessUnit":                this.mdManufacturingPlanDomain.currentSelectedRecord.businessUnit,
                     };
                 } else {
                     if (this.isSpecificInstructionCommentUpdated) {

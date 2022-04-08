@@ -159,6 +159,13 @@
                             <input type="datetime-local" id="shipperAuthDate" class="form-control" ng-model="vm.domain.outToCustomerInfo.shipperAuthDateForUI" ng-change=""
                             ng-focus="vm.helpModalListener(vm.vari[0].SHIPPER_AUTH_DATE, 'SHIPPER_AUTH_DATE', '51ec4ec9c55be87313c8f91fba5c87d4f63f8d7dc623ece6fa7d7fd4f575a1c8:10')" >
                         </div>
+                        <div class="col-sm-3">
+                            <label>{{vm.vari[0].DATE_OF_EXPECTED_RETURN}}</label>
+                            <span ng-show="vm.domain.gtSetup.allowNullDateOfReturn == 'F'" class="required">*</span>
+                        </div>
+                        <div class="col-sm-3">
+                            <input id="dateOfExpectedReturnForUI" type="date"  class="form-control"  ng-model="vm.domain.outToCustomerInfo.dateOfExpectedReturnForUI" >
+                        </div>
                     </div>
                 </div>
             </fieldset>

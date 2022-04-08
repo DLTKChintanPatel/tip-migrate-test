@@ -1,4 +1,4 @@
-// LINT_TAG BBB7BED393A264E31B7E65CD1364B511DDC467133FC2B7FE37EF848DABE6A18E
+// LINT_TAG 54AEFCA491984C445F2D645F798CE16E336656CEFEA670C37B493950A44A0926
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -230,6 +230,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
         self.lookUpUIElementById.lineNumber.isLocked = self.domain.riSetup.lockPoLineFld == 'T' ? true : false;
         self.lookUpUIElementById.wdsProject.isLocked = self.domain.riSetup.lockProjectFld == 'T' ? true : false;
         self.lookUpUIElementById.contract.isLocked = self.domain.riSetup.lockContractFld == 'T' ? true : false;
+        self.lookUpUIElementById.partCriticalityCode.isLocked = self.domain.riSetup.lockPartCritCodeFld == 'T' ? true : false;
 
         self.lookUpUIElementById.supplier.validationType = self.domain.riSetup.supplierValidate;
         self.lookUpUIElementById.poNumber.validationType = self.domain.riSetup.poNumberValidate;
@@ -249,6 +250,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
         self.lookUpUIElementById.mfgProcessRef.validationType = self.domain.riSetup.manProcessRefValidate;
         self.lookUpUIElementById.mfgPartNumber.validationType = self.domain.riSetup.manPartNumValidate;
         self.lookUpUIElementById.partFamily.validationType = self.domain.riSetup.partFamilyValidate;
+        self.lookUpUIElementById.partCriticalityCode.validationType = self.domain.riSetup.partCritCodeValidate;
     }
 
     updateRiSetup(scope) {
@@ -262,6 +264,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
         self.domain.riSetup.lockPoLineFld = self.lookUpUIElementById.lineNumber.isLocked ? 'T' : 'F';
         self.domain.riSetup.lockProjectFld = self.lookUpUIElementById.wdsProject.isLocked ? 'T' : 'F';
         self.domain.riSetup.lockContractFld = self.lookUpUIElementById.contract.isLocked ? 'T' : 'F';
+        self.domain.riSetup.lockPartCritCodeFld = self.lookUpUIElementById.partCriticalityCode.isLocked ? 'T' : 'F';
 
         self.domain.riSetup.supplierValidate = self.lookUpUIElementById.supplier.validationType;
         self.domain.riSetup.poNumberValidate = self.lookUpUIElementById.poNumber.validationType;
@@ -281,6 +284,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
         self.domain.riSetup.manProcessRefValidate = self.lookUpUIElementById.mfgProcessRef.validationType;
         self.domain.riSetup.manPartNumValidate = self.lookUpUIElementById.mfgPartNumber.validationType;
         self.domain.riSetup.partFamilyValidate = self.lookUpUIElementById.partFamily.validationType;
+        self.domain.riSetup.partCritCodeValidate = self.lookUpUIElementById.partCriticalityCode.validationType;
     }
 
     loadUILayout() {
@@ -646,8 +650,8 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "displayLabelID":          "PART_CRITICALITY_CODE",
                 "isVisible":               true,
                 "isReadOnly":              this.domain.isFieldsReadOnly,
-                "isRequired":              false,
-                "drawRedBorder":           false,
+                "isRequired":              this.domain.riSetup.partCritCodeValidate == 'V',
+                "drawRedBorder":           this.domain.drawRedBorderRiIdent['partCriticalityCode'],
                 "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
                 "maxlength":               15,
                 "bindValue":               "partCriticalityCode",
@@ -2139,19 +2143,20 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                     this.domain.modifiedRiIdentRec.riRecord.partRevision = data.itemMaster.partRevision;
                     this.domain.modifiedRiIdentRec.riRecord.unitOfMeasure = data.itemMaster.unitOfMeasure;
                     this.domain.modifiedRiIdentRec.riRecord.partFamily = data.itemMaster.partFamily;
-                    this.domain.modifiedRiIdentRec.riRecord.partCriticalityCode = data.itemMaster.partCriticalityCode;
-                    this.handlePartCriticalityCodeUpdate();
                     this.domain.modifiedRiIdentRec.riRecord.country = data.itemMaster.countryCode;
                     this.domain.modifiedRiIdentRec.riRecord.drawingNumber = data.itemMaster.drawingNumber;
                     this.domain.modifiedRiIdentRec.riRecord.partIsOnHold = data.itemMaster.partIsOnHold;
                     this.domain.modifiedRiIdentRec.riRecord.hostOrganization = data.itemMaster.hostOrganization;
                     this.domain.modifiedRiIdentRec.riRecord.snPattern = data.itemMaster.patterNumber;
+                    this.populatePartCritCodeFromAssociatedItemMaster(data.itemMaster.partCriticalityCode);
                 } else {
                     this.domain.modifiedRiIdentRec.partDesc = null;
+                    this.populatePartCritCodeFromAssociatedItemMaster(null);
                 }
             });
         } else {
             this.domain.modifiedRiIdentRec.partDesc = null;
+            this.populatePartCritCodeFromAssociatedItemMaster(null);
         }
     }
 
@@ -2173,6 +2178,11 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
         } else {
             this.domain.modifiedRiIdentRec.partCriticalityDesc = null;
         }
+    }
+
+    populatePartCritCodeFromAssociatedItemMaster(partCriticalityCode) {
+        this.domain.modifiedRiIdentRec.riRecord.partCriticalityCode = partCriticalityCode;
+        this.handlePartCriticalityCodeUpdate();
     }
 
     // find form section

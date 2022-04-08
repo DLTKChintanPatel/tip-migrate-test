@@ -1,4 +1,4 @@
-// LINT_TAG 893BE755284A586FD3A01A756EA57662ED7F5360469B6D1B9E26F548652B5742
+// LINT_TAG F5220E35AD691860E305228A91FA36038E5DA55278EE48E49350DBB3827961DD
 'use strict';
 import $log from 'hlog';
 import ChLetterTypeController from '../chLetterType.controller';
@@ -48,7 +48,8 @@ class ChLetterTypeListController extends ChLetterTypeController {
 
     loadData() {
         let params = {
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu":     this.showChildBUCheckBox()
         };
         this.chLetterTypeListService.getChLetterTypeList(params).then(data => {
             if (data.message) {

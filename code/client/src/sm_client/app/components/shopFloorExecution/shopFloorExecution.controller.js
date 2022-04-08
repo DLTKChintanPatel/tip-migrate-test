@@ -1,4 +1,4 @@
-// LINT_TAG AE21EC586A6907D3E9814334CC5298870ECB46A430778A6D60CB5059C30BD58C
+// LINT_TAG 716E9ABAD369F6671E5ECEC21FAA826CA319985B2B76822F3D1DBE3A044C9BCB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1573,6 +1573,8 @@ class ShopFloorExecutionController extends ComponentController {
             thisScope.workOrderAttachSettings.attachmentGrp = rowData.attachmentGrp;
             thisScope.partIsOnHold = (rowData.partIsOnHold == "T");
             thisScope.woIsActive = (rowData.rstatus == "A");
+            thisScope.mrpRevision = rowData.mrpRouteRev;
+            thisScope.alternate = rowData.alternate;
             thisScope.populateSfHeaderTextAndImage(rowData, thisScope);
         } else {
             //no selected work order, need to clear header info

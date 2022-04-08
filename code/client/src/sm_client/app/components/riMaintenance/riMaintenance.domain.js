@@ -1,4 +1,4 @@
-// LINT_TAG CCECA740B7419C44641A6AC90873AEF9439671ADE55F523FF303A535684A1064
+// LINT_TAG 1B5C9BC9528BC43931614AA4C98FD1C4DB456D3FF29264CEE568BFA6742D53A1
 'use strict';
 import $log from 'hlog';
 
@@ -42,19 +42,20 @@ class RiMaintenanceDomain {
         this.isTraceableCodesTabEdited = false;
         this.drawRedBorderRiIdent = {};
         this.displayLabelID = {
-            "supplier":     'SUPPLIER',
-            "siteCode":     'SITE_CODE',
-            "manufacturer": 'MANUFACTURER',
-            "location":     'LOCATION_CODE',
-            "factoryCode":  'FACTORY_CODE',
-            "programCode":  'PROGRAM_CODE',
-            "wdsProject":   'PROJECT',
-            "contract":     'CONTRACT',
-            "poNumber":     'PO_NUMBER',
-            "partFamily":   'PART_FAMILY',
-            "partRevision": 'PART_REVISION',
-            "lotResult":    'INSPECTORS_REMARKS',
-            "warehouse":    'WAREHOUSE',
+            "supplier":            'SUPPLIER',
+            "siteCode":            'SITE_CODE',
+            "manufacturer":        'MANUFACTURER',
+            "location":            'LOCATION_CODE',
+            "factoryCode":         'FACTORY_CODE',
+            "programCode":         'PROGRAM_CODE',
+            "wdsProject":          'PROJECT',
+            "contract":            'CONTRACT',
+            "poNumber":            'PO_NUMBER',
+            "partFamily":          'PART_FAMILY',
+            "partRevision":        'PART_REVISION',
+            "lotResult":           'INSPECTORS_REMARKS',
+            "warehouse":           'WAREHOUSE',
+            "partCriticalityCode": 'PART_CRITICALITY_CODE'
         };
         this.savedDataConfirmMsgs = [];
         this.suffixFocusId = '';

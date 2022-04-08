@@ -1,4 +1,4 @@
-// LINT_TAG 935181622FC0630711264A93DCCB025CD1B878E246523243302B9DA75E3149C4
+// LINT_TAG 50D02CBA1B506EEED53660006BACDA10143D693C0062C5D1DF7EBAA4DB285D6D
 'use strict';
 
 import FmeTypeController from '../fmeType.controller';
@@ -33,30 +33,42 @@ class FmeTypeListController extends FmeTypeController {
         });
     }
 
+    sortGridDataByDisplayOrder() {
+        this.domain.fmeTypeGridOriginalData.sort((fmeType1, fmeType2) => this.compareNumericIgnoringNull(fmeType1.typeOrder, fmeType2.typeOrder));
+        this.domain.fmeTypeGridData.sort((fmeType1, fmeType2) => this.compareNumericIgnoringNull(fmeType1.typeOrder, fmeType2.typeOrder));
+        this.domain.fmeTypeGridResults.sort((fmeType1, fmeType2) => this.compareNumericIgnoringNull(fmeType1.typeOrder, fmeType2.typeOrder));
+    }
+
     loadData() {
-        if (this.domain.fmeTypeGridData.length == 0 && !this.domain.showHistory) {
-            let params = {
-                "businessUnit": this.userData.businessUnit
-            };
-            this.fmeTypeListService.getFmeTypeList(params).then(data => {
-                if (data.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    if (data.fmeTypeList) {
-                        let dateModifiedData = data.fmeTypeList.map(row => {
-                            this.convertDataForUi(row);
-                            row.dateModified = this.dateToFrmtDateDetailed(row.dateModified);
-                            return row;
-                        });
-                        this.domain.fmeTypeGridOriginalData = angular.copy(dateModifiedData);
-                        this.domain.fmeTypeGridData = angular.copy(dateModifiedData);
-                        this.domain.createMapSource();
+        if (!this.domain.showHistory) {
+            if (this.domain.fmeTypeGridData.length == 0) {
+                let params = {
+                    "businessUnit": this.userData.businessUnit
+                };
+                this.fmeTypeListService.getFmeTypeList(params).then(data => {
+                    if (data.message) {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        this.domain.fmeTypeGridData = [];
+                        if (data.fmeTypeList) {
+                            let dateModifiedData = data.fmeTypeList.map(row => {
+                                this.convertDataForUi(row);
+                                row.dateModified = this.dateToFrmtDateDetailed(row.dateModified);
+                                return row;
+                            });
+                            this.domain.fmeTypeGridOriginalData = angular.copy(dateModifiedData);
+                            this.domain.fmeTypeGridData = angular.copy(dateModifiedData);
+                            this.sortGridDataByDisplayOrder();
+                            this.domain.createMapSource();
+                        } else {
+                            this.domain.fmeTypeGridData = [];
+                        }
+                        this.domain.firstLoad = true;
                     }
-                    this.domain.firstLoad = true;
-                }
-            });
+                });
+            } else {
+                this.sortGridDataByDisplayOrder();
+                this.domain.createMapSource();
+            }
         }
     }
 

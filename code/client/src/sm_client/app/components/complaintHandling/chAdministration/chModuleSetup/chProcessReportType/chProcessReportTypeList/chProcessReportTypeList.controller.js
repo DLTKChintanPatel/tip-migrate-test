@@ -1,4 +1,4 @@
-// LINT_TAG C150D97BF39E9E5A338571E30C5391F6B576DA8A38ABB5C34166D9C82E010577
+// LINT_TAG DC8907B4B301153B2380D975CF847C9E2F8887CE63FB47602A8456F1273B6148
 'use strict';
 import $log from 'hlog';
 import ChProcessReportTypeController from '../chProcessReportType.controller';
@@ -33,7 +33,8 @@ class ChProcessReportTypeListController extends ChProcessReportTypeController {
         this.chProcessReportTypeListGridConfig = this.getChProcessReportTypeListGridConfig(this);
         if (!this.domain.chProcessReportTypeGridData || this.domain.chProcessReportTypeGridData.length < 1) {
             let params = {
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit,
+                "queryLbu":     this.showChildBUCheckBox()
             };
             this.chProcessReportTypeListService.getChProcessReportList(params).then(data => {
                 if (data.message) {

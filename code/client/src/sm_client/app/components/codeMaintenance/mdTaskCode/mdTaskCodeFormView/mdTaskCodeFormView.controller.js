@@ -1,4 +1,4 @@
-// LINT_TAG C222536EF91E7AFFD9B375436474C05F4F5300ADD3AC21805AB0E9641E2A4CE1
+// LINT_TAG 4EDA23DF399EEC6DC51F561518E79AFB76543F0EE27F2E9ACC64BAFD21F35FAC
 'use strict';
 import $log from 'hlog';
 import MDTaskCodeController from '../mdTaskCode.controller';
@@ -64,7 +64,8 @@ class MDTaskCodeFormViewController extends MDTaskCodeController {
             "appliesToAPQ":             this.domain.fromModule == 'APQ' ? 'T' : 'F',
             "header":                   'F',
             "riskAssesmentRequired":    'F',
-            "alwScheduleStatImpactApq": 'F'
+            "alwScheduleStatImpactApq": 'F',
+            "taskApprovalRequired":     'F'
             // whoModified: this.userData.loginId,
             // dateModifiedValue: have to add
         };
@@ -79,6 +80,7 @@ class MDTaskCodeFormViewController extends MDTaskCodeController {
             this.record.header = this.record.header == 'T' ? true : false;
             this.record.riskAssesmentRequired = this.record.riskAssesmentRequired == 'T' ? true : false;
             this.record.alwScheduleStatImpactApq = this.record.alwScheduleStatImpactApq == 'T' ? true : false;
+            this.record.taskApprovalRequired = this.record.taskApprovalRequired == 'T' ? true : false;
             if (this.record.rstatus != "I" && this.userData.menuAccessMap.MDfrmGTaskCodes953 && this.userData.menuAccessMap.MDfrmGTaskCodes953.accessType == 'E' && this.userData.businessUnit == this.record.businessUnit) {
                 this.domain.isScreenReadOnly = false;
             } else {
@@ -113,7 +115,8 @@ class MDTaskCodeFormViewController extends MDTaskCodeController {
                 "header":                   this.record.header == true ? 'T' : 'F',
                 "riskAssesmentRequired":    this.record.riskAssesmentRequired == true ? 'T' : 'F',
                 "taskPlanCompletion":       this.record.taskPlanCompletion,
-                "alwScheduleStatImpactApq": this.record.alwScheduleStatImpactApq == true ? 'T' : 'F'
+                "alwScheduleStatImpactApq": this.record.alwScheduleStatImpactApq == true ? 'T' : 'F',
+                "taskApprovalRequired":     this.record.taskApprovalRequired == true ? 'T' : 'F',
             },
             "businessUnit":    this.userData.businessUnit,
             "taskPlanUpdated": this.prevMemoText == this.memoText ? false : true,
@@ -246,6 +249,7 @@ class MDTaskCodeFormViewController extends MDTaskCodeController {
         this.dataModified();
         this.record.riskAssesmentRequired = this.record.appliesToAPQ ? this.record.riskAssesmentRequired : false;
         this.record.alwScheduleStatImpactApq = this.record.appliesToAPQ ? this.record.alwScheduleStatImpactApq : false;
+        this.record.taskApprovalRequired = this.record.appliesToAPQ ? this.record.taskApprovalRequired : false;
     }
 
     appliesToCMChanged() {
@@ -259,6 +263,7 @@ class MDTaskCodeFormViewController extends MDTaskCodeController {
     headerChanged() {
         this.dataModified();
         this.record.riskAssesmentRequired = this.record.header ? false : this.record.riskAssesmentRequired ;
+        this.record.taskApprovalRequired = this.record.header ? false : this.record.taskApprovalRequired ;
     }
 }
 

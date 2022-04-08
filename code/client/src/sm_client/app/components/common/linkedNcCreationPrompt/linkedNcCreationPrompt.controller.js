@@ -1,4 +1,4 @@
-// LINT_TAG 58C28FE3A8F9799FBD1FFB35C50F1303F8B1006D98A414692BDBC4A326F33975
+// LINT_TAG 50929E388FC7003F329259EC420DBED1F4B4A9FCEB930E8160236F9060BEB037
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -437,6 +437,7 @@ class LinkedNcCreationPromptController {
                             "stepOrderSub":         this.parentRecord[this.propertyMap.stepOrderSub] ? this.parentRecord[this.propertyMap.stepOrderSub] : '',
                             "ncToolNum":            this.parentRecord[this.propertyMap.ncToolNum] ? this.parentRecord[this.propertyMap.ncToolNum] : '',
                             "gtCommRefNum":         this.parentRecord[this.propertyMap.gtCommRefNum] ? this.parentRecord[this.propertyMap.gtCommRefNum] : '',
+                            "ncToolDesc":           this.parentRecord[this.propertyMap.ncToolDesc] ? this.parentRecord[this.propertyMap.ncToolDesc] : ''
                         },
                         "serialMaster":       this.isSerialized || this.lotControlled  ? this.generateSerialList() : [],
                         "customElementsData": this.customElementsData || [],

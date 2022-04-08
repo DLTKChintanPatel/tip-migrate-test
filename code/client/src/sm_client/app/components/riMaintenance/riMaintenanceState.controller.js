@@ -1,4 +1,4 @@
-// LINT_TAG 2A5CD8E6CE03FB686EE53AF9D70518D1A04EF3C2580883920EB9EC593481EFBD
+// LINT_TAG 39A37D1D39A3D9E54C52CA1DAEE9DFEED376A690831BBBC494C8A87A880D1AE9
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from './riMaintenance.controller';
@@ -399,6 +399,7 @@ class RiMaintenanceStateController extends RiMaintenanceController {
             } else {
                 // If there are Warnings, user must accept them to continue
                 if (this.domain.savedDataConfirmMsgs != []) {
+                    angular.element('#riconfirmmodal').modal('show');
                     this.showNextWarningMessage();
                 }
             }
@@ -416,8 +417,8 @@ class RiMaintenanceStateController extends RiMaintenanceController {
             let createWarningMessage = this.vari[0][ekey];
             createWarningMessage = createWarningMessage.replace("%1%", this.vari[0][dkey]);
             this.confirmMessage = createWarningMessage;
-            angular.element('#riconfirmmodal').modal('show');
         } else {
+            angular.element('#riconfirmmodal').modal('hide');
             this.domain.focusId = "";
             this.saveFunction();
         }

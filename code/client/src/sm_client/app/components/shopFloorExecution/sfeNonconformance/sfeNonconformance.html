@@ -212,6 +212,80 @@
     </div>
 </div>
 
+<!-- Update Traceablity Configuration Modal -->
+<!-- Any update in this modal needs to be mirrored in nonconformance.html -->
+<div class="modal" id="updateTraceableConfigModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="width:60%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].UPDATE_TRACEABLE_CONFIGURATION}}</h5>
+            </div>
+            <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
+                <div class="row" style="margin-bottom: 15px;">
+                    <div class="col-md-12">
+                        <label>{{vm.domain.TC_EXISTS_FOR_THIS_LL_PART_NUMBER_SERIAL_NUMBER_COMBINATION_LABEL}}</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <label>{{vm.vari[0].PLEASE_SELECT_AN_OPTION_FROM_THE_FOLLOWING_LIST}}</label>
+                    </div>
+                </div>
+                <hr/>
+                <div class="row">
+                    <div class="col-md-12">
+                        <input type="radio" ng-model="vm.domain.updateTcModalRecord.updateOption" ng-change="vm.updateConfigOptionChanged()" value="removeLlSerialNumber" />
+                        <label>{{vm.domain.REMOVE_LL_SERIAL_NUMBER_FROM_THE_CONFIGURATION_LABEL}}</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <input type="radio" ng-model="vm.domain.updateTcModalRecord.updateOption" ng-change="vm.updateConfigOptionChanged()" value="removeAndReplaceLlSerialNumber" />
+                        <label>{{vm.domain.REMOVE_AND_REPLACE_LL_SERIAL_NUMBER_FROM_THE_CONFIGURATION_LABEL}}</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <input type="radio" ng-model="vm.domain.updateTcModalRecord.updateOption" ng-change="vm.updateConfigOptionChanged()" value="removeAndReplaceLlPartAndSerialNumber" />
+                        <label>{{vm.domain.REMOVE_AND_REPLACE_LL_PART_NUMBER_SERIAL_NUMBER_FROM_THE_CONFIGURATION_LABEL}}</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <input type="radio" ng-model="vm.domain.updateTcModalRecord.updateOption" ng-change="vm.updateConfigOptionChanged()" value="doNotUpdate" />
+                        <label>{{vm.vari[0].DO_NOT_UPDATE_THE_CONFIGURATION_AT_THIS_TIME}}</label>
+                    </div>
+                </div>
+                <hr style="margin-bottom: 2px">
+                <hr style="margin-top: 2px">            
+                <div class="row">
+                    <div class="col-md-4">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPLACEMENT_SERIAL_NUMBER}}">{{vm.vari[0].REPLACEMENT_SERIAL_NUMBER}}</label>
+                        <input type="text" class="form-control" id="replaceSerialId" ng-model="vm.domain.updateTcModalRecord.replaceSerialNumber" 
+                            ng-disabled="!vm.isReplaceSerialNumEnabled()" capitalize="true" name="none" autocomplete="off" >
+                        <span ng-click="vm.openSerialAssignFindForm()" ng-hide="!vm.isReplaceSerialNumEnabled()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPLACEMENT_PART_NUMBER}}">{{vm.vari[0].REPLACEMENT_PART_NUMBER}}</label>
+                        <input type="text" class="form-control" id="replacePartId" list="partNumberMRUList" ng-model="vm.domain.updateTcModalRecord.replacePartNumber" 
+                            ng-disabled="!vm.isReplacePartNumEnabled()" capitalize="true" name="none" autocomplete="off">
+                        <datalist id="partNumberMRUList">
+                            <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                        </datalist>
+                        <span ng-click="vm.openPartNumberFindFromUpdateTC()" ng-hide="!vm.isReplacePartNumEnabled()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-click="vm.cancelClickedOnUpdateTcModal()">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-default" ng-click="vm.okClickedOnUpdateTcModal()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- Audit trail grid model -->
 <div class="modal" id="auditTrailGrid" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px; width:70%;">

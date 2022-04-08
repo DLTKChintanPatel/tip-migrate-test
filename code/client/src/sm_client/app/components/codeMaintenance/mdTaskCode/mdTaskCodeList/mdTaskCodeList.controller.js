@@ -1,4 +1,4 @@
-// LINT_TAG 69706E9FC11964850A3723AC8E69EC424185FBCA7F0FABE4864C578DB64572B
+// LINT_TAG EB690E6B764C67FF44F15AAF3A979C93E5ED9DD176AE7B9D839B0AE97F62314F
 'use strict';
 import $log from 'hlog';
 import MDTaskCodeController from '../mdTaskCode.controller';
@@ -36,6 +36,7 @@ class MDTaskCodeListController extends MDTaskCodeController {
 
     loadData() {
         this.taskCodeGridConfig = this.getListGridConfigs(this);
+        this.firstLoad = true;
     }
 
     changeSelectedRow() {
@@ -56,7 +57,7 @@ class MDTaskCodeListController extends MDTaskCodeController {
             "enabled": true
         };
         gridConfig.scrolling = {
-            "mode": 'infinite'
+            "mode": 'virtual'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
@@ -68,7 +69,8 @@ class MDTaskCodeListController extends MDTaskCodeController {
             superOnContentReady(e);
             let dataGrid = getGridInstance(self.taskCodeGridContainer);
 
-            if (this.domain.originalGridData.length > 0) {
+            if (this.domain.originalGridData.length > 0 && this.firstLoad) {
+                this.firstLoad = false;
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource().sort();

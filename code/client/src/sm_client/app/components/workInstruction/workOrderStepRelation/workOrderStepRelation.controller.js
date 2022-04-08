@@ -1,4 +1,4 @@
-// LINT_TAG AD199EBDAC771FA7DC03BBBC410E1BDD7487605D95F2BC4470590B3D670CBAE0
+// LINT_TAG E5DA0539EC91F28B21431A2DB4FC54FEFE1F5C53F1BB20B0AB508E87C83773FA
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -1416,7 +1416,7 @@ class WOOpStepRelController extends WorkInstructionController {
                 this.launchExternalTypeList = this.domain.alwEditRouteInspStepOnly ? this.domain.allowedOpMethods : null;
                 if (this.copyStepsOption === 'routing') {
                     angular.element("#routeCodeQuery").modal('show');
-                    openRouteCodeFindForm(this, false, true);
+                    openRouteCodeFindForm(this, false, false);
                 } else {
                     angular.element('#WorkOrderFind').modal('show');
                     openWorkOrderFindForm(this, null, null, null, null, null, null, 'WoCopySteps');

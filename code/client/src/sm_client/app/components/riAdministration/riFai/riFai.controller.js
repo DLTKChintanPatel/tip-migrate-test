@@ -1,4 +1,4 @@
-// LINT_TAG 60445244337BBED22B7AB05C471681AB553B826FC02457F232D54A47EEB01AEB
+// LINT_TAG 9C4FF666377BAEA2D840652DF3F9D1221CD5BA36230D183A7BA3ACBC84C70490
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -10,12 +10,12 @@ import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/at
 class RiFaiController extends ComponentController {
     // constructor(name, dataService, $state, $stateParams, $q, doSync, $scope) {
     //     super(name, dataService, $state, $q, $scope);
-    constructor ( name, dataService, rifaidomain, riFaiService, $state, $stateParams, $q, $scope, $timeout ) {
+    constructor ( name, dataService, rifaidomain, riFaiService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService ) {
         super( name, dataService, $state, $q, $scope );
         this.domain = rifaidomain;
         this.service = riFaiService;
         this.timeout = $timeout;
-
+        this.messageDialogBoxService = messageDialogBoxService;
         this.$state = $state;
         this.$scope = $scope;
 

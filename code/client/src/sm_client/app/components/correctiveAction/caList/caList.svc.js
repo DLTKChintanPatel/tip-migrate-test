@@ -1,4 +1,4 @@
-// LINT_TAG 555A9354D44EDA5C434658687F26B9727D0006371520D408E0DC70C92C3787F5
+// LINT_TAG FA6DF554FCC1121BBA935B06984B0B2E1899D20D84966EF34A0C9CC6278FC74F
 'use strict';
 
 class caListService {
@@ -642,6 +642,12 @@ class caListService {
                 "dataField": 'processDateAppr',
                 "dataType":  "date",
                 "caption":   lang.DATE_APPROVED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'caProjectDesc',
+                "dataType":  'string',
+                "caption":   lang.PROJECT_DESC
             }
         ];
     }

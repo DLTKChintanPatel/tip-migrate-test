@@ -1,4 +1,4 @@
-// LINT_TAG 9BC8E1926967F7DB67A58578FE988613E2854F6E51D7222C475E15446B23B066
+// LINT_TAG E892216ABF3FE412D42DD8B7EDD07895A841029F5BAECA1261C760FDA06FB381
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1395,6 +1395,7 @@ class ComplaintHandlingController extends ComponentController {
     }
 
     checkClockOn() {
+        this.doExtendChecks = true;
         runClockOn(this.userData.loginId, this.domain.externalDomain, this).then(result => {
             $log.info("checkClockOn: ", result.clockedOn);
             if (result.clockedOn) {

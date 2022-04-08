@@ -1,4 +1,4 @@
-// LINT_TAG 2756F192E204F4A6043194AB1666AC8F16D5B996B1F52FD3B6B1F380F1D3190A
+// LINT_TAG F5A6E2675611275E2A10AFDF688C3873A4E891D93D72E5D480365584F95C067E
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -649,7 +649,7 @@ class TraceableResultController extends RIResultController {
     validateQtyAccepted(rows) {
         let totQty = 0;
         for (let i = 0; i < rows.length; i++) {
-            totQty += rows[i].qtySn;
+            totQty = this.roundDecimal(totQty + rows[i].qtySn);
         }
         let qtyStocked = (this.domain.modifiedRiIdentRec.riRecord.qtyStocked == null) ? 0 : this.domain.modifiedRiIdentRec.riRecord.qtyStocked;
         if (qtyStocked > 0 && (this.domain.modifiedRiIdentRec.riRecord.qtyAccepted - totQty) < qtyStocked) {
@@ -670,7 +670,7 @@ class TraceableResultController extends RIResultController {
                 //     selectedRow.action = 'O';
                 //     dataGrid.selectRows(selectedRow, false);
                 // }, 0);
-                this.domain.modifiedRiIdentRec.riRecord.qtyOpen += qty;
+                this.domain.modifiedRiIdentRec.riRecord.qtyOpen = this.roundDecimal(this.domain.modifiedRiIdentRec.riRecord.qtyOpen + qty);
             }
             this.Timeout(() => {
                 for (let selectedRow of selectedRows) {
@@ -700,8 +700,9 @@ class TraceableResultController extends RIResultController {
                 //     selectedRow.action = action;
                 //     dataGrid.selectRows(selectedRow, false);
                 // }, 0);
-                this.domain.modifiedRiIdentRec.riRecord[varName] += qty;
-                this.domain.modifiedRiIdentRec.riRecord.qtyOpen -= qty;
+
+                this.domain.modifiedRiIdentRec.riRecord[varName] = this.roundDecimal(this.domain.modifiedRiIdentRec.riRecord[varName] + qty);
+                this.domain.modifiedRiIdentRec.riRecord.qtyOpen = this.roundDecimal(this.domain.modifiedRiIdentRec.riRecord.qtyOpen - qty);
             }
             this.Timeout(() => {
                 for (let selectedRow of selectedRows) {
@@ -734,19 +735,19 @@ class TraceableResultController extends RIResultController {
     decrementQtyBasedOnAction(action, qty) {
         switch (action) {
             case 'A':
-                this.domain.modifiedRiIdentRec.riRecord.qtyAccepted -= qty;
+                this.domain.modifiedRiIdentRec.riRecord.qtyAccepted = this.roundDecimal(this.domain.modifiedRiIdentRec.riRecord.qtyAccepted - qty);
                 break;
             case 'R':
-                this.domain.modifiedRiIdentRec.riRecord.qtyRejected -= qty;
+                this.domain.modifiedRiIdentRec.riRecord.qtyRejected = this.roundDecimal(this.domain.modifiedRiIdentRec.riRecord.qtyRejected - qty);
                 break;
             case 'N':
-                this.domain.modifiedRiIdentRec.riRecord.qtyMrb -= qty;
+                this.domain.modifiedRiIdentRec.riRecord.qtyMrb = this.roundDecimal(this.domain.modifiedRiIdentRec.riRecord.qtyMrb - qty);
                 break;
             case 'S':
-                this.domain.modifiedRiIdentRec.riRecord.qtyScrap -= qty;
+                this.domain.modifiedRiIdentRec.riRecord.qtyScrap = this.roundDecimal(this.domain.modifiedRiIdentRec.riRecord.qtyScrap - qty);
                 break;
             case 'D':
-                this.domain.modifiedRiIdentRec.riRecord.qtyDestroyed -= qty;
+                this.domain.modifiedRiIdentRec.riRecord.qtyDestroyed = this.roundDecimal(this.domain.modifiedRiIdentRec.riRecord.qtyDestroyed - qty);
                 break;
             default:
                 break;
@@ -872,11 +873,11 @@ class TraceableResultController extends RIResultController {
         this.domain.modifiedRiIdentRec.transactList.forEach(row => {
             if (row.action == 'O') {
                 row.action = 'A';
-                openQtyToDecrement += row.qtySn;
+                openQtyToDecrement = this.roundDecimal(openQtyToDecrement + row.qtySn);
             }
         });
-        this.domain.modifiedRiIdentRec.riRecord.qtyAccepted += openQtyToDecrement;
-        this.domain.modifiedRiIdentRec.riRecord.qtyOpen -= openQtyToDecrement;
+        this.domain.modifiedRiIdentRec.riRecord.qtyAccepted = this.roundDecimal(this.domain.modifiedRiIdentRec.riRecord.qtyAccepted + openQtyToDecrement);
+        this.domain.modifiedRiIdentRec.riRecord.qtyOpen = this.roundDecimal(this.domain.modifiedRiIdentRec.riRecord.qtyOpen - openQtyToDecrement);
         this.inspectionComplete();
     }
 

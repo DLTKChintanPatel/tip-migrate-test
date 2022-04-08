@@ -1,4 +1,4 @@
-// LINT_TAG C3D1618B55DCB3A375D2948BAF45BF8A5D478D9E879006EEC5C5790DFB4EB083
+// LINT_TAG C82B402B5B1EB47054787A17EEA2C7656E3C1E78D694B141677F760E04DFE236
 'use strict';
 
 class mdTaskCodeListService {
@@ -85,6 +85,19 @@ class mdTaskCodeListService {
             "alignment": 'center',
             "dataField": 'alwScheduleStatImpactApq',
             "caption":   lang.IMPACT_SCHEDULE_STATUS
+        },
+        {
+            "alignment":          'center',
+            "dataField":          'taskApprovalRequired',
+            "caption":            lang.TASK_APPROVAL_REQUIRED,
+            "calculateCellValue": function ( data ) {
+                let cellvalue = ( data.taskApprovalRequired == 'T' || data.taskApprovalRequired == true ) ? true : false;
+                return cellvalue;
+            },
+            "setCellValue": function ( rowData, value ) {
+                var newValue = ( value == true ? 'T' : 'F' ) ;
+                this.defaultSetCellValue( rowData, newValue );
+            }
         }
         ];
         return columns;

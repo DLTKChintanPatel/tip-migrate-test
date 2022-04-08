@@ -1,4 +1,4 @@
-// LINT_TAG C4AD338A488FA4847BA1C1750A5275005F4644B3C9A04314B33B3B6CA371924A
+// LINT_TAG D2ADC18EA1B61A30FE27C79266EEDB0AD61179321077E4B52B913368AD49327
 'use strict';
 import $log from 'hlog';
 import TmClassSchedulingController from '../tmClassScheduling.controller';
@@ -181,6 +181,7 @@ class ClassSchedulingListController extends TmClassSchedulingController {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.currentGridResults.indexOf(e.data);
                     this.domain.originalRecord = angular.copy(this.domain.currentSelectedRecord);
+                    this.getInstructorsDeptNum();
                 }
             }
         };
@@ -225,6 +226,7 @@ class ClassSchedulingListController extends TmClassSchedulingController {
                     "paginate": false,
                     "pageSize": 8
                 });
+                this.getInstructorsDeptNum();
             }
         } );
     }

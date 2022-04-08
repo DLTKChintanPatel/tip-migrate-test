@@ -1,4 +1,4 @@
-// LINT_TAG 5FE860DC88D05645B01FEEA6BCAEE06606D069D7DEAE74571E113D572A3D0800
+// LINT_TAG DCFCEEDC071DF99BA7256E1F6A3FF70D743FE6109E0870E025E07DD54313C6C8
 /**
  * Base controller class
  */
@@ -1370,7 +1370,7 @@ class ComponentController {
         }
     }
 
-    //Convert date object into detailed date string (mm/dd/yyy hh:mm:ss)
+    //Convert date object into detailed date string (mm/dd/yyy hh:mm:ss am/pm)
     dateToFrmtDateDetailed(dateObj) {
         if (dateObj) {
             let date = new Date(dateObj);
@@ -3031,6 +3031,22 @@ class ComponentController {
         supplierParamObj.includeInternalContact = includeInternalContact;
         supplierParamObj.forceCloseOperationWhenNoData = forceCloseWhenNoData;
         return supplierParamObj;
+    }
+
+    compareNumericIgnoringNull(value1, value2) {
+        if (value1 === null) {
+            return 1;
+        }
+
+        if (value2 === null) {
+            return -1;
+        }
+
+        if (value1 === value2) {
+            return 0;
+        }
+
+        return value1 < value2 ? -1 : 1;
     }
 }
 

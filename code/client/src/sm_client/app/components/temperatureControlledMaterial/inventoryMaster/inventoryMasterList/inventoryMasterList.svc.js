@@ -1,4 +1,4 @@
-// LINT_TAG 95B87E97F03B991C3D55F20EA424FCA5F443EC04C8439FC514202191ADADEA73
+// LINT_TAG DB9D6BDD62BD3080E50AB9A121F7203DBBFB65A361DC776002FE14506740C00E
 'use strict';
 
 class inventoryMasterListService {
@@ -62,7 +62,7 @@ class inventoryMasterListService {
             {
                 "alignment": 'center',
                 "dataField": 'dateOfInventory',
-                "dataType":  'date',
+                "dataType":  'datetime',
                 "caption":   lang.DATE_OF_INVENTORY
             },
             {
@@ -196,7 +196,7 @@ class inventoryMasterListService {
             {
                 "alignment": 'center',
                 "dataField": 'shelfLifeWipExpirationDate',
-                "dataType":  'date',
+                "dataType":  'datetime',
                 "caption":   lang.SHELF_LIFE_WIP_EXPIRATION_DATE
             },
             {
@@ -204,6 +204,12 @@ class inventoryMasterListService {
                 "dataField": 'inventoryItemNumber',
                 "caption":   lang.INVENTORY_ITEM_NUMBER
             },
+            {
+                "alignment": 'center',
+                "dataField": 'dateRevised',
+                "dataType":  'datetime',
+                "caption":   lang.DATE_OF_TRANSACTION
+            }
         ];
     }
 

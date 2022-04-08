@@ -1,4 +1,4 @@
-// LINT_TAG A2FFC6881D322547909C26BCD3ADEB5699B300F29C9BDD19AAFAF5E8541BE678
+// LINT_TAG 8CBA44E6D752700EC71C1569A213285618AD028FF6160E0BC7F30C19C3B258BC
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -550,10 +550,13 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
         modalSettings.canShowCancel = true;
         modalSettings.modalOkText = thisScope.vari[0].OK;
         modalSettings.modalCancelText = thisScope.vari[0].CANCEL;
+        thisScope.removeNegativeTabIndexAndStore();
         let modalInstance = showInputModal(modalSettings);
         modalInstance.result.then(function (url) {
             thisScope.linkUrlChecks(url);
+            thisScope.restoreRemovedTabIndexedElements();
         }, function () {
+            thisScope.restoreRemovedTabIndexedElements();
         });
     };
 
@@ -565,10 +568,13 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
         modalSettings.canShowCancel = true;
         modalSettings.modalOkText = thisScope.vari[0].OK;
         modalSettings.modalCancelText = thisScope.vari[0].CANCEL;
+        thisScope.removeNegativeTabIndexAndStore();
         let modalInstance = showInputModal(modalSettings);
         modalInstance.result.then(function (path) {
             thisScope.linkFileChecks(path);
+            thisScope.restoreRemovedTabIndexedElements();
         }, function () {
+            thisScope.restoreRemovedTabIndexedElements();
         });
     };
 
@@ -1549,6 +1555,23 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
         } );
     };
 
+    thisScope.removeNegativeTabIndexAndStore = () => {
+        // the default tab index for uibModal is -1.
+        // If there is some opened modal with tab index
+        // then no input element in uibModal can be focused
+        // To resolve this, we are removing the tabIndex attributes from them
+        // and will restore them later when the modal get closed
+        thisScope.tabIndexedElements = $('.modal:visible[tabIndex=-1]');
+        thisScope.tabIndexedElements.removeAttr('tabindex');
+    };
+
+    thisScope.restoreRemovedTabIndexedElements = () => {
+        if (thisScope.tabIndexedElements) {
+            thisScope.tabIndexedElements.attr('tabindex', -1);
+            thisScope.tabIndexedElements = null;
+        }
+    };
+
     thisScope.captureImage = function () {
         let cleanup = null;
         let doActive = null;
@@ -1795,6 +1818,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
 
         modalController.$inject = [ '$scope', '$uibModalInstance' ];
 
+        thisScope.removeNegativeTabIndexAndStore();
         let modalInstance = $uibModal.open( {
             "animation":   true,
             "templateUrl": 'modalImageMessage.html',
@@ -1836,8 +1860,12 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                     }
                     thisScope.uploadFileChecks(true);
                 }
+
+                thisScope.restoreRemovedTabIndexedElements();
             }, function () {
                 cleanup();
+
+                thisScope.restoreRemovedTabIndexedElements();
                 fileRef = null;
                 fileName = null;
                 fileData = null;

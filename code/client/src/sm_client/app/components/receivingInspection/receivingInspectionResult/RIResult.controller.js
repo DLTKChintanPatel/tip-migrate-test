@@ -1,4 +1,4 @@
-// LINT_TAG B71CE614162EEC43F55F36BECD1B216229D2A903E4A562E954DFB55DD61AA91A
+// LINT_TAG 5D1ECAF2FB43BD386044D2C83CA3AACCC137AEA96A0905E93C3CB00710C4AD1A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -973,8 +973,8 @@ class RIResultController extends ReceivingInspectionController {
             params.riRecord.qtyDestroyed = this.quantities.qtyDestroyedNew;
             params.riRecord.qtyOpen = this.quantities.qtyOpenNew;
         }
-        params.riRecord.dateInsp = this.dateToFrmtDateDetailed(new Date(params.riRecord.dateInsp));
-        params.riRecord.dateCreated = this.dateToFrmtDateDetailed(new Date(params.riRecord.dateCreated));
+        params.riRecord.dateInsp = this.dateToFrmtDateDetailedWithoutAmPm(new Date(params.riRecord.dateInsp));
+        params.riRecord.dateCreated = this.dateToFrmtDateDetailedWithoutAmPm(new Date(params.riRecord.dateCreated));
         if (this.domain.modifiedRiIdentRec.riRecord.resultText != this.domain.riIdentRec.riRecord.resultText) {
             params.inspectorMemoText = this.domain.modifiedRiIdentRec.riRecord.resultText;
             params.inspectorMemoChanged = true;
@@ -1522,10 +1522,10 @@ class RIResultController extends ReceivingInspectionController {
 
             sameCriteriaRows.forEach(row => {
                 text += "<p>" + this.vari[0].SN_ + colon +
-                        (!criterion.serialNum || criterion.serialNum.length == 0 ?
-                            "<blank>" : criterion.serialNum) + separator +
-                        this.vari[0].PIECE + colon + criterion.piece + separator +
-                        this.vari[0].VARIABLE_SLASH_ACTUAL + colon + criterion.measure + "</p>\n";
+                        (!row.serialNum || row.serialNum.length == 0 ?
+                            "<blank>" : row.serialNum) + separator +
+                        this.vari[0].PIECE + colon + row.piece + separator +
+                        this.vari[0].VARIABLE_SLASH_ACTUAL + colon + row.measure + "</p>\n";
             });
 
             return text + "\n";

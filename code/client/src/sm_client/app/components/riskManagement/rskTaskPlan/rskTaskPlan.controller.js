@@ -1,4 +1,4 @@
-// LINT_TAG 8330E07EA140AED9018D841420AFA001FEF90906CCCD335045CCAF1DF23EDD51
+// LINT_TAG C6FDF0AAA4E30F0DB1AA3F45EA31D38EFA608C6B1824CF5A8615D761E5DB7164
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskManagement.controller';
@@ -139,7 +139,7 @@ class RskTaskPlanController extends RiskManagementController {
             "visible": false,
             "enabled": false
         };
-        gridConfig.height = 400;
+        gridConfig.height = 580;
         gridConfig.wordWrapOption = true;
 
         let superOnContentReady = gridConfig.onContentReady;

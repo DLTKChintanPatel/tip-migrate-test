@@ -1,4 +1,4 @@
-// LINT_TAG E3BDCD6E7332AF26C1A36A63F584B34A616098727B9A04287B1A6892EC6E9BA3
+// LINT_TAG 712056A025F8EE9D29774F98DE9A74B5C9C330CC120D60E8D30AD94131B49445
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -785,7 +785,6 @@ class CheckInTransactionController extends ComponentController {
             let message = this.getVariMessage('ENTER_VALID_VARIABLE');
             message = message.replace('%1%', preventList.map(field => this.fieldLabels[field]).join(', '));
             this.showWarningMessage(message);
-            this.deSelectRowsByKeys(preventToolList);
         } else if (Object.keys(mapFieldToTools).length) {
             let failList = Object.keys(mapFieldToTools);
             this.showNextWarningMessage(0, failList, mapFieldToTools);
@@ -805,15 +804,8 @@ class CheckInTransactionController extends ComponentController {
                 acceptedWarnings.push(field);
                 this.showNextWarningMessage(index + 1, failList, mapFieldToTools, acceptedWarnings);
             }
-            this.deSelectRowsByKeys(mapFieldToTools[field]);
         });
     }
-
-    deSelectRowsByKeys(keys = []) {
-        let treeList = getTreeListInstance(this.domain.treeListContainer);
-        treeList.deselectRows(keys);
-    }
-
     advisoryMessageDisplay(advisoryList) {
         let calDueDate = [];
         let pmDueDate = [];

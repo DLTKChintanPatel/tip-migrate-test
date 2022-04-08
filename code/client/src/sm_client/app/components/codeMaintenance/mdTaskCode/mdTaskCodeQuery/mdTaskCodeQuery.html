@@ -30,23 +30,6 @@
     <div class="row">
         <div class="col-md-2 col-sm-3">
             <div class="equal-margin form-group-checkbox pl128 active-box">
-                <div id="header" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.header" ng-focus="vm.helpModalListener(vm.vari[0].HEADER, 'In_Header', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:3')"></div>&nbsp;
-                <label ng-attr-title="{{vm.vari[0].HEADER}}">{{vm.vari[0].HEADER}}</label>
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-2 col-sm-3">
-            <div class="equal-margin form-group-checkbox pl128 active-box">
-                <div id="riskAssesmentRequired" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.riskAssesmentRequired" ng-focus="vm.helpModalListener(vm.vari[0].RISK_ASSESMENT_REQUIRED, 'Risk_Assessment_Required', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:4')"></div>&nbsp;
-                <label ng-attr-title="{{vm.vari[0].RISK_ASSESMENT_REQUIRED}}">{{vm.vari[0].RISK_ASSESMENT_REQUIRED}}</label>
-            </div>
-        </div>
-    </div>
-    <br>
-    <div class="row">
-        <div class="col-md-2 col-sm-3">
-            <div class="equal-margin form-group-checkbox pl128 active-box">
                 <div id="appliesToDmViewer" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToDM"
                 ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_DM, 'Applies_to', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:5')"></div>&nbsp;
                 <label ng-attr-title="{{vm.vari[0].APPLIES_TO_DOCUMENT_MANAGEMENT}}">{{vm.vari[0].APPLIES_TO_DM}}</label>
@@ -66,7 +49,7 @@
         </div>
     </div>
     <div class="row">
-        <div class="col-md-4 col-sm-6">
+        <div class="col-md-4 col-sm-4">
             <div class="equal-margin pl128">
                 <fieldset class="scheduler-border">
                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ORDER_BY}}">{{vm.vari[0].TASK_COMPLETION}}</legend>
@@ -87,17 +70,40 @@
                 </fieldset>
             </div>
         </div>
-    </div>
-    <br>
-    <div class="row">
-        <div class="col-md-12 col-sm-12">
-            <div class="equal-margin form-group-checkbox pl128 active-box">
-                <div id="alwScheduleStatImpactApq" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.alwScheduleStatImpactApq"></div>&nbsp;
-                <label ng-attr-title="{{vm.vari[0].ALLOW_PENDING_OR_LATE_SCHEDULE_STATUS_IMPACT_APQ_SCHEDULE_STATUS}}">{{vm.vari[0].ALLOW_PENDING_OR_LATE_SCHEDULE_STATUS_IMPACT_APQ_SCHEDULE_STATUS}}</label>
+        <div class="col-md-6 col-sm-6">
+            <div class="equal-margin pl128">
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ORDER_BY}}">{{vm.vari[0].APQ_TASK_COMPLETION}}</legend>
+                    <div class="col-md-12 col-sm-12 padding-0">
+                        <div class="col-md-12 col-sm-12">
+                            <div class="equal-margin form-group-checkbox pl128 active-box">
+                                <div id="header" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.header" ng-focus="vm.helpModalListener(vm.vari[0].HEADER, 'In_Header', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:3')"></div>&nbsp;
+                                <label ng-attr-title="{{vm.vari[0].HEADER}}">{{vm.vari[0].HEADER}}</label>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12">
+                            <div class="equal-margin form-group-checkbox pl128 active-box">
+                                <div id="riskAssesmentRequired" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.riskAssesmentRequired" ng-focus="vm.helpModalListener(vm.vari[0].RISK_ASSESMENT_REQUIRED, 'Risk_Assessment_Required', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:4')"></div>&nbsp;
+                                <label ng-attr-title="{{vm.vari[0].RISK_ASSESMENT_REQUIRED}}">{{vm.vari[0].RISK_ASSESMENT_REQUIRED}}</label>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12">
+                            <div class="equal-margin form-group-checkbox pl128 active-box">
+                                <div id="alwScheduleStatImpactApq" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.alwScheduleStatImpactApq"></div>&nbsp;
+                                <label ng-attr-title="{{vm.vari[0].ALLOW_PENDING_OR_LATE_SCHEDULE_STATUS_IMPACT_APQ_SCHEDULE_STATUS}}">{{vm.vari[0].ALLOW_PENDING_OR_LATE_SCHEDULE_STATUS_IMPACT_APQ_SCHEDULE_STATUS}}</label>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12">
+                            <div class="equal-margin form-group-checkbox pl128 active-box">
+                                <div id="taskApprovalRequired" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.taskApprovalRequired"></div>&nbsp;
+                                <label ng-attr-title="{{vm.vari[0].TASK_APPROVAL_REQUIRED}}">{{vm.vari[0].TASK_APPROVAL_REQUIRED}}</label>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
             </div>
         </div>
     </div>
-
 </div>
 
 <!-- Skill Level Find Form -->

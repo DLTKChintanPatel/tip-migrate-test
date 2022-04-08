@@ -1,4 +1,4 @@
-// LINT_TAG AE2E5DAD223B9A5783E005230CF24F744F00A834D77F6124FE3AB4845C6B1AB
+// LINT_TAG 6B0112315FECFCB00DCC3761A7535919EBF89266712E062C79D44A961138E2D0
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -157,7 +157,7 @@ class FailureModeEffectsController extends ComponentController {
             if (data.message) {
                 this.showWarningMessage(data.message);
             } else {
-                this.fmeTypeListGridData = data.fmeTypeList;
+                this.fmeTypeListGridData = data.fmeTypeList.sort((fmeType1, fmeType2) => this.compareNumericIgnoringNull(fmeType1.typeOrder, fmeType2.typeOrder));
             }
         });
         this.showFmeTypeModal();

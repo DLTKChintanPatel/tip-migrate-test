@@ -1,4 +1,4 @@
-// LINT_TAG 474FDC13A54F15A24CF8032D1B8D35AFC50105D294373076E192138845D46B61
+// LINT_TAG E4AC54BF1485C7E466F58C3B1327378F38D0F99008EF4478DA582FE29BF9F779
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller';
@@ -1202,6 +1202,7 @@ class GtProcessCaliResultsController extends GtResultController {
     }
 
     generateNc() {
+        this.findFormLoaded.linkedNcCreationPrompt = true;
         let record = Object.assign({}, this.currentCalibRec);
 
         record.partNumber = this.gtMaster.partNumber;
@@ -1211,6 +1212,8 @@ class GtProcessCaliResultsController extends GtResultController {
         record.location = this.gtMaster.location;
         record.poNumber = this.gtMaster.poNumber;
         record.lineNumber = this.gtMaster.lineNumber;
+        record.commRefNum = this.gtMaster.commRefNum;
+        record.toolNumDesc = this.gtMaster.toolNumDesc;
         this.generateNcInfo(record);
     }
     getResultsText(calResult) {
@@ -1249,7 +1252,7 @@ class GtProcessCaliResultsController extends GtResultController {
     generateNcInfo(record) {
         let propertyMap = {
             // "ncRecNum":      "toolNum",
-            "ncPn":          "toolNum",
+            "ncPn":          "partNumber",
             "ncPnRev":       "partRevision",
             "ncSupplier":    "supplier",
             "siteCode":      "siteCode",
@@ -1261,7 +1264,10 @@ class GtProcessCaliResultsController extends GtResultController {
             "modLinkSn":     "gtsn",
             "ncLotQty":      "1",
             "ncQtyNc":       "1",
-            "ncQtyInsp":     "1"
+            "ncQtyInsp":     "1",
+            "ncToolNum":     "toolNum",
+            "ncToolDesc":    "toolNumDesc",
+            "gtCommRefNum":  "commRefNum"
         };
 
         let evaluations = [];
@@ -1306,7 +1312,6 @@ class GtProcessCaliResultsController extends GtResultController {
                 "isSerialized":                false,
                 "selectLinesNotSerialNumbers": true
             };
-            this.findFormLoaded.linkedNcCreationPrompt = true;
             this.timeout(() => {
                 openLinkedNcCreationPrompt(this, params);
             }, 0);

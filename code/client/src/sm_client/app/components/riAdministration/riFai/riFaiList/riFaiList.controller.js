@@ -1,4 +1,4 @@
-// LINT_TAG A68D4FA608D513FE4ADE45B71444B109B447C817CF9D2CFA6B171E7224C8414E
+// LINT_TAG 540B9EAA971436B5837381A7CEE61C8D4F13B0DCD67C83B09BA5FF22BDFB4EC0
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../grid/grid.controller';
@@ -7,8 +7,8 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../.
 import RiFaiController from '../riFai.controller';
 
 class RiFaiListController extends RiFaiController {
-    constructor ( riFaiListService, dataService, $state, rifaidomain, $stateParams, $q, $scope, $timeout ) {
-        super( 'riFaiList', dataService, rifaidomain, riFaiListService, $state, $stateParams, $q, $scope, $timeout );
+    constructor ( riFaiListService, dataService, $state, rifaidomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService ) {
+        super( 'riFaiList', dataService, rifaidomain, riFaiListService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
 
         this.riFaiListSvc = riFaiListService;
         this.gridContainer = this.enums.FAI_LIST_GRID_CONTAINER;
@@ -98,8 +98,12 @@ class RiFaiListController extends RiFaiController {
                     self.setCurrentRecordFromSelected();
                 }
             } else if ( lastSelectedRow ) {
-                self.domain.riFaiListIdx = e.component.getRowIndexByKey( lastSelectedRow );
-                e.component.selectRowsByIndexes( [ self.domain.riFaiListIdx ] );
+                self.domain.riFaiListIdx = e.component.getRowIndexByKey(lastSelectedRow);
+                if (self.domain.riFaiListIdx == -1 && self.domain.riFaiListData && self.domain.riFaiListData.length > 0) {
+                    self.domain.riFaiListIdx = 0;
+                    self.domain.selectedRow = self.domain.riFaiListData[0];
+                }
+                e.component.selectRowsByIndexes([ self.domain.riFaiListIdx ]);
             }
 
             this.domain.mapSource.filter( filter ? filter : null );

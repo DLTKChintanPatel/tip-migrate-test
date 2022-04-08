@@ -1,4 +1,4 @@
-// LINT_TAG A2B73FEE748B13D7856D523BFFABA6AA1E711ADE0CCD5B018A1070E80514865A
+// LINT_TAG 9C0219DFC470ED58FFF47C574DE43B2D4D1E68AD1863A77C05CDAFA8A4BA100F
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -679,10 +679,6 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
         }
     }
 
-    locationChange() {
-        this.enableApprovalRelationEdit(this.domain.ncType.enableApprovalRelation);
-    }
-
     enableDisableLocation() {
         getGridInstance(this.approvalGroupNcTypeListGridContainer).columnOption( "locateCode", "visible",  this.domain.ncType.enableApprovalRelation == "T" );
         getGridInstance(this.approvalGroupNcTypeListGridContainer).refresh();
@@ -698,13 +694,17 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
     }
 
     activateApprovalRelationCheckedModalClickCancel() {
-        this.domain.setNcTypeAndEditedType('enableApprovalRelation', 'F');
+        this.domain.ncType.enableApprovalRelation = 'F';
         this.enableDisableLocation();
     }
 
     activateApprovalRelationUncheckedModalClickCancel() {
-        this.domain.setNcTypeAndEditedType('enableApprovalRelation', 'T');
+        this.domain.ncType.enableApprovalRelation = 'T';
         this.enableDisableLocation();
+    }
+
+    activateApprovalRelationModalClickYes() {
+        this.domain.setNcTypeAndEditedType('enableApprovalRelation', this.domain.ncType.enableApprovalRelation);
     }
 
     cleanup ( eventType, event ) {

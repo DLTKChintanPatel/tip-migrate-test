@@ -1,4 +1,4 @@
-// LINT_TAG 1370D61AF36A48C0C188513C4F35D6E05E6134842412A498F9DD058F1FB6A0E1
+// LINT_TAG E0FBD672D851F3F7CD4064AEC8126AD0249438BF3826268D7FE71C784C7C4B27
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2265,28 +2265,28 @@ class AppController extends ComponentController {
                                         "accessType": this.userData && this.userData.menuAccessMap.SFEfrmManufacturingPlan822 ? this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('SFEfrmGSerialAssignments822'),
+                                        "isVisible":  this.userCanViewPage('SFEfrmGSerialAssignments822') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                                         "name":       lang.SERIALNUM_ASSIGNMENT,
                                         "url":        "app.serialassign",
                                         "parentName": "app.serialassign",
                                         "accessType": this.userData && this.userData.menuAccessMap.SFEfrmGSerialAssignments822 ? this.userData.menuAccessMap.SFEfrmGSerialAssignments822.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('SFEfrmSfeProcess822'),
+                                        "isVisible":  this.userCanViewPage('SFEfrmSfeProcess822') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                                         "name":       lang.SHOP_FLOOR,
                                         "url":        "app.shopfloorexecution.sfelist",
                                         "parentName": "app.shopfloorexecution",
                                         "accessType": this.userData && this.userData.menuAccessMap.SFEfrmSfeProcess822 ? this.userData.menuAccessMap.SFEfrmSfeProcess822.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('SFEfrmSfeWorkInstructions822'),
+                                        "isVisible":  this.userCanViewPage('SFEfrmSfeWorkInstructions822') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                                         "name":       lang.WORK_INSTRUCTION,
                                         "url":        "app.workinstruction.workinstructionquery",
                                         "parentName": "app.workinstruction",
                                         "accessType": this.userData && this.userData.menuAccessMap.SFEfrmSfeWorkInstructions822 ? this.userData.menuAccessMap.SFEfrmSfeWorkInstructions822.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('SFEfrmWorkOrderPriority822'),
+                                        "isVisible":  this.userCanViewPage('SFEfrmWorkOrderPriority822') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                                         "name":       lang.WORK_ORDER_PRIORITY,
                                         "url":        "app.masterdata.mdworkorder.woquery",
                                         "parentName": "app.masterdata.mdworkorder",
@@ -2303,14 +2303,14 @@ class AppController extends ComponentController {
                             {
                                 "li": [
                                     {
-                                        "isVisible":  this.userCanViewPage('SFEfrmSfeWOTravelerRpt858'),
+                                        "isVisible":  this.userCanViewPage('SFEfrmSfeWOTravelerRpt858') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                                         "name":       lang.WORK_ORDER_TRAVELER,
                                         "url":        "app.workordertraveller",
                                         "parentName": "app.workordertraveller",
                                         "accessType": this.userData && this.userData.menuAccessMap.SFEfrmSfeWOTravelerRpt858 ? this.userData.menuAccessMap.SFEfrmSfeWOTravelerRpt858.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('SFEfrmSfeDataSegmentExport858'),
+                                        "isVisible":  this.userCanViewPage('SFEfrmSfeDataSegmentExport858') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                                         "name":       lang.DATA_SEGMENT_EXPORT,
                                         "url":        "app.datasegmentexport.datasegmentexportlist",
                                         "parentName": "app.datasegmentexport",
@@ -2342,7 +2342,7 @@ class AppController extends ComponentController {
                                         "accessType": this.userData && this.userData.menuAccessMap.SFEfrmSnSpecInstruct828 ? this.userData.menuAccessMap.SFEfrmSnSpecInstruct828.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('SFEfrmSfeWorkOrderPriority828'),
+                                        "isVisible":  this.userCanViewPage('SFEfrmSfeWorkOrderPriority828') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                                         "name":       lang.SFE_WORK_ORDER_PRIORITY,
                                         "url":        "app.codemaintenance.sfeworkorderpriority.sfeworkorderpriorityquery",
                                         "parentName": "app.codemaintenance.sfeworkorderpriority",
@@ -2499,7 +2499,7 @@ class AppController extends ComponentController {
                                         "accessType": this.userData && this.userData.menuAccessMap.SNfrmSnTestInsp5 ? this.userData.menuAccessMap.SNfrmSnTestInsp5.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('SNfrmSnBOM5') && this.userData.businessUnitObj.buIsMasterBu == 'F',
+                                        "isVisible":  this.userCanViewPage('SNfrmSnBOM5'),
                                         "name":       lang.TRACEABLE_BOM,
                                         "url":        "app.traceablebom.traceablebomquery",
                                         "parentName": "app.traceablebom",

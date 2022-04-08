@@ -1,4 +1,4 @@
-// LINT_TAG 8F9E7D7512AF924EB08A6DD443854D22CC31A1881E076E256A24FA1E7F8114EC
+// LINT_TAG A5C72604F7CEDF565888556753F9B4F1771D01AFDF0D1FF20466143A69A69309
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -912,6 +912,7 @@ class NcListController extends NonconformanceController {
                 if (event && this.domain.isShopFloorNc &&
                 !this.alreadyWarnedForClockOn &&
                 (this.goingToStateWithoutSaving.includes("app.shopfloorexecution.sfenonconformance"))) {
+                    this.doExtendChecks = true;
                     runClockOn( this.userData.loginId, this.domain.externalDomain, this).then( result => {
                         this.alreadyWarnedForClockOn = true;
                         if ( result.clockedOn ) {

@@ -1,4 +1,4 @@
-// LINT_TAG 9817F754AE22B96927C6117F8C1CB2CBD88B59A863B2A9BC9D63EDA4EFA0620A
+// LINT_TAG FCB66C73EC5DC74B9371A5C24F9F86AECBB653484DBAB8DC18D85F4E2A32DA96
 'use strict';
 import $log from 'hlog';
 
@@ -116,6 +116,27 @@ class smAssociatedDocumentsService {
                 "dataType":     'datetime',
                 "allowEditing": false,
                 "caption":      lang.DATE_PERIODIC_REVIEW_DUE
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'poNumber',
+                "dataType":     'string',
+                "allowEditing": false,
+                "caption":      lang.PO_NUMBER
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'releaseNum',
+                "dataType":     'number',
+                "allowEditing": false,
+                "caption":      lang.RELEASE_NUMBER
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'poLine',
+                "dataType":     'number',
+                "allowEditing": false,
+                "caption":      lang.PO_LINE_NUMBER
             }
 
         ];

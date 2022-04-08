@@ -1,4 +1,4 @@
-// LINT_TAG 614529929415A431CEE37EA5B5FE2FA4E6B54029E50AB6A9B577E79B608EABBE
+// LINT_TAG 69AEBDE553C275861EC97A1C9A61823ED8F7BDED88363C25F86B9D45044A9BC4
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -8,8 +8,8 @@ import { openManufacturerFindForm } from '../../../common/manufacturerFindForm/m
 import RiFaiController from '../riFai.controller';
 
 class RiFaiQueryController extends RiFaiController {
-    constructor ( riFaiQueryService, dataService, $state, rifaidomain, $stateParams, $q, $scope, $timeout ) {
-        super( 'riFaiQuery', dataService, rifaidomain, riFaiQueryService, $state, $stateParams, $q, $scope, $timeout );
+    constructor ( riFaiQueryService, dataService, $state, rifaidomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService ) {
+        super( 'riFaiQuery', dataService, rifaidomain, riFaiQueryService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService );
         this.$stateParams = $stateParams;
         $log.info( "FaiQuery Constructor" );
 
