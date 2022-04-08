@@ -1,4 +1,4 @@
-// LINT_TAG C3FBE608C54FDF0988CBF473EB95554FE57D5D0C3C239E5754736A63517AC491
+// LINT_TAG B22C25E4919358B5061560DE34A7DE968DBB7C7614AA900E7476E3BAB6AB8955
 
 package com.tiptech.tipqadatamodel.dto;
 
@@ -15,7 +15,10 @@ public class TmPersonnelJobListDTO extends BaseRequestDTO{
     private boolean isDeleting;
     private String jobCodeValidationType;
     private String failedJobCode;
+    private String loginId;
     private boolean acceptWarning;
+    private boolean acceptInsertSkillRelationWarning;
+    private boolean acceptDeleteWarning;
 
     public List<TmpersonnelJobDTO> getTmpersonnelJobDTO() {
         return tmpersonnelJobDTO;
@@ -57,11 +60,35 @@ public class TmPersonnelJobListDTO extends BaseRequestDTO{
         this.failedJobCode = failedJobCode;
     }
 
+    public String getLoginId() {
+        return loginId;
+    }
+
+    public void setLoginId(String loginId) {
+        this.loginId = loginId;
+    }
+
     public boolean isAcceptWarning() {
         return acceptWarning;
     }
 
     public void setAcceptWarning(boolean acceptWarning) {
         this.acceptWarning = acceptWarning;
+    }
+
+    public boolean isAcceptInsertSkillRelationWarning() {
+        return acceptInsertSkillRelationWarning;
+    }
+
+    public void setAcceptInsertSkillRelationWarning(boolean acceptInsertSkillRelationWarning) {
+        this.acceptInsertSkillRelationWarning = acceptInsertSkillRelationWarning;
+    }
+
+    public boolean isAcceptDeleteWarning() {
+        return acceptDeleteWarning;
+    }
+
+    public void setAcceptDeleteWarning(boolean acceptDeleteWarning) {
+        this.acceptDeleteWarning = acceptDeleteWarning;
     }
 }

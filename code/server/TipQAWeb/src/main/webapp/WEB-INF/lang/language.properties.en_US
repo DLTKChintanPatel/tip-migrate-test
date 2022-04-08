@@ -11399,3 +11399,5 @@ RISK_ASSESMENT_CANNOT_COMPLETED_AS_TASK_PLAN_NOT_COMPLETED_OR_APPROVED = Risk As
 THE_DOCUMENT_HAS_TASKS_INCOMPLETE=The Document cannot be processed from a Status of 'WR'. Not all Task Plan rows have been completed.
 SLD_WD_CHILDNUM=WD - NC Child Number
 ENABLE_ADDITIONAL_NC_TYPE_TO_APPROVAL=Enable Additional NC Type To Approval Relations
+WARN_INSERT_PERSONNEL_TO_SKILL_RELATION = Any Skill Level related to the Job Code that the Personnel ID does not already have will be added upon save. Do you wish to continue? 
+WARN_DELETE_JOB_CODE = Any Skill Level related to the Job Code that the Personnel ID has as a required skill, that is not required by any other Jog Code related will be marked as no longer required upon deletion. Do you wish to continue?
