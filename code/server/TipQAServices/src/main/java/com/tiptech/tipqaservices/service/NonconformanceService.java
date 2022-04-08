@@ -5434,6 +5434,7 @@ public class NonconformanceService {
                     aNonconformance.setNcStatus("CLS");
                     aNonconformance.setNextEscDate(null);
                     aNonconformance.setLastEscLoginid("");
+                    Date dbDate = dateUtils.getCurrentDBDate();
                     aNonconformance.setNcDateCls(dbDate);
                     if(isNull(aNonconformance.getNcDateCca())){
                         aNonconformance.setNcDateCca(dbDate);
