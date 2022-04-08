@@ -1,8 +1,8 @@
-// LINT_TAG 5A836DEEE220BD5B840049A21F064AE244789C4C76F47BD48CEE4BB88B7ACC26
+// LINT_TAG 540B9EAA971436B5837381A7CEE61C8D4F13B0DCD67C83B09BA5FF22BDFB4EC0
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
 
 import RiFaiController from '../riFai.controller';
 
@@ -68,6 +68,7 @@ class RiFaiListController extends RiFaiController {
         // gridConfig.scrolling = {
         //     "mode": 'virtual'
         // };
+
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady' );
