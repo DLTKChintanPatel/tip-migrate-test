@@ -1,4 +1,4 @@
-// LINT_TAG E009E5A3DAF7B4F031C6431F67332637C9561073BE70FD29E0D101C282C40A1C
+// LINT_TAG C7C4EC6F86A6B68658B50D2580806A3DC2297F431A8DC380BC277DD44693B979
 'use strict';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller';
 import GridController from './../../../../grid/grid.controller';
@@ -229,7 +229,13 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
         gridConfig.onCellClick = ( e ) => {
             if (self.jobRecordEdited == false) {
                 e.component.selectRowsByIndexes(e.rowIndex);
+                if (e.data) {
+                    e.component.columnOption("jobCode", "allowEditing", false);
+                }
             } else {
+                if (e.data) {
+                    e.component.columnOption("jobCode", "allowEditing", true);
+                }
                 e.cancel = true;
             }
         };
@@ -277,10 +283,12 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
         this.oldRecord = this.gridKey;
         this.multiSelectFindForm = false;
         this.findFormLoaded.tipjobcodefindform = true;
-        this.timeout(() => {
-            angular.element("#jobCodeQuery").modal('show');
-            openJobCodeFindForm(this);
-        }, 0);
+        if (this.gridKey && !this.gridKey.tmPersonnelBumJobPk) {
+            this.timeout(() => {
+                angular.element("#jobCodeQuery").modal('show');
+                openJobCodeFindForm(this);
+            }, 0);
+        }
     }
 
     jobCodeFindFormGridClickOK(data) {
