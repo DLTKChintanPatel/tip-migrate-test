@@ -1,4 +1,4 @@
-// LINT_TAG 5B5ADF6AFC2D465D9CF6A1D63C47544C034CF89ED91434593130986E70C53F59
+// LINT_TAG EEDACD804F264FE52F1D5B51B46CDFE0AA48BBE3E74377034E4E0C7CAB26C45F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -72,6 +72,8 @@ import com.tiptech.tipqadatamodel.dto.TmPersonnelMasterSaveUpdateDTO;
 import com.tiptech.tipqadatamodel.dto.TmSchedulingDTO;
 import com.tiptech.tipqadatamodel.dto.TmValidateDTO;
 import com.tiptech.tipqadatamodel.dto.TmpersonnelJobDTO;
+import com.tiptech.tipqadatamodel.dto.PersonnelToDeptNumRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PersonnelToDeptNumResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
@@ -196,6 +198,9 @@ public class TrainingManagementService {
 
     @Autowired
     private GSetupDAO gSetupDAO;
+
+    @Autowired
+    private GInspSkillLevelDAO gInspSkillLevelDAO;
 
     public InspectionSkillLevelResponseDTO getInspSkillLevelQueryResult(InspSkillLevelQueryRequestDTO req){
         InspectionSkillLevelResponseDTO response = new InspectionSkillLevelResponseDTO();
@@ -1186,8 +1191,10 @@ public class TrainingManagementService {
         if (max > 0) {
             maxplus = max + 1;
         }
-        List<String> additionalCriteria = new ArrayList<>();
-
+        List<String> additionalCriteria = getCriteriaWithPersonnelAccess(buList.get(0), response);
+        if(!isNullorEmpty(response.getMessage())) {
+            return response;
+        }
         // special handling at this time
         if(!qOptions.getSpecialRequests().isEmpty()) {
             specialPtoSHandling(qOptions);
@@ -1576,10 +1583,11 @@ public class TrainingManagementService {
     public TmPersonnelJobListDTO saveOrUpdatePersonnelJobCode(TmPersonnelJobListDTO req) throws Exception {
         TmPersonnelJobListDTO response = new TmPersonnelJobListDTO();
         List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<TmJobCodeToSkills> tmJobCodeToSkillList = new ArrayList<>();
 
         TmSetup tmSetup = tmCodeMaintDAO.getTmSetupRecord(req.getBusinessUnit());
         ValidationType validationType = ValidationType.fromString(tmSetup.getJobCodeValidate());
-        if(!req.isAcceptWarning()) {
+        if(!req.isAcceptWarning() && !req.isIsDeleting()) {
             for(int i = 0; i < req.getTmpersonnelJobDTO().size(); i++) {
                 TmpersonnelJobDTO jobCodeDto = req.getTmpersonnelJobDTO().get(i);
                 ResultAndMessage resultAndMessage = validationService.validateJobCode(jobCodeDto.getJobCode(),
@@ -1593,6 +1601,62 @@ public class TrainingManagementService {
                 }
             }
         }
+        if (!req.isAcceptInsertSkillRelationWarning() && !req.isIsDeleting()) {
+            for(int i = 0; i < req.getTmpersonnelJobDTO().size(); i++) {
+                TmpersonnelJobDTO personnelJobDTO = req.getTmpersonnelJobDTO().get(i);
+                tmJobCodeToSkillList = trainingManagementDAO.getTmJobCodeToSkillList(personnelJobDTO.getJobCode(), personnelJobDTO.getBusinessUnit());
+                // warn user if there is more than 1 skill level exists for job code
+                if (tmJobCodeToSkillList.size() > 0) {
+                    response.setFailedJobCode(personnelJobDTO.getJobCode());
+                    response.setMessage("WARN_INSERT_PERSONNEL_TO_SKILL_RELATION");
+                    return response;
+                }
+            }
+        }
+
+        if (req.isIsDeleting() && !req.isAcceptDeleteWarning()) {
+            // Warn user if one or more Skill Level records that have been related to the Job Code are not related to any other associated Job Code's, but they exist in the Personnel to Skill Relation table for the Personnel ID / Login ID record
+            boolean deleteSkillLevel = false;
+            for (int i = 0; i < req.getTmpersonnelJobDTO().size(); i++) {
+                TmpersonnelJobDTO tmpersonnelJobDTO = req.getTmpersonnelJobDTO().get(i);
+                tmJobCodeToSkillList = trainingManagementDAO.getTmJobCodeToSkillList(tmpersonnelJobDTO.getJobCode(), tmpersonnelJobDTO.getBusinessUnit());
+                if (tmJobCodeToSkillList != null && tmJobCodeToSkillList.size() > 0) {
+                    List<GSkillsToEmp> personnelToSkillRelListFromDb = inspSkillLevelDAO.getTmPersonnelToSkillRelList(tmpersonnelJobDTO.getPisn(), tmpersonnelJobDTO.getBusinessUnit(), null);
+                    GSkillsToEmp skillsToEmpDb = new GSkillsToEmp();
+                    List<String> associatedJobCodes = new ArrayList<>();
+                    List<String> jobCodeSkilsToDelete = new ArrayList<>();
+                    List<TmpersonnelJobDTO> jobList = trainingManagementDAO.getTmPersonnelBumJob(tmpersonnelJobDTO.getPisn(), tmpersonnelJobDTO.getBusinessUnit());
+                    if (jobList != null && jobList.size() > 0 && tmpersonnelJobDTO.getJobCode() != null) {
+                        List<TmpersonnelJobDTO> associatedJobList = jobList.stream().filter(item -> !item.getJobCode().equals(tmpersonnelJobDTO.getJobCode())).collect(Collectors.toList());
+                        if (associatedJobList.size() > 0) {
+                            for (TmpersonnelJobDTO jobCode : associatedJobList) {
+                                associatedJobCodes.add(jobCode.getJobCode());
+                            }
+                            jobCodeSkilsToDelete = trainingManagementDAO.getTmAssociatedJobCodeToSkills(tmpersonnelJobDTO.getJobCode(), associatedJobCodes, tmpersonnelJobDTO.getBusinessUnit());
+                            if (jobCodeSkilsToDelete.size() > 0) {
+                                for (String skill : jobCodeSkilsToDelete) {
+                                    if (personnelToSkillRelListFromDb != null && personnelToSkillRelListFromDb.size() > 0) {
+                                        skillsToEmpDb = personnelToSkillRelListFromDb.stream().filter(item -> item.getSkillLevel().equals(skill)).findFirst().orElse(null);
+                                        if (skillsToEmpDb != null) {
+                                            deleteSkillLevel = true;
+                                            break;
+                                        }
+                                    }
+                                }
+                            }
+                        } else {
+                            deleteSkillLevel = true;
+                        }
+                    }
+                    if (deleteSkillLevel) {
+                        response.setFailedJobCode(tmpersonnelJobDTO.getJobCode());
+                        response.setMessage("WARN_DELETE_JOB_CODE");
+                        return response;
+                    }
+                }
+            }
+        }
+
         for(int i = 0; i < req.getTmpersonnelJobDTO().size(); i++) {
             if(!req.isIsDeleting()) {
                 TmPersonnelBumJob tmPersonnelBumJob = new TmPersonnelBumJob();
@@ -1603,7 +1667,86 @@ public class TrainingManagementService {
                 }
                 tmPersonnelBumJob.setRStatus("A");
                 trainingManagementDAO.saveUpdateObject(tmPersonnelBumJob);
+
+                // Insert personnel to skill relation
+                List<GSkillsToEmp> tmPersonnelToSkillRelListFromDb = inspSkillLevelDAO.getTmPersonnelToSkillRelList(tmPersonnelBumJob.getPisn(), tmPersonnelBumJob.getBusinessUnit(), null);
+                tmJobCodeToSkillList = trainingManagementDAO.getTmJobCodeToSkillList(tmPersonnelBumJob.getJobCode(), tmPersonnelBumJob.getBusinessUnit());
+                boolean skillExist = false;
+                if (tmJobCodeToSkillList.size() > 0) {
+                    for(TmJobCodeToSkills jobCodeToskill : tmJobCodeToSkillList) {
+                        if (tmPersonnelToSkillRelListFromDb != null && tmPersonnelToSkillRelListFromDb.size() > 0) {
+                            skillExist = tmPersonnelToSkillRelListFromDb.stream().anyMatch(item -> item.getSkillLevel().equals(jobCodeToskill.getSkillLevel()));
+                        }
+                        GSkillsToEmp gSkillsToEmpDTO = new GSkillsToEmp();
+                        if(!skillExist) {
+                            // If not exists then insert new Personnel to skill relation
+                            GInspSkillLevel skillLevelFromDb = gInspSkillLevelDAO.checkSkillLevel(jobCodeToskill.getSkillLevel(),buList);
+                            if (skillLevelFromDb != null) {
+                                gSkillsToEmpDTO.setPisn(tmPersonnelBumJob.getPisn());
+                                gSkillsToEmpDTO.setGSkillsToEmpPk(0);
+                                gSkillsToEmpDTO.setSkillLevel(skillLevelFromDb.getSkillLevel());
+                                gSkillsToEmpDTO.setBusinessUnit(skillLevelFromDb.getBusinessUnit());
+                                gSkillsToEmpDTO.setOrigBusinessUnit(skillLevelFromDb.getBusinessUnit());
+                                gSkillsToEmpDTO.setRStatus("A");
+                                gSkillsToEmpDTO.setRevision(1);
+                                gSkillsToEmpDTO.setSkillRelMtsn(0L);
+                                gSkillsToEmpDTO.setAttachmentGrp(0);
+                                gSkillsToEmpDTO.setEscsn(0L);
+                                gSkillsToEmpDTO.setSkillReq("T");
+                                gSkillsToEmpDTO.setLoginid(req.getLoginId());
+                                gSkillsToEmpDTO.setDateModified(dateUtils.getCurrentUTCDate());
+                                gSkillsToEmpDTO.setWhoModified(userInfo.getLoginId());
+                                inspSkillLevelDAO.saveOrUpdatePersonnelToSkillLevel(gSkillsToEmpDTO, true);
+                            }
+                        } else {
+                            // If exists then update Personnel to skill relation and set skill req to "T"
+                            gSkillsToEmpDTO = tmPersonnelToSkillRelListFromDb.stream().filter( item -> item.getSkillLevel().equals(jobCodeToskill.getSkillLevel())).findFirst().orElse(null);
+                            if (gSkillsToEmpDTO != null && gSkillsToEmpDTO.getGSkillsToEmpPk() > 0) {
+                                gSkillsToEmpDTO.setSkillReq("T");
+                                gSkillsToEmpDTO.setDateModified(dateUtils.getCurrentUTCDate());
+                                gSkillsToEmpDTO.setWhoModified(userInfo.getLoginId());
+                                gSkillsToEmpDTO.setLoginid(req.getLoginId());
+                                gSkillsToEmpDTO.setRevision(gSkillsToEmpDTO.getRevision() + 1);
+                                inspSkillLevelDAO.saveOrUpdatePersonnelToSkillLevel(gSkillsToEmpDTO, false);
+                            }
+                        }
+                    }
+                }
             } else {
+                // TWJ-4866 - set skill required "F" if  one or more Skill Level records that have been related to the Job Code are not related to any other associated Job Code's, but they exist in the Personnel to Skill Relation table for the Personnel ID / Login ID record
+                for (int k = 0; k < req.getTmpersonnelJobDTO().size(); k++) {
+                    TmpersonnelJobDTO tmpersonnelJobDTO = req.getTmpersonnelJobDTO().get(i);
+                    List<GSkillsToEmp> personnelToSkillRelListFromDb = inspSkillLevelDAO.getTmPersonnelToSkillRelList(tmpersonnelJobDTO.getPisn(), tmpersonnelJobDTO.getBusinessUnit(), null);
+                    GSkillsToEmp skillsToEmpDb = new GSkillsToEmp();
+                    List<String> associatedJobCodes = new ArrayList<>();
+                    List<String> jobCodeSkilsToDelete = new ArrayList<>();
+                    List<TmpersonnelJobDTO> jobList = trainingManagementDAO.getTmPersonnelBumJob(tmpersonnelJobDTO.getPisn(), tmpersonnelJobDTO.getBusinessUnit());
+                    if (jobList != null && jobList.size() > 0 && tmpersonnelJobDTO.getJobCode() != null) {
+                        List<TmpersonnelJobDTO> associatedJobList = jobList.stream().filter(item -> !item.getJobCode().equals(tmpersonnelJobDTO.getJobCode())).collect(Collectors.toList());
+                        if (associatedJobList.size() > 0) {
+                            for (TmpersonnelJobDTO jobCode : associatedJobList) {
+                                associatedJobCodes.add(jobCode.getJobCode());
+                            }
+                        }
+                        jobCodeSkilsToDelete = trainingManagementDAO.getTmAssociatedJobCodeToSkills(tmpersonnelJobDTO.getJobCode(), associatedJobCodes, tmpersonnelJobDTO.getBusinessUnit());
+                        if (jobCodeSkilsToDelete.size() > 0) {
+                            for (String skill : jobCodeSkilsToDelete) {
+                                if (personnelToSkillRelListFromDb != null && personnelToSkillRelListFromDb.size() > 0) {
+                                    skillsToEmpDb = personnelToSkillRelListFromDb.stream().filter(item -> item.getSkillLevel().equals(skill)).findFirst().orElse(null);
+                                    if (skillsToEmpDb != null && skillsToEmpDb.getSkillReq() != null && skillsToEmpDb.getSkillReq().equals("T")) {
+                                        skillsToEmpDb.setSkillReq("F");
+                                        skillsToEmpDb.setDateModified(dateUtils.getCurrentUTCDate());
+                                        skillsToEmpDb.setWhoModified(userInfo.getLoginId());
+                                        skillsToEmpDb.setLoginid(req.getLoginId());
+                                        skillsToEmpDb.setRevision(skillsToEmpDb.getRevision() + 1);
+                                        inspSkillLevelDAO.saveOrUpdatePersonnelToSkillLevel(skillsToEmpDb, false);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
                 TmPersonnelBumJob tmPersonnelBumJob = new TmPersonnelBumJob();
                 BeanUtils.copyProperties(req.getTmpersonnelJobDTO().get(i), tmPersonnelBumJob);
                 trainingManagementDAO.deleteObject(tmPersonnelBumJob);
@@ -1832,9 +1975,7 @@ public class TrainingManagementService {
         } else {
             buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         }
-
-        TmPwadmin tmPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), buList.get(0), TmPwadmin.class);
-
+        
         GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
         int max = (int) setup.getMaxRecordCount();
         int maxplus = 0;
@@ -1842,38 +1983,11 @@ public class TrainingManagementService {
             maxplus = max + 1;
         }
         QueryOptionsDTO qOptions = queryService.processQuery(req.getQueryType(), req.getConditions());
-        int personnelAccess = (int) tmPwadmin.getPersonnelAccess();
 
-        List<String> additionalCriteria = new ArrayList<>();
-
-        StringBuilder sb;
-        switch(personnelAccess) {
-            case 0:
-                AcIds acIds = accessControlDAO.getLoginId(userInfo.getLoginId());
-                sb = new StringBuilder(128);
-                sb.append("AND ((TM_PERSONNEL.LOGINID = ").append(stringToSQLString(acIds.getLoginid())).append(" AND TM_PERSONNEL.LOGINID IS NOT NULL) ");
-                if (StringUtils.isNotEmpty(acIds.getPersonnelId())) {
-                    sb.append("OR (TM_PERSONNEL.PERSONNEL_ID = ").append(stringToSQLString(acIds.getPersonnelId())).append(" AND TM_PERSONNEL.PERSONNEL_ID IS NOT NULL )");
-                }
-                sb.append(")");
-                additionalCriteria.add(sb.toString());
-                break;
-            case 1:
-                AcIdsBum acIdsBum = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(userInfo.getLoginId(), buList.get(0));
-                if(acIdsBum == null || StringUtils.isEmpty(acIdsBum.getDeptNum())) {
-                    response.setMessage("Department required but you do not have a department assigned.");
+        List<String> additionalCriteria = getCriteriaWithPersonnelAccess(buList.get(0), response);
+        if(!isNullorEmpty(response.getMessage())) {
                     return response;
                 }
-                sb = new StringBuilder(128);
-                sb.append("AND (TM_PERSONNEL_BUM.DEPT_NUM = ").append(stringToSQLString(acIdsBum.getDeptNum())).append(" AND TM_PERSONNEL_BUM.DEPT_NUM IS NOT NULL )");
-                additionalCriteria.add(sb.toString());
-                break;
-            case 2:
-                // no restrictions
-                break;
-            default:
-                break;
-        }
 
         // no special handling at this time
 
@@ -1938,6 +2052,7 @@ public class TrainingManagementService {
 
         List<String> additionalCriteria = new ArrayList<>();
 
+        TmPwadmin tmPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), buList.get(0), TmPwadmin.class);
         GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
         int max = (int) setup.getMaxRecordCount();
         int maxplus = 0;
@@ -1946,6 +2061,26 @@ public class TrainingManagementService {
         }
 
         // no special handling at this time
+        int personnelAccess = (int) tmPwadmin.getPersonnelAccess();
+        StringBuilder sb;
+        switch(personnelAccess) {
+            case 0:
+                AcIds acIds = accessControlDAO.getLoginId(userInfo.getLoginId());
+                sb = new StringBuilder(128);
+                if (StringUtils.isNotEmpty(acIds.getPersonnelId())) {
+                    sb.append("AND (TM_TRAINING_CLASS.INSTRUCTOR_ID = ").append(stringToSQLString(acIds.getPersonnelId())).append(" AND TM_TRAINING_CLASS.INSTRUCTOR_ID IS NOT NULL )");
+                }
+                additionalCriteria.add(sb.toString());
+                break;
+            case 1:
+                // No action on Department Access
+                break;
+            case 2:
+                // no restrictions
+                break;
+            default:
+                break;
+        }
 
         String active = StringUtils.isNotEmpty(req.getrStatus()) ? req.getrStatus() : "A";
 
@@ -2114,5 +2249,52 @@ public class TrainingManagementService {
             }
         }
         return response;
+    }
+    
+    public PersonnelToDeptNumResponseDTO getDeptNumByPersonnelId(PersonnelToDeptNumRequestDTO req) {
+        PersonnelToDeptNumResponseDTO response = new PersonnelToDeptNumResponseDTO();
+        if (!isNullorEmpty(req.getPersonnelId())) {
+            TmPersonnel personnelId = trainingManagementDAO.getActiveTmPersonnelByPersonnelId(req.getPersonnelId(), userInfo.getLoginId());
+            if(personnelId != null) {
+                TmPersonnelBum tmPersonnelBum = trainingManagementDAO.getTmPersonalBum(personnelId.getPisn(), req.getBusinessUnit());
+                response.setDeptNum(tmPersonnelBum.getDeptNum());
+            }
+        }
+        return response;
+    }
+
+    public List<String> getCriteriaWithPersonnelAccess(String businessUnit, BaseDTO response) throws Exception {
+        List<String> additionalCriteria = new ArrayList<>();
+        TmPwadmin tmPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), businessUnit, TmPwadmin.class);
+        int personnelAccess = (int) tmPwadmin.getPersonnelAccess();
+        StringBuilder sb;
+        switch(personnelAccess) {
+            case 0:
+                AcIds acIds = accessControlDAO.getLoginId(userInfo.getLoginId());
+                sb = new StringBuilder(128);
+                sb.append("AND ((TM_PERSONNEL.LOGINID = ").append(stringToSQLString(acIds.getLoginid())).append(" AND TM_PERSONNEL.LOGINID IS NOT NULL) ");
+                if (StringUtils.isNotEmpty(acIds.getPersonnelId())) {
+                    sb.append("OR (TM_PERSONNEL.PERSONNEL_ID = ").append(stringToSQLString(acIds.getPersonnelId())).append(" AND TM_PERSONNEL.PERSONNEL_ID IS NOT NULL )");
+                }
+                sb.append(")");
+                additionalCriteria.add(sb.toString());
+                break;
+            case 1:
+                AcIdsBum acIdsBum = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(userInfo.getLoginId(), businessUnit);
+                if(acIdsBum == null || StringUtils.isEmpty(acIdsBum.getDeptNum())) {
+                    response.setMessage("Department required but you do not have a department assigned.");
+                    return additionalCriteria;
+                }
+                sb = new StringBuilder(128);
+                sb.append("AND (TM_PERSONNEL_BUM.DEPT_NUM = ").append(stringToSQLString(acIdsBum.getDeptNum())).append(" AND TM_PERSONNEL_BUM.DEPT_NUM IS NOT NULL )");
+                additionalCriteria.add(sb.toString());
+                break;
+            case 2:
+                // no restrictions
+                break;
+            default:
+                break;
+        }
+        return additionalCriteria;
     }
 }
