@@ -1,4 +1,4 @@
-// LINT_TAG 5CE7B7237A576FAC75B9100A71D39A61106AB24C3F463A5691263C3007F9264
+// LINT_TAG A68D4FA608D513FE4ADE45B71444B109B447C817CF9D2CFA6B171E7224C8414E
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../grid/grid.controller';
@@ -68,10 +68,6 @@ class RiFaiListController extends RiFaiController {
         // gridConfig.scrolling = {
         //     "mode": 'virtual'
         // };
-        if (this.domain.riFaiListData.length === 0) {
-            this.clearHeaderFields();
-            this.domain.setSelectedListRow(null);
-        }
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -149,10 +145,6 @@ class RiFaiListController extends RiFaiController {
         gridConfig.onToolbarPreparing = ( e ) => getToolBarConfig( e, this, this.gridContainer, this.riFaiListGridName, this.gridConfigList, this.vari[0] );
 
         return gridConfig;
-    }
-
-    clearHeaderFields () {
-        this.domain.currentRecord = null;
     }
 
     changeSelectedRow () {

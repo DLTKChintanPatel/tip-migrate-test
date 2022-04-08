@@ -1,4 +1,4 @@
-// LINT_TAG 9B78A6D3346F80F8F25625393FB1F1B6E931D012A9020D87F2BFC24212157183
+// LINT_TAG 614529929415A431CEE37EA5B5FE2FA4E6B54029E50AB6A9B577E79B608EABBE
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -138,6 +138,10 @@ class RiFaiQueryController extends RiFaiController {
                 angular.element( '#warningMess' ).modal( 'show' );
             } else {
                 self.domain.riFaiListData = data.riFaiList;
+                if (this.domain.riFaiListData.length === 0) {
+                    this.domain.currentRecord = null;
+                    this.domain.setSelectedListRow(null);
+                }
                 self.$state.go( 'app.rifai.rifailist' );
             }
         } );
