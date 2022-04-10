@@ -1,4 +1,4 @@
-// LINT_TAG 93A277535EAB2BF7901AA2532245903D8D8D53F26CBB4B289DB8A5A37D82395D
+// LINT_TAG 93304E534D52869BDB477935E4D1A1C337A2358DFE7E2161FB968623756FBB
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -217,14 +217,7 @@ class TitleOccupationController extends ComponentController {
                 warningMessage = warningMessage.replace("%1%", this.vari[0].TITLE_OCCUPATION);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.domain.isDataModified = false;
-                this.domain.saveDataDisable = true;
-
-                if (this.domain.titleOccupationGridData.length) {
-                    this.domain.currentSelectedTitleOccupationRecord = {};
-                    this.domain.titleOccupationGridData.splice(this.domain.currentRecordIndex, 1);
-                    this.$state.go('app.codemaintenance.titleoccupation.titleoccupationlist', {}, { "reload": 'app.codemaintenance.titleoccupation.titleoccupationlist' });
-                }
+                this.removeFromGrid();
             }
         });
     }
