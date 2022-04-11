@@ -1,4 +1,4 @@
-// LINT_TAG 86B9E06EC9BB0B8E1640FEC264FDFF05AA6DF44A3FE656B2B8D7F7780FE60A4D
+// LINT_TAG EC163B6FFA69C80EC9B36DA1FA92F6D1418F44DDCAA1017B5C10CEEB839D795D
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -231,6 +231,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
         self.lookUpUIElementById.wdsProject.isLocked = self.domain.riSetup.lockProjectFld == 'T' ? true : false;
         self.lookUpUIElementById.contract.isLocked = self.domain.riSetup.lockContractFld == 'T' ? true : false;
         self.lookUpUIElementById.partCriticalityCode.isLocked = self.domain.riSetup.lockPartCritCodeFld == 'T' ? true : false;
+        self.lookUpUIElementById.partGroup.isLocked = self.domain.riSetup.lockPartGroupFld == 'T' ? true : false;
 
         self.lookUpUIElementById.supplier.validationType = self.domain.riSetup.supplierValidate;
         self.lookUpUIElementById.poNumber.validationType = self.domain.riSetup.poNumberValidate;
@@ -265,6 +266,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
         self.domain.riSetup.lockProjectFld = self.lookUpUIElementById.wdsProject.isLocked ? 'T' : 'F';
         self.domain.riSetup.lockContractFld = self.lookUpUIElementById.contract.isLocked ? 'T' : 'F';
         self.domain.riSetup.lockPartCritCodeFld = self.lookUpUIElementById.partCriticalityCode.isLocked ? 'T' : 'F';
+        self.domain.riSetup.lockPartGroupFld = self.lookUpUIElementById.partGroup.isLocked ? 'T' : 'F';
 
         self.domain.riSetup.supplierValidate = self.lookUpUIElementById.supplier.validationType;
         self.domain.riSetup.poNumberValidate = self.lookUpUIElementById.poNumber.validationType;
@@ -1471,8 +1473,8 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "displayLabelID":          "PART_GROUP",
                 "isVisible":               true,
                 "isReadOnly":              this.domain.isFieldsReadOnly,
-                "isRequired":              false,
-                "drawRedBorder":           false,
+                "isRequired":              this.domain.riSetup.partGroupValidate == 'V',
+                "drawRedBorder":           this.domain.drawRedBorderRiIdent['partGroup'],
                 "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
                 "maxlength":               20,
                 "bindValue":               "partGroup",
@@ -2151,11 +2153,13 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                     this.populatePartCritCodeFromAssociatedItemMaster(data.itemMaster.partCriticalityCode);
                 } else {
                     this.domain.modifiedRiIdentRec.partDesc = null;
+                    this.domain.modifiedRiIdentRec.riRecord.partGroup = null;
                     this.populatePartCritCodeFromAssociatedItemMaster(null);
                 }
             });
         } else {
             this.domain.modifiedRiIdentRec.partDesc = null;
+            this.domain.modifiedRiIdentRec.riRecord.partGroup = null;
             this.populatePartCritCodeFromAssociatedItemMaster(null);
         }
     }

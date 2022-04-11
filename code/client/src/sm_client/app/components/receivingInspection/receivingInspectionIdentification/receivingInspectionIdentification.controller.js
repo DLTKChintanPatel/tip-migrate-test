@@ -1,4 +1,4 @@
-// LINT_TAG 5459171F586141B37F7061CD5642B3E6BE9B0A69C818BF52EA949B18D2B281AB
+// LINT_TAG 99E41A7D2B323DF5370151C888A44A7C4CA7817F0158612BC36A2B4E5A9F0A50
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -246,6 +246,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
             self.domain.lookUpUIElementById.wdsProject.isLocked = self.domain.riSetup.lockProjectFld == 'T' ? true : false;
             self.domain.lookUpUIElementById.contract.isLocked = self.domain.riSetup.lockContractFld == 'T' ? true : false;
             self.domain.lookUpUIElementById.partCriticalityCode.isLocked = self.domain.riSetup.lockPartCritCodeFld == 'T' ? true : false;
+            self.domain.lookUpUIElementById.partGroup.isLocked = self.domain.riSetup.lockPartGroupFld == 'T' ? true : false;
 
             self.domain.lookUpUIElementById.supplier.validationType = self.domain.riSetup.supplierValidate;
             self.domain.lookUpUIElementById.poNumber.validationType = self.domain.riSetup.poNumberValidate;
@@ -278,6 +279,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
             self.domain.lookUpUIElementById.partFamily.appliesToSi = self.domain.riSetup.appliesToSiPartFamily == 'T' ? true : false;
             self.domain.lookUpUIElementById.contract.appliesToSi = self.domain.riSetup.appliesToSiContract == 'T' ? true : false;
             self.domain.lookUpUIElementById.partCriticalityCode.appliesToSi = self.domain.riSetup.appliesToSiPartCritCode == 'T' ? true : false;
+            self.domain.lookUpUIElementById.partGroup.appliesToSi = self.domain.riSetup.appliesToSiPartGroup == 'T' ? true : false;
         }
     }
 
@@ -295,6 +297,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
         self.domain.riSetup.lockProjectFld = self.domain.lookUpUIElementById.wdsProject.isLocked ? 'T' : 'F';
         self.domain.riSetup.lockContractFld = self.domain.lookUpUIElementById.contract.isLocked ? 'T' : 'F';
         self.domain.riSetup.lockPartCritCodeFld = self.domain.lookUpUIElementById.partCriticalityCode.isLocked ? 'T' : 'F';
+        self.domain.riSetup.lockPartGroupFld = self.domain.lookUpUIElementById.partGroup.isLocked ? 'T' : 'F';
 
         self.domain.riSetup.supplierValidate = self.domain.lookUpUIElementById.supplier.validationType;
         self.domain.riSetup.poNumberValidate = self.domain.lookUpUIElementById.poNumber.validationType;
@@ -327,6 +330,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
         self.domain.riSetup.appliesToSiPartFamily = self.domain.lookUpUIElementById.partFamily.appliesToSi ? 'T' : 'F';
         self.domain.riSetup.appliesToSiContract = self.domain.lookUpUIElementById.contract.appliesToSi ? 'T' : 'F';
         self.domain.riSetup.appliesToSiPartCritCode = self.domain.lookUpUIElementById.partCriticalityCode.appliesToSi ? 'T' : 'F';
+        self.domain.riSetup.appliesToSiPartGroup = self.domain.lookUpUIElementById.partGroup.appliesToSi ? 'T' : 'F';
     }
 
     loadUILayout() {
@@ -1321,24 +1325,25 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "helpdoc_key":             "HOST_ORGANIZATION"
             },
             {
-                "id":                      "partGroup",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "PART_GROUP",
-                "isVisible":               true,
-                "isReadOnly":              this.isFieldsReadOnly,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
-                "maxlength":               20,
-                "bindValue":               "partGroup",
-                "ngChangeEventName":       "valueChanged",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
-                "isValidationIconVisible": false,
-                "ngClickEventName":        "openPartGroupFindForm",
-                "helpdoc_key":             "PART_GROUP"
+                "id":                       "partGroup",
+                "elementType":              "searchableinput",
+                "displayLabelID":           "PART_GROUP",
+                "isVisible":                true,
+                "isReadOnly":               this.isFieldsReadOnly || this.domain.riSetup.lockPartGroupFld == 'T',
+                "isRequired":               this.domain.riSetup.partGroupValidate == 'V',
+                "drawRedBorder":            false,
+                "dataSourceName":           "domain.modifiedRiIdentRec.riRecord",
+                "maxlength":                20,
+                "bindValue":                "partGroup",
+                "ngChangeEventName":        "valueChanged",
+                "isLockIconVisible":        true,
+                "isRequiredIconVisible":    false,
+                "isLookupIconVisible":      true,
+                "isNullIconVisible":        true,
+                "isValidationIconVisible":  true,
+                "isAppliesToSiIconVisible": true,
+                "ngClickEventName":         "openPartGroupFindForm",
+                "helpdoc_key":              "PART_GROUP"
             },
             {
                 "id":                      "hostOrderNumber",

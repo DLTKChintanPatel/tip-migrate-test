@@ -1,4 +1,4 @@
-// LINT_TAG 7322FC3CB15AE4F90D15263162FCDD3E08F82C26FD81163404E82A232439137B
+// LINT_TAG 2D8DFA54E4E15216212EB9934319BD3D0A1044DBD8BA5EB21AA0611B35A797E8
 'use strict';
 import $log from 'hlog';
 
@@ -55,7 +55,8 @@ class RiMaintenanceDomain {
             "partRevision":        'PART_REVISION',
             "lotResult":           'INSPECTORS_REMARKS',
             "warehouse":           'WAREHOUSE',
-            "partCriticalityCode": 'PART_CRITICALITY_CODE'
+            "partCriticalityCode": 'PART_CRITICALITY_CODE',
+            "partGroup":           'PART_GROUP',
         };
         this.savedDataConfirmMsgs = [];
         this.suffixFocusId = '';
