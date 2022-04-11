@@ -36,7 +36,7 @@ Begin
 	  if @ex > 0
 	  IF EXISTS(SELECT * FROM information_schema.columns WHERE table_name = 'RI_SETUP'
 		AND column_name = 'PART_GROUP_VALIDATE' AND column_default is NULL)
-		ALTER TABLE RI_SETUP ADD DEFAULT 'O' PART_GROUP_VALIDATE;
+		ALTER TABLE RI_SETUP ADD DEFAULT 'O' FOR PART_GROUP_VALIDATE;
 
 
     set @ex = dbo.columnExists('RI_SETUP', 'APPLIES_TO_SI_PART_GROUP');
