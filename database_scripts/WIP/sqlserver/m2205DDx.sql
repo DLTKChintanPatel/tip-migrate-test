@@ -52,7 +52,7 @@ Begin
   set @ex = dbo.columnExists('G_WORK_ORDER_OPERATION_STEPS', 'STEP_QTY');
   if @ex < 1
   begin
-    ALTER TABLE G_WORK_ORDER_OPERATION_STEPS ADD STEP_QTY NUMERIC(10, 0);
+    ALTER TABLE G_WORK_ORDER_OPERATION_STEPS ADD STEP_QTY NUMERIC(14, 4);
   end;
     
 	-- ----------------------------------------------------------------------
