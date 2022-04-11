@@ -1,9 +1,11 @@
-// LINT_TAG 40DAFAE9E52034AA9053A1F30C1931937CB25AA7D962C77982585F773BADC1B7
+// LINT_TAG 1D61AFF3A3E2AB446BD89C7D038C5E985FE632B313D6361A156EE00EB7907F2B
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.NCTypeTaskPLanTemplateRequestDTO;
+import com.tiptech.tipqaservices.dto.NCTypeTaskPLanTemplateResponseDTO;
 import com.tiptech.tipqaservices.dto.NcBaseDTO;
 import com.tiptech.tipqaservices.dto.NcTaskPlanListDTO;
 import com.tiptech.tipqaservices.dto.NcTaskPlanTemplateResponseDTO;
@@ -17,9 +19,6 @@ import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.service.NonconformanceTaskService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.UserService;
-import java.util.List;
-import javax.servlet.ServletContext;
-import javax.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -27,6 +26,10 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
+
+import javax.servlet.ServletContext;
+import javax.servlet.http.HttpServletRequest;
+import java.util.List;
 
 @RestController(value = "NonconformanceTaskController")
 public class NonconformanceTaskController {
@@ -163,6 +166,21 @@ public class NonconformanceTaskController {
             }
         } catch (Exception e) {
             response = new NcTaskPlanTemplatesDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    @RequestMapping(value = "/nc/getNcTypeTaskPlanTemplateList", method = RequestMethod.PUT)
+    public NCTypeTaskPLanTemplateResponseDTO getNcTaskPlanTemplate(@RequestBody NCTypeTaskPLanTemplateRequestDTO req) {
+        NCTypeTaskPLanTemplateResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = nonconformanceTaskService.getNCTypeTaskPlanTemplates(req);
+            }
+        } catch (Exception e) {
+            response = new NCTypeTaskPLanTemplateResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);

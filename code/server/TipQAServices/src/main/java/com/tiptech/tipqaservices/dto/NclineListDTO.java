@@ -1,4 +1,4 @@
-// LINT_TAG B94B01C2DE07B629F18CFD277DAB0F0B1E9982FC04A5AD97FA04F1D3BDF25170
+// LINT_TAG 6D17BC597832B6B79920977324BF4747F760DD53C0478879AA27D58355C68CCE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,7 +22,14 @@ public class NclineListDTO extends NcBaseDTO {
     private List<NcSerialCreateDTO> serialCreate;
     private List<NclineC> ncLineC;
     private boolean fromInterface;
+    private boolean overWriteTaskPlan = false;
+    public boolean isOverWriteTaskPlan() {
+        return overWriteTaskPlan;
+    }
 
+    public void setOverWriteTaskPlan(boolean overWriteTaskPlan) {
+        this.overWriteTaskPlan = overWriteTaskPlan;
+    }
     public List<Ncline> getNcLineList() {
         return ncLineList;
     }
