@@ -1,4 +1,4 @@
-// LINT_TAG FF3DFC0B672E4099BFFF02EFA6052C4B1B524361D08CB6D689020E281513F176
+// LINT_TAG 5CE0299BE3F5477AB1FAD3DA4A6DD3BF2DE75643C64E16D143563359CA044D26
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -100,7 +100,7 @@ class TraceableBOMController extends ComponentController {
         if ($stateParams && $stateParams.accessType) {
             this.domain.accessType = $stateParams.accessType;
         }
-        this.domain.isScreenReadOnly = (this.domain.accessType != 'E' || 
+        this.domain.isScreenReadOnly = (this.domain.accessType != 'E' ||
             (this.domain && this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit));
 
         if (name == 'traceableBOM') {
@@ -111,9 +111,8 @@ class TraceableBOMController extends ComponentController {
     }
 
     isReadOnly() {
-        this.domain.isScreenReadOnly = (this.domain.accessType != 'E' || 
+        this.domain.isScreenReadOnly = (this.domain.accessType != 'E' ||
             (this.domain && this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit));
-
     }
 
     getAllAttachmentBarSettings() {

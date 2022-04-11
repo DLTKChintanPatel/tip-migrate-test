@@ -1,4 +1,4 @@
-// LINT_TAG 3D8B6F0289C4A0C46494D5DF8049A62AB590E7D80026847F9D981D18C2F92B34
+// LINT_TAG DA69ABECE42FEFB317DBF203A35B1F6CE76B19C774462BD819906CA0EEAD6A12
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -5452,6 +5452,59 @@ class NonconformanceController extends ComponentController {
                     openEmailReport(this, this.prepParamsForReport(), 'NcReportRequestDTO', emailData);
                 }
             } );
+    }
+    getTaskPlanTemplates(disposition) {
+        this.ncRecord = this.domain.getNcData().ncRecord;
+        let request = {
+            "ncType":       this.ncRecord.ncType,
+            "disposition":  disposition,
+            "businessUnit": this.userData.businessUnit
+        };
+        return this.nonconformanceservice.getTaskPlanTemplate( request )
+            .then( data => {
+                if ( data.message ) {
+                    let warningMessage = data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return [];
+                } else {
+                    return data.taskPlanTemplates;
+                }
+            } );
+    }
+    getNcTypeTaskPlanTemplates() {
+        this.ncData = this.domain.getNcData();
+        let request = {
+            "ncType":           this.ncData.ncType,
+            "dispositionCodes": [],
+            "businessUnit":     this.userData.businessUnit
+        };
+        lodash.forEach(this.ncData.ncPreDispCodes, (dispCodes) => {
+            request.dispositionCodes.push(dispCodes.disCode);
+        });
+        return this.nonconformanceservice.getNcTypeTaskPlanTemplates( request )
+            .then( data => {
+                if ( data.message ) {
+                    let warningMessage = data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return [];
+                } else {
+                    return data.ncTypeTaskPlanTemplates;
+                }
+            } );
+    }
+    checkDispositionCodeTaskPlanRelExists(disposition, ncTypeTaskPlanTemplates) {
+        let dispCodeRelExist = 'F';
+        lodash.forEach(ncTypeTaskPlanTemplates, (property) => {
+            if (lodash.get(property, "disposition") === disposition) {
+                dispCodeRelExist =  'T';
+            }
+        });
+        return dispCodeRelExist;
+    }
+    isNCDescriptionTaskPlanTextRequired(detailTaskPlanReq, disposition, ncTypeTaskPlanTemplates) {
+        this.ncRecord = this.domain.getNcData().ncRecord;
+        return detailTaskPlanReq === 'T' && (!this.ncRecord.ncType.activateTaskPlanningDis || this.ncRecord.ncType.activateTaskPlanningDis === 'F')
+        && this.checkDispositionCodeTaskPlanRelExists(disposition, ncTypeTaskPlanTemplates) === 'T';
     }
 }
 
