@@ -1,4 +1,4 @@
-// LINT_TAG 72E413DD1AA0B2D11F5DDB853C9695084872254B53DAD25AA3911BA1F6FCCCDD
+// LINT_TAG 3C6A810896E0172BEB295F1DD7D365BAF4B8FE7D6A5736EA95A47A10D7014755
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1868,7 +1868,7 @@ class ncDiscrepancyController extends NonconformanceController {
                                         this.ncData.nclinesCaCo = data.ncLineC;
                                     }
                                     let docRevision = this.getDocRevision(this.ncLineItem, data.ncLineList);
-    
+
                                     self.saveCustomElementsData(self.ncLineItem.ncLetter, null, null, docRevision).then(() => {
                                         self.ncData.nclines = data.ncLineList;
                                         self.ncLineItem = self.getNCLine(self.scope.currentNumber);
@@ -1916,7 +1916,7 @@ class ncDiscrepancyController extends NonconformanceController {
                                             self.checkFromState();
                                         }
                                         if (currentLine && !this.isNullOrEmpty(currentLine.disposition) && this.checkForTaskPlan) {
-                                            this.checkAddTaskTemplate();
+                                            return this.checkAddTaskTemplate();
                                         }
                                         deferred.resolve([]);
                                     });
@@ -3912,7 +3912,7 @@ class ncDiscrepancyController extends NonconformanceController {
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.sPopup75ModalReadOnly) {
                             let template = "";
-                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openPnFindFormForPopup75(${options.rowIndex})">`;
                             template += `</i>`;
                             cellElement.append(self.$compile(template)(self.ncScope));
@@ -5242,7 +5242,7 @@ class ncDiscrepancyController extends NonconformanceController {
             "disposition":  this.ncLineItem.disposition,
             "businessUnit": this.userData.businessUnit
         };
-        this.taskPlanTemplates = this.ncDiscrepancyService.getTaskPlanTemplate( request )
+        return this.taskPlanTemplates = this.ncDiscrepancyService.getTaskPlanTemplate( request )
             .then( data => {
                 $log.info( 'Received: taskPlanTemplates', data );
                 if ( data.message ) {
@@ -5320,7 +5320,7 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     loadNcTaskTemplateCodeMemoText ( e ) {
-        var self = this;
+        let self = this;
         e.currentSelectedRowKeys.forEach( function ( rowData ) {
             let ncTaskTemplateCodeTextReqDto = {
                 "moduleType":   "NC",
@@ -5404,7 +5404,7 @@ class ncDiscrepancyController extends NonconformanceController {
             return;
         }
 
-        for ( var i = 0; i < selectedRows.length; i++ ) {
+        for ( let i = 0; i < selectedRows.length; i++ ) {
             let taskObject = {
                 "index":                   0,
                 "assignTo":                selectedRows[i].assignTo ? selectedRows[i].assignTo : null,
@@ -5495,7 +5495,6 @@ class ncDiscrepancyController extends NonconformanceController {
             } );
     }
     updateNcLineItem () {
-        let currentNumber = 0;
         if (this.currentNumber && this.currentNumber > -1) {
             this.ncLineItem = this.getNCLine( this.currentNumber );
         } else {
@@ -5521,7 +5520,6 @@ class ncDiscrepancyController extends NonconformanceController {
             "currentNumber":    this.scope.currentNumber,
             "currentDisp":      this.ncLineItem.disposition
         };
-        // this.$state.go('app.nonconformance.nctaskplan', params);
         super.navigateToPage( 'nctaskplan', params );
     }
     isVisibleDetailTaskPlanReq() {
