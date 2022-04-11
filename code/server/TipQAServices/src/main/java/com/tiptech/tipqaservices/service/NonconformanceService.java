@@ -1,4 +1,4 @@
-// LINT_TAG 15BC0770B38E0FD257674F99C1372C3D9C2BC718F5478053F5FB82E1BD26841B
+// LINT_TAG 762D83E8F9FDDE7CB0B44B0E793D443300066B764A53DD8B58FE1D0E7E3C1451
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -8730,8 +8730,6 @@ public class NonconformanceService {
             long[] lineNumbers = new long[2];
             if("T".equals(ncType.getConsolidateTaskPlan())){
                 // leave them both blank
-//                List<String> letterList = new ArrayList<>(); == null
-//                long[] lineNumbers = new long[2]; == null
             } else if ("T".equals(ncType.getApplyTaskPlanToEntireNc())) {
                 letterList.add(ncline.getNcLetter());
                 letterList.add("A");
