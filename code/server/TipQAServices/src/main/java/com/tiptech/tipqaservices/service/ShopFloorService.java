@@ -1,4 +1,4 @@
-// LINT_TAG F459F78478D92BCF81EB504AA54B7098718C5370505D11264E7FEDC4A2B1649E
+// LINT_TAG 4AC34A0BC458C16BE9535A4C168EE99BFDCC8E4B27097F83CE03D183C39DEB0A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2453,6 +2453,10 @@ public class ShopFloorService {
     }
 
     public AssignedSerialNumberForWorkOrderResponseDTO getAssignedSerialNumberForWOByStep ( SerialNumberByStepRequestDTO request ) throws Exception {
+        if (request.isFetchByStep() && isNull(request.getMinStepSn())) {
+            request.setMinStepSn(shopFloorDAO.getMinStepSn(request.getWorkOrder(), request.getOperationCode(),
+                    request.getStepOrder(), request.getStepOrderSub(), request.getBusinessUnit()));
+        }
         return getAssignedSerialNumberForWOByStepOrWo(request);
     }
 
