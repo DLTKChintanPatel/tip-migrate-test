@@ -1,4 +1,4 @@
-// LINT_TAG 88612699C645DEBEA009E711DCB370F00956840466DDA24729460C36679CEAB
+// LINT_TAG FFCF889D079381BC62202E6E741C531DE50C6C2419FC3F27243E164C9FAB5CCA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -53,6 +53,8 @@ public class RoutingListDTO {
      private Long planRevision;
      private String workCenter;
      private String workCenterDesc;
+     private String partNumber;
+     private String partRevision;
     
      public RoutingListDTO(Object[] queryResult) {
          
@@ -97,6 +99,8 @@ public class RoutingListDTO {
         this.planNumber = queryResult[26] == null ? 0L : ((Number) queryResult[26]).longValue();
         this.planRevision = queryResult[27] == null ? 0L : ((Number) queryResult[27]).longValue();
         
+        this.partNumber = (String)queryResult[28];
+        this.partRevision = (String)queryResult[29];
      }
 
     public String getWorkCenter() {
@@ -322,6 +326,20 @@ public class RoutingListDTO {
     public void setPlanRevision(Long planRevision) {
         this.planRevision = planRevision;
     }
-    
-     
+
+    public String getPartNumber() {
+        return partNumber;
+    }
+
+    public void setPartNumber(String partNumber) {
+        this.partNumber = partNumber;
+    }
+
+    public String getPartRevision() {
+        return partRevision;
+    }
+
+    public void setPartRevision(String partRevision) {
+        this.partRevision = partRevision;
+    }
 }
