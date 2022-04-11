@@ -1,4 +1,4 @@
-// LINT_TAG 11B1018EF903C13C4AC7AC6ABA8F9E5B344EB8B17764620F06BFBEB6E9D9E73E
+// LINT_TAG D736A3437F6153E494E194BB8C3D6176D7D02A24496A7EA1DC272DB1EF3E1AD5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1699,7 +1699,9 @@ public class ShopFloorDAO extends BaseDAO {
         query.setParameter( "subStepOrder", subStepOrder );
         query.setParameter( "businessUnit", businessUnit );
 
-        long value = ( (Number) query.uniqueResult() ).longValue();
+        Object result = query.uniqueResult();
+
+        long value = isNull(result) ? 0L : ((Number) query.uniqueResult()).longValue();
         return value;
     }
 
