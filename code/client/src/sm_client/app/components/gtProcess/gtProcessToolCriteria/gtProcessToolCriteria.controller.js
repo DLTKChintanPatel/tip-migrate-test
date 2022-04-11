@@ -1,4 +1,4 @@
-// LINT_TAG 5ED91BACE2B847C35E396BCAE956D0D151F986A1A89833AF32B464119A07E166
+// LINT_TAG 94DC6E875D242E2374BB6065EEFAF6149E3A324D9A143780B24E2E60E247BA71
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -74,6 +74,8 @@ class GtProcessToolCriteriaController extends GtProcessController {
         } );
 
         this.activateCal(this);
+        this.loadFindings();
+        this.loadActionCodes();
     }
 
     hasCurrentSkillValidationPassed () {
@@ -331,6 +333,30 @@ class GtProcessToolCriteriaController extends GtProcessController {
                         "displayExpr": 'statusCode'
                     };
                 }
+                if (col.dataField === 'findingCode') {
+                    col.lookup = {
+                        "dataSource": function (options) {
+                            let dataSourceConfiguration = {
+                                "store": self.findingList
+                            };
+                            return dataSourceConfiguration;
+                        },
+                        "valueExpr":   'findingCode',
+                        "displayExpr": 'findingCode'
+                    };
+                }
+                if (col.dataField === 'actionCode') {
+                    col.lookup = {
+                        "dataSource": function (options) {
+                            let dataSourceConfiguration = {
+                                "store": self.actionList
+                            };
+                            return dataSourceConfiguration;
+                        },
+                        "valueExpr":   'actionCode',
+                        "displayExpr": 'actionCode'
+                    };
+                }
             } );
         };
         gridConfig.onEditingStart = ( e ) => {
@@ -407,6 +433,16 @@ class GtProcessToolCriteriaController extends GtProcessController {
                                 args.event.preventDefault();
                                 args.event.stopPropagation();
                             }
+                        };
+                    } else if (e.dataField === 'actionCode') {
+                        let selectedFinding = self.findingList.filter( item => {
+                            return item.findingCode === self.selectedCriteria.findingCode;
+                        });
+                        e.editorOptions.dataSource = {
+                            "store":  self.actionList,
+                            "filter": e.row.data.findingCode ? (selectedFinding[0].isReplacementFinding === "T" ?
+                                [ [ "isReplacementAction", "=", "T" ] ] : null) : (e.row.data.findingCode === "" ? null :
+                                [ [ "isReplacementAction", "<>", "F" ], "and", [ "isReplacementAction", "<>", "T" ] ] )
                         };
                     }
                     e.editorOptions.onValueChanged = function (args) {
@@ -928,6 +964,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
                 "isInit":       false,
                 "toolCriteria": [],
             };
+            let findingPopulatedWithoutAction = false;
             for (var i = 0; i < this.gtToolCriteriaGridData.length; i++) {
                 var saveChecks = {
                     "isNewCriteriaRow":    false,
@@ -944,6 +981,12 @@ class GtProcessToolCriteriaController extends GtProcessController {
                     this.gtToolCriteriaGridData[i].isResultTextRevised = false;
                 }
 
+                if (this.gtToolCriteriaGridData[i].findingCode && this.gtToolCriteriaGridData[i].findingCode !== "" &&
+                    !this.gtToolCriteriaGridData[i].actionCode) {
+                    findingPopulatedWithoutAction = true;
+                    break;
+                }
+
                 this.processResultsRemarks( this.gtToolCriteriaGridData[i] );
 
                 this.gtToolCriteriaGridData[i] = angular.merge( {}, saveChecks, this.gtToolCriteriaGridData[i] ); //set some defaults.
@@ -951,25 +994,30 @@ class GtProcessToolCriteriaController extends GtProcessController {
                 saveToolCriteriaRowRequestDTO.toolCriteria.push( this.gtToolCriteriaGridData[i] );
             }
             $log.info( 'saveToolCriteriaRowRequestDTO', saveToolCriteriaRowRequestDTO );
-            return this.dataService.saveUpdateGtProcess( saveToolCriteriaRowRequestDTO ).then( data =>{
-                data = data.data;
-                if (data.message) {
-                    this.warningMessage = this.getVariMessage(data.message);
-                    angular.element('#gToolCriteriatWarn').modal('show');
-                } else {
-                    this.domain.setToolCriteria(data.toolCriteria);
-                    //this.domain.toolCriteria = data.toolCriteria;
-                    this.gtToolCriteriaGridData = this.domain.toolCriteria ? this.domain.toolCriteria : [];
-                    if (!this.selectedRowIndex) {
-                        this.selectedRowIndex = 0;
+            if (findingPopulatedWithoutAction) {
+                let message = this.vari[0].PLEASE_ENTER_ACTION;
+                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                return this.dataService.saveUpdateGtProcess( saveToolCriteriaRowRequestDTO ).then( data =>{
+                    data = data.data;
+                    if (data.message) {
+                        this.warningMessage = this.getVariMessage(data.message);
+                        angular.element('#gToolCriteriatWarn').modal('show');
+                    } else {
+                        this.domain.setToolCriteria(data.toolCriteria);
+                        //this.domain.toolCriteria = data.toolCriteria;
+                        this.gtToolCriteriaGridData = this.domain.toolCriteria ? this.domain.toolCriteria : [];
+                        if (!this.selectedRowIndex) {
+                            this.selectedRowIndex = 0;
+                        }
+                        this.selectedCriteria = this.gtToolCriteriaGridData[this.selectedRowIndex];
+                        this.domain.recordEdited = false;
+                        if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
+                            super.unlockRecord(this.domain.gtSelectRow.gtsn);
+                        }
                     }
-                    this.selectedCriteria = this.gtToolCriteriaGridData[this.selectedRowIndex];
-                    this.domain.recordEdited = false;
-                    if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
-                        super.unlockRecord(this.domain.gtSelectRow.gtsn);
-                    }
-                }
-            } );
+                } );
+            }
         });
     }
 
@@ -1675,6 +1723,49 @@ class GtProcessToolCriteriaController extends GtProcessController {
 
     isEligibleForSkillLevelValidation() {
         return this.domain.gtSelectRow.inspStatus != 'C' || this.userData.gtData.gtPwadmin.editClosedCal == "T" || this.userData.gtData.gtPwadmin.insertCriteria == "T";
+    }
+
+    loadActionCodes() {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "RStatus":      "A"
+        };
+        return this.gtProcessToolCriteriaService.listActionCodes(params).then(data => {
+            let message = data.message;
+            if (message) {
+                if (message.indexOf("exception") >= 0) {
+                    this.warningMessage = message;
+                } else {
+                    this.warningMessage = this.vari[0][message];
+                }
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.actionList = data.actionCodeList;
+                this.actionList.sort();
+            }
+        });
+    }
+
+    loadFindings() {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "RStatus":      "A"
+        };
+        return this.gtProcessToolCriteriaService.listFindingCodes(params).then(data => {
+            let message = data.message;
+            if (message) {
+                if (message.indexOf("exception") >= 0) {
+                    this.warningMessage = message;
+                } else {
+                    this.warningMessage = this.vari[0][message];
+                }
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.findingList = data.findingCodeList;
+                this.findingList.push("");
+                this.findingList.sort();
+            }
+        });
     }
 }
 
