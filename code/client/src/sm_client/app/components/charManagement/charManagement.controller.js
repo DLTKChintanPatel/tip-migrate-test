@@ -1,4 +1,4 @@
-// LINT_TAG 684B6B701E3278DACFB0B4488A1F3DE7E138C146516E4971D9B03102F60E633E
+// LINT_TAG 92F5B134803546965E383432DB71043C59E606EF44B8D763B1B3348772D42D6A
 'use strict';
 import ComponentController from '../components.controller';
 import lodash from 'lodash';
@@ -267,6 +267,24 @@ class CharManagementController extends ComponentController {
                 this.updatePartRevBeforeSave(record.inspectionType, partNumberRelList);
             }
             record.dateExpires = this.dateToFrmtDate(record.inspectionType, record.dateExpires);
+            if (lodash.size(partNumberRelList) === 0 && record.rStatus === "I") {
+                partNumberRelList = [];
+                lodash.forEach(this.domain.charManagementListGridData, (charMngmntRec)=>{
+                    let partNumRelData = {};
+                    if (charMngmntRec.partNumber != record.partNumber
+                        && charMngmntRec.partRevision != record.partRevision
+                        && charMngmntRec.charManagementPk === record.charManagementPk) {
+                        partNumRelData.partNumber = record.partNumber;
+                        partNumRelData.partRevision = record.partRevision;
+                        partNumRelData.gCharManagementPk = record.gCharManagementPk;
+                        partNumRelData.businessUnit = record.businessUnit;
+                        partNumRelData.gCharMngmntPartNumRelPk = record.gCharMngmntPartNumRelPk;
+                        partNumRelData.rStatus = "A";
+                        partNumberRelList.push(partNumRelData);
+                    }
+                });
+                savePartNumberRelList = true;
+            }
             let params = {
                 "charManagement": record,
                 "newRecord":      this.domain.newRecord,
