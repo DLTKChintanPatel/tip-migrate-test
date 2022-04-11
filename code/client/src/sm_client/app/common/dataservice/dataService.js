@@ -3397,6 +3397,9 @@ class DataService {
     getNcTaskPlanTemplate(params) {
         return this.doPut('nc/getNcTaskPlanTemplate', params);
     }
+    getNcTypeTaskPlanTemplates(params) {
+        return this.doPut('nc/getNcTypeTaskPlanTemplateList', params);
+    }
 
     getNcTaskPlanTemplateList(params) {
         return this.doPut('nc/getNcTaskPlanTemplateList', params);
@@ -11070,14 +11073,6 @@ class DataService {
 
     getCharManagementPartNumbers(params) {
         return this.doPut('getCharManagementPartNumbers', params);
-    }
-
-    getPersonnelIdDeptNum( params ) {
-        return this.doPut('tm/getPersonnelIdDeptNum', params);
-    }
-
-    getMenuItemAccessMap(params) {
-        return this.doPut('getMenuItemAccessMap', params);
     }
 
     static factory($q, $http, restService) {

@@ -14,10 +14,6 @@ class tmClassService {
         return this.dataService.applyUpdatePersonnelToSkillRelationRecords(params).then(result => result.data);
     }
 
-    getPersonnelIdDeptNum( request ) {
-        return this.dataService.getPersonnelIdDeptNum( request ).then( result => result.data );
-    }
-
     static factory ( dataService ) {
         return new tmClassService( dataService );
     }

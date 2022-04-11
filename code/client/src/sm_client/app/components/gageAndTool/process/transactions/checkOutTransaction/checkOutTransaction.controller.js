@@ -849,16 +849,10 @@ class CheckOutTransactionController extends ComponentController {
         } else if (!this.domain.outToCustomerInfo.customer) {
             this.showWarningMessage(this.vari[0].WARRING_PLEASE_ENTER_CUSTOMER);
             return false;
-        } else if (this.domain.gtSetup.allowNullDateOfReturn === "F" && !this.domain.outToCustomerInfo.dateOfExpectedReturnForUI) {
-            this.showWarningMessage(this.getVariMessage("PLEASE_ENTER_DATE_OF_EXPECTED_RETURN")).then(()=>{
-                this.doFocus("dateOfExpectedReturnForUI");
-            });
-            return false;
         }
         this.domain.outToCustomerInfo.dateOfShipperDocument = this.frmtDateDetailedToDate(this.domain.outToCustomerInfo.dateOfShipperDocumentForUI, true);
         this.domain.outToCustomerInfo.dateSent = this.frmtDateDetailedToDate(this.domain.outToCustomerInfo.dateSentForUI, true);
         this.domain.outToCustomerInfo.shipperAuthDate = this.frmtDateDetailedToDate(this.domain.outToCustomerInfo.shipperAuthDateForUI, true);
-        this.domain.outToCustomerInfo.dateOfExpectedReturn = this.frmtDateDetailedToDate(this.domain.outToCustomerInfo.dateOfExpectedReturnForUI, true);
         return true;
     }
 
@@ -1130,7 +1124,6 @@ class CheckOutTransactionController extends ComponentController {
         this.domain.outToCustomerInfo = {};
         this.domain.outToCustomerInfo.dateSentForUI = this.domain.transactionDate;
         this.domain.outToCustomerInfo.commentsText = "";
-        this.domain.outToCustomerInfo.dateOfExpectedReturnForUI = this.domain.dateOfExpectedReturn ? this.domain.dateOfExpectedReturn : null;
         this.domain.outToCustomerInfo.sendNotifToProgram = (this.domain.gtSetup && this.domain.gtSetup.sendProgramNotification == 'T') ? true : false;
 
         this.domain.outToTransferInfo = {};

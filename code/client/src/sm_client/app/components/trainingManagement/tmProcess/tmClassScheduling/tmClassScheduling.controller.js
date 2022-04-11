@@ -414,25 +414,7 @@ class TmClassSchedulingController extends ComponentController {
         record.dateModified = this.frmtDateToDate( record.dateModified );
         this.domain.currentSelectedRecord = record;
         this.domain.originalRecord = angular.copy(this.domain.currentSelectedRecord);
-        this.getInstructorsDeptNum();
         this.segmentScope.$broadcast('RECORD_CHANGED');
-    }
-
-    getInstructorsDeptNum() {
-        this.domain.deptNum = null;
-        if (this.domain.currentSelectedRecord) {
-            let params = {
-                "personnelId":  this.domain.currentSelectedRecord.instructorId,
-                "businessUnit": this.domain.currentSelectedRecord.businessUnit,
-            };
-            this.dataService.getPersonnelIdDeptNum(params).then(data => {
-                if (data.data.message) {
-                    this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.domain.deptNum = data.data.deptNum;
-                }
-            });
-        }
     }
 
     allowPrev () {

@@ -14,10 +14,7 @@ class TmSkillLevelByPersonnelController extends TmReportsController {
         this.scope = $scope;
         this.domain = tmreportsdomain;
         this.record = {};
-        this.timeout = $timeout;
-        this.getTmPwadmin().then(() => {
-            this.initRecord();
-        });
+        this.getTmPwadmin();
         let self = this;
         $scope.$on('tip:logout', () => {
             self.removeOrAddListeners(false);
@@ -31,14 +28,6 @@ class TmSkillLevelByPersonnelController extends TmReportsController {
                 self.springlogout();
             }
         });
-    }
-
-    initRecord() {
-        if (this.domain.tmPwadmin.personnelAccess == 0) {
-            this.record.loginId = this.userData.loginId;
-        } else if (this.domain.tmPwadmin.personnelAccess == 1) {
-            this.record.departmentNumber = this.userData.deptResp;
-        }
     }
 
     openLoginIdFindForm() {

@@ -45,8 +45,6 @@ class PoLineController extends PurchasingDetailController {
 
         $scope.$on('PO_RECORD_CHANGED', (event, arg) => {
             this.timeout(() => {
-                this.poLineService.activeNew = this.poLineService.userCanEdit;
-                this.canEditAndIsActivePO = this.poLineService.userCanEdit && this.poLineService.activeStatusToggle;
                 this.initAttachmentBars();
                 this.selectedClauseNote.descriptionText = "";
                 this.assignUILayoutDataSources(this.purchaseOrderLineNotes);

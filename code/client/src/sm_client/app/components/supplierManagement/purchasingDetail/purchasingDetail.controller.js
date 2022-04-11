@@ -11,7 +11,6 @@ import {
     updatePivotGridConfig
 } from '../../grid/grid.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
-import lodash from 'lodash';
 
 class PurchasingDetailController extends SupplierManagementController {
     constructor(purchasingDetailService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -66,10 +65,10 @@ class PurchasingDetailController extends SupplierManagementController {
             this.warningMessage = "You are not authorized to access Purchasing Detail";
             this.$state.go('error', { "data": this.warningMessage });
         } else {
-            if (this.pdService.origPoLine && this.pdService.origPoLine.businessUnit !== this.userData.businessUnit) {
-                this.setUserCanEditWithCBUMenuAccess(this.pdService.origPoLine);
+            if (this.userData.menuAccessMap.RIfrmRiPoLineItem2.accessType == "E") {
+                this.pdService.userCanEdit = true;
             } else {
-                this.pdService.userCanEdit = this.userData.menuAccessMap.RIfrmRiPoLineItem2.accessType == "E";
+                this.pdService.userCanEdit = false;
             }
             if (this.userData.menuAccessMap.RIfrmRiPoLineItem2) {
                 $log.info("RIfrmRiPoLineItem2: " + this.userData.menuAccessMap.RIfrmRiPoLineItem2.accessType);
@@ -161,7 +160,8 @@ class PurchasingDetailController extends SupplierManagementController {
         this.pdService.purchaseData.releaseNumber = rowData.releaseNumber;
         this.pdService.purchaseData.poLine = rowData.poLine;
         this.pdService.purchaseData.businessUnit = rowData.businessUnit;
-        this.getPurchaseLineData(rowData);
+
+        this.pdService.getPurchaseLineData(rowData);
     }
 
     needToSaveOrCancel() {
@@ -400,7 +400,7 @@ class PurchasingDetailController extends SupplierManagementController {
             this.pdService.purchaseData.poLine = rowData.poLine;
             //this.pdService.purchaseData.shipmentNumber = rowData.shipmentNumber;
             this.pdService.purchaseData.businessUnit = rowData.businessUnit;
-            this.getPurchaseLineData(rowData);
+            this.pdService.getPurchaseLineData(rowData);
             this.pdService.origPoLine = angular.copy(rowData);
             this.pdService.currentPOLine = rowData;
             if (this.$state.current.name.indexOf('gridview') != -1) {

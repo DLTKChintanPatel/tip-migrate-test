@@ -5,7 +5,6 @@ import $log from 'hlog';
 class SupplierManagementDomain {
     constructor() {
         this.supplierList = [];
-        this.businessUnitToMenuItemAcessMap = {};
     }
 
     setSupplierList(supplierList) {

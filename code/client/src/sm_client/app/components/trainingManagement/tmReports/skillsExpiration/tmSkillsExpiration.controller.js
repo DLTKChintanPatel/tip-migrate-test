@@ -13,10 +13,8 @@ class TmSkillsExpirationController extends TmReportsController {
         this.dataService = dataService;
         this.scope = $scope;
         this.domain = tmreportsdomain;
-        this.timeout = $timeout;
-        this.getTmPwadmin().then(() => {
-            this.initObject();
-        });
+        this.initObject();
+        this.getTmPwadmin();
         this.vari = this.dataService.returnLanguage();
         let self = this;
         $scope.$on('tip:logout', () => {
@@ -42,11 +40,6 @@ class TmSkillsExpirationController extends TmReportsController {
             "dateSkillExpiresTo":   dateSkillExpiresTo,
             "groupBy":              "loginId"
         };
-        if (this.domain.tmPwadmin.personnelAccess == 0) {
-            this.record.loginId = this.userData.loginId;
-        } else if (this.domain.tmPwadmin.personnelAccess == 1) {
-            this.record.departmentNumber = this.userData.deptResp;
-        }
     }
 
     openLoginIdFindForm() {

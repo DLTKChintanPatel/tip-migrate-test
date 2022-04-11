@@ -181,7 +181,6 @@ class ClassSchedulingListController extends TmClassSchedulingController {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.currentGridResults.indexOf(e.data);
                     this.domain.originalRecord = angular.copy(this.domain.currentSelectedRecord);
-                    this.getInstructorsDeptNum();
                 }
             }
         };
@@ -226,7 +225,6 @@ class ClassSchedulingListController extends TmClassSchedulingController {
                     "paginate": false,
                     "pageSize": 8
                 });
-                this.getInstructorsDeptNum();
             }
         } );
     }

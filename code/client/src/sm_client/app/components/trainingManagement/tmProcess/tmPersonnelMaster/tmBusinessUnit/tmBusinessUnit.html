@@ -42,7 +42,7 @@
                     <div class="col-md-4 col-sm-6">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DEPARTMENT_NUMBER }}" >{{vm.vari[0].DEPARTMENT_NUMBER}}</label>
                         <!-- option.deptNumber as ( option.deptNumber + '   -   ' + option.deptCode + '   -   '+ option.deptName + '   -   ' + option.businessUnit) -->
-                        <select ng-model="vm.domain.currentRecord.deptNum" ng-class="{'required-field': vm.domain.tmSetup.deptValidate == 'V'}" ng-change="vm.domain.recordIsEdited()" ng-disabled="vm.isScreenReadOnly() || vm.domain.tmSetup.deptValidate == 'D' || vm.domain.tmPwadmin.personnelAccess == 1" class="form-control" ng-options="option.deptNumber as ( option.deptNumber + '   -   ' + option.deptCode + '   -   '+ option.deptName + '   -   ' + option.businessUnit) for option in vm.domain.departmentList" ng-focus="vm.helpModalListener(vm.vari[0].DEPARTMENT_NUMBER, 'Department_Number', '271aed72c790bfbd6e72bc37772cee3cd288f7095a8f903b54960d325ec49743:4')">
+                        <select ng-model="vm.domain.currentRecord.deptNum" ng-class="{'required-field': vm.domain.tmSetup.deptValidate == 'V'}" ng-change="vm.domain.recordIsEdited()" ng-disabled="vm.isScreenReadOnly() || vm.domain.tmSetup.deptValidate == 'D'" class="form-control" ng-options="option.deptNumber as ( option.deptNumber + '   -   ' + option.deptCode + '   -   '+ option.deptName + '   -   ' + option.businessUnit) for option in vm.domain.departmentList" ng-focus="vm.helpModalListener(vm.vari[0].DEPARTMENT_NUMBER, 'Department_Number', '271aed72c790bfbd6e72bc37772cee3cd288f7095a8f903b54960d325ec49743:4')">
                             <option value=""><option>
                         </select>
                     </div>

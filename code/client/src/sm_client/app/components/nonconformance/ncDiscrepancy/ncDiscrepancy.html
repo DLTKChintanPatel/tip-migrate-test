@@ -39,7 +39,7 @@
                         <button class="btn btn-sm btn-primary btn-md" type="button" name="button" ng-click="vm.showStandardDispo()"
                             ng-disabled="!vm.canEditThisStatus || vm.ncRecord.ncStatus == 'VD' || !vm.domain.relatedNcTypeAllowsEdit">{{vm.vari[0].STANDARD_DISPOSITION}}</button>
                         <button class="btn btn-sm btn-primary btn-md" type="button" name="button" ng-click="vm.openTaskPlanning()"
-                            ng-hide="vm.ncRecord.ncStatus == 'NEW' || vm.ncLineItem.detailTaskPlanReq == 'F' || (vm.ncRecord.ncStatus == 'WPD' && vm.ncType.activateDis == 'T') || (vm.ncRecord.ncStatus == 'SPR' && vm.ncType.activateDis == 'T')"
+                            ng-hide="vm.ncLineItem.detailTaskPlanReq == 'F' || (vm.ncRecord.ncStatus == 'WPD' && vm.ncType.activateDis == 'T') || (vm.ncRecord.ncStatus == 'SPR' && vm.ncType.activateDis == 'T')"
                             ng-disabled="vm.isStatusViewOnly || !vm.taskPlanEnable || vm.isFromNcUIConfig || vm.ncRecord.ncStatus == 'VD' || !vm.domain.relatedNcTypeAllowsEdit">{{vm.vari[0].TASK_PLANNING}}</button>
                         <button class="btn btn-sm btn-primary btn-md" type="button" name="button" ng-click="vm.openPopup75()"
                             ng-hide="vm.ncType.typePrePopup != 75"
@@ -590,6 +590,39 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Task plan templates model -->
+<div class="modal" id="taskPlanTemplateSelect" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].PLEASE_SELECT_TASK_PLAN_TEMPLATE}}</h5>
+                <div class="pull-right">
+                    <button type="button" class="btn-sm" data-dismiss="modal" ng-mousedown="vm.cancelTasksUsingTemplate()">Cancel</button>
+                    <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.insertTasksUsingTemplate()">Insert</button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <tipgrid gridcontainer="vm.taskPlanTemplateUpperGridContainer" gridconfig="vm.taskPlanTemplateUpperGridConfig" results="vm.taskPlanTemplates"></tipgrid>
+                            </div>
+                            <div class="col-sm-12">
+                                <tipgrid gridcontainer="vm.taskPlanTemplateLowerGridContainer" gridconfig="vm.taskPlanTemplateLowerGridConfig" results="vm.taskPlanTemplateLower"></tipgrid>
+                            </div>
+                            <div class="col-sm-12">
+                                <div id="commentsTextContainerTemplateSelect" dx-html-editor="vm.getEditorConfigForTemplateSelect()"></div>
+                                <attachmentbar class="dropdown" settings="vm.ncTaskTemplateCodeAttachSettings"></attachmentbar>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>

@@ -210,7 +210,7 @@ class PurchasingDetailService {
         this.canEditAndIsActivePO = this.userCanEdit && this.activeStatusToggle;
 
         $log.info('currentPOLine params', params);
-        return this.dataService.getPurchasingDetail(params).then(data => {
+        this.dataService.getPurchasingDetail(params).then(data => {
             let message = data.message;
             if (message) {
                 if (message.indexOf("exception") >= 0) {
@@ -253,7 +253,9 @@ class PurchasingDetailService {
                     }));
                 }
                 this.currentPOLine.isAttachmentRevised = 'F';
-                return Promise.all(promises);
+                Promise.all(promises).then(() => {
+                    this.scope.$broadcast('PO_RECORD_CHANGED');
+                });
             }
         });
     }
@@ -899,10 +901,6 @@ class PurchasingDetailService {
             });
         }
         return this.UpdatePDData;
-    }
-
-    getMenuItemAccessMap(params) {
-        return this.dataService.getMenuItemAccessMap(params).then(result => result.data);
     }
 
     static factory(dataService) {

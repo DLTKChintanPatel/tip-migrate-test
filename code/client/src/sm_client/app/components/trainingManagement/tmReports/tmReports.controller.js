@@ -32,7 +32,7 @@ class TmReportsController extends ComponentController {
             "loginId":      this.userData.loginId,
             "businessUnit": this.userData.businessUnit
         };
-        return this.dataService.getTmPwadmin(params)
+        this.dataService.getTmPwadmin(params)
             .then(data => {
                 if (data.data.message) {
                     this.$state.go('error', { "data": data.message });

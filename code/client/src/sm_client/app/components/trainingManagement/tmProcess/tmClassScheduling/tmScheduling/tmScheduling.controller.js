@@ -233,9 +233,7 @@ class TmSchedulingController extends TmClassSchedulingController {
                 }
                 if (self.gridcanedit == true) {
                     self.disableDeleteButton = false;
-                    if (this.domain.tmPwadmin.personnelAccess != 1) {
-                        e.component.columnOption("personnelId", "allowEditing", this.newRelation);
-                    }
+                    e.component.columnOption("personnelId", "allowEditing", this.newRelation);
                     e.component.columnOption("scheduled", "allowEditing", true);
                     e.component.columnOption("confirmed", "allowEditing", true);
                     e.component.columnOption("attendance", "allowEditing", true);
@@ -541,11 +539,10 @@ class TmSchedulingController extends TmClassSchedulingController {
     getLocationCodeBinLocationGridColumns(lang, readOnlyScaFields) {
         let columns = [
             {
-                "alignment":    'center',
-                "dataField":    'personnelId',
-                "dataType":     'string',
-                "caption":      lang.PERSONNEL_ID,
-                "allowEditing": this.domain.tmPwadmin.personnelAccess != 1
+                "alignment": 'center',
+                "dataField": 'personnelId',
+                "dataType":  'string',
+                "caption":   lang.PERSONNEL_ID
             },
             {
                 "allowEditing": false,

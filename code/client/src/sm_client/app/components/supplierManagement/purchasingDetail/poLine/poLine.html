@@ -190,8 +190,8 @@
                     <label>{{vm.vari[0].CLAUSE_RELATIONS}}</label>
                 </div>
                 <div class="col-sm-6 pull-right" style="margin: 0; padding: 0px;">
-                    <button class="btn" title="New" ng-disabled="!vm.poLineService.activeNew || vm.poLineService.riPwAdmin.allowAddRemoveClause != 'T' || !vm.pdService.userCanEdit" ng-click="vm.newClause()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                    <button class="btn" title="Delete" ng-disabled="!vm.poLineService.activeDelete || vm.poLineService.riPwAdmin.allowAddRemoveClause != 'T' || !vm.pdService.userCanEdit" ng-click="vm.deleteClause()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                    <button class="btn" title="New" ng-disabled="!vm.poLineService.activeNew || vm.poLineService.riPwAdmin.allowAddRemoveClause != 'T'" ng-click="vm.newClause()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                    <button class="btn" title="Delete" ng-disabled="!vm.poLineService.activeDelete || vm.poLineService.riPwAdmin.allowAddRemoveClause != 'T'" ng-click="vm.deleteClause()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                     <button class="btn" title="Save" ng-disabled="!vm.poLineService.activeSave" ng-click="vm.saveClause()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                     <button class="btn" title="Cancel" ng-disabled="!vm.poLineService.activeCancel" ng-mousedown="vm.cancelClause()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                 </div>

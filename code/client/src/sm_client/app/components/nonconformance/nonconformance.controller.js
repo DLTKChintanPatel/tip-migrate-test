@@ -5453,6 +5453,59 @@ class NonconformanceController extends ComponentController {
                 }
             } );
     }
+    getTaskPlanTemplates(disposition) {
+        this.ncRecord = this.domain.getNcData().ncRecord;
+        let request = {
+            "ncType":       this.ncRecord.ncType,
+            "disposition":  disposition,
+            "businessUnit": this.userData.businessUnit
+        };
+        return this.nonconformanceservice.getTaskPlanTemplate( request )
+            .then( data => {
+                if ( data.message ) {
+                    let warningMessage = data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return [];
+                } else {
+                    return data.taskPlanTemplates;
+                }
+            } );
+    }
+    getNcTypeTaskPlanTemplates() {
+        this.ncData = this.domain.getNcData();
+        let request = {
+            "ncType":           this.ncData.ncType,
+            "dispositionCodes": [],
+            "businessUnit":     this.userData.businessUnit
+        };
+        lodash.forEach(this.ncData.ncPreDispCodes, (dispCodes) => {
+            request.dispositionCodes.push(dispCodes.disCode);
+        });
+        return this.nonconformanceservice.getNcTypeTaskPlanTemplates( request )
+            .then( data => {
+                if ( data.message ) {
+                    let warningMessage = data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return [];
+                } else {
+                    return data.ncTypeTaskPlanTemplates;
+                }
+            } );
+    }
+    checkDispositionCodeTaskPlanRelExists(disposition, ncTypeTaskPlanTemplates) {
+        let dispCodeRelExist = 'F';
+        lodash.forEach(ncTypeTaskPlanTemplates, (property) => {
+            if (lodash.get(property, "disposition") === disposition) {
+                dispCodeRelExist =  'T';
+            }
+        });
+        return dispCodeRelExist;
+    }
+    isNCDescriptionTaskPlanTextRequired(detailTaskPlanReq, disposition, ncTypeTaskPlanTemplates) {
+        this.ncRecord = this.domain.getNcData().ncRecord;
+        return detailTaskPlanReq === 'T' && (!this.ncRecord.ncType.activateTaskPlanningDis || this.ncRecord.ncType.activateTaskPlanningDis === 'F')
+        && this.checkDispositionCodeTaskPlanRelExists(disposition, ncTypeTaskPlanTemplates) === 'T';
+    }
 }
 
 export default NonconformanceController;

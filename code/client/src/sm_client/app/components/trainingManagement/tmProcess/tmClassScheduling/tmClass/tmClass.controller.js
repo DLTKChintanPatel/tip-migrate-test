@@ -82,24 +82,6 @@ class TmClassController extends TmClassSchedulingController {
         } );
     }
 
-    isTmClassReadOnly() {
-        let readOnly = false;
-        if (this.isScreenReadOnly()) {
-            readOnly = true;
-        } else if (this.domain.personnelAccess == 0 && !this.domain.newRecord) {
-            if (this.isNullOrEmpty(this.userData.personnelId) || this.isNullOrEmpty(this.domain.currentSelectedRecord.instructorId)) {
-                readOnly = true;
-            } else if (this.userData.personnelId.toUpperCase() != this.domain.currentSelectedRecord.instructorId.toUpperCase()) {
-                readOnly = true;
-            }
-        } else if (this.domain.tmPwadmin.personnelAccess == 1 && !this.domain.newRecord) {
-            if (this.userData.deptResp != this.domain.deptNum) {
-                readOnly = true;
-            }
-        }
-        return readOnly;
-    }
-
     initializeAttachmentSetting() {
         this.classPurposeAttachSettings = {
             "isViewOnly":          false,
@@ -195,9 +177,9 @@ class TmClassController extends TmClassSchedulingController {
 
     loadAttachmentsAndMemoText() {
         this.classPurposeAttachSettings.attachmentGrp = this.record ? this.record.attachmentGrp : 0;
-        this.classPurposeAttachSettings.isViewOnly = this.isTmClassReadOnly();
+        this.classPurposeAttachSettings.isViewOnly = this.isScreenReadOnly();
         this.instructorCommentsAttachSettings.attachmentGrp = this.record ? this.record.attachmentGrp2 : 0;
-        this.instructorCommentsAttachSettings.isViewOnly = this.isTmClassReadOnly();
+        this.instructorCommentsAttachSettings.isViewOnly = this.isScreenReadOnly();
         // $("#classPurpose").attr("contenteditable", !this.isScreenReadOnly());
         // $("#instructorComments").attr("contenteditable", !this.isScreenReadOnly());
         // $("#classPurpose").html(this.record.classPurpose);
@@ -563,10 +545,10 @@ class TmClassController extends TmClassSchedulingController {
                 }
             });
         };
-        editorConfig.readOnly = 'vm.isTmClassReadOnly()';
+        editorConfig.readOnly = 'vm.isScreenReadOnly()';
         editorConfig.bindingOptions = {
             "value":    'vm.record.classPurpose',
-            "readOnly": 'vm.isTmClassReadOnly()',
+            "readOnly": 'vm.isScreenReadOnly()',
             "disabled": 'false'
         };
         return editorConfig;
@@ -587,10 +569,10 @@ class TmClassController extends TmClassSchedulingController {
                 }
             });
         };
-        editorConfig.readOnly = 'vm.isTmClassReadOnly()';
+        editorConfig.readOnly = 'vm.isScreenReadOnly()';
         editorConfig.bindingOptions = {
             "value":    'vm.record.instructorComments',
-            "readOnly": 'vm.isTmClassReadOnly()',
+            "readOnly": 'vm.isScreenReadOnly()',
             "disabled": 'false'
         };
         return editorConfig;
@@ -670,7 +652,7 @@ class TmClassController extends TmClassSchedulingController {
     }
 
     isApplyButtonDisable() {
-        return (this.isTmClassReadOnly()
+        return (this.isScreenReadOnly()
             || this.record.updatePersonnelToSkillRel == 'F'
             || !this.domain.saveDataDisable
             || (this.record.testingReq == 'F' && this.skillLevelData && this.skillLevelData.testingReq == 'T')
@@ -682,7 +664,7 @@ class TmClassController extends TmClassSchedulingController {
         self.skillLevelData = self.domain.skillLevelList.find( item => {
             return item.skillLevel == self.record.skillLevel;
         });
-        return self.isTmClassReadOnly()
+        return self.isScreenReadOnly()
             || self.isNullOrEmpty(personnelToSkillRelScreenAccess)
             || personnelToSkillRelScreenAccess.accessType != 'E'
             || (self.record.testingReq == 'F' && self.skillLevelData && self.skillLevelData.testingReq == 'T');

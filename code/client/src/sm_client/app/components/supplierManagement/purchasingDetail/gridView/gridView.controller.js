@@ -148,11 +148,11 @@ class GridViewController extends PurchasingDetailController {
                     this.gridViewService.opLineIndex = self.gridViewService.sortedFilteredGpoLineList.findIndex( (rec) => {
                         return rec.riPoLineItemPk == e.data.riPoLineItemPk;
                     });
-                    this.getPurchaseLineData(e.data);
+                    this.gridViewService.getPurchaseLineData(e.data);
                     this.$state.go('app.suppliermanagement.purchasingdetail.poline', {});
                 } else {
                     this.timeout(() => {
-                        this.getPurchaseLineData(e.data);
+                        this.gridViewService.getPurchaseLineData(e.data);
                     }, 350);
                     this.gridViewService.opLineIndex = self.gridViewService.sortedFilteredGpoLineList.findIndex( (rec) => {
                         return rec.riPoLineItemPk == e.data.riPoLineItemPk;

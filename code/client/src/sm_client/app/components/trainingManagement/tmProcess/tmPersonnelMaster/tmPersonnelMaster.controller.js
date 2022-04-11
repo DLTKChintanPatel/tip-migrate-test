@@ -6,7 +6,6 @@ import ComponentController from '../../../components.controller';
 import { showPersonnelToSkillRelPromptModal } from '../../../common/personnelToSkillRelPrompt/personnelToSkillRelPrompt.controller';
 import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick, gridGetSelectedRowsDataAll } from '../../../grid/grid.controller';
-import lodash from 'lodash';
 
 class TmPersonnelMasterController extends ComponentController {
     constructor ( name, dataService, tmpersonnelmasterdomain, tmpersonnelmasterservice, $state, $stateParams, $q, $scope, $compile, $timeout, $location, messageDialogBoxService ) {
@@ -29,7 +28,6 @@ class TmPersonnelMasterController extends ComponentController {
         this.tmPmModalHeaderLable = "";
         this.isDeleteLoginIdRecords = null;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.loadTmPwAdmin();
         this.getSetupParams();
         if ( !this.vari ) {
             this.initLanguage( $timeout );
@@ -60,26 +58,6 @@ class TmPersonnelMasterController extends ComponentController {
         this.getDepartmentList();
 
         super.activate();
-    }
-
-    loadTmPwAdmin() {
-        if (!this.domain.tmPwadmin || !this.domain.tmPwadmin.businessUnit) {
-            let params = {
-                "businessUnit": this.userData.businessUnit
-            };
-            this.dataService.getTmPwadmin(params).then(data =>{
-                if (data.data.message) {
-                    this.warningMessage = data.data.message;
-                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.domain.tmPwadmin = data.data.tmPwadmin;
-                }
-            });
-        }
-    }
-
-    deptEmpty() {
-        return lodash.get(this.domain, 'tmPwadmin.personnelAccess') == 1 && this.isNullOrEmpty(this.userData.deptResp);
     }
 
     triggerSave() {

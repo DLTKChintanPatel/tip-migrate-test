@@ -229,9 +229,6 @@ export function openPersonnelIdFindForm(pageScope, selectionModeMultiple, isInst
         multipleSelect = false;
     }
     currentScope.isInstructor = isInstructor ? true : false;
-    if (parentScope.domain && parentScope.domain.tmPwadmin.personnelAccess == 1) {
-        currentScope.findForm.deptNumber = currentScope.userData.deptResp;
-    }
 }
 
 export default PersonnelIdFindFormController;
