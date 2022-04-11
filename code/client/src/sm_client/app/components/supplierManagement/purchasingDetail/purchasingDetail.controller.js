@@ -1,4 +1,4 @@
-// LINT_TAG D62910095F2101756E82D1F84526E7F494CD03697565EC1C4E4ECB78EFFE9D93
+// LINT_TAG D360BBF73CA345E55C8768057F9E58A85CD5C5C238DE303426C0B4E5EA7BCFDA
 'use strict';
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
@@ -668,6 +668,41 @@ class PurchasingDetailController extends SupplierManagementController {
                     }
                 });
         }
+    }
+
+    getPurchaseLineData(rowData) {
+        this.pdService.getPurchaseLineData(rowData).then(() => {
+            if (rowData.businessUnit != this.userData.businessUnit) {
+                this.getMenuItemAccessMap(rowData).then(() => {
+                    this.setUserCanEditWithCBUMenuAccess(rowData);
+                    this.pdService.scope.$broadcast('PO_RECORD_CHANGED');
+                });
+            } else {
+                this.pdService.userCanEdit = this.userData.menuAccessMap.RIfrmRiPoLineItem2.accessType == "E";
+                this.pdService.scope.$broadcast('PO_RECORD_CHANGED');
+            }
+        });
+    }
+
+    getMenuItemAccessMap(rowData) {
+        if (this.domain.businessUnitToMenuItemAcessMap[rowData.businessUnit]) {
+            return Promise.resolve();
+        } else {
+            let params = {
+                "loginId":      this.userData.loginId,
+                "businessUnit": rowData.businessUnit
+            };
+            return this.pdService.getMenuItemAccessMap(params).then(data => {
+                this.domain.businessUnitToMenuItemAcessMap[rowData.businessUnit] = data.menuAccessMap;
+                this.setUserCanEditWithCBUMenuAccess(rowData);
+                this.pdService.scope.$broadcast('PO_RECORD_CHANGED');
+            });
+        }
+    }
+
+    setUserCanEditWithCBUMenuAccess(rowData) {
+        let menuAccessMap = this.domain.businessUnitToMenuItemAcessMap[rowData.businessUnit];
+        this.pdService.userCanEdit = this.userData.menuAccessMap.RIfrmRiPoLineItem2.accessType == "E" && lodash.get(menuAccessMap, "RIfrmRiPoLineItem2.accessType", "N") == "E";
     }
 }
 
