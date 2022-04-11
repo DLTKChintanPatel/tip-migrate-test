@@ -1,4 +1,4 @@
-// LINT_TAG FFC5D818631DC21CD35E35D4683CE99982B274131DAACA45379098EBA7E895E2
+// LINT_TAG 6A6F6F144523BF2454A72AD9D62215BFD20C4702735BFD45BD435404B3698D30
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -617,7 +617,10 @@ public class NonconformanceListDAO extends BaseDAO {
             sql.append("LEFT JOIN G_CUSTOMER ON (NONCONFORM.CUSTOMER_NUMBER = G_CUSTOMER.CUSTOMER_NUMBER) \n");
             sql.append("        AND (G_CUSTOMER.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT) \n");
             sql.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = NONCONFORM.NC_PN AND G_ITEM_MASTER.BUSINESS_UNIT IN (:buList) \n" );
-            sql.append("LEFT JOIN NC_TYPE_HIST ON NC_TYPE_HIST.TYPE_CODE = NONCONFORM.NC_TYPE \n");
+            sql.append("LEFT JOIN NC_TYPE_HIST ON \n");
+            sql.append("        NC_TYPE_HIST.TYPE_CODE = NONCONFORM.NC_TYPE \n");
+            sql.append("        AND NC_TYPE_HIST.BUSINESS_UNIT IN (:buList) \n");
+            sql.append("        AND NC_TYPE_HIST.TYPE_REV = NONCONFORM.NC_TYPE_REV \n");
             sql.append("LEFT JOIN G_PROJECT G_PROJECT ON NONCONFORM.NC_PROJECT = G_PROJECT.PROJECT AND G_PROJECT.BUSINESS_UNIT IN ( :buListWithParent ) \n");
             sql.append("        AND NC_TYPE_HIST.TYPE_REV = NONCONFORM.NC_TYPE_REV \n");
             sql.append("        AND NC_TYPE_HIST.BUSINESS_UNIT in ( :buList ) \n");

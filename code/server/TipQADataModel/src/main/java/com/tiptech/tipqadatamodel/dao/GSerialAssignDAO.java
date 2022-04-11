@@ -1,4 +1,4 @@
-// LINT_TAG FF0D4F64D6377D9A90160CB203288894B1C515792AA79ACBAE5A2CC03A4A3139
+// LINT_TAG 161B50780B5997B721D558D4127E6F0066A080EFBBA79E0FF741287DF6EBF685
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1337,6 +1337,14 @@ public class GSerialAssignDAO extends BaseDAO {
                 sql.append(" AND (SFE_WORK_ORDER_GROUPS.GROUP_NUMBER = :groupNumber) \n");
             }
         }
+        if(!isNullorEmpty(ncNumber)){
+            if(ncNumber.contains("%") || ncNumber.contains("_")){
+                sql.append(" AND (SN_TRANS_HIST.NCNUMBER like :ncNumber) \n");
+            }
+            else{
+                sql.append(" AND (SN_TRANS_HIST.NCNUMBER = :ncNumber) \n");
+            }
+        }
         sql.append("ORDER BY SN_TRANS_HIST.SERIALNUM,\n" +
                     "         SN_TRANS_HIST.PART_NUMBER,\n" +
                     "         SN_TRANS_HIST.OPDATETIME \n");
@@ -1492,6 +1500,9 @@ public class GSerialAssignDAO extends BaseDAO {
         }
         if(!isNullorEmpty(groupNumber)) {
             query.setParameter("groupNumber", groupNumber);
+        }
+        if(!isNullorEmpty(ncNumber)) {
+            query.setParameter("ncNumber", ncNumber);
         }
 
         List<Object[]> qlist = query.list();
