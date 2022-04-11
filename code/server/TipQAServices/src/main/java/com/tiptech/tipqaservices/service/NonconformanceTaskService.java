@@ -1,4 +1,4 @@
-// LINT_TAG 87D5450BA847388463D1F8AB5DFB993C5B6D4A22F99F09683746BC8A5A89CBA9
+// LINT_TAG 8794003D06FB51FEC4CEB8C066F08CC6CBDCF5051FD21061EEA84A7F8FA77054
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -18,6 +18,8 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcTypeHistDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqaservices.dto.NCTypeTaskPLanTemplateRequestDTO;
+import com.tiptech.tipqaservices.dto.NCTypeTaskPLanTemplateResponseDTO;
 import com.tiptech.tipqaservices.dto.NcBaseDTO;
 import com.tiptech.tipqaservices.dto.NcTaskPlanDTO;
 import com.tiptech.tipqaservices.dto.NcTaskPlanListDTO;
@@ -567,6 +569,12 @@ public class NonconformanceTaskService {
             temp.setNcTaskPlanTemplateLower(taskPlanLowerList);
             response.add(temp);
         }  
+        return response;
+    }
+    public NCTypeTaskPLanTemplateResponseDTO getNCTypeTaskPlanTemplates(NCTypeTaskPLanTemplateRequestDTO req) {
+        NCTypeTaskPLanTemplateResponseDTO response = new NCTypeTaskPLanTemplateResponseDTO();
+        List<NcTypeTaskPlanTemplate> ncTaskPlanTemplateList = nonconformanceTaskDAO.getTaskPlanTemplate(req.getNcType(),req.getDispositionCodes(),req.getBusinessUnit());
+        response.setNcTypeTaskPlanTemplates(ncTaskPlanTemplateList);
         return response;
     }
 }

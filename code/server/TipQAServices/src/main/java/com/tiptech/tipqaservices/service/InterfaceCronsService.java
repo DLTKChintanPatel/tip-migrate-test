@@ -1,4 +1,4 @@
-// LINT_TAG F680D94FDB8B51964B25101B80F4E8343FA6F5D69D8EB8271486A6560DF0DFEC
+// LINT_TAG 822FD05AE16DC2F64AD17466A2A1BE5CEC9241FD037DA9E4D91724C3BDFDF7B2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -500,7 +500,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                     Date dateEscalationDue = null;
                     Integer escOverdue = getEscOverdueByNcStatus(ncTypeHist, ncStatus);
                     if ( escOverdue != null && escOverdue != 0 ) {
-                        dateEscalationDue = dateUtils.addDay(currentDate, escOverdue.intValue());
+                        dateEscalationDue = nextDateInRange.calculateNextDate(currentDate, escOverdue.intValue(), nonconformRecord.getBusinessUnit());
                     }
                     if (nonconformRecord.getNextEscDate() != null && nonconformRecord.getNextEscDate().compareTo(currentDate) < 1) {
                         if (!StringHelper.isNullorEmpty(nonconformRecord.getLastEscLoginid())) {
@@ -625,7 +625,7 @@ public class InterfaceCronsService extends InterfaceERPService {
             Date dateEscalationDue = null;
             Integer escOverdue = tmSetup.getEscOverdue();
             if (escOverdue != null && escOverdue != 0) {
-                dateEscalationDue = dateUtils.addDay(currentDate, escOverdue.intValue());
+                dateEscalationDue = nextDateInRange.calculateNextDate(currentDate, escOverdue.intValue(), agentInfo.getBusinessUnit());
             }
             for (PersonnelToSkillRelationDTO record : personnelToSkillRelationRecord) {
                 EmailResponseDTO emailResponse = null;
@@ -1004,6 +1004,7 @@ public class InterfaceCronsService extends InterfaceERPService {
         List<String> gtStatusListForTrans = new ArrayList<>();
         gtStatusListForTrans.add("OE");
         gtStatusListForTrans.add("OS");
+		gtStatusListForTrans.add("OC");
         List<String> buList = new ArrayList<>();
         buList.add(agentInfo.getBusinessUnit());
         agentLog.addAgentLogDetails(agentInfo, logId,
@@ -1079,7 +1080,7 @@ public class InterfaceCronsService extends InterfaceERPService {
         Date dateEscalationDue = null;
         Integer escOverdue = getEscOverdueByGtStatus(gtType, notificationType);
         if ( escOverdue != null && escOverdue != 0 ) {
-            dateEscalationDue = dateUtils.addDay(currentDate, escOverdue.intValue());
+            dateEscalationDue = nextDateInRange.calculateNextDate(currentDate, escOverdue.intValue(), record.getBusinessUnit());
         }
         if (escDate != null && escDate.compareTo(currentDate) < 1) {
             if (!StringHelper.isNullorEmpty(escLoginid)) {
@@ -1256,7 +1257,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                 Date dateEscalationDue = null;
                 Integer taskEscOverdue = ncTypeHist.getTaskEscOverdue();
                 if ( taskEscOverdue != null && taskEscOverdue != 0 ) {
-                    dateEscalationDue = dateUtils.addDay(currentDate, taskEscOverdue.intValue());
+                    dateEscalationDue = nextDateInRange.calculateNextDate(currentDate, taskEscOverdue.intValue(), record.getBusinessUnit());
                 }
                 if (ncTaskCode != null && record.getNextEscDate() != null && record.getNextEscDate().compareTo(currentDate) < 1 &&
                     ((ncTaskCode.getTaskPlanType().equals("B") && record.getTaskComplete().equals("F") && record.getInspectComplete().equals("F"))
@@ -1394,7 +1395,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                     Integer escOverdue = getEscOverdueByCaStatus(caTypeHist, caStatus);
                     Date dateEscalationDue = null;
                     if ( escOverdue != null && escOverdue != 0 ) {
-                        dateEscalationDue = dateUtils.addDay(currentDate, escOverdue.intValue());
+                        dateEscalationDue = nextDateInRange.calculateNextDate(currentDate, escOverdue.intValue(), record.getBusinessUnit());
                     }
                     EmailResponseDTO emailResponse = null;
 //                    Date compareDateWarnUser = dateUtils.addDay(currentDate, getEscNotifyByCaStatus(caTypeHist,
@@ -1538,7 +1539,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                 Date dateEscalationDue = null;
                 Integer taskEscOverdue = caTypeHist.getEscOverdueWfl();
                 if ( taskEscOverdue != null && taskEscOverdue != 0 ) {
-                    dateEscalationDue = dateUtils.addDay(currentDate, taskEscOverdue.intValue());
+                    dateEscalationDue = nextDateInRange.calculateNextDate(currentDate, taskEscOverdue.intValue(), record.getBusinessUnit());
                 }
                 if (record.getNextEscDate() != null && record.getNextEscDate().compareTo(currentDate) < 1 && record.getDateVerified() == null) {
                     if (!StringHelper.isNullorEmpty(record.getLastEscLoginid())) {
@@ -1698,7 +1699,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                     Date dateEscalationDue = null;
                     Integer escOverdue = getEscOverdueByChStatus(chType, chStatus);
                     if ( escOverdue != null && escOverdue != 0 ) {
-                        dateEscalationDue = dateUtils.addDay(currentDate, escOverdue.intValue());
+                        dateEscalationDue = nextDateInRange.calculateNextDate(currentDate, escOverdue.intValue(), record.getBusinessUnit());
                     }
                     if (chIdentRecord.getNextEscDate() != null && chIdentRecord.getNextEscDate().compareTo(currentDate) < 1) {
                         if (!StringHelper.isNullorEmpty(chIdentRecord.getLastEscLoginid())) {
@@ -1842,7 +1843,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                     Date dateEscalationDue = null;
                     Integer escOverdue = getEscOverdueByDmStatus(dmTypeHist, dmStatus);
                     if ( escOverdue != null && escOverdue != 0 ) {
-                        dateEscalationDue = dateUtils.addDay(currentDate, escOverdue.intValue());
+                        dateEscalationDue = nextDateInRange.calculateNextDate(currentDate, escOverdue.intValue(), record.getBusinessUnit());
                     }
                     if (dmDocumentRecord.getNextEscDate() != null && dmDocumentRecord.getNextEscDate().compareTo(
                             currentDate) < 1) {
