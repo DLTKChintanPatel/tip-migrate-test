@@ -1,4 +1,4 @@
-// LINT_TAG 22FA93C13E01C79314DA286DCD961E7CF194674AAC5C26F727E79B7F835ECB0C
+// LINT_TAG 70A7CE096BB22FD0F95970E3C9B2169899100FB98376DDBA76BC7D79DD3B78E0
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.DeserializationFeature;
@@ -112,7 +112,6 @@ public class CharManagementService {
         GCharManagement existingRecord = charManagementDAO.getCharManagementRecord(recordFromRequest.getDrawingNo(),
                 recordFromRequest.getDrawingRev(),
                 recordFromRequest.getBusinessUnit());
-
         //TODO: Check duplication and show proper prompt
         if (request.getNewRecord()) {
             if (!isNull(existingRecord)) {
@@ -138,6 +137,7 @@ public class CharManagementService {
         }
         request.setBubbles(gCharMngmntBubbleDAO.getCharManagementBubbles(request.getCharManagement().getgCharManagementPk(),
                 request.getCharManagement().getBusinessUnit()));
+        request.setPartNumberRelList(gCharMngmntPartNumberRelDAO.getCharManagementPartNumberRelList(request.getCharManagement().getgCharManagementPk()));
         return request;
     }
 

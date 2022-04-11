@@ -1,4 +1,4 @@
-// LINT_TAG C69B64EE78C41FDCC27EEFC4A6EF6AE280141CAB895CB557399A1BCC4E47B070
+// LINT_TAG 11A72463E86AB99ED266322FB8389A8C98EA78CA497AB4A1B34554396E022F44
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GCharMngmntPartNumRel;
@@ -16,6 +16,7 @@ public class GCharMngmntPartNumberRelDAO extends BaseDAO{
         Session session = sessionFactory.getCurrentSession();
         List<BaseDAO.QueryCondition> queryConditionList = new ArrayList<>();
         queryConditionList.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "gCharManagementPk", gCharManagementPk));
+        queryConditionList.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "rStatus", "A"));
         List<GCharMngmntPartNumRel> partNumberRelList = queryList(GCharMngmntPartNumRel.class, queryConditionList, session);
         return partNumberRelList;
     }
