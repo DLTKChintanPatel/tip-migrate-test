@@ -1,4 +1,4 @@
-// LINT_TAG 1D75DB88985217A9ED74316CB3BB4CA2941713F492195E63A4FA2804F744E06C
+// LINT_TAG 15BC0770B38E0FD257674F99C1372C3D9C2BC718F5478053F5FB82E1BD26841B
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -6403,58 +6403,6 @@ public class NonconformanceService {
          }
     }
 
-    private void checkAutoFillPreDisposition(Ncline ncline, NcTypeExtDTO ncType, Nonconform ncRecord, String loginId) throws Exception{
-        List<NcTypeTaskPlanTemplate> ncTaskPlanTemplateList = nonconformanceTaskDAO.getTaskPlanTemplate(ncRecord.getNcType(), ncline.getDisposition(), ncRecord.getBusinessUnit());
-        if(ncTaskPlanTemplateList.size() == 1 ){
-            //if Single task plan template auto assign
-            List<String> letterList = new ArrayList<>();
-            long[] lineNumbers = new long[2];
-            if("T".equals(ncType.getConsolidateTaskPlan())){
-                // leave them both blank
-//                List<String> letterList = new ArrayList<>(); == null
-//                long[] lineNumbers = new long[2]; == null
-            } else if ("T".equals(ncType.getApplyTaskPlanToEntireNc())) {
-                letterList.add(ncline.getNcLetter());
-                letterList.add("A");
-                lineNumbers[0] = 1L;
-            } else {
-                letterList.add(ncline.getNcLetter());
-                lineNumbers[0] = 1L;
-            }
-            int sequenceNumber = 1;
-            //create task plan list to save
-            List<NcTaskPlanDTO> ncTaskPlans = new ArrayList<>();
-            List<NcTaskPlan> ncTaskPlansFromDb = nonconformanceTaskDAO.getNcTaskPlansFromDb(ncRecord.getBusinessUnit(), ncRecord.getNcsn(), letterList, lineNumbers);
-            if(ncTaskPlansFromDb.size() == 0){
-                // no task plan currently exists add task plan
-                NcTaskPlanUpdateDTO taskRequest = new NcTaskPlanUpdateDTO(ncRecord.getBusinessUnit(), ncRecord.getNcsn(), loginId, letterList, lineNumbers);
-                List<NcTaskPlanTemplateUpper> ncTaskPlanTemplateUpperList = nonconformanceTaskDAO.getTaskPlanTemplateUpper(ncTaskPlanTemplateList.get(0).getTemplateName(),ncTaskPlanTemplateList.get(0).getBusinessUnit());
-                if(ncTaskPlanTemplateUpperList.size() > 0){
-                    List<NcTaskPlanTemplateLower> taskPlanLowerList = nonconformanceTaskDAO.getTaskPlanTemplateLower(ncTaskPlanTemplateUpperList.get(0).getTemplateUlsn(),ncTaskPlanTemplateUpperList.get(0).getBusinessUnit());
-                    for(NcTaskPlanTemplateLower temp : taskPlanLowerList){
-
-                        MemoResponseDTO taskPlanText =  memoService.getMemoText(new MemoRequestDTO("NC", "A", temp.getTaskPlanMtsn(), ncline.getBusinessUnit()), ncline.getBusinessUnit());
-
-                        NcTaskPlanDTO task = new NcTaskPlanDTO(0, taskPlanText.getMemoHtml(), temp.getTaskPlanType(), 0L,
-                                0L, ncRecord.getNcsn(), ncline.getNcLetter(), 1L, ncline.getBusinessUnit(), temp.getTaskCode(),
-                                temp.getTaskDesc(), temp.getTaskPlanMtsn(), temp.getAttachGrpTaskPlan(), isNullorEmpty(taskPlanText.getMemoHtml()) ? "F" : "T" , "F",
-                                "F", 1L, loginId, 1L, 0L, 0L,
-                                new Long(sequenceNumber), 0L, 0L, "F", temp.getSkillLevel(), temp.getAssignTo());
-                        ncTaskPlans.add(task);
-                        sequenceNumber++;
-                    }
-                    if(ncTaskPlans.size() > 0){
-                        //save task plan using ncTask plan service
-                        taskRequest.setNcTaskPlans(ncTaskPlans);
-                        nonconformanceTaskService.insertOrUpdateNcTaskPlan(taskRequest);
-                    }
-
-                }
-
-            }
-        }
-    }
-
     public NclineClsListDTO saveNclinesClsForNc(NclineClsListDTO req) throws Exception{
         NclineClsListDTO response = new NclineClsListDTO();
         List<NclineCls> nclineClsListResponse = new ArrayList<>();
@@ -8773,5 +8721,56 @@ public class NonconformanceService {
             }
         }
         return new PhysicalQtyAndPhysicalQtyLeftDTO(physicalQty, physicalQtyLeft);
+    }
+    private void checkAutoFillPreDisposition(Ncline ncline, NcTypeExtDTO ncType, Nonconform ncRecord, String loginId) throws Exception{
+        List<NcTypeTaskPlanTemplate> ncTaskPlanTemplateList = nonconformanceTaskDAO.getTaskPlanTemplate(ncRecord.getNcType(), ncline.getDisposition(), ncRecord.getBusinessUnit());
+        if(ncTaskPlanTemplateList.size() == 1 ){
+            //if Single task plan template auto assign
+            List<String> letterList = new ArrayList<>();
+            long[] lineNumbers = new long[2];
+            if("T".equals(ncType.getConsolidateTaskPlan())){
+                // leave them both blank
+//                List<String> letterList = new ArrayList<>(); == null
+//                long[] lineNumbers = new long[2]; == null
+            } else if ("T".equals(ncType.getApplyTaskPlanToEntireNc())) {
+                letterList.add(ncline.getNcLetter());
+                letterList.add("A");
+                lineNumbers[0] = 1L;
+            } else {
+                letterList.add(ncline.getNcLetter());
+                lineNumbers[0] = 1L;
+            }
+            int sequenceNumber = 1;
+            //create task plan list to save
+            List<NcTaskPlanDTO> ncTaskPlans = new ArrayList<>();
+            List<NcTaskPlan> ncTaskPlansFromDb = nonconformanceTaskDAO.getNcTaskPlansFromDb(ncRecord.getBusinessUnit(), ncRecord.getNcsn(), letterList, lineNumbers);
+            if(ncTaskPlansFromDb.size() == 0){
+                // no task plan currently exists add task plan
+                NcTaskPlanUpdateDTO taskRequest = new NcTaskPlanUpdateDTO(ncRecord.getBusinessUnit(), ncRecord.getNcsn(), loginId, letterList, lineNumbers);
+                List<NcTaskPlanTemplateUpper> ncTaskPlanTemplateUpperList = nonconformanceTaskDAO.getTaskPlanTemplateUpper(ncTaskPlanTemplateList.get(0).getTemplateName(),ncTaskPlanTemplateList.get(0).getBusinessUnit());
+                if(ncTaskPlanTemplateUpperList.size() > 0){
+                    List<NcTaskPlanTemplateLower> taskPlanLowerList = nonconformanceTaskDAO.getTaskPlanTemplateLower(ncTaskPlanTemplateUpperList.get(0).getTemplateUlsn(),ncTaskPlanTemplateUpperList.get(0).getBusinessUnit());
+                    for(NcTaskPlanTemplateLower temp : taskPlanLowerList){
+
+                        MemoResponseDTO taskPlanText =  memoService.getMemoText(new MemoRequestDTO("NC", "A", temp.getTaskPlanMtsn(), ncline.getBusinessUnit()), ncline.getBusinessUnit());
+
+                        NcTaskPlanDTO task = new NcTaskPlanDTO(0, taskPlanText.getMemoHtml(), temp.getTaskPlanType(), 0L,
+                                0L, ncRecord.getNcsn(), ncline.getNcLetter(), 1L, ncline.getBusinessUnit(), temp.getTaskCode(),
+                                temp.getTaskDesc(), temp.getTaskPlanMtsn(), temp.getAttachGrpTaskPlan(), isNullorEmpty(taskPlanText.getMemoHtml()) ? "F" : "T" , "F",
+                                "F", 1L, loginId, 1L, 0L, 0L,
+                                new Long(sequenceNumber), 0L, 0L, "F", temp.getSkillLevel(), temp.getAssignTo());
+                        ncTaskPlans.add(task);
+                        sequenceNumber++;
+                    }
+                    if(ncTaskPlans.size() > 0){
+                        //save task plan using ncTask plan service
+                        taskRequest.setNcTaskPlans(ncTaskPlans);
+                        nonconformanceTaskService.insertOrUpdateNcTaskPlan(taskRequest);
+                    }
+
+                }
+
+            }
+        }
     }
 }
