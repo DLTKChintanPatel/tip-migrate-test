@@ -1,4 +1,4 @@
-// LINT_TAG 161B50780B5997B721D558D4127E6F0066A080EFBBA79E0FF741287DF6EBF685
+// LINT_TAG 827377A794778A18484DD79B4FBF4277DCD4969FB1AB476019F5AAD2778E6BCD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1956,6 +1956,11 @@ public class GSerialAssignDAO extends BaseDAO {
         List<GSerialAssign> records = session.createQuery(criteria).getResultList();
 
         return records;
+    }
+
+    public List<GSerialAssign> getSerialNumbersByStep (Long minStepSn, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        return getSerialNumbersByStep(session, minStepSn, businessUnit);
     }
 
     public List<GSerialAssign> getSerialNumbersByStep (Session session, Long minStepSn, String businessUnit) {

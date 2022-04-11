@@ -1,4 +1,4 @@
-// LINT_TAG F71A6884793468D02A87DE44C18DE5984DEB0D88EB3C2ADEAB3F515AA6191610
+// LINT_TAG AA57D74AB0C12EAF09CE06E3F9214F137B2DD3EDABA5646218B576B17F1EC12C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3209,5 +3209,15 @@ public class WorkOrderService {
         instruction.setDateModified(now);
 
         return instruction;
+    }
+
+    public BigDecimal getWorkOrderStepQty(GWorkOrders workOrder, String stepOrder, String stepOrderSub, String operationCode) {
+        GWorkOrderOperationSteps step = null;
+        if (!isNull(operationCode) && !isNull(stepOrder) & !isNull(stepOrderSub)) {
+            step = workOrderDAO.getGWorkOrderOperationStep(workOrder.getWorkOrder(), operationCode, stepOrder, stepOrderSub,
+                    workOrder.getBusinessUnit(), "");
+        }
+        return !isNull(step) ? step.getStepQty() : workOrder.getOrderQty();
+
     }
 }
