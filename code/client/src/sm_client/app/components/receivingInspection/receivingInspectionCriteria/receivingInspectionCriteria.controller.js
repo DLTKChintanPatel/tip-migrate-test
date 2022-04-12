@@ -1,4 +1,4 @@
-// LINT_TAG 9591EFAB7D6A51747364825444B82A42C06D725976A01B2B44F9CAF3F766795
+// LINT_TAG 4C9CDD5360AD716DCE8D4A905D81FE90B7DAC216EAFC70413F2F9E084F0BDD50
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -784,8 +784,9 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                         e.editorOptions.dataSource = {
                             "store":  self.actionList,
                             "filter": e.row.data.findingCode ? (selectedFinding[0].isReplacementFinding === "T" ?
-                                [ [ "isReplacementAction", "=", "T" ] ] : null) : (e.row.data.findingCode === "" ? null :
-                                [ [ "isReplacementAction", "<>", "F" ], "and", [ "isReplacementAction", "<>", "T" ] ] )
+                                [ [ "isReplacementAction", "=", "T" ] ] : null) : (e.row.data.findingCode === "" ?
+                                [ [ "isReplacementAction", "<>", "F" ], "and", [ "isReplacementAction", "<>", "T" ] ] :
+                                [ [ "isReplacementAction", "=", "F" ], "and", [ "isReplacementAction", "=", "T" ] ] )
                         };
                     }
                     e.editorOptions.onValueChanged = function (args) {
@@ -1386,71 +1387,75 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     saveMultiRow(rowData) {
         let deferred = this.$q.defer();
 
-        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
-            if (!rowData || rowData.length == 0) {
-                deferred.resolve(false);
-                return;
-            }
-
-            //rowData = angular.copy(rowData);
-
-            $log.info('saveMultiRow');
-
-            let saveInspectionRowRequestDTO = {
-                "risn":                 this.inspectionData.riRecord.risn,
-                "businessUnit":         this.inspectionData.riRecord.businessUnit,
-                "riCriteriaRecords":    [],
-                "userAcceptedWarnings": this.userAcceptedWarnings ? this.userAcceptedWarnings : [],
-                "inspOrigin":           this.inspectionData.riRecord.inspOrigin
-            };
-            let saveChecks = {
-                "isNewCriteriaRow":             false,
-                "isNewMeasurement":             false,
-                "isTextRevised":                false,
-                "isBlankInstRevised":           false,
-                "isSuppressedCriteriaClearing": false
-            };
-            for (let i = 0; i < rowData.length; i++) {
-                if (rowData[i]) {
-                    if (!rowData[i].isNewCriteriaRow) {
-                        rowData[i].isNewCriteriaRow = false;
-                    }
-                    if (!rowData[i].isNewMeasurement) {
-                        rowData[i].isNewMeasurement = false;
-                    }
-                    if (!rowData[i].isTextRevised) {
-                        rowData[i].isTextRevised = false;
-                    }
-                    if (!rowData[i].isBlankInstRevised) {
-                        rowData[i].isBlankInstRevised = false;
-                    }
-                    if (!rowData[i].isSuppressedCriteriaClearing) {
-                        rowData[i].isSuppressedCriteriaClearing = false;
-                    }
-
-                    this.processResultsRemarks(rowData[i]);
+        let findPopulatedWithoutAction = false;
+        for (let i = 0; i < rowData.length; i++) {
+            if (rowData[i]) {
+                if (rowData[i].findingCode && rowData[i].findingCode !== "" && !rowData[i].actionCode) {
+                    findPopulatedWithoutAction = true;
+                    break;
                 }
             }
-            let findPopulatedWithoutAction = false;
-            for (let i = 0; i < rowData.length; i++) {
-                if (rowData[i]) {
-                    if (rowData[i].findingCode && rowData[i].findingCode !== "" && !rowData[i].actionCode) {
-                        findPopulatedWithoutAction = true;
-                        break;
-                    }
-                    saveInspectionRowRequestDTO.isCriteriaRowSaving = true;
+        }
 
-                    // rowData[i] = lodash.merge({}, saveChecks, rowData[i]); //set some defaults.
-                    saveInspectionRowRequestDTO.riCriteriaRecords.push(lodash.merge({}, saveChecks, rowData[i]));
+        if (findPopulatedWithoutAction) {
+            let message = this.vari[0].PLEASE_ENTER_ACTION;
+            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
+            saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                if (!rowData || rowData.length == 0) {
+                    deferred.resolve(false);
+                    return;
                 }
-                $log.info('this.saveInspectionRowRequestDTO', saveInspectionRowRequestDTO);
-                //$log.info('this.rowDelta', this.rowDelta); //could be useful
-            }
 
-            if (findPopulatedWithoutAction) {
-                let message = this.vari[0].PLEASE_ENTER_ACTION;
-                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
+                //rowData = angular.copy(rowData);
+
+                $log.info('saveMultiRow');
+
+                let saveInspectionRowRequestDTO = {
+                    "risn":                 this.inspectionData.riRecord.risn,
+                    "businessUnit":         this.inspectionData.riRecord.businessUnit,
+                    "riCriteriaRecords":    [],
+                    "userAcceptedWarnings": this.userAcceptedWarnings ? this.userAcceptedWarnings : [],
+                    "inspOrigin":           this.inspectionData.riRecord.inspOrigin
+                };
+                let saveChecks = {
+                    "isNewCriteriaRow":             false,
+                    "isNewMeasurement":             false,
+                    "isTextRevised":                false,
+                    "isBlankInstRevised":           false,
+                    "isSuppressedCriteriaClearing": false
+                };
+                for (let i = 0; i < rowData.length; i++) {
+                    if (rowData[i]) {
+                        if (!rowData[i].isNewCriteriaRow) {
+                            rowData[i].isNewCriteriaRow = false;
+                        }
+                        if (!rowData[i].isNewMeasurement) {
+                            rowData[i].isNewMeasurement = false;
+                        }
+                        if (!rowData[i].isTextRevised) {
+                            rowData[i].isTextRevised = false;
+                        }
+                        if (!rowData[i].isBlankInstRevised) {
+                            rowData[i].isBlankInstRevised = false;
+                        }
+                        if (!rowData[i].isSuppressedCriteriaClearing) {
+                            rowData[i].isSuppressedCriteriaClearing = false;
+                        }
+
+                        this.processResultsRemarks(rowData[i]);
+                    }
+                }
+                for (let i = 0; i < rowData.length; i++) {
+                    if (rowData[i]) {
+                        saveInspectionRowRequestDTO.isCriteriaRowSaving = true;
+
+                        // rowData[i] = lodash.merge({}, saveChecks, rowData[i]); //set some defaults.
+                        saveInspectionRowRequestDTO.riCriteriaRecords.push(lodash.merge({}, saveChecks, rowData[i]));
+                    }
+                    $log.info('this.saveInspectionRowRequestDTO', saveInspectionRowRequestDTO);
+                    //$log.info('this.rowDelta', this.rowDelta); //could be useful
+                }
                 this.receivingInspectionCriteriaService.riInspectionSave(saveInspectionRowRequestDTO).then(result => {
                     $log.info("riInspectionSave result", result);
                     saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
@@ -1519,9 +1524,8 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                         deferred.resolve(true);
                     }
                 });
-            }
-        });
-
+            });
+        }
         return deferred.promise;
     }
 
@@ -3757,6 +3761,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.actionList = data.actionCodeList;
+                this.actionList.push("");
                 this.actionList.sort();
             }
         });

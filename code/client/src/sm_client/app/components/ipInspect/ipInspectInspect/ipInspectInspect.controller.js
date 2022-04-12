@@ -1,4 +1,4 @@
-// LINT_TAG 840E37023349A7078F97FDEA8411B8765F103913747FC9E48B3BF7EF76CF502
+// LINT_TAG 16EFA7FF899FAB109DBC0830091773AB39640EDD1A38783B9C410670AB59599
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -508,8 +508,9 @@ class IpInspectInspectController extends IpInspectController {
                     e.editorOptions.dataSource = {
                         "store":  self.actionList,
                         "filter": e.row.data.findingCode ? (selectedFinding[0].isReplacementFinding === "T" ?
-                            [ [ "isReplacementAction", "=", "T" ] ] : null) : (e.row.data.findingCode === "" ? null :
-                            [ [ "isReplacementAction", "<>", "F" ], "and", [ "isReplacementAction", "<>", "T" ] ] )
+                            [ [ "isReplacementAction", "=", "T" ] ] : null) : (e.row.data.findingCode === "" ?
+                            [ [ "isReplacementAction", "<>", "F" ], "and", [ "isReplacementAction", "<>", "T" ] ] :
+                            [ [ "isReplacementAction", "=", "F" ], "and", [ "isReplacementAction", "=", "T" ] ] )
                     };
                 }
                 e.editorOptions.onValueChanged = function (args) {
@@ -3620,6 +3621,7 @@ class IpInspectInspectController extends IpInspectController {
                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.actionList = data.actionCodeList;
+                this.actionList.push("");
                 this.actionList.sort();
             }
         });

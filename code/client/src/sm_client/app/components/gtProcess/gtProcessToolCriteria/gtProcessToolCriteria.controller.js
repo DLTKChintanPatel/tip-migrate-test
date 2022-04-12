@@ -1,4 +1,4 @@
-// LINT_TAG 94DC6E875D242E2374BB6065EEFAF6149E3A324D9A143780B24E2E60E247BA71
+// LINT_TAG 4CC0131624E075E7B1E0C6F7FCD983E5D42424708C7DF72A962A9F1EFCD96028
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -441,8 +441,9 @@ class GtProcessToolCriteriaController extends GtProcessController {
                         e.editorOptions.dataSource = {
                             "store":  self.actionList,
                             "filter": e.row.data.findingCode ? (selectedFinding[0].isReplacementFinding === "T" ?
-                                [ [ "isReplacementAction", "=", "T" ] ] : null) : (e.row.data.findingCode === "" ? null :
-                                [ [ "isReplacementAction", "<>", "F" ], "and", [ "isReplacementAction", "<>", "T" ] ] )
+                                [ [ "isReplacementAction", "=", "T" ] ] : null) : (e.row.data.findingCode === "" ?
+                                [ [ "isReplacementAction", "<>", "F" ], "and", [ "isReplacementAction", "<>", "T" ] ] :
+                                [ [ "isReplacementAction", "=", "F" ], "and", [ "isReplacementAction", "=", "T" ] ] )
                         };
                     }
                     e.editorOptions.onValueChanged = function (args) {
@@ -1741,6 +1742,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.actionList = data.actionCodeList;
+                this.actionList.push("");
                 this.actionList.sort();
             }
         });
