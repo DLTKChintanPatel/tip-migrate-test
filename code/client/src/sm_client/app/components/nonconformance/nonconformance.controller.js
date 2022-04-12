@@ -1,4 +1,4 @@
-// LINT_TAG C62FC02608307D5E6F0258964E77EDF01776CBD815A8BD0C778289026F830AB6
+// LINT_TAG F5D544060F0D9CD03FB6A9E5BEA8A183EFD2205E9E26407800A12FA8F12BAC5
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -1151,7 +1151,7 @@ class NonconformanceController extends ComponentController {
             let selectedListRowItem = ncList.find(item => item.ncsn == ncRecord.ncsn
                 && item.businessUnit == ncRecord.businessUnit);
             if (selectedListRowItem) {
-                lodash.assign(selectedListRowItem, ncRecord);
+                lodash.merge(selectedListRowItem, ncRecord);
                 this.domain.setSelectedListRow(selectedListRowItem);
             }
         }
