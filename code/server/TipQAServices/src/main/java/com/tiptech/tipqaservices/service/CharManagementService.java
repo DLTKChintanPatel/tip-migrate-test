@@ -5,45 +5,14 @@ import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
-import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
-import com.tiptech.tipqadatamodel.dao.CharManagementDAO;
-import com.tiptech.tipqadatamodel.dao.CharManagementDrawingDAO;
-import com.tiptech.tipqadatamodel.dao.GCharMngmntBubbleDAO;
-import com.tiptech.tipqadatamodel.dao.GCharMngmntPartNumberRelDAO;
-import com.tiptech.tipqadatamodel.dao.GSetupDAO;
-import com.tiptech.tipqadatamodel.dao.InspectionDAO;
-import com.tiptech.tipqadatamodel.dao.MemosDAO;
-import com.tiptech.tipqadatamodel.dao.RiCriteriaDAO;
-import com.tiptech.tipqadatamodel.domain.GCharManagement;
-import com.tiptech.tipqadatamodel.domain.GCharManagementDrawing;
-import com.tiptech.tipqadatamodel.domain.GCharMngmntBubbles;
-import com.tiptech.tipqadatamodel.domain.GCharMngmntPartNumRel;
-import com.tiptech.tipqadatamodel.domain.GSetup;
-import com.tiptech.tipqadatamodel.domain.IpCritRequiredTools;
-import com.tiptech.tipqadatamodel.domain.IpCriteria;
-import com.tiptech.tipqadatamodel.domain.IpSetup;
-import com.tiptech.tipqadatamodel.domain.RiCritRequiredTools;
-import com.tiptech.tipqadatamodel.domain.RiCriteria;
-import com.tiptech.tipqadatamodel.domain.RiSetup;
+import com.tiptech.tipqadatamodel.dao.*;
+import com.tiptech.tipqadatamodel.domain.*;
 import com.tiptech.tipqadatamodel.dto.CharManagementQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GCharMangMentQueryDTO;
 import com.tiptech.tipqadatamodel.dto.GetIpCriteriaHistAuditTrailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.IpSpecificCriteriaRequestDTO;
-import com.tiptech.tipqadatamodel.util.DateUtils;
-import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqadatamodel.util.FileUtils;
-import com.tiptech.tipqadatamodel.util.JsonHelper;
-import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import com.tiptech.tipqadatamodel.util.StringHelper;
-import com.tiptech.tipqadatamodel.util.TipUtils;
-import com.tiptech.tipqaservices.dto.CharManagementBubblesDTO;
-import com.tiptech.tipqaservices.dto.CharManagementCompleteResponseDTO;
-import com.tiptech.tipqaservices.dto.CharManagementDataRequestDTO;
-import com.tiptech.tipqaservices.dto.CharManagementDrawingUploadRequestDTO;
-import com.tiptech.tipqaservices.dto.CharManagementPartNumbersDTO;
-import com.tiptech.tipqaservices.dto.CharManagementQueryResponseDTO;
-import com.tiptech.tipqaservices.dto.CharManagementSaveRequestDTO;
-import com.tiptech.tipqaservices.dto.ReportResponseDTO;
+import com.tiptech.tipqadatamodel.util.*;
+import com.tiptech.tipqaservices.dto.*;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.BeanUtils;
@@ -55,13 +24,7 @@ import org.springframework.web.multipart.MultipartFile;
 import java.io.IOException;
 import java.sql.Blob;
 import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.Date;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
@@ -130,7 +93,7 @@ public class CharManagementService {
             if (!isNull(existingRecord) && existingRecord.getgCharManagementPk() != recordFromRequest.getgCharManagementPk()) {
                 return prepareDuplicateResponse(existingRecord);
             }
-            BeanUtils.copyProperties(recordFromRequest, existingRecord);
+            BeanUtils.copyProperties(recordFromRequest, existingRecord,"revision");
             prepareAndSaveRecord(existingRecord, false, request.getBubbles(),
                     request.getPartNumberRelList(),request.isSavePartNumberRelList());
             request.setCharManagement(existingRecord);
@@ -191,7 +154,7 @@ public class CharManagementService {
 
     private void prepareAndSaveRecord (GCharManagement record, boolean newRecord, List<GCharMngmntBubbles> bubblesList, List<GCharMngmntPartNumRel> partNumbersToSave, Boolean savePartNumberRelList) throws Exception {
         Date curDate = dateUtils.getCurrentUTCDate();
-        record.setRevision(newRecord ? 1L : record.getRevision() + 1L);
+        record.setRevision(newRecord ? 1L : (record.getRevision() + 1L));
         record.setWhoModified(userInfo.getLoginId());
         record.setDateModified(curDate);
         List<GCharMngmntBubbles> bubblesToSave = new ArrayList<>();
@@ -684,5 +647,11 @@ public class CharManagementService {
         } else {
             return string1.equals(string2);
         }
+    }
+    public CharManagementActivePartNumRelListResponseDTO getActivePartNumberRelList(CharManagementActivePartNumRelListRequestDTO req) throws Exception {
+        CharManagementActivePartNumRelListResponseDTO response = new CharManagementActivePartNumRelListResponseDTO();
+        List<GCharMngmntPartNumRel> activePartNumRelList = gCharMngmntPartNumberRelDAO.getCharManagementActivePartNumberRelList(req.getgCharManagementPkList());
+        response.setActivePartNumRelList(activePartNumRelList);
+        return response;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 1A3E5DE057E340014626B6A175617BC6797B50EEB846EA9C3D1DBD8E5141D39E
+// LINT_TAG 645F14E0561CEB3DF083CC2D4F9E9A5048223BA89060E78A1875A11672456943
 package com.tiptech.tipqadatamodel.dao;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -179,8 +179,9 @@ public class CharManagementDAO extends BaseDAO {
         sql.append("g.Y_AXIS_SEGMENT_END, ");
         sql.append("g.INSPECTION_TYPE, ");
         sql.append("g.UOM_TYPE, ");
-        sql.append("g.SENSITIVITY_LEVEL,\n");
-        sql.append("gpr.gCharMngmntPartNumRelPk\n");
+        sql.append("g.SENSITIVITY_LEVEL, ");
+        sql.append("gpr.G_CHAR_MNGMNT_PART_NUM_REL_PK, ");
+        sql.append("gpr.R_STATUS as gprRstatus\n");
         if(checkCriteria) {
             sql.append(",gcb.CRIT_RECORD_LIST ");
         }
@@ -351,6 +352,9 @@ public class CharManagementDAO extends BaseDAO {
 
         sql.append("AND g.BUSINESS_UNIT = :businessUnit\n");
         sql.append("AND gpr.R_STATUS = :rStatus\n");
+        if ("A".equals(request.getrStatus())) {
+            sql.append("AND g.R_STATUS = :rStatus\n");
+        }
         if (limit > 0 && ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
             sql.append("AND ROWNUM < :maxRecordCount \n ");
         }
@@ -430,7 +434,6 @@ public class CharManagementDAO extends BaseDAO {
     public List<GCharMngmntPartNumRel> getPartNumRelRecords(Session session, long gCharManagementPk) {
         List<QueryCondition> queryConditionList = new ArrayList<>();
         queryConditionList.add(new QueryCondition(ConditionType.EQ, "gCharManagementPk", gCharManagementPk));
-        queryConditionList.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
         return queryList(GCharMngmntPartNumRel.class, queryConditionList, session);
     }
 
