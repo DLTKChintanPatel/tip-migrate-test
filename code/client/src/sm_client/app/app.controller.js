@@ -1,4 +1,4 @@
-// LINT_TAG C652082653F319729D1AC3FAD381C474344DB47211DDF88DDEECFE78A0DE0546
+// LINT_TAG D10376EB4D7665CE1CC26C594B9964610710C911DCEB8B01C68756500B810CEC
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -4952,6 +4952,16 @@ class AppController extends ComponentController {
                                         "isVisible":  this.userCanViewPage('ACfrmTransactionLog326'),
                                         "parentName": "app.accesscontrol.transactionlog",
                                         "accessType": this.userData && this.userData.menuAccessMap.ACfrmTransactionLog326 ? this.userData.menuAccessMap.ACfrmTransactionLog326.accessType : "N"
+                                    },
+                                    {
+                                        "name":       lang.SERVER_LOG_MAINTENANCE,
+                                        "url":        "app.accesscontrol.serverlogmaintenance",
+                                        // "isVisible":  this.userCanViewPage('ACfrmImportExportBuSettings332'),
+                                        "isVisible":  true,
+                                        "parentName": "app.accesscontrol.serverlogmaintenance",
+                                        "accessType": "E"
+                                        // this.userData && this.userData.menuAccessMap.ACfrmImportExportBuSettings ?
+                                        // this.userData.menuAccessMap.ACfrmImportExportBuSettings332.accessType : "N"
                                     }
 
                                 ]

@@ -1,4 +1,4 @@
-// LINT_TAG BA0D3DD62288B9FE70620033B341D9E1747757679795C71D15A1222FD4BB3187
+// LINT_TAG CD559D94CFD2C341391096347005EC3C9697357F7380A63D68214C4D368FA82D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11073,6 +11073,18 @@ class DataService {
 
     getCharManagementPartNumbers(params) {
         return this.doPut('getCharManagementPartNumbers', params);
+    }
+
+    getPersonnelIdDeptNum( params ) {
+        return this.doPut('tm/getPersonnelIdDeptNum', params);
+    }
+
+    getMenuItemAccessMap(params) {
+        return this.doPut('getMenuItemAccessMap', params);
+    }
+
+    getServerLogs(params) {
+        return this.doPut('getServerLogs', params);
     }
 
     static factory($q, $http, restService) {

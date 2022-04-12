@@ -1,0 +1,65 @@
+<div class="white-bk">
+    <div class="row">
+
+    </div>
+    <div class="row">
+        <div class="col-xs-12">
+            <tipgrid 
+                gridcontainer="vm.serverLogGridContainer" 
+                gridconfig="vm.serverLogGridConfig"
+                result ="vm.dataSource" 
+                lang="vm.vari[0]">
+            </tipgrid>
+        </div>
+    </div>
+</div>
+
+<!-- View Log Modal -->
+<div class="modal" id="viewLogModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width: 70%;">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-2" style="padding-top:8px">
+                        <label class="wrap-lablel"
+                            ng-attr-title="{{vm.vari[0].MODULE}}">{{vm.vari[0].MODULE}}</label>
+                    </div>
+                    <div class="col-md-3">
+                        <input class="form-control" ng-disabled="true"
+                            ng-model="vm.logResponse.module" />
+                    </div>
+                    <div class="col-md-3" style="padding-top:8px">
+                        <label class="wrap-lablel"
+                            ng-attr-title="{{vm.vari[0].LOGGING_LEVEL}}">{{vm.vari[0].LOGGING_LEVEL}}</label>
+                    </div>
+                    <div class="col-md-2">
+                        <input class="form-control" ng-disabled="true"
+                            ng-model="vm.logResponse.loggingLevel" />
+                    </div>
+                    <div class="col-md-2">
+                        <button class="btn btn-sm btn-default pull-right" 
+                        ng-click="vm.refreshLogs()" ng-attr-title="{{vm.lang.REFRESH}}">
+                        <i class="fa fa-refresh"></i></button>
+                    </div>
+                </div>
+                <br>
+                <div class="row">
+                    <div class="col-md-12" style="padding-top:8px">
+                        <label class="wrap-lablel"
+                            ng-attr-title="{{vm.vari[0].LOG}}">{{vm.vari[0].LOG}}</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <input class="form-control" ng-disabled="true" 
+                        ng-model="vm.logResponse.messageText" />
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-primary"
+                    ng-click="vm.viewLogModalHide()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
