@@ -1,4 +1,4 @@
-// LINT_TAG 33B26DA87F85F7512CFBEAAC0102228F80751332DA207C12B17E72A08274875A
+// LINT_TAG F3E9A5B4F0E1AD05A971F8DD53A03A23B77D1D394FC271B4A83771034762415
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -149,6 +149,7 @@ public class GWorkOrderOperationSteps extends DomainBase {
         this.planApprovalStatus = (String) queryResponse[42];
         this.changeEventNum = queryResponse[43] == null ? 0L : ((BigDecimal) queryResponse[43]).longValue();
         this.GOperationHistPk = queryResponse[44] == null ? null : ((BigDecimal) queryResponse[44]).longValue();
+        this.stepQty = ((BigDecimal) queryResponse[45]);
     }
 
     public GWorkOrderOperationSteps(long GWorkOrderOperStepsPk, String workOrder, long stepSn, long groupId,

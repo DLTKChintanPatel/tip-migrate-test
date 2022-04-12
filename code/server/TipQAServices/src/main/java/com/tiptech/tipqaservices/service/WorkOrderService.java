@@ -1,4 +1,4 @@
-// LINT_TAG AA57D74AB0C12EAF09CE06E3F9214F137B2DD3EDABA5646218B576B17F1EC12C
+// LINT_TAG 8CDA001CD8C5046AF27DD6BD2B5298F0989A1D48E1EEEE03331E4C99F0CBE9B7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -135,6 +135,7 @@ import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.ActiveWorkOrderRequestDTO;
@@ -614,12 +615,19 @@ public class WorkOrderService {
     public GetGSerialAssignRecordsResponseDTO getGSerialAssignRecords(GetGSerialAssignRecordsRequestDTO request) throws Exception {
         Session session = sessionFactory.getCurrentSession();
         GetGSerialAssignRecordsResponseDTO response = new GetGSerialAssignRecordsResponseDTO();
-        List<GSerialAssign> gSerialAssignList;
-        if (!isNull(request.getMinStepSn())) {
-            gSerialAssignList = gSerialAssignDAO.getSerialNumbersByStep(session, request.getMinStepSn(), request.getBusinessUnit());
-        } else {
-            gSerialAssignList = gSerialAssignDAO.getGSerialAssignRecords(session, request.getWorkOrder(), request.getBusinessUnit());
+        List<GSerialAssign> gSerialAssignList = gSerialAssignDAO.getGSerialAssignRecords(session, request.getWorkOrder(), request.getBusinessUnit());
+        Long minStepSn = null;
+        if (request.hasStepInfo()) {
+            minStepSn = shopFloorDAO.getMinStepSn(request.getWorkOrder(), request.getOperation(), request.getStepOrder(),
+                    request.getSubStepOrder(), request.getBusinessUnit());
+            List<Long> serialPkList = gSerialAssignDAO.getSerialPkListByStep(minStepSn, request.getBusinessUnit());
+            if (!ListUtils.isListNullOrEmpty(serialPkList)) {
+                gSerialAssignList = gSerialAssignList.stream().filter(serial -> serialPkList.contains(serial.getGSerialAssignPk())).collect(Collectors.toList());
+            } else {
+                minStepSn = null;
+            }
         }
+
         if(!gSerialAssignList.isEmpty()) {
             String partNumber = gSerialAssignList.get(0).getPartNumber();
             List<String> assignedSerials = gSerialAssignList.stream().map(GSerialAssign::getSerialnum).collect(Collectors.toList());
@@ -635,7 +643,7 @@ public class WorkOrderService {
         }
         
         List<String> gSerialUnassigned = gSerialAssignDAO.getGSerialUnassigned(request.getWorkOrder(), request.getBusinessUnit(),
-                request.getOperation(), request.getStepOrder(), request.getSubStepOrder(), request.getControlMfg(), request.getMinStepSn());
+                request.getOperation(), request.getStepOrder(), request.getSubStepOrder(), request.getControlMfg(), minStepSn);
 
         boolean serializedWorkOrder = (!gSerialAssignList.isEmpty() || !gSerialUnassigned.isEmpty());
 

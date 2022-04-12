@@ -1,10 +1,12 @@
-// LINT_TAG F644E2D36C3F95AA06DC6CA12FA4A15D298C182816511815836C0AFC46A9D66A
+// LINT_TAG 4EBC8FB38F8C711DEE6AE1EE693770BF24BEABD9969848F3A959D032327106A9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqaservices.dto;
+
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -20,7 +22,6 @@ public class GetGSerialAssignRecordsRequestDTO {
     private String startingSerial;
     private String endingSerial;
     private String partNumber;
-    private Long minStepSn;
 
     public String getOperation() {
         return operation;
@@ -94,11 +95,7 @@ public class GetGSerialAssignRecordsRequestDTO {
         this.partNumber = partNumber;
     }
 
-    public Long getMinStepSn() {
-        return minStepSn;
-    }
-
-    public void setMinStepSn(Long minStepSn) {
-        this.minStepSn = minStepSn;
+    public boolean hasStepInfo() {
+        return !isNull(this.operation) && this.stepOrder > 0L && this.subStepOrder > 0L;
     }
 }

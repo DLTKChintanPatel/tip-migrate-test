@@ -1,4 +1,4 @@
-// LINT_TAG A06BFF55F73F34233EE1D2475334979B59B088E71EFCEDDD8C71A4DF09AE0270
+// LINT_TAG 6BA7C82A853B0B6315CF1D3C49211DFEC5BF14BC2169FDDC51A6AE9FA052941F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -343,7 +343,8 @@ public class WorkOrderDAO extends BaseDAO {
         sql.append("       PLAN_REVISION, \n");
         sql.append("       PLAN_APPROVAL_STATUS, \n");
         sql.append("       CHANGE_EVENT_NUM, \n");
-        sql.append("       G_OPERATION_HIST_PK \n");
+        sql.append("       G_OPERATION_HIST_PK, \n");
+        sql.append("       STEP_QTY \n");
         sql.append("from G_WORK_ORDER_OPERATION_STEPS \n");
         sql.append("where STEP_SN = ( \n");
         sql.append("  Select Max(STEP_SN) \n");
