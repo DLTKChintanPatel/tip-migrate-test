@@ -1,4 +1,4 @@
-// LINT_TAG 8CBB05128A2789257728B824F7C7F961CD31498E164570D495CD390599DB1D6A
+// LINT_TAG B913F28813DD95C1D3BECAEEDEA0B96CEB4E296956354CBD2AE25163A73D3B1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -116,6 +116,7 @@ public class WorkOrderQueryResult extends BaseDTO{
     private String partDesc;
     private String partCriticalityCode;
     private String lotCode;
+    private String traceByInventoryItemNumber;
     //SfePriority
     private String priority;
 
@@ -778,5 +779,13 @@ public class WorkOrderQueryResult extends BaseDTO{
 
     public void setRouteNumber(long routeNumber) {
         this.routeNumber = routeNumber;
+    }
+
+    public String getTraceByInventoryItemNumber() {
+        return traceByInventoryItemNumber;
+    }
+
+    public void setTraceByInventoryItemNumber(String traceByInventoryItemNumber) {
+        this.traceByInventoryItemNumber = traceByInventoryItemNumber;
     }
 }

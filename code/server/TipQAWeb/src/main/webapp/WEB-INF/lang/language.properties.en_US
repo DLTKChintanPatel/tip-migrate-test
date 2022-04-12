@@ -11402,3 +11402,5 @@ ENABLE_ADDITIONAL_NC_TYPE_TO_APPROVAL=Enable Additional NC Type To Approval Rela
 WARN_INSERT_PERSONNEL_TO_SKILL_RELATION = Any Skill Level related to the Job Code that the Personnel ID does not already have will be added upon save. Do you wish to continue? 
 WARN_DELETE_JOB_CODE = Any Skill Level related to the Job Code that the Personnel ID has as a required skill, that is not required by any other Jog Code related will be marked as no longer required upon deletion. Do you wish to continue?
 STEP_QUANTITY=Step Quantity
+PLEASE_ENTER_A_VALID_STEP_QUANTITY_FOR_SERIALIZED_WO= The Step Quantity has to be a numeric integer value greater than 0 and less than or equal to the Work Order Quantity
+PLEASE_ENTER_A_VALID_STEP_QUANTITY_FOR_NON_SERIALIZED_WO= The Step Quantity has to be a numeric value greater than 0 and less than or equal to the Work Order Quantity
