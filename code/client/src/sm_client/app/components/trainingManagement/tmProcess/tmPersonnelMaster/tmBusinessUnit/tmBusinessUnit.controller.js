@@ -1,4 +1,4 @@
-// LINT_TAG 7CD38B9DF11323D5D4BCB6032D373144F984F85519AC4375E505CB595B4EE63E
+// LINT_TAG 58F12E5692DE5BD8BF8520C081C82164AAD08B738F398D0C8E39B0C0AF7E0B05
 'use strict';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller';
 import GridController from './../../../../grid/grid.controller';
@@ -374,7 +374,7 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     if (!this.newRelation) {
                         this.deleteRelation(this.selectedRelationKey);
-                }
+                    }
                 }
             });
     }

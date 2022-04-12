@@ -1,4 +1,4 @@
-// LINT_TAG A48C54E6D66BD962F0E6EA700EB8FA388F4CCE61046FD532C1C602A04420DB3F
+// LINT_TAG 6EADECD264428D088B6322A81EF67FB3479FA04DF67D06A560A195491A8E67EE
 'use strict';
 import $log from 'hlog';
 import { openExpiredSkillSearchForm } from '../../../../common/expiredSkillSearchForm/expiredSkillSearchForm.controller';
