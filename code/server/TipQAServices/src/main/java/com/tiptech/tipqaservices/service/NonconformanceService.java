@@ -1,4 +1,4 @@
-// LINT_TAG 31AD9A6D0334B0D7DB30FF05160CE824F9449485D5BE50581E168695BB5B2BF5
+// LINT_TAG 762D83E8F9FDDE7CB0B44B0E793D443300066B764A53DD8B58FE1D0E7E3C1451
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4053,6 +4053,8 @@ public class NonconformanceService {
 
     public NclineListDTO saveDiscrepancyForNc(NclineListDTO req) throws Exception{
         NclineListDTO response = new NclineListDTO();
+        Nonconform ncRecord = nonconformanceDAO.getNonconformance(req.getNcsn(), req.getBusinessUnit());
+        NcTypeExtDTO ncType = ncTypeDAO.getNcTypeExtDTO(ncRecord.getNcType(), ncRecord.getNcTypeRev(), req.getBusinessUnit());
         //Do not create child NC at status WPD
 //        Nonconform ncRecord = nonconformanceDAO.getNonconformance(req.getNcsn(), req.getBusinessUnit());
 //        NcType ncType = ncTypeDAO.getNcType(ncRecord.getNcType(), ncRecord.getNcTypeRev(), req.getBusinessUnit());
@@ -4143,6 +4145,11 @@ public class NonconformanceService {
 
                 nclineUpdate.setNdate(dateUtils.getCurrentUTCDate());
                 nclineUpdate.setLoginid(req.getLoginId());
+
+                //need to delete task plans if disposition changed
+                if(!isNew && req.isOverWriteTaskPlan() && !isNullorEmpty(updatesNcline.getDisposition()) && !updatesNcline.getDisposition().equals(fetchedNcline.getDisposition())) {
+                    this.deleteTaskIfNotRequiredInNcLine(nclineUpdate);
+                }
                 if (isNew) {
                     nclineUpdate.setRevision(1);
                     nclineUpdate.setBusinessUnit(req.getBusinessUnit());
@@ -4199,9 +4206,11 @@ public class NonconformanceService {
                     nonconformanceDAO.saveOrUpdate(nclineCaCo);
                 }
             }
-                
                 //Delete the task plan if user choose to not to use task planning for the letter
                 this.deleteTaskIfNotRequiredInNcLine(nclineUpdate);
+                if(!isNullorEmpty(nclineUpdate.getDisposition()) && "T".equals(nclineUpdate.getDetailTaskPlanReq())){
+                    checkAutoFillPreDisposition(nclineUpdate, ncType, ncRecord, req.getLoginId());
+                }
             }
         }
         
@@ -6343,6 +6352,7 @@ public class NonconformanceService {
             nonconformanceTaskDAO.deleteNcTaskPlan(taskToDelete);
         }
     }
+
 
     private void checkAutoFillDisposition(NclineD nclineD, NcTypeExtDTO ncType, Nonconform ncRecord, String loginId) throws Exception{
          List<NcTypeTaskPlanTemplate> ncTaskPlanTemplateList = nonconformanceTaskDAO.getTaskPlanTemplate(ncRecord.getNcType(), nclineD.getDisposition(), ncRecord.getBusinessUnit());
@@ -8715,5 +8725,54 @@ public class NonconformanceService {
             }
         }
         return new PhysicalQtyAndPhysicalQtyLeftDTO(physicalQty, physicalQtyLeft);
+    }
+    private void checkAutoFillPreDisposition(Ncline ncline, NcTypeExtDTO ncType, Nonconform ncRecord, String loginId) throws Exception{
+        List<NcTypeTaskPlanTemplate> ncTaskPlanTemplateList = nonconformanceTaskDAO.getTaskPlanTemplate(ncRecord.getNcType(), ncline.getDisposition(), ncRecord.getBusinessUnit());
+        if(ncTaskPlanTemplateList.size() == 1 ){
+            //if Single task plan template auto assign
+            List<String> letterList = new ArrayList<>();
+            long[] lineNumbers = new long[2];
+            if("T".equals(ncType.getConsolidateTaskPlan())){
+                // leave them both blank
+            } else if ("T".equals(ncType.getApplyTaskPlanToEntireNc())) {
+                letterList.add(ncline.getNcLetter());
+                letterList.add("A");
+                lineNumbers[0] = 1L;
+            } else {
+                letterList.add(ncline.getNcLetter());
+                lineNumbers[0] = 1L;
+            }
+            int sequenceNumber = 1;
+            //create task plan list to save
+            List<NcTaskPlanDTO> ncTaskPlans = new ArrayList<>();
+            List<NcTaskPlan> ncTaskPlansFromDb = nonconformanceTaskDAO.getNcTaskPlansFromDb(ncRecord.getBusinessUnit(), ncRecord.getNcsn(), letterList, lineNumbers);
+            if(ncTaskPlansFromDb.size() == 0){
+                // no task plan currently exists add task plan
+                NcTaskPlanUpdateDTO taskRequest = new NcTaskPlanUpdateDTO(ncRecord.getBusinessUnit(), ncRecord.getNcsn(), loginId, letterList, lineNumbers);
+                List<NcTaskPlanTemplateUpper> ncTaskPlanTemplateUpperList = nonconformanceTaskDAO.getTaskPlanTemplateUpper(ncTaskPlanTemplateList.get(0).getTemplateName(),ncTaskPlanTemplateList.get(0).getBusinessUnit());
+                if(ncTaskPlanTemplateUpperList.size() > 0){
+                    List<NcTaskPlanTemplateLower> taskPlanLowerList = nonconformanceTaskDAO.getTaskPlanTemplateLower(ncTaskPlanTemplateUpperList.get(0).getTemplateUlsn(),ncTaskPlanTemplateUpperList.get(0).getBusinessUnit());
+                    for(NcTaskPlanTemplateLower temp : taskPlanLowerList){
+
+                        MemoResponseDTO taskPlanText =  memoService.getMemoText(new MemoRequestDTO("NC", "A", temp.getTaskPlanMtsn(), ncline.getBusinessUnit()), ncline.getBusinessUnit());
+
+                        NcTaskPlanDTO task = new NcTaskPlanDTO(0, taskPlanText.getMemoHtml(), temp.getTaskPlanType(), 0L,
+                                0L, ncRecord.getNcsn(), ncline.getNcLetter(), 1L, ncline.getBusinessUnit(), temp.getTaskCode(),
+                                temp.getTaskDesc(), temp.getTaskPlanMtsn(), temp.getAttachGrpTaskPlan(), isNullorEmpty(taskPlanText.getMemoHtml()) ? "F" : "T" , "F",
+                                "F", 1L, loginId, 1L, 0L, 0L,
+                                new Long(sequenceNumber), 0L, 0L, "F", temp.getSkillLevel(), temp.getAssignTo());
+                        ncTaskPlans.add(task);
+                        sequenceNumber++;
+                    }
+                    if(ncTaskPlans.size() > 0){
+                        //save task plan using ncTask plan service
+                        taskRequest.setNcTaskPlans(ncTaskPlans);
+                        nonconformanceTaskService.insertOrUpdateNcTaskPlan(taskRequest);
+                    }
+
+                }
+
+            }
+        }
     }
 }

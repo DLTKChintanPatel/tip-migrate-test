@@ -4537,6 +4537,7 @@ public class InterfaceToTipQaDataService {
             }
         } catch (Exception e) {
             e.printStackTrace();
+            logger.error(e);
             logExceptionForAgent(e, "processSubAgentWoProcessSn", null, interfaceAgentLogDTO);
             return false;
         }
