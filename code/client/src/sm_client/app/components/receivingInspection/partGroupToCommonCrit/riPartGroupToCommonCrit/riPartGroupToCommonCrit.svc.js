@@ -1,4 +1,4 @@
-// LINT_TAG 1108093C9227F099E2F531BD6F5BBADF953986A5B7BA3D2169EAF0E5008111D9
+// LINT_TAG A5F741262D2BE2D5639F7A1D128AFFABC222D3B0F6D9225A542D33E4DEEDCB70
 'use strict';
 import $log from 'hlog';
 
@@ -21,12 +21,12 @@ class RiPartGroupToCommonCritService {
                 "cssClass":  'readonly',
             },
             {
-                "alignment": 'center',
-                "dataField": 'critCodeOrder',
-                "caption":   lang.DISPLAY_ORDER,
-                "sortOrder": 'asc',
-                "visible":   false,
-                "cssClass":  'readonly',
+                "alignment":    'center',
+                "dataField":    'critCodeOrder',
+                "caption":      lang.DISPLAY_ORDER,
+                "sortOrder":    'asc',
+                "visible":      false,
+                "allowEditing": true,
             },
             {
                 "alignment": 'center',

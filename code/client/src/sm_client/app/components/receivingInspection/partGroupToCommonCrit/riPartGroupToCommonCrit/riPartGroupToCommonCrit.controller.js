@@ -1,4 +1,4 @@
-// LINT_TAG 2121F00BE60A5CA9306109F44B6727DCF6A6F82F44E1A33A95B961952B26430D
+// LINT_TAG F89D125B01ECA6DA67DC6288BA0AC0388CC1E55E296EF3E7F28A040C9D02E7B6
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../riPartGroupToCommonRelation.controller';
@@ -232,6 +232,19 @@ class RiPartGroupToCommonCritController extends PartGroupToCommonRelationControl
                             cellElement.append(self.$compile(template)(self.scope));
                         }
                     };
+                } else if (col.dataField == 'critCodeOrder') {
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":          options.data.critCodeOrder,
+                                "maxLength":      9,
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                    self.relationDataEdited = true;
+                                },
+                            });
+                    };
                 }
             });
         };
@@ -243,7 +256,7 @@ class RiPartGroupToCommonCritController extends PartGroupToCommonRelationControl
                 this.oldData = angular.copy(this.currentSelectedRecord);
                 this.changeSelectedRow();
                 row.cancel = false;
-                if (row.column && row.column.dataField && (row.column.dataField != 'critCode' && row.column.dataField != 'warehouse')) {
+                if (row.column && row.column.dataField && (row.column.dataField != 'critCode' && row.column.dataField != 'warehouse' && row.column.dataField != 'critCodeOrder')) {
                     row.cancel = true;
                 } else if (row.data.businessUnit != this.userData.businessUnit) {
                     row.cancel = true;
@@ -263,6 +276,13 @@ class RiPartGroupToCommonCritController extends PartGroupToCommonRelationControl
                         e.row.data.critCode = args.value;
                         self.relationDataEdited = true;
                     }
+                };
+            }
+            if (e.dataField == 'critCodeOrder') {
+                e.editorOptions.maxLength = 10;
+                e.editorOptions.onValueChanged = function (args) {
+                    e.row.data.critCodeOrder = args.value;
+                    self.relationDataEdited = true;
                 };
             }
         };
