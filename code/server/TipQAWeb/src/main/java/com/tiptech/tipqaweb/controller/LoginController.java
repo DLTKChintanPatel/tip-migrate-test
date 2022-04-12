@@ -1,8 +1,10 @@
-// LINT_TAG DC1A7F5DCDBE7256EA6CEA5C115C0CBA7CACF717F76E8C589B723EA45CE3F492
+// LINT_TAG C8D34692E300C19075745EBDD95A872AF84A88BE60380D60DE4167B6C6B35C99
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableAccess;
 import com.tiptech.tipqadatamodel.domain.GTransactLog;
+import com.tiptech.tipqadatamodel.domain.ServerLogDTO;
+import com.tiptech.tipqadatamodel.domain.ServerLogRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BusinessUnitDTO;
 import com.tiptech.tipqadatamodel.dto.SQMDashboardPrefsDTO;
 import com.tiptech.tipqadatamodel.dto.UserSavedQueryResponseDTO;
@@ -30,6 +32,7 @@ import com.tiptech.tipqaservices.dto.getLanguageRequestDTO;
 import com.tiptech.tipqaservices.dto.setDefaultBURequestDTO;
 import com.tiptech.tipqaservices.dto.setDefaultBUResponseDTO;
 import com.tiptech.tipqaservices.service.LanguageService;
+import com.tiptech.tipqaservices.service.ServerLogService;
 import com.tiptech.tipqaservices.service.TransactionLogService;
 import com.tiptech.tipqaservices.service.UserInfo;
 import com.tiptech.tipqaservices.service.UserService;
@@ -99,6 +102,9 @@ public class LoginController {
 
     @Autowired
     private LanguageService langService;
+
+    @Autowired
+    private ServerLogService serverLogService;
 
     public LoginController() {
     }
@@ -689,6 +695,22 @@ public class LoginController {
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
             response = new UserLoginResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/getServerLogs", method = RequestMethod.PUT)
+    ServerLogDTO viewServerLog(@RequestBody ServerLogRequestDTO request) {
+        ServerLogDTO response = null;
+        try {
+            if (request != null) {
+//                response = interfaceService.getEmailMsg(request.getBusinessUnit());
+                response = serverLogService.getServerLogForView(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ServerLogDTO();
             response.setMessage(e.getMessage());
         }
         return response;
