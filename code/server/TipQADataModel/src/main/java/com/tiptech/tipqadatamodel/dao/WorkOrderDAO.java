@@ -1,4 +1,4 @@
-// LINT_TAG 6A318120C65C2ABB3D99C0C1E60F344AAA8D3F19D06EB5760C434BC0C419F2EA
+// LINT_TAG A06BFF55F73F34233EE1D2475334979B59B088E71EFCEDDD8C71A4DF09AE0270
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -1757,7 +1757,8 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("G_WORK_ORDERS.BLD_PROJ_ABBRV, \n");
         sb.append("G_WORK_ORDERS.APPROVAL_MTSN, \n");
         sb.append("G_WORK_ORDERS.ATTACH_GRP_APPR, \n");
-        sb.append("G_WORK_ORDERS.ROUTE_NUMBER \n");
+        sb.append("G_WORK_ORDERS.ROUTE_NUMBER, \n");
+        sb.append("G_ITEM_MASTER_EXT.TRACE_BY_INVENTORY_ITEM_NUMBER \n");
         sb.append("FROM G_WORK_ORDERS \n ");
         sb.append("LEFT JOIN G_ITEM_MASTER ON (G_WORK_ORDERS.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER) \n ");
         sb.append("      AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :businessUnitList ) \n ");
@@ -2399,6 +2400,7 @@ public class WorkOrderDAO extends BaseDAO {
             record.setApprovalMtsn((element[79] != null) ? ((BigDecimal) element[79]).longValue() : null);
             record.setAttachGrpAppr((element[80] != null) ? ((BigDecimal) element[80]).longValue() : null);
             record.setRouteNumber((element[81] != null) ? ((BigDecimal) element[81]).longValue() : 0);
+            record.setTraceByInventoryItemNumber((String) element[82]);
 			response.add(record);
         }
         return response;
