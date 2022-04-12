@@ -1,4 +1,4 @@
-// LINT_TAG 92F5B134803546965E383432DB71043C59E606EF44B8D763B1B3348772D42D6A
+// LINT_TAG E3575E13EAC9900CE63E16C55901176B9A29F67B948717D0AE83BFE3B5C456CB
 'use strict';
 import ComponentController from '../components.controller';
 import lodash from 'lodash';
@@ -266,25 +266,8 @@ class CharManagementController extends ComponentController {
             if (savePartNumberRelList && partNumberRelList && partNumberRelList.length > 0) {
                 this.updatePartRevBeforeSave(record.inspectionType, partNumberRelList);
             }
+            this.updateActivePartNumRelListBeforeSave(partNumberRelList, record);
             record.dateExpires = this.dateToFrmtDate(record.inspectionType, record.dateExpires);
-            if (lodash.size(partNumberRelList) === 0 && record.rStatus === "I") {
-                partNumberRelList = [];
-                lodash.forEach(this.domain.charManagementListGridData, (charMngmntRec)=>{
-                    let partNumRelData = {};
-                    if (charMngmntRec.partNumber != record.partNumber
-                        && charMngmntRec.partRevision != record.partRevision
-                        && charMngmntRec.charManagementPk === record.charManagementPk) {
-                        partNumRelData.partNumber = record.partNumber;
-                        partNumRelData.partRevision = record.partRevision;
-                        partNumRelData.gCharManagementPk = record.gCharManagementPk;
-                        partNumRelData.businessUnit = record.businessUnit;
-                        partNumRelData.gCharMngmntPartNumRelPk = record.gCharMngmntPartNumRelPk;
-                        partNumRelData.rStatus = "A";
-                        partNumberRelList.push(partNumRelData);
-                    }
-                });
-                savePartNumberRelList = true;
-            }
             let params = {
                 "charManagement": record,
                 "newRecord":      this.domain.newRecord,
@@ -369,7 +352,17 @@ class CharManagementController extends ComponentController {
             if (result == self.enums.MESSAGE_DIALOG_BOX.YES) {
                 self.domain.isDeletingOrReactivating = true;
                 self.domain.currentSelectedRecord.rStatus = deleting ? "I" : "A";
-                self.saveRecord(self.domain.currentSelectedRecord);
+                let partNumberRelList = self.getPartNumberRelList(self.domain.currentSelectedRecord, deleting);
+                if (deleting) {
+                    self.domain.currentSelectedRecord.rStatus = (partNumberRelList && partNumberRelList.length > 0)
+                        ? "A" : "I";
+                } else {
+                    self.domain.currentSelectedRecord.rStatus = "A";
+                }
+                self.saveRecord(self.domain.currentSelectedRecord, {
+                    "savePartNumberRelList": true,
+                    "partNumberRelList":     partNumberRelList
+                });
             }
         });
     }
@@ -498,6 +491,67 @@ class CharManagementController extends ComponentController {
 
     getSubstPartRev(inspectionType) {
         return inspectionType == "IP" ? null : this.domain.riSetup.substPartRev;
+    }
+    getPartNumberRelList(record, deleting) {
+        let partNumberRelList = [];
+        if (deleting) {
+            lodash.forEach(this.domain.charManagementListGridData, (charMngmntRec)=>{
+                let partNumRelData = {};
+                if (charMngmntRec.gCharMngmntPartNumRel.partNumber != record.gCharMngmntPartNumRel.partNumber
+                    && charMngmntRec.gCharMngmntPartNumRel.partRevision != record.gCharMngmntPartNumRel.partRevision
+                    && charMngmntRec.gCharMngmntPartNumRel.gCharManagementPk === record.gCharMngmntPartNumRel.gCharManagementPk
+                    && charMngmntRec.gCharMngmntPartNumRel.businessUnit === record.gCharMngmntPartNumRel.businessUnit) {
+                    partNumRelData.partNumber = charMngmntRec.gCharMngmntPartNumRel.partNumber;
+                    partNumRelData.partRevision = charMngmntRec.gCharMngmntPartNumRel.partRevision;
+                    partNumRelData.gCharManagementPk = charMngmntRec.gCharMngmntPartNumRel.gCharManagementPk;
+                    partNumRelData.businessUnit = charMngmntRec.gCharMngmntPartNumRel.businessUnit;
+                    partNumRelData.gCharMngmntPartNumRelPk = charMngmntRec.gCharMngmntPartNumRel.gCharMngmntPartNumRelPk;
+                    partNumRelData.rStatus = "A";
+                    partNumberRelList.push(partNumRelData);
+                }
+            });
+        } else {
+            let partNumRelData = {};
+            partNumRelData.partNumber = record.gCharMngmntPartNumRel.partNumber;
+            partNumRelData.partRevision = record.gCharMngmntPartNumRel.partRevision;
+            partNumRelData.gCharManagementPk = record.gCharMngmntPartNumRel.gCharManagementPk;
+            partNumRelData.businessUnit = record.gCharMngmntPartNumRel.businessUnit;
+            partNumRelData.gCharMngmntPartNumRelPk = record.gCharMngmntPartNumRel.gCharMngmntPartNumRelPk;
+            partNumRelData.rStatus = "A";
+            partNumberRelList.push(partNumRelData);
+            lodash.forEach(this.domain.activePartNumRelList, (activePartNumRel)=>{
+                partNumRelData = {};
+                if (activePartNumRel.gCharManagementPk === record.gCharMngmntPartNumRel.gCharManagementPk) {
+                    partNumRelData.partNumber = activePartNumRel.partNumber;
+                    partNumRelData.partRevision = activePartNumRel.partRevision;
+                    partNumRelData.gCharManagementPk = activePartNumRel.gCharManagementPk;
+                    partNumRelData.businessUnit = activePartNumRel.businessUnit;
+                    partNumRelData.gCharMngmntPartNumRelPk = activePartNumRel.gCharMngmntPartNumRelPk;
+                    partNumRelData.rStatus = "A";
+                    partNumberRelList.push(partNumRelData);
+                }
+            });
+        }
+        return partNumberRelList;
+    }
+    updateActivePartNumRelListBeforeSave(partNumberRelList, record) {
+        let self = this;
+        lodash.forEach(partNumberRelList, rec=>{
+            let index = self.domain.activePartNumRelList.findIndex(activePartRelrec => activePartRelrec === rec);
+            if (index < 0) {
+                self.domain.activePartNumRelList.push(rec);
+            }
+        });
+        let partNumRelRemoveList = [];
+        lodash.forEach(self.domain.activePartNumRelList, rec=> {
+            let index = partNumberRelList.findIndex(pnRelList => pnRelList === rec);
+            if (index < 0 && rec.gCharManagementPk === record.gCharMngmntPartNumRel.gCharManagementPk) {
+                partNumRelRemoveList.push(rec);
+            }
+        });
+        self.domain.activePartNumRelList = self.domain.activePartNumRelList.filter(  rec => {
+            return !lodash.includes(partNumRelRemoveList, rec);
+        } );
     }
 }
 

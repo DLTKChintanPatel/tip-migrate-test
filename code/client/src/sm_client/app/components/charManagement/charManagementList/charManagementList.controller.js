@@ -1,10 +1,10 @@
-// LINT_TAG D8C8BFB90450501CD09E477C1128493E9C7CF367A2394D86AD342C9F746FD96B
+// LINT_TAG 3542C17C65184C44104B873C128CEF854992D74E340BA61370563CCF3A9150E1
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
 import GridController from './../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick, getAllSortOptions } from './../../grid/grid.controller';
-
+import lodash from 'lodash';
 class CharManagementListController extends CharManagementController {
     constructor(charManagementFormViewService, dataService, $state, charManagementDomain, $stateParams, $q, $scope, $timeout, charManagementService, messageDialogBoxService, charManagementListService) {
         super("charManagementFormView", charManagementService, dataService, $state, charManagementDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, charManagementListService);
@@ -32,6 +32,7 @@ class CharManagementListController extends CharManagementController {
         this.domain.currentSelectedRecord = null;
 
         this.activate();
+        this.loadActivePartNumRelList();
 
         this.scope.$on('RECORD_CHANGED', function() {
             self.updateGridRow();
@@ -178,6 +179,20 @@ class CharManagementListController extends CharManagementController {
             }
         }
         this.updateGridRow();
+    }
+    loadActivePartNumRelList() {
+        let params = {
+            "gCharManagementPkList": [],
+            "businessUnit":          this.userData.businessUnit
+        };
+        params.gCharManagementPkList = lodash.map(this.domain.originalGridData, gCharManagementRec => gCharManagementRec.gCharManagementPk);
+        this.charManagementListService.getCharManagementActivePartNumRelList(params).then(data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.activePartNumRelList = data.activePartNumRelList ? data.activePartNumRelList : [];
+            }
+        });
     }
 }
 

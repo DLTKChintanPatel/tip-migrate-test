@@ -1,4 +1,4 @@
-// LINT_TAG BA0D3DD62288B9FE70620033B341D9E1747757679795C71D15A1222FD4BB3187
+// LINT_TAG 1AA95FBA7CC9F3143218594BEC5E299517D96F72A4BF25938BE880F1CFDCA34E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10603,6 +10603,9 @@ class DataService {
 
     queryCharManagement(params) {
         return this.doPut('queryCharManagement', params);
+    }
+    getCharManagementActivePartNumRelList(params) {
+        return this.doPut('getCharManagementActivePartNumRelList', params);
     }
 
     getCharManagementDrawingFile(params) {

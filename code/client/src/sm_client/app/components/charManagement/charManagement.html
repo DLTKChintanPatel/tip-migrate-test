@@ -31,7 +31,7 @@
                 
                 <button class="btn" title="Save" ng-disabled="!vm.domain.recordEdited || vm.domain.isScreenReadOnly" ng-click="vm.saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button class="btn" title="Cancel" ng-disabled="!vm.domain.recordEdited || vm.domain.isScreenReadOnly" ng-mousedown="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-                <button class="btn btn-primary" title="Reactivate" ng-disabled="!vm.domain.userHasEditAccess" ng-hide="vm.domain.currentSelectedRecord.rStatus != 'I'" ng-click="vm.deleteOrRectivateRecord(false)"> {{ vm.vari[0].REACTIVATE }} </i></button>   
+                <button class="btn btn-primary" title="Reactivate" ng-disabled="!vm.domain.userHasEditAccess" ng-hide="vm.domain.currentSelectedRecord.rStatus != 'I' && vm.domain.currentSelectedRecord.gCharMngmntPartNumRel.rStatus != 'I'" ng-click="vm.deleteOrRectivateRecord(false)"> {{ vm.vari[0].REACTIVATE }} </i></button>   
                 <button class="btn" title="Report" ng-disabled="!vm.canExport()" ng-click="vm.exportBubbleDraw()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>    
             </div>
         </div>

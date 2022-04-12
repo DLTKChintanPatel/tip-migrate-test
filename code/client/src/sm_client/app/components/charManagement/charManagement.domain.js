@@ -1,4 +1,4 @@
-// LINT_TAG 804709141842E657F49540E4F5C4940EA7E7F180202698BFAC202F6664F4541E
+// LINT_TAG 3D535D332D1BD373843F402A37BD94B46E2BC5D023A1DCF41D255B67DDA99CCB
 'use strict';
 import $log from 'hlog';
 
@@ -30,6 +30,7 @@ class CharManagementDomain {
         this.exporting = false;
         this.loadCounter = 0;
         this.segmentsDetected = true;
+        this.activePartNumRelList = [];
     }
 
     getIpRiSetup(inspectionType) {
