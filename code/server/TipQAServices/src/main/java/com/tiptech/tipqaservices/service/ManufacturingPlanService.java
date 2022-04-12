@@ -1,4 +1,4 @@
-// LINT_TAG 4A25F7EDE994D1C3267ABE32E98B2950173DACF61FA260FA547EFF20A84AC684
+// LINT_TAG 4224BAE96F3F402A16FBB1109EAA89F2D497C31BD5B7C69CF738CE5527B761EB
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -4509,6 +4509,7 @@ public class ManufacturingPlanService {
             newStep.setStepOrderMtsn(0);
             newStep.setStepOrderAttachmentGrp(0);
             newStep.setPlanApprovalStatus("NEW");
+            newStep.setStepQty(workOrder.getOrderQty());
             if(null != newStep.getAltOperation() && "Y".equals(newStep.getAltOperation())){
                 newStep.setOperationStatus("A");
             } else {

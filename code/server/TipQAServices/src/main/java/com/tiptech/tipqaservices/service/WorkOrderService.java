@@ -1,4 +1,4 @@
-// LINT_TAG 8CDA001CD8C5046AF27DD6BD2B5298F0989A1D48E1EEEE03331E4C99F0CBE9B7
+// LINT_TAG 1E850CCFF5B480ED2B0928FC444E628E762824EDBF50A428A7FA99D207DA0613
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1241,6 +1241,7 @@ public class WorkOrderService {
                 gWorkOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
                 gWorkOrderOperationSteps.setDateModifiedStep(now);
                 gWorkOrderOperationSteps.setWhoModifiedStep(loginId);
+                gWorkOrderOperationSteps.setStepQty(workOrder.getOrderQty());
                 decideStepPlanNumberWhileAddingWoOpStep(gWorkOrderOperationSteps);
                 workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
             }
