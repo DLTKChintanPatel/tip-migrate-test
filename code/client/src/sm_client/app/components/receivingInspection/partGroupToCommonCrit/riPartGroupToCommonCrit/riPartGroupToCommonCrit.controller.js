@@ -1,4 +1,4 @@
-// LINT_TAG F89D125B01ECA6DA67DC6288BA0AC0388CC1E55E296EF3E7F28A040C9D02E7B6
+// LINT_TAG 42894159358D796C5654AF363D32C2B3030354B45B085DA116C8C025FE5A4400
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../riPartGroupToCommonRelation.controller';
@@ -232,19 +232,6 @@ class RiPartGroupToCommonCritController extends PartGroupToCommonRelationControl
                             cellElement.append(self.$compile(template)(self.scope));
                         }
                     };
-                } else if (col.dataField == 'critCodeOrder') {
-                    col.editCellTemplate = (cellElement, options) => {
-                        $('<div>')
-                            .appendTo(cellElement)
-                            .dxTextBox({
-                                "value":          options.data.critCodeOrder,
-                                "maxLength":      9,
-                                "onValueChanged": (e) => {
-                                    options.setValue(e.value);
-                                    self.relationDataEdited = true;
-                                },
-                            });
-                    };
                 }
             });
         };
@@ -279,7 +266,8 @@ class RiPartGroupToCommonCritController extends PartGroupToCommonRelationControl
                 };
             }
             if (e.dataField == 'critCodeOrder') {
-                e.editorOptions.maxLength = 10;
+                e.editorOptions.min = -9999999999;
+                e.editorOptions.max = 9999999999;
                 e.editorOptions.onValueChanged = function (args) {
                     e.row.data.critCodeOrder = args.value;
                     self.relationDataEdited = true;

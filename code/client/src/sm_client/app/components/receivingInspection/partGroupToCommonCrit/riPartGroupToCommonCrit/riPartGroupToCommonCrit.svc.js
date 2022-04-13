@@ -1,4 +1,4 @@
-// LINT_TAG A5F741262D2BE2D5639F7A1D128AFFABC222D3B0F6D9225A542D33E4DEEDCB70
+// LINT_TAG 5E207DFFFD2E8AED530541E6D74CC1F784939B0AB8C7C77CCDAD4F24A4FD0388
 'use strict';
 import $log from 'hlog';
 
@@ -27,6 +27,7 @@ class RiPartGroupToCommonCritService {
                 "sortOrder":    'asc',
                 "visible":      false,
                 "allowEditing": true,
+                "datatype":     'number',
             },
             {
                 "alignment": 'center',
