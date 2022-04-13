@@ -1,4 +1,4 @@
-// LINT_TAG 4614EA98CA78F45D510D6ECFAF53327756E540706E245313CEEBC0D2A5C486E9
+// LINT_TAG A3D9C13AAD37CFF5CDE53A9975C23610C766635F2F2777A64B429633B35E120C
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -29,6 +29,7 @@ import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.ProjectDAO;
 import com.tiptech.tipqadatamodel.dao.RiFirstArticleDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
 import com.tiptech.tipqadatamodel.dao.SnUpperLevelDAO;
 import com.tiptech.tipqadatamodel.dao.SpcDAO;
 import com.tiptech.tipqadatamodel.dao.TransactionDAO;
@@ -143,6 +144,7 @@ import com.tiptech.tipqadatamodel.enums.CriteriaType;
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.QIFValidator;
@@ -482,6 +484,9 @@ public class InspectionService {
     @Autowired
     private UserDAO userDAO;
 
+    @Autowired
+    private ShopFloorDAO shopFloorDAO;
+
     final static Logger logger = LogManager.getLogger( InspectionService.class );
     long displayNum = 1;
 
@@ -726,6 +731,16 @@ public class InspectionService {
             }
         } else {
             AssignedSerialNumberForWorkOrderResponseDTO dto = gSerialAssignDAO.getAssignedSerialNumberForWO( buList, busUnit, req.getWorkOrder(), false );
+
+            if (req.hasStepInfo()) {
+                Long minStepSn = shopFloorDAO.getMinStepSn(req.getWorkOrder(), req.getOperationCode(), req.getStepOrder(),
+                        req.getStepOrderSub(), req.getBusinessUnit());
+                List<Long> serialPkList = gSerialAssignDAO.getSerialPkListByStep(minStepSn, req.getBusinessUnit());
+                if (!ListUtils.isListNullOrEmpty(serialPkList)) {
+                    dto.setAssignedSerialNumberList(dto.getAssignedSerialNumberList().stream().filter(serial -> serialPkList.contains(serial.getGSerialAssignPk())).collect(Collectors.toList()));
+                }
+            }
+
             if ( dto != null && dto.getAssignedSerialNumberList() != null ) {
                 for ( AssignedSerialNumberForWorkOrderDTO item : dto.getAssignedSerialNumberList() ) {
                     if ( !sset.contains( item.getSerialNum() ) ) {

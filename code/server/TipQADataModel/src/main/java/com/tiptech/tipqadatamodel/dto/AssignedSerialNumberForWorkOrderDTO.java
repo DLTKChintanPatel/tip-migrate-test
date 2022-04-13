@@ -1,4 +1,4 @@
-// LINT_TAG 9F2843FE4F7E7F2AD9C0D229FBF4822BDB79277B0CC13565BB5170853DF6D6BD
+// LINT_TAG 571AC4B4C70126E6A1BA9066F804E2DA9FDB409473BF3618927D832135012B2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -43,6 +43,7 @@ public class AssignedSerialNumberForWorkOrderDTO {
     private String itemType;
     private String partDesc;
     private boolean isScrapped;
+    private long gSerialAssignPk;
 
     public AssignedSerialNumberForWorkOrderDTO(Object[] element) {
         this.serialNum = (String)element[0];
@@ -65,6 +66,7 @@ public class AssignedSerialNumberForWorkOrderDTO {
         this.configCreated = String.valueOf(element[17]); // Oracle is tossing java.lang.Character cannot be cast to java.lang.String error coming from GSerialAssignDAO
         this.itemType = !isNullorEmpty((String)element[18])? getIemTypeString((String)element[18]) : "";
         this.partDesc = (String)element[19];
+        this.gSerialAssignPk = (!isNull(element[20]))? ((BigDecimal)element[20]).longValueExact() : 0L;
     }
     
     private String getIemTypeString(String itemTypeChar){
@@ -248,5 +250,13 @@ public class AssignedSerialNumberForWorkOrderDTO {
 
     public void setIsScrapped(boolean isScrapped) {
         this.isScrapped = isScrapped;
-    }   
+    }
+
+    public long getGSerialAssignPk() {
+        return gSerialAssignPk;
+    }
+
+    public void setGSerialAssignPk(long gSerialAssignPk) {
+        this.gSerialAssignPk = gSerialAssignPk;
+    }
 }

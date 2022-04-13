@@ -1,4 +1,4 @@
-// LINT_TAG 827377A794778A18484DD79B4FBF4277DCD4969FB1AB476019F5AAD2778E6BCD
+// LINT_TAG 180396A15346900EC8F47F7A00FE2DF144666395824C936B5427172E481F6204
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -171,7 +171,8 @@ public class GSerialAssignDAO extends BaseDAO {
         sql.append( "               AND (R_STATUS = 'A'))\n" );
         sql.append( "           AS CONFIG_CREATED,\n" );
         sql.append( "       G_ITEM_MASTER.ITEM_TYPE,\n" );
-        sql.append( "       G_ITEM_MASTER.PART_DESC\n" );
+        sql.append( "       G_ITEM_MASTER.PART_DESC,\n" );
+        sql.append( "       G_SERIAL_ASSIGN.G_SERIAL_ASSIGN_PK\n" );
         sql.append( "FROM G_SERIAL_ASSIGN  G_SERIAL_ASSIGN\n" );
         sql.append( "LEFT JOIN G_ITEM_MASTER G_ITEM_MASTER\n" );
         sql.append( "           ON     (G_SERIAL_ASSIGN.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER)\n" );
