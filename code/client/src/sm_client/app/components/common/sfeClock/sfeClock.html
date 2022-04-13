@@ -2,10 +2,14 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">{{vm.vari[0].TIME_LABOR_COLLECTION}}</h5>
-                <div class="pull-right">
-                    <input id="barCodeInputSfeClockOnModal" type="text" size="1" ng-keydown="vm.barCodeInputChanged($event)" ng-model="vm.barCodeInput" autofocus />
-                </div> 
+                <div class="row">
+                <div class="col-md-6"><h5 class="modal-title">{{vm.vari[0].TIME_LABOR_COLLECTION}}</h5></div>
+                <div class="col-md-6 text-right"><label style="font-style: italic;">External API Enabled:<input type="checkbox" style="transform: translateY(1px);" disabled ng-checked="vm.externalApiEnabled">
+                </label></div>
+                <div class="col-md-12">
+                    <input id="barCodeInputSfeClockOnModal" class="pull-right" type="text" size="1" ng-keydown="vm.barCodeInputChanged($event)" ng-model="vm.barCodeInput" autofocus />
+                </div>
+            </div> 
             </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows">
@@ -58,9 +62,8 @@
                             <button type="button" class="btn btn-sm btn-default btn-primary" ng-disabled="vm.sfeMultiClockScreenViewOnly" ng-click="vm.sfeClockMultiOn()">{{vm.vari[0].CLOCK_ON}}</button>
                             <button type="button" ng-disabled="vm.sfeClockGridData.length < 1 || vm.sfeMultiClockScreenViewOnly" class="btn btn-sm btn-default btn-primary" ng-click="vm.sfeClockMultiOff()">{{vm.vari[0].CLOCK_OFF}}</button>
                             <button type="button" class="btn btn-sm btn-default btn-primary" ng-click="vm.sfeClockMultiCancel()">{{vm.vari[0].CANCEL}}</button>
-                            <button type="button" ng-disabled="!vm.loginid || (vm.onFlag && vm.userData.businessUnitObj.allowMultiTime == 'T' && vm.loginAuthenticated != vm.loginid && vm.loginid != vm.userData.loginId) ||
-                                    (!vm.onFlag && !vm.canClockOffAnyUser && vm.loginid != vm.userData.loginId) || (!vm.onFlag && vm.canClockOffAnyUser && vm.loginAuthenticated != vm.loginid) || vm.multiClockOkButtonDisable() || vm.sfeMultiClockScreenViewOnly"
-                                    class="btn btn-sm btn-default btn-primary" ng-click="vm.sfeClockMultiOK()">{{vm.vari[0].OK}}</button>
+                            <button type="button" ng-disabled="!vm.loginid || vm.sfeMultiClockScreenViewOnly|| vm.confirmButtonDisabled"
+                                    class="btn btn-sm btn-default btn-primary" ng-click="vm.sfeClockMultiOK()">{{vm.vari[0].CONFIRM}}</button>
                         </div>
                     </div>
                     <div ng-if="vm.isForExternalDataSend" class="col-md-3">
@@ -69,29 +72,31 @@
                             <select class="form-control" style="width: 150px;" ng-model="vm.timeChargeType" ng-options="option.value as option.label for option in vm.chargeTypeList"></select>
                         </div>
                     </div>
+                    <div class="col-md-6 pull-right text-right text-bold"><label style="font-style: italic;">External API Enabled:<input type="checkbox" style="transform: translateY(1px);" disabled ng-checked="vm.externalApiEnabled">
+                    </label></div>
                 </div>
             </div>
             <div class="modal-body">
-                <div class="row margin-btn-rows">
+                <div class="row margin-btn-rows" ng-if="vm.userData.businessUnitObj.allowMultiTime == 'T'">
                     <div class="col-md-4 col-sm-12">
                         <div>
                             <label>{{vm.vari[0].LOGIN_ID}}</label>
-                            <input type="text" ng-model="vm.loginid" class="form-control input-sm" ng-disabled="vm.isLoginDisabled || !vm.onFlag ||
-                                vm.sfeMultiClockScreenViewOnly || vm.userData.businessUnitObj.allowMultiTime == 'F' || (!vm.onFlag && !vm.canClockOffAnyUser && vm.loginid != vm.userData.loginId)" name="none" autocomplete="off" ng-change="vm.loginChanged()"/>
+                            <input type="text" ng-model="vm.loginid" class="form-control input-sm" ng-disabled="vm.isLoginDisabled ||
+                                vm.sfeMultiClockScreenViewOnly" name="none" autocomplete="off" ng-change="vm.loginChanged()"/>
                         </div>
                     </div>
                     <div class="col-md-5 col-sm-12">
                         <div>
                             <label>{{vm.vari[0].PASSWORD}}</label>
                             <input id="pwInput" type="password" ng-model="vm.password" class="form-control input-sm" ng-disabled="vm.isPwDisabled || (vm.loginid && vm.loginAuthenticated == vm.loginid) ||
-                                vm.sfeMultiClockScreenViewOnly || vm.userData.businessUnitObj.allowMultiTime == 'F' || (!vm.onFlag && !vm.canClockOffAnyUser && vm.loginid != vm.userData.loginId)" name="none" autocomplete="off"/>
+                                vm.sfeMultiClockScreenViewOnly" name="none" autocomplete="off"/>
                         </div>
                     </div>
                     <div class="col-md-3 col-sm-12">
                         <div>
                             <label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</label>
                             <button type="button" class="btn btn-sm btn-default" ng-disabled="!vm.loginid || vm.loginAuthenticated == vm.loginid || vm.sfeMultiClockScreenViewOnly"
-                                    ng-hide="vm.loginid == vm.userData.loginId || vm.userData.businessUnitObj.allowMultiTime == 'F' || (!vm.onFlag && !vm.canClockOffAnyUser && vm.loginid != vm.userData.loginId)" ng-click="vm.sfeClockAuth()">{{vm.vari[0].AUTHENTICATE}}</button>
+                                    ng-hide="vm.loginid == vm.userData.loginId" ng-click="vm.sfeClockAuth()">{{vm.vari[0].AUTHENTICATE}}</button>
                         </div>
                     </div>
                 </div>
