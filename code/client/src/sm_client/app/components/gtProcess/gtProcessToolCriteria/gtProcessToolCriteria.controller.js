@@ -1,4 +1,4 @@
-// LINT_TAG 4CC0131624E075E7B1E0C6F7FCD983E5D42424708C7DF72A962A9F1EFCD96028
+// LINT_TAG 58438D70547C65534E48022D96536DF98A79CFD1DD4A55FAD7EECBE1765AFA65
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -337,7 +337,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
                     col.lookup = {
                         "dataSource": function (options) {
                             let dataSourceConfiguration = {
-                                "store": self.findingList
+                                "store": self.findingList ? self.findingList : []
                             };
                             return dataSourceConfiguration;
                         },
@@ -349,7 +349,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
                     col.lookup = {
                         "dataSource": function (options) {
                             let dataSourceConfiguration = {
-                                "store": self.actionList
+                                "store": self.actionList ? self.actionList : []
                             };
                             return dataSourceConfiguration;
                         },
@@ -441,9 +441,11 @@ class GtProcessToolCriteriaController extends GtProcessController {
                         e.editorOptions.dataSource = {
                             "store":  self.actionList,
                             "filter": e.row.data.findingCode ? (selectedFinding[0].isReplacementFinding === "T" ?
-                                [ [ "isReplacementAction", "=", "T" ] ] : null) : (e.row.data.findingCode === "" ?
-                                [ [ "isReplacementAction", "<>", "F" ], "and", [ "isReplacementAction", "<>", "T" ] ] :
-                                [ [ "isReplacementAction", "=", "F" ], "and", [ "isReplacementAction", "=", "T" ] ] )
+                                [ [ "isReplacementAction", "=", "T" ] ] :
+                                [ [ "isReplacementAction", "=", "T" ], "or", [ "isReplacementAction", "=", "F" ] ]) :
+                                (e.row.data.findingCode === "" ?
+                                    [ [ "isReplacementAction", "<>", "F" ], "and", [ "isReplacementAction", "<>", "T" ] ] :
+                                    [ [ "isReplacementAction", "=", "F" ], "and", [ "isReplacementAction", "=", "T" ] ])
                         };
                     }
                     e.editorOptions.onValueChanged = function (args) {
@@ -508,6 +510,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
                             if (e.dataField == "findingCode") {
                                 $log.info('onValueChanged', args);
                                 e.row.data.findingCode = args.value;
+                                e.row.data.actionCode = null;
                                 e.row.data.isEdited = true;
                                 self.setHasChanged();
                             }
@@ -1734,12 +1737,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
         return this.gtProcessToolCriteriaService.listActionCodes(params).then(data => {
             let message = data.message;
             if (message) {
-                if (message.indexOf("exception") >= 0) {
-                    this.warningMessage = message;
-                } else {
-                    this.warningMessage = this.vari[0][message];
-                }
-                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.actionList = data.actionCodeList;
                 this.actionList.push("");
@@ -1756,12 +1754,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
         return this.gtProcessToolCriteriaService.listFindingCodes(params).then(data => {
             let message = data.message;
             if (message) {
-                if (message.indexOf("exception") >= 0) {
-                    this.warningMessage = message;
-                } else {
-                    this.warningMessage = this.vari[0][message];
-                }
-                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.findingList = data.findingCodeList;
                 this.findingList.push("");

@@ -1,4 +1,4 @@
-// LINT_TAG 4C9CDD5360AD716DCE8D4A905D81FE90B7DAC216EAFC70413F2F9E084F0BDD50
+// LINT_TAG 39C77326DAEC14FD4963DFCBC0922C0D61F01FA93AE965C16E9A1273F6A9FF61
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -639,7 +639,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     col.lookup = {
                         "dataSource": function (options) {
                             let dataSourceConfiguration = {
-                                "store": self.actionList
+                                "store": self.actionList ? self.actionList : []
                             };
                             return dataSourceConfiguration;
                         },
@@ -651,7 +651,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     col.lookup = {
                         "dataSource": function (options) {
                             let dataSourceConfiguration = {
-                                "store": self.findingList
+                                "store": self.findingList ? self.findingList : []
                             };
                             return dataSourceConfiguration;
                         },
@@ -784,9 +784,11 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                         e.editorOptions.dataSource = {
                             "store":  self.actionList,
                             "filter": e.row.data.findingCode ? (selectedFinding[0].isReplacementFinding === "T" ?
-                                [ [ "isReplacementAction", "=", "T" ] ] : null) : (e.row.data.findingCode === "" ?
-                                [ [ "isReplacementAction", "<>", "F" ], "and", [ "isReplacementAction", "<>", "T" ] ] :
-                                [ [ "isReplacementAction", "=", "F" ], "and", [ "isReplacementAction", "=", "T" ] ] )
+                                [ [ "isReplacementAction", "=", "T" ] ] :
+                                [ [ "isReplacementAction", "=", "T" ], "or", [ "isReplacementAction", "=", "F" ] ]) :
+                                (e.row.data.findingCode === "" ?
+                                    [ [ "isReplacementAction", "<>", "F" ], "and", [ "isReplacementAction", "<>", "T" ] ] :
+                                    [ [ "isReplacementAction", "=", "F" ], "and", [ "isReplacementAction", "=", "T" ] ])
                         };
                     }
                     e.editorOptions.onValueChanged = function (args) {
@@ -880,6 +882,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                             if (e.dataField == "findingCode") {
                                 $log.info('onValueChanged', args);
                                 e.row.data.findingCode = args.value;
+                                e.row.data.actionCode = null;
                                 self.dataModified();
                             }
                         } else {
@@ -3753,12 +3756,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         return this.receivingInspectionCriteriaService.listActionCodes(params).then(data => {
             let message = data.message;
             if (message) {
-                if (message.indexOf("exception") >= 0) {
-                    this.warningMessage = message;
-                } else {
-                    this.warningMessage = this.vari[0][message];
-                }
-                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.actionList = data.actionCodeList;
                 this.actionList.push("");
@@ -3775,12 +3773,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         return this.receivingInspectionCriteriaService.listFindingCodes(params).then(data => {
             let message = data.message;
             if (message) {
-                if (message.indexOf("exception") >= 0) {
-                    this.warningMessage = message;
-                } else {
-                    this.warningMessage = this.vari[0][message];
-                }
-                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.findingList = data.findingCodeList;
                 this.findingList.push("");

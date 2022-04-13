@@ -1,4 +1,4 @@
-// LINT_TAG 16EFA7FF899FAB109DBC0830091773AB39640EDD1A38783B9C410670AB59599
+// LINT_TAG CA1E514D47B1E9DEBD94EF01535B2B59CEC8A51A2477EBD65C2D7FC4E96A63A5
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -381,7 +381,7 @@ class IpInspectInspectController extends IpInspectController {
                     col.lookup = {
                         "dataSource": function (options) {
                             let dataSourceConfiguration = {
-                                "store": self.actionList
+                                "store": self.actionList ? self.actionList : []
                             };
                             return dataSourceConfiguration;
                         },
@@ -393,7 +393,7 @@ class IpInspectInspectController extends IpInspectController {
                     col.lookup = {
                         "dataSource": function (options) {
                             let dataSourceConfiguration = {
-                                "store": self.findingList
+                                "store": self.findingList ? self.findingList : []
                             };
                             return dataSourceConfiguration;
                         },
@@ -508,9 +508,11 @@ class IpInspectInspectController extends IpInspectController {
                     e.editorOptions.dataSource = {
                         "store":  self.actionList,
                         "filter": e.row.data.findingCode ? (selectedFinding[0].isReplacementFinding === "T" ?
-                            [ [ "isReplacementAction", "=", "T" ] ] : null) : (e.row.data.findingCode === "" ?
-                            [ [ "isReplacementAction", "<>", "F" ], "and", [ "isReplacementAction", "<>", "T" ] ] :
-                            [ [ "isReplacementAction", "=", "F" ], "and", [ "isReplacementAction", "=", "T" ] ] )
+                            [ [ "isReplacementAction", "=", "T" ] ] :
+                            [ [ "isReplacementAction", "=", "T" ], "or", [ "isReplacementAction", "=", "F" ] ]) :
+                            (e.row.data.findingCode === "" ?
+                                [ [ "isReplacementAction", "<>", "F" ], "and", [ "isReplacementAction", "<>", "T" ] ] :
+                                [ [ "isReplacementAction", "=", "F" ], "and", [ "isReplacementAction", "=", "T" ] ])
                     };
                 }
                 e.editorOptions.onValueChanged = function (args) {
@@ -665,6 +667,7 @@ class IpInspectInspectController extends IpInspectController {
                         if (e.dataField == "findingCode") {
                             $log.info('onValueChanged', args);
                             e.row.data.findingCode = args.value;
+                            e.row.data.actionCode = null;
                             self.setHasChanged();
                         }
                     } else {
@@ -3613,12 +3616,7 @@ class IpInspectInspectController extends IpInspectController {
         return this.ipInspectService.listActionCodes(params).then(data => {
             let message = data.message;
             if (message) {
-                if (message.indexOf("exception") >= 0) {
-                    this.warningMessage = message;
-                } else {
-                    this.warningMessage = this.vari[0][message];
-                }
-                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.actionList = data.actionCodeList;
                 this.actionList.push("");
@@ -3635,12 +3633,7 @@ class IpInspectInspectController extends IpInspectController {
         return this.ipInspectService.listFindingCodes(params).then(data => {
             let message = data.message;
             if (message) {
-                if (message.indexOf("exception") >= 0) {
-                    this.warningMessage = message;
-                } else {
-                    this.warningMessage = this.vari[0][message];
-                }
-                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.findingList = data.findingCodeList;
                 this.findingList.push("");
