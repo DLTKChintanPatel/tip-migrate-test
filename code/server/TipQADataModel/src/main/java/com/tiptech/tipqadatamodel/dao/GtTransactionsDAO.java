@@ -1,19 +1,20 @@
-// LINT_TAG AA064BDB247CC06997D859CA760656A4A10B0DE9E0185100D3A336F454B5DCE8
+// LINT_TAG F2141E8A27E636EA8572261CDE154F21221D1D1E7432058700A495979732A6
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.GtTransRecordDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
-import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import java.util.Map;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
 import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import java.util.Map;
 
 /**
  *
@@ -69,7 +70,6 @@ public class GtTransactionsDAO extends BaseDAO {
         sql.append(tableName).append(".OUT_PRIMARY_GT_LOC_CONTACT, \n");
         sql.append(tableName).append(".OUT_SECONDARY_GT_LOC_CONTACT, \n");
         sql.append(tableName).append(".OUT_ALTERNATE_GT_LOC_CONTACT");
-        
     }
     
     private int baseTransRecord(Object[] item, GtTransRecordDTO dto) {
