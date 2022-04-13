@@ -11402,3 +11402,6 @@ ENABLE_ADDITIONAL_NC_TYPE_TO_APPROVAL=Enable Additional NC Type To Approval Rela
 WARN_INSERT_PERSONNEL_TO_SKILL_RELATION = Any Skill Level related to the Job Code that the Personnel ID does not already have will be added upon save. Do you wish to continue? 
 WARN_DELETE_JOB_CODE = Any Skill Level related to the Job Code that the Personnel ID has as a required skill, that is not required by any other Jog Code related will be marked as no longer required upon deletion. Do you wish to continue?
 PLEASE_ENTER_ACTION = Please enter an Action item before continuing
+ALREADY_CLOCKED_ON_OR_UNCONFIRMED_CHANGE_WARNING=You are already Clocked On or an unconfirmed clocked off record associated with the current user exists.
+THE_RECORD_CANNOT_BE_CLOCKED_OFF_UNTIL_CONFIRM= Cannot clock off a clocked on record that is not confirmed yet. Please confirm the clocked on record and then clock off.
+PLEASE_AUTHENTICATE_FIRST = Please Authenticate first before continuing.
