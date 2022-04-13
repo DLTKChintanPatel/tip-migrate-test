@@ -1,4 +1,4 @@
-// LINT_TAG A5C777839D97D8132A8559CC986840C540A86C8D4C2462CE0D73AAE26853E34D
+// LINT_TAG 4C45C298614B54DCFE5C88CAB6286A7542CC89F53C71E3193E499FD8D9CE056C
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -25,6 +25,8 @@ public class GtTransactionInFromSupplierDTO {
     private String outStockRoom; // GT_VEND_USE
     private String contractAuthDoc;
     private String gtStatusCode;
+    private Date contractAuthDate;
+
     
     // Fields
     private BigDecimal calibrationCost;
@@ -100,6 +102,8 @@ public class GtTransactionInFromSupplierDTO {
         this.frequencyType = (String) element[i++];
         this.calIntOrExt = (String) element[i++];
         this.gtVendUsePk = element[i] == null ? null : ((Number) element[i]).longValue();
+        i++;
+        this.contractAuthDate = (Date) element[i];
         i++;
         this.intervalCount = element[i] == null ? null : ((Number) element[i]).longValue();
         i++;
@@ -421,7 +425,13 @@ public class GtTransactionInFromSupplierDTO {
     public void setOutMtsn(Long outMtsn) {
         this.outMtsn = outMtsn;
     }
-    
-    
+
+    public Date getContractAuthDate() {
+        return contractAuthDate;
+    }
+
+    public void setContractAuthDate(Date contractAuthDate) {
+        this.contractAuthDate = contractAuthDate;
+    }
     
 }

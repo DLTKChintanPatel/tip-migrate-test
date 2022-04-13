@@ -1,4 +1,4 @@
-// LINT_TAG F2141E8A27E636EA8572261CDE154F21221D1D1E7432058700A495979732A6
+// LINT_TAG 920CF9D8D861A8D0DB6EDE2D7E038F73B943E6E68E584A002B99DF267D0C71E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.GtTransRecordDTO;
@@ -452,7 +452,9 @@ public class GtTransactionsDAO extends BaseDAO {
         sql.append("G_VENDOR.V_NAME, \n");
         sql.append("GT_VEND_USE.GT_VEND_USE_PK, \n");
         sql.append("GT_VEND_USE.VEND_USE_MTSN, \n");
-        sql.append("GT_VEND_USE.RELEASE_NUM \n");
+        sql.append("GT_VEND_USE.RELEASE_NUM, \n");
+        sql.append("GT_MASTER.CONTRACT_AUTH_DOC, \n");
+        sql.append("GT_MASTER.CONTRACT_AUTH_DATE \n");
 
         // From
         baseFromJoin("GT_VEND_USE", sql);
@@ -523,7 +525,14 @@ public class GtTransactionsDAO extends BaseDAO {
                 newRec.setOutMtsn(item[i] != null ? ((BigDecimal)item[i]).longValue() : 0);
                 i++;
                 newRec.setReleaseNum(item[i] != null ? ((BigDecimal)item[i]).longValue() : 0);
-                
+                i++;
+                if(item[i] != null) {
+                    newRec.setContractAuthDoc((String)item[i]);
+                }
+                i++;
+                if(item[i] != null) {
+                    newRec.setContractAuthDate((Date) item[i]);
+                }
                 records.add(newRec);
             }
         }
