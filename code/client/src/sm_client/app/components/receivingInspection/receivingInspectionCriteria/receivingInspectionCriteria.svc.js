@@ -1,4 +1,4 @@
-// LINT_TAG D5F8881C1F68B17F1FA8542016D4A86C3F303695D57FE6990D1CA180959DE555
+// LINT_TAG 691CC7DCB8EC0FCFFC469FAB98BDECFC0B4B0E011AE953A709E1E7E70030ABF5
 'use strict';
 
 class ReceivingInspectionCriteriaService {
@@ -29,6 +29,14 @@ class ReceivingInspectionCriteriaService {
 
     riAddBlankCriteria(params) {
         return this.dataService.riAddBlankCriteria(params).then(result => result.data);
+    }
+
+    listActionCodes(params) {
+        return this.dataService.listActionCodes(params).then(result => result.data);
+    }
+
+    listFindingCodes(params) {
+        return this.dataService.listFindingCodes(params).then(result => result.data);
     }
 
     riDeleteToolUsage(toolNum, criteriaToolUsageData, riToolUsageData) {

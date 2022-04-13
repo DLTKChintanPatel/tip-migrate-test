@@ -1,4 +1,4 @@
-// LINT_TAG 8E57BAE993EDE774DA6681DA07AC6106ECD4D15D05B35899F32F42FA3BECC4E0
+// LINT_TAG 39C77326DAEC14FD4963DFCBC0922C0D61F01FA93AE965C16E9A1273F6A9FF61
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -171,6 +171,8 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         this.customDataCalcGridContainer = "riInspectCustomDataCalcGridContainer";
         this.customDataCalcGridConfig = this.getCustomDataCalcGridConfig(this);
         this.contractInstructions();
+        this.loadFindings();
+        this.loadActionCodes();
     }
 
     getRIToolListingGridConfig (self) {
@@ -633,6 +635,30 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                         "displayExpr": 'statusCode'
                     };
                 }
+                if (col.dataField === 'actionCode') {
+                    col.lookup = {
+                        "dataSource": function (options) {
+                            let dataSourceConfiguration = {
+                                "store": self.actionList ? self.actionList : []
+                            };
+                            return dataSourceConfiguration;
+                        },
+                        "valueExpr":   'actionCode',
+                        "displayExpr": 'actionCode'
+                    };
+                }
+                if (col.dataField === 'findingCode') {
+                    col.lookup = {
+                        "dataSource": function (options) {
+                            let dataSourceConfiguration = {
+                                "store": self.findingList ? self.findingList : []
+                            };
+                            return dataSourceConfiguration;
+                        },
+                        "valueExpr":   'findingCode',
+                        "displayExpr": 'findingCode'
+                    };
+                }
             });
         };
 
@@ -751,6 +777,19 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                                 self.handleKeys(e, args);
                             }
                         };
+                    } else if (e.dataField === 'actionCode') {
+                        let selectedFinding = self.findingList.filter( item => {
+                            return item.findingCode === self.domain.currentSelectedRICriteria.findingCode;
+                        });
+                        e.editorOptions.dataSource = {
+                            "store":  self.actionList,
+                            "filter": e.row.data.findingCode ? (selectedFinding[0].isReplacementFinding === "T" ?
+                                [ [ "isReplacementAction", "=", "T" ] ] :
+                                [ [ "isReplacementAction", "=", "T" ], "or", [ "isReplacementAction", "=", "F" ] ]) :
+                                (e.row.data.findingCode === "" ?
+                                    [ [ "isReplacementAction", "<>", "F" ], "and", [ "isReplacementAction", "<>", "T" ] ] :
+                                    [ [ "isReplacementAction", "=", "F" ], "and", [ "isReplacementAction", "=", "T" ] ])
+                        };
                     }
                     e.editorOptions.onValueChanged = function (args) {
                         if (self.hasValidationPassed(e.row.data.critCode, e.row.data.riResultPk)) {
@@ -843,6 +882,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                             if (e.dataField == "findingCode") {
                                 $log.info('onValueChanged', args);
                                 e.row.data.findingCode = args.value;
+                                e.row.data.actionCode = null;
                                 self.dataModified();
                             }
                         } else {
@@ -1350,132 +1390,145 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     saveMultiRow(rowData) {
         let deferred = this.$q.defer();
 
-        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
-            if (!rowData || rowData.length == 0) {
-                deferred.resolve(false);
-                return;
-            }
-
-            //rowData = angular.copy(rowData);
-
-            $log.info('saveMultiRow');
-
-            let saveInspectionRowRequestDTO = {
-                "risn":                 this.inspectionData.riRecord.risn,
-                "businessUnit":         this.inspectionData.riRecord.businessUnit,
-                "riCriteriaRecords":    [],
-                "userAcceptedWarnings": this.userAcceptedWarnings ? this.userAcceptedWarnings : [],
-                "inspOrigin":           this.inspectionData.riRecord.inspOrigin
-            };
-            let saveChecks = {
-                "isNewCriteriaRow":             false,
-                "isNewMeasurement":             false,
-                "isTextRevised":                false,
-                "isBlankInstRevised":           false,
-                "isSuppressedCriteriaClearing": false
-            };
-            for (let i = 0; i < rowData.length; i++) {
-                if (rowData[i]) {
-                    if (!rowData[i].isNewCriteriaRow) {
-                        rowData[i].isNewCriteriaRow = false;
-                    }
-                    if (!rowData[i].isNewMeasurement) {
-                        rowData[i].isNewMeasurement = false;
-                    }
-                    if (!rowData[i].isTextRevised) {
-                        rowData[i].isTextRevised = false;
-                    }
-                    if (!rowData[i].isBlankInstRevised) {
-                        rowData[i].isBlankInstRevised = false;
-                    }
-                    if (!rowData[i].isSuppressedCriteriaClearing) {
-                        rowData[i].isSuppressedCriteriaClearing = false;
-                    }
-
-                    this.processResultsRemarks(rowData[i]);
+        let findPopulatedWithoutAction = false;
+        for (let i = 0; i < rowData.length; i++) {
+            if (rowData[i]) {
+                if (rowData[i].findingCode && rowData[i].findingCode !== "" && !rowData[i].actionCode) {
+                    findPopulatedWithoutAction = true;
+                    break;
                 }
             }
-            for (let i = 0; i < rowData.length; i++) {
-                if (rowData[i]) {
-                    saveInspectionRowRequestDTO.isCriteriaRowSaving = true;
+        }
 
-                    // rowData[i] = lodash.merge({}, saveChecks, rowData[i]); //set some defaults.
-                    saveInspectionRowRequestDTO.riCriteriaRecords.push(lodash.merge({}, saveChecks, rowData[i]));
-                }
-                $log.info('this.saveInspectionRowRequestDTO', saveInspectionRowRequestDTO);
-                //$log.info('this.rowDelta', this.rowDelta); //could be useful
-            }
-
-            this.receivingInspectionCriteriaService.riInspectionSave(saveInspectionRowRequestDTO).then(result => {
-                $log.info("riInspectionSave result", result);
-                saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
-                if (result.message) {
-                    this.saveFunction = this.saveMultiRow;
-                    this.handleSaveCriteriaValidation(result.message, rowData, deferred);
+        if (findPopulatedWithoutAction) {
+            let message = this.vari[0].PLEASE_ENTER_ACTION;
+            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
+            saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                if (!rowData || rowData.length == 0) {
+                    deferred.resolve(false);
                     return;
-                } else {
-                    if (rowData) {
-                        if (angular.isArray(result.riCriteriaRecords)) {
-                            for (let i = 0; i < result.riCriteriaRecords.length; i++) {
-                                for (let j = 0; j < this.domain.RICriteriaListData.length; j++) {
-                                    if (result.riCriteriaRecords[i].numResultSn) {
-                                        if (this.domain.RICriteriaListData[j].numResultSn == result.riCriteriaRecords[i].numResultSn &&
-                                            this.domain.RICriteriaListData[j].businessUnit == result.riCriteriaRecords[i].businessUnit) {
-                                            this.domain.RICriteriaListData[j].resultMtsn = result.riCriteriaRecords[i].resultMtsn;
-                                            this.domain.RICriteriaListData[j].resultAttachmentGrp = result.riCriteriaRecords[i].resultAttachmentGrp;
-                                            this.domain.RICriteriaListData[j].kQualityIndex = result.riCriteriaRecords[i].kQualityIndex;
-                                            this.domain.RICriteriaListData[j].fValue = result.riCriteriaRecords[i].fValue;
-                                            this.domain.RICriteriaListData[j].critIs100PctRequired = result.riCriteriaRecords[i].critIs100PctRequired;
-                                        }
-                                    } else {
-                                        if (this.domain.RICriteriaListData[j].riResultPk == result.riCriteriaRecords[i].riResultPk) {
-                                            this.domain.RICriteriaListData[j].resultMtsn = result.riCriteriaRecords[i].resultMtsn;
-                                            this.domain.RICriteriaListData[j].resultAttachmentGrp = result.riCriteriaRecords[i].resultAttachmentGrp;
-                                            this.domain.RICriteriaListData[j].kQualityIndex = result.riCriteriaRecords[i].kQualityIndex;
-                                            this.domain.RICriteriaListData[j].fValue = result.riCriteriaRecords[i].fValue;
-                                            this.domain.RICriteriaListData[j].critIs100PctRequired = result.riCriteriaRecords[i].critIs100PctRequired;
+                }
+
+                //rowData = angular.copy(rowData);
+
+                $log.info('saveMultiRow');
+
+                let saveInspectionRowRequestDTO = {
+                    "risn":                 this.inspectionData.riRecord.risn,
+                    "businessUnit":         this.inspectionData.riRecord.businessUnit,
+                    "riCriteriaRecords":    [],
+                    "userAcceptedWarnings": this.userAcceptedWarnings ? this.userAcceptedWarnings : [],
+                    "inspOrigin":           this.inspectionData.riRecord.inspOrigin
+                };
+                let saveChecks = {
+                    "isNewCriteriaRow":             false,
+                    "isNewMeasurement":             false,
+                    "isTextRevised":                false,
+                    "isBlankInstRevised":           false,
+                    "isSuppressedCriteriaClearing": false
+                };
+                for (let i = 0; i < rowData.length; i++) {
+                    if (rowData[i]) {
+                        if (!rowData[i].isNewCriteriaRow) {
+                            rowData[i].isNewCriteriaRow = false;
+                        }
+                        if (!rowData[i].isNewMeasurement) {
+                            rowData[i].isNewMeasurement = false;
+                        }
+                        if (!rowData[i].isTextRevised) {
+                            rowData[i].isTextRevised = false;
+                        }
+                        if (!rowData[i].isBlankInstRevised) {
+                            rowData[i].isBlankInstRevised = false;
+                        }
+                        if (!rowData[i].isSuppressedCriteriaClearing) {
+                            rowData[i].isSuppressedCriteriaClearing = false;
+                        }
+
+                        this.processResultsRemarks(rowData[i]);
+                    }
+                }
+                for (let i = 0; i < rowData.length; i++) {
+                    if (rowData[i]) {
+                        saveInspectionRowRequestDTO.isCriteriaRowSaving = true;
+
+                        // rowData[i] = lodash.merge({}, saveChecks, rowData[i]); //set some defaults.
+                        saveInspectionRowRequestDTO.riCriteriaRecords.push(lodash.merge({}, saveChecks, rowData[i]));
+                    }
+                    $log.info('this.saveInspectionRowRequestDTO', saveInspectionRowRequestDTO);
+                    //$log.info('this.rowDelta', this.rowDelta); //could be useful
+                }
+                this.receivingInspectionCriteriaService.riInspectionSave(saveInspectionRowRequestDTO).then(result => {
+                    $log.info("riInspectionSave result", result);
+                    saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
+                    if (result.message) {
+                        this.saveFunction = this.saveMultiRow;
+                        this.handleSaveCriteriaValidation(result.message, rowData, deferred);
+                        return;
+                    } else {
+                        if (rowData) {
+                            if (angular.isArray(result.riCriteriaRecords)) {
+                                for (let i = 0; i < result.riCriteriaRecords.length; i++) {
+                                    for (let j = 0; j < this.domain.RICriteriaListData.length; j++) {
+                                        if (result.riCriteriaRecords[i].numResultSn) {
+                                            if (this.domain.RICriteriaListData[j].numResultSn == result.riCriteriaRecords[i].numResultSn &&
+                                                this.domain.RICriteriaListData[j].businessUnit == result.riCriteriaRecords[i].businessUnit) {
+                                                this.domain.RICriteriaListData[j].resultMtsn = result.riCriteriaRecords[i].resultMtsn;
+                                                this.domain.RICriteriaListData[j].resultAttachmentGrp = result.riCriteriaRecords[i].resultAttachmentGrp;
+                                                this.domain.RICriteriaListData[j].kQualityIndex = result.riCriteriaRecords[i].kQualityIndex;
+                                                this.domain.RICriteriaListData[j].fValue = result.riCriteriaRecords[i].fValue;
+                                                this.domain.RICriteriaListData[j].critIs100PctRequired = result.riCriteriaRecords[i].critIs100PctRequired;
+                                            }
+                                        } else {
+                                            if (this.domain.RICriteriaListData[j].riResultPk == result.riCriteriaRecords[i].riResultPk) {
+                                                this.domain.RICriteriaListData[j].resultMtsn = result.riCriteriaRecords[i].resultMtsn;
+                                                this.domain.RICriteriaListData[j].resultAttachmentGrp = result.riCriteriaRecords[i].resultAttachmentGrp;
+                                                this.domain.RICriteriaListData[j].kQualityIndex = result.riCriteriaRecords[i].kQualityIndex;
+                                                this.domain.RICriteriaListData[j].fValue = result.riCriteriaRecords[i].fValue;
+                                                this.domain.RICriteriaListData[j].critIs100PctRequired = result.riCriteriaRecords[i].critIs100PctRequired;
+                                            }
                                         }
                                     }
                                 }
+                                // for (let i = 0; i < rowData.length; i++) {
+                                //     lodash.merge(rowData[i], saveChecks); //Reset criteria save state.
+                                // }
+                                this.domain.actualCriteriaGridData = angular.copy(this.domain.RICriteriaListData);
                             }
-                            // for (let i = 0; i < rowData.length; i++) {
-                            //     lodash.merge(rowData[i], saveChecks); //Reset criteria save state.
-                            // }
-                            this.domain.actualCriteriaGridData = angular.copy(this.domain.RICriteriaListData);
-                        }
-                        let milStd1916Message = "";
-                        if (result.criterionFailedCritList && result.criterionFailedCritList.length > 0) {
-                            milStd1916Message = (this.vari[0].K_OR_F_FAILURE_1916.replace("%1%", result.criterionFailedCritList.toString()).concat("\n"));
-                        }
-                        if (result.failedCritList && result.failedCritList.length > 0) {
+                            let milStd1916Message = "";
+                            if (result.criterionFailedCritList && result.criterionFailedCritList.length > 0) {
+                                milStd1916Message = (this.vari[0].K_OR_F_FAILURE_1916.replace("%1%", result.criterionFailedCritList.toString()).concat("\n"));
+                            }
+                            if (result.failedCritList && result.failedCritList.length > 0) {
+                                if (milStd1916Message.length > 0) {
+                                    milStd1916Message = milStd1916Message.concat(this.vari[0].FAILED_CRITERIA_1916.replace("%1%", result.failedCritList.toString()).concat("\n"));
+                                } else {
+                                    milStd1916Message = (this.vari[0].FAILED_CRITERIA_1916.replace("%1%", result.failedCritList.toString()).concat("\n"));
+                                }
+                            }
+                            if (result.passedCritList && result.passedCritList.length > 0) {
+                                if (milStd1916Message.length > 0) {
+                                    milStd1916Message = milStd1916Message.concat(this.vari[0].FAILED_CRITERIA_UNDONE_1916.replace("%1%", result.passedCritList.toString()).concat("\n"));
+                                } else {
+                                    milStd1916Message = (this.vari[0].FAILED_CRITERIA_UNDONE_1916.replace("%1%", result.passedCritList.toString()).concat("\n"));
+                                }
+                            }
                             if (milStd1916Message.length > 0) {
-                                milStd1916Message = milStd1916Message.concat(this.vari[0].FAILED_CRITERIA_1916.replace("%1%", result.failedCritList.toString()).concat("\n"));
-                            } else {
-                                milStd1916Message = (this.vari[0].FAILED_CRITERIA_1916.replace("%1%", result.failedCritList.toString()).concat("\n"));
+                                this.messageDialogBoxService.show(milStd1916Message, this.enums.MESSAGE_DIALOG_BOX.OK);
                             }
                         }
-                        if (result.passedCritList && result.passedCritList.length > 0) {
-                            if (milStd1916Message.length > 0) {
-                                milStd1916Message = milStd1916Message.concat(this.vari[0].FAILED_CRITERIA_UNDONE_1916.replace("%1%", result.passedCritList.toString()).concat("\n"));
-                            } else {
-                                milStd1916Message = (this.vari[0].FAILED_CRITERIA_UNDONE_1916.replace("%1%", result.passedCritList.toString()).concat("\n"));
-                            }
+                        this.domain.setFlagChange(false);
+                        if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
+                            this.unlockRecord(this.domain.currentSelectedRI.risn);
                         }
-                        if (milStd1916Message.length > 0) {
-                            this.messageDialogBoxService.show(milStd1916Message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                        }
+                        this.isInAutoAcceptMode = false;
+                        // this.resetSaveChecks();
+                        deferred.resolve(true);
                     }
-                    this.domain.setFlagChange(false);
-                    if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
-                        this.unlockRecord(this.domain.currentSelectedRI.risn);
-                    }
-                    this.isInAutoAcceptMode = false;
-                    // this.resetSaveChecks();
-                    deferred.resolve(true);
-                }
+                });
             });
-        });
-
+        }
         return deferred.promise;
     }
 
@@ -3693,6 +3746,40 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
 
     isCriteriaGridEmpty() {
         return this.domain.actualCriteriaGridData.length == 0;
+    }
+
+    loadActionCodes() {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "RStatus":      "A"
+        };
+        return this.receivingInspectionCriteriaService.listActionCodes(params).then(data => {
+            let message = data.message;
+            if (message) {
+                this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.actionList = data.actionCodeList;
+                this.actionList.push("");
+                this.actionList.sort();
+            }
+        });
+    }
+
+    loadFindings() {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "RStatus":      "A"
+        };
+        return this.receivingInspectionCriteriaService.listFindingCodes(params).then(data => {
+            let message = data.message;
+            if (message) {
+                this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.findingList = data.findingCodeList;
+                this.findingList.push("");
+                this.findingList.sort();
+            }
+        });
     }
 }
 
