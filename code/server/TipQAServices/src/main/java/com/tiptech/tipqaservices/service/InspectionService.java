@@ -1,4 +1,4 @@
-// LINT_TAG 4614EA98CA78F45D510D6ECFAF53327756E540706E245313CEEBC0D2A5C486E9
+// LINT_TAG FA7095BF38D5A4C114F2B8AED8780D450C8383FE3A02DE3E7816BD81AB41D9A2
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4362,7 +4362,7 @@ public class InspectionService {
                     snProcRequestDTO.setNcsn(ipTransact.getChildNcsn());
                     snProcRequestDTO.setNcLetter(ncLetter.getNcLetter());
                     snProcRequestDTO.setDefectCode(ncLetter.getDefectCode());
-                    snProcRequestDTO.setDefectQty(ipTransact.getQuantity());
+                    snProcRequestDTO.setDefectQty(ncLetter.getDefectQty());
                     response = snProcService.executeSnProc(snProcRequestDTO,false, isFromInterface);
                 }
             }
