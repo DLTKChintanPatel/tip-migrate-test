@@ -1,10 +1,11 @@
-// LINT_TAG 3C77841F29BDB2EB2516B3351D27964A784595F21183CA92822D748B37D34914
+// LINT_TAG 16661BF010A83774602F02DD75B9C8626C6F43CF4D17B151536B5EDC9C4104
 'use strict';
 import $log from 'hlog';
 
 class SupplierManagementDomain {
     constructor() {
         this.supplierList = [];
+        this.businessUnitToMenuItemAcessMap = {};
     }
 
     setSupplierList(supplierList) {

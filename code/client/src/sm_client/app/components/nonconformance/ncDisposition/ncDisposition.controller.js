@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 // LINT_TAG 87868AA65ACFFB5F23DF2918FCB3E6A28092B9F78470AAEA8963707ADD584411
+=======
+// LINT_TAG 24A2F225038BAAF06D5221D1FD58C43D717AE91F15CAA36696034462E86E8C74
+>>>>>>> feature/gd_ots
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5066,7 +5070,7 @@ class ncDispositionController extends NonconformanceController {
                         // this.saveData(false, false);
                         let isFromSfeIp = this.domain.previousState && this.domain.previousState.url == "/sfeipinspectresult";
                         if (((!super.getGoingToState().includes("app.nonconformance") && !super.getGoingToState().includes("app.shopfloorexecution.sfenonconformance"))
-                                || super.getGoingToState().includes("app.nonconformance.nclist") || super.getGoingToState().includes("app.shopfloorexecution.sfenclist"))
+                                || super.getGoingToState().includes("app.nonconformance.nclist") || super.getGoingToState().includes("app.shopfloorexecution.sfenonconformance.sfenclist"))
                             && this.ncRecord && this.ncRecord.ncsn && !isFromSfeIp) {
                             super.unlockNc(this.ncRecord.ncsn, true);
                             this.domain.stateToReturn = null;

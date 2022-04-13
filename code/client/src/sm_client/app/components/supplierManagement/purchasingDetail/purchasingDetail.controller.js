@@ -1,4 +1,4 @@
-// LINT_TAG F2760A0039E0D2C47AB0E78261C8D29B642DAFFF3EC738FEBA270FADD0806BF8
+// LINT_TAG 20C33F4A1F1786B866A05BEA81630460B6F2B725BB86B59D7077119F71494D4B
 'use strict';
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
@@ -11,6 +11,7 @@ import {
     updatePivotGridConfig
 } from '../../grid/grid.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
+import lodash from 'lodash';
 
 class PurchasingDetailController extends SupplierManagementController {
     constructor(purchasingDetailService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -65,10 +66,10 @@ class PurchasingDetailController extends SupplierManagementController {
             this.warningMessage = "You are not authorized to access Purchasing Detail";
             this.$state.go('error', { "data": this.warningMessage });
         } else {
-            if (this.userData.menuAccessMap.RIfrmRiPoLineItem2.accessType == "E") {
-                this.pdService.userCanEdit = true;
+            if (this.pdService.origPoLine && this.pdService.origPoLine.businessUnit !== this.userData.businessUnit) {
+                this.setUserCanEditWithCBUMenuAccess(this.pdService.origPoLine);
             } else {
-                this.pdService.userCanEdit = false;
+                this.pdService.userCanEdit = this.userData.menuAccessMap.RIfrmRiPoLineItem2.accessType == "E";
             }
             if (this.userData.menuAccessMap.RIfrmRiPoLineItem2) {
                 $log.info("RIfrmRiPoLineItem2: " + this.userData.menuAccessMap.RIfrmRiPoLineItem2.accessType);
@@ -160,8 +161,7 @@ class PurchasingDetailController extends SupplierManagementController {
         this.pdService.purchaseData.releaseNumber = rowData.releaseNumber;
         this.pdService.purchaseData.poLine = rowData.poLine;
         this.pdService.purchaseData.businessUnit = rowData.businessUnit;
-
-        this.pdService.getPurchaseLineData(rowData);
+        this.getPurchaseLineData(rowData);
     }
 
     needToSaveOrCancel() {
@@ -400,7 +400,7 @@ class PurchasingDetailController extends SupplierManagementController {
             this.pdService.purchaseData.poLine = rowData.poLine;
             //this.pdService.purchaseData.shipmentNumber = rowData.shipmentNumber;
             this.pdService.purchaseData.businessUnit = rowData.businessUnit;
-            this.pdService.getPurchaseLineData(rowData);
+            this.getPurchaseLineData(rowData);
             this.pdService.origPoLine = angular.copy(rowData);
             this.pdService.currentPOLine = rowData;
             if (this.$state.current.name.indexOf('gridview') != -1) {

@@ -1,4 +1,4 @@
-// LINT_TAG DA69ABECE42FEFB317DBF203A35B1F6CE76B19C774462BD819906CA0EEAD6A12
+// LINT_TAG 5FBB8ED6DDF2137DF0168CD9A29D79F738158C5883F3649B743623EC6D6C2FE9
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -1147,13 +1147,13 @@ class NonconformanceController extends ComponentController {
             row.ncPartNumber = ncRecord.ncPn;
             row.isNcViewOnly = false;
             let ncList = this.domain.getNcList();
-            let index = ncList.indexOf(this.domain.getSelectedListRow());
-            if (index != -1) {
-                ncList[index] = row;
+
+            let selectedListRowItem = ncList.find(item => item.ncsn == ncRecord.ncsn
+                && item.businessUnit == ncRecord.businessUnit);
+            if (selectedListRowItem) {
+                lodash.merge(selectedListRowItem, ncRecord);
+                this.domain.setSelectedListRow(selectedListRowItem);
             }
-            this.domain.setNcList(ncList);
-            //            this.domain.currentGridResults[this.domain.currentNcRecordIndex] = row;
-            this.domain.setSelectedListRow(row);
         }
     }
 
