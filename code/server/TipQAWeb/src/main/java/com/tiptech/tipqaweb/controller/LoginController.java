@@ -1,4 +1,4 @@
-// LINT_TAG C8D34692E300C19075745EBDD95A872AF84A88BE60380D60DE4167B6C6B35C99
+// LINT_TAG EE3108D0D00C7DB327BC5C4768EDD69C153BCBDF3FEE2A8EEF743085DAD71024
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableAccess;
@@ -705,7 +705,6 @@ public class LoginController {
         ServerLogDTO response = null;
         try {
             if (request != null) {
-//                response = interfaceService.getEmailMsg(request.getBusinessUnit());
                 response = serverLogService.getServerLogForView(request);
             }
         } catch (Exception e) {

@@ -1,4 +1,4 @@
-// LINT_TAG 2B5BDC2F2016988F9A27B5971D8C307A07EBBACBCD279746D4D8DFA217BA4D21
+// LINT_TAG 6193270818F62CEACAB00B626AA4A2399217C8A2894722CE05F1BEC4EB711B70
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,8 @@ import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.core.Appender;
 import org.apache.logging.log4j.core.LoggerContext;
 import org.apache.logging.log4j.core.appender.AbstractOutputStreamAppender;
+import org.apache.logging.log4j.core.appender.RollingFileAppender;
+import org.apache.logging.log4j.core.config.Configuration;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -55,30 +57,19 @@ public class ServerLogService {
         Integer logDuration = -15;
         Date startTime = dateUtils.addOrSubtractMinutes(currentDate, logDuration);
 
-        final LoggerContext logCtx = ((LoggerContext) LogManager.getContext());
-        for(final org.apache.logging.log4j.core.Logger logger : logCtx.getLoggers()) {
-            for(final Appender appender : logger.getAppenders().values()) {
-                if(appender instanceof AbstractOutputStreamAppender) {
-                    ((AbstractOutputStreamAppender) appender).getManager().flush();
-                }
-            }
-        }
+        flushAllServerLogs();
 
+        LoggerContext ctx = (LoggerContext) LogManager.getContext(true);
+        Configuration config = ctx.getConfiguration();
+        RollingFileAppender rollingFileAppender = config.getAppender("RollingFile");
+         logger.error(rollingFileAppender.getFileName().replaceFirst("[^\\/]+$", ""));
+//        String actualfolderPath = "C:"+ File.separator + "tomcat9" + File.separator + "TipQA" + File.separator + "logs" + File.separator + "app.log";
+        File file = new File(rollingFileAppender.getFileName());
 
-//        String webAppContextPath = context.getRealPath("");
-//        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncProcessReport" + File.separator + "ncProcessReport.jasper";
-//        String reportTempFolder = webAppContextPath + "WEB-INF"+File.separator+"reports"+File.separator+"NonConformanceProcReport";
-//        File parentFolder = new File(webAppContextPath + "WEB-INF"+File.separator+"reports");
-//        String strDate = getCurrentLocalDateTimeStamp();
-//        String zipFileName = "NonconformanceProcessReports";
-//        String folderName = zipFileName+ "_" +strDate;
-//        String actualfolderPath = reportTempFolder + File.separator + folderName;
-        String actualfolderPath = "C:"+ File.separator + "tomcat9" + File.separator + "TipQA" + File.separator + "logs" + File.separator + "app.log";
-        File file = new File(actualfolderPath);
-//        if(file.mkdirs() && parentFolder.exists() && parentFolder.canWrite()) {}
         String currentLog = "";
         String finalLogMsg = "";
         boolean shouldIncludePreviousLog = false;
+        String lineSeparator = System.getProperty("line.separator");
         try {
             Scanner myReader = new Scanner(file);
             while (myReader.hasNextLine()) {
@@ -87,19 +78,19 @@ public class ServerLogService {
                 String[] splitLine = line.split(" ");
 
                 if (!verifyIfNewLog(splitLine, request.getLoggingLevel())) {
-                    currentLog += "\n" + line;
+                    currentLog += lineSeparator + line;
                     continue;
                 }
 
                 if (!currentLog.isEmpty() && shouldIncludePreviousLog) {
-                    finalLogMsg += currentLog + "\n";
+                    finalLogMsg += currentLog + lineSeparator;
                 }
                 currentLog = line;
                 shouldIncludePreviousLog = shouldIncludeLog(splitLine, request.getLoggingLevel(), startTime);
             }
 
             if (!currentLog.isEmpty() && shouldIncludePreviousLog) {
-                finalLogMsg += currentLog + "\n";
+                finalLogMsg += currentLog + lineSeparator;
             }
             myReader.close();
         } catch (FileNotFoundException e) {
@@ -108,6 +99,20 @@ public class ServerLogService {
 
         response.setMessageText(finalLogMsg);
         return response;
+    }
+
+    private void flushAllServerLogs() {
+        final LoggerContext logCtx = ((LoggerContext) LogManager.getContext());
+        for(final org.apache.logging.log4j.core.Logger logger : logCtx.getLoggers()) {
+            if (logger.getName().contains("nonconformance")) {
+                logger.error(logger.getName());
+            }
+            for(final Appender appender : logger.getAppenders().values()) {
+                if(appender instanceof AbstractOutputStreamAppender) {
+                    ((AbstractOutputStreamAppender) appender).getManager().flush();
+                }
+            }
+        }
     }
 
     private boolean verifyIfNewLog(String[] splited, String targetLogLevel) {
