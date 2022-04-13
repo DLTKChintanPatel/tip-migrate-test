@@ -1,4 +1,4 @@
-// LINT_TAG 2121F00BE60A5CA9306109F44B6727DCF6A6F82F44E1A33A95B961952B26430D
+// LINT_TAG 42894159358D796C5654AF363D32C2B3030354B45B085DA116C8C025FE5A4400
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../riPartGroupToCommonRelation.controller';
@@ -243,7 +243,7 @@ class RiPartGroupToCommonCritController extends PartGroupToCommonRelationControl
                 this.oldData = angular.copy(this.currentSelectedRecord);
                 this.changeSelectedRow();
                 row.cancel = false;
-                if (row.column && row.column.dataField && (row.column.dataField != 'critCode' && row.column.dataField != 'warehouse')) {
+                if (row.column && row.column.dataField && (row.column.dataField != 'critCode' && row.column.dataField != 'warehouse' && row.column.dataField != 'critCodeOrder')) {
                     row.cancel = true;
                 } else if (row.data.businessUnit != this.userData.businessUnit) {
                     row.cancel = true;
@@ -263,6 +263,14 @@ class RiPartGroupToCommonCritController extends PartGroupToCommonRelationControl
                         e.row.data.critCode = args.value;
                         self.relationDataEdited = true;
                     }
+                };
+            }
+            if (e.dataField == 'critCodeOrder') {
+                e.editorOptions.min = -9999999999;
+                e.editorOptions.max = 9999999999;
+                e.editorOptions.onValueChanged = function (args) {
+                    e.row.data.critCodeOrder = args.value;
+                    self.relationDataEdited = true;
                 };
             }
         };

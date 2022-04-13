@@ -1,4 +1,8 @@
+<<<<<<< HEAD
+// LINT_TAG 87868AA65ACFFB5F23DF2918FCB3E6A28092B9F78470AAEA8963707ADD584411
+=======
 // LINT_TAG 24A2F225038BAAF06D5221D1FD58C43D717AE91F15CAA36696034462E86E8C74
+>>>>>>> feature/gd_ots
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6220,7 +6224,7 @@ class ncDispositionController extends NonconformanceController {
         if (!this.ncRecord || (this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F')) {
             return true;
         }
-        let states = [ "NEW", "SPR", "WCA", "WPD" ];
+        let states = [ "NEW", "SPR", "WPD" ];
         if (states.includes(this.ncRecord.ncStatus)) {
             return true;
         }
