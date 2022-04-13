@@ -178,7 +178,7 @@
       <column length="12" name="UL_PART_PLANNER"/>
     </property>
     <property name="inventoryItemNumber" type="string">
-      <column name="INVENTORY_ITEM_NUMBER" length="60">
+      <column name="INVENTORY_ITEM_NUMBER" length="101">
         <comment>Inventory Item Number: The Inventory Item Number associated with the traceability</comment>
       </column>
     </property>

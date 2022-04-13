@@ -1,4 +1,4 @@
-// LINT_TAG E48154429BB8007726D23D2D25D72EC861891B18E49411FF82A04112211F110F
+// LINT_TAG E9FF634443997D04DA11C115B8642488BE38B7593F66417F83C458B5BC560802
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -109,6 +109,8 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
     private BigDecimal kQualityIndex;
     private BigDecimal fValue;
     private String critIs100PctRequired;
+    private String actionCode;
+    private String findingCode;
 
     public long getIpNumResultPk() {
         return ipNumResultPk;
@@ -831,6 +833,22 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
 
     public void setCritIs100PctRequired(String critIs100PctRequired) {
         this.critIs100PctRequired = critIs100PctRequired;
+    }
+
+    public String getActionCode() {
+        return actionCode;
+    }
+
+    public void setActionCode(String actionCode) {
+        this.actionCode = actionCode;
+    }
+
+    public String getFindingCode() {
+        return findingCode;
+    }
+
+    public void setFindingCode(String findingCode) {
+        this.findingCode = findingCode;
     }
 
     @Override
