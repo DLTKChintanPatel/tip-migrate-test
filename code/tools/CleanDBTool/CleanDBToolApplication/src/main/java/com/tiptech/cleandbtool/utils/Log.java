@@ -3,6 +3,7 @@ package com.tiptech.cleandbtool.utils;
 
 import com.tiptech.cleandbtool.controllers.MainWindowController;
 import com.tiptech.cleandbtool.entities.Settings;
+import com.tiptech.cleandbtool.interfaces.CommonTaskIF;
 import org.apache.commons.lang3.exception.ExceptionUtils;
 
 import java.io.BufferedWriter;
@@ -15,7 +16,8 @@ import java.util.Date;
 public class Log {
     private static SimpleDateFormat dateFormatter = new SimpleDateFormat("dd-MM-yyyy");
     public static Throwable exc;
-    public static MainWindowController mainWindowController;
+//    public static MainWindowController mainWindowController;
+    public static CommonTaskIF mainWindowController;
 
     public static void appendLineBreak() {
         Log.appendLog("=========================================================\n");

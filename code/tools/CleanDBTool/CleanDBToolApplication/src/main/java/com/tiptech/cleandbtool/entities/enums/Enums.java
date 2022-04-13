@@ -59,4 +59,45 @@ public final class Enums {
             return module.equals(this.value);
         }
     }
+
+    public enum TAB_NAME {
+        DATA_CONVERSION_TOOL("dataConversionToolTab"),
+        PART_NUMBER_CLEANUP("partNumberCleanupTab");
+
+        private final String value;
+        TAB_NAME(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    }
+
+    public enum INFO_TEXT {
+        PART_NUMBER_CLEANUP_INFO("Part Number Cleanup is a tool that allows a user to upload a series of one or more part numbers via an input file. The system will read that file and using the connected TIPQA database, purge [permanently delete] any process data related to the part numbers provided. \n" +
+                "\n" +
+                "Only process data for the following modules are affected by this tool:\n" +
+                "- Receiving Inspection\n" +
+                "- Inprocess Inspection\n" +
+                "- Nonconformance\n" +
+                "- Corrective Action\n"),
+
+        DATA_CONVERSION_TOOL_INFO("Data Conversion Tool allows the users to do a mass update to specific values or combination of values throughout the Application.\n" +
+                "\n" +
+                "This tool will require a Master INI file that will contain the references to the CSV data sheets and where to use these elements. It will also require the user to declare the tables in which the values/combination of values should be updated. \n" +
+                "\n" +
+                "The CSV files should be structured in a block format such as v1 = original value, v2 = update value. This can be repeated as many times as you need for the combinations required to identify the records to process.\n" +
+                "\n" +
+                "Example files can be provided by a TIPTechnologies member to assist in planning out the exercise.\n");
+
+        private final String value;
+        INFO_TEXT(String value) {
+            this.value = value;
+        }
+        public String getValue() {
+            return value;
+        }
+    }
 }
+

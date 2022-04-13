@@ -105,4 +105,16 @@ public class Utils {
 
         return logMsg;
     }
+
+    // Method to get extension of a file
+    public static String getExtensionOfFile(String fileName) {
+        String extension = "";
+
+        int i = fileName.lastIndexOf('.');
+        //if the name is not empty
+        if (i > 0 && i < fileName.length() - 1) {
+            return fileName.substring(i + 1).toLowerCase();
+        }
+        return extension;
+    }
 }

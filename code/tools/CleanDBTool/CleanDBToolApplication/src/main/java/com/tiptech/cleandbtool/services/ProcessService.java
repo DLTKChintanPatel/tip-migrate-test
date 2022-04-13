@@ -4,6 +4,7 @@ import com.tiptech.cleandbtool.controllers.MainWindowController;
 import com.tiptech.cleandbtool.dto.ItemMaster;
 import com.tiptech.cleandbtool.entities.enums.Enums.MODULE;
 import com.tiptech.cleandbtool.entities.Settings;
+import com.tiptech.cleandbtool.interfaces.CommonTaskIF;
 import com.tiptech.cleandbtool.utils.SwingWorker;
 import com.tiptech.cleandbtool.utils.Utils;
 import com.tiptech.cleandbtool.views.uielements.RingProgressIndicator;
@@ -17,14 +18,15 @@ import static org.apache.commons.lang3.StringUtils.isEmpty;
 
 public class ProcessService{
     RingProgressIndicator ringProgressIndicator;
-    MainWindowController mainWindowController;
+//    MainWindowController mainWindowController;
+    CommonTaskIF mainWindowController;
     ItemMasterService itemMasterService;
     RIModuleService riModuleService;
     IPModuleService ipModuleService;
     NCModuleService ncModuleService;
     CAModuleService caModuleService;
 
-    public ProcessService(RingProgressIndicator ringProgressIndicator, MainWindowController mainWindowController) {
+    public ProcessService(RingProgressIndicator ringProgressIndicator, CommonTaskIF mainWindowController) {
         this.ringProgressIndicator = ringProgressIndicator;
         this.mainWindowController = mainWindowController;
         this.riModuleService = new RIModuleService();
