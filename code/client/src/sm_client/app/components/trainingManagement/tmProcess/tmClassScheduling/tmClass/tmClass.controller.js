@@ -1,4 +1,4 @@
-// LINT_TAG 5EE8BDEBF3B2934E84DED0E16490A898BE13D805FB2356171F0AD9C285782E15
+// LINT_TAG 26FD7225ABA2D4AC79C708724F80BF36FEDDE7F4E8898582123DF7E2A24FDE49
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -80,6 +80,24 @@ class TmClassController extends TmClassSchedulingController {
             // transitionTo() promise will be rejected with
             // a 'transition prevented' error
         } );
+    }
+
+    isTmClassReadOnly() {
+        let readOnly = false;
+        if (this.isScreenReadOnly()) {
+            readOnly = true;
+        } else if (this.domain.personnelAccess == 0 && !this.domain.newRecord) {
+            if (this.isNullOrEmpty(this.userData.personnelId) || this.isNullOrEmpty(this.domain.currentSelectedRecord.instructorId)) {
+                readOnly = true;
+            } else if (this.userData.personnelId.toUpperCase() != this.domain.currentSelectedRecord.instructorId.toUpperCase()) {
+                readOnly = true;
+            }
+        } else if (this.domain.tmPwadmin.personnelAccess == 1 && !this.domain.newRecord) {
+            if (this.userData.deptResp != this.domain.deptNum) {
+                readOnly = true;
+            }
+        }
+        return readOnly;
     }
 
     initializeAttachmentSetting() {
@@ -177,9 +195,9 @@ class TmClassController extends TmClassSchedulingController {
 
     loadAttachmentsAndMemoText() {
         this.classPurposeAttachSettings.attachmentGrp = this.record ? this.record.attachmentGrp : 0;
-        this.classPurposeAttachSettings.isViewOnly = this.isScreenReadOnly();
+        this.classPurposeAttachSettings.isViewOnly = this.isTmClassReadOnly();
         this.instructorCommentsAttachSettings.attachmentGrp = this.record ? this.record.attachmentGrp2 : 0;
-        this.instructorCommentsAttachSettings.isViewOnly = this.isScreenReadOnly();
+        this.instructorCommentsAttachSettings.isViewOnly = this.isTmClassReadOnly();
         // $("#classPurpose").attr("contenteditable", !this.isScreenReadOnly());
         // $("#instructorComments").attr("contenteditable", !this.isScreenReadOnly());
         // $("#classPurpose").html(this.record.classPurpose);
@@ -545,10 +563,10 @@ class TmClassController extends TmClassSchedulingController {
                 }
             });
         };
-        editorConfig.readOnly = 'vm.isScreenReadOnly()';
+        editorConfig.readOnly = 'vm.isTmClassReadOnly()';
         editorConfig.bindingOptions = {
             "value":    'vm.record.classPurpose',
-            "readOnly": 'vm.isScreenReadOnly()',
+            "readOnly": 'vm.isTmClassReadOnly()',
             "disabled": 'false'
         };
         return editorConfig;
@@ -569,10 +587,10 @@ class TmClassController extends TmClassSchedulingController {
                 }
             });
         };
-        editorConfig.readOnly = 'vm.isScreenReadOnly()';
+        editorConfig.readOnly = 'vm.isTmClassReadOnly()';
         editorConfig.bindingOptions = {
             "value":    'vm.record.instructorComments',
-            "readOnly": 'vm.isScreenReadOnly()',
+            "readOnly": 'vm.isTmClassReadOnly()',
             "disabled": 'false'
         };
         return editorConfig;
@@ -652,7 +670,7 @@ class TmClassController extends TmClassSchedulingController {
     }
 
     isApplyButtonDisable() {
-        return (this.isScreenReadOnly()
+        return (this.isTmClassReadOnly()
             || this.record.updatePersonnelToSkillRel == 'F'
             || !this.domain.saveDataDisable
             || (this.record.testingReq == 'F' && this.skillLevelData && this.skillLevelData.testingReq == 'T')
@@ -664,7 +682,7 @@ class TmClassController extends TmClassSchedulingController {
         self.skillLevelData = self.domain.skillLevelList.find( item => {
             return item.skillLevel == self.record.skillLevel;
         });
-        return self.isScreenReadOnly()
+        return self.isTmClassReadOnly()
             || self.isNullOrEmpty(personnelToSkillRelScreenAccess)
             || personnelToSkillRelScreenAccess.accessType != 'E'
             || (self.record.testingReq == 'F' && self.skillLevelData && self.skillLevelData.testingReq == 'T');

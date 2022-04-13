@@ -1,4 +1,4 @@
-// LINT_TAG 807274843E45A84AD7438F57F4FCB45F1BD5DB8371584ACB4373907A7F2FE55F
+// LINT_TAG 8892DB8FEFE968654702101186347D04A27B7BE6472E9A4B8E3DEE113EE2F323
 'use strict';
 
 class tmClassService {
@@ -12,6 +12,10 @@ class tmClassService {
 
     applyUpdatePersonnelToSkillRelationRecords(params) {
         return this.dataService.applyUpdatePersonnelToSkillRelationRecords(params).then(result => result.data);
+    }
+
+    getPersonnelIdDeptNum( request ) {
+        return this.dataService.getPersonnelIdDeptNum( request ).then( result => result.data );
     }
 
     static factory ( dataService ) {
