@@ -1,4 +1,4 @@
-// LINT_TAG FA7095BF38D5A4C114F2B8AED8780D450C8383FE3A02DE3E7816BD81AB41D9A2
+// LINT_TAG 95196717FC4316213FA5DDB6B1CDE16681F04E0F08A7DC5A567451B2FD30C3F8
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -735,9 +735,9 @@ public class InspectionService {
             if (req.hasStepInfo()) {
                 Long minStepSn = shopFloorDAO.getMinStepSn(req.getWorkOrder(), req.getOperationCode(), req.getStepOrder(),
                         req.getStepOrderSub(), req.getBusinessUnit());
-                List<Long> serialPkList = gSerialAssignDAO.getSerialPkListByStep(minStepSn, req.getBusinessUnit());
+                List<String> serialPkList = gSerialAssignDAO.getSerialListByStep(minStepSn, req.getBusinessUnit());
                 if (!ListUtils.isListNullOrEmpty(serialPkList)) {
-                    dto.setAssignedSerialNumberList(dto.getAssignedSerialNumberList().stream().filter(serial -> serialPkList.contains(serial.getGSerialAssignPk())).collect(Collectors.toList()));
+                    dto.setAssignedSerialNumberList(dto.getAssignedSerialNumberList().stream().filter(serial -> serialPkList.contains(serial.getSerialNum())).collect(Collectors.toList()));
                 }
             }
 

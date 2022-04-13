@@ -1,4 +1,4 @@
-// LINT_TAG 4F2407A16041617285C0E9DE1ECEE344384642C38F380098D5FC48F8528050C
+// LINT_TAG 3B437A640B77A2B137F604BF4F73192DBF93FF5B9933AA74BFEB61AF5C9FAD63
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -182,6 +182,7 @@ import com.tiptech.tipqadatamodel.dto.RiPoLineItemDTO;
 import com.tiptech.tipqadatamodel.dto.RouteCodeDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupFindFormRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.ProgramAccess;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
@@ -802,8 +803,11 @@ public class LookupService {
         List<GSerialAssign> serialAssignList = serialAssignDAO.getSerialAssignList(req, businessUnits);
 
         if (req.hasStepInfo()) {
-            serialAssignList = workOrderService.filterSerialByStep(req.getWorkOrder(), req.getOperationCode(), req.getStepOrder(),
-                    req.getStepOrderSub(), req.getBusinessUnit(), serialAssignList);
+            List<String> serialListByStep = workOrderService.getSerialsByStep(req.getWorkOrder(), req.getOperationCode(), req.getStepOrder(),
+                    req.getStepOrderSub(), req.getBusinessUnit());
+            if (!ListUtils.isListNullOrEmpty(serialListByStep)) {
+                serialAssignList = serialAssignList.stream().filter(serial -> serialListByStep.contains(serial.getSerialnum())).collect(Collectors.toList());
+            }
         }
 
         if(!serialAssignList.isEmpty()) {

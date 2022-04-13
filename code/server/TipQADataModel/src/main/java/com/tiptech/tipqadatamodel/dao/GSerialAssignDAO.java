@@ -1,4 +1,4 @@
-// LINT_TAG 180396A15346900EC8F47F7A00FE2DF144666395824C936B5427172E481F6204
+// LINT_TAG 63DFE559593B6365BAB729330F6475A7C83AE668B7E07DC8CDF07992059B1C35
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,7 +21,6 @@ import com.tiptech.tipqadatamodel.dto.SerialNumberAssignmentsQueryResultObj;
 import com.tiptech.tipqadatamodel.dto.TraceElemTransactionsQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TraceElemTransactionsQueryResponseObj;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
-import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -41,7 +40,6 @@ import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
-import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -171,8 +169,7 @@ public class GSerialAssignDAO extends BaseDAO {
         sql.append( "               AND (R_STATUS = 'A'))\n" );
         sql.append( "           AS CONFIG_CREATED,\n" );
         sql.append( "       G_ITEM_MASTER.ITEM_TYPE,\n" );
-        sql.append( "       G_ITEM_MASTER.PART_DESC,\n" );
-        sql.append( "       G_SERIAL_ASSIGN.G_SERIAL_ASSIGN_PK\n" );
+        sql.append( "       G_ITEM_MASTER.PART_DESC\n" );
         sql.append( "FROM G_SERIAL_ASSIGN  G_SERIAL_ASSIGN\n" );
         sql.append( "LEFT JOIN G_ITEM_MASTER G_ITEM_MASTER\n" );
         sql.append( "           ON     (G_SERIAL_ASSIGN.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER)\n" );
@@ -301,13 +298,10 @@ public class GSerialAssignDAO extends BaseDAO {
     }
 
     public List<String> getGSerialUnassigned(String workOrder, String businessUnit, String operation, Long stepOrder,
-                                             Long subStepOrder, String controlMfg, Long minStepSn){
+                                             Long subStepOrder, String controlMfg){
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT SERIALNUM " +
                     " FROM G_SERIAL_ASSIGN ");
-        if (!isNull(minStepSn)) {
-            appendStepRelationJoin(sql);
-        }
         sql.append(" WHERE     (WORK_ORDER = :workOrder) " +
                     " AND (G_SERIAL_ASSIGN.BUSINESS_UNIT = :businessUnit) " +
                     " AND SERIALNUM NOT IN " +
@@ -331,9 +325,6 @@ public class GSerialAssignDAO extends BaseDAO {
         }
         sql.append("AND SN_TRANS_HIST.SERIALNUM IS NOT null");
         sql.append(" ) ");
-        if (!isNull(minStepSn)) {
-            appendStepRelationFilter(sql);
-        }
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         if(!isNullorEmpty(operation)) {
@@ -350,9 +341,6 @@ public class GSerialAssignDAO extends BaseDAO {
         }
         if(!isNullorEmpty(controlMfg)) {
             query.setParameter("controlMfg", controlMfg);
-        }
-        if (!isNull(minStepSn)) {
-            query.setParameter("minStepSn", minStepSn);
         }
         query.setParameter("businessUnit", businessUnit);
         List<String> queryResult = query.list();
@@ -2030,13 +2018,14 @@ public class GSerialAssignDAO extends BaseDAO {
     }
 
 
-    public List<Long> getSerialPkListByStep(long minStepSn, String businessUnit) {
-        List<Long> response = new ArrayList<>();
+    public List<String> getSerialListByStep(long minStepSn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
 
         StringBuilder sql = new StringBuilder(2048);
-        sql.append( " SELECT G_WO_OP_STEP_SERIAL_REL.G_SERIAL_ASSIGN_PK \n" );
+        sql.append( " SELECT G_SERIAL_ASSIGN.SERIALNUM \n" );
         sql.append(" FROM G_WO_OP_STEP_SERIAL_REL \n");
+        sql.append(" INNER JOIN G_SERIAL_ASSIGN ON G_SERIAL_ASSIGN.G_SERIAL_ASSIGN_PK = G_WO_OP_STEP_SERIAL_REL.G_SERIAL_ASSIGN_PK \n");
+
         sql.append(" WHERE G_WO_OP_STEP_SERIAL_REL.BUSINESS_UNIT = :businessUnit \n");
         sql.append("        AND G_WO_OP_STEP_SERIAL_REL.OP_MIN_STEP_SN = :minStepSn \n");
         sql.append("        AND G_WO_OP_STEP_SERIAL_REL.R_STATUS = 'A' \n");
@@ -2044,15 +2033,8 @@ public class GSerialAssignDAO extends BaseDAO {
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("minStepSn", minStepSn);
 
-        List<Object> result = query.list();
+        List<String> result = query.list();
 
-        if (!ListUtils.isListNullOrEmpty(result)) {
-            for (Object res : result) {
-                response.add(((BigDecimal) res).longValue());
-            }
-//            result.forEach(res -> response.add(((BigDecimal) res).longValue()));
-        }
-
-        return response;
+        return result;
     }
 }

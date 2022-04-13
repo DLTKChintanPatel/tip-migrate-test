@@ -1,4 +1,4 @@
-// LINT_TAG A7E0C8AEB0B05AC3E15401CD23AF2393028D751A6A6273AB5D922BEF6136EA56
+// LINT_TAG EE5CE680DD0BC8ED88C1A6D46C878A7E5620E6187B10EC43B556AD10452A6765
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -616,11 +616,14 @@ public class WorkOrderService {
         Session session = sessionFactory.getCurrentSession();
         GetGSerialAssignRecordsResponseDTO response = new GetGSerialAssignRecordsResponseDTO();
         List<GSerialAssign> gSerialAssignList = gSerialAssignDAO.getGSerialAssignRecords(session, request.getWorkOrder(), request.getBusinessUnit());
-        Long minStepSn = null;
+        List<String> serialListByStep = null;
         if (request.hasStepInfo()) {
-            minStepSn = shopFloorDAO.getMinStepSn(request.getWorkOrder(), request.getOperation(), request.getStepOrder(),
+            serialListByStep = getSerialsByStep(request.getWorkOrder(), request.getOperation(), request.getStepOrder(),
                     request.getSubStepOrder(), request.getBusinessUnit());
-            gSerialAssignList = filterSerialByStep(request.getBusinessUnit(), gSerialAssignList, minStepSn);
+            if (!ListUtils.isListNullOrEmpty(serialListByStep)) {
+                List<String> finalSerialListByStep = serialListByStep;
+                gSerialAssignList = gSerialAssignList.stream().filter(serial -> finalSerialListByStep.contains(serial.getSerialnum())).collect(Collectors.toList());
+            }
         }
 
         if(!gSerialAssignList.isEmpty()) {
@@ -638,8 +641,10 @@ public class WorkOrderService {
         }
         
         List<String> gSerialUnassigned = gSerialAssignDAO.getGSerialUnassigned(request.getWorkOrder(), request.getBusinessUnit(),
-                request.getOperation(), request.getStepOrder(), request.getSubStepOrder(), request.getControlMfg(), minStepSn);
-
+                request.getOperation(), request.getStepOrder(), request.getSubStepOrder(), request.getControlMfg());
+        if (!ListUtils.isListNullOrEmpty(serialListByStep)) {
+            gSerialUnassigned = gSerialUnassigned.stream().filter(serialListByStep::contains).collect(Collectors.toList());
+        }
         boolean serializedWorkOrder = (!gSerialAssignList.isEmpty() || !gSerialUnassigned.isEmpty());
 
         if(!isNullorEmpty(request.getStartingSerial())){
@@ -3224,17 +3229,9 @@ public class WorkOrderService {
         return !isNull(step) ? step.getStepQty() : workOrder.getOrderQty();
     }
 
-    public List<GSerialAssign> filterSerialByStep(String workOrder, String operationCode, long stepOrder, long stepOrderSub,
-                                                  String businessUnit, List<GSerialAssign> gSerialAssignList) {
+    public List<String> getSerialsByStep(String workOrder, String operationCode, long stepOrder, long stepOrderSub,
+                                         String businessUnit) {
         Long minStepSn = shopFloorDAO.getMinStepSn(workOrder, operationCode, stepOrder, stepOrderSub, businessUnit);
-        return filterSerialByStep(businessUnit, gSerialAssignList, minStepSn);
-    }
-
-    public List<GSerialAssign> filterSerialByStep(String businessUnit, List<GSerialAssign> gSerialAssignList, Long minStepSn) {
-        List<Long> serialPkList = gSerialAssignDAO.getSerialPkListByStep(minStepSn, businessUnit);
-        if (!ListUtils.isListNullOrEmpty(serialPkList)) {
-            gSerialAssignList = gSerialAssignList.stream().filter(serial -> serialPkList.contains(serial.getGSerialAssignPk())).collect(Collectors.toList());
-        }
-        return gSerialAssignList;
+        return gSerialAssignDAO.getSerialListByStep(minStepSn, businessUnit);
     }
 }
