@@ -1,4 +1,4 @@
-// LINT_TAG FD366CF5C752B0BFC1872BEB4E8EC0E5E791A364B80A008F7B20F7999456DD4F
+// LINT_TAG 2974857B874ACACC04229D210ADA9D079DA4AA68268607D49FE1BF8CB30D73EF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10614,6 +10614,9 @@ class DataService {
 
     getCharManagementBubbles(params) {
         return this.doPut('getCharManagementBubbles', params, true);
+    }
+    getCharManagementAllBubbles(params) {
+        return this.doPut('getCharManagementAllBubbles', params, true);
     }
 
     completeCharManagement(params) {

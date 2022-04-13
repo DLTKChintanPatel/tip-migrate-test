@@ -1,4 +1,4 @@
-// LINT_TAG E3575E13EAC9900CE63E16C55901176B9A29F67B948717D0AE83BFE3B5C456CB
+// LINT_TAG 6816605AAFC9D80AEBF9C1A7F4914B555970C0E0CEFCFB0EA203E8A8A0A2A691
 'use strict';
 import ComponentController from '../components.controller';
 import lodash from 'lodash';
@@ -34,6 +34,7 @@ class CharManagementController extends ComponentController {
         this.getIpRiSetup();
 
         let self = this;
+        this.domain.parentScope = this;
         this.scope.$on('UPDATE_LANG', function (event, arg) {
             self.vari = self.dataService.returnLanguage();
         });
@@ -359,6 +360,8 @@ class CharManagementController extends ComponentController {
                 } else {
                     self.domain.currentSelectedRecord.rStatus = "A";
                 }
+                self.loadBubblesForSpecificCharMngmnt(partNumberRow.gCharManagementPk);
+                self.removePartNumberFromDeselectListOfBubbles(self.domain.currentSelectedRecord.gCharMngmntPartNumRel, self);
                 self.saveRecord(self.domain.currentSelectedRecord, {
                     "savePartNumberRelList": true,
                     "partNumberRelList":     partNumberRelList
@@ -545,13 +548,64 @@ class CharManagementController extends ComponentController {
         let partNumRelRemoveList = [];
         lodash.forEach(self.domain.activePartNumRelList, rec=> {
             let index = partNumberRelList.findIndex(pnRelList => pnRelList === rec);
-            if (index < 0 && rec.gCharManagementPk === record.gCharMngmntPartNumRel.gCharManagementPk) {
+            if (index < 0 && rec.gCharManagementPk === record.gCharManagementPk) {
                 partNumRelRemoveList.push(rec);
             }
         });
         self.domain.activePartNumRelList = self.domain.activePartNumRelList.filter(  rec => {
             return !lodash.includes(partNumRelRemoveList, rec);
         } );
+    }
+    loadBubblesForSpecificCharMngmnt(gCharManagementPk) {
+        this.domain.bubbleList = [];
+        let bubbles = [];
+        lodash.forEach(this.domain.charMngmntAllBubbles, bubble => {
+            if (bubble.gCharManagementPk === gCharManagementPk) {
+                bubbles.push(bubble);
+            }
+        });
+        this.domain.bubbleList = lodash.cloneDeep(bubbles);
+        this.convertBubbleAdditionalPropertiesToObj();
+    }
+    removePartNumberFromDeselectListOfBubbles(partNumberRow, formViewScope) {
+        this.domain.bubbleList.filter(bubble => bubble.rStatus == 'A' &&
+                bubble.bubbleState == 'N' &&
+                lodash
+                    .get(bubble, "bubbleAdditionalProperties.deselectedPartNumberPkList", [])
+                    .includes(partNumberRow.gCharMngmntPartNumRelPk))
+            .forEach(bubble => {
+                lodash.remove(lodash.get(bubble, "bubbleAdditionalProperties.deselectedPartNumberPkList", []),
+                    a => a == partNumberRow.gCharMngmntPartNumRelPk);
+                formViewScope.bubbleUpdated(bubble.bubbleNo);
+            });
+        this.domain.bubbleList.filter(bubble => bubble.rStatus == 'A' &&
+            bubble.bubbleState == 'A' &&
+            lodash
+                .get(bubble, "bubbleAdditionalProperties.selectedPartNumberPkList", [])
+                .includes(partNumberRow.gCharMngmntPartNumRelPk))
+            .forEach(bubble => {
+                lodash.remove(lodash.get(bubble, "bubbleAdditionalProperties.selectedPartNumberPkList", []),
+                    a => a == partNumberRow.gCharMngmntPartNumRelPk);
+                bubble.bubbleState = lodash.size(lodash.get(bubble, "bubbleAdditionalProperties.selectedPartNumberPkList", [])) > 0
+                    ? bubble.bubbleState : "N";
+                formViewScope.bubbleUpdated(bubble.bubbleNo);
+            });
+    }
+    getBubbleIndex(id, list) {
+        return list.findIndex(b => b.bubbleNo == id && b.rStatus == 'A');
+    }
+    bubbleUpdated(id) {
+        let bubbleIndex = this.getBubbleIndex(id, this.domain.bubbleList);
+        if (bubbleIndex > -1) {
+            const clonedBubble = lodash.cloneDeep(this.domain.bubbleList[bubbleIndex]);
+            clonedBubble.bubbleAdditionalProperties = JSON.stringify(clonedBubble.bubbleAdditionalProperties);
+            let updatedIndex = this.getBubbleIndex(id, this.domain.updatedBubbleList);
+            if (updatedIndex > -1) {
+                this.domain.updatedBubbleList[updatedIndex] = clonedBubble;
+            } else {
+                this.domain.updatedBubbleList.push(clonedBubble);
+            }
+        }
     }
 }
 
