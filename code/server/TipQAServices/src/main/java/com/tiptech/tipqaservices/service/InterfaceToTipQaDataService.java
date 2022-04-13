@@ -2896,8 +2896,7 @@ public class InterfaceToTipQaDataService {
                             businessUnit);
                     routingExists = routeHeader != null;
                     GItemMaster gItemMaster = stgWorkOrderDAO.getRouteInfo(stgWorkOrder.getPartNumber(), businessUnit, businessUnitList);
-                    GItemMasterExt gItemMasterExt = itemDAO.getItemMasterExt(stgWorkOrder.getPartNumber(),
-                            stgWorkOrder.getBusinessUnit());
+                    GItemMasterExt gItemMasterExt = itemDAO.getItemMasterExt(stgWorkOrder.getPartNumber(),gItemMaster.getBusinessUnit());
 
                     //  boolean shouldRunOperationStepsAgent = shouldRunWoRoutingForMfg(workOrder, routingInfo);
                     if (!routingExists && stgWorkOrder.getPartNumber() != null && gItemMaster != null) {
@@ -3597,9 +3596,7 @@ public class InterfaceToTipQaDataService {
 
 
     private void evaluateManufacture(GWorkOrders gWorkOrders, GItemMaster itemMaster, GItemMasterExt gItemMasterExt) throws SQLException {
-        List<String> businessUnitList = new ArrayList<>();
-        businessUnitList.add(gWorkOrders.getBusinessUnit());
-        businessUnitList.add(businessUnitDAO.getGBusinessUnit(gWorkOrders.getBusinessUnit()).getParentBu());
+        List<String> businessUnitList = businessUnitDAO.getBusinessUnitList(gWorkOrders.getBusinessUnit());
 
         if(gWorkOrders.getPlanNumber() != 0 || !"REL".equals(gWorkOrders.getWorkOrderStatus())) {
            return;
@@ -3651,14 +3648,15 @@ public class InterfaceToTipQaDataService {
                                              long logId) throws SQLException, Exception {
         boolean shouldRunWORoutingForMfgPlan = true;
 
-        GItemMasterExt gItemMasterExt = itemDAO.getItemMasterExt(gWorkOrders.getPartNumber(),
-                gWorkOrders.getBusinessUnit());
-        if (itemMaster != null && gItemMasterExt != null && !isNullorEmpty(
-                gItemMasterExt.getManufacturingPlanRequired()) && gItemMasterExt.getManufacturingPlanRequired().equals(
-                "T")) {
-            shouldRunWORoutingForMfgPlan = false;
-            if (validateAndSendPlannerEmail) {
-                sendPlannerEmailIfPlanNotAvailableOrNotApproved(gWorkOrders, itemMaster, routeHeader, agentInfo, logId);
+        if (itemMaster != null) {
+            GItemMasterExt gItemMasterExt = itemDAO.getItemMasterExt(itemMaster.getPartNumber(), itemMaster.getBusinessUnit());
+            if (gItemMasterExt != null && !isNullorEmpty(
+                    gItemMasterExt.getManufacturingPlanRequired()) && gItemMasterExt.getManufacturingPlanRequired().equals(
+                    "T")) {
+                shouldRunWORoutingForMfgPlan = false;
+                if (validateAndSendPlannerEmail) {
+                    sendPlannerEmailIfPlanNotAvailableOrNotApproved(gWorkOrders, itemMaster, routeHeader, agentInfo, logId);
+                }
             }
         }
         return shouldRunWORoutingForMfgPlan;
