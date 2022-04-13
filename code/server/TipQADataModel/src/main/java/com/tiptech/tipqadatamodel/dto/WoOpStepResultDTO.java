@@ -1,4 +1,4 @@
-// LINT_TAG 5C371D31D4A43792E17979B589A595BD85420383DA8415669DF17AD5C52E9355
+// LINT_TAG 399E356B50639AA5FE4D9AE0B8DD414BDE69601D22849120E83B32FAC0C0EFCA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -80,6 +80,8 @@ public class WoOpStepResultDTO {
     private String operator;
     private Long GOperationHistPk;
     private BigDecimal stepQty;
+    private String reqSfeWitness;
+    private String allowGroupOpCompletion;
 
     public WoOpStepResultDTO () {
         super();
@@ -136,6 +138,8 @@ public class WoOpStepResultDTO {
         this.preventIfPriorIncomplete = ((element[46] != null) ? ((String)element[46]) : "F");
         this.GOperationHistPk = element[47] == null ? null : ((BigDecimal) element[47]).longValue();
         this.stepQty = (BigDecimal) element[49];
+        this.reqSfeWitness = (String) element[50];
+        this.allowGroupOpCompletion = ((element[51] != null) ? ((String)element[51]) : "F");
         //not seeing this set anywhere
         //this.operator = (String) element[48];
     }
@@ -555,6 +559,14 @@ public class WoOpStepResultDTO {
     public void setStepQty(BigDecimal stepQty) {
         this.stepQty = stepQty;
     }
+
+    public String getReqSfeWitness() { return reqSfeWitness; }
+
+    public void setReqSfeWitness(String reqSfeWitness) { this.reqSfeWitness = reqSfeWitness; }
+
+    public String getAllowGroupOpCompletion() { return allowGroupOpCompletion; }
+
+    public void setAllowGroupOpCompletion(String allowGroupOpCompletion) { this.allowGroupOpCompletion = allowGroupOpCompletion; }
 
     @Override
     public String toString() {
