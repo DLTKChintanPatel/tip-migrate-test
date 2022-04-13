@@ -16,7 +16,7 @@
                 <TimeBasedTriggeringPolicy />
                 <SizeBasedTriggeringPolicy size="5 MB"/>
             </Policies>
-            <DefaultRolloverStrategy max="15"/>
+            <DefaultRolloverStrategy fileIndex="min" max="2"/>
         </RollingFile>
         <RollingFile name="NcRollingFile" fileName="${sys:catalina.home}/TipQA/logs/ncApp.log"
                      filePattern="${sys:catalina.home}/TipQA/logs/$${date:yyyy-MM}/ncApp-%d{MM-dd-yyyy}-%i.log.gz">
@@ -25,7 +25,7 @@
                 <TimeBasedTriggeringPolicy />
                 <SizeBasedTriggeringPolicy size="5 MB"/>
             </Policies>
-            <DefaultRolloverStrategy max="15"/>
+            <DefaultRolloverStrategy fileIndex="min" max="15"/>
         </RollingFile>
         <RollingFile name="HibernateRollingFile" fileName="${sys:catalina.home}/TipQA/logs/dberrors.log"
                      filePattern="${sys:catalina.home}/TipQA/logs/$${date:yyyy-MM}/app-%d{MM-dd-yyyy}-%i.log.gz">
@@ -34,7 +34,7 @@
                 <TimeBasedTriggeringPolicy />
                 <SizeBasedTriggeringPolicy size="5 MB"/>
             </Policies>
-            <DefaultRolloverStrategy max="15"/>
+            <DefaultRolloverStrategy fileIndex="min" max="15"/>
         </RollingFile>
         <RollingFile name="AuditRollingFile" fileName="${sys:catalina.home}/TipQA/logs/audit.log"
                      filePattern="${sys:catalina.home}/TipQA/logs/$${date:yyyy-MM}/app-audit-%d{MM-dd-yyyy}-%i.log.gz">
@@ -43,7 +43,7 @@
                 <TimeBasedTriggeringPolicy />
                 <SizeBasedTriggeringPolicy size="5 MB"/>
             </Policies>
-            <DefaultRolloverStrategy max="15"/>
+            <DefaultRolloverStrategy fileIndex="min" max="15"/>
         </RollingFile>
     </Appenders>
     <Loggers>
