@@ -8,9 +8,7 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.tiptech.tipqadatamodel.dao.*;
 import com.tiptech.tipqadatamodel.domain.*;
 import com.tiptech.tipqadatamodel.dto.CharManagementQueryRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GCharMangMentQueryDTO;
-import com.tiptech.tipqadatamodel.dto.GetIpCriteriaHistAuditTrailResponseDTO;
-import com.tiptech.tipqadatamodel.dto.IpSpecificCriteriaRequestDTO;
+import com.tiptech.tipqadatamodel.dto.*;
 import com.tiptech.tipqadatamodel.util.*;
 import com.tiptech.tipqaservices.dto.*;
 import org.hibernate.Session;
@@ -652,6 +650,12 @@ public class CharManagementService {
         CharManagementActivePartNumRelListResponseDTO response = new CharManagementActivePartNumRelListResponseDTO();
         List<GCharMngmntPartNumRel> activePartNumRelList = gCharMngmntPartNumberRelDAO.getCharManagementActivePartNumberRelList(req.getgCharManagementPkList());
         response.setActivePartNumRelList(activePartNumRelList);
+        return response;
+    }
+    public CharManagementBubblesDTO getCharManagementAllBubbleList(CharManagementAllBubblesRequestDTO request) throws Exception {
+        CharManagementBubblesDTO response = new CharManagementBubblesDTO();
+        response.setBubblesList(gCharMngmntBubbleDAO.getCharManagementBubblesList(request.getgCharManagementPkList(),
+                request.getBusinessUnit()));
         return response;
     }
 }

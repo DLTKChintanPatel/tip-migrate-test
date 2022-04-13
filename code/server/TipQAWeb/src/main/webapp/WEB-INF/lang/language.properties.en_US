@@ -11401,3 +11401,4 @@ SLD_WD_CHILDNUM=WD - NC Child Number
 ENABLE_ADDITIONAL_NC_TYPE_TO_APPROVAL=Enable Additional NC Type To Approval Relations
 WARN_INSERT_PERSONNEL_TO_SKILL_RELATION = Any Skill Level related to the Job Code that the Personnel ID does not already have will be added upon save. Do you wish to continue? 
 WARN_DELETE_JOB_CODE = Any Skill Level related to the Job Code that the Personnel ID has as a required skill, that is not required by any other Jog Code related will be marked as no longer required upon deletion. Do you wish to continue?
+PART_NUMBER_DELETE_WARNING_FOR_ACCEPTED_BUBBLES = Deleting this Part will cause all associated accepted bubbles uniquely tied to this part number combination to be reset back to unaccepted. Do you wish to continue?

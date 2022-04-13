@@ -32,7 +32,9 @@ Else
 			ALTER TABLE G_CHAR_MNGMNT_PART_NUM_REL ADD R_STATUS NVARCHAR(1) NOT NULL DEFAULT 'A' WITH VALUES;
         end;
 		
-        
+        UPDATE G_CHAR_MNGMNT_PART_NUM_REL SET R_STATUS = 'I' 
+        WHERE G_CHAR_MANAGEMENT_PK 
+        IN (SELECT G_CHAR_MANAGEMENT_PK FROM G_CHAR_MANAGEMENT WHERE R_STATUS = 'I');
         -- ----------------------------------------------------------------------
         -- This EXECUTE MUST be here to prevent this batch from running again
         -- ----------------------------------------------------------------------

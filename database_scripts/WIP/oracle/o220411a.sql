@@ -34,6 +34,9 @@ BEGIN
       WHEN column_exists THEN
         NULL;
       END;
+      UPDATE G_CHAR_MNGMNT_PART_NUM_REL SET R_STATUS = 'I' 
+      WHERE G_CHAR_MANAGEMENT_PK 
+      IN (SELECT G_CHAR_MANAGEMENT_PK FROM G_CHAR_MANAGEMENT WHERE R_STATUS = 'I');
 	
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

@@ -2,6 +2,7 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.CharManagementAllBubblesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CharManagementQueryRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.*;
@@ -141,6 +142,20 @@ public class CharManagementController {
         try {
             if (request != null && request.validate()) {
                 response = charManagementService.getActivePartNumberRelList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    @RequestMapping(value = "/getCharManagementAllBubbles", method = RequestMethod.PUT)
+    public CharManagementBubblesDTO getCharManagementBubbleList(@RequestBody CharManagementAllBubblesRequestDTO request) {
+        CharManagementBubblesDTO response = new CharManagementBubblesDTO();
+        try {
+            if (request != null && request.validate()) {
+                response = charManagementService.getCharManagementAllBubbleList(request);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
