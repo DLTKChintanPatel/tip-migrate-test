@@ -1,4 +1,4 @@
-// LINT_TAG 14429DCF5C057A78CC63929CD0EDAE7F93BCCB7E6E15A6201F0DECD7994D3DBB
+// LINT_TAG 136F044A3F7941E479DB6FFDEBF03BB966894845FC18EB7CE7608FB231138879
 'use strict';
 
 class ServerLogMaintenanceService {
@@ -35,14 +35,6 @@ class ServerLogMaintenanceService {
                 "dataField":    'logButton',
                 "caption":      lang.LOGS,
                 "cellTemplate": function (cellElement, cellInfo) {
-                    // $('<a/>').addClass('dx-link')
-                    //     .appendTo(cellElement)
-                    //     .dxclick({
-                    //         "text": lang.VIEW_LOG,
-                    //         "onClick": self.getServerLogs(cellInfo.data.moduleKey,
-                    //             cellInfo.data.loggingLevel)
-                    //     });
-
                     $('<a/>').addClass('dx-link')
                         .text(lang.VIEW_LOG)
                         .on('dxclick', () => {

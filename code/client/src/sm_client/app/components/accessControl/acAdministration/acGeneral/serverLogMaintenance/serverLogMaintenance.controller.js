@@ -1,9 +1,9 @@
-// LINT_TAG 749581B7BB4A1DA66C6197A9911BFA7BD8D7DEADEF189D5FFCFE46F478A52455
+// LINT_TAG BF1EA1F8B3D2C1083E964BBDD5B51E0C303B05AD26E909D593252A0238E83926
 'use strict';
 import $log from 'hlog';
 
 import ComponentController from '../../../../components.controller';
-import GridController from '../../../../grid/grid.controller';
+import GridController, { getGridInstance } from '../../../../grid/grid.controller';
 
 class ServerLogMaintenanceController extends ComponentController {
     constructor(name, dataService, serverLogMaintenanceService, serverLogMaintenanceDomain, $state, $q, $scope, $timeout, messageDialogBoxService) {
@@ -24,18 +24,7 @@ class ServerLogMaintenanceController extends ComponentController {
             this.initLanguage($timeout);
         }
 
-        // this.initialize();
-
-        this.dataSource = [ {
-            "module":    this.vari[0].NONCONFORMANCE,
-            "moduleKey": this.vari[0].NC_ABBR,
-            "logButton": ""
-        } ];
-
-        this.dataSource = this.dataSource.map(item => {
-            item.loggingLevel = this.getCachedModuleLogLevelValue(item.moduleKey);
-            return item;
-        });
+        this.prepareDataSource();
         this.serverLogGridConfig = this.getGridConfig(this);
 
         // this.setScreenReadOnly();
@@ -63,24 +52,24 @@ class ServerLogMaintenanceController extends ComponentController {
         }
     }
 
-    // initialize() {
-    //     this.dataSource = [{
-    //         "module" : this.vari[0].NONCONFORMANCE,
-    //         "moduleKey": this.vari[0].NC_ABBR,
-    //         "logButton": ""
-    //     }];
+    prepareDataSource() {
+        this.dataSource = [ {
+            "module":    this.vari[0].NONCONFORMANCE,
+            "moduleKey": this.vari[0].NC_ABBR,
+            "logButton": ""
+        } ];
 
-    //     this.dataSource = this.dataSource.map(item => {
-    //         item.loggingLevel = this.getCachedModuleLogLevelValue(item.moduleKey);
-    //         return item;
-    //     });
-    //     this.serverLogGridConfig = this.getGridConfig(this);
-    // }
+        this.dataSource = this.dataSource.map(item => {
+            item.loggingLevel = this.getCachedModuleLogLevelValue(item.moduleKey);
+            return item;
+        });
+    }
 
     getGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.bindingOptions = {};
         gridConfig.columns = this.serverLogMaintenanceService.getLogGridColumns(this.vari[0], this);
+
+        gridConfig.bindingOptions = {};
         gridConfig.dataSource = this.dataSource;
 
         gridConfig.height = 500;
@@ -88,9 +77,10 @@ class ServerLogMaintenanceController extends ComponentController {
             "mode": 'multiple'
         };
 
-        // gridConfig['bindingOptions'] = {
-        //     "dataSource":            'vm.results'
-        // };
+        gridConfig.editing = {
+            "mode":          'cell',
+            "allowUpdating": true,
+        };
 
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = ( columns, refreshColumnOnly ) => {
@@ -128,6 +118,40 @@ class ServerLogMaintenanceController extends ComponentController {
                 };
             }
         };
+
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+            // self.currentRecordIndex = self.standardToolNumListGridData.indexOf(e.selectedRowsData[0]);
+            // self.stnCurrentSelectedRecord = self.standardToolNumListGridData[self.standardToolNumListGridData.indexOf(e.selectedRowsData[0])];
+        };
+
+        gridConfig.onRowClick = (e) => {
+            $log.info('onRowClick', e);
+            // if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+            //     if (self.relationDataEdited == false) {
+            //         self.stnCurrentSelectedRecord = e.data;
+            //         this.currentRecordIndex = this.standardToolNumListGridData.indexOf(e.data);
+            //     }
+            //     let dataGrid = getGridInstance(self.gridStandardListContainer);
+            //     dataGrid.selectRows(self.stnCurrentSelectedRecord, false);
+            //     if ((self.stnCurrentSelectedRecord.businessUnit != self.userData.businessUnit)) {
+            //         self.disableDeleteButton = true;
+            //     } else {
+            //         self.disableDeleteButton = false;
+            //     }
+            // }
+        };
+
+        gridConfig.onCellClick = (e) => {
+            $log.info('onCellClick', e);
+
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' ) {
+                let dataGrid = getGridInstance(this.serverLogGridContainer);
+                if (e.column.dataField == 'logButton') {
+                    dataGrid.selectRows(e.data);
+                }
+            }
+        };
         return gridConfig;
     }
 
@@ -150,6 +174,8 @@ class ServerLogMaintenanceController extends ComponentController {
     }
 
     getServerLogs(moduleName, loggingLevel) {
+        let dataGrid = getGridInstance(this.serverLogGridContainer);
+        $log.info('getServerLogs ', dataGrid);
         let params = {
             "module":       moduleName,
             "loggingLevel": loggingLevel,
@@ -170,6 +196,19 @@ class ServerLogMaintenanceController extends ComponentController {
 
     viewLogModalHide() {
         angular.element('#viewLogModal').modal('hide');
+    }
+
+    getEditorConfig() {
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 500;
+        editorConfig.toolbar = {};
+        editorConfig.readOnly = true;
+        editorConfig.bindingOptions = {
+            "value":    'vm.logResponse.messageText',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 
     cleanup(eventType, event) {
