@@ -1,4 +1,4 @@
-// LINT_TAG FA7095BF38D5A4C114F2B8AED8780D450C8383FE3A02DE3E7816BD81AB41D9A2
+// LINT_TAG F53C0E4C19B9501D5183A61F12725F60FC43AFF7536D8A11865671C9F2C0D7F3
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -256,6 +256,7 @@ import org.apache.maven.shared.utils.StringUtils;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.springframework.beans.BeansException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -3282,7 +3283,7 @@ public class InspectionService {
     }
 
 
-    public SaveInspectionRowRequestDTO saveInspectionRow ( SaveInspectionRowRequestDTO req, boolean isFromInterface ) throws IllegalAccessException, InvocationTargetException, Exception {
+    public SaveInspectionRowRequestDTO saveInspectionRow ( SaveInspectionRowRequestDTO req, boolean isFromInterface ) throws IllegalAccessException, InvocationTargetException, Exception, BeansException {
         if ( isNull(req ) ) {
             throw new IllegalArgumentException( DebugUtility.objToString(req, SaveInspectionRowRequestDTO.class ) );
         }
