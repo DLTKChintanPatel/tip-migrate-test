@@ -1,4 +1,4 @@
-// LINT_TAG BDDCE3438DF4EFCA2C064ECDAFC3E642BFD427AF445AE0F94569F88B91181F3A
+// LINT_TAG C70CC895986A8AC6AD33FF770B662224798C360E2DEFF0431CAF324545965935
 'use strict';
 
 import TmReportsController from "../tmReports.controller";
@@ -14,7 +14,10 @@ class TmSkillLevelByPersonnelController extends TmReportsController {
         this.scope = $scope;
         this.domain = tmreportsdomain;
         this.record = {};
-        this.getTmPwadmin();
+        this.timeout = $timeout;
+        this.getTmPwadmin().then(() => {
+            this.initRecord();
+        });
         let self = this;
         $scope.$on('tip:logout', () => {
             self.removeOrAddListeners(false);
@@ -28,6 +31,14 @@ class TmSkillLevelByPersonnelController extends TmReportsController {
                 self.springlogout();
             }
         });
+    }
+
+    initRecord() {
+        if (this.domain.tmPwadmin.personnelAccess == 0) {
+            this.record.loginId = this.userData.loginId;
+        } else if (this.domain.tmPwadmin.personnelAccess == 1) {
+            this.record.departmentNumber = this.userData.deptResp;
+        }
     }
 
     openLoginIdFindForm() {

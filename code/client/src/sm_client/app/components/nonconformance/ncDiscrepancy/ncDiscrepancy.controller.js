@@ -1,4 +1,4 @@
-// LINT_TAG 48E84E0FDDD869DE864FDD66C84BF7AC5005A0E67EECDD02833392B1309D92ED
+// LINT_TAG D54DD5BB206A5F38715CEB7BF747FFFB45E14B1BEC0F4F0C4E78F86526F3757F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5093,7 +5093,7 @@ class ncDiscrepancyController extends NonconformanceController {
         if (this.ncRecord && this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F') {
             return true;
         }
-        let states = [ "NEW", "SPR", "WCA", "WPD" ];
+        let states = [ "NEW", "SPR", "WPD" ];
         if (this.ncRecord && states.includes(this.ncRecord.ncStatus)) {
             return true;
         }

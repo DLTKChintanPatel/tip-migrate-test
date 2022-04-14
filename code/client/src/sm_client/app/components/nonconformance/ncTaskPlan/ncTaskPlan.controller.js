@@ -1,4 +1,4 @@
-// LINT_TAG 9103C98DC3552012B75EA812129BD7FEA0985A273554327FD01EF83F865F0634
+// LINT_TAG 686BDA9F1FB1C530D0084DA8F3252269E9BE6270E38F4AD9BCB65A9EBECBA081
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -291,7 +291,7 @@ class NcTaskPlanController extends NonconformanceController {
                             template += `<div class="col-sm-4"><i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                                 style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex})">`;
                             template += `</i></div>`;
-                            // template += `<div class="col-sm-4"><i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            // template += `<div class="col-sm-4"><i class="fa fa-ellipsis-v pull-right form-control-feedback"
                             //     style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openLoginIdFindForm(${options.rowIndex})">`;
                             // template += `</i></div>`;
                             cellElement.append(self1.$compile(template)(self1.ncscope));
@@ -718,7 +718,7 @@ class NcTaskPlanController extends NonconformanceController {
     setScreenViewOnly(canEditThisStatus) {
         setTimeout(() => {
             this.recordIsViewOnly = true;
-            this.addDeleteDisable = true; 
+            this.addDeleteDisable = true;
             this.gridCanEdit = false;
             this.instructionReadOnly = true;
             this.resultReadOnly = true;

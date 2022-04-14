@@ -5,8 +5,8 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].APPLY_COURSE_TEMPLATE}}">{{vm.vari[0].APPLY_COURSE_TEMPLATE}}</legend>
                 <div class="col-md-4 col-sm-10 has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COURSE_ID}}" >{{vm.vari[0].COURSE_ID}}</label>
-                    <input type="text" maxlength="20" class="form-control" ng-model="vm.record.courseId" ng-change="vm.valChanged()" ng-blur="vm.onCourseIdChange()" ng-disabled ="vm.isScreenReadOnly() || vm.disableCourseId" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].COURSE_ID, 'Course_ID', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:0')">
-                    <span ng-click="!vm.isScreenReadOnly() && !vm.disableCourseId && vm.openCourseTemplateFindFormModal()" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
+                    <input type="text" maxlength="20" class="form-control" ng-model="vm.record.courseId" ng-change="vm.valChanged()" ng-blur="vm.onCourseIdChange()" ng-disabled ="vm.isTmClassReadOnly() || vm.disableCourseId" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].COURSE_ID, 'Course_ID', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:0')">
+                    <span ng-click="!vm.isTmClassReadOnly() && !vm.disableCourseId && vm.openCourseTemplateFindFormModal()" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
                 </div>
@@ -14,7 +14,7 @@
                     <input type="text" maxlength="20" style="margin-top: 19px;" class="form-control" ng-model="vm.record.courseDesc" readonly name="none" autocomplete="off">
                 </div>
                 <div class="col-md-2">
-                    <button class="btn btn-primary form-control" style="margin-top: 19px;" ng-click="vm.clearData()" ng-disabled="vm.isScreenReadOnly() || (vm.domain.newRecord == false && vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit) || !vm.record.courseId || (vm.record.courseId && vm.record.courseId == null)">{{vm.vari[0].CLEAR}}</button>
+                    <button class="btn btn-primary form-control" style="margin-top: 19px;" ng-click="vm.clearData()" ng-disabled="vm.isTmClassReadOnly() || (vm.domain.newRecord == false && vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit) || !vm.record.courseId || (vm.record.courseId && vm.record.courseId == null)">{{vm.vari[0].CLEAR}}</button>
                 </div>
             </fieldset>
         </div>
@@ -43,8 +43,8 @@
             <fieldset class="scheduler-border">
                 <div class="col-md-4 col-sm-10 has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SKILL_LEVEL}}" >{{vm.vari[0].SKILL_LEVEL}}</label>
-                    <input type="text" maxlength="10" class="form-control" ng-model="vm.record.skillLevel" ng-change="vm.valChanged()" ng-blur="vm.getSkillLevel()" capitalize="true" ng-disabled ="vm.isScreenReadOnly()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SKILL_LEVEL, 'Skill_Level', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:1')">
-                    <span ng-click="!vm.isScreenReadOnly() && vm.openSkillLevelFindFormModal()" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
+                    <input type="text" maxlength="10" class="form-control" ng-model="vm.record.skillLevel" ng-change="vm.valChanged()" ng-blur="vm.getSkillLevel()" capitalize="true" ng-disabled ="vm.isTmClassReadOnly()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SKILL_LEVEL, 'Skill_Level', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:1')">
+                    <span ng-click="!vm.isTmClassReadOnly() && vm.openSkillLevelFindFormModal()" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
                 </div>
@@ -63,13 +63,13 @@
                         <div class="col-md-4 col-sm-10">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DURATION_ONLY}}" >{{vm.vari[0].DURATION_ONLY}}</label>
                             <input type="text" validate-number oninput="makeValidFloatingPointData(this,3,2)" max="999" min="0" class="form-control" ng-model="vm.record.courseDuration"
-                                ng-change="vm.valChanged()" ng-disabled ="vm.isScreenReadOnly()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DURATION_ONLY, 'Duration', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:2')">
+                                ng-change="vm.valChanged()" ng-disabled ="vm.isTmClassReadOnly()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DURATION_ONLY, 'Duration', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:2')">
                         </div>
                         <div class="col-md-8 col-sm-12">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TRAINING_METHOD}}" >{{vm.vari[0].TRAINING_METHOD}}</label>
                             <select class="form-control" ng-class="{'required-field': vm.domain.tmSetup.trainingMethodValidate == 'V'}" ng-model="vm.record.trainingMethod" 
                                 ng-change="vm.valChanged()"  
-                                ng-options="x for x in vm.domain.trainingMethodList" ng-disabled ="vm.isScreenReadOnly()  || vm.domain.tmSetup.trainingMethodValidate == 'D'" ng-focus="vm.helpModalListener(vm.vari[0].TRAINING_METHOD, 'Training_Method', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:3')">
+                                ng-options="x for x in vm.domain.trainingMethodList" ng-disabled ="vm.isTmClassReadOnly()  || vm.domain.tmSetup.trainingMethodValidate == 'D'" ng-focus="vm.helpModalListener(vm.vari[0].TRAINING_METHOD, 'Training_Method', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:3')">
                                 <option value=""></option>
                             </select>
                         </div>
@@ -82,7 +82,7 @@
                             <select class="form-control" 
                                 ng-model="vm.record.courseDurationType" 
                                 ng-change="vm.valChanged()"
-                                ng-options="x for x in vm.durationTypeList" ng-disabled ="vm.isScreenReadOnly()" ng-focus="vm.helpModalListener(vm.vari[0].DURATION_TYPE, 'Duration_Type', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:4')">
+                                ng-options="x for x in vm.durationTypeList" ng-disabled ="vm.isTmClassReadOnly()" ng-focus="vm.helpModalListener(vm.vari[0].DURATION_TYPE, 'Duration_Type', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:4')">
                                 <option value=""></option>
                             </select>
                         </div>
@@ -90,7 +90,7 @@
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ROOM_SETUP}}" >{{vm.vari[0].ROOM_SETUP}}</label>
                             <select class="form-control" ng-model="vm.record.roomSetup" 
                                 ng-change="vm.valChanged()"
-                                ng-options="x for x in vm.domain.roomSetupList" ng-class="{'required-field': vm.domain.tmSetup.roomSetupValidate == 'V'}" ng-disabled ="vm.isScreenReadOnly() || vm.domain.tmSetup.roomSetupValidate == 'D'" ng-focus="vm.helpModalListener(vm.vari[0].ROOM_SETUP, 'Room_Setup', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:5')">
+                                ng-options="x for x in vm.domain.roomSetupList" ng-class="{'required-field': vm.domain.tmSetup.roomSetupValidate == 'V'}" ng-disabled ="vm.isTmClassReadOnly() || vm.domain.tmSetup.roomSetupValidate == 'D'" ng-focus="vm.helpModalListener(vm.vari[0].ROOM_SETUP, 'Room_Setup', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:5')">
                                 <option value=""></option>
                             </select>
                         </div>
@@ -99,17 +99,17 @@
                         <div class="col-md-8 col-sm-10">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TRAINING_LOCATION}}" >{{vm.vari[0].TRAINING_LOCATION}}</label>
                             <input type="text" maxlength="40" class="form-control" ng-model="vm.record.trainingLocation"
-                                ng-change="vm.valChanged()" ng-disabled ="vm.isScreenReadOnly()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].TRAINING_LOCATION, 'Training_Location', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:6')">
+                                ng-change="vm.valChanged()" ng-disabled ="vm.isTmClassReadOnly()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].TRAINING_LOCATION, 'Training_Location', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:6')">
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-6 col-sm-8 has-feedback">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INSTRUCTOR_ID}}" >{{vm.vari[0].INSTRUCTOR_ID}}</label>
                             <input type="text" maxlength="50" class="form-control" ng-model="vm.record.instructorId"
-                                ng-change="vm.valChanged()" capitalize="true" ng-disabled ="vm.isScreenReadOnly() || !vm.canEditInstructor()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].INSTRUCTOR_ID, 'Instructor', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:7')">
+                                ng-change="vm.valChanged()" capitalize="true" ng-disabled ="vm.isTmClassReadOnly() || !vm.canEditInstructor()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].INSTRUCTOR_ID, 'Instructor', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:7')">
                                 <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 76px)" ng-click="vm.drilldownInstructorId()">
                                     <i class="glyphicon glyphicon-info-sign"></i></span>
-                            <span ng-click="!vm.isScreenReadOnly() && vm.openPersonnelIdFindFormModal()" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
+                            <span ng-click="!vm.isTmClassReadOnly() && vm.openPersonnelIdFindFormModal()" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
                         </div>
@@ -117,33 +117,33 @@
                     <div class="row">
                         <div class="col-md-5 col-sm-12">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PLANNED_START_DATE}}" >{{vm.vari[0].PLANNED_START_DATE}}</label>
-                            <input type="date" class="form-control" ng-model="vm.record.plannedStartDate" ng-change="vm.valChanged()" ng-disabled ="vm.isScreenReadOnly()" ng-focus="vm.helpModalListener(vm.vari[0].PLANNED_START_DATE, 'Planned_Start_Date', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:8')">
+                            <input type="date" class="form-control" ng-model="vm.record.plannedStartDate" ng-change="vm.valChanged()" ng-disabled ="vm.isTmClassReadOnly()" ng-focus="vm.helpModalListener(vm.vari[0].PLANNED_START_DATE, 'Planned_Start_Date', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:8')">
                         </div>
                         <div class="col-md-5 col-sm-12">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].START_TIME}}" >{{vm.vari[0].START_TIME}}</label>
                             <input type="text" maxlength="10" class="form-control" ng-model="vm.record.startTime"
-                                ng-change="vm.valChanged()" ng-disabled ="vm.isScreenReadOnly()" ng-disabled ="vm.isScreenReadOnly()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].START_TIME, 'Start_Time', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:9')">
+                                ng-change="vm.valChanged()" ng-disabled ="vm.isTmClassReadOnly()" ng-disabled ="vm.isTmClassReadOnly()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].START_TIME, 'Start_Time', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:9')">
                         </div>
                         <div class="col-md-2 col-sm-12">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MIN_ATTENDEES}}" >{{vm.vari[0].MIN_ATTENDEES}}</label>
                             <input type="text" validate-number max="99999" min="0" onkeypress="if(this.value.length == 5) return false;" class="form-control" ng-model="vm.record.minAttendees"
-                                ng-change="vm.valChanged()" ng-disabled ="vm.isScreenReadOnly()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].MIN_ATTENDEES, 'Min_Attendees', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:10')"> 
+                                ng-change="vm.valChanged()" ng-disabled ="vm.isTmClassReadOnly()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].MIN_ATTENDEES, 'Min_Attendees', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:10')"> 
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-5 col-sm-12">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PLANNED_END_DATE}}" >{{vm.vari[0].PLANNED_END_DATE}}</label>
-                            <input type="date" class="form-control" ng-model="vm.record.plannedEndDate" ng-change="vm.valChanged()" ng-disabled ="vm.isScreenReadOnly()" ng-focus="vm.helpModalListener(vm.vari[0].PLANNED_END_DATE, 'Planned_End_Date', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:11')">
+                            <input type="date" class="form-control" ng-model="vm.record.plannedEndDate" ng-change="vm.valChanged()" ng-disabled ="vm.isTmClassReadOnly()" ng-focus="vm.helpModalListener(vm.vari[0].PLANNED_END_DATE, 'Planned_End_Date', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:11')">
                         </div>
                         <div class="col-md-5 col-sm-12">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].END_TIME}}" >{{vm.vari[0].END_TIME}}</label>
                             <input type="text" maxlength="10" class="form-control" ng-model="vm.record.endTime"
-                                ng-change="vm.valChanged()" ng-disabled ="vm.isScreenReadOnly()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].END_TIME, 'End_Time', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:12')">
+                                ng-change="vm.valChanged()" ng-disabled ="vm.isTmClassReadOnly()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].END_TIME, 'End_Time', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:12')">
                         </div>
                         <div class="col-md-2 col-sm-12">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MAX_ATTENDEES}}" >{{vm.vari[0].MAX_ATTENDEES}}</label>
                             <input type="text" validate-number max="99999" min="0" onkeypress="if(this.value.length == 5) return false;" class="form-control" ng-model="vm.record.maxAttendees"
-                                ng-change="vm.valChanged()" ng-disabled ="vm.isScreenReadOnly()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].MAX_ATTENDEES, 'Max_Attendees', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:13')">
+                                ng-change="vm.valChanged()" ng-disabled ="vm.isTmClassReadOnly()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].MAX_ATTENDEES, 'Max_Attendees', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:13')">
                         </div>
                     </div>
 
@@ -156,7 +156,7 @@
                                 <label >{{vm.vari[0].TESTING_REQUIRED}}</label>
                                 <!-- <div id="testingReqChkBox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}"
                                     ng-model="vm.record.testingReq"></div> -->
-                                    <input type="checkbox" ng-model="vm.record.testingReq" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valChanged()" ng-disabled ="vm.isScreenReadOnly()" ng-focus="vm.helpModalListener(vm.vari[0].TESTING_REQUIRED, 'Testing_Required', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:14')">
+                                    <input type="checkbox" ng-model="vm.record.testingReq" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valChanged()" ng-disabled ="vm.isTmClassReadOnly()" ng-focus="vm.helpModalListener(vm.vari[0].TESTING_REQUIRED, 'Testing_Required', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:14')">
                             </div>
                         </div>
                         <div class="row">
@@ -164,7 +164,7 @@
                                 <label >{{vm.vari[0].CERTIFICATE_REQUIRED}}</label>
                                 <!-- <div id="certificateReqChkBox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}"
                                     ng-model="vm.record.certificateReq"></div> -->
-                                    <input type="checkbox" ng-model="vm.record.certificateReq" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valChanged()" ng-disabled ="vm.isScreenReadOnly()" ng-focus="vm.helpModalListener(vm.vari[0].CERTIFICATE_REQUIRED, 'Certificate_Required', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:15')">
+                                    <input type="checkbox" ng-model="vm.record.certificateReq" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valChanged()" ng-disabled ="vm.isTmClassReadOnly()" ng-focus="vm.helpModalListener(vm.vari[0].CERTIFICATE_REQUIRED, 'Certificate_Required', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:15')">
                             </div>
                         </div>
                         <div class="row">
@@ -172,14 +172,14 @@
                                 <label >{{vm.vari[0].GRADE_REQUIRED}}</label>
                                 <!-- <div id="gradeReqChkBox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}"
                                     ng-model="vm.record.gradeReq"></div> -->
-                                <input type="checkbox" ng-model="vm.record.gradeReq" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valChanged()" ng-disabled ="vm.isScreenReadOnly()" ng-focus="vm.helpModalListener(vm.vari[0].GRADE_REQUIRED, 'Grade_Required', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:16')">
+                                <input type="checkbox" ng-model="vm.record.gradeReq" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valChanged()" ng-disabled ="vm.isTmClassReadOnly()" ng-focus="vm.helpModalListener(vm.vari[0].GRADE_REQUIRED, 'Grade_Required', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:16')">
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-3 col-sm-6">
                                 <div class="equal-margin">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].GRADE_PARAMETERS}}" >{{vm.vari[0].GRADE_PARAMETERS}}</label>
-                                    <input type="text" maxlength="10" class="form-control" ng-model="vm.record.gradeParams" ng-change="vm.valChanged()" ng-disabled ="vm.isScreenReadOnly()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].GRADE_PARAMETERS, 'Grade_Parameters', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:17')">
+                                    <input type="text" maxlength="10" class="form-control" ng-model="vm.record.gradeParams" ng-change="vm.valChanged()" ng-disabled ="vm.isTmClassReadOnly()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].GRADE_PARAMETERS, 'Grade_Parameters', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:17')">
                                 </div>
                             </div>
                         </div>
@@ -190,7 +190,7 @@
                                 <label >{{vm.vari[0].REFRESHER_COURSE_ONLY}}</label>
                                 <!-- <div id="refresherCourseOnlyChkBox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}"
                                     ng-model="vm.record.refresherCourseOnly"></div> -->
-                                <input type="checkbox" ng-model="vm.record.refresherCourseOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valChanged()" ng-disabled ="vm.isScreenReadOnly()" ng-focus="vm.helpModalListener(vm.vari[0].REFRESHER_COURSE_ONLY, 'Refresher_Course_Only', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:18')">
+                                <input type="checkbox" ng-model="vm.record.refresherCourseOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valChanged()" ng-disabled ="vm.isTmClassReadOnly()" ng-focus="vm.helpModalListener(vm.vari[0].REFRESHER_COURSE_ONLY, 'Refresher_Course_Only', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:18')">
                             </div>
                         </div>
                     </fieldset>
@@ -210,7 +210,7 @@
                             <div class="col-md-10 col-sm-10">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUDGET}}" >{{vm.vari[0].BUDGET}}</label>
                                 <input type="text" validate-number  class="form-control" ng-model="vm.record.courseBudget"
-                                    ng-change="vm.valChanged()" ng-disabled ="vm.isScreenReadOnly()" ng-focus="vm.helpModalListener(vm.vari[0].BUDGET, 'Class_Budget_Costs_GB', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:19')">
+                                    ng-change="vm.valChanged()" ng-disabled ="vm.isTmClassReadOnly()" ng-focus="vm.helpModalListener(vm.vari[0].BUDGET, 'Class_Budget_Costs_GB', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:19')">
                             </div>
                         </div>
                         <div class="row">
@@ -218,14 +218,14 @@
                                 <label >{{vm.vari[0].BUDGET_APPROVED}}</label>
                                 <!-- <div id="budgetApprovedChkBox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}"
                                     ng-model="vm.record.budgetApproved"></div> -->
-                                <input type="checkbox" ng-model="vm.record.budgetApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valChanged()" ng-disabled ="vm.isScreenReadOnly()" ng-focus="vm.helpModalListener(vm.vari[0].BUDGET_APPROVED, 'Class_Budget_Costs_GB', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:20')">
+                                <input type="checkbox" ng-model="vm.record.budgetApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valChanged()" ng-disabled ="vm.isTmClassReadOnly()" ng-focus="vm.helpModalListener(vm.vari[0].BUDGET_APPROVED, 'Class_Budget_Costs_GB', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:20')">
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-10 col-sm-10">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ACTUAL_COST}}" >{{vm.vari[0].ACTUAL_COST}}</label>
                                 <input type="text" validate-number  class="form-control" ng-model="vm.record.actualCost"
-                                    ng-change="vm.valChanged()" ng-disabled ="vm.isScreenReadOnly()" ng-focus="vm.helpModalListener(vm.vari[0].ACTUAL_COST, 'Class_Budget_Costs_GB', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:21')">
+                                    ng-change="vm.valChanged()" ng-disabled ="vm.isTmClassReadOnly()" ng-focus="vm.helpModalListener(vm.vari[0].ACTUAL_COST, 'Class_Budget_Costs_GB', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:21')">
                             </div>
                         </div>
                     </fieldset>
@@ -238,7 +238,7 @@
                                 <label >{{vm.vari[0].SURVEY_REQUIRED}}</label>
                                 <!-- <div id="surveyReqChkBox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}"
                                     ng-model="vm.record.surveyReq"></div> -->
-                                <input type="checkbox" ng-model="vm.record.surveyReq" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valChanged()" ng-disabled ="vm.isScreenReadOnly()" ng-focus="vm.helpModalListener(vm.vari[0].SURVEY_REQUIRED, 'Survey_Required', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:22')">
+                                <input type="checkbox" ng-model="vm.record.surveyReq" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valChanged()" ng-disabled ="vm.isTmClassReadOnly()" ng-focus="vm.helpModalListener(vm.vari[0].SURVEY_REQUIRED, 'Survey_Required', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:22')">
                             </div>
                         </div>
                         <div class="row">
@@ -246,7 +246,7 @@
                                 <label >{{vm.vari[0].FOLLOW_UP_SURVEY_REQ }}</label>
                                 <!-- <div id="followupSurveyReqChkBox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}"
                                     ng-model="vm.record.followupSurveyReq"></div> -->
-                                <input type="checkbox" ng-model="vm.record.followupSurveyReq" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valChanged()" ng-disabled="vm.record.surveyReq != 'T' || vm.isScreenReadOnly()" ng-focus="vm.helpModalListener(vm.vari[0].FOLLOW_UP_SURVEY_REQ, 'Follow_Up_Survey_Req', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:23')">
+                                <input type="checkbox" ng-model="vm.record.followupSurveyReq" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valChanged()" ng-disabled="vm.record.surveyReq != 'T' || vm.isTmClassReadOnly()" ng-focus="vm.helpModalListener(vm.vari[0].FOLLOW_UP_SURVEY_REQ, 'Follow_Up_Survey_Req', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:23')">
                             </div>
                         </div>
                         <div class="row">
@@ -258,7 +258,7 @@
                                     ng-class="{'required-field': vm.domain.tmSetup.surveyFreqValidate == 'V'}"
                                     ng-change="vm.valChanged()"
                                     ng-options="x for x in vm.domain.followUpFrequencyList"
-                                    ng-disabled="vm.record.surveyReq != 'T' || vm.record.followupSurveyReq != 'T' || vm.isScreenReadOnly() || vm.domain.tmSetup.surveyFreqValidate == 'D'" ng-focus="vm.helpModalListener(vm.vari[0].FOLLOWUP_FREQUENCY, 'Follow_Up_Frequency', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:24')">
+                                    ng-disabled="vm.record.surveyReq != 'T' || vm.record.followupSurveyReq != 'T' || vm.isTmClassReadOnly() || vm.domain.tmSetup.surveyFreqValidate == 'D'" ng-focus="vm.helpModalListener(vm.vari[0].FOLLOWUP_FREQUENCY, 'Follow_Up_Frequency', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:24')">
                                     <option value="" ></option>
                                 </select>
                             </div>
@@ -291,7 +291,7 @@
                 <div class="row">
                     <div class="col-md-3 col-sm-4">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_COMPLETED}}" >{{vm.vari[0].DATE_COMPLETED}}</label>
-                        <input type="date" class="form-control" ng-model="vm.record.dateCompleted" ng-change="vm.valChanged()" ng-disabled ="vm.isScreenReadOnly()" ng-focus="vm.helpModalListener(vm.vari[0].DATE_COMPLETED, 'Date_Completed', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:28')">
+                        <input type="date" class="form-control" ng-model="vm.record.dateCompleted" ng-change="vm.valChanged()" ng-disabled ="vm.isTmClassReadOnly()" ng-focus="vm.helpModalListener(vm.vari[0].DATE_COMPLETED, 'Date_Completed', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:28')">
                     </div>
                     <div class="pull-left" style="margin-top: 19px;">
                         <label>{{vm.vari[0].UPDATE_PERSONNEL_TO_SKILL_REL}}</label>
