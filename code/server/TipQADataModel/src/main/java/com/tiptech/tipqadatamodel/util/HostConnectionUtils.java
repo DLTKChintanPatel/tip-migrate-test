@@ -69,7 +69,7 @@ public final class HostConnectionUtils {
             try {
                 logger.log(Level.DEBUG, "The INTERFACE PROFILE IS :"+ interfaceProfile);
                 if (!isNullorEmpty(interfaceProfile.getDbConnUrl()) && !isNullorEmpty(interfaceProfile.getSchemaName()) && !isNullorEmpty(interfaceProfile.getSchemaPassword())) {
-                    if(!interfaceProfile.getDbConnUrl().toLowerCase().contains("ddhybrid") &&
+                    if( /**!interfaceProfile.getDbConnUrl().toLowerCase().contains("ddhybrid") && */
                             (!AgentUtil.isAgentUsingRestService(interfaceProfile.getMrpType(), interfaceProfile.getMrpVersion()))) {
                         SessionFactory sessionFactoryHost = getSessionFactoryForConfiguration(interfaceProfile.getInterfaceDbType(),
                                 interfaceProfile.getDbConnUrl(), interfaceProfile.getSchemaName(), interfaceProfile.getSchemaPassword());
@@ -159,13 +159,13 @@ public final class HostConnectionUtils {
         if (sessionFactories.containsKey(sessionFactoryKey)) {
             response = sessionFactories.get(sessionFactoryKey);
         }
-        if(EnumTypes.MRP_TYPE.DELTEK.equals(agentInfo.getMrpType()) && "V8.0".equals(agentInfo.getMrpVersion())) {
+        /*if(EnumTypes.MRP_TYPE.DELTEK.equals(agentInfo.getMrpType()) && "V8.0".equals(agentInfo.getMrpVersion())) {
             InterfaceProfileToBuDTO interfaceProfile = getHostInterfaceProfile(agentInfo);
             if(interfaceProfile.getDbConnUrl().toLowerCase().contains("ddhybrid")) {
                 response = getSessionFactoryForConfiguration(interfaceProfile.getInterfaceDbType(),
                         interfaceProfile.getDbConnUrl(), interfaceProfile.getSchemaName(), interfaceProfile.getSchemaPassword());
             }
-        }
+        }*/
         
         return response;
     }
