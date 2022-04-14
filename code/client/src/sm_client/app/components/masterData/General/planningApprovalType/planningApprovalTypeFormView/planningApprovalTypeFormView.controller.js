@@ -1,4 +1,4 @@
-// LINT_TAG A5E1C432EC9CCD761F9B7318974606B4E4AFF451B739E67E357626B8CECB5A33
+// LINT_TAG DAF8553A1AAF09C56898A33A59CF555C95E9E8978870C23365F2B954B238259B
 'use strict';
 import $log from 'hlog';
 import PlanningApprovalTypeController from './../planningApprovalType.controller';
@@ -657,6 +657,15 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
                     }
                 });
         }
+    }
+
+    isReadOnlyAppr(record) {
+        if (this.gridData && this.gridData.length == 0 ) {
+            return false;
+        } else if (record && record.businessUnit != this.userData.businessUnit) {
+            return true;
+        }
+        return false;
     }
 
     validateApprovalEditedRecord() {
