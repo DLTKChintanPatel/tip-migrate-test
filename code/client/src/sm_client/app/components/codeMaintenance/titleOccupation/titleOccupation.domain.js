@@ -1,4 +1,4 @@
-// LINT_TAG 4F4AA3DE3D978B4BF98681B802598FDC7A61C8DBE620CDFF5198AC5A298E75E4
+// LINT_TAG 102FAB55B495062484ADB1F2ADFFB89E9AA57596F49A906D2612CB808B8B553E
 import $log from 'hlog';
 
 const OC = new WeakMap();
@@ -25,6 +25,8 @@ class TitleOccupationDomain {
         this.isCreatingNewTitleOccupation = false;
         this.snSetupObj = {};
         this.gridSettings = {};
+        this.active = true;
+        this.isActive = true;
     }
 
     clearDomain() {

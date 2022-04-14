@@ -9,13 +9,13 @@
             <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
             <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
             <button class="btn" title="End" ng-disabled="!vm.allowNext()"  ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-            <button class="btn" title="New" ng-disabled="vm.domain.createNewDisable || vm.readOnly " ng-click="vm.createNewTitleOccupation()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-            <button class="btn" title="Delete" ng-disabled="vm.domain.deleteDisable || vm.readOnly || !vm.domain.currentSelectedTitleOccupationRecord || vm.domain.currentSelectedTitleOccupationRecord.rstatus == 'I'||  vm.domain.currentSelectedTitleOccupationRecord.businessUnit != vm.userData.businessUnit" ng-click="vm.deleteData()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-            <button class="btn" title="Save" ng-disabled="vm.domain.saveDataDisable || vm.readOnly || !vm.domain.currentSelectedTitleOccupationRecord" ng-click="vm.saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-            <button class="btn" title="Cancel" ng-disabled="vm.domain.saveDataDisable || vm.readOnly || !vm.domain.currentSelectedTitleOccupationRecord" ng-mousedown="vm.cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+            <button class="btn" title="New" ng-hide="!vm.domain.isActive" ng-disabled="vm.domain.createNewDisable || vm.readOnly " ng-click="vm.createNewTitleOccupation()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+            <button class="btn" title="Delete" ng-hide="!vm.domain.isActive" ng-disabled="vm.domain.deleteDisable || vm.readOnly || !vm.domain.currentSelectedTitleOccupationRecord || vm.domain.currentSelectedTitleOccupationRecord.rstatus == 'I'||  vm.domain.currentSelectedTitleOccupationRecord.businessUnit != vm.userData.businessUnit" ng-click="vm.deleteData()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+            <button class="btn" title="Save" ng-hide="!vm.domain.isActive" ng-disabled="vm.domain.saveDataDisable || vm.readOnly || !vm.domain.currentSelectedTitleOccupationRecord" ng-click="vm.saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+            <button class="btn" title="Cancel" ng-hide="!vm.domain.isActive" ng-disabled="vm.domain.saveDataDisable || vm.readOnly || !vm.domain.currentSelectedTitleOccupationRecord" ng-mousedown="vm.cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
             <button
                 class="btn btn-md btn-primary"
-                ng-hide="vm.domain.currentSelectedTitleOccupationRecord.rstatus != 'I'"
+                ng-hide="vm.domain.isActive"
                 ng-disabled="vm.domain.reactivateDisable || !vm.domain.currentSelectedTitleOccupationRecord  || vm.readOnly ||  vm.domain.currentSelectedTitleOccupationRecord.businessUnit != vm.userData.businessUnit"
                 ng-click="vm.reactivateTitleOccupation()">{{vm.vari[0].REACTIVATE}}
             </button>

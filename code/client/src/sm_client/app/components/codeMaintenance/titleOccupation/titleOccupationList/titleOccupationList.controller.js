@@ -1,4 +1,4 @@
-// LINT_TAG 8F03764101EB7C3947DA54DE70DD3A177D5D9880D809F8C73716ACEDEB4AE1FE
+// LINT_TAG EF71807140F7DFD96D8032822E9B84744CC5839275C98D8DE3BE83DDA2780832
 'use strict';
 import $log from 'hlog';
 import TitleOccupationController from '../titleOccupation.controller';
@@ -22,6 +22,7 @@ class TitleOccupationListController extends TitleOccupationController {
         this.titleOccupationListGenericName = this.enums.TITLE_OCCUPATION_GRID_GENERIC_NAME;
         this.loadData();
         this.domain.isCreatingNewTitleOccupation = false;
+        this.domain.isActive = this.domain.active;
         let self = this;
 
         $scope.$on( 'tip:logout', () => {

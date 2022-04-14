@@ -1,4 +1,4 @@
-// LINT_TAG 93B633D9D29C9E1D0D85110C92E6D908C67405F0D27A3E0AC96D4B37A232BE86
+// LINT_TAG EEDDEF7EBFA2C3F750A2CB5627278A84B4D6708B8B766FB3C1868E3F17B8D5FF
 'use strict';
 import $log from 'hlog';
 import TitleOccupationController from '../titleOccupation.controller';
@@ -20,6 +20,7 @@ class TitleOccupationQueryController extends TitleOccupationController {
         this.domain.auditTrailDisable = true;
         this.domain.isCreatingNewTitleOccupation = false;
         this.vari = this.dataService.returnLanguage();
+        this.titleOccupationQuery = {};
 
         let self = this;
 
@@ -44,12 +45,11 @@ class TitleOccupationQueryController extends TitleOccupationController {
         if (!this.$state.previousState.name.includes("app.codemaintenance.titleoccupation")) {
             this.domain.clearDomain();
         }
-        this.initializeVariables();
     }
 
     initializeVariables() {
+        this.domain.active = true;
         this.titleOccupationQuery = {
-            "activeRecords":  true,
             "includeChildBU": false
         };
     }
@@ -62,9 +62,9 @@ class TitleOccupationQueryController extends TitleOccupationController {
         let params = {
             "personnelTitle":     this.titleOccupationQuery.personnelTitle,
             "personnelTitleDesc": this.titleOccupationQuery.personnelTitleDesc,
-            "rStatus":            this.titleOccupationQuery.activeRecords == true
+            "rStatus":            this.domain.active == true
                 ? "A"
-                : (this.titleOccupationQuery.activeRecords == false ? "I" : this.titleOccupationQuery.activeRecords),
+                : (this.domain.active == false ? "I" : this.domain.active),
             "includeChildBU": this.titleOccupationQuery.includeChildBU
         };
 
@@ -80,7 +80,7 @@ class TitleOccupationQueryController extends TitleOccupationController {
                 }
                 this.domain.firstLoad = true;
                 this.domain.gridSettings = {};
-                if (this.domain.titleOccupationGridData.length == 1 && !this.titleOccupationQuery.activeRecords) {
+                if (this.domain.titleOccupationGridData.length == 1 && !this.domain.active) {
                     this.domain.currentSelectedTitleOccupationRecord = this.domain.titleOccupationGridData[0];
                     this.$state.go("app.codemaintenance.titleoccupation.titleoccupationdetails");
                 } else {
