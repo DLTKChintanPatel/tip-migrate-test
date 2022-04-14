@@ -1,4 +1,4 @@
-// LINT_TAG 2532E11DFC1F4297047C3DDB5538CD09E7A76DB998DE066FD50AFB8773F95E33
+// LINT_TAG 800CB7AC59D7C593AA6D6BC2D14EEED748C01E156388D85E1D5557D5DD552E66
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -612,7 +612,6 @@ class WorkInstructionController extends ComponentController {
                     this.domain.workInstructions.selectedWo = data.workOrder;
                     this.domain.workInstructions.workOrderList[this.domain.workInstructions.selectedWoIndex] = this.domain.workInstructions.selectedWo;
                     this.getWoStepRelation(this.domain.workInstructions.selectedWo);
-                    this.getWorkOrderSpecificInstructionList(this.domain.workInstructions.selectedWo);
                     this.setHeader();
                     this.domain.screenIsViewOnly = false;
                     if (this.$state.current.name.includes("workorderstepspecificinstructionsdata")) {
