@@ -1,4 +1,4 @@
-// LINT_TAG 7016013489F61CA149DD05DBB35A3053ECE5009A8EBC014FC6766D4E816378C7
+// LINT_TAG B002CC6E32E1544DF9F414EDCB032FFC23AC79EF5736551FCA41E5E0C5BA27EE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8261,8 +8261,7 @@ public class CommonCodeMaintService {
     public GPlanApprTypeApprGrpListResponseDTO getGPlanApprovalGroupList(GPlanApprTypeApprGrpListRequestDTO request){
         GPlanApprTypeApprGrpListResponseDTO response = new GPlanApprTypeApprGrpListResponseDTO();
        // List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        List<String> businessUnitList = new ArrayList<>();
-        businessUnitList.add(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         response.setGPlanApprTypeApprGrpList(approvalGroupDAO.getGPlanApprTypeApprGrpListByPlanningApprType(request.getPlanningApprovalType(), businessUnitList));
         return response;
     }
@@ -8314,7 +8313,7 @@ public class CommonCodeMaintService {
                 GPlanningApprovalType gPlanningApprovalType =
                         planningApprovalTypeDAO.getGPlanningApprovalType(
                                 item.getPlanningApprovalType(),
-                                request.getBusinessUnit());
+                                businessUnitList);
 
                  gPlanningApprovalType.setWhoModified(loginId);
                  gPlanningApprovalType.setDateModified(currentDate);
