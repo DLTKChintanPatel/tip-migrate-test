@@ -1,4 +1,4 @@
-// LINT_TAG DAF8553A1AAF09C56898A33A59CF555C95E9E8978870C23365F2B954B238259B
+// LINT_TAG A5E1C432EC9CCD761F9B7318974606B4E4AFF451B739E67E357626B8CECB5A33
 'use strict';
 import $log from 'hlog';
 import PlanningApprovalTypeController from './../planningApprovalType.controller';
@@ -632,7 +632,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
         if (this.record) {
             let params = {
                 "planningApprovalType": this.record.planningApprovalType,
-                "businessUnit":         this.record.businessUnit,
+                "businessUnit":         this.userData.businessUnit,
             };
 
             this.planningApprovalTypeFormViewService.getApprovalGroupRelationList(params)
