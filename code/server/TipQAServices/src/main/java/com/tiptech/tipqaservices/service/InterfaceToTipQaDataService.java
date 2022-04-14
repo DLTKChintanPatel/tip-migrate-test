@@ -3796,6 +3796,7 @@ public class InterfaceToTipQaDataService {
                 }
                 gWorkOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
                 gWorkOrderOperationSteps.setDateModifiedStep(now);
+                decideStepPlanNumberWhileAddingWoOpStep(gWorkOrderOperationSteps);
                 gWorkOrderOperationSteps.setWhoModifiedStep(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                 workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
             }
@@ -3825,8 +3826,22 @@ public class InterfaceToTipQaDataService {
                 gWorkOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
                 gWorkOrderOperationSteps.setDateModifiedStep(now);
                 gWorkOrderOperationSteps.setWhoModifiedStep(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+                decideStepPlanNumberWhileAddingWoOpStep(gWorkOrderOperationSteps);
                 workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
             }
+        }
+    }
+
+    public void decideStepPlanNumberWhileAddingWoOpStep(GWorkOrderOperationSteps woOpStep) {
+        //Wo op step can only have specific plan number and revision if there is an operation instance for that plan
+        List<String> businessUnitList = new ArrayList<>();
+        businessUnitList.add(woOpStep.getBusinessUnit());
+        //This method looks for plan specific op instance, if not found, return (0,0) instance
+        GOperation operation = gOperationDAO.getOperationByHist(woOpStep.getGOperationHistPk());
+//        GOperation operation = operationCodeService.getPlanSpecificOperation(woOpStep.getOperationCode(), woOpStep.getPlanNumber(), woOpStep.getPlanRevision(), businessUnitList);
+        if(operation != null) {
+            woOpStep.setPlanNumber(operation.getPlanNumber());
+            woOpStep.setPlanRevision(operation.getPlanRevision());
         }
     }
 
