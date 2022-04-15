@@ -1,4 +1,4 @@
-// LINT_TAG 778595289CEA12E47253F9226F02EDE31AF057A2975ECC1E1EAD81DABAE97F7B
+// LINT_TAG 4C9B752916C086A9EC66F03FD9849979B33614FFB3FB0EF0B5AE2F66C3FA6DC9
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -56,7 +56,8 @@ public class GRouteOperationSteps  extends DomainBase {
      private String alternate;
      private Long alternateGrp;
      private String operator;
-    private Long GOperationHistPk;
+     private Long GOperationHistPk;
+     private BigDecimal stepQty;
 
      // non-db field
      private String workCenterDesc;
@@ -373,6 +374,9 @@ public class GRouteOperationSteps  extends DomainBase {
     public void setCloneAssociatedSpecInst(String cloneAssociatedSpecInst) {
         this.cloneAssociatedSpecInst = cloneAssociatedSpecInst;
     }
+
+    public BigDecimal getStepQty() { return stepQty; }
+    public void setStepQty(BigDecimal stepQty) { this.stepQty = stepQty; }
 
     @Override
     public String toString() {
