@@ -1,4 +1,4 @@
-// LINT_TAG 33B6C4C27C5846A9123B579939DEAFA157B319808485455C5A33D437314C5D36
+// LINT_TAG 83AB4AF40B45C44568E067138299628020CAE0BCB6744E82BB8782437BBECA61
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -229,6 +229,9 @@ export function openPersonnelIdFindForm(pageScope, selectionModeMultiple, isInst
         multipleSelect = false;
     }
     currentScope.isInstructor = isInstructor ? true : false;
+    if (parentScope.domain && parentScope.domain.tmPwadmin.personnelAccess == 1) {
+        currentScope.findForm.deptNumber = currentScope.userData.deptResp;
+    }
 }
 
 export default PersonnelIdFindFormController;

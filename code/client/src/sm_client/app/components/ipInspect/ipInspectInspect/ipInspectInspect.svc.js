@@ -1,4 +1,4 @@
-// LINT_TAG 8A8C89A577DA00039D538AB05CEB094F6F935762032F0E48CD0FF5CF73FD7D
+// LINT_TAG 3A9AD57A1755860A492D5236F21F08D860ED267E03383A923278D8AC54FA30AD
 'use strict';
 import $log from 'hlog';
 
@@ -30,6 +30,14 @@ class ipInspectInspectService {
 
     ipDeleteCriteria(params) {
         return this.dataService.ipDeleteCriteria(params).then(data => data.data);
+    }
+
+    listActionCodes(params) {
+        return this.dataService.listActionCodes(params).then(result => result.data);
+    }
+
+    listFindingCodes(params) {
+        return this.dataService.listFindingCodes(params).then(result => result.data);
     }
 
     validateToolNumber(toolNum, criteriaRow, toolUsage, skillsToEmpList, gageValidate, lang) {
@@ -716,6 +724,16 @@ class ipInspectInspectService {
                 "caption":      lang.TOLERANCE_CONTROL,
                 "allowEditing": false,
                 "cssClass":     'readonly'
+            },
+            {
+                "alignment": "center",
+                "dataField": 'actionCode',
+                "caption":   lang.ACTION,
+            },
+            {
+                "alignment": "center",
+                "dataField": 'findingCode',
+                "caption":   lang.FINDING,
             }
         ];
     }

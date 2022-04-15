@@ -1,4 +1,4 @@
-// LINT_TAG D0E808F1F1CB75DDCE89FC1CB4B73588C7221522684A50FD0EA37060853264E6
+// LINT_TAG D9EC3A08299BC72165C588C2E5FEC02598537B1900E77A34A96EEFF6A384D37F
 'use strict';
 import $log from 'hlog';
 
@@ -57,6 +57,20 @@ class PlanningApprovalTypeFormViewService {
                 "allowEditing": false,
                 "cssClass":     'readonly',
                 'dataType':     'datetime'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "cssClass":     'readonly',
+                "allowEditing": false
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'businessUnit',
+                "caption":      lang.BUSINESS_UNIT,
+                "cssClass":     'readonly',
+                "allowEditing": false
             },
 
         ];
