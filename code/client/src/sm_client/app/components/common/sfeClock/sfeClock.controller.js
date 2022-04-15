@@ -164,7 +164,7 @@ class SFEClockController extends ComponentController {
                     } else {
                         this.doExtendChecks = false;
                         if (this.multiFlag) {
-                            this.sfeMultiClockProcessNormalClockInBeforeSave(this.multiClockedInPendingData);
+                            this.sfeMultiClockProcessInternalClockInBeforeSave(this.multiClockedInPendingData);
                         } else {
                             this.sfeClockOnModalOK();
                         }
@@ -393,58 +393,75 @@ class SFEClockController extends ComponentController {
         return true;
     }
 
+    getModifiedClockOnDataList() {
+        return this.sfeClockGridData.filter(row => row.modified && row.onFlag);
+    }
+
+    getModifiedClockOffDataList() {
+        return this.sfeClockGridData.filter(row => row.modified && !row.onFlag);
+    }
+
     sfeMultiClockSaveForExternal() {
-        const externalClockInDataList = this.sfeClockGridData.filter(row => row.modified && row.onFlag);
-        const externalClockOutDataList = this.sfeClockGridData.filter(row => row.modified && !row.onFlag);
+        const externalClockInDataList = this.getModifiedClockOnDataList();
+        const externalClockOutDataList = this.getModifiedClockOffDataList();
         let params = {
             "externalClockInDataList": externalClockInDataList,
             "externalClockOutDataList": externalClockOutDataList,
             "businessUnit":          this.userData.businessUnit
         };
         return this.dataService.externalClockInOut(params).then(result => {
+            let reload = true;
             let data = result.data;
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 if (data.message.includes("External Clock API Call Error")) {
                     this.markClockedOffRecords([externalClockOutDataList]);
-                    return true;
+                    reload = true;
+                } else {
+                    reload = false;
                 }
-                return false;
             } else {
                 this.markClockedOffRecords(externalClockOutDataList);
             }
-            return true;
+            return reload;
         });
     }
 
-    async sfeMultiClockSaveForNormal() {
-        const clockInDataList = this.sfeClockGridData.filter(row => row.modified && row.onFlag);
-        const clockOutDataList = this.sfeClockGridData.filter(row => row.modified && !row.onFlag);
-        if(clockOutDataList.length) {
-            let params = {
-                businessUnit: this.userData.businessUnit,
-                sfeClockList: clockOutDataList
-            };
-            const result = await this.dataService.saveMultiClockOffRecords(params)
-            let data = result.data;
-            if (data.message) {
-                this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                return false;
-            } else if (data.success) {
-                this.markClockedOffRecords(clockOutDataList);
-            }
+    async sfeMultiClockSaveInternalClockOffRecords(clockedOffRecords) {
+        let success = true;
+        let params = {
+            businessUnit: this.userData.businessUnit,
+            sfeClockList: clockedOffRecords
+        };
+        const result = await this.dataService.saveMultiClockOffRecords(params)
+        let data = result.data;
+        if (data.message) {
+            this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            success = false;
+        } else if (data.success) {
+            this.markClockedOffRecords(clockedOffRecords);
+        }
+        return success;
+    }
+
+    async sfeMultiClockSaveForInternal() {
+        const clockInDataList = this.getModifiedClockOnDataList();
+        const clockOutDataList = this.getModifiedClockOffDataList();
+        if(clockOutDataList.length && 
+            !await this.sfeMultiClockSaveInternalClockOffRecords(clockOutDataList)) {
+            return false;
         }
         if(clockInDataList.length) {
-            const noError = this.getState(true, true);
+            const noError = await this.getState(true, true);
             if(noError) {
-                this.sfeMultiClockProcessNormalClockInBeforeSave(clockInDataList);
+                this.sfeMultiClockProcessInternalClockInBeforeSave(clockInDataList);
             }
             return false;
         }
         return true;
     }
 
-    sfeMultiCLockSaveForNormalSingleClockIn(sfeClock) {
+    sfeMultiCLockSaveForInternalSingleClockIn(sfeClock) {
         let params = {
             "sfeClock":       sfeClock,
             "gWorkOrderStep": this.getGWorkOrderStepForRequest()
@@ -471,8 +488,8 @@ class SFEClockController extends ComponentController {
         });
     }
 
-    sfeMultiClockSaveAllNormalClockInRecord(clockInDataList) {
-        let promises = clockInDataList.map(sfeClock => this.sfeMultiCLockSaveForNormalSingleClockIn(sfeClock));
+    sfeMultiClockSaveAllInternalClockInRecord(clockInDataList) {
+        let promises = clockInDataList.map(sfeClock => this.sfeMultiCLockSaveForInternalSingleClockIn(sfeClock));
         return Promise.all(promises)
             .then(responses => {
                 const clockedOnOperationStatus = responses.map(r => r.clockedOnOperationStatus).reduce(
@@ -497,14 +514,14 @@ class SFEClockController extends ComponentController {
             })
     }
 
-    sfeMultiClockProcessNormalClockInBeforeSave(clockInDataList, noCheckRequired) {
+    sfeMultiClockProcessInternalClockInBeforeSave(clockInDataList, noCheckRequired) {
         const alreadyHaveClockedInRecord = this.clockState && this.clockState.transactType == "I";
         this.multiClockedInPendingData = clockInDataList;
         if (noCheckRequired || 
             this.userData.businessUnitObj.allowClockMultipleOp == 'T' ||
             this.sfeDomain.offClockOffWarn ||
             (!alreadyHaveClockedInRecord && !this.doExtendChecks)) {
-            this.sfeMultiClockSaveAllNormalClockInRecord(clockInDataList);
+            this.sfeMultiClockSaveAllInternalClockInRecord(clockInDataList);
         } else if (alreadyHaveClockedInRecord) {
             this.ynBranch = 'CheckClockOffMulti';
             let t = this.vari[0].CLOCK_OFF_WARNING_MSG;
@@ -513,6 +530,7 @@ class SFEClockController extends ComponentController {
             this.warningMessage = this.warningMessage.replace( "%3%", this.clockState.stepOrderSub);
             angular.element("#sfeClockYesNoModal").modal("show");
         } else if (this.doExtendChecks) {
+            this.ynBranch = 'CheckClockOffMulti';
             this.extendChecks();
         }
     }
@@ -523,7 +541,7 @@ class SFEClockController extends ComponentController {
         if (this.isForExternalDataSend) {
             sfeClockPromise = this.sfeMultiClockSaveForExternal();
         } else {
-            sfeClockPromise = this.sfeMultiClockSaveForNormal();
+            sfeClockPromise = this.sfeMultiClockSaveForInternal();
         }
         sfeClockPromise.then(reload => {
             if(reload) {
@@ -734,7 +752,7 @@ class SFEClockController extends ComponentController {
                         self.failOnWarn = true;
                         angular.element('#sfeClockWarning').modal('show');
                     } else {
-                        this.sfeMultiClockProcessNormalClockInBeforeSave(this.multiClockedInPendingData, true);
+                        this.sfeMultiClockProcessInternalClockInBeforeSave(this.multiClockedInPendingData, true);
                     }
                 });
                 break;
