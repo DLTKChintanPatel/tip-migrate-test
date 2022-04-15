@@ -310,11 +310,20 @@ class SFEClockController extends ComponentController {
         newRecord.onFlag = true;
         if(this.isForExternalDataSend) {
             newRecord.timeChargeType = this.timeChargeType;
-            let nullableColumns = ["stepOrder", "stepOrderSub"];
-            nullableColumns.forEach(column => newRecord[column] = newRecord[column] == 0 ? null: newRecord[column]);
+            if(this.timeChargeType == "L") {
+                let nullableColumns = ["stepOrder", "stepOrderSub"];
+                nullableColumns.forEach(column => newRecord[column] = newRecord[column] == 0 ? null: newRecord[column]);
+            } else {
+                this.clearFieldsForNonLaborChargeType(newRecord);
+            }
         }
         this.sfeClockGridData.push(newRecord);
         this.confirmButtonDisabled = false;
+    }
+
+    clearFieldsForNonLaborChargeType(newRecord) {
+        const fieldsNeedToBeNull = ["stepOrder", "stepOrderSub", "workOrder", "orgId", "laborType"];
+        fieldsNeedToBeNull.forEach(key => newRecord[key] = null);
     }
 
     sfeClockMultiOff() {
