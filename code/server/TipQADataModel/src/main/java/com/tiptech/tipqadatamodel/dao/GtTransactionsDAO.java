@@ -1,19 +1,20 @@
-// LINT_TAG AA064BDB247CC06997D859CA760656A4A10B0DE9E0185100D3A336F454B5DCE8
+// LINT_TAG 68CFDC5A20A1289793DFAC6EF79464C4A2FEAD8BA377743A497F11C18BD6685A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.GtTransRecordDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
-import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import java.util.Map;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
 import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import java.util.Map;
 
 /**
  *
@@ -69,7 +70,6 @@ public class GtTransactionsDAO extends BaseDAO {
         sql.append(tableName).append(".OUT_PRIMARY_GT_LOC_CONTACT, \n");
         sql.append(tableName).append(".OUT_SECONDARY_GT_LOC_CONTACT, \n");
         sql.append(tableName).append(".OUT_ALTERNATE_GT_LOC_CONTACT");
-        
     }
     
     private int baseTransRecord(Object[] item, GtTransRecordDTO dto) {
@@ -452,7 +452,9 @@ public class GtTransactionsDAO extends BaseDAO {
         sql.append("G_VENDOR.V_NAME, \n");
         sql.append("GT_VEND_USE.GT_VEND_USE_PK, \n");
         sql.append("GT_VEND_USE.VEND_USE_MTSN, \n");
-        sql.append("GT_VEND_USE.RELEASE_NUM \n");
+        sql.append("GT_VEND_USE.RELEASE_NUM, \n");
+        sql.append("GT_MASTER.CONTRACT_AUTH_DOC, \n");
+        sql.append("GT_MASTER.CONTRACT_AUTH_DATE \n");
 
         // From
         baseFromJoin("GT_VEND_USE", sql);
@@ -523,7 +525,14 @@ public class GtTransactionsDAO extends BaseDAO {
                 newRec.setOutMtsn(item[i] != null ? ((BigDecimal)item[i]).longValue() : 0);
                 i++;
                 newRec.setReleaseNum(item[i] != null ? ((BigDecimal)item[i]).longValue() : 0);
-                
+                i++;
+                if(item[i] != null) {
+                    newRec.setContractAuthDoc((String)item[i]);
+                }
+                i++;
+                if(item[i] != null) {
+                    newRec.setContractAuthDate((Date) item[i]);
+                }
                 records.add(newRec);
             }
         }

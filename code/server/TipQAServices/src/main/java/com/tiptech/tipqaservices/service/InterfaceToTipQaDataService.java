@@ -1,4 +1,4 @@
-// LINT_TAG 7BEF889A47D1FC32756ED46B916532BF7A24C3EF6238D23112DFFF90749A9EFC
+// LINT_TAG 748EE79C54F2AC70C7B2EDC27F513BECC39577CD71DED3B667FD4CD2F1194415
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2896,8 +2896,7 @@ public class InterfaceToTipQaDataService {
                             businessUnit);
                     routingExists = routeHeader != null;
                     GItemMaster gItemMaster = stgWorkOrderDAO.getRouteInfo(stgWorkOrder.getPartNumber(), businessUnit, businessUnitList);
-                    GItemMasterExt gItemMasterExt = itemDAO.getItemMasterExt(stgWorkOrder.getPartNumber(),
-                            stgWorkOrder.getBusinessUnit());
+                    GItemMasterExt gItemMasterExt = itemDAO.getItemMasterExt(stgWorkOrder.getPartNumber(),gItemMaster.getBusinessUnit());
 
                     //  boolean shouldRunOperationStepsAgent = shouldRunWoRoutingForMfg(workOrder, routingInfo);
                     if (!routingExists && stgWorkOrder.getPartNumber() != null && gItemMaster != null) {
@@ -3597,9 +3596,7 @@ public class InterfaceToTipQaDataService {
 
 
     private void evaluateManufacture(GWorkOrders gWorkOrders, GItemMaster itemMaster, GItemMasterExt gItemMasterExt) throws SQLException {
-        List<String> businessUnitList = new ArrayList<>();
-        businessUnitList.add(gWorkOrders.getBusinessUnit());
-        businessUnitList.add(businessUnitDAO.getGBusinessUnit(gWorkOrders.getBusinessUnit()).getParentBu());
+        List<String> businessUnitList = businessUnitDAO.getBusinessUnitList(gWorkOrders.getBusinessUnit());
 
         if(gWorkOrders.getPlanNumber() != 0 || !"REL".equals(gWorkOrders.getWorkOrderStatus())) {
            return;
@@ -3651,14 +3648,15 @@ public class InterfaceToTipQaDataService {
                                              long logId) throws SQLException, Exception {
         boolean shouldRunWORoutingForMfgPlan = true;
 
-        GItemMasterExt gItemMasterExt = itemDAO.getItemMasterExt(gWorkOrders.getPartNumber(),
-                gWorkOrders.getBusinessUnit());
-        if (itemMaster != null && gItemMasterExt != null && !isNullorEmpty(
-                gItemMasterExt.getManufacturingPlanRequired()) && gItemMasterExt.getManufacturingPlanRequired().equals(
-                "T")) {
-            shouldRunWORoutingForMfgPlan = false;
-            if (validateAndSendPlannerEmail) {
-                sendPlannerEmailIfPlanNotAvailableOrNotApproved(gWorkOrders, itemMaster, routeHeader, agentInfo, logId);
+        if (itemMaster != null) {
+            GItemMasterExt gItemMasterExt = itemDAO.getItemMasterExt(itemMaster.getPartNumber(), itemMaster.getBusinessUnit());
+            if (gItemMasterExt != null && !isNullorEmpty(
+                    gItemMasterExt.getManufacturingPlanRequired()) && gItemMasterExt.getManufacturingPlanRequired().equals(
+                    "T")) {
+                shouldRunWORoutingForMfgPlan = false;
+                if (validateAndSendPlannerEmail) {
+                    sendPlannerEmailIfPlanNotAvailableOrNotApproved(gWorkOrders, itemMaster, routeHeader, agentInfo, logId);
+                }
             }
         }
         return shouldRunWORoutingForMfgPlan;
@@ -3798,6 +3796,7 @@ public class InterfaceToTipQaDataService {
                 }
                 gWorkOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
                 gWorkOrderOperationSteps.setDateModifiedStep(now);
+                decideStepPlanNumberWhileAddingWoOpStep(gWorkOrderOperationSteps);
                 gWorkOrderOperationSteps.setWhoModifiedStep(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                 workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
             }
@@ -3827,8 +3826,22 @@ public class InterfaceToTipQaDataService {
                 gWorkOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
                 gWorkOrderOperationSteps.setDateModifiedStep(now);
                 gWorkOrderOperationSteps.setWhoModifiedStep(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+                decideStepPlanNumberWhileAddingWoOpStep(gWorkOrderOperationSteps);
                 workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
             }
+        }
+    }
+
+    public void decideStepPlanNumberWhileAddingWoOpStep(GWorkOrderOperationSteps woOpStep) {
+        //Wo op step can only have specific plan number and revision if there is an operation instance for that plan
+        List<String> businessUnitList = new ArrayList<>();
+        businessUnitList.add(woOpStep.getBusinessUnit());
+        //This method looks for plan specific op instance, if not found, return (0,0) instance
+        GOperation operation = gOperationDAO.getOperationByHist(woOpStep.getGOperationHistPk());
+//        GOperation operation = operationCodeService.getPlanSpecificOperation(woOpStep.getOperationCode(), woOpStep.getPlanNumber(), woOpStep.getPlanRevision(), businessUnitList);
+        if(operation != null) {
+            woOpStep.setPlanNumber(operation.getPlanNumber());
+            woOpStep.setPlanRevision(operation.getPlanRevision());
         }
     }
 

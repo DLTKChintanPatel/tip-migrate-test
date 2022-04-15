@@ -1,4 +1,4 @@
-// LINT_TAG 762D83E8F9FDDE7CB0B44B0E793D443300066B764A53DD8B58FE1D0E7E3C1451
+// LINT_TAG 599CB5DB6B6CCF652A2C5788FE057C5F961A7BF3A276C422E526204623C94877
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4469,6 +4469,22 @@ public class NonconformanceService {
                     response.setMessage("PROCESSING_NC_TYPE_TO_CLOSE_STATUS_NOT_ALLOWED");
                     return response;
                 }
+                List<Ncline> nclines = nonconformanceDAO.getNclines(req.getNcsn(), req.getBusinessUnit());
+                boolean prevent = false;
+                for(int i=0; i < nclines.size(); i++) {
+                    if(!isNullorEmpty(nclines.get(i).getCauseCode())) {
+                        GCauseCodes gCouseCode = gCauseCodesDAO.getCauseCode(nclines.get(i).getCauseCode(), businessUnitList);
+                        if("P".equals(gCouseCode.getPreventClosureIfUsed())) {
+                            prevent = true;
+                            break;
+                        }
+                    }
+                }
+                if(prevent) {
+                    response.setMessage("PREVENT_CLOSING_NC_FROM_ONE_OF_THE_CAUSE_CODES");
+                    return response;
+                }
+                
                 //do not allow lose if disposition codes prevent it.
                 if (req.getUserAcceptedAllWarnings() == false) {
                     validDispCode = getNcValidateDispositionCodes(

@@ -11404,3 +11404,5 @@ WARN_DELETE_JOB_CODE = Any Skill Level related to the Job Code that the Personne
 STEP_QUANTITY=Step Quantity
 PLEASE_ENTER_A_VALID_STEP_QUANTITY_FOR_SERIALIZED_WO= The Step Quantity has to be a numeric integer value greater than 0 and less than or equal to the Work Order Quantity
 PLEASE_ENTER_A_VALID_STEP_QUANTITY_FOR_NON_SERIALIZED_WO= The Step Quantity has to be a numeric value greater than 0 and less than or equal to the Work Order Quantity
+PLEASE_ENTER_ACTION = Please enter an Action item before continuing
+PREVENT_CLOSING_NC_FROM_ONE_OF_THE_CAUSE_CODES = One or more of the cause codes used are flagged to prevent closing. Processing of the document to Closed Status is not allowed. Please review the cause codes on all line items and take the appropriate action.
