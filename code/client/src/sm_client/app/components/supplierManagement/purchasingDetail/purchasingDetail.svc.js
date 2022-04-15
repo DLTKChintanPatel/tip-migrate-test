@@ -1,4 +1,4 @@
-// LINT_TAG 5CB256A401AE2186D6712861D21E29CCBFB8855BE15FEAE5FCD8F89C8E848184
+// LINT_TAG 215578EB021ABF00BE62396B6270EDE0B97D9C8D43BB90E5838E5892E5B17551
 'use strict';
 import $log from 'hlog';
 
@@ -210,7 +210,7 @@ class PurchasingDetailService {
         this.canEditAndIsActivePO = this.userCanEdit && this.activeStatusToggle;
 
         $log.info('currentPOLine params', params);
-        this.dataService.getPurchasingDetail(params).then(data => {
+        return this.dataService.getPurchasingDetail(params).then(data => {
             let message = data.message;
             if (message) {
                 if (message.indexOf("exception") >= 0) {
@@ -253,9 +253,7 @@ class PurchasingDetailService {
                     }));
                 }
                 this.currentPOLine.isAttachmentRevised = 'F';
-                Promise.all(promises).then(() => {
-                    this.scope.$broadcast('PO_RECORD_CHANGED');
-                });
+                return Promise.all(promises);
             }
         });
     }
@@ -901,6 +899,10 @@ class PurchasingDetailService {
             });
         }
         return this.UpdatePDData;
+    }
+
+    getMenuItemAccessMap(params) {
+        return this.dataService.getMenuItemAccessMap(params).then(result => result.data);
     }
 
     static factory(dataService) {

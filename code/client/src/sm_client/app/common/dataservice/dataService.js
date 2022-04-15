@@ -1,4 +1,4 @@
-// LINT_TAG B3D4D03F523587976C8DB4235ADC9C568070C138898C7D54B0D17DEA1EC757E
+// LINT_TAG 6A6FDE92AD412C9F59A53C8BC982A9FB65AE24A5A1AF3AF423F73131B9E92534
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3396,6 +3396,9 @@ class DataService {
 
     getNcTaskPlanTemplate(params) {
         return this.doPut('nc/getNcTaskPlanTemplate', params);
+    }
+    getNcTypeTaskPlanTemplates(params) {
+        return this.doPut('nc/getNcTypeTaskPlanTemplateList', params);
     }
 
     getNcTaskPlanTemplateList(params) {
@@ -11070,6 +11073,14 @@ class DataService {
 
     getCharManagementPartNumbers(params) {
         return this.doPut('getCharManagementPartNumbers', params);
+    }
+
+    getPersonnelIdDeptNum( params ) {
+        return this.doPut('tm/getPersonnelIdDeptNum', params);
+    }
+
+    getMenuItemAccessMap(params) {
+        return this.doPut('getMenuItemAccessMap', params);
     }
 
     static factory($q, $http, restService) {

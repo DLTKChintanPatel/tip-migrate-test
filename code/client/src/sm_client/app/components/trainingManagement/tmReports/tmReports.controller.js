@@ -1,4 +1,4 @@
-// LINT_TAG C8673A95AB6797CEA02921DCEF3B94DD78A9C1BE39CB6964CFEBFEDE1E378585
+// LINT_TAG 81EE7C2ECC8FDEB585AEDDA4805DC8A4E1597F1B1703F58E35B2F70709E21566
 'use strict';
 
 import ComponentController from '../../components.controller';
@@ -32,7 +32,7 @@ class TmReportsController extends ComponentController {
             "loginId":      this.userData.loginId,
             "businessUnit": this.userData.businessUnit
         };
-        this.dataService.getTmPwadmin(params)
+        return this.dataService.getTmPwadmin(params)
             .then(data => {
                 if (data.data.message) {
                     this.$state.go('error', { "data": data.message });

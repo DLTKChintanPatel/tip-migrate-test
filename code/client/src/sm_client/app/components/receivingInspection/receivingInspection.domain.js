@@ -1,4 +1,4 @@
-// LINT_TAG ED14A9352D6808CAEE9F016CF55C8B6CCA1BA527BEA68BF983B5316586C3D58B
+// LINT_TAG B26CE923119C4BA6B12C9201C49FAC9E38F16D64B4EF30228AC8C4F6E16443F2
 'use strict';
 import $log from 'hlog';
 
@@ -58,7 +58,8 @@ class ReceivingInspectionDomain {
             "lotResult":           'INSPECTORS_REMARKS',
             "acceptanceLocation":  "ACCEPTANCE_LOCATION",
             "warehouse":           'WAREHOUSE',
-            "partCriticalityCode": 'PART_CRITICALITY_CODE'
+            "partCriticalityCode": 'PART_CRITICALITY_CODE',
+            "partGroup":           'PART_GROUP'
         };
         this.savedDataConfirmMsgs = [];
         this.suffixFocusId = '';

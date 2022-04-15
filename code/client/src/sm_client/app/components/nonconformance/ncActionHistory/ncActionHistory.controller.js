@@ -1,4 +1,4 @@
-// LINT_TAG C5CE908BA1714F320A7327214EC8882DBF9350AC33CF465338710F2027995659
+// LINT_TAG 18BC6136A3B3BEEEC0B6CE80E0969F3E4C394C4209D0798E657BA31087E1A274
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -277,8 +277,8 @@ class NcActionHistoryController extends NonconformanceController {
                 $log.info( "goingtostate=", super.getGoingToState() );
                 // this.saveData();
                 let isFromSfeIp = this.domain.previousState && this.domain.previousState.url == "/sfeipinspectresult";
-                if ((!super.getGoingToState().includes("app.nonconformance" )
-                        || super.getGoingToState().includes("app.nonconformance.nclist"))
+                if (((!super.getGoingToState().includes("app.nonconformance") && !super.getGoingToState().includes("app.shopfloorexecution.sfenonconformance"))
+                        || super.getGoingToState().includes("app.nonconformance.nclist") || super.getGoingToState().includes("app.shopfloorexecution.sfenonconformance.sfenclist"))
                     && this.domain.selectedListRow && this.domain.selectedListRow.ncsn && !isFromSfeIp) {
                     super.unlockNc(this.domain.selectedListRow.ncsn, true);
                     this.domain.stateToReturn = null;

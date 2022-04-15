@@ -1,4 +1,4 @@
-// LINT_TAG 7BD26EED384C2F1D1A23E67E65CC47739F82331F68DF5539E5FC05476D3A00A3
+// LINT_TAG 2844025D343F88751054342CA5AB4DCB37D43CCDDE6205D91F1E64F55D901B79
 'use strict';
 import $log from 'hlog';
 import WorkShiftController from '../workShift.controller';
@@ -33,9 +33,6 @@ class WorkShiftListController extends WorkShiftController {
 
         $scope.$on('WORK_SHIFT_RECORD_CHANGED', function (event, arg) {
             self.changeSelectedRow();
-            self.timeout(() => {
-                getGridInstance(self.workShiftGridContainer).refresh();
-            }, 0);
         });
         $scope.$on('DELETE_WORK_SHIFT_RECORD', function (event, arg) {
             self.workShiftListData = self.domain.originalGridData;
