@@ -4799,7 +4799,7 @@ public class TraceableConfigurationListService {
         List<String> businessUnitList = businessUnitDAO.getBusinessUnitList(request.getBusinessUnit());
         GItemMasterExt itemMasterExt = itemDAO.getItemMasterExt(request.getPartNumber(), businessUnitList);
         List<DuplicateInventoryForSingleUseItemNumberResultDTO> duplicateInventoryForMatAllocList = new ArrayList<>();
-        if("T".equals(itemMasterExt.getTreatInventoryAsSingleItem())) {
+        if(!isNull(itemMasterExt) && "T".equals(itemMasterExt.getTreatInventoryAsSingleItem())) {
             duplicateInventoryForMatAllocList = traceableConfigurationListDAO.getDuplicateInventoryForLowerTCWarning(businessUnitList,
                                                     request.getInventoryItemNumber(), request.getPartNumber());
         }
