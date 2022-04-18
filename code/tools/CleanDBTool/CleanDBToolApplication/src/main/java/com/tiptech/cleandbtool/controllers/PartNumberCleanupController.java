@@ -61,7 +61,6 @@ public class PartNumberCleanupController implements CommonTaskIF {
     AnchorPane pnCleanupMainAnchorPane;
     Label totalPartNumberLabel;
     Button startProcessButton;
-    ProcessPaneForPartNumCleanup processPane;
     Label aboutMenuLabel;
     TabPane headerTabPane;
     InfoIconButton infoIconButton;
@@ -89,13 +88,13 @@ public class PartNumberCleanupController implements CommonTaskIF {
         directoryTxtBox.setOnDragDropped(event -> droppedFiles(event));
         infoIconButton = new InfoIconButton(scaleValue, Enums.TAB_NAME.PART_NUMBER_CLEANUP.getValue());
 
-        processPane = new ProcessPaneForPartNumCleanup(scaleValue);
+        ProcessPaneForPartNumCleanup processPane = new ProcessPaneForPartNumCleanup(scaleValue);
+        initializeChildNodesOfProcessPane(processPane);
         pnAnchorPane.getChildren().addAll(fileChooser, directoryTxtBox, infoIconButton, processPane);
-        initializeChildNodesOfProcessPane();
         return pnAnchorPane;
     }
 
-    private void initializeChildNodesOfProcessPane() {
+    private void initializeChildNodesOfProcessPane(ProcessPaneForPartNumCleanup processPane) {
         totalPartNumberLabel = processPane.getTotalPartNumberLabel();
         progressStackPane = processPane.getProgressStackPane();
         currentAction = processPane.getCurrentAction();
@@ -171,7 +170,7 @@ public class PartNumberCleanupController implements CommonTaskIF {
         startProcessButton.setDisable(true);
         connectToDatabaseService = new ConnectToDatabaseService();
 //        mainMenuBar = new MainMenuBar(scaleValue);
-        String directory = Utils.getDirectory();
+        String directory = Utils.getDirectoryForPNCleanupTab();
         if(!directory.isEmpty()) {
             Settings.directory = directory;
             directoryTxtBox.setText(directory);
@@ -256,7 +255,7 @@ public class PartNumberCleanupController implements CommonTaskIF {
         startProcessButton.setDisable(false);
         detailedLogButton.setDisable(false);
         directoryTxtBox.setText(selectedFile.getAbsolutePath());
-        Utils.saveDirectory(selectedFile.getAbsolutePath());
+        Utils.saveDirectoryForPNCleanupTab(selectedFile.getAbsolutePath());
         ItemMasterService itemMasterService = new ItemMasterService();
         List<ItemMaster> itemMasters = itemMasterService.loadPartNumbers(selectedFile.getAbsolutePath());
         totalPartNumber = itemMasters.size();

@@ -1,22 +1,16 @@
 package com.tiptech.cleandbtool.views.uielements.dataconvtool;
 
-import com.tiptech.cleandbtool.views.uielements.DirectoryTextBox;
-import javafx.collections.ObservableList;
-import javafx.event.ActionEvent;
+import com.tiptech.cleandbtool.utils.Utils;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
-import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextArea;
-import javafx.scene.control.TextField;
 import javafx.scene.input.DragEvent;
 import javafx.scene.input.Dragboard;
 import javafx.scene.input.TransferMode;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
-import javafx.scene.layout.VBox;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
@@ -27,13 +21,16 @@ import java.util.List;
 import static java.util.Objects.isNull;
 
 public class UploadCVSAndDbDetailedLogPane extends Pane {
+    BUComboBox buComboBox;
+    ListView<HBox> uploadedCSVFilesListView;
+    TextArea dbConversionDetailedLog;
+
     public UploadCVSAndDbDetailedLogPane(double scaleValue) {
         this.setStyle("-fx-border-color: #D3D3D3");
         this.setPrefSize(800.0*scaleValue, 430.0*scaleValue);
         AnchorPane.setTopAnchor(this, 60.0*scaleValue);
         AnchorPane.setLeftAnchor(this, 50.0*scaleValue);
         AnchorPane.setRightAnchor(this, 50.0*scaleValue);
-//        AnchorPane.setBottomAnchor(this, 310.0*scaleValue);
 
         Label cvsUploadLabel = new Label("Updated CSV Conversion Files: ");
         cvsUploadLabel.setStyle("-fx-font-weight: bold;");
@@ -41,103 +38,133 @@ public class UploadCVSAndDbDetailedLogPane extends Pane {
         cvsUploadLabel.setLayoutY(2.0*scaleValue);
 
         BUComboBoxLabel buComboBoxLabel = new BUComboBoxLabel(scaleValue);
-        BUComboBox buComboBox = new BUComboBox(scaleValue);
+        buComboBox = new BUComboBox(scaleValue);
 
-//        TextArea uploadedCVSFilesTexts = new TextArea();
-//        uploadedCVSFilesTexts.setPrefSize(200.0*scaleValue, 330.0*scaleValue);
-//        uploadedCVSFilesTexts.setLayoutX(10.0*scaleValue);
-//        uploadedCVSFilesTexts.setLayoutY(35.0*scaleValue);
-//        uploadedCVSFilesTexts.setText("Drag a file");
-//        uploadedCVSFilesTexts.setEditable(false);
-//        uploadedCVSFilesTexts.setWrapText(true);
+        uploadedCSVFilesListView = new ListView<>();
+        uploadedCSVFilesListView.setPlaceholder(new Label("Drag and Drop files here"));
+        uploadedCSVFilesListView.setPrefSize(200.0*scaleValue, 330.0*scaleValue);
+        uploadedCSVFilesListView.setLayoutX(10.0*scaleValue);
+        uploadedCSVFilesListView.setLayoutY(35.0*scaleValue);
+        initializeListViewWithPreviousCSVFiles();
 
-        ListView<HBox> listView = new ListView<>();
-        listView.setPlaceholder(new Label("Drag and Drop files here"));
-        listView.setPrefSize(200.0*scaleValue, 330.0*scaleValue);
-        listView.setLayoutX(10.0*scaleValue);
-        listView.setLayoutY(35.0*scaleValue);
-
-//        int btnId = 101;
-//        for (int i = 0; i < 20; i++) {
-//            HBox hBox = new HBox();
-//            hBox.setId(Integer.toString(btnId++));
-//            hBox.setSpacing(5.0*scaleValue);
-//            Button removeBtn = new Button();
-//            removeBtn.setStyle("-fx-background-color: RED");
-//            removeBtn.setOnAction(event -> deleteThisRow(hBox, listView));
-//            Label locationTextField = new Label( Integer.toString(i)+ " F:\\Bkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkackupjkjkjkjkjkjkjk.sql");
-//            hBox.getChildren().add(removeBtn);
-//            hBox.getChildren().add(locationTextField);
-//            listView.getItems().add(0, hBox);
-//        }
-
-        listView.setOnDragOver(event -> {
+        uploadedCSVFilesListView.setOnDragOver(event -> {
             if (event.getDragboard().hasFiles()) {
                 event.acceptTransferModes(TransferMode.MOVE);
             }
         });
-        listView.setOnDragDropped(event -> droppedFiles(event, listView));
+        uploadedCSVFilesListView.setOnDragDropped(event -> droppedCSVFiles(event));
 
-        TextArea dbConversionDetailedLog = new TextArea();
+        dbConversionDetailedLog = new TextArea();
         dbConversionDetailedLog.setPrefSize(570.0*scaleValue, 330.0*scaleValue);
         dbConversionDetailedLog.setLayoutX(220.0*scaleValue);
         dbConversionDetailedLog.setLayoutY(35.0*scaleValue);
         dbConversionDetailedLog.setEditable(false);
 
         UploadCVSButton uploadCVSButton = new UploadCVSButton(scaleValue);
-        uploadCVSButton.setOnAction(event -> chooseFilesFromDirectory(listView));
+        uploadCVSButton.setOnAction(event -> chooseCSVFilesFromDirectory());
 
 //        this.getChildren().addAll(addAllcvsUploadLabel, uploadedCVSFilesTexts, uploadCVSButton, buComboBoxLabel, buComboBox, dbConversionDetailedLog);
-        this.getChildren().addAll(cvsUploadLabel, listView, uploadCVSButton, buComboBoxLabel, buComboBox, dbConversionDetailedLog);
+        this.getChildren().addAll(cvsUploadLabel, uploadedCSVFilesListView, uploadCVSButton, buComboBoxLabel, buComboBox, dbConversionDetailedLog);
     }
 
-    private void deleteThisRow(HBox hBox, ListView<HBox> listView) {
-        String btnId = hBox.getId();
-//        HBox clickedHBox = listView.getItems().stream().filter(box -> btnId.equals(box.getChildren().get(0).getId())).
-//                findFirst().orElse(null);
-        HBox clickedHBox = listView.getItems().stream().filter(box -> btnId.equals(box.getId())).
-                findFirst().orElse(null);
-        int selectedIndex = listView.getItems().indexOf(clickedHBox);
-        int length = listView.getItems().size();
-        if (selectedIndex > -1 && selectedIndex < length) {
-            listView.getItems().remove(selectedIndex);
-        }
-    }
-
-    private void droppedFiles(DragEvent event, ListView<HBox> listView) {
-        final Dragboard db = event.getDragboard();
-        if (db.hasFiles()) {
-            List<File> selectedFiles = db.getFiles();
-            populateListView(selectedFiles, listView);
-        }
-    }
-
-    public void populateListView (List<File> selectedFiles, ListView<HBox> listView) {
-        if (!isNull(selectedFiles)) {
-            int btnId = 101;
-            for (File file : selectedFiles) {
-                HBox hBox = new HBox();
-                hBox.setId(Integer.toString(btnId++));
-                hBox.setSpacing(5.0);
-                Button removeBtn = new Button();
-                removeBtn.setStyle("-fx-background-color: RED");
-                removeBtn.setOnAction(event1 -> deleteThisRow(hBox, listView));
-                Label locationTextField = new Label( Integer.toString(btnId) + file.getName());
-                hBox.getChildren().add(removeBtn);
-                hBox.getChildren().add(locationTextField);
-                listView.getItems().add(0, hBox);
-            }
-        }
-    }
-
-    public void chooseFilesFromDirectory(ListView<HBox> listView) {
+    public void chooseCSVFilesFromDirectory() {
         Stage stage = (Stage) this.getScene().getWindow();
-//        FileChooser.ExtensionFilter extFilter = new FileChooser.ExtensionFilter("INI file", "*.ini");
+//        FileChooser.ExtensionFilter extFilter = new FileChooser.ExtensionFilter("CSV file", "*.csv");
         FileChooser fc = new FileChooser();
 //        fc.getExtensionFilters().add(extFilter);
         List<File> selectedFiles = fc.showOpenMultipleDialog(stage);
         if (!isNull(selectedFiles)) {
-            populateListView(selectedFiles, listView);
+            List<String> selectedFilesNameForListView = new ArrayList<>();
+            for (File file : selectedFiles) {
+                boolean success = Utils.saveDirectoryOfCSVFilesForDataConvTab(file.getName(), file.getAbsolutePath());
+                if (success) {
+                    selectedFilesNameForListView.add(file.getName());
+                }
+            }
+            populateListViewOfUploadedCSVFiles(selectedFilesNameForListView);
         }
+    }
+
+    private void droppedCSVFiles(DragEvent event) {
+        final Dragboard db = event.getDragboard();
+        if (db.hasFiles()) {
+            List<File> selectedFiles = db.getFiles();
+            if (!isNull(selectedFiles)) {
+                List<String> selectedFilesNameForListView = new ArrayList<>();
+                for (File file : selectedFiles) {
+                    boolean success = Utils.saveDirectoryOfCSVFilesForDataConvTab(file.getName(), file.getAbsolutePath());
+                    if (success) {
+                        selectedFilesNameForListView.add(file.getName());
+                    }
+                }
+                populateListViewOfUploadedCSVFiles(selectedFilesNameForListView);
+            }
+        }
+    }
+
+    public void populateListViewOfUploadedCSVFiles (List<String> selectedFilesName) {
+        if (!isNull(selectedFilesName)) {
+            int hBoxId = getInitHboxId();
+            for (String fileName : selectedFilesName) {
+                HBox hBox = new HBox();
+                hBox.setId(Integer.toString(hBoxId));
+                hBox.setSpacing(5.0);
+                Button removeBtn = new Button();
+                removeBtn.setStyle("-fx-background-color: RED");
+                removeBtn.setOnAction(event1 -> deleteCSVFile(hBox));
+                Label locationTextField = new Label(fileName);
+                hBox.getChildren().add(removeBtn);
+                hBox.getChildren().add(locationTextField);
+                uploadedCSVFilesListView.getItems().add(0, hBox);
+                hBoxId++;
+            }
+        }
+    }
+
+    private void deleteCSVFile(HBox hBox) {
+        String hBoxId = hBox.getId();
+        HBox clickedHBox = uploadedCSVFilesListView.getItems().stream().filter(box -> hBoxId.equals(box.getId())).
+                findFirst().orElse(null);
+        Label labelNodeOfHbox = (Label) clickedHBox.getChildren().get(1);
+        String fileNameToBeRemoved = labelNodeOfHbox.getText();
+        int selectedIndex = uploadedCSVFilesListView.getItems().indexOf(clickedHBox);
+        int length = uploadedCSVFilesListView.getItems().size();
+        if (selectedIndex > -1 && selectedIndex < length) {
+            Utils.removeCSVFileFromTipDirectory(fileNameToBeRemoved);
+            uploadedCSVFilesListView.getItems().remove(selectedIndex);
+        }
+    }
+
+    public void initializeListViewWithPreviousCSVFiles() {
+        List<String> csvFileDirectoryList = Utils.getDirectoryOfCSVFilesForDataConvTab();
+        if (csvFileDirectoryList != null && !csvFileDirectoryList.isEmpty()) {
+            List<String> csvFileNames = new ArrayList<>();
+            for (String fullFileName : csvFileDirectoryList) {
+                String[] splitedParts = fullFileName.split("=");
+                csvFileNames.add(splitedParts[0]);
+            }
+            populateListViewOfUploadedCSVFiles(csvFileNames);
+        }
+    }
+
+    private int getInitHboxId() {
+        int hBoxId = 101;
+        if (!uploadedCSVFilesListView.getItems().isEmpty()) {
+            //Taking the first item's Id because we are adding the least item at the first position of list.
+            hBoxId = Integer.parseInt(uploadedCSVFilesListView.getItems().get(0).getId()) + 1;
+        }
+        return hBoxId;
+    }
+
+    public BUComboBox getBuComboBox() {
+        return buComboBox;
+    }
+
+    public ListView<HBox> getUploadedCSVFilesListView() {
+        return uploadedCSVFilesListView;
+    }
+
+    public TextArea getDbConversionDetailedLog() {
+        return dbConversionDetailedLog;
     }
 }

@@ -27,7 +27,7 @@ public class FileChooserController {
 //            startProcessButton.setDisable(false);
 //            detailedLogButton.setDisable(false);
 //            direcotryTxtBox.setText(selectedFile.getAbsolutePath());
-            Utils.saveDirectory(selectedFile.getAbsolutePath());
+//            Utils.saveDirectory(selectedFile.getAbsolutePath());
             ItemMasterService itemMasterService = new ItemMasterService();
             List<ItemMaster> itemMasters = itemMasterService.loadPartNumbers(selectedFile.getAbsolutePath());
 //            totalPartNumber = itemMasters.size();
