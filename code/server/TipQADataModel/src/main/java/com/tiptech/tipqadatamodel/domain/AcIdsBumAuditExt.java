@@ -1,5 +1,5 @@
 
-// LINT_TAG 3DBD74D341867265D2E12321BE9EDD55D5BFAAF95076F2DFF22030C329361D55
+// LINT_TAG 41F92871D165EA7F4EEB5E11DD3F178EB95D6983BFFEBD6827F7F13D5C3988A4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -35,6 +35,7 @@ public class AcIdsBumAuditExt extends DomainBase {
         this.rskAccess = "F";
         this.fmeAccess = "F";
         this.cmAccess = "F";
+        this.programCodeAccess = "D";
     }
 
 //    public long getAcIdsBumAuditExtPk() {
