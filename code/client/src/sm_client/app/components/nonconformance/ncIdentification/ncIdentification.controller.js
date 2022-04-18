@@ -1,4 +1,4 @@
-// LINT_TAG D12CB6BCBAA0B89144BF6FDB23B609633416C15598D05F09AB71C01CB43CFA51
+// LINT_TAG AF70682F79E75F8116E8771F43A198FBF78F7C004B83096CE9D84C64DF2B6C14
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2515,7 +2515,7 @@ class NcIdentificationController extends NonconformanceController {
         let statusList = [ "WA", "WCL", "CLS" ];
         let allStatusList = [ "WA", "WCL", "WCA", "WD", "WPD", "SPR", "CLS" ];
         this.setElementState("binLocationCode", "F", this.ncType.binLocationValidate, "F");
-        this.setElementState("customerNcnumber", "F", this.ncType.custNcNumberValidate, "F", this.checkEditableAccess("F", [ "WA", "WCL", "WCA", "WD", "WPD", "SPR" ]));
+        this.setElementState("customerNcnumber", "F", this.ncType.custNcNumberValidate, "F", this.checkEditableAccess("T", [ "WA", "WCL", "WCA", "WD", "WPD", "SPR" ]));
         this.setElementState("customerNumber", this.userData.restrictCustomer ? "T" : this.ncType.lockCustomerNumber, this.ncType.customerNumberValidate, "F", this.checkEditableAccess(this.ncType.editCustomerWoReverse, allStatusList));
         this.setElementState("dueDate", this.ncType.lockDueDate, "O", "F", this.checkEditableAccess(this.ncType.editDateDueWoReverse, allStatusList));
         this.setElementState("dmDocRev", "T", "O", "F");
@@ -2541,7 +2541,7 @@ class NcIdentificationController extends NonconformanceController {
         this.setElementState("ncQtyNc", "F", "O", "T");
         this.setElementState("ncRecNum", "F", this.ncType.rNmbrValidate, "F");
         this.setElementState("ncReferenceDoc", "F", this.ncType.refDocValidate, this.ncType.forceReferenceDoc);
-        this.setElementState("ncSummary", "F", "O", this.ncType.forceNcSummary, this.checkEditableAccess("F", [ "WA", "WCL", "WCA", "WD", "WPD", "SPR" ]));
+        this.setElementState("ncSummary", "F", "O", this.ncType.forceNcSummary, this.checkEditableAccess("T", [ "WA", "WCL", "WCA", "WD", "WPD", "SPR" ]));
         // $('#ncSummary').attr('contenteditable', !this.lookUpUIElementById["ncSummary"].isReadOnly);
         this.setElementState("ncSupplier", this.ncType.lockSupplierFld, this.ncType.snValidate, "F", this.checkEditableAccess(this.ncType.editSupplierWoReverse, statusList));
         this.setElementState("ncSupPn", "F", this.ncType.supplierPartValidate, "F");
