@@ -7,6 +7,7 @@ import com.tiptech.cleandbtool.entities.Settings.InputFieldPlaceHolders;
 import com.tiptech.cleandbtool.entities.enums.Enums;
 import com.tiptech.cleandbtool.services.ConnectToDatabaseService;
 import com.tiptech.cleandbtool.utils.StringUtils;
+import com.tiptech.cleandbtool.views.uielements.DbMenu;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.Scene;
@@ -46,6 +47,7 @@ public class ConnectToDatabaseController{
     private Tooltip passwordFieldToolTip;
     private Tooltip testConnectionStatusFieldTooltip;
     private Stage newWindow;
+    private DbMenu dbMenu;
 
 
     private ConnectToDatabaseService connectToDatabaseService;
@@ -187,9 +189,10 @@ public class ConnectToDatabaseController{
         }
     }
 
-    public void start() {
+    public void start(DbMenu dbMenu) {
         newWindow.show();
         populateFields();
+        this.dbMenu = dbMenu;
     }
 
     public void clickOnCancelButton() {
@@ -234,6 +237,7 @@ public class ConnectToDatabaseController{
         String saveConnectionMessage = connectToDatabaseService.saveConnection(connectionSettings);
         if ("Connection saved successfully.".equals(saveConnectionMessage)) {
             this.currentConnectionSettings = connectionSettings;
+            this.dbMenu.setText("Database - " + this.currentConnectionSettings.getDatabaseName());
             Stage stage = (Stage) saveButton.getScene().getWindow();
             stage.close();
         }
