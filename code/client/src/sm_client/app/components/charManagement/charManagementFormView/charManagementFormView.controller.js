@@ -1,4 +1,4 @@
-// LINT_TAG 89235CCC602DA3B4C002CFFABF518A0780129AD91F22BA5A2A45ABF1834A4C2A
+// LINT_TAG 27915B2E94AED53A2A8CC1063FDE232B7C6B486445EBDBDA64B556DF6D34611E
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -1349,7 +1349,7 @@ class CharManagementFormViewController extends CharManagementController {
                                     partNumberList.splice(index, 1);
                                     this.removeIfPreviousHeaderExist("partNumber", true, partToDelete.gCharMngmntPartNumRelPk, true);
                                     this.removeIfPreviousHeaderExist("partRevision", true, partToDelete.gCharMngmntPartNumRelPk, true);
-                                    this.removePartNumberFromDeselectListOfBubbles(partToDelete, this);
+                                    this.removePartNumberFromDeselectListOfBubbles(partToDelete, this, this.partNumberHeaderInfo.partNumberList);
                                     this.headerPartNumberRelationGridUpdated();
                                 }
                             });
@@ -1360,7 +1360,7 @@ class CharManagementFormViewController extends CharManagementController {
                                     partNumberList.splice(index, 1);
                                     this.removeIfPreviousHeaderExist("partNumber", true, partToDelete.gCharMngmntPartNumRelPk, true);
                                     this.removeIfPreviousHeaderExist("partRevision", true, partToDelete.gCharMngmntPartNumRelPk, true);
-                                    this.removePartNumberFromDeselectListOfBubbles(partToDelete, this);
+                                    this.removePartNumberFromDeselectListOfBubbles(partToDelete, this, this.partNumberHeaderInfo.partNumberList);
                                     this.headerPartNumberRelationGridUpdated();
                                 }
                             });
@@ -3739,7 +3739,7 @@ class CharManagementFormViewController extends CharManagementController {
                         const previousValue = args.previousValue;
                         const newValue = lodash.toUpper(args.value);
                         if (previousValue != newValue) {
-                            this.removePartNumberFromDeselectListOfBubbles(e.row.data, this);
+                            this.removePartNumberFromDeselectListOfBubbles(e.row.data, this, this.partNumberHeaderInfo.partNumberList);
                             this.updatePartDetailsInGridRow(e, newValue);
                         }
                     };

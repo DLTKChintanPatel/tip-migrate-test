@@ -1,4 +1,4 @@
-// LINT_TAG 6816605AAFC9D80AEBF9C1A7F4914B555970C0E0CEFCFB0EA203E8A8A0A2A691
+// LINT_TAG 445B218BBF4A23FBFF7CB41596E187353490A309D4FA439793E10559FD164A2F
 'use strict';
 import ComponentController from '../components.controller';
 import lodash from 'lodash';
@@ -347,8 +347,14 @@ class CharManagementController extends ComponentController {
 
     deleteOrRectivateRecord(deleting) {
         let self = this;
-        let message = deleting ? this.getVariMessage("DELETE_RECORD_CONFIRM")
-            : this.getVariMessage("REACTIVATE_CONFIRMATION_MESSAGE").replace("%1%", this.getVariMessage("DRAWING_NO"));
+        let message;
+        if (deleting) {
+            message = (self.domain.currentSelectedRecord.isComplete === 'T') ? "DELETE_ENTIRE_DRAWING_FOR_COMPLETED_DRAWING"
+                : "DELETE_RECORD_CONFIRM";
+            message = this.getVariMessage(message);
+        } else {
+            message = this.getVariMessage("REACTIVATE_CONFIRMATION_MESSAGE").replace("%1%", this.getVariMessage("DRAWING_NO"));
+        }
         this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((result) => {
             if (result == self.enums.MESSAGE_DIALOG_BOX.YES) {
                 self.domain.isDeletingOrReactivating = true;
@@ -360,8 +366,11 @@ class CharManagementController extends ComponentController {
                 } else {
                     self.domain.currentSelectedRecord.rStatus = "A";
                 }
-                self.loadBubblesForSpecificCharMngmnt(partNumberRow.gCharManagementPk);
-                self.removePartNumberFromDeselectListOfBubbles(self.domain.currentSelectedRecord.gCharMngmntPartNumRel, self);
+                self.loadBubblesForSpecificCharMngmnt(self.domain.currentSelectedRecord.gCharManagementPk);
+                self.removePartNumberFromDeselectListOfBubbles(self.domain.currentSelectedRecord.gCharMngmntPartNumRel, self, self.domain.activePartNumRelList);
+                if (deleting && self.domain.currentSelectedRecord.isComplete === 'T') {
+                    self.updateBubbleListForCompletedDrawingDeletion(self.domain.currentSelectedRecord);
+                }
                 self.saveRecord(self.domain.currentSelectedRecord, {
                     "savePartNumberRelList": true,
                     "partNumberRelList":     partNumberRelList
@@ -497,11 +506,14 @@ class CharManagementController extends ComponentController {
     }
     getPartNumberRelList(record, deleting) {
         let partNumberRelList = [];
+        if (deleting && record.isComplete === 'T') {
+            return [];
+        }
         if (deleting) {
             lodash.forEach(this.domain.charManagementListGridData, (charMngmntRec)=>{
                 let partNumRelData = {};
-                if (charMngmntRec.gCharMngmntPartNumRel.partNumber != record.gCharMngmntPartNumRel.partNumber
-                    && charMngmntRec.gCharMngmntPartNumRel.partRevision != record.gCharMngmntPartNumRel.partRevision
+                if ((charMngmntRec.gCharMngmntPartNumRel.partNumber != record.gCharMngmntPartNumRel.partNumber
+                    || charMngmntRec.gCharMngmntPartNumRel.partRevision != record.gCharMngmntPartNumRel.partRevision)
                     && charMngmntRec.gCharMngmntPartNumRel.gCharManagementPk === record.gCharMngmntPartNumRel.gCharManagementPk
                     && charMngmntRec.gCharMngmntPartNumRel.businessUnit === record.gCharMngmntPartNumRel.businessUnit) {
                     partNumRelData.partNumber = charMngmntRec.gCharMngmntPartNumRel.partNumber;
@@ -567,7 +579,7 @@ class CharManagementController extends ComponentController {
         this.domain.bubbleList = lodash.cloneDeep(bubbles);
         this.convertBubbleAdditionalPropertiesToObj();
     }
-    removePartNumberFromDeselectListOfBubbles(partNumberRow, formViewScope) {
+    removePartNumberFromDeselectListOfBubbles(partNumberRow, formViewScope, partNumList) {
         this.domain.bubbleList.filter(bubble => bubble.rStatus == 'A' &&
                 bubble.bubbleState == 'N' &&
                 lodash
@@ -588,6 +600,14 @@ class CharManagementController extends ComponentController {
                     a => a == partNumberRow.gCharMngmntPartNumRelPk);
                 bubble.bubbleState = lodash.size(lodash.get(bubble, "bubbleAdditionalProperties.selectedPartNumberPkList", [])) > 0
                     ? bubble.bubbleState : "N";
+                if (bubble.bubbleState === "N") {
+                    bubble.bubbleAdditionalProperties.deselectedPartNumberPkList = lodash.filter(partNumList, (rec) => {
+                        return !lodash
+                            .get(bubble, "bubbleAdditionalProperties.selectedPartNumberPkList", [])
+                            .includes(rec.gCharMngmntPartNumRelPk) && rec.gCharMngmntPartNumRelPk != partNumberRow.gCharMngmntPartNumRelPk;
+                    }).map(element => element.gCharMngmntPartNumRelPk);
+                    bubble.bubbleAdditionalProperties.selectedPartNumberPkList = [];
+                }
                 formViewScope.bubbleUpdated(bubble.bubbleNo);
             });
     }
@@ -606,6 +626,15 @@ class CharManagementController extends ComponentController {
                 this.domain.updatedBubbleList.push(clonedBubble);
             }
         }
+    }
+    updateBubbleListForCompletedDrawingDeletion(record) {
+        this.domain.updatedBubbleList = [];
+        lodash.forEach(this.domain.bubbleList, bubble => {
+            const clonedBubble = lodash.cloneDeep(bubble);
+            clonedBubble.bubbleAdditionalProperties = JSON.stringify(clonedBubble.bubbleAdditionalProperties);
+            clonedBubble.rStatus = "I";
+            this.domain.updatedBubbleList.push(clonedBubble);
+        });
     }
 }
 
