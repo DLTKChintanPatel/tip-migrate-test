@@ -1,4 +1,4 @@
-// LINT_TAG 314F80585559CF5DD6C9E30E5D1B14A3D65D1DC576F44BC5C51C7E4ADE9D53FE
+// LINT_TAG 8A9182A11533D3ABF1BE38D055A3D2F3F99B807C9285F168567E7A2E4E4BD046
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1936,6 +1936,24 @@ class ncClosureController extends NonconformanceController {
             this.domain.updateConfigFromModalPromise.resolve([]);
         }
         return this.domain.updateConfigFromModalPromise.promise;
+    }
+
+    allowNavNextLine() {
+        if ( !this.isNullOrEmpty( this.ncData.nclinesCls )
+        && (this.scope.currentNumber != null || this.scope.currentNumber != undefined)
+        && this.ncData.nclinesCls.length - 1 > this.scope.currentNumber ) {
+            return false;
+        }
+        return true;
+    }
+
+    allowNavPreviousLine() {
+        if ( !this.isNullOrEmpty( this.ncData.nclinesCls )
+        && (this.scope.currentNumber != null || this.scope.currentNumber != undefined)
+        && this.scope.currentNumber > 0 ) {
+            return false;
+        }
+        return true;
     }
 }
 
