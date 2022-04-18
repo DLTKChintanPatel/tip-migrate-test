@@ -1,4 +1,4 @@
-// LINT_TAG E17CE43968F6B054812DEC87FC0DAA26E31EA7B033C30ADF8534BEC25E51B977
+// LINT_TAG F3D6A102CD611B7712B39491E23D54C623D04DC13E98742D5F35ABA0A44350D9
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -549,7 +549,7 @@ class SmProcessCapabilityController extends SupplierMasterController {
         let request = {
             "loginId":             this.userData.loginId,
             "businessUnit":        this.userData.businessUnit,
-            "supplierNumber":      this.currentSupplier.supplier,
+            "supplierNumber":      this.domain.currentSupplier.supplier,
             "siteCode":            this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
             "processCapabilities": this.smProcessCapabilityGridData
         };
