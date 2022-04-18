@@ -68,6 +68,7 @@ public class CharManagementService {
     @Autowired
     private AttachmentsDAO attachmentsDAO;
 
+    @Transactional
     public CharManagementSaveRequestDTO saveOrUpdateCharManagement (CharManagementSaveRequestDTO request) throws Exception {
         GCharManagement recordFromRequest = request.getCharManagement();
         GCharManagement existingRecord = charManagementDAO.getCharManagementRecord(recordFromRequest.getDrawingNo(),
@@ -149,8 +150,8 @@ public class CharManagementService {
         resultDTO.setFilename(drawing.getFileName());
         return resultDTO;
     }
-
-    private void prepareAndSaveRecord (GCharManagement record, boolean newRecord, List<GCharMngmntBubbles> bubblesList, List<GCharMngmntPartNumRel> partNumbersToSave, Boolean savePartNumberRelList) throws Exception {
+    @Transactional
+    void prepareAndSaveRecord(GCharManagement record, boolean newRecord, List<GCharMngmntBubbles> bubblesList, List<GCharMngmntPartNumRel> partNumbersToSave, Boolean savePartNumberRelList) throws Exception {
         Date curDate = dateUtils.getCurrentUTCDate();
         record.setRevision(newRecord ? 1L : (record.getRevision() + 1L));
         record.setWhoModified(userInfo.getLoginId());
@@ -159,6 +160,7 @@ public class CharManagementService {
         if (!isNull(bubblesList) && !bubblesList.isEmpty()) {
             for (GCharMngmntBubbles bubble : bubblesList) {
                 bubblesToSave.add(prepareBubbleToSave(bubble, curDate, record.getInspectionType()));
+                deactivteOrReactivateCritRecordListForBubble(bubble,record);
             }
         }
         charManagementDAO.saveOrUpdateCharManagement(record, newRecord, bubblesToSave,partNumbersToSave,savePartNumberRelList);
@@ -657,5 +659,25 @@ public class CharManagementService {
         response.setBubblesList(gCharMngmntBubbleDAO.getCharManagementBubblesList(request.getgCharManagementPkList(),
                 request.getBusinessUnit()));
         return response;
+    }
+    @Transactional
+    public void deactivteOrReactivateCritRecordListForBubble(GCharMngmntBubbles bubble, GCharManagement record) throws Exception {
+        JsonNode critRows = JsonHelper.stringToJSON(bubble.getCritRecordList());
+        Session session = sessionFactory.getCurrentSession();
+        for (int i = 0; i < critRows.size(); i++) {
+            JsonNode critRow = critRows.get(i);
+            if (critRow.has("savedCritSnList")) {
+                List<Long> critSnList = new ArrayList<>();
+                JsonNode savedCritSns = critRow.get("savedCritSnList");
+                for (int j = 0; j < savedCritSns.size(); j++) {
+                    critSnList.add(savedCritSns.get(j).asLong());
+                }
+                List<RiCriteria> riCriteriaList = riCriteriaDAO.getRiSpecificCritByCritSnList(session,critSnList,record.getBusinessUnit());
+                for (RiCriteria riCriteria : riCriteriaList) {
+                    riCriteria.setRStatus(record.getrStatus());
+                    riCriteria.setCritRev(riCriteria.getCritRev() + 1);
+                }
+            }
+        }
     }
 }

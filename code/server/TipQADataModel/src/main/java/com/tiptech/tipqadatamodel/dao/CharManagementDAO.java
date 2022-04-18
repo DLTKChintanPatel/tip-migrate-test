@@ -1,4 +1,4 @@
-// LINT_TAG 645F14E0561CEB3DF083CC2D4F9E9A5048223BA89060E78A1875A11672456943
+// LINT_TAG 2CE54CFB8F705BB199DC9DF954BFA472DD52C4B39467DD1661A2DD2ADAED29F9
 package com.tiptech.tipqadatamodel.dao;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -50,11 +50,24 @@ public class CharManagementDAO extends BaseDAO {
                 if (partNumberRel.getgCharMngmntPartNumRelPk() > 0) {
                     partNumExistMap.put(partNumberRel.getgCharMngmntPartNumRelPk(), partNumberRel);
                 } else {
+                    GCharMngmntPartNumRel previouslyDeletedRecord = existingPartNumRel.stream()
+                            .filter(element -> element.getgCharManagementPk() == partNumberRel.getgCharManagementPk()
+                                    && element.getBusinessUnit().equals(partNumberRel.getBusinessUnit())
+                                    && element.getPartNumber().equals(partNumberRel.getPartNumber())
+                                    && element.getPartRevision().equals(partNumberRel.getPartRevision())
+                                    && "I".equals(element.getrStatus()))
+                            .findFirst()
+                            .orElse(null);
                     long currentPk = partNumberRel.getgCharMngmntPartNumRelPk();
-                    partNumberRel.setgCharMngmntPartNumRelPk(0);
-                    partNumberRel.setrStatus("A");
-                    session.saveOrUpdate(partNumberRel);
-                    partNumberRelPkMap.put(currentPk, partNumberRel.getgCharMngmntPartNumRelPk());
+                    if (!isNull(previouslyDeletedRecord)) {
+                        partNumberRel.setgCharMngmntPartNumRelPk(previouslyDeletedRecord.getgCharMngmntPartNumRelPk());
+                        partNumExistMap.put(previouslyDeletedRecord.getgCharMngmntPartNumRelPk(), partNumberRel);
+                    } else {
+                        partNumberRel.setgCharMngmntPartNumRelPk(0);
+                        partNumberRel.setrStatus("A");
+                        session.saveOrUpdate(partNumberRel);
+                        partNumberRelPkMap.put(currentPk, partNumberRel.getgCharMngmntPartNumRelPk());
+                    }
                 }
             }
             if (!isNull(existingPartNumRel) && !existingPartNumRel.isEmpty()) {
