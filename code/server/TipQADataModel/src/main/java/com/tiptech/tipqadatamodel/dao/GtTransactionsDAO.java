@@ -1,4 +1,4 @@
-// LINT_TAG 920CF9D8D861A8D0DB6EDE2D7E038F73B943E6E68E584A002B99DF267D0C71E
+// LINT_TAG 854439AED9701AFEBBA552027EC6EE79201CA1855C9BF1BEB5A23729F58FD7F4
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.GtTransRecordDTO;
@@ -452,6 +452,7 @@ public class GtTransactionsDAO extends BaseDAO {
         sql.append("G_VENDOR.V_NAME, \n");
         sql.append("GT_VEND_USE.GT_VEND_USE_PK, \n");
         sql.append("GT_VEND_USE.VEND_USE_MTSN, \n");
+        sql.append("GT_VEND_USE.VEND_USE_OUT_MTSN, \n");
         sql.append("GT_VEND_USE.RELEASE_NUM, \n");
         sql.append("GT_MASTER.CONTRACT_AUTH_DOC, \n");
         sql.append("GT_MASTER.CONTRACT_AUTH_DATE \n");
@@ -522,6 +523,7 @@ public class GtTransactionsDAO extends BaseDAO {
                 newRec.setGtVendUsePk(((BigDecimal)item[i]).longValue());
                 i++;
                 newRec.setInMtsn(item[i] != null ? ((BigDecimal)item[i]).longValue() : 0);
+                i++;
                 newRec.setOutMtsn(item[i] != null ? ((BigDecimal)item[i]).longValue() : 0);
                 i++;
                 newRec.setReleaseNum(item[i] != null ? ((BigDecimal)item[i]).longValue() : 0);
