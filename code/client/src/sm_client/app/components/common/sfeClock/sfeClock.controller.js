@@ -322,8 +322,9 @@ class SFEClockController extends ComponentController {
     }
 
     clearFieldsForNonLaborChargeType(newRecord) {
-        const fieldsNeedToBeNull = ["stepOrder", "stepOrderSub", "workOrder", "orgId", "laborType"];
+        const fieldsNeedToBeNull = ["stepOrder", "stepOrderSub", "workOrder", "orgId"];
         fieldsNeedToBeNull.forEach(key => newRecord[key] = null);
+        newRecord.stepOrderSub = 0;
     }
 
     sfeClockMultiOff() {
@@ -339,6 +340,7 @@ class SFEClockController extends ComponentController {
             
             let gridInstance = getGridInstance( this.sfeClockGridContainer );
             if ( gridInstance ) {
+                gridInstance.deselectRows(rows);
                 gridInstance.repaint();
             }
             
@@ -506,10 +508,25 @@ class SFEClockController extends ComponentController {
                 if (message) {
                     this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                         angular.element('#sfeClockMultiModal').modal('hide');
+                        if(this.deferred) {
+                            this.deferred.resolve({
+                                "userId":    this.userId,
+                                "message":   this.getVariMessage(message),
+                                "clockedIn": false
+                            });
+                        }
                     });
                 } else {
                     angular.element('#sfeClockMultiModal').modal('hide');
                     this.refreshMultiClockState();
+                    if(this.deferred) {
+                        const userId = clockInDataList[0].loginid
+                        this.deferred.resolve({
+                            "userId":    userId,
+                            "message":   null,
+                            "clockedIn": true
+                        });
+                    }
                 }
             })
     }
@@ -538,6 +555,7 @@ class SFEClockController extends ComponentController {
     sfeClockMultiOK() {
         $log.info("sfeClockMultiOK");
         let sfeClockPromise = Promise.resolve(false);
+        const clockedInRecords = this.getModifiedClockOnDataList().length;
         if (this.isForExternalDataSend) {
             sfeClockPromise = this.sfeMultiClockSaveForExternal();
         } else {
@@ -547,6 +565,14 @@ class SFEClockController extends ComponentController {
             if(reload) {
                 this.refreshMultiClockState();
                 $('#sfeClockMultiModal').modal('hide');
+                if(this.deferred) {
+                    const userId = clockedInRecords.length > 0 ? clockedInRecords[0].loginid: this.userId
+                    this.deferred.resolve({
+                        "userId":    userId,
+                        "message":   null,
+                        "clockedIn": clockedInRecords.length > 0
+                    });
+                }
             }
         })
     }
@@ -587,7 +613,7 @@ class SFEClockController extends ComponentController {
         this.laborType = "REG";
         this.isNcNumberDisabled = true;
         this.laborTypeDisable = false;
-        this.externalApiEnabled = lodash.get(this, "userData.businessUnitObj.gBusinessUnitExt.sendLaborChargingDataExt", "F");
+        this.externalApiEnabled = lodash.get(this, "userData.businessUnitObj.gBusinessUnitExt.sendLaborChargingDataExt", "F") == "T";
         this.isNcNumberDisabled = true;
         if (this.sfeDomain.currentOperationInfo.operation && this.sfeDomain.currentOperationInfo.operation.reworkStep == "T") {
             this.laborType = "REW";
@@ -1061,7 +1087,7 @@ class SFEClockController extends ComponentController {
         this.confirmButtonDisabled = true;
         this.loginAuthenticated = "";
         this.canClockOffAnyUser = lodash.get(this, 'sfeDomain.sfePwAdmin.allowClockOffOtherUser', 'F') == 'T';
-        this.externalApiEnabled = lodash.get(this, "userData.businessUnitObj.gBusinessUnitExt.sendLaborChargingDataExt", "F");
+        this.externalApiEnabled = lodash.get(this, "userData.businessUnitObj.gBusinessUnitExt.sendLaborChargingDataExt", "F") == "T";
         if (this.isForExternalDataSend) {
             this.populateChargeTypeList();
             let params = {
@@ -1131,15 +1157,6 @@ class SFEClockController extends ComponentController {
                         this.deferred.resolve(val);
                     } else {
                         self.sfeClockGridData = data.sfeClockData ? data.sfeClockData : [];
-                        // let currentlyLoggedInUserClockRec = self.sfeClockGridData.find(rec => rec.loginid == self.userData.loginId);
-                        // if (currentlyLoggedInUserClockRec) {
-                        //     let dataGrid = getGridInstance(self.sfeClockGridContainer);
-                        //     if (dataGrid) {
-                        //         dataGrid.selectRows(currentlyLoggedInUserClockRec);
-                        //     }
-                        //     self.loginid = currentlyLoggedInUserClockRec.loginid;
-                        //     self.loginChanged();
-                        // }
                         self.openMultiClockModal();
                     }
                 });
@@ -1153,7 +1170,7 @@ class SFEClockController extends ComponentController {
             this.multiFlag = true;
         }
         this.onFlag = true;
-        this.externalApiEnabled = lodash.get(this, "userData.businessUnitObj.gBusinessUnitExt.sendLaborChargingDataExt", "F");
+        this.externalApiEnabled = lodash.get(this, "userData.businessUnitObj.gBusinessUnitExt.sendLaborChargingDataExt", "F") == "T";
         this.deferred = this.$q.defer();
         if (this.userData.businessUnitObj.activateTimeCharging != "T") {
             let val = {
@@ -1236,7 +1253,7 @@ class SFEClockController extends ComponentController {
 
         gridConfig.onSelectionChanged = (e) => {
             $log.info('sfeClock onSelectionChanged', e);
-            if (e.selectedRowsData && e.selectedRowsData.length > 0 && e.selectedRowsData[0].loginid != self.loginid) {
+            if (e.selectedRowsData && e.selectedRowsData.length > 0 && e.selectedRowsData[0].loginid != self.loginid && this.userData.businessUnitObj.allowMultiTime == 'T') {
                 self.loginid = e.selectedRowsData[0].loginid;
                 self.loginChanged();
             }
