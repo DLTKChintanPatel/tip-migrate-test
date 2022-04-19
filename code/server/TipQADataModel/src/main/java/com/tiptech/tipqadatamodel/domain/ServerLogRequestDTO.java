@@ -1,4 +1,4 @@
-// LINT_TAG B3C78C7FE0A677178B34C2E9D91536EEB1EF4EF08BA62901F5BC8C8101E2375C
+// LINT_TAG B72D1F6E55ACB42C1390EA6985CB608C8FF597572B9813E3595B8F054D635A25
 package com.tiptech.tipqadatamodel.domain;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -11,6 +11,7 @@ public class ServerLogRequestDTO extends BaseRequestDTO {
     private List<String> moduleList;
     private String loggingLevel;
     private String requestType;
+    private Integer logDuration;
 
     public String getModule() {
         return module;
@@ -42,5 +43,13 @@ public class ServerLogRequestDTO extends BaseRequestDTO {
 
     public void setModuleList(List<String> moduleList) {
         this.moduleList = moduleList;
+    }
+
+    public Integer getLogDuration() {
+        return logDuration;
+    }
+
+    public void setLogDuration(Integer logDuration) {
+        this.logDuration = logDuration;
     }
 }

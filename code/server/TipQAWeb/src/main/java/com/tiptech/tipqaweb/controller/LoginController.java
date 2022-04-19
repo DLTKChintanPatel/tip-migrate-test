@@ -1,4 +1,4 @@
-// LINT_TAG EE3108D0D00C7DB327BC5C4768EDD69C153BCBDF3FEE2A8EEF743085DAD71024
+// LINT_TAG 3BEBD3285FB8E67453AD7DE0AE557A3DD8F7DF7ADF933F512EF1C35533C37AFB
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableAccess;
@@ -32,7 +32,7 @@ import com.tiptech.tipqaservices.dto.getLanguageRequestDTO;
 import com.tiptech.tipqaservices.dto.setDefaultBURequestDTO;
 import com.tiptech.tipqaservices.dto.setDefaultBUResponseDTO;
 import com.tiptech.tipqaservices.service.LanguageService;
-import com.tiptech.tipqaservices.service.ServerLogService;
+import com.tiptech.tipqaservices.service.AccessControl.ServerLogService;
 import com.tiptech.tipqaservices.service.TransactionLogService;
 import com.tiptech.tipqaservices.service.UserInfo;
 import com.tiptech.tipqaservices.service.UserService;

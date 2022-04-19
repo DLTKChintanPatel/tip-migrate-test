@@ -1,4 +1,4 @@
-// LINT_TAG 2205F771D21AC2B97E63BAD274192F185C367CFEFCA5ED5033C215ABCF1DE48
+// LINT_TAG D901EF2EDA178D2D0B5849E5F0B9F9EE97DB00B923037CC359AAC19A7E6FF1EC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,11 +13,11 @@ import org.apache.commons.io.FilenameUtils;
 import org.apache.commons.io.IOUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.springframework.util.ResourceUtils;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.BufferedOutputStream;
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -34,6 +34,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Stream;
+import java.util.zip.GZIPInputStream;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 
@@ -288,4 +289,29 @@ public final class FileUtils {
         return FilenameUtils.getName(link);
     }
 
+    public static boolean validateFileExists(String fileName) {
+        return new File(fileName).isFile();
+    }
+
+    public static void unzipGzip(String source, String target) throws IOException {
+        Path sourcePath = Paths.get(source);
+        Path targetPath = Paths.get(target);
+        File destDir = targetPath.toFile();
+        if (!destDir.exists()) {
+            destDir.mkdir();
+        }
+
+        try (GZIPInputStream gis = new GZIPInputStream(
+                new FileInputStream(sourcePath.toFile()));
+             FileOutputStream fos = new FileOutputStream(targetPath.toFile())) {
+
+            // copy GZIPInputStream to FileOutputStream
+            byte[] buffer = new byte[5242880];
+            int len;
+            while ((len = gis.read(buffer)) > 0) {
+                fos.write(buffer, 0, len);
+            }
+        }
+
+    }
 }

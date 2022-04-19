@@ -1,10 +1,9 @@
-// LINT_TAG 5D38EBAF249729F4E421DD2EB0FC86A360E3BFFA17325CD2958DC0AD43DDE773
+// LINT_TAG F24BFBF9F87EEB301B1B62B41A6D5A5C211469F95857E819A0605296ED0B113C
 package com.tiptech.tipqadatamodel.util;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.GWorkDaysDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
-import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.dto.TimeZoneInfo;
 import org.hibernate.Session;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -27,12 +26,13 @@ import java.util.Collections;
 import java.util.Date;
 import java.util.EnumSet;
 import java.util.List;
-import java.util.Objects;
 import java.util.Set;
 import java.util.TimeZone;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.stream.Collectors;
+
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -593,7 +593,7 @@ public class DateUtils {
 
     public static int getYearFromDate(Date date) {
         int result = -1;
-        if (!Objects.isNull(date)) {
+        if (!isNull(date)) {
             Calendar cal = Calendar.getInstance();
             cal.setTime(date);
             result = cal.get(Calendar.YEAR);
@@ -603,7 +603,7 @@ public class DateUtils {
 
     public static int getMonthFromDate(Date date) {
         int result = -1;
-        if (!Objects.isNull(date)) {
+        if (!isNull(date)) {
             Calendar cal = Calendar.getInstance();
             cal.setTime(date);
             result = cal.get(Calendar.MONTH);
@@ -685,7 +685,7 @@ public class DateUtils {
     public Date convertObjectToDate(Object obj, String backUpDateFormat) throws Exception {
         String dateString = obj.toString();
         Date dateObj = getDateFromISOString(dateString);
-        if (Objects.isNull(dateObj)) {
+        if (isNull(dateObj)) {
             SimpleDateFormat format = new SimpleDateFormat(backUpDateFormat);
             dateObj = format.parse(dateString);
         }
@@ -787,6 +787,25 @@ public class DateUtils {
 
     public Date getCurrentBuTimeZoneDate(String businessUnit) {
         return convertToBuTimeZone(getCurrentUTCDate(), businessUnitDAO.getBuTimeZone(businessUnit));
+    }
+
+    public String getMonthYearFromDate(Date date, String pattern) throws  Exception {
+        if (isNull(pattern)) {
+            pattern = "yyyy-MM";
+        }
+        DateFormat dateFormat = new SimpleDateFormat(pattern);
+        String strDate = dateFormat.format(date);
+        return strDate;
+    }
+
+    public String getDateString(Date date, String pattern) throws Exception {
+        if (isNull(pattern)) {
+            pattern = "yyyy-MM-dd";
+        }
+
+        DateFormat dateFormat = new SimpleDateFormat(pattern);
+        String strDate = dateFormat.format(date);
+        return strDate;
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG D0DFDCC844BE8C0CC3D529D5E9291E284787BD34546057CE692C9E6894AD0090
+// LINT_TAG A91B2574F68C2B6E1D5C812D7404E48E51F91EDEFC8C7F7AF1332F793A46A2AA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1136,7 +1136,10 @@ public class NonconformanceController {
             }
         } catch (Throwable e) {
             response = new NcProcessToNextStatusResponseDTO();
-            logger.error(e.getMessage(), e);
+//            logger.error(e.getMessage(), e);
+//            LogFactory.release(NonconformanceController.class.getClassLoader());
+            logger.info("TEST");
+            logger.error("TEST");
             response.setMessage(((e.getMessage() == null) ? e.getClass().getName() : e.getMessage()));
         }
         return response;
