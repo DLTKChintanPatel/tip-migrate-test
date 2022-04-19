@@ -11406,3 +11406,6 @@ PLEASE_ENTER_A_VALID_STEP_QUANTITY_FOR_SERIALIZED_WO= The Step Quantity has to b
 PLEASE_ENTER_A_VALID_STEP_QUANTITY_FOR_NON_SERIALIZED_WO= The Step Quantity has to be a numeric value greater than 0 and less than or equal to the Work Order Quantity
 PLEASE_ENTER_ACTION = Please enter an Action item before continuing
 PREVENT_CLOSING_NC_FROM_ONE_OF_THE_CAUSE_CODES = One or more of the cause codes used are flagged to prevent closing. Processing of the document to Closed Status is not allowed. Please review the cause codes on all line items and take the appropriate action.
+ALREADY_CLOCKED_ON_OR_UNCONFIRMED_CHANGE_WARNING=You are already Clocked On or an unconfirmed clocked off record associated with the current user exists.
+THE_RECORD_CANNOT_BE_CLOCKED_OFF_UNTIL_CONFIRM= Cannot clock off a clocked on record that is not confirmed yet. Please confirm the clocked on record and then clock off.
+PLEASE_AUTHENTICATE_FIRST = Please Authenticate first before continuing.

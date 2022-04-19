@@ -1,4 +1,4 @@
-// LINT_TAG 29802015A43DAC0D2D8A8C807732E88D8141A0440A83D3897B24512673BF4CC1
+// LINT_TAG 387C41C1951D6C34F6EB371A2B9EE612301D2E4436FB5B5DC6C10E16D5D8DBD4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2173,6 +2173,7 @@ public class ShopFloorService {
             /** TIPQA Logic continues below, if there are no errors*/
             if (StringHelper.isNullorEmpty(externalApiError)) {
                 sfeClockDAO.saveSfeClockRecord(newClock);
+                response.setUpdatedSfeClockData(newClock);
                 response.setSuccess(true);
                 UpdateWorkOrderOperationStepsRequestDTO stepRec = request.getgWorkOrderStep();
                 if ( request.getSfeClock().getTransactType().equals("I") &&
@@ -7589,50 +7590,62 @@ public class ShopFloorService {
         BaseDTO response = new BaseDTO();
         GBusinessUnit businessUnitObj = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
         List<Long> current = new ArrayList<>();
-        if (request.getIsClockIn()) {
-            ExternalClockData clockIn = request.getExternalClockData();
-            GWorkOrderOperationSteps immediateOperationStepFromHost =
-                    getImmediateOperationStepFromHost(clockIn.getWorkOrder(), clockIn.getStepOrder(), clockIn.getStepOrderSub(), clockIn.getBusinessUnit());
-            if (!isNull(immediateOperationStepFromHost)) {
-            ExternalClockData alreadyClockedIn = sfeClockDAO.getExternalClockedInData(clockIn.getLoginid(), clockIn.getBusinessUnit(),
-                        clockIn.getWorkOrder(), clockIn.getStepOrder(), immediateOperationStepFromHost.getStepOrderSub(), clockIn.getTimeChargeType());
+        for(ExternalClockData clockIn: request.getExternalClockInDataList()) {
+            boolean relatedToStep = "L".equals(clockIn.getTimeChargeType());
+            GWorkOrderOperationSteps immediateOperationStepFromHost = null;
+            if(relatedToStep) {
+                immediateOperationStepFromHost =
+                        getImmediateOperationStepFromHost(clockIn.getWorkOrder(), clockIn.getStepOrder(), clockIn.getStepOrderSub(), clockIn.getBusinessUnit());
+            }
+            if (!relatedToStep || !isNull(immediateOperationStepFromHost)) {
+                ExternalClockData alreadyClockedIn = sfeClockDAO.getExternalClockedInData(clockIn.getLoginid(), clockIn.getBusinessUnit(),
+                            clockIn.getWorkOrder(), clockIn.getStepOrder(), relatedToStep ? immediateOperationStepFromHost.getStepOrderSub(): null, clockIn.getTimeChargeType());
 
-            if (isNull(alreadyClockedIn)) {
-                String timeZoneId = businessUnitDAO.getBuTimeZone(businessUnitObj);
-                clockIn.setClockedOut("F");
-                clockIn.setEventOffline("F");
-                clockIn.setBuTimeZone(timeZoneId);
-                clockIn.setClockInOutTime(dateUtils.getCurrentUTCDate());
-                clockIn.setRStatus("A");
-                    clockIn.setWorkCenter(immediateOperationStepFromHost.getWorkCenter());
-                    clockIn.setStepOrderSub(immediateOperationStepFromHost.getStepOrderSub());
-                sfeClockDAO.saveOrUpdate(clockIn);
-                current.add(clockIn.getExternalClockDataPk());
-            }
-            }
-        } else {
-            for (ExternalClockData data : request.getExternalClockDataList()) {
-                GWorkOrderOperationSteps immediateOperationStepFromHost =
-                        getImmediateOperationStepFromHost(data.getWorkOrder(), data.getStepOrder(), data.getStepOrderSub(), data.getBusinessUnit());
-                if (isNull(immediateOperationStepFromHost)) {
-                    continue;
+                if (isNull(alreadyClockedIn)) {
+                    String timeZoneId = businessUnitDAO.getBuTimeZone(businessUnitObj);
+                    clockIn.setClockedOut("F");
+                    clockIn.setEventOffline("F");
+                    clockIn.setBuTimeZone(timeZoneId);
+                    if(clockIn.getClockInOutTime() == null) {
+                        clockIn.setClockInOutTime(dateUtils.getCurrentUTCDate());
+                    }
+                    clockIn.setRStatus("A");
+                    if(relatedToStep) {
+                        clockIn.setWorkCenter(immediateOperationStepFromHost.getWorkCenter());
+                        clockIn.setStepOrderSub(immediateOperationStepFromHost.getStepOrderSub());
+                    }
+                    sfeClockDAO.saveOrUpdate(clockIn);
+                    current.add(clockIn.getExternalClockDataPk());
                 }
-                
-                ExternalClockData clockOut = new ExternalClockData();
-                PropertyHelper.copyProperties(data, clockOut);
-                clockOut.setExternalClockDataPk(0);
-                clockOut.setEventOffline("F");
-                clockOut.setTransactType("O");
-                clockOut.setRStatus("A");
-                clockOut.setClockInOutTime(dateUtils.getCurrentUTCDate());
+            }
+        }
+        for (ExternalClockData data : request.getExternalClockOutDataList()) {
+            boolean relatedToStep = "L".equals(data.getTimeChargeType());
+            GWorkOrderOperationSteps immediateOperationStepFromHost = null;
+            if (relatedToStep) {
+                immediateOperationStepFromHost = getImmediateOperationStepFromHost(data.getWorkOrder(), data.getStepOrder(), data.getStepOrderSub(), data.getBusinessUnit());
+            }
+
+            if(relatedToStep && immediateOperationStepFromHost == null) {
+                continue;
+            }
+
+            ExternalClockData clockOut = new ExternalClockData();
+            PropertyHelper.copyProperties(data, clockOut);
+            clockOut.setExternalClockDataPk(0);
+            clockOut.setEventOffline("F");
+            clockOut.setTransactType("O");
+            clockOut.setRStatus("A");
+            clockOut.setClockInOutTime(dateUtils.getCurrentUTCDate());
+            if(relatedToStep) {
                 clockOut.setWorkCenter(immediateOperationStepFromHost.getWorkCenter());
                 clockOut.setStepOrderSub(immediateOperationStepFromHost.getStepOrderSub());
-                sfeClockDAO.saveOrUpdate(clockOut);
-                current.add(clockOut.getExternalClockDataPk());
-                // Update clocked out
-                data.setClockedOut("T");
-                sfeClockDAO.saveOrUpdate(data);
             }
+            sfeClockDAO.saveOrUpdate(clockOut);
+            current.add(clockOut.getExternalClockDataPk());
+            // Update clocked out
+            data.setClockedOut("T");
+            sfeClockDAO.saveOrUpdate(data);
         }
         if ("T".equals(businessUnitObj.getgBusinessUnitExt().getSendLaborChargingDataExt())) {
             ExternalClockResponseDTO clockResponse = sendDataToExternalAPI(current);
@@ -7879,10 +7892,10 @@ public class ShopFloorService {
         if (!isNull(data.getWorkOrder())) {
             action.put("orderNum", data.getWorkOrder());
         }
-        if (!isNull(data.getStepOrder())) {
+        if (!isNull(data.getStepOrder()) && data.getStepOrder() != 0) {
             action.put("operationNum", data.getStepOrder());
         }
-        if (!isNull(data.getStepOrderSub())) {
+        if (!isNull(data.getStepOrderSub()) && data.getStepOrderSub() != 0) {
             action.put("activityNum", data.getStepOrderSub());
         }
         payloadJson.set("action", action);
