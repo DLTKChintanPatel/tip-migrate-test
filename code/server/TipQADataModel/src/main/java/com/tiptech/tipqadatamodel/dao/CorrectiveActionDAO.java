@@ -1,4 +1,4 @@
-// LINT_TAG CFAA2C4BC119980FCA18CD0D3439DC8C0ED9CE934E67182F539736CE5E87DDED
+// LINT_TAG CAC2E7A5696D6D073FCDA727DC53B22C298A06E4BD11409BBC72FBC4B877B698
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1706,7 +1706,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder( 2048 );
         
-        sb.append(" SELECT DISTINCT " + joinCa + " as groupRow, COUNT( DISTINCT ca.CASN ) as groupCount, de." + groupDesc + " as description \n"
+        sb.append(" SELECT DISTINCT COALESCE( " + joinCa + " ,'') as groupRow, COUNT( DISTINCT ca.CASN ) as groupCount, de." + groupDesc + " as description \n"
                 + " FROM CORRECT ca \n"
                 + " LEFT JOIN CALINE_D lnd ON ca.BUSINESS_UNIT = lnd.BUSINESS_UNIT and ca.CASN = lnd.CASN \n" 
                 + " LEFT JOIN CALINE_CA_CO lncaco ON ca.BUSINESS_UNIT = lncaco.BUSINESS_UNIT and ca.CASN = lncaco.CASN \n" 
@@ -1721,7 +1721,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         
         //allow blank groups 
         if(req.isShowBlank()== false){
-            sb.append("and " + joinCa + " IS NOT NULL \n");
+            sb.append("and " + joinCa + " IS NOT NULL and " + joinCa + " <> '' \n");
         }
         
         //add in query fields for nonconform table
@@ -1729,7 +1729,7 @@ public class CorrectiveActionDAO extends BaseDAO {
 
         sb.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "ca", "CA_SUPPLIER", "SITE_CODE"));
 
-        sb.append(" GROUP BY " + joinCa + ", de." + groupDesc + " \n" 
+        sb.append(" GROUP BY COALESCE(  " + joinCa + ", ''), de." + groupDesc + " \n"
                 + " HAVING COUNT( DISTINCT ca.CASN ) >= :minPareto \n" 
                 + " ORDER BY groupCount DESC \n" );
         
@@ -1749,7 +1749,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         
         for ( Object item[] : qlist ) {
             CaParetoDTO dto = new CaParetoDTO();
-            dto.setHeaderValue2((String) item[0] );
+            dto.setHeaderValue2(isNullorEmpty((String)item[0]) ? null:  (String) item[0]);
             dto.setHeaderValue1(((Number) item[1]).longValue());
             dto.setHeaderValue3((String) item[2] );
             response.add( dto );
