@@ -1,4 +1,4 @@
-// LINT_TAG FCE0681AFF863DAF6F4DF282CE5642C8B4451D183068256C1D04F10420A4ABD1
+// LINT_TAG CAC2E7A5696D6D073FCDA727DC53B22C298A06E4BD11409BBC72FBC4B877B698
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1749,7 +1749,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         
         for ( Object item[] : qlist ) {
             CaParetoDTO dto = new CaParetoDTO();
-            dto.setHeaderValue2("".equals((String) item[0]) ? null:  (String) item[0]);
+            dto.setHeaderValue2(isNullorEmpty((String)item[0]) ? null:  (String) item[0]);
             dto.setHeaderValue1(((Number) item[1]).longValue());
             dto.setHeaderValue3((String) item[2] );
             response.add( dto );
