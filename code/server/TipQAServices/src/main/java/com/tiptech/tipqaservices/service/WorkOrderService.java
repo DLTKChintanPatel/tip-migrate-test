@@ -1,4 +1,4 @@
-// LINT_TAG 25979D8DF887218DE0AAC0783D1DAAB3477E9CDAC281BE9614C0ABE1D663CBCA
+// LINT_TAG E0311C464087FB77A00B51762656231F57A5EC8FFA0887171C639C99C734BC75
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2004,7 +2004,17 @@ public class WorkOrderService {
         if(woList.isEmpty()) {
             response.setSerialList(new ArrayList<>());
         } else {
-            response.setSerialList(gSerialAssignDAO.getGSerialAssignRecordsForWos(woList, req.getBusinessUnit()));
+            List<GSerialAssign> serialList = null;
+            if (nonconformHasStepInfo(nonconform)) {
+                long minStepSn = shopFloorDAO.getMinStepSn(nonconform.getWorkOrder(), nonconform.getOperationCode(),
+                        nonconform.getStepOrder(), nonconform.getStepOrderSub(), nonconform.getBusinessUnit());
+                serialList = gSerialAssignDAO.getSerialNumbersByStep(minStepSn, nonconform.getBusinessUnit());
+            }
+            if (!isNull(serialList) && !serialList.isEmpty()) {
+                response.setSerialList(serialList);
+            } else {
+                response.setSerialList(gSerialAssignDAO.getGSerialAssignRecordsForWos(woList, req.getBusinessUnit()));
+            }
         }
         return response;
     }
@@ -3239,5 +3249,10 @@ public class WorkOrderService {
                                          String businessUnit) {
         Long minStepSn = shopFloorDAO.getMinStepSn(workOrder, operationCode, stepOrder, stepOrderSub, businessUnit);
         return gSerialAssignDAO.getSerialListByStep(minStepSn, businessUnit);
+    }
+
+    public boolean nonconformHasStepInfo(Nonconform nonconform) {
+        return !isNull(nonconform.getWorkOrder()) && !isNull(nonconform.getOperationCode()) && !isNull(nonconform.getStepOrder())
+                && !isNull(nonconform.getStepOrderSub());
     }
 }

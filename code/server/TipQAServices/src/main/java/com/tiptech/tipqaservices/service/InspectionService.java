@@ -1,4 +1,4 @@
-// LINT_TAG 121C9CAA879E0F469D70487A09B212A2B271AFF31BF9DE37B605CC27A50DB635
+// LINT_TAG 1EE6FCF026E81683ADEA743511021A96966E980DD4D15E2A45048612CC9214B9
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -702,7 +702,15 @@ public class InspectionService {
         List<IpToolUsageDTO> toolUsageList = ipToolUsageDAO.getIpToolUsage( ipRec.getBusinessUnit(), ipRec.getIpsn() );
         response.setIpToolUsageData( toolUsageList );
 
-        response.setWorkOrder(workOrderDAO.getGWorkOrder(response.getIpRec().getWorkOrder(), userInfo.getBusinessUnit()));
+        GWorkOrders workOrder = workOrderDAO.getGWorkOrder(response.getIpRec().getWorkOrder(), userInfo.getBusinessUnit());
+        response.setWorkOrder(workOrder);
+
+        if (ipHasStepInfo(response.getIpRec())) {
+            GWorkOrderOperationSteps opStep = workOrderDAO.getGWorkOrderOperationStep(response.getIpRec().getWorkOrder(),
+                    response.getIpRec().getOperationCode(), response.getIpRec().getStepOrder().toString(), response.getIpRec().getStepOrderSub().toString(),
+                    response.getIpRec().getBusinessUnit(), response.getIpRec().getBusinessUnit());
+            response.setStepQty(!isNull(opStep) ? opStep.getStepQty() : workOrder.getOrderQty());
+        }
 
         return response;
     }
@@ -1087,9 +1095,13 @@ public class InspectionService {
                 response.setMessage( "PREVIOUS_STEPS_MUST_COMPLETE" );
                 return response;
             }
+
+            if (!isNull(selectedWorkOrderOperationStep) && checkLotQtyNullOrZero(reqRec)) {
+                reqRec.setLotQty(selectedWorkOrderOperationStep.getStepQty());
+            }
         }
 
-        if(gWorkOrders != null && reqRec != null && (reqRec.getLotQty() == null || BigDecimal.ZERO.equals(reqRec.getLotQty()))) {
+        if(gWorkOrders != null && checkLotQtyNullOrZero(reqRec)) {
             reqRec.setLotQty(gWorkOrders.getOrderQty());
         }
 
@@ -8155,5 +8167,14 @@ public class InspectionService {
         response = ipProcessToCommonCriteriaResp.getCriteriaList().isEmpty() ? true : false;
 
         return response;
+    }
+
+    private boolean checkLotQtyNullOrZero(IPInspectRecord record) {
+        return record != null && (record.getLotQty() == null || BigDecimal.ZERO.equals(record.getLotQty()));
+    }
+
+    private boolean ipHasStepInfo(IPInspectRecord ipRecord) {
+        return !isNull(ipRecord.getWorkOrder()) && !isNull(ipRecord.getOperationCode()) && !isNull(ipRecord.getStepOrder())
+                && !isNull(ipRecord.getStepOrderSub());
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 6B84D463D33BDA538A8591F184443272EFCF750AA1D402E7513F48D5DBAF6FF7
+// LINT_TAG 6E2DEB9C78221AF0D0B572D4E3546467A561E6B6EE8D7853024AC656EAA40B0B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,6 +21,8 @@ import com.tiptech.tipqadatamodel.dto.IpRecordToProcDTO;
 import com.tiptech.tipqadatamodel.dto.IpToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.LinkedNcDTO;
 import com.tiptech.tipqadatamodel.dto.ipDuplicateDTO;
+
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -52,6 +54,7 @@ public class IPInspectionResponseDTO extends BaseDTO {
     private String traceableWarningMessage;
     private IpSkipLot ipSkipLotRecord;
     private String isFromIpMainSerial;
+    private BigDecimal stepQty;
 
     //added for for grid of processCode's
     private List<IpRecordToProcDTO> processCodeRel;
@@ -279,5 +282,13 @@ public class IPInspectionResponseDTO extends BaseDTO {
 
     public void setIsFromIpMainSerial(String isFromIpMainSerial) {
         this.isFromIpMainSerial = isFromIpMainSerial;
+    }
+
+    public BigDecimal getStepQty() {
+        return stepQty;
+    }
+
+    public void setStepQty(BigDecimal stepQty) {
+        this.stepQty = stepQty;
     }
 }

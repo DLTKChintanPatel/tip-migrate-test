@@ -1,10 +1,12 @@
-// LINT_TAG 47820E10194303A65BD0BAF1A8FB45D9161B421F916E8F58FEACE5ECD2EF90B1
+// LINT_TAG 4CAB0A4DD647030B299A5E5349BB7B8406D38ED6A3FF447C2863988E2E36D679
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqadatamodel.dto;
+
+import java.math.BigDecimal;
 
 /**
  *
@@ -20,6 +22,7 @@ public class WorkOrderOperationStepDTO {
     private String launchExternalType;
     private String altOperation;
     private Long alternateGrp;
+    private BigDecimal stepQty;
 
     public WorkOrderOperationStepDTO() {
     }
@@ -86,5 +89,13 @@ public class WorkOrderOperationStepDTO {
 
     public void setAlternateGrp(Long alternateGrp) {
         this.alternateGrp = alternateGrp;
+    }
+
+    public BigDecimal getStepQty() {
+        return stepQty;
+    }
+
+    public void setStepQty(BigDecimal stepQty) {
+        this.stepQty = stepQty;
     }
 }

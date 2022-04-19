@@ -1,4 +1,4 @@
-// LINT_TAG 599CB5DB6B6CCF652A2C5788FE057C5F961A7BF3A276C422E526204623C94877
+// LINT_TAG 601C7500057653DD1CF745119603525A9A5B623011A3D8AE2019040E468264B5
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3612,6 +3612,13 @@ public class NonconformanceService {
             }
 
             nonconformance.setPhysicalAccountability("T".equals(ncType.getPhysicalAccountability()));
+
+            if (workOrderService.nonconformHasStepInfo(nonconformance)) {
+                GWorkOrderOperationSteps opStep = workOrderDAO.getGWorkOrderOperationStep(nonconformance.getWorkOrder(),
+                        nonconformance.getOperationCode(), nonconformance.getStepOrder().toString(), nonconformance.getStepOrderSub().toString(),
+                        nonconformance.getBusinessUnit(), nonconformance.getBusinessUnit());
+                ncResponse.setStepQty(opStep.getStepQty());
+            }
         }
 
         ncResponse.setNcRecord(nonconformance);
