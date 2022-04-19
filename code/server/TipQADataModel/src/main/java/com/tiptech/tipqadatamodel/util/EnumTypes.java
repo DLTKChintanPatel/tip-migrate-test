@@ -373,6 +373,7 @@ public final class EnumTypes {
         V70(MRP_TYPE.DELTEK, "V7.0"),
         V71(MRP_TYPE.DELTEK, "V7.1"),
         V71142(MRP_TYPE.DELTEK, "V7.1.1.42"),
+        V80(MRP_TYPE.DELTEK, "V8.0"),
         BAAN22b(MRP_TYPE.INFOR, "BAAN 2.2b"),
         BAAN71c(MRP_TYPE.INFOR, "BAAN 7.1c"),
         ERPLNFP3(MRP_TYPE.INFOR, "ERP LN FP3"),
