@@ -1,4 +1,4 @@
-// LINT_TAG FA3C46C6DBDFAD8560C49ACF2D95866EFD34283B1FB8EF16FC4B1ACFF4D029DD
+// LINT_TAG 2F1D7666E760C60E58B7816D8E586A62280B662CE9F014FCE2BD9E1A04D81D28
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1523,6 +1523,24 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     cancleDisable() {
         let isDisable = !this.userData.menuAccessMap || this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V' || this.userData.menuAccessMap.NCtsCauseCorrect349.accessType == 'V' ;
         return isDisable;
+    }
+
+    allowNavNextLine() {
+        if ( !this.isNullOrEmpty( this.ncDomainData.nclinesCaCo )
+        && (this.scope.currentNumber != null || this.scope.currentNumber != undefined)
+        && this.ncDomainData.nclinesCaCo.length - 1 > this.scope.currentNumber ) {
+            return false;
+        }
+        return true;
+    }
+
+    allowNavPreviousLine() {
+        if ( !this.isNullOrEmpty( this.ncDomainData.nclinesCaCo )
+        && (this.scope.currentNumber != null || this.scope.currentNumber != undefined)
+        && this.scope.currentNumber > 0 ) {
+            return false;
+        }
+        return true;
     }
 }
 

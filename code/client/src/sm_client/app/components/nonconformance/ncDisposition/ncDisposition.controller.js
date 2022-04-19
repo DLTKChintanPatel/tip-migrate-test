@@ -1,4 +1,4 @@
-// LINT_TAG 4D18D76F5FBD577F8D4C365141B87624B257A985F95AB1E049E1DAC8FD387EC6
+// LINT_TAG 5D68B73A70F840922EFDDC34AEFBD26B6DE950C592137B3ADF336301946FA909
 
 'use strict';
 import $log from 'hlog';
@@ -6260,6 +6260,24 @@ class ncDispositionController extends NonconformanceController {
     detailTaskPlanReqValue(disposition) {
         return this.ncType.activateDispositionManager == 'T' ? "F" : ((this.ncType.activateTaskPlanningDis === 'T') ? 'T'
             : this.checkDispositionCodeTaskPlanRelExists(disposition, this.ncTypeTaskPlanTemplates));
+    }
+
+    allowNavNextLine() {
+        if ( !this.isNullOrEmpty( this.ncData.nclinesD )
+        && (this.scope.currentNumber != null || this.scope.currentNumber != undefined)
+        && this.ncData.nclinesD.length - 1 > this.scope.currentNumber ) {
+            return false;
+        }
+        return true;
+    }
+
+    allowNavPreviousLine() {
+        if ( !this.isNullOrEmpty( this.ncData.nclinesD )
+        && (this.scope.currentNumber != null || this.scope.currentNumber != undefined)
+        && this.scope.currentNumber > 0 ) {
+            return false;
+        }
+        return true;
     }
 }
 
