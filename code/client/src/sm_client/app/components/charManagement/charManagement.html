@@ -52,7 +52,7 @@
                     {{vm.vari[0].LIST}}
                 </a>
             </li>
-            <li role="presentation" ui-sref-active="active">
+            <li role="presentation" ui-sref-active="active" ng-if="vm.domain.currentSelectedRecord.gCharMngmntPartNumRel.rStatus != 'I'">
                 <a id="tab_7_clause_id" ng-attr-title="{{vm.vari[0].CHARECTERISTICS}}" class="inner_tab wrap-lablel" ui-sref="app.charmanagement.charmanagementformview" aria-controls="tab_disposition"
                     role="tab">
                     {{vm.vari[0].CHARECTERISTICS}}
