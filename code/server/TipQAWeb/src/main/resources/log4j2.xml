@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Configuration status="ALL" name="TipQA" packages="" monitorInterval="120">
+<Configuration status="ALL" name="TipQA" packages="" monitorInterval="5">
     <Appenders>
         <Console name="Console" direct="true" target="SYSTEM_OUT">
             <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n" />
@@ -11,15 +11,6 @@
         </Console>
         <RollingFile name="RollingFile" fileName="${sys:catalina.home}/TipQA/logs/app.log"
                      filePattern="${sys:catalina.home}/TipQA/logs/$${date:yyyy-MM}/app-%d{MM-dd-yyyy}-%i.log.gz">
-            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n" />
-            <Policies>
-                <TimeBasedTriggeringPolicy />
-                <SizeBasedTriggeringPolicy size="5 MB"/>
-            </Policies>
-            <DefaultRolloverStrategy fileIndex="min" max="2"/>
-        </RollingFile>
-        <RollingFile name="NcRollingFile" fileName="${sys:catalina.home}/TipQA/logs/ncApp.log"
-                     filePattern="${sys:catalina.home}/TipQA/logs/$${date:yyyy-MM}/ncApp-%d{MM-dd-yyyy}-%i.log.gz">
             <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n" />
             <Policies>
                 <TimeBasedTriggeringPolicy />
@@ -38,6 +29,28 @@
         </RollingFile>
         <RollingFile name="AuditRollingFile" fileName="${sys:catalina.home}/TipQA/logs/audit.log"
                      filePattern="${sys:catalina.home}/TipQA/logs/$${date:yyyy-MM}/app-audit-%d{MM-dd-yyyy}-%i.log.gz">
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n" />
+            <Policies>
+                <TimeBasedTriggeringPolicy />
+                <SizeBasedTriggeringPolicy size="5 MB"/>
+            </Policies>
+            <DefaultRolloverStrategy fileIndex="min" max="15"/>
+        </RollingFile>
+
+        <!-- Log file for AC module-->
+        <RollingFile name="AcRollingFile" fileName="${sys:catalina.home}/TipQA/logs/ACapp.log"
+                     filePattern="${sys:catalina.home}/TipQA/logs/$${date:yyyy-MM}/ACapp-%d{MM-dd-yyyy}-%i.log.gz">
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n"/>
+            <Policies>
+                <TimeBasedTriggeringPolicy/>
+                <SizeBasedTriggeringPolicy size="5 MB"/>
+            </Policies>
+            <DefaultRolloverStrategy fileIndex="min" max="15"/>
+        </RollingFile>
+
+        <!-- Log file for NC module-->
+        <RollingFile name="NcRollingFile" fileName="${sys:catalina.home}/TipQA/logs/NCapp.log"
+                     filePattern="${sys:catalina.home}/TipQA/logs/$${date:yyyy-MM}/NCapp-%d{MM-dd-yyyy}-%i.log.gz">
             <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n" />
             <Policies>
                 <TimeBasedTriggeringPolicy />
@@ -77,10 +90,6 @@
             <AppenderRef ref="RollingFile" />
         </Logger>
 
-        <Logger name="com.tiptech.tipqaweb.controller.NonconformanceController" level="INFO" additivity="false">
-            <AppenderRef ref="NcRollingFile" />
-        </Logger>
-
         <!-- Log SQL statements -->
         <Logger name="org.hibernate.SQL" level="ERROR" additivity="false">
             <AppenderRef ref="HibernateRollingFile" />
@@ -90,11 +99,22 @@
         <Logger name="org.hibernate.type.descriptor.sql" level="ERROR" additivity="false">
             <AppenderRef ref="HibernateRollingFile" />
         </Logger>
+
+        <!-- AC module loggers-->
+        <Logger name="com.tiptech.tipqaservices.service.AccessControl" level="INFO" additivity="false">
+            <AppenderRef ref="AcRollingFile"/>
+        </Logger>
+
+        <!-- NC module loggers-->
+        <Logger name="com.tiptech.tipqaweb.controller.NonconformanceController" level="INFO" additivity="false">
+            <AppenderRef ref="NcRollingFile"/>
+        </Logger>
+
         <Root level="ALL">
             <AppenderRef ref="Console" level="ERROR"/>
             <AppenderRef ref="RollingFile" level="ERROR"/>
             <AppenderRef ref="HibernateRollingFile" level="ERROR"/>
-            <AppenderRef res = "NcRollingFile" level = "ERROR" />
+            <AppenderRef res="NcRollingFile" level = "ERROR" />
         </Root>
     </Loggers>
 </Configuration>
