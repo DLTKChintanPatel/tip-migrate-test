@@ -1,5 +1,8 @@
 package com.tiptech.cleandbtool.entities;
 
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -16,6 +19,7 @@ public class Settings {
     public static List<String> directoryOfCSVFilesForDataConvTab = new ArrayList<>();
     public static String os = System.getProperty("os.name").toLowerCase();
     public static String currentProcessedModule = "";
+    public static ObservableList<String> businessUnitListInSavedDB = FXCollections.observableArrayList();
 
     public static enum InputFieldPlaceHolders {
         DATABASE_NAME("Database Name"),

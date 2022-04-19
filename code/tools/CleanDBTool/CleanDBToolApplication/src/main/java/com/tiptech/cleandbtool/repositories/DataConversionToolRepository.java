@@ -30,7 +30,9 @@ public class DataConversionToolRepository {
         String sqlQuery = "select gbu.BUSINESS_UNIT from G_BUSINESS_UNIT gbu \n" +
                 "left join G_BUSINESS_UNIT gbu2 on gbu.BUSINESS_UNIT = gbu2.BUSINESS_UNIT \n" +
                 "and gbu.BUSINESS_UNIT_REV < gbu2.BUSINESS_UNIT_REV \n" +
-                "where gbu2.BUSINESS_UNIT_REV is null \n";
+                "where gbu2.BUSINESS_UNIT_REV is null \n" +
+                "order by gbu.BUSINESS_UNIT";
+
 
         try {
             Statement statement = connection.createStatement();
