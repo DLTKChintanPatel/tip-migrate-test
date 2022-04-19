@@ -1,4 +1,4 @@
-// LINT_TAG 6FC2DF6693AFD46CA486BF98A611D55165364DF94F10A67F4F84B7D12DBF8E07
+// LINT_TAG 387C41C1951D6C34F6EB371A2B9EE612301D2E4436FB5B5DC6C10E16D5D8DBD4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7596,17 +7596,23 @@ public class ShopFloorService {
                         clockIn.setClockInOutTime(dateUtils.getCurrentUTCDate());
                     }
                     clockIn.setRStatus("A");
-                    clockIn.setWorkCenter(immediateOperationStepFromHost.getWorkCenter());
-                    clockIn.setStepOrderSub(immediateOperationStepFromHost.getStepOrderSub());
+                    if(relatedToStep) {
+                        clockIn.setWorkCenter(immediateOperationStepFromHost.getWorkCenter());
+                        clockIn.setStepOrderSub(immediateOperationStepFromHost.getStepOrderSub());
+                    }
                     sfeClockDAO.saveOrUpdate(clockIn);
                     current.add(clockIn.getExternalClockDataPk());
                 }
             }
         }
         for (ExternalClockData data : request.getExternalClockOutDataList()) {
-            GWorkOrderOperationSteps immediateOperationStepFromHost =
-                    getImmediateOperationStepFromHost(data.getWorkOrder(), data.getStepOrder(), data.getStepOrderSub(), data.getBusinessUnit());
-            if (isNull(immediateOperationStepFromHost)) {
+            boolean relatedToStep = "L".equals(data.getTimeChargeType());
+            GWorkOrderOperationSteps immediateOperationStepFromHost = null;
+            if (relatedToStep) {
+                immediateOperationStepFromHost = getImmediateOperationStepFromHost(data.getWorkOrder(), data.getStepOrder(), data.getStepOrderSub(), data.getBusinessUnit());
+            }
+
+            if(relatedToStep && immediateOperationStepFromHost == null) {
                 continue;
             }
 
@@ -7617,8 +7623,10 @@ public class ShopFloorService {
             clockOut.setTransactType("O");
             clockOut.setRStatus("A");
             clockOut.setClockInOutTime(dateUtils.getCurrentUTCDate());
-            clockOut.setWorkCenter(immediateOperationStepFromHost.getWorkCenter());
-            clockOut.setStepOrderSub(immediateOperationStepFromHost.getStepOrderSub());
+            if(relatedToStep) {
+                clockOut.setWorkCenter(immediateOperationStepFromHost.getWorkCenter());
+                clockOut.setStepOrderSub(immediateOperationStepFromHost.getStepOrderSub());
+            }
             sfeClockDAO.saveOrUpdate(clockOut);
             current.add(clockOut.getExternalClockDataPk());
             // Update clocked out
@@ -7867,14 +7875,13 @@ public class ShopFloorService {
         if (!isNull(data.getWorkCenter())) {
             action.put("workCenter", data.getWorkCenter());
         }
-        // TODO: if charge type is not L then do not pass orgId, laborType, work order, step/sub
         if (!isNull(data.getWorkOrder())) {
             action.put("orderNum", data.getWorkOrder());
         }
-        if (!isNull(data.getStepOrder())) {
+        if (!isNull(data.getStepOrder()) && data.getStepOrder() != 0) {
             action.put("operationNum", data.getStepOrder());
         }
-        if (!isNull(data.getStepOrderSub())) {
+        if (!isNull(data.getStepOrderSub()) && data.getStepOrderSub() != 0) {
             action.put("activityNum", data.getStepOrderSub());
         }
         payloadJson.set("action", action);
