@@ -1,4 +1,4 @@
-// LINT_TAG 9EA4A018F991142C2FC420BCA646C57086DB49B982D7D5565BB3B31189FFAE6C
+// LINT_TAG CED31CE8BF4FCE32B1E40973D79E327C98AC8C886E3CF67DE7684B4ACE9DDE2E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GCharMngmntBubbles;
@@ -31,7 +31,6 @@ public class GCharMngmntBubbleDAO extends BaseDAO{
         List<BaseDAO.QueryCondition> queryConditionList = new ArrayList<>();
         queryConditionList.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.IN, "gCharManagementPk", gCharManagementPkList));
         queryConditionList.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "businessUnit", businessUnit));
-        queryConditionList.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "rStatus", "A"));
         List<GCharMngmntBubbles> bubbleList = queryList(GCharMngmntBubbles.class, queryConditionList, session);
         return bubbleList;
     }

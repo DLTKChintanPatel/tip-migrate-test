@@ -1,4 +1,4 @@
-// LINT_TAG 2CE54CFB8F705BB199DC9DF954BFA472DD52C4B39467DD1661A2DD2ADAED29F9
+// LINT_TAG 27EAB65EF37A5EA7FF9D1B1BD51244098B36D82D510ABB1A1C0F3882AB8814C5
 package com.tiptech.tipqadatamodel.dao;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -30,13 +30,14 @@ import static java.util.Objects.isNull;
 @Transactional
 public class CharManagementDAO extends BaseDAO {
 
-    public void saveOrUpdateCharManagement(GCharManagement charManagement, boolean newRecord, List<GCharMngmntBubbles> bubblesToSave, List<GCharMngmntPartNumRel> partNumbersToSave, Boolean savePartNumberRelList) throws Exception {
+    public String saveOrUpdateCharManagement(GCharManagement charManagement, boolean newRecord, List<GCharMngmntBubbles> bubblesToSave, List<GCharMngmntPartNumRel> partNumbersToSave, Boolean savePartNumberRelList) throws Exception {
         Session session = sessionFactory.getCurrentSession();
-        saveOrUpdateCharManagement(session, charManagement, newRecord, bubblesToSave,partNumbersToSave,savePartNumberRelList);
+        return saveOrUpdateCharManagement(session, charManagement, newRecord, bubblesToSave,partNumbersToSave,savePartNumberRelList);
     }
 
-    public void saveOrUpdateCharManagement(Session session, GCharManagement charManagement, boolean newRecord, List<GCharMngmntBubbles> bubblesToSave,
+    public String saveOrUpdateCharManagement(Session session, GCharManagement charManagement, boolean newRecord, List<GCharMngmntBubbles> bubblesToSave,
                                            List<GCharMngmntPartNumRel> partNumbersToSave, Boolean savePartNumberRelList) throws Exception {
+        String message = null;
         GCharManagementHist charManagementHist = new GCharManagementHist();
         session.saveOrUpdate(charManagement);
         copyProperties(charManagement, charManagementHist);
@@ -60,6 +61,7 @@ public class CharManagementDAO extends BaseDAO {
                             .orElse(null);
                     long currentPk = partNumberRel.getgCharMngmntPartNumRelPk();
                     if (!isNull(previouslyDeletedRecord)) {
+                        message = "PREVIOUS_PART_NUM_ASSOCIATION_WILL_BE_USED";
                         partNumberRel.setgCharMngmntPartNumRelPk(previouslyDeletedRecord.getgCharMngmntPartNumRelPk());
                         partNumExistMap.put(previouslyDeletedRecord.getgCharMngmntPartNumRelPk(), partNumberRel);
                     } else {
@@ -107,6 +109,7 @@ public class CharManagementDAO extends BaseDAO {
                 saveOrUpdateBubble(session, bubble);
             }
         }
+        return message;
      }
 
      public void saveOrUpdateBubble(Session session, GCharMngmntBubbles bubble) {
