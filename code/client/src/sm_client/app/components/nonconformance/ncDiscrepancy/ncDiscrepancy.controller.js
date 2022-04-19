@@ -1,4 +1,4 @@
-// LINT_TAG D54DD5BB206A5F38715CEB7BF747FFFB45E14B1BEC0F4F0C4E78F86526F3757F
+// LINT_TAG 425A025CFDBF07BFA53BC6E2CB02CAADC4F44761665D650A7E8A612EA2FC634F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5530,6 +5530,24 @@ class ncDiscrepancyController extends NonconformanceController {
             }
         });
         return isVisible;
+    }
+
+    allowNavNextLine() {
+        if ( !this.isNullOrEmpty( this.ncData.nclines )
+        && (this.scope.currentNumber != null || this.scope.currentNumber != undefined)
+        && this.ncData.nclines.length - 1 > this.scope.currentNumber ) {
+            return false;
+        }
+        return true;
+    }
+
+    allowNavPreviousLine() {
+        if ( !this.isNullOrEmpty( this.ncData.nclines )
+        && (this.scope.currentNumber != null || this.scope.currentNumber != undefined)
+        && this.scope.currentNumber > 0 ) {
+            return false;
+        }
+        return true;
     }
 }
 

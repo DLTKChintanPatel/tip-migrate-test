@@ -1,4 +1,4 @@
-// LINT_TAG 77D06924461531D9D8763976CB6FB2BFC56A76FA9ED681B1790C01B1B47DA04F
+// LINT_TAG 9E1934F814AC2750819292294C6F6C58463EFC82A89F4A963AD7CBB7060C7ADD
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -394,6 +394,7 @@ class LoginIdController extends ComponentController {
             this.domain.currentBusinessUnitDetail.fmeAccess = this.domain.currentBusinessUnitDetail.fmeAccessValue == true ? 'T' : 'F';
             this.domain.currentBusinessUnitDetail.dmViewerOnly = this.domain.currentBusinessUnitDetail.dmViewerOnlyValue == true ? 'T' : 'F';
             this.domain.currentBusinessUnitDetail.cmAccess = this.domain.currentBusinessUnitDetail.cmAccessValue == true ? 'T' : 'F';
+            this.domain.currentBusinessUnitDetail.programCodeAccess = this.domain.currentBusinessUnitDetail.programCodeAccess ? this.domain.currentBusinessUnitDetail.programCodeAccess : 'D';
             currentBusinessUnitToSave = angular.copy(this.domain.currentBusinessUnitDetail);
 
             if (currentBusinessUnitToSave.restrictCustomer) {
@@ -825,6 +826,7 @@ class LoginIdController extends ComponentController {
             self.domain.currentBusinessUnitDetail.fmeAccessValue = self.domain.currentBusinessUnitDetail.fmeAccess == 'T' ? true : false;
             self.domain.currentBusinessUnitDetail.dmViewerOnlyValue = self.domain.currentBusinessUnitDetail.dmViewerOnly == 'T' ? true : false;
             self.domain.currentBusinessUnitDetail.cmAccessValue = self.domain.currentBusinessUnitDetail.cmAccess == 'T' ? true : false;
+            self.domain.currentBusinessUnitDetail.programCodeAccess = self.domain.currentBusinessUnitDetail.programCodeAccess ? self.domain.currentBusinessUnitDetail.programCodeAccess : 'D';
         }
     }
 
