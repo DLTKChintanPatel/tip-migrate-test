@@ -1,18 +1,26 @@
 package com.tiptech.cleandbtool.controllers;
 
-import com.tiptech.cleandbtool.dto.ItemMaster;
 import com.tiptech.cleandbtool.entities.Settings;
 import com.tiptech.cleandbtool.entities.enums.Enums;
-import com.tiptech.cleandbtool.services.ItemMasterService;
+import com.tiptech.cleandbtool.repositories.DataConversionToolRepository;
+import com.tiptech.cleandbtool.services.DataConversionProcessService;
 import com.tiptech.cleandbtool.utils.Utils;
+import com.tiptech.cleandbtool.views.uielements.CurrentActionLabel;
+import com.tiptech.cleandbtool.views.uielements.DetailedLogButton;
 import com.tiptech.cleandbtool.views.uielements.DirectoryTextBox;
 import com.tiptech.cleandbtool.views.uielements.FileChooserButton;
 import com.tiptech.cleandbtool.views.uielements.InfoIconButton;
+import com.tiptech.cleandbtool.views.uielements.StartProcessButton;
+import com.tiptech.cleandbtool.views.uielements.dataconvtool.BUComboBox;
+import com.tiptech.cleandbtool.views.uielements.dataconvtool.DataConversionProgressBar;
 import com.tiptech.cleandbtool.views.uielements.dataconvtool.ProcessPaneForDataConvTool;
 import com.tiptech.cleandbtool.views.uielements.dataconvtool.UploadCVSAndDbDetailedLogPane;
 import javafx.scene.control.Button;
+import javafx.scene.control.ListView;
+import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.HBox;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
@@ -26,21 +34,71 @@ public class DataConversionToolController {
     TextField directoryTxtBox;
     AnchorPane convToolMainAnchorPane;
     InfoIconButton infoIconButton;
+    BUComboBox buComboBox;
+    DataConversionToolRepository dataConversionToolRepository;
+    DataConversionProgressBar dataConversionProgressBar;
+    CurrentActionLabel currentActionLabel;
+    StartProcessButton startProcessButton;
+    DetailedLogButton detailedLogButton;
+    ListView<HBox> uploadedCSVFilesListView;
+    TextArea dbConversionDetailedLog;
+
+    final double scaleValue = Settings.SCALE_VALUE;
+    String selectedBusinessUnit;
+
+    public AnchorPane initialize() {
+        convToolMainAnchorPane = getDataConversionToolView();
+        dataConversionToolRepository = new DataConversionToolRepository();
+        String directory = Utils.getIniDirectoryForDataConvTab();
+        if(!directory.isEmpty()) {
+            Settings.directoryOfIniForDataConvTab = directory;
+            directoryTxtBox.setText(directory);
+        }
+//        List<String> csvFileDirectoryList = Utils.getDirectoryOfCSVFilesForDataConvTab();
+//        if (csvFileDirectoryList != null && !csvFileDirectoryList.isEmpty()) {
+//            Settings.directoryOfCSVFilesForDataConvTab = csvFileDirectoryList;
+//            dbConversionDetailedLog.setWrapText(true);
+//            String showText = "";
+//            for (String csvFileDirectory : csvFileDirectoryList) {
+//                showText += csvFileDirectory + "\n";
+//            }
+//            dbConversionDetailedLog.setText(showText);
+//        }
+
+        return convToolMainAnchorPane;
+    }
 
     public AnchorPane getDataConversionToolView() {
-        double scaleValue = Settings.SCALE_VALUE;
-        convToolMainAnchorPane = new AnchorPane();
+        AnchorPane convAnchorPane = new AnchorPane();
         fileChooser = new FileChooserButton(scaleValue, Enums.TAB_NAME.DATA_CONVERSION_TOOL.getValue());
-        fileChooser.setOnAction(event -> chooseTipDirectory());
         directoryTxtBox = new DirectoryTextBox(scaleValue, Enums.TAB_NAME.DATA_CONVERSION_TOOL.getValue());
         infoIconButton = new InfoIconButton(scaleValue, Enums.TAB_NAME.DATA_CONVERSION_TOOL.getValue());
 
-        UploadCVSAndDbDetailedLogPane uploadCVSAndDbDetailedLogPane = new UploadCVSAndDbDetailedLogPane(scaleValue);
-        ProcessPaneForDataConvTool processPaneForDataConvTool = new ProcessPaneForDataConvTool(scaleValue);
+        fileChooser.setOnAction(event -> chooseTipDirectory());
 
-        convToolMainAnchorPane.getChildren().addAll(fileChooser, directoryTxtBox, infoIconButton,
-                uploadCVSAndDbDetailedLogPane, processPaneForDataConvTool);
-        return convToolMainAnchorPane;
+        UploadCVSAndDbDetailedLogPane uploadCSVAndDbDetailedLogPane = new UploadCVSAndDbDetailedLogPane(scaleValue);
+        ProcessPaneForDataConvTool processPaneForDataConvTool = new ProcessPaneForDataConvTool(scaleValue);
+        initializeChildNodesOfUploadCSVAndDbLogPane(uploadCSVAndDbDetailedLogPane);
+        initializeChildNodesOfProcessPane(processPaneForDataConvTool);
+
+        convAnchorPane.getChildren().addAll(fileChooser, directoryTxtBox, infoIconButton,
+                uploadCSVAndDbDetailedLogPane, processPaneForDataConvTool);
+        return convAnchorPane;
+    }
+
+    public void initializeChildNodesOfUploadCSVAndDbLogPane(UploadCVSAndDbDetailedLogPane uploadCSVAndDbDetailedLogPane) {
+        buComboBox = uploadCSVAndDbDetailedLogPane.getBuComboBox();
+        uploadedCSVFilesListView = uploadCSVAndDbDetailedLogPane.getUploadedCSVFilesListView();
+        dbConversionDetailedLog = uploadCSVAndDbDetailedLogPane.getDbConversionDetailedLog();
+    }
+
+    public void initializeChildNodesOfProcessPane(ProcessPaneForDataConvTool processPaneForDataConvTool) {
+        dataConversionProgressBar = processPaneForDataConvTool.getDataConversionProgressBar();
+        currentActionLabel = processPaneForDataConvTool.getCurrentActionLabel();
+        startProcessButton = processPaneForDataConvTool.getStartProcessButton();
+        detailedLogButton = processPaneForDataConvTool.getDetailedLogButton();
+        startProcessButton.setOnAction(event -> startProcessClicked());
+//        detailedLogButton.setOnAction(event -> detailedLogButtonClicked());
     }
 
     public void chooseTipDirectory() {
@@ -49,8 +107,19 @@ public class DataConversionToolController {
         File selectedFile = fc.showOpenDialog(stage);
         if (!isNull(selectedFile)) {
             directoryTxtBox.setText(selectedFile.getAbsolutePath());
-            Utils.saveDirectory(selectedFile.getAbsolutePath());
+            Utils.saveDirectoryOfIniForDataConvTab(selectedFile.getAbsolutePath());
         }
     }
 
+    public void startProcessClicked() {
+        System.out.println(uploadedCSVFilesListView.getItems().size());
+        currentActionLabel.setDisable(false);
+//        startProcessButton.setDisable(true);
+        detailedLogButton.setDisable(false);
+//        fileChooser.setDisable(true);
+//        mainMenuBar.setDisable(true);
+        System.out.println(Settings.directoryOfIniForDataConvTab);
+        selectedBusinessUnit = (String) buComboBox.getValue();
+        new DataConversionProcessService(selectedBusinessUnit).initProcessingDataConversion();
+    }
 }

@@ -12,7 +12,7 @@ public class HeaderTabs {
     public static List<Tab> getHeaderTabs() {
         List<Tab> tabs = new ArrayList<>();
         Tab tab1 = new Tab("Data Conversion Tool", new DataConversionToolController().
-                getDataConversionToolView());
+                initialize());
         Tab tab2 = new Tab("Part Number Cleanup", new PartNumberCleanupController()
                 .initialize());
         tabs.add(tab1);

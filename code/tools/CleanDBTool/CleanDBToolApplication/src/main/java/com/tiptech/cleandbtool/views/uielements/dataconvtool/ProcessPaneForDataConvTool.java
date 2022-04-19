@@ -1,17 +1,12 @@
 package com.tiptech.cleandbtool.views.uielements.dataconvtool;
 
-import com.tiptech.cleandbtool.entities.enums.Enums;
 import com.tiptech.cleandbtool.views.uielements.CurrentActionLabel;
-import com.tiptech.cleandbtool.views.uielements.CurrentActionTextField;
 import com.tiptech.cleandbtool.views.uielements.DetailedLogButton;
-import com.tiptech.cleandbtool.views.uielements.ProgressStackPane;
 import com.tiptech.cleandbtool.views.uielements.StartProcessButton;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.Pane;
 
 public class ProcessPaneForDataConvTool extends Pane {
-    private ProgressStackPane progressStackPane;
-    private CurrentActionTextField currentAction;
     private StartProcessButton startProcessButton;
     private DetailedLogButton detailedLogButton;
     private CurrentActionLabel currentActionLabel;
@@ -23,12 +18,6 @@ public class ProcessPaneForDataConvTool extends Pane {
         AnchorPane.setTopAnchor(this, 500.0*scaleValue);
         AnchorPane.setRightAnchor(this, 50.0*scaleValue);
         AnchorPane.setLeftAnchor(this, 50.0*scaleValue);
-
-//        progressStackPane = new ProgressStackPane(340.0, 80.0, scaleValue);
-
-//        currentAction = new CurrentActionTextField(700.0, 30.0, scaleValue);
-//        currentAction.setLayoutX(50.0*scaleValue);
-//        currentAction.setLayoutY(50*scaleValue);
 
         dataConversionProgressBar = new DataConversionProgressBar(700.0, 30.0, scaleValue);
         dataConversionProgressBar.setLayoutX(50.0*scaleValue);
@@ -49,5 +38,21 @@ public class ProcessPaneForDataConvTool extends Pane {
 //        detailedLogButton.setOnAction(event -> detailedLogButtonClicked());
 
         this.getChildren().addAll(startProcessButton, dataConversionProgressBar, currentActionLabel, detailedLogButton);
+    }
+
+    public StartProcessButton getStartProcessButton() {
+        return startProcessButton;
+    }
+
+    public DetailedLogButton getDetailedLogButton() {
+        return detailedLogButton;
+    }
+
+    public CurrentActionLabel getCurrentActionLabel() {
+        return currentActionLabel;
+    }
+
+    public DataConversionProgressBar getDataConversionProgressBar() {
+        return dataConversionProgressBar;
     }
 }
