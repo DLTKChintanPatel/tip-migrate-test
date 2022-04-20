@@ -1,4 +1,4 @@
-// LINT_TAG 2408FE7E2BD2850AD173D09A432CEC0ED1D6066A2F073B0FD689EB330BAA6125
+// LINT_TAG 6B08C067E2F54E0F77597D1615EB39388B0BCF53B53F80EC57C4478DECAD8B6E
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -846,6 +846,13 @@ class OperationCodeDetailsController extends OperationCodeController {
         || ((field == 'inspectApprovalGrp'
         || field == 'actionItemEmailTemplt')
         && this.disableInspectAssignmentGrpBox());
+    }
+
+    appliesTcEdit(value) {
+        if (value === "F") {
+            this.operationRecord.limitConfigAccess = "F";
+        }
+        this.dataModified();
     }
 }
 
