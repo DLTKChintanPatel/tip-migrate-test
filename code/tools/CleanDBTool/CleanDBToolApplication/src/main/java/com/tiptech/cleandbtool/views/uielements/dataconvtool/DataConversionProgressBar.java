@@ -6,7 +6,6 @@ import javafx.scene.layout.AnchorPane;
 
 public class DataConversionProgressBar extends ProgressBar {
     public DataConversionProgressBar(double prefWidth, double prefHeight, double scaleValue) {
-        this.setDisable(true);
         this.setProgress(0);
         this.setPrefSize(prefWidth * scaleValue, prefHeight * scaleValue);
         AnchorPane.setBottomAnchor(this, 90.0*scaleValue);

@@ -1,5 +1,6 @@
 package com.tiptech.cleandbtool.services;
 
+import com.tiptech.cleandbtool.controllers.DataConversionToolController;
 import com.tiptech.cleandbtool.dto.AllTableColumnNameResponseDTO;
 import com.tiptech.cleandbtool.dto.OriginalAndNewValuesDTO;
 import com.tiptech.cleandbtool.dto.TableColumnNameDTO;
@@ -10,6 +11,8 @@ import com.tiptech.cleandbtool.utils.CSVUtils;
 import com.tiptech.cleandbtool.utils.StringUtils;
 import com.tiptech.cleandbtool.utils.SwingWorker;
 import com.tiptech.cleandbtool.utils.Utils;
+import com.tiptech.cleandbtool.views.uielements.dataconvtool.DataConversionProgressBar;
+import javafx.application.Platform;
 import org.ini4j.Ini;
 import org.ini4j.Profile;
 
@@ -21,14 +24,16 @@ import java.util.List;
 import java.util.Map;
 
 public class DataConversionProcessService {
-    CommonTaskIF mainWindowController;
+    DataConversionToolController dataConversionToolController;
     Map<String, String> uploadedCSVFilesMap;
     String selectedBusinessUnit;
     DataConversionToolRepository dataConversionToolRepository;
+    DataConversionProgressBar dataConversionProgressBar;
 
-    public DataConversionProcessService(String businessUnit) {
-        uploadedCSVFilesMap = getCSVFileNameAndAbsolutePathMap();
+    public DataConversionProcessService(String businessUnit, DataConversionProgressBar dataConversionProgressBar) {
         selectedBusinessUnit = businessUnit;
+        this.dataConversionProgressBar = dataConversionProgressBar;
+        uploadedCSVFilesMap = getCSVFileNameAndAbsolutePathMap();
         dataConversionToolRepository = new DataConversionToolRepository();
     }
 
@@ -46,38 +51,43 @@ public class DataConversionProcessService {
         return uploadedCSVFilesMap;
     }
 
-//    public void startProcess(){
-//        (new SwingWorker() {
-//            @Override
-//            protected Object doInBackground() throws Exception {
-//                processPartNumbers(this);
-//                String res = "Process Finished";
-//                return res;
-//            }
-//
-////            @Override
-////            protected void process(List chunks) {
-////                int i = (int) chunks.get(chunks.size() - 1);
-////                Platform.runLater(() -> ringProgressIndicator.setProgress(i + 1));
-////            }
-//
-//            @Override
-//            protected void done() {
-//                mainWindowController.processFinished();
-//            }
-//        }).execute();
-//    }
+    public void startProcess() {
+        (new SwingWorker() {
+            @Override
+            protected Object doInBackground() throws Exception {
+                initProcessingDataConversion(this);
+                String res = "Process Finished";
+                return res;
+            }
 
-    public void initProcessingDataConversion() {
+            @Override
+            protected void process(List chunks) {
+                double i = (double) chunks.get(chunks.size() - 1);
+                System.out.println(i);
+                Platform.runLater(() -> dataConversionProgressBar.setProgress(i));
+            }
+
+            @Override
+            protected void done() {
+//                dataConversionToolController.processFinished();
+            }
+        }).execute();
+    }
+
+    public void initProcessingDataConversion(SwingWorker swingWorker) {
         try {
+            int completedSubHeader = 0;
             Ini iniFile = new Ini(new FileReader(Settings.directoryOfIniForDataConvTab));
             Profile.Section dataFileSection = iniFile.get("DataFiles");
+            int totalSubHeader = dataFileSection.size();
             for (String curHeaderName : dataFileSection.keySet()) {
                 String csvFileName = dataFileSection.get(curHeaderName);
                 Profile.Section currentHeaderSection = iniFile.get(curHeaderName);
                 AllTableColumnNameResponseDTO tableColumnNameDTOList = getTableAndColumnNames(currentHeaderSection);
                 List<OriginalAndNewValuesDTO> dataFromCSVFile = getDataCombinationFromCSV(csvFileName);
                 processDataConversion(dataFromCSVFile, tableColumnNameDTOList);
+                completedSubHeader = completedSubHeader + 1;
+                swingWorker.publish((completedSubHeader/(totalSubHeader*1.0)));
             }
         } catch (Exception ex) {
             ex.printStackTrace();

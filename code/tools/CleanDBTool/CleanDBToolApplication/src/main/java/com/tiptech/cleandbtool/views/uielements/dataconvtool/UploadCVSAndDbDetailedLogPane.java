@@ -1,6 +1,7 @@
 package com.tiptech.cleandbtool.views.uielements.dataconvtool;
 
 import com.tiptech.cleandbtool.utils.Utils;
+import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
@@ -24,8 +25,10 @@ public class UploadCVSAndDbDetailedLogPane extends Pane {
     BUComboBox buComboBox;
     ListView<HBox> uploadedCSVFilesListView;
     TextArea dbConversionDetailedLog;
+    double scaleValue;
 
     public UploadCVSAndDbDetailedLogPane(double scaleValue) {
+        this.scaleValue = scaleValue;
         this.setStyle("-fx-border-color: #D3D3D3");
         this.setPrefSize(800.0*scaleValue, 430.0*scaleValue);
         AnchorPane.setTopAnchor(this, 60.0*scaleValue);
@@ -63,7 +66,6 @@ public class UploadCVSAndDbDetailedLogPane extends Pane {
         UploadCVSButton uploadCVSButton = new UploadCVSButton(scaleValue);
         uploadCVSButton.setOnAction(event -> chooseCSVFilesFromDirectory());
 
-//        this.getChildren().addAll(addAllcvsUploadLabel, uploadedCVSFilesTexts, uploadCVSButton, buComboBoxLabel, buComboBox, dbConversionDetailedLog);
         this.getChildren().addAll(cvsUploadLabel, uploadedCSVFilesListView, uploadCVSButton, buComboBoxLabel, buComboBox, dbConversionDetailedLog);
     }
 
@@ -108,13 +110,15 @@ public class UploadCVSAndDbDetailedLogPane extends Pane {
             for (String fileName : selectedFilesName) {
                 HBox hBox = new HBox();
                 hBox.setId(Integer.toString(hBoxId));
-                hBox.setSpacing(5.0);
-                Button removeBtn = new Button();
+                hBox.setSpacing(10.0*scaleValue);
+                hBox.setAlignment(Pos.CENTER_LEFT);
+                Label removeBtn = new Label();
+                removeBtn.setPrefSize(30.0*scaleValue, 10.0*scaleValue);
+                removeBtn.setMinHeight(USE_PREF_SIZE);
                 removeBtn.setStyle("-fx-background-color: RED");
-                removeBtn.setOnAction(event1 -> deleteCSVFile(hBox));
+                removeBtn.setOnMouseClicked(event -> deleteCSVFile(hBox));
                 Label locationTextField = new Label(fileName);
-                hBox.getChildren().add(removeBtn);
-                hBox.getChildren().add(locationTextField);
+                hBox.getChildren().addAll(removeBtn, locationTextField);
                 uploadedCSVFilesListView.getItems().add(0, hBox);
                 hBoxId++;
             }
