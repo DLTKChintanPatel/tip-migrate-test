@@ -1,7 +1,8 @@
-// LINT_TAG C7AB88B2AEC631A90FEF876A6513DCABCFE774AD136312E42AFC3091860310D1
+// LINT_TAG 2F6853832C6A2A039F2E52E81000E2A6BD6EBC5275CDF4462539BAEB194B81F0
 'use strict';
 import ComponentController from '../components.controller';
 import lodash from 'lodash';
+import { getGridInstance } from '../grid/grid.controller';
 
 class CharManagementController extends ComponentController {
     constructor(name, charManagementService, dataService, $state, charManagementDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -14,6 +15,7 @@ class CharManagementController extends ComponentController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        this.gridListContainer = this.enums.CHAR_MANAGEMENT_LIST_CONTAINER;
         if (!this.domain.tesseractWorker) {
             this.createTesseractWorker();
         }
@@ -132,30 +134,21 @@ class CharManagementController extends ComponentController {
         this.scope.$broadcast('SAVE_RECORD');
     }
 
-    saveDataCompleted(charManagementRecord, insertNewRecord) {
+    saveDataCompleted(charManagementRecord, partNumberRelList) {
         this.resetEditFlags();
         if (!this.objectIsEmpty(charManagementRecord)) {
-            if (insertNewRecord) {
-                this.insertRecordIntoGrid(charManagementRecord);
-            }
             if (this.domain.isDeletingOrReactivating) {
                 this.domain.isDeletingOrReactivating = false;
-                this.removeRecordFromList(charManagementRecord);
             } else {
                 this.updateSelectedListRow(charManagementRecord);
             }
+            this.updateListGrid(charManagementRecord, partNumberRelList);
         }
     }
 
     resetEditFlags() {
         this.domain.newRecord = false;
         this.domain.recordEdited = false;
-    }
-
-    insertRecordIntoGrid(charManagementRecord) {
-        this.domain.originalGridData.push(charManagementRecord);
-        this.domain.charManagementListGridData.push(charManagementRecord);
-        this.domain.currentRecordIndex = this.domain.charManagementListGridData.length - 1;
     }
 
     updateSelectedListRow(charManagementRecord) {
@@ -314,11 +307,11 @@ class CharManagementController extends ComponentController {
                                         if (response.data.message) {
                                             self.showWarningMessage(response.data.message);
                                         }
-                                        self.saveDataCompleted(data.charManagement, self.domain.newRecord);
+                                        self.saveDataCompleted(data.charManagement, data.partNumberRelList);
                                         self.domain.fileRef = null;
                                     });
                             } else {
-                                self.saveDataCompleted(data.charManagement, self.domain.newRecord);
+                                self.saveDataCompleted(data.charManagement, data.partNumberRelList);
                             }
                             self.setOriginalSelectedRecord(data.charManagement);
                         }
@@ -361,49 +354,78 @@ class CharManagementController extends ComponentController {
         }
         this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((result) => {
             if (result == self.enums.MESSAGE_DIALOG_BOX.YES) {
-                self.domain.isDeletingOrReactivating = true;
-                self.domain.currentSelectedRecord.rStatus = deleting ? "I" : "A";
-                let partNumberRelList = self.getPartNumberRelList(self.domain.currentSelectedRecord, deleting);
-                if (deleting) {
-                    self.domain.currentSelectedRecord.rStatus = (partNumberRelList && partNumberRelList.length > 0)
-                        ? "A" : "I";
-                } else {
-                    self.domain.currentSelectedRecord.rStatus = "A";
-                }
-                self.loadBubblesForSpecificCharMngmnt(self.domain.currentSelectedRecord.gCharManagementPk, (deleting) ? "A" : "I");
-                if (self.domain.currentSelectedRecord.isComplete === 'T') {
-                    self.updateBubbleListForCompletedDrawingDeletionOrReactivation(deleting);
-                } else {
-                    self.removePartNumberFromDeselectListOfBubbles(self.domain.currentSelectedRecord.gCharMngmntPartNumRel, self, self.domain.activePartNumRelList);
-                }
-                self.saveRecord(self.domain.currentSelectedRecord, {
-                    "savePartNumberRelList": true,
-                    "partNumberRelList":     partNumberRelList
+                let promise1 = self.loadActivePartNumRelList();
+                let promise2 = self.loadCharMngmntAllBubbles();
+                Promise.all( [ promise1, promise2 ] ).then( () => {
+                    self.domain.isDeletingOrReactivating = true;
+                    self.domain.currentSelectedRecord.rStatus = deleting ? "I" : "A";
+                    let partNumberRelList = self.getPartNumberRelList(self.domain.currentSelectedRecord, deleting);
+                    if (deleting) {
+                        self.domain.currentSelectedRecord.rStatus = (partNumberRelList && partNumberRelList.length > 0)
+                            ? "A" : "I";
+                    } else {
+                        self.domain.currentSelectedRecord.rStatus = "A";
+                    }
+                    self.loadBubblesForSpecificCharMngmnt(self.domain.currentSelectedRecord.gCharManagementPk, (deleting) ? "A" : "I");
+                    if (self.domain.currentSelectedRecord.isComplete === 'T') {
+                        self.updateBubbleListForCompletedDrawingDeletionOrReactivation(deleting);
+                    } else {
+                        self.removePartNumberFromDeselectListOfBubbles(self.domain.currentSelectedRecord.gCharMngmntPartNumRel, self, self.domain.activePartNumRelList);
+                    }
+                    self.saveRecord(self.domain.currentSelectedRecord, {
+                        "savePartNumberRelList": true,
+                        "partNumberRelList":     partNumberRelList
+                    });
                 });
             }
         });
     }
 
-    removeRecordFromList(record) {
-        let index = this.domain.charManagementListGridData.findIndex(row => row.gCharManagementPk == record.gCharManagementPk);
-        if (index > -1) {
-            this.domain.charManagementListGridData.splice(index, 1);
-        }
-        index = this.domain.originalGridData.findIndex(row => row.gCharManagementPk == record.gCharManagementPk);
-        if (index > -1) {
-            this.domain.originalGridData.splice(index, 1);
+    updateListGrid(charManagementRecord, partNumberRelList) {
+        lodash.remove(lodash.get(this, "domain.originalGridData", []),
+            a => a.gCharManagementPk == charManagementRecord.gCharManagementPk);
+        lodash.remove(lodash.get(this, "domain.charManagementListGridData", []),
+            a => a.gCharManagementPk == charManagementRecord.gCharManagementPk);
+        lodash.forEach(partNumberRelList, rec => {
+            let clonedRecord = lodash.cloneDeep(charManagementRecord);
+            clonedRecord.partNumber = rec.partNumber;
+            clonedRecord.partRevision = rec.partRevision;
+            clonedRecord.gCharMngmntPartNumRel = rec;
+            this.domain.originalGridData.push(clonedRecord);
+            let clonedRecordCpy = lodash.cloneDeep(clonedRecord);
+            this.domain.charManagementListGridData.push(clonedRecordCpy);
+        });
+        let index = this.domain.charManagementListGridData.findIndex(rec => rec.gCharManagementPk === charManagementRecord.gCharManagementPk);
+        if (this.domain.charManagementListGridData.length == 0) {
+            if (charManagementRecord.rStatus === "A") {
+                let clonedRecord = lodash.cloneDeep(charManagementRecord);
+                clonedRecord.gCharMngmntPartNumRel = {};
+                this.domain.originalGridData.push(clonedRecord);
+                let clonedRecordCpy = lodash.cloneDeep(clonedRecord);
+                this.domain.charManagementListGridData.push(clonedRecordCpy);
+            }
         }
         if (this.domain.charManagementListGridData.length == 0) {
             this.domain.currentSelectedRecord = null;
             this.domain.currentRecordIndex = -1;
-            this.navigateToQuery();
+            if (!this.$state.current.name.includes("charmanagementformview")) {
+                this.navigateToQuery();
+            }
         } else {
-            this.currentRecordIndex = index - 1;
+            this.domain.currentRecordIndex = index;
+            if (this.domain.currentRecordIndex < 0) this.domain.currentRecordIndex = 0;
+            else if (this.domain.currentRecordIndex >= this.domain.charManagementListGridData.length) {
+                this.domain.currentRecordIndex = this.domain.charManagementListGridData.length - 1;
+            }
             if (this.allowNext()) {
                 this.nextRecord();
             } else {
                 this.firstRecord();
             }
+        }
+        let dataGrid = getGridInstance(this.gridListContainer);
+        if (dataGrid) {
+            dataGrid.refresh();
         }
     }
 
@@ -656,6 +678,34 @@ class CharManagementController extends ComponentController {
             clonedBubble.bubbleAdditionalProperties = JSON.stringify(clonedBubble.bubbleAdditionalProperties);
             clonedBubble.rStatus = deleting ? "I" : "A";
             this.domain.updatedBubbleList.push(clonedBubble);
+        });
+    }
+    loadActivePartNumRelList() {
+        let params = {
+            "gCharManagementPkList": [],
+            "businessUnit":          this.userData.businessUnit
+        };
+        params.gCharManagementPkList.push(this.domain.currentSelectedRecord.gCharManagementPk);
+        return this.charManagementService.getCharManagementActivePartNumRelList(params).then(data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.activePartNumRelList = data.activePartNumRelList ? data.activePartNumRelList : [];
+            }
+        });
+    }
+    loadCharMngmntAllBubbles() {
+        let params = {
+            "gCharManagementPkList": [],
+            "businessUnit":          this.userData.businessUnit
+        };
+        params.gCharManagementPkList.push(this.domain.currentSelectedRecord.gCharManagementPk);
+        return this.charManagementService.getCharManagementAllBubbles(params).then(data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.charMngmntAllBubbles = data.bubblesList ? data.bubblesList : [];
+            }
         });
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 1C0DABF872731A873BA4C13DB15814BC48CF0A9B74894313B1DD4B6741D1589F
+// LINT_TAG 15637757C68D5FEAB23879EE894E94263AE6AA15E65B466BF3BC1F8E8E9EDFA3
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -32,8 +32,6 @@ class CharManagementListController extends CharManagementController {
         this.domain.currentSelectedRecord = null;
 
         this.activate();
-        this.loadActivePartNumRelList();
-        this.loadCharMngmntAllBubbles();
 
         this.scope.$on('RECORD_CHANGED', function() {
             self.updateGridRow();
@@ -180,34 +178,6 @@ class CharManagementListController extends CharManagementController {
             }
         }
         this.updateGridRow();
-    }
-    loadActivePartNumRelList() {
-        let params = {
-            "gCharManagementPkList": [],
-            "businessUnit":          this.userData.businessUnit
-        };
-        params.gCharManagementPkList = lodash.map(this.domain.originalGridData, gCharManagementRec => gCharManagementRec.gCharManagementPk);
-        this.charManagementListService.getCharManagementActivePartNumRelList(params).then(data => {
-            if (data.message) {
-                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.domain.activePartNumRelList = data.activePartNumRelList ? data.activePartNumRelList : [];
-            }
-        });
-    }
-    loadCharMngmntAllBubbles() {
-        let params = {
-            "gCharManagementPkList": [],
-            "businessUnit":          this.userData.businessUnit
-        };
-        params.gCharManagementPkList = lodash.map(this.domain.originalGridData, gCharManagementRec => gCharManagementRec.gCharManagementPk);
-        this.charManagementListService.getCharManagementAllBubbles(params).then(data => {
-            if (data.message) {
-                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.domain.charMngmntAllBubbles = data.bubblesList ? data.bubblesList : [];
-            }
-        });
     }
 }
 

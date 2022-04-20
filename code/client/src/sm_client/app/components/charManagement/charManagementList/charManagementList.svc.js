@@ -1,4 +1,4 @@
-// LINT_TAG 92F9B4319604FA68616D5739CA7BDA5E652BCD63584B76DD20D3A33756795902
+// LINT_TAG DAB79722F6696EFB76DB018B6AE45840E1F552E2B4408361086E0DED315787C7
 'use strict';
 
 class CharManagementListService {
@@ -8,12 +8,6 @@ class CharManagementListService {
 
     static factory ( dataService ) {
         return new CharManagementListService( dataService );
-    }
-    getCharManagementActivePartNumRelList( params ) {
-        return this.dataService.getCharManagementActivePartNumRelList( params ).then( result => result.data );
-    }
-    getCharManagementAllBubbles(params) {
-        return this.dataService.getCharManagementAllBubbles(params).then(result => result.data);
     }
 
     getListGridColumns(lang) {
