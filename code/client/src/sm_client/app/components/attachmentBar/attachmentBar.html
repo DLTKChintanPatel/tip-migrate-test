@@ -88,7 +88,12 @@
         </tr>
         <tr role="menuitem" ng-repeat="attachment in attachments">
           <td class="mediumText smallPadding">
-            <a ng-click="downloadFile(attachment)" href>{{attachment.filenameShort}}</a></td>
+            <a ng-click="downloadFile(attachment)" href>{{attachment.filenameShort}}</a>
+            <div style="display: inline-block;" ng-if="isVisibleDmInfoIcon(attachment)">
+              <a ng-click="showDmInfoInModal(attachment)" href><i class="glyphicon glyphicon-info-sign"></i></a>
+            </div>
+          </td>
+
           <td class="centerText smallText smallPadding">{{attachment.proprietary == 'T' ? 'Y' : 'N'}}</td>
         </tr>
       </table>
@@ -181,6 +186,24 @@
           <button class="btn btn-primary" ng-attr-title="{{modalCancelText}}" id="cancel" type="button" ng-show="canShowCancel" ng-click="cancel()">{{modalCancelText}}</button>
         </div>
     </script>
+</div>
+
+<div ng-controller="AttachmentBarCtrl">
+  <script type="text/ng-template" id="dmInfoModal.html">
+      <div class="modal-body">
+        <div class="row">
+          <div class="col-sm-12">
+            <button type="button" id="ok" class="btn btn-primary btn-md" style="float: right;"
+              ng-click="ok()">{{modalOkText}}</button>
+          </div>
+        </div>
+        <div class="row" ng-repeat="items in dmModalData">
+          <div class="col-sm-4">
+            <label>{{items.name}}</label>
+          </div>
+          <div class="col-sm-8"> {{items.value}} </div>
+        </div>    
+  </script>
 </div>
 
 <!-- <div ng-if="settings.useDmTemplate"> -->
