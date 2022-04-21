@@ -1,4 +1,4 @@
-// LINT_TAG 27EAB65EF37A5EA7FF9D1B1BD51244098B36D82D510ABB1A1C0F3882AB8814C5
+// LINT_TAG D5290E9AD224A46E4F867837218AC9B87E6ECBFD63357CCAEFF8A4D3B98138E9
 package com.tiptech.tipqadatamodel.dao;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -204,6 +204,7 @@ public class CharManagementDAO extends BaseDAO {
         sql.append("FROM G_CHAR_MANAGEMENT g\n");
         sql.append("LEFT JOIN G_CHAR_MNGMNT_PART_NUM_REL gpr\n");
         sql.append("ON g.G_CHAR_MANAGEMENT_PK = gpr.G_CHAR_MANAGEMENT_PK\n");
+        sql.append("AND gpr.R_STATUS = :rStatus\n");
         if (checkCriteria) {
             sql.append("LEFT JOIN G_CHAR_MNGMNT_BUBBLES gcb\n");
             sql.append("ON g.G_CHAR_MANAGEMENT_PK = gcb.G_CHAR_MANAGEMENT_PK\n");
@@ -367,9 +368,10 @@ public class CharManagementDAO extends BaseDAO {
         }
 
         sql.append("AND g.BUSINESS_UNIT = :businessUnit\n");
-        sql.append("AND gpr.R_STATUS = :rStatus\n");
         if ("A".equals(request.getrStatus())) {
             sql.append("AND g.R_STATUS = :rStatus\n");
+        } else {
+            sql.append("AND (g.R_STATUS = :rStatus OR gpr.R_STATUS =:rStatus)\n");
         }
         if (limit > 0 && ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
             sql.append("AND ROWNUM < :maxRecordCount \n ");
