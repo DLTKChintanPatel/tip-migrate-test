@@ -139,7 +139,7 @@
                             <label>{{vm.vari[0].PLAN_NUMBER}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.planNumber" ng-disabled="vm.isPlanNumberDisabled()" />
+                            <input type="number" validate-number max="9999999999" class="form-control input-sm " ng-model="vm.findForm.planNumber" ng-disabled="vm.isPlanNumberDisabled()" />
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -147,7 +147,7 @@
                             <label>{{vm.vari[0].PLAN_REVISION}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.planRevision" />
+                            <input type="number" validate-number max="9999999999" class="form-control input-sm " ng-model="vm.findForm.planRevision" />
                         </div>
                     </div>     
                     <div class="row margin-btn-rows">
