@@ -1,4 +1,4 @@
-// LINT_TAG E0311C464087FB77A00B51762656231F57A5EC8FFA0887171C639C99C734BC75
+// LINT_TAG 572405363A423B64A64FA4BEFC27EC797CEE4B146C60E368D2BBB4D4512656DC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -45,6 +45,7 @@ import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GUiAssetSpecData;
 import com.tiptech.tipqadatamodel.domain.GWarehouse;
+import com.tiptech.tipqadatamodel.domain.GWoOpStepSerialRel;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
@@ -86,6 +87,8 @@ import com.tiptech.tipqadatamodel.dto.SFEInstructionDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.SFEToolUsageRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SerialOperationStepRelationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SerialOperationStepRelationResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SfeClockSubDTO;
 import com.tiptech.tipqadatamodel.dto.ShopDataBatchForReportDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
@@ -778,6 +781,10 @@ public class WorkOrderService {
             }
         } else {
             saveUpdateData(workOrderNew, response, request, businessUnits);
+        }
+
+        if (request.getSerialOperationStepRelationList() != null && !request.getSerialOperationStepRelationList().isEmpty() ) {
+            saveMultipleSerialOperationStepRelation(request.getSerialOperationStepRelationList());
         }
 
         return response;
@@ -3249,6 +3256,61 @@ public class WorkOrderService {
                                          String businessUnit) {
         Long minStepSn = shopFloorDAO.getMinStepSn(workOrder, operationCode, stepOrder, stepOrderSub, businessUnit);
         return gSerialAssignDAO.getSerialListByStep(minStepSn, businessUnit);
+    }
+
+    public void saveMultipleSerialOperationStepRelation(List <SerialOperationStepRelationRequestDTO> serialOperationStepRelationList)  throws Exception {
+
+        for (SerialOperationStepRelationRequestDTO serialOperationStepRelation: serialOperationStepRelationList) {
+            saveSingleSerialOperationStepRelation(serialOperationStepRelation.getWorkOrder(), serialOperationStepRelation.getOperationCode(),
+                    serialOperationStepRelation.getStepOrder(), serialOperationStepRelation.getStepOrderSub(), serialOperationStepRelation.getBusinessUnit(),
+                    serialOperationStepRelation.getgSerialAssignPkList());
+        }
+    }
+
+    public SerialOperationStepRelationResponseDTO saveSingleSerialOperationStepRelation(String workOrder, String operationCode,
+                                                                                  long stepOrder, long stepOrderSub,
+                                                                                  String businessUnit, List<Long> gSerialAssignPkList) throws Exception {
+        SerialOperationStepRelationResponseDTO response = new SerialOperationStepRelationResponseDTO();
+        Date now = dateUtils.getCurrentUTCDate();
+        Long minStepSn = shopFloorDAO.getMinStepSn(workOrder, operationCode, stepOrder, stepOrderSub, businessUnit);
+        List <GWoOpStepSerialRel> existingWoOpStepSerialRelList = workOrderDAO.getWoOpStepSerialRelList(minStepSn, businessUnit);
+        List <GWoOpStepSerialRel> woOpStepSerialRelList = new ArrayList<>();
+        for (Long gSerialAssignPk : gSerialAssignPkList) {
+            GWoOpStepSerialRel matchStep = existingWoOpStepSerialRelList.stream()
+                    .filter(item -> gSerialAssignPk.equals(item.getgSerialAssignPk())).findAny().orElse(null);
+            if (matchStep == null) {
+                woOpStepSerialRelList.add(setEachSerialOperationStepRelationRecord(minStepSn, businessUnit, "A", now, gSerialAssignPk));
+            }
+            else {
+                if (matchStep.getrStatus().equals("I")) {
+                    matchStep.setrStatus("A");
+                    woOpStepSerialRelList.add(matchStep);
+                }
+                existingWoOpStepSerialRelList.get(existingWoOpStepSerialRelList.indexOf(matchStep)).setrStatus("C"); // C for Complete when we want to keep the record active in DB
+            }
+        }
+        for (GWoOpStepSerialRel gWoOpStepSerialRel:existingWoOpStepSerialRelList) {
+            if (!gWoOpStepSerialRel.getrStatus().equals("C") && gWoOpStepSerialRel.getrStatus().equals("A")) {
+                gWoOpStepSerialRel.setrStatus("I");
+                woOpStepSerialRelList.add(gWoOpStepSerialRel);
+            }
+        }
+        workOrderDAO.saveOrUpdateObjects(woOpStepSerialRelList);
+        response.setgWoOpStepSerialRel(woOpStepSerialRelList);
+        return response;
+    }
+
+    public GWoOpStepSerialRel setEachSerialOperationStepRelationRecord(Long minStepSn, String businessUnit, String rStatus, Date now, Long gSerialAssignPk) {
+        GWoOpStepSerialRel newStepRel = new GWoOpStepSerialRel();
+
+        newStepRel.setOpMinStepSn(minStepSn);
+        newStepRel.setBusinessUnit(businessUnit);
+        newStepRel.setrStatus(rStatus);
+        newStepRel.setDateModified(now);
+        newStepRel.setWhoModified(userInfo.getLoginId());
+        newStepRel.setgSerialAssignPk(gSerialAssignPk);
+
+        return newStepRel;
     }
 
     public boolean nonconformHasStepInfo(Nonconform nonconform) {

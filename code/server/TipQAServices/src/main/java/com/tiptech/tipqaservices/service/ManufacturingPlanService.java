@@ -1,4 +1,4 @@
-// LINT_TAG 4224BAE96F3F402A16FBB1109EAA89F2D497C31BD5B7C69CF738CE5527B761EB
+// LINT_TAG E6A4A4931952052A3D5CBEDF9C442216481BFB800F9192FE6852C14936978C04
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -71,6 +71,7 @@ import com.tiptech.tipqadatamodel.dto.PageHeaderInfoMfgPlanReportDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
+import com.tiptech.tipqadatamodel.dto.SerialOperationStepRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.SpecificInstructionEditorDTO;
 import com.tiptech.tipqadatamodel.dto.WoOpStepResultDTO;
@@ -4509,7 +4510,6 @@ public class ManufacturingPlanService {
             newStep.setStepOrderMtsn(0);
             newStep.setStepOrderAttachmentGrp(0);
             newStep.setPlanApprovalStatus("NEW");
-            newStep.setStepQty(workOrder.getOrderQty());
             if(null != newStep.getAltOperation() && "Y".equals(newStep.getAltOperation())){
                 newStep.setOperationStatus("A");
             } else {
@@ -4577,6 +4577,24 @@ public class ManufacturingPlanService {
             }
 
             workOrderDAO.saveGWorkOrderOperationSteps(newStep, true);
+        }
+
+        if (!req.getgSerialAssignPkList().isEmpty()) {
+            List < SerialOperationStepRelationRequestDTO > serialOperationStepRelationList = new ArrayList<>();
+
+            for (GRouteOperationSteps routeOperationStep: req.getRouteStepsToCopy()) {
+                SerialOperationStepRelationRequestDTO newList = new SerialOperationStepRelationRequestDTO();
+
+                newList.setBusinessUnit(req.getBusinessUnit());
+                newList.setgSerialAssignPkList(req.getgSerialAssignPkList());
+                newList.setWorkOrder(req.getWorkOrder().getWorkOrder());
+                newList.setStepOrder(routeOperationStep.getStepOrder());
+                newList.setStepOrderSub(routeOperationStep.getStepOrderSub());
+                newList.setOperationCode(routeOperationStep.getOperationCode());
+
+                serialOperationStepRelationList.add(newList);
+            }
+            workOrderSerive.saveMultipleSerialOperationStepRelation(serialOperationStepRelationList);
         }
 
         List<WoOpStepResultDTO> WoOpStepRelList = workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(workOrder.getWorkOrder(),

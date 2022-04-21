@@ -1,7 +1,8 @@
-// LINT_TAG E837722459AA13AD2700351FFF175BAEB4D948397B4DA090E9B485317172E461
+// LINT_TAG C0D3953BA08A26CE079CDD8DD55F4E11AD0706DE30849CDB8AE660A7BF68C2CB
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSetup;
+import com.tiptech.tipqadatamodel.domain.GWoOpStepSerialRel;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
@@ -55,7 +56,10 @@ import java.sql.SQLException;
 import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Date;
+import java.util.List;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -177,10 +181,6 @@ public class WorkOrderDAO extends BaseDAO {
         return responseList;
     }
 
-    public List<GWorkOrderOperationSteps> getOldGWorkOrderOperationSteps(String workOrder, String businessUnit, long changeEventNum) {
-        return getOldGWorkOrderOperationSteps(sessionFactory.getCurrentSession(), workOrder, businessUnit, changeEventNum);
-    }
-
     public List<GWorkOrderOperationSteps> getOldGWorkOrderOperationSteps(Session session, String workOrder, String businessUnit, long changeEventNum) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("select * from G_WORK_ORDER_OPERATION_STEPS op ");
@@ -201,6 +201,22 @@ public class WorkOrderDAO extends BaseDAO {
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("CHANGE_EVENT_NUM", ((changeEventNum >= 0) ? changeEventNum : 0));
         List<GWorkOrderOperationSteps> responseList = query.list();
+
+        return responseList;
+    }
+
+    public List<GWoOpStepSerialRel> getWoOpStepSerialRelList(Long minStepSn, String businessUnit) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("select * from G_WO_OP_STEP_SERIAL_REL ");
+        sql.append("where OP_MIN_STEP_SN =:minStepSn ");
+        sql.append(" and BUSINESS_UNIT = :businessUnit ");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addEntity(GWoOpStepSerialRel.class);
+        query.setParameter("minStepSn", minStepSn);
+        query.setParameter("businessUnit", businessUnit);
+        List<GWoOpStepSerialRel> responseList = query.list();
 
         return responseList;
     }

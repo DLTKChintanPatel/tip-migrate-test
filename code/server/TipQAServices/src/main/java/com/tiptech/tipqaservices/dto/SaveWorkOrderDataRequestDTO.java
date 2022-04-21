@@ -1,4 +1,4 @@
-// LINT_TAG F65C9C19F48859DB47A991509ECF6687DC8A95EAF3845BAA9A10860CC3FFC1DD
+// LINT_TAG 6D8FDDA516DD5CD7D8125B645FB789581F44647B742121DD9775F89E2E9A5E8B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.dto.SerialOperationStepRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WoOpStepResultTextDTO;
 import org.apache.commons.lang3.StringUtils;
 
@@ -24,6 +25,7 @@ public class SaveWorkOrderDataRequestDTO {
     private GWorkOrders workOrderRecord;
     private List<WoOpStepResultTextDTO> woOperationStepsList;
     private List<WoOpStepResultTextDTO> initWoOperationStepsList;
+    private List<SerialOperationStepRelationRequestDTO> serialOperationStepRelationList;
     private String priority;
     private boolean cloneInstructions;
 
@@ -89,6 +91,14 @@ public class SaveWorkOrderDataRequestDTO {
 
     public void setInitWoOperationStepsList(List<WoOpStepResultTextDTO> initWoOperationStepsList) {
         this.initWoOperationStepsList = initWoOperationStepsList;
+    }
+
+    public List<SerialOperationStepRelationRequestDTO> getSerialOperationStepRelationList() {
+        return serialOperationStepRelationList;
+    }
+
+    public void setSerialOperationStepRelationList(List<SerialOperationStepRelationRequestDTO> serialOperationStepRelationList) {
+        this.serialOperationStepRelationList = serialOperationStepRelationList;
     }
 
     public String getPriority() {

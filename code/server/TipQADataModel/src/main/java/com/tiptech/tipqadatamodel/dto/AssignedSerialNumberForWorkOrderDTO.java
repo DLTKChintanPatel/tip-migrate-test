@@ -1,4 +1,4 @@
-// LINT_TAG F58A925BE4BD747C6CC85C53F479DCB94212ED588F9119D610C7C9670899E139
+// LINT_TAG F04E149F69BC41215478CDCAEE527E0BD0F035ECA4E3A52F809027A694120095
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,9 +10,11 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+
 import java.math.BigDecimal;
 import java.util.Date;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
 
 /**
@@ -43,8 +45,9 @@ public class AssignedSerialNumberForWorkOrderDTO {
     private String itemType;
     private String partDesc;
     private boolean isScrapped;
+    private Long gSerialAssignPk;
 
-    public AssignedSerialNumberForWorkOrderDTO(Object[] element) {
+    public AssignedSerialNumberForWorkOrderDTO(Object[] element, boolean setGSerialAssignPk) {
         this.serialNum = (String)element[0];
         this.partNumber = (String)element[1];
         this.businessUnit = (String)element[2];
@@ -65,6 +68,9 @@ public class AssignedSerialNumberForWorkOrderDTO {
         this.configCreated = String.valueOf(element[17]); // Oracle is tossing java.lang.Character cannot be cast to java.lang.String error coming from GSerialAssignDAO
         this.itemType = !isNullorEmpty((String)element[18])? getIemTypeString((String)element[18]) : "";
         this.partDesc = (String)element[19];
+        if (setGSerialAssignPk) {
+            this.gSerialAssignPk = ( element[20] == null ) ? null : ((BigDecimal) element[20]).longValue();
+        }
     }
     
     private String getIemTypeString(String itemTypeChar){
@@ -249,4 +255,8 @@ public class AssignedSerialNumberForWorkOrderDTO {
     public void setIsScrapped(boolean isScrapped) {
         this.isScrapped = isScrapped;
     }
+
+    public Long getgSerialAssignPk() { return gSerialAssignPk; }
+
+    public void setgSerialAssignPk(Long gSerialAssignPk) { this.gSerialAssignPk = gSerialAssignPk; }
 }

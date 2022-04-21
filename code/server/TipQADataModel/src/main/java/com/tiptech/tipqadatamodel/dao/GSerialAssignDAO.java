@@ -1,4 +1,4 @@
-// LINT_TAG 63DFE559593B6365BAB729330F6475A7C83AE668B7E07DC8CDF07992059B1C35
+// LINT_TAG 3388425308513EE49EA81B919A545BEB001AE4A93DE49303920918DC8E82CA48
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -100,7 +100,8 @@ public class GSerialAssignDAO extends BaseDAO {
         sql.append( "               AND (R_STATUS = 'A'))\n" );
         sql.append( "           AS CONFIG_CREATED,\n" );
         sql.append( "       G_ITEM_MASTER.ITEM_TYPE,\n" );
-        sql.append( "       G_ITEM_MASTER.PART_DESC\n" );
+        sql.append( "       G_ITEM_MASTER.PART_DESC,\n" );
+        sql.append( "       G_SERIAL_ASSIGN.G_SERIAL_ASSIGN_PK \n" );
         sql.append( "FROM G_SERIAL_ASSIGN  G_SERIAL_ASSIGN\n" );
         sql.append( "LEFT JOIN G_ITEM_MASTER G_ITEM_MASTER\n" );
         sql.append( "           ON     (G_SERIAL_ASSIGN.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER)\n" );
@@ -128,7 +129,7 @@ public class GSerialAssignDAO extends BaseDAO {
         List<Object[]> queryResult = query.list();
         List<AssignedSerialNumberForWorkOrderDTO> assignedSerialNumberList = new ArrayList<>();
         for(Object[] element: queryResult){
-            AssignedSerialNumberForWorkOrderDTO record = new AssignedSerialNumberForWorkOrderDTO(element);
+            AssignedSerialNumberForWorkOrderDTO record = new AssignedSerialNumberForWorkOrderDTO(element, true);
             assignedSerialNumberList.add(record);
         }
 
@@ -232,7 +233,7 @@ public class GSerialAssignDAO extends BaseDAO {
         List<Object[]> queryResult = query.list();
         List<AssignedSerialNumberForWorkOrderDTO> assignedSerialNumberList = new ArrayList<>();
         for(Object[] element: queryResult){
-            AssignedSerialNumberForWorkOrderDTO record = new AssignedSerialNumberForWorkOrderDTO(element);
+            AssignedSerialNumberForWorkOrderDTO record = new AssignedSerialNumberForWorkOrderDTO(element, false);
             assignedSerialNumberList.add(record);
         }
 

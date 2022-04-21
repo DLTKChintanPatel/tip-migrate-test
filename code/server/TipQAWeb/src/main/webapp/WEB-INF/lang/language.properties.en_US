@@ -11409,3 +11409,4 @@ PREVENT_CLOSING_NC_FROM_ONE_OF_THE_CAUSE_CODES = One or more of the cause codes 
 ALREADY_CLOCKED_ON_OR_UNCONFIRMED_CHANGE_WARNING=You are already Clocked On or an unconfirmed clocked off record associated with the current user exists.
 THE_RECORD_CANNOT_BE_CLOCKED_OFF_UNTIL_CONFIRM= Cannot clock off a clocked on record that is not confirmed yet. Please confirm the clocked on record and then clock off.
 PLEASE_AUTHENTICATE_FIRST = Please Authenticate first before continuing.
+NUMBER_OF_SELECTED_SERIAL_NUMBERS_NOT_EQUAL_STEP_QTY=The number of selected Serial Numbers does not equal the Step Quantity %1%
