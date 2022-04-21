@@ -1,9 +1,9 @@
-// LINT_TAG 28C89D15DCF18CA41F8BE1490F5B15DFDF5480306CA6450CE5A6709546134CB6
+// LINT_TAG EEDDEF7EBFA2C3F750A2CB5627278A84B4D6708B8B766FB3C1868E3F17B8D5FF
 'use strict';
 import $log from 'hlog';
 import TitleOccupationController from '../titleOccupation.controller';
 import GridController from '../../../grid/grid.controller';
-import { gridGetSelectedRowKeys , getGridInstance } from '../../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance } from '../../../grid/grid.controller';
 
 class TitleOccupationQueryController extends TitleOccupationController {
     constructor(titleOccupationQueryService, dataService, $state, titleOccupationDomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
@@ -20,6 +20,7 @@ class TitleOccupationQueryController extends TitleOccupationController {
         this.domain.auditTrailDisable = true;
         this.domain.isCreatingNewTitleOccupation = false;
         this.vari = this.dataService.returnLanguage();
+        this.titleOccupationQuery = {};
 
         let self = this;
 
@@ -41,16 +42,15 @@ class TitleOccupationQueryController extends TitleOccupationController {
             self.vari = self.dataService.returnLanguage();
         } );
 
-        if(!this.$state.previousState.name.includes("app.codemaintenance.titleoccupation")){
+        if (!this.$state.previousState.name.includes("app.codemaintenance.titleoccupation")) {
             this.domain.clearDomain();
         }
-        this.initializeVariables();
     }
 
     initializeVariables() {
+        this.domain.active = true;
         this.titleOccupationQuery = {
-            activeRecords: true,
-            includeChildBU: false
+            "includeChildBU": false
         };
     }
 
@@ -60,26 +60,27 @@ class TitleOccupationQueryController extends TitleOccupationController {
 
     performQuery() {
         let params = {
-            personnelTitle: this.titleOccupationQuery.personnelTitle,
-	        personnelTitleDesc: this.titleOccupationQuery.personnelTitleDesc,
-            rStatus: this.titleOccupationQuery.activeRecords == true
+            "personnelTitle":     this.titleOccupationQuery.personnelTitle,
+            "personnelTitleDesc": this.titleOccupationQuery.personnelTitleDesc,
+            "rStatus":            this.domain.active == true
                 ? "A"
-                : (this.titleOccupationQuery.activeRecords == false ? "I" : this.titleOccupationQuery.activeRecords),
-            includeChildBU: this.titleOccupationQuery.includeChildBU
-        }
+                : (this.domain.active == false ? "I" : this.domain.active),
+            "includeChildBU": this.titleOccupationQuery.includeChildBU
+        };
 
         this.titleOccupationQueryService.getTitleOccupationQueryResult(params).then(data => {
-            if(data.message) {
-                let warningMessage = data.message
+            if (data.message) {
+                let warningMessage = data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                if(data.personnelTitleList) {
+                if (data.personnelTitleList) {
                     this.domain.titleOccupationGridData = data.personnelTitleList;
                 } else {
                     this.domain.titleOccupationGridData = [];
                 }
                 this.domain.firstLoad = true;
-                if(this.domain.titleOccupationGridData.length == 1 && !this.titleOccupationQuery.activeRecords) {
+                this.domain.gridSettings = {};
+                if (this.domain.titleOccupationGridData.length == 1 && !this.domain.active) {
                     this.domain.currentSelectedTitleOccupationRecord = this.domain.titleOccupationGridData[0];
                     this.$state.go("app.codemaintenance.titleoccupation.titleoccupationdetails");
                 } else {
@@ -87,9 +88,8 @@ class TitleOccupationQueryController extends TitleOccupationController {
                     this.$state.go("app.codemaintenance.titleoccupation.titleoccupationlist");
                 }
             }
-        })
+        });
     }
-
 }
 
-export default TitleOccupationQueryController
+export default TitleOccupationQueryController;

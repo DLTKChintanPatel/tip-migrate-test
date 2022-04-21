@@ -2036,7 +2036,7 @@
 
 <tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
 <tipzoommemoform lang='vm.vari[0]' pagescope='vm' style="z-index: 1080;"></tipzoommemoform>
-<tipsfeclock lang='vm.vari[0]' pagescope='vm' style="z-index: 1080;"></tipsfeclock>
+<!-- <tipsfeclock lang='vm.vari[0]' pagescope='vm' style="z-index: 1080;"></tipsfeclock> -->
 <tipinventoryitemnumberfindform lang="vm.vari[0]" ng-if="vm.formLoaded.inventoryitemnumber" pagescope="vm"></tipinventoryitemnumberfindform>
 <tipspcpastresultsdetails lang='vm.vari[0]' ng-if="vm.formLoaded.spcpastresultsdetails" pagescope='vm'></tipspcpastresultsdetails>
 <tipmaterialexpirationwarningmessages lang="vm.vari[0]" pagescope="vm"></tipmaterialexpirationwarningmessages>
@@ -3261,6 +3261,8 @@
                                 stategenericname="vm.domain.sfeGroupListingGenericName"
                                 selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.domain.sfeGroupListingGridContainer]"
                                 lang= "vm.vari[0]"
+                                savestate="vm.saveGridConfigOkClick"
+                                deletestate="vm.onGridConfigDeleteClick"
                                 pagescope= "vm">
                             </tipgrid>
                         </div>
@@ -3290,6 +3292,8 @@
                                 stategenericname="vm.domain.sfeGroupManagementWoGridGenericName"
                                 selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.domain.sfeGroupManagementWoGridContainer]"
                                 lang= "vm.vari[0]"
+                                savestate="vm.saveGridConfigOkClick"
+                                deletestate="vm.onGridConfigDeleteClick"
                                 pagescope= "vm">
                             </tipgrid>
                         </div>

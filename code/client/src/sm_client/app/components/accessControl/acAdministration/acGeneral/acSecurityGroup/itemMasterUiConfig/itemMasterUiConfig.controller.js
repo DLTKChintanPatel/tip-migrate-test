@@ -1,4 +1,4 @@
-// LINT_TAG EA5C2DE3DA6245E7F094C532D028B7B52B67854EFC491722AA484C1BFD9EA6D8
+// LINT_TAG 5B0C8D6CA356B416A2B30A9FD6D687DB8DB64678637E1A63133CCB217CBE1B0B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -15,7 +15,7 @@ class ItemMasterUiConfigController extends acSecurityGroupController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
-
+        this.itemmasteruiconfigdomain.securityGroupRecord = this.acsecuritygroupdomain.currentSelectedRecord;
         this.itemmasteruiconfigdomain.securityGroup = this.acsecuritygroupdomain.currentSelectedRecord.securityGroup;
         this.itemmasteruiconfigdomain.setUiConfig(null);
         this.itemmasteruiconfigdomain.viewOnly = this.acsecuritygroupdomain.viewOnly;

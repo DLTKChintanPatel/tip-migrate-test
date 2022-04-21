@@ -1,4 +1,4 @@
-// LINT_TAG 1CB476EC1985F14D8E1105304AD5B47443ECBBB360315389772C20C4B47EFE2A
+// LINT_TAG A538E0FB40B00440F77010C399488ECB886A800A9702B015ECFBBE4D3F4A9CB3
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -134,6 +134,63 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
             "modalOkText":     thisScope.vari[0].OK,
             "modalCancelText": thisScope.vari[0].CANCEL
         };
+    };
+
+    var getDmInfoModalSettings = function (dmData) {
+        if (!thisScope.vari) {
+            thisScope.vari = thisScope.dataService.returnLanguage();
+        }
+        if (!dmData) {
+            dmData = {};
+        }
+        return {
+            "modalOkText": thisScope.vari[0].OK,
+            "dmModalData": [
+                {
+                    "name":  thisScope.vari[0].DM_NUMBER,
+                    "value": dmData.dmsn
+                },
+                {
+                    "name":  thisScope.vari[0].DM_REVISION,
+                    "value": dmData.revision
+                },
+                {
+                    "name":  thisScope.vari[0].DOCUMENT_REVISION,
+                    "value": dmData.docRev
+                },
+                {
+                    "name":  thisScope.vari[0].TITLE,
+                    "value": dmData.docTitle
+                },
+                {
+                    "name":  thisScope.vari[0].IDENTIFIER,
+                    "value": dmData.documentIdentifier
+                }
+            ],
+            "size": 'md'
+        };
+    };
+
+    var showDmInfoModal = function ( modalSettings ) {
+        var modalController = function ( thisScope_, $uibModalInstance ) {
+            thisScope_.dmModalData = modalSettings.dmModalData;
+            thisScope_.modalOkText = modalSettings.modalOkText;
+
+            thisScope_.ok = function () {
+                $uibModalInstance.close( 'ok' );
+            };
+        };
+
+        modalController.$inject = [ '$scope', '$uibModalInstance' ];
+
+        return $uibModal.open( {
+            "animation":   true,
+            "templateUrl": 'dmInfoModal.html',
+            "controller":  modalController,
+            "size":        modalSettings.size || 'sm',
+            "backdrop":    'static',
+            "windowClass": 'zindex-for-attachment-warning-modal'
+        });
     };
 
     var showModal = function ( modalSettings ) {
@@ -1301,6 +1358,15 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
         }
     };
 
+    thisScope.isVisibleDmInfoIcon = function(dmData) {
+        return (dmData.dmsn != undefined && dmData.dmsn != null && dmData.dmsn != 0);
+    };
+
+    thisScope.showDmInfoInModal = function(dmData) {
+        let dmInfoModalSettings = getDmInfoModalSettings(dmData);
+        showDmInfoModal(dmInfoModalSettings);
+    };
+
     this.parseDocRev = (docRev) => {
         let intLen = 0;
         let charCodeZero = '0'.charCodeAt(0);
@@ -1380,6 +1446,9 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                                             attachmentExtra.latestDmStatus = data.data.resultList[0].latestDmStatus;
                                             attachmentExtra.isDmTemplate = data.data.resultList[0].isFillInTemplate == 'T';
                                             attachmentExtra.filenameShort = data.data.resultList[0].filename;
+                                            attachmentExtra.revision = data.data.resultList[0].revision;
+                                            attachmentExtra.docTitle = data.data.resultList[0].docTitle;
+                                            attachmentExtra.documentIdentifier = data.data.resultList[0].documentIdentifier;
                                             if (data.data.resultList[0].filename || data.data.resultList[0].dmStatus == 'REL') {
                                                 attachmentExtra.filename = data.data.resultList[0].filename;
                                             }
