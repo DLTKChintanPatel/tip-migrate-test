@@ -5,17 +5,17 @@
         </div> -->
         <div class="col-md-9 col-xs-12">
             <label>{{vm.vari[0].TYPE_ACCESS}}</label>
-            <select class="form-control input-sm" ng-disabled="vm.domain.viewOnly" ng-model="vm.domain.currentSelectedRecord.allowDenyCaType" ng-change="vm.domain.recordIsEdited()" ng-options="x for x in ['A','D']" style="width:auto; display:inline" ng-focus="vm.helpModalListener(vm.vari[0].TYPE_ACCESS, 'Project_Access_Privilege', '2c898eccaa832e7c337d1ea4af02177e95b576122d2964cc3ca0a21ad78f65e0:0')"></select>
+            <select class="form-control input-sm" ng-disabled="vm.domain.viewOnly || vm.objectIsEmpty(vm.domain.currentSelectedRecord) || vm.domain.currentSelectedRecord.rstatus == 'I'" ng-model="vm.domain.currentSelectedRecord.allowDenyCaType" ng-change="vm.domain.recordIsEdited()" ng-options="x for x in ['A','D']" style="width:auto; display:inline" ng-focus="vm.helpModalListener(vm.vari[0].TYPE_ACCESS, 'Project_Access_Privilege', '2c898eccaa832e7c337d1ea4af02177e95b576122d2964cc3ca0a21ad78f65e0:0')"></select>
             A = {{vm.vari[0].A_ACCESS_TYPE}}; &nbsp;
             D = {{vm.vari[0].D_ACCESS_TYPE}}
         </div>
         <div class="col-md-3 col-xs-12">
             <div class="pull-right">
-                <button class="btn btn-sm" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="(vm.objectIsEmpty(vm.domain.currentSelectedRecord) || vm.relationDataEdited == true || vm.domain.viewOnly)"
+                <button class="btn btn-sm" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="(vm.objectIsEmpty(vm.domain.currentSelectedRecord) || vm.relationDataEdited == true || vm.domain.viewOnly || vm.domain.currentSelectedRecord.rstatus == 'I')"
                     ng-click="vm.addSecurityGroupRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn btn-sm" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="(vm.objectIsEmpty(vm.domain.currentSelectedRecord) || vm.relationDataEdited == true  || vm.domain.viewOnly || vm.disableDeleteButton)"
+                <button class="btn btn-sm" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="(vm.objectIsEmpty(vm.domain.currentSelectedRecord) || vm.relationDataEdited == true  || vm.domain.viewOnly || vm.disableDeleteButton || vm.domain.currentSelectedRecord.rstatus == 'I')"
                     ng-click="vm.deleteSecurityGroupRelation()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>

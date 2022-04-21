@@ -1,4 +1,4 @@
-// LINT_TAG EA99C0FDB757264E27A383A2DECFB7D4274FE41A1BC35BA4AA31BAACDFC8CF02
+// LINT_TAG 99DAC01D5FDDB8EDBC5E8A70C85CDD98A3A6F157CC086F119EAD861B378C0F71
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -436,6 +436,17 @@ class ItemMasterPartNumber extends ItemMasterController {
         this.isScreenReadOnly = false;
         if (this.isFromUIConfig) {
             this.isScreenReadOnly = true;
+            if (!this.itemmasteruiconfigdomain || !this.itemmasteruiconfigdomain.securityGroupRecord
+                || this.itemmasteruiconfigdomain.securityGroupRecord.rstatus != "A") {
+                this.disableValidationIcons(this.generalView);
+                this.disableValidationIcons(this.revisionView);
+                this.disableValidationIcons(this.durationView);
+                this.disableValidationIcons(this.traceView);
+                this.disableValidationIcons(this.extraView);
+                this.disableValidationIcons(this.temperatureControlView);
+                this.disableValidationIcons(this.fleetManagementView);
+                this.disableValidationIcons(this.adminDrawerView);
+            }
         }
         this.itemmasterdomain.saveDataDisable = this.itemmasterdomain.modifiedItemMasterRecord || this.itemmasterdomain.recordCreationInProcess ? false : true;
         if (this.itemmasterdomain.accessType != "E" || (this.itemMasterRecord && (this.itemMasterRecord.businessUnit != this.userData.businessUnit || this.itemMasterRecord.RStatus != "A"))) {
@@ -799,7 +810,9 @@ class ItemMasterPartNumber extends ItemMasterController {
             }
         };
 
-        if (!this.userData.isWebAdmin || !this.isFromUIConfig) {
+        if (!this.userData.isWebAdmin || !this.isFromUIConfig ||
+            !this.itemmasteruiconfigdomain || !this.itemmasteruiconfigdomain.securityGroupRecord
+            || this.itemmasteruiconfigdomain.securityGroupRecord.rstatus != "A") {
             this.sortableOptionsAdminDrawer = {
                 "disabled": true,
             };
