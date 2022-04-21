@@ -1,9 +1,13 @@
 package com.tiptech.cleandbtool.controllers;
 
+import com.tiptech.cleandbtool.dto.ConnectionSettings;
 import com.tiptech.cleandbtool.entities.Settings;
 import com.tiptech.cleandbtool.entities.enums.Enums;
+import com.tiptech.cleandbtool.interfaces.CommonTaskIF;
 import com.tiptech.cleandbtool.repositories.DataConversionToolRepository;
+import com.tiptech.cleandbtool.services.ConnectToDatabaseService;
 import com.tiptech.cleandbtool.services.DataConversionProcessService;
+import com.tiptech.cleandbtool.utils.Log;
 import com.tiptech.cleandbtool.utils.Utils;
 import com.tiptech.cleandbtool.views.uielements.CurrentActionLabel;
 import com.tiptech.cleandbtool.views.uielements.DetailedLogButton;
@@ -16,6 +20,8 @@ import com.tiptech.cleandbtool.views.uielements.dataconvtool.DataConversionChatW
 import com.tiptech.cleandbtool.views.uielements.dataconvtool.DataConversionProgressBar;
 import com.tiptech.cleandbtool.views.uielements.dataconvtool.ProcessPaneForDataConvTool;
 import com.tiptech.cleandbtool.views.uielements.dataconvtool.UploadCVSAndDbDetailedLogPane;
+import javafx.application.Platform;
+import javafx.concurrent.Task;
 import javafx.scene.control.Button;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextArea;
@@ -26,11 +32,10 @@ import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
 import java.io.File;
-import java.util.List;
 
 import static java.util.Objects.isNull;
 
-public class DataConversionToolController {
+public class DataConversionToolController implements CommonTaskIF {
     Button fileChooser;
     TextField directoryTxtBox;
     AnchorPane convToolMainAnchorPane;
@@ -43,13 +48,22 @@ public class DataConversionToolController {
     DetailedLogButton detailedLogButton;
     ListView<HBox> uploadedCSVFilesListView;
     DataConversionChatWindowLog dataConversionChatWindowLog;
+    ConnectToDatabaseService connectToDatabaseService;
+    ConnectionSettings currentConnectionSettings;
 
     final double scaleValue = Settings.SCALE_VALUE;
     String selectedBusinessUnit;
+    LogDetailsController logDetailsController;
+    StringBuilder detailedLogScreenText;
+    Task<Void> logTask;
 
     public AnchorPane initialize() {
+        LogDetailForDataConversion.logForDataConversionController = this;
+        initializeLogWindow();
+        detailedLogScreenText = new StringBuilder();
         convToolMainAnchorPane = getDataConversionToolView();
         dataConversionToolRepository = new DataConversionToolRepository();
+        connectToDatabaseService = new ConnectToDatabaseService();
         String directory = Utils.getIniDirectoryForDataConvTab();
         if(!directory.isEmpty()) {
             Settings.directoryOfIniForDataConvTab = directory;
@@ -65,7 +79,11 @@ public class DataConversionToolController {
 //            }
 //            dataConversionChatWindowLog.setText(showText);
 //        }
-
+        this.currentConnectionSettings = connectToDatabaseService.checkConnection();
+        if (!isNull(this.currentConnectionSettings)) {
+            LogDetailForDataConversion.appendLineBreak();
+            LogDetailForDataConversion.appendLog("Connected to Database: " + currentConnectionSettings.getDatabaseName());
+        }
         return convToolMainAnchorPane;
     }
 
@@ -99,7 +117,7 @@ public class DataConversionToolController {
         startProcessButton = processPaneForDataConvTool.getStartProcessButton();
         detailedLogButton = processPaneForDataConvTool.getDetailedLogButton();
         startProcessButton.setOnAction(event -> startProcessClicked());
-//        detailedLogButton.setOnAction(event -> detailedLogButtonClicked());
+        detailedLogButton.setOnAction(event -> detailedLogButtonClicked());
     }
 
     public void chooseTipDirectory() {
@@ -121,6 +139,63 @@ public class DataConversionToolController {
 //        mainMenuBar.setDisable(true);
         System.out.println(Settings.directoryOfIniForDataConvTab);
         selectedBusinessUnit = (String) buComboBox.getValue();
-        new DataConversionProcessService(selectedBusinessUnit).initProcessingDataConversion();
+        dataConversionProgressBar.setProgress(0);
+        DataConversionProcessService dataConversionProcessService = new DataConversionProcessService(selectedBusinessUnit, dataConversionProgressBar);
+        dataConversionProcessService.startProcess();
+        startLogThread();
+    }
+
+    public void updateDetailsLogScreen(String logText) {
+        detailedLogScreenText.append(logText);
+    }
+
+    public void processFinished() {
+        String text = "Process Finished!";
+        LogDetailForDataConversion.appendLog(text);
+        LogDetailForDataConversion.appendLineBreak();
+        //For making sure all the log is written in the detailed log screen.
+        try {
+            Thread.sleep(100);
+            logTask = null;
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+    }
+    public void detailedLogButtonClicked() {
+        logDetailsController.start();
+    }
+
+    private void initializeLogWindow() {
+        logDetailsController = new LogDetailsController(Enums.TAB_NAME.DATA_CONVERSION_TOOL.getValue());
+    }
+
+    private void startLogThread() {
+        logTask = new Task<Void>() {
+            @Override
+            protected Void call() throws Exception {
+                while (true) {
+                    Thread.sleep(100);
+                    if (detailedLogScreenText.length() > 0) {
+                        Platform.runLater(() -> {
+                            logDetailsController.populateLog(detailedLogScreenText.toString() + "\n");
+                            detailedLogScreenText.setLength(0);
+                        });
+                    }
+                }
+            }
+        };
+        new Thread(logTask).start();
+    }
+
+    public void updateBeforeProcess(String partNumber, String businessUnit, String module) {
+        String text = "Data conversion Processing Part Number: " + partNumber + " and Business Unit: "+ businessUnit + " for Module: " + module;
+        LogDetailForDataConversion.appendLog(text);
+    }
+
+    public void updateAfterProcess(boolean isCompleted, String moduleName, String elapsedTime) {
+        String text = "Data conversion Process for Module: " + moduleName;
+        text += isCompleted ? "... Completed." : "... Failed";
+        text += "\n  " + elapsedTime;
+        LogDetailForDataConversion.appendLog(text);
     }
 }

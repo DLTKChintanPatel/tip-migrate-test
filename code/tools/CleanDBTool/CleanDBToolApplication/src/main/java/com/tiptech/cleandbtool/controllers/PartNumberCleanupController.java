@@ -183,14 +183,14 @@ public class PartNumberCleanupController implements CommonTaskIF {
             startProcessButton.setDisable(false);
         }
 
-        Log.mainWindowController = this; //TODO: ..............
+        LogDetailForPartNumberCleanup.logForPNCleanupController = this;
         initializeLogWindow();
         detailedLogScreenText = new StringBuilder();
 
         this.currentConnectionSettings = connectToDatabaseService.checkConnection();
         if (!isNull(this.currentConnectionSettings)) {
-            Log.appendLineBreak();
-            Log.appendLog("Connected to Database: " + currentConnectionSettings.getDatabaseName());
+            LogDetailForPartNumberCleanup.appendLineBreak();
+            LogDetailForPartNumberCleanup.appendLog("Connected to Database: " + currentConnectionSettings.getDatabaseName());
         }
         return pnCleanupMainAnchorPane;
     }
@@ -198,14 +198,14 @@ public class PartNumberCleanupController implements CommonTaskIF {
     public void updateBeforeProcess(String partNumber, String businessUnit, String module) {
         String text = "Processing Part Number: " + partNumber + " and Business Unit: "+ businessUnit + " for Module: " + module;
         Platform.runLater(() -> currentAction.setText(text));
-        Log.appendLog(text);
+        LogDetailForPartNumberCleanup.appendLog(text);
     }
 
     public void updateAfterProcess(boolean isCompleted, String moduleName, String elapsedTime) {
         String text = "Process for Module: " + moduleName;
         text += isCompleted ? "... Completed." : "... Failed";
         text += "\n  " + elapsedTime;
-        Log.appendLog(text);
+        LogDetailForPartNumberCleanup.appendLog(text);
     }
 
     public void updateDetailsLogScreen(String logText) {
@@ -218,8 +218,8 @@ public class PartNumberCleanupController implements CommonTaskIF {
 //        mainMenuBar.setDisable(false);
         String text = "Process Finished!";
         Platform.runLater(() -> currentAction.setText(text));
-        Log.appendLog(text);
-        Log.appendLineBreak();
+        LogDetailForPartNumberCleanup.appendLog(text);
+        LogDetailForPartNumberCleanup.appendLineBreak();
         //For making sure all the log is written in the detailed log screen.
         try {
             Thread.sleep(100);
@@ -230,7 +230,7 @@ public class PartNumberCleanupController implements CommonTaskIF {
     }
 
     private void initializeLogWindow() {
-        logDetailsController = new LogDetailsController();
+        logDetailsController = new LogDetailsController(Enums.TAB_NAME.PART_NUMBER_CLEANUP.getValue());
     }
 
     private void startLogThread() {
