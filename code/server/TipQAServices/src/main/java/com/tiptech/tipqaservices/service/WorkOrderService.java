@@ -1,4 +1,4 @@
-// LINT_TAG 572405363A423B64A64FA4BEFC27EC797CEE4B146C60E368D2BBB4D4512656DC
+// LINT_TAG D1C983C77454B65DDB366DD656438109553EA38B397AE30B9BC5C3B884E01C64
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1178,10 +1178,10 @@ public class WorkOrderService {
     }
 
     public void AddWoOpStepRelation(GWorkOrders workOrder, boolean mfgPlanSpecific) throws SQLException {
-        AddWoOpStepRelation(workOrder, mfgPlanSpecific, userInfo.getLoginId(), false);
+        AddWoOpStepRelation(workOrder, mfgPlanSpecific, userInfo.getLoginId());
     }
 
-    public void AddWoOpStepRelation(GWorkOrders workOrder, boolean mfgPlanSpecific, String loginId, Boolean fromInterface) throws SQLException{
+    public void AddWoOpStepRelation(GWorkOrders workOrder, boolean mfgPlanSpecific, String loginId) throws SQLException{
         //Remove old Records 
         List<String> businessUnits = businessUnitService.getBusinessUnitList(workOrder.getBusinessUnit());
         workOrderDAO.deleteWoStepRelation(workOrder.getWorkOrder(), null, businessUnits);
@@ -1219,9 +1219,6 @@ public class WorkOrderService {
                 if(gWorkOrderOperationSteps.getQtyMfg() == null) {
                     gWorkOrderOperationSteps.setQtyMfg(BigDecimal.ZERO);
                 }
-                if (fromInterface) {
-                    gWorkOrderOperationSteps.setStepQty(workOrder.getOrderQty());
-                }
                 gWorkOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
                 gWorkOrderOperationSteps.setDateModifiedStep(now);
                 gWorkOrderOperationSteps.setWhoModifiedStep(loginId);
@@ -1247,9 +1244,6 @@ public class WorkOrderService {
                 }
                 if(gWorkOrderOperationSteps.getQtyMfg() == null) {
                     gWorkOrderOperationSteps.setQtyMfg(BigDecimal.ZERO);
-                }
-                if (fromInterface) {
-                    gWorkOrderOperationSteps.setStepQty(workOrder.getOrderQty());
                 }
                 gWorkOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
                 gWorkOrderOperationSteps.setDateModifiedStep(now);

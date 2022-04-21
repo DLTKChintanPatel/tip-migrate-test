@@ -1,4 +1,4 @@
-// LINT_TAG 4D3A609B93D08270A28A5B8E64A1D9F8242F807ED248593C3CDE1EA051AF3B49
+// LINT_TAG 5AA0428A010644152559166234D9C983288A147875F09E4162075354DE994A69
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2838,7 +2838,8 @@ public class InterfaceToTipQaDataService {
             workOrder.setRouteRev(1L);
         }
 
-        applyOverwriteSettings(logId, agentInfo, stgWorkOrderCopy, workOrder, newRecord, new HashMap<>(), null);
+        String[] propertiesToSkip = {"orderQty"}; 
+        applyOverwriteSettings(logId, agentInfo, stgWorkOrderCopy, workOrder, newRecord, new HashMap<>(), propertiesToSkip);
         workOrder.setJobdate(dateUtils.convertToUTCTimezone(stgWorkOrder.getJobDate(), interfaceTimeZoneId));
         workOrder.setHostOrganization(isOracleERP ? stgWorkOrder.getWarehouse() : stgWorkOrder.getHostOrganization());
         workOrder.setMrpRouteRev(stgWorkOrder.getMrpRouteRev());
@@ -3225,7 +3226,7 @@ public class InterfaceToTipQaDataService {
         gWorkOrder.setTemplateRoutingSeqIdUsed(routeCode.getRoutingSequenceId());
         gWorkOrder.setTemplateRouteRevUsed(routeCode.getRouteRev());
         gWorkOrder.setTemplateRouteNumberUsed(routeCode.getRouteNumber());
-        workOrderService.AddWoOpStepRelation(gWorkOrder, false, EnumTypes.LOG_MESSAGE.SYSTEM.getValue(), true);
+        workOrderService.AddWoOpStepRelation(gWorkOrder, false, EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
     }
 
     private void populateGWorkOrderOperationStepsDefaultValues(
@@ -3596,13 +3597,28 @@ public class InterfaceToTipQaDataService {
                 ", Date Code: " + gWoPickList.getDateCode() +
                 ", Heat Code: " + gWoPickList.getHeatCode();
     }
+    
+    public void updateOperationSteps(GWorkOrders gWorkOrders) {
+        List<GWorkOrderOperationSteps> stepList = workOrderDAO.getGWorkOrderOperationSteps(gWorkOrders.getWorkOrder(), 
+                gWorkOrders.getBusinessUnit());
+        if (!stepList.isEmpty()) {
+            for (GWorkOrderOperationSteps gWorkOrderOperationSteps : stepList) {
+                gWorkOrderOperationSteps.setStepQty(gWorkOrders.getOrderQty());
+                workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
+            }
+        }
+        return;
+    }
 
 
     private void evaluateManufacture(GWorkOrders gWorkOrders, GItemMaster itemMaster, GItemMasterExt gItemMasterExt) throws SQLException {
         List<String> businessUnitList = businessUnitDAO.getBusinessUnitList(gWorkOrders.getBusinessUnit());
 
-        if(!"REL".equals(gWorkOrders.getWorkOrderStatus())) {
-           return;
+        if(gWorkOrders.getPlanNumber() != 0 || !"REL".equals(gWorkOrders.getWorkOrderStatus())) {
+            if ("REL".equals(gWorkOrders.getWorkOrderStatus())) {
+                updateOperationSteps(gWorkOrders);
+            }
+            return;
         }
         logger.debug("MFGDEBUG =>gItemMasterExt record is " + gItemMasterExt);
         if (itemMaster != null && gItemMasterExt != null && !isNullorEmpty(
@@ -3798,9 +3814,7 @@ public class InterfaceToTipQaDataService {
                 if (gWorkOrderOperationSteps.getQtyMfg() == null) {
                     gWorkOrderOperationSteps.setQtyMfg(BigDecimal.ZERO);
                 }
-                if (newRecord) {
-                    gWorkOrderOperationSteps.setStepQty(workOrder.getOrderQty());
-                } else if ("REL".equals(workOrder.getWorkOrderStatus())) {
+                if (newRecord || "REL".equals(workOrder.getWorkOrderStatus())) {
                     gWorkOrderOperationSteps.setStepQty(workOrder.getOrderQty());
                 }
                 gWorkOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
@@ -3832,9 +3846,7 @@ public class InterfaceToTipQaDataService {
                 if (gWorkOrderOperationSteps.getQtyMfg() == null) {
                     gWorkOrderOperationSteps.setQtyMfg(BigDecimal.ZERO);
                 }
-                if (newRecord) {
-                    gWorkOrderOperationSteps.setStepQty(workOrder.getOrderQty());
-                } else if ("REL".equals(workOrder.getWorkOrderStatus())) {
+                if (newRecord || "REL".equals(workOrder.getWorkOrderStatus())) {
                     gWorkOrderOperationSteps.setStepQty(workOrder.getOrderQty());
                 }
                 gWorkOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
