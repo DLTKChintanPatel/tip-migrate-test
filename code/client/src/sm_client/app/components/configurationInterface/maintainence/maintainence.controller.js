@@ -1,4 +1,4 @@
-// LINT_TAG C406688907B0FF94FCC038885F2355C4C6F4D339769323D2DAE27974EB0F5F93
+// LINT_TAG F6141213F821EC3FA802B257966B2F6B01748B54A727DEC1EC40196FDFAC04F9
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -199,6 +199,22 @@ class maintainenceController extends configurationInterface {
             "mode": 'multiple'
         };
 
+        gridConfig.onExporting = ( e ) => {
+            if (!e.component.getController("export")._selectionOnly) {
+                let columnList = e.component.getVisibleColumns();
+                columnList = columnList.map( obj => obj.caption);
+                columnList.shift();
+                let gridData = e.component.getVisibleRows();
+                gridData = gridData.map(obj => {
+                    let fullValue = angular.copy(obj.values);
+                    fullValue.shift();
+                    return fullValue;
+                });
+                self.generateExcel(gridData, columnList);
+                e.cancel = true;
+            }
+        };
+
         gridConfig.onCellClick = ( e ) => {
             if (self.editedGridRows[agent] != null) {
                 e.cancel = true;
@@ -244,6 +260,32 @@ class maintainenceController extends configurationInterface {
             };
         }
         return gridConfig;
+    }
+
+    generateExcel(data, header) {
+        let workbook = new ExcelJS.Workbook();
+        let worksheet = workbook.addWorksheet('Sheet');
+
+        let headerRow = worksheet.addRow(header);
+        headerRow.font = { "bold": true };
+
+        worksheet.addRows(data);
+        worksheet.columns.forEach(function (column, i) {
+            var maxLength = 0;
+            column["eachCell"]({ "includeEmpty": true }, function (cell) {
+                var columnLength = cell.value ? cell.value.toString().length : 10;
+                if (columnLength > maxLength ) {
+                    maxLength = columnLength;
+                }
+            });
+            column.width = maxLength < 10 ? 10 : maxLength + 5;
+            column.alignment = { "vertical": 'middle', "horizontal": 'center' };
+        });
+
+        workbook.xlsx.writeBuffer().then((data) => {
+            let blob = new Blob([ data ], { "type": 'application/octet-stream' });
+            saveAs(blob, 'DataFile.xlsx');
+        });
     }
 
     getBoundType() {
