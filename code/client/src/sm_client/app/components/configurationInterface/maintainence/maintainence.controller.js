@@ -1,4 +1,4 @@
-// LINT_TAG F6141213F821EC3FA802B257966B2F6B01748B54A727DEC1EC40196FDFAC04F9
+// LINT_TAG F5F6B67A6B6E2B064262169641F5B37BD89D0B4B54E3FA59A0DBB67452C0AB9F
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -260,32 +260,6 @@ class maintainenceController extends configurationInterface {
             };
         }
         return gridConfig;
-    }
-
-    generateExcel(data, header) {
-        let workbook = new ExcelJS.Workbook();
-        let worksheet = workbook.addWorksheet('Sheet');
-
-        let headerRow = worksheet.addRow(header);
-        headerRow.font = { "bold": true };
-
-        worksheet.addRows(data);
-        worksheet.columns.forEach(function (column, i) {
-            var maxLength = 0;
-            column["eachCell"]({ "includeEmpty": true }, function (cell) {
-                var columnLength = cell.value ? cell.value.toString().length : 10;
-                if (columnLength > maxLength ) {
-                    maxLength = columnLength;
-                }
-            });
-            column.width = maxLength < 10 ? 10 : maxLength + 5;
-            column.alignment = { "vertical": 'middle', "horizontal": 'center' };
-        });
-
-        workbook.xlsx.writeBuffer().then((data) => {
-            let blob = new Blob([ data ], { "type": 'application/octet-stream' });
-            saveAs(blob, 'DataFile.xlsx');
-        });
     }
 
     getBoundType() {
