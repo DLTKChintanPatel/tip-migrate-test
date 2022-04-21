@@ -1,4 +1,4 @@
-// LINT_TAG 27915B2E94AED53A2A8CC1063FDE232B7C6B486445EBDBDA64B556DF6D34611E
+// LINT_TAG C21F33F0081F3FBD6CB323C2EA100F9F24B828CEA75886234C483461497ECB58
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -2511,7 +2511,7 @@ class CharManagementFormViewController extends CharManagementController {
                 return false;
             }
         }
-        return this.checkAtLeastOnePartNumberAssociated();
+        return this.checkAtLeastOnePartNumberAssociated() && this.checkIfAtleastOnePartNumberIsAssociatedWithBubble();
     }
 
     showAcceptValidationFailedWarning(message, dimNo, openCriteria) {
@@ -4144,6 +4144,14 @@ class CharManagementFormViewController extends CharManagementController {
     }
     getBubbleIndex(id, list) {
         return list.findIndex(b => b.bubbleNo == id && b.rStatus == 'A');
+    }
+    checkIfAtleastOnePartNumberIsAssociatedWithBubble() {
+        if (lodash.size(lodash.get(this.currentBubbleRecord, "bubbleAdditionalProperties.deselectedPartNumberPkList", []))
+        === lodash.size(lodash.get(this.partNumberHeaderInfo, "partNumberList", []))) {
+            this.showWarningMessage("DRAWING_REQUIRES_AT_LEAST_ONE_PART_NUMBER");
+            return false;
+        }
+        return true;
     }
 }
 
