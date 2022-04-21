@@ -12,6 +12,7 @@ import com.tiptech.cleandbtool.views.uielements.FileChooserButton;
 import com.tiptech.cleandbtool.views.uielements.InfoIconButton;
 import com.tiptech.cleandbtool.views.uielements.StartProcessButton;
 import com.tiptech.cleandbtool.views.uielements.dataconvtool.BUComboBox;
+import com.tiptech.cleandbtool.views.uielements.dataconvtool.DataConversionChatWindowLog;
 import com.tiptech.cleandbtool.views.uielements.dataconvtool.DataConversionProgressBar;
 import com.tiptech.cleandbtool.views.uielements.dataconvtool.ProcessPaneForDataConvTool;
 import com.tiptech.cleandbtool.views.uielements.dataconvtool.UploadCVSAndDbDetailedLogPane;
@@ -41,7 +42,7 @@ public class DataConversionToolController {
     StartProcessButton startProcessButton;
     DetailedLogButton detailedLogButton;
     ListView<HBox> uploadedCSVFilesListView;
-    TextArea dbConversionDetailedLog;
+    DataConversionChatWindowLog dataConversionChatWindowLog;
 
     final double scaleValue = Settings.SCALE_VALUE;
     String selectedBusinessUnit;
@@ -57,12 +58,12 @@ public class DataConversionToolController {
 //        List<String> csvFileDirectoryList = Utils.getDirectoryOfCSVFilesForDataConvTab();
 //        if (csvFileDirectoryList != null && !csvFileDirectoryList.isEmpty()) {
 //            Settings.directoryOfCSVFilesForDataConvTab = csvFileDirectoryList;
-//            dbConversionDetailedLog.setWrapText(true);
+//            dataConversionChatWindowLog.setWrapText(true);
 //            String showText = "";
 //            for (String csvFileDirectory : csvFileDirectoryList) {
 //                showText += csvFileDirectory + "\n";
 //            }
-//            dbConversionDetailedLog.setText(showText);
+//            dataConversionChatWindowLog.setText(showText);
 //        }
 
         return convToolMainAnchorPane;
@@ -89,7 +90,7 @@ public class DataConversionToolController {
     public void initializeChildNodesOfUploadCSVAndDbLogPane(UploadCVSAndDbDetailedLogPane uploadCSVAndDbDetailedLogPane) {
         buComboBox = uploadCSVAndDbDetailedLogPane.getBuComboBox();
         uploadedCSVFilesListView = uploadCSVAndDbDetailedLogPane.getUploadedCSVFilesListView();
-        dbConversionDetailedLog = uploadCSVAndDbDetailedLogPane.getDbConversionDetailedLog();
+        dataConversionChatWindowLog = uploadCSVAndDbDetailedLogPane.getDataConversionChatWindowLog();
     }
 
     public void initializeChildNodesOfProcessPane(ProcessPaneForDataConvTool processPaneForDataConvTool) {

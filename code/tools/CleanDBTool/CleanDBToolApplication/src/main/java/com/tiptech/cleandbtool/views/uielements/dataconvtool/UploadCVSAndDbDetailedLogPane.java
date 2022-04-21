@@ -24,7 +24,7 @@ import static java.util.Objects.isNull;
 public class UploadCVSAndDbDetailedLogPane extends Pane {
     BUComboBox buComboBox;
     ListView<HBox> uploadedCSVFilesListView;
-    TextArea dbConversionDetailedLog;
+    DataConversionChatWindowLog dataConversionChatWindowLog;
     double scaleValue;
 
     public UploadCVSAndDbDetailedLogPane(double scaleValue) {
@@ -57,16 +57,12 @@ public class UploadCVSAndDbDetailedLogPane extends Pane {
         });
         uploadedCSVFilesListView.setOnDragDropped(event -> droppedCSVFiles(event));
 
-        dbConversionDetailedLog = new TextArea();
-        dbConversionDetailedLog.setPrefSize(570.0*scaleValue, 330.0*scaleValue);
-        dbConversionDetailedLog.setLayoutX(220.0*scaleValue);
-        dbConversionDetailedLog.setLayoutY(35.0*scaleValue);
-        dbConversionDetailedLog.setEditable(false);
+        dataConversionChatWindowLog = DataConversionChatWindowLog.getInstance(scaleValue);
 
         UploadCVSButton uploadCVSButton = new UploadCVSButton(scaleValue);
         uploadCVSButton.setOnAction(event -> chooseCSVFilesFromDirectory());
 
-        this.getChildren().addAll(cvsUploadLabel, uploadedCSVFilesListView, uploadCVSButton, buComboBoxLabel, buComboBox, dbConversionDetailedLog);
+        this.getChildren().addAll(cvsUploadLabel, uploadedCSVFilesListView, uploadCVSButton, buComboBoxLabel, buComboBox, dataConversionChatWindowLog);
     }
 
     public void chooseCSVFilesFromDirectory() {
@@ -168,7 +164,7 @@ public class UploadCVSAndDbDetailedLogPane extends Pane {
         return uploadedCSVFilesListView;
     }
 
-    public TextArea getDbConversionDetailedLog() {
-        return dbConversionDetailedLog;
+    public DataConversionChatWindowLog getDataConversionChatWindowLog() {
+        return dataConversionChatWindowLog;
     }
 }

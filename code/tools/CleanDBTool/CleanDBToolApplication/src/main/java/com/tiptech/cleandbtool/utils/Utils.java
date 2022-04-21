@@ -10,7 +10,9 @@ import java.io.FileReader;
 import java.io.FileWriter;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
 public class Utils {
@@ -226,5 +228,12 @@ public class Utils {
             System.out.println("File Saving Error : " + e.getMessage());
         }
         return success;
+    }
+
+    public static String getCurrentTimeStamp() {
+        SimpleDateFormat sfdate = new SimpleDateFormat("MM/dd/yyy hh:mm:ss a");
+        Date date = new Date();
+        System.out.println(sfdate.format(date));
+        return sfdate.format(date);
     }
 }
