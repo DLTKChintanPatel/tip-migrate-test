@@ -2747,7 +2747,7 @@ class ComponentController {
         }
     }
 
-    getAdditionalGridColumns(dataGrid, gridDataList, gridColumns, fieldsToIgnore) {
+    getAdditionalGridColumns(dataGrid, gridDataList, gridColumns, fieldsToIgnore, scope) {
         if (!fieldsToIgnore) {
             fieldsToIgnore = [];
         }
@@ -2769,7 +2769,7 @@ class ComponentController {
             }
             let name = "AD-" + addon[i].displayName;
             let field = "additionalFields[" + i + "].customValue";
-            let display = self.getVariMessage(addon[i].displayName);
+            let display =  this && this.getVariMessage(addon[i].displayName) ? this.getVariMessage(addon[i].displayName) : self.getVariMessage(addon[i].displayName);
             let type = "string";
             if (addon[i].name.includes("DATE")) {
                 type = "datetime";
