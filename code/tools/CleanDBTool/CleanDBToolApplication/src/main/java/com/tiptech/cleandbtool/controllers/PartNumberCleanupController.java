@@ -83,10 +83,10 @@ public class PartNumberCleanupController implements CommonTaskIF {
         pnAnchorPane.setStyle("-fx-background-color: WHITE");
 
         fileChooser = new FileChooserButton(scaleValue, Enums.TAB_NAME.PART_NUMBER_CLEANUP.getValue());
-        fileChooser.setOnAction(event -> chooseTipDirectory());
         directoryTxtBox = new DirectoryTextBox(scaleValue, Enums.TAB_NAME.PART_NUMBER_CLEANUP.getValue());
-        directoryTxtBox.setOnDragDropped(event -> droppedFiles(event));
         infoIconButton = new InfoIconButton(scaleValue, Enums.TAB_NAME.PART_NUMBER_CLEANUP.getValue());
+        fileChooser.setOnAction(event -> chooseTipDirectory());
+        directoryTxtBox.setOnDragDropped(event -> droppedFiles(event));
 
         ProcessPaneForPartNumCleanup processPane = new ProcessPaneForPartNumCleanup(scaleValue);
         initializeChildNodesOfProcessPane(processPane);

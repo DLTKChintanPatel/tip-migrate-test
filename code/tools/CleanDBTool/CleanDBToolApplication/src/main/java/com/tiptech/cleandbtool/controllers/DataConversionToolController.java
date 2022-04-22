@@ -7,7 +7,6 @@ import com.tiptech.cleandbtool.interfaces.CommonTaskIF;
 import com.tiptech.cleandbtool.repositories.DataConversionToolRepository;
 import com.tiptech.cleandbtool.services.ConnectToDatabaseService;
 import com.tiptech.cleandbtool.services.DataConversionProcessService;
-import com.tiptech.cleandbtool.utils.Log;
 import com.tiptech.cleandbtool.utils.Utils;
 import com.tiptech.cleandbtool.views.uielements.CurrentActionLabel;
 import com.tiptech.cleandbtool.views.uielements.DetailedLogButton;
@@ -24,12 +23,15 @@ import javafx.application.Platform;
 import javafx.concurrent.Task;
 import javafx.scene.control.Button;
 import javafx.scene.control.ListView;
-import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import javafx.scene.input.DragEvent;
+import javafx.scene.input.Dragboard;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
+import org.ini4j.Ini;
+import org.ini4j.Profile;
 
 import java.io.File;
 
@@ -58,33 +60,30 @@ public class DataConversionToolController implements CommonTaskIF {
     Task<Void> logTask;
 
     public AnchorPane initialize() {
+        setupLogRelatedSettings();
+        checkDbConnection();
+        convToolMainAnchorPane = getDataConversionToolView();
+        removeExistingUploadedCSVFiles();
+        return convToolMainAnchorPane;
+    }
+
+    public void setupLogRelatedSettings() {
         LogDetailForDataConversion.logForDataConversionController = this;
         initializeLogWindow();
         detailedLogScreenText = new StringBuilder();
-        convToolMainAnchorPane = getDataConversionToolView();
-        dataConversionToolRepository = new DataConversionToolRepository();
+    }
+
+    public void checkDbConnection() {
         connectToDatabaseService = new ConnectToDatabaseService();
-        String directory = Utils.getIniDirectoryForDataConvTab();
-        if(!directory.isEmpty()) {
-            Settings.directoryOfIniForDataConvTab = directory;
-            directoryTxtBox.setText(directory);
-        }
-//        List<String> csvFileDirectoryList = Utils.getDirectoryOfCSVFilesForDataConvTab();
-//        if (csvFileDirectoryList != null && !csvFileDirectoryList.isEmpty()) {
-//            Settings.directoryOfCSVFilesForDataConvTab = csvFileDirectoryList;
-//            dataConversionChatWindowLog.setWrapText(true);
-//            String showText = "";
-//            for (String csvFileDirectory : csvFileDirectoryList) {
-//                showText += csvFileDirectory + "\n";
-//            }
-//            dataConversionChatWindowLog.setText(showText);
-//        }
-        this.currentConnectionSettings = connectToDatabaseService.checkConnection();
-        if (!isNull(this.currentConnectionSettings)) {
+        currentConnectionSettings = connectToDatabaseService.checkConnection();
+        if (!isNull(currentConnectionSettings)) {
             LogDetailForDataConversion.appendLineBreak();
             LogDetailForDataConversion.appendLog("Connected to Database: " + currentConnectionSettings.getDatabaseName());
         }
-        return convToolMainAnchorPane;
+    }
+
+    public void removeExistingUploadedCSVFiles() {
+        Utils.deleteAllCSVFileFromTipDirectory();
     }
 
     public AnchorPane getDataConversionToolView() {
@@ -94,6 +93,7 @@ public class DataConversionToolController implements CommonTaskIF {
         infoIconButton = new InfoIconButton(scaleValue, Enums.TAB_NAME.DATA_CONVERSION_TOOL.getValue());
 
         fileChooser.setOnAction(event -> chooseTipDirectory());
+        directoryTxtBox.setOnDragDropped(event -> droppedIniFile(event));
 
         UploadCVSAndDbDetailedLogPane uploadCSVAndDbDetailedLogPane = new UploadCVSAndDbDetailedLogPane(scaleValue);
         ProcessPaneForDataConvTool processPaneForDataConvTool = new ProcessPaneForDataConvTool(scaleValue);
@@ -123,11 +123,48 @@ public class DataConversionToolController implements CommonTaskIF {
     public void chooseTipDirectory() {
         Stage stage = (Stage) fileChooser.getScene().getWindow();
         FileChooser fc = new FileChooser();
+        FileChooser.ExtensionFilter extFilter = new FileChooser.ExtensionFilter("INI file", "*.ini");
+        fc.getExtensionFilters().add(extFilter);
         File selectedFile = fc.showOpenDialog(stage);
         if (!isNull(selectedFile)) {
-            directoryTxtBox.setText(selectedFile.getAbsolutePath());
-            Utils.saveDirectoryOfIniForDataConvTab(selectedFile.getAbsolutePath());
+            iniFileUpload(selectedFile);
         }
+    }
+
+    public void droppedIniFile(DragEvent event) {
+        final Dragboard dragboard = event.getDragboard();
+        if (dragboard.hasFiles()) {
+            File selectedFile = dragboard.getFiles().get(0);
+            if (!isNull(selectedFile)) {
+                iniFileUpload(selectedFile);
+            }
+        }
+    }
+
+    private void iniFileUpload(File selectedFile) {
+        directoryTxtBox.setText(selectedFile.getAbsolutePath());
+        boolean success = Utils.saveDirectoryOfIniForDataConvTab(selectedFile.getAbsolutePath());
+        if (success) {
+            dataConversionChatWindowLog.addLogInBothDataConvChatAndDetailWindow("ini file: " + selectedFile.getName() + " loaded");
+            dataConversionChatWindowLog.addLogInBothDataConvChatAndDetailWindow(getHeadersFromIniFile(selectedFile));
+        } else {
+            dataConversionChatWindowLog.addLogInBothDataConvChatAndDetailWindow("ini file: " + selectedFile.getName() + " loading failed");
+        }
+    }
+
+    private String getHeadersFromIniFile(File selectedFile) {
+        String headerSections = null;
+        try {
+            Ini iniFile = new Ini(selectedFile);
+            Profile.Section dataFileSection = iniFile.get("DataFiles");
+            headerSections = "Following tasks identified: ";
+            if (dataFileSection != null) {
+                headerSections += String.join(", ", dataFileSection.keySet());
+            }
+        } catch (Exception ex) {
+            ex.printStackTrace();
+        }
+        return headerSections;
     }
 
     public void startProcessClicked() {

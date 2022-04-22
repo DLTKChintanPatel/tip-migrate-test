@@ -2,8 +2,6 @@ package com.tiptech.cleandbtool.views.uielements;
 
 import com.tiptech.cleandbtool.entities.enums.Enums;
 import com.tiptech.cleandbtool.utils.Utils;
-import javafx.event.ActionEvent;
-import javafx.event.EventHandler;
 import javafx.geometry.Pos;
 import javafx.scene.control.TextField;
 import javafx.scene.input.DragEvent;
@@ -18,6 +16,7 @@ public class DirectoryTextBox extends TextField {
     public DirectoryTextBox(double scaleValue, String tabName) {
         this.setAlignment(Pos.CENTER);
         this.setEditable(false);
+        this.setText(getPlaceHolderText(tabName));
         this.setPrefSize(655.0*scaleValue, 40.0*scaleValue);
         AnchorPane.setTopAnchor(this, 12.0*scaleValue);
         AnchorPane.setRightAnchor(this, 50.0*scaleValue);
@@ -25,7 +24,7 @@ public class DirectoryTextBox extends TextField {
         this.setOnDragOver(event -> {
            boolean isValidFiles = tabName.equals(Enums.TAB_NAME.PART_NUMBER_CLEANUP.getValue())
                    || validateFiles(event);
-            if (event.getDragboard().hasFiles() && isValidFiles) {
+            if (event.getDragboard().hasFiles() && event.getDragboard().getFiles().size() == 1 && isValidFiles) {
                 event.acceptTransferModes(TransferMode.MOVE);
             }
         });
@@ -37,5 +36,13 @@ public class DirectoryTextBox extends TextField {
                         .map(file -> Utils.getExtensionOfFile(file.getName()))
                         .collect(Collectors.toList())
         );
+    }
+
+    private String getPlaceHolderText(String tabName) {
+        String placeHolderText = null;
+        if (tabName.equals(Enums.TAB_NAME.DATA_CONVERSION_TOOL.getValue())) {
+            placeHolderText = "Select or drag and drop an INI file here...";
+        }
+        return placeHolderText;
     }
 }

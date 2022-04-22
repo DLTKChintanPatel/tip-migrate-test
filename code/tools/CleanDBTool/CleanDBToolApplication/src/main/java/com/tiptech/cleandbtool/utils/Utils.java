@@ -58,11 +58,12 @@ public class Utils {
         }
     }
 
-    public static void saveDirectoryOfIniForDataConvTab(String directory) {
+    public static boolean saveDirectoryOfIniForDataConvTab(String directory) {
         boolean success = saveDirectory(directory, "directoryOfIniForDataConvTab.inf");
         if (success) {
             Settings.directoryOfIniForDataConvTab = directory;
         }
+        return success;
     }
 
     public static String getDirectory(String infFile) {
@@ -156,14 +157,14 @@ public class Utils {
                 }
             }
             String directoryFilePath = getDirectoryFilePath(cleanDbFolderPath, "directoryOfCSVFilesForDataConvTab.inf");
-            List<String> alreadyAddedCSVFilesDirectory = Files.readAllLines(Paths.get(directoryFilePath));
-            BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(new File(directoryFilePath)));
-            for (String rewritePreviouslyAddedCSVFiles : alreadyAddedCSVFilesDirectory) {
-                rewritePreviouslyAddedCSVFiles += "\n";
-                bufferedWriter.write(rewritePreviouslyAddedCSVFiles);
-            }
+            File csvFile = new File(directoryFilePath);
+            BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(csvFile, csvFile.exists()));
             String directoryWithFileNameAsKey = fileNameAsKey + "=" + directory;
-            bufferedWriter.write(directoryWithFileNameAsKey);
+            if (csvFile.exists()) {
+                bufferedWriter.append(directoryWithFileNameAsKey + "\n");
+            } else {
+                bufferedWriter.write(directoryWithFileNameAsKey);
+            }
             bufferedWriter.close();
             success = true;
         } catch (Exception e) {
@@ -235,5 +236,27 @@ public class Utils {
         Date date = new Date();
         System.out.println(sfdate.format(date));
         return sfdate.format(date);
+    }
+
+    public static boolean deleteAllCSVFileFromTipDirectory() {
+        boolean success = false;
+        try {
+            String cleanDbFolderPath = getAppdataDirectory();
+            File cleanDbFolder = new File(cleanDbFolderPath);
+            if(!cleanDbFolder.exists()) {
+                boolean created = cleanDbFolder.mkdir();
+                if(!created) {
+                    System.out.println("Couldn't Create appdata");
+                }
+            }
+            String directoryFilePath = getDirectoryFilePath(cleanDbFolderPath, "directoryOfCSVFilesForDataConvTab.inf");
+            File originalFile = new File(directoryFilePath);
+            originalFile.delete();
+            Settings.directoryOfCSVFilesForDataConvTab = new ArrayList<>();
+            success = true;
+        } catch (Exception e) {
+            System.out.println("File Deleting Error : " + e.getMessage());
+        }
+        return success;
     }
 }

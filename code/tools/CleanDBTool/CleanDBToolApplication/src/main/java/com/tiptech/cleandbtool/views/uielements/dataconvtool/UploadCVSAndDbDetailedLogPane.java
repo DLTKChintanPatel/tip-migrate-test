@@ -2,10 +2,8 @@ package com.tiptech.cleandbtool.views.uielements.dataconvtool;
 
 import com.tiptech.cleandbtool.utils.Utils;
 import javafx.geometry.Pos;
-import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
-import javafx.scene.control.TextArea;
 import javafx.scene.input.DragEvent;
 import javafx.scene.input.Dragboard;
 import javafx.scene.input.TransferMode;
@@ -17,7 +15,9 @@ import javafx.stage.Stage;
 
 import java.io.File;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
 
@@ -48,38 +48,28 @@ public class UploadCVSAndDbDetailedLogPane extends Pane {
         uploadedCSVFilesListView.setPrefSize(200.0*scaleValue, 330.0*scaleValue);
         uploadedCSVFilesListView.setLayoutX(10.0*scaleValue);
         uploadedCSVFilesListView.setLayoutY(35.0*scaleValue);
-        initializeListViewWithPreviousCSVFiles();
 
         uploadedCSVFilesListView.setOnDragOver(event -> {
-            if (event.getDragboard().hasFiles()) {
+            if (event.getDragboard().hasFiles() && validateFiles(event)) {
                 event.acceptTransferModes(TransferMode.MOVE);
             }
         });
         uploadedCSVFilesListView.setOnDragDropped(event -> droppedCSVFiles(event));
-
-        dataConversionChatWindowLog = DataConversionChatWindowLog.getInstance(scaleValue);
-
         UploadCVSButton uploadCVSButton = new UploadCVSButton(scaleValue);
         uploadCVSButton.setOnAction(event -> chooseCSVFilesFromDirectory());
 
+        dataConversionChatWindowLog = DataConversionChatWindowLog.getInstance();
         this.getChildren().addAll(cvsUploadLabel, uploadedCSVFilesListView, uploadCVSButton, buComboBoxLabel, buComboBox, dataConversionChatWindowLog);
     }
 
     public void chooseCSVFilesFromDirectory() {
         Stage stage = (Stage) this.getScene().getWindow();
-//        FileChooser.ExtensionFilter extFilter = new FileChooser.ExtensionFilter("CSV file", "*.csv");
+        FileChooser.ExtensionFilter extFilter = new FileChooser.ExtensionFilter("CSV file", "*.csv");
         FileChooser fc = new FileChooser();
-//        fc.getExtensionFilters().add(extFilter);
+        fc.getExtensionFilters().add(extFilter);
         List<File> selectedFiles = fc.showOpenMultipleDialog(stage);
         if (!isNull(selectedFiles)) {
-            List<String> selectedFilesNameForListView = new ArrayList<>();
-            for (File file : selectedFiles) {
-                boolean success = Utils.saveDirectoryOfCSVFilesForDataConvTab(file.getName(), file.getAbsolutePath());
-                if (success) {
-                    selectedFilesNameForListView.add(file.getName());
-                }
-            }
-            populateListViewOfUploadedCSVFiles(selectedFilesNameForListView);
+            csvFilesUpload(selectedFiles);
         }
     }
 
@@ -88,19 +78,26 @@ public class UploadCVSAndDbDetailedLogPane extends Pane {
         if (db.hasFiles()) {
             List<File> selectedFiles = db.getFiles();
             if (!isNull(selectedFiles)) {
-                List<String> selectedFilesNameForListView = new ArrayList<>();
-                for (File file : selectedFiles) {
-                    boolean success = Utils.saveDirectoryOfCSVFilesForDataConvTab(file.getName(), file.getAbsolutePath());
-                    if (success) {
-                        selectedFilesNameForListView.add(file.getName());
-                    }
-                }
-                populateListViewOfUploadedCSVFiles(selectedFilesNameForListView);
+                csvFilesUpload(selectedFiles);
             }
         }
     }
 
-    public void populateListViewOfUploadedCSVFiles (List<String> selectedFilesName) {
+    public void csvFilesUpload(List<File> selectedFiles) {
+        List<String> selectedFilesNameForListView = new ArrayList<>();
+        for (File file : selectedFiles) {
+            boolean success = Utils.saveDirectoryOfCSVFilesForDataConvTab(file.getName(), file.getAbsolutePath());
+            if (success) {
+                selectedFilesNameForListView.add(file.getName());
+                dataConversionChatWindowLog.addLogInBothDataConvChatAndDetailWindow("Uploaded Successful: " + file.getName());
+            } else {
+                dataConversionChatWindowLog.addLogInBothDataConvChatAndDetailWindow("Upload Failed: " + file.getName());
+            }
+        }
+        populateListViewOfUploadedCSVFiles(selectedFilesNameForListView);
+    }
+
+    public void populateListViewOfUploadedCSVFiles(List<String> selectedFilesName) {
         if (!isNull(selectedFilesName)) {
             int hBoxId = getInitHboxId();
             for (String fileName : selectedFilesName) {
@@ -130,20 +127,11 @@ public class UploadCVSAndDbDetailedLogPane extends Pane {
         int selectedIndex = uploadedCSVFilesListView.getItems().indexOf(clickedHBox);
         int length = uploadedCSVFilesListView.getItems().size();
         if (selectedIndex > -1 && selectedIndex < length) {
-            Utils.removeCSVFileFromTipDirectory(fileNameToBeRemoved);
-            uploadedCSVFilesListView.getItems().remove(selectedIndex);
-        }
-    }
-
-    public void initializeListViewWithPreviousCSVFiles() {
-        List<String> csvFileDirectoryList = Utils.getDirectoryOfCSVFilesForDataConvTab();
-        if (csvFileDirectoryList != null && !csvFileDirectoryList.isEmpty()) {
-            List<String> csvFileNames = new ArrayList<>();
-            for (String fullFileName : csvFileDirectoryList) {
-                String[] splitedParts = fullFileName.split("=");
-                csvFileNames.add(splitedParts[0]);
+            boolean success = Utils.removeCSVFileFromTipDirectory(fileNameToBeRemoved);
+            if (success) {
+                dataConversionChatWindowLog.addLogInBothDataConvChatAndDetailWindow("Removed CSV file: " + fileNameToBeRemoved);
+                uploadedCSVFilesListView.getItems().remove(selectedIndex);
             }
-            populateListViewOfUploadedCSVFiles(csvFileNames);
         }
     }
 
@@ -154,6 +142,14 @@ public class UploadCVSAndDbDetailedLogPane extends Pane {
             hBoxId = Integer.parseInt(uploadedCSVFilesListView.getItems().get(0).getId()) + 1;
         }
         return hBoxId;
+    }
+
+    private boolean validateFiles(DragEvent event) {
+        List<String> validExtensions = Arrays.asList("csv");
+        return validExtensions.containsAll( event.getDragboard().getFiles().stream()
+                .map(file -> Utils.getExtensionOfFile(file.getName()))
+                .collect(Collectors.toList())
+        );
     }
 
     public BUComboBox getBuComboBox() {
