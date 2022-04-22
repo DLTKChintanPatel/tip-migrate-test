@@ -1,4 +1,4 @@
-// LINT_TAG 39C77326DAEC14FD4963DFCBC0922C0D61F01FA93AE965C16E9A1273F6A9FF61
+// LINT_TAG C849E4B5BEB7E0BC9D1AF5EFEEB7C77183618DB3E580CCC5081ABFB38908FA23
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -784,11 +784,9 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                         e.editorOptions.dataSource = {
                             "store":  self.actionList,
                             "filter": e.row.data.findingCode ? (selectedFinding[0].isReplacementFinding === "T" ?
-                                [ [ "isReplacementAction", "=", "T" ] ] :
-                                [ [ "isReplacementAction", "=", "T" ], "or", [ "isReplacementAction", "=", "F" ] ]) :
-                                (e.row.data.findingCode === "" ?
-                                    [ [ "isReplacementAction", "<>", "F" ], "and", [ "isReplacementAction", "<>", "T" ] ] :
-                                    [ [ "isReplacementAction", "=", "F" ], "and", [ "isReplacementAction", "=", "T" ] ])
+                                [ [ "isReplacementAction", "=", "T" ] ] : null) : (e.row.data.findingCode === "" ?
+                                [ [ "isReplacementAction", "<>", "F" ], "and", [ "isReplacementAction", "<>", "T" ] ] :
+                                [ [ "isReplacementAction", "=", "F" ], "and", [ "isReplacementAction", "=", "T" ] ])
                         };
                     }
                     e.editorOptions.onValueChanged = function (args) {

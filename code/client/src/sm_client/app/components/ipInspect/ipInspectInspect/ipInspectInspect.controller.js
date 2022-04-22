@@ -1,4 +1,4 @@
-// LINT_TAG CA1E514D47B1E9DEBD94EF01535B2B59CEC8A51A2477EBD65C2D7FC4E96A63A5
+// LINT_TAG 4A05460C89DBE62FEFD14B55BDB3126D37A62FC4E6D06D830CE0C97673A7BD97
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -508,11 +508,9 @@ class IpInspectInspectController extends IpInspectController {
                     e.editorOptions.dataSource = {
                         "store":  self.actionList,
                         "filter": e.row.data.findingCode ? (selectedFinding[0].isReplacementFinding === "T" ?
-                            [ [ "isReplacementAction", "=", "T" ] ] :
-                            [ [ "isReplacementAction", "=", "T" ], "or", [ "isReplacementAction", "=", "F" ] ]) :
-                            (e.row.data.findingCode === "" ?
-                                [ [ "isReplacementAction", "<>", "F" ], "and", [ "isReplacementAction", "<>", "T" ] ] :
-                                [ [ "isReplacementAction", "=", "F" ], "and", [ "isReplacementAction", "=", "T" ] ])
+                            [ [ "isReplacementAction", "=", "T" ] ] : null) : (e.row.data.findingCode === "" ?
+                            [ [ "isReplacementAction", "<>", "F" ], "and", [ "isReplacementAction", "<>", "T" ] ] :
+                            [ [ "isReplacementAction", "=", "F" ], "and", [ "isReplacementAction", "=", "T" ] ])
                     };
                 }
                 e.editorOptions.onValueChanged = function (args) {

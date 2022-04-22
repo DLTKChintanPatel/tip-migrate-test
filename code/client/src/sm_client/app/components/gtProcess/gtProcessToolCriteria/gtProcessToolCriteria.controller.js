@@ -1,4 +1,4 @@
-// LINT_TAG 58438D70547C65534E48022D96536DF98A79CFD1DD4A55FAD7EECBE1765AFA65
+// LINT_TAG BD891ED389BFD4E9B5DE2C998AADA210A6480CA1FCF4B1CEBD8CC4AF390365E9
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -441,11 +441,9 @@ class GtProcessToolCriteriaController extends GtProcessController {
                         e.editorOptions.dataSource = {
                             "store":  self.actionList,
                             "filter": e.row.data.findingCode ? (selectedFinding[0].isReplacementFinding === "T" ?
-                                [ [ "isReplacementAction", "=", "T" ] ] :
-                                [ [ "isReplacementAction", "=", "T" ], "or", [ "isReplacementAction", "=", "F" ] ]) :
-                                (e.row.data.findingCode === "" ?
-                                    [ [ "isReplacementAction", "<>", "F" ], "and", [ "isReplacementAction", "<>", "T" ] ] :
-                                    [ [ "isReplacementAction", "=", "F" ], "and", [ "isReplacementAction", "=", "T" ] ])
+                                [ [ "isReplacementAction", "=", "T" ] ] : null) : (e.row.data.findingCode === "" ?
+                                [ [ "isReplacementAction", "<>", "F" ], "and", [ "isReplacementAction", "<>", "T" ] ] :
+                                [ [ "isReplacementAction", "=", "F" ], "and", [ "isReplacementAction", "=", "T" ] ])
                         };
                     }
                     e.editorOptions.onValueChanged = function (args) {
