@@ -1,4 +1,4 @@
-// LINT_TAG C406688907B0FF94FCC038885F2355C4C6F4D339769323D2DAE27974EB0F5F93
+// LINT_TAG F5F6B67A6B6E2B064262169641F5B37BD89D0B4B54E3FA59A0DBB67452C0AB9F
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -197,6 +197,22 @@ class maintainenceController extends configurationInterface {
         }
         gridConfig.selection = {
             "mode": 'multiple'
+        };
+
+        gridConfig.onExporting = ( e ) => {
+            if (!e.component.getController("export")._selectionOnly) {
+                let columnList = e.component.getVisibleColumns();
+                columnList = columnList.map( obj => obj.caption);
+                columnList.shift();
+                let gridData = e.component.getVisibleRows();
+                gridData = gridData.map(obj => {
+                    let fullValue = angular.copy(obj.values);
+                    fullValue.shift();
+                    return fullValue;
+                });
+                self.generateExcel(gridData, columnList);
+                e.cancel = true;
+            }
         };
 
         gridConfig.onCellClick = ( e ) => {
