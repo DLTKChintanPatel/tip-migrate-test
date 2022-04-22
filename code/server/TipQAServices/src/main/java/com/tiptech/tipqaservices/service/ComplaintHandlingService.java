@@ -1,4 +1,4 @@
-// LINT_TAG 4AE37296CC463052FC657FEF32F791DB1C67F8E4C0CB2DBE67D3058C5543C6AA
+// LINT_TAG EB50CF38E851B03A8AD54B63BA6C008BD95F527538D937948D838BE22DBDA7A9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3846,8 +3846,8 @@ public class ComplaintHandlingService {
         ChTypeListResponseDTO response = new ChTypeListResponseDTO();
         List<String> businessUnitList;
 
-        if ("T".equals(request.getAllowQueryLbu())) {
-            businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        if (request.getQueryLbu()) {
+            businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         } else {
             businessUnitList = new ArrayList<>(1);
             businessUnitList.add(request.getBusinessUnit());
