@@ -1,4 +1,4 @@
-// LINT_TAG C21F33F0081F3FBD6CB323C2EA100F9F24B828CEA75886234C483461497ECB58
+// LINT_TAG 7DE82067F1F3E21194280F6C4FD65E704DB86657121A62F87159BD5A764B2CEB
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -1347,10 +1347,7 @@ class CharManagementFormViewController extends CharManagementController {
                             .then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     partNumberList.splice(index, 1);
-                                    this.removeIfPreviousHeaderExist("partNumber", true, partToDelete.gCharMngmntPartNumRelPk, true);
-                                    this.removeIfPreviousHeaderExist("partRevision", true, partToDelete.gCharMngmntPartNumRelPk, true);
-                                    this.removePartNumberFromDeselectListOfBubbles(partToDelete, this, this.partNumberHeaderInfo.partNumberList);
-                                    this.headerPartNumberRelationGridUpdated();
+                                    this.updateHeaderInfo();
                                 }
                             });
                     } else {
@@ -1358,10 +1355,7 @@ class CharManagementFormViewController extends CharManagementController {
                             .then(res => {
                                 if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     partNumberList.splice(index, 1);
-                                    this.removeIfPreviousHeaderExist("partNumber", true, partToDelete.gCharMngmntPartNumRelPk, true);
-                                    this.removeIfPreviousHeaderExist("partRevision", true, partToDelete.gCharMngmntPartNumRelPk, true);
-                                    this.removePartNumberFromDeselectListOfBubbles(partToDelete, this, this.partNumberHeaderInfo.partNumberList);
-                                    this.headerPartNumberRelationGridUpdated();
+                                    this.updateHeaderInfo();
                                 }
                             });
                     }
@@ -2421,7 +2415,7 @@ class CharManagementFormViewController extends CharManagementController {
                     }
                     self.showWarningMessage(message);
                 } else {
-                    self.saveDataCompleted(data.charManagement, false);
+                    self.saveDataCompleted(data.charManagement, this.partNumberHeaderInfo.partNumberList);
                     self.setViewOnly();
                 }
                 if ((data.riCriteriaList && data.riCriteriaList.length > 0)
@@ -4152,6 +4146,12 @@ class CharManagementFormViewController extends CharManagementController {
             return false;
         }
         return true;
+    }
+    updateHeaderInfo() {
+        this.removeIfPreviousHeaderExist("partNumber", true, partToDelete.gCharMngmntPartNumRelPk, true);
+        this.removeIfPreviousHeaderExist("partRevision", true, partToDelete.gCharMngmntPartNumRelPk, true);
+        this.removePartNumberFromDeselectListOfBubbles(partToDelete, this, this.partNumberHeaderInfo.partNumberList);
+        this.headerPartNumberRelationGridUpdated();
     }
 }
 

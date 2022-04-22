@@ -1,4 +1,4 @@
-// LINT_TAG A4EC9937DA2B677289FB3AAEE6D74E9C7C2581A34A88A4E547D8690C95DEC04
+// LINT_TAG A4E8FDFC01CBFF140DE4C97612272C6D517CFF4756AE4C91B6826D4CCA37F668
 'use strict';
 import $log from 'hlog';
 
@@ -33,7 +33,6 @@ class CharManagementDomain {
         this.segmentsDetected = true;
         this.activePartNumRelList = [];
         this.charMngmntAllBubbles = [];
-        this.parentScope = null;
     }
 
     getIpRiSetup(inspectionType) {
