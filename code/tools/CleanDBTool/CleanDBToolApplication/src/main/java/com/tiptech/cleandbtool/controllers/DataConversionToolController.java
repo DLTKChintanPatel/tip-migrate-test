@@ -23,19 +23,25 @@ import javafx.application.Platform;
 import javafx.beans.binding.Bindings;
 import javafx.beans.binding.BooleanBinding;
 import javafx.concurrent.Task;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonBar;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import javafx.scene.input.DragEvent;
 import javafx.scene.input.Dragboard;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Region;
 import javafx.stage.FileChooser;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
 import org.ini4j.Ini;
 import org.ini4j.Profile;
 
 import java.io.File;
+import java.util.Optional;
 
 import static java.util.Objects.isNull;
 
@@ -171,11 +177,27 @@ public class DataConversionToolController implements CommonTaskIF {
     }
 
     public void startProcessClicked() {
-        System.out.println(uploadedCSVFilesListView.getItems().size());
-        currentActionLabel.setDisable(false);
-//        startProcessButton.setDisable(true);
+        Stage stage = (Stage) convToolMainAnchorPane.getScene().getWindow();
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.getDialogPane().setMinHeight(Region.USE_PREF_SIZE);
+        alert.setHeaderText(null);
+        alert.setGraphic(null);
+        alert.setContentText(getStartConversionWarningMessage());
+        alert.getButtonTypes().setAll(ButtonType.YES, ButtonType.NO);
+        alert.initModality(Modality.APPLICATION_MODAL);
+        alert.initOwner(stage);
+        Optional<ButtonType> result = alert.showAndWait();
+        result.ifPresent(res -> {
+            if (res.equals(ButtonType.YES)) {
+                startProcessingForConversion();
+            }
+        });
+    }
+
+    public void startProcessingForConversion() {
+        startProcessButton.setDisable(true);
         detailedLogButton.setDisable(false);
-//        fileChooser.setDisable(true);
+        fileChooser.setDisable(true);
 //        mainMenuBar.setDisable(true);
         System.out.println(Settings.directoryOfIniForDataConvTab);
         selectedBusinessUnit = (String) buComboBox.getValue();
@@ -243,5 +265,11 @@ public class DataConversionToolController implements CommonTaskIF {
         return buComboBox.getSelectionModel().selectedItemProperty().isNull()
                 .or(directoryTxtBox.textProperty().isEqualTo(Enums.PLACE_HOLDER_TEXT.DATA_CONV_DIRECTORY_PLACE_HOLDER_TEXT.getValue()))
                 .or(Bindings.isEmpty(uploadedCSVFilesListView.getItems()));
+    }
+
+    private String getStartConversionWarningMessage() {
+        return "You are about to begin the Data Conversion process, please ensure you've verified all your needed CSV files are uploaded and your INI file accurate. Once the process begins you cannot cancel it.\n" +
+                "\n" +
+                "Do you wish to continue?\n";
     }
 }
