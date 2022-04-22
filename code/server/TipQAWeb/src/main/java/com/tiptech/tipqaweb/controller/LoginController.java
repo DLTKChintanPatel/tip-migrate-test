@@ -1,10 +1,10 @@
-// LINT_TAG 3BEBD3285FB8E67453AD7DE0AE557A3DD8F7DF7ADF933F512EF1C35533C37AFB
+// LINT_TAG 5FE82892B28AE43715B45AE2E3E9B7E874CC2CBEFAFA9559CD5D460987F1FDF7
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableAccess;
 import com.tiptech.tipqadatamodel.domain.GTransactLog;
-import com.tiptech.tipqadatamodel.domain.ServerLogDTO;
 import com.tiptech.tipqadatamodel.domain.ServerLogRequestDTO;
+import com.tiptech.tipqadatamodel.domain.ServerLogResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BusinessUnitDTO;
 import com.tiptech.tipqadatamodel.dto.SQMDashboardPrefsDTO;
 import com.tiptech.tipqadatamodel.dto.UserSavedQueryResponseDTO;
@@ -701,16 +701,21 @@ public class LoginController {
     }
 
     @RequestMapping(value = "/getServerLogs", method = RequestMethod.PUT)
-    ServerLogDTO viewServerLog(@RequestBody ServerLogRequestDTO request) {
-        ServerLogDTO response = null;
+    ServerLogResponseDTO viewServerLog(@RequestBody ServerLogRequestDTO request) {
+        ServerLogResponseDTO response = null;
         try {
             if (request != null) {
                 response = serverLogService.getServerLogForView(request);
             }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response = new ServerLogDTO();
-            response.setMessage(e.getMessage());
+        } catch (Exception ex) {
+            logger.error(ex.getMessage(), ex);
+            response = new ServerLogResponseDTO();
+            response.setMessage(ex.getMessage());
+        }
+        return response;
+    }
+
+
         }
         return response;
     }

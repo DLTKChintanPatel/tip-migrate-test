@@ -1,4 +1,4 @@
-// LINT_TAG 946399E1AF8EF9B46F2A1E609215244BBE6CCBDE1AA235ED3F2684B1DD045A0E
+// LINT_TAG 82980507AFD6EB61B81B07884D889FC81C2571DC456B795267476B620D106A60
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,8 +6,9 @@
  */
 package com.tiptech.tipqaservices.service.AccessControl;
 
-import com.tiptech.tipqadatamodel.domain.ServerLogDTO;
+import com.tiptech.tipqadatamodel.domain.ModuleLogLevelDTO;
 import com.tiptech.tipqadatamodel.domain.ServerLogRequestDTO;
+import com.tiptech.tipqadatamodel.domain.ServerLogResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.FileUtils;
 import com.tiptech.tipqaservices.enums.ServerLogEnums;
@@ -21,6 +22,7 @@ import org.apache.logging.log4j.core.config.Configuration;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import javax.servlet.ServletContext;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -38,22 +40,25 @@ import static java.util.Objects.isNull;
 public class ServerLogService {
 
     @Autowired
-    DateUtils dateUtils;
+    private DateUtils dateUtils;
+
+    @Autowired
+    private ServletContext context;
 
     final static Logger logger = LogManager.getLogger(ServerLogService.class);
     
-    public ServerLogDTO getServerLogForView(ServerLogRequestDTO request) throws Exception{
-        ServerLogDTO response = new ServerLogDTO();
+    public ServerLogResponseDTO getServerLogForView(ServerLogRequestDTO request) throws Exception{
+        ServerLogResponseDTO response = new ServerLogResponseDTO();
 
         response = getServerLogsForSingleModule(request);
 
         return response;
     }
 
-    ServerLogDTO getServerLogsForSingleModule(ServerLogRequestDTO request) throws Exception{
+    ServerLogResponseDTO getServerLogsForSingleModule(ServerLogRequestDTO request) throws Exception{
         flushAllServerLogs();
 
-        ServerLogDTO response = new ServerLogDTO();
+        ServerLogResponseDTO response = new ServerLogResponseDTO();
         String finalLogMsg = "";
         boolean shouldContinueScan = true;
         Date startTime = getStartTimeForFetchingLogs(request.getLogDuration());
@@ -102,7 +107,7 @@ public class ServerLogService {
 
             if (isNull(firstDateOfTheFolder) || startTime.compareTo(firstDateOfTheFolder) < 1) {
                 lastCheckedDate = dateUtils.addDays(lastCheckedDate, -1);
-                if(startTime.compareTo(lastCheckedDate) > 0) {
+                if(dateUtils.truncate(startTime).compareTo(lastCheckedDate) > 0) {
                     shouldContinueScan = false;
                 }
             } else {
@@ -110,16 +115,14 @@ public class ServerLogService {
             }
         }
 
-        response.setMessageText("<pre>" + finalLogMsg + "</pre>");
+//        response.setLogMsg("<pre>" + finalLogMsg + "</pre>");
+        response.setLogMsg(finalLogMsg);
         return response;
     }
 
     public void flushAllServerLogs() {
         final LoggerContext logCtx = ((LoggerContext) LogManager.getContext());
         for(final org.apache.logging.log4j.core.Logger logger : logCtx.getLoggers()) {
-            if (logger.getName().contains("nonconformance")) {
-                logger.error(logger.getName());
-            }
             for(final Appender appender : logger.getAppenders().values()) {
                 if(appender instanceof AbstractOutputStreamAppender) {
                     ((AbstractOutputStreamAppender) appender).getManager().flush();
@@ -169,6 +172,28 @@ public class ServerLogService {
         return  isValidLoglevel;
     }
 
+    private String getParentDirForServerLog() {
+        String webAppContextPath = context.getRealPath("");
+        return webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "server-log";
+    }
+
+    private String getTemporaryServerLogPath(String parentDir, String module, String logLevel,
+                                             String fileNameDateString, String index) {
+        String serverLogPath = parentDir + File.separator + getLogFileName(module, false);
+
+        if (!isNull(logLevel)) {
+            serverLogPath = serverLogPath + "-" + logLevel;
+        }
+        if (!isNull(fileNameDateString)) {
+            serverLogPath = serverLogPath + "-" + fileNameDateString;
+        }
+        if (!isNull(index)) {
+            serverLogPath = serverLogPath + "-" + index;
+        }
+        return serverLogPath + File.separator + getLogFileName(module, false) + "-" + fileNameDateString
+                + "-" + index;
+    }
+
     private List<String> getFilenames(ServerLogRequestDTO request, Date logDate) throws Exception {
 
         List<String> fileNames = new ArrayList<>();
@@ -177,7 +202,7 @@ public class ServerLogService {
         Configuration config = ctx.getConfiguration();
         RollingFileAppender rollingFileAppender = config.getAppender(logFileName);
 
-        logger.error(rollingFileAppender.getFileName().replaceFirst("[^\\/]+$", ""));
+//        logger.error(rollingFileAppender.getFileName().replaceFirst("[^\\/]+$", ""));
 //        logger.info(rollingFileAppender.getFileName().replaceFirst("[^\\/]+$", ""));
 
         // If it is the current date, then, target log file should be scanned as well.
@@ -186,27 +211,29 @@ public class ServerLogService {
             fileNames.add(rollingFileAppender.getFileName());
         }
 
-//        Integer rollFileStartIndex = 1;
-//        Integer rollFileEndIndex = 15;
-//        String filePattern = rollingFileAppender.getFilePattern();
-//        String FileNameDateString = dateUtils.getDateString(logDate, "MM-dd-yyyy");
-//        String FolderNameDateString = dateUtils.getMonthYearFromDate(logDate, "yyyy-MM");
-//
-//        for (Integer index = rollFileStartIndex; index <= rollFileEndIndex; index++) {
-//            String currentFileName = filePattern;
-//            currentFileName = currentFileName.replace("%d{MM-dd-yyyy}" , FileNameDateString);
-//            currentFileName = currentFileName.replace("${date:yyyy-MM}" , FolderNameDateString);
-//            currentFileName = currentFileName.replace("%i" , index.toString());
-//
-//            if (FileUtils.validateFileExists(currentFileName)) {
-//                if (currentFileName.endsWith(".gz")) {
+        Integer rollFileStartIndex = 1;
+        Integer rollFileEndIndex = 15;
+        String filePattern = rollingFileAppender.getFilePattern();
+        String fileNameDateString = dateUtils.getDateString(logDate, "MM-dd-yyyy");
+        String folderNameDateString = dateUtils.getMonthYearFromDate(logDate, "yyyy-MM");
+
+        for (Integer index = rollFileStartIndex; index <= rollFileEndIndex; index++) {
+            String currentFileName = filePattern;
+            currentFileName = currentFileName.replace("%d{MM-dd-yyyy}" , fileNameDateString);
+            currentFileName = currentFileName.replace("${date:yyyy-MM}" , folderNameDateString);
+            currentFileName = currentFileName.replace("%i" , index.toString());
+
+            if (FileUtils.validateFileExists(currentFileName)) {
+                if (currentFileName.endsWith(".gz")) {
+                    String temporaryServerLogPath = getTemporaryServerLogPath(getParentDirForServerLog(), request.getModule(),
+                            null, fileNameDateString, index.toString());
 //                    String target = rollingFileAppender.getFileName().substring(0, rollingFileAppender.getFileName().length() - "ACapp.log".length());
-////                    String target = "D:/";
-//                    FileUtils.unzipGzip(currentFileName, target);
-//                }
-//                fileNames.add(currentFileName);
-//            }
-//        }
+
+                    FileUtils.unzipGzip(currentFileName, temporaryServerLogPath);
+                }
+                fileNames.add(currentFileName);
+            }
+        }
 
         return fileNames;
     }
@@ -228,21 +255,25 @@ public class ServerLogService {
         return  fileName;
     }
 
-//    private String getLogFileName(String moduleName) {
-//        String fileName = "";
-//
-//        switch (moduleName) {
-//            case "AC":
-//                fileName = "ACapp.log";
-//                break;
-//            case "NC":
-//                fileName = "NCapp.log";
-//                break;
-//            default:
-//                fileName = "app.log";
-//        }
-//
-//        return  fileName;
-//    }
+    private String getLogFileName(String moduleName, boolean withExtension) {
+        String fileName = "";
+
+        switch (moduleName) {
+            case "AC":
+                fileName = "ACapp";
+                break;
+            case "NC":
+                fileName = "NCapp";
+                break;
+            default:
+                fileName = "app";
+        }
+
+        if(withExtension) {
+            fileName += ".log";
+        }
+
+        return  fileName;
+    }
 
 }

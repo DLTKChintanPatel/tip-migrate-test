@@ -1,4 +1,4 @@
-// LINT_TAG D901EF2EDA178D2D0B5849E5F0B9F9EE97DB00B923037CC359AAC19A7E6FF1EC
+// LINT_TAG FA50B8E385C00610F3FBEB21B17C40C5EA6B56EBC88C123DEE485CB96B03ED26
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,10 +16,12 @@ import org.apache.logging.log4j.Logger;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.BufferedOutputStream;
+import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
+import java.io.FileWriter;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -37,6 +39,8 @@ import java.util.stream.Stream;
 import java.util.zip.GZIPInputStream;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
+
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -301,9 +305,14 @@ public final class FileUtils {
             destDir.mkdir();
         }
 
+        validateGzipFilePath(destDir, destDir.getName() + ".log");
+
+        File targetFile = new File(destDir, destDir.getName() + ".log");
+        targetFile.getParentFile().mkdirs();
+        targetFile.createNewFile();
+        FileOutputStream fos = new FileOutputStream(targetFile, false);
         try (GZIPInputStream gis = new GZIPInputStream(
-                new FileInputStream(sourcePath.toFile()));
-             FileOutputStream fos = new FileOutputStream(targetPath.toFile())) {
+                new FileInputStream(sourcePath.toFile()))) {
 
             // copy GZIPInputStream to FileOutputStream
             byte[] buffer = new byte[5242880];
@@ -311,7 +320,35 @@ public final class FileUtils {
             while ((len = gis.read(buffer)) > 0) {
                 fos.write(buffer, 0, len);
             }
+            fos.close();
         }
+    }
+
+    private static void validateGzipFilePath(File destinationDir, String fileName) throws IOException {
+        File destFile = new File(destinationDir, fileName);
+
+        String destDirPath = destinationDir.getCanonicalPath();
+        String destFilePath = destFile.getCanonicalPath();
+        // This will guard against writing files to the file system outside of the target folder.
+        // This vulnerability is called Zip Slip and you can read more about it here: https://snyk.io/research/zip-slip-vulnerability
+        if (!destFilePath.startsWith(destDirPath + File.separator)) {
+            throw new IOException("Entry is outside of the target dir: " + fileName);
+        }
+    }
+
+    public static void createFile(String destination, String fileName, String extention) throws IOException {
+        String fileFullName = destination;
+        if (!isNull(fileName)) {
+            fileFullName = fileFullName + fileName;
+        }
+
+        if (!isNull(extention)) {
+            fileFullName = fileFullName + "." + extention;
+        }
+        File targetFile = new File(fileFullName);
+        targetFile.getParentFile().mkdirs();
+        targetFile.createNewFile();
+    }
 
     }
 }
