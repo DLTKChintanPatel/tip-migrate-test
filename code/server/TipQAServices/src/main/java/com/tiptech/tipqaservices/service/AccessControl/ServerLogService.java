@@ -1,4 +1,4 @@
-// LINT_TAG 82980507AFD6EB61B81B07884D889FC81C2571DC456B795267476B620D106A60
+// LINT_TAG CEF27CC2EFAA85C1BF02A3602178B72EDE538A99429228BC3C5A72D8DB47F414
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,9 +9,13 @@ package com.tiptech.tipqaservices.service.AccessControl;
 import com.tiptech.tipqadatamodel.domain.ModuleLogLevelDTO;
 import com.tiptech.tipqadatamodel.domain.ServerLogRequestDTO;
 import com.tiptech.tipqadatamodel.domain.ServerLogResponseDTO;
+import com.tiptech.tipqadatamodel.domain.ServerLogSendEmailDTO;
+import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.FileUtils;
 import com.tiptech.tipqaservices.enums.ServerLogEnums;
+import com.tiptech.tipqaservices.service.AttachmentsService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.core.Appender;
@@ -24,12 +28,15 @@ import org.springframework.stereotype.Service;
 
 import javax.servlet.ServletContext;
 import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 import java.util.Scanner;
 
+import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static java.util.Objects.isNull;
 
 /**
@@ -44,6 +51,9 @@ public class ServerLogService {
 
     @Autowired
     private ServletContext context;
+
+    @Autowired
+    private AttachmentsService attachmentsService;
 
     final static Logger logger = LogManager.getLogger(ServerLogService.class);
     
@@ -134,6 +144,7 @@ public class ServerLogService {
     private Date getStartTimeForFetchingLogs(Integer reqLogDuration) {
         Date currentDate = dateUtils.getCurrentUTCDate();
         Integer logDuration = isNull(reqLogDuration) ? -15 : reqLogDuration;
+        logDuration = -(2*1440);
         Date startTime = dateUtils.addOrSubtractMinutes(currentDate, logDuration);
         return  startTime;
     }
@@ -244,10 +255,10 @@ public class ServerLogService {
         switch (moduleName) {
             case "AC":
                 fileName = "AcRollingFile";
-                break;
+//                break;
             case "NC":
                 fileName = "NcRollingFile";
-                break;
+//                break;
             default:
                 fileName = "RollingFile";
         }
@@ -274,6 +285,50 @@ public class ServerLogService {
         }
 
         return  fileName;
+    }
+
+    public AttachmentResponseDTO getServerLogsForEmail(ServerLogRequestDTO request) throws Exception {
+        AttachmentResponseDTO response = new AttachmentResponseDTO();
+        List<ModuleLogLevelDTO> moduleLogLevelList = request.getModuleLogLevelList();
+        String fileNameDateString = dateUtils.getDateString(dateUtils.getTruncateDBDate(), "MM-dd-yyyy");
+        for(ModuleLogLevelDTO moduleLogLevelDTO: moduleLogLevelList) {
+            ServerLogRequestDTO singleModuleReq = new ServerLogRequestDTO();
+            ServerLogResponseDTO singleModuleResponse = new ServerLogResponseDTO();
+            copyProperties(request, singleModuleReq);
+            singleModuleReq.setModule(moduleLogLevelDTO.getModule());
+            singleModuleResponse = getServerLogsForSingleModule(singleModuleReq);
+            String serverLogPath = getTemporaryServerLogPath(getParentDirForServerLog(), moduleLogLevelDTO.getModule(),
+                    moduleLogLevelDTO.getLoglevel(), fileNameDateString, null);
+
+            FileUtils.createFile(serverLogPath, null, "log");
+            String fileName = serverLogPath + ".log";
+            FileUtils.writeToFile(singleModuleResponse.getLogMsg(), fileName, false);
+            response = uploadLogFilesInDB(request, fileName);
+        }
+
+        return response;
+    }
+
+    private AttachmentResponseDTO uploadLogFilesInDB(ServerLogRequestDTO request, String filePath) throws Exception {
+        AttachmentUpdateRequestDTO req = new AttachmentUpdateRequestDTO();
+
+        File file = new File(filePath);
+
+        req.setBusinessUnit(request.getBusinessUnit());
+        req.setFilename(file.getName());
+        req.setAttachment(Files.readAllBytes(Paths.get(filePath)));
+        req.setModuleType("AC");
+
+        return attachmentsService.updateAttachment(req);
+    }
+
+
+    public ServerLogResponseDTO sendServerLogEmail(ServerLogSendEmailDTO request) throws Exception {
+        ServerLogResponseDTO response = new ServerLogResponseDTO();
+
+
+
+        return response;
     }
 
 }

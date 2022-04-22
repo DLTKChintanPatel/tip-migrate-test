@@ -1,4 +1,4 @@
-// LINT_TAG FA50B8E385C00610F3FBEB21B17C40C5EA6B56EBC88C123DEE485CB96B03ED26
+// LINT_TAG D25EDA9EFA3268587084D3B1F2773ECE293C3902848CC8E4E625E700897848CB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -350,5 +350,9 @@ public final class FileUtils {
         targetFile.createNewFile();
     }
 
+    public static void writeToFile(String str, String filePath, boolean shouldAppend) throws IOException {
+        BufferedWriter writer = new BufferedWriter(new FileWriter(filePath));
+        writer.write(str);
+        writer.close();
     }
 }
