@@ -1,4 +1,4 @@
-// LINT_TAG E6A4A4931952052A3D5CBEDF9C442216481BFB800F9192FE6852C14936978C04
+// LINT_TAG DD9489E2E846D0E513C4BBEEBD996FA678329A8811B2AA12E2ABA8F1F482C647
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -4579,20 +4579,11 @@ public class ManufacturingPlanService {
             workOrderDAO.saveGWorkOrderOperationSteps(newStep, true);
         }
 
-        if (!req.getgSerialAssignPkList().isEmpty()) {
+        if (req.getgSerialAssignPkList() != null && !req.getgSerialAssignPkList().isEmpty()) {
             List < SerialOperationStepRelationRequestDTO > serialOperationStepRelationList = new ArrayList<>();
 
             for (GRouteOperationSteps routeOperationStep: req.getRouteStepsToCopy()) {
-                SerialOperationStepRelationRequestDTO newList = new SerialOperationStepRelationRequestDTO();
-
-                newList.setBusinessUnit(req.getBusinessUnit());
-                newList.setgSerialAssignPkList(req.getgSerialAssignPkList());
-                newList.setWorkOrder(req.getWorkOrder().getWorkOrder());
-                newList.setStepOrder(routeOperationStep.getStepOrder());
-                newList.setStepOrderSub(routeOperationStep.getStepOrderSub());
-                newList.setOperationCode(routeOperationStep.getOperationCode());
-
-                serialOperationStepRelationList.add(newList);
+                serialOperationStepRelationList.add(setEachSerialOperationStepRelation(req, routeOperationStep));
             }
             workOrderSerive.saveMultipleSerialOperationStepRelation(serialOperationStepRelationList);
         }
@@ -4602,6 +4593,18 @@ public class ManufacturingPlanService {
         response.setWorkOrder(workOrder);
         response.setWoOperationStepsList(workOrderSerive.getWoOpStepRelText(WoOpStepRelList));
         return response;
+    }
+
+    public SerialOperationStepRelationRequestDTO setEachSerialOperationStepRelation(CopyStepsToWorkOrderRequestDTO req, GRouteOperationSteps routeOperationStep) {
+        SerialOperationStepRelationRequestDTO newList = new SerialOperationStepRelationRequestDTO();
+
+        newList.setBusinessUnit(req.getBusinessUnit());
+        newList.setgSerialAssignPkList(req.getgSerialAssignPkList());
+        newList.setWorkOrder(req.getWorkOrder().getWorkOrder());
+        newList.setStepOrder(routeOperationStep.getStepOrder());
+        newList.setStepOrderSub(routeOperationStep.getStepOrderSub());
+        newList.setOperationCode(routeOperationStep.getOperationCode());
+        return newList;
     }
 
     public boolean isGenericSpecificInstruction(SnSpecInstructions instruction) {

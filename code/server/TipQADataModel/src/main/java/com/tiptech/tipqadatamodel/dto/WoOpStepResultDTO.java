@@ -1,4 +1,4 @@
-// LINT_TAG 399E356B50639AA5FE4D9AE0B8DD414BDE69601D22849120E83B32FAC0C0EFCA
+// LINT_TAG DEB6C8D9A5054A119E5D99D97841F32254D889B47D026FA27EBB344F4EEE3B95
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -87,7 +87,7 @@ public class WoOpStepResultDTO {
         super();
     }
     
-    public WoOpStepResultDTO ( Object[] element ) {
+    public WoOpStepResultDTO ( Object[] element , Boolean setSfeWitnessAndGrpOpCompletion) {
         
         this.workOrder = (String) element[0];
         this.stepSn = ( element[1] != null ) ? ( (BigDecimal) element[1] ).longValue() : 0;
@@ -138,8 +138,10 @@ public class WoOpStepResultDTO {
         this.preventIfPriorIncomplete = ((element[46] != null) ? ((String)element[46]) : "F");
         this.GOperationHistPk = element[47] == null ? null : ((BigDecimal) element[47]).longValue();
         this.stepQty = (BigDecimal) element[49];
-        this.reqSfeWitness = (String) element[50];
-        this.allowGroupOpCompletion = ((element[51] != null) ? ((String)element[51]) : "F");
+        if (setSfeWitnessAndGrpOpCompletion) {
+            this.reqSfeWitness = (String) element[50];
+            this.allowGroupOpCompletion = ((element[51] != null) ? ((String)element[51]) : "F");
+        }
         //not seeing this set anywhere
         //this.operator = (String) element[48];
     }

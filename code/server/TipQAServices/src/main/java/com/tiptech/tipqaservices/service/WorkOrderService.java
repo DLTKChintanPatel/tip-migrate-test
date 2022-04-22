@@ -1,4 +1,4 @@
-// LINT_TAG E68C1BFC75A01172DE271C3B281FF08C5A8665F2505D1A2ADBDFA0380402152B
+// LINT_TAG AC0A94D01B2A545FD8265D6626540C80C6B1AB34618C5688258D9AA9793EB9E0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -88,7 +88,6 @@ import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.SFEToolUsageRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SerialOperationStepRelationRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SerialOperationStepRelationResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SfeClockSubDTO;
 import com.tiptech.tipqadatamodel.dto.ShopDataBatchForReportDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
@@ -3261,10 +3260,9 @@ public class WorkOrderService {
         }
     }
 
-    public SerialOperationStepRelationResponseDTO saveSingleSerialOperationStepRelation(String workOrder, String operationCode,
+    public void saveSingleSerialOperationStepRelation(String workOrder, String operationCode,
                                                                                   long stepOrder, long stepOrderSub,
                                                                                   String businessUnit, List<Long> gSerialAssignPkList) throws Exception {
-        SerialOperationStepRelationResponseDTO response = new SerialOperationStepRelationResponseDTO();
         Date now = dateUtils.getCurrentUTCDate();
         Long minStepSn = shopFloorDAO.getMinStepSn(workOrder, operationCode, stepOrder, stepOrderSub, businessUnit);
         List <GWoOpStepSerialRel> existingWoOpStepSerialRelList = workOrderDAO.getWoOpStepSerialRelList(minStepSn, businessUnit);
@@ -3290,8 +3288,6 @@ public class WorkOrderService {
             }
         }
         workOrderDAO.saveOrUpdateObjects(woOpStepSerialRelList);
-        response.setgWoOpStepSerialRel(woOpStepSerialRelList);
-        return response;
     }
 
     public GWoOpStepSerialRel setEachSerialOperationStepRelationRecord(Long minStepSn, String businessUnit, String rStatus, Date now, Long gSerialAssignPk) {

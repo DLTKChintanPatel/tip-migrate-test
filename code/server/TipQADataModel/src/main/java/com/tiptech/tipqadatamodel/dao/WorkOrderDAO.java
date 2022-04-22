@@ -1,4 +1,4 @@
-// LINT_TAG C0D3953BA08A26CE079CDD8DD55F4E11AD0706DE30849CDB8AE660A7BF68C2CB
+// LINT_TAG 4529DDA398C742A930A58D67E6CFCC704C6562988B87D586182D9D7D8091C496
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -2649,7 +2649,8 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("G_WORK_ORDER_OPERATION_STEPS.PLAN_NUMBER, G_WORK_ORDER_OPERATION_STEPS.PLAN_REVISION, \n");
         sb.append("G_WORK_ORDER_OPERATION_STEPS.PLAN_APPROVAL_STATUS, G_WORK_ORDER_OPERATION_STEPS.CHANGE_EVENT_NUM, \n");
         sb.append("G_OPERATION_HIST.OPERATION_DESC, G_OPERATION_HIST.PREVENT_IF_PRIOR_INCOMPLETE, \n");
-        sb.append("G_WORK_ORDER_OPERATION_STEPS.G_OPERATION_HIST_PK \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.G_OPERATION_HIST_PK, \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.STEP_QTY ");
         sb.append("FROM G_WORK_ORDER_OPERATION_STEPS \n ");
         sb.append("LEFT JOIN G_WORK_ORDERS ");
         sb.append("ON G_WORK_ORDERS.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER AND G_WORK_ORDERS.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT \n");
@@ -2680,7 +2681,7 @@ public class WorkOrderDAO extends BaseDAO {
 
         List<WoOpStepResultDTO> resultList = new ArrayList<>();
         for (Object[] element : queryResult) {
-            WoOpStepResultDTO record = new WoOpStepResultDTO(element);
+            WoOpStepResultDTO record = new WoOpStepResultDTO(element, false);
             resultList.add(record);
         }
         return resultList;
@@ -3028,7 +3029,8 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("G_WORK_ORDER_OPERATION_STEPS.PLAN_APPROVAL_STATUS, G_WORK_ORDER_OPERATION_STEPS.CHANGE_EVENT_NUM, \n");
         sb.append("G_WORK_ORDER_OPERATION_STEPS.ALTERNATE_GRP, ");
         sb.append("G_OPERATION_HIST.OPERATION_DESC, G_OPERATION_HIST.PREVENT_IF_PRIOR_INCOMPLETE, \n");
-        sb.append("G_WORK_ORDER_OPERATION_STEPS.G_OPERATION_HIST_PK \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.G_OPERATION_HIST_PK, \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.STEP_QTY ");
         sb.append(" FROM G_WORK_ORDER_OPERATION_STEPS \n ");
         sb.append(" LEFT JOIN G_WORK_ORDERS ");
         sb.append(" ON G_WORK_ORDERS.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER AND G_WORK_ORDERS.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT ");
@@ -3080,7 +3082,7 @@ public class WorkOrderDAO extends BaseDAO {
 
         List<WoOpStepResultDTO> resultList = new ArrayList<>();
         for (Object[] element : queryResult) {
-            WoOpStepResultDTO record = new WoOpStepResultDTO(element);
+            WoOpStepResultDTO record = new WoOpStepResultDTO(element, false);
             resultList.add(record);
         }
         return resultList;
@@ -3337,7 +3339,7 @@ public class WorkOrderDAO extends BaseDAO {
 
         List<WoOpStepResultDTO> resultList = new ArrayList<>();
         for (Object[] element : queryResult) {
-            WoOpStepResultDTO record = new WoOpStepResultDTO(element);
+            WoOpStepResultDTO record = new WoOpStepResultDTO(element, true);
             resultList.add(record);
         }
 
