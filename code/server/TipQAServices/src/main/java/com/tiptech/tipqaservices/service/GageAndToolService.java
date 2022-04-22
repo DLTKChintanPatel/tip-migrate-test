@@ -1,4 +1,4 @@
-// LINT_TAG 15E2093872578CC3DD5A1DEF4FDAC6C19574533D0A8E6709E0A0B2DA1A1B46FB
+// LINT_TAG AFB90C583A3CE52DDCF6B8ECC86447FD1990491E04B610BD192F56FCD5447174
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2323,10 +2323,10 @@ public class GageAndToolService {
         gtVendUse.setOutStockRoom(stockRoom); //Need to ask
         gtVendUse.setDueDate(newDueDate);
         if(!isNullorEmpty(request.getSupplierScreenInfo().getCommentsText())){
-            gtVendUse.setVendUseMtsn(memoService.saveMemo("GT", gtVendUse.getBusinessUnit(), request.getSupplierScreenInfo().getCommentsText(), gtVendUse.getVendUseMtsn()));
+            gtVendUse.setVendUseOutMtsn(memoService.saveMemo("GT", gtVendUse.getBusinessUnit(), request.getSupplierScreenInfo().getCommentsText(), gtVendUse.getVendUseMtsn()));
         }
         else{
-            gtVendUse.setVendUseMtsn(0L);
+            gtVendUse.setVendUseOutMtsn(0L);
         }
         gtVendUse.setShipperNumber(request.getSupplierScreenInfo().getShipperNumber());
         gtVendUse.setShipperDate(request.getSupplierScreenInfo().getDateOfShipperDocument());
