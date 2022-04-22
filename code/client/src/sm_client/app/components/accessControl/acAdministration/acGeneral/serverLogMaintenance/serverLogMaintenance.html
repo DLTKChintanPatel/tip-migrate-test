@@ -50,11 +50,14 @@
                     </div>
                 </div>
                 <div class="row" style="padding-top:8px">
-                    <!-- <div class="col-md-12">
-                        <input class="form-control" ng-disabled="true" 
-                        ng-model="vm.logResponse.messageText" />
-                    </div> -->
-                    <div id="server_log_text_area" dx-html-editor="vm.getEditorConfig()"></div>
+                    <div class="col-md-12" style="overflow-y:auto; height:500px;">
+                        <!-- overflow:scroll overflow-y:auto;-->
+                        <!-- <input class="form-control" ng-disabled="true" 
+                        ng-model="vm.logResponse.logMsg" /> -->
+                        {{vm.logResponse.logMsg}}
+                        <!-- <pre>{{vm.logResponse.logMsg}}</pre> -->
+                    </div>
+                    <!-- <div id="server_log_text_area" dx-html-editor="vm.getEditorConfig()"></div> -->
                 </div>
             </div>
             <div class="modal-footer">

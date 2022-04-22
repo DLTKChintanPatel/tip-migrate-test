@@ -1,4 +1,4 @@
-// LINT_TAG BF1EA1F8B3D2C1083E964BBDD5B51E0C303B05AD26E909D593252A0238E83926
+// LINT_TAG 9A642C30436414505EF970F32F3610EF20C633337F4C4B7883451F2EFFE338B2
 'use strict';
 import $log from 'hlog';
 
@@ -54,6 +54,11 @@ class ServerLogMaintenanceController extends ComponentController {
 
     prepareDataSource() {
         this.dataSource = [ {
+            "module":    this.vari[0].ACCESS_CONTROL,
+            "moduleKey": this.vari[0].AC_MODULE,
+            "logButton": ""
+        },
+        {
             "module":    this.vari[0].NONCONFORMANCE,
             "moduleKey": this.vari[0].NC_ABBR,
             "logButton": ""
@@ -185,7 +190,7 @@ class ServerLogMaintenanceController extends ComponentController {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.logResponse = {
-                    "messageText":  data.messageText,
+                    "logMsg":       data.logMsg,
                     "module":       moduleName,
                     "loggingLevel": loggingLevel
                 };
