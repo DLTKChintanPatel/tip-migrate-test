@@ -897,9 +897,9 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append("DM_DOCUMENT.WHO_MODIFIED_SECONDARY, \n");       // 75
         sql.append("DM_DOCUMENT.WHO_RESP, \n");
 
-        sql.append("DM_CHILD_DOCS.OWNED_BY_PARENT, \n");
-        sql.append("DM_CHILD_DOCS.DMSN PARENT_DMSN, \n");
-        sql.append("DM_CHILD_DOCS.DOC_REV PARENT_DOC_REV, \n");   // 79
+//        sql.append("DM_CHILD_DOCS.OWNED_BY_PARENT, \n");
+//        sql.append("DM_CHILD_DOCS.DMSN PARENT_DMSN, \n");
+//        sql.append("DM_CHILD_DOCS.DOC_REV PARENT_DOC_REV, \n");   // 79
 
         sql.append("DM_RELEASED.DOCUMENT_STORED_AS, \n");   // 80
 
@@ -915,9 +915,10 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append(" \n");
 
         sql.append("FROM DM_DOCUMENT \n");
-        sql.append("LEFT JOIN DM_CHILD_DOCS ON DM_CHILD_DOCS.CHILD_DMSN = DM_DOCUMENT.DMSN  \n");
-        sql.append("             AND DM_CHILD_DOCS.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT \n");
-        sql.append("             AND DM_CHILD_DOCS.OWNED_BY_PARENT = 'T' \n");
+        //Removing Child Document Join Till we have detailed view
+//        sql.append("LEFT JOIN DM_CHILD_DOCS ON DM_CHILD_DOCS.CHILD_DMSN = DM_DOCUMENT.DMSN  \n");
+//        sql.append("             AND DM_CHILD_DOCS.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT \n");
+//        sql.append("             AND DM_CHILD_DOCS.OWNED_BY_PARENT = 'T' \n");
         sql.append("LEFT JOIN DM_RELEASED ON DM_RELEASED.DMSN = DM_DOCUMENT.DMSN  \n");
         sql.append("             AND DM_RELEASED.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT \n");
         sql.append("             AND DM_RELEASED.DOC_REV = DM_DOCUMENT.DOC_REV \n");
@@ -1121,12 +1122,12 @@ public class DMDocumentDAO extends BaseDAO {
             i++;
             dto.setWhoResp((String)item[i]);
             // from dm_child_docs
-            i++;
-            dto.setOwnedByParent((String)item[i]);
-            i++;
-            dto.setParentDmsn(item[i] != null ? ((BigDecimal)item[i]).longValue() : null);
-            i++;
-            dto.setParentDocRev((String)item[i]);
+//            i++;
+//            dto.setOwnedByParent((String)item[i]);
+//            i++;
+//            dto.setParentDmsn(item[i] != null ? ((BigDecimal)item[i]).longValue() : null);
+//            i++;
+//            dto.setParentDocRev((String)item[i]);
             // from dm_released
             i++;
             dto.setDocumentStoredAs((String)item[i]);
