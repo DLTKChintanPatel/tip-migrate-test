@@ -1,4 +1,4 @@
-// LINT_TAG 791C24FFA53185C1A73F39288BC8E4AE8E4D9EC5CB13BABA75475DC8C6FD7A3B
+// LINT_TAG 8EE33E4B458D0FC2AC91FA22FB5818E27A3C098D76098576BA1192C256FEE43F
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.DeserializationFeature;
@@ -126,7 +126,7 @@ public class CharManagementService {
             GCharManagement newRecord = new GCharManagement();
             BeanUtils.copyProperties(recordFromRequest, newRecord);
             message = prepareAndSaveRecord(newRecord, true, request.getBubbles(),
-                    request.getPartNumberRelList(),request.isSavePartNumberRelList(),request.getCharManagement().getInspectionType());
+                    request.getPartNumberRelList(),request.isSavePartNumberRelList(),request.getCharManagement().getInspectionType(),request.isCompletedDrawingDeleteOrReactivate());
             request.setCharManagement(charManagementDAO.getCharManagementRecord(newRecord.getDrawingNo(),
                     newRecord.getDrawingRev(), newRecord.getBusinessUnit()));
         } else {
@@ -138,7 +138,7 @@ public class CharManagementService {
             }
             BeanUtils.copyProperties(recordFromRequest, existingRecord,"revision");
             message = prepareAndSaveRecord(existingRecord, false, request.getBubbles(),
-                    request.getPartNumberRelList(),request.isSavePartNumberRelList(),request.getCharManagement().getInspectionType());
+                    request.getPartNumberRelList(),request.isSavePartNumberRelList(),request.getCharManagement().getInspectionType(),request.isCompletedDrawingDeleteOrReactivate());
             request.setCharManagement(existingRecord);
         }
         request.setBubbles(gCharMngmntBubbleDAO.getCharManagementBubbles(request.getCharManagement().getgCharManagementPk(),
@@ -198,7 +198,9 @@ public class CharManagementService {
         return resultDTO;
     }
     @Transactional
-    public String prepareAndSaveRecord(GCharManagement record, boolean newRecord, List<GCharMngmntBubbles> bubblesList, List<GCharMngmntPartNumRel> partNumbersToSave, Boolean savePartNumberRelList, String moduleType) throws Exception {
+    public String prepareAndSaveRecord(GCharManagement record, boolean newRecord, List<GCharMngmntBubbles> bubblesList,
+                                       List<GCharMngmntPartNumRel> partNumbersToSave, Boolean savePartNumberRelList,
+                                       String moduleType,boolean completedDrawingDeleteOrReactivate) throws Exception {
         Date curDate = dateUtils.getCurrentUTCDate();
         record.setRevision(newRecord ? 1L : (record.getRevision() + 1L));
         record.setWhoModified(userInfo.getLoginId());
@@ -207,8 +209,10 @@ public class CharManagementService {
         if (!isNull(bubblesList) && !bubblesList.isEmpty()) {
             for (GCharMngmntBubbles bubble : bubblesList) {
                 bubblesToSave.add(prepareBubbleToSave(bubble, curDate, record.getInspectionType()));
-                deactivteOrReactivateCritRecordListForBubble(bubble,record,moduleType);
             }
+        }
+        if (completedDrawingDeleteOrReactivate) {
+            deactivateOrReactivateCritRecordList(record,moduleType);
         }
         return charManagementDAO.saveOrUpdateCharManagement(record, newRecord, bubblesToSave,partNumbersToSave,savePartNumberRelList);
     }
@@ -708,9 +712,8 @@ public class CharManagementService {
         return response;
     }
     @Transactional
-    public void deactivteOrReactivateCritRecordListForBubble(GCharMngmntBubbles bubble, GCharManagement record, String moduleType) throws Exception {
+    public void deactivateOrReactivateCritRecordListForBubble(Session session,GCharMngmntBubbles bubble, GCharManagement record, String moduleType) throws Exception {
         JsonNode critRows = JsonHelper.stringToJSON(bubble.getCritRecordList());
-        Session session = sessionFactory.getCurrentSession();
         for (int i = 0; i < critRows.size(); i++) {
             JsonNode critRow = critRows.get(i);
             if (critRow.has("savedCritSnList")) {
@@ -720,37 +723,52 @@ public class CharManagementService {
                     critSnList.add(savedCritSns.get(j).asLong());
                 }
                 if (EnumTypes.CHAR_MANAGEMENT_MODULES.RI.getValue().equals(moduleType)) {
-                    List<RiCriteria> riCriteriaList = riCriteriaDAO.getRiSpecificCritByCritSnList(session,critSnList,record.getBusinessUnit());
-                    for (RiCriteria riCriteria : riCriteriaList) {
-                        riCriteria.setRStatus(record.getrStatus());
-                        riCriteria.setCritRev(riCriteria.getCritRev() + 1);
-                        riCriteria.setWhoModified(userInfo.getLoginId());
-                    }
+                    reactivateOrDeactivateRICritList(session,critSnList,record);
                 } else {
-                    if ("I".equals(record.getrStatus())) {
-                        List<IpCriteria> ipCriteriaList = inspectionDAO.getIpSpecificCritByCritSnList(session, critSnList, record.getBusinessUnit());
-                        for (IpCriteria ipCriteria : ipCriteriaList) {
-                            IpCriteriaHist ipCriteriatHist = new IpCriteriaHist();
-                            PropertyHelper.copyProperties( ipCriteria, ipCriteriatHist, PropertyHelper.getNullPropertyNames( ipCriteria ) );
-                            ipCriteriatHist.setCritRev(ipCriteriatHist.getCritRev() + 1L);
-                            ipCriteriatHist.setWhoModified(userInfo.getLoginId());
-                            inspectionDAO.deleteIpCriteria(ipCriteria);
-                            ipCriteriatHist.setIpCriteriaHistPk(0);
-                            inspectionDAO.saveIpCriteriaHist(ipCriteriatHist);
-                        }
-                    } else {
-                        List<IpCriteriaHist> ipCriteriaHistList = inspectionDAO.getIpSpecificCritHistByCritSnList(session, critSnList, record.getBusinessUnit());
-                        for (IpCriteriaHist ipCriteriaHist : ipCriteriaHistList) {
-                            IpCriteria ipCriteria = new IpCriteria();
-                            PropertyHelper.copyProperties( ipCriteriaHist, ipCriteria, PropertyHelper.getNullPropertyNames( ipCriteriaHist ) );
-                            ipCriteria.setCritRev(ipCriteria.getCritRev() + 1L);
-                            ipCriteria.setWhoModified(userInfo.getLoginId());
-                            ipCriteria.setIpCriteriaPk(0);
-                            inspectionDAO.saveIpCriteriaAndHist(ipCriteria,false,null,null);
-                        }
-                    }
+                    reactivateOrDeactivateIPCritList(session,critSnList,record);
                 }
             }
+        }
+    }
+    public void reactivateOrDeactivateRICritList(Session session,List<Long> critSnList, GCharManagement record) {
+        List<RiCriteria> riCriteriaList = riCriteriaDAO.getRiSpecificCritByCritSnList(session,critSnList,record.getBusinessUnit());
+        for (RiCriteria riCriteria : riCriteriaList) {
+            riCriteria.setRStatus(record.getrStatus());
+            riCriteria.setCritRev(riCriteria.getCritRev() + 1);
+            riCriteria.setWhoModified(userInfo.getLoginId());
+        }
+    }
+    public void reactivateOrDeactivateIPCritList(Session session,List<Long> critSnList, GCharManagement record) throws Exception {
+        if ("I".equals(record.getrStatus())) {
+            List<IpCriteria> ipCriteriaList = inspectionDAO.getIpSpecificCritByCritSnList(session, critSnList, record.getBusinessUnit());
+            for (IpCriteria ipCriteria : ipCriteriaList) {
+                IpCriteriaHist ipCriteriatHist = new IpCriteriaHist();
+                PropertyHelper.copyProperties( ipCriteria, ipCriteriatHist, PropertyHelper.getNullPropertyNames( ipCriteria ) );
+                ipCriteriatHist.setCritRev(ipCriteriatHist.getCritRev() + 1L);
+                ipCriteriatHist.setWhoModified(userInfo.getLoginId());
+                inspectionDAO.deleteIpCriteria(ipCriteria);
+                ipCriteriatHist.setIpCriteriaHistPk(0);
+                inspectionDAO.saveIpCriteriaHist(ipCriteriatHist);
+            }
+        } else {
+            List<IpCriteriaHist> ipCriteriaHistList = inspectionDAO.getIpSpecificCritHistByCritSnList(session, critSnList, record.getBusinessUnit());
+            for (IpCriteriaHist ipCriteriaHist : ipCriteriaHistList) {
+                IpCriteria ipCriteria = new IpCriteria();
+                PropertyHelper.copyProperties( ipCriteriaHist, ipCriteria, PropertyHelper.getNullPropertyNames( ipCriteriaHist ) );
+                ipCriteria.setCritRev(ipCriteria.getCritRev() + 1L);
+                ipCriteria.setWhoModified(userInfo.getLoginId());
+                ipCriteria.setIpCriteriaPk(0);
+                inspectionDAO.saveIpCriteriaAndHist(ipCriteria,false,null,null);
+            }
+        }
+    }
+    @Transactional
+    public void deactivateOrReactivateCritRecordList(GCharManagement record, String moduleType) throws Exception {
+        Session session = sessionFactory.getCurrentSession();
+        List<GCharMngmntBubbles> bubbles = gCharMngmntBubbleDAO.getCharManagementBubbles(record.getgCharManagementPk(),
+                record.getBusinessUnit());
+        for (GCharMngmntBubbles bubble : bubbles) {
+            deactivateOrReactivateCritRecordListForBubble(session,bubble,record,moduleType);
         }
     }
 }
