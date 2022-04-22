@@ -41,7 +41,7 @@ public class DirectoryTextBox extends TextField {
     private String getPlaceHolderText(String tabName) {
         String placeHolderText = null;
         if (tabName.equals(Enums.TAB_NAME.DATA_CONVERSION_TOOL.getValue())) {
-            placeHolderText = "Select or drag and drop an INI file here...";
+            placeHolderText = Enums.PLACE_HOLDER_TEXT.DATA_CONV_DIRECTORY_PLACE_HOLDER_TEXT.getValue();
         }
         return placeHolderText;
     }

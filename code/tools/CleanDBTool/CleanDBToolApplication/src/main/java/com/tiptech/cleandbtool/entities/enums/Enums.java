@@ -99,5 +99,18 @@ public final class Enums {
             return value;
         }
     }
+
+    public enum PLACE_HOLDER_TEXT {
+        DATA_CONV_DIRECTORY_PLACE_HOLDER_TEXT("Select or drag and drop an INI file here...");
+
+        private final String value;
+        PLACE_HOLDER_TEXT(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    }
 }
 

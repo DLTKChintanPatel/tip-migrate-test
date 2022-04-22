@@ -20,6 +20,8 @@ import com.tiptech.cleandbtool.views.uielements.dataconvtool.DataConversionProgr
 import com.tiptech.cleandbtool.views.uielements.dataconvtool.ProcessPaneForDataConvTool;
 import com.tiptech.cleandbtool.views.uielements.dataconvtool.UploadCVSAndDbDetailedLogPane;
 import javafx.application.Platform;
+import javafx.beans.binding.Bindings;
+import javafx.beans.binding.BooleanBinding;
 import javafx.concurrent.Task;
 import javafx.scene.control.Button;
 import javafx.scene.control.ListView;
@@ -117,6 +119,7 @@ public class DataConversionToolController implements CommonTaskIF {
         startProcessButton = processPaneForDataConvTool.getStartProcessButton();
         detailedLogButton = processPaneForDataConvTool.getDetailedLogButton();
         startProcessButton.setOnAction(event -> startProcessClicked());
+        startProcessButton.disableProperty().bind(isStartProcessButtonDisabled());
         detailedLogButton.setOnAction(event -> detailedLogButtonClicked());
     }
 
@@ -234,5 +237,11 @@ public class DataConversionToolController implements CommonTaskIF {
         text += isCompleted ? "... Completed." : "... Failed";
         text += "\n  " + elapsedTime;
         LogDetailForDataConversion.appendLog(text);
+    }
+
+    private BooleanBinding isStartProcessButtonDisabled() {
+        return buComboBox.getSelectionModel().selectedItemProperty().isNull()
+                .or(directoryTxtBox.textProperty().isEqualTo(Enums.PLACE_HOLDER_TEXT.DATA_CONV_DIRECTORY_PLACE_HOLDER_TEXT.getValue()))
+                .or(Bindings.isEmpty(uploadedCSVFilesListView.getItems()));
     }
 }
