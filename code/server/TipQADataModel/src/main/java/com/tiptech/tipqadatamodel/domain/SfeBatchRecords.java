@@ -1,4 +1,4 @@
-// LINT_TAG 2563734F8F698C8EB4244E9C4927E54547AE12544D9302B8371AE51009BD5F5C
+// LINT_TAG 40D68B8C35C2224123D77019C58D86A217637F3F5B3EDE97064DA604A6ABFA97
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,7 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
+import java.math.BigDecimal;
 import java.util.Date;
 
 
@@ -22,7 +23,7 @@ public class SfeBatchRecords extends DomainBase {
     @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date dateModified;
     private long revision;
-    private Long quantity;
+    private BigDecimal quantity;
     private String status;
     private String businessUnit;
     private long snsn;
@@ -67,11 +68,11 @@ public class SfeBatchRecords extends DomainBase {
         this.revision = revision;
     }
 
-    public Long getQuantity() {
+    public BigDecimal getQuantity() {
         return quantity;
     }
 
-    public void setQuantity(Long quantity) {
+    public void setQuantity(BigDecimal quantity) {
         this.quantity = quantity;
     }
 

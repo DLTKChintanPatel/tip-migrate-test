@@ -1,4 +1,4 @@
-// LINT_TAG 5F2529A2233528270FE66128DE98C07B7E04A77DAB6531D41E20861AADA32BE2
+// LINT_TAG 26C1AB64505208CF602093A65E23F47F39CA6F3D0A51B822B816687BF443CDDD
 package com.tiptech.tipqadatamodel.dto;
 
 
@@ -8,7 +8,7 @@ import java.util.List;
 public class ShopDataBatchForReportDTO {
     private String batchNumber;
     private String batchSerials;
-    private Long quantity;
+    private BigDecimal quantity;
     private BigDecimal workorderQty;
     private List<DataSegmentTypeReportDTO> dataSegmentTypesDTO;
     private List<PieceLevelSerialDTO> pieceLevelSerialDTOList;
@@ -21,11 +21,11 @@ public class ShopDataBatchForReportDTO {
         this.batchNumber = batchNumber;
     }
 
-    public Long getQuantity() {
+    public BigDecimal getQuantity() {
         return quantity;
     }
 
-    public void setQuantity(Long quantity) {
+    public void setQuantity(BigDecimal quantity) {
         this.quantity = quantity;
     }
 

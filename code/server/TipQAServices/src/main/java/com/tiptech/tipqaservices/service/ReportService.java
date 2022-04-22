@@ -1,4 +1,4 @@
-// LINT_TAG 5DC0B4BC0F15D7AC164B6581E8D6DD545D2BBBE5ED2766F368548057A0176D8C
+// LINT_TAG E6B7AE034556E442B0DAB0350D4651FC75CE996588EDCF2E028D43786DAE1893
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1255,8 +1255,9 @@ public class ReportService {
             }
 
             if (!isNull(batchRecord)) {
-                long sampleQty = batchRecord.getQuantity()*(StringUtils.isNumeric(spcDto.getSampleSize()) ? Long.parseLong(spcDto.getSampleSize()) : 0L);
-                spcDto.setSampleQty(Long.toString(sampleQty));
+                BigDecimal sampleQty = batchRecord.getQuantity().multiply(StringUtils.isNumeric(spcDto.getSampleSize()) ? 
+                        BigDecimal.valueOf(Long.parseLong(spcDto.getSampleSize())) : BigDecimal.valueOf(0L));
+                spcDto.setSampleQty(sampleQty.toString());
             }
 
             spcDtoList.add(spcDto);

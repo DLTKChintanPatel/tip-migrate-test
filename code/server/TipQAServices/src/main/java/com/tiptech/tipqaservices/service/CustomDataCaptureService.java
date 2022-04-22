@@ -1,4 +1,4 @@
-// LINT_TAG C776DE3A643BF827239FBEB30B40C41ACF768AF9EEAD5C12DE7D52D26A5EED4E
+// LINT_TAG 1C6A9C35969A8C5DDC662FCE8D602D990A8A83B3EC8305F543B1246A565744F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1301,7 +1301,7 @@ public class CustomDataCaptureService {
         batchRecord.setSfeBatchRecordsPk(groupRecord.getSfeBatchRecordsPk());
         batchRecord.setBatchNumber(groupRecord.getBatchNumber() != null ? groupRecord.getBatchNumber() : "001");
         batchRecord.setBusinessUnit(groupRecord.getBusinessUnit());
-        batchRecord.setQuantity(groupRecord.getQuantity());
+        batchRecord.setQuantity(BigDecimal.valueOf(groupRecord.getQuantity()));
         batchRecord.setSnsn(groupRecord.getMinStepSn());
         batchRecord.setStatus(groupRecord.getStatus());
         batchRecord.setRevision(groupRecord.getBatchRevision());
