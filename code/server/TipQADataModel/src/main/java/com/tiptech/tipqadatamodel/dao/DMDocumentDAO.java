@@ -1116,7 +1116,7 @@ public class DMDocumentDAO extends BaseDAO {
             // additional fields?
             List<CustomDataDTO> addFields = new ArrayList<>();
             if ( selects.size() > 0 ) {
-                int z = 82;
+                int z = 79;
                 for ( SelectDTO s : selects ) {
                     z++;
                     CustomDataDTO data = new CustomDataDTO();
