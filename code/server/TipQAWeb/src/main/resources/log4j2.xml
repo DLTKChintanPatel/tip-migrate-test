@@ -38,8 +38,8 @@
         </RollingFile>
 
         <!-- Log file for AC module-->
-        <RollingFile name="AcRollingFile" fileName="${sys:catalina.home}/TipQA/logs/ACapp.log"
-                     filePattern="${sys:catalina.home}/TipQA/logs/$${date:yyyy-MM}/ACapp-%d{MM-dd-yyyy}-%i.log.gz">
+        <RollingFile name="AcRollingFile" fileName="${sys:catalina.home}/TipQA/logs/AcModule.log"
+                     filePattern="${sys:catalina.home}/TipQA/logs/$${date:yyyy-MM}/AcModule-%d{MM-dd-yyyy}-%i.log.gz">
             <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n"/>
             <Policies>
                 <TimeBasedTriggeringPolicy/>
@@ -49,8 +49,8 @@
         </RollingFile>
 
         <!-- Log file for NC module-->
-        <RollingFile name="NcRollingFile" fileName="${sys:catalina.home}/TipQA/logs/NCapp.log"
-                     filePattern="${sys:catalina.home}/TipQA/logs/$${date:yyyy-MM}/NCapp-%d{MM-dd-yyyy}-%i.log.gz">
+        <RollingFile name="NcRollingFile" fileName="${sys:catalina.home}/TipQA/logs/NcModule.log"
+                     filePattern="${sys:catalina.home}/TipQA/logs/$${date:yyyy-MM}/NcModule-%d{MM-dd-yyyy}-%i.log.gz">
             <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n" />
             <Policies>
                 <TimeBasedTriggeringPolicy />
@@ -114,7 +114,6 @@
             <AppenderRef ref="Console" level="ERROR"/>
             <AppenderRef ref="RollingFile" level="ERROR"/>
             <AppenderRef ref="HibernateRollingFile" level="ERROR"/>
-            <AppenderRef res="NcRollingFile" level = "ERROR" />
         </Root>
     </Loggers>
 </Configuration>
