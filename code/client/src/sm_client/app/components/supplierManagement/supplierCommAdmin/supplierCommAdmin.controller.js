@@ -1,4 +1,4 @@
-// LINT_TAG CDD9047289D9743ECE6D699FDEF3AF86BF7B74D9C7E40F97B466D1F541451127
+// LINT_TAG 68A94E8DD950914CECC4DD05D98A2CF595A94C6A966659E93C217BDABAC40FA3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -21,7 +21,7 @@ class SupplierCommAdminController extends SupplierManagementController {
         });
     }
     getIsScreenReadOnly() {
-        return lodash.get(this.dataService, 'getUser().getUserData().menuAccessMap.SRfrmSrLetterText468.accessType') != 'E';
+        return lodash.get(this.userData, 'menuAccessMap.SRfrmSrLetterText468.accessType') != 'E';
     }
 
     updateField() {
