@@ -1,4 +1,4 @@
-// LINT_TAG E7D086F26E0CB1B31CF1B0F12428BA443D27932F8A2FA0C0DD83134DE6C046E9
+// LINT_TAG F1FA7E77BAF635FC98E898C10AB2325FB2B223911A9E781A719C42C9AD804FCD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5536,7 +5536,8 @@ class ncDiscrepancyController extends NonconformanceController {
     allowNavNextLine() {
         if ( !this.isNullOrEmpty( this.ncData.nclines )
         && (this.scope.currentNumber != null || this.scope.currentNumber != undefined)
-        && this.ncData.nclines.length - 1 > this.scope.currentNumber ) {
+        && this.ncData.nclines.length - 1 > this.scope.currentNumber
+        && !this.isFromNcUIConfig ) {
             return false;
         }
         return true;
@@ -5545,7 +5546,8 @@ class ncDiscrepancyController extends NonconformanceController {
     allowNavPreviousLine() {
         if ( !this.isNullOrEmpty( this.ncData.nclines )
         && (this.scope.currentNumber != null || this.scope.currentNumber != undefined)
-        && this.scope.currentNumber > 0 ) {
+        && this.scope.currentNumber > 0
+        && !this.isFromNcUIConfig ) {
             return false;
         }
         return true;

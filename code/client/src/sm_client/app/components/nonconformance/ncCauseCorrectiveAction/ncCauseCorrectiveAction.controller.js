@@ -1,4 +1,4 @@
-// LINT_TAG 660432BC7E3907556383C17330A3238CF7E407187DF50FE87A522A98A8B9FEA4
+// LINT_TAG C8AF03AB5DA11DDFA753B7C37D59A05A36681E866D45F4C7555E424A8BE9B0E
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1529,7 +1529,8 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     allowNavNextLine() {
         if ( !this.isNullOrEmpty( this.ncDomainData.nclinesCaCo )
         && (this.scope.currentNumber != null || this.scope.currentNumber != undefined)
-        && this.ncDomainData.nclinesCaCo.length - 1 > this.scope.currentNumber ) {
+        && this.ncDomainData.nclinesCaCo.length - 1 > this.scope.currentNumber
+        && !this.isFromNcUIConfig ) {
             return false;
         }
         return true;
@@ -1538,7 +1539,8 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     allowNavPreviousLine() {
         if ( !this.isNullOrEmpty( this.ncDomainData.nclinesCaCo )
         && (this.scope.currentNumber != null || this.scope.currentNumber != undefined)
-        && this.scope.currentNumber > 0 ) {
+        && this.scope.currentNumber > 0
+        && !this.isFromNcUIConfig ) {
             return false;
         }
         return true;

@@ -1,4 +1,4 @@
-// LINT_TAG 27F1FE8174DAD1F08B4636F64462CD6E3B26B174FFEDE4E655B40CF8722453F
+// LINT_TAG 732AEDCF0948E1B84D6E198C6BC3A6EEB3EF391F1B5706783952CDFD471C5FF0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1942,7 +1942,8 @@ class ncClosureController extends NonconformanceController {
     allowNavNextLine() {
         if ( !this.isNullOrEmpty( this.ncData.nclinesCls )
         && (this.scope.currentNumber != null || this.scope.currentNumber != undefined)
-        && this.ncData.nclinesCls.length - 1 > this.scope.currentNumber ) {
+        && this.ncData.nclinesCls.length - 1 > this.scope.currentNumber
+        && !this.isFromNcUIConfig ) {
             return false;
         }
         return true;
@@ -1951,7 +1952,8 @@ class ncClosureController extends NonconformanceController {
     allowNavPreviousLine() {
         if ( !this.isNullOrEmpty( this.ncData.nclinesCls )
         && (this.scope.currentNumber != null || this.scope.currentNumber != undefined)
-        && this.scope.currentNumber > 0 ) {
+        && this.scope.currentNumber > 0
+        && !this.isFromNcUIConfig ) {
             return false;
         }
         return true;
