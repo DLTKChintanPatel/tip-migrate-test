@@ -1,4 +1,4 @@
-// LINT_TAG 6FDC94BF4E443BD7598C02EE3D191408212F3F56B75AF096FB8D64A78D437AE3
+// LINT_TAG 2793C071869574203FEB2AB81C5960AFD4158DCC473ED0EA7B79168CE7286E06
 'use strict';
 import $log from 'hlog';
 
@@ -392,6 +392,12 @@ class ncListService {
             },
             {
                 "alignment": 'center',
+                "dataField": 'ncProjectDesc',
+                "dataType":  'string',
+                "caption":   lang.PROJECT_DESC
+            },
+            {
+                "alignment": 'center',
                 "dataField": 'ncPriority',
                 "dataType":  'string',
                 "caption":   lang.PRIORITY_RATING
@@ -539,12 +545,6 @@ class ncListService {
                 "dataField": 'ncQtyInsp',
                 "dataType":  'number',
                 "caption":   lang.INSPECTED_QUANTITY
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'ncProjectDesc',
-                "dataType":  'string',
-                "caption":   lang.PROJECT_DESC
             }
         ];
         return columns;

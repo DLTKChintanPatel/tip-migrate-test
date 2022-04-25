@@ -1,4 +1,4 @@
-// LINT_TAG 89FBD2663FC62807DAD68D98E84D94A8C9836DADD24155FF23B1E9C4879FB186
+// LINT_TAG BB2396C8B6CDB743BEC6A1DE9AE5C9BDE1B2C8966BF482F721583657B5E36019
 'use strict';
 import $log from 'hlog';
 import ChTypeController from '../chType.controller';
@@ -40,8 +40,8 @@ class ChTypeListController extends ChTypeController {
         this.chTypeListCurrentGridConfig = this.getChTypeListCurrentGridConfig(this);
         if (!this.domain.chTypeGridOriginalData || this.domain.chTypeGridOriginalData.length < 1) {
             let params = {
-                "allowQueryLbu": 'T',
-                "businessUnit":  this.userData.businessUnit
+                "queryLbu":     this.showChildBUCheckBox(),
+                "businessUnit": this.userData.businessUnit
             };
             this.chTypeListService.getChTypeCurrentList(params).then(data => {
                 if (data.message) {
