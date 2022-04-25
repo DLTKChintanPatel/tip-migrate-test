@@ -1,7 +1,6 @@
 package com.tiptech.cleandbtool.views.uielements;
 
 import com.tiptech.cleandbtool.entities.enums.Enums;
-import com.tiptech.cleandbtool.services.ConnectToDatabaseService;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.image.Image;

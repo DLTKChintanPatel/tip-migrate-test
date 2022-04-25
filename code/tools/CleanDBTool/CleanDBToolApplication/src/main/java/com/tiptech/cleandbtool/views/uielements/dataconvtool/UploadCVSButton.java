@@ -12,6 +12,5 @@ public class UploadCVSButton extends Button {
         this.setPrefSize(150.0*scaleValue, 34.0*scaleValue);
         this.setLayoutX(30.0*scaleValue);
         this.setLayoutY(377.0*scaleValue);
-//        this.setOnAction(event -> chooseFilesFromDirectory());
     }
 }

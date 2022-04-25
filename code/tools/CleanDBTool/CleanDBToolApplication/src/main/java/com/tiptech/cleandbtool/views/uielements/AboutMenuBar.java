@@ -1,7 +1,5 @@
 package com.tiptech.cleandbtool.views.uielements;
 
-import javafx.scene.control.Label;
-import javafx.scene.control.Menu;
 import javafx.scene.control.MenuBar;
 import javafx.scene.layout.AnchorPane;
 

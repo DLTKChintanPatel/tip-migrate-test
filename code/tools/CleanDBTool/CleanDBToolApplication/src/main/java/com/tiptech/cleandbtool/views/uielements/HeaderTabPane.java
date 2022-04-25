@@ -1,11 +1,7 @@
 package com.tiptech.cleandbtool.views.uielements;
 
-import javafx.geometry.Insets;
-import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.AnchorPane;
-import javafx.scene.layout.BorderPane;
-import javafx.scene.text.Font;
 
 import java.util.List;
 

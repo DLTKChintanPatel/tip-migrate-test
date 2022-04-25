@@ -1,6 +1,5 @@
 package com.tiptech.cleandbtool.views.uielements;
 
-import com.tiptech.cleandbtool.entities.enums.Enums;
 import javafx.scene.layout.AnchorPane;
 
 public class ProcessPaneForPartNumCleanup extends AnchorPane {
@@ -27,10 +26,8 @@ public class ProcessPaneForPartNumCleanup extends AnchorPane {
         currentActionLabel = new CurrentActionLabel(130.0, 28.0, scaleValue);
 
         startProcessButton = new StartProcessButton(230.0, 40.0, scaleValue);
-//        startProcessButton.setOnAction(event -> startProcessClicked());
 
         detailedLogButton = new DetailedLogButton(230.0, 40.0, scaleValue);
-//        detailedLogButton.setOnAction(event -> detailedLogButtonClicked());
 
         this.getChildren().addAll(startProcessButton, totalPartNumberLabel, progressStackPane, currentAction, currentActionLabel, detailedLogButton);
     }

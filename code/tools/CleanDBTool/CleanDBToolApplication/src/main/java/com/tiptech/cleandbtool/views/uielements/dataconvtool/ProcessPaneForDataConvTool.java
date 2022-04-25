@@ -30,12 +30,10 @@ public class ProcessPaneForDataConvTool extends Pane {
         startProcessButton = new StartProcessButton(230.0, 40.0, scaleValue);
         startProcessButton.setLayoutX(155.0*scaleValue);
         startProcessButton.setLayoutY(115.0*scaleValue);
-//        startProcessButton.setOnAction(event -> startProcessClicked());
 
         detailedLogButton = new DetailedLogButton(230.0, 40.0, scaleValue);
         detailedLogButton.setLayoutX(410.0*scaleValue);
         detailedLogButton.setLayoutY(115.0*scaleValue);
-//        detailedLogButton.setOnAction(event -> detailedLogButtonClicked());
 
         this.getChildren().addAll(startProcessButton, dataConversionProgressBar, currentActionLabel, detailedLogButton);
     }

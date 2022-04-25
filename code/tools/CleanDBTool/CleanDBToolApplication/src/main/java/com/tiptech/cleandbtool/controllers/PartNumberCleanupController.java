@@ -47,10 +47,6 @@ import java.util.List;
 import static java.util.Objects.isNull;
 
 public class PartNumberCleanupController implements CommonTaskIF {
-    MenuBar aboutMenuBar;
-    Menu dbMenu;
-    Menu aboutMenu;
-    MenuItem editConnectionMenuItem;
     Button fileChooser;
     TextField directoryTxtBox;
     StackPane progressStackPane;
@@ -60,18 +56,13 @@ public class PartNumberCleanupController implements CommonTaskIF {
     AnchorPane pnCleanupMainAnchorPane;
     Label totalPartNumberLabel;
     Button startProcessButton;
-    Label aboutMenuLabel;
-    TabPane headerTabPane;
     InfoIconButton infoIconButton;
-
 
     ConnectToDatabaseService connectToDatabaseService;
     ConnectionSettings currentConnectionSettings;
 
     double scaleValue = Settings.SCALE_VALUE;
     LogDetailsController logDetailsController;
-    AboutWindowController aboutWindowController;
-    ConnectToDatabaseController connectToDatabaseController;
     int totalPartNumber;
     StringBuilder detailedLogScreenText;
 
@@ -106,9 +97,7 @@ public class PartNumberCleanupController implements CommonTaskIF {
 
     public void chooseTipDirectory() {
         Stage stage = (Stage) fileChooser.getScene().getWindow();
-//        FileChooser.ExtensionFilter extFilter = new FileChooser.ExtensionFilter("INI file", "*.ini");
         FileChooser fc = new FileChooser();
-//        fc.getExtensionFilters().add(extFilter);
         File selectedFile = fc.showOpenDialog(stage);
         if (!isNull(selectedFile)) {
             reinitPropertiesBasedOnSelectedFile(selectedFile);

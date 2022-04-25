@@ -4,7 +4,6 @@ import com.tiptech.cleandbtool.dto.ConnectionSettings;
 import com.tiptech.cleandbtool.entities.Settings;
 import com.tiptech.cleandbtool.entities.enums.Enums;
 import com.tiptech.cleandbtool.interfaces.CommonTaskIF;
-import com.tiptech.cleandbtool.repositories.DataConversionToolRepository;
 import com.tiptech.cleandbtool.services.ConnectToDatabaseService;
 import com.tiptech.cleandbtool.services.DataConversionProcessService;
 import com.tiptech.cleandbtool.utils.Utils;
@@ -51,7 +50,6 @@ public class DataConversionToolController implements CommonTaskIF {
     AnchorPane convToolMainAnchorPane;
     InfoIconButton infoIconButton;
     BUComboBox buComboBox;
-    DataConversionToolRepository dataConversionToolRepository;
     DataConversionProgressBar dataConversionProgressBar;
     CurrentActionLabel currentActionLabel;
     StartProcessButton startProcessButton;

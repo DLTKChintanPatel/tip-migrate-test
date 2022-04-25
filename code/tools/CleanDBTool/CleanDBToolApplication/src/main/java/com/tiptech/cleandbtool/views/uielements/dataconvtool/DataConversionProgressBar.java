@@ -1,6 +1,5 @@
 package com.tiptech.cleandbtool.views.uielements.dataconvtool;
 
-import javafx.geometry.Pos;
 import javafx.scene.control.ProgressBar;
 import javafx.scene.layout.AnchorPane;
 

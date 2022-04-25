@@ -3,20 +3,13 @@ package com.tiptech.cleandbtool.repositories;
 import com.tiptech.cleandbtool.controllers.LogDetailForDataConversion;
 import com.tiptech.cleandbtool.dto.ConnectionSettings;
 import com.tiptech.cleandbtool.dto.TableColumnNameDTO;
-import com.tiptech.cleandbtool.entities.Settings;
-import com.tiptech.cleandbtool.utils.Log;
 import com.tiptech.cleandbtool.views.uielements.dataconvtool.DataConversionChatWindowLog;
-import javafx.scene.control.Tab;
-
-import javax.xml.crypto.Data;
-import java.io.StringReader;
 import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.StringJoiner;
 
 public class DataConversionToolRepository {
 

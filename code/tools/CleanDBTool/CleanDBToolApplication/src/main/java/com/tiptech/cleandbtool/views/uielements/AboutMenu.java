@@ -1,6 +1,5 @@
 package com.tiptech.cleandbtool.views.uielements;
 
-import javafx.scene.control.Label;
 import javafx.scene.control.Menu;
 
 public class AboutMenu extends Menu {

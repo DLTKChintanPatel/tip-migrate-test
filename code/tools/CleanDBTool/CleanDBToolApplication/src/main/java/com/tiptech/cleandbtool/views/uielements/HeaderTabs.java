@@ -3,7 +3,6 @@ package com.tiptech.cleandbtool.views.uielements;
 import com.tiptech.cleandbtool.controllers.DataConversionToolController;
 import com.tiptech.cleandbtool.controllers.PartNumberCleanupController;
 import javafx.scene.control.Tab;
-import javafx.scene.layout.AnchorPane;
 
 import java.util.ArrayList;
 import java.util.List;

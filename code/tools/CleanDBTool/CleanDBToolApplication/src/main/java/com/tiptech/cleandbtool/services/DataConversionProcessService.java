@@ -1,12 +1,10 @@
 package com.tiptech.cleandbtool.services;
 
 import com.tiptech.cleandbtool.controllers.DataConversionToolController;
-import com.tiptech.cleandbtool.controllers.LogDetailForDataConversion;
 import com.tiptech.cleandbtool.dto.AllTableColumnNameResponseDTO;
 import com.tiptech.cleandbtool.dto.OriginalAndNewValuesDTO;
 import com.tiptech.cleandbtool.dto.TableColumnNameDTO;
 import com.tiptech.cleandbtool.entities.Settings;
-import com.tiptech.cleandbtool.interfaces.CommonTaskIF;
 import com.tiptech.cleandbtool.repositories.DataConversionToolRepository;
 import com.tiptech.cleandbtool.utils.CSVUtils;
 import com.tiptech.cleandbtool.utils.StringUtils;
