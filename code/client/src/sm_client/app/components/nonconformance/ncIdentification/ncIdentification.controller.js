@@ -1,4 +1,4 @@
-// LINT_TAG AF70682F79E75F8116E8771F43A198FBF78F7C004B83096CE9D84C64DF2B6C14
+// LINT_TAG F314BF9ECFA6F7E4EB0D90B57AD60D47C721F7D7DB5E1A5F19E5B0EA7C074DA8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -605,7 +605,7 @@ class NcIdentificationController extends NonconformanceController {
             }
         };
 
-        if (!this.userData.isWebAdmin || !this.isFromNcUIConfig) {
+        if (!this.userData.isWebAdmin || !this.isFromNcUIConfig || this.userData.menuAccessMap.NCfrmNcType372.accessType != "E") {
             this.sortableOptionsNCDrawer = {
                 "disabled": true,
             };
@@ -2348,6 +2348,7 @@ class NcIdentificationController extends NonconformanceController {
                 this.assignViewDataSources(this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView, this.popupView);
                 let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView, this.popupView ];
                 this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+                this.disableIconsForViewOnlyUsers(combinedArrayOfAllSection);
                 this.setAccess();
                 this.enableDisableFields();
                 if (!this.isFromNcUIConfig) {

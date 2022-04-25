@@ -1,4 +1,4 @@
-// LINT_TAG 425A025CFDBF07BFA53BC6E2CB02CAADC4F44761665D650A7E8A612EA2FC634F
+// LINT_TAG E7D086F26E0CB1B31CF1B0F12428BA443D27932F8A2FA0C0DD83134DE6C046E9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -353,7 +353,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 }
             }
         };
-        if ( !this.userData.isWebAdmin || !this.isFromNcUIConfig ) {
+        if ( !this.userData.isWebAdmin || !this.isFromNcUIConfig || this.userData.menuAccessMap.NCfrmNcType372.accessType != "E") {
             this.sortableOptionsNCDrawer = {
                 "disabled": true
             };
@@ -2874,6 +2874,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 }
                 this.assignViewDataSources( this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.popupView );
                 let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.popupView ];
+                this.disableIconsForViewOnlyUsers(combinedArrayOfAllSection);
                 this.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
                 this.resetMemoTextFlags();
                 super.setHeaderInfo( this.ncRecord, this.parentScope );
