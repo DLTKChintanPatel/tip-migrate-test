@@ -1,6 +1,7 @@
 package com.tiptech.cleandbtool.services;
 
 import com.tiptech.cleandbtool.controllers.DataConversionToolController;
+import com.tiptech.cleandbtool.controllers.LogDetailForDataConversion;
 import com.tiptech.cleandbtool.dto.AllTableColumnNameResponseDTO;
 import com.tiptech.cleandbtool.dto.OriginalAndNewValuesDTO;
 import com.tiptech.cleandbtool.dto.TableColumnNameDTO;
@@ -11,6 +12,7 @@ import com.tiptech.cleandbtool.utils.CSVUtils;
 import com.tiptech.cleandbtool.utils.StringUtils;
 import com.tiptech.cleandbtool.utils.SwingWorker;
 import com.tiptech.cleandbtool.utils.Utils;
+import com.tiptech.cleandbtool.views.uielements.dataconvtool.DataConversionChatWindowLog;
 import com.tiptech.cleandbtool.views.uielements.dataconvtool.DataConversionProgressBar;
 import javafx.application.Platform;
 import org.ini4j.Ini;
@@ -29,6 +31,10 @@ public class DataConversionProcessService {
     String selectedBusinessUnit;
     DataConversionToolRepository dataConversionToolRepository;
     DataConversionProgressBar dataConversionProgressBar;
+    Map<String, List<OriginalAndNewValuesDTO>> csvFileWithCorrespondingDataMap;
+    int numberOfCompletedCSVDataRow = 0;
+    DataConversionChatWindowLog dataConversionChatWindowLog;
+
 
     public DataConversionProcessService(String businessUnit,
                                         DataConversionProgressBar dataConversionProgressBar,
@@ -38,6 +44,7 @@ public class DataConversionProcessService {
         this.dataConversionToolController = dataConversionToolController;
         uploadedCSVFilesMap = getCSVFileNameAndAbsolutePathMap();
         dataConversionToolRepository = new DataConversionToolRepository();
+        dataConversionChatWindowLog = DataConversionChatWindowLog.getInstance();
     }
 
     public Map<String, String> getCSVFileNameAndAbsolutePathMap() {
@@ -78,22 +85,37 @@ public class DataConversionProcessService {
 
     public void initProcessingDataConversion(SwingWorker swingWorker) {
         try {
-            int completedSubHeader = 0;
             Ini iniFile = new Ini(new FileReader(Settings.directoryOfIniForDataConvTab));
             Profile.Section dataFileSection = iniFile.get("DataFiles");
-            int totalSubHeader = dataFileSection.size();
+            int totalNumberOfDataInAllCSVFiles = getTotalCSVDataCountAndPrepareMapOfCSVFileWithCorrespondingData(dataFileSection);
+            dataConversionChatWindowLog.addLogInBothDataConvChatAndDetailWindow("Start Conversion");
             for (String curHeaderName : dataFileSection.keySet()) {
                 String csvFileName = dataFileSection.get(curHeaderName);
                 Profile.Section currentHeaderSection = iniFile.get(curHeaderName);
                 AllTableColumnNameResponseDTO tableColumnNameDTOList = getTableAndColumnNames(currentHeaderSection);
-                List<OriginalAndNewValuesDTO> dataFromCSVFile = getDataCombinationFromCSV(csvFileName);
-                processDataConversion(dataFromCSVFile, tableColumnNameDTOList);
-                completedSubHeader = completedSubHeader + 1;
-                swingWorker.publish((completedSubHeader/(totalSubHeader*1.0)));
+//                List<OriginalAndNewValuesDTO> dataFromCSVFile = getDataCombinationFromCSV(csvFileName);
+                List<OriginalAndNewValuesDTO> dataFromCSVFile = csvFileWithCorrespondingDataMap.get(csvFileName);
+                dataConversionChatWindowLog.addLogInBothDataConvChatAndDetailWindow("Begin " + curHeaderName + " Conversion");
+                processDataConversion(dataFromCSVFile, tableColumnNameDTOList, totalNumberOfDataInAllCSVFiles, swingWorker);
+                dataConversionChatWindowLog.addLogInBothDataConvChatAndDetailWindow("Complete " + curHeaderName + " Conversion");
             }
         } catch (Exception ex) {
             ex.printStackTrace();
         }
+    }
+
+    private int getTotalCSVDataCountAndPrepareMapOfCSVFileWithCorrespondingData(Profile.Section dataFileSection) {
+        int totalNumberOfDataInAllCSVFiles = 0;
+        csvFileWithCorrespondingDataMap = new HashMap<>();
+        for (String curHeaderName : dataFileSection.keySet()) {
+            String csvFileName = dataFileSection.get(curHeaderName);
+            List<OriginalAndNewValuesDTO> dataFromCSVFile = getDataCombinationFromCSV(csvFileName);
+            if (!csvFileWithCorrespondingDataMap.containsKey(csvFileName)) {
+                csvFileWithCorrespondingDataMap.put(csvFileName, dataFromCSVFile);
+            }
+            totalNumberOfDataInAllCSVFiles += dataFromCSVFile.size();
+        }
+        return totalNumberOfDataInAllCSVFiles;
     }
 
     public AllTableColumnNameResponseDTO getTableAndColumnNames(Profile.Section currentHeaderSection) {
@@ -145,8 +167,11 @@ public class DataConversionProcessService {
         return response;
     }
 
-    public void processDataConversion(List<OriginalAndNewValuesDTO> dataFromCSVFile, AllTableColumnNameResponseDTO allTableColumnNameResponseDTO) {
-        int numberOfColumnsForConversion = allTableColumnNameResponseDTO.getTableColumnNameDTOList().get(0).getColumnNames().size();
+    public void processDataConversion(List<OriginalAndNewValuesDTO> dataFromCSVFile,
+                                      AllTableColumnNameResponseDTO allTableColumnNameResponseDTO,
+                                      int totalNumberOfDataInAllCSVFiles,
+                                      SwingWorker swingWorker) {
+        int numberOfColumnsForConversion = getNumberOfColumnsForConversion(allTableColumnNameResponseDTO);
         String baseTableName = allTableColumnNameResponseDTO.getBaseTableName();
         List<String> baseTableColumns = allTableColumnNameResponseDTO.getBaseTableColumns();
         for (OriginalAndNewValuesDTO originalAndNewValues : dataFromCSVFile) {
@@ -154,12 +179,14 @@ public class DataConversionProcessService {
             List<String> newValuesOnly = originalAndNewValues.getNewValues();
             boolean isValidDataForConversion = originalValuesOnly.size() == newValuesOnly.size()
                     && originalValuesOnly.size() == numberOfColumnsForConversion;
-            boolean isBaseTableContainsOrigDataForConversion = isValidDataForConversion
+            boolean isBaseTableContainedOrigDataForConversion = isValidDataForConversion
                     && isOrigDataExistsInBaseTable(baseTableName, baseTableColumns, originalValuesOnly);
-            if (isBaseTableContainsOrigDataForConversion) {
+            if (isBaseTableContainedOrigDataForConversion) {
                 dataConversionToolRepository.processDataConversion(allTableColumnNameResponseDTO.getTableColumnNameDTOList(),
                         originalValuesOnly, newValuesOnly, selectedBusinessUnit);
             }
+            numberOfCompletedCSVDataRow = numberOfCompletedCSVDataRow + 1;
+            swingWorker.publish((numberOfCompletedCSVDataRow/(totalNumberOfDataInAllCSVFiles*1.0)));
         }
     }
 
@@ -174,5 +201,16 @@ public class DataConversionProcessService {
             ex.printStackTrace();
         }
         return dataExist;
+    }
+
+    private int getNumberOfColumnsForConversion(AllTableColumnNameResponseDTO allTableColumnNameResponseDTO) {
+        int numberOfColumnsForConversion = 0;
+        if (!allTableColumnNameResponseDTO.getTableColumnNameDTOList().isEmpty()) {
+            List<String> columnsName = allTableColumnNameResponseDTO.getTableColumnNameDTOList().get(0).getColumnNames();
+            if (columnsName != null) {
+                numberOfColumnsForConversion = columnsName.size();
+            }
+        }
+        return numberOfColumnsForConversion;
     }
 }

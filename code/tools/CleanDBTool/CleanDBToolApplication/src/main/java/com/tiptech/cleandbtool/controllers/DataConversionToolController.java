@@ -215,8 +215,7 @@ public class DataConversionToolController implements CommonTaskIF {
         startProcessButton.disableProperty().bind(isStartProcessButtonDisabled());
         fileChooser.setDisable(false);
 //        mainMenuBar.setDisable(false);
-        String text = "Process Finished!";
-        LogDetailForDataConversion.appendLog(text);
+        dataConversionChatWindowLog.addLogInBothDataConvChatAndDetailWindow("Complete Conversion");
         LogDetailForDataConversion.appendLineBreak();
         //For making sure all the log is written in the detailed log screen.
         try {

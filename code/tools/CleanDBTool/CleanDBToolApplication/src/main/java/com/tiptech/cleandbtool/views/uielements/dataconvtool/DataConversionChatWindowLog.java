@@ -3,6 +3,7 @@ package com.tiptech.cleandbtool.views.uielements.dataconvtool;
 import com.tiptech.cleandbtool.controllers.LogDetailForDataConversion;
 import com.tiptech.cleandbtool.entities.Settings;
 import com.tiptech.cleandbtool.utils.Utils;
+import javafx.application.Platform;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.layout.HBox;
@@ -44,6 +45,6 @@ public class DataConversionChatWindowLog extends ListView<HBox> {
         Label logLabel = new Label(log);
         logLabel.setWrapText(true);
         hBox.getChildren().addAll(timestampLabel, logLabel);
-        dataConversionChatWindowLog.getItems().add(hBox);
+        Platform.runLater(() -> dataConversionChatWindowLog.getItems().add(hBox));
     }
 }

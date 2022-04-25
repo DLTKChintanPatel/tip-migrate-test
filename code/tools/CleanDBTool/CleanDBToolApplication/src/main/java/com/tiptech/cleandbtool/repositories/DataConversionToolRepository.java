@@ -5,8 +5,10 @@ import com.tiptech.cleandbtool.dto.ConnectionSettings;
 import com.tiptech.cleandbtool.dto.TableColumnNameDTO;
 import com.tiptech.cleandbtool.entities.Settings;
 import com.tiptech.cleandbtool.utils.Log;
+import com.tiptech.cleandbtool.views.uielements.dataconvtool.DataConversionChatWindowLog;
 import javafx.scene.control.Tab;
 
+import javax.xml.crypto.Data;
 import java.io.StringReader;
 import java.sql.Connection;
 import java.sql.ResultSet;
@@ -14,15 +16,18 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.StringJoiner;
 
 public class DataConversionToolRepository {
 
     private DatabaseConnectionRepository databaseConnection;
     private ConnectionSettings connectionSettings;
+    private DataConversionChatWindowLog dataConversionChatWindowLog;
 
     public DataConversionToolRepository() {
         databaseConnection = new DatabaseConnectionRepository();
         this.connectionSettings = databaseConnection.generateConnection();
+        dataConversionChatWindowLog = DataConversionChatWindowLog.getInstance();
     }
 
     public List<String> getBusinessUnitList() throws Exception {
@@ -115,8 +120,10 @@ public class DataConversionToolRepository {
                  String tableName = tableColumnNameDTO.getTableName();
                  List<String> columnNames = tableColumnNameDTO.getColumnNames();
                  logString = getLogString(tableName, columnNames, originalValues, newValues);
+                 dataConversionChatWindowLog.addLogInBothDataConvChatAndDetailWindow(logString);
                  executeUpdateWithNewValues(statement, tableName, columnNames,
-                         originalValues, newValues, businessUnit, logString);
+                         originalValues, newValues, businessUnit);
+                 dataConversionChatWindowLog.addLogInBothDataConvChatAndDetailWindow(logString + " Completed");
              }
              connection.commit();
              connection.close();
@@ -131,14 +138,13 @@ public class DataConversionToolRepository {
                     sqlException.printStackTrace();
                 }
             }
-            LogDetailForDataConversion.appendLog(logString + " Failed");
+            dataConversionChatWindowLog.addLogInBothDataConvChatAndDetailWindow(logString + " Failed");
         }
     }
 
     private void executeUpdateWithNewValues(Statement statement, String tableName, List<String> columnNames,
                                            List<String> conditionValues, List<String> newValues,
-                                            String businessUnit, String logString) throws SQLException {
-        LogDetailForDataConversion.appendLog(logString);
+                                            String businessUnit) throws SQLException {
         String updateQuery = "update :tableName \n" +
                 getSetSqlString(columnNames, newValues) +
                 " where BUSINESS_UNIT = :businessUnit" +
@@ -148,36 +154,14 @@ public class DataConversionToolRepository {
         updateQuery = updateQuery.replaceAll(":businessUnit", "\'" + businessUnit + "\'");
         LogDetailForDataConversion.appendSqlLog(updateQuery);
         statement.executeUpdate(updateQuery);
-        LogDetailForDataConversion.appendLog("COMPLETED");
     }
 
     private String getLogString(String tableName, List<String> columnNames, List<String> originalValues, List<String> newValues) {
         StringBuilder sb = new StringBuilder();
         sb.append("Processing Table: " + tableName);
-        sb.append(" and Columns: ");
-        for (int i = 0; i < columnNames.size(); i++) {
-            if (i == columnNames.size() - 1) {
-                sb.append(String.format("%s ", columnNames.get(i)));
-            } else {
-                sb.append(String.format("%s, ", columnNames.get(i)));
-            }
-        }
-        sb.append("where original values are: ");
-        for (int i = 0; i < originalValues.size(); i++) {
-            if (i == originalValues.size() - 1) {
-                sb.append(String.format("%s ", originalValues.get(i)));
-            } else {
-                sb.append(String.format("%s, ", originalValues.get(i)));
-            }
-        }
-        sb.append("and new values are: ");
-        for (int i = 0; i < newValues.size(); i++) {
-            if (i == newValues.size() - 1) {
-                sb.append(String.format("%s ", newValues.get(i)));
-            } else {
-                sb.append(String.format("%s, ", newValues.get(i)));
-            }
-        }
+        sb.append(" and Columns: ").append(String.join(", ", columnNames));
+        sb.append(" where original values are: ").append(String.join(", ", originalValues));
+        sb.append(" and new values are: ").append(String.join(", ", newValues));
         return sb.toString();
     }
 }
