@@ -241,7 +241,7 @@ public class ConnectToDatabaseController{
         String saveConnectionMessage = connectToDatabaseService.saveConnection(connectionSettings);
         if ("Connection saved successfully.".equals(saveConnectionMessage)) {
             this.currentConnectionSettings = connectionSettings;
-            this.dbMenu.setText("Database - " + this.currentConnectionSettings.getDatabaseName());
+            this.dbMenu.setGraphic(new Label("Database - " + this.currentConnectionSettings.getDatabaseName()));
             Stage stage = (Stage) saveButton.getScene().getWindow();
             stage.close();
         }

@@ -2,6 +2,7 @@ package com.tiptech.cleandbtool.views.uielements;
 
 import com.tiptech.cleandbtool.dto.ConnectionSettings;
 import com.tiptech.cleandbtool.services.ConnectToDatabaseService;
+import javafx.scene.control.Label;
 import javafx.scene.control.Menu;
 import javafx.scene.control.MenuItem;
 
@@ -11,7 +12,7 @@ public class DbMenu extends Menu {
     public DbMenu() {
         this.setMnemonicParsing(false);
         ConnectToDatabaseService connectToDatabaseService = new ConnectToDatabaseService();
-        this.setText(getDatabaseMenuName(connectToDatabaseService));
+        this.setGraphic(new Label(getDatabaseMenuName(connectToDatabaseService)));
         editConnectionMenuItem = new MenuItem();
         editConnectionMenuItem.setMnemonicParsing(false);
         editConnectionMenuItem.setText("Edit Connection");
