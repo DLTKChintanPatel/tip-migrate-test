@@ -14,12 +14,12 @@ import java.util.stream.Collectors;
 
 public class DirectoryTextBox extends TextField {
     public DirectoryTextBox(double scaleValue, String tabName) {
-        this.setAlignment(Pos.CENTER);
+        this.setAlignment(Pos.CENTER_LEFT);
         this.setEditable(false);
         this.setText(getPlaceHolderText(tabName));
-        this.setPrefSize(655.0*scaleValue, 40.0*scaleValue);
+        this.setPrefSize(650.0*scaleValue, 40.0*scaleValue);
         AnchorPane.setTopAnchor(this, 12.0*scaleValue);
-        AnchorPane.setRightAnchor(this, 50.0*scaleValue);
+        AnchorPane.setRightAnchor(this, 55.0*scaleValue);
         AnchorPane.setLeftAnchor(this, 195.0*scaleValue);
         this.setOnDragOver(event -> {
            boolean isValidFiles = tabName.equals(Enums.TAB_NAME.PART_NUMBER_CLEANUP.getValue())

@@ -18,7 +18,7 @@ public class InfoIconButton extends Button {
         this.setPrefSize(20.0*scaleValue, 40.0*scaleValue);
         this.setOnAction(event -> showInfoModal(tabName));
         AnchorPane.setTopAnchor(this, 12.0*scaleValue);
-        AnchorPane.setLeftAnchor(this, 860.0*scaleValue);
+        AnchorPane.setLeftAnchor(this, 850.0*scaleValue);
     }
 
     public void showInfoModal(String tabName) {
