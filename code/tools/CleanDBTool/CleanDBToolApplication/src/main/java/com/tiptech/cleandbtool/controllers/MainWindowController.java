@@ -32,7 +32,7 @@ import static java.util.Objects.isNull;
 
 public class MainWindowController{
 
-    MenuBar mainMenuBar;
+    public static MenuBar mainMenuBar;
     MenuBar aboutMenuBar;
     Menu dbMenu;
     Menu aboutMenu;

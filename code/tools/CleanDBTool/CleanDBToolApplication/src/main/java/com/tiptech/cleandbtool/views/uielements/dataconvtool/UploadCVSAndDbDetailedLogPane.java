@@ -25,6 +25,7 @@ public class UploadCVSAndDbDetailedLogPane extends Pane {
     BUComboBox buComboBox;
     ListView<HBox> uploadedCSVFilesListView;
     DataConversionChatWindowLog dataConversionChatWindowLog;
+    UploadCVSButton uploadCVSButton;
     double scaleValue;
 
     public UploadCVSAndDbDetailedLogPane(double scaleValue) {
@@ -55,7 +56,7 @@ public class UploadCVSAndDbDetailedLogPane extends Pane {
             }
         });
         uploadedCSVFilesListView.setOnDragDropped(event -> droppedCSVFiles(event));
-        UploadCVSButton uploadCVSButton = new UploadCVSButton(scaleValue);
+        uploadCVSButton = new UploadCVSButton(scaleValue);
         uploadCVSButton.setOnAction(event -> chooseCSVFilesFromDirectory());
 
         dataConversionChatWindowLog = DataConversionChatWindowLog.getInstance();
@@ -162,5 +163,9 @@ public class UploadCVSAndDbDetailedLogPane extends Pane {
 
     public DataConversionChatWindowLog getDataConversionChatWindowLog() {
         return dataConversionChatWindowLog;
+    }
+
+    public UploadCVSButton getUploadCVSButton() {
+        return uploadCVSButton;
     }
 }

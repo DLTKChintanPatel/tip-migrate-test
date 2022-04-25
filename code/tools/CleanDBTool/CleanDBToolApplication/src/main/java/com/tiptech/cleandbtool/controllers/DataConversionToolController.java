@@ -19,6 +19,7 @@ import com.tiptech.cleandbtool.views.uielements.dataconvtool.DataConversionChatW
 import com.tiptech.cleandbtool.views.uielements.dataconvtool.DataConversionProgressBar;
 import com.tiptech.cleandbtool.views.uielements.dataconvtool.ProcessPaneForDataConvTool;
 import com.tiptech.cleandbtool.views.uielements.dataconvtool.UploadCVSAndDbDetailedLogPane;
+import com.tiptech.cleandbtool.views.uielements.dataconvtool.UploadCVSButton;
 import javafx.application.Platform;
 import javafx.beans.binding.Bindings;
 import javafx.beans.binding.BooleanBinding;
@@ -59,6 +60,7 @@ public class DataConversionToolController implements CommonTaskIF {
     DataConversionChatWindowLog dataConversionChatWindowLog;
     ConnectToDatabaseService connectToDatabaseService;
     ConnectionSettings currentConnectionSettings;
+    UploadCVSButton uploadCVSButton;
 
     final double scaleValue = Settings.SCALE_VALUE;
     String selectedBusinessUnit;
@@ -116,6 +118,7 @@ public class DataConversionToolController implements CommonTaskIF {
         buComboBox = uploadCSVAndDbDetailedLogPane.getBuComboBox();
         uploadedCSVFilesListView = uploadCSVAndDbDetailedLogPane.getUploadedCSVFilesListView();
         dataConversionChatWindowLog = uploadCSVAndDbDetailedLogPane.getDataConversionChatWindowLog();
+        uploadCVSButton = uploadCSVAndDbDetailedLogPane.getUploadCVSButton();
     }
 
     public void initializeChildNodesOfProcessPane(ProcessPaneForDataConvTool processPaneForDataConvTool) {
@@ -198,8 +201,8 @@ public class DataConversionToolController implements CommonTaskIF {
         startProcessButton.setDisable(true);
         detailedLogButton.setDisable(false);
         fileChooser.setDisable(true);
-//        mainMenuBar.setDisable(true);
-        System.out.println(Settings.directoryOfIniForDataConvTab);
+        MainWindowController.mainMenuBar.setDisable(true);
+        uploadCVSButton.setDisable(true);
         selectedBusinessUnit = (String) buComboBox.getValue();
         dataConversionProgressBar.setProgress(0);
         DataConversionProcessService dataConversionProcessService = new DataConversionProcessService(selectedBusinessUnit, dataConversionProgressBar, this);
@@ -214,7 +217,8 @@ public class DataConversionToolController implements CommonTaskIF {
     public void processFinished() {
         startProcessButton.disableProperty().bind(isStartProcessButtonDisabled());
         fileChooser.setDisable(false);
-//        mainMenuBar.setDisable(false);
+        MainWindowController.mainMenuBar.setDisable(false);
+        uploadCVSButton.setDisable(false);
         dataConversionChatWindowLog.addLogInBothDataConvChatAndDetailWindow("Complete Conversion");
         LogDetailForDataConversion.appendLineBreak();
         //For making sure all the log is written in the detailed log screen.

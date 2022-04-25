@@ -47,7 +47,6 @@ import java.util.List;
 import static java.util.Objects.isNull;
 
 public class PartNumberCleanupController implements CommonTaskIF {
-    MenuBar mainMenuBar;
     MenuBar aboutMenuBar;
     Menu dbMenu;
     Menu aboutMenu;
@@ -143,7 +142,7 @@ public class PartNumberCleanupController implements CommonTaskIF {
         detailedLogButton.setDisable(false);
         startProcessButton.setDisable(true);
         fileChooser.setDisable(true);
-//        mainMenuBar.setDisable(true);
+        MainWindowController.mainMenuBar.setDisable(true);
         if (progressStackPane.getChildren().size() > 0) {
             progressStackPane.getChildren().clear();
         }
@@ -215,7 +214,7 @@ public class PartNumberCleanupController implements CommonTaskIF {
     public void processFinished() {
         startProcessButton.setDisable(false);
         fileChooser.setDisable(false);
-//        mainMenuBar.setDisable(false);
+        MainWindowController.mainMenuBar.setDisable(false);
         String text = "Process Finished!";
         Platform.runLater(() -> currentAction.setText(text));
         LogDetailForPartNumberCleanup.appendLog(text);
