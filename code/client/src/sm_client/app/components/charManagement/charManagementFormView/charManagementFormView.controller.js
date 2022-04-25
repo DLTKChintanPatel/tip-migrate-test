@@ -1,4 +1,4 @@
-// LINT_TAG 7DE82067F1F3E21194280F6C4FD65E704DB86657121A62F87159BD5A764B2CEB
+// LINT_TAG D1038DC45207FE5E1E339EA4C80E31DA39A69FCAD3AB32B22F5D5C3A672BA9C4
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -1347,7 +1347,7 @@ class CharManagementFormViewController extends CharManagementController {
                             .then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     partNumberList.splice(index, 1);
-                                    this.updateHeaderInfo();
+                                    this.updateHeaderInfo(partToDelete);
                                 }
                             });
                     } else {
@@ -1355,7 +1355,7 @@ class CharManagementFormViewController extends CharManagementController {
                             .then(res => {
                                 if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     partNumberList.splice(index, 1);
-                                    this.updateHeaderInfo();
+                                    this.updateHeaderInfo(partToDelete);
                                 }
                             });
                     }
@@ -4147,7 +4147,7 @@ class CharManagementFormViewController extends CharManagementController {
         }
         return true;
     }
-    updateHeaderInfo() {
+    updateHeaderInfo(partToDelete) {
         this.removeIfPreviousHeaderExist("partNumber", true, partToDelete.gCharMngmntPartNumRelPk, true);
         this.removeIfPreviousHeaderExist("partRevision", true, partToDelete.gCharMngmntPartNumRelPk, true);
         this.removePartNumberFromDeselectListOfBubbles(partToDelete, this, this.partNumberHeaderInfo.partNumberList);
