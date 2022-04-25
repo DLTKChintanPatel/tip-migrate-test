@@ -30,9 +30,12 @@ public class DataConversionProcessService {
     DataConversionToolRepository dataConversionToolRepository;
     DataConversionProgressBar dataConversionProgressBar;
 
-    public DataConversionProcessService(String businessUnit, DataConversionProgressBar dataConversionProgressBar) {
+    public DataConversionProcessService(String businessUnit,
+                                        DataConversionProgressBar dataConversionProgressBar,
+                                        DataConversionToolController dataConversionToolController) {
         selectedBusinessUnit = businessUnit;
         this.dataConversionProgressBar = dataConversionProgressBar;
+        this.dataConversionToolController = dataConversionToolController;
         uploadedCSVFilesMap = getCSVFileNameAndAbsolutePathMap();
         dataConversionToolRepository = new DataConversionToolRepository();
     }
@@ -63,13 +66,12 @@ public class DataConversionProcessService {
             @Override
             protected void process(List chunks) {
                 double i = (double) chunks.get(chunks.size() - 1);
-                System.out.println(i);
                 Platform.runLater(() -> dataConversionProgressBar.setProgress(i));
             }
 
             @Override
             protected void done() {
-//                dataConversionToolController.processFinished();
+                dataConversionToolController.processFinished();
             }
         }).execute();
     }

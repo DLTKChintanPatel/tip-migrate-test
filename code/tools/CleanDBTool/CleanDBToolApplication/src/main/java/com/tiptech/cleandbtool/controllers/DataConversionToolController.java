@@ -25,7 +25,6 @@ import javafx.beans.binding.BooleanBinding;
 import javafx.concurrent.Task;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
-import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
@@ -195,6 +194,7 @@ public class DataConversionToolController implements CommonTaskIF {
     }
 
     public void startProcessingForConversion() {
+        startProcessButton.disableProperty().unbind();
         startProcessButton.setDisable(true);
         detailedLogButton.setDisable(false);
         fileChooser.setDisable(true);
@@ -202,7 +202,7 @@ public class DataConversionToolController implements CommonTaskIF {
         System.out.println(Settings.directoryOfIniForDataConvTab);
         selectedBusinessUnit = (String) buComboBox.getValue();
         dataConversionProgressBar.setProgress(0);
-        DataConversionProcessService dataConversionProcessService = new DataConversionProcessService(selectedBusinessUnit, dataConversionProgressBar);
+        DataConversionProcessService dataConversionProcessService = new DataConversionProcessService(selectedBusinessUnit, dataConversionProgressBar, this);
         dataConversionProcessService.startProcess();
         startLogThread();
     }
@@ -212,6 +212,9 @@ public class DataConversionToolController implements CommonTaskIF {
     }
 
     public void processFinished() {
+        startProcessButton.disableProperty().bind(isStartProcessButtonDisabled());
+        fileChooser.setDisable(false);
+//        mainMenuBar.setDisable(false);
         String text = "Process Finished!";
         LogDetailForDataConversion.appendLog(text);
         LogDetailForDataConversion.appendLineBreak();
