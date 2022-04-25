@@ -1,4 +1,4 @@
-// LINT_TAG 62D58CAC2F2BC243F50DF39E30C98C60A6464AD68071299C29652F072BB43177
+// LINT_TAG E2D0FBFDE92566D66BF7FEB0BA12254F039BDBE091539A6BE32A7E3AC1BD41E9
 'use strict';
 import $log from 'hlog';
 import ApprRejectController from '../apprReject.controller';
@@ -30,12 +30,12 @@ class ApprRejectQueryController extends ApprRejectController {
         $log.info( 'queryData' );
         let params = {
             "apprRejectQuery": {
-                "apprRejectDesc": this.domain.queryData.apprRejectDesc,
-                "appliesToCa":    this.domain.queryData.appliesToCa == true ? "T" : this.domain.queryData.appliesToCa == false ? "F" : null,
-                "appliesToCh":    this.domain.queryData.appliesToCh == true ? "T" : this.domain.queryData.appliesToCh == false ? "F" : null,
-                "appliesToDm":    this.domain.queryData.appliesToDm == true ? "T" : this.domain.queryData.appliesToDm == false ? "F" : null,
-                "appliesToNc":    this.domain.queryData.appliesToNc == true ? "T" : this.domain.queryData.appliesToNc == false ? "F" : null
                 "apprRejectReason": this.domain.queryData.apprRejectReason,
+                "apprRejectDesc":   this.domain.queryData.apprRejectDesc,
+                "appliesToCa":      this.domain.queryData.appliesToCa == true ? "T" : this.domain.queryData.appliesToCa == false ? "F" : null,
+                "appliesToCh":      this.domain.queryData.appliesToCh == true ? "T" : this.domain.queryData.appliesToCh == false ? "F" : null,
+                "appliesToDm":      this.domain.queryData.appliesToDm == true ? "T" : this.domain.queryData.appliesToDm == false ? "F" : null,
+                "appliesToNc":      this.domain.queryData.appliesToNc == true ? "T" : this.domain.queryData.appliesToNc == false ? "F" : null
             },
             "rStatus":      this.domain.active == true ? "A" : "I",
             "businessUnit": this.userData.businessUnit,
