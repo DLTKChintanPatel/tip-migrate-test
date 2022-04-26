@@ -1,4 +1,4 @@
-// LINT_TAG 9E1934F814AC2750819292294C6F6C58463EFC82A89F4A963AD7CBB7060C7ADD
+// LINT_TAG E96E96FE49E4C88378305D86B7175DC994E38D7896BFAB477DE5B4CCAC3AE5F5
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -209,6 +209,14 @@ class LoginIdController extends ComponentController {
             this.setRecord(this.domain.currentLoginIdGridResults[this.domain.currentRecordIndex]);
             this.loadLoginIdDetails();
         }
+    }
+
+    allowPrev() {
+        return (this.domain.currentLoginIdGridResults && this.domain.isEditMode === false && this.domain.isCreatingNew === false && this.domain.currentRecordIndex > 0) ? true : false;
+    }
+
+    allowNext() {
+        return (this.domain.currentLoginIdGridResults && this.domain.isEditMode === false && this.domain.isCreatingNew === false && this.domain.currentRecordIndex < (this.domain.currentLoginIdGridResults.length - 1)) ? true : false;
     }
 
     createNewLoginId() {
