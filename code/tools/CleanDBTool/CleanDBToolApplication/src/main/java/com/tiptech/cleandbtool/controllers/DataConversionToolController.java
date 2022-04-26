@@ -255,18 +255,6 @@ public class DataConversionToolController implements CommonTaskIF {
         new Thread(logTask).start();
     }
 
-    public void updateBeforeProcess(String partNumber, String businessUnit, String module) {
-        String text = "Data conversion Processing Part Number: " + partNumber + " and Business Unit: "+ businessUnit + " for Module: " + module;
-        LogDetailForDataConversion.appendLog(text);
-    }
-
-    public void updateAfterProcess(boolean isCompleted, String moduleName, String elapsedTime) {
-        String text = "Data conversion Process for Module: " + moduleName;
-        text += isCompleted ? "... Completed." : "... Failed";
-        text += "\n  " + elapsedTime;
-        LogDetailForDataConversion.appendLog(text);
-    }
-
     private BooleanBinding isStartProcessButtonDisabled() {
         return buComboBox.getSelectionModel().selectedItemProperty().isNull()
                 .or(directoryTxtBox.textProperty().isEqualTo(Enums.PLACE_HOLDER_TEXT.DATA_CONV_DIRECTORY_PLACE_HOLDER_TEXT.getValue()))
