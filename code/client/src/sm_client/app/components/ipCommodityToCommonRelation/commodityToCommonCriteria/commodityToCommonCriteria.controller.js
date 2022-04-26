@@ -1,4 +1,4 @@
-// LINT_TAG C0BCD02AEDB9B412A74A70194210A879A8853BAE3F02A606F866D647051E7678
+// LINT_TAG 89A6F6302CF3FEA52ACC434CB1F466429A7478594395299E17F394B54EBEF5F5
 'use strict';
 import $log from 'hlog';
 import IpCommodityToCommonRelationController from '../ipCommodityToCommonRelation.controller';
@@ -171,8 +171,6 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
                         } else {
                             container.append(`${""} `);
                         }
-                        let one = options.component.getKeyByRowIndex(options.rowIndex);
-                        let two = self.currentCriteriaRecord;
                         if (!self.screenIsViewOnly && options.data.businessUnit == self.userData.businessUnit) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openCommonCriteriaForm(true, ${options.rowIndex})"></i>`)(self.$scope));
                         }
@@ -539,6 +537,7 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
                 } else {
                     this.gridKey.critCode = data[0].critCode;
                     this.gridKey.description = data[0].critDesc;
+                    this.relationDataEdited = true;
                 }
             } else {
                 this.insertMutipleRecords( data );
