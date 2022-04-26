@@ -1,4 +1,4 @@
-// LINT_TAG D8B28C4BBF9FD0AD0316F4DEEE8B6784D91FFE416E40A5A6DD8A52A4544C6C98
+// LINT_TAG D5290E9AD224A46E4F867837218AC9B87E6ECBFD63357CCAEFF8A4D3B98138E9
 package com.tiptech.tipqadatamodel.dao;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -30,13 +30,14 @@ import static java.util.Objects.isNull;
 @Transactional
 public class CharManagementDAO extends BaseDAO {
 
-    public void saveOrUpdateCharManagement(GCharManagement charManagement, boolean newRecord, List<GCharMngmntBubbles> bubblesToSave, List<GCharMngmntPartNumRel> partNumbersToSave, Boolean savePartNumberRelList) throws Exception {
+    public String saveOrUpdateCharManagement(GCharManagement charManagement, boolean newRecord, List<GCharMngmntBubbles> bubblesToSave, List<GCharMngmntPartNumRel> partNumbersToSave, Boolean savePartNumberRelList) throws Exception {
         Session session = sessionFactory.getCurrentSession();
-        saveOrUpdateCharManagement(session, charManagement, newRecord, bubblesToSave,partNumbersToSave,savePartNumberRelList);
+        return saveOrUpdateCharManagement(session, charManagement, newRecord, bubblesToSave,partNumbersToSave,savePartNumberRelList);
     }
 
-    public void saveOrUpdateCharManagement(Session session, GCharManagement charManagement, boolean newRecord, List<GCharMngmntBubbles> bubblesToSave,
+    public String saveOrUpdateCharManagement(Session session, GCharManagement charManagement, boolean newRecord, List<GCharMngmntBubbles> bubblesToSave,
                                            List<GCharMngmntPartNumRel> partNumbersToSave, Boolean savePartNumberRelList) throws Exception {
+        String message = null;
         GCharManagementHist charManagementHist = new GCharManagementHist();
         session.saveOrUpdate(charManagement);
         copyProperties(charManagement, charManagementHist);
@@ -50,19 +51,36 @@ public class CharManagementDAO extends BaseDAO {
                 if (partNumberRel.getgCharMngmntPartNumRelPk() > 0) {
                     partNumExistMap.put(partNumberRel.getgCharMngmntPartNumRelPk(), partNumberRel);
                 } else {
+                    GCharMngmntPartNumRel previouslyDeletedRecord = existingPartNumRel.stream()
+                            .filter(element -> element.getgCharManagementPk() == partNumberRel.getgCharManagementPk()
+                                    && element.getBusinessUnit().equals(partNumberRel.getBusinessUnit())
+                                    && element.getPartNumber().equals(partNumberRel.getPartNumber())
+                                    && element.getPartRevision().equals(partNumberRel.getPartRevision())
+                                    && "I".equals(element.getrStatus()))
+                            .findFirst()
+                            .orElse(null);
                     long currentPk = partNumberRel.getgCharMngmntPartNumRelPk();
-                    partNumberRel.setgCharMngmntPartNumRelPk(0);
-                    session.saveOrUpdate(partNumberRel);
-                    partNumberRelPkMap.put(currentPk, partNumberRel.getgCharMngmntPartNumRelPk());
+                    if (!isNull(previouslyDeletedRecord)) {
+                        message = "PREVIOUS_PART_NUM_ASSOCIATION_WILL_BE_USED";
+                        partNumberRel.setgCharMngmntPartNumRelPk(previouslyDeletedRecord.getgCharMngmntPartNumRelPk());
+                        partNumExistMap.put(previouslyDeletedRecord.getgCharMngmntPartNumRelPk(), partNumberRel);
+                    } else {
+                        partNumberRel.setgCharMngmntPartNumRelPk(0);
+                        partNumberRel.setrStatus("A");
+                        session.saveOrUpdate(partNumberRel);
+                        partNumberRelPkMap.put(currentPk, partNumberRel.getgCharMngmntPartNumRelPk());
+                    }
                 }
             }
             if (!isNull(existingPartNumRel) && !existingPartNumRel.isEmpty()) {
                 for (GCharMngmntPartNumRel  partNumberRel : existingPartNumRel) {
                     if (partNumExistMap.containsKey(partNumberRel.getgCharMngmntPartNumRelPk())) {
                         session.detach(partNumberRel);
+                        partNumExistMap.get(partNumberRel.getgCharMngmntPartNumRelPk()).setrStatus("A");
                         session.saveOrUpdate(partNumExistMap.get(partNumberRel.getgCharMngmntPartNumRelPk()));
                     } else {
-                        session.delete(partNumberRel);
+                        partNumberRel.setrStatus("I");
+                        session.saveOrUpdate(partNumberRel);
                     }
                 }
             }
@@ -91,6 +109,7 @@ public class CharManagementDAO extends BaseDAO {
                 saveOrUpdateBubble(session, bubble);
             }
         }
+        return message;
      }
 
      public void saveOrUpdateBubble(Session session, GCharMngmntBubbles bubble) {
@@ -176,13 +195,16 @@ public class CharManagementDAO extends BaseDAO {
         sql.append("g.Y_AXIS_SEGMENT_END, ");
         sql.append("g.INSPECTION_TYPE, ");
         sql.append("g.UOM_TYPE, ");
-        sql.append("g.SENSITIVITY_LEVEL ");
+        sql.append("g.SENSITIVITY_LEVEL, ");
+        sql.append("gpr.G_CHAR_MNGMNT_PART_NUM_REL_PK, ");
+        sql.append("gpr.R_STATUS as gprRstatus\n");
         if(checkCriteria) {
             sql.append(",gcb.CRIT_RECORD_LIST ");
         }
         sql.append("FROM G_CHAR_MANAGEMENT g\n");
         sql.append("LEFT JOIN G_CHAR_MNGMNT_PART_NUM_REL gpr\n");
         sql.append("ON g.G_CHAR_MANAGEMENT_PK = gpr.G_CHAR_MANAGEMENT_PK\n");
+        sql.append("AND gpr.R_STATUS = :rStatus\n");
         if (checkCriteria) {
             sql.append("LEFT JOIN G_CHAR_MNGMNT_BUBBLES gcb\n");
             sql.append("ON g.G_CHAR_MANAGEMENT_PK = gcb.G_CHAR_MANAGEMENT_PK\n");
@@ -346,7 +368,11 @@ public class CharManagementDAO extends BaseDAO {
         }
 
         sql.append("AND g.BUSINESS_UNIT = :businessUnit\n");
-        sql.append("AND g.R_STATUS = :rStatus\n");
+        if ("A".equals(request.getrStatus())) {
+            sql.append("AND g.R_STATUS = :rStatus\n");
+        } else {
+            sql.append("AND (g.R_STATUS = :rStatus OR gpr.R_STATUS =:rStatus)\n");
+        }
         if (limit > 0 && ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
             sql.append("AND ROWNUM < :maxRecordCount \n ");
         }

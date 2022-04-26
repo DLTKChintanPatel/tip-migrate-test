@@ -1,7 +1,8 @@
-// LINT_TAG 68794FBC18857C6D25EB0E74EE1268EA27AB5A0650741ACFE2333787CE5AE8F8
+// LINT_TAG 557342284E55BE554159ED80983E549419A989000CACE8BA80CBB61E6D68E781
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.GCharManagement;
+import com.tiptech.tipqadatamodel.domain.GCharMngmntPartNumRel;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
@@ -12,6 +13,7 @@ public class GCharMangMentQueryDTO extends GCharManagement {
     String partNumber;
     String partRevision;
     String critRecordList;
+    GCharMngmntPartNumRel gCharMngmntPartNumRel;
 
     public GCharMangMentQueryDTO(Object[] element, boolean hasCriteria) throws Exception {
         int idx = 0;
@@ -70,6 +72,12 @@ public class GCharMangMentQueryDTO extends GCharManagement {
         setInspectionType(StringHelper.getStringValueFromQueryResult(element[idx++]));
         setUomType(StringHelper.getStringValueFromQueryResult(element[idx++]));
         setSensitivityLevel(StringHelper.getStringValueFromQueryResult(element[idx++]));
+        setgCharMngmntPartNumRel(new GCharMngmntPartNumRel(TipUtils.convertObjectToPrimitiveLong(element[idx++]),
+                getgCharManagementPk(),
+                getPartNumber(),
+                getPartRevision(),
+                getBusinessUnit(),
+                StringHelper.getStringValueFromQueryResult(element[idx++])));
         if (hasCriteria) {
             if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
                 setCritRecordList(StringHelper.clobToString((Clob) element[idx]));
@@ -102,5 +110,13 @@ public class GCharMangMentQueryDTO extends GCharManagement {
 
     public void setCritRecordList(String critRecordList) {
         this.critRecordList = critRecordList;
+    }
+
+    public GCharMngmntPartNumRel getgCharMngmntPartNumRel() {
+        return gCharMngmntPartNumRel;
+    }
+
+    public void setgCharMngmntPartNumRel(GCharMngmntPartNumRel gCharMngmntPartNumRel) {
+        this.gCharMngmntPartNumRel = gCharMngmntPartNumRel;
     }
 }
