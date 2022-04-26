@@ -139,8 +139,7 @@ public class PartNumberCleanupController implements CommonTaskIF {
         ringProgressIndicator.setMinSize(300, 300);
         ringProgressIndicator.setTotal(totalPartNumber);
         progressStackPane.getChildren().add(ringProgressIndicator);
-//        ProcessService processService = new ProcessService(ringProgressIndicator, this);
-        ProcessService processService = new ProcessService(ringProgressIndicator, this);
+        PartNumberCleanupProcessService processService = new PartNumberCleanupProcessService(ringProgressIndicator, this);
         processService.startProcess();
         startLogThread();
     }
