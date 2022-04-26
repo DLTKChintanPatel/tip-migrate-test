@@ -17,8 +17,8 @@ import com.tiptech.cleandbtool.views.uielements.dataconvtool.BUComboBox;
 import com.tiptech.cleandbtool.views.uielements.dataconvtool.DataConversionChatWindowLog;
 import com.tiptech.cleandbtool.views.uielements.dataconvtool.DataConversionProgressBar;
 import com.tiptech.cleandbtool.views.uielements.dataconvtool.ProcessPaneForDataConvTool;
-import com.tiptech.cleandbtool.views.uielements.dataconvtool.UploadCVSAndDbDetailedLogPane;
-import com.tiptech.cleandbtool.views.uielements.dataconvtool.UploadCVSButton;
+import com.tiptech.cleandbtool.views.uielements.dataconvtool.UploadCSVAndDbDetailedLogPane;
+import com.tiptech.cleandbtool.views.uielements.dataconvtool.UploadCSVButton;
 import javafx.application.Platform;
 import javafx.beans.binding.Bindings;
 import javafx.beans.binding.BooleanBinding;
@@ -58,7 +58,7 @@ public class DataConversionToolController implements CommonTaskIF {
     DataConversionChatWindowLog dataConversionChatWindowLog;
     ConnectToDatabaseService connectToDatabaseService;
     ConnectionSettings currentConnectionSettings;
-    UploadCVSButton uploadCVSButton;
+    UploadCSVButton uploadCSVButton;
 
     final double scaleValue = Settings.SCALE_VALUE;
     String selectedBusinessUnit;
@@ -102,7 +102,7 @@ public class DataConversionToolController implements CommonTaskIF {
         fileChooser.setOnAction(event -> chooseTipDirectory());
         directoryTxtBox.setOnDragDropped(this::droppedIniFile);
 
-        UploadCVSAndDbDetailedLogPane uploadCSVAndDbDetailedLogPane = new UploadCVSAndDbDetailedLogPane(scaleValue);
+        UploadCSVAndDbDetailedLogPane uploadCSVAndDbDetailedLogPane = new UploadCSVAndDbDetailedLogPane(scaleValue);
         ProcessPaneForDataConvTool processPaneForDataConvTool = new ProcessPaneForDataConvTool(scaleValue);
         initializeChildNodesOfUploadCSVAndDbLogPane(uploadCSVAndDbDetailedLogPane);
         initializeChildNodesOfProcessPane(processPaneForDataConvTool);
@@ -112,11 +112,11 @@ public class DataConversionToolController implements CommonTaskIF {
         return convAnchorPane;
     }
 
-    public void initializeChildNodesOfUploadCSVAndDbLogPane(UploadCVSAndDbDetailedLogPane uploadCSVAndDbDetailedLogPane) {
+    public void initializeChildNodesOfUploadCSVAndDbLogPane(UploadCSVAndDbDetailedLogPane uploadCSVAndDbDetailedLogPane) {
         buComboBox = uploadCSVAndDbDetailedLogPane.getBuComboBox();
         uploadedCSVFilesListView = uploadCSVAndDbDetailedLogPane.getUploadedCSVFilesListView();
         dataConversionChatWindowLog = uploadCSVAndDbDetailedLogPane.getDataConversionChatWindowLog();
-        uploadCVSButton = uploadCSVAndDbDetailedLogPane.getUploadCVSButton();
+        uploadCSVButton = uploadCSVAndDbDetailedLogPane.getUploadCSVButton();
     }
 
     public void initializeChildNodesOfProcessPane(ProcessPaneForDataConvTool processPaneForDataConvTool) {
@@ -200,7 +200,7 @@ public class DataConversionToolController implements CommonTaskIF {
         startProcessButton.setDisable(true);
         fileChooser.setDisable(true);
         MainWindowController.mainMenuBar.setDisable(true);
-        uploadCVSButton.setDisable(true);
+        uploadCSVButton.setDisable(true);
         selectedBusinessUnit = (String) buComboBox.getValue();
         dataConversionProgressBar.setProgress(0);
         DataConversionProcessService dataConversionProcessService = new DataConversionProcessService(selectedBusinessUnit, dataConversionProgressBar, this);
@@ -217,7 +217,7 @@ public class DataConversionToolController implements CommonTaskIF {
         startProcessButton.disableProperty().bind(isStartProcessButtonDisabled());
         fileChooser.setDisable(false);
         MainWindowController.mainMenuBar.setDisable(false);
-        uploadCVSButton.setDisable(false);
+        uploadCSVButton.setDisable(false);
         detailedLogButton.setDisable(false);
         dataConversionChatWindowLog.addLogInBothDataConvChatAndDetailWindow("Complete Conversion");
         LogDetailForDataConversion.appendLineBreak();

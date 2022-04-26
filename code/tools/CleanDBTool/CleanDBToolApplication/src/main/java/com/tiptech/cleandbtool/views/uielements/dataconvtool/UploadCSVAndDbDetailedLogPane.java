@@ -20,7 +20,6 @@ import javafx.stage.Stage;
 
 import java.io.File;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
@@ -29,15 +28,15 @@ import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
 
-public class UploadCVSAndDbDetailedLogPane extends Pane {
+public class UploadCSVAndDbDetailedLogPane extends Pane {
     BUComboBox buComboBox;
     ListView<HBox> uploadedCSVFilesListView;
     DataConversionChatWindowLog dataConversionChatWindowLog;
-    UploadCVSButton uploadCVSButton;
+    UploadCSVButton uploadCSVButton;
     double scaleValue;
     Set<String> uploadedCSVFilesNameSet = new HashSet<>();
 
-    public UploadCVSAndDbDetailedLogPane(double scaleValue) {
+    public UploadCSVAndDbDetailedLogPane(double scaleValue) {
         this.scaleValue = scaleValue;
         this.setStyle(Enums.BORDER_COLOR.GRAY_BORDER_COLOR.getValue());
         this.setPrefSize(800.0*scaleValue, 430.0*scaleValue);
@@ -45,10 +44,10 @@ public class UploadCVSAndDbDetailedLogPane extends Pane {
         AnchorPane.setLeftAnchor(this, 50.0*scaleValue);
         AnchorPane.setRightAnchor(this, 50.0*scaleValue);
 
-        Label cvsUploadLabel = new Label("Updated CSV Conversion Files: ");
-        cvsUploadLabel.setStyle("-fx-font-weight: bold;");
-        cvsUploadLabel.setLayoutX(10.0*scaleValue);
-        cvsUploadLabel.setLayoutY(2.0*scaleValue);
+        Label csvUploadLabel = new Label("Updated CSV Conversion Files: ");
+        csvUploadLabel.setStyle("-fx-font-weight: bold;");
+        csvUploadLabel.setLayoutX(10.0*scaleValue);
+        csvUploadLabel.setLayoutY(2.0*scaleValue);
 
         BUComboBoxLabel buComboBoxLabel = new BUComboBoxLabel(scaleValue);
         buComboBox = new BUComboBox(scaleValue);
@@ -65,11 +64,11 @@ public class UploadCVSAndDbDetailedLogPane extends Pane {
             }
         });
         uploadedCSVFilesListView.setOnDragDropped(this::droppedCSVFiles);
-        uploadCVSButton = new UploadCVSButton(scaleValue);
-        uploadCVSButton.setOnAction(event -> chooseCSVFilesFromDirectory());
+        uploadCSVButton = new UploadCSVButton(scaleValue);
+        uploadCSVButton.setOnAction(event -> chooseCSVFilesFromDirectory());
 
         dataConversionChatWindowLog = DataConversionChatWindowLog.getInstance();
-        this.getChildren().addAll(cvsUploadLabel, uploadedCSVFilesListView, uploadCVSButton, buComboBoxLabel, buComboBox, dataConversionChatWindowLog);
+        this.getChildren().addAll(csvUploadLabel, uploadedCSVFilesListView, uploadCSVButton, buComboBoxLabel, buComboBox, dataConversionChatWindowLog);
     }
 
     public void chooseCSVFilesFromDirectory() {
@@ -211,7 +210,7 @@ public class UploadCVSAndDbDetailedLogPane extends Pane {
         return dataConversionChatWindowLog;
     }
 
-    public UploadCVSButton getUploadCVSButton() {
-        return uploadCVSButton;
+    public UploadCSVButton getUploadCSVButton() {
+        return uploadCSVButton;
     }
 }
