@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2022
     mods by: enosis
-       date: 04/11/2022
+       date: 04/26/2022
     versions: 10.0.0.17
       issue: TWJ-7708
        desc: Set R_STATUS to 'I' for G_CHAR_MNGMNT_PART_NUM_REL records for which G_CHAR_MANAGEMENT
@@ -15,7 +15,7 @@ DECLARE
   column_not_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_not_exists, -904);
 BEGIN
-  filename := 'o220422a';
+  filename := 'o220426b';
   res := update_begin_step(filename, '10.0.0.17');
   if res = 1 then
     Begin
@@ -32,11 +32,11 @@ BEGIN
 		Execute Immediate
 		'UPDATE G_CHAR_MNGMNT_PART_NUM_REL SET R_STATUS = ''I'' 
         WHERE G_CHAR_MANAGEMENT_PK 
-        IN (SELECT G_CHAR_MANAGEMENT_PK FROM G_CHAR_MANAGEMENT WHERE R_STATUS = ''I'')' 
+        IN (SELECT G_CHAR_MANAGEMENT_PK FROM G_CHAR_MANAGEMENT WHERE R_STATUS = ''I'')';
       EXCEPTION
       WHEN column_not_exists THEN
         NULL;
-      END;
+    END;
 
 	
 	  -- ----------------------------------------------------------------------
