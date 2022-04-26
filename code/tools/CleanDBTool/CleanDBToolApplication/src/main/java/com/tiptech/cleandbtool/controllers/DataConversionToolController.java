@@ -198,7 +198,6 @@ public class DataConversionToolController implements CommonTaskIF {
     public void startProcessingForConversion() {
         startProcessButton.disableProperty().unbind();
         startProcessButton.setDisable(true);
-        detailedLogButton.setDisable(false);
         fileChooser.setDisable(true);
         MainWindowController.mainMenuBar.setDisable(true);
         uploadCVSButton.setDisable(true);
@@ -214,6 +213,7 @@ public class DataConversionToolController implements CommonTaskIF {
     }
 
     public void processFinished() {
+        Platform.runLater(this::conversionProcessFinishedModal);
         startProcessButton.disableProperty().bind(isStartProcessButtonDisabled());
         fileChooser.setDisable(false);
         MainWindowController.mainMenuBar.setDisable(false);
@@ -277,5 +277,16 @@ public class DataConversionToolController implements CommonTaskIF {
         return "You are about to begin the Data Conversion process, please ensure you've verified all your needed CSV files are uploaded and your INI file accurate. Once the process begins you cannot cancel it.\n" +
                 "\n" +
                 "Do you wish to continue?\n";
+    }
+
+    private void conversionProcessFinishedModal() {
+        Stage stage = (Stage) convToolMainAnchorPane.getScene().getWindow();
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setHeaderText(null);
+        alert.setGraphic(null);
+        alert.setContentText("The Conversion process has finished, please review the logs for details.\n");
+        alert.initModality(Modality.APPLICATION_MODAL);
+        alert.initOwner(stage);
+        alert.show();
     }
 }
