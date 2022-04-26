@@ -3,6 +3,8 @@ package com.tiptech.cleandbtool.views.uielements.dataconvtool;
 import com.tiptech.cleandbtool.entities.enums.Enums;
 import com.tiptech.cleandbtool.utils.Utils;
 import javafx.geometry.Pos;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.input.DragEvent;
@@ -11,13 +13,18 @@ import javafx.scene.input.TransferMode;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
+import javafx.scene.layout.Region;
 import javafx.stage.FileChooser;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Optional;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
@@ -28,6 +35,7 @@ public class UploadCVSAndDbDetailedLogPane extends Pane {
     DataConversionChatWindowLog dataConversionChatWindowLog;
     UploadCVSButton uploadCVSButton;
     double scaleValue;
+    Set<String> uploadedCSVFilesNameSet = new HashSet<>();
 
     public UploadCVSAndDbDetailedLogPane(double scaleValue) {
         this.scaleValue = scaleValue;
@@ -56,7 +64,7 @@ public class UploadCVSAndDbDetailedLogPane extends Pane {
                 event.acceptTransferModes(TransferMode.MOVE);
             }
         });
-        uploadedCSVFilesListView.setOnDragDropped(event -> droppedCSVFiles(event));
+        uploadedCSVFilesListView.setOnDragDropped(this::droppedCSVFiles);
         uploadCVSButton = new UploadCVSButton(scaleValue);
         uploadCVSButton.setOnAction(event -> chooseCSVFilesFromDirectory());
 
@@ -88,6 +96,11 @@ public class UploadCVSAndDbDetailedLogPane extends Pane {
     public void csvFilesUpload(List<File> selectedFiles) {
         List<String> selectedFilesNameForListView = new ArrayList<>();
         for (File file : selectedFiles) {
+            boolean isDuplicate = isDuplicateCSVFile(file.getName());
+            if (isDuplicate) {
+                dataConversionChatWindowLog.addLogInBothDataConvChatAndDetailWindow("Upload Failed: " + file.getName() + " is already uploaded");
+                continue;
+            }
             boolean success = Utils.saveDirectoryOfCSVFilesForDataConvTab(file.getName(), file.getAbsolutePath());
             if (success) {
                 selectedFilesNameForListView.add(file.getName());
@@ -111,7 +124,7 @@ public class UploadCVSAndDbDetailedLogPane extends Pane {
                 removeBtn.setPrefSize(30.0*scaleValue, 10.0*scaleValue);
                 removeBtn.setMinHeight(USE_PREF_SIZE);
                 removeBtn.setStyle("-fx-background-color: RED");
-                removeBtn.setOnMouseClicked(event -> deleteCSVFile(hBox));
+                removeBtn.setOnMouseClicked(event -> confirmDeletingCSVFile(hBox));
                 Label locationTextField = new Label(fileName);
                 hBox.getChildren().addAll(removeBtn, locationTextField);
                 uploadedCSVFilesListView.getItems().add(0, hBox);
@@ -120,19 +133,42 @@ public class UploadCVSAndDbDetailedLogPane extends Pane {
         }
     }
 
+    private void confirmDeletingCSVFile(HBox hBox) {
+        Stage stage = (Stage) uploadedCSVFilesListView.getScene().getWindow();
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.getDialogPane().setMinHeight(Region.USE_PREF_SIZE);
+        alert.setHeaderText(null);
+        alert.setGraphic(null);
+        alert.setContentText("Are you sure you wish to delete this CSV file?");
+        alert.getButtonTypes().setAll(ButtonType.YES, ButtonType.NO);
+        alert.initModality(Modality.APPLICATION_MODAL);
+        alert.initOwner(stage);
+        Optional<ButtonType> result = alert.showAndWait();
+        result.ifPresent(res -> {
+            if (res.equals(ButtonType.YES)) {
+                deleteCSVFile(hBox);
+            }
+        });
+    }
+
     private void deleteCSVFile(HBox hBox) {
         String hBoxId = hBox.getId();
         HBox clickedHBox = uploadedCSVFilesListView.getItems().stream().filter(box -> hBoxId.equals(box.getId())).
                 findFirst().orElse(null);
-        Label labelNodeOfHbox = (Label) clickedHBox.getChildren().get(1);
-        String fileNameToBeRemoved = labelNodeOfHbox.getText();
-        int selectedIndex = uploadedCSVFilesListView.getItems().indexOf(clickedHBox);
+        String fileNameToBeRemoved = null;
+        int selectedIndex = -1;
+        if (clickedHBox != null) {
+            Label labelNodeOfHBox = (Label) clickedHBox.getChildren().get(1);
+            fileNameToBeRemoved = labelNodeOfHBox.getText();
+        }
+        selectedIndex = uploadedCSVFilesListView.getItems().indexOf(clickedHBox);
         int length = uploadedCSVFilesListView.getItems().size();
         if (selectedIndex > -1 && selectedIndex < length) {
             boolean success = Utils.removeCSVFileFromTipDirectory(fileNameToBeRemoved);
             if (success) {
                 dataConversionChatWindowLog.addLogInBothDataConvChatAndDetailWindow("Removed CSV file: " + fileNameToBeRemoved);
                 uploadedCSVFilesListView.getItems().remove(selectedIndex);
+                uploadedCSVFilesNameSet.remove(fileNameToBeRemoved);
             }
         }
     }
@@ -147,11 +183,20 @@ public class UploadCVSAndDbDetailedLogPane extends Pane {
     }
 
     private boolean validateFiles(DragEvent event) {
-        List<String> validExtensions = Arrays.asList("csv");
+        List<String> validExtensions = List.of("csv");
         return validExtensions.containsAll( event.getDragboard().getFiles().stream()
                 .map(file -> Utils.getExtensionOfFile(file.getName()))
                 .collect(Collectors.toList())
         );
+    }
+
+    public boolean isDuplicateCSVFile(String fileName) {
+        boolean isDuplicate = true;
+        if (!uploadedCSVFilesNameSet.contains(fileName)) {
+            uploadedCSVFilesNameSet.add(fileName);
+            isDuplicate = false;
+        }
+        return isDuplicate;
     }
 
     public BUComboBox getBuComboBox() {

@@ -166,6 +166,7 @@ public class Utils {
                 bufferedWriter.write(directoryWithFileNameAsKey);
             }
             bufferedWriter.close();
+            Settings.directoryOfCSVFilesForDataConvTab.add(directoryWithFileNameAsKey);
             success = true;
         } catch (Exception e) {
             System.out.println("File Saving Error : " + e.getMessage());
@@ -184,7 +185,7 @@ public class Utils {
             }
             String directoryFilePath = getDirectoryFilePath(cleanDbFolderPath, "directoryOfCSVFilesForDataConvTab.inf");
             response = Files.readAllLines(Paths.get(directoryFilePath));
-
+            Settings.directoryOfCSVFilesForDataConvTab = response;
         } catch (Exception e) {
             e.printStackTrace();
         }
