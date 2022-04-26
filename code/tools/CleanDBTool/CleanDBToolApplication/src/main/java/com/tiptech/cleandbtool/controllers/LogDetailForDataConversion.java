@@ -4,7 +4,7 @@ import com.tiptech.cleandbtool.entities.Settings;
 import com.tiptech.cleandbtool.interfaces.CommonTaskIF;
 import com.tiptech.cleandbtool.utils.Log;
 
-public class LogDetailForDataConversion extends Log {
+public class LogDetailForDataConversion {
     public static CommonTaskIF logForDataConversionController;
     public static void appendLineBreak() {
         appendLog("=========================================================\n");

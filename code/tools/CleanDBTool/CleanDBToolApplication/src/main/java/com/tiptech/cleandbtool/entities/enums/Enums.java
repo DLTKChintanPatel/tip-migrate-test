@@ -89,7 +89,7 @@ public final class Enums {
                 "\n" +
                 "The CSV files should be structured in a block format such as v1 = original value, v2 = update value. This can be repeated as many times as you need for the combinations required to identify the records to process.\n" +
                 "\n" +
-                "Example files can be provided by a TIPTechnologies member to assist in planning out the exercise.\n");
+                "Example files can be provided by a TIPTechnologies member to assist in planning out the exercise. The tool can utilize a keyword of ;Main to perform validations before conversion and additional details can be found in the 'TIPWeb Database Toolset Guide'\n");
 
         private final String value;
         INFO_TEXT(String value) {

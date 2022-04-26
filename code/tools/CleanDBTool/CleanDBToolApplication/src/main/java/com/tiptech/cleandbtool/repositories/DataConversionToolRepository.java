@@ -26,11 +26,7 @@ public class DataConversionToolRepository {
     public List<String> getBusinessUnitList() throws Exception {
         List<String> businessUnitList = new ArrayList<>();
         Connection connection = databaseConnection.makeConnection(connectionSettings);
-        String sqlQuery = "select gbu.BUSINESS_UNIT from G_BUSINESS_UNIT gbu \n" +
-                "left join G_BUSINESS_UNIT gbu2 on gbu.BUSINESS_UNIT = gbu2.BUSINESS_UNIT \n" +
-                "and gbu.BUSINESS_UNIT_REV < gbu2.BUSINESS_UNIT_REV \n" +
-                "where gbu2.BUSINESS_UNIT_REV is null \n" +
-                "order by gbu.BUSINESS_UNIT";
+        String sqlQuery = "SELECT DISTINCT gbu.BUSINESS_UNIT FROM G_BUSINESS_UNIT gbu \n";
         try {
             Statement statement = connection.createStatement();
             statement.execute(sqlQuery);
@@ -52,8 +48,8 @@ public class DataConversionToolRepository {
         LogDetailForDataConversion.appendLog("Checking if original value exists in base table: " + tableName);
         int rowCount = 0;
         Connection connection = databaseConnection.makeConnection(connectionSettings);
-        String sqlQuery = "select count(*) as TOTAL from :tableName \n" +
-                "  where BUSINESS_UNIT = :businessUnit \n" +
+        String sqlQuery = "SELECT COUNT (*) as TOTAL FROM :tableName\n" +
+                "  WHERE BUSINESS_UNIT = :businessUnit \n" +
                 getWhereConditionSqlString(columnNames, conditionValues);
 
         sqlQuery = sqlQuery.replaceAll(":tableName", tableName);
@@ -90,12 +86,12 @@ public class DataConversionToolRepository {
         int idx = 0;
         int numberOfCol = columnNames.size();
         StringBuilder sb = new StringBuilder();
-        sb.append(" set ");
+        sb.append(" SET");
         for (String column : columnNames) {
             if (idx == numberOfCol - 1) {
-                sb.append(String.format(" %s = %s \n", column, "\'" + newValues.get(idx++) + "\'"));
+                sb.append(String.format(" %s = %s\n", column, "\'" + newValues.get(idx++) + "\'"));
             } else {
-                sb.append(String.format(" %s = %s, \n", column, "\'" + newValues.get(idx++) + "\'"));
+                sb.append(String.format(" %s = %s,\n", column, "\'" + newValues.get(idx++) + "\'"));
             }
         }
         return sb.toString();
@@ -139,9 +135,9 @@ public class DataConversionToolRepository {
     private void executeUpdateWithNewValues(Statement statement, String tableName, List<String> columnNames,
                                            List<String> conditionValues, List<String> newValues,
                                             String businessUnit) throws SQLException {
-        String updateQuery = "update :tableName \n" +
+        String updateQuery = "UPDATE :tableName\n" +
                 getSetSqlString(columnNames, newValues) +
-                " where BUSINESS_UNIT = :businessUnit" +
+                " WHERE BUSINESS_UNIT = :businessUnit " +
                 getWhereConditionSqlString(columnNames, conditionValues);
 
         updateQuery = updateQuery.replaceAll(":tableName", tableName);
