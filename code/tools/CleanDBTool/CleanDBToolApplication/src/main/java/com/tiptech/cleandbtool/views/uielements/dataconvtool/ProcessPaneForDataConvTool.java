@@ -15,7 +15,7 @@ public class ProcessPaneForDataConvTool extends Pane {
 
     public ProcessPaneForDataConvTool(double scaleValue) {
         this.setStyle(Enums.BORDER_COLOR.GRAY_BORDER_COLOR.getValue());
-        this.setPrefSize(700.0*scaleValue, 200.0*scaleValue);
+        this.setPrefSize(800.0*scaleValue, 200.0*scaleValue);
         AnchorPane.setTopAnchor(this, 500.0*scaleValue);
         AnchorPane.setRightAnchor(this, 50.0*scaleValue);
         AnchorPane.setLeftAnchor(this, 50.0*scaleValue);
