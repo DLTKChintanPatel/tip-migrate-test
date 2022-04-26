@@ -1,5 +1,6 @@
 package com.tiptech.cleandbtool.views.uielements.dataconvtool;
 
+import com.tiptech.cleandbtool.entities.enums.Enums;
 import com.tiptech.cleandbtool.views.uielements.CurrentActionLabel;
 import com.tiptech.cleandbtool.views.uielements.DetailedLogButton;
 import com.tiptech.cleandbtool.views.uielements.StartProcessButton;
@@ -13,7 +14,7 @@ public class ProcessPaneForDataConvTool extends Pane {
     private DataConversionProgressBar dataConversionProgressBar;
 
     public ProcessPaneForDataConvTool(double scaleValue) {
-        this.setStyle("-fx-border-color: #D3D3D3;");
+        this.setStyle(Enums.BORDER_COLOR.GRAY_BORDER_COLOR.getValue());
         this.setPrefSize(700.0*scaleValue, 200.0*scaleValue);
         AnchorPane.setTopAnchor(this, 500.0*scaleValue);
         AnchorPane.setRightAnchor(this, 50.0*scaleValue);

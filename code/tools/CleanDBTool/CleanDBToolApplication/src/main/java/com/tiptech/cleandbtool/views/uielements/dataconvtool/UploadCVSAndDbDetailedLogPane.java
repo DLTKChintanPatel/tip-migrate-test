@@ -1,5 +1,6 @@
 package com.tiptech.cleandbtool.views.uielements.dataconvtool;
 
+import com.tiptech.cleandbtool.entities.enums.Enums;
 import com.tiptech.cleandbtool.utils.Utils;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
@@ -30,7 +31,7 @@ public class UploadCVSAndDbDetailedLogPane extends Pane {
 
     public UploadCVSAndDbDetailedLogPane(double scaleValue) {
         this.scaleValue = scaleValue;
-        this.setStyle("-fx-border-color: #D3D3D3");
+        this.setStyle(Enums.BORDER_COLOR.GRAY_BORDER_COLOR.getValue());
         this.setPrefSize(800.0*scaleValue, 430.0*scaleValue);
         AnchorPane.setTopAnchor(this, 60.0*scaleValue);
         AnchorPane.setLeftAnchor(this, 50.0*scaleValue);

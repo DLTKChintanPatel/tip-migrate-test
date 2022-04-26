@@ -1,5 +1,6 @@
 package com.tiptech.cleandbtool.views.uielements;
 
+import com.tiptech.cleandbtool.entities.enums.Enums;
 import javafx.scene.layout.AnchorPane;
 
 public class ProcessPaneForPartNumCleanup extends AnchorPane {
@@ -11,7 +12,7 @@ public class ProcessPaneForPartNumCleanup extends AnchorPane {
     private CurrentActionLabel currentActionLabel;
 
     public ProcessPaneForPartNumCleanup(double scaleValue) {
-        this.setStyle("-fx-border-color: #D3D3D3;");
+        this.setStyle(Enums.BORDER_COLOR.GRAY_BORDER_COLOR.getValue());
         AnchorPane.setTopAnchor(this, 100.0*scaleValue);
         AnchorPane.setRightAnchor(this, 50.0*scaleValue);
         AnchorPane.setLeftAnchor(this, 50.0*scaleValue);
