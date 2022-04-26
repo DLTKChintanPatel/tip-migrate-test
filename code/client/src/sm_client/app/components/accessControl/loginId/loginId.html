@@ -32,10 +32,10 @@
                 <button class="btn" title="Forward" ng-click="vm.nextRecord()" ng-disabled="!vm.allowNext()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                 <button class="btn" title="End"  ng-click="vm.lastRecord()" ng-disabled="!vm.allowNext()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
                 <button class="btn" title="New" ng-hide="vm.domain.showingInactiveRecords" ng-click="vm.createNewLoginId()" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.isEditMode || vm.domain.isCreatingNew || vm.domain.cantAddNewLoginId"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" ng-hide="vm.domain.showingInactiveRecords" ng-click="vm.deleteData()" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.isEditMode || vm.domain.isCreatingNew"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button class="btn" title="Delete" ng-hide="vm.domain.showingInactiveRecords" ng-click="vm.deleteData()" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.isEditMode || vm.domain.isCreatingNew  || vm.isDisableDeleteReactive()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 <button class="btn" title="Save" ng-hide="vm.domain.showingInactiveRecords" ng-click="vm.saveData()" ng-disabled="(vm.userData.menuAccessMap.ACfrmLoginIdSetup318.accessType != 'E') || !vm.domain.isEditMode"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button class="btn" title="Cancel" ng-hide="vm.domain.showingInactiveRecords" ng-click="vm.cancelData()" ng-disabled="(vm.userData.menuAccessMap.ACfrmLoginIdSetup318.accessType != 'E') || !(vm.domain.isEditMode || vm.domain.isCreatingNew)"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-                <button class="btn btn-md btn-primary" ng-click="vm.reactivateLoginId()" ng-hide="!vm.domain.showingInactiveRecords || vm.userData.menuAccessMap.ACfrmLoginIdSetup318.accessType != 'E'">{{vm.vari[0].REACTIVATE}}</button>
+                <button class="btn btn-md btn-primary" ng-click="vm.reactivateLoginId()" ng-disabled="vm.isDisableDeleteReactive()" ng-hide="!vm.domain.showingInactiveRecords || vm.userData.menuAccessMap.ACfrmLoginIdSetup318.accessType != 'E'">{{vm.vari[0].REACTIVATE}}</button>
             </div>
         </div>
     </div>

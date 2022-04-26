@@ -1,4 +1,4 @@
-// LINT_TAG E96E96FE49E4C88378305D86B7175DC994E38D7896BFAB477DE5B4CCAC3AE5F5
+// LINT_TAG 6BEB54FD6619B3D93658A826E38339A2FF97B3D51281C545798644E572825557
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -212,11 +212,13 @@ class LoginIdController extends ComponentController {
     }
 
     allowPrev() {
-        return (this.domain.currentLoginIdGridResults && this.domain.isEditMode === false && this.domain.isCreatingNew === false && this.domain.currentRecordIndex > 0) ? true : false;
+        return (this.domain.currentLoginIdGridResults && this.domain.isEditMode === false && this.domain.isCreatingNew === false
+            && this.domain.currentRecordIndex > 0) ? true : false;
     }
 
     allowNext() {
-        return (this.domain.currentLoginIdGridResults && this.domain.isEditMode === false && this.domain.isCreatingNew === false && this.domain.currentRecordIndex < (this.domain.currentLoginIdGridResults.length - 1)) ? true : false;
+        return (this.domain.currentLoginIdGridResults && this.domain.isEditMode === false && this.domain.isCreatingNew === false
+            && this.domain.currentRecordIndex < (this.domain.currentLoginIdGridResults.length - 1)) ? true : false;
     }
 
     createNewLoginId() {
@@ -1086,6 +1088,7 @@ class LoginIdController extends ComponentController {
                 self.domain.currentSelectedLoginIdDetail = {};
                 self.clearPreserveRecords.call(self);
                 self.domain.currentRecordIndex = 0;
+                self.domain.currentLoginIdGridResults = [];
                 if (self.domain.gridRefreshClicked) {
                     self.$state.go('app.accesscontrol.loginid.loginidlist', {}, { "reload": 'app.accesscontrol.loginid.loginidlist' });
                 } else {
@@ -1093,6 +1096,10 @@ class LoginIdController extends ComponentController {
                 }
             }
         });
+    }
+
+    isDisableDeleteReactive() {
+        return this.domain.loginIdGridData === null || this.domain.loginIdGridData.length === 0;
     }
 }
 
