@@ -1,4 +1,4 @@
-// LINT_TAG 10116F4946050E90FD74C93A49E23074466B487C5FB08F85E4BD786A51DF4ACF
+// LINT_TAG 4786C71577D281B77240C5660855829D4B618D1601F4A6FE0DC1275D0D6FB4DD
 'use strict';
 
 class CharManagementService {
@@ -8,6 +8,13 @@ class CharManagementService {
 
     saveOrUpdateCharManagement(params) {
         return this.dataService.saveOrUpdateCharManagement(params).then(result => result.data);
+    }
+
+    getCharManagementActivePartNumRelList( params ) {
+        return this.dataService.getCharManagementActivePartNumRelList( params ).then( result => result.data );
+    }
+    getCharManagementAllBubbles(params) {
+        return this.dataService.getCharManagementAllBubbles(params).then(result => result.data);
     }
 
     static factory ( dataService ) {
