@@ -157,7 +157,6 @@ public class PartNumberCleanupController implements CommonTaskIF {
         detailedLogButton.setDisable(true);
         startProcessButton.setDisable(true);
         connectToDatabaseService = new ConnectToDatabaseService();
-//        mainMenuBar = new MainMenuBar(scaleValue);
         String directory = Utils.getDirectoryForPNCleanupTab();
         if(!directory.isEmpty()) {
             Settings.directory = directory;

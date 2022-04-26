@@ -127,6 +127,7 @@ public class DataConversionToolController implements CommonTaskIF {
         startProcessButton.setOnAction(event -> startProcessClicked());
         startProcessButton.disableProperty().bind(isStartProcessButtonDisabled());
         detailedLogButton.setOnAction(event -> detailedLogButtonClicked());
+        detailedLogButton.setDisable(true);
     }
 
     public void chooseTipDirectory() {
@@ -217,6 +218,7 @@ public class DataConversionToolController implements CommonTaskIF {
         fileChooser.setDisable(false);
         MainWindowController.mainMenuBar.setDisable(false);
         uploadCVSButton.setDisable(false);
+        detailedLogButton.setDisable(false);
         dataConversionChatWindowLog.addLogInBothDataConvChatAndDetailWindow("Complete Conversion");
         LogDetailForDataConversion.appendLineBreak();
         //For making sure all the log is written in the detailed log screen.
