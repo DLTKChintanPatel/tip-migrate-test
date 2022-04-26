@@ -1,4 +1,4 @@
-// LINT_TAG 2F1D7666E760C60E58B7816D8E586A62280B662CE9F014FCE2BD9E1A04D81D28
+// LINT_TAG C8AF03AB5DA11DDFA753B7C37D59A05A36681E866D45F4C7555E424A8BE9B0E
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -175,7 +175,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             }
         };
 
-        if ( !this.userData.isWebAdmin || !this.isFromNcUIConfig ) {
+        if ( !this.userData.isWebAdmin || !this.isFromNcUIConfig || this.userData.menuAccessMap.NCfrmNcType372.accessType != "E") {
             this.sortableOptionsAdminDrawerView = {
                 "disabled": true
             };
@@ -1134,6 +1134,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 }
                 this.assignViewDataSources( this.generalView, this.NCDrawerView, this.popupView );
                 let combinedArrayOfAllSection = [ this.generalView, this.NCDrawerView, this.popupView ];
+                this.disableIconsForViewOnlyUsers(combinedArrayOfAllSection);
                 this.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
                 super.setHeaderInfo( this.ncRecord, this.parentScope );
                 if ( this.isFromNcUIConfig ) {
@@ -1528,7 +1529,8 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     allowNavNextLine() {
         if ( !this.isNullOrEmpty( this.ncDomainData.nclinesCaCo )
         && (this.scope.currentNumber != null || this.scope.currentNumber != undefined)
-        && this.ncDomainData.nclinesCaCo.length - 1 > this.scope.currentNumber ) {
+        && this.ncDomainData.nclinesCaCo.length - 1 > this.scope.currentNumber
+        && !this.isFromNcUIConfig ) {
             return false;
         }
         return true;
@@ -1537,7 +1539,8 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     allowNavPreviousLine() {
         if ( !this.isNullOrEmpty( this.ncDomainData.nclinesCaCo )
         && (this.scope.currentNumber != null || this.scope.currentNumber != undefined)
-        && this.scope.currentNumber > 0 ) {
+        && this.scope.currentNumber > 0
+        && !this.isFromNcUIConfig ) {
             return false;
         }
         return true;

@@ -1,4 +1,4 @@
-// LINT_TAG 8A9182A11533D3ABF1BE38D055A3D2F3F99B807C9285F168567E7A2E4E4BD046
+// LINT_TAG 732AEDCF0948E1B84D6E198C6BC3A6EEB3EF391F1B5706783952CDFD471C5FF0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -226,7 +226,7 @@ class ncClosureController extends NonconformanceController {
             },
         };
 
-        if ( !this.userData.isWebAdmin || !this.isFromNcUIConfig ) {
+        if ( !this.userData.isWebAdmin || !this.isFromNcUIConfig || this.userData.menuAccessMap.NCfrmNcType372.accessType != "E" ) {
             this.sortableOptionsNCDrawer = {
                 "disabled": true
             };
@@ -1071,6 +1071,7 @@ class ncClosureController extends NonconformanceController {
                 }
                 this.assignViewDataSources( this.generalView, this.standardView, this.NCDrawerView, this.popupView );
                 let combinedArrayOfAllSection = [ this.generalView, this.standardView, this.NCDrawerView, this.popupView ];
+                this.disableIconsForViewOnlyUsers(combinedArrayOfAllSection);
                 this.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
                 if ( this.isNullOrEmpty( this.ncData.nclinesD ) && !this.isFromNcUIConfig ) {
                     this.setScreenViewOnly();
@@ -1941,7 +1942,8 @@ class ncClosureController extends NonconformanceController {
     allowNavNextLine() {
         if ( !this.isNullOrEmpty( this.ncData.nclinesCls )
         && (this.scope.currentNumber != null || this.scope.currentNumber != undefined)
-        && this.ncData.nclinesCls.length - 1 > this.scope.currentNumber ) {
+        && this.ncData.nclinesCls.length - 1 > this.scope.currentNumber
+        && !this.isFromNcUIConfig ) {
             return false;
         }
         return true;
@@ -1950,7 +1952,8 @@ class ncClosureController extends NonconformanceController {
     allowNavPreviousLine() {
         if ( !this.isNullOrEmpty( this.ncData.nclinesCls )
         && (this.scope.currentNumber != null || this.scope.currentNumber != undefined)
-        && this.scope.currentNumber > 0 ) {
+        && this.scope.currentNumber > 0
+        && !this.isFromNcUIConfig ) {
             return false;
         }
         return true;
