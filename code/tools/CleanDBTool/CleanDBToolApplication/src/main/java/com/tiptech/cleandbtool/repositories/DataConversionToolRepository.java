@@ -66,12 +66,12 @@ public class DataConversionToolRepository {
             while (rs.next()) {
                 rowCount = rs.getInt("TOTAL");
             }
-            LogDetailForDataConversion.appendLog("Checking if original value exists in base table: " + tableName + " completed");
+            LogDetailForDataConversion.appendLog("Completed: Checking if original value exists in base table: " + tableName);
             connection.close();
         } catch (Exception e) {
             e.printStackTrace();
             LogDetailForDataConversion.appendLog(e.getMessage(), e);
-            LogDetailForDataConversion.appendLog("Checking if original value exists in base table: " + tableName + " failed");
+            LogDetailForDataConversion.appendLog("Failed: Checking if original value exists in base table: " + tableName);
             connection.close();
         }
         return rowCount;
@@ -116,7 +116,7 @@ public class DataConversionToolRepository {
                  dataConversionChatWindowLog.addLogInBothDataConvChatAndDetailWindow(logString);
                  executeUpdateWithNewValues(statement, tableName, columnNames,
                          originalValues, newValues, businessUnit);
-                 dataConversionChatWindowLog.addLogInBothDataConvChatAndDetailWindow(logString + " Completed");
+                 dataConversionChatWindowLog.addLogInBothDataConvChatAndDetailWindow("Completed: " + logString);
              }
              connection.commit();
              connection.close();
@@ -131,7 +131,8 @@ public class DataConversionToolRepository {
                     sqlException.printStackTrace();
                 }
             }
-            dataConversionChatWindowLog.addLogInBothDataConvChatAndDetailWindow(logString + " Failed");
+            dataConversionChatWindowLog.addLogInBothDataConvChatAndDetailWindow("Failed: " + logString);
+            dataConversionChatWindowLog.addLogInBothDataConvChatAndDetailWindow(getRollbackLogString(originalValues, newValues));
         }
     }
 
@@ -155,6 +156,14 @@ public class DataConversionToolRepository {
         sb.append(" and Columns: ").append(String.join(", ", columnNames));
         sb.append(" where original values are: ").append(String.join(", ", originalValues));
         sb.append(" and new values are: ").append(String.join(", ", newValues));
+        return sb.toString();
+    }
+
+    private String getRollbackLogString(List<String> originalValues, List<String> newValues) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Rolling back all the conversion for the combination of");
+        sb.append(" original values: ").append(String.join(", ", originalValues));
+        sb.append(" and new values: ").append(String.join(", ", newValues));
         return sb.toString();
     }
 }

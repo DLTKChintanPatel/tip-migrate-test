@@ -37,7 +37,7 @@ public class LogDetailsController {
         AnchorPane.setLeftAnchor(logTopLabel, 150.0 * scaleValue);
 
         logAnchorPane = new AnchorPane();
-        logAnchorPane.setStyle("-fx-background-color: FFFFFF;" + Enums.BORDER_COLOR.GRAY_BORDER_COLOR);
+        logAnchorPane.setStyle("-fx-background-color: FFFFFF;" + Enums.BORDER_COLOR.GRAY_BORDER_COLOR.getValue());
         AnchorPane.setTopAnchor(logAnchorPane, 90.0 * scaleValue);
         AnchorPane.setRightAnchor(logAnchorPane, 40.0 * scaleValue);
         AnchorPane.setLeftAnchor(logAnchorPane, 40.0 * scaleValue);

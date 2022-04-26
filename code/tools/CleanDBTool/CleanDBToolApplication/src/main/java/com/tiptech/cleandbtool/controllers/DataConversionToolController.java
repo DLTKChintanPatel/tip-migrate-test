@@ -100,7 +100,7 @@ public class DataConversionToolController implements CommonTaskIF {
         infoIconButton = new InfoIconButton(scaleValue, Enums.TAB_NAME.DATA_CONVERSION_TOOL.getValue());
 
         fileChooser.setOnAction(event -> chooseTipDirectory());
-        directoryTxtBox.setOnDragDropped(event -> droppedIniFile(event));
+        directoryTxtBox.setOnDragDropped(this::droppedIniFile);
 
         UploadCVSAndDbDetailedLogPane uploadCSVAndDbDetailedLogPane = new UploadCVSAndDbDetailedLogPane(scaleValue);
         ProcessPaneForDataConvTool processPaneForDataConvTool = new ProcessPaneForDataConvTool(scaleValue);

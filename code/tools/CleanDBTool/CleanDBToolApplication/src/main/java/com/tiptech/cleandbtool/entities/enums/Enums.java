@@ -114,7 +114,7 @@ public final class Enums {
     }
 
     public enum BORDER_COLOR {
-        GRAY_BORDER_COLOR("-fx-border-color: #D3D3D3");
+        GRAY_BORDER_COLOR("-fx-border-color: #D3D3D3;");
         private final String value;
         BORDER_COLOR(String value) {
             this.value = value;

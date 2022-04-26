@@ -91,7 +91,6 @@ public class DataConversionProcessService {
                 String csvFileName = dataFileSection.get(curHeaderName);
                 Profile.Section currentHeaderSection = iniFile.get(curHeaderName);
                 AllTableColumnNameResponseDTO tableColumnNameDTOList = getTableAndColumnNames(currentHeaderSection);
-//                List<OriginalAndNewValuesDTO> dataFromCSVFile = getDataCombinationFromCSV(csvFileName);
                 List<OriginalAndNewValuesDTO> dataFromCSVFile = csvFileWithCorrespondingDataMap.get(csvFileName);
                 dataConversionChatWindowLog.addLogInBothDataConvChatAndDetailWindow("Begin " + curHeaderName + " Conversion");
                 processDataConversion(dataFromCSVFile, tableColumnNameDTOList, totalNumberOfDataInAllCSVFiles, swingWorker);
@@ -119,6 +118,7 @@ public class DataConversionProcessService {
     public AllTableColumnNameResponseDTO getTableAndColumnNames(Profile.Section currentHeaderSection) {
         AllTableColumnNameResponseDTO response = new AllTableColumnNameResponseDTO();
         List<TableColumnNameDTO> tableColumnNameDTOList = new ArrayList<>();
+        boolean isFirstTable = true;
         for(String tableName : currentHeaderSection.keySet()) {
             boolean isBaseTable = false;
             TableColumnNameDTO tableColumnNameDTO = new TableColumnNameDTO();
@@ -127,15 +127,18 @@ public class DataConversionProcessService {
             if (parts.length > 1) {
                 isBaseTable = true;
                 valueOfTableNameRow = parts[0];
-                response.setBaseTableName(tableName);
+                if (isFirstTable) {
+                    response.setBaseTableName(tableName);
+                }
             }
             List<String> columnNames = Arrays.asList(valueOfTableNameRow.split(","));
-            if (isBaseTable) {
+            if (isBaseTable && isFirstTable) {
                 response.setBaseTableColumns(columnNames);
             }
             tableColumnNameDTO.setTableName(tableName);
             tableColumnNameDTO.setColumnNames(columnNames);
             tableColumnNameDTOList.add(tableColumnNameDTO);
+            isFirstTable = false;
         }
         response.setTableColumnNameDTOList(tableColumnNameDTOList);
         return response;
@@ -175,11 +178,9 @@ public class DataConversionProcessService {
         for (OriginalAndNewValuesDTO originalAndNewValues : dataFromCSVFile) {
             List<String> originalValuesOnly = originalAndNewValues.getOriginalValues();
             List<String> newValuesOnly = originalAndNewValues.getNewValues();
-            boolean isValidDataForConversion = originalValuesOnly.size() == newValuesOnly.size()
-                    && originalValuesOnly.size() == numberOfColumnsForConversion;
-            boolean isBaseTableContainedOrigDataForConversion = isValidDataForConversion
-                    && isOrigDataExistsInBaseTable(baseTableName, baseTableColumns, originalValuesOnly);
-            if (isBaseTableContainedOrigDataForConversion) {
+            boolean isValidDataForConversion = checkIfColumnsNumberAndProvidedValuesMatch(originalValuesOnly.size(), newValuesOnly.size(), numberOfColumnsForConversion);
+            boolean isBaseTableContainedOrigDataForConversion = isOrigDataExistsInBaseTable(baseTableName, baseTableColumns, originalValuesOnly);
+            if (isValidDataForConversion && isBaseTableContainedOrigDataForConversion) {
                 dataConversionToolRepository.processDataConversion(allTableColumnNameResponseDTO.getTableColumnNameDTOList(),
                         originalValuesOnly, newValuesOnly, selectedBusinessUnit);
             }
@@ -191,9 +192,20 @@ public class DataConversionProcessService {
     public boolean isOrigDataExistsInBaseTable(String tableName, List<String> columnNames, List<String> originalValuesOnly) {
         boolean dataExist = false;
         try {
-            int rowCount = dataConversionToolRepository.getRowCountFromTable(tableName, columnNames, originalValuesOnly, selectedBusinessUnit);
-            if (rowCount > 0) {
+            if (tableName != null) {
+                int rowCount = dataConversionToolRepository.getRowCountFromTable(tableName, columnNames, originalValuesOnly, selectedBusinessUnit);
+                if (rowCount > 0) {
+                    dataExist = true;
+                } else {
+                    String log = "Skipping ";
+                    log += String.join(", ", originalValuesOnly);
+                    log += "due to missing combination in base table " + tableName;
+                    dataConversionChatWindowLog.addLogInBothDataConvChatAndDetailWindow(log);
+                }
+            } else {
+                // we attempt to data convert with no validations if base table don't exist
                 dataExist = true;
+                dataConversionChatWindowLog.addLogInBothDataConvChatAndDetailWindow("Keyword 'Main' not found and validations not enabled");
             }
         } catch (Exception ex) {
             ex.printStackTrace();
@@ -210,5 +222,13 @@ public class DataConversionProcessService {
             }
         }
         return numberOfColumnsForConversion;
+    }
+
+    private boolean checkIfColumnsNumberAndProvidedValuesMatch(int numberOfOrigValues, int numberOfNewValues, int numberOfColumnsForConversion) {
+        boolean isValid = numberOfOrigValues == numberOfNewValues && numberOfOrigValues == numberOfColumnsForConversion;
+        if (!isValid) {
+            dataConversionChatWindowLog.addLogInBothDataConvChatAndDetailWindow("Failed: Provided conversion data and columns number do not match");
+        }
+        return isValid;
     }
 }
