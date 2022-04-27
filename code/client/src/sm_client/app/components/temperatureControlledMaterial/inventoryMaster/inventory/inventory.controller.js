@@ -1,4 +1,4 @@
-// LINT_TAG B610A9EBFB7A079A88048E50DD204878B7F1B9A672A8A6D94AF33BCEF965774
+// LINT_TAG 3C1A5DFCA194BCD0028B17769E1B1BD36010EEAA059AE68A3C7209591F298454
 'use strict';
 import $log from 'hlog';
 import InventoryMasterController from './../inventoryMaster.controller';
@@ -56,6 +56,7 @@ class inventoryController extends InventoryMasterController {
             // mslLevel default value is 1(From Database)
             self.record.mslLevel = '1';
             self.record.dateOfInventory = new Date();
+            self.record.dateOfInventory.setSeconds(0, 0);
             self.record.stockRoomLocation = self.domain.imSetup.stockRoomLocation;
             self.gtLocationList = angular.copy(self.domain.gtLocationList);
         } else if (self.domain.newRecord && self.domain.copyRecordWIP) {
@@ -129,6 +130,7 @@ class inventoryController extends InventoryMasterController {
             this.inventoryMasterAttachSettings.attachmentGrp = 0;
             this.record.dateRevised = null;
             this.record.dateOfInventory = new Date();
+            this.record.dateOfInventory.setSeconds(0, 0);
             this.record.stockRoomLocation = this.domain.imSetup.stockRoomLocation;
             this.gtLocationList = angular.copy(this.domain.gtLocationList);
         } else if (this.domain.newRecord && this.domain.copyRecordWIP) {
@@ -966,7 +968,7 @@ class inventoryController extends InventoryMasterController {
         this.record.commentMtsn = 0;
         this.record.tcmInventoryPk = 0;
         this.record.containerOpened = this.record.containerOpened ? this.record.containerOpened : "F";
-        this.record.dateOfInventory = this.dateToFrmtDate(new Date());
+        this.record.dateOfInventory = this.dateToFrmtDateDetailed(new Date().setSeconds(0, 0));
         this.formatForUi(this.record);
         return this.gernateCopyOfAttachments(this.record);
     }

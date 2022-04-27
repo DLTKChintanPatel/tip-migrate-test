@@ -83,7 +83,7 @@
                     </div>
                     <div class = "col-md-3">
                         <label class="formText">{{vm.vari[0].NEW_SHELF_LIFE_WIP_EXPIRATION_DATE}}</label>
-                        <input id="newShelfLifeWip" type="date" max="9999-12-31" class="form-control" ng-disabled="!vm.allowShelfLifeWipExpEdit || vm.statusUpdateOnly"
+                        <input id="newShelfLifeWip" type="datetime-local" max="9999-12-31" class="form-control" ng-disabled="!vm.allowShelfLifeWipExpEdit || vm.statusUpdateOnly"
                                 ng-model="vm.newShelfLifeWipExpirationDate"
                                 style="width:80%">
                     </div>

@@ -1,4 +1,4 @@
-// LINT_TAG 6573901C8C33E97E3C152D02B5CBE82438888AC8DD33C11E40B6C94150444C8E
+// LINT_TAG 4E2F4AE0A3C315B4E13F731DFE7D916B67C13827D69D954EBA93A6C7C757C03B
 'use strict';
 import InventoryMasterController from './../inventoryMaster.controller';
 import GridController from './../../../grid/grid.controller';
@@ -478,7 +478,7 @@ class InventoryMasterListController extends InventoryMasterController {
                     "businessUnit":                  this.userData.businessUnit,
                     "attachmentGroup":               this.massAttachmentGrp,
                     "newShelfLifeExpirationDate":    this.dateToFrmtDate(this.newShelfLifeExpirationDate),
-                    "newShelfLifeWipExpirationDate": this.dateToFrmtDate(this.newShelfLifeWipExpirationDate),
+                    "newShelfLifeWipExpirationDate": this.dateToFrmtDateDetailedWithoutAmPm(this.newShelfLifeWipExpirationDate),
                     "newRemainingRoomMinutes":       this.newRemainingRoomMinutes,
                     "remainingRoomMinutesUpdate":    this.remainingRoomMinutesUpdate ?
                         (this.increaseRemRoomMins ? this.remainingRoomMinutesUpdate : (-1 * this.remainingRoomMinutesUpdate))

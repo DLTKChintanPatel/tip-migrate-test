@@ -1,6 +1,7 @@
-// LINT_TAG D1DA616F9B37BA0F920CD95A8199AFA308983084F7B99DE63FD950F883321D4B
+// LINT_TAG C86CB3FC7C9B0AC17E8720CC39BF7F779088D940601342CD123E7A9B0F5F06FC
 'use strict';
 import $log from 'hlog';
+import moment from 'moment';
 
 class ShopFloorExecutionService {
     constructor(dataService) {
@@ -677,7 +678,13 @@ class ShopFloorExecutionService {
                 "dataField":    'shelfLifeWipExpiration',
                 "caption":      lang.SHELF_LIFE_WIP_EXPIRATION,
                 "cellTemplate": function (container, options) {
-                    container[0].innerText = options.data.shelfLifeWipExpiration;
+                    let formattedDateTime = '';
+                    if (options.data.shelfLifeWipExpiration) {
+                        let dateObj = new Date(options.data.shelfLifeWipExpiration);
+                        formattedDateTime = moment(dateObj).format("MM/DD/YYYY, hh:mm A");
+                    }
+
+                    container[0].innerText = formattedDateTime;
                     if (self.isTraceabilityReadOnly(options.data)) {
                         container.addClass('readonly');
                     }

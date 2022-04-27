@@ -1,4 +1,4 @@
-// LINT_TAG D04B33EEE801F0C40C27998B26023331677F09DA02DB4CB2E946019841F9D78E
+// LINT_TAG 52DE3FC140EFA01A1F2CC5660F761ED5513A2A629799C11AD14F377D9ECDEDE3
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -2889,6 +2889,7 @@ class TcDetailController extends TraceableConfigurationController {
                     row.dateModified = typeof row.dateModified != 'string' ? this.dateToFrmtDate(row.dateModified) : row.dateModified;
                     row.dateQaConfirmed = typeof row.dateQaConfirmed != 'string' ? this.dateToFrmtDate(row.dateQaConfirmed) : row.dateQaConfirmed;
                     row.shelfLifeExpiration = typeof row.shelfLifeExpiration != 'string' ? this.dateToFrmtDate(row.shelfLifeExpiration) : row.shelfLifeExpiration;
+                    row.shelfLifeWipExpiration = typeof row.shelfLifeWipExpiration != 'string' ? this.dateToFrmtDateDetailedWithoutAmPm(row.shelfLifeWipExpiration) : row.shelfLifeWipExpiration;
                 }
                 let params = {
                     "loginId":                this.userData.loginId,

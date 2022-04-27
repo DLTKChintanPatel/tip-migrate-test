@@ -1,4 +1,4 @@
-// LINT_TAG 4742985161CC18DCB6827C28A11F8A36BEC3C7367DA3EEB604FDE465AA006AE
+// LINT_TAG AE525797113E5B6BC8A31A4B814C7D9FF7545EAF8E1D0DEE14CD520A1911A585
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -120,7 +120,7 @@ class InventoryMasterController extends ComponentController {
         params.supplier = this.domain.currentSelectedIM.supplier ? this.domain.currentSelectedIM.supplier : '';
         params.siteCode = this.domain.currentSelectedIM.siteCode ? this.domain.currentSelectedIM.siteCode : '';
         params.partNumber = this.domain.currentSelectedIM.partNumber ? this.domain.currentSelectedIM.partNumber : '';
-        params.dateOfInventory = this.domain.currentSelectedIM.dateOfInventory ? moment(this.domain.currentSelectedIM.dateOfInventory).format("MM/DD/YYYY").toString() : '';
+        params.dateOfInventory = this.domain.currentSelectedIM.dateOfInventory ? moment(this.domain.currentSelectedIM.dateOfInventory).format("MM/DD/YYYY HH:mm").toString() : '';
         params.supplierLotCode = this.domain.currentSelectedIM.lotCode ? this.domain.currentSelectedIM.lotCode : '';
         params.container = this.domain.currentSelectedIM.container ? this.domain.currentSelectedIM.container : '';
         params.materialExpirationDate = this.domain.currentSelectedIM.shelfLifeExpirationDate ? moment(this.domain.currentSelectedIM.shelfLifeExpirationDate).format("MM/DD/YYYY").toString() : '';
@@ -334,7 +334,7 @@ class InventoryMasterController extends ComponentController {
 
         if (self.domain.newRecord) {
             if (!params.inventory.dateOfInventory) {
-                params.inventory.dateOfInventory = self.dateToFrmtDate(new Date());
+                params.inventory.dateOfInventory = self.dateToFrmtDateDetailedWithoutAmPm(new Date());
             }
             if (!params.inventory.shelfLifeExpirationDate && self.record.shelfLife) {
                 params.inventory.shelfLifeExpirationDate = self.dateToFrmtDate(new Date(moment().add(self.record.shelfLife, 'd')));
@@ -342,7 +342,7 @@ class InventoryMasterController extends ComponentController {
         }
 
         if (typeof params.inventory.dateOfInventory === 'object') {
-            params.inventory.dateOfInventory = self.dateToFrmtDate(params.inventory.dateOfInventory);
+            params.inventory.dateOfInventory = self.dateToFrmtDateDetailedWithoutAmPm(params.inventory.dateOfInventory);
         }
 
         if (typeof params.inventory.dateRevised === 'object') {
@@ -364,7 +364,7 @@ class InventoryMasterController extends ComponentController {
         }
 
         if (typeof params.inventory.shelfLifeWipExpirationDate === 'object') {
-            params.inventory.shelfLifeWipExpirationDate = self.dateToFrmtDateDetailed(params.inventory.shelfLifeWipExpirationDate);
+            params.inventory.shelfLifeWipExpirationDate = self.dateToFrmtDateDetailedWithoutAmPm(params.inventory.shelfLifeWipExpirationDate);
         }
 
         if (typeof params.inventory.dateContainerOpened === 'object') {
@@ -586,7 +586,7 @@ class InventoryMasterController extends ComponentController {
                     "attachmentGrp":                  self.domain.requalificationAttachmentGrp
                 },
                 // "currentShelfLifeWipExpirationDate": self.domain.currentSelectedIM.shelfLifeWipExpirationDate,
-                "newShelfLifeWipExpirationDate": self.dateToFrmtDate(self.domain.newShelfLifeWipExpirationDate),
+                "newShelfLifeWipExpirationDate": self.dateToFrmtDateDetailedWithoutAmPm(self.domain.newShelfLifeWipExpirationDate),
                 "commentText":                   self.requalificationCommentText,
                 "commentUpdated":                true,
                 "businessUnit":                  self.userData.businessUnit,
@@ -661,11 +661,11 @@ class InventoryMasterController extends ComponentController {
         }
 
         if (typeof record.currentShelfLifeWipExpirationDate === 'object') {
-            record.currentShelfLifeWipExpirationDate = self.dateToFrmtDate(record.currentShelfLifeWipExpirationDate);
+            record.currentShelfLifeWipExpirationDate = self.dateToFrmtDateDetailedWithoutAmPm(record.currentShelfLifeWipExpirationDate);
         }
 
         if (typeof record.newShelfLifeWipExpirationDate === 'object') {
-            record.newShelfLifeWipExpirationDate = self.dateToFrmtDate(record.newShelfLifeWipExpirationDate);
+            record.newShelfLifeWipExpirationDate = self.dateToFrmtDateDetailedWithoutAmPm(record.newShelfLifeWipExpirationDate);
         }
 
         if (typeof record.newLifeLimitExpDate === 'object') {

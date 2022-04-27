@@ -170,13 +170,13 @@
                         <div class="col-md-3">
                             <label class="formText">{{vm.vari[0].NEW_SHELF_LIFE_WIP_EXPIRATION_DATE}}</label>
                             <span class="required">*</span>
-                            <input id="newShelfLifeWip" type="date" max="9999-12-31" class="form-control" ng-disabled="!vm.canEdit()"
+                            <input id="newShelfLifeWip" type="datetime-local" max="9999-12-31" class="form-control" ng-disabled="!vm.canEdit()"
                                     ng-model="vm.domain.newShelfLifeWipExpirationDate"
                                     style="width:80%">
                         </div>
                         <div class="col-md-3">
                             <label class="formText">{{vm.vari[0].CURRENT_SHELF_LIFE_WIP_EXPIRATION_DATE}}</label>
-                            <input type="date" max="9999-12-31" ng-disabled="!(vm.domain.pwAdmin.allowEntryShelflifeExpdate === 'T')"
+                            <input type="datetime-local" max="9999-12-31" ng-disabled="!(vm.domain.pwAdmin.allowEntryShelflifeExpdate === 'T')"
                                    ng-model="vm.domain.currentSelectedIM.shelfLifeWipExpirationDate" class="form-control"
                                    style="width:80%">
                         </div>
