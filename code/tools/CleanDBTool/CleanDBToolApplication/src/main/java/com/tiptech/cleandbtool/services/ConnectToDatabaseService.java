@@ -1,5 +1,6 @@
 package com.tiptech.cleandbtool.services;
 
+import com.tiptech.cleandbtool.controllers.LogDetailForPartNumberCleanup;
 import com.tiptech.cleandbtool.dto.ConnectionSettings;
 import com.tiptech.cleandbtool.entities.enums.Enums;
 import com.tiptech.cleandbtool.repositories.DatabaseConnectionRepository;
@@ -32,7 +33,7 @@ public class ConnectToDatabaseService {
         if ("Connection successful".equals(testConnectionMessage)) {
             try {
                 databaseConnection.saveConnection(connectionSettings);
-                Log.appendLog("Connection saved successfully to Database: " + connectionSettings.getDatabaseName());
+                LogDetailForPartNumberCleanup.appendLog("Connection saved successfully to Database: " + connectionSettings.getDatabaseName());
                 return "Connection saved successfully.";
             } catch (Exception e) {
                 return e.getMessage();
