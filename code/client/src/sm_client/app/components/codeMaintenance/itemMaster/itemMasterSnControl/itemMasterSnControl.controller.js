@@ -1,4 +1,4 @@
-// LINT_TAG 47D6CAEBE5F86049B94B4C20C36C7B7CBC9EB7F7462DE70A0DAA7CB05EEA813
+// LINT_TAG 9EE566B396B25218D94FE4774619A4266AA5FBFECC31F280CF85164C7323ED3D
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -167,7 +167,7 @@ class ItemMasterSnControl extends ItemMasterController {
                 this.dataChanged();
             } else {
                 this.warningMessage = this.vari[0].ENTER_VALID_PART_FAMILY;
-                angular.element( '#warningMess' ).modal( 'show' );
+                angular.element( '#warningMessSnControl' ).modal( 'show' );
                 this.clickOk = function() {
                     setTimeout( function () {
                         $("#partFamily").focus();
@@ -217,11 +217,11 @@ class ItemMasterSnControl extends ItemMasterController {
             this.itemMasterSnControlService.getValidateSerialPattern(params).then(data =>{
                 if (data.message) {
                     this.warningMessage = data.message;
-                    angular.element( '#warningMess' ).modal( 'show' );
+                    angular.element( '#warningMessSnControl' ).modal( 'show' );
                     this.clickOk = null;
                 } else if (data.messageText) {
                     this.warningMessage = this.vari[0][data.messageText];
-                    angular.element( '#warningMess' ).modal( 'show' );
+                    angular.element( '#warningMessSnControl' ).modal( 'show' );
                     let self = this;
                     this.clickOk = function() {
                         setTimeout( () => {
@@ -242,7 +242,7 @@ class ItemMasterSnControl extends ItemMasterController {
             this.dataService.validatePartNum(params).then(data =>{
                 if (!data.data.isValidPartNumber) {
                     this.warningMessage = this.vari[0].ENTER_VALID_PART_FAMILY;
-                    angular.element( '#warningMess' ).modal( 'show' );
+                    angular.element( '#warningMessSnControl' ).modal( 'show' );
                     this.clickOk = function() {
                         setTimeout( function () {
                             $("#partFamily").focus();
@@ -257,7 +257,7 @@ class ItemMasterSnControl extends ItemMasterController {
                             this.itemMasterRecord.patternNumber = data.data.gItemMaster.patternNumber;
                         } else {
                             this.warningMessage = this.vari[0].ENTER_VALID_PART_FAMILY;
-                            angular.element( '#warningMess' ).modal( 'show' );
+                            angular.element( '#warningMessSnControl' ).modal( 'show' );
                             this.clickOk = function() {
                                 setTimeout( function () {
                                     $("#partFamily").focus();
@@ -289,7 +289,7 @@ class ItemMasterSnControl extends ItemMasterController {
                 if ( this.isDataModified || this.itemmasterdomain.modifiedItemMasterRecord ) {
                     event.preventDefault();
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    angular.element( '#warningMess' ).modal( 'show' );
+                    angular.element( '#warningMessSnControl' ).modal( 'show' );
                 } else {
                     this.updateDomainItemMasterObjectOnTabChange();
                 }
@@ -325,7 +325,7 @@ class ItemMasterSnControl extends ItemMasterController {
         if (this.itemMasterRecord.autoGenSnWorkOrder == 'T') {
             this.itemMasterRecord.patternNumber = '';
             this.itemMasterRecord.allowSnSpecialChars = 'T';
-        } 
+        }
     }
 }
 
