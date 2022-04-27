@@ -1,4 +1,4 @@
-// LINT_TAG 4AD507E6033BA6942C46745211553B1401F17498567EBB965F35039986265BFB
+// LINT_TAG 7000474A39C235240948AC45317A96E6FC5134BAF2B7CE4C49290299501BA705
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
@@ -72,7 +72,8 @@ public class WoCloseUtilService {
                 }
                 gWorkOrderOperationSteps.setDateModifiedStep(modifiedDate);
                 gWorkOrderOperationSteps.setWhoModifiedStep(whoModified);
-                woCloseVerificationMsg = updateQtyAndStatusInWOOperationSteps(updateQty, inspectionQty, scrapQty, gWorkOrders.getOrderQty(), ncrQty, gWorkOrderOperationSteps, isFromInterface);
+                woCloseVerificationMsg = updateQtyAndStatusInWOOperationSteps(updateQty, inspectionQty, scrapQty,
+                        gWorkOrderOperationSteps.getStepQty(), ncrQty, gWorkOrderOperationSteps, isFromInterface);
             }
         }
         return woCloseVerificationMsg;

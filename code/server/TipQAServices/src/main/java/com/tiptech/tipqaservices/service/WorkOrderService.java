@@ -1,4 +1,4 @@
-// LINT_TAG AC0A94D01B2A545FD8265D6626540C80C6B1AB34618C5688258D9AA9793EB9E0
+// LINT_TAG 4A92769BE8C1026968C43BE39586C7FC2FA9CF5CABAAE3FA9A8A88408F419CEC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1920,9 +1920,13 @@ public class WorkOrderService {
                     orderQtyIPScrap = orderQtyIPScrap.add(ipRecord.getQtyScrap());
                 }
                 String tempLaunchtType = gWorkOrderOperationSteps.getLaunchExternalType();
-                if(!"N".equals(tempLaunchtType) && !"P".equals(tempLaunchtType) && (orderQtySN.longValue() + orderQtySNScrapped.longValue() + orderQtyIP.longValue() + orderQtyIPAccept.longValue() + orderQtyIPScrap.longValue()) < orderQty.longValue()) {
+
+                BigDecimal stepQty = isNull(gWorkOrderOperationSteps.getStepQty()) ? orderQty : gWorkOrderOperationSteps.getStepQty();
+
+                if(!"N".equals(tempLaunchtType) && !"P".equals(tempLaunchtType) &&
+                        (orderQtySN.add(orderQtySNScrapped).add(orderQtyIP).add(orderQtyIPAccept).add(orderQtyIPScrap).compareTo(stepQty) < 0)) {
                     response.setCanClose("N");
-                    response.getResults().add("The Work Order's Total Order Quantity " + orderQty.longValue() + " has not been completed for one or more Operation Steps on the Routing");
+                    response.getResults().add("The Work Order Step's Total Order Quantity " + stepQty.longValue() + " has not been completed for one or more Operation Steps on the Routing");
                     break;
                 } 
                 if("N".equals(tempLaunchtType) || "P".equals(tempLaunchtType)) {
@@ -1932,12 +1936,10 @@ public class WorkOrderService {
                     BigDecimal mfgQty = gWorkOrderOperationSteps.getQtyMfg() == null 
                             ? new BigDecimal(0L)
                             :gWorkOrderOperationSteps.getQtyMfg();
-                    BigDecimal workOrderQty = gWorkOrders.getOrderQty() == null 
-                            ? new BigDecimal(0L)
-                            :gWorkOrders.getOrderQty();
+                    BigDecimal workOrderQty = stepQty;
                     if(mfgQty.compareTo(workOrderQty.subtract(scrapQty)) < 0) {
                         response.setCanClose("N");
-                        response.getResults().add("The Work Order's Total Order Quantity " + orderQty.longValue() + " has not been completed for one or more Operation Steps on the Routing");
+                        response.getResults().add("The Work Order Step's Total Order Quantity " + stepQty.longValue() + " has not been completed for one or more Operation Steps on the Routing");
                         break;
                     }
                 }

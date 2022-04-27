@@ -1,4 +1,4 @@
-// LINT_TAG E396417352B00DC878847BA6309548C24698A79A47BE5A2B2C68B28E908C86CD
+// LINT_TAG 7B3E210224EEC05CC29B8BED9DB9AD9EEFFD5436F5B487DF2292897C32095DD7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4032,8 +4032,7 @@ public class ShopFloorService {
                 }
             }
             if(isSameStepOrderAsOfRequest && isSameSubStepOrderAsOfRequest){
-                //if(operation.getQtyMfg() == operation.getWorkOrderQty()){
-                if(operation.getQtyMfg().compareTo(operation.getWorkOrderQty()) == 0){
+                if(operation.getQtyMfg().compareTo(operation.getStepQty()) == 0){
                     response.setIsStepComplete(true);
                 }else{
                     response.setIsStepComplete(false);
@@ -6101,7 +6100,7 @@ public class ShopFloorService {
                         customElementDetails = customDataCaptureService.getElementsByCustomRecord(custElementReq);
                     }
 
-                    if (workOrder != null && workOrder.getOrderQty().compareTo(BigDecimal.ONE) <= 0 && customElementDetails.getElements() != null && customElementDetails.getElements().size() > 0) {
+                    if (workOrder != null && opSteps.getStepQty().compareTo(BigDecimal.ONE) <= 0 && customElementDetails.getElements() != null && customElementDetails.getElements().size() > 0) {
                         //For time lapse segment automatic batch creation needs to insert record in op_time_lapse_batch_rel table
                         List<OpTimeLapseBatchRel> opTimeLapseBatchRelList = new ArrayList<>();
                         if(req.getTimeLapseElemInfo() != null) {

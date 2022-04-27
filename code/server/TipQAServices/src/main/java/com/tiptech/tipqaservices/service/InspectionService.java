@@ -1,4 +1,4 @@
-// LINT_TAG 1EE6FCF026E81683ADEA743511021A96966E980DD4D15E2A45048612CC9214B9
+// LINT_TAG A4D321A1B0D1ABEE25D2E5BD7ADA991A9F7EC05333AC908CEC318568AAB8B603
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -488,6 +488,9 @@ public class InspectionService {
     @Autowired
     private ShopFloorDAO shopFloorDAO;
 
+    @Autowired
+    private WorkOrderService workOrderService;
+
     final static Logger logger = LogManager.getLogger( InspectionService.class );
     long displayNum = 1;
 
@@ -705,12 +708,7 @@ public class InspectionService {
         GWorkOrders workOrder = workOrderDAO.getGWorkOrder(response.getIpRec().getWorkOrder(), userInfo.getBusinessUnit());
         response.setWorkOrder(workOrder);
 
-        if (ipHasStepInfo(response.getIpRec())) {
-            GWorkOrderOperationSteps opStep = workOrderDAO.getGWorkOrderOperationStep(response.getIpRec().getWorkOrder(),
-                    response.getIpRec().getOperationCode(), response.getIpRec().getStepOrder().toString(), response.getIpRec().getStepOrderSub().toString(),
-                    response.getIpRec().getBusinessUnit(), response.getIpRec().getBusinessUnit());
-            response.setStepQty(!isNull(opStep) ? opStep.getStepQty() : workOrder.getOrderQty());
-        }
+        response.setStepQty(returnWoStepQuantityForIp(workOrder, response.getIpRec()));
 
         return response;
     }
@@ -4646,18 +4644,18 @@ public class InspectionService {
         if (!ipListData.isEmpty()) {
 
             GWorkOrders workOrder = workOrderDAO.getGWorkOrder(ipListData.get(0).getWorkOrder(), ipListData.get(0).getBusinessUnit());
-            long lotQty = 0;
+            BigDecimal lotQty = BigDecimal.ZERO;
             for (IPInspectRecord ipListData1 : ipListData) {
                 if (!"T".equals(ipListData1.getReinspect())) {
                     transactData.addAll(inspectionDAO.getIpTransactionData(businessUnits, Arrays.asList(new Long[]{ipListData1.getIpsn()})));
-                    lotQty = lotQty + ipListData1.getLotQty().longValue();
+                    lotQty = lotQty.add(ipListData1.getLotQty());
                 }
             }
 
-            System.out.println(workOrder.getOrderQty().longValue());
-            if ((workOrder.getOrderQty().longValue()) < (lotQty + ipRec.getLotQty().longValue()) && !"T".equals(ipRec.getReinspect())) {
+            BigDecimal stepQty = returnWoStepQuantityForIp(workOrder, ipListData.get(0));
+
+            if (stepQty.compareTo(lotQty.add(ipRec.getLotQty())) < 0 && !"T".equals(ipRec.getReinspect())) {
                 warning.setDuplicateWarning("NO_REMAINING_QTY_TO_INSPECT");
-                //warning.setReinspectionWarnData();
             }
 
             List<String> overlap = new ArrayList<>();
@@ -7047,18 +7045,18 @@ public class InspectionService {
         if(req.getSerialList() == null || req.getSerialList().isEmpty()) {
             boolean open = false;
             GWorkOrders workOrder = workOrderDAO.getGWorkOrder( req.getIpRec().getWorkOrder(), req.getIpRec().getBusinessUnit() );
-            int availableQty = 0;
+            BigDecimal availableQty = BigDecimal.ZERO;
             if (workOrder != null) {
-                availableQty = workOrder.getOrderQty().intValue();
+                availableQty = returnWoStepQuantityForIp(workOrder, req.getIpRec());
             }
 
             for (IPInspectRecord exRec : ipList) {
                 open |= (!exRec.getInspStatus().equals("C"));
                 if("F".equals(exRec.getReinspect())) {
-                    availableQty = availableQty - exRec.getLotQty().intValue();
+                    availableQty = availableQty.subtract(exRec.getLotQty());
                 }
             }
-            if (open && req.getIpRec().getLotQty().intValue() > availableQty && req.getIpRec().getReinspect().equals("F")) {
+            if (open && req.getIpRec().getLotQty().compareTo(availableQty) < 0 && req.getIpRec().getReinspect().equals("F")) {
                 warning.setDuplicateWarning("DUPLICATE_IP_WARNING_MESSAGE");
             }
         } else {
@@ -7320,7 +7318,7 @@ public class InspectionService {
                     gWorkOrderOperationSteps.setDateModifiedStep(curDate);
                     gWorkOrderOperationSteps.setWhoModifiedStep(userInfo.getLoginId());
                     gWorkOrderOperationSteps.setQtyAccepted(createdIp.getLotQty());
-                    if (createdIp.getLotQty().longValue() < gWorkOrders.getOrderQty().longValue()) {
+                    if (createdIp.getLotQty().compareTo(gWorkOrderOperationSteps.getStepQty()) < 0) {
                         gWorkOrderOperationSteps.setOperationStatus("S");
                         copyProperties(gWorkOrderOperationSteps, opStepForEmailSending);
                     } else {
@@ -8171,6 +8169,14 @@ public class InspectionService {
 
     private boolean checkLotQtyNullOrZero(IPInspectRecord record) {
         return record != null && (record.getLotQty() == null || BigDecimal.ZERO.equals(record.getLotQty()));
+    }
+
+    private BigDecimal returnWoStepQuantityForIp(GWorkOrders workOrder, IPInspectRecord ipRecord) {
+        if (ipHasStepInfo(ipRecord)) {
+            return workOrderService.getWorkOrderStepQty(workOrder, ipRecord.getStepOrder().toString(),
+                    ipRecord.getStepOrderSub().toString(), ipRecord.getOperationCode());
+        }
+        return workOrder.getOrderQty();
     }
 
     private boolean ipHasStepInfo(IPInspectRecord ipRecord) {

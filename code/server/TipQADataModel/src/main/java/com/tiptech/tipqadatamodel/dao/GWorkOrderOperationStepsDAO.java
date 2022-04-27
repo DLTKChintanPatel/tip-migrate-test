@@ -1,4 +1,4 @@
-// LINT_TAG 7AC322A2AF4C81F9F7F4982D3FF9CD7766F70173E58E14738A39A9E83F952E49
+// LINT_TAG 49467BB68ABB2138F1D95B43C35CADDEEE062B3762F6A3618643C7AB359E916C
 
 package com.tiptech.tipqadatamodel.dao;
 
@@ -211,7 +211,7 @@ public class GWorkOrderOperationStepsDAO extends BaseDAO{
             response.setStepOrderSub((objectArr[1] == null) ? null : ((Number) objectArr[1]).longValue());
             response.setOperationCode((String)objectArr[2]);
             response.setWorkOrder((String)objectArr[3]);
-            response.setStepQty((BigDecimal) objectArr[4]);
+            response.setStepQty((BigDecimal) objectArr[5]);
         } else {
             response.setMessage("INVALID_ROUTING_MESSAGE");
         }
