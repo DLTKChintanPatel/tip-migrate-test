@@ -1,4 +1,4 @@
-// LINT_TAG 9A1425857E9850297815FCDDED6CCE015B1C647A993E0C3C3DDBC2FF0F272210
+// LINT_TAG 257F11428A96D98B72B0F5446C0D5BABDAC3D16F08260AD1695D09566F66F903
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1939,6 +1939,11 @@ class CaIdentificationController extends CorrectiveActionController {
                                             this.domain.currentCaRecordIndex = (this.domain.getCurrentGridResults().length - 1);
                                             this.domain.setCaRecord(this.caRecord);
                                             this.domain.setSelectedListRow(this.caRecord);
+
+                                            let gridList = this.domain.getGridResults();
+                                            gridList.push(this.caRecord);
+                                            this.domain.setGridResults(gridList);
+
                                             // this.caLinkedDocumentGridData = data.caLinkedDocuments;
                                         });
                                     }
