@@ -117,6 +117,7 @@ public class DataConversionToolRepository {
              connection.commit();
              connection.close();
         } catch (Exception ex) {
+            ex.printStackTrace();
             LogDetailForDataConversion.appendLog(ex.getMessage(), ex);
             if (connection != null) {
                 try {

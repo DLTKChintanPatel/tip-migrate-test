@@ -1,5 +1,6 @@
 package com.tiptech.cleandbtool.views.uielements.dataconvtool;
 
+import com.tiptech.cleandbtool.entities.Settings;
 import com.tiptech.cleandbtool.entities.enums.Enums;
 import com.tiptech.cleandbtool.utils.Utils;
 import javafx.geometry.Pos;
@@ -100,13 +101,9 @@ public class UploadCSVAndDbDetailedLogPane extends Pane {
                 dataConversionChatWindowLog.addLogInBothDataConvChatAndDetailWindow("Upload Failed: " + file.getName() + " is already uploaded");
                 continue;
             }
-            boolean success = Utils.saveDirectoryOfCSVFilesForDataConvTab(file.getName(), file.getAbsolutePath());
-            if (success) {
-                selectedFilesNameForListView.add(file.getName());
-                dataConversionChatWindowLog.addLogInBothDataConvChatAndDetailWindow("Uploaded Successful: " + file.getName());
-            } else {
-                dataConversionChatWindowLog.addLogInBothDataConvChatAndDetailWindow("Upload Failed: " + file.getName());
-            }
+            saveDirectoryOfCSVFile(file.getName(), file.getAbsolutePath());
+            selectedFilesNameForListView.add(file.getName());
+            dataConversionChatWindowLog.addLogInBothDataConvChatAndDetailWindow("Uploaded Successful: " + file.getName());
         }
         populateListViewOfUploadedCSVFiles(selectedFilesNameForListView);
     }
@@ -163,12 +160,10 @@ public class UploadCSVAndDbDetailedLogPane extends Pane {
         selectedIndex = uploadedCSVFilesListView.getItems().indexOf(clickedHBox);
         int length = uploadedCSVFilesListView.getItems().size();
         if (selectedIndex > -1 && selectedIndex < length) {
-            boolean success = Utils.removeCSVFileFromTipDirectory(fileNameToBeRemoved);
-            if (success) {
-                dataConversionChatWindowLog.addLogInBothDataConvChatAndDetailWindow("Removed CSV file: " + fileNameToBeRemoved);
-                uploadedCSVFilesListView.getItems().remove(selectedIndex);
-                uploadedCSVFilesNameSet.remove(fileNameToBeRemoved);
-            }
+            removeUploadedCSVFile(fileNameToBeRemoved);
+            dataConversionChatWindowLog.addLogInBothDataConvChatAndDetailWindow("Removed CSV file: " + fileNameToBeRemoved);
+            uploadedCSVFilesListView.getItems().remove(selectedIndex);
+            uploadedCSVFilesNameSet.remove(fileNameToBeRemoved);
         }
     }
 
@@ -196,6 +191,19 @@ public class UploadCSVAndDbDetailedLogPane extends Pane {
             isDuplicate = false;
         }
         return isDuplicate;
+    }
+
+    private void saveDirectoryOfCSVFile(String fileName, String directory) {
+        String directoryWithFileNameAsKey = fileName + "=" + directory;
+        Settings.directoryOfCSVFilesForDataConvTab.add(directoryWithFileNameAsKey);
+    }
+
+    private void removeUploadedCSVFile(String fileToRemove) {
+        Settings.directoryOfCSVFilesForDataConvTab = Settings.directoryOfCSVFilesForDataConvTab
+                .stream().filter(filePath -> {
+                    String[] splittedParts = filePath.split("=");
+                    return !splittedParts[0].equals(fileToRemove);
+                }).collect(Collectors.toList());
     }
 
     public BUComboBox getBuComboBox() {

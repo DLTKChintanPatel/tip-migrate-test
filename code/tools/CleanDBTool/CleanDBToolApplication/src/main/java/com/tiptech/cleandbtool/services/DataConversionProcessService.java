@@ -47,7 +47,7 @@ public class DataConversionProcessService {
 
     public Map<String, String> getCSVFileNameAndAbsolutePathMap() {
         Map<String, String> uploadedCSVFilesMap = new HashMap<>();
-        List<String> allUploadedCSVFiles = Utils.getDirectoryOfCSVFilesForDataConvTab();
+        List<String> allUploadedCSVFiles = Settings.directoryOfCSVFilesForDataConvTab;
         for (String uploadedCSVFile : allUploadedCSVFiles) {
             String[] parts = uploadedCSVFile.split("=");
             String key = parts[0];

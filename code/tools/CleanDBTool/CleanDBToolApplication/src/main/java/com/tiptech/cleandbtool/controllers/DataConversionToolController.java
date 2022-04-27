@@ -70,7 +70,6 @@ public class DataConversionToolController implements CommonTaskIF {
         setupLogRelatedSettings();
         checkDbConnection();
         convToolMainAnchorPane = getDataConversionToolView();
-        removeExistingUploadedCSVFiles();
         return convToolMainAnchorPane;
     }
 
@@ -87,10 +86,6 @@ public class DataConversionToolController implements CommonTaskIF {
             LogDetailForDataConversion.appendLineBreak();
             LogDetailForDataConversion.appendLog("Connected to Database: " + currentConnectionSettings.getDatabaseName());
         }
-    }
-
-    public void removeExistingUploadedCSVFiles() {
-        Utils.deleteAllCSVFileFromTipDirectory();
     }
 
     public AnchorPane getDataConversionToolView() {
