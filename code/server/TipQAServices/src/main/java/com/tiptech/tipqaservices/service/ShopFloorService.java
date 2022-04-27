@@ -1,4 +1,4 @@
-// LINT_TAG 7B3E210224EEC05CC29B8BED9DB9AD9EEFFD5436F5B487DF2292897C32095DD7
+// LINT_TAG 4D26E5055D1B9CF588FC7ADB287525ED586F79DB4B8EC436F65E41119FA57037
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6092,6 +6092,9 @@ public class ShopFloorService {
                 GWorkOrderOperationSteps opSteps = shopFloorDAO.getOperationSteps(session, req.getSnsn(), req.getBusinessUnit());
                 if (opSteps != null) {
                     GWorkOrders workOrder = workOrderDAO.getGWorkOrder(session, opSteps.getWorkOrder(), opSteps.getBusinessUnit());
+                    GWorkOrderOperationSteps opStepsWithMaxRev = workOrderDAO.getGWorkOrderOperationStep(
+                            workOrder.getWorkOrder(), opSteps.getOperationCode(), Long.toString(opSteps.getStepOrder()), 
+                            Long.toString(opSteps.getStepOrderSub()), req.getBusinessUnit(), "", session);
 
                     // Check for custom elements
                     CustomElementGetResponseDTO customElementDetails = new CustomElementGetResponseDTO();
@@ -6100,7 +6103,7 @@ public class ShopFloorService {
                         customElementDetails = customDataCaptureService.getElementsByCustomRecord(custElementReq);
                     }
 
-                    if (workOrder != null && opSteps.getStepQty().compareTo(BigDecimal.ONE) <= 0 && customElementDetails.getElements() != null && customElementDetails.getElements().size() > 0) {
+                    if (workOrder != null && opStepsWithMaxRev.getStepQty().compareTo(BigDecimal.ONE) <= 0 && customElementDetails.getElements() != null && customElementDetails.getElements().size() > 0) {
                         //For time lapse segment automatic batch creation needs to insert record in op_time_lapse_batch_rel table
                         List<OpTimeLapseBatchRel> opTimeLapseBatchRelList = new ArrayList<>();
                         if(req.getTimeLapseElemInfo() != null) {
@@ -6113,7 +6116,7 @@ public class ShopFloorService {
                         newBatchRecord.setBatchNumber("001");
                         newBatchRecord.setStatus("O");
                         newBatchRecord.setBusinessUnit(req.getBusinessUnit()); //TODO: opstep bu
-                        newBatchRecord.setQuantity(opSteps.getStepQty());
+                        newBatchRecord.setQuantity(opStepsWithMaxRev.getStepQty());
                         newBatchRecord.setSnsn(req.getSnsn());
                         newBatchRecord.setWhoModified(userInfo.getLoginId());
                         newBatchRecord.setDateModified(dateUtils.getCurrentUTCDate());
