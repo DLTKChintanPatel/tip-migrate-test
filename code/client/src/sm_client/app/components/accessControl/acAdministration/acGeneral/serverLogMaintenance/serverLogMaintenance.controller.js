@@ -1,4 +1,4 @@
-// LINT_TAG 9A642C30436414505EF970F32F3610EF20C633337F4C4B7883451F2EFFE338B2
+// LINT_TAG A68B1DF4FFFA5BD645EF6F161B26D932724D47601905E7AFFF5528BC32EE2726
 'use strict';
 import $log from 'hlog';
 
@@ -23,6 +23,8 @@ class ServerLogMaintenanceController extends ComponentController {
         if (!this.vari) {
             this.initLanguage($timeout);
         }
+
+        this.validateUnAuthorizedAccess('ACfrmServerLogMaintenance326');
 
         this.prepareDataSource();
         this.serverLogGridConfig = this.getGridConfig(this);
