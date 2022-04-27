@@ -1,4 +1,4 @@
-// LINT_TAG D3404153BD64B0CD71774590383FF6588F7BED962BE3BA4D8150D0AB022179C2
+// LINT_TAG 52646825074E228E3F1AB3C47A98D96F52D6192E4A42E40F255A4DEE137477AB
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -1569,7 +1569,7 @@ public class AdvProductQualityService extends BaseDAO {
                             ? "" : "Pending");
                 }
             } else {
-                taskPlanFromReq.setScheduleStatus(endDate.before(currentDate) ? "Late" : "");
+                taskPlanFromReq.setScheduleStatus(endDate.before(currentDate) ? "Late" : "Pending");
             }
         }
         populateStatusForHeaderTaskPlan(taskPlanFromReq, headerTaskPlanStatus);
