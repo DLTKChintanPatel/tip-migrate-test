@@ -1,4 +1,4 @@
-// LINT_TAG 2966DCC637BF8CEFAFE1284F1FBD12027E40A4BB7BCC3DA76484B5D75970A4F9
+// LINT_TAG F1FA7E77BAF635FC98E898C10AB2325FB2B223911A9E781A719C42C9AD804FCD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -353,7 +353,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 }
             }
         };
-        if ( !this.userData.isWebAdmin || !this.isFromNcUIConfig ) {
+        if ( !this.userData.isWebAdmin || !this.isFromNcUIConfig || this.userData.menuAccessMap.NCfrmNcType372.accessType != "E") {
             this.sortableOptionsNCDrawer = {
                 "disabled": true
             };
@@ -2874,6 +2874,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 }
                 this.assignViewDataSources( this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.popupView );
                 let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.popupView ];
+                this.disableIconsForViewOnlyUsers(combinedArrayOfAllSection);
                 this.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
                 this.resetMemoTextFlags();
                 super.setHeaderInfo( this.ncRecord, this.parentScope );
@@ -3644,8 +3645,8 @@ class ncDiscrepancyController extends NonconformanceController {
                     $log.info( "goingtostate=", super.getGoingToState() );
                     // this.saveData();
                     let isFromSfeIp = this.domain.previousState && this.domain.previousState.url == "/sfeipinspectresult";
-                    if ((!super.getGoingToState().includes("app.nonconformance")
-                            || super.getGoingToState().includes("app.nonconformance.nclist"))
+                    if (((!super.getGoingToState().includes("app.nonconformance") && !super.getGoingToState().includes("app.shopfloorexecution.sfenonconformance"))
+                            || super.getGoingToState().includes("app.nonconformance.nclist") || super.getGoingToState().includes("app.shopfloorexecution.sfenonconformance.sfenclist"))
                         && this.ncRecord && this.ncRecord.ncsn && !isFromSfeIp) {
                         super.unlockNc(this.ncRecord.ncsn, true);
                         this.domain.stateToReturn = null;
@@ -5093,7 +5094,7 @@ class ncDiscrepancyController extends NonconformanceController {
         if (this.ncRecord && this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F') {
             return true;
         }
-        let states = [ "NEW", "SPR", "WCA", "WPD" ];
+        let states = [ "NEW", "SPR", "WPD" ];
         if (this.ncRecord && states.includes(this.ncRecord.ncStatus)) {
             return true;
         }
@@ -5530,6 +5531,26 @@ class ncDiscrepancyController extends NonconformanceController {
             }
         });
         return isVisible;
+    }
+
+    allowNavNextLine() {
+        if ( !this.isNullOrEmpty( this.ncData.nclines )
+        && (this.scope.currentNumber != null || this.scope.currentNumber != undefined)
+        && this.ncData.nclines.length - 1 > this.scope.currentNumber
+        && !this.isFromNcUIConfig ) {
+            return false;
+        }
+        return true;
+    }
+
+    allowNavPreviousLine() {
+        if ( !this.isNullOrEmpty( this.ncData.nclines )
+        && (this.scope.currentNumber != null || this.scope.currentNumber != undefined)
+        && this.scope.currentNumber > 0
+        && !this.isFromNcUIConfig ) {
+            return false;
+        }
+        return true;
     }
 }
 

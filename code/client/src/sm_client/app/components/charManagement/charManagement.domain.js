@@ -1,4 +1,4 @@
-// LINT_TAG 804709141842E657F49540E4F5C4940EA7E7F180202698BFAC202F6664F4541E
+// LINT_TAG A4E8FDFC01CBFF140DE4C97612272C6D517CFF4756AE4C91B6826D4CCA37F668
 'use strict';
 import $log from 'hlog';
 
@@ -21,6 +21,7 @@ class CharManagementDomain {
         this.recordEdited = false;
         this.findFormLoaded = {};
         this.isDeletingOrReactivating = false;
+        this.isReactivating = false;
         this.userHasEditAccess = true;
         this.bubbleList = [];
         this.updatedBubbleList = [];
@@ -30,6 +31,8 @@ class CharManagementDomain {
         this.exporting = false;
         this.loadCounter = 0;
         this.segmentsDetected = true;
+        this.activePartNumRelList = [];
+        this.charMngmntAllBubbles = [];
     }
 
     getIpRiSetup(inspectionType) {

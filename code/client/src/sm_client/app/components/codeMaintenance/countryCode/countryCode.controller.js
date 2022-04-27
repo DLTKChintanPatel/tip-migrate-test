@@ -1,4 +1,4 @@
-// LINT_TAG B7E1B6CD614FC99CBCA17D10C4835BA0EF3065B30D9256667D6843B70D4131A9
+// LINT_TAG 1F67BF34AF5562C3FCE17EFD754B658B28063FE57CCF335FFA82CEA5D0A0C59B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -43,39 +43,31 @@ class CountryCodeController extends ComponentController {
     }
 
     prevRecord() {
-        if (this.checkNavigationValidity()) return;
-
-        if (this.domain.currentCountryCodeGridResults && this.domain.currentCountryCodeGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
-            this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.currentCountryCodeGridResults[this.domain.currentRecordIndex]);
-        }
+        this.domain.currentRecordIndex--;
+        this.setRecord(this.domain.currentCountryCodeGridResults[this.domain.currentRecordIndex]);
     }
 
     nextRecord() {
-        if (this.checkNavigationValidity()) return;
-
-        if (this.domain.currentCountryCodeGridResults && this.domain.currentCountryCodeGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentCountryCodeGridResults.length - 1) {
-            this.domain.currentRecordIndex++;
-            this.setRecord(this.domain.currentCountryCodeGridResults[this.domain.currentRecordIndex]);
-        }
+        this.domain.currentRecordIndex++;
+        this.setRecord(this.domain.currentCountryCodeGridResults[this.domain.currentRecordIndex]);
     }
 
     firstRecord() {
-        if (this.checkNavigationValidity()) return;
-
-        if (this.domain.currentCountryCodeGridResults && this.domain.currentCountryCodeGridResults.length > 1) {
-            this.domain.currentRecordIndex = 0;
-            this.setRecord(this.domain.currentCountryCodeGridResults[this.domain.currentRecordIndex]);
-        }
+        this.domain.currentRecordIndex = 0;
+        this.setRecord(this.domain.currentCountryCodeGridResults[this.domain.currentRecordIndex]);
     }
 
     lastRecord() {
-        if (this.checkNavigationValidity()) return;
+        this.domain.currentRecordIndex = this.domain.currentCountryCodeGridResults.length - 1;
+        this.setRecord(this.domain.currentCountryCodeGridResults[this.domain.currentRecordIndex]);
+    }
 
-        if (this.domain.currentCountryCodeGridResults && this.domain.currentCountryCodeGridResults.length > 1) {
-            this.domain.currentRecordIndex = this.domain.currentCountryCodeGridResults.length - 1;
-            this.setRecord(this.domain.currentCountryCodeGridResults[this.domain.currentRecordIndex]);
-        }
+    allowPrev() {
+        return !this.domain.recordEdited && this.domain.currentCountryCodeGridResults && this.domain.currentRecordIndex > 0;
+    }
+
+    allowNext() {
+        return !this.domain.recordEdited && this.domain.currentCountryCodeGridResults && this.domain.currentRecordIndex < this.domain.currentCountryCodeGridResults.length - 1;
     }
 
     setRecord(record) {
@@ -174,19 +166,6 @@ class CountryCodeController extends ComponentController {
     recordIsEdited() {
         this.domain.recordEdited = true;
         this.domain.saveDataDisable = false;
-    }
-
-    checkNavigationValidity() {
-        if (this.domain.newRecord || this.domain.recordEdited) {
-            this.openSaveCancelWarningModal();
-            return true;
-        }
-        return false;
-    }
-
-    openSaveCancelWarningModal() {
-        let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 }
 

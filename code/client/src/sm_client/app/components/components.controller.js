@@ -1,4 +1,4 @@
-// LINT_TAG D57875A75CBADE1B301A428B65D91879A2885D7583B8F12EDF7D26BC81959710
+// LINT_TAG 9147E9B65653A8BFAF59DD28BE7715F49EF126CDD022B0F1C889F75C11AF9535
 /**
  * Base controller class
  */
@@ -2747,7 +2747,7 @@ class ComponentController {
         }
     }
 
-    getAdditionalGridColumns(dataGrid, gridDataList, gridColumns, fieldsToIgnore) {
+    getAdditionalGridColumns(dataGrid, gridDataList, gridColumns, fieldsToIgnore, scope) {
         if (!fieldsToIgnore) {
             fieldsToIgnore = [];
         }
@@ -2769,7 +2769,7 @@ class ComponentController {
             }
             let name = "AD-" + addon[i].displayName;
             let field = "additionalFields[" + i + "].customValue";
-            let display = self.getVariMessage(addon[i].displayName);
+            let display =  this && this.getVariMessage(addon[i].displayName) ? this.getVariMessage(addon[i].displayName) : self.getVariMessage(addon[i].displayName);
             let type = "string";
             if (addon[i].name.includes("DATE")) {
                 type = "datetime";
@@ -3047,6 +3047,32 @@ class ComponentController {
         }
 
         return value1 < value2 ? -1 : 1;
+    }
+
+    generateExcel(data, header) {
+        let workbook = new ExcelJS.Workbook();
+        let worksheet = workbook.addWorksheet('Sheet');
+
+        let headerRow = worksheet.addRow(header);
+        headerRow.font = { "bold": true };
+
+        worksheet.addRows(data);
+        worksheet.columns.forEach(function (column, i) {
+            var maxLength = 0;
+            column["eachCell"]({ "includeEmpty": true }, function (cell) {
+                var columnLength = cell.value ? cell.value.toString().length : 10;
+                if (columnLength > maxLength ) {
+                    maxLength = columnLength;
+                }
+            });
+            column.width = maxLength < 10 ? 10 : maxLength + 5;
+            column.alignment = { "vertical": 'middle', "horizontal": 'center' };
+        });
+
+        workbook.xlsx.writeBuffer().then((data) => {
+            let blob = new Blob([ data ], { "type": 'application/octet-stream' });
+            saveAs(blob, 'DataFile.xlsx');
+        });
     }
 }
 

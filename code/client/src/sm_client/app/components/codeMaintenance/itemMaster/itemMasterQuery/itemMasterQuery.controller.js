@@ -1,4 +1,4 @@
-// LINT_TAG D7D7391448EF39C3D4F5F3A7D27FA42F9739408CEF670950C05ED9354EB0F387
+// LINT_TAG 22CD8CA4C8FBBBA198257FA4D078B22FBB1EF6F415CDD14A824C300EB1903E2F
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -760,7 +760,9 @@ class ItemMasterQueryController extends ItemMasterController {
             }
         };
 
-        if (!this.userData.isWebAdmin || !this.isFromUIConfig) {
+        if (!this.userData.isWebAdmin || !this.isFromUIConfig ||
+            !this.itemmasteruiconfigdomain || !this.itemmasteruiconfigdomain.securityGroupRecord
+            || this.itemmasteruiconfigdomain.securityGroupRecord.rstatus != "A") {
             this.sortableOptionsAdminDrawer = {
                 "disabled": true,
             };

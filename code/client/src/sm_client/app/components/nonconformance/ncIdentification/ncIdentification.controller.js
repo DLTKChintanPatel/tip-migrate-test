@@ -1,4 +1,4 @@
-// LINT_TAG A7439399AB628DD7A37E35D62BF506EA9E607FD37AE2E82F5B68D68BFF4A5948
+// LINT_TAG F314BF9ECFA6F7E4EB0D90B57AD60D47C721F7D7DB5E1A5F19E5B0EA7C074DA8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -605,7 +605,7 @@ class NcIdentificationController extends NonconformanceController {
             }
         };
 
-        if (!this.userData.isWebAdmin || !this.isFromNcUIConfig) {
+        if (!this.userData.isWebAdmin || !this.isFromNcUIConfig || this.userData.menuAccessMap.NCfrmNcType372.accessType != "E") {
             this.sortableOptionsNCDrawer = {
                 "disabled": true,
             };
@@ -2348,6 +2348,7 @@ class NcIdentificationController extends NonconformanceController {
                 this.assignViewDataSources(this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView, this.popupView);
                 let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView, this.popupView ];
                 this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+                this.disableIconsForViewOnlyUsers(combinedArrayOfAllSection);
                 this.setAccess();
                 this.enableDisableFields();
                 if (!this.isFromNcUIConfig) {
@@ -2515,7 +2516,7 @@ class NcIdentificationController extends NonconformanceController {
         let statusList = [ "WA", "WCL", "CLS" ];
         let allStatusList = [ "WA", "WCL", "WCA", "WD", "WPD", "SPR", "CLS" ];
         this.setElementState("binLocationCode", "F", this.ncType.binLocationValidate, "F");
-        this.setElementState("customerNcnumber", "F", this.ncType.custNcNumberValidate, "F", this.checkEditableAccess("F", [ "WA", "WCL", "WCA", "WD", "WPD", "SPR" ]));
+        this.setElementState("customerNcnumber", "F", this.ncType.custNcNumberValidate, "F", this.checkEditableAccess("T", [ "WA", "WCL", "WCA", "WD", "WPD", "SPR" ]));
         this.setElementState("customerNumber", this.userData.restrictCustomer ? "T" : this.ncType.lockCustomerNumber, this.ncType.customerNumberValidate, "F", this.checkEditableAccess(this.ncType.editCustomerWoReverse, allStatusList));
         this.setElementState("dueDate", this.ncType.lockDueDate, "O", "F", this.checkEditableAccess(this.ncType.editDateDueWoReverse, allStatusList));
         this.setElementState("dmDocRev", "T", "O", "F");
@@ -2541,7 +2542,7 @@ class NcIdentificationController extends NonconformanceController {
         this.setElementState("ncQtyNc", "F", "O", "T");
         this.setElementState("ncRecNum", "F", this.ncType.rNmbrValidate, "F");
         this.setElementState("ncReferenceDoc", "F", this.ncType.refDocValidate, this.ncType.forceReferenceDoc);
-        this.setElementState("ncSummary", "F", "O", this.ncType.forceNcSummary, this.checkEditableAccess("F", [ "WA", "WCL", "WCA", "WD", "WPD", "SPR" ]));
+        this.setElementState("ncSummary", "F", "O", this.ncType.forceNcSummary, this.checkEditableAccess("T", [ "WA", "WCL", "WCA", "WD", "WPD", "SPR" ]));
         // $('#ncSummary').attr('contenteditable', !this.lookUpUIElementById["ncSummary"].isReadOnly);
         this.setElementState("ncSupplier", this.ncType.lockSupplierFld, this.ncType.snValidate, "F", this.checkEditableAccess(this.ncType.editSupplierWoReverse, statusList));
         this.setElementState("ncSupPn", "F", this.ncType.supplierPartValidate, "F");
@@ -5264,7 +5265,7 @@ class NcIdentificationController extends NonconformanceController {
                     // this.saveData();
                     let isFromSfeIp = this.domain.previousState && this.domain.previousState.url == "/sfeipinspectresult";
                     if (((!super.getGoingToState().includes("app.nonconformance") && !super.getGoingToState().includes("app.shopfloorexecution.sfenonconformance"))
-                            || super.getGoingToState().includes("app.nonconformance.nclist") || super.getGoingToState().includes("app.shopfloorexecution.sfenclist"))
+                            || super.getGoingToState().includes("app.nonconformance.nclist") || super.getGoingToState().includes("app.shopfloorexecution.sfenonconformance.sfenclist"))
                         && this.ncRecord && this.ncRecord.ncsn > 0 && !isFromSfeIp) {
                         super.unlockNc(this.ncRecord.ncsn, true);
                         this.domain.stateToReturn = null;

@@ -1,4 +1,4 @@
-// LINT_TAG DD778DB59A3641B9C4BF0E1DD78E3514454A6933C8B61FCD6815387AB6006240
+// LINT_TAG 8EDDDE5738A5B1205524B7B804EE72E8972F6A18850FB6494EF928B80201096F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -68,6 +68,14 @@ class RecordLockController extends ComponentController {
             this.domain.currentRecordIndex = this.domain.currentRecordLockGridResults.length - 1;
             this.setRecord(this.domain.currentRecordLockGridResults[this.domain.currentRecordIndex]);
         }
+    }
+
+    disableNext() {
+        return this.domain.recordEdited || !this.domain.currentRecordLockGridResults.length || this.domain.currentRecordIndex == this.domain.currentRecordLockGridResults.length - 1;
+    }
+
+    disablePrev() {
+        return this.domain.recordEdited || !this.domain.currentRecordLockGridResults.length || !this.domain.currentRecordIndex || this.domain.currentRecordIndex == 0;
     }
 
     setRecord(record) {

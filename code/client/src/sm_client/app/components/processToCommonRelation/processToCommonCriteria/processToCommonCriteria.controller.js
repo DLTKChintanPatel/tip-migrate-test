@@ -1,4 +1,4 @@
-// LINT_TAG 4810973BE2A48838E416F7C46F4ED29E329307BDF8F63F983466567845C402E1
+// LINT_TAG 7D3ACB73351BE200D6A8F04D4CEDA8142B0D490E25257C039F68FED10533B208
 'use strict';
 import $log from 'hlog';
 import ProcessToCommonRelationController from '../processToCommonRelation.controller';
@@ -470,9 +470,6 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
             e.column.dataField == 'businessUnit' || e.column.dataField == 'description')) {
                 e.cancel = true;
             }
-            if (e.column && e.column.dataField && e.column.dataField == 'criteriaCode' && this.isCreatingNewRelation != true) {
-                e.cancel = true;
-            }
         };
 
         let superCustomizeColumns = gridConfig.customizeColumns;
@@ -489,7 +486,7 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
                         } else {
                             container.append(`${""} `);
                         }
-                        if (self.isCreatingNewRelation && !self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
+                        if ( !self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openCommonCriteriaFindFormSingle(${options.rowIndex})"></i>`)(self.$scope));
                         }
                     };

@@ -1,4 +1,4 @@
-// LINT_TAG FC5A5A7A0675DA5BC3FC08247DEE589378B0B44BBDF510824E5D63FB04A9AE65
+// LINT_TAG AF0B84F92ABAF2FA958450E712266A67620E156D62C8005E2481046EAE222CEE
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -148,6 +148,8 @@ class IpInspectInspectController extends IpInspectController {
         this.customDataCalcGridContainer = "ipInspectCustomDataCalcGridContainer";
         this.customDataCalcGridConfig = this.getCustomDataCalcGridConfig(this);
         this.contractInstructions();
+        this.loadFindings();
+        this.loadActionCodes();
     }
 
     activate () {
@@ -375,6 +377,30 @@ class IpInspectInspectController extends IpInspectController {
                         "displayExpr": 'statusCode'
                     };
                 }
+                if (col.dataField === 'actionCode') {
+                    col.lookup = {
+                        "dataSource": function (options) {
+                            let dataSourceConfiguration = {
+                                "store": self.actionList ? self.actionList : []
+                            };
+                            return dataSourceConfiguration;
+                        },
+                        "valueExpr":   'actionCode',
+                        "displayExpr": 'actionCode'
+                    };
+                }
+                if (col.dataField === 'findingCode') {
+                    col.lookup = {
+                        "dataSource": function (options) {
+                            let dataSourceConfiguration = {
+                                "store": self.findingList ? self.findingList : []
+                            };
+                            return dataSourceConfiguration;
+                        },
+                        "valueExpr":   'findingCode',
+                        "displayExpr": 'findingCode'
+                    };
+                }
             } );
         };
         gridConfig.onRowPrepared = ( e ) => {
@@ -474,6 +500,17 @@ class IpInspectInspectController extends IpInspectController {
                             }
                             self.handleKeys(e, args);
                         }
+                    };
+                } else if (e.dataField === 'actionCode') {
+                    let selectedFinding = self.findingList.filter( item => {
+                        return item.findingCode === self.selectedCriteria.findingCode;
+                    });
+                    e.editorOptions.dataSource = {
+                        "store":  self.actionList,
+                        "filter": e.row.data.findingCode ? (selectedFinding[0].isReplacementFinding === "T" ?
+                            [ [ "isReplacementAction", "=", "T" ] ] : null) : (e.row.data.findingCode === "" ?
+                            [ [ "isReplacementAction", "<>", "F" ], "and", [ "isReplacementAction", "<>", "T" ] ] :
+                            [ [ "isReplacementAction", "=", "F" ], "and", [ "isReplacementAction", "=", "T" ] ])
                     };
                 }
                 e.editorOptions.onValueChanged = function (args) {
@@ -617,6 +654,18 @@ class IpInspectInspectController extends IpInspectController {
                                 }
                             }
                             self.dataModified();
+                            self.setHasChanged();
+                        }
+                        if (e.dataField == "actionCode") {
+                            $log.info('onValueChanged', args);
+                            e.row.data.actionCode = args.value;
+                            self.dataModified();
+                            self.setHasChanged();
+                        }
+                        if (e.dataField == "findingCode") {
+                            $log.info('onValueChanged', args);
+                            e.row.data.findingCode = args.value;
+                            e.row.data.actionCode = null;
                             self.setHasChanged();
                         }
                     } else {
@@ -2034,8 +2083,13 @@ class IpInspectInspectController extends IpInspectController {
                 "inspBy":              this.inspectionData.ipRec.inspBy,
                 "isUpdatingOperation": true,
             };
+            let findingPopulatedWithoutAction = false;
 
             for ( let i = 0;i < rowData.length; i++ ) {
+                if (rowData[i].findingCode && rowData[i].findingCode !== "" && !rowData[i].actionCode) {
+                    findingPopulatedWithoutAction = true;
+                    break;
+                }
                 if ( rowData[i] ) {
                     var saveChecks = {
                         "isNewCriteriaRow":             false,
@@ -2071,76 +2125,81 @@ class IpInspectInspectController extends IpInspectController {
                 //$log.info('this.rowDelta', this.rowDelta); //could be useful
             }
 
-            return this.ipInspectService.ipInspectionSave( saveInspectionRowRequestDTO ).then( result =>{
-                if (result.message) {
-                    let warningMessage = this.getVariMessage(result.message);
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
-                    if (gridAdd) {
-                        if ( angular.isArray( result.ipCrit ) ) {
-                            for (let i = 0; i < result.ipCrit.length; i++) {
-                                this.ipInspectInspectionGridData.push(result.ipCrit[i]);
-                                angular.merge( rowData, result.ipCrit[i] );
+            if (findingPopulatedWithoutAction) {
+                let message = this.vari[0].PLEASE_ENTER_ACTION;
+                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                return this.ipInspectService.ipInspectionSave( saveInspectionRowRequestDTO ).then( result =>{
+                    if (result.message) {
+                        let warningMessage = this.getVariMessage(result.message);
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
+                        if (gridAdd) {
+                            if ( angular.isArray( result.ipCrit ) ) {
+                                for (let i = 0; i < result.ipCrit.length; i++) {
+                                    this.ipInspectInspectionGridData.push(result.ipCrit[i]);
+                                    angular.merge( rowData, result.ipCrit[i] );
+                                }
                             }
                         }
-                    }
-                    if (rowData) {
-                        if (angular.isArray(result.ipCrit)) {
-                            for (let i = 0; i < rowData.length; i++) {
-                                angular.merge(rowData[i], result.ipCrit[i]);
-                                angular.merge(rowData[i], saveChecks); //Reset criteria save state.
-                            }
-                            for (let i = 0; i < result.ipCrit.length; i++) {
-                                for (let j = 0; j < this.inspectionData.specificCriteriaDTOList.length; j++) {
-                                    if (result.ipCrit[i].numResultSn) {
-                                        if (this.inspectionData.specificCriteriaDTOList[j].numResultSn == result.ipCrit[i].numResultSn &&
-                                            this.inspectionData.specificCriteriaDTOList[j].businessUnit == result.ipCrit[i].businessUnit) {
-                                            this.inspectionData.specificCriteriaDTOList[j].kQualityIndex = result.ipCrit[i].kQualityIndex;
-                                            this.inspectionData.specificCriteriaDTOList[j].fValue = result.ipCrit[i].fValue;
-                                            this.inspectionData.specificCriteriaDTOList[j].critIs100PctRequired = result.ipCrit[i].critIs100PctRequired;
-                                        }
-                                    } else {
-                                        if (this.inspectionData.specificCriteriaDTOList[j].riResultPk == result.ipCrit[i].riResultPk) {
-                                            this.inspectionData.specificCriteriaDTOList[j].kQualityIndex = result.ipCrit[i].kQualityIndex;
-                                            this.inspectionData.specificCriteriaDTOList[j].fValue = result.ipCrit[i].fValue;
-                                            this.inspectionData.specificCriteriaDTOList[j].critIs100PctRequired = result.ipCrit[i].critIs100PctRequired;
+                        if (rowData) {
+                            if (angular.isArray(result.ipCrit)) {
+                                for (let i = 0; i < rowData.length; i++) {
+                                    angular.merge(rowData[i], result.ipCrit[i]);
+                                    angular.merge(rowData[i], saveChecks); //Reset criteria save state.
+                                }
+                                for (let i = 0; i < result.ipCrit.length; i++) {
+                                    for (let j = 0; j < this.inspectionData.specificCriteriaDTOList.length; j++) {
+                                        if (result.ipCrit[i].numResultSn) {
+                                            if (this.inspectionData.specificCriteriaDTOList[j].numResultSn == result.ipCrit[i].numResultSn &&
+                                                this.inspectionData.specificCriteriaDTOList[j].businessUnit == result.ipCrit[i].businessUnit) {
+                                                this.inspectionData.specificCriteriaDTOList[j].kQualityIndex = result.ipCrit[i].kQualityIndex;
+                                                this.inspectionData.specificCriteriaDTOList[j].fValue = result.ipCrit[i].fValue;
+                                                this.inspectionData.specificCriteriaDTOList[j].critIs100PctRequired = result.ipCrit[i].critIs100PctRequired;
+                                            }
+                                        } else {
+                                            if (this.inspectionData.specificCriteriaDTOList[j].riResultPk == result.ipCrit[i].riResultPk) {
+                                                this.inspectionData.specificCriteriaDTOList[j].kQualityIndex = result.ipCrit[i].kQualityIndex;
+                                                this.inspectionData.specificCriteriaDTOList[j].fValue = result.ipCrit[i].fValue;
+                                                this.inspectionData.specificCriteriaDTOList[j].critIs100PctRequired = result.ipCrit[i].critIs100PctRequired;
+                                            }
                                         }
                                     }
                                 }
                             }
-                        }
-                        let milStd1916Message = "";
-                        if (result.criterionFailedCritList && result.criterionFailedCritList.length > 0) {
-                            milStd1916Message = (this.vari[0].K_OR_F_FAILURE_1916.replace("%1%", result.criterionFailedCritList.toString()).concat("\n"));
-                        }
-                        if (result.failedCritList && result.failedCritList.length > 0) {
+                            let milStd1916Message = "";
+                            if (result.criterionFailedCritList && result.criterionFailedCritList.length > 0) {
+                                milStd1916Message = (this.vari[0].K_OR_F_FAILURE_1916.replace("%1%", result.criterionFailedCritList.toString()).concat("\n"));
+                            }
+                            if (result.failedCritList && result.failedCritList.length > 0) {
+                                if (milStd1916Message.length > 0) {
+                                    milStd1916Message = milStd1916Message.concat(this.vari[0].FAILED_CRITERIA_1916.replace("%1%", result.failedCritList.toString()).concat("\n"));
+                                } else {
+                                    milStd1916Message = (this.vari[0].FAILED_CRITERIA_1916.replace("%1%", result.failedCritList.toString()).concat("\n"));
+                                }
+                            }
+                            if (result.passedCritList && result.passedCritList.length > 0) {
+                                if (milStd1916Message.length > 0) {
+                                    milStd1916Message = milStd1916Message.concat(this.vari[0].FAILED_CRITERIA_UNDONE_1916.replace("%1%", result.passedCritList.toString()).concat("\n"));
+                                } else {
+                                    milStd1916Message = (this.vari[0].FAILED_CRITERIA_UNDONE_1916.replace("%1%", result.passedCritList.toString()).concat("\n"));
+                                }
+                            }
                             if (milStd1916Message.length > 0) {
-                                milStd1916Message = milStd1916Message.concat(this.vari[0].FAILED_CRITERIA_1916.replace("%1%", result.failedCritList.toString()).concat("\n"));
-                            } else {
-                                milStd1916Message = (this.vari[0].FAILED_CRITERIA_1916.replace("%1%", result.failedCritList.toString()).concat("\n"));
+                                this.messageDialogBoxService.show(milStd1916Message, this.enums.MESSAGE_DIALOG_BOX.OK);
                             }
                         }
-                        if (result.passedCritList && result.passedCritList.length > 0) {
-                            if (milStd1916Message.length > 0) {
-                                milStd1916Message = milStd1916Message.concat(this.vari[0].FAILED_CRITERIA_UNDONE_1916.replace("%1%", result.passedCritList.toString()).concat("\n"));
-                            } else {
-                                milStd1916Message = (this.vari[0].FAILED_CRITERIA_UNDONE_1916.replace("%1%", result.passedCritList.toString()).concat("\n"));
-                            }
-                        }
-                        if (milStd1916Message.length > 0) {
-                            this.messageDialogBoxService.show(milStd1916Message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        if (rowData.length > 0 && this.tmpSelectedCriteria && this.tmpSelectedCriteria.ipNumResultPk == rowData[0].ipNumResultPk) {
+                            this.domain.setFlagChange(false);
+                            this.unlockIP( false );
+                            this.resetSaveChecks();
+                            super.ipDataWasSaved();
+                            this.isInAutoAcceptMode = false;
                         }
                     }
-                    if (rowData.length > 0 && this.tmpSelectedCriteria && this.tmpSelectedCriteria.ipNumResultPk == rowData[0].ipNumResultPk) {
-                        this.domain.setFlagChange(false);
-                        this.unlockIP( false );
-                        this.resetSaveChecks();
-                        super.ipDataWasSaved();
-                        this.isInAutoAcceptMode = false;
-                    }
-                }
-            } );
+                } );
+            }
         });
     }
 
@@ -3545,6 +3604,40 @@ class IpInspectInspectController extends IpInspectController {
             this.selectedCriteria.charDimProperties = charDimProperties;
             this.dataModified();
         }
+    }
+
+    loadActionCodes() {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "RStatus":      "A",
+        };
+        return this.ipInspectService.listActionCodes(params).then(data => {
+            let message = data.message;
+            if (message) {
+                this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.actionList = data.actionCodeList;
+                this.actionList.push("");
+                this.actionList.sort();
+            }
+        });
+    }
+
+    loadFindings() {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "RStatus":      "A"
+        };
+        return this.ipInspectService.listFindingCodes(params).then(data => {
+            let message = data.message;
+            if (message) {
+                this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.findingList = data.findingCodeList;
+                this.findingList.push("");
+                this.findingList.sort();
+            }
+        });
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 6C05E3EA762F3F1C554761C9829E8A15FE3CD508A8D57EEDD6CE21F7D191D583
+// LINT_TAG 732AEDCF0948E1B84D6E198C6BC3A6EEB3EF391F1B5706783952CDFD471C5FF0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -226,7 +226,7 @@ class ncClosureController extends NonconformanceController {
             },
         };
 
-        if ( !this.userData.isWebAdmin || !this.isFromNcUIConfig ) {
+        if ( !this.userData.isWebAdmin || !this.isFromNcUIConfig || this.userData.menuAccessMap.NCfrmNcType372.accessType != "E" ) {
             this.sortableOptionsNCDrawer = {
                 "disabled": true
             };
@@ -1071,6 +1071,7 @@ class ncClosureController extends NonconformanceController {
                 }
                 this.assignViewDataSources( this.generalView, this.standardView, this.NCDrawerView, this.popupView );
                 let combinedArrayOfAllSection = [ this.generalView, this.standardView, this.NCDrawerView, this.popupView ];
+                this.disableIconsForViewOnlyUsers(combinedArrayOfAllSection);
                 this.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
                 if ( this.isNullOrEmpty( this.ncData.nclinesD ) && !this.isFromNcUIConfig ) {
                     this.setScreenViewOnly();
@@ -1730,8 +1731,8 @@ class ncClosureController extends NonconformanceController {
                     $log.info( "goingtostate=", super.getGoingToState() );
                     // this.saveData();
                     let isFromSfeIp = this.domain.previousState && this.domain.previousState.url == "/sfeipinspectresult";
-                    if ((!super.getGoingToState().includes("app.nonconformance")
-                            || super.getGoingToState().includes("app.nonconformance.nclist"))
+                    if (((!super.getGoingToState().includes("app.nonconformance") && !super.getGoingToState().includes("app.shopfloorexecution.sfenonconformance"))
+                            || super.getGoingToState().includes("app.nonconformance.nclist") || super.getGoingToState().includes("app.shopfloorexecution.sfenonconformance.sfenclist"))
                         && this.ncRecord && this.ncRecord.ncsn && !isFromSfeIp) {
                         super.unlockNc(this.ncRecord.ncsn, true);
                         this.domain.stateToReturn = null;
@@ -1936,6 +1937,26 @@ class ncClosureController extends NonconformanceController {
             this.domain.updateConfigFromModalPromise.resolve([]);
         }
         return this.domain.updateConfigFromModalPromise.promise;
+    }
+
+    allowNavNextLine() {
+        if ( !this.isNullOrEmpty( this.ncData.nclinesCls )
+        && (this.scope.currentNumber != null || this.scope.currentNumber != undefined)
+        && this.ncData.nclinesCls.length - 1 > this.scope.currentNumber
+        && !this.isFromNcUIConfig ) {
+            return false;
+        }
+        return true;
+    }
+
+    allowNavPreviousLine() {
+        if ( !this.isNullOrEmpty( this.ncData.nclinesCls )
+        && (this.scope.currentNumber != null || this.scope.currentNumber != undefined)
+        && this.scope.currentNumber > 0
+        && !this.isFromNcUIConfig ) {
+            return false;
+        }
+        return true;
     }
 }
 

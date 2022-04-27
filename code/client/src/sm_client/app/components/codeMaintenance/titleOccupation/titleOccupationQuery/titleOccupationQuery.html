@@ -20,7 +20,7 @@
                     ng-focus="vm.helpModalListener(vm.vari[0].INCLUDE_CHILD_BU, 'Include_Child_BU', 'cfcf58817a549828a51d3a32edf38f594f10e553c87dbfe65e91f8cf33a44efc:2')" >
                 </div>
                 <label ng-show="vm.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint == 'T' && vm.userData.businessUnitObj.buIsMasterBu == 'T'">{{vm.vari[0].INCLUDE_CHILD_BU}}</label>
-                <div dx-check-box='{value: true}' ng-model="vm.titleOccupationQuery.activeRecords"
+                <div dx-check-box='{value: true}' ng-model="vm.domain.active"
                 ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', 'cfcf58817a549828a51d3a32edf38f594f10e553c87dbfe65e91f8cf33a44efc:3')" ></div>
                 <label>{{vm.vari[0].ACTIVE}}</label>
                 <button class="btn btn-md  btn-primary" ng-click="vm.clear()">{{ vm.vari[0].CLEAR }}</button>

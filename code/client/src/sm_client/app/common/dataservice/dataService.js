@@ -1,4 +1,4 @@
-// LINT_TAG BA0D3DD62288B9FE70620033B341D9E1747757679795C71D15A1222FD4BB3187
+// LINT_TAG 6A6FDE92AD412C9F59A53C8BC982A9FB65AE24A5A1AF3AF423F73131B9E92534
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10604,6 +10604,9 @@ class DataService {
     queryCharManagement(params) {
         return this.doPut('queryCharManagement', params);
     }
+    getCharManagementActivePartNumRelList(params) {
+        return this.doPut('getCharManagementActivePartNumRelList', params);
+    }
 
     getCharManagementDrawingFile(params) {
         return this.doPut('getCharManagementDrawingFile', params, undefined, { "responseType": "arraybuffer" });
@@ -10611,6 +10614,9 @@ class DataService {
 
     getCharManagementBubbles(params) {
         return this.doPut('getCharManagementBubbles', params, true);
+    }
+    getCharManagementAllBubbles(params) {
+        return this.doPut('getCharManagementAllBubbles', params, true);
     }
 
     completeCharManagement(params) {
@@ -11073,6 +11079,14 @@ class DataService {
 
     getCharManagementPartNumbers(params) {
         return this.doPut('getCharManagementPartNumbers', params);
+    }
+
+    getPersonnelIdDeptNum( params ) {
+        return this.doPut('tm/getPersonnelIdDeptNum', params);
+    }
+
+    getMenuItemAccessMap(params) {
+        return this.doPut('getMenuItemAccessMap', params);
     }
 
     static factory($q, $http, restService) {

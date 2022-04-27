@@ -1,4 +1,4 @@
-// LINT_TAG 1B90E551D83890B50E280419D36FD35A4B7756D04A3AD596AC96BEEF3EC29B6C
+// LINT_TAG C03F58B7F7C53201D3EF44A8482A1466364359212D294A3960B2021420EC9051
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1235,6 +1235,8 @@ class SmGeneralController extends SupplierMasterController {
                         this.smQAGridConfig = this.getPreviewListGridConfig(this.vari);
                         this.calculateTotalScore();
                         angular.element('#srCategoryPreview').modal('show');
+                    } else {
+                        this.updateSrCategory();
                     }
                 }
             });

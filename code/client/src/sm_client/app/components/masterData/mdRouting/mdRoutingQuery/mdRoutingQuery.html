@@ -190,6 +190,23 @@
                             <input type="number" validate-number class="form-control" ng-model="vm.queryData.planNumber"
                             max="9999999999" onKeyPress="if(this.value.length==10) return false;" ng-focus="vm.helpModalListener(vm.vari[0].PLAN_NUMBER, 'PLAN_NUMBER', '2e3ba44404873c3e34d38854b45575f2526209126ed6248c02918b21356a0ff6:25')" >
                         </div>
+                        <div class="col-md-6">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PLAN_REVISION}}">{{vm.vari[0].PLAN_REVISION}}</label>
+                            <input type="number" validate-number class="form-control" ng-model="vm.queryData.planRevision"
+                            max="9999999999" onKeyPress="if(this.value.length==10) return false;">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
+                            <input type="text" class="form-control" ng-model="vm.queryData.partNumber" name="none" autocomplete="off" 
+                            maxlength="50" capitalize="true">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_REVISION}}">{{vm.vari[0].PART_REVISION}}</label>
+                            <input type="text" class="form-control" ng-model="vm.queryData.partRevision" name="none" autocomplete="off"
+                            maxlength="20" capitalize="true">
+                        </div>
                     </div>
                 </div>
             </div>

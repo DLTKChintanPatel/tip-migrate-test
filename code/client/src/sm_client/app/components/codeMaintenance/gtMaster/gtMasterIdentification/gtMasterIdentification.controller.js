@@ -1,4 +1,4 @@
-// LINT_TAG 5FCFC18BE03D0938F5F580669DE3B09B068B96127E3BDEBA7B2F5639443F4EC4
+// LINT_TAG 9E9C9386365BABCB3A9E1B72F345AF2F4F59EB5F55AFB51DBBAB69DDCEA081AA
 'use strict';
 import GTMasterController from '../gtMaster.controller';
 import $log from 'hlog';
@@ -1361,7 +1361,7 @@ class GTMasterIdentificationController extends GTMasterController {
             },
             {
                 "id":                      "technician",
-                "elementType":             "searchableinput",
+                "elementType":             "mixedcasesearchableinput",
                 "displayLabelID":          "GT_TECHNICIAN",
                 "isVisible":               true,
                 "drawRedBorder":           false,

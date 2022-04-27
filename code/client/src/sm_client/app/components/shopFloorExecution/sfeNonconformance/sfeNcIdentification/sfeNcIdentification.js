@@ -1,4 +1,4 @@
-// LINT_TAG 520B86071C716002A14CD5ADA7E41AD21F7262A9AEAA675508E15CAE2F8748DC
+// LINT_TAG DC6E50404A5F675F0D2174BAAD41C16DD9AC7578D7CB51C5F33AD5C95A92D6A7
 'use strict';
 import 'angular-ui';
 import angular from 'angular';
@@ -33,19 +33,19 @@ import WorkCenterFindForm from '../../../common/workCenterFind/workCenterFind';
 import WorkOrderFindForm from '../../../common/workOrderFindForm/workOrderFindForm';
 import ZoomMemoForm from '../../../common/zoomMemoForm/zoomMemoForm';
 
-let ncIdentificationComponent = function(){
+let ncIdentificationComponent = function() {
     return {
         template,
         controller,
-        restrict: 'E',
-        controllerAs: 'vm',
-        scope: {},
-        bindToController: true
+        "restrict":         'E',
+        "controllerAs":     'vm',
+        "scope":            {},
+        "bindToController": true
     };
 };
 
 let ncIdentification = angular.module('sfeNcIdentification',  [
-    'ui.router','dx','ngSanitize','app.common', 'grid','supplierfindform','partnumberfindform',
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'supplierfindform', 'partnumberfindform',
     'ponumberfindform', 'zoommemoform', 'customerfindform', 'receiverfindform', 'workorderfindform',
     'infodrilldownform', 'locationfindform', 'programfindform', 'operationfindform', 'alternatepartfindform',
     'factoryfindform', 'productgroupfindform', 'productsubgroupfindform', WorkCenterFindForm.name,
@@ -56,12 +56,13 @@ let ncIdentification = angular.module('sfeNcIdentification',  [
 
         $stateProvider
             .state('app.shopfloorexecution.sfenonconformance.sfencidentification', {
-                url: '/sfencidentification',
-                template: '<sfencidentification></sfencidentification>',
-                params: {
-                    ncType : null,   //Used on create of new NC
-                    ncsn: null,
-                    ncData: null
+                "url":      '/sfencidentification',
+                "template": '<sfencidentification></sfencidentification>',
+                "params":   {
+                    "ncType":        null,   //Used on create of new NC
+                    "ncsn":          null,
+                    "ncData":        null,
+                    "stateToReturn": null
                     // ncCreateObj : null, /*This parameter is used to pass the current state of the ncCreate controller.
                     // The original intent was to save the current state of ncCreate screen across multiple screens within the create workflow. */
                     // nonconformanceListDto: null,      /*This parameter is intended to be used to pull or create a new Nonconformance.*/
@@ -71,8 +72,8 @@ let ncIdentification = angular.module('sfeNcIdentification',  [
                 },
             });
     })
-.directive('sfencidentification', ncIdentificationComponent)
-.factory('ncIdentificationService', ncIdentificationService.factory);
+    .directive('sfencidentification', ncIdentificationComponent)
+    .factory('ncIdentificationService', ncIdentificationService.factory);
 
 export default ncIdentification;
 

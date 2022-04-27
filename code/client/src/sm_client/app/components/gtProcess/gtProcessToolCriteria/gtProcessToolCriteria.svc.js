@@ -1,4 +1,4 @@
-// LINT_TAG 8A87EBBE04AB3D57D3470E3C67A3F4958A7BF9AF41117758737C51B901684EDC
+// LINT_TAG B222C7A3384EF1BC5D8567F6110EB9386B215FA371E04F6D5A12F55587821440
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6,6 +6,14 @@ import lodash from 'lodash';
 class GtProcessToolCriteriaService {
     constructor(dataService) {
         this.dataService = dataService;
+    }
+
+    listActionCodes(params) {
+        return this.dataService.listActionCodes(params).then(result => result.data);
+    }
+
+    listFindingCodes(params) {
+        return this.dataService.listFindingCodes(params).then(result => result.data);
     }
 
     getGtToolCriteriaColumns(lang) {

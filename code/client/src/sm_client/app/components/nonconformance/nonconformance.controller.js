@@ -1,4 +1,4 @@
-// LINT_TAG DA69ABECE42FEFB317DBF203A35B1F6CE76B19C774462BD819906CA0EEAD6A12
+// LINT_TAG 23EC2ECA320CE189EA94444DDA4B16AD7F70B550BCEA431D8120507286EC6CF4
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -1147,13 +1147,13 @@ class NonconformanceController extends ComponentController {
             row.ncPartNumber = ncRecord.ncPn;
             row.isNcViewOnly = false;
             let ncList = this.domain.getNcList();
-            let index = ncList.indexOf(this.domain.getSelectedListRow());
-            if (index != -1) {
-                ncList[index] = row;
+
+            let selectedListRowItem = ncList.find(item => item.ncsn == ncRecord.ncsn
+                && item.businessUnit == ncRecord.businessUnit);
+            if (selectedListRowItem) {
+                lodash.merge(selectedListRowItem, ncRecord);
+                this.domain.setSelectedListRow(selectedListRowItem);
             }
-            this.domain.setNcList(ncList);
-            //            this.domain.currentGridResults[this.domain.currentNcRecordIndex] = row;
-            this.domain.setSelectedListRow(row);
         }
     }
 
@@ -5505,6 +5505,14 @@ class NonconformanceController extends ComponentController {
         this.ncRecord = this.domain.getNcData().ncRecord;
         return detailTaskPlanReq === 'T' && (!this.ncRecord.ncType.activateTaskPlanningDis || this.ncRecord.ncType.activateTaskPlanningDis === 'F')
         && this.checkDispositionCodeTaskPlanRelExists(disposition, ncTypeTaskPlanTemplates) === 'T';
+    }
+
+    disableIconsForViewOnlyUsers(allElements) {
+        if (this.isFromNcUIConfig && this.userData.menuAccessMap.NCfrmNcType372.accessType != "E") {
+            allElements.forEach(elements => {
+                this.disableValidationIcons(elements);
+            });
+        }
     }
 }
 
