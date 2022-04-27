@@ -1,4 +1,4 @@
-// LINT_TAG A538E0FB40B00440F77010C399488ECB886A800A9702B015ECFBBE4D3F4A9CB3
+// LINT_TAG C5719B8C3488C455E630BCA98FAD4DE6EC2BB1D0612FCE6354D219713302DB1D
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -152,11 +152,11 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                 },
                 {
                     "name":  thisScope.vari[0].DM_REVISION,
-                    "value": dmData.revision
+                    "value": dmData.docRev
                 },
                 {
                     "name":  thisScope.vari[0].DOCUMENT_REVISION,
-                    "value": dmData.docRev
+                    "value": dmData.documentRevision
                 },
                 {
                     "name":  thisScope.vari[0].TITLE,
@@ -166,7 +166,8 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                     "name":  thisScope.vari[0].IDENTIFIER,
                     "value": dmData.documentIdentifier
                 }
-            ],
+            ],
+
             "size": 'md'
         };
     };
@@ -1446,8 +1447,9 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                                             attachmentExtra.latestDmStatus = data.data.resultList[0].latestDmStatus;
                                             attachmentExtra.isDmTemplate = data.data.resultList[0].isFillInTemplate == 'T';
                                             attachmentExtra.filenameShort = data.data.resultList[0].filename;
-                                            attachmentExtra.revision = data.data.resultList[0].revision;
+                                            attachmentExtra.docRev = data.data.resultList[0].docRev;
                                             attachmentExtra.docTitle = data.data.resultList[0].docTitle;
+                                            attachmentExtra.documentRevision = data.data.resultList[0].documentRevision;
                                             attachmentExtra.documentIdentifier = data.data.resultList[0].documentIdentifier;
                                             if (data.data.resultList[0].filename || data.data.resultList[0].dmStatus == 'REL') {
                                                 attachmentExtra.filename = data.data.resultList[0].filename;
