@@ -1,4 +1,4 @@
-// LINT_TAG 56E1852BB8FFE0152BBF5F85C04C8F958F3E96055A08FEB34F28104F0DD75E0F
+// LINT_TAG DFAEA4E5A8479034D8E28B4EA5F93CAAF9E7EE48CB3E93948EBD97BD8F62B2F7
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4402,7 +4402,7 @@ public class NonconformanceService {
                 finalStatus = getNextConfiguredStatus(null, ncTypeHistObj, finalStatus, ncPwadmin);
             }
         } else if (finalStatus != NonconformanceStatus.WCA){
-            throw new Exception("TEST forced from NC Process. ");
+//            throw new Exception("TEST forced from NC Process. ");
         }
 
 //        NonconformanceStatus tempStatus = originalStatus;

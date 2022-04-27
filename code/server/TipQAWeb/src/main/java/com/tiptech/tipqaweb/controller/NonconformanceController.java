@@ -1,4 +1,4 @@
-// LINT_TAG A91B2574F68C2B6E1D5C812D7404E48E51F91EDEFC8C7F7AF1332F793A46A2AA
+// LINT_TAG A31336C585027BE714AA6E97C6519EE338AD005DA0E9526915D165460DC208D6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,6 +29,7 @@ import com.tiptech.tipqadatamodel.dto.NcPopup75ResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcProcessReportTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcProcessReportTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcProcessReportTypeResponseDTO;
+import com.tiptech.tipqadatamodel.dto.NcReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcReverseResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateListResponseDTO;
@@ -86,7 +87,6 @@ import com.tiptech.tipqaservices.dto.NcPopup75DetailDataSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.NcPopup75DetailDataSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.NcProcessToNextStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.NcProcessToNextStatusResponseDTO;
-import com.tiptech.tipqadatamodel.dto.NcReportRequestDTO;
 import com.tiptech.tipqaservices.dto.NcReverseRequestDTO;
 import com.tiptech.tipqaservices.dto.NcSerialClsListDTO;
 import com.tiptech.tipqaservices.dto.NcSerialCreateListDTO;
@@ -106,9 +106,9 @@ import com.tiptech.tipqaservices.dto.NclineDListDTO;
 import com.tiptech.tipqaservices.dto.NclineListDTO;
 import com.tiptech.tipqaservices.dto.NonconformListResponseDTO;
 import com.tiptech.tipqaservices.dto.NonconformSplitLetterRequestDTO;
+import com.tiptech.tipqaservices.dto.NonconformSplitLetterResponseDTO;
 import com.tiptech.tipqaservices.dto.NonconformSplitTraceRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformSplitTraceResponseDTO;
-import com.tiptech.tipqaservices.dto.NonconformSplitLetterResponseDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceCleanupRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceGetRequestDTO;
@@ -140,6 +140,7 @@ import com.tiptech.tipqaservices.service.StandardClosureService;
 import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqaservices.service.ValidationService;
 import com.tiptech.tipqaweb.service.PushNotificationService;
+import org.apache.commons.logging.LogFactory;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.BeanUtils;
@@ -1136,10 +1137,8 @@ public class NonconformanceController {
             }
         } catch (Throwable e) {
             response = new NcProcessToNextStatusResponseDTO();
-//            logger.error(e.getMessage(), e);
-//            LogFactory.release(NonconformanceController.class.getClassLoader());
-            logger.info("TEST");
-            logger.error("TEST");
+            logger.error(e.getMessage(), e);
+            LogFactory.release(NonconformanceController.class.getClassLoader());
             response.setMessage(((e.getMessage() == null) ? e.getClass().getName() : e.getMessage()));
         }
         return response;
