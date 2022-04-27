@@ -1,4 +1,4 @@
-// LINT_TAG 1EE94F382FF6CC0A52B80CD30C29179516D70749E8C92412D8D23E51639954C7
+// LINT_TAG 4779CEAB2B54E2292F9697B62C23BA658FB7468BBF6BCF637A0CC0039856B592
 package com.tiptech.tipqadatamodel.domain;
 
 public class GCharMngmntPartNumRel {
@@ -7,6 +7,28 @@ public class GCharMngmntPartNumRel {
     private String partNumber;
     private String partRevision;
     private String businessUnit;
+    private String rStatus;
+
+    public GCharMngmntPartNumRel() {
+
+    }
+
+    public GCharMngmntPartNumRel(long gCharMngmntPartNumRelPk, long gCharManagementPk, String partNumber, String partRevision, String businessUnit, String rStatus) {
+        this.gCharMngmntPartNumRelPk = gCharMngmntPartNumRelPk;
+        this.gCharManagementPk = gCharManagementPk;
+        this.partNumber = partNumber;
+        this.partRevision = partRevision;
+        this.businessUnit = businessUnit;
+        this.rStatus = rStatus;
+    }
+
+    public String getrStatus() {
+        return rStatus;
+    }
+
+    public void setrStatus(String rStatus) {
+        this.rStatus = rStatus;
+    }
 
     public long getgCharMngmntPartNumRelPk() {
         return gCharMngmntPartNumRelPk;
