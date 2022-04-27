@@ -1,12 +1,8 @@
-// LINT_TAG D7236A2E92DB338567D069C19A8D4B54943AD916E3FA1601DA753FDE4E41A03B
+// LINT_TAG 18C4A49468809C7FF2FC476DF08539EE8F362ACF8F4BF46BE574447400E438FC
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableAccess;
 import com.tiptech.tipqadatamodel.domain.GTransactLog;
-import com.tiptech.tipqadatamodel.domain.ServerLogRequestDTO;
-import com.tiptech.tipqadatamodel.domain.ServerLogResponseDTO;
-import com.tiptech.tipqadatamodel.domain.ServerLogSendEmailDTO;
-import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BusinessUnitDTO;
 import com.tiptech.tipqadatamodel.dto.SQMDashboardPrefsDTO;
 import com.tiptech.tipqadatamodel.dto.UserSavedQueryResponseDTO;
@@ -33,7 +29,6 @@ import com.tiptech.tipqaservices.dto.getBUObjectRequestDTO;
 import com.tiptech.tipqaservices.dto.getLanguageRequestDTO;
 import com.tiptech.tipqaservices.dto.setDefaultBURequestDTO;
 import com.tiptech.tipqaservices.dto.setDefaultBUResponseDTO;
-import com.tiptech.tipqaservices.service.AccessControl.ServerLogService;
 import com.tiptech.tipqaservices.service.LanguageService;
 import com.tiptech.tipqaservices.service.TransactionLogService;
 import com.tiptech.tipqaservices.service.UserInfo;
@@ -104,9 +99,6 @@ public class LoginController {
 
     @Autowired
     private LanguageService langService;
-
-    @Autowired
-    private ServerLogService serverLogService;
 
     public LoginController() {
     }
@@ -702,49 +694,4 @@ public class LoginController {
         return response;
     }
 
-    @RequestMapping(value = "/getServerLogs", method = RequestMethod.PUT)
-    ServerLogResponseDTO viewServerLog(@RequestBody ServerLogRequestDTO request) {
-        ServerLogResponseDTO response = null;
-        try {
-            if (request != null) {
-                response = serverLogService.getServerLogForView(request);
-            }
-        } catch (Exception ex) {
-            logger.error(ex.getMessage(), ex);
-            response = new ServerLogResponseDTO();
-            response.setMessage(ex.getMessage());
-        }
-        return response;
-    }
-
-
-    @RequestMapping(value = "/getServerLogsForEmail", method = RequestMethod.PUT)
-    AttachmentResponseDTO getServerLogsForEmail(@RequestBody ServerLogRequestDTO request) {
-        AttachmentResponseDTO response = null;
-        try {
-            if (request != null) {
-                response = serverLogService.getServerLogsForEmail(request);
-            }
-        } catch (Exception ex) {
-            logger.error(ex.getMessage(), ex);
-            response = new AttachmentResponseDTO();
-            response.setMessage(ex.getMessage());
-        }
-        return response;
-    }
-
-    @RequestMapping(value = "/sendServerLogEmail", method = RequestMethod.PUT)
-    ServerLogResponseDTO sendServerLogEmail(@RequestBody ServerLogSendEmailDTO request) {
-        ServerLogResponseDTO response = null;
-        try {
-            if (request != null) {
-                response = serverLogService.sendServerLogEmail(request);
-            }
-        } catch (Exception ex) {
-            logger.error(ex.getMessage(), ex);
-            response = new ServerLogResponseDTO();
-            response.setMessage(ex.getMessage());
-        }
-        return response;
-    }
 }

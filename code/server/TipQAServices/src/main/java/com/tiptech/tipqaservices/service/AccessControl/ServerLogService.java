@@ -1,4 +1,4 @@
-// LINT_TAG CEF27CC2EFAA85C1BF02A3602178B72EDE538A99429228BC3C5A72D8DB47F414
+// LINT_TAG 71CB7568B744A8E2FD772F000E15FAD981B1F82B93E51E4092082645F445DDAF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,9 +9,10 @@ package com.tiptech.tipqaservices.service.AccessControl;
 import com.tiptech.tipqadatamodel.domain.ModuleLogLevelDTO;
 import com.tiptech.tipqadatamodel.domain.ServerLogRequestDTO;
 import com.tiptech.tipqadatamodel.domain.ServerLogResponseDTO;
-import com.tiptech.tipqadatamodel.domain.ServerLogSendEmailDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.EmailWithAttachmentSendDTO;
+import com.tiptech.tipqadatamodel.enums.UpdateKind;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.FileUtils;
 import com.tiptech.tipqaservices.enums.ServerLogEnums;
@@ -303,28 +304,35 @@ public class ServerLogService {
             FileUtils.createFile(serverLogPath, null, "log");
             String fileName = serverLogPath + ".log";
             FileUtils.writeToFile(singleModuleResponse.getLogMsg(), fileName, false);
-            response = uploadLogFilesInDB(request, fileName);
+
+            AttachmentUpdateRequestDTO attachReq = new AttachmentUpdateRequestDTO();
+            copyProperties(response, attachReq);
+            attachReq.setBusinessUnit(singleModuleReq.getBusinessUnit());
+
+            response = uploadLogFilesInDB(attachReq, fileName);
         }
 
         return response;
     }
 
-    private AttachmentResponseDTO uploadLogFilesInDB(ServerLogRequestDTO request, String filePath) throws Exception {
-        AttachmentUpdateRequestDTO req = new AttachmentUpdateRequestDTO();
+    private AttachmentResponseDTO uploadLogFilesInDB(AttachmentUpdateRequestDTO req, String filePath) throws Exception {
 
         File file = new File(filePath);
 
-        req.setBusinessUnit(request.getBusinessUnit());
         req.setFilename(file.getName());
         req.setAttachment(Files.readAllBytes(Paths.get(filePath)));
         req.setModuleType("AC");
+        req.setUpdateKind(UpdateKind.Insert);
 
         return attachmentsService.updateAttachment(req);
     }
 
 
-    public ServerLogResponseDTO sendServerLogEmail(ServerLogSendEmailDTO request) throws Exception {
+    public ServerLogResponseDTO sendServerLogEmail(EmailWithAttachmentSendDTO request) throws Exception {
         ServerLogResponseDTO response = new ServerLogResponseDTO();
+
+//        List<AttachmentResponseDTO> attachmentList = attachmentsService.getAttachmentList(request.getAttachmentInfo());
+
 
 
 

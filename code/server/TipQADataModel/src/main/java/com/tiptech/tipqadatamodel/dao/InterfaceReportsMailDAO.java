@@ -1,7 +1,8 @@
-// LINT_TAG C337BFD87C5871C0497536428DCD3E8B70DC58BCB4C3FB3888665177FB25AD25
+// LINT_TAG B243A825CF1D8E2F7224E3FA187E10D0F77448A9F329E0D4EFB027BD9572A782
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.TEmailOptions;
+import com.tiptech.tipqadatamodel.dto.EmailAttachmentDTO;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JRExporterParameter;
 import net.sf.jasperreports.engine.JasperPrint;
@@ -22,6 +23,7 @@ import javax.mail.internet.MimeBodyPart;
 import javax.mail.internet.MimeMessage;
 import javax.mail.internet.MimeMultipart;
 import java.io.ByteArrayOutputStream;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Properties;
@@ -114,15 +116,32 @@ public class InterfaceReportsMailDAO {
     public static boolean sendMail(byte[] bytearray, String title, String emailRecipients, String ccRecipients,
                                    Date currentDate, TEmailOptions emailOptions, String bodyText, String businessUnit,
                                    String subject, String fromEmail) throws Exception {
+
+        EmailAttachmentDTO emailAttachmentDTO = new EmailAttachmentDTO();
+        emailAttachmentDTO.setBytearray(bytearray);
+        emailAttachmentDTO.setTitle(title);
+        List<EmailAttachmentDTO> emailAttachmentList = new ArrayList<>();
+        emailAttachmentList.add(emailAttachmentDTO);
+
+        return sendMail(emailAttachmentList, emailRecipients, ccRecipients, currentDate, emailOptions, bodyText,
+                businessUnit, subject, fromEmail);
+    }
+
+    public static boolean sendMail(List<EmailAttachmentDTO> emailAttachmentList, String emailRecipients, String ccRecipients,
+                                   Date currentDate, TEmailOptions emailOptions, String bodyText, String businessUnit,
+                                   String subject, String fromEmail) throws Exception {
         //byte[] bytearray = exportReportToByteArray(attachment);
         // Create a multipar message
         Multipart multipart = new MimeMultipart();
         //Attach File for mail
-        MimeBodyPart msgBodyPart = new MimeBodyPart();
-        BufferedDataSource bds = new BufferedDataSource(bytearray, title);
-        msgBodyPart.setDataHandler(new DataHandler(bds));
-        msgBodyPart.setFileName(bds.getName());
-        multipart.addBodyPart(msgBodyPart);
+        for (EmailAttachmentDTO emailAttachment : emailAttachmentList) {
+            MimeBodyPart msgBodyPart = new MimeBodyPart();
+            BufferedDataSource bds = new BufferedDataSource(emailAttachment.getBytearray(), emailAttachment.getTitle());
+            msgBodyPart.setDataHandler(new DataHandler(bds));
+            msgBodyPart.setFileName(bds.getName());
+            multipart.addBodyPart(msgBodyPart);
+        }
+
         if(bodyText != null) {
             MimeBodyPart msgBodyText = new MimeBodyPart();
             msgBodyText.setText(bodyText);
