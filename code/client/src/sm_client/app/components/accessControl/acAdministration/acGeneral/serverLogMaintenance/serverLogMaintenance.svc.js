@@ -1,4 +1,4 @@
-// LINT_TAG 136F044A3F7941E479DB6FFDEBF03BB966894845FC18EB7CE7608FB231138879
+// LINT_TAG FDEE0A85BACBB7255FB48B22E3A68168F988291577A846C12FFF1ED26F1B3CAD
 'use strict';
 
 class ServerLogMaintenanceService {
@@ -23,7 +23,7 @@ class ServerLogMaintenanceService {
             },
             {
                 "alignment":      'left',
-                "dataField":      'loggingLevel',
+                "dataField":      'loglevel',
                 "caption":        lang.LOGGING_LEVEL,
                 "allowSorting":   false,
                 "allowFiltering": false,

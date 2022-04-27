@@ -1,4 +1,4 @@
-// LINT_TAG A68B1DF4FFFA5BD645EF6F161B26D932724D47601905E7AFFF5528BC32EE2726
+// LINT_TAG F446840349EB601A22EF19189D6E2CA23B8BAAA1F3AD8E0A555FA2806AFDB273
 'use strict';
 import $log from 'hlog';
 
@@ -27,6 +27,7 @@ class ServerLogMaintenanceController extends ComponentController {
         this.validateUnAuthorizedAccess('ACfrmServerLogMaintenance326');
 
         this.prepareDataSource();
+        this.getAttachmentSettings();
         this.serverLogGridConfig = this.getGridConfig(this);
 
         // this.setScreenReadOnly();
@@ -46,11 +47,11 @@ class ServerLogMaintenanceController extends ComponentController {
     }
 
     setScreenReadOnly() {
-        if (this.userData.menuAccessMap.CMfrmServerLogMaintenance1135 && this.userData.menuAccessMap.CMfrmServerLogMaintenance1135.accessType == 'E' &&
+        if (this.userData.menuAccessMap.ACfrmServerLogMaintenance326 && this.userData.menuAccessMap.ACfrmServerLogMaintenance326.accessType == 'E' &&
             this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit) {
-            this.domain.isScreenReadOnly = this.domain.showHistory;
+            this.domain.isReadOnly = this.domain.showHistory;
         } else {
-            this.domain.isScreenReadOnly = true;
+            this.domain.isReadOnly = true;
         }
     }
 
@@ -66,8 +67,10 @@ class ServerLogMaintenanceController extends ComponentController {
             "logButton": ""
         } ];
 
+        this.attachementList = new Set();
+        this.dataSource = this.serverLogMaintenanceService.getGridDataSource(this.vari[0]);
         this.dataSource = this.dataSource.map(item => {
-            item.loggingLevel = this.getCachedModuleLogLevelValue(item.moduleKey);
+            item.loglevel = this.getCachedModuleLogLevelValue(item.moduleKey);
             return item;
         });
     }
@@ -96,7 +99,7 @@ class ServerLogMaintenanceController extends ComponentController {
                 return;
             }
             $.each( columns, ( index, col ) => {
-                if ( col.dataField === 'loggingLevel' ) {
+                if ( col.dataField === 'loglevel' ) {
                     col.lookup = {
                         "dataSource": [
                             { "key": 'DEBUG', "value": 'DEBUG' },
@@ -108,7 +111,7 @@ class ServerLogMaintenanceController extends ComponentController {
                         "displayExpr": 'value'
                     };
                     col.cellTemplate = (container, options) => {
-                        container.append(options.data.loggingLevel);
+                        container.append(options.data.loglevel);
                     };
                 }
             });
@@ -117,7 +120,7 @@ class ServerLogMaintenanceController extends ComponentController {
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
 
-            if (e.dataField == "loggingLevel") {
+            if (e.dataField == "loglevel") {
                 e.editorOptions.onValueChanged = function (args) {
                     $log.info('onValueChanged', args);
                     e.setValue(args.value);
@@ -177,24 +180,23 @@ class ServerLogMaintenanceController extends ComponentController {
     }
 
     refreshLogs() {
-        this.getServerLogs(this.logResponse.module, this.logResponse.loggingLevel);
+        this.getServerLogs(this.logResponse.module, this.logResponse.loglevel);
     }
 
-    getServerLogs(moduleName, loggingLevel) {
-        let dataGrid = getGridInstance(this.serverLogGridContainer);
-        $log.info('getServerLogs ', dataGrid);
+    getServerLogs(moduleName, loglevel) {
+        $log.info('getServerLogs ');
         let params = {
-            "module":       moduleName,
-            "loggingLevel": loggingLevel,
+            "module":   moduleName,
+            "loglevel": loglevel,
         };
         this.serverLogMaintenanceService.getServerLogs(params).then((data)=>{
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.logResponse = {
-                    "logMsg":       data.logMsg,
-                    "module":       moduleName,
-                    "loggingLevel": loggingLevel
+                    "logMsg":   data.logMsg,
+                    "module":   moduleName,
+                    "loglevel": loglevel
                 };
                 angular.element('#viewLogModal').modal('show');
             }
@@ -236,6 +238,81 @@ class ServerLogMaintenanceController extends ComponentController {
                 break;
         }
         return doLogout;
+    }
+
+    openEmailSendingModal() {
+        let dataGrid = getGridInstance(this.serverLogGridContainer);
+        $log.info('getServerLogs ', dataGrid);
+
+        let selectedRows = dataGrid.getSelectedRowsData();
+        let moduleLogLevelList = selectedRows.map(item => {
+            return {
+                "module":   item.module,
+                "loglevel": item.loglevel
+            };
+        });
+
+        let params = {
+            "moduleLogLevelList": moduleLogLevelList
+        };
+
+        this.serverLogMaintenanceService.getServerLogsForEmail(params).then((data)=>{
+            if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.emailAttachmentSettings.attachmentGrp = data.attachmentGrp;
+                this.emailAttachmentSettings.businessUnit = data.businessUnit;
+                this.emailAttachmentSettings.critAttachPk = data.critAttachPk;
+                this.attachementList.add({
+                    "moduleType":    "AC",
+                    "businessUnit":  this.emailAttachmentSettings.businessUnit,
+                    "attachmentGrp": this.emailAttachmentSettings.attachmentGrp
+                });
+
+                angular.element('#editTemplateModal').modal('show');
+            }
+        });
+    }
+
+    getEmailEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.toolbar.items = this.serverLogMaintenanceService.getToolBarItems();
+        editorConfig.height = 350;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstance = instance.getQuillInstance();
+            quillInstance.on('text-change', function (delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.contentEdited = true;
+                    self.valueChanged();
+                }
+            });
+            angular.element(`#templateEditorContainer .dx-quill-container`).on('focusin', function () {
+                self.currentFocusElement = ELEMENT_TYPE.EDITOR;
+            });
+        };
+        editorConfig.width = '100%';
+        editorConfig.bindingOptions = {
+            "value":    'vm.currentSelectedTemplate.content',
+            "readOnly": 'false',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getAttachmentSettings() {
+        this.emailAttachmentSettings = {
+            "isViewOnly":          false,
+            "moduleType":          "AC",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
     }
 }
 

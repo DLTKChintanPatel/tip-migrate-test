@@ -1,4 +1,4 @@
-// LINT_TAG 6A6FDE92AD412C9F59A53C8BC982A9FB65AE24A5A1AF3AF423F73131B9E92534
+// LINT_TAG 413C8FE88D77C6A66661E8B983F5AB9E7B7B9CF0AA315F1DCDD1AA6AA1E2FE1B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11085,6 +11085,10 @@ class DataService {
 
     getServerLogs(params) {
         return this.doPut('getServerLogs', params);
+    }
+
+    getServerLogsForEmail(params) {
+        return this.doPut('getServerLogsForEmail',  params);
     }
 
     static factory($q, $http, restService) {
