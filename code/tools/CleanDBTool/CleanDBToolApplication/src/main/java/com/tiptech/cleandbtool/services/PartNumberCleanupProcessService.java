@@ -1,6 +1,6 @@
 package com.tiptech.cleandbtool.services;
 
-import com.tiptech.cleandbtool.controllers.MainWindowController;
+import com.tiptech.cleandbtool.controllers.PartNumberCleanupController;
 import com.tiptech.cleandbtool.dto.ItemMaster;
 import com.tiptech.cleandbtool.entities.enums.Enums.MODULE;
 import com.tiptech.cleandbtool.entities.Settings;
@@ -15,18 +15,18 @@ import java.util.List;
 import static org.apache.commons.lang3.StringUtils.isEmpty;
 
 
-public class ProcessService{
+public class PartNumberCleanupProcessService {
     RingProgressIndicator ringProgressIndicator;
-    MainWindowController mainWindowController;
+    PartNumberCleanupController partNumCleanupController;
     ItemMasterService itemMasterService;
     RIModuleService riModuleService;
     IPModuleService ipModuleService;
     NCModuleService ncModuleService;
     CAModuleService caModuleService;
 
-    public ProcessService(RingProgressIndicator ringProgressIndicator, MainWindowController mainWindowController) {
+    public PartNumberCleanupProcessService(RingProgressIndicator ringProgressIndicator, PartNumberCleanupController partNumCleanupController) {
         this.ringProgressIndicator = ringProgressIndicator;
-        this.mainWindowController = mainWindowController;
+        this.partNumCleanupController = partNumCleanupController;
         this.riModuleService = new RIModuleService();
         this.ipModuleService = new IPModuleService();
         this.itemMasterService = new ItemMasterService();
@@ -51,7 +51,7 @@ public class ProcessService{
 
             @Override
             protected void done() {
-                mainWindowController.processFinished();
+                partNumCleanupController.processFinished();
             }
         }).execute();
     }
@@ -76,7 +76,7 @@ public class ProcessService{
 
     private boolean processPartNumberByModule(String partNumber, String businessUnit, MODULE moduleName) {
         long startTime = System.currentTimeMillis();
-        mainWindowController.updateBeforeProcess(partNumber, businessUnit, moduleName.getValue());
+        partNumCleanupController.updateBeforeProcess(partNumber, businessUnit, moduleName.getValue());
         Settings.currentProcessedModule = moduleName.getValue();
         boolean success = false;
 
@@ -100,7 +100,7 @@ public class ProcessService{
         boolean finalSuccess = success;
         long endTime = System.currentTimeMillis();
         String elapsedTime = Utils.convertElapsedTimeToString(startTime, endTime);
-        mainWindowController.updateAfterProcess(finalSuccess, moduleName.getValue(), elapsedTime);
+        partNumCleanupController.updateAfterProcess(finalSuccess, moduleName.getValue(), elapsedTime);
         return success;
     }
 }
