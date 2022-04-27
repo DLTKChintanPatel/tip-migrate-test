@@ -1,4 +1,4 @@
-// LINT_TAG F446840349EB601A22EF19189D6E2CA23B8BAAA1F3AD8E0A555FA2806AFDB273
+// LINT_TAG 7A14373E982264702A614382BE9CAA1F82BCAAFAADE71BC20BCF14F47A3E9064
 'use strict';
 import $log from 'hlog';
 
@@ -56,17 +56,6 @@ class ServerLogMaintenanceController extends ComponentController {
     }
 
     prepareDataSource() {
-        this.dataSource = [ {
-            "module":    this.vari[0].ACCESS_CONTROL,
-            "moduleKey": this.vari[0].AC_MODULE,
-            "logButton": ""
-        },
-        {
-            "module":    this.vari[0].NONCONFORMANCE,
-            "moduleKey": this.vari[0].NC_ABBR,
-            "logButton": ""
-        } ];
-
         this.attachementList = new Set();
         this.dataSource = this.serverLogMaintenanceService.getGridDataSource(this.vari[0]);
         this.dataSource = this.dataSource.map(item => {
