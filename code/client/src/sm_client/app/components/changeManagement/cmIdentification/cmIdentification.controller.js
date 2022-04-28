@@ -1,4 +1,4 @@
-// LINT_TAG DCB0653F7F059C553D08569C2E6FC954F1D263DBDED8D9EA8B3744C8447A9B07
+// LINT_TAG 5B8DB2A8BEA6B738473292C0F1FA141BDBAE42BFB69F3A8A192FBD0DAD6BE932
 'use strict';
 import $log from 'hlog';
 import ChangeManagementController from '../changeManagement.controller';
@@ -102,6 +102,16 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
         let displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("CMIdentificationParentId", displayAdminPane);
         this.domain.currentTab = this.name;
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
+        });
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "cmTypeDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
     }
 
     initializeUILayout() {

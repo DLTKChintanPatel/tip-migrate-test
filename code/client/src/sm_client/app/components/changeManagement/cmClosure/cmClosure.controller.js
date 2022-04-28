@@ -1,8 +1,9 @@
-// LINT_TAG 5D81F9182C230C4F3F881AB4BE62D4BA88F5C5F3B15368627E8E3D2B90EC1822
+// LINT_TAG FD99E9E73EF5040C4EFD422E441C7C2200307A6C0647381B8207BB9838790597
 'use strict';
 import $log from 'hlog';
 import ChangeManagementController from '../changeManagement.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
+import lodash from 'lodash';
 
 class CmClosureController extends ChangeManagementController {
     constructor (cmClosureService, dataService, $state, changeManagementDomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService, cmTypeDomain, changeManagementService, notificationService) {
@@ -65,6 +66,17 @@ class CmClosureController extends ChangeManagementController {
         let displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("CMClosureParentId", displayAdminPane);
         this.domain.currentTab = this.name;
+
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
+        });
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "cmTypeDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
     }
 
     initializeUILayout() {

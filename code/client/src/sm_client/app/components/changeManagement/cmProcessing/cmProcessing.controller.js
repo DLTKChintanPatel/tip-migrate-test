@@ -1,4 +1,4 @@
-// LINT_TAG 684DF90130960DD1FA717D4AF6194CAF0B7E68B63C29F23EC45ECCE2A750AAE7
+// LINT_TAG AD376F4470185FA921D501DD09608D75CCA99BB81708358AB29600833AC0D630
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -95,6 +95,17 @@ class CmProcessingController extends ChangeManagementController {
         let displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("CMProcessingParentId", displayAdminPane);
         this.domain.currentTab = this.name;
+
+        $scope.$on("UI_CONFIG_LANGUAGE_CHANGED", () => {
+            this.setLanguageFromUiConfiguration();
+        });
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "cmTypeDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
     }
 
     initializeUILayout() {
