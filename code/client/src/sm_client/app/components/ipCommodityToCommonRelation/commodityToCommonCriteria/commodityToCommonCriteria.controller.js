@@ -1,4 +1,4 @@
-// LINT_TAG 857C8D2399CF8CF18AA0AE98798B5D2CC45F033030901C5851254834CAFF0F40
+// LINT_TAG 89A6F6302CF3FEA52ACC434CB1F466429A7478594395299E17F394B54EBEF5F5
 'use strict';
 import $log from 'hlog';
 import IpCommodityToCommonRelationController from '../ipCommodityToCommonRelation.controller';
@@ -171,7 +171,7 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
                         } else {
                             container.append(`${""} `);
                         }
-                        if (self.relationNewRecord && options.component.getKeyByRowIndex(options.rowIndex) == self.currentCriteriaRecord  && !self.screenIsViewOnly && options.data.businessUnit == self.userData.businessUnit) {
+                        if (!self.screenIsViewOnly && options.data.businessUnit == self.userData.businessUnit) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openCommonCriteriaForm(true, ${options.rowIndex})"></i>`)(self.$scope));
                         }
                     };
@@ -334,9 +334,6 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
             }
             if (e.column && e.column.dataField && (e.column.dataField == 'revisedBy' || e.column.dataField == 'dateRevised' || e.column.dataField == 'originatingBusinessUnit' || e.column.dataField == 'businessUnit'
             || e.column.dataField == 'description')) {
-                e.cancel = true;
-            }
-            if (e.column && e.column.dataField && e.column.dataField == 'critCode' && this.relationNewRecord != true) {
                 e.cancel = true;
             }
         };
@@ -540,6 +537,7 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
                 } else {
                     this.gridKey.critCode = data[0].critCode;
                     this.gridKey.description = data[0].critDesc;
+                    this.relationDataEdited = true;
                 }
             } else {
                 this.insertMutipleRecords( data );

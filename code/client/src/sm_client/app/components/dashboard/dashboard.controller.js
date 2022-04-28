@@ -1,4 +1,4 @@
-// LINT_TAG FAB0F3AE5B9E0B6DC19618D5DF18976ABD455EC3518AE20C3D5C1041F1980784
+// LINT_TAG 44A8A93D4F38C9F6B7FB4F6BA8DD38931C00B95EB9B20B4AD3DFD0C40108192
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -69,6 +69,7 @@ class DashboardController extends ComponentController {
         this.viewSupervised = false;
         this.approvalGroupAssginedGridData = [];
         this.totalDashboardAssingedRecord = [];
+        this.mappingValue = this.getDashBoardMappingValue();
         this.columnsForCountTotalAssigned = this.dashboardService.getColumnsForCountAssignedRecords();
         $scope.$on('LANGUAGE_READY', function(event, arg) {
             self.vari = self.dataService.returnLanguage();
@@ -177,7 +178,48 @@ class DashboardController extends ComponentController {
         this.$state.go('app.workinstruction.workinstructionquery', { "data": data } );
         // }
     }
-
+    getDashBoardMappingValue() {
+        //map module and screenName to column datafiled.
+        let mappingValue = new Map([
+            [ "workOrderCount", { "module": "SFE", "key": "SFEfrmSfeWorkInstructions822" } ],
+            [ "ncAssignedCount", { "module": "NC", "key": "NCfrmNcProcess65" } ],
+            [ "ncApprCount", { "module": "NC", "key": "NCfrmNcProcess65" } ],
+            [ "ncTaskCount", { "module": "NC", "key": "NCfrmNcProcess65" } ],
+            [ "caAssignedCount", { "module": "CA", "key": "CAfrmCaProcess1" } ],
+            [ "caApprCount", { "module": "CA", "key": "CAfrmCaProcess1" } ],
+            [ "caTaskCount", { "module": "CA", "key": "CAfrmCaProcess1" } ],
+            [ "chAssignedCount", { "module": "CH", "key": "CHfrmChProcess502" } ],
+            [ "chApprCount", { "module": 'CH', "key": "CHfrmChProcess502" } ],
+            [ "amCount", { "module": "AM", "key": "AMfrmAMAudit384" } ],
+            [ "dmAssignedCount", { "module": "DM", "key": "DMfrmDmProcess646" } ],
+            [ "dmApprCount", { "module": "DM", "key": "DMfrmDmProcess646" } ],
+            [ "dmTaskCount", { "module": "DM", "key": "DMfrmDmProcess646" } ],
+            [ "manufacturingPlanCount", { "module": "SFE", "key": "SFEfrmManufacturingPlan822" } ],
+            [ "apqAssignedCount", { "module": "APQ", "key": "APQfrmApqProcess1075" } ],
+            [ "apqApprCount", { "module": "APQ", "key": "APQfrmApqProcess1075" } ],
+            [ "apqTaskCount", { "module": "APQ", "key": "APQfrmApqProcess1075" } ],
+            [ "rskAssignedCount", { "module": "RSK", "key": "RSKfrmRskProcess1114" } ],
+            [ "rskApprCount", { "module": "RSK", "key": "RSKfrmRskProcess1114" } ],
+            [ "rskTaskCount", { "module": "RSK", "key": "RSKfrmRskProcess1114" } ],
+            [ "fmeAssignedCount", { "module": "FME", "key": "FMEfrmFmeProcess1098" } ],
+            [ "fmeApprCount", { "module": "FME", "key": "FMEfrmFmeProcess1098" } ],
+            [ "fmeTaskCount", { "module": "FME", "key": "FMEfrmFmeProcess1098" } ],
+            [ "cmAssignedCount", { "module": "CM", "key": "CMfrmCmProcess1130" } ],
+            [ "cmApprCount", { "module": "CM", "key": "CMfrmCmProcess1130" } ],
+            [ "cmTaskCount", { "module": "CM", "key": "CMfrmCmProcess1130" } ],
+            [ "sfeActionItemCount", { "module": "SFE", "key": "SFEfrmSfeProcess822" } ],
+            [ "businessUnit", { "module": "AC", "key": "ACfrmAcBum332" } ],
+            [ "approvalGroup", { "module": "AC", "key": "ACfrmGApprGroups330" } ],
+            [ "groupName", { "module": "AC", "key": "ACfrmGApprGroups330" } ],
+            [ "ipCommCritCount", { "module": "IP", "key": "IPfrmIpCommCrit121" } ],
+            [ "ipCriteriaCount", { "module": "IP", "key": "IPfrmIpCriteria121" } ],
+            [ "riCriteriaCount", { "module": "RI", "key": "RIfrmRICriteria70" } ],
+            [ "riCommCritCount", { "module": "RI", "key": "RIfrmRICommCrit70" } ],
+            [ "sfeWitnessCount", { "module": "SFE", "key": "SFEfrmSfeProcess822" } ],
+            [ "sfeInspectionCount", { "module": "SFE", "key": "SFEfrmSfeProcess822" } ]
+        ]);
+        return mappingValue;
+    }
     getMdSetup() {
         let params = {
             "moduleType":   "MD",
@@ -189,10 +231,44 @@ class DashboardController extends ComponentController {
                 this.mdSetup = data.mdPwadmin;
             });
     }
+    isEnabledInClientList(moduleName) {
+        let moduleList =  this.userData.clientModuleList;
+        let moduleExistsInClientList = true;
+        moduleList.forEach(value => {
+            if (value.name == moduleName && value.enabled == false) {
+                moduleExistsInClientList = false;
+            }
+        });
+        return moduleExistsInClientList;
+    }
+    getValidColumns(columns) {
+        let registeredModuleList = this.userData.licenseInfo;
+        let menuAccessTypeList = this.userData.menuAccessMap;
+        let newColumnList = [];
+        columns.forEach(column => {
+            let fieldName = column.dataField;
+            if (fieldName == "loginid" || fieldName == "name") {
+                newColumnList.push(column);
+            } else {
+                let moduleName = this.mappingValue.get(fieldName).module;
+                let isEnabledInClient = this.isEnabledInClientList(moduleName);
+                moduleName = lodash.lowerCase(moduleName);
+                let keyValue = this.mappingValue.get(fieldName).key;
+                let accessType = menuAccessTypeList.hasOwnProperty(keyValue);
+                let isRegisteredModule = registeredModuleList[moduleName];
+                if (isRegisteredModule && accessType && isEnabledInClient) {
+                    newColumnList.push(column);
+                }
+            }
+        });
+
+        return newColumnList;
+    }
     actionCountGetGridConfig() {
         var self = this;
-        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.dashboardService.getActionCountGridColumns(self);
+        let gridConfig = new GridController().getGridDefaultConfig();
+        let columns = this.dashboardService.getActionCountGridColumns(self);
+        gridConfig.columns = this.getValidColumns(columns);
         gridConfig.bindingOptions = {
             "dataSource":            'vm.results',
             'editing.allowDeleting': 'vm.actionCountGridCanEdit'
@@ -1322,7 +1398,8 @@ class DashboardController extends ComponentController {
     getApprovalGroupAssginedGridConfig() {
         var self = this;
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = this.dashboardService.getActionCountGridColumnsAppr(self);
+        let columns = this.dashboardService.getActionCountGridColumnsAppr(self);
+        gridConfig.columns =  this.getValidColumns(columns);
         gridConfig.height = 200;
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results',

@@ -1,4 +1,4 @@
-// LINT_TAG 33AF1C8D9A65927AD47E319ACD9B73220E8FFCBC354233117ADED3C11F0A64DA
+// LINT_TAG 4D7E8913259BAEA255C2680DF1CFB4462BE923761828769A17418E0C64B613E7
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -509,6 +509,7 @@ class ChTypeController extends ComponentController {
                     super.cleanup();
                     $log.info( "goingtostate=", super.getGoingToState() );
                     let shouldPreventStateChange = this.checkShouldPreventStateChange();
+                    this.goingToStateParam = super.getGoingToStateParams();
                     if (shouldPreventStateChange) {
                         event.preventDefault();
                         if (!this.domain.saveDataWarningModalActive) {
@@ -522,7 +523,7 @@ class ChTypeController extends ComponentController {
                             event.preventDefault();
                             saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
                                 this.hasSavedAttachmentBars = true;
-                                this.$state.go(stateGoingTo);
+                                this.$state.go(stateGoingTo, this.goingToStateParam);
                             });
                         }
                     }

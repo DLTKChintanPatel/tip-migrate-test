@@ -1,4 +1,4 @@
-// LINT_TAG AF70682F79E75F8116E8771F43A198FBF78F7C004B83096CE9D84C64DF2B6C14
+// LINT_TAG CED4CEA71FF630055BC82D02112BBC7A20E89322A288DCA0E7AB643D4AAF5A18
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -605,7 +605,7 @@ class NcIdentificationController extends NonconformanceController {
             }
         };
 
-        if (!this.userData.isWebAdmin || !this.isFromNcUIConfig) {
+        if (!this.userData.isWebAdmin || !this.isFromNcUIConfig || this.userData.menuAccessMap.NCfrmNcType372.accessType != "E") {
             this.sortableOptionsNCDrawer = {
                 "disabled": true,
             };
@@ -2348,6 +2348,7 @@ class NcIdentificationController extends NonconformanceController {
                 this.assignViewDataSources(this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView, this.popupView);
                 let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView, this.popupView ];
                 this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+                this.disableIconsForViewOnlyUsers(combinedArrayOfAllSection);
                 this.setAccess();
                 this.enableDisableFields();
                 if (!this.isFromNcUIConfig) {
@@ -5666,6 +5667,7 @@ class NcIdentificationController extends NonconformanceController {
             findFormParams.factory = this.ncRecord.ncFactoryCode;
             findFormParams.workOrder = this.ncRecord.workOrder;
             findFormParams.filterOpcodeFindForm = this.ncType.filterOpcodeFindForm;
+            findFormParams.appliesTo.push( "APPLIES_TO_NC" );
             openOperationFindForm(this, findFormParams);
             angular.element('#OperationFind').modal('show');
         }, 0);

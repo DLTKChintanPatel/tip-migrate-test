@@ -1,4 +1,4 @@
-// LINT_TAG AFCC9FF0659647E29ACE5E9F0528F47D4B642E4239DF8A7FCC2038920BF76A32
+// LINT_TAG EA92D12661F98F32399559E751EBD491D5273CAF29227AA0D5DE14EAB4C34772
 
 'use strict';
 import $log from 'hlog';
@@ -1223,6 +1223,8 @@ class caDiscrepancyController extends CorrectiveActionController {
                         "isRiskAttachmentRevised":    'F',
                         "riskAssessmentLevel":        ''
                     };
+
+                    this.updateDateContainmentDueInGridList(date);
 
                     if (this.shouldLoadDefaultDiscrepancyText()) {
                         this.handleCaDiscrepancyLineLoad();
@@ -2656,6 +2658,21 @@ class caDiscrepancyController extends CorrectiveActionController {
                 }
             });
         }
+    }
+
+    updateDateContainmentDueInGridList(date) {
+        let gridListData = this.domain.getGridResults();
+        let index = gridListData.findIndex(caData => caData.casn == this.caRecord.casn);
+        if (index != -1) {
+            gridListData[index].dateContainmentDue =  this.dateToFrmtDate(date);
+        }
+        this.domain.setGridResults(gridListData);
+        let currentGridList = this.domain.getCurrentGridResults();
+        index = currentGridList.findIndex(caData => caData.casn == this.caRecord.casn);
+        if (index != -1) {
+            currentGridList[index].dateContainmentDue =  this.dateToFrmtDate(date);
+        }
+        this.domain.setCurrentGridResults(currentGridList);
     }
 }
 

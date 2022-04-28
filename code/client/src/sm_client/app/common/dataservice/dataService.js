@@ -10604,6 +10604,9 @@ class DataService {
     queryCharManagement(params) {
         return this.doPut('queryCharManagement', params);
     }
+    getCharManagementActivePartNumRelList(params) {
+        return this.doPut('getCharManagementActivePartNumRelList', params);
+    }
 
     getCharManagementDrawingFile(params) {
         return this.doPut('getCharManagementDrawingFile', params, undefined, { "responseType": "arraybuffer" });
@@ -10611,6 +10614,9 @@ class DataService {
 
     getCharManagementBubbles(params) {
         return this.doPut('getCharManagementBubbles', params, true);
+    }
+    getCharManagementAllBubbles(params) {
+        return this.doPut('getCharManagementAllBubbles', params, true);
     }
 
     completeCharManagement(params) {

@@ -1,4 +1,4 @@
-// LINT_TAG F2B9DDA0D4023480669962A7976FD7C86BB66F81FAEDCB1867B8F7985DA17615
+// LINT_TAG C9D81E9FF0EE971E4EE7E126867CED321BF205D4935A06349ACC54108841E86A
 'use strict';
 import $log from 'hlog';
 import OperationToCommonRelation from '../operationToCommonRelation.controller';
@@ -151,7 +151,7 @@ class OperationToCommonCritController extends OperationToCommonRelation {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.isNew && options.data.businessUnit == self.userData.businessUnit && !self.screenIsViewOnly) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.screenIsViewOnly) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openCommonCritGridFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
@@ -255,9 +255,6 @@ class OperationToCommonCritController extends OperationToCommonRelation {
             }
             if (row.column && row.column.dataField && (row.column.dataField == 'revisedBy' || row.column.dataField == 'dateRevised' || row.column.dataField == 'originatingBusinessUnit' ||
             row.column.dataField == 'businessUnit' || row.column.dataField == 'critDesc')) {
-                row.cancel = true;
-            }
-            if (row.column && row.column.dataField && row.column.dataField == 'criteriaCode' && !this.currentSelectedRecord.isNew) {
                 row.cancel = true;
             }
         };

@@ -1,4 +1,4 @@
-// LINT_TAG A3FDAC5BC6D920214E4F9DC84DF4AA517B8CB2B72C4C14094A0F572F752E7F95
+// LINT_TAG 23EC2ECA320CE189EA94444DDA4B16AD7F70B550BCEA431D8120507286EC6CF4
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -5505,6 +5505,14 @@ class NonconformanceController extends ComponentController {
         this.ncRecord = this.domain.getNcData().ncRecord;
         return detailTaskPlanReq === 'T' && (!this.ncRecord.ncType.activateTaskPlanningDis || this.ncRecord.ncType.activateTaskPlanningDis === 'F')
         && this.checkDispositionCodeTaskPlanRelExists(disposition, ncTypeTaskPlanTemplates) === 'T';
+    }
+
+    disableIconsForViewOnlyUsers(allElements) {
+        if (this.isFromNcUIConfig && this.userData.menuAccessMap.NCfrmNcType372.accessType != "E") {
+            allElements.forEach(elements => {
+                this.disableValidationIcons(elements);
+            });
+        }
     }
 }
 
