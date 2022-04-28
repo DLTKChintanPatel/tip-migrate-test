@@ -190,11 +190,6 @@
                     ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_PROCESS_WITH_PRERELEASE_TCM_MATERIAL_ALLOCATION, 'ALLOW_PROCESS_WITH_PRERELEASE_TCM_MATERIAL_ALLOCATION', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:18')" />
                     <label>{{vm.vari[0].ALLOW_PROCESS_WITH_PRERELEASE_TCM_MATERIAL_ALLOCATION}}</label>
                 </div>
-                <div>
-                    <input type="checkbox" ng-model="vm.operationRecord.allowGroupOpCompletion" ng-disabled="vm.disableGroupOpCompletion()" ng-true-value="'T'" ng-false-value="'F'"
-                    ng-change="vm.dataModified(); vm.allowGroupOpCompToggled()"ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_GROUP_OPERATION_COMPLETION, 'Completion', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:19')" />
-                    <label>{{vm.vari[0].ALLOW_GROUP_OPERATION_COMPLETION}}</label>
-                </div>
             </div>
             <!-- <div>
                 <div class="equal-margin">
@@ -235,9 +230,16 @@
                     <div class="row">
                         <div class="col-md-12">
                             <div >
-                                <input type="checkbox" ng-model="vm.operationRecord.commonOperation" ng-disabled="vm.disableCommonOperation()" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"
+                                <input type="checkbox" ng-model="vm.operationRecord.commonOperation" ng-disabled="vm.disableCommonOperation()" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.commonOpCheckboxupdate(vm.operationRecord.commonOperation)"
                                 ng-focus="vm.helpModalListener(vm.vari[0].COMMON_OPERATION, 'COMMON_OPERATION', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:24')" />
                                 <label ng-attr-title="{{vm.vari[0].COMMON_OPERATION}}" >{{vm.vari[0].COMMON_OPERATION}}</label>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div>
+                                <input type="checkbox" ng-model="vm.operationRecord.allowGroupOpCompletion" ng-disabled="vm.disableGroupOpCompletion()" ng-true-value="'T'" ng-false-value="'F'"
+                                ng-change="vm.dataModified(); vm.allowGroupOpCompToggled()"ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_GROUP_OPERATION_COMPLETION, 'Completion', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:19')" />
+                                <label>{{vm.vari[0].ALLOW_GROUP_OPERATION_COMPLETION}}</label>
                             </div>
                         </div>
                         <div class="col-md-12">

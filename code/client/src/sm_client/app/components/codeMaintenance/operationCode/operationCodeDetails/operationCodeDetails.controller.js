@@ -1,4 +1,4 @@
-// LINT_TAG 6B08C067E2F54E0F77597D1615EB39388B0BCF53B53F80EC57C4478DECAD8B6E
+// LINT_TAG C53AE4CDFD120F3013C2CD488335F75E7A14EF96C6983FA760390A39CEE4F7C2
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -787,9 +787,16 @@ class OperationCodeDetailsController extends OperationCodeController {
         }
     }
 
+    commonOpCheckboxupdate(value) {
+        this.dataModified();
+        if (value == 'F') {
+            this.operationRecord.allowGroupOpCompletion = 'F';
+        }
+    }
+
     disableGroupOpCompletion() {
         return this.screenIsViewOnly || this.operationRecord.launchExternalType != 'N'
-        || (this.customDataCapture && this.customDataCapture.length > 0 && !this.isNew);
+        || (this.customDataCapture && this.customDataCapture.length > 0 && !this.isNew) || this.operationRecord.commonOperation != 'T';
     }
 
     allowGroupOpCompToggled() {
