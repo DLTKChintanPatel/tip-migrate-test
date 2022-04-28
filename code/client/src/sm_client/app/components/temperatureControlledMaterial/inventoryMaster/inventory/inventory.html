@@ -193,7 +193,7 @@
                 <label >{{vm.vari[0].DATE_OF_INVENTORY}}</label>
             </div>
             <div class="row">
-                <input class="form-control" ng-disabled="vm.disableFldBasedOnCondition() || !vm.domain.newRecord" type="date" max="9999-12-31"
+                <input class="form-control" ng-disabled="vm.disableFldBasedOnCondition() || !vm.domain.newRecord" type="datetime-local" max="9999-12-31"
                        ng-model="vm.record.dateOfInventory" style="width:80%" ng-focus="vm.helpModalListener(vm.vari[0].DATE_OF_INVENTORY, 'Date_of_Inventory', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:14')">
             </div>
         </div>
