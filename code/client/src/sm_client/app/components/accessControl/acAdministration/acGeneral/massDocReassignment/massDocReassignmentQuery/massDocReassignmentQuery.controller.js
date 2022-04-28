@@ -1,4 +1,4 @@
-// LINT_TAG AF62772A1C453948345326C73BE661E1E5BC4C2AC0CE619345E95CCB121FC233
+// LINT_TAG 6A771A59979FDE5850BD1B8CA00B065C6B004EEAC3671C261631A62542EB1538
 'use strict';
 import $log from 'hlog';
 import MassDocReassignmentController from '../massDocReassignment.controller';
@@ -112,7 +112,6 @@ class MassDocReassignmentQueryController extends MassDocReassignmentController {
                     this.domain.clear();
                     // this.domain.headerFlagsReset();
                     this.domain.massDocReassignmentGridData = data.docList;
-                    //this.domain.newQueryExecuted = true;
                     this.domain.newAssignedTo = "";
                     this.domain.newAuthor = "";
                     this.$state.go( 'app.massdocreassignment.massdocreassignmentlist' );

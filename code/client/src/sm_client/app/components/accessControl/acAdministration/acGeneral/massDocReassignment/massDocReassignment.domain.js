@@ -1,4 +1,4 @@
-// LINT_TAG 89FE6884797932CED90BEC9B84A31E2818D049E60A868E2D67FD985190319810
+// LINT_TAG 7E754347DCF537F7F1845246C3D8DB8CC770E601CE758B9CB159AE3542F7FE3A
 'use strict';
 import $log from 'hlog';
 
@@ -20,7 +20,7 @@ class MassDocReassignmentDomain {
         this.massDocReassignmentGridData = [];
         this.currentSelectedRecord = null;
         this.originalRecord = null;
-        this.currentRecordIndex = 0;
+        this.currentRecordIndex = -1;
         this.currentGridResults = [];
         this.usingChildren = false;
         this.selectionValidationFail = false;
@@ -32,7 +32,7 @@ class MassDocReassignmentDomain {
         this.massDocReassignmentGridData = [];
         this.currentSelectedRecord = null;
         this.originalRecord = null;
-        this.currentRecordIndex = 0;
+        this.currentRecordIndex = -1;
         this.currentGridResults = [];
         this.usingChildren = false;
         this.selectionValidationFail = false;
