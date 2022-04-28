@@ -1,4 +1,4 @@
-// LINT_TAG 44A16E53B5E377D0A69C6FADA71BC20075D3AAB39E398579136D8063308AE3DF
+// LINT_TAG 58E70B3D8D1033279A551065DEC71886971B92BD531503E435ADEE9E70B59261
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
@@ -582,6 +582,7 @@ public class BusinessUnitDAO extends BaseDAO {
         acIdsBum.setShowPartCost(acIdsBum.getShowPartCost() != null ? acIdsBum.getShowPartCost()  : "F");
         acIdsBum.setPrintPartCost(acIdsBum.getPrintPartCost() != null ? acIdsBum.getPrintPartCost()  : "F");
         acIdsBum.setProjectAccess(acIdsBum.getProjectAccess() != null ? acIdsBum.getProjectAccess()  : "D");
+        acIdsBum.setSnTrace("T");
 
     }
      
