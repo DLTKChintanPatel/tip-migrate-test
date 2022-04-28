@@ -1,4 +1,4 @@
-// LINT_TAG 5B8DB2A8BEA6B738473292C0F1FA141BDBAE42BFB69F3A8A192FBD0DAD6BE932
+// LINT_TAG F5E8B57C0C8A65AABD99CB362BF71EF1831F73A8685BE1361CE46669B6325A
 'use strict';
 import $log from 'hlog';
 import ChangeManagementController from '../changeManagement.controller';
@@ -1671,6 +1671,20 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
             this.disableValidationIcons(this.partView);
             this.disableValidationIcons(this.standardView);
             this.disableValidationIcons(this.referenceDocView);
+        }
+        if (this.isFromUIConfig && this.cmTypeDomain) {
+            [ ...this.adminDrawerView,
+                ...this.criticalView,
+                ...this.partView,
+                ...this.standardView,
+                ...this.referenceDocView,
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "cmTypeDomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
         }
     }
 }

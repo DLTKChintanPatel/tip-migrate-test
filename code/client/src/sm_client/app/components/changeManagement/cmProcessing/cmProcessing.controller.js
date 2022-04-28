@@ -1,4 +1,4 @@
-// LINT_TAG AD376F4470185FA921D501DD09608D75CCA99BB81708358AB29600833AC0D630
+// LINT_TAG A31DA9D4A1365393618A8DB698376FD313CABBDFA17335D4FED4518CFA353858
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -991,6 +991,18 @@ class CmProcessingController extends ChangeManagementController {
             this.disableValidationIcons(this.adminDrawerView);
             this.disableValidationIcons(this.engineeringSectionView);
             this.disableValidationIcons(this.standardView);
+        }
+        if (this.isFromUIConfig && this.cmTypeDomain) {
+            [ ...this.adminDrawerView,
+                ...this.engineeringSectionView,
+                ...this.standardView,
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "cmTypeDomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
         }
     }
 
