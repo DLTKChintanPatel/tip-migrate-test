@@ -1,4 +1,4 @@
-// LINT_TAG DCB0653F7F059C553D08569C2E6FC954F1D263DBDED8D9EA8B3744C8447A9B07
+// LINT_TAG F5E8B57C0C8A65AABD99CB362BF71EF1831F73A8685BE1361CE46669B6325A
 'use strict';
 import $log from 'hlog';
 import ChangeManagementController from '../changeManagement.controller';
@@ -102,6 +102,16 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
         let displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("CMIdentificationParentId", displayAdminPane);
         this.domain.currentTab = this.name;
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
+        });
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "cmTypeDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
     }
 
     initializeUILayout() {
@@ -1661,6 +1671,20 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
             this.disableValidationIcons(this.partView);
             this.disableValidationIcons(this.standardView);
             this.disableValidationIcons(this.referenceDocView);
+        }
+        if (this.isFromUIConfig && this.cmTypeDomain) {
+            [ ...this.adminDrawerView,
+                ...this.criticalView,
+                ...this.partView,
+                ...this.standardView,
+                ...this.referenceDocView,
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "cmTypeDomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
         }
     }
 }
