@@ -1,4 +1,4 @@
-// LINT_TAG C41F6EE911ED60EC6D6B455FF88ADE5BB5C931833FA7A0BCCE52402E4838950D
+// LINT_TAG 4FB40A6EAD459F64FC22E34EFABCD14679C92A31987B7A3FD399FA8587DFCEC9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -185,6 +185,8 @@ public class BusinessUnitDTO{
     private String hostOrganizationAslList;
     private String activateWoGroupProcessing;
     private String activateOpWitness;
+
+    private Long escLevelLimit;
     private String mrpDispositionCode;
     private Long purgeDbRecordsOlderThan;
     private String allowClockMultipleOp;
@@ -1513,6 +1515,13 @@ public class BusinessUnitDTO{
         this.activateOpWitness = activateOpWitness;
     }
 
+    public Long getEscLevelLimit() {
+        return escLevelLimit;
+    }
+
+    public void setEscLevelLimit(Long escLevelLimit) {
+        this.escLevelLimit = escLevelLimit;
+    }
     public String getMrpDispositionCode() {
         return mrpDispositionCode;
     }

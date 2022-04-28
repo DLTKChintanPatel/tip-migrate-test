@@ -1,4 +1,4 @@
-// LINT_TAG F9F43608DF18D3D2A21F9A6DB478DDF09397BF97A16F0E386370A130055D3201
+// LINT_TAG CCCC4F98323D89D9B12684E04DC96EDB0185A3A6A4E805D1D8DD49AA7E4CE81
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -22,6 +22,7 @@ import com.tiptech.tipqadatamodel.domain.TcmInventoryHist;
 import com.tiptech.tipqadatamodel.domain.TcmPwadmin;
 import com.tiptech.tipqadatamodel.domain.TcmTransaction;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.domain.UserTimeZoneInfo;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BondingMaterialLabel;
 import com.tiptech.tipqadatamodel.dto.IMInventoryTransactionRecordDTO;
@@ -875,10 +876,17 @@ public class TemperatureControlledMaterialService {
         }
         label.setPartNumber(isNullorEmpty(bondingMaterialInfo.getPartNumber()) ? "-" : bondingMaterialInfo.getPartNumber());
         label.setInventoryItemNumber(isNullorEmpty(bondingMaterialInfo.getInventoryItemNumber()) ? "-" : bondingMaterialInfo.getInventoryItemNumber());
-        DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
+        DateFormat df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
         String dateOfInventory = "-";
         if (!isNull(bondingMaterialInfo.getDateOfInventory())) {
-            dateOfInventory = df.format(bondingMaterialInfo.getDateOfInventory());
+            Date inventoryDateObject = bondingMaterialInfo.getDateOfInventory();
+            if (!isNull(userInfo)) {
+                UserTimeZoneInfo timeZoneInfo = userInfo.getTimeZoneInfo();
+                if (timeZoneInfo != null && timeZoneInfo.getTimeZone() != null) {
+                    inventoryDateObject = dateUtils.convertTimeZone(inventoryDateObject, "UTC", timeZoneInfo.getTimeZone());
+                }
+            }
+            dateOfInventory = df.format(inventoryDateObject);
         }
         label.setDateOfInventory(dateOfInventory);
         df = new SimpleDateFormat("MM/dd/yyyy HH:mm");

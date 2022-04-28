@@ -1,4 +1,4 @@
-// LINT_TAG B04C28FCB9FF11575F70AE2CD4AB14E5DEAB78628F3318A86A29C497A60669DF
+// LINT_TAG 999CC2C442C524C0090869ADC461F60E5013917891CB5C34687CB8DCDB7E040F
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -120,6 +120,7 @@ import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RiResult;
 import com.tiptech.tipqadatamodel.domain.RiSetup;
 import com.tiptech.tipqadatamodel.domain.RiSrcResult;
+import com.tiptech.tipqadatamodel.domain.RiSubTierAssociation;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
@@ -172,6 +173,7 @@ import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.dto.validationAssignToDataResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -3541,10 +3543,19 @@ public class NonconformanceService {
         List<String> subtierSuppliers = new ArrayList<>();
         String siteCode ="";
 
-            if (nonconformance != null) {
-            siteCode = nonconformance.getSiteCode();
+        if (nonconformance != null) {
+            if (!isNullorEmpty(nonconformance.getNcRecNum())) {
+                RiRecord receiver = receivingDAO.getRiRecord(nonconformance.getBusinessUnit(),0L,nonconformance.getNcRecNum());
+                if (!isNull(receiver)) {
+                    subtierSuppliers = receivingDAO.getRiSubTierAssociationList(receiver.getRiRecordPk(),receiver.getBusinessUnit())
+                            .stream().map(RiSubTierAssociation:: getSubTierNumber ).collect(Collectors.toList());
+                }
+            }
+            if (ListUtils.isListNullOrEmpty(subtierSuppliers)) {
+                siteCode = nonconformance.getSiteCode();
                 subtierSuppliers = gVendorDAO.getSubtierSuppliers(nonconformance.getNcSupplier(), siteCode, bu.getBusinessUnit());
             }
+        }
 
         if(!isNullorEmpty(aRequest.getSupplierNumber())) {
             GVendor gVendor = gVendorDAO.getGVendor(aRequest.getSupplierNumber(), businessUnits);
