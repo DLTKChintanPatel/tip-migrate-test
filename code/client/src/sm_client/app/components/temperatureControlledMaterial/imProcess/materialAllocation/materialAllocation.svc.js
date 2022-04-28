@@ -1,4 +1,4 @@
-// LINT_TAG A2AC6864DFCBAD7097B5A5CB5BA92DD9CE760BA55971D9DF32CB76060C2A2C
+// LINT_TAG 468DDAF1EFF6E897845BE772AA7CFF23CF9844FD5EDA58C08F6C08F70F31DD89
 'use strict';
 
 class MaterialAllocationService {
@@ -128,7 +128,7 @@ class MaterialAllocationService {
             {
                 "alignment": 'center',
                 "dataField": 'shelfLifeWipExpirationDate',
-                "dataType":  'date',
+                "dataType":  'datetime',
                 "caption":   lang.SHELF_LIFE_WIP_EXPIRATION_DATE
             },
             {
