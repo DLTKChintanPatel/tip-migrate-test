@@ -1,4 +1,4 @@
-// LINT_TAG 38A30BAF4A5573812D35D9F00A748D2323582A4782D5803C273BEBA9EF5300FE
+// LINT_TAG 7B09BBC4EBDA5B941558B36A69D3E46C079D336F17877A60A48FF2D9CBEF0B60
 package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -122,8 +122,8 @@ public class LowerConfigurationDTO {
     @JsonSerialize(using= JsonDateSerializer.class)
     @JsonDeserialize(using= JsonDateDeserializer.class)
     private Date shelfLifeExpiration;
-    @JsonSerialize(using= JsonDateSerializer.class)
-    @JsonDeserialize(using= JsonDateDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date shelfLifeWipExpiration;
     private Long stepOrderSub;
     private Long cureStepOrder;
