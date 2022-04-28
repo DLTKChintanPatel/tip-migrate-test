@@ -1,4 +1,4 @@
-// LINT_TAG 623415312E737B9C26CB5B1C493EBD19E975FAFC0CE50930EAC9F65828946E07
+// LINT_TAG 75B4219400B958D5DC375514BA54A89CEED3C0A1F6D96C8BDA7F6F45F242561C
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -382,7 +382,7 @@ class TcmTransactionInController extends ComponentController {
         {
             "alignment":    'center',
             "dataField":    'shelfLifeWipExpirationDate',
-            "dataType":     'date',
+            "dataType":     'datetime',
             "allowEditing": false,
             "caption":      lang.SHELF_LIFE_WIP_EXPIRATION_DATE
         },

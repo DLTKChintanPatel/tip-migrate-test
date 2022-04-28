@@ -1,4 +1,4 @@
-// LINT_TAG 68699E7485467D35F074AB3246F8B1334CB940CF02DED3760964D7BE0A2E0243
+// LINT_TAG 48839AEA2E2D0E8FD722EA50F3D363F11DBFF8D1033C223E5F448A2C84CDBCBE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -17445,7 +17445,7 @@ class ShopFloorExecutionController extends ComponentController {
     formateBeforeSaving(params) {
         const self = this;
         if (typeof params.inventory.dateOfInventory === 'object') {
-            params.inventory.dateOfInventory = self.dateToFrmtDate(params.inventory.dateOfInventory);
+            params.inventory.dateOfInventory = self.dateToFrmtDateDetailedWithoutAmPm(params.inventory.dateOfInventory);
         }
 
         if (typeof params.inventory.dateRevised === 'object') {
@@ -17465,11 +17465,11 @@ class ShopFloorExecutionController extends ComponentController {
         }
 
         if (typeof params.inventory.shelfLifeWipExpirationDate === 'object') {
-            params.inventory.shelfLifeWipExpirationDate = self.dateToFrmtDateDetailed(params.inventory.shelfLifeWipExpirationDate);
+            params.inventory.shelfLifeWipExpirationDate = self.dateToFrmtDateDetailedWithoutAmPm(params.inventory.shelfLifeWipExpirationDate);
         }
 
         if (typeof params.inventory.dateContainerOpened === 'object') {
-            params.inventory.dateContainerOpened = self.dateToFrmtDateDetailed(params.inventory.dateContainerOpened);
+            params.inventory.dateContainerOpened = self.dateToFrmtDateDetailedWithoutAmPm(params.inventory.dateContainerOpened);
         }
 
         if (typeof params.inventory.lifeLimitExpDate === 'object') {
