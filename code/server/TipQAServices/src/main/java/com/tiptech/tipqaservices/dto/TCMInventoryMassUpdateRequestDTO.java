@@ -1,4 +1,4 @@
-// LINT_TAG B412184C554C736CB5611F35056D206C4A32381CA4FAF1BE549840A62B7E9447
+// LINT_TAG 1EB8BF053EA3DF67EC453BC9DDF1A812369FCE03F32830A210A1660E183C5DC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,8 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 import java.util.List;
@@ -29,8 +31,8 @@ public class TCMInventoryMassUpdateRequestDTO extends BaseRequestDTO{
     @JsonDeserialize(using= JsonDateDeserializer.class)
     private Date newShelfLifeExpirationDate;
     private Long newRemainingRoomMinutes;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date newShelfLifeWipExpirationDate;
     private Long remainingRoomMinutesUpdate;
     private String massUpdateType;
