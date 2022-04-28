@@ -1,4 +1,4 @@
-// LINT_TAG 81D1EA3A61BA150941A6AFF424B7445B1A8858A1B8E9319B082E608BEA0F37A9
+// LINT_TAG 4DEB347E83A3064B6328E77718010CA03F6543B89565B9E858155807867FFDF6
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -468,6 +468,7 @@ class LoginIdDetailsController extends LoginIdController {
                 this.domain.addedAssociationList.push(newRow);
                 this.associationDataChanged();
                 this.selectedAssociation = newRow;
+                grid.refresh();
                 grid.selectRows(this.selectedAssociation, false);
             });
         } else {

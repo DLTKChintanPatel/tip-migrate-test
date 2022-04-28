@@ -1,8 +1,9 @@
-// LINT_TAG 5D81F9182C230C4F3F881AB4BE62D4BA88F5C5F3B15368627E8E3D2B90EC1822
+// LINT_TAG 5DB71AB1412B02742525FB2CA9B0BF5C47F601A8F4F7BB6578FE779BE0D8E3BF
 'use strict';
 import $log from 'hlog';
 import ChangeManagementController from '../changeManagement.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
+import lodash from 'lodash';
 
 class CmClosureController extends ChangeManagementController {
     constructor (cmClosureService, dataService, $state, changeManagementDomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService, cmTypeDomain, changeManagementService, notificationService) {
@@ -65,6 +66,17 @@ class CmClosureController extends ChangeManagementController {
         let displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("CMClosureParentId", displayAdminPane);
         this.domain.currentTab = this.name;
+
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
+        });
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "cmTypeDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
     }
 
     initializeUILayout() {
@@ -445,6 +457,17 @@ class CmClosureController extends ChangeManagementController {
         if (this.isViewOnlyUIConfig() || this.cmTypeDomain.isScreenReadOnly) {
             this.disableValidationIcons(this.adminDrawerView);
             this.disableValidationIcons(this.generalView);
+        }
+        if (this.isFromUIConfig && this.cmTypeDomain) {
+            [ ...this.adminDrawerView,
+                ...this.generalView,
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "cmTypeDomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
         }
     }
 }
