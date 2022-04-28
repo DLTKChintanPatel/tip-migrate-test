@@ -1,4 +1,4 @@
-// LINT_TAG D755743BE2C33FC39BCB48E503C94F741E07152B649B124A25244822A1759BAD
+// LINT_TAG F08F340E3F0D6FD944D2F6ADFD1747D359F73FFBC864ABAFF26A133A4F665F92
 'use strict';
 
 import ComponentController from '../../../../components.controller';
@@ -193,6 +193,16 @@ class CmTypeController extends ComponentController {
         }
     }
 
+    saveAllChanges() {
+        let languageUpdatePromise = Promise.resolve(!this.domain.saveDataDisable);
+        if (this.isLanguageEdited()) {
+            languageUpdatePromise = this.domain.localizationService.saveChanges();
+        }
+        if (!this.domain.saveDataDisable) {
+            languageUpdatePromise.then(moveForward => moveForward && this.saveChanges());
+        }
+    }
+
     saveChanges() {
         let params = {
             "cmType":            angular.copy(this.domain.currentSelectedRecord),
@@ -244,6 +254,7 @@ class CmTypeController extends ComponentController {
     cancelChanges() {
         this.useHistory = null;
         this.domain.clearFlags();
+        this.domain.localizationService.cancelChanges();
         this.setRecord(this.domain.currentSelectedRecordOriginalData);
     }
 
@@ -442,6 +453,14 @@ class CmTypeController extends ComponentController {
                 break;
         }
         return doLogout;
+    }
+
+    isLanguageEdited() {
+        return this.domain.localizationService.edited;
+    }
+
+    showWarningMessage(msg) {
+        return this.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 }
 
