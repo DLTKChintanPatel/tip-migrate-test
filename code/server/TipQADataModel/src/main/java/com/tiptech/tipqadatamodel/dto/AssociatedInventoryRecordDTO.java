@@ -1,4 +1,4 @@
-// LINT_TAG 732C3FF122F768F88D1CF34679A8F21F602F0C25B967402ECFA8F1FD3EE4F30A
+// LINT_TAG CCD115C48809AFF8720726770EC15CAB8B68E0BD44FF242EA357050B24F12351
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,8 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 import java.util.Date;
 
 /**
@@ -21,8 +23,8 @@ public class AssociatedInventoryRecordDTO extends BaseDTO{
     private String partNumber;
     private String lotCode;
     private String container;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date dateOfInventory;
     private String receivedBy;
     private String supplier;

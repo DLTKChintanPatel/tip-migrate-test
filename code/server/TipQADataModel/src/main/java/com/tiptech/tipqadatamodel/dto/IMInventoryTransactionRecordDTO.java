@@ -1,4 +1,4 @@
-// LINT_TAG DA6F8DF4E4D1CFFD8159067751D9F32D952467829ACF54D6789341D2BF8BE2D4
+// LINT_TAG D0456E382597F5A85E47CF3BD8822976655ACE7F3EBFCFB00623CE207A0A65F3
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -31,8 +31,8 @@ public class IMInventoryTransactionRecordDTO {
     private String preReleaseNumber;
     private String businessUnit;
     private Long shelfLifeWarningDays;
-    @JsonSerialize(using = JsonDateSerializer.class)
-    @JsonDeserialize(using = JsonDateDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date shelfLifeWipExpirationDate;
     private Long coolerLifeWarningMinutes;
     @JsonSerialize(using = JsonDateSerializer.class)
@@ -40,8 +40,8 @@ public class IMInventoryTransactionRecordDTO {
     private Date lifeLimitExpDate;
     private String toolNum;
     private String poNumber;
-    @JsonSerialize(using = JsonDateSerializer.class)
-    @JsonDeserialize(using = JsonDateDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date dateOfInventory;
     private String receivedBy;
     private String receiverNumber;
@@ -78,8 +78,8 @@ public class IMInventoryTransactionRecordDTO {
     private Long roomLifeWarningMinutes;
     private Long coolerLifeMinutes;
     private TcmTransaction tcmTransaction;
-    @JsonSerialize(using = JsonDateSerializer.class)
-    @JsonDeserialize(using = JsonDateDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date shelfLifeWipExpDate;
 
     public IMInventoryTransactionRecordDTO() {

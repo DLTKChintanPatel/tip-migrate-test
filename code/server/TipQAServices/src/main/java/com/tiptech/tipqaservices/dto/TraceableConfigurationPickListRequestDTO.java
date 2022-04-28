@@ -1,4 +1,4 @@
-// LINT_TAG 40DD381872BB3E63B9AE2D72C9F844F69D3826B1602F91128A0D5B8BD99D51B0
+// LINT_TAG 2416484AD57ED989EE8C77A2DF31EE54478F67B0F3602ED8FCE759B07255687C
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.dto;
 
@@ -6,6 +6,8 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -36,8 +38,8 @@ public class TraceableConfigurationPickListRequestDTO extends UserLoginResponseD
     @JsonDeserialize(using= JsonDateDeserializer.class)
     private Date shelfLifeExpiration;
 
-    @JsonSerialize(using= JsonDateSerializer.class)
-    @JsonDeserialize(using= JsonDateDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date shelfLifeWipExpiration;
     private boolean shelfLifeExpireValidate;
     private boolean shelfLifeWipExpireValidate;
