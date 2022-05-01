@@ -5,7 +5,7 @@
     date: 05/01/2022
    versions: 10.0.0.17
       issue: TWJ-7953
-      desc: Increase length of LL_CUST_CODE and LL_ORDER for table SN_LOWER_LEVEL
+      desc: Increase length of LL_CUST_CODE for table SN_LOWER_LEVEL
 */
 
 DECLARE 
@@ -34,13 +34,6 @@ BEGIN
 				WHEN column_not_exists THEN
 					NULL;
 	    END;
-		
-		BEGIN
-			Execute Immediate 'ALTER TABLE SN_LOWER_LEVEL MODIFY LL_ORDER NUMBER(13,6) NOT NULL';
-			EXCEPTION
-				WHEN column_not_exists THEN
-					NULL;
-		END;
 		
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
