@@ -5,7 +5,7 @@
     date: 05/01/2022
    versions: 10.0.0.17
       issue: TWJ-7953
-      desc: Increase length of LL_CUST_CODE and LL_ORDER for table SN_LOWER_LEVEL
+      desc: Increase length of LL_CUST_CODE for table SN_LOWER_LEVEL
 */
 
 DECLARE @filename varchar(10)
@@ -30,12 +30,6 @@ Begin
 	if @ex = 1
 	begin
 		ALTER TABLE SN_LOWER_LEVEL ALTER COLUMN LL_CUST_CODE NVARCHAR(20);
-	end;
-	
-	set @ex = dbo.columnExists('SN_LOWER_LEVEL', 'LL_ORDER');
-	if @ex = 1
-	begin
-		ALTER TABLE SN_LOWER_LEVEL ALTER COLUMN LL_ORDER NUMERIC(13,6) NOT NULL;
 	end;
 	
 	-- ----------------------------------------------------------------------

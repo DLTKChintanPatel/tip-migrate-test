@@ -70,7 +70,7 @@
             </column>
         </property>
         <property name="llOrder" type="long">
-            <column name="LL_ORDER" not-null="true" precision="13" scale="6">
+            <column name="LL_ORDER" not-null="true" precision="10" scale="0">
                 <comment>The record order of the Lower Level Part Number</comment>
             </column>
         </property>
