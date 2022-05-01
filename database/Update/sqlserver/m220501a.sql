@@ -35,7 +35,7 @@ Begin
 	set @ex = dbo.columnExists('SN_LOWER_LEVEL', 'LL_ORDER');
 	if @ex = 1
 	begin
-		ALTER TABLE SN_LOWER_LEVEL ALTER COLUMN LL_ORDER NUMERIC(13,6);
+		ALTER TABLE SN_LOWER_LEVEL ALTER COLUMN LL_ORDER NUMERIC(13,6) NOT NULL;
 	end;
 	
 	-- ----------------------------------------------------------------------

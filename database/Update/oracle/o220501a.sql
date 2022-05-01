@@ -36,7 +36,7 @@ BEGIN
 	    END;
 		
 		BEGIN
-			Execute Immediate 'ALTER TABLE SN_LOWER_LEVEL MODIFY LL_ORDER NUMBER(13,6)';
+			Execute Immediate 'ALTER TABLE SN_LOWER_LEVEL MODIFY LL_ORDER NUMBER(13,6) NOT NULL';
 			EXCEPTION
 				WHEN column_not_exists THEN
 					NULL;
