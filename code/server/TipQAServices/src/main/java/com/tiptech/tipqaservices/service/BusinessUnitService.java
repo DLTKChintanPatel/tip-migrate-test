@@ -1,4 +1,4 @@
-// LINT_TAG 508A861ECC37AB6C1102730C62A8EB769C05BA14B323636D4D92E31C223CACFD
+// LINT_TAG 1B0BB87D6FCA6744E27E5FE4C549A06BE9DCA7EF96C18000A9E8F75FDB4F58E0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -724,6 +724,7 @@ public class BusinessUnitService {
         businessUnitHelperDao.saveOrUpdateObjectInDb(tmPwadmin, session);
         businessUnitHelperDao.saveOrUpdateObjectInDb(amPwadmin, session);
         businessUnitHelperDao.saveOrUpdateObjectInDb(dmPwadmin, session);
+        businessUnitHelperDao.saveOrUpdateObjectInDb(tcmPwadmin, session);
         businessUnitHelperDao.saveOrUpdateObjectInDb(zNextIdForGt, session);
         businessUnitHelperDao.saveOrUpdateObjectInDb(gtPwadmin, session);
         businessUnitHelperDao.saveOrUpdateObjectInDb(apqPwadmin, session);
