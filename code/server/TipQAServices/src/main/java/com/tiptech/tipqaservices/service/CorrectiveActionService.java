@@ -1,4 +1,4 @@
-// LINT_TAG CF142E486EF32D80037EB9A55DD4725ACD7BB162D078D3AC07B92BA674B3996E
+// LINT_TAG 196E98A122A7D5B5EF085A4F2C28CBEFEA5E5AA9DDD754C743BFE52BBD95A966
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1364,7 +1364,7 @@ public class CorrectiveActionService extends BaseDAO {
                     }
                 }
 
-                if(request.isIsCaCreating() && request.getInitialLinkedDocuments() != null && !request.getInitialLinkedDocuments().isEmpty()){
+                if(request.getInitialLinkedDocuments() != null && !request.getInitialLinkedDocuments().isEmpty()){
                     String resp = validateInitialAssociateDocuments(request.getInitialLinkedDocuments(), request.getBusinessUnit());
                     if (!isNullorEmpty(resp)) {
                         response.setAttachedDocumentInvalidMessage(resp);
@@ -1483,41 +1483,42 @@ public class CorrectiveActionService extends BaseDAO {
                                 customElementDao.saveOrUpdateElementRevision(elementRev);
                             }
                         }
-                        
-                        //Save the associated documents
-                        List<CaLinkedDocuments> caLinkedDocList = new ArrayList<>();
-                        if(request.getInitialLinkedDocuments() != null) {
-                            for(int i=0; i < request.getInitialLinkedDocuments().size(); i++) {
-                                CaLinkedDocumentsRequestDTO linkedDocumentFromRequest = request.getInitialLinkedDocuments().get(i);
-                                if (linkedDocumentFromRequest.getCaLinkedDocumentsPk() == 0 && linkedDocumentFromRequest.getCasn() == 0) {
-                                    if("AM".equals(linkedDocumentFromRequest.getModLinkFrom())) {
-                                        linkedDocumentFromRequest.setModLinkSn(Long.valueOf(linkedDocumentFromRequest.getModLinkNum()));
-                                    } else if ("CM".equals(linkedDocumentFromRequest.getModLinkFrom())){
-                                        linkedDocumentFromRequest.setModLinkSn(utilService.processReordNumString(linkedDocumentFromRequest.getModLinkNum()));
-                                    } else {
-                                        if(!isNullorEmpty(linkedDocumentFromRequest.getModLinkNum())) {
-                                            long paddedCasn = Long.valueOf(linkedDocumentFromRequest.getModLinkNum().substring(2));
-                                            linkedDocumentFromRequest.setModLinkSn(paddedCasn);
-                                        }
-                                    }
-                                    linkedDocumentFromRequest.setCasn(caRecord.getCasn());
-                                    linkedDocumentFromRequest.setBusinessUnit(caRecord.getBusinessUnit());
+                    }
 
-                                    CaLinkedDocuments linkedDocument = new CaLinkedDocuments();
-                                    copyProperties(linkedDocumentFromRequest, linkedDocument);
-                                    //while creating CA from NC module, Link Document for NC has been already created i.e createdCaLinkedDocumentFromNC and should not save it again.
-                                    if (createdCaLinkedDocumentFromNC != null && isSameDocument(createdCaLinkedDocumentFromNC, linkedDocument)) {
-                                        linkedDocument = createdCaLinkedDocumentFromNC;
-                                    } else {
-                                        correctiveActionDAO.updateSaveCaLinkedDocument(linkedDocument);
-                                        updateAssociatedCaLinkedDocument(linkedDocumentFromRequest);
-                                    }
-                                    caLinkedDocList.add(linkedDocument);
+                    //Save the associated documents
+                    List<CaLinkedDocuments> caLinkedDocList = new ArrayList<>();
+                    if(request.getInitialLinkedDocuments() != null) {
+                        for(int i=0; i < request.getInitialLinkedDocuments().size(); i++) {
+                            CaLinkedDocumentsRequestDTO linkedDocumentFromRequest = request.getInitialLinkedDocuments().get(i);
+                            if("AM".equals(linkedDocumentFromRequest.getModLinkFrom())) {
+                                linkedDocumentFromRequest.setModLinkSn(Long.valueOf(linkedDocumentFromRequest.getModLinkNum()));
+                            } else if ("CM".equals(linkedDocumentFromRequest.getModLinkFrom())){
+                                linkedDocumentFromRequest.setModLinkSn(utilService.processReordNumString(linkedDocumentFromRequest.getModLinkNum()));
+                            } else {
+                                if(!isNullorEmpty(linkedDocumentFromRequest.getModLinkNum())) {
+                                    long paddedCasn = Long.valueOf(linkedDocumentFromRequest.getModLinkNum().substring(2));
+                                    linkedDocumentFromRequest.setModLinkSn(paddedCasn);
                                 }
                             }
+                            linkedDocumentFromRequest.setCasn(caRecord.getCasn());
+                            linkedDocumentFromRequest.setBusinessUnit(caRecord.getBusinessUnit());
+                            CaLinkedDocuments linkedDocument = new CaLinkedDocuments();
+                            copyProperties(linkedDocumentFromRequest, linkedDocument);
+                            if("I".equals(linkedDocumentFromRequest.getrStatus()) && linkedDocumentFromRequest.getCaLinkedDocumentsPk() != 0) {
+                                correctiveActionDAO.deleteObject(linkedDocument);
+                            } else {
+                                //while creating CA from NC module, Link Document for NC has been already created i.e createdCaLinkedDocumentFromNC and should not save it again.
+                                if (createdCaLinkedDocumentFromNC != null && isSameDocument(createdCaLinkedDocumentFromNC, linkedDocument)) {
+                                    linkedDocument = createdCaLinkedDocumentFromNC;
+                                } else {
+                                    correctiveActionDAO.updateSaveCaLinkedDocument(linkedDocument);
+                                    updateAssociatedCaLinkedDocument(linkedDocumentFromRequest);
+                                }
+                                caLinkedDocList.add(linkedDocument);
+                            }
                         }
-                        response.setCaLinkedDocuments(caLinkedDocList);
                     }
+                    response.setCaLinkedDocuments(caLinkedDocList);
                 }
             }
         } else {
