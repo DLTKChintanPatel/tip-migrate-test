@@ -1,4 +1,4 @@
-// LINT_TAG 95D09F6E244B3496DCA7CE018E5806484305E05D3BB846A25915EC1AFC0CF311
+// LINT_TAG 9BF6BAC291508A0B025BEB0273B3F523551E39EBBFD06C9DC4EA60CA23B5B9D3
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -135,6 +135,8 @@ import com.tiptech.tipqaservices.dto.SecurityGroupAllBusinessUnitsRequestDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupAuditTrailResponseDTO;
 import com.tiptech.tipqaservices.dto.SetDefaultLoginIdSupplierAccessRequestDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
+import com.tiptech.tipqaservices.dto.SupervisedLoginIdRequestDTO;
+import com.tiptech.tipqaservices.dto.SupervisedLoginIdResponseDTO;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -1589,8 +1591,15 @@ public class AccessControlService {
                             if (!isNullorEmpty(source.getGtype()) && !isNullorEmpty(source.getStockRoom())) {
                                 AcGtAccess gtAcc = gtStockRoomDAO.getGtAccess(session, newRec.getSecurityGroup(), source.getStockRoom(), source.getGtype(), newRec.getBusinessUnit());
                                 if (!isNull(gtAcc)) {
-                                    newRec.setAcGtsn(gtAcc.getAcGtsn());
-                                    session.saveOrUpdate(newRec);
+                                    AcModuleAccess oldAcModuleAccess =  accessControlDAO.getAcModuleAccessForCopyWizard(req.getTargetGroup(), source.getMenuId(),gtAcc.getAcGtsn(), source.getModuleType(), req.getTargetBusUnit());
+                                    if (oldAcModuleAccess != null) {
+                                        // existing record
+                                        oldAcModuleAccess.setAccessType(source.getAccessType());
+                                        session.saveOrUpdate(oldAcModuleAccess);
+                                    } else {
+                                        newRec.setAcGtsn(gtAcc.getAcGtsn());
+                                        session.saveOrUpdate(newRec);
+                                    }
                                 }
                             }
                         } else {
@@ -1671,6 +1680,16 @@ public class AccessControlService {
                 .getLoginIdProgramCodeAccessAllBusinessUnits(loginId);
 
         response.setProgramCodeAccessBusinessUnitList(programCodeAccessBusinessUnitDTOList);
+        return response;
+    }
+
+    public SupervisedLoginIdResponseDTO getSupervisedLoginIdList(SupervisedLoginIdRequestDTO request) {
+        SupervisedLoginIdResponseDTO response = new SupervisedLoginIdResponseDTO();
+        if (isNullorEmpty(request.getLoginId())) {
+            return response;
+        }
+        List<String> supervisedLoginIds = accessControlDAO.getSupervisedLogins(request.getLoginId());
+        response.setSupervisedLoginIdList(supervisedLoginIds);
         return response;
     }
 }

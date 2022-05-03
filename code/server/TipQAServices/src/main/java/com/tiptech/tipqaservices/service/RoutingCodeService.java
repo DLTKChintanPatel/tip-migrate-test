@@ -1,4 +1,4 @@
-// LINT_TAG 7DE42C99558AD7038CEACB2AB2010CCEDB9AF3B0CEC8D37BDCEDB3852255FF13
+// LINT_TAG 1B82EF1A9C70EF884C859956913F1B5A9AA983FBDE67D69640B54AA8FCD838CB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -40,6 +40,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.security.InvalidParameterException;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -133,7 +134,7 @@ public class RoutingCodeService {
        if(gRouteCode != null) {
            List<String> buForRoutings = new ArrayList<>();
            buForRoutings.add(gRouteCode.getBusinessUnit());
-           List<GRouteOperationSteps> operationSteps = routeCodeDAO.getRouteOperationDetail(req.getRouteCode(), req.getRouteRev(), req.getRoutingSequenceId(), buForRoutings, gRouteCode.getRouteNumber(),
+           List<GRouteOperationSteps> operationSteps = routeCodeDAO.getRouteOperationDetail(req.getRouteCode(), req.getRouteRev(), req.getRoutingSequenceId(), businessUnitList, gRouteCode.getRouteNumber(),
                    req.getPlanNumber(), req.getPlanRevision(), gRouteCode.getMrpRouteRev(), gRouteCode.getAlternate(), req.getLaunchExternalTypeList());
 
            sortOperationStepsBasedOnStepOrderAndStepOrderSub(operationSteps);
@@ -157,6 +158,9 @@ public class RoutingCodeService {
                        opstep.setOperationDesc(op.getOperationDesc());
                        opstep.setCommonOperation(op.getCommonOperation());
                    }
+               }
+               if (isNull(opstep.getOperationHours())) {
+                   opstep.setOperationHours(BigDecimal.ZERO);
                }
            }
            response.setOperationSteps(operationSteps);  
@@ -473,6 +477,7 @@ public class RoutingCodeService {
             saveObjectList.add(routeRelatedToUpdatingPlan);
             routeNew.setRouteRev(routeRelatedToUpdatingPlan.getRouteRev() + 1);
         }
+        routeNew.setBusinessUnit(req.getBusinessUnit());
         routeNew.setGRouteCodePk(0);
         saveObjectList.add(routeNew);
 
@@ -484,7 +489,7 @@ public class RoutingCodeService {
             op.setRoutingSequenceId(routeNew.getRoutingSequenceId());
             op.setMrpRouteRev(routeNew.getMrpRouteRev());
             op.setAlternate(routeNew.getAlternate());
-            op.setBusinessUnit(routeNew.getBusinessUnit());
+            op.setBusinessUnit(req.getBusinessUnit());
             op.setGRouteOperationStepsPk(0);
             operationSteps.add(op);
         }

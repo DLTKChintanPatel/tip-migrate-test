@@ -1,8 +1,9 @@
-// LINT_TAG 1E0A39CA0DEA565FE9EC4C61268CAA81D92FBBAFA9E66D98D6C6C98C08265563
+// LINT_TAG 6962D59443A84A58CAC360360F809386AFEF0C6587644FFB8496240D561850D
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GCharManagement;
 import com.tiptech.tipqadatamodel.domain.GCharMngmntBubbles;
+import com.tiptech.tipqadatamodel.domain.GCharMngmntPartNumRel;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 
 import java.util.List;
@@ -12,6 +13,9 @@ public class CharManagementSaveRequestDTO extends BaseRequestDTO {
     private List<GCharMngmntBubbles> bubbles;
     private Boolean newRecord;
     private String moduleType;
+    private List<GCharMngmntPartNumRel> partNumberRelList;
+    private boolean savePartNumberRelList;
+    private boolean completedDrawingDeleteOrReactivate;
 
     public GCharManagement getCharManagement() {
         return charManagement;
@@ -43,5 +47,28 @@ public class CharManagementSaveRequestDTO extends BaseRequestDTO {
 
     public void setModuleType(String moduleType) {
         this.moduleType = moduleType;
+    }
+
+    public List<GCharMngmntPartNumRel> getPartNumberRelList() {
+        return partNumberRelList;
+    }
+
+    public void setPartNumberRelList(List<GCharMngmntPartNumRel> partNumberRelList) {
+        this.partNumberRelList = partNumberRelList;
+    }
+
+    public boolean isSavePartNumberRelList() {
+        return savePartNumberRelList;
+    }
+
+    public void setSavePartNumberRelList(boolean savePartNumberRelList) {
+        this.savePartNumberRelList = savePartNumberRelList;
+    }
+    public boolean isCompletedDrawingDeleteOrReactivate() {
+        return completedDrawingDeleteOrReactivate;
+    }
+
+    public void setCompletedDrawingDeleteOrReactivate(boolean completedDrawingDeleteOrReactivate) {
+        this.completedDrawingDeleteOrReactivate = completedDrawingDeleteOrReactivate;
     }
 }

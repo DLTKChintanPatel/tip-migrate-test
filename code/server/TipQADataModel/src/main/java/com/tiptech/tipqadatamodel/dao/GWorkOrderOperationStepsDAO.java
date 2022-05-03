@@ -1,4 +1,4 @@
-// LINT_TAG D3776DCD8CD85836229D54F0261630DBB01645402471653042B5A6ABFFBCE7FA
+// LINT_TAG 2D9F9D3DD5A5A29F689AC24BB70C2F80485F7DE8B9406BFB27D6046F11AD3E66
 
 package com.tiptech.tipqadatamodel.dao;
 
@@ -218,12 +218,19 @@ public class GWorkOrderOperationStepsDAO extends BaseDAO{
         sql.append("UPDATE G_WORK_ORDER_OPERATION_STEPS ");
         sql.append("SET ROUTE_REV = :routeRev ");
         sql.append("WHERE WORK_ORDER = :workOrder ");
-        sql.append("AND BUSINESS_UNIT = :busineesUnit ");
+        sql.append("AND BUSINESS_UNIT = :businessUnit ");
         sql.append("AND R_STATUS = 'A' ");
+        sql.append("AND STEP_SN IN ( ");
+        sql.append("    SELECT MAX (STEP_SN) ");
+        sql.append("    FROM G_WORK_ORDER_OPERATION_STEPS ");
+        sql.append("    WHERE WORK_ORDER = :workOrder ");
+        sql.append("    AND BUSINESS_UNIT = :businessUnit ");
+        sql.append("    AND ROUTE_REV <= :routeRev ");
+        sql.append("    GROUP BY GROUP_ID ) ");
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("workOrder", workOrder);
-        query.setParameter("busineesUnit", businessUnit);
+        query.setParameter("businessUnit", businessUnit);
         query.setParameter("routeRev", routeRev);
         query.executeUpdate();
 

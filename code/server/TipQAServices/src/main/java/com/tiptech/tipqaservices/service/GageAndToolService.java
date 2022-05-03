@@ -1,4 +1,4 @@
-// LINT_TAG 47E41B6884F7AC4DF04660494B018274E83D2A3BE0F05192DDDCA1049D84378E
+// LINT_TAG AFB90C583A3CE52DDCF6B8ECC86447FD1990491E04B610BD192F56FCD5447174
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1899,7 +1899,9 @@ public class GageAndToolService {
                 gtMaster = updateTransactionInCommonData(gtMaster, currentDbDate);
                 gtMaster.setGtStatusCode("IS");
                 gtMaster.setCalDueDate(transaction.getCalDueDate());
-                gtMaster.setCalibrationCost(transaction.getCalibrationCost());
+                if (transaction.getCalibrationCost() != null) {
+                    gtMaster.setCalibrationCost((gtMaster.getCalibrationCost() == null) ? transaction.getCalibrationCost() : gtMaster.getCalibrationCost().add(transaction.getCalibrationCost()));
+                }
                 gtMaster.setCertificateNum(transaction.getCertificateNum());
                 gtMaster.setLastCalDate(transaction.getInDateCompleted());
                 gtMaster.setLocation(transaction.getLocation());
@@ -2321,10 +2323,10 @@ public class GageAndToolService {
         gtVendUse.setOutStockRoom(stockRoom); //Need to ask
         gtVendUse.setDueDate(newDueDate);
         if(!isNullorEmpty(request.getSupplierScreenInfo().getCommentsText())){
-            gtVendUse.setVendUseMtsn(memoService.saveMemo("GT", gtVendUse.getBusinessUnit(), request.getSupplierScreenInfo().getCommentsText(), gtVendUse.getVendUseMtsn()));
+            gtVendUse.setVendUseOutMtsn(memoService.saveMemo("GT", gtVendUse.getBusinessUnit(), request.getSupplierScreenInfo().getCommentsText(), gtVendUse.getVendUseMtsn()));
         }
         else{
-            gtVendUse.setVendUseMtsn(0L);
+            gtVendUse.setVendUseOutMtsn(0L);
         }
         gtVendUse.setShipperNumber(request.getSupplierScreenInfo().getShipperNumber());
         gtVendUse.setShipperDate(request.getSupplierScreenInfo().getDateOfShipperDocument());
@@ -2491,14 +2493,7 @@ public class GageAndToolService {
             gtMaster.setEscCalibDate(null);
         }
         gtMaster.setEscCalibLoginid(null);
-
-        if(trasnactionType != ASSET_TRANSACTION_TYPE.CHECK_OUT_CUSTOMER) {
-            //We don't need to send notification/escalation since there is no Date of Expected Return for Customer Check out transaction
-            gtMaster.setEscTransDate(assetManagementService.getEscTransectionDate(gtMaster.getBusinessUnit(), gtMaster, gtType));
-        } else {
-            gtMaster.setEscTransDate(null);
-        }
-
+        gtMaster.setEscTransDate(assetManagementService.getEscTransectionDate(gtMaster.getBusinessUnit(), gtMaster, gtType));
         if(gtPreventMaintenance != null && !gtPreventMaintenance.isEmpty()) {
             for(GtPreventMaintenance gtPmRecord : gtPreventMaintenance) {
                 gtPmRecord.setEscPmDate(assetManagementService.getEscPmDate(gtPmRecord.getBusinessUnit(), gtPmRecord, gtType));
@@ -2646,7 +2641,8 @@ public class GageAndToolService {
                     String stockRoom = gtMaster.getStockRoom();
 
                     GtType gtType = getGtType(gtMaster.getGtype(), businessUnits);
-                    Date newDueDate =  assetManagementService.calculateToolDueDate(gtMaster.getBusinessUnit(), gtMaster, gtType);
+                    Date newDueDate = request.getCustomerScreenInfo().getDateOfExpectedReturn();
+                    //Date newDueDate =  assetManagementService.calculateToolDueDate(gtMaster.getBusinessUnit(), gtMaster, gtType);
                     this.insertGtToolUsageRecordForCheckOut(request, currentDbDate, newDueDate, stockRoom, gtMaster, ASSET_TRANSACTION_TYPE.CHECK_OUT_CUSTOMER, gtType);
                     this.updateGtMasterForCheckOut(request, currentDbDate, newDueDate, gtType, gtMaster, businessUnitList, ASSET_TRANSACTION_TYPE.CHECK_OUT_CUSTOMER);
                     if(!isNullorEmpty(gtMaster.getTransOutDisplayMessage())){
@@ -3418,6 +3414,8 @@ public class GageAndToolService {
                 gtMaster.setCertificateNum(gtCalRecordFromReq.getCertificateNum());
                 gtMaster.setEscCalibLoginid("");
                 gtMaster.setPassFail(gtCalRecordFromReq.getCalPassFail());
+                gtMaster.setCalibrationCost((gtMaster.getCalibrationCost() == null) ? gtCalRecordFromReq.getCalibrationCost()
+                        : gtMaster.getCalibrationCost().add(gtCalRecordFromReq.getCalibrationCost()));
 
                 if(request.getRecordType().equals(EnumTypes.GT_RECORD_TYPE.CALIBRATION.toString())){
                     Date baseDate = null;

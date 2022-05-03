@@ -1,4 +1,4 @@
-// LINT_TAG FD36EBDDA07C0182A1DF6C38B09EF08E2AA0F5025FEE12968AFBE8F9808B44AB
+// LINT_TAG C3531382409B82DFCA91195CD3ACA662D28E6988E180D22D267009D6CBD7D786
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -221,6 +221,12 @@ public class RiSetup  extends DomainBase {
      private String custom2Lock;
      private String custom3Lock;
      private String locationAcceptValidate;
+     private String lockPartCritCodeFld;
+     private String partCritCodeValidate;
+     private String appliesToSiPartCritCode;
+     private String lockPartGroupFld;
+     private String appliesToSiPartGroup;
+
 
     public String getReqApprPriorComplete() {
         return reqApprPriorComplete;
@@ -1618,6 +1624,48 @@ public class RiSetup  extends DomainBase {
     public void setLocationAcceptValidate(String locationAcceptValidate) {
         this.locationAcceptValidate = locationAcceptValidate;
     }
+
+    public String getLockPartCritCodeFld() {
+        return lockPartCritCodeFld;
+    }
+
+    public void setLockPartCritCodeFld(String lockPartCritCodeFld) {
+        this.lockPartCritCodeFld = lockPartCritCodeFld;
+    }
+
+    public String getPartCritCodeValidate() {
+        return partCritCodeValidate;
+    }
+
+    public void setPartCritCodeValidate(String partCritCodeValidate) {
+        this.partCritCodeValidate = partCritCodeValidate;
+    }
+
+    public String getAppliesToSiPartCritCode() {
+        return appliesToSiPartCritCode;
+    }
+
+    public void setAppliesToSiPartCritCode(String appliesToSiPartCritCode) {
+        this.appliesToSiPartCritCode = appliesToSiPartCritCode;
+    }
+
+    public String getAppliesToSiPartGroup() {
+        return appliesToSiPartGroup;
+    }
+
+    public void setAppliesToSiPartGroup(String appliesToSiPartGroup) {
+        this.appliesToSiPartGroup = appliesToSiPartGroup;
+    }
+
+    public String getLockPartGroupFld() {
+        return lockPartGroupFld;
+    }
+
+    public void setLockPartGroupFld(String lockPartGroupFld) {
+        this.lockPartGroupFld = lockPartGroupFld;
+    }
+
+
 
     @Override
     public String toString() {

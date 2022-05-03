@@ -1,4 +1,4 @@
-// LINT_TAG 47D018AC6CF6F3D2F0FC68589F190582AC9CB33738B908FB1DEB58EA37E23DEE
+// LINT_TAG 8CC4FF56F45A0484A0B520838C95299BCBBC01A486F932E394F60B85DC4CE93A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -659,7 +659,7 @@ public class ReceivingInspectionCodeMaintenanceService {
 
         if(riCriteria != null && isNullorEmpty(request.getMessage()) && !request.isIsDeleting() && !request.isIsReactivating()){
             // TODO: Validate the data based on requirements
-            org.springframework.beans.BeanUtils.copyProperties(requestData, riCriteria, PropertyHelper.getNullPropertyNames(requestData));
+            org.springframework.beans.BeanUtils.copyProperties(requestData, riCriteria);
 
             if ( request.isIsCreating() ) {
                 // perform validations
@@ -1066,19 +1066,19 @@ public class ReceivingInspectionCodeMaintenanceService {
 
         // validate required
         resultPair = validationService.validatePart( rec.getPartNumber(), businessUnit, validationType );
-        addThisFailure( fails, resultPair, validationType, "partNumber", warningsAccepted );
+        addThisFailure(fails, resultPair, validationType, "PART_NUMBER", warningsAccepted);
 
         if ( StringUtils.isEmpty( rec.getFaiType() ) || "X".equals( rec.getFaiType() ) ) {
             resultPair = new ResultAndMessage();
             resultPair.setIsSuccessful( false );
             resultPair.setMessage( "FAITYPE_REQUIRED" );
-            addThisFailure( fails, resultPair, validationType, "faiType", warningsAccepted );
+            addThisFailure(fails, resultPair, validationType, "FAI_TYPE", warningsAccepted);
         }
         if ( StringUtils.isEmpty( rec.getPartType() ) || "X".equals( rec.getPartType() ) ) {
             resultPair = new ResultAndMessage();
             resultPair.setIsSuccessful( false );
             resultPair.setMessage( "PARTTYPE_REQUIRED" );
-            addThisFailure( fails, resultPair, validationType, "partType", warningsAccepted );
+            addThisFailure(fails, resultPair, validationType, "PART_TYPE", warningsAccepted);
         }
         if ( StringUtils.isEmpty( rec.getPartRevision() ) ) {
             RiSetup riSetup = riCriteriaDAO.getRiSetup( rec.getBusinessUnit() );
@@ -1087,7 +1087,7 @@ public class ReceivingInspectionCodeMaintenanceService {
                 resultPair = new ResultAndMessage();
                 resultPair.setIsSuccessful( false );
                 resultPair.setMessage( "PARTREV_REQUIRED" );
-                addThisFailure( fails, resultPair, validationType, "partRevision", warningsAccepted );
+                addThisFailure(fails, resultPair, validationType, "PART_REVISION", warningsAccepted);
             }
         }
 
@@ -1982,7 +1982,7 @@ public class ReceivingInspectionCodeMaintenanceService {
                         criteria.setResultCommentsDTO(utilService.getMemoTextForReportDTO(resultComment));
                         criteria.setInstructionCommentsDTO(utilService.getMemoTextForReportDTO(instructionComment));
                         if (criteria.getResultAttachmentGrp() != 0) {
-                            criteria.setResultAttList(fillAttachments(request, BigDecimal.valueOf(criteria.getResultAttachmentGrp()), "G"));
+                            criteria.setResultAttList(fillAttachments(request, BigDecimal.valueOf(criteria.getResultAttachmentGrp()), "RI"));
                             if(request.isIncludeInspectionCriteria()) {
                                 AttachmentRequestDTO atReq = new AttachmentRequestDTO();
                                 atReq.setAttachmentGrp(criteria.getResultAttachmentGrp());
@@ -1995,6 +1995,16 @@ public class ReceivingInspectionCodeMaintenanceService {
                             if(request.isIncludeInspectionCriteria()) {
                                 AttachmentRequestDTO atReq = new AttachmentRequestDTO();
                                 atReq.setAttachmentGrp(criteria.getAttachmentGrpViewable());
+                                atReq.setModuleType("RI");
+                                attachmentList.add(atReq);
+                            }
+                        }
+                        if (criteria.getInstAttachmentGrp() != 0) {
+                            criteria.setInstructionAttList(fillAttachments(request, 
+                                    BigDecimal.valueOf(criteria.getInstAttachmentGrp()), "RI"));
+                            if(request.isIncludeInspectionCriteria()) {
+                                AttachmentRequestDTO atReq = new AttachmentRequestDTO();
+                                atReq.setAttachmentGrp(criteria.getInstAttachmentGrp());
                                 atReq.setModuleType("RI");
                                 attachmentList.add(atReq);
                             }

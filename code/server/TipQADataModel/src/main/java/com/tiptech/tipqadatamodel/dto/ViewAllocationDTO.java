@@ -1,4 +1,4 @@
-// LINT_TAG 4432EFCE1EB9F90611AB3460BA609AEC6FC307EF9B2C05779A3C84599D99BBA6
+// LINT_TAG 5BA41818196839DA853B75ECFB67CFCF9FF2BA456961D153D4532D8F6E2C62DB
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -37,6 +37,8 @@ public class ViewAllocationDTO {
     private String poNumber;
     private long poReleaseNum;
     private long poLine;
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date dateOfInventory;
     private String receivedBy;
     @JsonSerialize(using=JsonDateSerializer.class)
@@ -50,8 +52,8 @@ public class ViewAllocationDTO {
     private String receiverDisposition;
     private String certificateNumber;
     private String preReleaseNumber;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date shelfLifeWipExpirationDate;
     private String inventoryItemNumber;
     private Long remainingCoolerMinutes;
@@ -103,7 +105,7 @@ public class ViewAllocationDTO {
         i++;
         this.workOrder = (String)element[i++];
         this.cureLoginId = (String)element[i++];
-        this.dateCured = (Date)element[i++];
+        this.dateCured  = (Date)element[i++];
         this.ovenAutoclave = (String)element[i++];
         this.lotCode = (String)element[i++];
         this.container = (String)element[i++];

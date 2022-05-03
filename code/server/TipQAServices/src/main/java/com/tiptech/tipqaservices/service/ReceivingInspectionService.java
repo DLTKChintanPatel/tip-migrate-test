@@ -1,4 +1,4 @@
-// LINT_TAG 6CEC3DA4548724C453A64C0FEA10A0D2837DDCD374502C955A5A855F6EC3D902
+// LINT_TAG 2CCE5A85FF938FEB9CE78A690CA3C16D19A82FACCF16DC237B2D321C4A217E39
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -952,7 +952,7 @@ public class ReceivingInspectionService {
                 } else {
                     gas = gAqlSampleDAO.getGAqlSample(businessUnit, aql, planCode, letter, null);
                 }
-                rejectQty = (gas != null ? BigDecimal.valueOf(gas.getRejectQty()) : BigDecimal.ZERO);
+                rejectQty = (gas != null && gas.getRejectQty() != null ? BigDecimal.valueOf(gas.getRejectQty()) : BigDecimal.ZERO);
                 break;
         }
         return rejectQty;
@@ -4053,6 +4053,21 @@ public class ReceivingInspectionService {
             addThisFailure(fails, resultPair, validationType, "warehouse", warningsAccepted);
         }
 
+        if(!"O".equals(rec.getIitype()) || "T".equals(riSetup.getAppliesToSiPartCritCode())) {
+            validationType = ValidationType.fromString(riSetup.getPartCritCodeValidate());
+            resultPair = validationService.validatePartCriticality(rec.getPartCriticalityCode(), businessUnit, validationType);
+            addThisFailure(fails, resultPair, validationType, "partCriticalityCode", warningsAccepted);
+        }
+
+
+        if(!"O".equals(rec.getIitype()) || "T".equals(riSetup.getAppliesToSiPartGroup())) {
+            validationType = ValidationType.fromString(riSetup.getPartGroupValidate());
+            resultPair = validationService.validatePartGroup(rec.getPartGroup(), buList, validationType);
+            addThisFailure(fails, resultPair, validationType,"partGroup", warningsAccepted);
+        }
+
+
+
         if(StringUtils.isNotEmpty(rec.getPartRevision()) && !"T".equals(riSetup.getIgnorePartRev())) {
 
             validationType = validationService.convertNMPtoValidationType(riSetup.getCheckPartRev());
@@ -4404,6 +4419,27 @@ public class ReceivingInspectionService {
         if(riSetup.getNumNcStopSampOverride() == 0) {
             riSetup.setNumNcStopSampOverride(1);
         }
+
+        if (StringUtils.isEmpty(riSetup.getLockPartCritCodeFld())) {
+            riSetup.setLockPartCritCodeFld("F");
+        }
+
+        if (StringUtils.isEmpty(riSetup.getPartCritCodeValidate())) {
+            riSetup.setPartCritCodeValidate("O");
+        }
+
+        if (StringUtils.isEmpty(riSetup.getAppliesToSiPartCritCode())) {
+            riSetup.setAppliesToSiPartCritCode("F");
+        }
+
+        if (StringUtils.isEmpty(riSetup.getLockPartGroupFld())) {
+            riSetup.setLockPartGroupFld("F");
+        }
+
+        if (StringUtils.isEmpty(riSetup.getAppliesToSiPartGroup())) {
+            riSetup.setAppliesToSiPartGroup("F");
+        }
+
 
     }
 

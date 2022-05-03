@@ -1,4 +1,4 @@
-// LINT_TAG 9799E84B3160F6B34E80CFA8AB8102B4EFF346AF641BC5621D10B49392A6A94D
+// LINT_TAG EDAAFED01019AE4DAAC6C448C2FE7CF4282703518726227CE069B826EE21ECFF
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.MemoTextForReportDTO;
@@ -48,6 +48,8 @@ public class RiReportCriteriaDTO {
 
     private List<MemoTextForReportDTO> resultCommentsDTO;
     private List<MemoTextForReportDTO> instructionCommentsDTO;
+    private long instAttachmentGrp;
+    List<ReceivingInspectionAttachmentReportDTO> instructionAttList;
 
     public long getRiResultPk() {
         return riResultPk;
@@ -295,5 +297,21 @@ public class RiReportCriteriaDTO {
 
     public void setInstructionCommentsDTO(List<MemoTextForReportDTO> instructionCommentsDTO) {
         this.instructionCommentsDTO = instructionCommentsDTO;
+    }
+
+    public long getInstAttachmentGrp() {
+        return instAttachmentGrp;
+    }
+
+    public void setInstAttachmentGrp(long instAttachmentGrp) {
+        this.instAttachmentGrp = instAttachmentGrp;
+    }
+
+    public List<ReceivingInspectionAttachmentReportDTO> getInstructionAttList() {
+        return instructionAttList;
+    }
+
+    public void setInstructionAttList(List<ReceivingInspectionAttachmentReportDTO> instructionAttList) {
+        this.instructionAttList = instructionAttList;
     }
 }

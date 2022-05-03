@@ -1,5 +1,6 @@
 package com.tiptech.cleandbtool.services;
 
+import com.tiptech.cleandbtool.controllers.LogDetailForPartNumberCleanup;
 import com.tiptech.cleandbtool.repositories.CleanDbRepository;
 import com.tiptech.cleandbtool.utils.Log;
 
@@ -49,7 +50,7 @@ public class CAModuleService {
             
         }catch (Exception e) {
             e.printStackTrace();
-            Log.appendLog(e.getMessage());
+            LogDetailForPartNumberCleanup.appendLog(e.getMessage());
             return false;
         }
     }

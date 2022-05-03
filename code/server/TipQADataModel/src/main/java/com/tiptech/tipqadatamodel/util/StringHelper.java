@@ -1,4 +1,4 @@
-// LINT_TAG 79808ED7D64154D042EDDE576196022ED3D416DD88381CE4293495E8AAD37C59
+// LINT_TAG 6A4B32FFD9B6D7E998734C22A0465D6CD718A43ECDB77F599306D62C2A1D3729
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -362,6 +362,11 @@ public final class StringHelper {
         return queryResult == null ? replacedStr : (String) queryResult;
     }
 
+    public static String trimAndGetNullOrNonBlankStringFromQueryResult(Object queryResult) {
+        String strResult = getStringValueFromQueryResult(queryResult);
+        return strResult == null || isNullorEmpty(strResult.trim()) ? null : strResult.trim();
+    }
+
     public static String filterHtmlAddBodyHtml(String memoHtml) {
         if (memoHtml == null) {
             return null;
@@ -392,7 +397,9 @@ public final class StringHelper {
                 .replace("<strong","<b").replace("</strong>","</b>")
                 .replace("<em ","<i ")
                 .replace("<em>","<i>")
-                .replace("</em>","</i>");
+                .replace("</em>","</i>")
+                .replace("<div>","<br>")
+                .replace("</div>","");
     }
     
     public static String filterMemoTextForPdf(String memoHtml) {

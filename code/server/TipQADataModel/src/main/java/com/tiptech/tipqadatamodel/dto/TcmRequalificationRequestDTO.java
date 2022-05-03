@@ -1,4 +1,4 @@
-// LINT_TAG FD1487762AA65715832CA6BB99EE1D9DBF781365FCDECCDD5A52995A9E162C29
+// LINT_TAG A021714573C4657750E1152E58402B5239377E624727006E3056B6498B68CDCC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,8 +9,8 @@ package com.tiptech.tipqadatamodel.dto;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.domain.TcmInventoryRequalification;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 import java.util.Date;
 import lombok.Getter;
 import lombok.Setter;
@@ -28,8 +28,8 @@ public class TcmRequalificationRequestDTO extends BaseRequestDTO {
     private Boolean checkUncured;
     private Boolean updateUncured;
     
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date newShelfLifeWipExpirationDate;
     private Long remainingRoomMinutesUpdate;
     private String newInvnStatus;

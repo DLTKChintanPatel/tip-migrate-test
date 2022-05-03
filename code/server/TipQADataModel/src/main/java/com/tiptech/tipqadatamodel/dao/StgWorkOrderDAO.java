@@ -243,15 +243,28 @@ public class StgWorkOrderDAO extends BaseDAO{
         
         return response;
     }
-    
-    public GItemMaster getRouteInfo(String partNumber, String businessUnit) {
+
+     public GItemMaster getRouteInfo(String partNumber, String currentBU, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GItemMaster.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("partNumber", partNumber));
         cr.add(Restrictions.eq("RStatus", "A"));
 
-        GItemMaster gItemMaster = (GItemMaster) cr.uniqueResult();
+        List<GItemMaster> gItemMasters = (List<GItemMaster>) cr.list();
+         GItemMaster gItemMaster = null;
+        if (gItemMasters != null && !gItemMasters.isEmpty()) {
+            for(GItemMaster gIM : gItemMasters) {
+                if(currentBU.equals(gIM.getBusinessUnit())) {
+                    gItemMaster = gIM;
+                    break;
+                }
+            }
+            if (gItemMaster == null) {
+                gItemMaster = gItemMasters.get(0);
+            }
+        }
+
         return gItemMaster;
     }
     

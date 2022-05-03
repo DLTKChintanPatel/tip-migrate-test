@@ -1,4 +1,4 @@
-// LINT_TAG E311193BFFCE4EDE8839001E82A6567308410CB61C9B1420502840E8CCB10008
+// LINT_TAG 238C5C54B08D342BCB3763172C1CAB2380936112418D2B12E51A663B979C8EA4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1119,7 +1119,11 @@ public class WorkOrderService {
         req.setUpper(upper);
         // Making the BOM current WO specific WOBOM
         req.getUpper().setWorkOrder(workOrder.getWorkOrder());
+        req.getUpper().setBusinessUnit(workOrder.getBusinessUnit());
         req.setLowerList(currentBom.getLowerLevels());
+        for(SnBomLower lList : req.getLowerList()) {
+            lList.setBusinessUnit(workOrder.getBusinessUnit());
+        }
         req.setBusinessUnit(workOrder.getBusinessUnit());
         if (!isNullorEmpty(memo.getMemoHtml())) {
             req.setUlMemoTextEdited(true);
@@ -2064,7 +2068,7 @@ public class WorkOrderService {
             workOrder.setRouteRev(workOrder.getRouteRev() + 1L);
             workOrder.setWorkOrderRevision(workOrder.getWorkOrderRevision() + 1L);
             workOrder.setDateModifiedRouting(dateUtils.getCurrentUTCDate());
-            workOrder.setWhoModifiedRouting(userInfo.getLoginId());
+            workOrder.setWhoModifiedRouting(utilService.getCurrentLoginId());
             workOrderDAO.saveGWorkOrders(workOrder);
             //updated -- should not increase rev if change event is happened.
             //update operation steps
@@ -3010,7 +3014,7 @@ public class WorkOrderService {
                                                                 String routeCode,
                                                                 Long routeNumber,
                                                                 long stepOrder,
-                                                                long stepOrderSub, Map<Long, Long> prevSpecInstPkToUpdatedSpecInstSn) throws SQLException {
+                                                                long stepOrderSub, Map<Long, Long> prevSpecInstPkToUpdatedSpecInstSn) throws Exception {
         Date currentDBDate = dateUtils.getCurrentUTCDate();
         SnSetupDTO snSetup = snSetUpDAO.getSnSetup(workOrder.getBusinessUnit());
         List<SnSpecInstructions> existingSpecInstForCurrentPlan = manufacturingPlanDAO.getSpecificInstructionsForMfgPlan(
@@ -3137,6 +3141,9 @@ public class WorkOrderService {
             instruction.setStepOrderSub(step.getStepOrderSub());
             instruction.setRouteCode(routeCode);
             instruction.setRouteNumber(routeNumber);
+            if(!instruction.getBusinessUnit().equals(workOrder.getBusinessUnit())) {
+                specInstructionService.changeBusinessUnitOfSpecificInstruction(instruction, workOrder.getBusinessUnit());
+            }
             instructionsList.add(instruction);
 
             if (dataSegments.size() > 0) {
@@ -3155,7 +3162,7 @@ public class WorkOrderService {
             Map<Long, List<ElementSpecificDataDTO>> dataSegmentsOfPlanZeroInsts,
             Long stepOrder,
             Long subStepOrder,
-            Map<Long, Long> previousSpecInstPkToUpdateSpecInstSn) throws SQLException, IOException {
+            Map<Long, Long> previousSpecInstPkToUpdateSpecInstSn) throws Exception {
         List <SnSpecInstructions> instructions = new ArrayList<>();
         boolean ignoreCloningSpecInst = ignoreCloningSpecInstForThisOperation(operation);
 
@@ -3166,7 +3173,7 @@ public class WorkOrderService {
 
             if(clonePlanZeroInstruction && (operation.getPlanNumber() == 0 && !"T".equals(operation.getCommonOperation()) || ("T".equals(operation.getCommonOperation()) && !ignoreCloningSpecInst))){
                 specInstructionService.cloneSpecicInstForOpStepWithPlanZero(operation.getOperationCode(), woOpStepResult.getStepOrder(), woOpStepResult.getStepOrderSub(), workOrder.getPartNumber(),
-                        workOrder.getPartRevision(), woOpStepResult.getPlanNumber(), woOpStepResult.getPlanRevision(), workOrder.getMrpRouteRev(), workOrder.getAlternate(), operation.getBusinessUnit(),
+                        workOrder.getPartRevision(), woOpStepResult.getPlanNumber(), woOpStepResult.getPlanRevision(), workOrder.getMrpRouteRev(), workOrder.getAlternate(), workOrder.getBusinessUnit(),
                         instructions, dataSegmentsOfPlanZeroInsts, businessUnits, null, null, previousSpecInstPkToUpdateSpecInstSn);
 
             }

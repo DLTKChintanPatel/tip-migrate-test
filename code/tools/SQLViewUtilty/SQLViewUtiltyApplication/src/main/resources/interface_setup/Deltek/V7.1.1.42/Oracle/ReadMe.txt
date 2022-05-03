@@ -1,4 +1,8 @@
 /* 
+TIPQA DELTEK V7.1.1.42 Script
+Version 16.02
+Copyright (C) TIP Technologies, Inc. 1989-2022
+  
 This directory contains the default SQL scripts required for interface setup.
 The Views sub-directoy contains a list of the default views.
 Within the Views sub-directoy are additional view specific sub-directories that contain alternate options for the specified view.

@@ -1,4 +1,4 @@
-// LINT_TAG 53BCA9FFA10CE23916F41B615D375186AB065FE362FBC1567BAAF9E0389EE8EA
+// LINT_TAG 5BF1B52CC455C16828248BA16217677C561012B2CECE0AC5649DCAF97BCA2CF8
 package com.tiptech.tipqadatamodel.domain;
 
 
@@ -18,8 +18,6 @@ public class GCharManagementHist extends DomainBase {
     private long gCharManagementPk;
     private String drawingNo;
     private String drawingRev;
-    private String partNumber;
-    private String partRevision;
     private String supplier;
     private String siteCode;
     private String customerNumber;
@@ -73,6 +71,7 @@ public class GCharManagementHist extends DomainBase {
     private String yAxisSegmentEnd;
     private String inspectionType;
     private String uomType;
+    private String sensitivityLevel;
 
     public long getgCharManagementHistPk() {
         return gCharManagementHistPk;
@@ -104,22 +103,6 @@ public class GCharManagementHist extends DomainBase {
 
     public void setDrawingRev(String drawingRev) {
         this.drawingRev = drawingRev;
-    }
-
-    public String getPartNumber() {
-        return partNumber;
-    }
-
-    public void setPartNumber(String partNumber) {
-        this.partNumber = partNumber;
-    }
-
-    public String getPartRevision() {
-        return partRevision;
-    }
-
-    public void setPartRevision(String partRevision) {
-        this.partRevision = partRevision;
     }
 
     public String getSupplier() {
@@ -512,6 +495,14 @@ public class GCharManagementHist extends DomainBase {
 
     public void setUomType(String uomType) {
         this.uomType = uomType;
+    }
+
+    public String getSensitivityLevel() {
+        return sensitivityLevel;
+    }
+
+    public void setSensitivityLevel(String sensitivityLevel) {
+        this.sensitivityLevel = sensitivityLevel;
     }
 }
 

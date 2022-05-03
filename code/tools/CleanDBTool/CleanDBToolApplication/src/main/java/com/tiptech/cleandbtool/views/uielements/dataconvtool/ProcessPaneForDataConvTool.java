@@ -1,0 +1,57 @@
+package com.tiptech.cleandbtool.views.uielements.dataconvtool;
+
+import com.tiptech.cleandbtool.entities.enums.Enums;
+import com.tiptech.cleandbtool.views.uielements.CurrentActionLabel;
+import com.tiptech.cleandbtool.views.uielements.DetailedLogButton;
+import com.tiptech.cleandbtool.views.uielements.StartProcessButton;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.Pane;
+
+public class ProcessPaneForDataConvTool extends Pane {
+    private StartProcessButton startProcessButton;
+    private DetailedLogButton detailedLogButton;
+    private CurrentActionLabel currentActionLabel;
+    private DataConversionProgressBar dataConversionProgressBar;
+
+    public ProcessPaneForDataConvTool(double scaleValue) {
+        this.setStyle(Enums.BORDER_COLOR.GRAY_BORDER_COLOR.getValue());
+        this.setPrefSize(800.0*scaleValue, 200.0*scaleValue);
+        AnchorPane.setTopAnchor(this, 500.0*scaleValue);
+        AnchorPane.setRightAnchor(this, 50.0*scaleValue);
+        AnchorPane.setLeftAnchor(this, 50.0*scaleValue);
+
+        dataConversionProgressBar = new DataConversionProgressBar(700.0, 30.0, scaleValue);
+        dataConversionProgressBar.setLayoutX(50.0*scaleValue);
+        dataConversionProgressBar.setLayoutY(50.0*scaleValue);
+
+        currentActionLabel = new CurrentActionLabel(130.0, 28.0, scaleValue);
+        currentActionLabel.setLayoutX(335.0*scaleValue);
+        currentActionLabel.setLayoutY(85.0*scaleValue);
+
+        startProcessButton = new StartProcessButton(230.0, 40.0, scaleValue);
+        startProcessButton.setLayoutX(155.0*scaleValue);
+        startProcessButton.setLayoutY(115.0*scaleValue);
+
+        detailedLogButton = new DetailedLogButton(230.0, 40.0, scaleValue);
+        detailedLogButton.setLayoutX(410.0*scaleValue);
+        detailedLogButton.setLayoutY(115.0*scaleValue);
+
+        this.getChildren().addAll(startProcessButton, dataConversionProgressBar, currentActionLabel, detailedLogButton);
+    }
+
+    public StartProcessButton getStartProcessButton() {
+        return startProcessButton;
+    }
+
+    public DetailedLogButton getDetailedLogButton() {
+        return detailedLogButton;
+    }
+
+    public CurrentActionLabel getCurrentActionLabel() {
+        return currentActionLabel;
+    }
+
+    public DataConversionProgressBar getDataConversionProgressBar() {
+        return dataConversionProgressBar;
+    }
+}

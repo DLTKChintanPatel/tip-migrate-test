@@ -1,4 +1,4 @@
-// LINT_TAG 59DC3319C5CAA53C888BD1A0D9A11210306C4824F4446A9D90071A93CCD5FC86
+// LINT_TAG C76C9AD6186D2EE36B8C3627E60F4A822A84EF45DE49A8A3C8FCF0326CEAD999
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -157,22 +157,27 @@ public class CaTypeService {
     
     public CaTypeListResponseDTO getCaTypeList(CaTypeRequestDTO request) {
         CaTypeListResponseDTO response = new CaTypeListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = new ArrayList<String>();
+        if("F".equals(userInfo.getConsolidatedSecurityGroup().getAllowQueryLbuCodeMaint())) {
+             businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        } else{
+            businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+        }
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
-        List<String> viewAllowedTypeList = utilService.getViewAllowedTypeList("CATypesView");
+        List<String> editAllowedTypeList = null;
+        if (utilService.isSupplierRestricted()) {
+            editAllowedTypeList = utilService.getViewAllowedTypeList("CATypesEdit");
+            if(isNull(editAllowedTypeList) || editAllowedTypeList.isEmpty()) {
+                response.setCaTypeList(new ArrayList<>());
+                return response;
+            }
+        }
         List<CaType> caTypeList = new ArrayList<>();
         if(isNullorEmpty(request.getUseRisk())) {
-            if (utilService.isSupplierRestricted()) {
-                caTypeList = caTypeDAO.getCaTypeList(request.getType(), businessUnitList, true, viewAllowedTypeList);
-            } else {
-                caTypeList = caTypeDAO.getCaTypeList(request.getType(), businessUnitList, true, null);
-            }
+            caTypeList = caTypeDAO.getCaTypeList(request.getType(), businessUnitList, true, editAllowedTypeList);
+
         } else {
-            if (utilService.isSupplierRestricted()) {
-                caTypeList = caTypeDAO.getCaTypeListUsingRisk(request.getType(), businessUnitList, request.getUseRisk(), true, viewAllowedTypeList);
-            } else {
-                caTypeList = caTypeDAO.getCaTypeListUsingRisk(request.getType(), businessUnitList, request.getUseRisk(), true, null);
-            }
+            caTypeList = caTypeDAO.getCaTypeListUsingRisk(request.getType(), businessUnitList, request.getUseRisk(), true, editAllowedTypeList);
         }
         if(caTypeList != null) {
             for (CaType caType : caTypeList) {

@@ -1,4 +1,4 @@
-// LINT_TAG C8B42BB375C1783EF96556DBB6E27FCD470FDEF535B5CA0CFA508ADDD5ABD474
+// LINT_TAG 95EA07C321A66FE50F1B2D79FE425A4738EE330273490FAB4518B9BAE71E6824
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -26,9 +26,12 @@ import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GUserSettings;
 import com.tiptech.tipqadatamodel.dto.AcIdsPwAndSaltDTO;
 import com.tiptech.tipqadatamodel.dto.AcSecurityGroupDTO;
+import com.tiptech.tipqadatamodel.dto.BusinessUnitDTO;
 import com.tiptech.tipqadatamodel.dto.GridConfigAccessDTO;
 import com.tiptech.tipqadatamodel.dto.MasterBUDTO;
 import com.tiptech.tipqadatamodel.dto.MenuAccessDataDTO;
+import com.tiptech.tipqadatamodel.dto.MenuItemAccessMapRequestDTO;
+import com.tiptech.tipqadatamodel.dto.MenuItemAccessMapResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
 import com.tiptech.tipqadatamodel.dto.SQMDashboardPrefsDTO;
 import com.tiptech.tipqadatamodel.dto.SQMDashboardQueryDTO;
@@ -38,11 +41,11 @@ import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.APPLICATION_ID;
+import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqadatamodel.util.UserPref;
-import com.tiptech.tipqadatamodel.dto.BusinessUnitDTO;
 import com.tiptech.tipqaservices.dto.ChangeBURequestDTO;
 import com.tiptech.tipqaservices.dto.ChangeBUResponseDTO;
 import com.tiptech.tipqaservices.dto.GtMenuItemAccessRequestDTO;
@@ -273,6 +276,7 @@ public class UserService {
             }
         }
 
+        AcIdSupplierRel alterDefaultAcIdSupplierRel = null;
         if(acIdSupplierRel != null && !acIdSupplierRel.isEmpty()) {
             Set<String> siteCodeSet;
             String supplierNumber;
@@ -283,6 +287,9 @@ public class UserService {
                 supplierList.add(supplierNumber);
                 if(supplierRel.getIsDefault().equals("T")) {
                     defaultAcIdSupplierRel = supplierRel;
+                }
+                if(isNull(alterDefaultAcIdSupplierRel)) {
+                    alterDefaultAcIdSupplierRel = supplierRel;
                 }
                 //Create map even though sitecode is null
                 if(siteCodesBySupplierNum.containsKey(supplierNumber)) {
@@ -296,6 +303,8 @@ public class UserService {
                 }
             }
         }
+
+        defaultAcIdSupplierRel = isNull(defaultAcIdSupplierRel) ? alterDefaultAcIdSupplierRel : defaultAcIdSupplierRel;
 
         if(applicationId.equals(EnumTypes.APPLICATION_ID.SQM)) {
             if(!"A".equals(acIds.getRStatus()) || !validate(loginId, password, acIds)) {
@@ -1263,4 +1272,20 @@ public class UserService {
         return response;
     }
 
+    public MenuItemAccessMapResponseDTO getMenuItemAccessMap(MenuItemAccessMapRequestDTO request) {
+        MenuItemAccessMapResponseDTO response = new MenuItemAccessMapResponseDTO();
+        List<AcSecurityGroupDTO> securityGroupList = securityDAO.getSecurityGroups(request.getLoginId(), request.getBusinessUnit());
+        if (ListUtils.isListNullOrEmpty(securityGroupList)) {
+            return response;
+        }
+        MenuAccessDataDTO menuData = securityDAO.getMenuAccess(
+                securityGroupList.stream().map(secGrp -> secGrp.getSecurityGroup()).collect(Collectors.toList()),
+                request.getBusinessUnit(),
+                null,
+                null
+        );
+        Map menuAccessMap = getConsolidatedBestMenuItemAccessMap(menuData);
+        response.setMenuAccessMap(menuAccessMap);
+        return response;
+    }
 }

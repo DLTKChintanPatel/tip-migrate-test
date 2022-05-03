@@ -1,4 +1,4 @@
-// LINT_TAG E8EBF3B6C5C01A17D5D4B36210BA699FABB8F4DC420DB5B896CEA704EC206788
+// LINT_TAG 5DC0B4BC0F15D7AC164B6581E8D6DD545D2BBBE5ED2766F368548057A0176D8C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1326,7 +1326,7 @@ public class ReportService {
                 JsonNode option = optionsList.get(i);
                 RadioOptionsSubReportDTO radioOption = new RadioOptionsSubReportDTO();
                 radioOption.setRadioOptionValue(option != null ? option.asText() : "");
-                radioOption.setRadioOptionCheckedBool(selectedOption.equals(radioOption.getRadioOptionValue()));
+                radioOption.setRadioOptionCheckedBool(selectedOption.trim().equals(radioOption.getRadioOptionValue().trim()));
                 radioOptionList.add(radioOption);
             }
         }

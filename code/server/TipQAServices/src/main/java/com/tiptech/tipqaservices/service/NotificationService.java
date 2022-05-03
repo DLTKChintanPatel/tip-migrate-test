@@ -417,11 +417,13 @@ public class NotificationService {
                   htmlBody,
                  "text/html");
             msg.setSentDate(sentDate);
-            msg.setRecipients(Message.RecipientType.TO, InternetAddress.parse(toEmail, false));
-            if (StringUtils.isNotBlank(ccEmail)) {
-                msg.setRecipients(Message.RecipientType.CC, InternetAddress.parse(ccEmail, false));
+            if(toEmail != null && toEmail.trim().length() > 0) {
+                msg.setRecipients(Message.RecipientType.TO, InternetAddress.parse(toEmail, false));
+                if (StringUtils.isNotBlank(ccEmail)) {
+                    msg.setRecipients(Message.RecipientType.CC, InternetAddress.parse(ccEmail, false));
+                }
+                Transport.send(msg);
             }
-            Transport.send(msg);
 
         } catch (SendFailedException ex) {
             ex.printStackTrace();

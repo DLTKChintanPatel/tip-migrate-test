@@ -1,11 +1,18 @@
-// LINT_TAG 31DED57777C49A638A422FE52E6CF9E438B233FE140D5B43532A8DFCBA477FB9
+// LINT_TAG 4E8B36154D0BCAA15171469394B413E7572C62540C7CBB888162A754DB00AE8D
 package com.tiptech.tipqadatamodel.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
+import javax.persistence.Basic;
+import javax.persistence.Column;
+import javax.persistence.FetchType;
+import javax.persistence.Lob;
+import java.sql.Clob;
 import java.util.Date;
 
 public class ExternalClockData extends DomainBase {
@@ -25,9 +32,18 @@ public class ExternalClockData extends DomainBase {
     private String workOrder;
     private String workCenter;
     private Long stepOrder;
+    private Long stepOrderSub;
     private String clockedOut;
     private String RStatus;
-    private String errorMsg;
+
+    @JsonIgnore
+    @Lob
+    @Basic(fetch = FetchType.EAGER)
+    @Column(name = "ERROR_MSG", columnDefinition = "CLOB", nullable = true)
+    private Clob errorMsg;
+
+    // Non-DB field
+    private String errorMsgStr;
 
     public long getExternalClockDataPk() {
         return externalClockDataPk;
@@ -148,12 +164,31 @@ public class ExternalClockData extends DomainBase {
     public void setRStatus(String RStatus) {
         this.RStatus = RStatus;
     }
+    
+    public Long getStepOrderSub() {
+        return stepOrderSub;
+    }
 
-    public String getErrorMsg() {
+    public void setStepOrderSub(Long stepOrderSub) {
+        this.stepOrderSub = stepOrderSub;
+    }
+
+    public Clob getErrorMsg() {
         return errorMsg;
     }
 
-    public void setErrorMsg(String errorMsg) {
+    public void setErrorMsg(Clob errorMsg) throws Exception {
         this.errorMsg = errorMsg;
+        this.errorMsgStr = StringHelper.clobToString(errorMsg);
     }
+
+    public String getErrorMsgStr() {
+        return errorMsgStr;
+    }
+
+    public void setErrorMsgStr(String errorMsgStr) throws Exception {
+        this.errorMsgStr = errorMsgStr;
+        this.errorMsg = StringHelper.stringToClob(errorMsgStr);
+    }
+
 }

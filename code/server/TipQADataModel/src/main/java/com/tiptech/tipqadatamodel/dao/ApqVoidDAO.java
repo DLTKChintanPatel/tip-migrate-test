@@ -1,4 +1,4 @@
-// LINT_TAG 614F01E1878DAFCEF40B64465A31443A4D74265AB3C2E8A4619FE63401BEB034
+// LINT_TAG E1CED110D5F556797EA92C55777D2B2A30FC601C90F716CAB9C41F5A03198FDA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -50,6 +50,7 @@ public class ApqVoidDAO extends BaseDAO {
         sql.append(" LEFT JOIN APQ_TYPE_HIST ath ON \n");
         sql.append(" 	ath.TYPE = arc.APQ_TYPE \n");
         sql.append(" 	AND ath.TYPE_REV = arc.TYPE_REV \n");
+        sql.append(" 	AND ath.BUSINESS_UNIT IN :businessUnitList \n");
         sql.append(" WHERE \n");
         sql.append(" 	arc.BUSINESS_UNIT IN :businessUnitList \n");
         sql.append(" 	AND arc.APQ_STATUS IN :statusList \n");

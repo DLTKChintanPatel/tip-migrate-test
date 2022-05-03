@@ -1,8 +1,8 @@
 package com.tiptech.cleandbtool.repositories;
 
+import com.tiptech.cleandbtool.controllers.LogDetailForPartNumberCleanup;
 import com.tiptech.cleandbtool.dto.ConnectionSettings;
 import com.tiptech.cleandbtool.entities.Settings;
-import com.tiptech.cleandbtool.utils.Log;
 import com.tiptech.cleandbtool.utils.SwingWorker;
 import com.tiptech.cleandbtool.utils.Utils;
 
@@ -125,7 +125,7 @@ public class DatabaseConnectionRepository {
         
         int counter = 0;
 
-        Log.appendLog("Running SQL  Scripts from "+ folderPath+" \n");
+        LogDetailForPartNumberCleanup.appendLog("Running SQL  Scripts from "+ folderPath+" \n");
 
         String updateSqlPrepFilePath  = folderPath + "\\update_prep.sql";
         if(Settings.os.contains("linux")) {
@@ -149,7 +149,7 @@ public class DatabaseConnectionRepository {
 
         long endTime = System.nanoTime();
         calculateTotalTimeConsumption(startTime, endTime);
-        Log.appendLog("Done");
+        LogDetailForPartNumberCleanup.appendLog("Done");
     }
 
     public static String getServerNameFromConnectionSettings(String databaseType, 
@@ -208,25 +208,25 @@ public class DatabaseConnectionRepository {
             
             while ((line = stdInput.readLine()) != null) {
                 if (line.toLowerCase().contains("skipped")) {
-                    Log.appendLog(file.getName() + " : Skipped");
+                    LogDetailForPartNumberCleanup.appendLog(file.getName() + " : Skipped");
                     break;
                 } else if(line.toLowerCase().contains("error")) {
-                    Log.appendLog(file.getName() + " : Error");
+                    LogDetailForPartNumberCleanup.appendLog(file.getName() + " : Error");
                     throw new Exception("SQL error");
                 } else if(line.toLowerCase().contains("execute")) {
-                    Log.appendLog(file.getName() + ": Executing");
+                    LogDetailForPartNumberCleanup.appendLog(file.getName() + ": Executing");
                 }
             }
             
             while ((line = stdError.readLine()) != null) {
                 if(!line.isEmpty()) {
-                    Log.appendLog(file.getName() + " : Error");
+                    LogDetailForPartNumberCleanup.appendLog(file.getName() + " : Error");
                     throw new Exception("SQL error");
                 }
             }
             
         } catch (Exception e) {
-            Log.appendLog("Error occurred while executing sql file: "+ e.getMessage(), e);
+            LogDetailForPartNumberCleanup.appendLog("Error occurred while executing sql file: "+ e.getMessage(), e);
             e.printStackTrace();
             throw e;
         }
@@ -254,6 +254,6 @@ public class DatabaseConnectionRepository {
 
         logMsg = logMsg.concat(" " + String.valueOf(ss) + "s");
 
-        Log.appendLog(logMsg);
+        LogDetailForPartNumberCleanup.appendLog(logMsg);
     }
 }

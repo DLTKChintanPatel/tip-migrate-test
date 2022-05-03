@@ -1,4 +1,4 @@
-// LINT_TAG E58944A5D249099B1C89C009154729F865A2A5BF7252E842CB2F039B78EE1A57
+// LINT_TAG B290810B2508064F8A8B78599F9874C5ADB90CF7A07442EF597793F8421E0A44
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -2695,14 +2695,14 @@ public class TraceableConfigurationListService {
         TcBOMResponseDTO response = new TcBOMResponseDTO();
         try {
             List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-            SnBomUpper upper = itemDAO.getBomUpper(req);
+            SnBomUpper upper = itemDAO.getBomUpper(req, businessUnits);
             if (upper != null) {
                 GItemMaster upperItem = itemDAO.getItemMaster(upper.getUlPartNumber(), businessUnits);
                 upper.setPartDesc(upperItem.getPartDesc());
                 upper.setExternallyManaged(upperItem.getExternallyManaged());
                 upper.setPartCriticalityCode(upperItem.getPartCriticalityCode());
                 response.setUpperLevel(upper);
-                List<SnBomLower> lower = itemDAO.getBomLower(upper.getUlsn(), upper.getUlRev(), req.getBusinessUnit());
+                List<SnBomLower> lower = itemDAO.getBomLower(upper.getUlsn(), upper.getUlRev(), upper.getBusinessUnit());
                 for (SnBomLower temp : lower) {
                     GItemMaster item = itemDAO.getItemMaster(temp.getLlPartNumber(), businessUnits);
                     if (item != null) {
@@ -3224,6 +3224,7 @@ public class TraceableConfigurationListService {
                             snLowerLevel.setDateCode(pickList.get(0).getDateCode());
                             snLowerLevel.setLotCode(pickList.get(0).getBatchLotCode());
                             snLowerLevel.setReceiverNumber(pickList.get(0).getReceiverNumber());
+                            snLowerLevel.setLlSerialNumber(pickList.get(0).getSerialNumber());
                         }
                     }
                     snLowerLevelExt.setSnLowerLevelPk(snLowerLevel.getSnLowerLevelPk());
@@ -4798,7 +4799,7 @@ public class TraceableConfigurationListService {
         List<String> businessUnitList = businessUnitDAO.getBusinessUnitList(request.getBusinessUnit());
         GItemMasterExt itemMasterExt = itemDAO.getItemMasterExt(request.getPartNumber(), businessUnitList);
         List<DuplicateInventoryForSingleUseItemNumberResultDTO> duplicateInventoryForMatAllocList = new ArrayList<>();
-        if("T".equals(itemMasterExt.getTreatInventoryAsSingleItem())) {
+        if(!isNull(itemMasterExt) && "T".equals(itemMasterExt.getTreatInventoryAsSingleItem())) {
             duplicateInventoryForMatAllocList = traceableConfigurationListDAO.getDuplicateInventoryForLowerTCWarning(businessUnitList,
                                                     request.getInventoryItemNumber(), request.getPartNumber());
         }

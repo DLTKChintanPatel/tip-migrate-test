@@ -1,4 +1,4 @@
-// LINT_TAG 362EBF72869F4B51CC97F9E0E6A504C8D8384CDCEF3E2BC984B91E8A67942DB8
+// LINT_TAG FE1989AA232BCBC4467D302AFB6BEE3E49CDBD01A42ED87F10700092F59912FD
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -3503,8 +3503,29 @@ public class WorkOrderDAO extends BaseDAO {
         query.executeUpdate();
     }
 
+    public List<GWorkOrderOperationSteps> getGWorkOrderOperationStepsByWorkOrderStepOrder(String workOrder, Long stepOrder, String businessUnit, Long routeRev) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("select * from G_WORK_ORDER_OPERATION_STEPS op ");
+        sql.append("where STEP_SN in (select MAX(STEP_SN) from G_WORK_ORDER_OPERATION_STEPS gwos");
+        sql.append(" where (WORK_ORDER = :WORK_ORDER)");
+        sql.append(" and (BUSINESS_UNIT = :BUSINESS_UNIT)");
+        sql.append(" and (ROUTE_REV <= :ROUTE_REV)");
+        sql.append(" group by GROUP_ID) ");
+        sql.append("and (BUSINESS_UNIT = :BUSINESS_UNIT) and (STEP_ORDER = :STEP_ORDER) and (R_STATUS = 'A') ");
+        sql.append("order by STEP_ORDER_SUB");
 
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addEntity(GWorkOrderOperationSteps.class);
+        query.setParameter("WORK_ORDER", workOrder);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.setParameter("ROUTE_REV", routeRev);
+        query.setParameter("STEP_ORDER", stepOrder);
+        List<GWorkOrderOperationSteps> responseList = query.list();
 
+        return responseList;
+    }
+    
     public List<GWorkOrderOperationSteps> getGWorkOrderOperationStepsWithoutAlternateCheck(String workOrder, String businessUnit, Long routeRev) {
 
         StringBuilder sql = new StringBuilder(2048);

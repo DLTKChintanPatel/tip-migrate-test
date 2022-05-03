@@ -1,4 +1,4 @@
-// LINT_TAG D4A25FE16CCE5C61956E83524F5342938F7A13267619A6DE9CE3AF56AEA176CA
+// LINT_TAG 184AF764747F409234920D1F0D88BC14A7A11438943AD5D139B91E6E723D3855
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,11 +20,13 @@ import com.tiptech.tipqadatamodel.dao.DmApprDAO;
 import com.tiptech.tipqadatamodel.dao.DmNotificationDAO;
 import com.tiptech.tipqadatamodel.dao.DmProcessReportDAO;
 import com.tiptech.tipqadatamodel.dao.DmReleasedDAO;
+import com.tiptech.tipqadatamodel.dao.DmTaskCodeDAO;
 import com.tiptech.tipqadatamodel.dao.EmailDAO;
 import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.KeywordDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
+import com.tiptech.tipqadatamodel.dao.ProgramDAO;
 import com.tiptech.tipqadatamodel.dao.PurchasingDetailDAO;
 import com.tiptech.tipqadatamodel.dao.ReceivingDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
@@ -60,7 +62,9 @@ import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GDepartmentToAprovals;
 import com.tiptech.tipqadatamodel.domain.GEmailMsgWeb;
 import com.tiptech.tipqadatamodel.domain.GKeyword;
+import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GSetup;
+import com.tiptech.tipqadatamodel.domain.GTaskPlan;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
@@ -348,12 +352,17 @@ public class DMDocumentService {
 
     @Autowired
     private ProgramAccess programAccess;
+
+    @Autowired
+    private DmTaskCodeDAO dmTaskCodeDAO;
         
 //    @Autowired
 //    private GDepartmentToAprovalsDAO gDepartmentToAprovalsDAO;
 
     @Autowired
     private UtilService utilService;
+    @Autowired
+    private ProgramDAO programDAO;
         
     public List<DmDocumentResultDTO> getDmDocumentList ( DMDocumentQueryRequestDTO req ) throws Exception {
         Map<String, List<String>> allowDenyMap = new HashMap<>();
@@ -1166,7 +1175,10 @@ public class DMDocumentService {
                 req.getDmTypeCode(),
                 req.getUploadedAttachment() != null ? req.getUploadedAttachment().getFilename() : null,
                 req.getDocTitle());
-
+        if (isProgramCodeDenied(req)) {
+            response.setMessage("PLEASE_ENTER_VALID_PROGRAM_CODE_BEFORE_CONTINUING");
+            return response;
+        }
         String saveValidation = getValidationMsg(req, dmType, req.isUserAcceptedWarnings());
         if(!isNullorEmpty(saveValidation)){
             response.setMessage(saveValidation);
@@ -2100,6 +2112,11 @@ public class DMDocumentService {
                     }
                     dmDocument.setDocReviewDate( revDate );
                 }
+                String taskPlanValidation = validateTaskPlanCompleted(dmDocument, "WR");
+                if(!isNullorEmpty(taskPlanValidation)){
+                    response.setMessage(taskPlanValidation);
+                    return response;
+                }
                 
                 dmDocument.setDmStatus("REL");
                 dmDocument.setRevision(dmDocument.getRevision() + 1);  
@@ -2271,6 +2288,8 @@ public class DMDocumentService {
                 return response;
             }
         }
+
+        response = validateTaskPlanCompleted(dmDocument, "WE");
         
         return response;
     }
@@ -2846,9 +2865,17 @@ public class DMDocumentService {
             GetDmEscalationListRequestDTO req) throws Exception, Throwable {
         GetDmEscalationListResponseDTO response = new GetDmEscalationListResponseDTO();
         List<String> businessUnitsWithMBU = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<String> editAllowedTypeList = null;
+        if(utilService.isSupplierRestricted()) {
+            editAllowedTypeList = utilService.getViewAllowedTypeList("DMTypesEdit");
+            if(isNull(editAllowedTypeList) || editAllowedTypeList.isEmpty()) {
+                response.setDmDocumentList(new ArrayList<>());
+                return response;
+            }
+        }
         List<DmDocument> tlist = dmDocumentDAO.getDmEscalationList(req.getSupplierSiteCodeMap(),  req.getDmTypeCode(), req.getDmsn(),
                 req.getNextEscDateFrom(), req.getNextEscDateTo(), req.getDmStatusList(), businessUnitsWithMBU,
-                userInfo.getLoginId(), req.getBusinessUnit());
+                userInfo.getLoginId(), req.getBusinessUnit(), editAllowedTypeList);
         
         List<DmDocument> resultList = new ArrayList<>();
         
@@ -3544,7 +3571,14 @@ public class DMDocumentService {
 
     public DMTypeRespListResponseDTO getDMTypesToCreate(DmTypeListRequestDTO req) {
         DMTypeRespListResponseDTO response = new DMTypeRespListResponseDTO();
-        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+
+        List<String> buList;
+
+        if("F".equals(userInfo.getConsolidatedSecurityGroup().getAllowQueryLbuCodeMaint())) {
+            buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        } else{
+            buList = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+        }
 
         //Update the allow deny map in userInfo
         Map<String, List<String>> allowDenyMap = userService.getAllowDenyMap(req.getBusinessUnit(), buList,
@@ -3616,5 +3650,35 @@ public class DMDocumentService {
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(dmType.getBusinessUnit());
         ext.setUseEmailForDm(gBusinessUnit.getUseEmailForDm());
         return ext;
+    }
+    public boolean isProgramCodeDenied(DmDocumentManagementRequestDTO req) throws SQLException {
+        GBusinessUnit busUnit = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit());
+        String loginId = userInfo.getLoginId();
+        String programCodeAccess = programAccess.getProgramCodeAccess(busUnit, loginId);
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        if (!isNullorEmpty(loginId) && !isNullorEmpty(programCodeAccess) && !isNull(busUnit)
+                && "T".equals(busUnit.getgBusinessUnitExt().getActivateAcByProgCode())) {
+            GProgramCode programCodeDenied = programDAO.getProgramCodeDenied(programCodeAccess,loginId,req.getBusinessUnit(),req.getProgramCode(),businessUnitList);
+            if (!isNull(programCodeDenied)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public String validateTaskPlanCompleted(DmDocument dmDocument, String state) {
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(dmDocument.getBusinessUnit());
+        List<GTaskPlan> taskPlanList = dmTaskCodeDAO.dmTaskPlanList(dmDocument.getDmsn(), businessUnitList);
+        if("T".equals(dmDocument.getDetailTaskPlanReq())) {
+            for (GTaskPlan task : taskPlanList) {
+                if (task.getDateVerified() == null && "P".equals(task.getTaskCompletion()) && "WE".equals(state)) {
+                    return "THE_DOCUMENT_HAS_PRE_APPROVAL_TASKS_INCOMPLETE";
+                } else if (task.getDateVerified() == null && "WR".equals(state)) {
+                    //All Tasks need to be complete
+                    return "THE_DOCUMENT_HAS_TASKS_INCOMPLETE";
+                }
+            }
+        }
+        return null;
     }
 }

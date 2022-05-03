@@ -1,4 +1,4 @@
-// LINT_TAG 7D7A7271D9122B6B4A0A2DAFB865C8AF3F4DB28157EB341DE112E0AF9CE4DDEE
+// LINT_TAG 508A861ECC37AB6C1102730C62A8EB769C05BA14B323636D4D92E31C223CACFD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -729,6 +729,7 @@ public class BusinessUnitService {
         businessUnitHelperDao.saveOrUpdateObjectInDb(apqPwadmin, session);
         businessUnitHelperDao.saveOrUpdateObjectInDb(fmePwadmin, session);
         businessUnitHelperDao.saveOrUpdateObjectInDb(rskPwadmin, session);
+        businessUnitHelperDao.saveOrUpdateObjectInDb(cmPwadmin, session);
     }
     
     private void handleSamplingDefaultData(GBusinessUnit businessUnit, Session session) throws SQLException,Exception{

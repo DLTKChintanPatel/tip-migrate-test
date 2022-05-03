@@ -1,4 +1,4 @@
-// LINT_TAG D7C922348B02290453CC26691755951698242A9BF173A629D6B8DD4CC58804E8
+// LINT_TAG CE17F360D784F566624A6305C6EEAC87B0D04C066D7C920815A5E5A3927F8E2F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -248,7 +248,7 @@ public class SupplierPerformanceService {
 //        return t -> map.putIfAbsent(keyExtractor.apply(t), Boolean.TRUE) == null;
 //    }
     
-    public SupplierPerformanceResponseDTO calculateSupplierRating(SupplierPerformanceRequestDTO request) throws Exception {
+    public SupplierPerformanceResponseDTO calculateSupplierRating(SupplierPerformanceRequestDTO request, boolean isFromInterface) throws Exception {
         
         SupplierPerformanceResponseDTO spResponse = new SupplierPerformanceResponseDTO();
         /* Note: We can send the rating result for only one vendor to the UI */
@@ -334,7 +334,7 @@ public class SupplierPerformanceService {
                     logger.debug("executePoDeliveryRating");
                     poDeliveries = supplierPerformancePoService.executePoDeliveryRating(
                             spSupplierSearch, request, srSetup, spSupplierRatingResult,
-                            childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth, includeChildSuppliers);
+                            childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth, includeChildSuppliers, isFromInterface);
                     }
                     logger.debug("executeCaRating");
                     caTransactions = supplierPerformanceCaService.executeCaRating(
@@ -377,7 +377,8 @@ public class SupplierPerformanceService {
                     List<GVendorSites> supplierSites = null;
                     if ("T".equals(gBusinessUnit.getActivateSupplierBySiteCode())) {
                         logger.debug("ActivateSupplierBySiteCode");
-                        supplierSites = gVendorSitesDAO.getVendorSites(spSupplierSearch.getSupplier(), request.getBusinessUnit(), userInfo.getDefaultSiteCode());
+                        String defaultSiteCode = !isFromInterface ? userInfo.getDefaultSiteCode() : "N/A";
+                        supplierSites = gVendorSitesDAO.getVendorSites(spSupplierSearch.getSupplier(), request.getBusinessUnit(), defaultSiteCode);
                     }
                     logger.debug("supplierSites");
                     if (supplierSites != null && !supplierSites.isEmpty()) {

@@ -71,8 +71,8 @@
                 1.001.</comment>
       </column>
     </property>
-    <property name="bomConfigId" type="java.lang.Long">
-      <column name="BOM_CONFIG_ID" precision="10" scale="0">
+    <property name="bomConfigId" type="string">
+      <column length="20" name="BOM_CONFIG_ID">
         <comment>BOM Configuration ID; Might be used as WORK_ORDER.</comment>
       </column>
     </property>

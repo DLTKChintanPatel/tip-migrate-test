@@ -1,4 +1,4 @@
-// LINT_TAG B4F4680F596D8512465654184C6FC88E2B813C59324EF0D3C9D2A87C892DA1E6
+// LINT_TAG 4FC2649887F6283AE5652DA715E7C8705E928033F26DA71AA6733711179E9842
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -79,7 +79,6 @@ import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
 
@@ -142,7 +141,10 @@ public class DMDocumentDAO extends BaseDAO {
         if (isFromDMDocument) {
             sql.append(",");
             sql.append( "  DM_DOCUMENT.ALLOW_VIEW_FROM_PORTAL, \n" );
-            sql.append( "  G_DM_VENDOR_REL.SUPPLIER \n" );
+            sql.append( "  G_DM_VENDOR_REL.SUPPLIER, \n" );
+            sql.append( "  DM_DOCUMENT.PO_LINE, \n" );
+            sql.append( "  DM_DOCUMENT.PO_NUMBER, \n" );
+            sql.append( "  DM_DOCUMENT.RELEASE_NUM \n" );
         }
 
         if(!StringHelper.isNullorEmpty(extraSelects)) {
@@ -178,7 +180,10 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append( "       DM_DOCUMENT.DOC_REVIEW_DATE, \n" );
         sql.append( "       DM_DOCUMENT.DMRSN, \n" );
         sql.append( "       DM_DOCUMENT.ALLOW_VIEW_FROM_PORTAL, \n" );
-        sql.append( "       G_DM_VENDOR_REL.SUPPLIER \n" );
+        sql.append( "       G_DM_VENDOR_REL.SUPPLIER, \n" );
+        sql.append( "       DM_DOCUMENT.PO_LINE, \n" );
+        sql.append( "       DM_DOCUMENT.PO_NUMBER, \n" );
+        sql.append( "       DM_DOCUMENT.RELEASE_NUM \n" );
         sql.append( "FROM DM_DOCUMENT \n" );
         sql.append( "INNER JOIN G_DM_VENDOR_REL ON G_DM_VENDOR_REL.DMSN = DM_DOCUMENT.DMSN \n" );
         sql.append( "    AND G_DM_VENDOR_REL.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT \n" );
@@ -197,7 +202,8 @@ public class DMDocumentDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery( sql.toString() );
         query.setParameter( "businessUnit", businessUnit );
         query.setParameter( "supplier", supplier );
-        
+
+        logger.debug(String.format("%d - LINE:", new Throwable().getStackTrace()[0].getLineNumber()));
         if(siteCode != null && !siteCode.isEmpty()) {
             query.setParameter( "siteCode", siteCode );
         }
@@ -224,6 +230,9 @@ public class DMDocumentDAO extends BaseDAO {
             document.setDmrsn( ( (BigDecimal) item[13] ).longValueExact() );
             document.setAllowViewFromPortal( (String) item[14]);
             document.setAssociatedSupplier((String) item[15]);
+            document.setPoLine(item[16] != null ? ((BigDecimal)item[16]).longValueExact() : null);
+            document.setPoNumber(StringHelper.getStringValueFromQueryResult(item[17]));
+            document.setReleaseNum(item[18] != null ? ((BigDecimal)item[18]).longValueExact() : null);
             response.add( document );
         }
 
@@ -409,7 +418,12 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append( " COALESCE(dcd.owned_by_parent, 'F') as OWNED_BY_PARENT, \n");
         sql.append( " dimr.part_number, \n");
         sql.append( " gim.country_code, \n");
-        sql.append( " gim.proprietary \n");
+        sql.append( " gim.proprietary, \n");
+        sql.append( " dcd.DMSN as parentDMSN, \n");
+        sql.append( " dcd.DOC_REV as parentDocRev, \n");
+        sql.append( " d.PO_LINE, \n" );
+        sql.append( " d.PO_NUMBER, \n" );
+        sql.append( " d.RELEASE_NUM \n" );
         sql.append( "FROM DM_DOCUMENT_HIST d \n");
         sql.append( "inner join dm_document dd on dd.business_unit = d.business_unit and dd.dmsn = d.dmsn \n");
         sql.append( "left join DM_CHILD_DOCS dcd on dcd.business_unit = d.business_unit and dcd.child_dmsn = d.dmsn and dcd.owned_by_parent = 'T'\n");
@@ -780,6 +794,17 @@ public class DMDocumentDAO extends BaseDAO {
             record.setPartNumber(StringHelper.getStringValueFromQueryResult(element[40]));
             record.setCountryCode(StringHelper.getStringValueFromQueryResult(element[41]));
             record.setProprietary(StringHelper.getStringValueFromQueryResult(element[42]));
+            if (element[43] != null) {
+                record.setParentDmsn(((BigDecimal) element[43]).longValueExact());
+            }
+            record.setParentDocRev(StringHelper.getStringValueFromQueryResult(element[44]));
+            if (element[45] != null) {
+                record.setPoLine(((BigDecimal) element[45]).longValueExact());
+            }
+            record.setPoNumber(StringHelper.getStringValueFromQueryResult(element[46]));
+            if (element[47] != null) {
+                record.setReleaseNum(((BigDecimal) element[47]).longValueExact());
+            }
             response.add( record );
         }
         return response;
@@ -872,9 +897,9 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append("DM_DOCUMENT.WHO_MODIFIED_SECONDARY, \n");       // 75
         sql.append("DM_DOCUMENT.WHO_RESP, \n");
 
-        sql.append("DM_CHILD_DOCS.OWNED_BY_PARENT, \n");
-        sql.append("DM_CHILD_DOCS.DMSN PARENT_DMSN, \n");
-        sql.append("DM_CHILD_DOCS.DOC_REV PARENT_DOC_REV, \n");   // 79
+//        sql.append("DM_CHILD_DOCS.OWNED_BY_PARENT, \n");
+//        sql.append("DM_CHILD_DOCS.DMSN PARENT_DMSN, \n");
+//        sql.append("DM_CHILD_DOCS.DOC_REV PARENT_DOC_REV, \n");   // 79
 
         sql.append("DM_RELEASED.DOCUMENT_STORED_AS, \n");   // 80
 
@@ -890,9 +915,10 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append(" \n");
 
         sql.append("FROM DM_DOCUMENT \n");
-        sql.append("LEFT JOIN DM_CHILD_DOCS ON DM_CHILD_DOCS.CHILD_DMSN = DM_DOCUMENT.DMSN  \n");
-        sql.append("             AND DM_CHILD_DOCS.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT \n");
-        sql.append("             AND DM_CHILD_DOCS.OWNED_BY_PARENT = 'T' \n");
+        //Removing Child Document Join Till we have detailed view
+//        sql.append("LEFT JOIN DM_CHILD_DOCS ON DM_CHILD_DOCS.CHILD_DMSN = DM_DOCUMENT.DMSN  \n");
+//        sql.append("             AND DM_CHILD_DOCS.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT \n");
+//        sql.append("             AND DM_CHILD_DOCS.OWNED_BY_PARENT = 'T' \n");
         sql.append("LEFT JOIN DM_RELEASED ON DM_RELEASED.DMSN = DM_DOCUMENT.DMSN  \n");
         sql.append("             AND DM_RELEASED.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT \n");
         sql.append("             AND DM_RELEASED.DOC_REV = DM_DOCUMENT.DOC_REV \n");
@@ -1096,12 +1122,12 @@ public class DMDocumentDAO extends BaseDAO {
             i++;
             dto.setWhoResp((String)item[i]);
             // from dm_child_docs
-            i++;
-            dto.setOwnedByParent((String)item[i]);
-            i++;
-            dto.setParentDmsn(item[i] != null ? ((BigDecimal)item[i]).longValue() : null);
-            i++;
-            dto.setParentDocRev((String)item[i]);
+//            i++;
+//            dto.setOwnedByParent((String)item[i]);
+//            i++;
+//            dto.setParentDmsn(item[i] != null ? ((BigDecimal)item[i]).longValue() : null);
+//            i++;
+//            dto.setParentDocRev((String)item[i]);
             // from dm_released
             i++;
             dto.setDocumentStoredAs((String)item[i]);
@@ -1115,7 +1141,7 @@ public class DMDocumentDAO extends BaseDAO {
             // additional fields?
             List<CustomDataDTO> addFields = new ArrayList<>();
             if ( selects.size() > 0 ) {
-                int z = 82;
+                int z = 79;
                 for ( SelectDTO s : selects ) {
                     z++;
                     CustomDataDTO data = new CustomDataDTO();
@@ -2157,7 +2183,7 @@ public class DMDocumentDAO extends BaseDAO {
         return dmTypeList;
     }
     
-    public List<DmType> getDmTypeList(String dmTypeCode, String typeDesc, List<String> businessUnitList) {
+    public List<DmType> getDmTypeList(String dmTypeCode, String typeDesc, List<String> businessUnitList, List<String> editAllowedTypes) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<DmType> criteria = builder.createQuery(DmType.class);
@@ -2180,6 +2206,10 @@ public class DMDocumentDAO extends BaseDAO {
             } else {
                 predicates.add(builder.equal(root.get("typeDesc"), typeDesc));
             }
+        }
+
+        if(!isNull(editAllowedTypes) && !editAllowedTypes.isEmpty()) {
+            predicates.add(builder.in(root.get("dmTypeCode")).value(editAllowedTypes));
         }
 
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
@@ -2268,94 +2298,16 @@ public class DMDocumentDAO extends BaseDAO {
     
     public List<DmDocument> getDmEscalationList(Map<String, Set<String>> supplierSiteCodeMap,String dmTypeCode, Long dmsn,
                                                 Date nextEscDateFrom, Date nextEscDateTo, List<String> selectedStatus,
-                                                List<String> businessUnitList, String loginId, String businessUnit) {
+                                                List<String> businessUnitList, String loginId, String businessUnit, List<String> viewAllowedTypeList) {
         StringBuilder sql = new StringBuilder(3000);
-        sql.append(" SELECT DM_DOCUMENT.DM_DOCUMENT_PK,  \n");
-        sql.append(" DM_DOCUMENT.DMSN,  \n");
-        sql.append(" DM_DOCUMENT.REVISION,  \n");
-        sql.append(" DM_DOCUMENT.DOC_REV,  \n");
-        sql.append(" DM_DOCUMENT.DM_STATUS,  \n");
-        sql.append(" DM_DOCUMENT.WHO_RESP,  \n");
-        sql.append(" DM_DOCUMENT.DOC_AUTHOR,  \n");
-        sql.append(" DM_DOCUMENT.OWNER,  \n");
-        sql.append(" DM_DOCUMENT.DOC_TITLE,  \n");
-        sql.append(" DM_DOCUMENT.DM_CATEGORY, \n");
-        sql.append(" DM_DOCUMENT.DEPT_NUMBER, \n");
-        sql.append(" DM_DOCUMENT.DM_TYPE_CODE, \n");
-        sql.append(" DM_DOCUMENT.DATE_CHECKEDOUT, \n");
-        sql.append(" DM_DOCUMENT.CHECKEDOUT_BY, \n");
-        sql.append(" DM_DOCUMENT.EVAL_MTSN, \n");
-        sql.append(" DM_DOCUMENT.ATTACH_GRP_EVAL, \n");
-        sql.append(" DM_DOCUMENT.REL_MTSN, \n");
-        sql.append(" DM_DOCUMENT.ATTACH_GRP_REL, \n");
-        sql.append(" DM_DOCUMENT.WHO_MODIFIED,  \n");
-        sql.append(" DM_DOCUMENT.DATE_MODIFIED,  \n");
-        sql.append(" DM_DOCUMENT.REV_SUPERSEDES_PRE_REV, \n");
-        sql.append(" DM_DOCUMENT.DATE_VERIFIED, \n");
-        sql.append(" DM_DOCUMENT.VERIFIED_BY, \n");
-        sql.append(" DM_DOCUMENT.DOC_REVIEW_DATE, \n");
-        sql.append(" DM_DOCUMENT.IS_VERIFIED, \n");
-        sql.append(" DM_DOCUMENT.BUSINESS_UNIT,  \n");
-        sql.append(" DM_DOCUMENT.FILENAME,  \n");
-        sql.append(" DM_DOCUMENT.APPROVAL_MTSN,  \n");
-        sql.append(" DM_DOCUMENT.ATTACH_GRP_APPR,  \n");
-        sql.append(" DM_DOCUMENT.NEXT_ESC_DATE,   \n");
-        sql.append(" DM_DOCUMENT.LAST_ESC_LOGINID,   \n");
-        sql.append(" DM_DOCUMENT.DOC_PATH,   \n");
-        sql.append(" DM_DOCUMENT.DMRSN,   \n");
-        sql.append(" DM_DOCUMENT.DOC_SUPERSEDED,   \n");
-        sql.append(" DM_DOCUMENT.DATE_RELEASED,   \n");
-        sql.append(" DM_DOCUMENT.FACTORY_CODE,   \n");
-        sql.append(" DM_DOCUMENT.LOCATION,   \n");
-        sql.append(" DM_DOCUMENT.DM_REFERENCE_DOC,   \n");
-        sql.append(" DM_DOCUMENT.DOCUMENT_REVISION,   \n");
-        sql.append(" DM_DOCUMENT.DOCUMENT_IDENTIFIER,   \n");
-        sql.append(" DM_DOCUMENT.IS_APPROVAL_TEXT_REVISED,   \n");
-        sql.append(" DM_DOCUMENT.IS_APPROVAL_ATTACHMENT_REVISED,   \n");
-        sql.append(" DM_DOCUMENT.PARENT_DOCUMENT,   \n");
-        sql.append(" DM_DOCUMENT.DOC_LINK_SN,   \n");
-        sql.append(" DM_DOCUMENT.DOC_LINK_FROM,   \n");
-        sql.append(" DM_DOCUMENT.DOC_LINK_ACTIVE,   \n");
-        sql.append(" DM_DOCUMENT.NCSN,   \n");
-        sql.append(" DM_DOCUMENT.PO_NUMBER,   \n");
-        sql.append(" DM_DOCUMENT.PO_LINE,   \n");
-        sql.append(" DM_DOCUMENT.DATE_CREATE,   \n");
-        sql.append(" DM_DOCUMENT.CONTRACT,   \n");
-        sql.append(" DM_DOCUMENT.PROJECT,   \n");
-        sql.append(" DM_DOCUMENT.PRIORITY_RATING,   \n");
-        sql.append(" DM_DOCUMENT.ALLOW_VIEW_FROM_PORTAL,   \n");
-        sql.append(" DM_DOCUMENT.IS_FILL_IN_TEMPLATE,   \n");
-        sql.append(" DM_DOCUMENT.PRODUCT_GROUP,   \n");
-        sql.append(" DM_DOCUMENT.PRODUCT_SUBGROUP,   \n");
-        sql.append(" DM_DOCUMENT.FRACAS_IDENTIFIER,   \n");
-        sql.append(" DM_DOCUMENT.PROGRAM_CODE,   \n");
-        sql.append(" DM_DOCUMENT.ESCSN,   \n");
-        sql.append(" DM_DOCUMENT.WHO_MODIFIED_SECONDARY,   \n");
-        sql.append(" DM_DOCUMENT.DATE_MODIFIED_SECONDARY,   \n");
-        sql.append(" DM_DOCUMENT.DATE_CREATE_SECONDARY,   \n");
-        sql.append(" DM_DOCUMENT.FILENAME_SECONDARY,   \n");
-        sql.append(" DM_DOCUMENT.DATE_FILE_MODIFIED_PRIMARY,   \n");
-        sql.append(" DM_DOCUMENT.DATE_FILE_MODIFIED_SECONDARY,   \n");
-        sql.append(" DM_DOCUMENT.STATUS_SECONDARY,   \n");
-        sql.append(" DM_DOCUMENT.ALW_RELEASE_SECD_ONLY,   \n");
-        sql.append(" DM_DOCUMENT.DOC_PATH_SECONDARY,   \n");
-        sql.append(" DM_DOCUMENT.DMRSN_SECONDARY,   \n");
-        sql.append(" DM_DOCUMENT.ALW_EDIT_PERIODIC_REVIEW_C,   \n");
-        sql.append(" DM_DOCUMENT.DATE_CHECKEDIN,   \n");
-        sql.append(" DM_DOCUMENT.CHECKEDIN_BY,   \n");
-        sql.append(" DM_DOCUMENT.STATUS_CHKOUTINUNDO,   \n");
-        sql.append(" DM_DOCUMENT.RELEASE_NUM,   \n");
-        sql.append(" DM_DOCUMENT.DETAIL_TASK_PLAN_REQ,   \n");
-        sql.append(" DM_DOCUMENT.TASK_PLAN_READY_TO_EXECUTE,   \n");
-        sql.append(" DM_DOCUMENT.CHECKEDOUT_DOC_PATH,   \n");
-        sql.append(" DM_DOCUMENT.CM_RECORD_PK   \n");
-
+        boolean clean = false;
+        sql.append(" SELECT DM_DOCUMENT.* ");
         sql.append(" FROM DM_DOCUMENT  \n");
         sql.append(" LEFT JOIN G_DM_VENDOR_REL GDVR ON DM_DOCUMENT.DMSN = GDVR.DMSN  \n");
         sql.append(" AND DM_DOCUMENT.BUSINESS_UNIT = GDVR.BUSINESS_UNIT  \n");
         sql.append(" WHERE (DM_DOCUMENT.BUSINESS_UNIT IN (:businessUnitList)) \n ");
 
-        String cond = projectAccess.createProjectSQL("DM_DOCUMENT.PROJECT", loginId, businessUnit, false);
+        String cond = projectAccess.createProjectSQL("DM_DOCUMENT.PROJECT", loginId, businessUnit, clean);
         sql.append(cond);
         sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap , "GDVR", "SUPPLIER", "SITE_CODE"));
 
@@ -2365,6 +2317,10 @@ public class DMDocumentDAO extends BaseDAO {
             } else {
                 sql.append(" AND DM_DOCUMENT.DM_TYPE_CODE = :dmTypeCode \n");
             }
+        }
+
+        if(!isNull(viewAllowedTypeList)) {
+            sql.append(" AND DM_DOCUMENT.DM_TYPE_CODE IN (:viewAllowedTypeList) \n");
         }
 
         if (dmsn != null) {
@@ -2394,13 +2350,19 @@ public class DMDocumentDAO extends BaseDAO {
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
-
+        query.addEntity(DmDocument.class);
         query.setParameterList("businessUnitList", businessUnitList);
-        query.setParameter("businessUnit", businessUnit);
+        if(!StringHelper.isNullorEmpty(cond) && !clean) {
+            query.setParameter("businessUnit", businessUnit);
+        }
         query.setParameterList("typeList", typeList);
 
         if (!StringHelper.isNullorEmpty(dmTypeCode)) {
             query.setParameter("dmTypeCode", dmTypeCode);
+        }
+
+        if(!isNull(viewAllowedTypeList)) {
+            query.setParameterList("viewAllowedTypeList", viewAllowedTypeList);
         }
 
         if (dmsn != null) {
@@ -2419,104 +2381,25 @@ public class DMDocumentDAO extends BaseDAO {
             query.setParameter("selectedStatus", selectedStatus);
         }
 
-        if (!StringHelper.isNullorEmpty(loginId)) {
+        if (!StringHelper.isNullorEmpty(loginId) && !StringHelper.isNullorEmpty(cond) && !clean) {
             query.setParameter("loginId", loginId);
         }
 
-        List<Object[]> queryList = query.list();
-        List<DmDocument> response = queryList.stream().map(x -> new DmDocument(x)).collect(Collectors.toList());
+        List<DmDocument> response = query.list();
         return response;
     }
     
     public List<DmDocument> getDmVoidDocumentList(GEscalationDocumentQueryRequestDTO req) {
 
         StringBuilder sql = new StringBuilder(3000);
-        sql.append(" SELECT DM_DOCUMENT.DM_DOCUMENT_PK,  \n");
-        sql.append(" DM_DOCUMENT.DMSN,  \n");
-        sql.append(" DM_DOCUMENT.REVISION,  \n");
-        sql.append(" DM_DOCUMENT.DOC_REV,  \n");
-        sql.append(" DM_DOCUMENT.DM_STATUS,  \n");
-        sql.append(" DM_DOCUMENT.WHO_RESP,  \n");
-        sql.append(" DM_DOCUMENT.DOC_AUTHOR,  \n");
-        sql.append(" DM_DOCUMENT.OWNER,  \n");
-        sql.append(" DM_DOCUMENT.DOC_TITLE,  \n");
-        sql.append(" DM_DOCUMENT.DM_CATEGORY, \n");
-        sql.append(" DM_DOCUMENT.DEPT_NUMBER, \n");
-        sql.append(" DM_DOCUMENT.DM_TYPE_CODE, \n");
-        sql.append(" DM_DOCUMENT.DATE_CHECKEDOUT, \n");
-        sql.append(" DM_DOCUMENT.CHECKEDOUT_BY, \n");
-        sql.append(" DM_DOCUMENT.EVAL_MTSN, \n");
-        sql.append(" DM_DOCUMENT.ATTACH_GRP_EVAL, \n");
-        sql.append(" DM_DOCUMENT.REL_MTSN, \n");
-        sql.append(" DM_DOCUMENT.ATTACH_GRP_REL, \n");
-        sql.append(" DM_DOCUMENT.WHO_MODIFIED,  \n");
-        sql.append(" DM_DOCUMENT.DATE_MODIFIED,  \n");
-        sql.append(" DM_DOCUMENT.REV_SUPERSEDES_PRE_REV, \n");
-        sql.append(" DM_DOCUMENT.DATE_VERIFIED, \n");
-        sql.append(" DM_DOCUMENT.VERIFIED_BY, \n");
-        sql.append(" DM_DOCUMENT.DOC_REVIEW_DATE, \n");
-        sql.append(" DM_DOCUMENT.IS_VERIFIED, \n");
-        sql.append(" DM_DOCUMENT.BUSINESS_UNIT,  \n");
-        sql.append(" DM_DOCUMENT.FILENAME,  \n");
-        sql.append(" DM_DOCUMENT.APPROVAL_MTSN,  \n");
-        sql.append(" DM_DOCUMENT.ATTACH_GRP_APPR,  \n");
-        sql.append(" DM_DOCUMENT.NEXT_ESC_DATE,   \n");
-        sql.append(" DM_DOCUMENT.LAST_ESC_LOGINID,   \n");
-        sql.append(" DM_DOCUMENT.DOC_PATH,   \n");
-        sql.append(" DM_DOCUMENT.DMRSN,   \n");
-        sql.append(" DM_DOCUMENT.DOC_SUPERSEDED,   \n");
-        sql.append(" DM_DOCUMENT.DATE_RELEASED,   \n");
-        sql.append(" DM_DOCUMENT.FACTORY_CODE,   \n");
-        sql.append(" DM_DOCUMENT.LOCATION,   \n");
-        sql.append(" DM_DOCUMENT.DM_REFERENCE_DOC,   \n");
-        sql.append(" DM_DOCUMENT.DOCUMENT_REVISION,   \n");
-        sql.append(" DM_DOCUMENT.DOCUMENT_IDENTIFIER,   \n");
-        sql.append(" DM_DOCUMENT.IS_APPROVAL_TEXT_REVISED,   \n");
-        sql.append(" DM_DOCUMENT.IS_APPROVAL_ATTACHMENT_REVISED,   \n");
-        sql.append(" DM_DOCUMENT.PARENT_DOCUMENT,   \n");
-        sql.append(" DM_DOCUMENT.DOC_LINK_SN,   \n");
-        sql.append(" DM_DOCUMENT.DOC_LINK_FROM,   \n");
-        sql.append(" DM_DOCUMENT.DOC_LINK_ACTIVE,   \n");
-        sql.append(" DM_DOCUMENT.NCSN,   \n");
-        sql.append(" DM_DOCUMENT.PO_NUMBER,   \n");
-        sql.append(" DM_DOCUMENT.PO_LINE,   \n");
-        sql.append(" DM_DOCUMENT.DATE_CREATE,   \n");
-        sql.append(" DM_DOCUMENT.CONTRACT,   \n");
-        sql.append(" DM_DOCUMENT.PROJECT,   \n");
-        sql.append(" DM_DOCUMENT.PRIORITY_RATING,   \n");
-        sql.append(" DM_DOCUMENT.ALLOW_VIEW_FROM_PORTAL,   \n");
-        sql.append(" DM_DOCUMENT.IS_FILL_IN_TEMPLATE,   \n");
-        sql.append(" DM_DOCUMENT.PRODUCT_GROUP,   \n");
-        sql.append(" DM_DOCUMENT.PRODUCT_SUBGROUP,   \n");
-        sql.append(" DM_DOCUMENT.FRACAS_IDENTIFIER,   \n");
-        sql.append(" DM_DOCUMENT.PROGRAM_CODE,   \n");
-        sql.append(" DM_DOCUMENT.ESCSN,   \n");
-        sql.append(" DM_DOCUMENT.WHO_MODIFIED_SECONDARY,   \n");
-        sql.append(" DM_DOCUMENT.DATE_MODIFIED_SECONDARY,   \n");
-        sql.append(" DM_DOCUMENT.DATE_CREATE_SECONDARY,   \n");
-        sql.append(" DM_DOCUMENT.FILENAME_SECONDARY,   \n");
-        sql.append(" DM_DOCUMENT.DATE_FILE_MODIFIED_PRIMARY,   \n");
-        sql.append(" DM_DOCUMENT.DATE_FILE_MODIFIED_SECONDARY,   \n");
-        sql.append(" DM_DOCUMENT.STATUS_SECONDARY,   \n");
-        sql.append(" DM_DOCUMENT.ALW_RELEASE_SECD_ONLY,   \n");
-        sql.append(" DM_DOCUMENT.DOC_PATH_SECONDARY,   \n");
-        sql.append(" DM_DOCUMENT.DMRSN_SECONDARY,   \n");
-        sql.append(" DM_DOCUMENT.ALW_EDIT_PERIODIC_REVIEW_C,   \n");
-        sql.append(" DM_DOCUMENT.DATE_CHECKEDIN,   \n");
-        sql.append(" DM_DOCUMENT.CHECKEDIN_BY,   \n");
-        sql.append(" DM_DOCUMENT.STATUS_CHKOUTINUNDO,   \n");
-        sql.append(" DM_DOCUMENT.RELEASE_NUM,   \n");
-        sql.append(" DM_DOCUMENT.DETAIL_TASK_PLAN_REQ,   \n");
-        sql.append(" DM_DOCUMENT.TASK_PLAN_READY_TO_EXECUTE,   \n");
-        sql.append(" DM_DOCUMENT.CHECKEDOUT_DOC_PATH,   \n");
-        sql.append(" DM_DOCUMENT.CM_RECORD_PK   \n");
-
+        boolean clean = false;
+        sql.append(" SELECT DM_DOCUMENT.*  \n");
         sql.append(" FROM DM_DOCUMENT  \n");
         sql.append(" LEFT JOIN G_DM_VENDOR_REL GDVR ON DM_DOCUMENT.DMSN = GDVR.DMSN  \n");
         sql.append(" AND DM_DOCUMENT.BUSINESS_UNIT = GDVR.BUSINESS_UNIT  \n");
         sql.append(" WHERE (DM_DOCUMENT.BUSINESS_UNIT = (:businessUnit)) AND  DM_DOCUMENT.DM_STATUS IN :dmStatusList \n ");
 
-        String cond = projectAccess.createProjectSQL("DM_DOCUMENT.PROJECT", req.getLoginId(), req.getBusinessUnit(), false);
+        String cond = projectAccess.createProjectSQL("DM_DOCUMENT.PROJECT", req.getLoginId(), req.getBusinessUnit(), clean);
         sql.append(cond);
         sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap() , "GDVR", "SUPPLIER", "SITE_CODE"));
 
@@ -2596,6 +2479,7 @@ public class DMDocumentDAO extends BaseDAO {
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addEntity(DmDocument.class);
 
         query.setParameter("businessUnit", req.getBusinessUnit());
         query.setParameterList("dmStatusList", req.getDmStatusList());
@@ -2640,12 +2524,11 @@ public class DMDocumentDAO extends BaseDAO {
             query.setParameterList("dmTypeList", req.getDmTypeList());
         }
 
-        if (!StringHelper.isNullorEmpty(req.getLoginId())) {
+        if (!StringHelper.isNullorEmpty(req.getLoginId()) && !StringHelper.isNullorEmpty(cond) && !clean) {
             query.setParameter("loginId", req.getLoginId());
         }
 
-        List<Object[]> queryList = query.list();
-        List<DmDocument> response = queryList.stream().map(x -> new DmDocument(x)).collect(Collectors.toList());
+        List<DmDocument> response = query.list();
         return response;
     }
 

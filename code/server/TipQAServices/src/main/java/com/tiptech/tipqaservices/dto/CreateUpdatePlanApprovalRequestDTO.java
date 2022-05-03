@@ -1,4 +1,4 @@
-// LINT_TAG 58B89BDA8845FCE1E75E0D937A965A18D09F6D047D81ED34E9B7E064F931A5F0
+// LINT_TAG BAFEE044BB7C47BE1B31ECA6B8C1EA20CCFDF0A7CE7EAC69B3F7AE2E8567C2C
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GPlanAppr;
@@ -19,6 +19,7 @@ public class CreateUpdatePlanApprovalRequestDTO extends BaseRequestDTO {
     private List<GWorkOrders> updatedChildWorkOrders;
     private SnSpecInstructions snSpecInstructionsResponse;
     private List<WorkOrderOperationStepModifiedResponseDTO> stepsChangedUnderLatestChangeEvent;
+    private   String screenName;
 
     public List<GPlanAppr> getApprovalList() {
         return approvalList;
@@ -90,5 +91,13 @@ public class CreateUpdatePlanApprovalRequestDTO extends BaseRequestDTO {
 
     public void setSnSpecInstructionsResponse(SnSpecInstructions snSpecInstructionsResponse) {
         this.snSpecInstructionsResponse = snSpecInstructionsResponse;
+    }
+
+    public void setScreenName(String screenName) {
+        this.screenName = screenName;
+    }
+
+    public String getScreenName() {
+        return screenName;
     }
 }

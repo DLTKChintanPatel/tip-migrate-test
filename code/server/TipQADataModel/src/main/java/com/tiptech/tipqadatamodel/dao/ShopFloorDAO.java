@@ -1,4 +1,4 @@
-// LINT_TAG 443701B1518D311B908CFB46363568E70E1D638CFECDBBFDCD0EAD33ACFE60BB
+// LINT_TAG 11B1018EF903C13C4AC7AC6ABA8F9E5B344EB8B17764620F06BFBEB6E9D9E73E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -138,7 +138,7 @@ public class ShopFloorDAO extends BaseDAO {
         String projectsql = getProjectSql(loginId, businessUnitList );
 
         StringBuilder sb = new StringBuilder( 4092 );
-        prepareWorkOrderListQuery(sb);
+        prepareWorkOrderListQuery(sb, false);
         addSfeWorkOrderQueryConditionsAndJoins(sb, rStatus, customer, projectsql, qOptions);
         sb.append("ORDER BY G_WORK_ORDERS.WORK_ORDER \n");
 
@@ -149,7 +149,7 @@ public class ShopFloorDAO extends BaseDAO {
         setSfeWorkOrderQueryParameters(query, qOptions);
 
         List<Object[]> qlist = query.list();
-        response = convertWorkOrderListRawQueryResult(qlist);
+        response = convertWorkOrderListRawQueryResult(qlist, false);
 
         return response;
     }
@@ -164,7 +164,7 @@ public class ShopFloorDAO extends BaseDAO {
         String projectsql = getProjectSql(loginId, businessUnitList );
 
         StringBuilder sb = new StringBuilder( 4092 );
-        prepareWorkOrderListQuery(sb);
+        prepareWorkOrderListQuery(sb, req.getIsFromDashboard());
         if (isActionItemQuery) {
             addSfeWorkOrderDashboardJoinsForActionItem(sb);
         } else if (isWitnessQuery) {
@@ -197,7 +197,7 @@ public class ShopFloorDAO extends BaseDAO {
         }
 
         List<Object[]> qlist = query.list();
-        response = convertWorkOrderListRawQueryResult(qlist);
+        response = convertWorkOrderListRawQueryResult(qlist, req.getIsFromDashboard());
 
         return response;
     }
@@ -207,7 +207,7 @@ public class ShopFloorDAO extends BaseDAO {
         return projectAccess.createProjectSQL( "G_WORK_ORDERS.PROJECT", loginId, busUnit );
     }
 
-    private void prepareWorkOrderListQuery(StringBuilder sb) {
+    private void prepareWorkOrderListQuery(StringBuilder sb, boolean loadAdditionalField) {
         sb.append( "SELECT DISTINCT G_WORK_ORDERS.WORK_ORDER, \n" );
         sb.append( "G_WORK_ORDERS.PART_NUMBER, \n" );
         sb.append( "G_WORK_ORDERS.PART_REVISION, \n" );
@@ -288,6 +288,9 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append(" G_MANUFACTURING_PLAN.SHOP_FLOOR_HEADER_ATTACH_GRP, \n");
         sb.append(" G_MANUFACTURING_PLAN.SHOP_FLOOR_HEADER_ENABLE, \n");
         sb.append(" G_WORK_ORDERS.ROUTE_NUMBER \n");
+        if (loadAdditionalField) {
+            sb.append(" , gwoos.STEP_SN \n");
+        }
         sb.append( "FROM G_WORK_ORDERS \n" );
 
         sb.append( "LEFT JOIN SFE_PRIORITY ON SFE_PRIORITY.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER " +
@@ -347,13 +350,30 @@ public class ShopFloorDAO extends BaseDAO {
         sql.append(" 	AND goe.INSPECT_APPROVAL_GRP = :approvalGroup \n");
         sql.append(" 	AND gwoos.OPERATION_STATUS <> 'C' \n");
         sql.append(" 	AND gwoos.BUSINESS_UNIT = :businessUnit \n");
+        sql.append(" 	AND gwoos.R_STATUS = 'A' \n");
     }
 
     private void addWorkOrderOperationStepsJoinWithWorkOrder(StringBuilder sql) {
-        sql.append(" LEFT JOIN G_WORK_ORDER_OPERATION_STEPS gwoos ON \n");
-        sql.append(" 	gwoos.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER \n");
-        sql.append(" 	AND gwoos.ROUTE_REV = G_WORK_ORDERS.ROUTE_REV  \n");
-        sql.append(" 	AND gwoos.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
+        sql.append("    LEFT JOIN (SELECT gwoos2.* from G_WORK_ORDER_OPERATION_STEPS gwoos2 \n");
+        sql.append("        INNER JOIN (SELECT gwoos3.WORK_ORDER, \n");
+        sql.append("            gwoos3.BUSINESS_UNIT, \n");
+        sql.append("            gwoos3.STEP_ORDER, \n");
+        sql.append("            gwoos3.STEP_ORDER_SUB, \n");
+        sql.append("            MAX(gwoos3.ROUTE_REV) ROUTE_REV \n");
+        sql.append("        FROM G_WORK_ORDER_OPERATION_STEPS gwoos3 \n");
+        sql.append("        GROUP BY gwoos3.WORK_ORDER, \n");
+        sql.append("        gwoos3.BUSINESS_UNIT, \n");
+        sql.append("        gwoos3.STEP_ORDER, \n");
+        sql.append("        gwoos3.STEP_ORDER_SUB \n");
+        sql.append("        ) gwoos4 ON \n");
+        sql.append("    gwoos4.WORK_ORDER = gwoos2.WORK_ORDER \n");
+        sql.append("    AND gwoos4.BUSINESS_UNIT = gwoos2.BUSINESS_UNIT \n");
+        sql.append("    AND gwoos4.STEP_ORDER = gwoos2.STEP_ORDER \n");
+        sql.append("    AND gwoos4.STEP_ORDER_SUB = gwoos2.STEP_ORDER_SUB \n");
+        sql.append("    AND gwoos4.ROUTE_REV = gwoos2.ROUTE_REV \n");
+        sql.append("    ) gwoos ON \n");
+        sql.append("    gwoos.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER \n");
+        sql.append("    AND gwoos.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
     }
 
     private void addSfeWorkOrderDashboardJoinsForActionItem(StringBuilder sb) {
@@ -366,12 +386,14 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append(" 	ACTION_ITEM a \n");
         sb.append(" INNER JOIN ( \n");
         sb.append(" 	SELECT \n");
+        sb.append(" 		WORK_ORDER, \n");
         sb.append(" 		ACTION_ITEM_NUMBER, \n");
         sb.append(" 		BUSINESS_UNIT, \n");
         sb.append(" 		MAX(REVISION) REVISION \n");
         sb.append(" 	FROM \n");
         sb.append(" 		ACTION_ITEM \n");
         sb.append(" 	GROUP BY \n");
+        sb.append(" 		WORK_ORDER, \n");
         sb.append(" 		ACTION_ITEM_NUMBER, \n");
         sb.append(" 		BUSINESS_UNIT \n");
         sb.append(" ) b ON \n");
@@ -465,7 +487,7 @@ public class ShopFloorDAO extends BaseDAO {
         }
     }
 
-    private List<SFEWorkOrderDTO> convertWorkOrderListRawQueryResult(List<Object[]> qlist) {
+    private List<SFEWorkOrderDTO> convertWorkOrderListRawQueryResult(List<Object[]> qlist, boolean loadAdditionalField) {
         List<SFEWorkOrderDTO> response = new ArrayList<>();
         for ( Object item[] : qlist ) {
             int index = 0;
@@ -595,6 +617,11 @@ public class ShopFloorDAO extends BaseDAO {
             index++;
             dto.setShopFloorHeaderEnable(StringHelper.getStringValueFromQueryResult(item[index++]));
             dto.setRouteNumber(item[index] == null ? 1L : ((BigDecimal)item[index]).longValue());
+            index++;
+            if (loadAdditionalField) {
+                dto.setStepSn(item[index] == null ? 0L : ((BigDecimal)item[index]).longValue());
+                index++;
+            }
             response.add( dto );
         }
         return response;
@@ -2502,8 +2529,12 @@ public class ShopFloorDAO extends BaseDAO {
         Root<GSnTransactions> root = query.from(GSnTransactions.class);
         List<Predicate> predicates = new ArrayList<>();
         predicates.add(builder.equal(root.get("businessUnit"), requestObject.getBusinessUnit()));
-        predicates.add(builder.equal(root.get("warehouse"), requestObject.getWarehouse()));
         predicates.add(builder.equal(root.get("partNumber"), requestObject.getPartNumber()));
+
+        if(!isNullorEmpty(requestObject.getWarehouse())) {
+            predicates.add(builder.equal(root.get("warehouse"), requestObject.getWarehouse()));
+        }
+
         if(isUsingDeltekInterface) {
             List<Predicate> commonStockOrCustomerCodeCondition = new ArrayList<>();
             commonStockOrCustomerCodeCondition.add(builder.equal(root.get("commonStockFl"), "Y"));
@@ -3697,7 +3728,13 @@ public class ShopFloorDAO extends BaseDAO {
 
     }
 
-    public List<ActionItem> getActionItemList(String workOrder, String operationCode, Long stepOrder, Long stepOrderSub, String businessUnit) throws SQLException {
+    public List<ActionItem> getActionItemList(String workOrder, String operationCode, Long stepOrder, Long stepOrderSub,
+                                              String businessUnit) throws SQLException {
+        return getActionItemList(workOrder, operationCode, stepOrder, stepOrderSub, businessUnit, sessionFactory.getCurrentSession());
+    }
+
+    public List<ActionItem> getActionItemList(String workOrder, String operationCode, Long stepOrder, Long stepOrderSub,
+                                              String businessUnit, Session session) throws SQLException {
         StringBuilder sql = new StringBuilder(2048);
         sql.append(" SELECT \n");
         sql.append(" 	a.* \n");
@@ -3731,7 +3768,6 @@ public class ShopFloorDAO extends BaseDAO {
         sql.append(" 	AND a.BUSINESS_UNIT = :businessUnit \n");
         sql.append(" 	AND a.R_STATUS = 'A' \n");
 
-        Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.addEntity(ActionItem.class);
         query.setParameter("workOrder", workOrder);

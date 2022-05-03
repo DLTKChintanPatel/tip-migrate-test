@@ -1,4 +1,4 @@
-// LINT_TAG 8ABF829CF7698B1C1BF6C0EB8E59A80E91D798CF7BD9899CBF1F32E892602993
+// LINT_TAG A87D22F3462049F9B0CC8810DDE134666433406AD3500FC6BA6A89AA66D34B26
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GNotificationTemplate;
@@ -402,6 +402,10 @@ public class NotificationTemplateDAO extends BaseDAO {
         insertDefaultNotificationTemplate(session, businessUnit, "RSK", "Task Plan", "<p>Risk Management RSK Document &lt;RSK Number&gt; at Status &lt;RSK Status&gt; in Business Unit &lt;Business Unit&gt;<A0> &lt;Task Item&gt; was assigned to &lt;Assign To&gt; (&lt;Assign To Details&gt;) on &lt;Date Modified&gt; by &lt;<span style=\"font-size: 12px;\">Revised By&gt;</span> ( &lt;<span style=\"font-size: 12px;\">Revised By Details</span>&gt; ) on &lt;Date Modified&gt; <span>&lt;WITH_COMMENTS&gt; </span> </p><p><br></p><p>Task Description: <span>&lt; TASK_DESCRIPTION &gt;</span></p><p>Task Date Due: &lt;Task Date Due&gt;</p><p><br></p><p>&lt;Record Link&gt;</p><p><br></p>", "TIPQA Alert - RSK Task Assignment");
         insertDefaultNotificationTemplate(session, businessUnit, "RSK", "Escalation", "<p><span style=\"font-size: 12px;\">Risk Management RSK Document &lt;RSK Number&gt; at Status &lt;RSK Status&gt; in Business Unit &lt;Business Unit&gt; assigned to </span>&lt;RSK Who Resp&gt; (&lt;RSK Who Resp Details&gt;)<span style=\"font-size: 12px;\"> on &lt;Date Modified&gt; by </span>&lt;Revised By&gt; (&lt;Revised By Details&gt;)<span style=\"font-size: 12px;\"> on &lt;Date Modified&gt; <span>&lt;WITH_COMMENTS&gt; </span> with action overdue.</span></p><p><br></p><p><span style=\"font-size: 12px;\">Summary: &lt;RSK Summary&gt;</span></p><p><span style=\"font-size: 12px;\">Date Action Due &lt;Date Due&gt;</span></p><p><br></p><p><span style=\"font-size: 12px;\">&lt;Record Link&gt;</span></p>", "TIPQA Alert - RSK Escalation");
         insertDefaultNotificationTemplate(session, businessUnit, "RSK", "Reassignment", "<p><span style=\"font-size: 12px;\">Risk Management RSK Document &lt;RSK Number&gt; at Status &lt;RSK Status&gt; in Business Unit </span>&lt;Business Unit&gt;<span style=\"font-size: 12px;\"> was assigned to </span>&lt;RSK Who Resp&gt; (&lt;RSK Who Resp Details&gt;) <span style=\"font-size: 12px;\"> on </span>&lt;Date Modified&gt; by &lt;Revised By&gt; ( &lt;Revised By Details&gt; ) on &lt;Date Modified&gt;<span>&lt;WITH_COMMENTS&gt; </span>.</p><p><br></p><p><span style=\"font-size: 12px;\">Summary: &lt;RSK Summary&gt;</span></p><p><br></p><p><span style=\"font-size: 12px;\">&lt;Record Link&gt;</span></p>", "TIPQA Alert - RSK Assignment");
+        insertNotificationTemplateWithDescription(session, businessUnit, "INTERFACE", "DEFAULT Agent Error Notification", "<p>The following agent has logged an error in the Maintenance tab of the agent reported below: Interface Profile: &lt;INTERFACE_PROFILE&gt; Agent Name: &lt;AGENT_NAME&gt;</p><p><br></p>", "Interface Profile: <INTERFACE_PROFILE> Agent <AGENT_NAME> Error Logged in Maintenance");
+        insertNotificationTemplateWithDescription(session, businessUnit, "OPERATION_CODE", "Shop Floor Witness Notification", "<p>Work Order &lt;Work Order&gt; Step &lt;Step Order&gt; Operation &lt;Operation Code&gt; for Part Number &lt;Part Number&gt; Require a Witness to be performed for the Approval Group &lt;Approval Group&gt;</p>", "TIPQA Alert - Witness Required for the following:  Work Order <Work Order> Step <Step Order> Operation <Operation Code>");
+        insertNotificationTemplateWithDescription(session, businessUnit, "OPERATION_CODE", "Shop Floor Inspection Notification", "<p>Work Order &lt;Work Order&gt; Step &lt;Step Order&gt; Operation &lt;Operation Code&gt; for Part Number &lt;Part Number&gt; Require an Inspection to be performed for the Approval Group &lt;Approval Group&gt;</p>", "TIPQA Alert - Inspection Required for the following:  Work Order <Work Order> Step <Step Order> Operation <Operation Code> Action Item <Action Item #>");
+        insertNotificationTemplateWithDescription(session, businessUnit, "SFE", "SFE Action Item Notification", "<p>Work Order &lt;Work Order&gt; Step &lt;Step Order&gt; Operation &lt;Operation Code&gt; for Part Number &lt;Part Number&gt; Action Item &lt;Action Item Number&gt; has been assigned to you for Action. &lt;Action Item Summary&gt;</p>", "TIPQA Alert - Inspection Required for the following:  Work Order <Work Order> Step <Step Order> Operation <Operation Code>");
     }
 
     private String getDefaultGtProgramNotificationTemplate() {
@@ -477,6 +481,26 @@ public class NotificationTemplateDAO extends BaseDAO {
         newTemplate.setFromEmail("SMTP_USERNAME");
         newTemplate.setContent(content);
         session.save(newTemplate);
+        return true;
+    }
+
+    // TODO: insertDefaultNotificationTemplate and insertNotificationTemplateWithDescription can be used together to reduce redundancy
+    private boolean insertNotificationTemplateWithDescription(Session session, String businessUnit, String moduleType,
+                                                              String description, String content, String subjectStr) {
+        try {
+            GNotificationTemplate newTemplate = new GNotificationTemplate();
+            newTemplate.setBusinessUnit(businessUnit);
+            newTemplate.setDescription(description);
+            newTemplate.setModuleType(moduleType);
+            String subject = StringHelper.isNullorEmpty(subjectStr) ? "TIPQA Alert" : subjectStr;
+            newTemplate.setSubject(subject);
+            newTemplate.setContent(content);
+            newTemplate.setFromEmail("SMTP_USERNAME");
+            session.save(newTemplate);
+        } catch (Exception ex) {
+            System.out.println(ex.getStackTrace());
+            return false;
+        }
         return true;
     }
 

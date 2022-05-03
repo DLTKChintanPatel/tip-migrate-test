@@ -1,16 +1,10 @@
 /*
   TIPQA ORACLE R12.2.5 Script
-  Cleanup of View, Table, Index, function, and Pacakge during upgrade
-  Copyright (C) TIP Technologies, Inc. 1989-2020
-
-  Generated via SqlViewUtility on 4/28/2020
-  Version 7.10.13.153
-
+  Version 16.02
+  Copyright (C) TIP Technologies, Inc. 1989-2022
+  
   Description:
-  mob 1/31/2018 #35433: Added drop objects (views, tables, and packages) for 7.10.1 upgrade.
-  rjw 1/4/2018: Add GET_DOC_MEDIA, include the DROP_OBJECT here, per Matt whining about it enough (jk)
-  mob 12/8/2017 #33478: Added script to cleanup of View, Table, or Index from 7.9 to 7.10 upgrade.
-
+	Cleanup of View, Table, Index, function, and Pacakge during upgrade
 */
 
 

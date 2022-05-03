@@ -1,4 +1,4 @@
-// LINT_TAG 57C1ABC89E9CF90FC7053D6A0B721839D3A42D11223D15D344CF5C2614711B3D
+// LINT_TAG 1146049E528228BF6E8A099FE486534DD1D64426BD3B5B3865734F630A485391
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -1902,17 +1902,19 @@ public class ManufacturingPlanDAO extends BaseDAO{
         return specificInstructions;
     }
 
-    public List<GManufacturingPlan> getAllPlanMatchingPartAlternateMrp(String partNumber,
-                                                                       String partRevision,
-                                                                       String alternate,
-                                                                       String mrpRouteRev,
-                                                                       List<String> busienssUnitList,
-                                                                       Long ignoringPlanNumber) {
+    public List<GManufacturingPlan> getAllPlanMatchingHeader(String partNumber,
+                                                             String partRevision,
+                                                             String alternate,
+                                                             String mrpRouteRev,
+                                                             List<String> busienssUnitList,
+                                                             Long ignoringPlanNumber,
+                                                             long routeNumber) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit" ,busienssUnitList));
         conditions.add(new QueryCondition(ConditionType.EQ, "partNumber" ,partNumber));
         conditions.add(new QueryCondition(ConditionType.EQ, "partRevision" ,partRevision));
         conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "routeNumber", routeNumber));
         conditions.add(new QueryCondition(isNullorEmpty(alternate) ? ConditionType.NULL: ConditionType.EQ, "alternate", alternate));
         conditions.add(new QueryCondition(isNullorEmpty(mrpRouteRev) ? ConditionType.NULL: ConditionType.EQ, "mrpRouteRev", mrpRouteRev));
         if(ignoringPlanNumber != null){

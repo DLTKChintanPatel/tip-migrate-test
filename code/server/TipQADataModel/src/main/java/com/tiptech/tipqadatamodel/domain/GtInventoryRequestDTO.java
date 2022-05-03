@@ -1,4 +1,4 @@
-// LINT_TAG 34267AD97AE4CEDFAD03E20F37F3CB41C26C96FF69A7833760EAD4B78D6524E6
+// LINT_TAG 598EBFB725D5FA6203A38A0D9952930784CC1C5FB033C257CC6E97A1C263102D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,8 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
@@ -43,8 +45,8 @@ public class GtInventoryRequestDTO extends BaseDTO{
      private String supplier;
      private String siteCode;
      private String stockRoomLocation;
-     @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using=UTCDateSerializer.class)
+     @JsonDeserialize(using=UTCDateDeserializer.class)
      private Date dateOfInventory;
      @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)

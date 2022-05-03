@@ -1,4 +1,4 @@
-// LINT_TAG BACC7B058777B6FDC3F260A3D9EEA4EEE9DC2A4B45DAA652CE621327CCF9AF4F
+// LINT_TAG 4D369D7B0A27979F1D0E3E67ABCB93DA9A02BA1EE0097D882606CB83E7F1A345
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -56,7 +56,7 @@ public class StgOperationDAO {
         List<StgOperation> response = (List<StgOperation>) cr.list();
         return response;
     }
-    public GOperation getGOperationWithMBU(String operationCode, List<String> businessUnitList){
+    public GOperation getGOperationWithMBU(String operationCode, List<String> businessUnitList, String currentBu) {
         Session session = sessionFactory.getCurrentSession();
 //        DetachedCriteria maxRev = DetachedCriteria.forClass(GOperation.class)
 //                .setProjection(Projections.max("routeRev"));
@@ -71,7 +71,18 @@ public class StgOperationDAO {
 //        cr.add(Property.forName("routeRev").eq(maxRev));
 //        cr.add(Restrictions.eq("routingSequenceId", routingSequenceId)); 
 //        cr.add(Restrictions.eq("routeNumber", routeNumber)); 
-        GOperation operation = (GOperation) cr.uniqueResult();
+
+        List<GOperation> operationList = cr.list();
+        GOperation operation = null;
+        if (!isNull(operationList) && !operationList.isEmpty()) {
+            operation = operationList.get(0);
+            for (GOperation gOp: operationList) {
+                if (currentBu.equals(gOp.getBusinessUnit())) {
+                    operation = gOp;
+                    break;
+                }
+            }
+        }
 
         if (!isNull(operation)) {
             cr = session.createCriteria(GOperationHist.class);
@@ -102,13 +113,13 @@ public class StgOperationDAO {
 //        }
         return operation;
     }
-    public GOperation getGOperation(String operationCode, String businessUnit){
+    public GOperation getGOperation(String operationCode, List<String> businessUnits, String currentBu, boolean createIfNotExisting){
         Session session = sessionFactory.getCurrentSession();
 //        DetachedCriteria maxRev = DetachedCriteria.forClass(GOperation.class)
 //                .setProjection(Projections.max("routeRev"));
         
         Criteria cr = session.createCriteria(GOperation.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("RStatus", "A"));
         cr.add(Restrictions.eq("operationCode", operationCode));
         // plan details do not exist in bg process yet
@@ -116,16 +127,26 @@ public class StgOperationDAO {
         cr.add(Restrictions.eq("planRevision", 0L));
 //        cr.add(Property.forName("routeRev").eq(maxRev));
 //        cr.add(Restrictions.eq("routingSequenceId", routingSequenceId)); 
-//        cr.add(Restrictions.eq("routeNumber", routeNumber)); 
-        GOperation operation = (GOperation) cr.uniqueResult();
-        
-        if (isNull(operation)) {
+//        cr.add(Restrictions.eq("routeNumber", routeNumber));
+        //
+        List<GOperation> operationList = cr.list();
+        GOperation operation = null;
+        if (!isNull(operationList) && !operationList.isEmpty()) {
+            operation = operationList.get(0);
+            for (GOperation gOp: operationList) {
+                if (currentBu.equals(gOp.getBusinessUnit())) {
+                    operation = gOp;
+                    break;
+                }
+            }
+        }
+        if (isNull(operation) && createIfNotExisting) {
             operation = new GOperation();
             operation.setOperationCode(operationCode);
 //            operation.setRoutingSequenceId(routingSequenceId);
 //            routing.setRouteNumber(routeNumber);
 //            operation.setRouteRev(1);  // new route
-            operation.setBusinessUnit(businessUnit);
+            operation.setBusinessUnit(currentBu);
             operation.setRStatus("A");
         }
         return operation;

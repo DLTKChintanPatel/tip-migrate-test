@@ -1,9 +1,7 @@
 /*
-  TIPQA ORACLE R12.2.5 Interface views for ORACLE database
-  Copyright (C) TIP Technologies, Inc. 1989-2020
-
-  Generated via SqlViewUtility on 4/28/2020
-  Version 7.10.13.153
+  TIPQA ORACLE R12.2.5 Script
+  Version 16.02
+  Copyright (C) TIP Technologies, Inc. 1989-2022
 
   Note: This script will create a spool (log file) and run all necessary SQL Scripts
 */

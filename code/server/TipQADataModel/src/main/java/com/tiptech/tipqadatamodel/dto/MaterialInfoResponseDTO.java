@@ -28,7 +28,7 @@ public class MaterialInfoResponseDTO {
     private String lotCode;
     @JsonProperty
     private String containerCode;
-    @JsonProperty(value = "dateOfExpiration")
+    @JsonProperty(value = "expirationDate")
     private Date expiresAt;
     private BigDecimal remainingRoomMinutes;
 

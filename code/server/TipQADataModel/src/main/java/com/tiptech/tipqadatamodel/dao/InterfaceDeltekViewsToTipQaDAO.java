@@ -1,4 +1,4 @@
-// LINT_TAG 9107E26CDDE750CBE51409EAC80255B350C17C266E59EAECCDE56D01DA9ADBFF
+// LINT_TAG 46F3E258E06BBD2AB3AC361D6E545B3EADE97D907F52BF78059CEABC0F07A303
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -579,6 +579,7 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         sql = appendLastRun(sql);
         addOrganizationIdFilter(agentOptions, sql, agentInfo);
         addWareHouseFilter(agentOptions, sql);
+        logger.trace("Deltek Work order SQL : "+sql);
         Session session = null;
         List<Object[]> hostWorkOrders;
         try {
@@ -652,7 +653,7 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
     }
 
     public List<Object[]> getHostWorkOrderRoutings(SessionFactory sessionFactory, DeltekToQAOptions agentOptions,
-                                                   String viewName, Date lastRan, AgentInfoDTO agentInfo) {
+                                                   String viewName, String operationStepViewName, Date lastRan, AgentInfoDTO agentInfo) {
         String dbFields =  "TIME_STAMP, " +
                 " HOST_ORGANIZATION, " +
                 " PART_KEY, " +
@@ -661,7 +662,7 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
                 " MRP_ROUTE_REV, " +
                 " ROUTE_TYPE, " +
                 " ROUTE_RELEASED, " +
-                " ROUTE_NUMBER, " +
+                " ROUTE_NUMBER, " + // 8
                 " ORG_ID, " +
                 " ORG_ABBRV_CD, " +
                 " WHSE_ID, " +
@@ -673,7 +674,8 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         woRoutingSql.append(dbFields);
         woRoutingSql.append(" FROM ( ");
         woRoutingSql.append("select R.*, ROP.STEP_ORDER, ROP.OPERATION_CODE from ");
-        woRoutingSql.append(" TIPQA_ROUTE_OPERATIONS_V ROP, ");
+        woRoutingSql.append(operationStepViewName);
+        woRoutingSql.append("  ROP, ");
         woRoutingSql.append(viewName);
         woRoutingSql.append(" R ");
         woRoutingSql.append(" WHERE 1=1 ");
@@ -685,8 +687,10 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
 
         woRoutingSql.append("AND (R.TIME_STAMP > :lastRan) ");  //or LAST_UPDATE_DATE_SETS > :lastRan
 
-
-        addWareHouseFilter(agentOptions, woRoutingSql);
+        if (!agentOptions.warehouses.isEmpty()) {
+            woRoutingSql.append(" AND R.WHSE_ID IN :warehouseFilter ");
+            woRoutingSql.append(" AND R.WHSE_ID = ROP.WHSE_ID ");
+        }
 
         woRoutingSql.append(") T ");
         woRoutingSql.append("ORDER BY T.HOST_ORGANIZATION, T.ROUTE_CODE, T.WORK_ORDER ");
@@ -896,7 +900,8 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         sql.add(operationViewName + ".OPERATION_CODE, ");
         sql.add(operationViewName + ".STEP_ORDER_SUB, " );
         sql.add(operationViewName + ".WORK_CENTER, " );
-        sql.add(operationViewName + ".STEP_ORDER_DESC " );
+        sql.add(operationViewName + ".STEP_ORDER_DESC, " );
+        sql.add(operationViewName + ".OPERATION_HOURS ");
         sql.add(" FROM ");
         sql.add(routeViewName);
         sql.add(" JOIN ");
@@ -1364,6 +1369,10 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
         sql.append("FROM ").append(viewName).append(" \n");
         sql.append("WHERE HOST_ORGANIZATION IN (:hostOrganizationFilter) \n");
 
+        if (agentOptions.allowOrgIdFilteringProject) {
+            addOrganizationIdFilter(agentOptions, sql, agentInfo);
+        }
+
         List<String> lastRanCondtion = new ArrayList<>();
 
         lastRanCondtion.add(" PROJ_TIME_STAMP > :lastProjTimeStamp \n");
@@ -1381,6 +1390,9 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
             session = sessionFactory.openSession();
             NativeQuery query = session.createNativeQuery(sql.toString());
             query.setParameterList("hostOrganizationFilter", agentOptions.companyID.split(";"));
+            if (agentOptions.allowOrgIdFilteringProject) {
+                setOrganizationIdFilterParameter(agentOptions, query);
+            }
 
             Map<String, Object> queryParams = new HashMap<>();
             queryParams.put("lastProjTimeStamp", lastProjTimeStamp);

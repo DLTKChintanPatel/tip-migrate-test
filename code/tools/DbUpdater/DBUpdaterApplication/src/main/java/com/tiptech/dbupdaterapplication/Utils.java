@@ -91,21 +91,23 @@ public class Utils {
         String dbVersion[] = databaseVersion.split("\\.");
         String tipVersion[] = tipQaversion.split("\\.");
         int minLength = Math.min(dbVersion.length, tipVersion.length);
+        int result = 0;
         for(int i = 0; i<minLength; i++) {
+
             int aa = Integer.parseInt(dbVersion[i]);
             int bb = Integer.parseInt(tipVersion[i]);
             if( aa < bb) {
-                return -1;
+                result = -1;
             } else if(aa > bb) {
-                return  1;
+                result = 1;
             }
         }
-        if(dbVersion.length < tipVersion.length) {
-            return -1;
+        if(result != 0 && dbVersion.length < tipVersion.length) {
+            result = -1;
         } else if(dbVersion.length > tipVersion.length ) {
-            return 1;
+            result = 1;
         }
-        return  0;
+        return  result;
     }
 
     public static String getAppdataDirectory () {

@@ -1,4 +1,4 @@
-// LINT_TAG 9E0F1F5BCD645121A931FF6135C5CCF676BB4A7154FBDC6A54F84E52DBBFC403
+// LINT_TAG 15A0C698EC3337B57812282CB59B3DF14D56A6CE9311AD5E7641E27943500AC4
 
 /*
  * To change this license header, choose License Headers in Project Properties.
@@ -197,7 +197,8 @@ public class StgBomDAO {
 
         StgBomUpper stgBomUpper = new StgBomUpper();
 
-        stgBomUpper.setBomConfigId(stgBomUpper.convertBigDecimalToLong(queryResult[3]));
+        Number bomConfigIdStr = (Number)queryResult[3];
+        stgBomUpper.setBomConfigId(bomConfigIdStr != null ? bomConfigIdStr.toString(): null);
         stgBomUpper.setWorkOrder(queryResult[4] == null ? null: queryResult[4].toString());
         String orgId = queryResult[5].toString();
         stgBomUpper.setHostOrganization(orgMap.get(orgId));
@@ -222,7 +223,8 @@ public class StgBomDAO {
 
         StgBomUpper stgBomUpper = new StgBomUpper();
 
-        stgBomUpper.setBomConfigId(stgBomUpper.convertBigDecimalToLong(queryResult[4]));
+        Number bomConfigIdStr = (Number)queryResult[4];
+        stgBomUpper.setBomConfigId(bomConfigIdStr != null ? bomConfigIdStr.toString(): null);
         stgBomUpper.setWorkOrder(queryResult[5] == null ? null: queryResult[5].toString());
         String orgId = queryResult[3].toString();
         stgBomUpper.setHostOrganization(orgMap.get(orgId));

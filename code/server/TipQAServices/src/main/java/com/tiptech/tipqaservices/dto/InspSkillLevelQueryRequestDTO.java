@@ -1,4 +1,4 @@
-// LINT_TAG BC66A41B7111661A86784659EDA752C0D16494123E4EA8B506374AE251085752
+// LINT_TAG 80E2A3BBD6581F8E9C54BACB48355D53C8DCF57D859D99B9C360BE936D9D53C2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,6 +26,7 @@ public class InspSkillLevelQueryRequestDTO extends BaseDTO{
     private String appliesToSn;
     private String appliesToIp;
     private String appliesToTm;
+    private Boolean queryLbu = false;
 
     public String getSkillLevel() {
         return skillLevel;
@@ -130,7 +131,15 @@ public class InspSkillLevelQueryRequestDTO extends BaseDTO{
     public void setAppliesToTm(String appliesToTm) {
         this.appliesToTm = appliesToTm;
     }
-    
+
+    public Boolean getQueryLbu() {
+        return queryLbu;
+    }
+
+    public void setQueryLbu(Boolean queryLbu) {
+        this.queryLbu = queryLbu;
+    }
+
     @Override
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.

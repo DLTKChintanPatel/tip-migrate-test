@@ -1,4 +1,4 @@
-// LINT_TAG 7978301ADDB06B88637A9B69B48A10F4E929A23586197D0C6B9B7FFFDEE839BB
+// LINT_TAG FECA08C7B935BB98532D3F1E772FEDF85D02A0576B3E156E1B117CF9710FC172
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcExportClassification;
@@ -216,6 +216,10 @@ public class AccessControlDAO extends BaseDAO {
 
         if (!isNullorEmpty(request.getrStatus())) {
             sql.append(" AND (AC_IDS.R_STATUS = :rStatus)");
+        }
+        //TWJ-7626-Requirement-3
+        if(!isNullorEmpty(request.getrStatus()) && "A".equals(request.getrStatus()) && isNullorEmpty((request.getAccesToBusinessUnit()))) {
+            sql.append(" AND (AC_IDS_BUM.ALLOW_BU_ACCESS = 'T')");
         }
         //sql.append(" AND (AC_IDS_BUM.ALLOW_BU_ACCESS = 'T')");
 
@@ -1038,7 +1042,7 @@ public class AccessControlDAO extends BaseDAO {
             acIdsBumExt.setFmeAccess(login.getFmeAccess());
             acIdsBumExt.setCmAccess(login.getCmAccess());
             acIdsBumExt.setDmViewerOnly(login.getDmViewerOnly());
-            acIdsBumExt.setProgramCodeAccess(login.getProgramCodeAccess());
+            acIdsBumExt.setProgramCodeAccess(login.getProgramCodeAccess() == null ? "D" : login.getProgramCodeAccess());
             session.update(acIdsBumExt);
         } else {
             acIdsBumExt = new AcIdsBumExt();
@@ -1051,12 +1055,12 @@ public class AccessControlDAO extends BaseDAO {
             acIdsBumExt.setFmeAccess(login.getFmeAccess());
             acIdsBumExt.setCmAccess(login.getCmAccess());
             acIdsBumExt.setDmViewerOnly(login.getDmViewerOnly());
-            acIdsBumExt.setProgramCodeAccess(login.getProgramCodeAccess());
+            acIdsBumExt.setProgramCodeAccess(login.getProgramCodeAccess() == null ? "D" : login.getProgramCodeAccess());
             session.save(acIdsBumExt);
         }
     }
 
-    private void saveAcIdsBumAuditExtTable(Session session, AcIdsBumAudit acIdsBumAudit) throws Exception {
+    private void saveAcIdsBumAuditExtTable(Session session, AcIdsBumAudit acIdsBumAudit) {
         AcIdsBumAuditExt bumAuditExt = new AcIdsBumAuditExt();
         bumAuditExt.setLoginid(acIdsBumAudit.getLoginid());
         bumAuditExt.setBusinessUnit(acIdsBumAudit.getBusinessUnit());
@@ -1068,7 +1072,8 @@ public class AccessControlDAO extends BaseDAO {
         bumAuditExt.setCmAccess(acIdsBumAudit.getCmAccess());
         bumAuditExt.setDmViewerOnly(acIdsBumAudit.getDmViewerOnly());
         bumAuditExt.setRevision(acIdsBumAudit.getRevision());
-        bumAuditExt.setProgramCodeAccess(acIdsBumAudit.getProgramCodeAccess());
+        bumAuditExt.setProgramCodeAccess(!isNullorEmpty(acIdsBumAudit.getProgramCodeAccess()) ?
+                acIdsBumAudit.getProgramCodeAccess(): "D");
         session.save(bumAuditExt);
     }
 
@@ -2322,6 +2327,19 @@ public class AccessControlDAO extends BaseDAO {
         
         List<AcModuleAccess> response = session.createQuery(criteria).getResultList();
 
+        return response;
+    }
+
+    public AcModuleAccess getAcModuleAccessForCopyWizard(String securityGroup, long menuId, Long acGtsn, String moduleType, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AcModuleAccess.class);
+        cr.add(Restrictions.eq("securityGroup", securityGroup));
+        cr.add(Restrictions.eq("menuId", menuId));
+        cr.add(Restrictions.eq("acGtsn", acGtsn));
+        cr.add(Restrictions.eq("moduleType", moduleType));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+
+        AcModuleAccess response = (AcModuleAccess) cr.uniqueResult();
         return response;
     }
 

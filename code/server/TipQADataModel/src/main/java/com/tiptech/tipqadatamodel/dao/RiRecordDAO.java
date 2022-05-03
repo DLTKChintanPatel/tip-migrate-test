@@ -1,4 +1,4 @@
-// LINT_TAG A55D31C71947B0140BAF3E8B26402466654D44307A89C03B0F2439562D69A1A0
+// LINT_TAG 6302F71B9DAE9C9EA57E2960E2D22D7EA605BF99E63ECBC993EB61D5FA64A9F2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -523,6 +523,10 @@ public class RiRecordDAO extends BaseDAO{
                 req.getSupplierSiteCodeMap(), "supplier", "siteCode");
         if(!isNull(supplierRestrictPredicate)) {
             predicates.add(supplierRestrictPredicate);
+        }
+
+        if(!isNull(req.getSupplierSiteCodeMap()) && !req.getSupplierSiteCodeMap().isEmpty()) {
+            predicates.add(builder.notEqual(root.get("inspOrigin"), "R"));
         }
 
         predicates.add(builder.in(root.get("businessUnit")).value(businessUnits));

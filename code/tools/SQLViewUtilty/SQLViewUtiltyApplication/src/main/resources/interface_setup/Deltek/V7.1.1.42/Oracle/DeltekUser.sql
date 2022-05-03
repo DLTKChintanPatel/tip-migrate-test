@@ -1,31 +1,10 @@
 /*
   TIPQA DELTEK V7.1.1.42 Script
-  Grant necessary privs to TIPQA user account on the Deltek MRP system.
-  Copyright (C) TIP Technologies, Inc. 1989-2020
-
-  Generated via SqlViewUtility on 4/28/2020
-  Version 7.10.13.153
-
+  Version 16.02
+  Copyright (C) TIP Technologies, Inc. 1989-2022
+  
   Description:
-  mwi 10/16/2020 #TWJ-1982: grant select to DELTEK.ITEM_UM for the TIPQA_RECEIVER_V view 
-  mob 11/22/2017 #34888: Added select grant for PO_LN_DEL_SCH.
-  mob 1/3/17 #34120: Rollback 31905.
-  bsb 6/21/16 31905 Frank  ran into a problem that was an orphaned  users and found running this with the name changed to be correct
-  USE CPADMIN ALTER USER TIPQA79 WITH LOGIN=TIPQA79
-  bsb 6/21/16 31905 added use %tcp which is the CPADMIN access script 
-  bsb 04/06/16 31905 grant CPADMIN and CPLINK privs 
-  qrs 7/30/2013 #26191:Updated to upper case for possible CP7 implementation issues
-  mob 6/3/2013 #22909: Added grants for routings, operation, and workcenter.
-  lgh - 2/1/2013 - 25450: changed apps/apps to DELTEK/DELTEK
-  mob 1/25/2010: Added grant on PC_SUPERVISOR.
-  lgh / mob 11/6/2009: Grant necessary privs to TIPQA user account on the Deltek MRP system.
-  rjw 11/30/09: Rename to DeltekUser.sql from OracleUser.sql
-  bsb 8/09/13 26305 grant select to DELTEK.ITEM_UM_CONV for the TIPQA_RECEIVER_V view
-  bsb 10/10/13 24800 Grant select for MO_RQMT Deltek pick list
-  bsb 1023/13 24800  GRANT SELECT ON MO_RQMT_ROUTING, INVT_TRN  Deltek pick list
-  mob 9/16/14: Added missing grant for ITEM_VEND
-  mob 12/03/14 #29065: Split-off V7.0;V7.1 from V6.1 because they have table MO_RQMT_ROUTING and V6.1 doesn't.
-
+	Grant necessary privs to TIPQA user account on the Deltek MRP system.
 */
 
 SPOOL DeltekUser.log

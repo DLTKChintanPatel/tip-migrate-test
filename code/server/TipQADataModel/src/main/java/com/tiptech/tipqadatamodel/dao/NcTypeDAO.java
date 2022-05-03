@@ -1,4 +1,4 @@
-// LINT_TAG 2E461F7ADCDBE625D5CB7E17594AD2CCE16C9CB9ABF7AB6FF500286C8D6E334C
+// LINT_TAG FBEA30BC2B4BF408FB6BF3AFA0DB658C1E4E50B70072B6C22EC2CB024C76E4C9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -195,12 +195,12 @@ public class NcTypeDAO extends BaseDAO {
         return  getNcTypeList(businessUnitList, null);
     }
 
-    public List<NcTypeExtDTO> getNcTypeList(List<String> businessUnitList, List<String> viewAllowedNcTypes) {
+    public List<NcTypeExtDTO> getNcTypeList(List<String> businessUnitList, List<String> allowedNcTypes) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NcType.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
-        if(!isNull(viewAllowedNcTypes)) {
-            cr.add(Restrictions.in("typeCode", viewAllowedNcTypes));
+        if(!isNull(allowedNcTypes) && !allowedNcTypes.isEmpty()) {
+            cr.add(Restrictions.in("typeCode", allowedNcTypes));
         }
         cr.addOrder(Order.asc("typeOrder").nulls(org.hibernate.NullPrecedence.LAST));
         cr.addOrder(Order.asc("typeCode"));

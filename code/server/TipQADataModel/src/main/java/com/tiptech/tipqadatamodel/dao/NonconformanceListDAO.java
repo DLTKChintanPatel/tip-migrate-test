@@ -1,4 +1,4 @@
-// LINT_TAG 678ADCF31FDE737B70CE266030C205AF4CCFFABB54B6E655740E2F170E780CE5
+// LINT_TAG 6A6F6F144523BF2454A72AD9D62215BFD20C4702735BFD45BD435404B3698D30
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -513,7 +513,8 @@ public class NonconformanceListDAO extends BaseDAO {
     }
     
 
-    public List<NcSQMListDTO> getListNc(Map<String, Set<String>> supplierSiteCodeMap, String customer, String businessUnit, List<String> businessUnitList, List<String> ncTypes, QueryOptionsDTO qOptions, int limit) {
+    public List<NcSQMListDTO> getListNc(Map<String, Set<String>> supplierSiteCodeMap, String customer, String businessUnit, List<String> businessUnitList, List<String> ncTypes, QueryOptionsDTO qOptions, int limit, 
+                                        List<String> buListWithParent) {
 
         logger.debug("getListNc dao start: " + Long.toString(System.currentTimeMillis()));
 
@@ -592,7 +593,8 @@ public class NonconformanceListDAO extends BaseDAO {
             sql.append("NONCONFORM.PRODUCT_SUBGROUP, \n");
             sql.append("NONCONFORM.OWNER, \n");
             sql.append("NONCONFORM.NC_QTY_INSP, \n");
-            sql.append("NC_TYPE_HIST.SR_CAUSE_CODE_USED_FROM_TAB \n");
+            sql.append("NC_TYPE_HIST.SR_CAUSE_CODE_USED_FROM_TAB, \n");
+            sql.append("G_PROJECT.PROJECT_DESC \n");
             // handle selection additions here
             for ( SelectDTO s : selects ) {
                 sql.append(", \n");
@@ -615,7 +617,11 @@ public class NonconformanceListDAO extends BaseDAO {
             sql.append("LEFT JOIN G_CUSTOMER ON (NONCONFORM.CUSTOMER_NUMBER = G_CUSTOMER.CUSTOMER_NUMBER) \n");
             sql.append("        AND (G_CUSTOMER.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT) \n");
             sql.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = NONCONFORM.NC_PN AND G_ITEM_MASTER.BUSINESS_UNIT IN (:buList) \n" );
-            sql.append("LEFT JOIN NC_TYPE_HIST ON NC_TYPE_HIST.TYPE_CODE = NONCONFORM.NC_TYPE \n");
+            sql.append("LEFT JOIN NC_TYPE_HIST ON \n");
+            sql.append("        NC_TYPE_HIST.TYPE_CODE = NONCONFORM.NC_TYPE \n");
+            sql.append("        AND NC_TYPE_HIST.BUSINESS_UNIT IN (:buList) \n");
+            sql.append("        AND NC_TYPE_HIST.TYPE_REV = NONCONFORM.NC_TYPE_REV \n");
+            sql.append("LEFT JOIN G_PROJECT G_PROJECT ON NONCONFORM.NC_PROJECT = G_PROJECT.PROJECT AND G_PROJECT.BUSINESS_UNIT IN ( :buListWithParent ) \n");
             sql.append("        AND NC_TYPE_HIST.TYPE_REV = NONCONFORM.NC_TYPE_REV \n");
             sql.append("        AND NC_TYPE_HIST.BUSINESS_UNIT in ( :buList ) \n");
             sql.append("WHERE NONCONFORM.BUSINESS_UNIT =  :businessUnit  \n");
@@ -648,6 +654,7 @@ public class NonconformanceListDAO extends BaseDAO {
             query.setParameterList("ncTypes", ncTypes);
             query.setParameter("businessUnit", businessUnit);
             query.setParameterList("buList", businessUnitList);
+            query.setParameterList("buListWithParent", buListWithParent);
             Map<String, List> vars = qOptions.getLists();
             for (String key : vars.keySet()) {
                 query.setParameterList(key, vars.get(key));
@@ -755,10 +762,11 @@ public class NonconformanceListDAO extends BaseDAO {
                 ncRecord.setOwner((String) item[79]);
                 ncRecord.setNcQtyInsp((BigDecimal) item[80]);
                 ncRecord.setSrCauseCodeUsedFromTab((String) item[81]);
+                ncRecord.setNcProjectDesc((String) item[82]);
                 // additional fields?
                 List<CustomDataDTO> addFields = new ArrayList<>();
                 if ( selects.size() > 0 ) {
-                    int i = 81;
+                    int i = 82;
                     for ( SelectDTO s : selects ) {
                         i++;
                         CustomDataDTO data = new CustomDataDTO();

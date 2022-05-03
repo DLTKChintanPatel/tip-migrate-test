@@ -1,4 +1,4 @@
-// LINT_TAG D6A6E07AF71B1C19AF35F60806FAD248F9497F6F5FA278B54807F373761A3F8
+// LINT_TAG 437AB3127578AA1D646C9A1427FA2F54EFCF765DECAA6D2AB7450841B45CFD83
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -89,10 +89,13 @@ public class OperationDAO extends BaseDAO {
         return gOp;
     }
 
-    public GOperation getOperationByHist(Long GOperationHistPk) {
-        Session session = sessionFactory.getCurrentSession();
+    public GOperation getOperationByHist(Long gOperationHistPk) {
+        return getOperationByHist(gOperationHistPk, sessionFactory.getCurrentSession());
+    }
+
+    public GOperation getOperationByHist(Long gOperationHistPk, Session session) {
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "GOperationHistPk", GOperationHistPk));
+        conditions.add(new QueryCondition(ConditionType.EQ, "GOperationHistPk", gOperationHistPk));
         GOperationHist gOpHist = querySingle(session, GOperationHist.class, conditions);
         if (!isNull(gOpHist)) {
             conditions = new ArrayList<>();
@@ -136,9 +139,14 @@ public class OperationDAO extends BaseDAO {
     public GOperation getOperationByRev(String operationCode, List<String> businessUnits, long revision) {
         return getOperationByRev(operationCode, businessUnits, null, null, revision);
     }
+
+    public GOperation getOperationByRev(String operationCode, List<String> businessUnits, Long planNumber, Long planRevision,
+                                        long revision) {
+        return getOperationByRev(operationCode, businessUnits, planNumber,planRevision, revision, sessionFactory.getCurrentSession());
+    }
     
-    public GOperation getOperationByRev(String operationCode, List<String> businessUnits, Long planNumber, Long planRevision, long revision) {
-        Session session = sessionFactory.getCurrentSession();
+    public GOperation getOperationByRev(String operationCode, List<String> businessUnits, Long planNumber, Long planRevision,
+                                        long revision, Session session) {
 
         GOperation operationObj = new GOperation();
         GOperation operationObjCurrent = getOperation(operationCode, planNumber, planRevision, businessUnits);
@@ -1158,13 +1166,13 @@ public class OperationDAO extends BaseDAO {
     
     public GOperation cloneOperationCodeForPlan(GOperation gOp, List<String> businessUnitList, 
             Long planNumber, Long planRevision, String whoModified,
-            boolean cloneRelations, List<Object> saveObjectList, List<GUiCustomRecords> captureList) throws SQLException {
+            boolean cloneRelations, List<Object> saveObjectList, List<GUiCustomRecords> captureList, String currentBu) throws SQLException {
         GRouteOperationSteps operationStepMock = new GRouteOperationSteps();
         operationStepMock.setOperationCode(gOp.getOperationCode());
         operationStepMock.setPlanNumber(gOp.getPlanNumber());
         operationStepMock.setPlanRevision(gOp.getPlanRevision());
         operationStepMock.setGOperationHistPk(gOp.getGOperationHistPk());
-        return cloneOperationCodeForPlan(operationStepMock, businessUnitList, planNumber, planRevision, whoModified, cloneRelations, saveObjectList, captureList);
+        return cloneOperationCodeForPlan(operationStepMock, businessUnitList, planNumber, planRevision, whoModified, cloneRelations, saveObjectList, captureList, currentBu);
     }
     
     public GOperationToSnDefect getOperationToDefect(String operationCode, Long planNumber, Long planRevision, 
@@ -1208,8 +1216,8 @@ public class OperationDAO extends BaseDAO {
      */
     public GOperation cloneOperationCodeForPlan(GRouteOperationSteps opStep, List<String> businessUnitList,
             Long planNumber, Long planRevision, String whoModified,
-            boolean cloneRelations, List<Object> saveObjectList, List<GUiCustomRecords> captureList) throws SQLException {
-        return cloneOperationCodeForPlan(opStep, businessUnitList, planNumber, planRevision, whoModified, cloneRelations, saveObjectList, captureList, false);
+            boolean cloneRelations, List<Object> saveObjectList, List<GUiCustomRecords> captureList, String currentBu) throws SQLException {
+        return cloneOperationCodeForPlan(opStep, businessUnitList, planNumber, planRevision, whoModified, cloneRelations, saveObjectList, captureList, false, currentBu);
     }
     
     /**
@@ -1235,7 +1243,7 @@ public class OperationDAO extends BaseDAO {
      */
     public GOperation cloneOperationCodeForPlan(GRouteOperationSteps opStep, List<String> businessUnitList,
             Long planNumber, Long planRevision, String whoModified,
-            boolean cloneRelations, List<Object> saveObjectList, List<GUiCustomRecords> captureList, boolean cloneCommon) throws SQLException {
+            boolean cloneRelations, List<Object> saveObjectList, List<GUiCustomRecords> captureList, boolean cloneCommon, String currentBu) throws SQLException {
         // If cloneOperation is true then it will clone the operation even if the operaiton is common and will set the common operation value to false for the new operation
         if("N/A".equals(opStep.getOperationCode())) {
             return null;
@@ -1285,6 +1293,7 @@ public class OperationDAO extends BaseDAO {
             newOperation.setPlanRevision(planRevision);
             newOperation.setPlanApprovalStatus("NEW");
             newOperation.setWhoModified(whoModified);
+            newOperation.setBusinessUnit(currentBu);
             newOperation.setDateModified(dateUtils.getCurrentUTCDate());
             newOperation.setGOperationPk(0);
             newOperation.setGOperationHistPk(null); // we do not know the histPk, as we are creating
@@ -1304,6 +1313,7 @@ public class OperationDAO extends BaseDAO {
                         newSkill.setOperationCode(newOperation.getOperationCode());
                         newSkill.setPlanNumber(planNumber);
                         newSkill.setPlanRevision(planRevision);
+                        newSkill.setBusinessUnit(currentBu);
                         newSkill.setGOperationToSkillPk(0);
                         saveObjectList.add(newSkill);
                     }
@@ -1320,6 +1330,7 @@ public class OperationDAO extends BaseDAO {
                         newDefect.setPlanNumber(planNumber);
                         newDefect.setPlanRevision(planRevision);
                         newDefect.setGOperationToSnDefectPk(0);
+                        newDefect.setBusinessUnit(currentBu);
                         saveObjectList.add(newDefect);
                     }
                 });
@@ -1544,10 +1555,17 @@ public class OperationDAO extends BaseDAO {
         return gOp;
     }
 
-    public GOperation getOperationCodeForStep(String operationCode, List<String> businessUnitList, Long planNumber, Long planRevision, long opcodeRevision) {
-        GOperation operation = getOperationByRev(operationCode, businessUnitList, planNumber, planRevision, opcodeRevision);
+    public GOperation getOperationCodeForStep(String operationCode, List<String> businessUnitList, Long planNumber,
+                                              Long planRevision, long opcodeRevision) {
+        return getOperationCodeForStep(operationCode, businessUnitList,
+                planNumber, planRevision, opcodeRevision, sessionFactory.getCurrentSession());
+    }
+
+    public GOperation getOperationCodeForStep(String operationCode, List<String> businessUnitList, Long planNumber,
+                                              Long planRevision, long opcodeRevision, Session session) {
+        GOperation operation = getOperationByRev(operationCode, businessUnitList, planNumber, planRevision, opcodeRevision, session);
         if (isNull(operation) || operation.getGOperationPk() == 0) {
-            operation = getOperationByRev(operationCode, businessUnitList, 0L, 0L, opcodeRevision);
+            operation = getOperationByRev(operationCode, businessUnitList, 0L, 0L, opcodeRevision, session);
         }
         return operation;
     }

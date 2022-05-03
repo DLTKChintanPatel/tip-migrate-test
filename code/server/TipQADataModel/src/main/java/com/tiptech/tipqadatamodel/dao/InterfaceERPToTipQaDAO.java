@@ -50,10 +50,10 @@ public class InterfaceERPToTipQaDAO extends BaseDAO{
         sql.append("SELECT * ");
 
         if (interfaceProfile.getInterfaceDbType().equals(EnumTypes.INTERFACE_DB_TYPE.ORACLE.getValue())) {
-            sql.append(" FROM user_views ");
+            sql.append(" FROM all_views ");
             sql.append(" WHERE view_name = :viewName ");
         } else if (interfaceProfile.getInterfaceDbType().equals(EnumTypes.INTERFACE_DB_TYPE.MSSQL.getValue())) {
-            sql.append(" FROM sys.views ");
+            sql.append(" FROM sys.all_views  ");
             sql.append(" WHERE object_id=OBJECT_ID(:viewName) ");
         }
 

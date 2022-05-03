@@ -1,4 +1,4 @@
-// LINT_TAG 158E4991F9C34A481115B67D573A5CE9211D33572A19A4D7B721ADAC583B5D34
+// LINT_TAG 93F0DC36B573CAABBA0B1E3EF80E67734FDEFEBF8EEA4A8AE3B387032B923526
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,7 @@ import com.tiptech.tipqadatamodel.domain.SrPCodeStatus;
 import com.tiptech.tipqadatamodel.domain.SrQICCodes;
 import com.tiptech.tipqadatamodel.domain.SrValidStatus;
 import com.tiptech.tipqadatamodel.domain.SrVendorType;
+import com.tiptech.tipqadatamodel.util.CodeMaintenanceUtilDAO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.CapabilityCodesListResponseDTO;
 import com.tiptech.tipqaservices.dto.CodeCreateRequestDTO;
@@ -35,7 +36,6 @@ import com.tiptech.tipqaservices.dto.SupplierStatusCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierTypeListingResponseDTO;
 import com.tiptech.tipqaservices.dto.SurveyApprovalListingResponseDTO;
 import com.tiptech.tipqaservices.util.CodeMaintenanceUtilService;
-import com.tiptech.tipqadatamodel.util.CodeMaintenanceUtilDAO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -43,9 +43,7 @@ import org.springframework.stereotype.Service;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 
@@ -566,13 +564,11 @@ public class ConfigurationService {
 
     public CodeUpdateResponseDTO createSupplierStatusCode(SupplierStatusCreateRequestDTO request) throws Exception {
         CodeUpdateResponseDTO response = new CodeUpdateResponseDTO();
-
-        Map<String, String> propertyMap  = new HashMap<String, String>();
-        propertyMap.put("supplierStatus", request.getSupplierStatus());
-        propertyMap.put("statusCode", request.getStatusCode());
-        String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFoundWithMultipleProperty(
+        
+        String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
                 SrValidStatus.class,
-                propertyMap,
+                "supplierStatus",
+                request.getSupplierStatus(),
                 request.getBusinessUnit(),
                 true,
                 false

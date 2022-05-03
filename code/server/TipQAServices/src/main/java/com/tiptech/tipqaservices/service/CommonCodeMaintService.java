@@ -1,4 +1,4 @@
-// LINT_TAG F8C540D7F810A1E806B18E4B59FC0F96920E22D2F72FDCA500FBD7713EF094E1
+// LINT_TAG B002CC6E32E1544DF9F414EDCB032FFC23AC79EF5736551FCA41E5E0C5BA27EE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -335,6 +335,7 @@ import com.tiptech.tipqadatamodel.dto.CriteriaStatusListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaStatusListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaStatusUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaStatusUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DefectCodeFindFormRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DefectCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DefectLocationListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DefectLocationListResponseDTO;
@@ -5013,7 +5014,14 @@ public class CommonCodeMaintService {
 
     public GtToolFamilyResponseListDTO getGtToolFamily(GtToolFamilyRequestDTO req) {
         GtToolFamilyResponseListDTO response = new GtToolFamilyResponseListDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<String> businessUnits;
+
+        if("F".equals(userInfo.getConsolidatedSecurityGroup().getAllowQueryLbuCodeMaint())) {
+            businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        } else{
+            businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+        }
+
         List<GtToolFamily> gtToolFamily = gtToolFamilyDAO.getGtToolFamily(businessUnits, req);
         List<GtToolFamilyResponseDTO> gtToolFamilytList = new ArrayList<GtToolFamilyResponseDTO>();
         for(GtToolFamily gtToolFam : gtToolFamily) {
@@ -5225,7 +5233,14 @@ public class CommonCodeMaintService {
 
     public GtTypeResponseDTO getGtType(GtTypeRequestDTO req) {
         GtTypeResponseDTO response = new GtTypeResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<String> businessUnits;
+
+        if("F".equals(userInfo.getConsolidatedSecurityGroup().getAllowQueryLbuCodeMaint())) {
+            businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        } else{
+            businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+        }
+
         if(req.isCurrentBUOnly()) {
             businessUnits = Arrays.asList(req.getBusinessUnit());
         }
@@ -6702,44 +6717,44 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GtStdUsed> gtStdUsed = gtStdUsedDAO.getGtStdUsed(businessUnits, req.getToolNum());
         List<GtStdUsedResponeDTO> gtStdUsedList = new ArrayList<GtStdUsedResponeDTO>();
-        GtMaster gtMaster = null;
-        gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), req.getToolNum());
+        GtMaster stdGtMaster = null;
         for(GtStdUsed gtstdused : gtStdUsed) {
             GtStdUsedResponeDTO response = new GtStdUsedResponeDTO();
+            stdGtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), gtstdused.getStdToolNum());
             response.setToolNum(gtstdused.getToolNum());
             response.setStdToolNum(gtstdused.getStdToolNum());
             response.setAppliesToCalibration(gtstdused.getAppliesToCalibration());
             response.setAppliesToPm(gtstdused.getAppliesToPm());
             response.setBusinessUnit(gtstdused.getBusinessUnit());
-            response.setToolNumDesc(gtMaster.getToolNumDesc());
-            response.setGtype(gtMaster.getGtype());
-            response.setStockRoom(gtMaster.getStockRoom());
-            response.setLocation(gtMaster.getLocation());
-            response.setCalDueDate(gtMaster.getCalDueDate());
-            response.setGtStatusCode(gtMaster.getGtStatusCode());
-            response.setManufacturerSn(gtMaster.getManufacturerSn());
-            response.setPartNumber(gtMaster.getPartNumber());
-            response.setLocationCode(gtMaster.getLocationCode());
-            response.setCustodian(gtMaster.getCustodian());
-            response.setOwningOrganization(gtMaster.getOwningOrganization());
-            response.setOwningDepartment(gtMaster.getOwningDepartment());
-            response.setOwningContract(gtMaster.getOwningContract());
-            response.setLocationCmnts(gtMaster.getLocationCmnts());
-            response.setModelNum(gtMaster.getModelNum());
-            response.setRangeNum(gtMaster.getRangeNum());
-            response.setCategory(gtMaster.getCategory());
-            response.setCalUses(gtMaster.getCalUses());
-            response.setCalIntOrExt(gtMaster.getCalIntOrExt());
-            response.setRecalcCalStatusDate(gtMaster.getRecalcCalStatusDate());
-            response.setLastCalBy(gtMaster.getLastCalBy());
-            response.setFixedAssetNumber(gtMaster.getFixedAssetNumber());
-            response.setCalStatus(gtMaster.getCalStatus());
-            response.setUseAsTstStation(gtMaster.getUseAsTstStation());
-            response.setToolFamily(gtMaster.getToolFamily());
-            response.setSkillLevel(gtMaster.getSkillLevel());
-            response.setStatusCodeDate(gtMaster.getStatusCodeDate());
-            response.setLastCalBy(gtMaster.getLastCalBy());
-            response.setPartRevision(gtMaster.getPartRevision());
+            response.setToolNumDesc(stdGtMaster.getToolNumDesc());
+            response.setGtype(stdGtMaster.getGtype());
+            response.setStockRoom(stdGtMaster.getStockRoom());
+            response.setLocation(stdGtMaster.getLocation());
+            response.setCalDueDate(stdGtMaster.getCalDueDate());
+            response.setGtStatusCode(stdGtMaster.getGtStatusCode());
+            response.setManufacturerSn(stdGtMaster.getManufacturerSn());
+            response.setPartNumber(stdGtMaster.getPartNumber());
+            response.setLocationCode(stdGtMaster.getLocationCode());
+            response.setCustodian(stdGtMaster.getCustodian());
+            response.setOwningOrganization(stdGtMaster.getOwningOrganization());
+            response.setOwningDepartment(stdGtMaster.getOwningDepartment());
+            response.setOwningContract(stdGtMaster.getOwningContract());
+            response.setLocationCmnts(stdGtMaster.getLocationCmnts());
+            response.setModelNum(stdGtMaster.getModelNum());
+            response.setRangeNum(stdGtMaster.getRangeNum());
+            response.setCategory(stdGtMaster.getCategory());
+            response.setCalUses(stdGtMaster.getCalUses());
+            response.setCalIntOrExt(stdGtMaster.getCalIntOrExt());
+            response.setRecalcCalStatusDate(stdGtMaster.getRecalcCalStatusDate());
+            response.setLastCalBy(stdGtMaster.getLastCalBy());
+            response.setFixedAssetNumber(stdGtMaster.getFixedAssetNumber());
+            response.setCalStatus(stdGtMaster.getCalStatus());
+            response.setUseAsTstStation(stdGtMaster.getUseAsTstStation());
+            response.setToolFamily(stdGtMaster.getToolFamily());
+            response.setSkillLevel(stdGtMaster.getSkillLevel());
+            response.setStatusCodeDate(stdGtMaster.getStatusCodeDate());
+            response.setLastCalBy(stdGtMaster.getLastCalBy());
+            response.setPartRevision(stdGtMaster.getPartRevision());
             gtStdUsedList.add(response);
 
         }
@@ -8260,8 +8275,7 @@ public class CommonCodeMaintService {
     public GPlanApprTypeApprGrpListResponseDTO getGPlanApprovalGroupList(GPlanApprTypeApprGrpListRequestDTO request){
         GPlanApprTypeApprGrpListResponseDTO response = new GPlanApprTypeApprGrpListResponseDTO();
        // List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        List<String> businessUnitList = new ArrayList<>();
-        businessUnitList.add(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         response.setGPlanApprTypeApprGrpList(approvalGroupDAO.getGPlanApprTypeApprGrpListByPlanningApprType(request.getPlanningApprovalType(), businessUnitList));
         return response;
     }
@@ -8313,7 +8327,7 @@ public class CommonCodeMaintService {
                 GPlanningApprovalType gPlanningApprovalType =
                         planningApprovalTypeDAO.getGPlanningApprovalType(
                                 item.getPlanningApprovalType(),
-                                request.getBusinessUnit());
+                                businessUnitList);
 
                  gPlanningApprovalType.setWhoModified(loginId);
                  gPlanningApprovalType.setDateModified(currentDate);
@@ -8990,6 +9004,15 @@ public class CommonCodeMaintService {
     public GetEventSegmentRelPartsResponseDTO getEventSegmentRelParts(GetEventSegmentRelPartsRequestDTO req) {
         GetEventSegmentRelPartsResponseDTO response = new GetEventSegmentRelPartsResponseDTO();
         response.setItemMasterList(snEventDAO.getEventSegmentRelParts(req.getBusinessUnit(), req.getElementId()));
+        return response;
+    }
+
+    public DefectCodeUpdateResponseDTO getInactiveDefectCode(DefectCodeFindFormRequestDTO request) {
+        DefectCodeUpdateResponseDTO response = new DefectCodeUpdateResponseDTO();
+        //Same business units is used as
+        List <String> businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+        List <GDefectCodes> defectCodes = defectCodesDAO.getDefectCodesList(request, businessUnits);
+        response.setDefectRecord(!isNull(defectCodes) && !defectCodes.isEmpty() ? defectCodes.get(0) : null);
         return response;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 8F311A86A362A3A77A10091A338D416124E1F3C1ABEF064FBCEAEC61D594E117
+// LINT_TAG B4C5294CF37647890966095AA87DE16D129E9A6F7E6154F54882B7F96971FAFE
 package com.tiptech.tipqadatamodel.dto;
 
 public class SrLetterDistributionListRequestDTO {
@@ -13,6 +13,7 @@ public class SrLetterDistributionListRequestDTO {
     private String srCategory;
     private String automateDistribution;
     private boolean allowMaxRecordsLimit;
+    private Boolean queryLbu = false;
 
     public String getDistributionName() {
         return distributionName;
@@ -100,5 +101,13 @@ public class SrLetterDistributionListRequestDTO {
 
     public void setAllowMaxRecordsLimit(boolean allowMaxRecordsLimit) {
         this.allowMaxRecordsLimit = allowMaxRecordsLimit;
+    }
+
+    public Boolean getQueryLbu() {
+        return queryLbu;
+    }
+
+    public void setQueryLbu(Boolean queryLbu) {
+        this.queryLbu = queryLbu;
     }
 }

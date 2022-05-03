@@ -1,4 +1,4 @@
-// LINT_TAG FE5D50559DFD3096406D4982FDC39C4FB9FB06164F95FE79E8D09E9871511BEB
+// LINT_TAG 16F7B4838EC8B35B0DAA95086A6318C65B4DBA6ED68AE1D54166A7233A2B13E4
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -55,6 +55,39 @@ public class GCharMngmntBubbles extends DomainBase {
     @Basic(fetch = FetchType.EAGER)
     @Column(name = "CRIT_RECORD_LIST", columnDefinition = "CLOB", nullable = true)
     private Clob critRecordListClob;
+    private long mappedFieldRelPk;
+    private String bubbleAdditionalProperties;
+    @JsonIgnore
+    @Lob
+    @Basic(fetch = FetchType.EAGER)
+    @Column(name = "BUBBLE_ADDITIONAL_PROPERTIES", columnDefinition = "CLOB", nullable = true)
+    private Clob bubbleAdditionalPropertiesClob;
+
+    public String getBubbleAdditionalProperties() {
+        return bubbleAdditionalProperties;
+    }
+
+    public void setBubbleAdditionalProperties(String bubbleAdditionalProperties) throws Exception {
+        this.bubbleAdditionalProperties = bubbleAdditionalProperties;
+        this.bubbleAdditionalPropertiesClob = StringHelper.stringToClob(bubbleAdditionalProperties);
+    }
+
+    public Clob getBubbleAdditionalPropertiesClob() {
+        return bubbleAdditionalPropertiesClob;
+    }
+
+    public void setBubbleAdditionalPropertiesClob(Clob bubbleAdditionalPropertiesClob) throws Exception {
+        this.bubbleAdditionalPropertiesClob = bubbleAdditionalPropertiesClob;
+        this.bubbleAdditionalProperties = StringHelper.clobToString(bubbleAdditionalPropertiesClob);
+    }
+
+    public long getMappedFieldRelPk() {
+        return mappedFieldRelPk;
+    }
+
+    public void setMappedFieldRelPk(long mappedFieldRelPk) {
+        this.mappedFieldRelPk = mappedFieldRelPk;
+    }
 
     public long getgCharMngmntBubblesPk() {
         return gCharMngmntBubblesPk;

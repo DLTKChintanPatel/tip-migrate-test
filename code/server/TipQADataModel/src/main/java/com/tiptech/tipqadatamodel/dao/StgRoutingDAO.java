@@ -1,4 +1,4 @@
-// LINT_TAG 36678851138E9707299BE35CE9D994456AA8687C1536C2455EED1B44F8CCBCC5
+// LINT_TAG D261C85BCF186A4DC3FAC0729FA2326807F26AE60CB205A18C934A144C9833
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -156,7 +156,7 @@ public class StgRoutingDAO extends BaseDAO{
     
     public List<GRouteOperationSteps> getRouteOperationStepsList (String routeCode, long routeNumber,
             Long stepOrder, long stepOrderSub, long hostItemId,  Long routingSequenceId, String businessUnit,
-            String mrpRouteRev, String alternate ) {
+            String mrpRouteRev, String alternate, Long routeRev ) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GRouteOperationSteps.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
@@ -177,6 +177,9 @@ public class StgRoutingDAO extends BaseDAO{
             cr.add(Restrictions.eq("alternate", alternate));
         } else {
             cr.add(Restrictions.isNull("alternate"));
+        }
+        if(routeRev != null) {
+            cr.add(Restrictions.eq("routeRev", routeRev));
         }
 //        cr.add(Restrictions.eq("routeRev", routeRev)); 
         List<GRouteOperationSteps> RouteStepList = cr.list();

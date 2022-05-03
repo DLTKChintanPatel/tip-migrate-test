@@ -1,4 +1,4 @@
-// LINT_TAG 9F224C691214BA2B1FB94B226E3EE9A92E4C968995247EDAF09EC5E9D17EE504
+// LINT_TAG F0BB460906EBD0C4EA5E9B5608D7D4FC21C99F624465EBB40E0F621773812301
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -62,6 +62,7 @@ import com.tiptech.tipqadatamodel.domain.TCMInventoryStatus;
 import com.tiptech.tipqadatamodel.domain.TcmInventory;
 import com.tiptech.tipqadatamodel.domain.TcmInventoryRequalification;
 import com.tiptech.tipqadatamodel.domain.TcmPwadmin;
+import com.tiptech.tipqadatamodel.domain.UserTimeZoneInfo;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -139,6 +140,8 @@ import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.lang3.StringUtils;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -176,6 +179,8 @@ import static java.util.Objects.isNull;
  */
 @Service(value = "TCMInventoryMasterService")
 public class TCMInventoryMasterService {
+
+    final static Logger logger = LogManager.getLogger(TCMInventoryMasterService.class);
     @Autowired
     private TcmInventoryDAO tcmInventoryDAO;
     
@@ -1417,7 +1422,7 @@ public class TCMInventoryMasterService {
             maxplus = max + 1;
         }
 
-        List<ViewAllocationDTO> viewAllocationList = tcmInventoryDAO.getViewAllocationQueryList(qOptions, request.getrStatus(), userInfo.getBusinessUnit(), businessUnitList, maxplus);
+        List<ViewAllocationDTO> viewAllocationList = tcmInventoryDAO.getViewAllocationQueryList(qOptions, request.getrStatus(), userInfo.getBusinessUnit(), businessUnitList, maxplus, userInfo.getTimeZoneInfo().getTimeZone());
         if (viewAllocationList != null && max > 0 && viewAllocationList.size() > max) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
@@ -1649,23 +1654,28 @@ public class TCMInventoryMasterService {
         }
         label.setPartNumber(request.getPartNumber());
         label.setInventoryItemNumber(request.getInventoryItemNumber());
+        logger.debug("Mat Expiration Date: "+ request.getMaterialExpirationDate());
         Date materialExpirationDate = null;
+        Date inventoryDate = null;
         try {
-            materialExpirationDate = StringHelper.isNullorEmpty(request.getMaterialExpirationDate()) == true ? null : new SimpleDateFormat("MM/DD/YYYY HH:mm:ss").parse(request.getMaterialExpirationDate());
+            materialExpirationDate = StringHelper.isNullorEmpty(request.getMaterialExpirationDate()) == true ? null : new SimpleDateFormat("MM/dd/yyyy").parse(request.getMaterialExpirationDate());
+            inventoryDate = StringHelper.isNullorEmpty(request.getDateOfInventory()) == true ? null : new SimpleDateFormat("MM/dd/yyyy HH:mm").parse(request.getDateOfInventory());
         } catch (ParseException e) {
             e.printStackTrace();
         }
-        DateFormat df = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss");
+        DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
         String expirationDate = materialExpirationDate == null ? "" : df.format(materialExpirationDate);
         label.setExpirationDate(expirationDate);
-        df = new SimpleDateFormat("MM/dd/yyyy");
-        String dateOfInventory = materialExpirationDate == null ? "" : df.format(materialExpirationDate);
+
+        df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
+        logger.debug("Inv Date: "+ request.getDateOfInventory());
+        String dateOfInventory = ((inventoryDate == null) ? "" : df.format(inventoryDate));
         label.setDateOfInventory(dateOfInventory);
         label.setContainer(request.getContainer());
         label.setDescription(request.getDescription());
         Date printDate = dateUtils.getCurrentUTCDate();
         label.setDate(df.format(printDate));
-        label.setRemainingRoomMinutes(request.getRemainingRoomMinutes());
+        label.setRemainingRoomMinutes(request.getRemainingRoomMinutes() != null ? request.getRemainingRoomMinutes() : "");
         String qrCodeString = "";
         qrCodeString += "PN:" + label.getPartNumber() + "; ";
         qrCodeString += "RR:" + label.getLotCode() + "; ";
@@ -1899,9 +1909,9 @@ public class TCMInventoryMasterService {
             label.setExpirationDate("-");
         }
 
-        df = new SimpleDateFormat("MM/dd/yyyy");
+        df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
         if (materialLabelInfo.getInAt() != null) {
-            String dateOfInventory = df.format(materialLabelInfo.getInAt());
+            String dateOfInventory = df.format(getTimeZoneConvertedDate(materialLabelInfo.getInAt()));
             label.setDateOfInventory(dateOfInventory);
         }
         else {
@@ -2007,9 +2017,9 @@ public class TCMInventoryMasterService {
                 label.setExpirationDate("-");
             }
 
-            df = new SimpleDateFormat("MM/dd/yyyy");
+            df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
             if (materialLabelInfo.getInAt() != null) {
-                String dateOfInventory = df.format(materialLabelInfo.getInAt());
+                String dateOfInventory = df.format(getTimeZoneConvertedDate(materialLabelInfo.getInAt()));
                 label.setDateOfInventory(dateOfInventory);
             }
             else {
@@ -2142,5 +2152,16 @@ public class TCMInventoryMasterService {
             }
         }
         return response;
+    }
+
+    private Date getTimeZoneConvertedDate(Date utcDate) {
+        Date timeZoneConvertedDate = utcDate;
+        if (!isNull(userInfo)) {
+            UserTimeZoneInfo timeZoneInfo = userInfo.getTimeZoneInfo();
+            if (timeZoneInfo != null && timeZoneInfo.getTimeZone() != null) {
+                timeZoneConvertedDate = dateUtils.convertTimeZone(timeZoneConvertedDate, "UTC", timeZoneInfo.getTimeZone());
+            }
+        }
+        return timeZoneConvertedDate;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 6427807E2AD25833686DBECFF5AD58B23E5FC61958FF2D7E2FF0C833E152733C
+// LINT_TAG D2FC25DE93A75185273E32993EDFF34E7C2E8C14C65F66C9A48A8719AD69B80B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -114,9 +114,13 @@ public class DmProcessReportService {
     }
 
     public List<DmProcessReport> getDmProcessReportList(DmProcessReportRequestDTO req) {
-        //public KeywordListResponseDTO getGKeyword(KeywordRequestDTO req) {
-        // KeywordListResponseDTO response = new KeywordListResponseDTO();
-        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<String> buList;
+
+        if("F".equals(userInfo.getConsolidatedSecurityGroup().getAllowQueryLbuCodeMaint())) {
+            buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        } else{
+            buList = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+        }
 
         List<DmProcessReport> result = dmProcessReportDAO.getDmProcessReportList(buList);
 

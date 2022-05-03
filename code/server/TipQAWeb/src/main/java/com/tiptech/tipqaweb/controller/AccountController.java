@@ -1,4 +1,4 @@
-// LINT_TAG CE0F21253055C307CCDFAEF35941A29D5F426BD2C0D7F59A3A187796034936CE
+// LINT_TAG 8F5BE327C48C7B8DB053BCC4A1D4B89E97A264A9E81C79146CD1000D43ADF063
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -45,6 +45,8 @@ import com.tiptech.tipqaservices.dto.SecurityGroupAllBusinessUnitsRequestDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupAuditTrailResponseDTO;
 import com.tiptech.tipqaservices.dto.SetDefaultLoginIdSupplierAccessRequestDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
+import com.tiptech.tipqaservices.dto.SupervisedLoginIdRequestDTO;
+import com.tiptech.tipqaservices.dto.SupervisedLoginIdResponseDTO;
 import com.tiptech.tipqaservices.service.AccessControlService;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
@@ -549,4 +551,19 @@ public class AccountController {
         return response;
     }
 
+    @RequestMapping(value = "/getSupervisedLoginIdList", method = RequestMethod.PUT)
+    public SupervisedLoginIdResponseDTO getSupervisedLoginIdList(@RequestBody SupervisedLoginIdRequestDTO request) {
+        SupervisedLoginIdResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = accessControlService.getSupervisedLoginIdList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SupervisedLoginIdResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
 }

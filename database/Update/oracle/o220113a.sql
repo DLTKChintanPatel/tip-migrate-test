@@ -13,6 +13,8 @@ DECLARE
   res NUMBER;
   object_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_exists, -955);
+  index_set_exist EXCEPTION;
+  PRAGMA EXCEPTION_INIT(index_set_exist, -1408);
 BEGIN
   filename := 'o220113a';
   res := update_begin_step(filename, '10.0.0.16');
@@ -59,6 +61,8 @@ BEGIN
 		EXCEPTION
 		  WHEN object_exists THEN
 			NULL;
+      WHEN index_set_exist THEN
+      NULL;
 		END;
 		
 		BEGIN
@@ -67,6 +71,8 @@ BEGIN
 		EXCEPTION
 		  WHEN object_exists THEN
 			NULL;
+      WHEN index_set_exist THEN
+      NULL;
 		END;
 
 

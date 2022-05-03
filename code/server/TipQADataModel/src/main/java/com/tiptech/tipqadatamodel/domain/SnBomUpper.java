@@ -1,4 +1,4 @@
-// LINT_TAG 23ADE6932EBD087FB5F05BFB0E42E2C7351C93D7203A43CAC40820EEADCB9142
+// LINT_TAG FCC70F2F8C4630938F0288AE0CD314D8C0B0AD53CD19534168679D861CCFD650
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -34,7 +34,7 @@ public class SnBomUpper  extends DomainBase {
      private String ulPartRev;
      private String workOrder;
      private BigDecimal ulRev;
-     private Long bomConfigId;
+     private String bomConfigId;
      private String lineReplaceableUnit;
      private String customerReportable;
      private String ulPartPlanner;
@@ -75,7 +75,7 @@ public class SnBomUpper  extends DomainBase {
         this.lineReplaceableUnit = lineReplaceableUnit;
         this.customerReportable = customerReportable;
     }
-    public SnBomUpper(long snBomUpperPk, long ulsn, String ulPartNumber, Date dateModified, String whoModified, String RStatus, Long bomRevision, String businessUnit, long attachmentGrp, Long ulBomMtsn, String ulPartRev, String workOrder, BigDecimal ulRev, Long bomConfigId, String lineReplaceableUnit, String customerReportable, String ulPartPlanner, String hostOrganization, String alternate, String hostMrpType, Date hostLastImportDate) {
+    public SnBomUpper(long snBomUpperPk, long ulsn, String ulPartNumber, Date dateModified, String whoModified, String RStatus, Long bomRevision, String businessUnit, long attachmentGrp, Long ulBomMtsn, String ulPartRev, String workOrder, BigDecimal ulRev, String bomConfigId, String lineReplaceableUnit, String customerReportable, String ulPartPlanner, String hostOrganization, String alternate, String hostMrpType, Date hostLastImportDate) {
        this.snBomUpperPk = snBomUpperPk;
        this.ulsn = ulsn;
        this.ulPartNumber = ulPartNumber;
@@ -190,11 +190,11 @@ public class SnBomUpper  extends DomainBase {
     public void setUlRev(BigDecimal ulRev) {
         this.ulRev = ulRev;
     }
-    public Long getBomConfigId() {
+    public String getBomConfigId() {
         return this.bomConfigId;
     }
-    
-    public void setBomConfigId(Long bomConfigId) {
+
+    public void setBomConfigId(String bomConfigId) {
         this.bomConfigId = bomConfigId;
     }
     public String getLineReplaceableUnit() {

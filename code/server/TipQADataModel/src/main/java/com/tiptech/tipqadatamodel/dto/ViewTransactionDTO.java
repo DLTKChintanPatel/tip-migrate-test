@@ -1,4 +1,4 @@
-// LINT_TAG F3E8802E1406594B35550DF5682415ABC9BC26281325CA30FA1D9B5C60BDB487
+// LINT_TAG BAE00A9307F2F697028B15730DAA760CF6FD69B70353F1F24ACE51740893D1FF
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -25,6 +25,8 @@ public class ViewTransactionDTO {
     private String poNumber;
     private Long poReleaseNum;
     private Long poLine;
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date dateOfInventory;
     private String receivedBy;
     @JsonSerialize(using=JsonDateSerializer.class)
@@ -38,8 +40,8 @@ public class ViewTransactionDTO {
     private String receiverDisposition;
     private String certificateNumber;
     private String preReleaseNumber;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date shelfLifeWipExpirationDate;
     private String revisedBy;
     @JsonSerialize(using=UTCDateSerializer.class)

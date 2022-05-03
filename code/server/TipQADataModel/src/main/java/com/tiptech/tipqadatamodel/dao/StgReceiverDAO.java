@@ -1,4 +1,4 @@
-// LINT_TAG C1FBAE5941ED6F1636E01A9D8B55A971425C1E781697D666C8A608D4B229888F
+// LINT_TAG 729BDE3386747E0D130F19683F18A72BF096A5C9EAD5C653D074319B65264962
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
@@ -322,4 +322,17 @@ public class StgReceiverDAO extends BaseDAO {
         return receiverDatesCount;
     }
 
+    public StgReceiver getStgReceiverRecordforDeltek(String receiverNum, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(StgReceiver.class);
+        cr.add(Restrictions.eq("receiverNum", receiverNum));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("rStatus", "A"));
+        List<StgReceiver> response = (List<StgReceiver>) cr.list();
+        if (response.size() > 0) {
+            return response.get(0);
+        } else {
+            return null;
+        }
+    }
 }
