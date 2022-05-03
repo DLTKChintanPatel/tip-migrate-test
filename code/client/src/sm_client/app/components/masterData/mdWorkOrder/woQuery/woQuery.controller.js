@@ -58,6 +58,13 @@ class WOQueryController extends MasterDataController {
                 this.domain.isReadOnlyFromSfeWoPriority = false;
             }
         }
+        
+        if (this.$stateParams && this.$stateParams.module == "MD") {
+            this.domain.screenIsViewOnly = false;
+            if (this.domain.accessType == "V") {
+                this.domain.screenIsViewOnly = true;
+            }
+        }
 
         $scope.$on('tip:logout', () => {
             $log.info("woQuery tip:logout");
