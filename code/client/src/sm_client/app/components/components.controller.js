@@ -3,7 +3,6 @@
  * Base controller class
  */
 'use strict';
-import $log from 'hlog';
 import lodash from 'lodash';
 import { getGridInstance, initGridStateStoring } from './grid/grid.controller';
 import { getTreeListInstance } from './treeList/treeList.controller';
@@ -11,6 +10,8 @@ import GridController from './grid/grid.controller';
 import Enums from './common/enums';
 import { showInfoDrilldown } from './common/infoDrilldownForm/infoDrilldownForm.controller';
 import { showHelpForm } from './common/modalHelpDoc/helpForm.controller';
+// import { Logger } from '../../../../node_modules/tslog/dist/types/index';
+// import { Logger } from 'tslog';
 
 /** Contains the USER information */
 const USER = new WeakMap();
@@ -41,6 +42,7 @@ class ComponentController {
         this.auditTrailModule = "";
         this.auditCustomElementListByAuditIndex = [];
         this.selectedGridColumnsWithOriginalOrder = null;
+        // log = new Logger();
         //Added to clear domain on business Unit change
         if (domain) {
             this.userData = dataService.getUser().getUserData();
@@ -61,7 +63,7 @@ class ComponentController {
         var self = this;
         $scope.$on('$stateChangeStart', (event, toState, toParams, fromState, fromParams) => {
             console.log("STATECHANGE", fromState.name, toState.name);
-            $log.info("CAPTURED StateChange.");
+            // log.info("CAPTURED StateChange.");
             self.leavingState = fromState.name;
             self.goingToState = toState.name;
             self.goingToStateParams = toParams;
@@ -83,7 +85,7 @@ class ComponentController {
          * @param {*} e - value changed event
          */
         $scope.checkBoxToggled = function (e) {
-            $log.info(e);
+            // log.info(e);
             if (e.value == undefined || !e.event) {
                 /**
                  * Return - in this case, else we get into a loop
@@ -115,7 +117,7 @@ class ComponentController {
 
         this.messageHandler = (event) => {
             if (event.data === 'iframe_close') {
-                $log.info("CAPTURED iframe_close.");
+                // log.info("CAPTURED iframe_close.");
                 if (this.cleanup("unloadHandler")) {
                     this.logout(true);
                 } else {
@@ -126,14 +128,14 @@ class ComponentController {
 
         //JPC 8/11/16 ID#33210 We need to listen to beforeunload and unload events for Proficy.
         this.unloadHandler = () => {
-            $log.info("CAPTURED unload via unload event.");
+            // log.info("CAPTURED unload via unload event.");
             if (this.cleanup("unloadHandler")) { //JPC 5/27/16 ID#32765 Don't logout in some cases of this event. Let decendent decide.
                 this.logout(true); //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
             }
         };
 
         this.beforeunloadHandler = () => {
-            $log.info("CAPTURED beforeUnload event.");
+            // log.info("CAPTURED beforeUnload event.");
             if (this.dataService.deleteOnUnload) {
                 this.dataService.deleteFilesFromDirectory();
             }
@@ -177,7 +179,7 @@ class ComponentController {
     }
 
     initLanguage($timeout) {
-        $log.info("$timeout component", $timeout);
+        // log.info("$timeout component", $timeout);
         if (!this.dataService.returnLanguage()) {
             let hasLangObj = this.dataService.getUser() ?  this.dataService.getUser().getUserData().hasLangObj : false;
             if (!hasLangObj || (!this.dataService.getUser() && !this.hasLanguageLoadedForUnAuthenticated)) {
@@ -220,7 +222,7 @@ class ComponentController {
     }
 
     waitForLanguage($timeout, loop) {
-        $log.info("waitForLanguage", loop);
+        // log.info("waitForLanguage", loop);
         if (!this.dataService.returnLanguage() && loop < 20) {
             $timeout(() => {
                 this.waitForLanguage($timeout, ++loop);
@@ -340,23 +342,23 @@ class ComponentController {
      */
     hasMoreThanOneRow(data) {
         let result = false;
-        $log.info('ComponentController::hasMoreThanOneRow() ', data);
+        // log.info('ComponentController::hasMoreThanOneRow() ', data);
 
         //angular.isArray(value)
 
         if (angular.isObject(data)) {
             //$log.info("isObject(true)!");
             if (angular.isUndefined(data.message) || data.message == null || !~data.message.indexOf('error')) {
-                $log.info('data.message is not defined or it does not contain the word error');
+                // log.info('data.message is not defined or it does not contain the word error');
                 if (data.length > 1) {
-                    $log.info('data.length > 1!!');
+                    // log.info('data.length > 1!!');
                     result = true;
                 } else {
-                    $log.info('data.length is <= 1!!');
+                    // log.info('data.length is <= 1!!');
                 }
             } else {
-                $log.info('data.message isDefined or message has the word error in it');
-                $log.info('MESSAGE> ', data.message);
+                // log.info('data.message isDefined or message has the word error in it');
+                // log.info('MESSAGE> ', data.message);
             }
         }
 
@@ -410,12 +412,12 @@ class ComponentController {
 
     removeOrAddListeners(add) {
         if (window.addEventListener) {
-            $log.info("removeOrAddListeners remove: " + "window");
+            // log.info("removeOrAddListeners remove: " + "window");
             window.removeEventListener("message", this.messageHandler, false);
             window.removeEventListener("beforeunload", this.beforeunloadHandler, false);
             window.removeEventListener("unload", this.unloadHandler, false);
         } else {
-            $log.info("removeOrAddListeners remove: " + "no window");
+            // log.info("removeOrAddListeners remove: " + "no window");
             detachEvent("onmessage", this.messageHandler);
             detachEvent("onunload", this.unloadHandler);
             detachEvent("onbeforeunload", this.beforeunloadHandler);
@@ -423,12 +425,12 @@ class ComponentController {
 
         if (add) {
             if (window.addEventListener) {
-                $log.info("removeOrAddListeners add: " + "window");
+                // log.info("removeOrAddListeners add: " + "window");
                 window.addEventListener("message", this.messageHandler, false);
                 window.addEventListener("beforeunload", this.beforeunloadHandler, false);
                 window.addEventListener("unload", this.unloadHandler, false); //JPC 8/11/16 ID#33210 We need to listen to beforeunload and unload events for Proficy.
             } else {
-                $log.info("removeOrAddListeners add: " + "no window");
+                // log.info("removeOrAddListeners add: " + "no window");
                 attachEvent("onmessage", this.messageHandler);
                 attachEvent("onunload", this.unloadHandler);
                 attachEvent("onbeforeunload", this.beforeunloadHandler);
@@ -467,7 +469,7 @@ class ComponentController {
     }
 
     logout(dologout) {
-        $log.info("Component Logout");
+        // log.info("Component Logout");
         let user = this.getUser();
         if (dologout) {
             this.dataService.deleteLoggedInUsers(user.getLoginId(), user.getBusinessUnit(), true);
@@ -480,13 +482,13 @@ class ComponentController {
     }
 
     samlUserLogout() {
-        $log.info("Saml Logout");
+        // log.info("Saml Logout");
         window.localStorage.clear();
         window.location.replace("../saml/logout");
     }
 
     cleanup(eventType) {
-        $log.info("Component CleanUp");
+        // log.info("Component CleanUp");
         switch (eventType) {
             case "tip:download":
                 break;
@@ -885,7 +887,7 @@ class ComponentController {
                 }
             }
         } else {
-            $log.info('assignUILayoutDataBindSource has missing dataSource. ', element);
+            // log.info('assignUILayoutDataBindSource has missing dataSource. ', element);
         }
     }
     assignUILayoutAttachmentBarSettings(element) {
@@ -893,7 +895,7 @@ class ComponentController {
         if (attachmentSettings) {
             element.attachmentSettings = attachmentSettings;
         } else {
-            $log.info('assignUILayoutAttachmentBarSettings has missing attachmentSettings. ', element);
+            // log.info('assignUILayoutAttachmentBarSettings has missing attachmentSettings. ', element);
         }
     }
     /** getMultiPartObjectFromThis dynamically references an object with multiple levels. ex.  this['auditIdentification']['amRecord'] */
@@ -905,7 +907,7 @@ class ComponentController {
                 obj = obj[name];
             });
         } else {
-            $log.warn('getMultiPartObjectFromThis: referenceString is not valid. value is "' + referenceString + '"');
+            // log.warn('getMultiPartObjectFromThis: referenceString is not valid. value is "' + referenceString + '"');
         }
         return obj;
     }
@@ -981,7 +983,7 @@ class ComponentController {
             return;
         }
         if (self.selectedGridLayoutConfig[gridContainer] && self.selectedGridLayoutConfig[gridContainer].configPk && !self.selectedGridLayoutConfig[gridContainer].canEdit && self.gridConfigList[gridContainer].length > 0) {
-            $log.warn('You can not delete this public config.');
+            // log.warn('You can not delete this public config.');
             this.warningMessage = this.lang.CAN_NOT_DELETE_WARN;
             angular.element('#' + gridContainer + 'Warn').modal('show');
             return;
@@ -1546,9 +1548,9 @@ class ComponentController {
     }
 
     showAuditTrail(moduleName, moduleParam, businessUnit) {
-        $log.info('showAuditTrail clicked');
+        // log.info('showAuditTrail clicked');
         if (!moduleName || !moduleParam) {
-            $log.error('Select record to view audit trail.');
+            // log.error('Select record to view audit trail.');
             return;
         }
         if (typeof moduleParam === 'number') {
@@ -1599,7 +1601,7 @@ class ComponentController {
             "moduleParam":  moduleParam
         };
         return this.dataService.getAuditTrail(params).then(data => {
-            $log.info("showAllAuditTrails data: ", data);
+            // log.info("showAllAuditTrails data: ", data);
             let response = data.data;
             let message = response.message;
             if (message) {
@@ -1714,7 +1716,7 @@ class ComponentController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // log.info('onSelectionChanged', e);
             this.loadAuditGridMemoAttach(e);
             this.loadAuditResultRemark(e.selectedRowsData[0]);
             this.loadAuditDataSegments(e);
@@ -1724,7 +1726,7 @@ class ComponentController {
     }
 
     loadAuditGridMemoAttach(e) {
-        $log.info('loadAuditGridMemoAttach ', e);
+        // log.info('loadAuditGridMemoAttach ', e);
         let self = this;
         let table = e.model.vm.gridcontainer.slice(14);
         let user = this.getUser();
@@ -1966,12 +1968,12 @@ class ComponentController {
     removeHeadAndBodyTagsFromHTML ( memoText ) {
         if (memoText) {
             let htmlText = memoText;
-            $log.info( 'Original text :' + htmlText );
+            // log.info( 'Original text :' + htmlText );
             let wrapped = $( "<div>" + htmlText + "</div>" );
             wrapped.find( "meta" ).remove();
             wrapped.find( "title" ).remove();
             memoText = wrapped.html();
-            $log.info( 'Modified text with Head and Body removed :' + memoText );
+            // log.info( 'Modified text with Head and Body removed :' + memoText );
             return memoText;
         } else {
             return memoText;
@@ -2182,7 +2184,7 @@ class ComponentController {
             }
             ],
             "onContentReady": (e) => {
-                $log.info("onContentReady up: ", e);
+                // log.info("onContentReady up: ", e);
                 // e.component.selectRows(self.userData.businessUnit);
             },
             "masterDetail": {
@@ -2214,7 +2216,7 @@ class ComponentController {
                                 info.jQueryEvent.stopPropagation();
                             },
                             "onInitialized": (e) => {
-                                $log.info("onInitialized in: ", e);
+                                // log.info("onInitialized in: ", e);
                                 // e.component.selectRows(self.userData.businessUnit, false);
                             },
                             "columns": [ {
@@ -2666,7 +2668,7 @@ class ComponentController {
         return this.dataService.getSFEPwAdmin(params)
             .then(result => result.data)
             .then(data => {
-                $log.info('get sfepwadmin: ', data);
+                // log.info('get sfepwadmin: ', data);
                 if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);
                     messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -2924,7 +2926,7 @@ class ComponentController {
     }
 
     commonLogoutEventListener() {
-        $log.info("tip:logout");
+        // log.info("tip:logout");
         this.removeOrAddListeners(false);
         let doLogout = this.cleanup("tip:logout");
         if (angular.isUndefined(doLogout)) {

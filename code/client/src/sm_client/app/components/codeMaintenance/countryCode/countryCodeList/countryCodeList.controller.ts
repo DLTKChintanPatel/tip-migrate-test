@@ -1,8 +1,7 @@
 // LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
-import $log from 'hlog';
 import CountryCodeController from '../countryCode.controller';
-import GridController from './../../../grid/grid.controller';
+import GridController from '../../../grid/grid.controller';
 import {
     getGridInstance,
     getToolBarConfig,
@@ -10,9 +9,21 @@ import {
     activatePivotGrid,
     updatePivotGridConfig,
     gridDoubleClick
-} from './../../../grid/grid.controller';
+} from '../../../grid/grid.controller';
+// import DevExpress from 'devextreme';
 
 class CountryCodeListController extends CountryCodeController {
+    location: any;
+    countryCodeListService: any;
+    parentScope: any;
+    countryCodeGridContainer: string;
+    countryCodeGridGenericName: string;
+    countryCodeGridData: any[];
+    mapSource: any;
+    // dataSource: DataSource;
+    // log: Logger;
+
+    countryCodeGridConfig: { allowColumnReordering: boolean; columnResizingMode: string; allowColumnResizing: boolean; columnAutoWidth: boolean; columnChooser: { visible: boolean; enabled: boolean; height: number; width: number; mode: string; emptyPanelText: string; }; bindingOptions: { dataSource: string; }; editorOptions: { inputAttr: { autocomplete: string; }; }; export: { enabled: boolean; fileName: string; allowExportSelectedData: boolean; }; grouping: { autoExpandAll: boolean; expandMode: string; }; groupPanel: { visible: boolean; }; filterRow: { visible: boolean; }; headerFilter: { visible: boolean; allowSearch: boolean; }; sorting: { mode: string; }; rowAlternationEnabled: boolean; selection: { mode: string; }; paging: { enabled: boolean; }; scrolling: { mode: string; showScrollbar: string; useNative: boolean; scrollByContent: boolean; scrollByThumb: boolean; }; height: number; wordWrapEnabled: boolean; cacheEnabled: boolean; onContentReady: (e: any, showRecordNum: any) => void; onCellClick: (e: any) => void; customizeColumns: (columns: any) => void; onRowScroll: (e: any) => void; onExporting: (e: any) => void; onContextMenuPreparing: (e: any) => void; };
     constructor(countryCodeListService, dataService, $state, countryCodeDomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
         super("countryCodeList", countryCodeListService, dataService, $state, countryCodeDomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
@@ -36,10 +47,13 @@ class CountryCodeListController extends CountryCodeController {
             self.vari = self.dataService.returnLanguage();
         } );
 
-        this.mapSource = new DevExpress.data.DataSource({
-            "store":    this.domain.originalGridData.slice(),
-            "paginate": false
-        });
+        // this.log = new Logger();
+
+        //commented this for now, Needs to find solution for import node_modules
+        // this.mapSource =  new DataSource({
+        //     "store":    this.domain.originalGridData.slice(),
+        //     "paginate": false
+        // });
         this.loadData();
     }
 
@@ -62,30 +76,30 @@ class CountryCodeListController extends CountryCodeController {
         gridConfig.columns = self.countryCodeListService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.export = {
-            "enabled": true
-        };
-        gridConfig.scrolling = {
-            "mode": 'infinite'
-        };
+        // gridConfig.export = {
+        //     "enabled": true
+        // };
+        // gridConfig.scrolling = {
+        //     "mode": 'infinite'
+        // };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            //  this.log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid = getGridInstance(self.countryCodeGridContainer);
 
             if (this.domain.originalGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
-                $log.info('filter', filter);
+                // this.log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 let lastSelectedRow = self.domain.currentSelectedRecord;
                 let keys = dataGrid.getSelectedRowKeys();
-                if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
+                if (keys.length == 0 && (lastSelectedRow == null || lastSelectedRow == {})) {
                     e.component.selectRowsByIndexes(0);
                     self.countryCodeRowData = e.component.getSelectedRowsData()[0];
                     if (self.countryCodeRowData) {
@@ -103,7 +117,7 @@ class CountryCodeListController extends CountryCodeController {
                 if (filter || sortOptions) {
                     self.mapSource.load()
                         .done(function (items) {
-                            $log.info('My filtered datasource', items);
+                            // this.log.info('My filtered datasource', items);
                             self.domain.currentCountryCodeGridResults = items;
                             if (!self.domain.firstLoad) {
                                 const newCurrentRecordIndex = items.indexOf(self.domain.currentSelectedRecord);

@@ -9,6 +9,7 @@ var concat = require('gulp-concat');
 var ngAnnotate = require('gulp-ng-annotate');
 var uglify = require('gulp-uglify-es').default;
 var gulp = require('gulp');
+var ts = require('gulp-typescript');
 
 // To watch individually changed files
 var watch = require('gulp-watch');
@@ -17,6 +18,13 @@ var watch = require('gulp-watch');
 *	This task builds the javascript files 
 * 	and is used in the product buildscript.
 */
+
+var tsProject = ts.createProject("tsconfig.json");
+
+gulp.task("default", function () {
+  return tsProject.src().pipe(tsProject()).js.pipe(gulp.dest("dist/"));
+});
+
 gulp.task('js', function (done) {
   gulp.src(['product/app.js'])
       .pipe(concat('app.min.js'))
@@ -170,6 +178,7 @@ function startBrowserSync() {
 gulp.task('html', function(done) {
     gulp.src('./src/**/*.html')
     .pipe(watch('./src/**/*.html'))
+    .pipe(gulp.dest('./dist/'))
     .pipe(bs.reload({stream: true}))
 	done();
 });

@@ -5,15 +5,11 @@ import 'angular-ui';
 import 'angular-ui-router';
 import countryCodeComponent from './countryCode.component';
 import 'angular-sanitize';
-import * as jQuery from 'jquery';
-import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
 import countryCodeQuery from './countryCodeQuery/countryCodeQuery';
 import countryCodeList from './countryCodeList/countryCodeList';
 import countryCodeFormView from './countryCodeFormView/countryCodeFormView';
 import countryCodeService from './countryCode.svc';
 import countryCodeDomain from './countryCode.domain';
-import messageDialogBox from '../../messageDialogBox/messageDialogBox'
 import 'angular-ui-sortable';
 
 let countryCode = angular.module('countryCode', [
@@ -22,7 +18,6 @@ let countryCode = angular.module('countryCode', [
     countryCodeQuery.name,
     countryCodeList.name,
     countryCodeFormView.name,
-    messageDialogBox.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

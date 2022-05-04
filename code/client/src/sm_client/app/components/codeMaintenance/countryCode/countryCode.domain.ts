@@ -1,9 +1,18 @@
 // LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
-import $log from 'hlog';
+import $log from '../../../../scripts/hiram-logger.js';
 
 const AP = new WeakMap();
 class CountryCodeDomain {
+    currentRecordIndex: any;
+    currentCountryCodeGridResults: any;
+    recordEdited: any;
+    currentSelectedRecord: any;
+    originalGridData: any;
+    newRecord: boolean;
+    saveDataDisable: boolean;
+    queryData: { active: boolean; countryName: String; countryCode: String};
+
     constructor () {
         this.clear();
     }
@@ -11,7 +20,9 @@ class CountryCodeDomain {
     clear () {
         AP.set( this, {} );
         this.queryData = {
-            active: true
+            active: true,
+            countryName: null,
+            countryCode: null
         };
         this.recordEdited = false;
         this.newRecord = false;

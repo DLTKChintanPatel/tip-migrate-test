@@ -1,13 +1,21 @@
 // LINT_TAG 1F67BF34AF5562C3FCE17EFD754B658B28063FE57CCF335FFA82CEA5D0A0C59B
 'use strict';
-import $log from 'hlog';
 import ComponentController from '../../components.controller';
+import MessageDialogBox from '../../messageDialogBox/messageDialogBox';
+import CountryCodeDomain from './countryCode.domain';
+
 
 class CountryCodeController extends ComponentController {
+    domain: CountryCodeDomain;
+    messageDialogBoxService: any;
+    scope: any;
+    countryCodeService: any;
+    readOnly: boolean;
+
     constructor(name, countryCodeService, dataService, $state, countryCodeDomain, $stateParams, $q, $scope, messageDialogBoxService) {
         super(name, dataService, $state, $q, $scope);
         this.domain = countryCodeDomain;
-        this.Scope = $scope;
+        this.scope = $scope;
         this.dataService = dataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
@@ -15,7 +23,7 @@ class CountryCodeController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
         console.log("CountryCode:", this);
         if (!this.vari) {
-            this.initLanguage($timeout);
+        //    this.initLanguage($timeout);
         }
 
         let self = this;
@@ -26,7 +34,7 @@ class CountryCodeController extends ComponentController {
         $scope.$on('tip:logout', (event) => {
             this.removeOrAddListeners(false);
             var doLogout = this.cleanup("tip:logout");
-            if (angular.isUndefined(doLogout)) {
+            if (doLogout === undefined) {
                 doLogout = true;
             }
             if (doLogout) {
@@ -72,7 +80,7 @@ class CountryCodeController extends ComponentController {
 
     setRecord(record) {
         this.domain.currentSelectedRecord = record;
-        this.Scope.$broadcast('COUNTRY_CODE_RECORD_CHANGED');
+        this.scope.$broadcast('COUNTRY_CODE_RECORD_CHANGED');
     }
 
     openDeleteConfirmModal() {
@@ -131,7 +139,7 @@ class CountryCodeController extends ComponentController {
 
     removeFromGrid() {
         this.domain.currentCountryCodeGridResults.splice(this.domain.currentRecordIndex, 1);
-        this.domain.originalGridData = this.domain.originalGridData.filter(item => !angular.equals(item, this.domain.currentSelectedRecord));
+        this.domain.originalGridData = this.domain.originalGridData.filter((item) => item !== this.domain.currentSelectedRecord);
         if (this.domain.currentCountryCodeGridResults.length == 0) {
             this.domain.currentRecordIndex = 0;
             this.domain.currentSelectedRecord = null;
@@ -145,12 +153,12 @@ class CountryCodeController extends ComponentController {
         this.domain.newRecord = true;
         this.domain.saveDataDisable = false;
         this.$state.go('app.codemaintenance.countrycode.countrycodeformview');
-        this.Scope.$broadcast('CREATE_COUNTRY_CODE_RECORD');
+        this.scope.$broadcast('CREATE_COUNTRY_CODE_RECORD');
     }
 
     cancelChanges() {
         this.clearDomainFlags();
-        this.Scope.$broadcast('CANCEL_COUNTRY_CODE_CHANGES');
+        this.scope.$broadcast('CANCEL_COUNTRY_CODE_CHANGES');
     }
 
     clearDomainFlags() {
@@ -160,7 +168,7 @@ class CountryCodeController extends ComponentController {
     }
 
     saveChanges() {
-        this.Scope.$broadcast('SAVE_COUNTRY_CODE_CHANGES');
+        this.scope.$broadcast('SAVE_COUNTRY_CODE_CHANGES');
     }
 
     recordIsEdited() {

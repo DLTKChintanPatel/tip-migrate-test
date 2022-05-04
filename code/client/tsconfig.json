@@ -1,0 +1,48 @@
+{
+  "compilerOptions": {
+    "allowJs": true,
+    "target": "es6",
+    "rootDir": "./src",
+    "outDir": "./dist",
+    "noImplicitAny": false,
+    "declaration": true,
+    "moduleResolution": "node",
+    "sourceMap": true,
+    "module": "es6",
+    "paths": {
+      "DevExpress": [
+        "./node_modules/devextreme/bundles/dx.all.d.ts"
+      ],
+      "DataSource": [
+        "./node_modules/devextreme/data/data_source.d.ts"
+      ],
+      "tslog": [
+        "./node_modules/tslog/dist/types/index.d.ts"
+      ]
+    },
+    "baseUrl": "./",
+    "typeRoots": [
+      "./node_modules/@types",
+      "./node_modules/devextreme"
+    ],
+    "types": [
+      "node"
+    ], 
+    "lib": [
+      "es2018",
+      "dom"
+    ],
+    "allowSyntheticDefaultImports": true,
+    "forceConsistentCasingInFileNames": false,
+    "skipLibCheck": true
+  },
+  "include": [
+    "./src/**/*.ts",
+    "./node_modules/tslog/dist/**/*.ts",
+    "./node_modules/devextreme/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "product"
+  ]
+}

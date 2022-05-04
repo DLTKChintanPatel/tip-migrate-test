@@ -2,6 +2,7 @@
 'use strict';
 
 class CountryCodeQueryService {
+    dataService: any;
     constructor ( dataService ) {
         this.dataService = dataService;
     }
