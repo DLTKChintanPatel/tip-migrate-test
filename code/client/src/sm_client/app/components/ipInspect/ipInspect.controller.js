@@ -2622,14 +2622,9 @@ class IpInspectController extends ComponentController {
                         }
                     }
                 });
-            } else {
-                if (ipType.woValidate == "V" || ipType.woValidate == "N") {
-                    this.setIpInspectMessage( this.vari[0].ENTER_VALID_WORK_ORDER);
-                    angular.element( '#ipInspectWarn' ).modal( 'show' );
-                }
-            }
+            } 
         }
-        $('#operationCode').focus();
+        //$('#operationCode').focus();
     }
 
     setWorkOrderRelatedData(woRec) {
