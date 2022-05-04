@@ -1125,7 +1125,6 @@ class WOOpStepRelController extends WorkInstructionController {
             this.gridKey.reworkStep = rows[0].reworkStep;
             this.gridKey.hostOrganization = rows[0].hostOrganization;
             this.gridKey.hostMrpType = rows[0].hostMrpType;
-            this.gridKey.businessUnit = rows[0].businessUnit;
             this.gridKey.launchExternalType = rows[0].launchExternalType;
             this.gridKey.planNumber = rows[0].planNumber;
             this.gridKey.planRevision = rows[0].planRevision;
