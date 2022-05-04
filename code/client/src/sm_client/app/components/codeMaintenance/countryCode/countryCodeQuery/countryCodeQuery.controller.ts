@@ -8,7 +8,7 @@ class CountryCodeQueryController extends CountryCodeController {
     countryCodeQueryService: any;
     parentScope: any;
     constructor(countryCodeQueryService, dataService, $state, countryCodeDomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
-        super("countryCodeQuery", countryCodeQueryService, dataService, $state, countryCodeDomain, $stateParams, $q, $scope, messageDialogBoxService)
+        super("countryCodeQuery", countryCodeQueryService, dataService, $state, countryCodeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

@@ -4,7 +4,7 @@ import CountryCodeController from './countryCode.controller'
 
 class CountryCodeStateController extends CountryCodeController {
     constructor(dataService, countryCodeDomain, countryCodeService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService){
-        super('countrycode', countryCodeService, dataService, $state, countryCodeDomain, $stateParams, $q, $scope, messageDialogBoxService);
+        super('countrycode', countryCodeService, dataService, $state, countryCodeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.activate();
     }

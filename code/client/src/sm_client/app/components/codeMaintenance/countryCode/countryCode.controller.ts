@@ -12,7 +12,7 @@ class CountryCodeController extends ComponentController {
     countryCodeService: any;
     readOnly: boolean;
 
-    constructor(name, countryCodeService, dataService, $state, countryCodeDomain, $stateParams, $q, $scope, messageDialogBoxService) {
+    constructor(name, countryCodeService, dataService, $state, countryCodeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super(name, dataService, $state, $q, $scope);
         this.domain = countryCodeDomain;
         this.scope = $scope;
@@ -23,7 +23,7 @@ class CountryCodeController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
         console.log("CountryCode:", this);
         if (!this.vari) {
-        //    this.initLanguage($timeout);
+           this.initLanguage($timeout);
         }
 
         let self = this;
