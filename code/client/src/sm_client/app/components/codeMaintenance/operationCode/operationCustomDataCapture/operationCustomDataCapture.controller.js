@@ -1039,7 +1039,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
             "screenName":   this.name,
             "typeCode":     operationCode,
             "typeRev":      revision,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.operationRecord.businessUnit
         };
         super.loadUILayout( params ).then( result =>{
             if ( result && angular.isString( result.layoutObject ) ) {
