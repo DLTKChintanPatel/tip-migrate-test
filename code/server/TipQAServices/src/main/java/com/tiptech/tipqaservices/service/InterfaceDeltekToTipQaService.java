@@ -879,7 +879,6 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
     //                                    "Work Order BOM record coming to the interface before Work Order", logs);
     //                            continue;
 //                                processAgentWorkOrder(agentInfo, logId, workOrder);
-                                currentDate = null;
                                 continue;
                             }
                             bomUpper.generateDefaultValues(agentInfo);
