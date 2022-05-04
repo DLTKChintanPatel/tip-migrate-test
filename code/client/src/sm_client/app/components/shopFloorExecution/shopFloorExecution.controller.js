@@ -8071,7 +8071,8 @@ class ShopFloorExecutionController extends ComponentController {
     loadUILayout(groupManagementInfo) {
         let operationCode = !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.operationCode : this.domain.currentOperationInfo.operation.operationCode;
         //layout is saved at operation BU level
-        let layoutBusinessUnit = !this.objectIsEmpty(groupManagementInfo) ? this.userData.businessUnit : this.domain.currentOperationInfo.operation.businessUnit;
+        let layoutBusinessUnit = ((this.domain && this.domain.currentOperationInfo && this.domain.currentOperationInfo.operation  && this.domain.currentOperationInfo.operation.businessUnit ) 
+            ? this.domain.currentOperationInfo.operation.businessUnit : this.userData.businessUnit);
         let typeRev = !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.opcodeRevision : this.domain.currentOperationInfo.woOperationStepRecord.opcodeRevision;
         //let operationCode = 'OPCODE1'
         let params = {
