@@ -17,8 +17,8 @@ DECLARE @BusinessUnit NVARCHAR(3);
 DECLARE @SecurityGroup NVARCHAR(10);
 DECLARE @AcSecurityGroup CURSOR;
 
-execute @res = update_begin_step @p_update_file_name = @filename, @p_version = '10.0.0.17';
-if @res = 1;
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.17';
+if @res = 1
 Begin
 	PRINT 'skipped ' + @filename
 	RETURN
@@ -51,8 +51,8 @@ Begin
 		IF NOT EXISTS(SELECT * FROM TCM_PWADMIN WHERE BUSINESS_UNIT = @BusinessUnit AND SECURITY_GROUP = @SecurityGroup)
 		BEGIN
 			INSERT INTO TCM_PWADMIN(SECURITY_GROUP, BUSINESS_UNIT, CONDITIONAL_FORMATTING_ALW, LIMIT_CHANGE_INV_STAT_ONLY, ALLOW_INV_REQUALIFICATION,
-									ALLOW_PRE_RELEASE_CHECK_OUT, ALLOW_INVENTORY_ITEM_SPLIT, ALLOW_TRANS_ALOC_LAB_WORK,
-									ALLOW_ENTRY_SHELFLIFE_EXPDATE, ALLOW_ENTRY_REM_ROOMS_MINS)
+									ALLOW_PRE_RELEASE_CHECK_OUT, ALLOW_INVENTORY_ITEM_SPLIT, ALLOW_TRANS_ALLOC_LAB_WORK,
+									ALLOW_ENTRY_SHELFLIFE_EXPDATE, ALLOW_ENTRY_REM_ROOM_MINS)
 								VALUES(@SecurityGroup, @BusinessUnit, 0, 'F', 'F', 'F', 'F', 'F', 'F', 'F');
 		END;
 		
