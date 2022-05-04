@@ -8070,6 +8070,8 @@ class ShopFloorExecutionController extends ComponentController {
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout(groupManagementInfo) {
         let operationCode = !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.operationCode : this.domain.currentOperationInfo.operation.operationCode;
+        //layout is saved at operation BU level
+        let layoutBusinessUnit = !this.objectIsEmpty(groupManagementInfo) ? this.userData.businessUnit : this.domain.currentOperationInfo.operation.businessUnit;
         let typeRev = !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.opcodeRevision : this.domain.currentOperationInfo.woOperationStepRecord.opcodeRevision;
         //let operationCode = 'OPCODE1'
         let params = {
@@ -8077,7 +8079,7 @@ class ShopFloorExecutionController extends ComponentController {
             "screenName":   'operationCustomDataCapture',
             "typeCode":     operationCode,
             "typeRev":      typeRev,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": layoutBusinessUnit
         };
         super.loadUILayout(params).then(result => {
             if (result && angular.isString(result.layoutObject)) {
