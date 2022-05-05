@@ -106,6 +106,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
             "opControlOsp":           'F',
             "fromHost":               'F',
             "reworkStep":             'F',
+            "businessUnit":           this.userData.businessUnit,
             "addedAt":                new Date().getTime() // this is a unique id for the step without pk
 
         };
@@ -994,7 +995,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                 this.gridKey.opControlManufacturing = rows[0].opControlManufacturing;
                 this.gridKey.opControlOsp = rows[0].opControlOsp;
                 this.gridKey.opcodeRevision = rows[0].revision;
-                this.gridKey.businessUnit = rows[0].businessUnit;
+                //this.gridKey.businessUnit = rows[0].businessUnit;
 
                 // this.gridKey.fromHost = rows[0].opControlFromHost;
                 // this.gridKey.hostOrganization = rows[0].hostOrganization;
