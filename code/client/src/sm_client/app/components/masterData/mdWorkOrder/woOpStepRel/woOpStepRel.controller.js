@@ -1,4 +1,4 @@
-// LINT_TAG 17D745A748496F837F935079DDA745D5FB02244C01E0641BDEA9C6D1C49533EF
+// LINT_TAG A86FF1F56701787773F4D6D1898FD88F6EAFC2603F06F9D03F5D894AB6395FB
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -1050,7 +1050,7 @@ class WOOpStepRelController extends MasterDataController {
             this.gridKey.reworkStep = rows[0].reworkStep;
             // this.gridKey.hostOrganization = rows[0].hostOrganization;
             // this.gridKey.hostMrpType = rows[0].hostMrpType;
-            this.gridKey.businessUnit = rows[0].businessUnit;
+            //this.gridKey.businessUnit = rows[0].businessUnit;
             this.gridKey.launchExternalType = rows[0].launchExternalType;
             this.gridKey.planNumber = rows[0].planNumber;
             this.gridKey.planRevision = rows[0].planRevision;
