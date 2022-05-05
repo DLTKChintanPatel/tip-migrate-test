@@ -16,7 +16,10 @@
     <div id="SNParamsTcDetailParentId" class="white-bk">
         <div ng-if="!vm.isFromUIConfig">
             <div>
-                <button class="btn btn-primary btn-sm btn-inline" type="button" name="massDataEntry" ng-click="vm.selectMassDataEntry()" ng-disabled="(vm.domain.externalDomain == null && vm.domain.accessType != 'E' && vm.snUpperLevel.workOrder == null) || vm.isFromUIConfig" id="massDataEntry">{{vm.vari[0].MASS_DATA_ENTRY}}</button>
+                <button class="btn btn-primary btn-sm btn-inline" type="button" name="massDataEntry" ng-click="vm.selectMassDataEntry()"
+                        ng-disabled="(vm.domain.externalDomain == null && vm.domain.accessType != 'E' && vm.snUpperLevel.workOrder == null)
+                        || vm.isFromUIConfig" ng-hide="vm.userData.businessUnitObj.materialTransaction == 'T' && vm.userData.businessUnitObj.usePickListCreateConfig == 'T'"
+                        id="massDataEntry">{{vm.vari[0].MASS_DATA_ENTRY}}</button>
             </div>
             <div>
                 <button class="btn btn-primary btn-sm btn-inline" type="button" name="viewIdenture"  ng-click="vm.getIndenturedList()" ng-disabled="vm.isFromUIConfig">{{vm.vari[0].VIEW_INDENTURE}}</button>

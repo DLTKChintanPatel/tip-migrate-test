@@ -1,4 +1,4 @@
-// LINT_TAG 7487428A1FD06E2EBC1DBA5FC80C0606B6EF191E283E112DF60F522F8398EA36
+// LINT_TAG 29B0B6E5C63C5E1B8271B19B7B1F73D3FD092F21AEF8D4DE747EF588280A2236
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -636,7 +636,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
 
     updateMemoText() {
         this.domain.currentSelectedLowerRecord.memoTextEdited = true;
-        this.dataChanged();
+        this.domain.lowerRelSaveDeleteEnabled = false;
     }
 
     loadLlMemoText() {
