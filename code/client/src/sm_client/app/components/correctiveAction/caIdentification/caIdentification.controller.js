@@ -1,4 +1,4 @@
-// LINT_TAG 1D58193F475C3F8ED1C40237E08A699A6494DA502157927994465A10F2D4045
+// LINT_TAG 8AE128E37CFBECE5CFE8706410CDF283C7E17CAB79555BA75F8254395B87F97B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3442,6 +3442,14 @@ class CaIdentificationController extends CorrectiveActionController {
                     } else {
                         e.editorOptions.disabled = false;
                     }
+                    if ( e.dataField == 'ismaster' ) {
+                        e.editorOptions.onValueChanged = function ( args ) {
+                            e.setValue(args.value);
+                            self.caLinkedDocumentModified = true;
+                            self.caLinkedDocumentModifiedRow = e.row.data;
+                            self.dataModified();
+                        };
+                    }
                 }
             }
         };
@@ -3451,7 +3459,6 @@ class CaIdentificationController extends CorrectiveActionController {
             if (e.data && this.conditionalModules.includes(e.data.modLinkFrom) && e.data.ismaster == "T") {
                 e.cancel = true;
             }
-            this.dataModified();
         };
 
         let superCustomizeColumns = gridConfig.customizeColumns;
@@ -3486,6 +3493,7 @@ class CaIdentificationController extends CorrectiveActionController {
                                         }
                                         self.caLinkedDocumentModified = true;
                                         self.caLinkedDocumentModifiedRow = cellInfo.row.data;
+                                        this.dataModified();
                                     },
                                 })
                                 .appendTo(cellElement);
@@ -3545,6 +3553,7 @@ class CaIdentificationController extends CorrectiveActionController {
             }
             this.caLinkedDocumentModified = true;
             this.caLinkedDocumentModifiedRow = e.row.data;
+            this.dataModified();
         };
     }
 
@@ -3933,7 +3942,11 @@ class CaIdentificationController extends CorrectiveActionController {
             } else if (this.caLinkedDocumentSavedRow) {
                 for (let i = 0; i < this.caLinkedDocumentGridData.length; i++) {
                     if (this.caLinkedDocumentGridData[i].caLinkedDocumentsPk === this.caLinkedDocumentSavedRow.caLinkedDocumentsPk) {
-                        this.caLinkedDocumentGridData[i] = this.caLinkedDocumentSavedRow;
+                        for (let a = 0; a < this.caLinkedDocumentGridDataOrig.length; a++) {
+                            if (this.caLinkedDocumentGridDataOrig[a].caLinkedDocumentsPk === this.caLinkedDocumentGridData[i].caLinkedDocumentsPk) {
+                                this.caLinkedDocumentGridData[i] = angular.copy(this.caLinkedDocumentGridDataOrig[a]);
+                            }
+                        }
                     }
                 }
             }
