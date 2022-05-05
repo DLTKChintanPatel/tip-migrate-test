@@ -47,7 +47,7 @@ BEGIN
 									APPR_OVERRIDE, ALW_REASSIGN, ALW_RVRS_RVS_OTHER, 
 									ALW_RVRS_RVS_CLS, ALLOW_PROC_NEW, ALLOW_PROC_WP, 
 									ALLOW_PROC_WCL, ALLOW_SUBSCRIBE_OWN_LOGIN, ALLOW_SUBSCRIBE_ALL_LOGIN)
-								VALUES (SecurityGroup, BusinessUnit, 'F', 'T', 'T', 'T', 'T', 'T', 'T', 'T', 'T', 'T', 'T', 'T', 'T');
+								VALUES (SecurityGroup, BusinessUnit, 'F', 'T', 'T', 'T', 'T', 'T', 'T', 'T', 'T', 'T', 'T', 'T', 'F');
 			END IF;
 			SELECT COUNT(*) INTO tcm_pwadmin_exists FROM TCM_PWADMIN WHERE BUSINESS_UNIT = BusinessUnit AND SECURITY_GROUP = SecurityGroup;
 			IF (tcm_pwadmin_exists = 0)
