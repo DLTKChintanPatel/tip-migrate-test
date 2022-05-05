@@ -1,4 +1,4 @@
-// LINT_TAG 4109F05578B9ADB07E1029E1881C5DB22FFE4F25B1B96FDFBCFBA631AB81CD45
+// LINT_TAG 906C2F08D408B24C823BC55C12B47B6CFD7061A7AAA9D6F099E772BF09AF6485
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2622,14 +2622,9 @@ class IpInspectController extends ComponentController {
                         }
                     }
                 });
-            } else {
-                if (ipType.woValidate == "V" || ipType.woValidate == "N") {
-                    this.setIpInspectMessage( this.vari[0].ENTER_VALID_WORK_ORDER);
-                    angular.element( '#ipInspectWarn' ).modal( 'show' );
-                }
-            }
+            } 
         }
-        $('#operationCode').focus();
+        //$('#operationCode').focus();
     }
 
     setWorkOrderRelatedData(woRec) {
@@ -4036,7 +4031,8 @@ class IpInspectController extends ComponentController {
                         "isIPReinspect":                              (inspectionData.ipRec.reinspect == "T" ? true : false),
                         "userAcceptedAllWarnings":                    (acceptedAllWarnings ? true : false),
                         "fromModuleName":                             "IP",
-                        "preventPopulatingFactoryCodeFromPartNumber": true
+                        "preventPopulatingFactoryCodeFromPartNumber": true,
+                        "ncProgramcode":                              nonconformanceListDto.programCode
                     };
                     if (this.customElementsDataforNC && this.customElementsDataforNC.length > 0) {
                         params.customElementsData = this.customElementsDataforNC;
