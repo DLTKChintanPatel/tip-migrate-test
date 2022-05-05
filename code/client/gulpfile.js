@@ -70,10 +70,17 @@ function serve() {
     http://stackoverflow.com/questions/31448114/how-to-transpile-compile-sass-scss-with-node-sass-and-gulp-sass-based-on-libsas
 
     PlugIn link: https://www.npmjs.com/package/gulp-sass
-    */
+    */ 
+    tsProject.src().pipe(tsProject()).js.pipe(gulp.dest("dist/"));
+    gulp.src('./src/**/*.html')
+        .pipe(watch('./src/**/*.html'))
+        .pipe(gulp.dest('./dist/'));
+    gulp.src('./src/**/*.js')
+        .pipe(watch('./src/**/*.js'))
+        .pipe(gulp.dest('./dist/'));
     gulp.src('./src/sm_client/app/sass/**/*.scss')
-            .pipe(sass().on('error', sass.logError))
-            .pipe(gulp.dest('./src/sm_client/app'));
+        .pipe(sass().on('error', sass.logError))
+        .pipe(gulp.dest('./src/sm_client/app'));
     
 
     return $.nodemon(nodeOptions)

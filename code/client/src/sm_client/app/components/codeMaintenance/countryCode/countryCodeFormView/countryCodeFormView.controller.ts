@@ -2,6 +2,8 @@
 'use strict';
 import angular from 'angular';
 import CountryCodeController from '../countryCode.controller';
+import $log from "hlog";
+
 
 class CountryCodeFormViewController extends CountryCodeController {
     location: any;
@@ -123,12 +125,12 @@ class CountryCodeFormViewController extends CountryCodeController {
     }
 
     cleanup ( eventType, event? ) {
-        // $log.info( "cleanup eventType =" + eventType );
+        $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         switch ( eventType ) {
             case "stateChange":
                 super.cleanup();
-                // $log.info( "goingtostate=", super.getGoingToState() );
+                $log.info( "goingtostate=", super.getGoingToState() );
                 if (this.domain.recordEdited && this.checkGoingToStateToSaveModifiedData() && event) {
                     event.preventDefault();
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -144,7 +146,7 @@ class CountryCodeFormViewController extends CountryCodeController {
                 super.cleanup("unloadHandler");
                 break;
             case "tip:logout":
-                // $log.info( "unloadHandler" );
+                $log.info( "unloadHandler" );
                 doLogout = false;
                 break;
         }

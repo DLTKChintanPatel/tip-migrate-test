@@ -16,9 +16,7 @@
       "DataSource": [
         "./node_modules/devextreme/data/data_source.d.ts"
       ],
-      "tslog": [
-        "./node_modules/tslog/dist/types/index.d.ts"
-      ]
+      "hlog": ["src/sm_client/scripts/hiram-logger.js"]
     },
     "baseUrl": "./",
     "typeRoots": [
