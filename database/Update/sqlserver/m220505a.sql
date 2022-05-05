@@ -21,8 +21,8 @@ DECLARE @AllowSubscribeAllLogin NVARCHAR(1);
 DECLARE @CmPwadminPk numeric(10,0);
 DECLARE @CmPwadminCursor CURSOR;
 
-execute @res = update_begin_step @p_update_file_name = @filename, @p_version = '10.0.0.17';
-if @res = 1;
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.17';
+if @res = 1
 Begin
 	PRINT 'skipped ' + @filename
 	RETURN
@@ -46,6 +46,7 @@ Begin
 			UPDATE CM_PWADMIN
 			SET ALLOW_SUBSCRIBE_OWN_LOGIN='T', ALLOW_SUBSCRIBE_ALL_LOGIN='F'
 			WHERE CM_PWADMIN_PK=@CmPwadminPk;
+		END;	
 		
 		FETCH NEXT FROM @CmPwadminCursor INTO @AllowSubscribeOwnLogin, @AllowSubscribeAllLogin, @CmPwadminPk
 	END;
