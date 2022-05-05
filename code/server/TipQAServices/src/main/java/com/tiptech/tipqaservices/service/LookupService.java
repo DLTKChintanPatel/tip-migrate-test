@@ -1437,7 +1437,7 @@ public class LookupService {
             }
         }
         List<FindFormGWorkOrderOperationStepsDTO> operationStepList = gWorkOrderOperationStepsDAO.getWorkOrderOperationStepsList(request.getWorkOrder(),
-                request.getOperationCode(), request.getOperationDesc(), businessUnitList, request.getAppliesToIp(), request.getAppliesToSn(), changeEventNum);
+                request.getOperationCode(), request.getOperationDesc(), businessUnitList, request.getAppliesToIp(), request.getAppliesToSn(), changeEventNum, request.isFromWorkOrderHoldStep());
         if(request.isFromWorkOrderHoldStep()) {
             int latestWaitingStepIndex = workOrderService.indexOfLatestWaitingStep(operationStepList.stream().map(r -> {
                 GWorkOrderOperationSteps step = new GWorkOrderOperationSteps();
