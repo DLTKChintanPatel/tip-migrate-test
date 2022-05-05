@@ -1,4 +1,4 @@
-// LINT_TAG FE7575690BC18E80E4A363AAF16DF6706F343E099F5BBC05E118E1C16AC9517F
+// LINT_TAG F13DC8E19FE867DA0D71262A1567D33A2BF8D8911A5665D890B6C74EEC7FDFEA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -189,6 +189,7 @@ public class CustomerDAO {
             ca.add(Restrictions.in("businessUnit", buList));
         }
         ca.add(Restrictions.eq("customerNumber", customerNumber));
+        ca.add(Restrictions.eq("RStatus", "A"));
         GCustomer customerRecord = (GCustomer) ca.uniqueResult();
         return customerRecord;
     }
