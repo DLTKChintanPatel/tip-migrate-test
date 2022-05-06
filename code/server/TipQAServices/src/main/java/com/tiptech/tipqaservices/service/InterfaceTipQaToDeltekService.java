@@ -1054,13 +1054,14 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
             Session session = sessionFactoryDel.openSession();
             try {
                 String mainViewName = "TIPQA_SERIAL_LOT_SUB_KEY_V";
-                Boolean isMainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDel, mainViewName, agentInfo);
+                String fullyQualifiedView = getFullyQualifiedViewName(mainViewName, getSchemaName(sessionFactoryDel));
+                Boolean isMainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDel, fullyQualifiedView, agentInfo);
                 if (!isMainViewPresent) {
                     agentLog.addAgentLogDetails(
                             agentInfo,
                             logId,
                             EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                            "Serial Lot View: " + mainViewName + " is missing",
+                            "Serial Lot View: " + fullyQualifiedView + " is missing",
                             logs);
                     sessionFactoryDel = null;
                 }
@@ -1081,18 +1082,30 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
         SessionFactory sessionFactoryDel = getSeseionFactoryToFecthSerialLotSubkey(agentInfo, logId, logs);
         if(sessionFactoryDel != null) {
             String mainViewName = "TIPQA_SERIAL_LOT_SUB_KEY_V";
-            List<Object[]> subKeyList = interfaceDeltekToTipQaDAO.getHostLotSerialSubKey(
-                    sessionFactoryDel,
-                    mainViewName,
-                    hostTrans.getWarehouse(),
-                    hostTrans.getQaOrderNumber(),
-                    null,
-                    null
-            );
-            if(subKeyList != null && subKeyList.size() > 0) {
-                for(Object[] element: subKeyList) {
-                    long subkey = element[0] == null ? 0L: ((BigDecimal)element[0]).longValue();
-                    maxSubKey = Math.max(maxSubKey, subkey);
+            String fullyQualifiedView = getFullyQualifiedViewName(mainViewName, getSchemaName(sessionFactoryDel));
+            Boolean isMainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDel, fullyQualifiedView, agentInfo);
+            if (!isMainViewPresent) {
+                agentLog.addAgentLogDetails(
+                        agentInfo,
+                        logId,
+                        EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        "Serial Lot Sub Key View: " + fullyQualifiedView + " is missing",
+                        logs);
+                sessionFactoryDel = null;
+            } else {
+                List<Object[]> subKeyList = interfaceDeltekToTipQaDAO.getHostLotSerialSubKey(
+                        sessionFactoryDel,
+                        fullyQualifiedView,
+                        hostTrans.getWarehouse(),
+                        hostTrans.getQaOrderNumber(),
+                        null,
+                        null
+                );
+                if (subKeyList != null && subKeyList.size() > 0) {
+                    for (Object[] element : subKeyList) {
+                        long subkey = element[0] == null ? 0L : ((BigDecimal) element[0]).longValue();
+                        maxSubKey = Math.max(maxSubKey, subkey);
+                    }
                 }
             }
         }
