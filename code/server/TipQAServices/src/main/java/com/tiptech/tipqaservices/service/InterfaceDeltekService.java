@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
 import com.tiptech.tipqadatamodel.util.JsonHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.hibernate.SessionFactory;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
@@ -48,5 +49,23 @@ public class InterfaceDeltekService extends InterfaceERPService {
                 samlTokenRequestUrl, redirectUrls);
         restService.setHttpServer(url);
         return restService;
+    }
+
+    protected String getFullyQualifiedViewName(String viewName, String schemaUserName) {
+        String result = viewName;
+
+        if(schemaUserName != null && schemaUserName.trim().length() > 0) {
+            result = schemaUserName.trim() + "." + viewName.trim();
+        }
+        logger.trace("Deltek view fully qualified name is : "+ result);
+        return result;
+    }
+
+    protected String getSchemaName (SessionFactory sessionFactory) {
+        String schemaName = "";
+        if(sessionFactory != null && sessionFactory.getProperties().containsKey("hibernate.connection.schemausername")) {
+            schemaName = (String) sessionFactory.getProperties().get("hibernate.connection.schemausername");
+        }
+        return schemaName;
     }
 }
