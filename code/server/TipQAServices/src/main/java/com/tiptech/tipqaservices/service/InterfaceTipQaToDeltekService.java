@@ -1482,7 +1482,9 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                 }
                 processMaterialTransaction(materialTransactionRecord, gHostTransDisp, interfaceAgentLogDTO);
                 gHostTransDAO.saveOrUpdateGHostTrans(materialTransactionRecord, false);
-                gHostTransDispDAO.saveOrUpdateGHostTrans(gHostTransDisp, false);
+                if(gHostTransDisp != null) {
+                    gHostTransDispDAO.saveOrUpdateGHostTrans(gHostTransDisp, false);
+                }
             }
         } catch (Exception ex) {
             logExceptionForAgent(ex, "InterfaceTipQaToDeltekService.processAgentMaterialTransactions", interfaceAgentLogDTO);
