@@ -1438,14 +1438,15 @@ public class LookupService {
         }
         List<FindFormGWorkOrderOperationStepsDTO> operationStepList = gWorkOrderOperationStepsDAO.getWorkOrderOperationStepsList(request.getWorkOrder(),
                 request.getOperationCode(), request.getOperationDesc(), businessUnitList, request.getAppliesToIp(), request.getAppliesToSn(), changeEventNum, request.isFromWorkOrderHoldStep());
-        if(request.isFromWorkOrderHoldStep()) {
-            int latestWaitingStepIndex = workOrderService.indexOfLatestWaitingStep(operationStepList.stream().map(r -> {
-                GWorkOrderOperationSteps step = new GWorkOrderOperationSteps();
-                PropertyHelper.copyProperties(r, step);
-                return step;
-            }).collect(Collectors.toList()));
-            operationStepList = operationStepList.subList(latestWaitingStepIndex, operationStepList.size());
-        }
+        //TCS-1980 removing latest waiting step validation - allowing user to select any step. leaving code in incase we want to revert this.
+//        if(request.isFromWorkOrderHoldStep()) {
+//            int latestWaitingStepIndex = workOrderService.indexOfLatestWaitingStep(operationStepList.stream().map(r -> {
+//                GWorkOrderOperationSteps step = new GWorkOrderOperationSteps();
+//                PropertyHelper.copyProperties(r, step);
+//                return step;
+//            }).collect(Collectors.toList()));
+//            operationStepList = operationStepList.subList(latestWaitingStepIndex, operationStepList.size());
+//        }
         response.setOperationCodeList(operationStepList);
 
         return response;
