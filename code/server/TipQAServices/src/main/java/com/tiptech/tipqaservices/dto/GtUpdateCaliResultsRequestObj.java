@@ -1,4 +1,4 @@
-// LINT_TAG A4EF081FDA894CCD3358170D7079BB6EF4B07452FA3E2169B67A1C9D5999D8F3
+// LINT_TAG CDA1F83E7C6798D4EC71656A7FC319C5EC1C450BD370880C7E2A2B3BFE300577
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
+import java.math.BigDecimal;
 import java.util.Date;
 
 /**
@@ -39,7 +40,7 @@ public class GtUpdateCaliResultsRequestObj {
     private String calComplete;
     private String pmComplete;
     private String cirtificateNumber;
-    private Long calibrationCost;
+    private BigDecimal calibrationCost;
     private String calibWithAdj;
     private String passOrFail;
     private Long calRecMtsn;
@@ -149,11 +150,11 @@ public class GtUpdateCaliResultsRequestObj {
         this.cirtificateNumber = cirtificateNumber;
     }
 
-    public Long getCalibrationCost() {
+    public BigDecimal getCalibrationCost() {
         return calibrationCost;
     }
 
-    public void setCalibrationCost(Long calibrationCost) {
+    public void setCalibrationCost(BigDecimal calibrationCost) {
         this.calibrationCost = calibrationCost;
     }
 
