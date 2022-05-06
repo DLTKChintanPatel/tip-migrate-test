@@ -50,12 +50,6 @@
           CM module.</comment>
       </column>
     </property>
-    <property name="appliesToSfe" type="string">
-      <column length="1" name="APPLIES_TO_SFE" not-null="true" default="'F'">
-        <comment>Applies To SFE : When the field is true it denotes that this setup parameter, code, type, etc., can be used in the SFE module. When false it is not used in
-          SFE module.</comment>
-      </column>
-    </property>
   </class>
 
   <database-object>
