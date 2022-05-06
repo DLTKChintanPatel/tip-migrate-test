@@ -462,8 +462,8 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
                 "                    <INVT_ABBRV_CD_FR>%invAbbrev%</INVT_ABBRV_CD_FR>" +
                 "                    <INVT_LOC_ID_FR>%locatorId%</INVT_LOC_ID_FR>" +
                 "                    <ITEM_ID>%partNumber%</ITEM_ID>" +
-                "                    <ITEM_RVSN_ID>%partRev%</ITEM_RVSN_ID>";
-
+                "                    <ITEM_RVSN_ID>%partRev%</ITEM_RVSN_ID>" +
+                "                    <TRN_QTY>%qty%</TRN_QTY>";
                 if(gHostTransDisp != null) {
                     xml = xml +
                             "                    <TRN_QTY>%qty%</TRN_QTY>" +
@@ -489,8 +489,8 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
         xml = xml.replace("%locatorId%",materialTransactionRecord.getLocatorId() == null ? "" : String.valueOf(materialTransactionRecord.getLocatorId()));
         xml = xml.replace("%partNumber%", materialTransactionRecord.getPartNumber());
         xml = xml.replace("%partRev%", materialTransactionRecord.getPartRevision() == null ? "" : materialTransactionRecord.getPartRevision());
+        xml = xml.replace("%qty%", String.valueOf(materialTransactionRecord.getQtyAccepted().negate()));
         if(gHostTransDisp != null) {
-            xml = xml.replace("%qty%", String.valueOf(gHostTransDisp.getQuantity().negate()));
             xml = xml.replace("%lotID%", gHostTransDisp.getLotCode() == null ? "" : gHostTransDisp.getLotCode());
             xml = xml.replace("%toLotID%", gHostTransDisp.getLotCode() == null ? "" : gHostTransDisp.getLotCode());
             xml = xml.replace("%mmmsrltTRNQty%", String.valueOf(gHostTransDisp.getQuantity().negate()));
