@@ -457,13 +457,14 @@ class WOOpStepRelController extends WorkInstructionController {
                     this.warningMessage = this.vari[0].DUPLICATE_ROUTING_STEP;
                     angular.element('#generalRoutingOpWarningModal').modal('show');
                 }
-                if (!applyingStepList && this.isStepOnHold(data, true)) {
-                    response = false;
-                    this.warningMessage = this.getVariMessage("YOU_CANNOT_UPDATE_A_STEP_ORDER_SUB_STEP_COMBINATION_TO_LESS_THAN_THE_CURRENT_HOLD_STEP_ORDER_1_SUB_STEP_ORDER_2");
-                    this.warningMessage = this.warningMessage.replace("%1%", lodash.get(this, "domain.workInstructions.selectedWo.holdStepOrder", 0));
-                    this.warningMessage = this.warningMessage.replace("%2%", lodash.get(this, "domain.workInstructions.selectedWo.holdStepOrderSub", 0));
-                    angular.element('#generalRoutingOpWarningModal').modal('show');
-                }
+                // TCS-1980 Removing step hold validation
+                // if (!applyingStepList && this.isStepOnHold(data, true)) {
+                //     response = false;
+                //     this.warningMessage = this.getVariMessage("YOU_CANNOT_UPDATE_A_STEP_ORDER_SUB_STEP_COMBINATION_TO_LESS_THAN_THE_CURRENT_HOLD_STEP_ORDER_1_SUB_STEP_ORDER_2");
+                //     this.warningMessage = this.warningMessage.replace("%1%", lodash.get(this, "domain.workInstructions.selectedWo.holdStepOrder", 0));
+                //     this.warningMessage = this.warningMessage.replace("%2%", lodash.get(this, "domain.workInstructions.selectedWo.holdStepOrderSub", 0));
+                //     angular.element('#generalRoutingOpWarningModal').modal('show');
+                // }
             } else {
                 response = false;
                 this.warningMessage = this.vari[0].BLANK_OPERATION_CODE;
@@ -705,8 +706,7 @@ class WOOpStepRelController extends WorkInstructionController {
             || !operationStep
             || (operationStep.fromHost == "T" && !this.allowEditRouteFromHost)
             || (operationStep.operationStatus != 'W' && operationStep.operationStatus != 'A')
-            || (this.opRecordedEdited && operationStep != this.selectedStep)
-            || this.isStepOnHold(operationStep, false);
+            || (this.opRecordedEdited && operationStep != this.selectedStep);
     }
 
     isStepOnHold(operationStep, ignoreOpRecordEdited) {
@@ -807,8 +807,7 @@ class WOOpStepRelController extends WorkInstructionController {
             $log.info('onEditingStart', e);
             if ((self.opRecordedEdited == true && e.key != self.selectedStep)
             || (e.key && e.key.fromHost == "T" && !this.allowEditRouteFromHost)
-            || (e.key && e.key.operationStatus != 'W' && e.key.operationStatus != 'A')
-            || this.isStepOnHold(e.key, false)) {
+            || (e.key && e.key.operationStatus != 'W' && e.key.operationStatus != 'A')) {
                 e.cancel = true;
             }
         };
@@ -1535,9 +1534,6 @@ class WOOpStepRelController extends WorkInstructionController {
                 });
                 if ( res ) {
                     hasDup = true;
-                }
-                if (this.isStepOnHold(step, true)) {
-                    holdStepValidationPassed = false;
                 }
             }
             if (!holdStepValidationPassed) {
