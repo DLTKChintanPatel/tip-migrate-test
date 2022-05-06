@@ -1,4 +1,4 @@
-// LINT_TAG F1E55E1055717ABB60FE34DED4CEF5198E38A52A4280060E998C8F6C584FBF5A
+// LINT_TAG 381C74DAA6BF08BC5315238A152E1FF930BCC25C5D9CB9E7A6EE69E5DC58160B
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -739,7 +739,9 @@ class GTMasterCalibrationController extends GTMasterController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "CALIBRATION_COST"
+                "helpdoc_key":             "CALIBRATION_COST",
+                "numMaxValue":             99999999999.9999,
+                "numMinValue":             0
             },
             {
                 "id":                      "toolFamily",

@@ -42,7 +42,7 @@
                             <div class="col-sm-12 has-feedback">
                                 <label>{{vm.vari[0].CALIBRATION_COST}}</label>
                                 <input ng-change="vm.valueChanged()" class="form-control" type="text" validate-number id="calibrationCostFromSupplier"
-                                    ng-model="vm.currentSelectedRecord.calibrationCost" ng-disabled="vm.fieldReadOnly()"
+                                    ng-model="vm.currentSelectedRecord.calibrationCost" ng-disabled="vm.fieldReadOnly()" min="0" max="99999999999.9999"
                                     ng-focus="vm.helpModalListener(vm.vari[0].CALIBRATION_COST, 'Calibration_Cost', 'b6b9ce60dfb477ce52f3c2fc0f56a1795aaeb6fbd57dca9a515e04b79d338ca8:1')"/>
                             </div>
                         </div>
