@@ -462,16 +462,21 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
                 "                    <INVT_ABBRV_CD_FR>%invAbbrev%</INVT_ABBRV_CD_FR>" +
                 "                    <INVT_LOC_ID_FR>%locatorId%</INVT_LOC_ID_FR>" +
                 "                    <ITEM_ID>%partNumber%</ITEM_ID>" +
-                "                    <ITEM_RVSN_ID>%partRev%</ITEM_RVSN_ID>" +
-                "                    <TRN_QTY>%qty%</TRN_QTY>" +
-                "                   <MMMSRLT tranType='INSERT'>" +
-                "                       <LOT_ID>%lotID%</LOT_ID>" +
-                "                       <LOT_ID_TO>%toLotID%</LOT_ID_TO>" +
-                "                       <MAINT_FL>Y</MAINT_FL>" +
-                "                       <MMMSRLT_TRN_QTY>%mmmsrltTRNQty%</MMMSRLT_TRN_QTY>" +
-                "                       <SERIAL_ID>%serialID%</SERIAL_ID>" +
-                "                       <SERIAL_ID_TO>%toSerialID%</SERIAL_ID_TO>" +
-                "                   </MMMSRLT>" +
+                "                    <ITEM_RVSN_ID>%partRev%</ITEM_RVSN_ID>";
+
+                if(gHostTransDisp != null) {
+                    xml = xml +
+                            "                    <TRN_QTY>%qty%</TRN_QTY>" +
+                            "                   <MMMSRLT tranType='INSERT'>" +
+                            "                       <LOT_ID>%lotID%</LOT_ID>" +
+                            "                       <LOT_ID_TO>%toLotID%</LOT_ID_TO>" +
+                            "                       <MAINT_FL>Y</MAINT_FL>" +
+                            "                       <MMMSRLT_TRN_QTY>%mmmsrltTRNQty%</MMMSRLT_TRN_QTY>" +
+                            "                       <SERIAL_ID>%serialID%</SERIAL_ID>" +
+                            "                       <SERIAL_ID_TO>%toSerialID%</SERIAL_ID_TO>" +
+                            "                   </MMMSRLT>";
+                }
+                xml = xml +
                 "              </PCMMOISS_INVTTRNLN_CTW>" +
                 "        </PCMMOISS_INVTTRN_HDR>" +
                 "</pcmmoissinvttrn>";
@@ -484,12 +489,13 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
         xml = xml.replace("%locatorId%",materialTransactionRecord.getLocatorId() == null ? "" : String.valueOf(materialTransactionRecord.getLocatorId()));
         xml = xml.replace("%partNumber%", materialTransactionRecord.getPartNumber());
         xml = xml.replace("%partRev%", materialTransactionRecord.getPartRevision() == null ? "" : materialTransactionRecord.getPartRevision());
-        xml = xml.replace("%qty%", String.valueOf(gHostTransDisp.getQuantity().negate()));
-        xml = xml.replace("%lotID%", gHostTransDisp.getLotCode() == null ? "" : gHostTransDisp.getLotCode());
-        xml = xml.replace("%toLotID%",gHostTransDisp.getLotCode() == null ? "" : gHostTransDisp.getLotCode());
-        xml = xml.replace("%mmmsrltTRNQty%",  String.valueOf(gHostTransDisp.getQuantity().negate()));
-        xml = xml.replace("%serialID%", gHostTransDisp.getSerialNum() == null ? "" : gHostTransDisp.getSerialNum());
-        xml = xml.replace("%toSerialID%", gHostTransDisp.getSerialNum() == null ? "" : gHostTransDisp.getSerialNum());
+        if(gHostTransDisp != null) {
+            xml = xml.replace("%qty%", String.valueOf(gHostTransDisp.getQuantity().negate()));
+            xml = xml.replace("%lotID%", gHostTransDisp.getLotCode() == null ? "" : gHostTransDisp.getLotCode());
+            xml = xml.replace("%toLotID%", gHostTransDisp.getLotCode() == null ? "" : gHostTransDisp.getLotCode());
+            xml = xml.replace("%mmmsrltTRNQty%", String.valueOf(gHostTransDisp.getQuantity().negate()));
+            xml = xml.replace("%serialID%", gHostTransDisp.getSerialNum() == null ? "" : gHostTransDisp.getSerialNum());
+        }
 
         return xml;
     }

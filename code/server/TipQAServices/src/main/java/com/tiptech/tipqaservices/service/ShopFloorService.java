@@ -5739,19 +5739,23 @@ public class ShopFloorService {
                 hostTrans.setPersonnelId(userDAO.getPersonnelId(userInfo.getLoginId()));
                 hostTrans.setHostOrganization(material.getHostOrganization());
                 long GHostTransPk = inspectionDAO.saveGHostTrans(hostTrans);
-                GHostTransDisp hostTransDisp = new GHostTransDisp();
-                hostTransDisp.setgHostTransPk(GHostTransPk);
-                hostTransDisp.setTranstat("R");
-                hostTransDisp.setModuleCode("TCM");
-                hostTransDisp.setBusinessUnit(hostTrans.getBusinessUnit());
-                hostTransDisp.setQaOrderNumber(hostTrans.getQaOrderNumber());
-                hostTransDisp.setQuantity(request.getTransactionQuantity());
-                hostTransDisp.setHostTransQty(request.getTransactionQuantity());
-                hostTransDisp.setHostOrderNumber(request.getTransactionTypeId());
-                hostTransDisp.setLotCode(material.getLotNumber());
-                hostTransDisp.setSerialNum(material.getSerialnum());
-                hostTransDisp.setShelfLifeExpire(material.getExpirationDate());
-                inspectionDAO.saveGHostTransDisp(hostTransDisp);
+                // project requires no gHost trans disp
+                GBusinessUnit businessUnitObj = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
+                if(!isNull(businessUnitObj) && !isNull(businessUnitObj.getgBusinessUnitExt()) && "T".equals(businessUnitObj.getgBusinessUnitExt().getHostMatConsumption())) {
+                    GHostTransDisp hostTransDisp = new GHostTransDisp();
+                    hostTransDisp.setgHostTransPk(GHostTransPk);
+                    hostTransDisp.setTranstat("R");
+                    hostTransDisp.setModuleCode("TCM");
+                    hostTransDisp.setBusinessUnit(hostTrans.getBusinessUnit());
+                    hostTransDisp.setQaOrderNumber(hostTrans.getQaOrderNumber());
+                    hostTransDisp.setQuantity(request.getTransactionQuantity());
+                    hostTransDisp.setHostTransQty(request.getTransactionQuantity());
+                    hostTransDisp.setHostOrderNumber(request.getTransactionTypeId());
+                    hostTransDisp.setLotCode(material.getLotNumber());
+                    hostTransDisp.setSerialNum(material.getSerialnum());
+                    hostTransDisp.setShelfLifeExpire(material.getExpirationDate());
+                    inspectionDAO.saveGHostTransDisp(hostTransDisp);
+                }
             }
         }
         return response;
