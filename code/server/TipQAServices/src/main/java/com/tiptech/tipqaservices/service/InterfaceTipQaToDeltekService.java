@@ -1458,7 +1458,9 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                     break;
                 }
                 GHostTransDisp gHostTransDisp = gHostTransDispDAO.getGHostTransDisp (materialTransactionRecord.getGHostTransPk(), agentInfo);
-                if(gHostTransDisp == null){
+                GBusinessUnit businessUnitObj = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
+                if(gHostTransDisp == null &&
+                        !isNull(businessUnitObj) && !isNull(businessUnitObj.getgBusinessUnitExt()) && "T".equals(businessUnitObj.getgBusinessUnitExt().getHostMatConsumption())){
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                             "TCM Material Allocation Record Failed: No G Host Trans Disp record is associated with G HOST TRANS record. G Host Trans Pk :"+ materialTransactionRecord.getGHostTransPk() +
                                     " Transaction Type Id :"+ materialTransactionRecord.getHostOrderNumber() + "  for Work Order " + materialTransactionRecord.getQaOrderNumber() + ", Component Part Number " + materialTransactionRecord.getPartNumber() + " Quantity:  "
@@ -1494,7 +1496,9 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                 validationMessage = "Material Transaction Record Validation failed: " + validationMessage;
                 materialTransactionRecord.setErrorMsg(validationMessage);
                 materialTransactionRecord.setTranstat("E");
-                gHostTransDisp.setTranstat("E");
+                if(gHostTransDisp != null) {
+                    gHostTransDisp.setTranstat("E");
+                }
                 throw new Exception(validationMessage);
             }
 
@@ -1507,11 +1511,15 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Deltek server throws Info/Warning message: " + soapResponse.getMessage(), logs);
                 case SUCCESS:
                     materialTransactionRecord.setTranstat("C");
-                    gHostTransDisp.setTranstat("C");
+                    if(gHostTransDisp != null) {
+                        gHostTransDisp.setTranstat("C");
+                    }
                     break;
                 case ERROR:
                     materialTransactionRecord.setTranstat("E");
-                    gHostTransDisp.setTranstat("E");
+                    if(gHostTransDisp != null) {
+                        gHostTransDisp.setTranstat("E");
+                    }
                     materialTransactionRecord.setErrorMsg(soapResponse.getMessage());
                     interfaceAgentNotificationService.handleAgentNotifications(materialTransactionRecord.getErrorMsg(), uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Deltek server throws Error message: " + soapResponse.getMessage(), logs);
