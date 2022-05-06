@@ -466,7 +466,6 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
                 "                    <TRN_QTY>%qty%</TRN_QTY>";
                 if(gHostTransDisp != null) {
                     xml = xml +
-                            "                    <TRN_QTY>%qty%</TRN_QTY>" +
                             "                   <MMMSRLT tranType='INSERT'>" +
                             "                       <LOT_ID>%lotID%</LOT_ID>" +
                             "                       <LOT_ID_TO>%toLotID%</LOT_ID_TO>" +
