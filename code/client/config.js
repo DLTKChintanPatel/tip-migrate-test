@@ -62,7 +62,6 @@ System.config({
     "summernote": "github:summernote/summernote@0.8.12",
     "text": "github:systemjs/plugin-text@0.0.11",
     "toastr": "github:CodeSeven/toastr@2.1.2",
-    // "tslog": "node_modules/tslog/dist",
     "typescript": "npm:typescript@4.6.4/lib/typescript.js",
     "github:CodeSeven/toastr@2.1.2": {
       "css": "github:systemjs/plugin-css@0.1.20",
