@@ -1,4 +1,4 @@
-// LINT_TAG CED4CEA71FF630055BC82D02112BBC7A20E89322A288DCA0E7AB643D4AAF5A18
+// LINT_TAG F2B9ECBDDFB47E6FABA7FDEFB3345FDD1C2109040526F2453613559B7E351A4E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3729,7 +3729,7 @@ class NcIdentificationController extends NonconformanceController {
         },
         {
             "id":                      "customerNumber",
-            "elementType":             "lowercasesearchableinput",
+            "elementType":             "searchableinput",
             "displayLabelID":          "CUSTOMER",
             "isVisible":               true,
             "drawRedBorder":           false,
