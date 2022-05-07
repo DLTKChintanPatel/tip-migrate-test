@@ -1,4 +1,4 @@
-// LINT_TAG 68699E7485467D35F074AB3246F8B1334CB940CF02DED3760964D7BE0A2E0243
+// LINT_TAG 48839AEA2E2D0E8FD722EA50F3D363F11DBFF8D1033C223E5F448A2C84CDBCBE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8070,6 +8070,11 @@ class ShopFloorExecutionController extends ComponentController {
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout(groupManagementInfo) {
         let operationCode = !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.operationCode : this.domain.currentOperationInfo.operation.operationCode;
+        //layout is saved at operation BU level
+        /** Use the current operation BU only when its available and not group managed. Group managed items can have operations from MBU and CBU as well. Hence use logged in BU for the usecase */
+        let layoutBusinessUnit = ((this.domain && this.domain.currentOperationInfo && this.domain.currentOperationInfo.operation  && this.domain.currentOperationInfo.operation.businessUnit
+            && this.objectIsEmpty(groupManagementInfo)) ? this.domain.currentOperationInfo.operation.businessUnit : this.userData.businessUnit);
+
         let typeRev = !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.opcodeRevision : this.domain.currentOperationInfo.woOperationStepRecord.opcodeRevision;
         //let operationCode = 'OPCODE1'
         let params = {
@@ -8077,7 +8082,7 @@ class ShopFloorExecutionController extends ComponentController {
             "screenName":   'operationCustomDataCapture',
             "typeCode":     operationCode,
             "typeRev":      typeRev,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": layoutBusinessUnit
         };
         super.loadUILayout(params).then(result => {
             if (result && angular.isString(result.layoutObject)) {
@@ -17445,7 +17450,7 @@ class ShopFloorExecutionController extends ComponentController {
     formateBeforeSaving(params) {
         const self = this;
         if (typeof params.inventory.dateOfInventory === 'object') {
-            params.inventory.dateOfInventory = self.dateToFrmtDate(params.inventory.dateOfInventory);
+            params.inventory.dateOfInventory = self.dateToFrmtDateDetailedWithoutAmPm(params.inventory.dateOfInventory);
         }
 
         if (typeof params.inventory.dateRevised === 'object') {
@@ -17465,11 +17470,11 @@ class ShopFloorExecutionController extends ComponentController {
         }
 
         if (typeof params.inventory.shelfLifeWipExpirationDate === 'object') {
-            params.inventory.shelfLifeWipExpirationDate = self.dateToFrmtDateDetailed(params.inventory.shelfLifeWipExpirationDate);
+            params.inventory.shelfLifeWipExpirationDate = self.dateToFrmtDateDetailedWithoutAmPm(params.inventory.shelfLifeWipExpirationDate);
         }
 
         if (typeof params.inventory.dateContainerOpened === 'object') {
-            params.inventory.dateContainerOpened = self.dateToFrmtDateDetailed(params.inventory.dateContainerOpened);
+            params.inventory.dateContainerOpened = self.dateToFrmtDateDetailedWithoutAmPm(params.inventory.dateContainerOpened);
         }
 
         if (typeof params.inventory.lifeLimitExpDate === 'object') {
