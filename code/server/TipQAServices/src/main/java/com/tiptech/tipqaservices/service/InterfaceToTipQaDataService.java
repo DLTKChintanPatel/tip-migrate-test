@@ -1019,7 +1019,6 @@ public class InterfaceToTipQaDataService {
         String agentLogExceptionPrefix = isWOSubAgent ? "InterfaceToTipQaDAO.processAgentWorkOrderBom Exception: " : "InterfaceToTipQaDAO.processAgentBom Exception: ";
         String workOrderExceptionPrefix = "InterfaceToTipQaDataService.processAgentWorkOrderBom Exception: ";
         int agentRecordProcessCount = 0;
-        SnSetup snSetup = stgWorkOrderDAO.getSnSetup(businessUnit);
         Boolean isErrorFromBOMLower = false;
 
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
