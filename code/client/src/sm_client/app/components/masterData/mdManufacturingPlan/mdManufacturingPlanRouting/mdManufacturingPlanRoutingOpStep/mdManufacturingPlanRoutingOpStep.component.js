@@ -1,5 +1,5 @@
 'use strict';
-import template from './mdManufacturingPlanRoutingOpStep.html!text';
+import template from './mdManufacturingPlanRoutingOpStep.html';
 import controller from './mdManufacturingPlanRoutingOpStep.controller';
 
 let mdManufacturingPlanRoutingOpStepComponent = function(){

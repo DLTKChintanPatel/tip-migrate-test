@@ -7,7 +7,7 @@ import sampleMethodToSampleSizeComponent from './sampleMethodToSampleSize.compon
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import sampleMethodToSampleSizeQuery from './sampleMethodToSampleSizeQuery/sampleMethodToSampleSizeQuery';
 import sampleMethodToSampleSizeList from './sampleMethodToSampleSizeList/sampleMethodToSampleSizeList';
 import sampleMethodToSampleSizeFormView from './sampleMethodToSampleSizeFormView/sampleMethodToSampleSizeFormView';

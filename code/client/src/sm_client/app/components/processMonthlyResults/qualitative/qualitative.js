@@ -6,7 +6,7 @@ import qualitativeComponent from './qualitative.component';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import qualitativeService from './qualitative.svc';
 import 'angular-ui-sortable';
 import Grid from '../../grid/grid';

@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './mdManufacturingPlan.html!text';
+import template from './mdManufacturingPlan.html';
 import controller from './mdManufacturingPlanState.controller';
 
 let mdManufacturingPlanComponent = function() {

@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './assetUsageWO.html!text';
+import template from './assetUsageWO.html';
 import controller from './assetUsageWO.controller';
 import './assetUsageWO.css!';
 

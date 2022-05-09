@@ -1,5 +1,5 @@
 'use strict';
-import template from './sfeOperationNotes.html!text';
+import template from './sfeOperationNotes.html';
 import controller from './sfeOperationNotes.controller';
 
 let sfeOperationNotesComponent = function(){

@@ -6,7 +6,7 @@ import 'angular-mocks';
 import rskProcessing from './rskProcessing';
 import CaDiscrepancyController from './rskProcessing.controller';
 import rskProcessingComponent from './rskProcessing.component';
-import CaDiscrepancyTemplate from './rskProcessing.html!text';
+import CaDiscrepancyTemplate from './rskProcessing.html';
 
 describe('rskProcessing', ()=>{
 	let $rootScope,

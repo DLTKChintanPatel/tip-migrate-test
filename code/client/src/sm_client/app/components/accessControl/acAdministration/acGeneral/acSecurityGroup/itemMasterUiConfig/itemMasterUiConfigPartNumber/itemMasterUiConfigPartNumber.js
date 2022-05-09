@@ -6,7 +6,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import itemMasterPartNumberService from '../../../../../../codeMaintenance/itemMaster/itemMasterPartNumber/itemMasterPartNumber.svc';
 import controller from '../../../../../../codeMaintenance/itemMaster/itemMasterPartNumber/itemMasterPartNumber.controller';
-import template from '../../../../../../codeMaintenance/itemMaster/itemMasterPartNumber/itemMasterPartNumber.html!text';
+import template from '../../../../../../codeMaintenance/itemMaster/itemMasterPartNumber/itemMasterPartNumber.html';
 
 let itemMasterUiConfigPartNumberComponent = function() {
     return {

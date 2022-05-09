@@ -1,5 +1,5 @@
 'use strict';
-import template from './sfeOrderStatus.html!text';
+import template from './sfeOrderStatus.html';
 import controller from './sfeOrderStatus.controller';
 
 let sfeOrderStatusComponent = function(){

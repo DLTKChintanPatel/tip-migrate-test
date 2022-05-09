@@ -6,7 +6,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import chCauseCorrectiveActionService from '../../../../../chCauseCorrectiveAction/chCauseCorrectiveAction.svc';
 import controller from '../../../../../chCauseCorrectiveAction/chCauseCorrectiveAction.controller';
-import template from '../../../../../chCauseCorrectiveAction/chCauseCorrectiveAction.html!text';
+import template from '../../../../../chCauseCorrectiveAction/chCauseCorrectiveAction.html';
 
 let chTypeUiConfigCauseCorrectiveActionComponent = function(){
     return {

@@ -1,6 +1,6 @@
 'use strict';
 import controller from './tcmWorkOrderRelationState.controller';
-import template from './tcmWorkOrderRelation.html!text';
+import template from './tcmWorkOrderRelation.html';
 
 let tcmWorkOrderRelationComponent = function() {
     return {

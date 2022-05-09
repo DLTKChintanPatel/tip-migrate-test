@@ -1,5 +1,5 @@
 'use strict';
-import template from './introduction.html!text';
+import template from './introduction.html';
 import controller from './introduction.controller';
 
 let introductionComponent = function(){

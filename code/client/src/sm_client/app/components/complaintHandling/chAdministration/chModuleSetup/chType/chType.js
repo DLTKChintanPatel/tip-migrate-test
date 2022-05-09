@@ -7,7 +7,7 @@ import 'angular-ui-sortable';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import chTypeComponent from './chType.component';
 import chTypeService from './chType.svc';
 import chTypeDomain from './chType.domain';

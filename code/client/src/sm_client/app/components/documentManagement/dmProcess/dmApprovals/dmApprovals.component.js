@@ -1,5 +1,5 @@
 'use strict';
-import template from './dmApprovals.html!text';
+import template from './dmApprovals.html';
 import controller from './dmApprovals.controller';
 
 let dmApprovalsComponent = function(){

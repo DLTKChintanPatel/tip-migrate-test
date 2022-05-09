@@ -1,6 +1,6 @@
 // LINT_TAG C0C2FF03CE7FDA475B11CEED91EA2525DE2A8C9154277C2E70D54B3E5A564FCC
 'use strict';
-import template from './partCriticalityCodeList.html!text';
+import template from './partCriticalityCodeList.html';
 import controller from './partCriticalityCodeList.controller';
 
 let partCriticalityCodeListComponent = function(){

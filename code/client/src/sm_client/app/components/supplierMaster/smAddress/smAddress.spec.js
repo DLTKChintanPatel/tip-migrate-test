@@ -6,7 +6,7 @@ import 'angular-mocks';
 import smAddress from './smAddress';
 import SmAddressController from './smAddress.controller';
 import smAddressComponent from './smAddress.component';
-import SmAddressTemplate from './smAddress.html!text';
+import SmAddressTemplate from './smAddress.html';
 
 describe('smAddress', ()=>{
 	let $rootScope,

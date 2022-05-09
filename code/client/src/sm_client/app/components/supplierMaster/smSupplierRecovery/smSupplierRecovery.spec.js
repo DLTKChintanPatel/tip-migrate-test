@@ -6,7 +6,7 @@ import 'angular-mocks';
 import smSupplierRecovery from './smSupplierRecovery';
 import SmListController from './smSupplierRecovery.controller';
 import smSupplierRecoveryComponent from './smSupplierRecovery.component';
-import SmListTemplate from './smSupplierRecovery.html!text';
+import SmListTemplate from './smSupplierRecovery.html';
 
 describe('smSupplierRecovery', ()=>{
 	let $rootScope,

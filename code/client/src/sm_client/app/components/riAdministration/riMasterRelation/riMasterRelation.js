@@ -7,7 +7,7 @@ import riMasterRelationComponent from './riMasterRelation.component';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import riMasterRelationService from './riMasterRelation.svc';
 import riMasterRelationQuery from './riMasterRelationQuery/riMasterRelationQuery';
 import riMasterRelationList from './riMasterRelationList/riMasterRelationList';

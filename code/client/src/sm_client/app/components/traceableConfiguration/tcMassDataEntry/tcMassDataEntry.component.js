@@ -1,5 +1,5 @@
 'use strict';
-import template from './tcMassDataEntry.html!text';
+import template from './tcMassDataEntry.html';
 import controller from './tcMassDataEntry.controller';
 
 let tcMassDataEntryComponent = function () {

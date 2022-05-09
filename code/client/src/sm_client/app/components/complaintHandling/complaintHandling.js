@@ -19,7 +19,7 @@ import chPersonOrApprovalGroup from './chPersonOrApprovalGroup/chPersonOrApprova
 import complaintHandlingDomain from './complaintHandling.domain';
 import complaintHandlingService from './complaintHandling.svc';
 import 'angular-ui-sortable';
-import template from './complaintHandling.html!text';
+import template from './complaintHandling.html';
 import controller from './complaintHandlingState.controller';
 import infoDrilldownForm from '../common/infoDrilldownForm/infoDrilldownForm';
 import LoginIdFindForm from '../common/loginIdFindForm/loginIdFindForm';

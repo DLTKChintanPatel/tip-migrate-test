@@ -7,7 +7,7 @@ import riMaintainLocByInspectionComponent from './riMaintainLocByInspection.comp
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import riMaintainLocByInspectionService from './riMaintainLocByInspection.svc';
 import riMaintainLocByInspectionQuery from './riMaintainLocByInspectionQuery/riMaintainLocByInspectionQuery';
 import riMaintainLocByInspectionList from './riMaintainLocByInspectionList/riMaintainLocByInspectionList';

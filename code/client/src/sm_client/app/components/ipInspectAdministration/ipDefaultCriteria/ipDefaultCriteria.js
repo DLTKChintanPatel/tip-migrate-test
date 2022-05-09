@@ -7,7 +7,7 @@ import ipDefaultCriteriaComponent from './ipDefaultCriteria.component';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import ipDefaultCriteriaService from './ipDefaultCriteria.svc';
 import ipDefaultCriteriaDomain from './ipDefaultCriteria.domain';
 import defectLocationFindFormModule from '../../common/defectLocationFindForm/defectLocationFindForm';

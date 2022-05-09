@@ -4,7 +4,7 @@ import angular from 'angular';
 import 'angular-ui';
 import 'angular-ui-router';
 import 'angular-sanitize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import globalProductParametersCommentComponent from './globalProductParametersComment.component';
 import globalProductParametersCommentService from './globalProductParametersComment.svc';
 

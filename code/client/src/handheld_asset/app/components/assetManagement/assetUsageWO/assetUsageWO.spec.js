@@ -6,7 +6,7 @@ import 'angular-mocks';
 import AssetUsageWOModule from './assetUsageWO'
 import AssetUsageWOController from './assetUsageWO.controller';
 import AssetUsageWOComponent from './assetUsageWO.component';
-import AssetUsageWOTemplate from './assetUsageWO.html!text';
+import AssetUsageWOTemplate from './assetUsageWO.html';
 
 describe('AssetUsageWO', ()=>{
 	let $rootScope,

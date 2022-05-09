@@ -6,7 +6,7 @@ import 'angular-mocks';
 import SourceInspection from './SourceInspection'
 import SourceInspectionController from './SourceInspection.controller';
 import SourceInspectionComponent from './SourceInspection.component';
-import SourceInspectionTemplate from './SourceInspection.html!text';
+import SourceInspectionTemplate from './SourceInspection.html';
 
 describe('SourceInspection', ()=>{
 	let $rootScope,

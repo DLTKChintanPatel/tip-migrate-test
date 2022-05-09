@@ -6,7 +6,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import itemMasterQueryService from '../../../../../../codeMaintenance/itemMaster/itemMasterQuery/itemMasterQuery.svc';
 import controller from '../../../../../../codeMaintenance/itemMaster/itemMasterQuery/itemMasterQuery.controller';
-import template from '../../../../../../codeMaintenance/itemMaster/itemMasterQuery/itemMasterQuery.html!text';
+import template from '../../../../../../codeMaintenance/itemMaster/itemMasterQuery/itemMasterQuery.html';
 
 let itemMasterUiConfigQueryComponent = function() {
     return {

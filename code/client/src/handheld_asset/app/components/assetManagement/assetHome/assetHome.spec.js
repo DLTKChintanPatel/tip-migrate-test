@@ -6,7 +6,7 @@ import 'angular-mocks';
 import AssetHomeModule from './assetHome'
 import AssetHomeController from './assetHome.controller';
 import AssetHomeComponent from './assetHome.component';
-import AssetHomeTemplate from './assetHome.html!text';
+import AssetHomeTemplate from './assetHome.html';
 
 describe('AssetHome', ()=>{
 	let $rootScope,

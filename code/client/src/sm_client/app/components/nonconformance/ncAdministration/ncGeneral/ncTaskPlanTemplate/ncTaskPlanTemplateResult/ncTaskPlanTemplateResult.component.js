@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './ncTaskPlanTemplateResult.html!text';
+import template from './ncTaskPlanTemplateResult.html';
 import controller from './ncTaskPlanTemplateResult.controller';
 
 let ncTaskPlanTemplateResultComponent = function(){

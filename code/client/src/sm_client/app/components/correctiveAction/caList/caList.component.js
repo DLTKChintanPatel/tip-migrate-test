@@ -1,5 +1,5 @@
 'use strict';
-import template from './caList.html!text';
+import template from './caList.html';
 import controller from './caList.controller';
 
 let caListComponent = function(){

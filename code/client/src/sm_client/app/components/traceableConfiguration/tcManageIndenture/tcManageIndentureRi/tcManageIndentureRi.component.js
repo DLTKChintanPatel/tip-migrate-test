@@ -1,5 +1,5 @@
 'use strict';
-import template from './tcManageIndentureRi.html!text';
+import template from './tcManageIndentureRi.html';
 import controller from './tcManageIndentureRi.controller';
 
 let tcManageIndentureRiComponent = function () {

@@ -7,7 +7,7 @@ import chVoidComplaintComponent from './chVoidComplaint.component';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import chVoidComplaintQuery from './chVoidComplaintQuery/chVoidComplaintQuery';
 import chVoidComplaintList from './chVoidComplaintList/chVoidComplaintList';
 import chVoidComplaintFormView from './chVoidComplaintFormView/chVoidComplaintFormView';

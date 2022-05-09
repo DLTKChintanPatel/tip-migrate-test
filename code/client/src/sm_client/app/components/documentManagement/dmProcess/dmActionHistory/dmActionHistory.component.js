@@ -1,5 +1,5 @@
 'use strict';
-import template from './dmActionHistory.html!text';
+import template from './dmActionHistory.html';
 import controller from './dmActionHistory.controller';
 
 let dmActionHistoryComponent = function(){

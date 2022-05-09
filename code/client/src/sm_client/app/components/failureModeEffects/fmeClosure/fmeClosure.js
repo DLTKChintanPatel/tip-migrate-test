@@ -5,7 +5,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import fmeClosureComponent from './fmeClosure.component';
 import fmeClosureService from './fmeClosure.svc';
 import ReassigneeFindForm from '../../common/reassigneeFindForm/reassigneeFindForm';

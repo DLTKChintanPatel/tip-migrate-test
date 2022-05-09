@@ -7,7 +7,7 @@ import specificInstructionListComponent from '../../../../codeMaintenance/specif
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 
 let mfgSpecificInstructionList = angular.module('mfgspecificinstructionlist', [
     'ui.router', 'dx', 'ngSanitize', 'ui.sortable'

@@ -1,5 +1,5 @@
 'use strict';
-import template from './commonCalibrationQuery.html!text';
+import template from './commonCalibrationQuery.html';
 import controller from './commonCalibrationQuery.controller';
 
 let commonCalibrationQueryComponent = function(){

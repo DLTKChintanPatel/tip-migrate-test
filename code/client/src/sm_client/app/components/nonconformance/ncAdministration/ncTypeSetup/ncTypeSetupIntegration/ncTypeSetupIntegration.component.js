@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './ncTypeSetupIntegration.html!text';
+import template from './ncTypeSetupIntegration.html';
 import controller from '../ncTypeSetupState.controller';
 
 let ncTypeSetupIntegrationComponent = function(){

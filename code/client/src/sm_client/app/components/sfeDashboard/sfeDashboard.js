@@ -7,7 +7,7 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import Grid from '../grid/grid';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import SfeDashboardComponent from './sfedashboard.component';
 import SfeDashboardService from './sfedashboard.svc';
 import skillPersonnelFindForm from '../common/skillPersonnelFindForm/skillPersonnelFindForm';

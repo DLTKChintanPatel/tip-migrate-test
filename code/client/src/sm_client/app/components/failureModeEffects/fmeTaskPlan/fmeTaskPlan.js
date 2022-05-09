@@ -5,7 +5,7 @@ import 'angular-ui';
 import 'angular-ui-router';
 import 'angular-sanitize';
 import Grid from '../../grid/grid';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import fmeTaskPlanComponent from './fmeTaskPlan.component';
 import FmeTaskPlanService from './fmeTaskPlan.svc';
 import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';

@@ -1,5 +1,5 @@
 'use strict';
-import template from './sourceList.html!text';
+import template from './sourceList.html';
 import controller from './sourceList.controller';
 
 let sourceListComponent = function(){

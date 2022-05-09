@@ -1,5 +1,5 @@
 'use strict';
-import template from './specificCriteriaReview.html!text';
+import template from './specificCriteriaReview.html';
 import controller from './specificCriteriaReview.controller';
 
 let specificCriteriaReviewComponent = function(){

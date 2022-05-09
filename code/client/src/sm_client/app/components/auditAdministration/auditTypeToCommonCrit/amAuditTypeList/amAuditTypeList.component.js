@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './amAuditTypeList.html!text';
+import template from './amAuditTypeList.html';
 import controller from './amAuditTypeList.controller';
 
 let amAuditTypeListComponent = function(){

@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './amProcessCodeList.html!text';
+import template from './amProcessCodeList.html';
 import controller from './amProcessCodeList.controller';
 
 let amProcessCodeListComponent = function(){

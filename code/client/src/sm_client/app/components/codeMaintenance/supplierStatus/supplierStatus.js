@@ -7,7 +7,7 @@ import supplierStatusComponent from './supplierStatus.component';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import supplierStatusService from './supplierStatus.svc';
 import supplierStatusQuery from './supplierStatusQuery/supplierStatusQuery';
 import supplierStatusList from './supplierStatusList/supplierStatusList';

@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './partGroupToCommonQuery.html!text';
+import template from './partGroupToCommonQuery.html';
 import controller from './partGroupToCommonQuery.controller';
 
 let partGroupToCommonQueryComponent = function(){

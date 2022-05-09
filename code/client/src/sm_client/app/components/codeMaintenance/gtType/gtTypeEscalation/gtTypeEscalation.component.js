@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './gtTypeEscalation.html!text';
+import template from './gtTypeEscalation.html';
 import controller from './gtTypeEscalation.controller';
 
 let gtTypeEscalationComponent = function(){

@@ -7,7 +7,7 @@ import locationCodeBinLocationComponent from './locationCodeBinLocation.componen
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import locationCodeBinLocationService from './locationCodeBinLocation.svc';
 import 'angular-ui-sortable';
 import Grid from '../../../grid/grid';

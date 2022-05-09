@@ -1,5 +1,5 @@
 'use strict';
-import template from './smCurrentRating.html!text';
+import template from './smCurrentRating.html';
 import controller from './smCurrentRating.controller';
 
 let smCurrentRatingComponent = function() {

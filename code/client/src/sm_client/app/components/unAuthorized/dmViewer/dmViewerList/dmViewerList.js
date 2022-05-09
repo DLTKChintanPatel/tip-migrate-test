@@ -3,7 +3,7 @@
 import angular from 'angular';
 import 'angular-ui-router';
 import 'angular-sanitize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 
 import documentViewerListComponent from '../../../documentViewer/documentViewerList/documentViewerList.component';
 import documentViewerListService from '../../../documentViewer/documentViewerList/documentViewerList.svc';

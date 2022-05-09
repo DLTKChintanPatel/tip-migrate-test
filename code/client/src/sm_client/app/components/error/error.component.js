@@ -1,5 +1,5 @@
 'use strict';
-import template from './error.html!text';
+import template from './error.html';
 import controller from './error.controller';
 
 let errorComponent = function(){

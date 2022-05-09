@@ -1,6 +1,6 @@
 
 'use strict';
-import template from './gtNotificationTemplate.html!text';
+import template from './gtNotificationTemplate.html';
 import controller from './gtNotificationTemplate.controller';
 
 const gtNotificationTemplateComponent = function() {

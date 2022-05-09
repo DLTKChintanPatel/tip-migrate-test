@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './offlineAudit.html!text';
+import template from './offlineAudit.html';
 import controller from './offlineAudit.controller';
 
 let offlineAuditComponent = function(){

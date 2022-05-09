@@ -1,5 +1,5 @@
 'use strict';
-import template from './smSurveyResults.html!text';
+import template from './smSurveyResults.html';
 import controller from './smSurveyResults.controller';
 
 let smSurveyResultsComponent = function(){

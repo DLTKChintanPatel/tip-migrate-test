@@ -2,7 +2,7 @@
 
 'use strict';
 
-import template from './ncReportsAging.html!text';
+import template from './ncReportsAging.html';
 import controller from './ncReportsAging.controller';
 
 let ncReportsAgingComponent = function() {

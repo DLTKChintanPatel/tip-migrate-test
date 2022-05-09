@@ -1,5 +1,5 @@
 'use strict';
-import template from './poLine.html!text';
+import template from './poLine.html';
 import controller from './poLine.controller';
 
 let poLineComponent = function(){

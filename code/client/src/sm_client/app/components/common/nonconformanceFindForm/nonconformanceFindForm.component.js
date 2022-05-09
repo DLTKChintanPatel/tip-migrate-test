@@ -6,7 +6,7 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import 'angular-ui-sortable';
-import template from './nonconformanceFindForm.html!text';
+import template from './nonconformanceFindForm.html';
 import controller from './nonconformanceFindForm.controller';
 
 let nonconformanceFindFormComponent = function(){

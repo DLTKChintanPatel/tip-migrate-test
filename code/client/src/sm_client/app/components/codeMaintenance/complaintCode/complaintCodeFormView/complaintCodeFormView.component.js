@@ -1,5 +1,5 @@
 'use strict';
-import template from './complaintCodeFormView.html!text';
+import template from './complaintCodeFormView.html';
 import controller from './complaintCodeFormView.controller';
 
 let complaintCodeFormViewComponent = function(){

@@ -2,7 +2,7 @@
 import angular from 'angular';
 import 'angular-ui';
 import 'angular-ui-router';
-import template from './attachmentBar.html!text';
+import template from './attachmentBar.html';
 //import controller from './attachmentBar.controller';
 import './attachmentBar.css!';
 import 'angular-sanitize';

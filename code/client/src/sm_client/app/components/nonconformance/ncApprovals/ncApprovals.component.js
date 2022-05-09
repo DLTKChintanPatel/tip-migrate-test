@@ -1,5 +1,5 @@
 'use strict';
-import template from './ncApprovals.html!text';
+import template from './ncApprovals.html';
 import controller from './ncApprovals.controller';
 
 let ncApprovalsComponent = function(){

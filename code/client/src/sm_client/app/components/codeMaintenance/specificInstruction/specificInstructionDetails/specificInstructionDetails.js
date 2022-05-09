@@ -7,7 +7,7 @@ import specificInstructionDetailsComponent from './specificInstructionDetails.co
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import specificInstructionDetailsService from './specificInstructionDetails.svc';
 import DataSegmentFindForm  from './../../../common/dataSegmentFindForm/dataSegmentFindForm';
 import 'angular-summernote';

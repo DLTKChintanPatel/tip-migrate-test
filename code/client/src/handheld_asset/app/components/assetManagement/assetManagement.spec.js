@@ -6,7 +6,7 @@ import 'angular-mocks';
 import AssetManagementModule from './assetManagement'
 import AssetManagementController from './assetManagement.controller';
 import AssetManagementComponent from './assetManagement.component';
-import AssetManagementTemplate from './assetManagement.html!text';
+import AssetManagementTemplate from './assetManagement.html';
 
 describe('AssetManagement', ()=>{
 	let $rootScope,

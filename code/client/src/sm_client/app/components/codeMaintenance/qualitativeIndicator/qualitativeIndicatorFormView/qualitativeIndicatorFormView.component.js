@@ -1,5 +1,5 @@
 'use strict';
-import template from './qualitativeIndicatorFormView.html!text';
+import template from './qualitativeIndicatorFormView.html';
 import controller from './qualitativeIndicatorFormView.controller';
 
 let qualitativeIndicatorFormViewComponent = function() {

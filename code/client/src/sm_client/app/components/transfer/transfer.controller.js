@@ -9,11 +9,11 @@ import { getSFEMenuList } from '../../app.controller';
 const REST = new WeakMap();
 
 class TransferController extends ComponentController {
-    constructor (dataService, TransferService, ncApprovalsService, $state, $stateParams, $q, $scope, $localStorage, domain, $sessionStorage, $timeout, $element) {
+    constructor (dataService, TransferService, $state, $stateParams, $q, $scope, $localStorage, domain, $sessionStorage, $timeout, $element) {
         super('transfer', dataService, $state, $q, $scope);
         this.dataService = dataService;
         this.transferService = TransferService;
-        this.ncApprovalsService = ncApprovalsService;
+        // this.ncApprovalsService = ncApprovalsService;
         this.domain = domain;
         this.$timeout = $timeout;
         this.ncApprovalsDataCount = [];
@@ -629,26 +629,26 @@ class TransferController extends ComponentController {
             "loginId":      localStorage.getItem('loginId'),
             "ncWhoResp":    localStorage.getItem('loginId')
         };
-        this.ncApprovalsService.processToNextNcStatus( params )
-            .then( data =>{
-                if ( data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
-                    if (data.message == "DISPOSITION_PREVENT_CLOSURE_ON_WCL") {
-                        this.warningMessage = this.vari[0].DISPOSITION_PREVENT_CLOSURE_ON_WCL;
-                        angular.element( '#warningMessNcAppr' ).modal( 'show' );
-                    } else if (data.message.includes(this.vari[0].A_CORRECTIVE_ACTION_DOCUMENT_IS_REQUIRED_BEFORE_PROCESSING_OF_THIS_NONCONFORMANCE_CAN_CONTINUE)) {
-                        this.warningMessage = data.message;
-                        angular.element( '#warningMessNcAppr' ).modal( 'show' );
-                    } else {
-                        this.warningMessage = this.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
-                        angular.element( '#warningMessNcAppr' ).modal( 'show' );
-                    }
-                } else {
-                    if (data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
-                        this.warningMessage = this.vari[0].IP_MOD_LINK_CAN_NOT_BE_COMPLETED;
-                        angular.element('#warningMessNcAppr').modal('show');
-                    }
-                }
-            } );
+        // this.ncApprovalsService.processToNextNcStatus( params )
+        //     .then( data =>{
+        //         if ( data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
+        //             if (data.message == "DISPOSITION_PREVENT_CLOSURE_ON_WCL") {
+        //                 this.warningMessage = this.vari[0].DISPOSITION_PREVENT_CLOSURE_ON_WCL;
+        //                 angular.element( '#warningMessNcAppr' ).modal( 'show' );
+        //             } else if (data.message.includes(this.vari[0].A_CORRECTIVE_ACTION_DOCUMENT_IS_REQUIRED_BEFORE_PROCESSING_OF_THIS_NONCONFORMANCE_CAN_CONTINUE)) {
+        //                 this.warningMessage = data.message;
+        //                 angular.element( '#warningMessNcAppr' ).modal( 'show' );
+        //             } else {
+        //                 this.warningMessage = this.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
+        //                 angular.element( '#warningMessNcAppr' ).modal( 'show' );
+        //             }
+        //         } else {
+        //             if (data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
+        //                 this.warningMessage = this.vari[0].IP_MOD_LINK_CAN_NOT_BE_COMPLETED;
+        //                 angular.element('#warningMessNcAppr').modal('show');
+        //             }
+        //         }
+        //     } );
     }
 
     dmUpdateAppr() {

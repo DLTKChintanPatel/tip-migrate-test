@@ -1,5 +1,5 @@
 'use strict';
-import template from './deviceApprovalMaintenance.html!text';
+import template from './deviceApprovalMaintenance.html';
 import controller from './deviceApprovalMaintenance.controller';
 
 let deviceApprovalMaintenanceComponent = function(){

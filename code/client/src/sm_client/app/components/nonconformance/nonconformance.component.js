@@ -1,5 +1,5 @@
 'use strict';
-import template from './nonconformance.html!text';
+import template from './nonconformance.html';
 import controller from './nonconformanceState.controller';
 
 let nonconformanceComponent = function(){

@@ -1,5 +1,5 @@
 'use strict';
-import template from './loginIdSupplierAccess.html!text';
+import template from './loginIdSupplierAccess.html';
 import controller from './loginIdSupplierAccess.controller';
 
 let loginIdSupplierAccessComponent = function(){

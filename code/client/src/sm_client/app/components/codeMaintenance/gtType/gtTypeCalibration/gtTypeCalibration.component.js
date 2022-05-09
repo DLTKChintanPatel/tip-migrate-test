@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './gtTypeCalibration.html!text';
+import template from './gtTypeCalibration.html';
 import controller from './gtTypeCalibration.controller';
 
 let gtTypeCalibrationComponent = function(){

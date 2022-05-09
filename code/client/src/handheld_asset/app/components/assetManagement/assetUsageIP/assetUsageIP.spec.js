@@ -6,7 +6,7 @@ import 'angular-mocks';
 import AssetUsageIPModule from './assetUsageIP'
 import AssetUsageIPController from './assetUsageIP.controller';
 import AssetUsageIPComponent from './assetUsageIP.component';
-import AssetUsageIPTemplate from './assetUsageIP.html!text';
+import AssetUsageIPTemplate from './assetUsageIP.html';
 
 describe('AssetUsageIP', ()=>{
 	let $rootScope,

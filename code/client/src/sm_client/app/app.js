@@ -1,7 +1,8 @@
-// LINT_TAG D414A40506395C9D80AC713656C222A5A88019E3D50D30756D78303EDFCC555D
+// LINT_TAG F0BD56F6428A7C911FCC4BB3A43C36D54146FEDCBEA50B91D0A9492F143464C8
 import angular from 'angular';
 import 'angular-ui-router';
-import 'gsklee/ngStorage';
+import 'angular-ui-bootstrap'
+import 'ngStorage';
 import $log from 'hlog';
 import AppComponent from './app.component';
 import Common from './common/common';

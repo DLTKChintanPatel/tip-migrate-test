@@ -1,5 +1,5 @@
 'use strict';
-import template from './assetManagement.html!text';
+import template from './assetManagement.html';
 
 let assetManagementComponent = function(){
 	return {

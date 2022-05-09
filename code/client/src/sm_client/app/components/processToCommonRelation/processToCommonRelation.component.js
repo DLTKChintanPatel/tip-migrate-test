@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './processToCommonRelation.html!text';
+import template from './processToCommonRelation.html';
 import controller from './processToCommonRelationState.controller';
 
 let processToCommonRelationComponent = function(){

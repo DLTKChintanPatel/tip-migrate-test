@@ -1,5 +1,5 @@
 'use strict';
-import template from './chart.html!text';
+import template from './chart.html';
 import controller from './chart.controller';
 
 let chartComponent = function(){

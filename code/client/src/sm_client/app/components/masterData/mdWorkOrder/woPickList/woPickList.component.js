@@ -1,5 +1,5 @@
 'use strict';
-import template from './woPickList.html!text';
+import template from './woPickList.html';
 import controller from './woPickList.controller';
 
 let woPickListComponent = function(){

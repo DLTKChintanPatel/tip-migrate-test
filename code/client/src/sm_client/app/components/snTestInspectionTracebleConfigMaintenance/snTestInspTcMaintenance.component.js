@@ -1,5 +1,5 @@
 'use strict';
-import template from './snTestInspTcMaintenance.html!text';
+import template from './snTestInspTcMaintenance.html';
 import controller from './snTestInspTcMaintenanceState.controller';
 
 let snTestInspTcMaintenanceComponent = function(){

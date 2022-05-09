@@ -7,7 +7,7 @@ import processToCommonCriteriaService from './processToCommonCriteria.svc';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import TipqaUi from '../../common/tipqaUi/tipqaUi';
 import 'angular-ui-sortable';
 import Grid from '../../grid/grid';

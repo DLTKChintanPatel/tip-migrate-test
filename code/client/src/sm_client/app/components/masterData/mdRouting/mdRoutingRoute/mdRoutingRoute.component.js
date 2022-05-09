@@ -1,5 +1,5 @@
 'use strict';
-import template from './mdRoutingRoute.html!text';
+import template from './mdRoutingRoute.html';
 import controller from './mdRoutingRoute.controller';
 
 let mdRoutingRouteComponent = function(){

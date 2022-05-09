@@ -12,7 +12,7 @@ import inventoryMasterComponent from './inventoryMaster.component';
 import inventory from './inventory/inventory';
 import messageDialogBox from './../../messageDialogBox/messageDialogBox';
 import loginIdFindForm from './../../common/loginIdFindForm/loginIdFindForm';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import workOrderFindForm from './../../common/workOrderFindForm/workOrderFindForm';
 
 let inventoryMaster = angular.module('app.inventorymaster', [

@@ -1,5 +1,5 @@
 'use strict';
-import template from './riSpecificCriteriaQuery.html!text';
+import template from './riSpecificCriteriaQuery.html';
 import controller from './riSpecificCriteriaQuery.controller';
 
 let riSpecificCriteriaQueryComponent = function(){

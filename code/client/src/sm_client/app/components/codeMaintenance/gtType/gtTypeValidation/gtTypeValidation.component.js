@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './gtTypeValidation.html!text';
+import template from './gtTypeValidation.html';
 import controller from './gtTypeValidation.controller';
 
 let gtTypeValidationComponent = function(){

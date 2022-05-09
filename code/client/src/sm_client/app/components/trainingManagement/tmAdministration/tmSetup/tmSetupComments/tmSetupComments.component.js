@@ -1,5 +1,5 @@
 'use strict';
-import template from './tmSetupComments.html!text';
+import template from './tmSetupComments.html';
 import controller from './tmSetupComments.controller';
 
 let tmSetupCommentsComponent = function(){

@@ -1,5 +1,5 @@
 'use strict';
-import template from './caDiscrepancy.html!text';
+import template from './caDiscrepancy.html';
 import controller from './caDiscrepancy.controller';
 
 let caDiscrepancyComponent = function(){

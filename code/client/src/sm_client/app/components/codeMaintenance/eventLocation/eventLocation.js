@@ -7,7 +7,7 @@ import eventLocationComponent from './eventLocation.component';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import eventLocationQuery from './eventLocationQuery/eventLocationQuery';
 import eventLocationList from './eventLocationList/eventLocationList';
 import eventLocationFormView from './eventLocationFormView/eventLocationFormView';

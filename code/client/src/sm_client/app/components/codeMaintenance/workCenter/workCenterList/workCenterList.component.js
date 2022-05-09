@@ -1,5 +1,5 @@
 'use strict';
-import template from './workCenterList.html!text';
+import template from './workCenterList.html';
 import controller from './workCenterList.controller';
 
 let workCenterListComponent = function(){

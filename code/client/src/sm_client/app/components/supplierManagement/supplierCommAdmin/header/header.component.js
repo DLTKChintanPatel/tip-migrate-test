@@ -1,5 +1,5 @@
 'use strict';
-import template from './header.html!text';
+import template from './header.html';
 import controller from './header.controller';
 
 let headerComponent = function(){

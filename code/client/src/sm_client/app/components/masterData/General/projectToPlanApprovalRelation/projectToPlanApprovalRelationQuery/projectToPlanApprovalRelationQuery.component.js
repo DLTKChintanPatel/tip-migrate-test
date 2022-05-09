@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './projectToPlanApprovalRelationQuery.html!text';
+import template from './projectToPlanApprovalRelationQuery.html';
 import controller from './projectToPlanApprovalRelationQuery.controller';
 
 let projectToPlanApprovalRelationQueryComponent = function() {

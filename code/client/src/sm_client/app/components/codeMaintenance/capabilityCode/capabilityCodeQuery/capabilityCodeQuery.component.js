@@ -1,5 +1,5 @@
 'use strict';
-import template from './capabilityCodeQuery.html!text';
+import template from './capabilityCodeQuery.html';
 import controller from './capabilityCodeQuery.controller';
 
 let capabilityCodeQueryComponent = function() {

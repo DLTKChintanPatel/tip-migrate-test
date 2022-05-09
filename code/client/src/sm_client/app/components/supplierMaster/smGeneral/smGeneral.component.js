@@ -1,5 +1,5 @@
 'use strict';
-import template from './smGeneral.html!text';
+import template from './smGeneral.html';
 import controller from './smGeneral.controller';
 
 let smGeneralComponent = function(){

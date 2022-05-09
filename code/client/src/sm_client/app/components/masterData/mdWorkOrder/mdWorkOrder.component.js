@@ -1,5 +1,5 @@
 'use strict';
-import template from './mdWorkOrder.html!text';
+import template from './mdWorkOrder.html';
 import controller from './mdWorkOrder.controller';
 
 let mdWorkOrderComponent = function(){

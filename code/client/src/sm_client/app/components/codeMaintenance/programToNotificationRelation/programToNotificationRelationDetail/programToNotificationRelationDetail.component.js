@@ -1,5 +1,5 @@
 'use strict';
-import template from './programToNotificationRelationDetail.html!text';
+import template from './programToNotificationRelationDetail.html';
 import controller from './programToNotificationRelationDetail.controller';
 
 let programToNotificationRelationDetailComponent = function(){

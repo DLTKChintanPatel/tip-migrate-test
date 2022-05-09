@@ -2,7 +2,7 @@
 // import 'DevExpress/css/dx.common.css!';
 // import '../../../styles/devExTheme.css!';
 
-import template from './grid.html!text';
+import template from './grid.html';
 import controller from './grid.controller';
 
 let gridComponent = function(){

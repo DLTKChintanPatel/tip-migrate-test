@@ -1,5 +1,5 @@
 'use strict';
-import template from './woSerialNumbers.html!text';
+import template from './woSerialNumbers.html';
 import controller from './woSerialNumbers.controller';
 
 let woSerialNumbersComponent = function(){

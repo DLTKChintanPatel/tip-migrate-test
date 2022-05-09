@@ -1,5 +1,5 @@
 'use strict';
-import template from './smReportSetup.html!text';
+import template from './smReportSetup.html';
 import controller from './smReportSetup.controller';
 
 let smReportSetupComponent = function(){

@@ -4,12 +4,12 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../../grid/grid';
 import tcMassDataEntryService from '../../../traceableconfiguration/tcMassDataEntry/tcMassDataEntry.svc';
 // import sfeTcManageIndentureConfig from '../sfeTcManageIndenture/sfeTcManageIndentureConfig/sfeTcManageIndentureConfig'
 
-import template from '../../../traceableconfiguration/tcMassDataEntry/tcMassDataEntry.html!text';
+import template from '../../../traceableconfiguration/tcMassDataEntry/tcMassDataEntry.html';
 import controller from '../../../traceableconfiguration/tcMassDataEntry/tcMassDataEntry.controller';
 
 let tcMassDataEntryComponent = function () {

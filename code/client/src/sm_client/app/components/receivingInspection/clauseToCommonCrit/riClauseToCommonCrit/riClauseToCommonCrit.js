@@ -7,7 +7,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import riClauseToCommonCritComponent from './riClauseToCommonCrit.component';
 import riClauseToCommonCritService from './riClauseToCommonCrit.svc';
 import 'angular-ui-sortable';

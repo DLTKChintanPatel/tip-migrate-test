@@ -1,5 +1,5 @@
 'use strict';
-import template from './receipts.html!text';
+import template from './receipts.html';
 import controller from './receipts.controller';
 
 let receiptsComponent = function(){

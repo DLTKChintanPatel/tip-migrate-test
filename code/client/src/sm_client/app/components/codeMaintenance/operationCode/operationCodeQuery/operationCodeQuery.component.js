@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './operationCodeQuery.html!text';
+import template from './operationCodeQuery.html';
 import controller from './operationCodeQuery.controller';
 
 let operationCodeQueryComponent = function(){

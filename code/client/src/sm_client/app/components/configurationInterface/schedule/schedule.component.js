@@ -1,7 +1,7 @@
 // LINT_TAG 74946099F25688254C63E89C454190903C06BAFA103375CBBC278FFBC5D48190
 'use strict';
 
-import template from './schedule.html!text';
+import template from './schedule.html';
 import controller from './schedule.controller';
 
 let scheduleComponent = function() {

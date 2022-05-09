@@ -5,7 +5,7 @@ import lodash from 'lodash';
 import ComponentController from '../components.controller';
 import GridController from '../grid/grid.controller';
 import { getGridInstance, gridDoubleClick, initGridStateStoring  } from '../grid/grid.controller';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 
 class TrainingManagementController extends ComponentController {
     constructor ( name, dataService, trainingmanagementdomain, trainingmanagementservice, $state, $stateParams, $q, $scope, $compile, $timeout ) {

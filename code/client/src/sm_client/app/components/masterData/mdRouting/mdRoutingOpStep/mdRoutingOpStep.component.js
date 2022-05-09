@@ -1,5 +1,5 @@
 'use strict';
-import template from './mdRoutingOpStep.html!text';
+import template from './mdRoutingOpStep.html';
 import controller from './mdRoutingOpStep.controller';
 
 let mdRoutingOpStepComponent = function(){

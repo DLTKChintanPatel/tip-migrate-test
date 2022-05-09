@@ -1,5 +1,5 @@
 'use strict';
-import template from './amTypeValidation.html!text';
+import template from './amTypeValidation.html';
 import controller from './amTypeValidation.controller';
 
 let amTypeValidationComponent = function(){

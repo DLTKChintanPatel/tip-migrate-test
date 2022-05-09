@@ -1,5 +1,5 @@
 'use strict';
-import template from './correctiveAction.html!text';
+import template from './correctiveAction.html';
 import controller from './correctiveActionState.controller';
 
 let correctiveActionComponent = function(){

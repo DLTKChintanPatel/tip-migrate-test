@@ -1,5 +1,5 @@
 'use strict';
-import template from './caClosure.html!text';
+import template from './caClosure.html';
 import controller from './caClosure.controller';
 
 let caClosureComponent = function(){

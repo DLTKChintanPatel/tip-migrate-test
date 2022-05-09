@@ -6,7 +6,7 @@ import 'angular-mocks';
 import caTaskPlan from './caTaskPlan';
 import CaTaskPlanController from './caTaskPlan.controller';
 import caTaskPlanComponent from './caTaskPlan.component';
-import CaTaskPlanTemplate from './caTaskPlan.html!text';
+import CaTaskPlanTemplate from './caTaskPlan.html';
 
 describe('caTaskPlan', ()=>{
 	let $rootScope,

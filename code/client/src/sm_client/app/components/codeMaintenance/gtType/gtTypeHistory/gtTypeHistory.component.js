@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './gtTypeHistory.html!text';
+import template from './gtTypeHistory.html';
 import controller from './gtTypeHistory.controller';
 
 let gtTypeSetupHistoryComponent = function(){

@@ -7,7 +7,7 @@ import allocationStatusComponent from './allocationStatus.component';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import allocationStatusList from './allocationStatusList/allocationStatusList';
 import allocationStatusFormView from './allocationStatusFormView/allocationStatusFormView';
 import allocationStatusService from './allocationStatus.svc';

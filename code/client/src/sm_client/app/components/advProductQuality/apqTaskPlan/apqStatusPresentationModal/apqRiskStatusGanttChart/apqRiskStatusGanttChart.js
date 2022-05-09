@@ -4,7 +4,7 @@ import angular from 'angular';
 import 'angular-ui';
 import 'angular-ui-router';
 import Gantt from '../../../../gantt/gantt';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import apqRiskStatusGanttChart from './apqRiskStatusGanttChart.component';
 
 let ApqRiskStatusGanttChartModule = angular.module('apqRiskStatusGanttChart', [

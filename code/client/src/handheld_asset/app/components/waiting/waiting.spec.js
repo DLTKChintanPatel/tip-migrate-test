@@ -6,7 +6,7 @@ import 'angular-mocks';
 import WaitingModule from './waiting'
 import WaitingController from './waiting.controller';
 import WaitingComponent from './waiting.component';
-import WaitingTemplate from './waiting.html!text';
+import WaitingTemplate from './waiting.html';
 
 describe('Waiting', ()=>{
 	let $rootScope,

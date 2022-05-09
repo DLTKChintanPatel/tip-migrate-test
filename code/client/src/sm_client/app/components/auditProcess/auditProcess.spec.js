@@ -6,7 +6,7 @@ import 'angular-mocks';
 import AuditProcess from './AuditProcess'
 import AuditProcessController from './AuditProcess.controller';
 import AuditProcessComponent from './AuditProcess.component';
-import AuditProcessTemplate from './AuditProcess.html!text';
+import AuditProcessTemplate from './AuditProcess.html';
 
 describe('AuditProcess', ()=>{
 	let $rootScope,

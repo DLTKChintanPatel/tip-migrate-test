@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './sfeTestInspectNcCreate.html!text';
+import template from './sfeTestInspectNcCreate.html';
 import controller from './sfeTestInspectNcCreate.controller';
 
 let sfeTestInspectNcCreateComponent = function(){

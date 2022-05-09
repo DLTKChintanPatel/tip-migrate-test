@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './updateLocation.html!text';
+import template from './updateLocation.html';
 import controller from './updateLocation.controller';
 import './updateLocation.css!';
 

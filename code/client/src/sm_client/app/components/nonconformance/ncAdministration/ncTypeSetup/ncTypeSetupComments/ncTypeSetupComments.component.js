@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './ncTypeSetupComments.html!text';
+import template from './ncTypeSetupComments.html';
 import controller from './ncTypeSetupComments.controller';
 
 let ncTypeSetupCommentsComponent = function(){

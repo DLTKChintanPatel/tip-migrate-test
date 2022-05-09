@@ -7,7 +7,7 @@ import riPriorityByPoLineNumberComponent from './riPriorityByPoLineNumber.compon
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import riPriorityByPoLineNumberQuery from './riPriorityByPoLineNumberQuery/riPriorityByPoLineNumberQuery';
 import riPriorityByPoLineNumberList from './riPriorityByPoLineNumberList/riPriorityByPoLineNumberList';
 import riPriorityByPoLineNumberFormView from './riPriorityByPoLineNumberFormView/riPriorityByPoLineNumberFormView';

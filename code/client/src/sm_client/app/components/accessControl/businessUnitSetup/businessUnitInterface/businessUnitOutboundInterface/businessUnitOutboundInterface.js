@@ -8,7 +8,7 @@ import businessUnitOutboundInterfaceService from './businessUnitOutboundInterfac
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import 'angular-ui-sortable';
 
 let businessUnitOutboundInterface = angular.module('businessUnitOutboundInterface', [

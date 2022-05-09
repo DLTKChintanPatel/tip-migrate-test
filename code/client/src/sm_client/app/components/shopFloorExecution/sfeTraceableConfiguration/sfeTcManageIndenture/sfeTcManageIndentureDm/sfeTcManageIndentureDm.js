@@ -4,11 +4,11 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../../../grid/grid';
 import tcManageIndentureDmService from '../../../../traceableconfiguration/tcManageIndenture/tcManageIndentureDm/tcManageIndentureDm.svc';
 
-import template from '../../../../traceableconfiguration/tcManageIndenture/tcManageIndentureDm/tcManageIndentureDm.html!text';
+import template from '../../../../traceableconfiguration/tcManageIndenture/tcManageIndentureDm/tcManageIndentureDm.html';
 import controller from '../../../../traceableconfiguration/tcManageIndenture/tcManageIndentureDm/tcManageIndentureDm.controller';
 
 

@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './gtTypeList.html!text';
+import template from './gtTypeList.html';
 import controller from './gtTypeList.controller';
 
 let gtTypeListComponent = function(){

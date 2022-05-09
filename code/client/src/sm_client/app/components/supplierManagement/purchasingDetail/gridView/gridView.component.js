@@ -1,5 +1,5 @@
 'use strict';
-import template from './gridView.html!text';
+import template from './gridView.html';
 import controller from './gridView.controller';
 
 let gridViewComponent = function(){

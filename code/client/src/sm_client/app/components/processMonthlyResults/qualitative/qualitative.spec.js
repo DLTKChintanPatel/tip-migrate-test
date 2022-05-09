@@ -6,7 +6,7 @@ import 'angular-mocks';
 import Qualitative from './qualitative'
 import QualitativeController from './qualitative.controller';
 import QualitativeComponent from './qualitative.component';
-import QualitativeTemplate from './qualitative.html!text';
+import QualitativeTemplate from './qualitative.html';
 
 describe('Qualitative', ()=>{
 	let $rootScope,

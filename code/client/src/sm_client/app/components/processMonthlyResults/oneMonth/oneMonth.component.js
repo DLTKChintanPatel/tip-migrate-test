@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './oneMonth.html!text';
+import template from './oneMonth.html';
 import controller from './oneMonth.controller';
 
 let oneMonthComponent = function(){

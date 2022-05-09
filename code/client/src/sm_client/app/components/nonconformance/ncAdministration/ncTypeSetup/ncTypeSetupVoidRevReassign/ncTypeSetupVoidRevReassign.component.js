@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './ncTypeSetupVoidRevReassign.html!text';
+import template from './ncTypeSetupVoidRevReassign.html';
 import controller from './ncTypeSetupVoidRevReassign.controller';
 
 let ncTypeSetupVoidRevReassignComponent = function(){

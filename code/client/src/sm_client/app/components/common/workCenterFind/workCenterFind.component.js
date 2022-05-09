@@ -6,7 +6,7 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import 'angular-ui-sortable';
-import template from './workCenterFind.html!text';
+import template from './workCenterFind.html';
 import controller from './workCenterFind.controller';
 
 let workCenterFindComponent = function(){

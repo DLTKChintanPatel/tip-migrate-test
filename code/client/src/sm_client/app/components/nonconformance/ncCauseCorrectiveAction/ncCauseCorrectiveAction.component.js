@@ -1,5 +1,5 @@
 'use strict';
-import template from './ncCauseCorrectiveAction.html!text';
+import template from './ncCauseCorrectiveAction.html';
 import controller from './ncCauseCorrectiveAction.controller';
 
 let ncCauseCorrectiveActionComponent = function(){

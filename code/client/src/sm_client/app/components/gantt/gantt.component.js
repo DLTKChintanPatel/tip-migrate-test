@@ -1,5 +1,5 @@
 'use strict';
-import template from './gantt.html!text';
+import template from './gantt.html';
 import controller from './gantt.controller';
 
 let GanttComponent = function() {

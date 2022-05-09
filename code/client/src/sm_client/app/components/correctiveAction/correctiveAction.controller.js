@@ -1,5 +1,5 @@
 // LINT_TAG 23FEF99BC51A27208C2D4B38852AAE09BCA2A2E2C7A2D9A12C9ACE0BD4FF23EB
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';

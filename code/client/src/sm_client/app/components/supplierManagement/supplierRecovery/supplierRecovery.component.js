@@ -1,5 +1,5 @@
 'use strict';
-import template from './supplierRecovery.html!text';
+import template from './supplierRecovery.html';
 import controller from './supplierRecovery.controller';
 
 let supplierRecoveryComponent = function(){

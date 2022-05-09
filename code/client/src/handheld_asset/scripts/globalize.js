@@ -1,7 +1,7 @@
 /*!
  * Globalize
  *
- * http://github.com/jquery/globalize
+ * http://github.com/jquery
  *
  * Copyright Software Freedom Conservancy, Inc.
  * Dual licensed under the MIT or GPL Version 2 licenses.

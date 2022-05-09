@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './specificInstructionQuery.html!text';
+import template from './specificInstructionQuery.html';
 import controller from './specificInstructionQuery.controller';
 
 let specificInstructionQueryComponent = function(){

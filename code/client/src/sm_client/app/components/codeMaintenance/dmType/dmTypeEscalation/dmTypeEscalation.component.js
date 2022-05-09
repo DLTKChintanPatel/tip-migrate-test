@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './dmTypeEscalation.html!text';
+import template from './dmTypeEscalation.html';
 import controller from './dmTypeEscalation.controller';
 
 let dmTypeEscalationComponent = function(){

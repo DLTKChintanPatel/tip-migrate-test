@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './processToCommonList.html!text';
+import template from './processToCommonList.html';
 import controller from './processToCommonList.controller';
 
 let processToCommonListComponent = function () {

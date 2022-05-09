@@ -7,7 +7,7 @@ import changePriorityComponent from './changePriority.component';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import changePriorityService from './changePriority.svc';
 import changePriorityQuery from './changePriorityQuery/changePriorityQuery';
 import changePriorityList from './changePriorityList/changePriorityList';

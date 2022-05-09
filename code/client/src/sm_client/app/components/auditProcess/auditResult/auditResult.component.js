@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './auditResult.html!text';
+import template from './auditResult.html';
 import controller from './auditResult.controller';
 
 let auditResultComponent = function(){

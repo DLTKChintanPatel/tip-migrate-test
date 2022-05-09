@@ -1,5 +1,5 @@
 'use strict';
-import template from './ncDiscrepancy.html!text';
+import template from './ncDiscrepancy.html';
 import controller from './ncDiscrepancy.controller';
 
 let ncDiscrepancyComponent = function(){

@@ -1,5 +1,5 @@
 'use strict';
-import template from './supplierMaster.html!text';
+import template from './supplierMaster.html';
 import controller from './supplierMasterState.controller';
 
 let supplierMasterComponent = function(){

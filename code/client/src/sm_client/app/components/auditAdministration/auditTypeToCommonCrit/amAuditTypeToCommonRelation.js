@@ -8,7 +8,7 @@ import amAuditTypeToCommonRelationComponent from './amAuditTypeToCommonRelation.
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import amAuditTypeToCommonRelationDomain from './amAuditTypeToCommonRelation.domain';
 import amAuditTypeToCommonRelationService from './amAuditTypeToCommonRelation.svc';
 import amAuditTypeList from './amAuditTypeList/amAuditTypeList';

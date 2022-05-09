@@ -6,7 +6,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import smCurrentRatingService from '../../../supplierMaster/smCurrentRating/smCurrentRating.svc';
 import controller from '../../../supplierMaster/smCurrentRating/smCurrentRating.controller';
-import template from '../../../supplierMaster/smCurrentRating/smCurrentRating.html!text';
+import template from '../../../supplierMaster/smCurrentRating/smCurrentRating.html';
 
 let supplierCategoryUiConfigCurrentRatingComponent = function() {
     return {

@@ -7,7 +7,7 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import 'angular-ui-sortable';
-import template from './materialExpirationWarningMessages.html!text';
+import template from './materialExpirationWarningMessages.html';
 import controller from './materialExpirationWarningMessages.controller';
 
 let materialExpirationWarningMessagesComponent = function() {

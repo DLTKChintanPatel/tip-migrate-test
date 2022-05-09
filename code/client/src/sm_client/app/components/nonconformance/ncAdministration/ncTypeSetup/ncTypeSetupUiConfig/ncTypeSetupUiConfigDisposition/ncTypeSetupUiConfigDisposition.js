@@ -6,7 +6,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import ncDispositionService from '../../../../ncDisposition/ncDisposition.svc';
 import controller from '../../../../ncDisposition/ncDisposition.controller';
-import template from '../../../../ncDisposition/ncDisposition.html!text';
+import template from '../../../../ncDisposition/ncDisposition.html';
 
 let ncTypeSetupUiConfigDispositionComponent = function(){
     return {

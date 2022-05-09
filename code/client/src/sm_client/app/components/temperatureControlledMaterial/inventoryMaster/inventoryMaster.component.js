@@ -1,4 +1,4 @@
-import template from './inventoryMaster.html!text';
+import template from './inventoryMaster.html';
 import controller from './inventoryMasterState.controller';
 
 let inventoryMasterComponent = function () {

@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './qualitative.html!text';
+import template from './qualitative.html';
 import controller from './qualitative.controller';
 
 let qualitativeComponent = function(){

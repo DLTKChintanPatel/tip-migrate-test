@@ -1,5 +1,5 @@
 'use strict';
-import template from './amProcessToCommonCrit.html!text';
+import template from './amProcessToCommonCrit.html';
 import controller from './amProcessToCommonCrit.controller';
 
 let amProcessToCommonCritComponent = function(){

@@ -2,7 +2,7 @@
 'use strict';
 
 import controller from './gtMasterStockRoomLocation.controller';
-import template from './gtMasterStockRoomLocation.html!text';
+import template from './gtMasterStockRoomLocation.html';
 
 let gtMasterStockRoomLocationComponent = function() {
     return {

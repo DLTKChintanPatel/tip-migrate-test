@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './specificInstructionList.html!text';
+import template from './specificInstructionList.html';
 import controller from './specificInstructionList.controller';
 
 let specificInstructionListComponent = function(){

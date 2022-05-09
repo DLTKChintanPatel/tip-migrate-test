@@ -1,5 +1,5 @@
 'use strict';
-import template from './smAssociatedSubtiers.html!text';
+import template from './smAssociatedSubtiers.html';
 import controller from './smAssociatedSubtiers.controller';
 
 let smAssociatedSubtiersComponent = function(){

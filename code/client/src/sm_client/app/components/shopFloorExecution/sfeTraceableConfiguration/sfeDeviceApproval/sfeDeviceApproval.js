@@ -4,12 +4,12 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../../grid/grid';
 import deviceApprovalService from '../../../traceableconfiguration/deviceApproval/deviceApproval.svc';
 import itemMasterControlForm from '../../../common/itemMasterControlForm/itemMasterControlForm';
 
-import template from '../../../traceableconfiguration/deviceApproval/deviceApproval.html!text';
+import template from '../../../traceableconfiguration/deviceApproval/deviceApproval.html';
 import controller from '../../../traceableconfiguration/deviceApproval/deviceApproval.controller';
 
 let deviceApprovalComponent = function () {

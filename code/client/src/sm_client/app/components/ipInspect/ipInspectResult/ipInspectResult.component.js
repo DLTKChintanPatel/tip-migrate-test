@@ -1,5 +1,5 @@
 'use strict';
-import template from './ipInspectResult.html!text';
+import template from './ipInspectResult.html';
 import controller from './ipInspectResult.controller';
 
 let ipInspectResultComponent = function(){

@@ -1,5 +1,5 @@
 'use strict';
-import template from './caFollowUp.html!text';
+import template from './caFollowUp.html';
 import controller from './caFollowUp.controller';
 
 let caFollowUpComponent = function(){

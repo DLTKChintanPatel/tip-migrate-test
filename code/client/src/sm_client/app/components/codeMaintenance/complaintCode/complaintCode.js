@@ -6,7 +6,7 @@ import complaintCodeComponent from './complaintCode.component';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import complaintCodeService from './complaintCode.svc';
 import complaintCodeQuery from './complaintCodeQuery/complaintCodeQuery';
 import complaintCodeList from './complaintCodeList/complaintCodeList';

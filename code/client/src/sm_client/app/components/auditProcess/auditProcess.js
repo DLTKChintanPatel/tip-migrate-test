@@ -8,7 +8,7 @@ import auditProcessService from './auditProcess.svc';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import auditList from './auditList/auditList';
 import auditTypeList from './auditTypeList/auditTypeList';
 import auditIdentification from './auditIdentification/auditIdentification';

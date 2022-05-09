@@ -7,21 +7,21 @@
 
 'use strict';
 import angular from 'angular';
-import changeLanguage from './admin/userpref/changeLanguage.html!text';
-import enableLanguage from './admin/userpref/enableLanguage.html!text';
-import changeBusinessUnit from './admin/businessUnit.html!text';
-import changePassword from './admin/passwordMgmt.html!text';
-import sessionTimeoutAndLogout from './admin/sessionTimeoutAndLogout.html!text';
-import about from './admin/about.html!text';
-import userPreference from './admin/userpref/userPreference.html!text';
-import warningMessage from './global/warningMessage.html!text';
-import licenseVerification from './global/licenseVerification.html!text';
-import clockONOFFhandler from './sfe/clockONOFFhandler.html!text';
-import ncCostPopup from './nc/ncCostPopup.html!text';
-import auditTrail from './global/auditTrail.html!text';
-import validationSetup from './global/validationSetup.html!text';
-import validationTypeInfo from './global/validationTypeInfo.html!text';
-import newUserDetect from './admin/newUserDetectAndLogout.html!text';
+import changeLanguage from './admin/userpref/changeLanguage.html';
+import enableLanguage from './admin/userpref/enableLanguage.html';
+import changeBusinessUnit from './admin/businessUnit.html';
+import changePassword from './admin/passwordMgmt.html';
+import sessionTimeoutAndLogout from './admin/sessionTimeoutAndLogout.html';
+import about from './admin/about.html';
+import userPreference from './admin/userpref/userPreference.html';
+import warningMessage from './global/warningMessage.html';
+import licenseVerification from './global/licenseVerification.html';
+import clockONOFFhandler from './sfe/clockONOFFhandler.html';
+import ncCostPopup from './nc/ncCostPopup.html';
+import auditTrail from './global/auditTrail.html';
+import validationSetup from './global/validationSetup.html';
+import validationTypeInfo from './global/validationTypeInfo.html';
+import newUserDetect from './admin/newUserDetectAndLogout.html';
 import appModule from './../../app';
 
 appModule

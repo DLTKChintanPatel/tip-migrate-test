@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
 import GridController from '../../../grid/grid.controller';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import {
     getGridInstance,
     getToolBarConfig,

@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './operationCodeDefectRelation.html!text';
+import template from './operationCodeDefectRelation.html';
 import controller from './operationCodeDefectRelation.controller';
 
 let operationCodeDefectRelationComponent = function(){

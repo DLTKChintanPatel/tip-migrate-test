@@ -1,5 +1,5 @@
 'use strict';
-import template from './gtType.html!text';
+import template from './gtType.html';
 import controller from './gtTypeState.controller';
 
 let gtTypeComponent = function(){

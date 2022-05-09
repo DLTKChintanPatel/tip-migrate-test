@@ -1,5 +1,5 @@
 'use strict';
-import template from './rskIdentification.html!text';
+import template from './rskIdentification.html';
 import controller from './rskIdentification.controller';
 
 let rskIdentificationComponent = function(){
