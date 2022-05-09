@@ -21,7 +21,7 @@ var watch = require('gulp-watch');
 
 var tsProject = ts.createProject("tsconfig.json");
 
-gulp.task("default", function () {
+gulp.task("parse-typescript", function () {
   return tsProject.src().pipe(tsProject()).js.pipe(gulp.dest("dist/"));
 });
 
