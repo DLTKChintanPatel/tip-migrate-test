@@ -10,6 +10,8 @@ import Components from './components/components';
 import tipSplitter from './components/splitter/splitter';
 import assetTypeStockRoomSelect from './components/common/assetTypeStockRoomSelect/assetTypeStockRoomSelect';
 import domain from './components/transfer/transfer.domain';
+import operationFon from './components/common/operationFindForm/operationFindForm';
+import motdpopup from './components/accessControl/acAdministration/acGeneral/motd/motdPopUp/motdPopUp';
 import helpForm from './components/common/modalHelpDoc/helpForm';
 import downloadFile from './components/common/downloadFile/downloadFile';
 import sfeMultiOpClock from './components/common/sfeMultiOpClock/sfeMultiOpClock';
@@ -28,7 +30,7 @@ function ConfigureHttpProvider ( $httpProvider ) {
 }
 
 let appModule = angular.module( 'app', [
-    'ui.router', 'ngStorage', 'ui.bootstrap', 'grid', 'operationfindform', 'motdpopup',
+    'ui.router', 'ngStorage', 'ui.bootstrap', 'grid', operationFon.name, motdpopup.name,
     assetTypeStockRoomSelect.name,
     tipSplitter.name,
     Common.name,
@@ -76,50 +78,9 @@ let appModule = angular.module( 'app', [
                         }
                         var userObj = dataService.getUserFromServerWhenChangeBusinessUnit(userLoginReq).then( data => {
                             console.log( "User Data: ", data.data );
+
                             window.localStorage.setItem('loginId', data.data.loginId);
-                            $log.info("isSamlUser :", data.data.samlUser);
-                            if (data.data.samlUser === true) {
-                                window.localStorage.setItem('ssoapproverlogin', true);
-                                dataService.loginSuccess(data.data.loginId, data.data.businessUnit);
-                            } else {
-                                window.localStorage.removeItem('ssoapproverlogin');
-                                window.localStorage.removeItem('moduleSn');
-                                window.localStorage.removeItem('ncType');
-                                window.localStorage.removeItem('businessUnit');
-                                window.localStorage.removeItem('groupId');
-                                window.localStorage.removeItem('responsibleForAppr');
-                                window.localStorage.removeItem('ncApprPk');
-                                window.localStorage.removeItem('asmntOrder');
-                                window.localStorage.removeItem('revision');
-                                window.localStorage.removeItem('markNoNaAppr');
-                                window.localStorage.removeItem('apprGroup');
-                                window.localStorage.removeItem('dmApprPk');
-                                window.localStorage.removeItem('docRev');
-                                window.localStorage.removeItem('approvedBy');
-                                window.localStorage.removeItem('presp');
-                                window.localStorage.removeItem('asmntOrder');
-                                window.localStorage.removeItem('approvalStatus');
-                                window.localStorage.removeItem('isNew');
-                                window.localStorage.removeItem('groupId');
-                                window.localStorage.removeItem('caType');
-                                window.localStorage.removeItem('caWhoResp');
-                                window.localStorage.removeItem('caApprPk');
-                                window.localStorage.removeItem('isInsert');
-                                window.localStorage.removeItem('chsn');
-                                window.localStorage.removeItem('chType');
-                                window.localStorage.removeItem('chWhoResp');
-                                window.localStorage.removeItem('chApprPk');
-                                window.localStorage.removeItem('password');
-                                window.localStorage.removeItem('newpassword');
-                                window.localStorage.removeItem('confirmpassword');
-                                window.localStorage.removeItem('chgPwNextLogin');
-                                window.localStorage.removeItem('loginIdToChangePassword');
-                                window.localStorage.removeItem('loginIdModify');
-                                window.localStorage.removeItem('ncNumber');
-                                window.localStorage.removeItem('siteCode');
-                                window.localStorage.removeItem('supplierNumber');
-                                window.localStorage.removeItem('securityGroups');
-                            }
+
                             let myuser = userService.validateUser( data.data );
                             console.log( "User Data let: ", myuser );
                             return myuser;
@@ -162,27 +123,12 @@ let appModule = angular.module( 'app', [
             "restrict": 'A',
             "link":     function(scope, elm, attr, ngModel) {
                 function updateViewValue() {
-                    if (this.contentEditable && this.contentEditable != 'false') {
-                        //console.log( "elm: ", elm );
-                        //console.log( "scope: ", scope );
-                        //console.log( "ngModel: ", ngModel );
-                        if (ngModel.$viewValue != null && ngModel.$viewValue != this.innerHTML ) {
-                            ngModel.$setViewValue(this.innerHTML);
-                        } else {
-                            if (this.innerHTML != "" && ngModel.$viewValue != this.innerHTML) {
-                                ngModel.$setViewValue(this.innerHTML);
-                            }
-                        }
-                    }
+                    ngModel.$setViewValue(this.innerHTML);
                 }
                 //Or bind it to any other events
                 elm.on('keyup', updateViewValue);
                 scope.$on('$destroy', function() {
                     elm.off('keyup', updateViewValue);
-                });
-                elm.on('mouseout', updateViewValue);
-                scope.$on('$destroy', function() {
-                    elm.off('mouseout', updateViewValue);
                 });
                 ngModel.$render = function() {
                     elm.html(ngModel.$viewValue);

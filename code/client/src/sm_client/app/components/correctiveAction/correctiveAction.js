@@ -7,7 +7,7 @@ import correctiveActionComponent from './correctiveAction.component';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import correctiveActionService from './correctiveAction.svc';
 import caList from './caList/caList';
 import caIdentification from './caIdentification/caIdentification';
@@ -29,6 +29,8 @@ import 'angular-ui-sortable';
 import messageDialogBox from '../messageDialogBox/messageDialogBox';
 import LoginIdFindForm from '../common/loginIdFindForm/loginIdFindForm';
 import emailReport from './../common/emailReport/emailReport';
+import queryBuilder from "../common/queryBuilder/queryBuilder";
+import tipqaUi from "../common/tipqaui/tipqaUi";
 
 let correctiveAction = angular.module('app.correctiveaction', [
     'ui.router',
@@ -49,7 +51,9 @@ let correctiveAction = angular.module('app.correctiveaction', [
     caProcessReportType.name,
     messageDialogBox.name,
     LoginIdFindForm.name,
-    emailReport.name
+    emailReport.name,
+    queryBuilder.name,
+    tipqaUi.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
