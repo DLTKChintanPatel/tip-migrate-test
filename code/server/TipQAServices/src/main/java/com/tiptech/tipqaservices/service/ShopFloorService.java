@@ -4584,7 +4584,8 @@ public class ShopFloorService {
         workOrderOperationStepsDAO.updateGRouteOperationStepsRecordsPerOperation(request);
 
         List<String> businessUnits = new ArrayList<>();
-        businessUnits =  businessUnitService.getBusinessUnitList(request.getOperationRecord().getBusinessUnit());
+        //If we are updating a Parent Operation we need to check all child routes and work orders which use that operation
+        businessUnits =  businessUnitService.getChildrenOrParentBusinessUnits(request.getOperationRecord().getBusinessUnit());
         List<RouteCodeTemplateResponseDTO> routeCodeTemplateResponseList = workOrderOperationStepsDAO.getRoutingCodeTemplateRecordsList(request.getOperationRecord().getOperationCode(), businessUnits);
         response.setRouteCodeTemplateList(routeCodeTemplateResponseList);
         return response;
