@@ -4,6 +4,8 @@ import 'angular-ui-router';
 import 'angular-ui-bootstrap'
 import 'ngStorage';
 import $log from 'hlog';
+import '../styles/bootstrap.css';
+import '../styles/devExTheme.css';
 import AppComponent from './app.component';
 import Common from './common/common';
 import Components from './components/components';
