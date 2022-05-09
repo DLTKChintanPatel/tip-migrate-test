@@ -948,12 +948,11 @@ public class InterfaceToTipQaDataService {
         String agentLogExceptionPrefix = isWOSubAgent ? "InterfaceToTipQaDAO.processAgentWorkOrderBom Exception: " : "InterfaceToTipQaDAO.processAgentBom Exception: ";
         String workOrderExceptionPrefix = "InterfaceToTipQaDataService.processAgentWorkOrderBom Exception: ";
         int agentRecordProcessCount = 0;
-        SnSetup snSetup = stgWorkOrderDAO.getSnSetup(businessUnit);
         Boolean isErrorFromBOMLower = false;
 
         try {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started " + agentRecordType, logs);
-
+            SnSetup snSetup = stgWorkOrderDAO.getSnSetup(businessUnit);
             List<StgBomUpper> stgBomUppers = stgBomDAO.getBomUppers(businessUnit);
             if(stgBomUppers != null) {
                 agentRecordProcessCount = stgBomUppers.size();
@@ -1062,7 +1061,8 @@ public class InterfaceToTipQaDataService {
                                 new HashMap<>(), propertiesToSkip);
                     }
 
-                    String partRev = (snBomUpper.getUlPartRev() == null || snBomUpper.getUlPartRev().isEmpty()) ? snSetup.getSubstPartRev() : snBomUpper.getUlPartRev();
+                    String substPartRev = snSetup.getSubstPartRev() != null ? snSetup.getSubstPartRev() : "N/A";
+                    String partRev = (snBomUpper.getUlPartRev() == null || snBomUpper.getUlPartRev().isEmpty()) ? substPartRev : snBomUpper.getUlPartRev();
                     snBomUpper.setUlPartRev(partRev);
 
                     try {
