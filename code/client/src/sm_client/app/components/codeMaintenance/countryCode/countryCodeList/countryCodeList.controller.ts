@@ -10,7 +10,7 @@ import {
     updatePivotGridConfig,
     gridDoubleClick
 } from '../../../grid/grid.controller';
-// import DevExpress from 'devextreme';
+import DataSource from 'devextreme/data/data_source';
 
 class CountryCodeListController extends CountryCodeController {
     location: any;
@@ -47,13 +47,10 @@ class CountryCodeListController extends CountryCodeController {
             self.vari = self.dataService.returnLanguage();
         } );
 
-        // this.log = new Logger();
-
-        //commented this for now, Needs to find solution for import node_modules
-        // this.mapSource =  new DataSource({
-        //     "store":    this.domain.originalGridData.slice(),
-        //     "paginate": false
-        // });
+            this.mapSource = new DataSource({
+            "store":    this.domain.originalGridData.slice(),
+            "paginate": false
+        });
         this.loadData();
     }
 
