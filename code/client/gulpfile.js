@@ -15,14 +15,26 @@ var ts = require('gulp-typescript');
 var watch = require('gulp-watch');
 
 /**
-*	This task builds the javascript files 
-* 	and is used in the product buildscript.
-*/
+ *	This task builds the javascript files 
+ * 	and is used in the product buildscript.
+ */
 
+var sass = require('gulp-sass');
 var tsProject = ts.createProject("tsconfig.json");
 
-gulp.task("parse-typescript", function () {
-  return tsProject.src().pipe(tsProject()).js.pipe(gulp.dest("dist/"));
+gulp.task("parse-typescript", function (done) {
+    tsProject.src().pipe(tsProject()).js.pipe(gulp.dest("dist/"));
+    gulp.src('./src/**/*.html')
+        .pipe(watch('./src/**/*.html'))
+        .pipe(gulp.dest('./dist/'));
+    gulp.src('./src/**/*.js')
+        .pipe(watch('./src/**/*.js'))
+        .pipe(gulp.dest('./dist/'));
+    gulp.src('./src/sm_client/app/sass/**/*.scss')
+        .pipe(sass().on('error', sass.logError))
+        .pipe(gulp.dest('./src/sm_client/app'));
+    done();
+    console.log("Manually close the execution. Ctrl + C, then Enter")
 });
 
 gulp.task('js', function (done) {
@@ -51,7 +63,6 @@ gulp.task('serve-dev',  function() {
 var args = require('yargs').argv;
 //import config
 var config = require('./gulp.config')();
-var sass = require('gulp-sass');
 /**
  * serve the code
  */
