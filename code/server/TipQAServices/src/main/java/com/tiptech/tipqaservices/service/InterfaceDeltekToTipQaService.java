@@ -3536,21 +3536,5 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         return response;
     }
 
-    private String getFullyQualifiedViewName(String viewName, String schemaUserName) {
-        String result = viewName;
 
-        if(schemaUserName != null && schemaUserName.trim().length() > 0) {
-            result = schemaUserName.trim() + "." + viewName.trim();
-        }
-        logger.trace("Deltek view fully qualified name is : "+ result);
-        return result;
-    }
-
-    private String getSchemaName (SessionFactory sessionFactory) {
-        String schemaName = "";
-        if(sessionFactory != null && sessionFactory.getProperties().containsKey("hibernate.connection.schemausername")) {
-            schemaName = (String) sessionFactory.getProperties().get("hibernate.connection.schemausername");
-        }
-        return schemaName;
-    }
 }

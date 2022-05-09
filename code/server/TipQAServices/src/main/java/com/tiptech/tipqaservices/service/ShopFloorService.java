@@ -1,4 +1,4 @@
-// LINT_TAG 387C41C1951D6C34F6EB371A2B9EE612301D2E4436FB5B5DC6C10E16D5D8DBD4
+// LINT_TAG 1A37FC6471BD6583F9D4CE9678DA7810FF6C277FC33218FC936A8B44C476B8C2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4492,7 +4492,8 @@ public class ShopFloorService {
 
     public RouteCodeTemplateAndOpenWOWaitingOperationRoutingRecordListResponseDTO getRouteCodeAndOpenWOWithWaitingRoutingRecords(OpenWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO request){
         RouteCodeTemplateAndOpenWOWaitingOperationRoutingRecordListResponseDTO response = new RouteCodeTemplateAndOpenWOWaitingOperationRoutingRecordListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        //If we are updating a Parent Operation we need to check all child routes and work orders which use that operation
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         List<OpenWOWaitingOperationRoutingRecordResponseDTO> openWOWaitingOperationRoutingList = workOrderOperationStepsDAO.getOpenWOWithWaitingRoutingRecords(request.getOperationCode(), businessUnitList);
         List<RouteCodeTemplateResponseDTO> routeCodeTemplateResponseList = workOrderOperationStepsDAO.getRoutingCodeTemplateRecordsList(request.getOperationCode(), businessUnitList);
         response.setOpenWOWaitingOperationRoutingList(openWOWaitingOperationRoutingList);
@@ -4600,7 +4601,8 @@ public class ShopFloorService {
             GWorkOrderOperationSteps gWorkOrderOperationStepsOld = workOrderOperationStepsDAO.getWOOperationStepsRecord(record.getWorkOrder(), record.getRouteRev(), record.getOperationCode(), record.getStepOrder(), record.getStepOrderSub(), record.getBusinessUnit());
             GWorkOrderOperationSteps gWorkOrderOperationStepsNew = new GWorkOrderOperationSteps();
             BeanUtils.copyProperties(gWorkOrderOperationStepsOld, gWorkOrderOperationStepsNew);
-            BeanUtils.copyProperties(request.getOperationRecord(), gWorkOrderOperationStepsNew);
+            //Operation Record was copying MBU business unit to LBU Operation Step
+            BeanUtils.copyProperties(request.getOperationRecord(), gWorkOrderOperationStepsNew, new String[]{ "businessUnit" });
             gWorkOrderOperationStepsNew.setStepSn(0);
             gWorkOrderOperationStepsNew.setRouteRev(gWorkOrderOperationStepsOld.getRouteRev() +1);
             gWorkOrderOperationStepsNew.setOpcodeRevision(request.getOperationRecord().getRevision());
@@ -4609,7 +4611,8 @@ public class ShopFloorService {
             workOrderOperationStepsDAO.saveOrUpdateWOOperationSteps(gWorkOrderOperationStepsNew, true);
         }
         List<String> businessUnits = new ArrayList<>();
-        businessUnits =  businessUnitService.getBusinessUnitList(request.getOperationRecord().getBusinessUnit());
+        //If we are updating a Parent Operation we need to check all child routes and work orders which use that operation
+        businessUnits =  businessUnitService.getChildrenOrParentBusinessUnits(request.getOperationRecord().getBusinessUnit());
         List<OpenWOWaitingOperationRoutingRecordResponseDTO> openWOWaitingOperationRoutingRecords = workOrderOperationStepsDAO.getOpenWOWithWaitingRoutingRecords(request.getOperationRecord().getOperationCode(), businessUnits);
         response.setOpenWOWaitingOperationRoutingList(openWOWaitingOperationRoutingRecords);
         return response;
@@ -5740,19 +5743,23 @@ public class ShopFloorService {
                 hostTrans.setPersonnelId(userDAO.getPersonnelId(userInfo.getLoginId()));
                 hostTrans.setHostOrganization(material.getHostOrganization());
                 long GHostTransPk = inspectionDAO.saveGHostTrans(hostTrans);
-                GHostTransDisp hostTransDisp = new GHostTransDisp();
-                hostTransDisp.setgHostTransPk(GHostTransPk);
-                hostTransDisp.setTranstat("R");
-                hostTransDisp.setModuleCode("TCM");
-                hostTransDisp.setBusinessUnit(hostTrans.getBusinessUnit());
-                hostTransDisp.setQaOrderNumber(hostTrans.getQaOrderNumber());
-                hostTransDisp.setQuantity(request.getTransactionQuantity());
-                hostTransDisp.setHostTransQty(request.getTransactionQuantity());
-                hostTransDisp.setHostOrderNumber(request.getTransactionTypeId());
-                hostTransDisp.setLotCode(material.getLotNumber());
-                hostTransDisp.setSerialNum(material.getSerialnum());
-                hostTransDisp.setShelfLifeExpire(material.getExpirationDate());
-                inspectionDAO.saveGHostTransDisp(hostTransDisp);
+                // project requires no gHost trans disp
+                GBusinessUnit businessUnitObj = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
+                if(!isNull(businessUnitObj) && !isNull(businessUnitObj.getgBusinessUnitExt()) && "T".equals(businessUnitObj.getgBusinessUnitExt().getHostMatConsumption())) {
+                    GHostTransDisp hostTransDisp = new GHostTransDisp();
+                    hostTransDisp.setgHostTransPk(GHostTransPk);
+                    hostTransDisp.setTranstat("R");
+                    hostTransDisp.setModuleCode("TCM");
+                    hostTransDisp.setBusinessUnit(hostTrans.getBusinessUnit());
+                    hostTransDisp.setQaOrderNumber(hostTrans.getQaOrderNumber());
+                    hostTransDisp.setQuantity(request.getTransactionQuantity());
+                    hostTransDisp.setHostTransQty(request.getTransactionQuantity());
+                    hostTransDisp.setHostOrderNumber(request.getTransactionTypeId());
+                    hostTransDisp.setLotCode(material.getLotNumber());
+                    hostTransDisp.setSerialNum(material.getSerialnum());
+                    hostTransDisp.setShelfLifeExpire(material.getExpirationDate());
+                    inspectionDAO.saveGHostTransDisp(hostTransDisp);
+                }
             }
         }
         return response;
