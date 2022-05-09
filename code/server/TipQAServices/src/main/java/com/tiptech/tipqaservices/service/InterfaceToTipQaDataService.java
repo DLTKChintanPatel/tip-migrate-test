@@ -1019,6 +1019,7 @@ public class InterfaceToTipQaDataService {
         String agentLogExceptionPrefix = isWOSubAgent ? "InterfaceToTipQaDAO.processAgentWorkOrderBom Exception: " : "InterfaceToTipQaDAO.processAgentBom Exception: ";
         String workOrderExceptionPrefix = "InterfaceToTipQaDataService.processAgentWorkOrderBom Exception: ";
         int agentRecordProcessCount = 0;
+        SnSetup snSetup = stgWorkOrderDAO.getSnSetup(businessUnit);
         Boolean isErrorFromBOMLower = false;
 
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
@@ -1147,6 +1148,9 @@ public class InterfaceToTipQaDataService {
                         applyOverwriteSettings(logId, agentInfo, stgBomUpper, snBomUpper, newRecord,
                                 new HashMap<>(), propertiesToSkip);
                     }
+
+                    String partRev = (snBomUpper.getUlPartRev() == null || snBomUpper.getUlPartRev().isEmpty()) ? snSetup.getSubstPartRev() : snBomUpper.getUlPartRev();
+                    snBomUpper.setUlPartRev(partRev);
 
                     try {
                         response = stgBomDAO.saveOrUpdate(snBomUpper);
