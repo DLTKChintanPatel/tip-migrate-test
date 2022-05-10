@@ -82,10 +82,12 @@ class IpMainListController extends IpMainController {
             this.domain.inactiveList = params.rStatus === 'I' ? true : false;
         }
         this.ipListService.queryIpList(params).then(data => {
-            if (data.message) {
-                let warningMessage = this.getVariMessage(data.message);
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            if (data.message && data.messageType != "INFO") {
+                this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
+                if(data.message) {
+                    this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
                 this.domain.ipMaintenanceListGridData = data.records;
                 this.domain.createMapSource();
                 if (this.domain.ipMaintenanceListGridData.length > 0) {
