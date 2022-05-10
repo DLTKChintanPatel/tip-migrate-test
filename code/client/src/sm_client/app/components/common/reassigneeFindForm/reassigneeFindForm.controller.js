@@ -175,6 +175,10 @@ class ReassigneeFindFormController {
                     this.assigneeListGridData = this.assigneeListGridData.filter(function (row) {
                         return row.loginId ? true : false;
                     });
+                /* Filters out MBU Planning Approval Types from results to be displayed in find form if query from CBU TWJ-7884 */ 
+                } else if (fromModuleScreen == "PLANNING_APPROVAL_TYPE" && (this.userData && this.userData.businessUnitObj && this.userData.businessUnitObj.buIsMasterBu == "F")) {
+                    let currentBusinessUnit = this.userData.businessUnit;
+                    this.assigneeListGridData = this.assigneeListGridData.filter(bu => bu.businessUnit == currentBusinessUnit);
                 } else if (viewApprovalGroupOnly || this.searchBy === 'apprGroup') {
                     this.assigneeListGridData = this.assigneeListGridData.filter(function (row) {
                         return row.apprGrp ? true : false;

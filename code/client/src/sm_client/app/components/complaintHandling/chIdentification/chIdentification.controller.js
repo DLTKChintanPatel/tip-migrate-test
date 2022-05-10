@@ -643,6 +643,7 @@ class ChIdentificationController extends ComplaintHandlingController {
                         this.domain.isChUpdating = false;
                         this.isChUpdating = false;
                         this.domain.isChCreating = false;
+                        this.domain.setChType({});
                         this.paDateCheckedStatus = null;
                         this.isPaCommentsUpdating = false;
                         this.paUpdatedComments = null;

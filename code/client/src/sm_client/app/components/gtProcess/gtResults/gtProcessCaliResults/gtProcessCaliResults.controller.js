@@ -1,4 +1,4 @@
-// LINT_TAG D8D3B40529592C71FF7F6D367D403274AFE0283935CE4468173F0B39520F7AEF
+// LINT_TAG EB3C6A73A863B5125A40162BFBB89DFB9D68634361EACF80AE515E705D12CC88
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller';
@@ -658,7 +658,9 @@ class GtProcessCaliResultsController extends GtResultController {
             "bindValue":         "calibrationCost",
             "ngBlurEventName":   "",
             "ngChangeEventName": "screenDataModified",
-            "helpdoc_key":       "CALIBRATION_COST"
+            "helpdoc_key":       "CALIBRATION_COST",
+            "numMaxValue":       99999999999.9999,
+            "numMinValue":       0
         },
         {
             "id":                      "toolStatus",

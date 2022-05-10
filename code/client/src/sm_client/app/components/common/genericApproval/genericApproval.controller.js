@@ -1,4 +1,4 @@
-// LINT_TAG 2E54575FE7914D7281E4236840A00697F0857A8F507D8C54D08002ED463B9C3
+// LINT_TAG 3D3F15589765186907B0D07FA4A640D0198D16B21D689EACBF4BFCCB29E8D653
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../components/grid/grid.controller';
@@ -214,6 +214,9 @@ class GaApprovalsController extends ComponentController {
     }
 
     getApprovalsGridConfig ( vari ) {
+        if (!this.planItem) {
+            return;
+        }
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         let showAssignOrder = this.screenName == "workInstruction" ? true : false;
         gridConfig.columns = this.gaApprovalsService.getApprovalsGridColumns(vari, this.$scope, this.$compile, this.planItem, showAssignOrder);
