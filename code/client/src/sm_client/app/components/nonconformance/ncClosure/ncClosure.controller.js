@@ -1,4 +1,4 @@
-// LINT_TAG 732AEDCF0948E1B84D6E198C6BC3A6EEB3EF391F1B5706783952CDFD471C5FF0
+// LINT_TAG 9B533BFC0FCAB112831C4DC2EB03404DC66E25F13CB432D18DD5527FA2183317
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -733,16 +733,17 @@ class ncClosureController extends NonconformanceController {
     clickWarningYes () {
         this.userAcceptedAllWarnings = true;
         angular.element( '#warningMessYesNoNcClose' ).modal( 'hide' );
-        this.processToNextStatus();
+        this.processToNextStatus(true);
     }
 
-    processToNextStatus () {
+    processToNextStatus (warningAccepted) {
         $log.info( 'processToNextStatus' );
         let params = {
             "ncsn":                    this.ncRecord.ncsn,
             "businessUnit":            this.userData.businessUnit,
             "loginId":                 this.userData.loginId,
             "userAcceptedAllWarnings": this.userAcceptedAllWarnings,
+            "warningAccepted":         warningAccepted ? true : false,
         };
         this.ncClosureService.processToNextNcStatus( params )
             .then( data => {
