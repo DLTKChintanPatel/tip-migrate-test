@@ -1,4 +1,4 @@
-// LINT_TAG CDCA28EA8144A5AE7A0DB6BE955CB9C955146F7C6B6787960798C8B0E384E5B4
+// LINT_TAG 1DEBCB03E72B665BA12DBC1536639924C4523E8C3003C4543D14F0F24AD81DD6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,11 +16,6 @@ import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-
-import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.SQLQuery;
@@ -29,6 +24,11 @@ import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
 
 /**
  *
@@ -54,7 +54,8 @@ public class SupplierPerformancePoDAO {
         StringBuilder sqlCommon = new StringBuilder(2048);
         StringBuilder sqlChildSupplier = new StringBuilder(2048);
         
-        Boolean bySupplier = (!StringHelper.isNullorEmpty(request.getSupplier()) && !request.getSupplier().contentEquals("%"));
+        Boolean bySupplier = (!StringHelper.isNullorEmpty(request.getSupplier()) && !request.getSupplier().contentEquals("%")) && request.getRatingBySupplier();
+        Boolean bySupplierSrCategory = !StringHelper.isNullorEmpty(request.getSrCategorySupplier()) && request.getRatingBySupplier();
         Boolean calcByCommodity = false;
         String theOtherFields = "";
         String joinIMForCommodity = "";
@@ -145,8 +146,10 @@ public class SupplierPerformancePoDAO {
 
         if (bySupplier) {
             sql.append(" AND (P.SUPPLIER = :SUPPLIER) ");
-        }  /* else No filter for suppliers */
-        else {
+        } else if (bySupplierSrCategory) {
+            sql.append(" AND (V.SR_CATEGORY = :SR_CATEGORY) ");
+        } else {
+            /* else No filter for suppliers */
             sql.append("AND (P.SUPPLIER IS NOT NULL) ");
         }
 
@@ -198,6 +201,8 @@ public class SupplierPerformancePoDAO {
 
         if (bySupplier) {
             query.setParameter("SUPPLIER", request.getSupplier());
+        } else if (bySupplierSrCategory) {
+            query.setParameter("SR_CATEGORY", request.getSrCategorySupplier());
         }
         
         List<Object[]> qryResponseList = query.list();

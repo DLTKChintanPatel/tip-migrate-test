@@ -1,4 +1,4 @@
-// LINT_TAG 9D8C6EC61E969E31939152590CE5CCC6F760DBE730A719B3F3AC71B18BD00837
+// LINT_TAG FBE397217361AB5BE81DB7973BFC21CC8C6BA81D073ACB85CF8A2A75670927B4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -65,7 +65,8 @@ public class SupplierPerformanceDAO extends BaseDAO{
     public List<SpSupplierSearch> getSuppliersForRating(SupplierPerformanceRequestDTO request) {
         StringBuilder sql = new StringBuilder(2048);
 
-        Boolean bySupplier = (!StringHelper.isNullorEmpty(request.getSupplier()) && !request.getSupplier().contentEquals("%"));
+        Boolean bySupplier = (!StringHelper.isNullorEmpty(request.getSupplier()) && !request.getSupplier().contentEquals("%")) && request.getRatingBySupplier();
+        Boolean bySupplierSrCategory = !StringHelper.isNullorEmpty(request.getSrCategorySupplier()) && request.getRatingBySupplier();
 
         if (StringHelper.isNullorEmpty(request.getPrintGroup())) {
             sql.append("SELECT DISTINCT V.V_NUMBER as supplier, null as distributionGroup, null as partNumber, null as commodity ");
@@ -79,6 +80,8 @@ public class SupplierPerformanceDAO extends BaseDAO{
         }
         if (bySupplier) {
             sql.append("AND (V.V_NUMBER = :SUPPLIER) ");
+        } else if (bySupplierSrCategory) {
+            sql.append("AND (V.SR_CATEGORY = :SR_CATEGORY) ");
         }
         else {
             sql.append("AND (V.V_NUMBER IS NOT NULL) ");
@@ -97,6 +100,8 @@ public class SupplierPerformanceDAO extends BaseDAO{
 
         if (bySupplier) {
             query.setParameter("SUPPLIER", request.getSupplier());
+        } else if (bySupplierSrCategory) {
+            query.setParameter("SR_CATEGORY", request.getSrCategorySupplier());
         }
         if (!StringHelper.isNullorEmpty(request.getPrintGroup())) {
             query.setParameter("LETTER_GROUP", request.getPrintGroup());

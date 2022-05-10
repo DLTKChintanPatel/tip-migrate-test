@@ -1,4 +1,4 @@
-// LINT_TAG 91106861871DF0DDA26BE74406AEA145F495D1CEF6F4F749CB6491CB7C1B69CE
+// LINT_TAG 63FC322AED27DA025C69EA3AAFD5AD8AC0326932CA9CF0B443BE3556BCB1F898
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,28 +6,28 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.SpSupplierSearch;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.domain.SupplierNCRecord;
 import com.tiptech.tipqadatamodel.domain.SupplierNcLetterAndLineLevel;
-import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.dto.SupplierPerformanceRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-
-import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
+
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
 
 
 /**
@@ -188,7 +188,8 @@ public class NonconformanceRatingDAO {
         StringBuilder sqlCommon = new StringBuilder(2048);
         StringBuilder sqlChildSupplier = new StringBuilder(2048);
         
-        Boolean bySupplier = (!StringHelper.isNullorEmpty(request.getSupplier()) && !request.getSupplier().contentEquals("%"));
+        Boolean bySupplier = (!StringHelper.isNullorEmpty(request.getSupplier()) && !request.getSupplier().contentEquals("%")) && request.getRatingBySupplier();
+        Boolean bySupplierSrCategory = !StringHelper.isNullorEmpty(request.getSrCategorySupplier()) && request.getRatingBySupplier();
         String theOtherFields = "";
         
         switch (calcType) {
@@ -304,8 +305,9 @@ public class NonconformanceRatingDAO {
         
         if (bySupplier) {
             sql.append(" AND (N.NC_SUPPLIER = :SUPPLIER) ");
-        }
-        else {  /* else No filter for suppliers */
+        } else if (bySupplierSrCategory) {
+            sql.append(" AND (V.SR_CATEGORY = :SR_CATEGORY) ");
+        } else {  /* else No filter for suppliers */
             sql.append(" AND (N.NC_SUPPLIER IS NOT NULL) ");
         }
         
@@ -357,6 +359,8 @@ public class NonconformanceRatingDAO {
 
         if (bySupplier) {
             query.setParameter("SUPPLIER", request.getSupplier());
+        } else if (bySupplierSrCategory) {
+            query.setParameter("SR_CATEGORY", request.getSrCategorySupplier());
         }
         
         logger.debug("SQL query is : " + sql.toString());
