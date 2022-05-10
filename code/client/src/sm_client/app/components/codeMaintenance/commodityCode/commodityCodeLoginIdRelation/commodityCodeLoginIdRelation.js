@@ -14,7 +14,7 @@ import Grid from '../../../grid/grid';
 import PivotGrid from '../../../pivotGrid/pivotGrid';
 import loginIdFindForm from '../../../common/loginIdFindForm/loginIdFindForm';
 // import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
-// import TipqaUi from '../../common/tipqaUi/tipqaUi';
+// import TipqaUi from '../../common/tipqaui/tipqaUi';
 
 let commoditycodeloginIdrelation = angular.module('commoditycodeloginidrelation', [
     'ui.router','dx','ngSanitize','app.common','ui.sortable', 'grid', 'pivotgrid', loginIdFindForm.name

@@ -6,10 +6,10 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../../../grid/grid';
-import tcManageIndentureConfigService from '../../../../traceableconfiguration/tcManageIndenture/tcManageIndentureConfig/tcManageIndentureConfig.svc';
+import tcManageIndentureConfigService from '../../../../traceableConfiguration/tcManageIndenture/tcManageIndentureConfig/tcManageIndentureConfig.svc';
 
-import template from '../../../../traceableconfiguration/tcManageIndenture/tcManageIndentureConfig/tcManageIndentureConfig.html';
-import controller from '../../../../traceableconfiguration/tcManageIndenture/tcManageIndentureConfig/tcManageIndentureConfig.controller';
+import template from '../../../../traceableConfiguration/tcManageIndenture/tcManageIndentureConfig/tcManageIndentureConfig.html';
+import controller from '../../../../traceableConfiguration/tcManageIndenture/tcManageIndentureConfig/tcManageIndentureConfig.controller';
 
 
 let tcManageIndentureConfigComponent = function () {

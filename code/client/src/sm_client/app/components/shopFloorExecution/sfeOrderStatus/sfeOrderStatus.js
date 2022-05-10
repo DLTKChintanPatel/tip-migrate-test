@@ -8,7 +8,7 @@ import * as dx from 'devextreme/dist/js/dx.all';
 import sfeOrderStatusComponent from './sfeOrderStatus.component';
 import sfeOrderStatusService from './sfeOrderStatus.svc';
 import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
-import TipqaUi from '../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../common/tipqaui/tipqaUi';
 
 let sfeOrderStatus = angular.module('sfeorderstatus', [
 	'ui.router','dx','ngSanitize','app.common', 

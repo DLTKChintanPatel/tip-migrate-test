@@ -10,7 +10,7 @@ import supplierCommAdminComponent from './supplierCommAdmin.component';
 import SupplierCommAdminService from './supplierCommAdmin.svc';
 import Grid from '../../grid/grid';
 import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
-import TipqaUi from '../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../common/tipqaui/tipqaUi';
 import 'angular-ui-sortable';
 import header from './header/header';
 import closing from './closing/closing';

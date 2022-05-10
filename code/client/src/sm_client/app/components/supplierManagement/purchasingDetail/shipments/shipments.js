@@ -11,7 +11,7 @@ import Grid from '../../../grid/grid';
 import shipmentsComponent from './shipments.component';
 import ShipmentsService from './shipments.svc';
 import TipAdminUIDrawer from '../../../common/adminUiDrawer/adminUiDrawer';
-import TipqaUi from '../../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../../common/tipqaui/tipqaUi';
 import 'angular-ui-sortable';
 
 let shipments = angular.module('shipments', [

@@ -11,7 +11,7 @@ import Grid from '../../grid/grid';
 import ncActionHistoryComponent from './ncActionHistory.component';
 import ncActionHistoryService from './ncActionHistory.svc';
 import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
-import TipqaUi from '../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../common/tipqaui/tipqaUi';
 
 let ncActionHistory = angular.module('ncactionhistory', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid'

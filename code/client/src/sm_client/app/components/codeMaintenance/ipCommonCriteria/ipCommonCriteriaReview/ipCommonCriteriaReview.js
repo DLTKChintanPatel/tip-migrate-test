@@ -9,7 +9,7 @@ import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../../grid/grid';
 import ipCommonCriteriaReviewComponent from './ipCommonCriteriaReview.component';
 import ipCommonCriteriaReviewService from  './ipCommonCriteriaReview.svc';
-import TipqaUi from '../../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../../common/tipqaui/tipqaUi';
 import TipAdminUIDrawer from '../../../common/adminUiDrawer/adminUiDrawer';
 
 let IpCommonCriteriaReview = angular.module( 'ipcommoncriteriareview', [

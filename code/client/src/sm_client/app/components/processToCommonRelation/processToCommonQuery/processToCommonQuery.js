@@ -11,7 +11,7 @@ import processToCommonQueryService from './processToCommonQuery.svc';
 import 'angular-ui-sortable';
 import Grid from '../../grid/grid';
 // import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
-// import TipqaUi from '../../common/tipqaUi/tipqaUi';
+// import TipqaUi from '../../common/tipqaui/tipqaUi';
 
 let processToCommonQuery = angular.module( 'processtocommonquery', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'ui.sortable'

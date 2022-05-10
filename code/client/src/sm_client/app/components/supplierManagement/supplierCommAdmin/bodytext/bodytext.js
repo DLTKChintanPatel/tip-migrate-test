@@ -9,7 +9,7 @@ import * as dx from 'devextreme/dist/js/dx.all';
 import bodytextComponent from './bodytext.component';
 import BodytextService from './bodytext.svc';
 import TipAdminUIDrawer from '../../../common/adminUiDrawer/adminUiDrawer';
-import TipqaUi from '../../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../../common/tipqaui/tipqaUi';
 import 'angular-ui-sortable';
 
 let bodytext = angular.module('bodytext', [

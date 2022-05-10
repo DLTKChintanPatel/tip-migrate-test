@@ -7,11 +7,11 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../../grid/grid';
-import tcDetailService from '../../../traceableconfiguration/tcDetail/tcDetail.svc';
+import tcDetailService from '../../../traceableConfiguration/tcDetail/tcDetail.svc';
 // import sfeTcManageIndentureConfig from '../sfeTcManageIndenture/sfeTcManageIndentureConfig/sfeTcManageIndentureConfig'
 import ZoomMemoForm from '../../../common/zoomMemoForm/zoomMemoForm';
-import template from '../../../traceableconfiguration/tcDetail/tcDetail.html';
-import controller from '../../../traceableconfiguration/tcDetail/tcDetail.controller';
+import template from '../../../traceableConfiguration/tcDetail/tcDetail.html';
+import controller from '../../../traceableConfiguration/tcDetail/tcDetail.controller';
 
 let tcDetailComponent = function () {
     return {

@@ -11,7 +11,7 @@ import Grid from '../../grid/grid';
 import smCurrentRatingComponent from './smCurrentRating.component';
 import smCurrentRatingService from './smCurrentRating.svc';
 import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
-import TipqaUi from '../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../common/tipqaui/tipqaUi';
 
 let smCurrentRating = angular.module('smcurrentrating', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid'

@@ -8,7 +8,7 @@ import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../grid/grid';
 import routeCodeFindFormComponent from './routeCodeFindForm.component';
 import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
-import TipqaUi from '../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../common/tipqaui/tipqaUi';
 
 let routeCodeFindFormModule = angular.module('routecodefindform', [
     'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar'

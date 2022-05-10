@@ -11,7 +11,7 @@ import purchasingDetailComponent from './purchasingDetail.component';
 import PurchasingDetailService from './purchasingDetail.svc';
 import Grid from '../../grid/grid';
 import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
-import TipqaUi from '../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../common/tipqaui/tipqaUi';
 import 'angular-ui-sortable';
 import gridView from './gridView/gridView';
 import poLine from './poLine/poLine';

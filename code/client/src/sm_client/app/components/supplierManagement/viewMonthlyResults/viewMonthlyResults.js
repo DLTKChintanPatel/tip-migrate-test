@@ -10,7 +10,7 @@ import viewMonthlyResultsComponent from './viewMonthlyResults.component';
 import ViewMonthlyResultsService from './viewMonthlyResults.svc';
 import Grid from '../../grid/grid';
 import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
-import TipqaUi from '../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../common/tipqaui/tipqaUi';
 import 'angular-ui-sortable';
 import vmrQueryBuild from './vmrQueryBuild/vmrQueryBuild';
 import supplierGridView from './supplierGridView/supplierGridView';

@@ -10,7 +10,7 @@ import Grid from '../../../grid/grid';
 import gridViewComponent from './gridView.component';
 import GridViewService from './gridView.svc';
 import TipAdminUIDrawer from '../../../common/adminUiDrawer/adminUiDrawer';
-import TipqaUi from '../../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../../common/tipqaui/tipqaUi';
 import 'angular-ui-sortable';
 
 let gridView = angular.module('gridview', [

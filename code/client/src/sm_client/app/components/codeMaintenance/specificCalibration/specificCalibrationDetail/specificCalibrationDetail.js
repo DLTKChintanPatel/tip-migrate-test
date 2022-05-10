@@ -10,7 +10,7 @@ import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../../grid/grid';
 import specificCalibrationDetailComponent from './specificCalibrationDetail.component';
 import specificCalibrationDetailService from './specificCalibrationDetail.svc';
-import TipqaUi from '../../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../../common/tipqaui/tipqaUi';
 import TipAdminUIDrawer from '../../../common/adminUiDrawer/adminUiDrawer';
 
 import partNumberFindFormModule from '../../../common/partNumberFindForm/partNumberFindForm'

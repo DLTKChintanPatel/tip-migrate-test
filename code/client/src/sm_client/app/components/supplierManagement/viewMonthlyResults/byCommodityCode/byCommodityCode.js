@@ -10,7 +10,7 @@ import Grid from '../../../grid/grid';
 import byCommodityCodeComponent from './byCommodityCode.component';
 import ByCommodityCodeService from './byCommodityCode.svc';
 import TipAdminUIDrawer from '../../../common/adminUiDrawer/adminUiDrawer';
-import TipqaUi from '../../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../../common/tipqaui/tipqaUi';
 import 'angular-ui-sortable';
 
 let byCommodityCode = angular.module('bycommoditycode', [

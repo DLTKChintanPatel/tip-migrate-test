@@ -7,10 +7,10 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../../grid/grid';
-import tcListService from '../../../traceableconfiguration/tcList/tcList.svc';
+import tcListService from '../../../traceableConfiguration/tcList/tcList.svc';
 
-import template from '../../../traceableconfiguration/tcList/tcList.html';
-import controller from '../../../traceableconfiguration/tcList/tcList.controller';
+import template from '../../../traceableConfiguration/tcList/tcList.html';
+import controller from '../../../traceableConfiguration/tcList/tcList.controller';
 
 let tcListComponent = function () {
     return {

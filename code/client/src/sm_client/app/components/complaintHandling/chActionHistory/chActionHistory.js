@@ -12,7 +12,7 @@ import chActionHistoryComponent from './chActionHistory.component';
 import chActionHistoryService from './chActionHistory.svc';
 // import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
-import TipqaUi from '../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../common/tipqaui/tipqaUi';
 
 let chActionHistory = angular.module('chactionhistory', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid',

@@ -9,7 +9,7 @@ import * as dx from 'devextreme/dist/js/dx.all';
 import chartComponent from './chart.component';
 import ChartService from './chart.svc';
 import TipAdminUIDrawer from '../../../common/adminUiDrawer/adminUiDrawer';
-import TipqaUi from '../../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../../common/tipqaui/tipqaUi';
 import 'angular-ui-sortable';
 
 let chart = angular.module('chart', [

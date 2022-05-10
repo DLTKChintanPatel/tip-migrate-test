@@ -8,7 +8,7 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../grid/grid';
 import standardDispositionFindFormComponent from './standardDispositionFindForm.component';
-import TipqaUi from '../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../common/tipqaui/tipqaUi';
 
 let standardDispositionFindFormModule = angular.module('standarddispositionfindform', [
     'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar'

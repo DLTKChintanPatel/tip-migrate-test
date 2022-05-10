@@ -10,7 +10,7 @@ import Grid from '../../../grid/grid';
 import byPartNumberComponent from './byPartNumber.component';
 import ByPartNumberService from './byPartNumber.svc';
 import TipAdminUIDrawer from '../../../common/adminUiDrawer/adminUiDrawer';
-import TipqaUi from '../../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../../common/tipqaui/tipqaUi';
 import 'angular-ui-sortable';
 
 let byPartNumber = angular.module('bypartnumber', [

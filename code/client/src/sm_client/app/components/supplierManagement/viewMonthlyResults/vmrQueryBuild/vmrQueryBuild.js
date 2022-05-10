@@ -10,7 +10,7 @@ import Grid from '../../../grid/grid';
 import vmrQueryBuildComponent from './vmrQueryBuild.component';
 import QueryBuildService from './vmrQueryBuild.svc';
 import TipAdminUIDrawer from '../../../common/adminUiDrawer/adminUiDrawer';
-import TipqaUi from '../../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../../common/tipqaui/tipqaUi';
 import 'angular-ui-sortable';
 import SupplierFindForm from '../../../common/supplierFindForm/supplierFindForm.controller';
 import surveyApprovalFindForm from '../../../common/surveyApprovalFindForm/surveyApprovalFindForm';

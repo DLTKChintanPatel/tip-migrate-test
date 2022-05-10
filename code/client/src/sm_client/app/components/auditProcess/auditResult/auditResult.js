@@ -12,7 +12,7 @@ import auditResultService from './auditResult.svc';
 import 'angular-ui-sortable';
 import Grid from '../../grid/grid';
 import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
-import TipqaUi from '../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../common/tipqaui/tipqaUi';
 import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
 import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 import DataSegmentFindForm from './../../common/dataSegmentFindForm/dataSegmentFindForm';

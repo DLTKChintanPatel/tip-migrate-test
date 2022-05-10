@@ -18,7 +18,7 @@ import partNumberFindForm from '../../../common/partNumberFindForm/partNumberFin
 import commodityFindForm from '../../../common/commodityFindForm/commodityFindForm';
 import infoDrilldownForm from '../../../common/infoDrilldownForm/infoDrilldownForm';
 import TipAdminUIDrawer from '../../../common/adminUiDrawer/adminUiDrawer';
-import TipqaUi from '../../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../../common/tipqaui/tipqaUi';
 
 let itemMasterPartNumber = angular.module('itemMasterPartNumber', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'operationfindform', 'processcodefindform',

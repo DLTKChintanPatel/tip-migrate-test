@@ -11,7 +11,7 @@ import Grid from '../../grid/grid';
 import chIdentificationService from './chIdentification.svc';
 import chIdentificationComponent from './chIdentification.component';
 import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
-import TipqaUi from '../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../common/tipqaui/tipqaUi';
 import AlternatePartFindForm from '../../common/alternatePartFindForm/alternatePartFindForm';
 import ContractFindForm from '../../common/contractFindForm/contractFindForm';
 import CustomerFindForm from '../../common/customerFindForm/customerFindForm';

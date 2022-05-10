@@ -11,7 +11,7 @@ import partGroupToCommonQueryService from './partGroupToCommonQuery.svc';
 import 'angular-ui-sortable';
 import Grid from '../../grid/grid';
 // import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
-// import TipqaUi from '../../common/tipqaUi/tipqaUi';
+// import TipqaUi from '../../common/tipqaui/tipqaUi';
 
 let partGroupToCommonQuery = angular.module( 'partgrouptocommonquery', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'ui.sortable'

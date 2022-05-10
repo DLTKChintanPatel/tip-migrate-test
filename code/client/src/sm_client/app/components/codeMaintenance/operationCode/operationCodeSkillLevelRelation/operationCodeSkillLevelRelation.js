@@ -12,7 +12,7 @@ import 'angular-ui-sortable';
 import Grid from '../../../grid/grid';
 import InspectionSkillLevelFindForm from '../../../common/inspectionSkillLevelFindForm/inspectionSkillLevelFindForm';
 // import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
-// import TipqaUi from '../../common/tipqaUi/tipqaUi';
+// import TipqaUi from '../../common/tipqaui/tipqaUi';
 
 let operationcodeskilllevelrelation = angular.module('operationcodeskilllevelrelation', [
     'ui.router','dx','ngSanitize','app.common','ui.sortable','inspectionskilllevelfindform'

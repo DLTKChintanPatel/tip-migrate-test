@@ -9,7 +9,7 @@ import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../../grid/grid';
 import procedureToCommonRelationReviewComponent from './procedureToCommonRelationReview.component';
 import procedureToCommonRelationReviewService from  './procedureToCommonRelationReview.svc';
-import TipqaUi from '../../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../../common/tipqaui/tipqaUi';
 import TipAdminUIDrawer from '../../../common/adminUiDrawer/adminUiDrawer';
 
 let ProcedureToCommonRelationReview = angular.module( 'proceduretocommonrelationreview', [

@@ -13,7 +13,7 @@ import ncIdentificationService from '../../../nonconformance/ncIdentification/nc
 import controller from '../../../nonconformance/ncIdentification/ncIdentification.controller';
 import template from '../../../nonconformance/ncIdentification/ncIdentification.html';
 import TipAdminUIDrawer from '../../../common/adminUiDrawer/adminUiDrawer';
-import TipqaUi from '../../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../../common/tipqaui/tipqaUi';
 import AlternatePartFindForm from '../../../common/alternatePartFindForm/alternatePartFindForm';
 import ContractFindForm from '../../../common/contractFindForm/contractFindForm';
 import CustomerFindForm from '../../../common/customerFindForm/customerFindForm';

@@ -9,7 +9,7 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../../grid/grid';
 import specificCalibrationQueryComponent from './specificCalibrationQuery.component';
-import TipqaUi from '../../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../../common/tipqaui/tipqaUi';
 import TipAdminUIDrawer from '../../../common/adminUiDrawer/adminUiDrawer';
 import toolTypeFindFormModule from '../../../common/toolTypeFindForm/toolTypeFindForm';
 import AssetNumberFindForm  from '../../../common/assetNumberFindForm/assetNumberFindForm';

@@ -11,7 +11,7 @@ import poDeliveryService from './poDelivery.svc';
 import 'angular-ui-sortable';
 import Grid from '../../grid/grid';
 import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
-import TipqaUi from '../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../common/tipqaui/tipqaUi';
 
 let poDelivery = angular.module('poDelivery', [
 	'ui.router','dx','ngSanitize','app.common','ui.sortable','adminuidrawer','tipqauicomponent'

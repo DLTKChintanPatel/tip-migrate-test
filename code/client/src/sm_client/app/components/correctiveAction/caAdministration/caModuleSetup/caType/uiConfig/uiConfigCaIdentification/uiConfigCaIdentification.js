@@ -11,7 +11,7 @@ import Grid from '../../../../../../grid/grid';
 import caIdentificationService from '../../../../../caIdentification/caIdentification.svc';
 import TipAdminUIDrawer from '../../../../../../common/adminUiDrawer/adminUiDrawer';
 import ReassigneeFindForm from '../../../../../../common/reassigneeFindForm/reassigneeFindForm';
-import TipqaUi from '../../../../../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../../../../../common/tipqaui/tipqaUi';
 import SupplierFindForm from '../../../../../../common/supplierFindForm/supplierFindForm';
 import PartNumberFindForm from '../../../../../../common/partNumberFindForm/partNumberFindForm';
 import PoNumberFindForm from '../../../../../../common/poNumberFindForm/poNumberFindForm';

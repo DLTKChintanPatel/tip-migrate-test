@@ -8,7 +8,7 @@ import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../grid/grid';
 import warehouseFindFormComponent from './warehouseFindForm.component';
 // import TipAdminUIDrawer from '../common/adminUiDrawer/adminUiDrawer';
-// import TipqaUi from '../common/tipqaUi/tipqaUi';
+// import TipqaUi from '../common/tipqaui/tipqaUi';
 
 let warehouseFindFormModule = angular.module( 'warehousefindform', [
     'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar'

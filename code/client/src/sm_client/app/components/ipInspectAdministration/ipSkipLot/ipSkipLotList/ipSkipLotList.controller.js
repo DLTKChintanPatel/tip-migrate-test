@@ -1,7 +1,7 @@
 // LINT_TAG 2C11CEC106A38B743EB1C1AFCBDD4591C467023A180902A29589D72EAB00EDE9
 'use strict';
 import $log from 'hlog';
-import IpSkipLotController from '../IpSkipLot.controller';
+import IpSkipLotController from '../ipSkipLot.controller';
 import GridController from './../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
 

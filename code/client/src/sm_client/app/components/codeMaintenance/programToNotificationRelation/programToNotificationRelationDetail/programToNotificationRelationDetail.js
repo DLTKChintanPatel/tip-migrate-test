@@ -10,7 +10,7 @@ import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../../grid/grid';
 import programToNotificationRelationDetailComponent from './programToNotificationRelationDetail.component';
 import programToNotificationRelationDetailService from './programToNotificationRelationDetail.svc';
-import TipqaUi from '../../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../../common/tipqaui/tipqaUi';
 import TipAdminUIDrawer from '../../../common/adminUiDrawer/adminUiDrawer';
 
 let ProgramToNotificationRelationDetail = angular.module( 'programtonotificationrelationdetail', [

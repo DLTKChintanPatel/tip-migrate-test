@@ -10,7 +10,7 @@ import workInstructionComponent from './workInstruction.component';
 import workInstructionService from './workInstruction.svc';
 import workInstructionDomain from './workInstruction.domain';
 import TipAdminUIDrawer from '../common/adminUiDrawer/adminUiDrawer';
-import TipqaUi from '../common/tipqaUi/tipqaUi';
+import TipqaUi from '../common/tipqaui/tipqaUi';
 import WorkOrderFindForm from '../common/workOrderFindForm/workOrderFindForm';
 import RouteCodeFindForm from '../common/routeCodeFindForm/routeCodeFindForm';
 import PartNumberFindForm from '../common/partNumberFindForm/partNumberFindForm';

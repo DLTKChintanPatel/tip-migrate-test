@@ -10,7 +10,7 @@ import Grid from '../../grid/grid';
 import auditSchedulingListComponent from './auditSchedulingList.component';
 import auditSchedulingListService from './auditSchedulingList.svc';
 import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
-import TipqaUi from '../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../common/tipqaui/tipqaUi';
 // import ReassigneeFindForm from '../../common/reassigneeFindForm/reassigneeFindForm';
 // import SupplierFindForm from '../../common/supplierFindForm/supplierFindForm';
 //,'reassigneefindform','supplierfindform'

@@ -9,7 +9,7 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../../grid/grid';
 import amCommonCriteriaQueryComponent from './amCommonCriteriaQuery.component';
-import TipqaUi from '../../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../../common/tipqaui/tipqaUi';
 import TipAdminUIDrawer from '../../../common/adminUiDrawer/adminUiDrawer';
 
 let AmCommonCriteriaQuery = angular.module( 'amcommoncriteriaquery', [

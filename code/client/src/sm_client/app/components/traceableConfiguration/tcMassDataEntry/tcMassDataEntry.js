@@ -8,7 +8,7 @@ import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../grid/grid';
 import tcMassDataEntryComponent from './tcMassDataEntry.component';
 import tcMassDataEntryService from './tcMassDataEntry.svc';
-import TipqaUi from '../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../common/tipqaui/tipqaUi';
 
 let tcMassDataEntry = angular.module( 'tcMassDataEntry', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'tipqacomponent'

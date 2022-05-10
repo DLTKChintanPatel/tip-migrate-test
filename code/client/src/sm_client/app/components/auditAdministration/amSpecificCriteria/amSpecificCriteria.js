@@ -11,7 +11,7 @@ import Grid from '../../grid/grid';
 import amSpecificCriteriaComponent from './amSpecificCriteria.component';
 import amSpecificCriteriaService from './amSpecificCriteria.svc';
 import amSpecificCriteriaDomain from './amSpecificCriteria.domain';
-import TipqaUi from '../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../common/tipqaui/tipqaUi';
 import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
 import amSpecificCriteriaQuery from './amSpecificCriteriaQuery/amSpecificCriteriaQuery';
 import amSpecificCriteriaList from './amSpecificCriteriaList/amSpecificCriteriaList';

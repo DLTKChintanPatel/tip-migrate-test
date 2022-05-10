@@ -1,7 +1,7 @@
 // LINT_TAG 465FDD13EA36334BC1195089BA1B14436DACE84DE8E52E4F37E1BF0228524EBD
 'use strict';
 import $log from 'hlog';
-import ComplaintHandlingController from '../complainthandling.controller';
+import ComplaintHandlingController from '../complaintHandling.controller';
 import GridController from '../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
 

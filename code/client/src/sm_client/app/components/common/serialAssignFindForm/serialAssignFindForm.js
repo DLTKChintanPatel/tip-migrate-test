@@ -8,7 +8,7 @@ import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../grid/grid';
 import serialAssignFindFormComponent from './serialAssignFindForm.component';
 import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
-import TipqaUi from '../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../common/tipqaui/tipqaUi';
 import partNumberFindForm from '../partNumberFindForm/partNumberFindForm';
 import workOrderFindForm from '../workOrderFindForm/workOrderFindForm';
 

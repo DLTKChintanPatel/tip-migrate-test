@@ -11,7 +11,7 @@ import letterDistributionFormViewComponent from './letterDistributionFormView.co
 import LetterDistributionFormViewService from './letterDistributionFormView.svc';
 import Grid from '../../../grid/grid';
 import TipAdminUIDrawer from '../../../common/adminUiDrawer/adminUiDrawer';
-import TipqaUi from '../../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../../common/tipqaui/tipqaUi';
 import SupplierFindForm from '../../../common/supplierFindForm/supplierFindForm';
 import 'angular-ui-sortable';
 

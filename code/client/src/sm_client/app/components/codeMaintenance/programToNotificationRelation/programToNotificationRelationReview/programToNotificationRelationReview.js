@@ -9,7 +9,7 @@ import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../../grid/grid';
 import programToNotificationRelationReviewComponent from './programToNotificationRelationReview.component';
 import programToNotificationRelationReviewService from  './programToNotificationRelationReview.svc';
-import TipqaUi from '../../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../../common/tipqaui/tipqaUi';
 import TipAdminUIDrawer from '../../../common/adminUiDrawer/adminUiDrawer';
 
 let ProgramToNotificationRelationReview = angular.module( 'programtonotificationrelationreview', [

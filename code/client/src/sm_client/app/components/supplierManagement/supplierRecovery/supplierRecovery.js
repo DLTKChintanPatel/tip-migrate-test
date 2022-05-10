@@ -11,7 +11,7 @@ import supplierRecoveryComponent from './supplierRecovery.component';
 import SupplierRecoveryService from './supplierRecovery.svc';
 import Grid from '../../grid/grid';
 import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
-import TipqaUi from '../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../common/tipqaui/tipqaUi';
 import 'angular-ui-sortable';
 import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 import supplierFindForm from '../../common/supplierFindForm/supplierFindForm';

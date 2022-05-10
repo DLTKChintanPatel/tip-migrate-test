@@ -11,7 +11,7 @@ import Grid from '../../grid/grid';
 import ncIdentificationService from './ncIdentification.svc';
 import ncIdentificationComponent from './ncIdentification.component';
 import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
-import TipqaUi from '../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../common/tipqaui/tipqaUi';
 
 let ncIdentification = angular.module('ncIdentification', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'zoommemoform'

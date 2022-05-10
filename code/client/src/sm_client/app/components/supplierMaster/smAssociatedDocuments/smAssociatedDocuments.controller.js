@@ -6,7 +6,7 @@ import SupplierMasterController from '../supplierMaster.controller';
 import GridController, { gridDoubleClick } from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, gridGetRowIndexByKey, gridDeleteRow, getGridInstance, getToolBarConfig, initGridStateStoring, gridRefresh } from '../../grid/grid.controller';
 import ComponentController from '../../components.controller';
-import TipqaUi from '../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../common/tipqaui/tipqaUi';
 import { openReceiverFindForm } from '../../common/receiverFindForm/receiverFindForm.controller';
 import { openPoNumberFindForm } from '../../common/poNumberFindForm/poNumberFindForm.controller';
 import { openDmDocumentFindForm } from '../../common/dmDocumentFindForm/dmDocumentFindForm.controller';

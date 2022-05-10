@@ -11,7 +11,7 @@ import Grid from '../../grid/grid';
 import smSurveyResultsComponent from './smSurveyResults.component';
 import smSurveyResultsService from './smSurveyResults.svc';
 import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
-import TipqaUi from '../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../common/tipqaui/tipqaUi';
 import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
 import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 import surveyApprovalFindForm from '../../common/surveyApprovalFindForm/surveyApprovalFindForm';

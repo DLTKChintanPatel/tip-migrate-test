@@ -11,7 +11,7 @@ import Grid from '../../../grid/grid';
 import queryBuildComponent from './queryBuild.component';
 import QueryBuildService from './queryBuild.svc';
 import TipAdminUIDrawer from '../../../common/adminUiDrawer/adminUiDrawer';
-import TipqaUi from '../../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../../common/tipqaui/tipqaUi';
 import partNumberFindForm from '../../../common/partNumberFindForm/partNumberFindForm';
 import SupplierFindForm from '../../../common/supplierFindForm/supplierFindForm';
 import commodityFindForm from '../../../common/commodityFindForm/commodityFindForm';

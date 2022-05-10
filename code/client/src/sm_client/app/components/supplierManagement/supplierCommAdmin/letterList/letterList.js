@@ -10,7 +10,7 @@ import Grid from '../../../grid/grid';
 import letterListComponent from './letterList.component';
 import LetterListService from './letterList.svc';
 import TipAdminUIDrawer from '../../../common/adminUiDrawer/adminUiDrawer';
-import TipqaUi from '../../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../../common/tipqaui/tipqaUi';
 import 'angular-ui-sortable';
 
 let letterList = angular.module('letterlist', [

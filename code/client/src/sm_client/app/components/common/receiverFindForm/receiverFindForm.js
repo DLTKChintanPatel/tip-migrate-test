@@ -8,7 +8,7 @@ import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../grid/grid';
 import receiverFindFormComponent from './receiverFindForm.component';
 import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
-import TipqaUi from '../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../common/tipqaui/tipqaUi';
 import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 
 let receiverFindFormModule = angular.module('receiverfindform', [

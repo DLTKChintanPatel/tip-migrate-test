@@ -17,7 +17,7 @@ import routeCodeFindForm from '../../../common/routeCodeFindForm/routeCodeFindFo
 import partNumberFindForm from '../../../common/partNumberFindForm/partNumberFindForm';
 import commodityFindForm from '../../../common/commodityFindForm/commodityFindForm';
 import TipAdminUIDrawer from '../../../common/adminUiDrawer/adminUiDrawer';
-import TipqaUi from '../../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../../common/tipqaui/tipqaUi';
 
 let itemMasterQuery = angular.module('itemMasterQuery', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'operationfindform', 'processcodefindform',

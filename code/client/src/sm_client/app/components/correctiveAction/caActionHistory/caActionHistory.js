@@ -12,7 +12,7 @@ import caActionHistoryComponent from './caActionHistory.component';
 import caActionHistoryService from './caActionHistory.svc';
 import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
-import TipqaUi from '../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../common/tipqaui/tipqaUi';
 
 let caActionHistory = angular.module('caactionhistory', [
     'ui.router','dx','ngSanitize','app.common','grid','infodrilldownform'

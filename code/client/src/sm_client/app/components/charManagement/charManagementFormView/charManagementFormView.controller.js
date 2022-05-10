@@ -1,7 +1,7 @@
 // LINT_TAG D1038DC45207FE5E1E339EA4C80E31DA39A69FCAD3AB32B22F5D5C3A672BA9C4
 'use strict';
 import $log from 'hlog';
-import CharManagementController from '../CharManagement.controller';
+import CharManagementController from '../charManagement.controller';
 import panzoom from 'panzoom';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
 import { openManufacturerFindForm } from '../../common/manufacturerFindForm/manufacturerFindForm.controller';

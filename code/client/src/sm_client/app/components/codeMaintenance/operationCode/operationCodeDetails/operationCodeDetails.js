@@ -14,7 +14,7 @@ import Grid from '../../../grid/grid';
 import RouteCodeFindForm from '../../../common/routeCodeFindForm/routeCodeFindForm';
 import OperationUpdateForm from '../../../common/operationUpdateForm/operationUpdateForm';
 // import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
-// import TipqaUi from '../../common/tipqaUi/tipqaUi';
+// import TipqaUi from '../../common/tipqaui/tipqaUi';
 
 let operationCodeDetails = angular.module('operationcodedetails', [
     'ui.router','dx','ngSanitize','app.common','ui.sortable', 'routecodefindform', 'operationupdateform'

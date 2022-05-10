@@ -10,7 +10,7 @@ import Grid from '../../grid/grid';
 import smGeneralComponent from './smGeneral.component';
 import smGeneralService from './smGeneral.svc';
 import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
-import TipqaUi from '../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../common/tipqaui/tipqaUi';
 import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
 
 let smGeneral = angular.module('smGeneral', [

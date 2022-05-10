@@ -20,7 +20,7 @@ import ProgramFindForm from '../../common/programFindForm/programFindForm';
 import PartCriticalityFindForm from '../../common/partCriticalityFindForm/partCriticalityFindForm';
 import ProductGroupFindForm from '../../common/productGroupFindForm/productGroupFindForm';
 import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
-import TipqaUi from '../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../common/tipqaui/tipqaUi';
 
 let correctiveActionFindFormModule = angular.module('correctiveactionfindform', [
     'ui.router',

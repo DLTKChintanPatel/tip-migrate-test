@@ -11,7 +11,7 @@ import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../../grid/grid';
 import ipMainIdentComponent from './ipMainIdent.component';
 import ipMainIdentService from './ipMainIdent.svc';
-import TipqaUi from '../../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../../common/tipqaui/tipqaUi';
 import TipAdminUIDrawer from '../../../common/adminUiDrawer/adminUiDrawer';
 import PartNumberFindForm from '../../../common/partNumberFindForm/partNumberFindForm';
 import CommodityFindForm from '../../../common/commodityFindForm/commodityFindForm';

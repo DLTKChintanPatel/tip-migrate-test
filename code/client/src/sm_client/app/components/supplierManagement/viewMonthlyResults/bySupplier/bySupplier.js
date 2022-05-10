@@ -10,7 +10,7 @@ import Grid from '../../../grid/grid';
 import bySupplierComponent from './bySupplier.component';
 import BySupplierService from './bySupplier.svc';
 import TipAdminUIDrawer from '../../../common/adminUiDrawer/adminUiDrawer';
-import TipqaUi from '../../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../../common/tipqaui/tipqaUi';
 import 'angular-ui-sortable';
 
 let bySupplier = angular.module('bysupplier', [

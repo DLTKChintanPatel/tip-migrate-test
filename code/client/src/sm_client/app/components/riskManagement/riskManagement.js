@@ -6,7 +6,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import 'angular-ui-sortable';
 import messageDialogBox from '../messageDialogBox/messageDialogBox';
-import tipAdminUIDrawer from '../common/adminUiDrawer/adminUIDrawer';
+import tipAdminUIDrawer from '../common/adminUiDrawer/adminUiDrawer';
 import tipqaUi from '../common/tipqaui/tipqaUi';
 import riskManagementComponent from './riskManagement.component';
 import riskManagementDomain from './riskManagement.domain';

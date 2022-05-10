@@ -1,7 +1,7 @@
 // LINT_TAG 8943A3AF656C8733B40C23203E0156D8DFF45A6086010C607BDBD001618CE050
 'use strict';
 import $log from 'hlog';
-import IpSkipLotController from '../IpSkipLot.controller';
+import IpSkipLotController from '../ipSkipLot.controller';
 import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openOperationFindForm } from '../../../common/operationFindForm/operationFindForm.controller';
 import { openPartGroupFindForm } from '../../../common/partGroupFindForm/partGroupFindForm.controller';

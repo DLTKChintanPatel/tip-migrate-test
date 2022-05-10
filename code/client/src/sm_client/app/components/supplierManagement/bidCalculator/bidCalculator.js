@@ -11,7 +11,7 @@ import bidCalculatorComponent from './bidCalculator.component';
 import BidCalculatorService from './bidCalculator.svc';
 import Grid from '../../grid/grid';
 import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
-import TipqaUi from '../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../common/tipqaui/tipqaUi';
 import 'angular-ui-sortable';
 import partNumberFindFormModule from '../../common/partNumberFindForm/partNumberFindForm';
 import supplierFindFormModule from '../../common/supplierFindForm/supplierFindForm';

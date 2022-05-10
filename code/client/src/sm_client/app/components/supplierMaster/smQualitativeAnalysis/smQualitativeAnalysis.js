@@ -10,7 +10,7 @@ import Grid from '../../grid/grid';
 import smQAComponent from './smQualitativeAnalysis.component';
 import smQAService from './smQualitativeAnalysis.svc';
 import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
-import TipqaUi from '../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../common/tipqaui/tipqaUi';
 
 let smQualitativeAnalysis = angular.module('smQualitativeAnalysis', [
 	'ui.router','dx','ngSanitize','app.common', 'grid'

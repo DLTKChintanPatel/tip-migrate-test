@@ -10,7 +10,7 @@ import Grid from '../../../grid/grid';
 import supplierGridViewComponent from './supplierGridView.component';
 import SupplierGridViewService from './supplierGridView.svc';
 import TipAdminUIDrawer from '../../../common/adminUiDrawer/adminUiDrawer';
-import TipqaUi from '../../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../../common/tipqaui/tipqaUi';
 import 'angular-ui-sortable';
 
 let supplierGridView = angular.module('suppliergridview', [

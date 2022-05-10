@@ -9,7 +9,7 @@ import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../grid/grid';
 import caTaskPlanTemplateFindFormComponent from './caTaskPlanTemplateFindForm.component';
 import TipAdminUIDrawer from '../adminUiDrawer/adminUiDrawer';
-import TipqaUi from '../tipqaUi/tipqaUi';
+import TipqaUi from '../tipqaui/tipqaUi';
 
 let caTaskPlanTemplateFindFormModule = angular.module('cataskplantemplatefindform', [
     'dx',

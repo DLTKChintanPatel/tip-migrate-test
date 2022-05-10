@@ -11,7 +11,7 @@ import Grid from '../../../grid/grid';
 import poLineComponent from './poLine.component';
 import PoLineService from './poLine.svc';
 import TipAdminUIDrawer from '../../../common/adminUiDrawer/adminUiDrawer';
-import TipqaUi from '../../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../../common/tipqaui/tipqaUi';
 import ZoomMemoForm from '../../../common/zoomMemoForm/zoomMemoForm';
 import 'angular-ui-sortable';
 

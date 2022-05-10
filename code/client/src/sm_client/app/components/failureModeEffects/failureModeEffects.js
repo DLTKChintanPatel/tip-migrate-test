@@ -6,7 +6,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import 'angular-ui-sortable';
 import messageDialogBox from '../messageDialogBox/messageDialogBox';
-import tipAdminUIDrawer from '../common/adminUiDrawer/adminUIDrawer';
+import tipAdminUIDrawer from '../common/adminUiDrawer/adminUiDrawer';
 import tipqaUi from '../common/tipqaui/tipqaUi';
 import failureModeEffectsComponent from './failureModeEffects.component';
 import failureModeEffectsDomain from './failureModeEffects.domain';

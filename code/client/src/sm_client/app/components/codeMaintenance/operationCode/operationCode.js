@@ -13,7 +13,7 @@ import * as dx from 'devextreme/dist/js/dx.all';
 import 'angular-ui-sortable';
 import Grid from '../../grid/grid';
 // import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
-// import TipqaUi from '../../common/tipqaUi/tipqaUi';
+// import TipqaUi from '../../common/tipqaui/tipqaUi';
 import operationCodeQuery from './operationCodeQuery/operationCodeQuery';
 import operationCodeList from './operationCodeList/operationCodeList';
 import operationCodeDetails from './operationCodeDetails/operationCodeDetails';

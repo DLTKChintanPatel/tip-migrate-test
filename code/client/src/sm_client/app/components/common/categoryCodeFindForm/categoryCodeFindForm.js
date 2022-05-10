@@ -10,7 +10,7 @@ import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../grid/grid';
 import categoryCodeFindFormComponent from './categoryCodeFindForm.component';
 import TipAdminUIDrawer from '../adminUiDrawer/adminUiDrawer';
-import TipqaUi from '../tipqaUi/tipqaUi';
+import TipqaUi from '../tipqaui/tipqaUi';
 
 let categoryCodeFindFormModule = angular.module('categorycodefindform', [
     'dx',

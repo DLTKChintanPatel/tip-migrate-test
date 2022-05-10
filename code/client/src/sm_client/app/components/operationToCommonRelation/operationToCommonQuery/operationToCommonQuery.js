@@ -13,7 +13,7 @@ import 'angular-ui-sortable';
 import Grid from '../../grid/grid';
 import operationFindForm from '../../common/operationFindForm/operationFindForm';
 // import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
-// import TipqaUi from '../../common/tipqaUi/tipqaUi';
+// import TipqaUi from '../../common/tipqaui/tipqaUi';
 
 let operationToCommonQuery = angular.module( 'operationtocommonquery', [
     'ui.router',

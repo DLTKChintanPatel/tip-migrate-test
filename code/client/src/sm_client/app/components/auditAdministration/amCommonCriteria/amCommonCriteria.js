@@ -11,7 +11,7 @@ import Grid from '../../grid/grid';
 import amCommonCriteriaComponent from './amCommonCriteria.component';
 import amCommonCriteriaService from './amCommonCriteria.svc';
 import amCommonCriteriaDomain from './amCommonCriteria.domain';
-import TipqaUi from '../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../common/tipqaui/tipqaUi';
 import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
 import amCommonCriteriaQuery from './amCommonCriteriaQuery/amCommonCriteriaQuery';
 import amCommonCriteriaList from './amCommonCriteriaList/amCommonCriteriaList';

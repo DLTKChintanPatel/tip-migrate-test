@@ -13,7 +13,7 @@ import ncActionHistoryService from '../../../nonconformance/ncActionHistory/ncAc
 import template from '../../../nonconformance/ncActionHistory/ncActionHistory.html';
 import controller from '../../../nonconformance/ncActionHistory/ncActionHistory.controller';
 import TipAdminUIDrawer from '../../../common/adminUiDrawer/adminUiDrawer';
-import TipqaUi from '../../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../../common/tipqaui/tipqaUi';
 
 let ncActionHistoryComponent = function(){
 	return {

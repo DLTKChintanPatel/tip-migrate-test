@@ -11,7 +11,7 @@ import Grid from '../../grid/grid';
 import ipCommonCriteriaComponent from './ipCommonCriteria.component';
 import ipCommonCriteriaService from './ipCommonCriteria.svc';
 import ipCommonCriteriaDomain from './ipCommonCriteria.domain';
-import TipqaUi from '../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../common/tipqaui/tipqaUi';
 import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
 import ipCommonCriteriaQuery from './ipCommonCriteriaQuery/ipCommonCriteriaQuery';
 import ipCommonCriteriaList from './ipCommonCriteriaList/ipCommonCriteriaList';

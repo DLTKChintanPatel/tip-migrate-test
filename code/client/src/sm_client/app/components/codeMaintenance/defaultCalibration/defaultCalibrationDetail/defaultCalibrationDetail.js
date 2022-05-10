@@ -10,7 +10,7 @@ import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../../grid/grid';
 import defaultCalibrationDetailComponent from './defaultCalibrationDetail.component';
 import defaultCalibrationDetailService from './defaultCalibrationDetail.svc';
-import TipqaUi from '../../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../../common/tipqaui/tipqaUi';
 import TipAdminUIDrawer from '../../../common/adminUiDrawer/adminUiDrawer';
 
 let DefaultCalibrationDetail = angular.module( 'defaultcalibrationdetail', [

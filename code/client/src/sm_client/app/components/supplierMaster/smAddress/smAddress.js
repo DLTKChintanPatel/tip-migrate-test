@@ -11,7 +11,7 @@ import Grid from '../../grid/grid';
 import smAddressComponent from './smAddress.component';
 import smAddressService from './smAddress.svc';
 import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
-import TipqaUi from '../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../common/tipqaui/tipqaUi';
 import MessageDialogBox from '../../messageDialogBox/messageDialogBox';
 
 let smAddress = angular.module('smAddress', [

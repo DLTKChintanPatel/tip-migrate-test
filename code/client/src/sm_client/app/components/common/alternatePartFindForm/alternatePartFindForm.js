@@ -9,7 +9,7 @@ import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../grid/grid';
 import alternatePartFindFormComponent from './alternatePartFindForm.component';
 import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
-import TipqaUi from '../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../common/tipqaui/tipqaUi';
 import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 import ManufacturerFindForm from '../../common/manufacturerFindForm/manufacturerFindForm';
 import partNumberFindFormComponent from '../../common/partNumberFindForm/partNumberFindForm';

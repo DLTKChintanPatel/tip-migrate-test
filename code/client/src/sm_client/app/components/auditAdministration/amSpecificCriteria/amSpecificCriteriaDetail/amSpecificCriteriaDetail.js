@@ -10,7 +10,7 @@ import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../../grid/grid';
 import amSpecificCriteriaDetailComponent from './amSpecificCriteriaDetail.component';
 import amSpecificCriteriaDetailService from './amSpecificCriteriaDetail.svc';
-import TipqaUi from '../../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../../common/tipqaui/tipqaUi';
 import TipAdminUIDrawer from '../../../common/adminUiDrawer/adminUiDrawer';
 
 let AmSpecificCriteriaDetail = angular.module( 'amspecificcriteriadetail', [

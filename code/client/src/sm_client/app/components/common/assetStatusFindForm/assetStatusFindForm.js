@@ -9,7 +9,7 @@ import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../grid/grid';
 import assetStatusFindFormComponent from './assetStatusFindForm.component';
 import TipAdminUIDrawer from '../adminUiDrawer/adminUiDrawer';
-import TipqaUi from '../tipqaUi/tipqaUi';
+import TipqaUi from '../tipqaui/tipqaUi';
 
 let assetStatusFindFormModule = angular.module('assetstatusfindform', [
     'dx',

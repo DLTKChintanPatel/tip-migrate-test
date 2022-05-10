@@ -11,7 +11,7 @@ import Grid from '../../grid/grid';
 import specificCalibrationComponent from './specificCalibration.component';
 import specificCalibrationService from './specificCalibration.svc';
 import specificCalibrationDomain from './specificCalibration.domain';
-import TipqaUi from '../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../common/tipqaui/tipqaUi';
 import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
 import specificCalibrationQuery from './specificCalibrationQuery/specificCalibrationQuery';
 import specificCalibrationList from './specificCalibrationList/specificCalibrationList';

@@ -9,7 +9,7 @@ import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../grid/grid';
 import serialAssignComponent from './serialAssign.component';
 import serialAssignService from './serialAssign.svc';
-import TipqaUi from '../common/tipqaUi/tipqaUi';
+import TipqaUi from '../common/tipqaui/tipqaUi';
 import WorkOrderFindForm from '../common/workOrderFindForm/workOrderFindForm';
 import PartNumberFindForm from '../common/partNumberFindForm/partNumberFindForm';
 import CustomerFindForm from '../common/customerFindForm/customerFindForm';
