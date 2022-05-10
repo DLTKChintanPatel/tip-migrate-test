@@ -7,11 +7,10 @@ import 'angular-sanitize';
 import 'angular-ui-sortable';
 import businessUnitIntegrationComponent from './businessUnitIntegration.component';
 import businessUnitIntegrationService from './businessUnitIntegration.svc';
-import skilllevelfindform from '../../../common/skillLevelFindForm/skillLevelFindForm'
 
 let businessUnitIntegration = angular.module('businessUnitIntegration', [
     'ui.router',
-    'ui.bootstrap', 'dx', 'ngSanitize', 'ui.sortable', 'loginidfindform', skilllevelfindform.name
+    'ui.bootstrap', 'dx', 'ngSanitize', 'ui.sortable', 'loginidfindform', 'skilllevelfindform'
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
