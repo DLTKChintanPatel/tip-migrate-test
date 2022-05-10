@@ -1,7 +1,10 @@
-// LINT_TAG B3B52CEAB97C9E0BCA8C06911AC0BE10CCA8D1417B1E1007E08888A68738A5F6
+// LINT_TAG 4AF82B52E2495AD9ECA38C907CD87E02BC1076C4532D2365937CAFC1FD68B36C
 'use strict';
 import businessUnitSrMonthlyResult from '../businessUnitSrMonthlyResult.controller';
 import lodash from 'lodash';
+import { openSupplierFindForm } from "../../../../../common/supplierFindForm/supplierFindForm.controller";
+import { openPartNumberFindForm } from "../../../../../common/partNumberFindForm/partNumberFindForm.controller";
+import { openCommodityFindForm } from "../../../../../common/commodityFindForm/commodityFindForm.controller";
 
 const AGENT_OPTION_KEY = 'TSRMnthRsltOptions.Data';
 
@@ -28,6 +31,7 @@ class calculateSrController extends businessUnitSrMonthlyResult {
             this.activate();
         });
         // this.activate();
+        this.getSRCategoryList();
     }
 
     activate() {
@@ -162,6 +166,75 @@ class calculateSrController extends businessUnitSrMonthlyResult {
                     this.queryData = lodash.cloneDeep(this.domain.agentData);
                 }
             });
+    }
+
+    lookUpSupplier() {
+        openSupplierFindForm(this, null, false, false);
+        angular.element('#supplierQuery').modal('show');
+    }
+
+    supplierFindFormGridClickOK(row) {
+        angular.element('#supplierQuery').modal('hide');
+        this.TSrMonthlyResultOptions.SupplierNum = row.supplierNumber;
+        if (row && row.siteCode) {
+            this.TSrMonthlyResultOptions.SiteCode = row.siteCode;
+        }
+        this.TSrMonthlyResultOptions.SRCategory = "";
+        this.valueChanged();
+    }
+
+    lookUpPartNumber() {
+        openPartNumberFindForm(this, false);
+        angular.element('#partNumberQuery').modal('show');
+    }
+
+    partNumberFindFormGridClickOK(rows) {
+        angular.element('#partNumberQuery').modal('hide');
+        this.TSrMonthlyResultOptions.PartNum = rows[0].partNumber;
+        this.valueChanged();
+    }
+
+    lookUpCommCode() {
+        openCommodityFindForm(this, false);
+        angular.element('#commodityQuery').modal('show');
+    }
+
+    commodityFindFormGridClickOK(rows) {
+        angular.element('#commodityQuery').modal('hide');
+        this.TSrMonthlyResultOptions.CommCode = rows[0].commRefNum;
+        this.valueChanged();
+    }
+
+    getSRCategoryList() {
+        let request = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId
+        };
+        return this.dataService.getSupplierList(request).then(result => {
+            if (result.data.srCategoryList) {
+                this.srCategoryList = result.data.srCategoryList;
+                this.srCategoryList.push('');
+            }
+        });
+    }
+
+    supplierChanged() {
+        let params = {
+            "supplier":     this.TSrMonthlyResultOptions.SupplierNum,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataService.findSupplierList(params).then(data =>{
+            let supplierList = data.data.gVendorDataList;
+            if (data.data.message) {
+                this.warningMessage = data.data.message;
+                angular.element('#warningMess').modal('show');
+            } else if (supplierList && supplierList.length > 0) {
+                this.TSrMonthlyResultOptions.SiteCode = supplierList[0].siteCode;
+            } else {
+                this.TSrMonthlyResultOptions.SiteCode = "";
+            }
+        });
+        this.valueChanged();
     }
 }
 
