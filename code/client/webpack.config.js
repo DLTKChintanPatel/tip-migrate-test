@@ -72,6 +72,17 @@ const config = {
                     }
                 }]
             },
+            {
+                test: /\.s[ac]ss$/i,
+                use: [
+                  // Creates `style` nodes from JS strings
+                  'style-loader',
+                  // Translates CSS into CommonJS
+                  'css-loader',
+                  // Compiles Sass to CSS
+                  'sass-loader',
+                ],
+            },
             // {
             //     test: /\.s[ac]ss$/i,
             //     use: [stylesHandler, 'css-loader', 'sass-loader'],
@@ -86,7 +97,7 @@ const config = {
         ],
     },
     resolve: {
-        extensions: ['.tsx', '.ts', '.js', '.json'],
+        extensions: ['.tsx', '.ts', '.js', '.json', '.scss'],
         alias: {
             hlog: path.resolve(__dirname, "src/sm_client/scripts/hiram-logger.js"),
             "jquery/globalize": path.resolve(__dirname, "src/sm_client/scripts/globalize.js"),
