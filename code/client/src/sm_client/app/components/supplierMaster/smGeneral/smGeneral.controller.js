@@ -1,4 +1,4 @@
-// LINT_TAG C03F58B7F7C53201D3EF44A8482A1466364359212D294A3960B2021420EC9051
+// LINT_TAG E546C0C1441DAC3DFDE191379D6009993B042242B990DA5C96C8539FD6727179
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7,6 +7,7 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance } from '../../grid/grid.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
+import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
 
 class SmGeneralController extends SupplierMasterController {
     constructor(smGeneralService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, messageDialogBoxService, suppliercategorydomain) {
@@ -175,7 +176,7 @@ class SmGeneralController extends SupplierMasterController {
         this.smLineItem.abc.push("Both");
 
         this.idMaker = 4;
-        this.smLineItem.srList = [];
+        this.smLineItem.srList = []; //TODO:
         this.getSRCategoryList().then(data => {
             this.smLineItem.srList = data.srCategoryList;
             this.smLineItem.src = [];
@@ -414,17 +415,23 @@ class SmGeneralController extends SupplierMasterController {
                 "helpdoc_key":       "SUPPLIER"
             },
             {
-                "id":                "parentSupplierID",
-                "elementType":       "input",
-                "displayLabelID":    "SM_PARENT_SUPPLIER_ID",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSourceName":    "smRecord",
-                "bindValue":         "parentSupplierID",
-                "ngChangeEventName": "dataModified",
-                "helpdoc_key":       "PARENT_SUPPLIER_ID"
+                "id":                      "parentSupplierID",
+                "elementType":             "searchableinput",
+                "displayLabelID":          "SM_PARENT_SUPPLIER_ID",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "smRecord",
+                "bindValue":               "parentSupplierID",
+                "ngChangeEventName":       "dataModified",
+                "ngClickEventName":        "openSupplierFindFormForParentSupplier",
+                "isLockIconVisible":       this.isFromSupplierCategoryUIConfig && this.userData.isWebAdmin,
+                "isLookupIconVisible":     this.isFromSupplierCategoryUIConfig && this.userData.isWebAdmin,
+                "isNullIconVisible":       this.isFromSupplierCategoryUIConfig && this.userData.isWebAdmin,
+                "isDrilldown":             true,
+                "drilldownClickEventName": "supplierDrillDownOpen",
+                "helpdoc_key":             "PARENT_SUPPLIER_ID"
             },
             {
                 "id":                "poYearToDate",
@@ -823,7 +830,11 @@ class SmGeneralController extends SupplierMasterController {
                         $log.info('Received: ', data);
                         let message = data.message;
                         if (message) {
-                            this.handleValidationErrors(message);
+                            if (data.validationFailed) {
+                                this.handleValidationErrors(message);
+                            } else {
+                                this.showMessageBox(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            }
                         } else {
                             if (data.defualtSiteCreated) {
                                 this.domain.setCurrentSiteCode(this.userData.businessUnitObj.defaultSiteCode);
@@ -879,18 +890,30 @@ class SmGeneralController extends SupplierMasterController {
         }
     }
 
+    // handleValidationErrors(message) {
+    //     if (message == "DO_YOU_WISH_TO_CONTINUE_WITH_INVALID_SUPPLIER_TYPE") {
+    //         this.messageDialogBoxService
+    //             .show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.YESNO)
+    //             .then(res => {
+    //                 if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+    //                     this.saveData(true);
+    //                 }
+    //             });
+    //     } else {
+    //         this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+    //     }
+    // }
+
     handleValidationErrors(message) {
-        if (message == "DO_YOU_WISH_TO_CONTINUE_WITH_INVALID_SUPPLIER_TYPE") {
-            this.messageDialogBoxService
-                .show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                .then(res => {
-                    if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                        this.saveData(true);
-                    }
-                });
-        } else {
-            this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
-        }
+        let errorAndWarningMessageObj = super.handleValidationErrors(message);
+        let errorMessage = errorAndWarningMessageObj['errorMessage'];
+        let warningMessage = errorAndWarningMessageObj['warningMessage'];
+
+        this.isUserAcceptedWarning(errorMessage, warningMessage).then(accept => {
+            if (accept) {
+                this.saveData(accept);
+            }
+        });
     }
 
     validateSubtierType() {
@@ -1075,14 +1098,16 @@ class SmGeneralController extends SupplierMasterController {
 
     /** Disable and enable field based on SM type */
     enableDisableField() {
-        let smType = this.smGeneralData.smTypes;
+        let smType = this.domain.srSetup;
         if (smType) {
-            this.lookUpUIElementById["smLotQty"].isReadOnly = smType.lockCaLotQty === 'T' ? true : false;
-            this.lookUpUIElementById["smQtyInsp"].isReadOnly = smType.lockCaQtyInsp === 'T' ? true : false;
-            this.lookUpUIElementById["smQtyNc"].isReadOnly = smType.lockCaQtyNc === 'T' ? true : false;
-            this.lookUpUIElementById["smPo"].isReadOnly = smType.lockPoFld === 'T' ? true : false;
-            this.lookUpUIElementById["smLn"].isReadOnly = smType.lockPoLineFld === 'T' ? true : false;
-            this.lookUpUIElementById["smSupPn"].isVisible = smType.supplierPartValidate === 'D' ? false : true;
+            // Couldn't find any usage of this fields.
+            // this.lookUpUIElementById["smLotQty"].isReadOnly = smType.lockCaLotQty === 'T' ? true : false;
+            // this.lookUpUIElementById["smQtyInsp"].isReadOnly = smType.lockCaQtyInsp === 'T' ? true : false;
+            // this.lookUpUIElementById["smQtyNc"].isReadOnly = smType.lockCaQtyNc === 'T' ? true : false;
+            // this.lookUpUIElementById["smPo"].isReadOnly = smType.lockPoFld === 'T' ? true : false;
+            // this.lookUpUIElementById["smLn"].isReadOnly = smType.lockPoLineFld === 'T' ? true : false;
+            // this.lookUpUIElementById["smSupPn"].isVisible = smType.supplierPartValidate === 'D' ? false : true;
+            this.lookUpUIElementById["parentSupplierID"].isReadOnly = smType.lockParentVNumberFld === 'T';
         }
     }
 
@@ -1145,6 +1170,9 @@ class SmGeneralController extends SupplierMasterController {
         let self = this;
         if (self.lookUpUIElementById) {
             self.lookUpUIElementById.supplierType.validationType = self.supplierCategoryDomain.srCategorySpecificData.supplierCategory.vendorTypeValidate;
+            self.lookUpUIElementById.parentSupplierID.validationType = self.supplierCategoryDomain.srCategorySpecificData.supplierCategory.parentVNumberValidate;
+
+            self.lookUpUIElementById.parentSupplierID.isLocked = self.supplierCategoryDomain.srCategorySpecificData.supplierCategory.lockParentVNumberFld == 'T' ? true : false;
         }
     }
 
@@ -1153,6 +1181,9 @@ class SmGeneralController extends SupplierMasterController {
         self.supplierCategoryDomain.dataModified();
         self.supplierCategoryDomain.setOriginalSrCategorySpecificData(self.supplierCategoryDomain.srCategorySpecificData);
         self.supplierCategoryDomain.srCategorySpecificData.supplierCategory.vendorTypeValidate = self.lookUpUIElementById.supplierType.validationType;
+        self.supplierCategoryDomain.srCategorySpecificData.supplierCategory.parentVNumberValidate = self.lookUpUIElementById.parentSupplierID.validationType;
+
+        self.supplierCategoryDomain.srCategorySpecificData.supplierCategory.lockParentVNumberFld = self.lookUpUIElementById.parentSupplierID.isLocked ? 'T' : 'F';
     }
 
     getSRCategory(id) {
@@ -1598,6 +1629,31 @@ class SmGeneralController extends SupplierMasterController {
         this.zoomElement = element;
         angular.element("#zoomMemo").modal("show");
         openZoomMemoForm(this);
+    }
+
+    openSupplierFindFormForParentSupplier() {
+        this.findFormLoaded.supplier = true;
+        let params = {
+            "useReqBuOnly": true
+        };
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#supplierQuery').modal('show');
+            openSupplierFindForm(this, params);
+        }, 0);
+    }
+
+    supplierFindFormGridClickOK(supplierRowData) {
+        if (supplierRowData) {
+            this.smRecord.parentSupplierID = supplierRowData.supplierNumber;
+            this.dataModified();
+        }
+    }
+
+    supplierDrillDownOpen() {
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            this.viewInfoDrilldown(this.smRecord.parentSupplierID, this.vari[0].SM_PARENT_SUPPLIER_ID, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER);
+        }, 0);
     }
 
     cleanup(eventType, event) {
