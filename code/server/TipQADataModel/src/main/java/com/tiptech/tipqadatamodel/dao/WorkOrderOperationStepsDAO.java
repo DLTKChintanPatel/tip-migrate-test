@@ -73,14 +73,14 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
                     "         AND G_WORK_ORDERS.R_STATUS = 'A'\n" +
                     "         AND (G_WORK_ORDERS.BUSINESS_UNIT IN (:businessUnitList))\n" +
                     "         AND G_WORK_ORDER_OPERATION_STEPS.STEP_SN IN\n" +
-                    "                 (  SELECT CAST(MAX (STEP_SN) as numeric)\n" +
+                    "                 (  SELECT MAX (STEP_SN) \n" +
                     "                      FROM G_WORK_ORDER_OPERATION_STEPS GWOS \n" +
                     "                      INNER JOIN G_WORK_ORDERS gg ON gg.WORK_ORDER = GWOS.WORK_ORDER AND gg.BUSINESS_UNIT = GWOS.BUSINESS_UNIT \n" +
                     "                      WHERE GWOS.OPERATION_CODE = :operationCode \n" +
-                    "                           AND (GWOS.BUSINESS_UNIT IN (:businessUnitList))\n" +
+                    "                           AND (GWOS.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT)\n" +
                     "                           AND GWOS.ROUTE_REV <= gg.ROUTE_REV\n" +
                     "                  GROUP BY GROUP_ID)\n" +
-                    "         AND (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT IN (:businessUnitList))\n" +
+                    "         AND (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT)\n" +
                     "         AND G_WORK_ORDER_OPERATION_STEPS.OPERATION_STATUS = 'W'\n" +
                     "         AND G_WORK_ORDER_OPERATION_STEPS.R_STATUS = 'A'\n" +
                     "ORDER BY G_WORK_ORDERS.WORK_ORDER");
