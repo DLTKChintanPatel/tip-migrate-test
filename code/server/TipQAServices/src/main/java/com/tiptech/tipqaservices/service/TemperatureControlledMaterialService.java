@@ -626,7 +626,12 @@ public class TemperatureControlledMaterialService {
 //                TcmInventory inventoryRecord = new TcmInventory();
 //                BeanUtils.copyProperties(record, inventoryRecord);
                 TcmInventory inventoryRecord = tcmInventoryDAO.getTCMInventoryRecord(buList, record.getPartNumber(),record.getInventoryItemNumber(), "A");
-                if (inventoryRecord != null) {
+                // null check was added when api was added but caused issue with spit qty not saving
+                if (inventoryRecord != null || !req.isFromAPI()) {
+                    if(inventoryRecord == null) {
+                        inventoryRecord = new TcmInventory();
+                        BeanUtils.copyProperties(record, inventoryRecord);;
+                    }
                     inventoryRecord.setInventoryStatus(req.getInventoryStatus());
                     inventoryRecord.setRevisedBy(req.getLoginId());
                     inventoryRecord.setToolNum(req.getToolNum());
@@ -643,9 +648,12 @@ public class TemperatureControlledMaterialService {
                         inventoryRecord.setShelfLifeWipExpirationDate(newShelfLifeWipExpirationDate);
                     }
 
-                    TcmTransaction transactionOutRecord = temperatureControlledMaterialDAO.getTcmTransactionRecordByTransactionSn(inventoryRecord.getTransactionSn(), buList);
-
-                    if (transactionOutRecord == null) {
+                    TcmTransaction transactionOutRecord = new TcmTransaction();
+                    if(req.isFromAPI()) {
+                        temperatureControlledMaterialDAO.getTcmTransactionRecordByTransactionSn(inventoryRecord.getTransactionSn(), buList);
+                    } else if(record.getTcmTransaction() != null) {
+                        BeanUtils.copyProperties(record.getTcmTransaction(), transactionOutRecord);
+                    } else {
                         continue;
                     }
                     transactionOutRecord.setRoomTemperatureExpirationDate(null);
