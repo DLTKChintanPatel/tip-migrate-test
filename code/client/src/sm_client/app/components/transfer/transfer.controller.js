@@ -1,4 +1,4 @@
-// LINT_TAG E97846DB1F402BC6B1BE39A223DDE8D882492FD1FC76F6A80C8BD230F60F3563
+// LINT_TAG 76086DF2F7B41AF5D4D700FFF4841C99F750A55566067731A052AAB5A982A78C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -357,90 +357,11 @@ class TransferController extends ComponentController {
             this.userData.moduleId = angular.copy(workFlowTab);
             window.localStorage.removeItem('tabWorkFlow');
         }
-        if ( (this.vari[0].DEMO_ENVIRONMENT == 'TRUE' || workFlowTab != this.enums.MODULE_NAME.SFE) && this.userData.showDashboard ) {
-            document.title = "TIPQA";
-            this.$state.go('app.dashboard');
-            return;
-        }
-        if ( workFlowTab == this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SFEfrmSfeProcess822 && this.userData.licenseInfo.sfe) {
-            document.title = "TIPSFE - " + this.vari[0].SHOP_FLOOR_EXECUTION;
-            this.$state.go('app.shopfloorexecution.sfelist');
-            return;
-        }
-        if ( this.userData.licenseInfo.am && workFlowTab != this.enums.MODULE_NAME.SFE && (this.userData.menuAccessMap.AMfrmAMAudit384) ) {
-            this.$state.go('app.auditprocess.auditlist');
-            return;
-        }
-        if ( this.userData.licenseInfo.ca && workFlowTab != this.enums.MODULE_NAME.SFE && (this.userData.menuAccessMap.CAfrmCaProcess1) ) {
-            this.$state.go('app.correctiveaction.calist');
-            return;
-        }
-        if ( this.userData.licenseInfo.ch && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.CHfrmChProcess502 ) {
-            this.$state.go('app.complainthandling.chlist');
-            return;
-        }
-        if ( this.userData.licenseInfo.dm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.DMfrmDmProcess646 ) {
-            this.$state.go('app.documentmanagement.dmprocess.dmlist');
-            return;
-        }
-        if ( this.userData.licenseInfo.ip && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.IPfrmIpInspect4 ) {
-            this.$state.go('app.ipinspect.ipinspectlist');
-            return;
-        }
-        if ( this.userData.licenseInfo.nc && workFlowTab != this.enums.MODULE_NAME.SFE && (this.userData.menuAccessMap.NCfrmNcProcess65) ) {
-            this.$state.go('app.nonconformance.nclist');
-            return;
-        }
-        if ( this.userData.licenseInfo.ri && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.RIfrmRIInspect2 ) {
-            this.$state.go('app.receivinginspection.receivinginspectionlist');
-            return;
-        }
-        if ( this.userData.licenseInfo.sm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmSupplier3 ) {
-            this.$state.go('app.suppliermaster.supplierquery');
-            return;
-        }
-        if ( this.userData.licenseInfo.sm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmSRMonthlyLetter35 ) {
-            this.$state.go('app.suppliermanagement.letterdistribution');
-            return;
-        }
-        if ( this.userData.licenseInfo.sm && workFlowTab != this.enums.MODULE_NAME.SFE && (this.userData.menuAccessMap.SRfrmCalcRating3)) {
-            this.$state.go('app.processmonthlyresults.receivingdelivery');
-            return;
-        }
-        if ( this.userData.licenseInfo.sm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmRiPoLineItem3) {
-            this.$state.go('app.suppliermanagement.purchasingdetail.gridview');
-            return;
-        }
-        if ( this.userData.licenseInfo.sm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmSrSupplierRecovery3) {
-            this.$state.go('app.suppliermanagement.supplierrecovery');
-            return;
-        }
-        if ( this.userData.licenseInfo.sm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmViewMonthly3) {
-            this.$state.go('app.suppliermanagement.viewmonthlyresults.suppliergridview');
-            return;
-        }
-        if ( this.userData.licenseInfo.tm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.TMfrmTMClassSchedule571 ) {
-            this.$state.go('app.trainingmanagement.tmpersonnelmaster.tmpersonnelmasterlist');
-            return;
-        }
-        if ( this.userData.licenseInfo.tcm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.TCMfrmInventoryMaster998 ) {
-            this.$state.go('app.inventorymaster.inventorymasterlist');
-            return;
-        }
-        if ( this.userData.licenseInfo.rsk && this.userData.moduleId != this.enums.MODULE_NAME.RSK && (this.userData.menuAccessMap.RSKfrmRskProcess1114) ) {
-            this.$state.go('app.riskmanagement.rsklist');
-            return;
-        }
+        let sfeLoadUrl = null;
         if (workFlowTab == this.enums.MODULE_NAME.SFE) {
-            this.getSFELoadURL();
-            if (!this.isNullOrEmpty(this.SFELoadURL)) {
-                this.$state.go(this.SFELoadURL);
-            } else {
-                this.$state.go('app.shopfloorexecution.sfelist', { "data": this.vari[0].NOT_AUTHORIZED_ANY_PAGE });
-            }
-        } else {
-            this.$state.go('app.dashboard', { "data": this.vari[0].NOT_AUTHORIZED_ANY_PAGE });
+            sfeLoadUrl = this.getSFELoadURL();
         }
+        this.navigateToModuleWhileLogInOrChangeBU(workFlowTab, sfeLoadUrl);
     }
 
     reAuthAttemptYes() {
@@ -1026,23 +947,6 @@ class TransferController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
     }
 
-    // Finding the first accessible shop floor menu item to redirect
-    findAndSetSFELoadURL(list) {
-        if (list) {
-            list.forEach(item => {
-                if (!this.isNullOrEmpty(this.SFELoadURL)) {
-                    return;
-                } else if (item.li) {
-                    this.findAndSetSFELoadURL(item.li);
-                } else if (item.ul) { // we may not need this
-                    this.findAndSetSFELoadURL(item.ul);
-                } else if (item.url && item.isVisible) {
-                    this.SFELoadURL = item.url;
-                }
-            });
-        }
-    }
-
     clearChLocalStorage() {
         window.localStorage.removeItem('moduleSn');
         window.localStorage.removeItem('chType');
@@ -1102,16 +1006,13 @@ class TransferController extends ComponentController {
     }
 
     getSFELoadURL() {
-        this.SFELoadURL = "";
+        let sfeLoadUrl = null;
         let menuList = getSFEMenuList(this);
-        menuList.megaMenu.menuItem.forEach(item => {
-            if (item.menuName != this.vari[0].SET_UP) {
-                this.findAndSetSFELoadURL(item.ul);
-                if (!this.isNullOrEmpty(this.SFELoadURL)) {
-                    return;
-                }
-            }
-        });
+        let menuItem = lodash.get(menuList, 'megaMenu.menuItem');
+        if (!this.isNullOrUndefined(menuItem)) {
+            sfeLoadUrl = this.getSFEUrlFromSFEMenuItem(menuItem);
+        }
+        return sfeLoadUrl;
     }
 }
 export default TransferController;

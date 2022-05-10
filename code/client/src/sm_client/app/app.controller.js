@@ -1,4 +1,4 @@
-// LINT_TAG C652082653F319729D1AC3FAD381C474344DB47211DDF88DDEECFE78A0DE0546
+// LINT_TAG C8D810226C8536AA53065B905F61910D6666DDA9D3BA8A6ACA25BB1BFAD77896
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -670,7 +670,14 @@ class AppController extends ComponentController {
                         let menuAccessMap = lodash.get(this.userData, 'menuAccessMap');
                         if (navigateToState && this.checkNavigatePermissionToState(menuAccessMap, menuItem)) {
                             this.$state.go(navigateToState, navigateWithStateParams);
-                        } else this.$state.go("app.dashboard", {}, { "reload": 'app.dashboard' });
+                        } else {
+                            let workFlowTab = this.userData.moduleId;
+                            let sfeLoadUrl = null;
+                            if ( workFlowTab == this.enums.MODULE_NAME.SFE ) {
+                                sfeLoadUrl = this.getSFELoadURL();
+                            }
+                            this.navigateToModuleWhileLogInOrChangeBU(workFlowTab, sfeLoadUrl);
+                        }
                     }
                 });
                 $('#txtWorkOrderHeader,#txtPartNumberHeader,#txtOrderQtyHeader,#txtOperationHeader,#txtStepHeader,#txtSubStepHeader,#txtworkOrder').val("");
@@ -6775,6 +6782,16 @@ class AppController extends ComponentController {
                 this.sfePwadmin = data.data.sfePwAdmin;
             }
         });
+    }
+
+    getSFELoadURL() {
+        let sfeLoadUrl = null;
+        let menuList = getSFEMenuList(this);
+        let menuItem = lodash.get(menuList, 'megaMenu.menuItem');
+        if (!this.isNullOrUndefined(menuItem)) {
+            sfeLoadUrl = this.getSFEUrlFromSFEMenuItem(menuItem);
+        }
+        return sfeLoadUrl;
     }
 }
 
