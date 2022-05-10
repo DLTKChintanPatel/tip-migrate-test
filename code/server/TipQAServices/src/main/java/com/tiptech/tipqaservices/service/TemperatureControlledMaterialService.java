@@ -650,7 +650,10 @@ public class TemperatureControlledMaterialService {
 
                     TcmTransaction transactionOutRecord = new TcmTransaction();
                     if(req.isFromAPI()) {
-                        temperatureControlledMaterialDAO.getTcmTransactionRecordByTransactionSn(inventoryRecord.getTransactionSn(), buList);
+                        transactionOutRecord = temperatureControlledMaterialDAO.getTcmTransactionRecordByTransactionSn(inventoryRecord.getTransactionSn(), buList);
+                        if(transactionOutRecord == null) {
+                            continue;
+                        }
                     } else if(record.getTcmTransaction() != null) {
                         BeanUtils.copyProperties(record.getTcmTransaction(), transactionOutRecord);
                     } else {
