@@ -1,4 +1,4 @@
-// LINT_TAG C153A492370C8DC40CB1A45173E403F73A78D58167EA757DE9D791D0D52156F4
+// LINT_TAG 8AC6E5C95FF0B2C04532ACBE7954A8D8769FC3A91632C3B7A674DEF6E37B09F5
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
@@ -1548,7 +1548,7 @@ class FmeIdentificationController extends FailureModeEffectsController {
                 "helpdoc_key":             'SALES_ORDER_LINE_ITEM'
             }
         ];
-        if (this.isViewOnlyUIConfig()) {
+        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig()) {
             this.disableValidationIcons(this.adminDrawerView);
             this.disableValidationIcons(this.criticalView);
             this.disableValidationIcons(this.partView);

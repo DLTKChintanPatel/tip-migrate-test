@@ -1,4 +1,4 @@
-// LINT_TAG CED4CEA71FF630055BC82D02112BBC7A20E89322A288DCA0E7AB643D4AAF5A18
+// LINT_TAG 571241D4E8FA3414F559BF4E74C5896680353750A1E9BA96A97451745D90E1DC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4209,7 +4209,7 @@ class NcIdentificationController extends NonconformanceController {
             "displayLabelID":    "LOT_CODE",
             "isVisible":         true,
             "drawRedBorder":     false,
-            "isReadOnly":        false,
+            "isReadOnly":        this.isFromNcUIConfig,
             "dataSourceName":    "ncRecord",
             "bindValue":         "lotNumber",
             "ngChangeEventName": "dataModified",

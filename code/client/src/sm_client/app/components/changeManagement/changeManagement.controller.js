@@ -1,4 +1,4 @@
-// LINT_TAG 4E2F81301310BFA7C42A64DDEFA37DACE6691FFA7895319C89593C29036E068A
+// LINT_TAG E3597B12C4192FA022061656EDFE3D1339E206056B3D9715C2DD9C7C9B2A699A
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -71,6 +71,7 @@ class ChangeManagementController extends ComponentController {
     }
 
     drilldownRevisedBy() {
+        if (this.isFromUIConfig) return;
         this.findFormLoaded.infoDrillDown = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             this.viewInfoDrilldown(this.domain.getCmRecord().whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);

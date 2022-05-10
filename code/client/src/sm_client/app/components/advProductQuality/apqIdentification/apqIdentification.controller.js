@@ -1,4 +1,4 @@
-// LINT_TAG 9956932E15C644BACB962D92A440B81EE1A0E066E636122435F66091DF713520
+// LINT_TAG 342E0158DDBC7B40928E69C9AAE1F80754DF2F1F65CD6F29F68AB032B752A26D
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -1562,7 +1562,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "helpdoc_key":             'SALES_ORDER_LINE_ITEM'
             }
         ];
-        if (this.isViewOnlyUIConfig() || (this.apqTypeDomain && this.apqTypeDomain.isScreenReadOnly)) {
+        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || (this.apqTypeDomain && this.apqTypeDomain.isScreenReadOnly)) {
             this.disableValidationIcons(this.adminDrawerView);
             this.disableValidationIcons(this.criticalView);
             this.disableValidationIcons(this.partView);

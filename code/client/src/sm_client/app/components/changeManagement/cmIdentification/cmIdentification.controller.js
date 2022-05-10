@@ -1,4 +1,4 @@
-// LINT_TAG F5E8B57C0C8A65AABD99CB362BF71EF1831F73A8685BE1361CE46669B6325A
+// LINT_TAG 2C417821FA7EB53FA45CF6D28AF296D1A56EEA554637F63B0AA982816E223B89
 'use strict';
 import $log from 'hlog';
 import ChangeManagementController from '../changeManagement.controller';
@@ -122,7 +122,7 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
             this.assignUILayoutDataSources(this.partView);
             this.assignUILayoutDataSources(this.standardView);
             this.assignUILayoutDataSources(this.referenceDocView);
-            if (this.isViewOnlyUIConfig() || this.cmTypeDomain.isScreenReadOnly) {
+            if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || this.cmTypeDomain.isScreenReadOnly) {
                 this.disableValidationIcons(this.adminDrawerView);
                 this.disableValidationIcons(this.criticalView);
                 this.disableValidationIcons(this.partView);
@@ -1665,7 +1665,7 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
                 "floatLen":                0
             },
         ];
-        if (this.isViewOnlyUIConfig() || this.cmTypeDomain.isScreenReadOnly) {
+        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || this.cmTypeDomain.isScreenReadOnly) {
             this.disableValidationIcons(this.adminDrawerView);
             this.disableValidationIcons(this.criticalView);
             this.disableValidationIcons(this.partView);

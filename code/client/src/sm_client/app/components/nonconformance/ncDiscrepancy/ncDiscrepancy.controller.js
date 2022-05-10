@@ -1,4 +1,4 @@
-// LINT_TAG F1FA7E77BAF635FC98E898C10AB2325FB2B223911A9E781A719C42C9AD804FCD
+// LINT_TAG A76D6B9683AD56C1CCA966FF332416BDCD71E492ACEF2B04C993F391DC1D5227
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -373,6 +373,7 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     limitByNCQty() {
+        if (this.isFromNcUIConfig) return;
         let limit = this.ncRecord.ncQtyNc;
         if ( this.ncLineItem.lineQty > limit) {
             this.ncLineItem.lineQty = limit;

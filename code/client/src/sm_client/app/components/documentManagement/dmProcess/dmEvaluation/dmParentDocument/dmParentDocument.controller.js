@@ -1,4 +1,4 @@
-// LINT_TAG 75144B2B0D58CA41A6EDF5C08E3325B0A7F5BC1D89D1412D117B5202A684E430
+// LINT_TAG 69FE0886C0E423539AB59D8D455F576AEC626D3CE8A8CC549BB43B319BC83E99
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -959,6 +959,7 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     clickDownload(includeReportHeader) {
+        if (this.isFromUIConfiguration) return;
         if (!includeReportHeader || !this.domain.dmData.dmType.rptHeader || this.domain.getPwadmin().alwProcessRptPrint == "F") {
             this.downloadFile(this.domain.dmData.dmRecord);
             return;
@@ -2820,6 +2821,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 "bindValue":               "filename",
                 "ngDownloadEventName":     "clickDownload",
                 "isDownload":              this.allowObsVdDocPrint(),
+                "isDownloadDisabled":      this.isFromUIConfiguration,
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
