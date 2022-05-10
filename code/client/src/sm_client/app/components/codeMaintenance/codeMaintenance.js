@@ -1,4 +1,4 @@
-// LINT_TAG 668877D4707269294A03CA348CE00446055DD45421A7348DAF083321E4750602
+// LINT_TAG 74B3B80BAB6A14D205AEDC49AB995B31676A91366665E16962C5EBE51FDD0DD1
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -36,8 +36,8 @@ import department from './department/department';
 import subscriptionIdentifier from './subscriptionIdentifier/subscriptionIdentifier';
 import workShift from './workShift/workShift';
 import titleOccupation from './titleOccupation/titleOccupation';
-// import countryCode from './countryCode/countryCode';
-import countryCode from '../../../../../dist/sm_client/app/components/codeMaintenance/countryCode/countryCode';
+import countryCode from './countryCode/countryCode';
+// import countryCode from '../../../../../dist/sm_clie nt/app/components/codeMaintenance/countryCode/countryCode';
 import recordLock from './recordLock/recordLock';
 import customerMaster from './customerMaster/customerMaster';
 import warehouse from './warehouse/warehouse';

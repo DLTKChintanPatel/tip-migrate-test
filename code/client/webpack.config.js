@@ -61,9 +61,16 @@ const config = {
                 ],
             },
             {
-                test: /\.js$/,
+                test: /\.js|ts$/,
                 exclude: /node_modules/,
-                use: 'babel-loader',
+                use: [{
+                    loader: 'babel-loader',
+                    options: {
+                        presets: [
+                            ['@babel/preset-typescript', { allowNamespaces: true }]
+                        ]
+                    }
+                }]
             },
             // {
             //     test: /\.s[ac]ss$/i,
