@@ -11,7 +11,7 @@ const stylesHandler = 'style-loader';
 
 const config = {
     context: __dirname + "/src/sm_client",
-    entry: './bootstrap.js',
+    entry: './bootstrap.ts',
     output: {
         path: path.resolve(__dirname, 'src/sm_client'),
         filename: 'bundle.js',

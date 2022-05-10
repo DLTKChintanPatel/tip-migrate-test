@@ -8,6 +8,17 @@
     "test": "gulp test"
   },
   "dependencies": {
+    "@angular/cli": "^13.3.5",
+    "@angular/common": "^7.2.12",
+    "@angular/compiler": "^7.2.12",
+    "@angular/core": "^7.2.12",
+    "@angular/forms": "^7.2.12",
+    "@angular/http": "^7.2.12",
+    "@angular/platform-browser": "^7.2.12",
+    "@angular/platform-browser-dynamic": "^7.2.12",
+    "@angular/router": "^7.2.12",
+    "@angular/upgrade": "^7.2.12",
+    "@babel/plugin-proposal-decorators": "^7.17.9",
     "@types/angular": "^1.8.4",
     "@types/devexpress-web": "^202.5.1",
     "@types/jquery": "^3.5.14",
@@ -48,11 +59,13 @@
     "panzoom": "^9.4.2",
     "qrcode": "^1.5.0",
     "requirejs": "^2.3.6",
+    "rxjs": "^6.4.0",
     "serve-favicon": "^2.3.0",
     "stompjs": "^2.3.3",
     "style-loader": "^3.3.1",
     "summernote": "^0.8.12",
-    "toastr": "^2.1.2"
+    "toastr": "^2.1.2",
+    "zone.js": "^0.8.29"
   },
   "devDependencies": {
     "@babel/preset-typescript": "^7.16.7",
@@ -164,5 +177,15 @@
     "webpack-dev-server": "^4.9.0",
     "wiredep": "^4.0.0",
     "yargs": "^3.31.0"
+  },
+  "babel": {
+    "plugins": [
+      [
+        "@babel/plugin-proposal-decorators",
+        {
+          "legacy": true
+        }
+      ]
+    ]
   }
 }
