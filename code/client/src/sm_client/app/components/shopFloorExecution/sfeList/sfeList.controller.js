@@ -225,14 +225,14 @@ class SfeListController extends ShopFloorExecutionController {
 
         self.executeQuery(params);
 
-        self.queryResultPromise.then(function () {
+        self.queryResultPromise.then( () => {
             if (self.domain.current.gridData && self.domain.current.gridData.length > 0) {
                 // run operations
                 let rowData = self.domain.current.gridData[0];
                 let promise = super.setSelectedWorkOrderData(rowData, self.parentScope, false, 0);
 
-                promise.then(function () {
-                    self.parentScope.opListResPromise.then(function () {
+                promise.then(() => {
+                    self.parentScope.opListResPromise.then(() => {
                         if (self.domain.originalOperationGridData && self.domain.originalOperationGridData.length > 0) {
                             // set selected operation to match clock
                             let found = false;

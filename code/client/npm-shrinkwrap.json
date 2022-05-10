@@ -22,7 +22,6 @@
         "angular-sanitize": "^1.8.2",
         "angular-summernote": "^0.8.1",
         "angular-ui": "^1.0.0",
-        "angular-ui-bootstrap": "^2.5.6",
         "angular-ui-router": "^0.4.3",
         "angular-ui-sortable": "^0.17.1",
         "angularjs-dropdown-multiselect": "^2.0.0-beta.9",
@@ -32,6 +31,7 @@
         "bootstrap": "^3.3.7",
         "copy-webpack-plugin": "^10.2.4",
         "css-loader": "^6.7.1",
+        "devexpress-gantt": "^4.0.21",
         "devextreme": "^21.2.6",
         "devextreme-angular": "21.2.6",
         "express": "^4.13.3",
@@ -2182,11 +2182,6 @@
       "peerDependencies": {
         "angular": ">=1.5"
       }
-    },
-    "node_modules/angular-ui-bootstrap": {
-      "version": "2.5.6",
-      "resolved": "https://registry.npmjs.org/angular-ui-bootstrap/-/angular-ui-bootstrap-2.5.6.tgz",
-      "integrity": "sha512-yzcHpPMLQl0232nDzm5P4iAFTFQ9dMw0QgFLuKYbDj9M0xJ62z0oudYD/Lvh1pWfRsukiytP4Xj6BHOSrSXP8A=="
     },
     "node_modules/angular-ui-router": {
       "version": "0.4.3",
@@ -8465,9 +8460,9 @@
       }
     },
     "node_modules/devexpress-gantt": {
-      "version": "4.0.12",
-      "resolved": "https://registry.npmjs.org/devexpress-gantt/-/devexpress-gantt-4.0.12.tgz",
-      "integrity": "sha512-eqHvmmfzF36njDRiTm/25N41tRA0WcbRIklcmlA7pLAuhrN1kIOQmhWf/QtSkZDfMD/dZvJyFDcLxnva/+PpqQ==",
+      "version": "4.0.21",
+      "resolved": "https://registry.npmjs.org/devexpress-gantt/-/devexpress-gantt-4.0.21.tgz",
+      "integrity": "sha512-h1vxbmPJR7Fu+2bhdGQkP/77aFHA7/FF4IY/PcpQaZovAQdFM6/jvoUKDUdxT5eSyQP+6/dy1I40WemxRT8Kmw==",
       "dependencies": {
         "@devexpress/utils": "1.3.14",
         "tslib": "2.3.1"
@@ -8850,6 +8845,14 @@
         "zone.js": "^0.10.2 || ^0.11.3"
       }
     },
+    "node_modules/devextreme/node_modules/@devexpress/utils": {
+      "version": "1.3.14",
+      "resolved": "https://registry.npmjs.org/@devexpress/utils/-/utils-1.3.14.tgz",
+      "integrity": "sha512-vJmUq9Rg6wqYPuZ7qvTHBsd6vkGBj5ZCMzNUJIRWIZPuQfGt576cMqDOD68EQyy/5EBqwowtoYgFdQ1a/1iVpA==",
+      "dependencies": {
+        "tslib": "2.0.1"
+      }
+    },
     "node_modules/devextreme/node_modules/@devextreme/runtime": {
       "version": "2.3.14",
       "resolved": "https://registry.npmjs.org/@devextreme/runtime/-/runtime-2.3.14.tgz",
@@ -8864,6 +8867,20 @@
         "@angular/core": "^11.0.4",
         "vue": "^2.6.14"
       }
+    },
+    "node_modules/devextreme/node_modules/devexpress-gantt": {
+      "version": "4.0.12",
+      "resolved": "https://registry.npmjs.org/devexpress-gantt/-/devexpress-gantt-4.0.12.tgz",
+      "integrity": "sha512-eqHvmmfzF36njDRiTm/25N41tRA0WcbRIklcmlA7pLAuhrN1kIOQmhWf/QtSkZDfMD/dZvJyFDcLxnva/+PpqQ==",
+      "dependencies": {
+        "@devexpress/utils": "1.3.14",
+        "tslib": "2.3.1"
+      }
+    },
+    "node_modules/devextreme/node_modules/devexpress-gantt/node_modules/tslib": {
+      "version": "2.3.1",
+      "resolved": "https://registry.npmjs.org/tslib/-/tslib-2.3.1.tgz",
+      "integrity": "sha512-77EbyPPpMz+FRFRuAFlWMtmgUWGe9UOG2Z25NqCwiIjRhOf5iKGuzSe5P2w1laq+FkRy4p+PCuVkJSGkzTEKVw=="
     },
     "node_modules/devextreme/node_modules/rxjs": {
       "version": "6.6.7",
@@ -40960,11 +40977,6 @@
         }
       }
     },
-    "angular-ui-bootstrap": {
-      "version": "2.5.6",
-      "resolved": "https://registry.npmjs.org/angular-ui-bootstrap/-/angular-ui-bootstrap-2.5.6.tgz",
-      "integrity": "sha512-yzcHpPMLQl0232nDzm5P4iAFTFQ9dMw0QgFLuKYbDj9M0xJ62z0oudYD/Lvh1pWfRsukiytP4Xj6BHOSrSXP8A=="
-    },
     "angular-ui-router": {
       "version": "0.4.3",
       "resolved": "https://registry.npmjs.org/angular-ui-router/-/angular-ui-router-0.4.3.tgz",
@@ -46021,9 +46033,9 @@
       }
     },
     "devexpress-gantt": {
-      "version": "4.0.12",
-      "resolved": "https://registry.npmjs.org/devexpress-gantt/-/devexpress-gantt-4.0.12.tgz",
-      "integrity": "sha512-eqHvmmfzF36njDRiTm/25N41tRA0WcbRIklcmlA7pLAuhrN1kIOQmhWf/QtSkZDfMD/dZvJyFDcLxnva/+PpqQ==",
+      "version": "4.0.21",
+      "resolved": "https://registry.npmjs.org/devexpress-gantt/-/devexpress-gantt-4.0.21.tgz",
+      "integrity": "sha512-h1vxbmPJR7Fu+2bhdGQkP/77aFHA7/FF4IY/PcpQaZovAQdFM6/jvoUKDUdxT5eSyQP+6/dy1I40WemxRT8Kmw==",
       "requires": {
         "@devexpress/utils": "1.3.14",
         "tslib": "2.3.1"
@@ -46080,6 +46092,14 @@
             "tslib": "^2.0.0"
           }
         },
+        "@devexpress/utils": {
+          "version": "1.3.14",
+          "resolved": "https://registry.npmjs.org/@devexpress/utils/-/utils-1.3.14.tgz",
+          "integrity": "sha512-vJmUq9Rg6wqYPuZ7qvTHBsd6vkGBj5ZCMzNUJIRWIZPuQfGt576cMqDOD68EQyy/5EBqwowtoYgFdQ1a/1iVpA==",
+          "requires": {
+            "tslib": "2.0.1"
+          }
+        },
         "@devextreme/runtime": {
           "version": "2.3.14",
           "resolved": "https://registry.npmjs.org/@devextreme/runtime/-/runtime-2.3.14.tgz",
@@ -46089,6 +46109,22 @@
             "inferno-compat": "^7.4.6",
             "inferno-create-element": "^7.4.6",
             "inferno-hydrate": "^7.4.6"
+          }
+        },
+        "devexpress-gantt": {
+          "version": "4.0.12",
+          "resolved": "https://registry.npmjs.org/devexpress-gantt/-/devexpress-gantt-4.0.12.tgz",
+          "integrity": "sha512-eqHvmmfzF36njDRiTm/25N41tRA0WcbRIklcmlA7pLAuhrN1kIOQmhWf/QtSkZDfMD/dZvJyFDcLxnva/+PpqQ==",
+          "requires": {
+            "@devexpress/utils": "1.3.14",
+            "tslib": "2.3.1"
+          },
+          "dependencies": {
+            "tslib": {
+              "version": "2.3.1",
+              "resolved": "https://registry.npmjs.org/tslib/-/tslib-2.3.1.tgz",
+              "integrity": "sha512-77EbyPPpMz+FRFRuAFlWMtmgUWGe9UOG2Z25NqCwiIjRhOf5iKGuzSe5P2w1laq+FkRy4p+PCuVkJSGkzTEKVw=="
+            }
           }
         },
         "rxjs": {

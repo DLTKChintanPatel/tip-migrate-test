@@ -10,7 +10,7 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'devextreme/dist/js/dx.all';
 import specificInstructionDetailsService from './specificInstructionDetails.svc';
 import DataSegmentFindForm  from './../../../common/dataSegmentFindForm/dataSegmentFindForm';
-import 'angular-summernote';
+import 'angular-summernote/dist/angular-summernote';
 
 let specificInstructionDetails = angular.module('specificinstructiondetails', [
     'ui.router', 'dx', 'ngSanitize', 'ui.sortable', 'summernote', DataSegmentFindForm.name

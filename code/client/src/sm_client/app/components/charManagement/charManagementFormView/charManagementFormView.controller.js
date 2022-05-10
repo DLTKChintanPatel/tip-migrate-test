@@ -18,6 +18,7 @@ import lodash from 'lodash';
 class CharManagementFormViewController extends CharManagementController {
     constructor(charManagementFormViewService, dataService, $state, charManagementDomain, $stateParams, $q, $scope, $timeout, charManagementService, messageDialogBoxService) {
         super("charManagementFormView", charManagementService, dataService, $state, charManagementDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+        let self = this;
         $log.info("CharManagementFormViewController");
         this.scope = $scope;
         this.charManagementFormViewService = charManagementFormViewService;
@@ -40,7 +41,6 @@ class CharManagementFormViewController extends CharManagementController {
         this.charMangementCritListConfig = this.getCharManagementCritListGridConfigs(self);
         this.partNumPartRevGridConfig = this.getPartNumPartRevGridConfig();
         this.partNumPartRevGridData = [];
-        let self = this;
         this.gridcanedit = true;
         this.pdfWidth = 0;
         this.pdfHeight = 0;
