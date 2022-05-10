@@ -1,4 +1,4 @@
-// LINT_TAG 4A92769BE8C1026968C43BE39586C7FC2FA9CF5CABAAE3FA9A8A88408F419CEC
+// LINT_TAG 238C5C54B08D342BCB3763172C1CAB2380936112418D2B12E51A663B979C8EA4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1457,7 +1457,7 @@ public class WorkOrderService {
         List<WorkOrderQueryResult> workOrderTravelerReportList = workOrderDAO.getWorkOrderQueryList(request, buList, null, true, maxLimit);
         for (WorkOrderQueryResult workOrder : workOrderTravelerReportList) {
             List<WorkOrderTravelerDetailReportDTO> workOrderTravelerDetailList = workOrderDAO.getWorkOrderTravelerDetailRepor(workOrder.getWorkOrder(),
-                    workOrder.getBusinessUnit(), request.getSerialNmber(), request.getWorkCenter(), workOrder.getRouteRev());
+                    workOrder.getBusinessUnit(), request.getSerialNmber(), request.getWorkCenter(), workOrder.getRouteRev(), buList);
             List<WorkOrderTravelerDetailReportDTO> workOrderTravelerDetailReportData = prepareWorkOrderTravelerDataForReport(workOrderTravelerDetailList,
                     workOrder.getWorkOrder(), workOrder.getBusinessUnit(), request.getSerialNmber(), request);
             List<GSerialAssign> gSerialAssignList = gSerialAssignDAO.getGSerialAssignRecords(workOrder.getWorkOrder(), workOrder.getBusinessUnit());

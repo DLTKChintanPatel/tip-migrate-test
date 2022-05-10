@@ -44,7 +44,7 @@ public class GWorkOrderOperationStepsDAO extends BaseDAO{
     }
     
     public List<FindFormGWorkOrderOperationStepsDTO> getWorkOrderOperationStepsList(String workOrder, String operationCode, 
-            String operationDesc, List<String> businessUnitList, String appliesToIp, String appliesToSn, Long changeEventNum){
+            String operationDesc, List<String> businessUnitList, String appliesToIp, String appliesToSn, Long changeEventNum, boolean isFromWorkOrderHoldStep){
         StringBuilder sql = new StringBuilder(3000);
         sql.append(" SELECT G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER, ");
         sql.append(" G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB, ");
@@ -91,15 +91,17 @@ public class GWorkOrderOperationStepsDAO extends BaseDAO{
         if(!isNullorEmpty(workOrder)){
             sql.append(" AND G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = (:workOrder) ");
         }
-        sql.append(" AND ( ");
-        sql.append(" (G_OPERATION.PLAN_NUMBER = G_WORK_ORDERS.PLAN_NUMBER AND G_OPERATION.PLAN_REVISION = G_WORK_ORDERS.PLAN_REVISION )");
-        sql.append("  OR (G_WORK_ORDERS.PLAN_NUMBER != 0 AND G_OPERATION_EXT.COMMON_OPERATION = 'T' AND (");
-        sql.append("  SELECT COUNT(*) FROM G_OPERATION OP2 ");
-        sql.append("    WHERE OP2.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE ");
-        sql.append("      AND OP2.PLAN_NUMBER = G_WORK_ORDERS.PLAN_NUMBER ");
-        sql.append("      AND OP2.PLAN_REVISION = G_WORK_ORDERS.PLAN_REVISION ");
-        sql.append("      AND OP2.BUSINESS_UNIT in (:businessUnitList) ) = 0 ) ");
-        sql.append(" ) ");
+        if(!isFromWorkOrderHoldStep) {
+            sql.append(" AND ( ");
+            sql.append(" (G_OPERATION.PLAN_NUMBER = G_WORK_ORDERS.PLAN_NUMBER AND G_OPERATION.PLAN_REVISION = G_WORK_ORDERS.PLAN_REVISION )");
+            sql.append("  OR (G_WORK_ORDERS.PLAN_NUMBER != 0 AND G_OPERATION_EXT.COMMON_OPERATION = 'T' AND (");
+            sql.append("  SELECT COUNT(*) FROM G_OPERATION OP2 ");
+            sql.append("    WHERE OP2.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE ");
+            sql.append("      AND OP2.PLAN_NUMBER = G_WORK_ORDERS.PLAN_NUMBER ");
+            sql.append("      AND OP2.PLAN_REVISION = G_WORK_ORDERS.PLAN_REVISION ");
+            sql.append("      AND OP2.BUSINESS_UNIT in (:businessUnitList) ) = 0 ) ");
+            sql.append(" ) ");
+        }
         sql.append(" GROUP BY G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER, G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB,");
         sql.append(" G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE, G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT, " +
                 "G_OPERATION.OPERATION_DESC, G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER, G_WORK_ORDER_OPERATION_STEPS.OPERATION_STATUS, " +

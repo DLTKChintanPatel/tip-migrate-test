@@ -1,4 +1,4 @@
-// LINT_TAG D2226923EB4F2EEAFB60C3A362A13298189478A39CFEA3E304454E76C5C648FB
+// LINT_TAG 2130C54D4366F7340D5878BAC38E502B0A9D3AC36977A43BBED1F07794A84E4B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +14,8 @@ import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 
 import java.math.BigDecimal;
 import java.util.Date;
@@ -162,8 +164,8 @@ public class TraceableIndenturedTreeView implements Comparable<TraceableIndentur
     @JsonSerialize(using=JsonDateDetailedSerializer.class)
     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date shelfLifeExpiration;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date shelfLifeWipExpiration;
     private Long cureStepOrder;
     private Long cureSubStepOrder;

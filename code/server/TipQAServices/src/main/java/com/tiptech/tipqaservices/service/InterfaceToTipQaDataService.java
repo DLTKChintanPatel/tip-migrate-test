@@ -1148,6 +1148,10 @@ public class InterfaceToTipQaDataService {
                                 new HashMap<>(), propertiesToSkip);
                     }
 
+                    String substPartRev = snSetup.getSubstPartRev() != null ? snSetup.getSubstPartRev() : "N/A";
+                    String partRev = (snBomUpper.getUlPartRev() == null || snBomUpper.getUlPartRev().isEmpty()) ? substPartRev : snBomUpper.getUlPartRev();
+                    snBomUpper.setUlPartRev(partRev);
+
                     try {
                         response = stgBomDAO.saveOrUpdate(snBomUpper);
                     } catch (Exception ex) {

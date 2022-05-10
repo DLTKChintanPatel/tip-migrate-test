@@ -1,4 +1,4 @@
-// LINT_TAG 2699F9279B2E93020A90AA73C87E23EB3D66B15A705F8F0BFB60387E84D6D78
+// LINT_TAG 9CB70F0F00CE8197FF51A69F98EC8A09905E14A3977E2843998AE55D86D2D02F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1900,7 +1900,7 @@ public class GageAndToolService {
                 gtMaster.setGtStatusCode("IS");
                 gtMaster.setCalDueDate(transaction.getCalDueDate());
                 if (transaction.getCalibrationCost() != null) {
-                    gtMaster.setCalibrationCost((gtMaster.getCalibrationCost() == null) ? transaction.getCalibrationCost() : gtMaster.getCalibrationCost().add(transaction.getCalibrationCost()));
+                    gtMaster.setCalibrationCost(calculateCalibrationCost(transaction.getCalibrationCost(),gtMaster.getCalibrationCost()));
                 }
                 gtMaster.setCertificateNum(transaction.getCertificateNum());
                 gtMaster.setLastCalDate(transaction.getInDateCompleted());
@@ -3414,8 +3414,7 @@ public class GageAndToolService {
                 gtMaster.setCertificateNum(gtCalRecordFromReq.getCertificateNum());
                 gtMaster.setEscCalibLoginid("");
                 gtMaster.setPassFail(gtCalRecordFromReq.getCalPassFail());
-                gtMaster.setCalibrationCost((gtMaster.getCalibrationCost() == null) ? gtCalRecordFromReq.getCalibrationCost()
-                        : gtMaster.getCalibrationCost().add(gtCalRecordFromReq.getCalibrationCost()));
+                gtMaster.setCalibrationCost(calculateCalibrationCost(gtCalRecordFromReq.getCalibrationCost(),gtMaster.getCalibrationCost()));
 
                 if(request.getRecordType().equals(EnumTypes.GT_RECORD_TYPE.CALIBRATION.toString())){
                     Date baseDate = null;
@@ -3606,7 +3605,7 @@ public class GageAndToolService {
         gtCalRecordFromReq.setCalComplete(request.getCalComplete());
         gtCalRecordFromReq.setPmComplete(request.getPmComplete());
         gtCalRecordFromReq.setCertificateNum(request.getCirtificateNumber());
-        gtCalRecordFromReq.setCalibrationCost(new BigDecimal(request.getCalibrationCost() == null ? 0 : ((Number)request.getCalibrationCost()).longValue()));
+        gtCalRecordFromReq.setCalibrationCost((request.getCalibrationCost() == null ? BigDecimal.ZERO : request.getCalibrationCost()));
         gtCalRecordFromReq.setCalAdjReq(request.getCalibWithAdj());
         gtCalRecordFromReq.setCalPassFail(request.getPassOrFail());
         gtCalRecordFromReq.setAttachmentGrp(request.getAttachmentGrp());
@@ -6254,5 +6253,16 @@ public class GageAndToolService {
         }
 
         return gtType;
+    }
+    BigDecimal calculateCalibrationCost(BigDecimal extraCalibrationCost, BigDecimal gtMasterCalibrationCost) {
+        if (gtMasterCalibrationCost == null) {
+            return extraCalibrationCost;
+        }
+        BigDecimal calibrationCost = gtMasterCalibrationCost.add(extraCalibrationCost);
+        if (calibrationCost.compareTo(BigDecimal.valueOf(99999999999.9999)) == 1 ) {
+            return gtMasterCalibrationCost;
+        } else {
+            return calibrationCost;
+        }
     }
 }
