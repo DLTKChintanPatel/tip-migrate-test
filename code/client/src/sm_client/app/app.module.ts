@@ -13,7 +13,6 @@ import {UpgradeModule} from '@angular/upgrade/static';
 export class AppNgModule {
 
     constructor(private upgrade: UpgradeModule) {
-      console.log(upgrade)
     }
 
     public ngDoBootstrap() {
