@@ -1,4 +1,4 @@
-// LINT_TAG A6D5B1F78C472BDF0FE20F0A7AE2BE8AA4508D4008CF4688940664D9492335F0
+// LINT_TAG A15BA7852A0AA3BC9270A76CC0E3FBFCFC32B71EEBC0682BA84547479349EBCD
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -62,7 +62,9 @@ class RiskManagementController extends ComponentController {
     }
 
     drilldownRevisedBy() {
-        if (this.isFromUIConfig) return;
+        if (this.isFromUIConfig) {
+            return;
+        }
         this.findFormLoaded.infoDrillDown = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             this.viewInfoDrilldown(this.domain.getRskRecord().whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);

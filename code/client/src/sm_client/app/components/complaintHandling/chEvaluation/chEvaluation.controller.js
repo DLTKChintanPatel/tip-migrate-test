@@ -1,4 +1,4 @@
-// LINT_TAG 4D43E3A1A73B9465DB9B2B5F273F8EA4E1451760839A7EB3AD890F09A3F47876
+// LINT_TAG 7C612F4E2251E7659BD684A65D192CFBCD4A62340992834E461CC4FD2156F3B8
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -333,7 +333,9 @@ class ChEvaluationController extends ComplaintHandlingController {
     }
 
     limitByCHQty() {
-        if (this.isFromChUIConfig) return;
+        if (this.isFromChUIConfig) {
+            return;
+        }
         let limit = this.chRecord.chQtyCh;
         if ( this.chEvaluation.lineQty > limit) {
             this.chEvaluation.lineQty = limit;
@@ -377,7 +379,9 @@ class ChEvaluationController extends ComplaintHandlingController {
     }
 
     drilldownRevisedBy () {
-        if (this.isFromChUIConfig) return;
+        if (this.isFromChUIConfig) {
+            return;
+        }
         this.domain.findFormLoaded.tipinfodrilldownform = true;
         this.timeout(() => {
             this.viewInfoDrilldown( this.chEvaluation.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );

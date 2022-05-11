@@ -1,4 +1,4 @@
-// LINT_TAG A015917A92512978603850A1626240D6D6E598873D479785A192BBD74BB5AE78
+// LINT_TAG BB6DB4EAFCEE84A0D3E2ED8B75C177964AC7F90719A3508DAD40FA0F7A61230C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2559,6 +2559,7 @@ class NcIdentificationController extends NonconformanceController {
         this.setElementState("unitOfMeasure", "T", this.ncType.unitOfMeasureValidate, "F");
         this.setElementState("workCenter", this.ncType.lockWorkCntrFld, this.ncType.wcValidate, "F");
         this.setElementState("workSupervisor", this.ncType.lockWorkSupervisorFld, this.ncType.workSupervisorValidate, "F");
+        this.setElementState("lotNumber", this.isFromNcUIConfig, "O", "F");
         this.lookUpUIElementById.ncRecNum.isAddButtonEnable = this.ncType.allowMultipleReceivers == "T" ? true : false;
         if (this.lookUpUIElementById.ncRecNum.isAddButtonEnable) {
             this.lookUpUIElementById.ncRecNum.isAssociatedAddDeleteEnable = true;
@@ -4209,7 +4210,7 @@ class NcIdentificationController extends NonconformanceController {
             "displayLabelID":    "LOT_CODE",
             "isVisible":         true,
             "drawRedBorder":     false,
-            "isReadOnly":        this.isFromNcUIConfig,
+            "isReadOnly":        false,
             "dataSourceName":    "ncRecord",
             "bindValue":         "lotNumber",
             "ngChangeEventName": "dataModified",

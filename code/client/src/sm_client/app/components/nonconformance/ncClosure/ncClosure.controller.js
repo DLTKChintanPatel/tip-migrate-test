@@ -1,4 +1,4 @@
-// LINT_TAG 65C2A95AC5FECAB7CB009E978D90401AC3DB6EC77D4F51602CF783AC38278508
+// LINT_TAG 727A9F0A68AE0B4A4BF2ABD1A334523009DF22EB5D258C00EE5308FC0E710A8F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1906,7 +1906,9 @@ class ncClosureController extends NonconformanceController {
     }
 
     isPhysicalQtyPositive() {
-        if (this.isFromNcUIConfig) return;
+        if (this.isFromNcUIConfig) {
+            return;
+        }
         if (this.ncData.nclinesCls[this.scope.currentNumber].physicalQty < 0) {
             let warningMessage = this.getVariMessage("ONLY_POSITIVE_VALUES_ARE_ALLOWED");
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

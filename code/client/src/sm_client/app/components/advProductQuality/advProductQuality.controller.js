@@ -1,4 +1,4 @@
-// LINT_TAG 7DE2A0AEF4DA559AB6BD00280BA6AA3740A217C7E61A4C4FC481518E256D4E40
+// LINT_TAG 1E5F72D78D72CF9C4EEC4AEF73E6C8C16D72A6B7052A9417C673AFF0F223503F
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -60,7 +60,9 @@ class AdvProductQualityController extends ComponentController {
     }
 
     drilldownRevisedBy() {
-        if ( this.isFromUIConfig ) return;
+        if ( this.isFromUIConfig ) {
+            return;
+        }
         this.findFormLoaded.infoDrillDown = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             this.viewInfoDrilldown(this.domain.getApqRecord().whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);

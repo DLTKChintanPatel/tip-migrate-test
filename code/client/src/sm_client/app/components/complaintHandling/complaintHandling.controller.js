@@ -1,4 +1,4 @@
-// LINT_TAG A66BF4528E251500F9737303A02DC4BE248257E19249000B7E1A0CC259F33B32
+// LINT_TAG 2EF2B4C7642DDA720A9DF020A52359C1129F5D668E73F62EC259AE0414751CF6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2220,7 +2220,9 @@ class ComplaintHandlingController extends ComponentController {
     }
 
     drilldownRevisedBy() {
-        if (this.isFromChUIConfig) return;
+        if (this.isFromChUIConfig) {
+            return;
+        }
         this.domain.findFormLoaded.tipinfodrilldownform = true;
         this.timeout(() => {
             this.viewInfoDrilldown(this.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
