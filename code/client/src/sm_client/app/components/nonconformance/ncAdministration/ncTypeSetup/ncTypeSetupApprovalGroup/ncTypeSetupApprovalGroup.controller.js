@@ -680,6 +680,7 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
     }
 
     enableDisableLocation() {
+        this.domain.isGridDataModified = true;
         getGridInstance(this.approvalGroupNcTypeListGridContainer).columnOption( "locateCode", "visible",  this.domain.ncType.enableApprovalRelation == "T" );
         getGridInstance(this.approvalGroupNcTypeListGridContainer).refresh();
     }
@@ -696,11 +697,13 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
     activateApprovalRelationCheckedModalClickCancel() {
         this.domain.ncType.enableApprovalRelation = 'F';
         this.enableDisableLocation();
+        this.domain.isGridDataModified = false;
     }
 
     activateApprovalRelationUncheckedModalClickCancel() {
         this.domain.ncType.enableApprovalRelation = 'T';
         this.enableDisableLocation();
+        this.domain.isGridDataModified = false;
     }
 
     activateApprovalRelationModalClickYes() {
@@ -714,7 +717,7 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                if ( this.isGridDataModified) {
+                if ( this.isGridDataModified || this.domain.isGridDataModified) {
                     event.preventDefault();
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     angular.element( '#apprWarningMess' ).modal( 'show' );

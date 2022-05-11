@@ -60,6 +60,7 @@ class NcTypeSetupController extends ComponentController {
         if (!this.domain.saveDataDisable) {
             languageUpdatePromise.then(moveForward => moveForward && this.saveData());
         }
+        this.domain.isGridDataModified = false;
     }
 
     // save data
