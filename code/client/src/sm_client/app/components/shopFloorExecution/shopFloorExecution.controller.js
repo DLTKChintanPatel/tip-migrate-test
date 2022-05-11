@@ -1,4 +1,4 @@
-// LINT_TAG 48839AEA2E2D0E8FD722EA50F3D363F11DBFF8D1033C223E5F448A2C84CDBCBE
+// LINT_TAG 9539C36C77CB629F65C61F85EEBD6A320B9D4D48AB5E3944CDCEC343D4184BDD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1781,7 +1781,7 @@ class ShopFloorExecutionController extends ComponentController {
         self.domain.currentOperationInfo.hasBeenOverridden = false;
         self.domain.currentOperationInfo.operation = {};
         self.domain.currentOperationInfo.woOperationStepRecord = selectedRow;
-        self.addRedBorderToShopDataButton();
+        self.getOperationNotesData();
         self.domain.eligibleForPerformingReverse = false;
         self.domain.setSfeInstructionData(null);
         self.domain.opChngEventBroadcastedFromOpSelChange = false;
@@ -2751,7 +2751,6 @@ class ShopFloorExecutionController extends ComponentController {
             this.domain.isTimeLapseElementInStep = false;
             this.domain.timeLapseElementIndex = null;
             //Load operation notes data
-            this.getOperationNotesData(groupManagementInfo);
             this.materialExpirViewOverrideGridData = [];
             this.materialExpirViewOverrideGridConfig = this.getMaterialExpirViewOverrideGridConfig(this);
             this.filterChange(this);
@@ -9074,6 +9073,7 @@ class ShopFloorExecutionController extends ComponentController {
                         this.operationNotes = data;
                         this.domain.setSfeOperationNotesData(data);
                         this.isOperationNotesEdited = false;
+                        this.addRedBorderToShopDataButton();
                     }
                 });
         }
@@ -9119,6 +9119,7 @@ class ShopFloorExecutionController extends ComponentController {
                         this.startOperationIfNotStarted(groupManagementInfo);
                         this.domain.savedAttachmentGroupForCurrentOpStep = operationStepObj.stepOrderAttachmentGrp;
                         this.isOperationNotesEdited = false;
+                        this.addRedBorderToShopDataButton();
                     }
                 });
         });
@@ -19595,8 +19596,9 @@ class ShopFloorExecutionController extends ComponentController {
     //////////////////////////// ACTION ITEM CODE
 
     addRedBorderToShopDataButton() {
+        let foundOpNote = this.isOperationNotesNotBlank();
         let found = this.getAnyOpenActionItem();
-        if (found) {
+        if (found || foundOpNote) {
             angular.element('#shopDataButton').addClass("red-border-for-button");
         } else {
             angular.element('#shopDataButton').removeClass("red-border-for-button");
@@ -20323,6 +20325,10 @@ class ShopFloorExecutionController extends ComponentController {
         } else {
             this.updateActionItemLockStatus(0, false);
         }
+    }
+
+    isOperationNotesNotBlank() {
+        return  !this.isNullOrEmpty(this.domain.currentOperationInfo) && !this.isNullOrEmpty(this.domain.currentOperationInfo.woOperationStepRecord) && this.domain.currentOperationInfo.woOperationStepRecord.operationStatus != 'C' && !this.isNullOrEmpty(this.operationNotes) && !this.isNullOrEmpty(this.operationNotes.text);
     }
 }
 
