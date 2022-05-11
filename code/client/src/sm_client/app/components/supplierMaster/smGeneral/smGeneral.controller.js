@@ -1,4 +1,4 @@
-// LINT_TAG E546C0C1441DAC3DFDE191379D6009993B042242B990DA5C96C8539FD6727179
+// LINT_TAG 526AFB44EEFE83FA7BCA19E60BE22202480DD37E786ADE2AA980A084A608D261
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -889,20 +889,6 @@ class SmGeneralController extends SupplierMasterController {
             angular.element("#warningMess").modal('hide');
         }
     }
-
-    // handleValidationErrors(message) {
-    //     if (message == "DO_YOU_WISH_TO_CONTINUE_WITH_INVALID_SUPPLIER_TYPE") {
-    //         this.messageDialogBoxService
-    //             .show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.YESNO)
-    //             .then(res => {
-    //                 if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
-    //                     this.saveData(true);
-    //                 }
-    //             });
-    //     } else {
-    //         this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
-    //     }
-    // }
 
     handleValidationErrors(message) {
         let errorAndWarningMessageObj = super.handleValidationErrors(message);
