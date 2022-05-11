@@ -1,4 +1,4 @@
-// LINT_TAG F1C7495D218824E73569F2A1EB19C21FCC06FA7A70A643FC96F19B2693919F47
+// LINT_TAG B2330A31CC86C1A4D990FE04E08E581E11E1F0E5046902CFA808179FA701EFC0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2831,18 +2831,6 @@ public class SupplierMasterService {
         if (addThisFailure(resultPair, validationType, userAcceptAllWarning)) {
             fails.put("supplierType", validationType.getText());
         }
-
-//        boolean isSupplierTypeValid = resultPair.isIsSuccessful();
-//        if(!isSupplierTypeValid) {
-//            if(resultPair.getMessage().equals("ENTER_VALID_VARIABLE")) {
-//                response.setMessage("INVALID_SUPPLIER_TYPE");
-//                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-//            } else {
-//                response.setMessage("DO_YOU_WISH_TO_CONTINUE_WITH_INVALID_SUPPLIER_TYPE");
-//                response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
-//            }
-//            return response;
-//        }
 
         validationType = ValidationType.fromString(srSetup.getParentVNumberValidate());
         resultPair = validationService.validateSupplier(request.getParentVNumber(), businessUnit, validationType);
