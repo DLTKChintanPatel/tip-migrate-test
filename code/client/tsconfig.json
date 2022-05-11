@@ -8,6 +8,8 @@
     "declaration": true,
     "moduleResolution": "node",
     "sourceMap": true,
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
     "module": "es6",
     "paths": {
       "DevExpress": [

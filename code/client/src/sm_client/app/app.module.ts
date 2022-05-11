@@ -12,9 +12,11 @@ import {UpgradeModule} from '@angular/upgrade/static';
 })
 export class AppNgModule {
 
-    constructor(private upgrade: UpgradeModule) {}
+    constructor(private upgrade: UpgradeModule) {
+      console.log(upgrade)
+    }
 
     public ngDoBootstrap() {
-        this.upgrade.bootstrap(document.body, ['app'], {strictDi: true});
+        this.upgrade.bootstrap(document.body, ['app'], {strictDi: false});
     }
 }

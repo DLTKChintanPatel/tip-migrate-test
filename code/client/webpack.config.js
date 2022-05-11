@@ -11,15 +11,20 @@ const stylesHandler = 'style-loader';
 
 const config = {
     context: __dirname + "/src/sm_client",
-    entry: './bootstrap.ts',
+    entry: {
+        polyfills: './polyfills.ts',
+        main: './bootstrap.ts'
+    },
     output: {
         path: path.resolve(__dirname, 'src/sm_client'),
-        filename: 'bundle.js',
+        filename: '[name].js',
     },
+    devtool: "source-map",
     devServer: {
         open: ["http://localhost:3000/login.html"],
         host: 'localhost',
-        port: 3000
+        port: 3000,
+        historyApiFallback: true
     },
     plugins: [
         new HtmlWebpackPlugin({
@@ -66,6 +71,9 @@ const config = {
                 use: [{
                     loader: 'babel-loader',
                     options: {
+                        plugins: [
+                            "babel-plugin-transform-typescript-metadata",
+                        ],
                         presets: [
                             ['@babel/preset-typescript', { allowNamespaces: true }]
                         ]
@@ -102,6 +110,7 @@ const config = {
             hlog: path.resolve(__dirname, "src/sm_client/scripts/hiram-logger.js"),
             "jquery/globalize": path.resolve(__dirname, "src/sm_client/scripts/globalize.js"),
             "angular-ui-bootstrap": path.resolve(__dirname, "src/sm_client/scripts/ui-bootstrap-tpls.min.js"),
+            "@angular/upgrade/static": "@angular/upgrade/bundles/upgrade-static.umd.js"
         },
         fallback: {
             net: false
