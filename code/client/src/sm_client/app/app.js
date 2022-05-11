@@ -21,6 +21,8 @@ import helpForm from './components/common/modalHelpDoc/helpForm';
 import downloadFile from './components/common/downloadFile/downloadFile';
 import sfeMultiOpClock from './components/common/sfeMultiOpClock/sfeMultiOpClock';
 import sfeClock from './components/common/sfeClock/sfeClock';
+import uiRouter from "@uirouter/angularjs";
+import { upgradeModule } from "@uirouter/angular-hybrid";
 
 function ConfigureHttpProvider ( $httpProvider ) {
     $log.info( 'Configuring httpProvider' );
@@ -35,7 +37,7 @@ function ConfigureHttpProvider ( $httpProvider ) {
 }
 
 let appModule = angular.module( 'app', [
-    'ui.router', 'ngStorage', 'ui.bootstrap', 'grid', 'operationfindform', 'motdpopup',
+    uiRouter, 'ngStorage', 'ui.bootstrap', 'grid', 'operationfindform', 'motdpopup',
     assetTypeStockRoomSelect.name,
     tipSplitter.name,
     Common.name,
@@ -43,7 +45,8 @@ let appModule = angular.module( 'app', [
     helpForm.name,
     downloadFile.name,
     sfeMultiOpClock.name,
-    sfeClock.name
+    sfeClock.name,
+    upgradeModule.name
 ] ).factory( 'domain', domain.factory )
 // .config(function($urlRouterProvider){
 //     // when there is an empty route, redirect to /app/dashboard

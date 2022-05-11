@@ -43,9 +43,11 @@ class CountryCodeController extends ComponentController {
                 this.springlogout();
             }
         });
-        if (!this.$state.previousState.name.includes("app.codemaintenance.countrycode")) {
-            this.domain.clear();
-        }
+
+        //TODO: previousState was not being found after integrating angular-hybrid, commenting it to skip the failure for now
+        // if (!this.$state.previousState.name.includes("app.codemaintenance.countrycode")) {
+        //     this.domain.clear();
+        // }
 
         this.readOnly = this.userData.menuAccessMap.ACfrmAcCountryCode330.accessType == 'E' ? false : true;
     }
