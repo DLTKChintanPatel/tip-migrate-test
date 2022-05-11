@@ -18791,7 +18791,7 @@ class ShopFloorExecutionController extends ComponentController {
         let row = !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo : this.domain.currentOperationInfo.woOperationStepRecord;
         let selectedRowIndex = gridData.findIndex(gWoOperationStep => gWoOperationStep.gworkOrderOperStepsPk === row.gworkOrderOperStepsPk);
 
-        let latestStepOrder = -1, latestQty = 0, currentQty = partialQty + row.qtyMfg;
+        let latestStepOrder = -1, latestQty = 0, currentQty = partialQty;// + row.qtyMfg;
         for (let i = selectedRowIndex - 1; i >= 0; i--) {
             if (gridData[i].operationStatus == 'S') {
                 latestStepOrder = gridData[i].stepOrder;
