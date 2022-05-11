@@ -1,4 +1,4 @@
-// LINT_TAG C3C00D89DBFF19ABD1A838B0F67F1A513AB24DD832303B19426B161A196B7EA9
+// LINT_TAG 7BACEC0B2C92DCCA6B073737FCF3CCCAB5BD94BB5C088A60EE258127EB86AA94
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -52,7 +52,8 @@ public class SupplierPerformanceReceivingDAO {
         StringBuilder sqlCommon = new StringBuilder(2048);
         StringBuilder sqlChildSupplier = new StringBuilder(2048);
         
-        Boolean bySupplier = (!StringHelper.isNullorEmpty(request.getSupplier()) && !request.getSupplier().contentEquals("%"));
+        Boolean bySupplier = (!StringHelper.isNullorEmpty(request.getSupplier()) && !request.getSupplier().contentEquals("%")) && request.getRatingBySupplier();
+        Boolean bySupplierSrCategory = !StringHelper.isNullorEmpty(request.getSrCategorySupplier()) && request.getRatingBySupplier();
         String theOtherFields;
         switch (calcType) {
             case SUPPLIER:
@@ -129,8 +130,9 @@ public class SupplierPerformanceReceivingDAO {
 
         if (bySupplier) {
             sql.append(" AND (RI.SUPPLIER = :SUPPLIER) ");
-        }
-        else {  /* else No filter for suppliers */
+        } else if (bySupplierSrCategory) {
+            sql.append(" AND (V.SR_CATEGORY = :SR_CATEGORY) ");
+        } else {  /* else No filter for suppliers */
             sql.append(" AND (RI.SUPPLIER IS NOT NULL) ");
         }
 
@@ -182,6 +184,8 @@ public class SupplierPerformanceReceivingDAO {
 
         if (bySupplier) {
             query.setParameter("SUPPLIER", request.getSupplier());
+        } else if (bySupplierSrCategory) {
+            query.setParameter("SR_CATEGORY", request.getSrCategorySupplier());
         }
         
         List<Object[]> qryResponseList = query.list();
