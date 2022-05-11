@@ -1,4 +1,4 @@
-// LINT_TAG 999CC2C442C524C0090869ADC461F60E5013917891CB5C34687CB8DCDB7E040F
+// LINT_TAG 3B4198E3AF10064B4AB1135FBBE4A5E7F613522A21FEFDE7856EE18A2D96C53A
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4489,17 +4489,25 @@ public class NonconformanceService {
                 }
                 List<Ncline> nclines = nonconformanceDAO.getNclines(req.getNcsn(), req.getBusinessUnit());
                 boolean prevent = false;
+                boolean warning = false;
                 for(int i=0; i < nclines.size(); i++) {
                     if(!isNullorEmpty(nclines.get(i).getCauseCode())) {
                         GCauseCodes gCouseCode = gCauseCodesDAO.getCauseCode(nclines.get(i).getCauseCode(), businessUnitList);
                         if("P".equals(gCouseCode.getPreventClosureIfUsed())) {
                             prevent = true;
                             break;
+                        } else if("M".equals(gCouseCode.getPreventClosureIfUsed())) {
+                            warning = true;
+                            break;
                         }
                     }
                 }
                 if(prevent) {
                     response.setMessage("PREVENT_CLOSING_NC_FROM_ONE_OF_THE_CAUSE_CODES");
+                    return response;
+                } else if(warning && !req.isWarningAccepted()) {
+                    response.setMessage("CAUSE_CODE_PREVENT_NC_CLOSING_WARNING");
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
                     return response;
                 }
                 

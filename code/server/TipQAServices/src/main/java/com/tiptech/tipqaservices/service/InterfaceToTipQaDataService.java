@@ -1,4 +1,4 @@
-// LINT_TAG 5AA0428A010644152559166234D9C983288A147875F09E4162075354DE994A69
+// LINT_TAG B8620B97D66F2AA24B4EA586CB49B6CE2758EA32EA605F37DE10DADEEDF3047E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2940,8 +2940,8 @@ public class InterfaceToTipQaDataService {
 
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                             "Work Order Evaluate Manufacture Plan: " + workOrder.toString(), logs);
-                    evaluateManufacture(workOrder, gItemMaster, gItemMasterExt);
 
+                    evaluateManufacture(workOrder, gItemMaster, gItemMasterExt);
 
                     try {
 
@@ -3246,6 +3246,10 @@ public class InterfaceToTipQaDataService {
         gWoOpSteps.setWhoModifiedStep(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
         gWoOpSteps.setDateModifiedStep(dateUtils.getCurrentUTCDate());
         gWoOpSteps.setPlanApprovalStatus("APPROVED");
+        gWoOpSteps.setQtyAccepted(BigDecimal.ZERO);
+        gWoOpSteps.setQtyMfg(BigDecimal.ZERO);
+        gWoOpSteps.setQtyNcr(BigDecimal.ZERO);
+        gWoOpSteps.setQtyScrap(BigDecimal.ZERO);
 
     }
 
