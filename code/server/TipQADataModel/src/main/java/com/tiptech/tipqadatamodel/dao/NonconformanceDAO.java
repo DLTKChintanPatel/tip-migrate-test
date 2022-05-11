@@ -6076,10 +6076,9 @@ public class NonconformanceDAO extends BaseDAO {
 
         sql.append("    AND ( \n");
         sql.append("	      (non.STEP_ORDER = :stepOrder \n");
-        sql.append("	      AND non.STEP_ORDER_SUB = :stepOrderSub) \n");
+        sql.append("	      AND non.STEP_ORDER_SUB <= :stepOrderSub) \n");
         sql.append("         OR \n");
-        sql.append("	      (non.HOLD_STEP_ORDER <= :stepOrder \n");
-        sql.append("	      AND non.HOLD_STEP_ORDER_SUB <= :stepOrderSub) \n");
+        sql.append("	      (non.HOLD_STEP_ORDER < :stepOrder) \n");
         sql.append("        ) \n");
 
         if (!isNull(ncStatusList) && ncStatusList.size() > 0) {
