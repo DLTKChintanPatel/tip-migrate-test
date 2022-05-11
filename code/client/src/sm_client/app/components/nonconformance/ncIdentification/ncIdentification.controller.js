@@ -1492,7 +1492,9 @@ class NcIdentificationController extends NonconformanceController {
                 "rightItems":          this.assignedTemp,
                 "minLeft":             minLeft,
                 "minRight":            minRight,
-                "scrapStatusBySerial": scrapStatusBySerial
+                "scrapStatusBySerial": scrapStatusBySerial,
+                "OK":                  this.vari[0].OK,
+                "CANCEL":              this.vari[0].CANCEL
             };
             openTwoPaneForm(this, lrparams);
             angular.element("#twoPaneForm").modal("show");
