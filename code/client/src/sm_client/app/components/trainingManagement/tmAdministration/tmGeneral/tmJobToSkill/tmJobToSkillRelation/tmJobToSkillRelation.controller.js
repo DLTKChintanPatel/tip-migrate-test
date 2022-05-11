@@ -307,6 +307,7 @@ class TmJobToSkillRelationController extends TmJobToSkillController {
                 });
                 this.clearDomainFlags();
                 this.changeSelectedRow();
+                getGridInstance(this.tmJobToSkillRelationGridContainer).refresh();
             }
         });
     }
@@ -324,6 +325,7 @@ class TmJobToSkillRelationController extends TmJobToSkillController {
         });
         this.domain.currentSelectedRelation = newRecord;
         this.changeSelectedRow();
+        getGridInstance(this.tmJobToSkillRelationGridContainer).refresh();
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
     }
@@ -447,6 +449,7 @@ class TmJobToSkillRelationController extends TmJobToSkillController {
                         });
                         this.clearDomainFlags();
                         this.changeSelectedRow();
+                        getGridInstance(this.tmJobToSkillRelationGridContainer).refresh();
                     }
                 }
             });
