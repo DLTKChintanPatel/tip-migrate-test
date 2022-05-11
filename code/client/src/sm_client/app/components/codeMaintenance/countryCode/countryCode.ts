@@ -40,7 +40,7 @@ let countryCode = angular.module('countryCode', [
             });
     })
 .directive('countrycode', countryCodeComponent)
-// .directive('countrycodeangular', downgradeComponent({component: CountryCodeAngular}))
+.directive('countrycodeangular', downgradeComponent({component: CountryCodeAngular}))
 .factory('countryCodeDomain', countryCodeDomain.factory)
 .factory('countryCodeService', countryCodeService.factory)
 export default countryCode;

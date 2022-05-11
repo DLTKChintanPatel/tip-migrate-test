@@ -2,9 +2,8 @@ import {BrowserModule} from '@angular/platform-browser';
 import {NgModule} from '@angular/core';
 import {UIRouterUpgradeModule} from '@uirouter/angular-hybrid';
 import {UIRouterModule} from '@uirouter/angular';
-// import {UIRouterUpgradeModule} from '@uirouter/angular-hybrid';
 import {UpgradeModule} from '@angular/upgrade/static';
-// import {CountryCodeModule} from './components/codeMaintenance/countryCode/countryCode.module';
+ import {countryCodeAngularState} from './components/codeMaintenance/countryCode/countryCodeAngular/countryCodeAngularState';
 // import {CoreModule} from './core/core.module';
 
 @NgModule({
@@ -13,7 +12,7 @@ import {UpgradeModule} from '@angular/upgrade/static';
     UpgradeModule,
     UIRouterUpgradeModule,
     // CountryCodeModule,
-    UIRouterModule.forChild({states: []})
+    UIRouterModule.forChild({states: [countryCodeAngularState]})
   ],
 })
 export class AppNgModule {
