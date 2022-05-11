@@ -1,4 +1,4 @@
-// LINT_TAG 571241D4E8FA3414F559BF4E74C5896680353750A1E9BA96A97451745D90E1DC
+// LINT_TAG A015917A92512978603850A1626240D6D6E598873D479785A192BBD74BB5AE78
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3729,7 +3729,7 @@ class NcIdentificationController extends NonconformanceController {
         },
         {
             "id":                      "customerNumber",
-            "elementType":             "lowercasesearchableinput",
+            "elementType":             "searchableinput",
             "displayLabelID":          "CUSTOMER",
             "isVisible":               true,
             "drawRedBorder":           false,
@@ -7517,6 +7517,7 @@ class NcIdentificationController extends NonconformanceController {
         if (this.isShopFloorNcViewOnly() || this.getIsStatusViewOnly()) {
             return true;
         } else if (this.ncRecord && this.ncType && this.ncPwAdmin) {
+            if (this.ncRecord.ncStatus === 'NEW') return false;
             let pwadminFlag = this.ncRecord.ncStatus == 'CLS' ? this.ncPwAdmin.alwEditWoRevCls : this.ncPwAdmin.alwEditWoRev;
             return this.domain.isNcCreating ? false : !(pwadminFlag == 'T' && this.ncType[field] == 'T');
         } else {
