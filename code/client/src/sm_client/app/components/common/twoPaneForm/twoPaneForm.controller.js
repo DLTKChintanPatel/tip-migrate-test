@@ -89,6 +89,8 @@ class TwoPaneFormController {
         this.minLeft = params.minLeft;
         this.minRight = params.minRight;
         this.twoPaneCaller = params.twoPaneCaller;
+        this.langOK = params.OK ? params.OK : this.vari[0].OK;
+        this.langCancel = params.CANCEL ? params.CANCEL : this.vari[0].CANCEL;
         this.scrapStatusBySerial = params.scrapStatusBySerial ? params.scrapStatusBySerial : {};
         this.hasDestroyedSerial = false;
         for (let key in this.scrapStatusBySerial) {
