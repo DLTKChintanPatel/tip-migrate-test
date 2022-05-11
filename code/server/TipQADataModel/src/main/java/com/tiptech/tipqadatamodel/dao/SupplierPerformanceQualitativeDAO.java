@@ -1,4 +1,4 @@
-// LINT_TAG 205D4D478F23E62C0899BF801ED57269526A38E112383DC9ADCB95637853A429
+// LINT_TAG CF304D30A47E73464FC42954661D8483716ABD05F4B4BA64D661ED6975473493
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,18 +12,19 @@ import com.tiptech.tipqadatamodel.domain.SrVendorRateQic;
 import com.tiptech.tipqadatamodel.dto.SupplierPerformanceRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.util.ArrayList;
-import java.util.List;
-import org.hibernate.SQLQuery;
-import org.hibernate.Session;
-import org.hibernate.SessionFactory;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Repository;
-import org.springframework.transaction.annotation.Transactional;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
+import org.hibernate.SQLQuery;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
 import org.hibernate.criterion.Restrictions;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.ArrayList;
+import java.util.List;
 
 
 /**
@@ -88,7 +89,8 @@ public class SupplierPerformanceQualitativeDAO {
         StringBuilder sql = new StringBuilder(2048);
         StringBuilder sqlCommon = new StringBuilder(2048);
         
-        Boolean bySupplier = (!StringHelper.isNullorEmpty(request.getSupplier()) && !request.getSupplier().contentEquals("%"));
+        Boolean bySupplier = (!StringHelper.isNullorEmpty(request.getSupplier()) && !request.getSupplier().contentEquals("%")) && request.getRatingBySupplier();
+        Boolean bySupplierSrCategory = !StringHelper.isNullorEmpty(request.getSrCategorySupplier()) && request.getRatingBySupplier();
         String theOtherFields = ", null as partNumber, null as commodity";
         
         sql.append("select distinct SQR.SUPPLIER_NUMBER as supplier, ");
@@ -116,8 +118,9 @@ public class SupplierPerformanceQualitativeDAO {
         
         if (bySupplier) {
             sql.append(" AND (SQR.SUPPLIER_NUMBER = :SUPPLIER) ");
-        }
-        else {  /* else No filter for suppliers */
+        } else if (bySupplierSrCategory) {
+            sql.append(" AND (V.SR_CATEGORY = :SR_CATEGORY) ");
+        } else {  /* else No filter for suppliers */
             sql.append(" AND (SQR.SUPPLIER_NUMBER IS NOT NULL) ");
         }
         
@@ -148,6 +151,8 @@ public class SupplierPerformanceQualitativeDAO {
 
         if (bySupplier) {
             query.setParameter("SUPPLIER", request.getSupplier());
+        } else if (bySupplierSrCategory) {
+            query.setParameter("SR_CATEGORY", request.getSrCategorySupplier());
         }
         
         logger.debug("SQL query is : " + sql.toString());
