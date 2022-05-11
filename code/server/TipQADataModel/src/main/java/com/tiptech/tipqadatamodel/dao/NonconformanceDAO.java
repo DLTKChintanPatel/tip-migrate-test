@@ -6073,17 +6073,15 @@ public class NonconformanceDAO extends BaseDAO {
         if(!StringHelper.isNullorEmpty(partNumber)) {
             sql.append("	AND non.NC_PN = :partNumber \n");
         }
-        if ("SFE".equals(moduleType)) {
-            sql.append("    AND ( \n");
-            sql.append("	      (non.OPERATION_CODE = :operationCode \n");
-            sql.append("	      AND non.STEP_ORDER = :stepOrder \n");
-            sql.append("	      AND non.STEP_ORDER_SUB = :stepOrderSub) \n");
-            sql.append("         OR \n");
-            sql.append("	      (non.HOLD_OPERATION_CODE = :operationCode \n");
-            sql.append("	      AND non.HOLD_STEP_ORDER <= :stepOrder \n");
-            sql.append("	      AND non.HOLD_STEP_ORDER_SUB <= :stepOrderSub) \n");
-            sql.append("        ) \n");
-        }
+
+        sql.append("    AND ( \n");
+        sql.append("	      (non.STEP_ORDER = :stepOrder \n");
+        sql.append("	      AND non.STEP_ORDER_SUB = :stepOrderSub) \n");
+        sql.append("         OR \n");
+        sql.append("	      (non.HOLD_STEP_ORDER <= :stepOrder \n");
+        sql.append("	      AND non.HOLD_STEP_ORDER_SUB <= :stepOrderSub) \n");
+        sql.append("        ) \n");
+
         if (!isNull(ncStatusList) && ncStatusList.size() > 0) {
             sql.append("	AND non.NC_STATUS NOT IN :ncStatusList \n");
         } else {
@@ -6097,11 +6095,8 @@ public class NonconformanceDAO extends BaseDAO {
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
-        if ("SFE".equals(moduleType)) {
-            query.setParameter("operationCode", operationCode);
-            query.setParameter("stepOrder", stepOrder);
-            query.setParameter("stepOrderSub", stepOrderSub);
-        }
+        query.setParameter("stepOrder", stepOrder);
+        query.setParameter("stepOrderSub", stepOrderSub);
         if (!isNull(serialList) && serialList.size() > 0) {
             query.setParameterList("serialList", serialList);
         }
