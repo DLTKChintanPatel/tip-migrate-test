@@ -1,4 +1,4 @@
-// LINT_TAG F2B9ECBDDFB47E6FABA7FDEFB3345FDD1C2109040526F2453613559B7E351A4E
+// LINT_TAG 42557DF40EB45E5960879440D8ED377D224FF29902B6661CD2C0741755177B1C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7517,6 +7517,7 @@ class NcIdentificationController extends NonconformanceController {
         if (this.isShopFloorNcViewOnly() || this.getIsStatusViewOnly()) {
             return true;
         } else if (this.ncRecord && this.ncType && this.ncPwAdmin) {
+            if (this.ncRecord.ncStatus === 'NEW') return false;
             let pwadminFlag = this.ncRecord.ncStatus == 'CLS' ? this.ncPwAdmin.alwEditWoRevCls : this.ncPwAdmin.alwEditWoRev;
             return this.domain.isNcCreating ? false : !(pwadminFlag == 'T' && this.ncType[field] == 'T');
         } else {
