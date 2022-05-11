@@ -1,4 +1,4 @@
-// LINT_TAG 7CB5BC6307701CC7417A37F1DCA13A5A8CE3D5384D2668172D1C6928368EFFE0
+// LINT_TAG B5542EEE2627EA5249E7147A269C1DA8416CC8063E29983E10D5CE7FF199C5E9
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -8645,8 +8645,15 @@ public class NonconformanceService {
         List<GSerialAssign> allSerials = gSerialAssignDAO.getGSerialAssignRecords(request.getWorkOrder(), request.getBusinessUnit());
         List<String> allSerialsStrings = allSerials.stream().map(x -> x.getSerialnum()).collect(Collectors.toList());
 
+        //TCS-2001 Need to check serial number uniqueness on part number when checking for hold serials.
+        String partNumber = null;
+        GItemMaster itemMaster = itemDAO.getItemMasterWithMatchingWorkOrder(request.getWorkOrder(), businessUnitList);
+        if(itemMaster != null && "P".equals(itemMaster.getSerialNumberUniqueness())){
+            partNumber = itemMaster.getPartNumber();
+        }
+
         List<NcWorkflowHoldSerialsDTO> serialList = nonconformanceDAO.getNcWorkFlowHoldSerials(request.getOperationCode(), request.getStepOrder(),
-                request.getStepOrderSub(), allSerialsStrings, Arrays.asList("VD", "CLS"), businessUnitList, request.getModuleType());
+                request.getStepOrderSub(), allSerialsStrings, Arrays.asList("VD", "CLS"), businessUnitList, request.getModuleType(), partNumber);
 
         if (serialList.isEmpty()) {
             return response;
