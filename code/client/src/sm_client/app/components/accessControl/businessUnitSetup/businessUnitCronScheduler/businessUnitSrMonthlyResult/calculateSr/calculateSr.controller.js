@@ -1,4 +1,4 @@
-// LINT_TAG 4AF82B52E2495AD9ECA38C907CD87E02BC1076C4532D2365937CAFC1FD68B36C
+// LINT_TAG 3361D64A4C8CDB34EADAE1EB2FF400CBC9C56A7660651D0DDD125E27B3B43F22
 'use strict';
 import businessUnitSrMonthlyResult from '../businessUnitSrMonthlyResult.controller';
 import lodash from 'lodash';
@@ -178,6 +178,8 @@ class calculateSrController extends businessUnitSrMonthlyResult {
         this.TSrMonthlyResultOptions.SupplierNum = row.supplierNumber;
         if (row && row.siteCode) {
             this.TSrMonthlyResultOptions.SiteCode = row.siteCode;
+        } else {
+            this.TSrMonthlyResultOptions.SiteCode = "";
         }
         this.TSrMonthlyResultOptions.SRCategory = "";
         this.valueChanged();
@@ -219,21 +221,25 @@ class calculateSrController extends businessUnitSrMonthlyResult {
     }
 
     supplierChanged() {
-        let params = {
-            "supplier":     this.TSrMonthlyResultOptions.SupplierNum,
-            "businessUnit": this.userData.businessUnit
-        };
-        this.dataService.findSupplierList(params).then(data =>{
-            let supplierList = data.data.gVendorDataList;
-            if (data.data.message) {
-                this.warningMessage = data.data.message;
-                angular.element('#warningMess').modal('show');
-            } else if (supplierList && supplierList.length > 0) {
-                this.TSrMonthlyResultOptions.SiteCode = supplierList[0].siteCode;
-            } else {
-                this.TSrMonthlyResultOptions.SiteCode = "";
-            }
-        });
+        if (this.TSrMonthlyResultOptions.SupplierNum) {
+            let params = {
+                "supplier":     this.TSrMonthlyResultOptions.SupplierNum,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.findSupplierList(params).then(data =>{
+                let supplierList = data.data.gVendorDataList;
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningMess').modal('show');
+                } else if (supplierList && supplierList.length > 0) {
+                    this.TSrMonthlyResultOptions.SiteCode = supplierList[0].siteCode;
+                } else {
+                    this.TSrMonthlyResultOptions.SiteCode = "";
+                }
+            });
+        } else {
+            this.TSrMonthlyResultOptions.SiteCode = "";
+        }
         this.valueChanged();
     }
 }
