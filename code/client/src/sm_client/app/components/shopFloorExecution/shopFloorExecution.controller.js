@@ -18785,25 +18785,38 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     validatePartialQty(partialQty, groupManagementInfo) {
-        let gridData = !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.allOpStepsForWo : this.domain.originalOperationGridData;
-        let row = !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo : this.domain.currentOperationInfo.woOperationStepRecord;
-        let selectedRowIndex = gridData.findIndex(gWoOperationStep => gWoOperationStep.gworkOrderOperStepsPk === row.gworkOrderOperStepsPk);
+        // let gridData = !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.allOpStepsForWo : this.domain.originalOperationGridData;
+        // let row = !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo : this.domain.currentOperationInfo.woOperationStepRecord;
+        // let selectedRowIndex = gridData.findIndex(gWoOperationStep => gWoOperationStep.gworkOrderOperStepsPk === row.gworkOrderOperStepsPk);
 
-        let latestStepOrder = -1, latestQty = 0, currentQty = partialQty;// + row.qtyMfg;
-        for (let i = selectedRowIndex - 1; i >= 0; i--) {
-            if (gridData[i].operationStatus == 'S') {
-                latestStepOrder = gridData[i].stepOrder;
-                latestQty = gridData[i].qtyMfg;
-                break;
+        // let latestStepOrder = -1, latestQty = 0, currentQty = partialQty;// + row.qtyMfg;
+        // for (let i = selectedRowIndex - 1; i >= 0; i--) {
+        //     if (gridData[i].operationStatus == 'S') {
+        //         latestStepOrder = gridData[i].stepOrder;
+        //         latestQty = gridData[i].qtyMfg;
+        //         break;
+        //     }
+        // }
+
+        // if (latestStepOrder != -1 && currentQty > latestQty) {
+        //     let warningMessage = this.getVariMessage("COMPLETION_QTY_CANNOT_BE_HIGHER_THAN_REMAINING_QTY").replace("%1%", currentQty);
+        //     this.warningMessage = warningMessage.replace("%2%", latestQty);
+        //     angular.element('#sfeWarningMess').modal('show');
+        //     return false;
+        // }
+
+        let workOrderQty = this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty : groupManagementInfo.workOrderQty;
+        let qtyMfg = this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg : groupManagementInfo.qtyMfg;
+
+        if (partialQty > (workOrderQty - qtyMfg)) {
+            if (latestStepOrder != -1 && currentQty > latestQty) {
+                let warningMessage = this.getVariMessage("COMPLETION_QTY_CANNOT_BE_HIGHER_THAN_REMAINING_QTY").replace("%1%", partialQty);
+                this.warningMessage = warningMessage.replace("%2%", workOrderQty - qtyMfg);
+                angular.element('#sfeWarningMess').modal('show');
+                return false;
             }
         }
 
-        if (latestStepOrder != -1 && currentQty > latestQty) {
-            let warningMessage = this.getVariMessage("COMPLETION_QTY_CANNOT_BE_HIGHER_THAN_REMAINING_QTY").replace("%1%", currentQty);
-            this.warningMessage = warningMessage.replace("%2%", latestQty);
-            angular.element('#sfeWarningMess').modal('show');
-            return false;
-        }
         return true;
     }
 
