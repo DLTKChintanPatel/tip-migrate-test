@@ -1,4 +1,4 @@
-// LINT_TAG 3B4198E3AF10064B4AB1135FBBE4A5E7F613522A21FEFDE7856EE18A2D96C53A
+// LINT_TAG 7CB5BC6307701CC7417A37F1DCA13A5A8CE3D5384D2668172D1C6928368EFFE0
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3552,7 +3552,11 @@ public class NonconformanceService {
                 }
             }
             if (ListUtils.isListNullOrEmpty(subtierSuppliers)) {
-                siteCode = nonconformance.getSiteCode();
+                if (userInfo.isActivateSupplierBySiteCode()) {
+                    siteCode = nonconformance.getSiteCode();
+                } else {
+                    siteCode = null;
+                }
                 subtierSuppliers = gVendorDAO.getSubtierSuppliers(nonconformance.getNcSupplier(), siteCode, bu.getBusinessUnit());
             }
         }
