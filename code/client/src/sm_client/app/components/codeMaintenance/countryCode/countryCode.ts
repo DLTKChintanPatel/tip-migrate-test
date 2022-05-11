@@ -11,6 +11,15 @@ import countryCodeFormView from './countryCodeFormView/countryCodeFormView';
 import countryCodeService from './countryCode.svc';
 import countryCodeDomain from './countryCode.domain';
 import 'angular-ui-sortable';
+import {platformBrowserDynamic} from '@angular/platform-browser-dynamic';
+import {downgradeComponent, downgradeModule, UpgradeComponent} from '@angular/upgrade/static';
+import {CountryCodeAngularModule} from './countryCodeAngular/countryCodeAngular.module';
+import {CountryCodeAngular} from './countryCodeAngular/countryCodeAngular.component';
+
+// The function that will bootstrap the Angular module (when/if necessary).
+// (This would be omitted if we provided an `NgModuleFactory` directly.)
+// const countryCodeAngularBootstrapFn = (extraProviders: StaticProvider[]) =>
+//     platformBrowserDynamic(extraProviders).bootstrapModule(CountryCodeAngularModule);
 
 let countryCode = angular.module('countryCode', [
     'ui.router',
@@ -18,6 +27,7 @@ let countryCode = angular.module('countryCode', [
     countryCodeQuery.name,
     countryCodeList.name,
     countryCodeFormView.name,
+    // downgradeModule(countryCodeAngularBootstrapFn)
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
@@ -30,6 +40,7 @@ let countryCode = angular.module('countryCode', [
             });
     })
 .directive('countrycode', countryCodeComponent)
+// .directive('countrycodeangular', downgradeComponent({component: CountryCodeAngular}))
 .factory('countryCodeDomain', countryCodeDomain.factory)
 .factory('countryCodeService', countryCodeService.factory)
 export default countryCode;
