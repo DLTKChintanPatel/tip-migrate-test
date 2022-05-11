@@ -109,8 +109,7 @@ const config = {
         alias: {
             hlog: path.resolve(__dirname, "src/sm_client/scripts/hiram-logger.js"),
             "jquery/globalize": path.resolve(__dirname, "src/sm_client/scripts/globalize.js"),
-            "angular-ui-bootstrap": path.resolve(__dirname, "src/sm_client/scripts/ui-bootstrap-tpls.min.js"),
-            "@angular/upgrade/static": "@angular/upgrade/bundles/upgrade-static.umd.js"
+            "angular-ui-bootstrap": path.resolve(__dirname, "src/sm_client/scripts/ui-bootstrap-tpls.min.js")
         },
         fallback: {
             net: false
@@ -118,11 +117,24 @@ const config = {
     }
 };
 
-module.exports = () => {
+module.exports = async () => {
     if (isProduction) {
         config.mode = 'production';
     } else {
         config.mode = 'development';
     }
+    const LinkerPlugin = await import('@angular/compiler-cli/linker/babel', module)
+    config.module.rules.push({
+        test: /\.m?js/,
+        exclude: /\.json/,
+        loader: 'babel-loader',
+        options: {
+            compact: false,
+            plugins: [LinkerPlugin.default]
+        },
+        resolve: {
+            fullySpecified: false
+        }
+    })
     return config;
 };
