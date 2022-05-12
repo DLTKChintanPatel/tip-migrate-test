@@ -1,4 +1,4 @@
-// LINT_TAG AE21EC586A6907D3E9814334CC5298870ECB46A430778A6D60CB5059C30BD58C
+// LINT_TAG 812D48A6ED943B34020D1C1FC465808559AB9B1913C82F8D59FE6E619FBE5C48
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9063,8 +9063,9 @@ class ShopFloorExecutionController extends ComponentController {
                 "businessUnit": this.userData.businessUnit
             };
 
-            this.shopFloorExecutionService.getOperationNotes(request)
+            this.dataService.getOperationNotes(request)
                 .then(data => {
+                    data = data.data;
                     $log.info('Received: ', data);
                     if (data.message && data.messageType == 'ERROR') {
                         self.$state.go('error', { "data": data.message });
