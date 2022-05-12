@@ -1,4 +1,4 @@
-// LINT_TAG C86CB3FC7C9B0AC17E8720CC39BF7F779088D940601342CD123E7A9B0F5F06FC
+// LINT_TAG A982C33F2EE559BA2119A343F08FBD9C0E70350A2905EAFED13FC92F5F46C41C
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -54,10 +54,6 @@ class ShopFloorExecutionService {
 
     getOpWitnessTransListWithLoginIdDetails(params) {
         return this.dataService.getOpWitnessTransListWithLoginIdDetails(params).then(result => result.data);
-    }
-
-    getOperationNotes(request) {
-        return this.dataService.getOperationNotes(request).then(result => result.data);
     }
 
     updateOperationNotes(request) {
