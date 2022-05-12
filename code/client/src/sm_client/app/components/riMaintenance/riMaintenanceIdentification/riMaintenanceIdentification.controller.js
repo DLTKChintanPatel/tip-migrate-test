@@ -1,4 +1,4 @@
-// LINT_TAG 276325F0EFFD50EFC4EBA284B0A036AEE477320E35CFDF5E983F532AF181DE84
+// LINT_TAG DFC967DC197F6D3621821CDC5A3883FA855C812E6C7FB6D41F6F82EB143B0D03
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -2104,6 +2104,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
         if (supplierRowData && supplierRowData.supplierNumber) {
             this.domain.modifiedRiIdentRec.riRecord.supplier = supplierRowData.supplierNumber;
             this.domain.modifiedRiIdentRec.vname = supplierRowData.vName;
+            this.domain.modifiedRiIdentRec.riRecord.siteCode = supplierRowData.siteCode;
             this.valueChanged();
         }
     }

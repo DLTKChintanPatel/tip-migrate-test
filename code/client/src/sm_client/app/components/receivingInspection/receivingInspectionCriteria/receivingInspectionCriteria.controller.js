@@ -1,4 +1,4 @@
-// LINT_TAG 925CB06B9782C17BF7B211942E4EDB059368C3986E1AB990F5DCB6FB5013180B
+// LINT_TAG D2FB4CD1BBBF24F2CFCA9EB9D5B7D6DD694EF51FBB4036DE81705808CAFDD77E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -425,6 +425,11 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.RICriteriaGridContainer);
         dataGrid.selectRows(this.domain.currentSelectedRICriteria, false);
+    }
+
+    refreshGrid(container) {
+        let dataGrid = getGridInstance(container);
+        dataGrid.refresh();
     }
 
     getAttachmentSettings() {
@@ -1323,6 +1328,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 };
                 this.domain.currentSelectedRICriteria = this.domain.RICriteriaListData[this.domain.currentRICriteriaIndex];
                 this.changeSelectedRow();
+                this.refreshGrid(this.RICriteriaGridContainer);
                 this.loadInspectionData();
             }
         });
