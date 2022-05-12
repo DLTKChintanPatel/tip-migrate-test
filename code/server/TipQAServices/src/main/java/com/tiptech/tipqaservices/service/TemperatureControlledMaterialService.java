@@ -626,7 +626,12 @@ public class TemperatureControlledMaterialService {
 //                TcmInventory inventoryRecord = new TcmInventory();
 //                BeanUtils.copyProperties(record, inventoryRecord);
                 TcmInventory inventoryRecord = tcmInventoryDAO.getTCMInventoryRecord(buList, record.getPartNumber(),record.getInventoryItemNumber(), "A");
-                if (inventoryRecord != null) {
+                // null check was added when api was added but caused issue with spit qty not saving
+                if (inventoryRecord != null || !req.isFromAPI()) {
+                    if(inventoryRecord == null) {
+                        inventoryRecord = new TcmInventory();
+                        BeanUtils.copyProperties(record, inventoryRecord);;
+                    }
                     inventoryRecord.setInventoryStatus(req.getInventoryStatus());
                     inventoryRecord.setRevisedBy(req.getLoginId());
                     inventoryRecord.setToolNum(req.getToolNum());
@@ -643,9 +648,15 @@ public class TemperatureControlledMaterialService {
                         inventoryRecord.setShelfLifeWipExpirationDate(newShelfLifeWipExpirationDate);
                     }
 
-                    TcmTransaction transactionOutRecord = temperatureControlledMaterialDAO.getTcmTransactionRecordByTransactionSn(inventoryRecord.getTransactionSn(), buList);
-
-                    if (transactionOutRecord == null) {
+                    TcmTransaction transactionOutRecord = new TcmTransaction();
+                    if(req.isFromAPI()) {
+                        transactionOutRecord = temperatureControlledMaterialDAO.getTcmTransactionRecordByTransactionSn(inventoryRecord.getTransactionSn(), buList);
+                        if(transactionOutRecord == null) {
+                            continue;
+                        }
+                    } else if(record.getTcmTransaction() != null) {
+                        BeanUtils.copyProperties(record.getTcmTransaction(), transactionOutRecord);
+                    } else {
                         continue;
                     }
                     transactionOutRecord.setRoomTemperatureExpirationDate(null);
@@ -760,6 +771,8 @@ public class TemperatureControlledMaterialService {
         }
 
         if (req.getSplitNumber() > 1) {
+            long alreadyUsedAlphabet = tcmInventoryDAO.getLatestAlphabetForInventorySplit(req.getInventory().getBusinessUnit()
+                                                                                        ,req.getInventory().getInventoryItemNumber());
             for (long i = 1; i < req.getSplitNumber(); i++) {
                 TcmInventory newInventoryRecord = new TcmInventory();
                 IMInventoryTransactionRecordDTO iMInventoryTransactionRecord = new IMInventoryTransactionRecordDTO();
@@ -767,7 +780,7 @@ public class TemperatureControlledMaterialService {
                 newInventoryRecord.setTcmInventoryPk(0L);
                 newInventoryRecord.setDateRevised(dateUtils.getCurrentUTCDate());
                 newInventoryRecord.setRevisedBy(userInfo.getLoginId());
-                newInventoryRecord.setContainer(newInventoryRecord.getContainer() + getContainerAppendAlphaFromNumber(i));
+                newInventoryRecord.setContainer(newInventoryRecord.getContainer() + getContainerAppendAlphaFromNumber(i + alreadyUsedAlphabet));
                 newInventoryRecord.setInventoryItemNumber(newInventoryRecord.getLotCode() + "/" + newInventoryRecord.getContainer());
 
                 TcmTransaction newTransactionOut = new TcmTransaction();

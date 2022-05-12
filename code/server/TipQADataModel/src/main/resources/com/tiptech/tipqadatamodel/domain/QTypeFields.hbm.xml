@@ -62,7 +62,7 @@ Contributor(s):
             </column>
         </property>
         <property name="qOrder" type="integer">
-            <column name="Q_ORDER" precision="3" scale="0"/>
+            <column name="Q_ORDER" precision="10" scale="0"/>
         </property>
         <property name="mruName" type="string">
             <column length="30" name="MRU_NAME">

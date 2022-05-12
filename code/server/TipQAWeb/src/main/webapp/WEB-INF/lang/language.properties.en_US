@@ -11411,3 +11411,4 @@ DELETE_ENTIRE_DRAWING_WHILE_COMPLETED_DRAWING_DELETION = Completed drawings cann
 PREVIOUS_PART_NUM_ASSOCIATION_WILL_BE_USED=For any of newly added Part Num/Rev combination an existing record already exists in history. History data is used for existing combinations.
 REACTIVATE_ENTIRE_DRAWING_WHILE_COMPLETED_DRAWING_REACTIVATION = Completed drawings cannot have their Part Numbers reactivated. Do you wish to reactivate the entire drawing?
 DRAWING_REQUIRES_AT_LEAST_ONE_PART_NUMBER=Drawing requires at least one Part Number.
+CAUSE_CODE_PREVENT_NC_CLOSING_WARNING = One or more of the cause codes used are flagged to prevent closing. Do you wish to continue?

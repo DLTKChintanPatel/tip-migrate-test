@@ -31,6 +31,7 @@ import com.tiptech.tipqadatamodel.dto.ViewAllocationDTO;
 import com.tiptech.tipqadatamodel.dto.ViewTransactionDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.ListUtils;
 import org.apache.commons.lang.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -1305,7 +1306,21 @@ public class TcmInventoryDAO extends BaseDAO{
         }
         return queryResult;
     }
+    @Transactional
+    public long getLatestAlphabetForInventorySplit(String businessUnit, String inventoryItemNumber) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.LIKE, "inventoryItemNumber", inventoryItemNumber + "_"));
 
+        List<OrderCondition> orderConditions = new ArrayList<>();
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_DESC, "inventoryItemNumber"));
+        List<TcmInventory> inventoryList =  queryList(TcmInventory.class, conditions, orderConditions);
+        if(ListUtils.isListNullOrEmpty(inventoryList)) {
+            return 0L;
+        }
+        String currentInventoryNumber = inventoryList.get(0).getInventoryItemNumber();
+        return currentInventoryNumber.charAt(currentInventoryNumber.length() - 1) - 'A' + 1L;
+    }
     @Transactional
     public List<TCMInventoryListFindFormRecordDTO> queryTcmInventoryFindFormList(List<String> buList, TCMInventoryFindFormQueryRequestDTO req) {
         List<TCMInventoryListFindFormRecordDTO> response = new ArrayList<>();

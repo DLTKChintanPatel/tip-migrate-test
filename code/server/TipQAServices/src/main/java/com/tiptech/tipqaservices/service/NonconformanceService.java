@@ -1,4 +1,4 @@
-// LINT_TAG 999CC2C442C524C0090869ADC461F60E5013917891CB5C34687CB8DCDB7E040F
+// LINT_TAG B5542EEE2627EA5249E7147A269C1DA8416CC8063E29983E10D5CE7FF199C5E9
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3552,7 +3552,11 @@ public class NonconformanceService {
                 }
             }
             if (ListUtils.isListNullOrEmpty(subtierSuppliers)) {
-                siteCode = nonconformance.getSiteCode();
+                if (userInfo.isActivateSupplierBySiteCode()) {
+                    siteCode = nonconformance.getSiteCode();
+                } else {
+                    siteCode = null;
+                }
                 subtierSuppliers = gVendorDAO.getSubtierSuppliers(nonconformance.getNcSupplier(), siteCode, bu.getBusinessUnit());
             }
         }
@@ -4478,17 +4482,25 @@ public class NonconformanceService {
                 }
                 List<Ncline> nclines = nonconformanceDAO.getNclines(req.getNcsn(), req.getBusinessUnit());
                 boolean prevent = false;
+                boolean warning = false;
                 for(int i=0; i < nclines.size(); i++) {
                     if(!isNullorEmpty(nclines.get(i).getCauseCode())) {
                         GCauseCodes gCouseCode = gCauseCodesDAO.getCauseCode(nclines.get(i).getCauseCode(), businessUnitList);
                         if("P".equals(gCouseCode.getPreventClosureIfUsed())) {
                             prevent = true;
                             break;
+                        } else if("M".equals(gCouseCode.getPreventClosureIfUsed())) {
+                            warning = true;
+                            break;
                         }
                     }
                 }
                 if(prevent) {
                     response.setMessage("PREVENT_CLOSING_NC_FROM_ONE_OF_THE_CAUSE_CODES");
+                    return response;
+                } else if(warning && !req.isWarningAccepted()) {
+                    response.setMessage("CAUSE_CODE_PREVENT_NC_CLOSING_WARNING");
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
                     return response;
                 }
                 
@@ -8633,8 +8645,15 @@ public class NonconformanceService {
         List<GSerialAssign> allSerials = gSerialAssignDAO.getGSerialAssignRecords(request.getWorkOrder(), request.getBusinessUnit());
         List<String> allSerialsStrings = allSerials.stream().map(x -> x.getSerialnum()).collect(Collectors.toList());
 
+        //TCS-2001 Need to check serial number uniqueness on part number when checking for hold serials.
+        String partNumber = null;
+        GItemMaster itemMaster = itemDAO.getItemMasterWithMatchingWorkOrder(request.getWorkOrder(), businessUnitList);
+        if(itemMaster != null && "P".equals(itemMaster.getSerialNumberUniqueness())){
+            partNumber = itemMaster.getPartNumber();
+        }
+
         List<NcWorkflowHoldSerialsDTO> serialList = nonconformanceDAO.getNcWorkFlowHoldSerials(request.getOperationCode(), request.getStepOrder(),
-                request.getStepOrderSub(), allSerialsStrings, Arrays.asList("VD", "CLS"), businessUnitList, request.getModuleType());
+                request.getStepOrderSub(), allSerialsStrings, Arrays.asList("VD", "CLS"), businessUnitList, request.getModuleType(), partNumber);
 
         if (serialList.isEmpty()) {
             return response;
