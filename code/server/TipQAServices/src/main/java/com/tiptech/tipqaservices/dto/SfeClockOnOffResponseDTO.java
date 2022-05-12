@@ -7,6 +7,7 @@
 
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.domain.SfeClock;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 
 
@@ -17,6 +18,7 @@ public class SfeClockOnOffResponseDTO extends BaseDTO {
     private String clockedOnOperationStatus;
     private boolean clockedOnOperationStatusChanged;
     private String clockedOnOperationWorkOrder;
+    private SfeClock updatedSfeClockData;
     
     public boolean isSuccess() {
         return success;
@@ -57,5 +59,12 @@ public class SfeClockOnOffResponseDTO extends BaseDTO {
     public void setClockedOnOperationWorkOrder(String clockedOnOperationWorkOrder) {
         this.clockedOnOperationWorkOrder = clockedOnOperationWorkOrder;
     }
-    
+
+    public SfeClock getUpdatedSfeClockData() {
+        return updatedSfeClockData;
+    }
+
+    public void setUpdatedSfeClockData(SfeClock updatedSfeClockData) {
+        this.updatedSfeClockData = updatedSfeClockData;
+    }
 }

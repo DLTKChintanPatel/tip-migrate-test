@@ -2,32 +2,17 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqaservices.dto.CharManagementBubblesDTO;
-import com.tiptech.tipqaservices.dto.CharManagementCompleteResponseDTO;
-import com.tiptech.tipqaservices.dto.CharManagementDataRequestDTO;
-import com.tiptech.tipqaservices.dto.CharManagementDrawingUploadRequestDTO;
-import com.tiptech.tipqaservices.dto.CharManagementPartNumbersDTO;
+import com.tiptech.tipqadatamodel.dto.CharManagementAllBubblesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CharManagementQueryRequestDTO;
-import com.tiptech.tipqaservices.dto.CharManagementQueryResponseDTO;
-import com.tiptech.tipqaservices.dto.CharManagementSaveRequestDTO;
-import com.tiptech.tipqaservices.dto.ReportResponseDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.*;
 import com.tiptech.tipqaservices.service.CharManagementService;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ContentDisposition;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.MediaType;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.*;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 @RestController(value = "CharManagementController")
@@ -143,6 +128,34 @@ public class CharManagementController {
         try {
             if (request != null && request.validate()) {
                 response = charManagementService.getCharManagementPartNumberRelList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    @RequestMapping(value = "/getCharManagementActivePartNumRelList", method = RequestMethod.PUT)
+    public CharManagementActivePartNumRelListResponseDTO getCharManagementPartNumberRelList(@RequestBody CharManagementActivePartNumRelListRequestDTO request) {
+        CharManagementActivePartNumRelListResponseDTO response = new CharManagementActivePartNumRelListResponseDTO();
+        try {
+            if (request != null && request.validate()) {
+                response = charManagementService.getActivePartNumberRelList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    @RequestMapping(value = "/getCharManagementAllBubbles", method = RequestMethod.PUT)
+    public CharManagementBubblesDTO getCharManagementBubbleList(@RequestBody CharManagementAllBubblesRequestDTO request) {
+        CharManagementBubblesDTO response = new CharManagementBubblesDTO();
+        try {
+            if (request != null && request.validate()) {
+                response = charManagementService.getCharManagementAllBubbleList(request);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

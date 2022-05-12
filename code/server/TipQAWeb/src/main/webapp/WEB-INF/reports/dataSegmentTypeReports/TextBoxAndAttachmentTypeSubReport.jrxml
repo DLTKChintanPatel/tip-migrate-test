@@ -52,7 +52,9 @@
 					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
-				<textElement verticalAlignment="Middle" markup="html"/>
+				<textElement verticalAlignment="Middle" markup="html">
+					<font size="11"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$F{textBoxValue}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight">
@@ -60,7 +62,7 @@
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement>
-					<font isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{textBoxLabel}]]></textFieldExpression>
 			</textField>
@@ -69,6 +71,9 @@
 			<printWhenExpression><![CDATA[$F{showAttachmentsBool} == true]]></printWhenExpression>
 			<staticText>
 				<reportElement mode="Opaque" x="200" y="0" width="530" height="16" backcolor="#EBEBEB" uuid="60086c5d-a81b-459d-9382-e9ef07b084e0"/>
+				<textElement>
+					<font size="11" isBold="true"/>
+				</textElement>
 				<text><![CDATA[ Attachments:]]></text>
 			</staticText>
 			<subreport>

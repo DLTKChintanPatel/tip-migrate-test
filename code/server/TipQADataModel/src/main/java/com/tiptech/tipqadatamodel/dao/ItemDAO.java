@@ -1,4 +1,4 @@
-// LINT_TAG AC35FE6E9618E72AE1443EBB877276016C2D7CBC29373EB54408A54F9A1FE9BF
+// LINT_TAG C5A376AF1E402D669181E1913A04F76DE7106C0C47C4B7858F9F5AD7462FB126
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -4494,7 +4494,8 @@ public class ItemDAO extends BaseDAO {
         sql.append("	SN_BOM_UPPER.UL_PART_PLANNER, \n");
         sql.append("	SN_BOM_UPPER.UL_PART_REV, \n");
         sql.append("	SN_BOM_UPPER.WORK_ORDER, \n");
-        sql.append("    SN_BOM_LOWER_EXT.TRACE_BY_INVENTORY_ITEM_NUMBER \n");
+        sql.append("    SN_BOM_LOWER_EXT.TRACE_BY_INVENTORY_ITEM_NUMBER, \n");
+        sql.append("    SN_BOM_LOWER.BUSINESS_UNIT \n");
         sql.append("FROM SN_BOM_LOWER \n");
         sql.append(" LEFT JOIN SN_BOM_LOWER_EXT \n");
         sql.append("    ON SN_BOM_LOWER.SN_BOM_LOWER_PK = SN_BOM_LOWER_EXT.SN_BOM_LOWER_PK \n");

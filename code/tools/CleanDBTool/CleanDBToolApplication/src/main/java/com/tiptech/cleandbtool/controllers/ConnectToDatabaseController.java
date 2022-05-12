@@ -5,8 +5,10 @@ import com.tiptech.cleandbtool.dto.ConnectionSettings;
 import com.tiptech.cleandbtool.entities.Settings;
 import com.tiptech.cleandbtool.entities.Settings.InputFieldPlaceHolders;
 import com.tiptech.cleandbtool.entities.enums.Enums;
+import com.tiptech.cleandbtool.repositories.DataConversionToolRepository;
 import com.tiptech.cleandbtool.services.ConnectToDatabaseService;
 import com.tiptech.cleandbtool.utils.StringUtils;
+import com.tiptech.cleandbtool.views.uielements.DbMenu;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.Scene;
@@ -21,6 +23,9 @@ import javafx.scene.image.Image;
 import javafx.scene.layout.Pane;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+
+import java.util.ArrayList;
+import java.util.List;
 
 import static java.util.Objects.isNull;
 
@@ -46,6 +51,7 @@ public class ConnectToDatabaseController{
     private Tooltip passwordFieldToolTip;
     private Tooltip testConnectionStatusFieldTooltip;
     private Stage newWindow;
+    private DbMenu dbMenu;
 
 
     private ConnectToDatabaseService connectToDatabaseService;
@@ -187,9 +193,10 @@ public class ConnectToDatabaseController{
         }
     }
 
-    public void start() {
+    public void start(DbMenu dbMenu) {
         newWindow.show();
         populateFields();
+        this.dbMenu = dbMenu;
     }
 
     public void clickOnCancelButton() {
@@ -234,10 +241,12 @@ public class ConnectToDatabaseController{
         String saveConnectionMessage = connectToDatabaseService.saveConnection(connectionSettings);
         if ("Connection saved successfully.".equals(saveConnectionMessage)) {
             this.currentConnectionSettings = connectionSettings;
+            this.dbMenu.setGraphic(new Label("Database - " + this.currentConnectionSettings.getDatabaseName()));
             Stage stage = (Stage) saveButton.getScene().getWindow();
             stage.close();
         }
         testConnectionStatusField.setText(saveConnectionMessage);
+        setBusinessUnitListInBuCombobox();
     }
 
     // Getters
@@ -281,5 +290,20 @@ public class ConnectToDatabaseController{
         tooltip = new Tooltip();
         tooltip.setText(value);
         return tooltip;
+    }
+
+    private void setBusinessUnitListInBuCombobox() {
+        Settings.businessUnitListInSavedDB.clear();
+        Settings.businessUnitListInSavedDB.addAll(FXCollections.observableList(getBusinessUnitList()));
+    }
+
+    private List<String> getBusinessUnitList() {
+        DataConversionToolRepository dataConversionToolRepository = new DataConversionToolRepository();
+        try {
+            return dataConversionToolRepository.getBusinessUnitList();
+        } catch (Exception ex) {
+            System.out.println(ex);
+        }
+        return new ArrayList<>();
     }
 }

@@ -1,7 +1,6 @@
 echo on
 cd server\TipQABase
 
-call mvn install:install-file -Dfile=.\TipQADataModel\lib\com\chilkatsoft\chilkat\9.5.0.89\chilkat-9.5.0.89.jar -DgroupId=com.chilkatsoft -DartifactId=chilkat -Dversion=9.5.0.89 -Dpackaging=jar
 call mvn install:install-file -Dfile=.\TipQAServices\lib\com\pd4ml\pd4mljava\3.10.7\pd4mljava-3.10.7.jar -DgroupId=com.pd4ml -DartifactId=pd4mljava -Dversion=3.10.7 -Dpackaging=jar
 call mvn install:install-file -Dfile=.\TipQAServices\lib\com\habarisoft\ScroogeXHTML\6.5.0\ScroogeXHTML-6.5.0.jar -DgroupId=com.habarisoft -DartifactId=ScroogeXHTML -Dversion=6.5.0 -Dpackaging=jar
 

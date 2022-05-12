@@ -1,4 +1,4 @@
-// LINT_TAG D9A40FC2DDCD87FD6B6E6254E521014154387DEF28DE2A283B18026A1F8062D5
+// LINT_TAG 627FBE90A02A7279098E1919D89BD3938700E94EC7C84F4298CBE8C14C2D51E6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -48,6 +48,8 @@ public class RoutingListRequestDTO extends BaseRequestDTO{
     private String workCenterDesc;
     private boolean allowMaxRecordsLimit;
     private String mrpRouteRev;
+    private String partNumber;
+    private String partRevision;
 
     public String getWorkCenterDesc() {
         return workCenterDesc;
@@ -255,5 +257,21 @@ public class RoutingListRequestDTO extends BaseRequestDTO{
 
     public void setMrpRouteRev(String mrpRouteRev) {
         this.mrpRouteRev = mrpRouteRev;
+    }
+
+    public String getPartNumber() {
+        return partNumber;
+    }
+
+    public void setPartNumber(String partNumber) {
+        this.partNumber = partNumber;
+    }
+
+    public String getPartRevision() {
+        return partRevision;
+    }
+
+    public void setPartRevision(String partRevision) {
+        this.partRevision = partRevision;
     }
 }

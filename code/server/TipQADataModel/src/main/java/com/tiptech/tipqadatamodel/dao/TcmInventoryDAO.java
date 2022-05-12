@@ -8,6 +8,7 @@ import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
 import com.tiptech.tipqadatamodel.domain.TCMAllocationStatus;
 import com.tiptech.tipqadatamodel.domain.TcmInventory;
 import com.tiptech.tipqadatamodel.domain.TcmInventoryHist;
+import com.tiptech.tipqadatamodel.domain.UserTimeZoneInfo;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRecordDTO;
 import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRequestDTO;
@@ -30,6 +31,7 @@ import com.tiptech.tipqadatamodel.dto.ViewAllocationDTO;
 import com.tiptech.tipqadatamodel.dto.ViewTransactionDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.ListUtils;
 import org.apache.commons.lang.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -1021,7 +1023,7 @@ public class TcmInventoryDAO extends BaseDAO{
     }
     
     @Transactional
-    public List<ViewAllocationDTO> getViewAllocationQueryList(QueryOptionsDTO qOptions, String rStatus, String businessUnit, List<String> businessUnitList, int limit) {
+    public List<ViewAllocationDTO> getViewAllocationQueryList(QueryOptionsDTO qOptions, String rStatus, String businessUnit, List<String> businessUnitList, int limit, String timeZone) {
         StringBuilder sql = new StringBuilder(4096);
         sql.append("SELECT IM_MATERIAL_ALLOCATION.IM_MATERIAL_ALLOCATION_PK, ");
         sql.append("        IM_MATERIAL_ALLOCATION.WORK_ORDER, ");
@@ -1140,6 +1142,14 @@ public class TcmInventoryDAO extends BaseDAO{
         
         for(Object[] element : queryResponse) {
             ViewAllocationDTO viewTransactionDTO = new ViewAllocationDTO(element);
+            viewTransactionDTO.setDateCured(dateUtils.convertToBuTimeZone(viewTransactionDTO.getDateCured(), timeZone));
+            viewTransactionDTO.setMatHandlingExpLifeDate(dateUtils.convertToBuTimeZone(viewTransactionDTO.getMatHandlingExpLifeDate(), timeZone));
+            viewTransactionDTO.setDateOfInventory(dateUtils.convertToBuTimeZone(viewTransactionDTO.getDateOfInventory(), timeZone));
+            viewTransactionDTO.setShelfLifeExpirationDate(dateUtils.convertToBuTimeZone(viewTransactionDTO.getShelfLifeExpirationDate(), timeZone));
+            viewTransactionDTO.setDateReceiverCompleted(dateUtils.convertToBuTimeZone(viewTransactionDTO.getDateReceiverCompleted(), timeZone));
+            viewTransactionDTO.setShelfLifeWipExpirationDate(dateUtils.convertToBuTimeZone(viewTransactionDTO.getShelfLifeWipExpirationDate(), timeZone));
+            viewTransactionDTO.setCoolerExpirationDate(dateUtils.convertToBuTimeZone(viewTransactionDTO.getCoolerExpirationDate(), timeZone));
+            viewTransactionDTO.setRoomTemperatureExpirationDate(dateUtils.convertToBuTimeZone(viewTransactionDTO.getRoomTemperatureExpirationDate(), timeZone));
             response.add(viewTransactionDTO);
         }
         
@@ -1296,7 +1306,21 @@ public class TcmInventoryDAO extends BaseDAO{
         }
         return queryResult;
     }
+    @Transactional
+    public long getLatestAlphabetForInventorySplit(String businessUnit, String inventoryItemNumber) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.LIKE, "inventoryItemNumber", inventoryItemNumber + "_"));
 
+        List<OrderCondition> orderConditions = new ArrayList<>();
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_DESC, "inventoryItemNumber"));
+        List<TcmInventory> inventoryList =  queryList(TcmInventory.class, conditions, orderConditions);
+        if(ListUtils.isListNullOrEmpty(inventoryList)) {
+            return 0L;
+        }
+        String currentInventoryNumber = inventoryList.get(0).getInventoryItemNumber();
+        return currentInventoryNumber.charAt(currentInventoryNumber.length() - 1) - 'A' + 1L;
+    }
     @Transactional
     public List<TCMInventoryListFindFormRecordDTO> queryTcmInventoryFindFormList(List<String> buList, TCMInventoryFindFormQueryRequestDTO req) {
         List<TCMInventoryListFindFormRecordDTO> response = new ArrayList<>();

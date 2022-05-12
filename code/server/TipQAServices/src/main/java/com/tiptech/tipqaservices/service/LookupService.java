@@ -1,4 +1,4 @@
-// LINT_TAG 90B736EFA2B024CD21094B1E376622E96B43BB4D990085BB5093EF317853924C
+// LINT_TAG 3B0245CF5861E26715A252778A8C708E1D86C97D5B12227CB1C1027EE21C96AC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -105,6 +105,7 @@ import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
+import com.tiptech.tipqadatamodel.domain.TmPwadmin;
 import com.tiptech.tipqadatamodel.dto.AuditFindFormRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditFindFormResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BinLocationDTO;
@@ -1376,9 +1377,17 @@ public class LookupService {
         return response;
     }
 
-    public PersonnelIdFindFormResponseListDTO getPersonnelIdListData(PersonnelIdFindFormRequestDTO request) {
+    public PersonnelIdFindFormResponseListDTO getPersonnelIdListData(PersonnelIdFindFormRequestDTO request) throws Exception {
         PersonnelIdFindFormResponseListDTO response = null;
         List<String> businessUnitsWithMBU = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        TmPwadmin tmPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), TmPwadmin.class);
+        int personnelAccess = (int) tmPwadmin.getPersonnelAccess();
+        if (personnelAccess == 1) {
+            AcIdsBum acIdsBum = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(userInfo.getLoginId(), userInfo.getBusinessUnit());
+            if (acIdsBum != null && isNullorEmpty(acIdsBum.getDeptNum())) {
+                request.setDeptNum(acIdsBum.getDeptNum());
+            }
+        }
         response = tmPersonnelDAO.getTmPersonnelRecordList(businessUnitsWithMBU, null, request);
         return response;
     }
@@ -1437,15 +1446,16 @@ public class LookupService {
             }
         }
         List<FindFormGWorkOrderOperationStepsDTO> operationStepList = gWorkOrderOperationStepsDAO.getWorkOrderOperationStepsList(request.getWorkOrder(),
-                request.getOperationCode(), request.getOperationDesc(), businessUnitList, request.getAppliesToIp(), request.getAppliesToSn(), changeEventNum);
-        if(request.isFromWorkOrderHoldStep()) {
-            int latestWaitingStepIndex = workOrderService.indexOfLatestWaitingStep(operationStepList.stream().map(r -> {
-                GWorkOrderOperationSteps step = new GWorkOrderOperationSteps();
-                PropertyHelper.copyProperties(r, step);
-                return step;
-            }).collect(Collectors.toList()));
-            operationStepList = operationStepList.subList(latestWaitingStepIndex, operationStepList.size());
-        }
+                request.getOperationCode(), request.getOperationDesc(), businessUnitList, request.getAppliesToIp(), request.getAppliesToSn(), changeEventNum, request.isFromWorkOrderHoldStep());
+        //TCS-1980 removing latest waiting step validation - allowing user to select any step. leaving code in incase we want to revert this.
+//        if(request.isFromWorkOrderHoldStep()) {
+//            int latestWaitingStepIndex = workOrderService.indexOfLatestWaitingStep(operationStepList.stream().map(r -> {
+//                GWorkOrderOperationSteps step = new GWorkOrderOperationSteps();
+//                PropertyHelper.copyProperties(r, step);
+//                return step;
+//            }).collect(Collectors.toList()));
+//            operationStepList = operationStepList.subList(latestWaitingStepIndex, operationStepList.size());
+//        }
         response.setOperationCodeList(operationStepList);
 
         return response;

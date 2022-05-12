@@ -1,4 +1,4 @@
-// LINT_TAG 719301B9AAC6E4EBD572D6BD03E9E0EE2E4D8605A21B3236BE2B119C79F36F61
+// LINT_TAG C01297C3D54D3C33BB33D641735C1D50701A6E1D2175059725B576BDFDA1ED5B
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -20,8 +20,8 @@ public class TcmTransaction extends DomainBase {
     private String poNumber;
     private Long poReleaseNum;
     private Long poLine;
-    @JsonSerialize(using = JsonDateSerializer.class)
-    @JsonDeserialize(using = JsonDateDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date dateOfInventory;
     private String receivedBy;
     @JsonSerialize(using = JsonDateSerializer.class)

@@ -1,4 +1,4 @@
-// LINT_TAG 9D0C3F48212FDB81176C0B94347EFCB1713340687B3BFA40B668BED4521E09D7
+// LINT_TAG 2CCE5A85FF938FEB9CE78A690CA3C16D19A82FACCF16DC237B2D321C4A217E39
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4059,6 +4059,15 @@ public class ReceivingInspectionService {
             addThisFailure(fails, resultPair, validationType, "partCriticalityCode", warningsAccepted);
         }
 
+
+        if(!"O".equals(rec.getIitype()) || "T".equals(riSetup.getAppliesToSiPartGroup())) {
+            validationType = ValidationType.fromString(riSetup.getPartGroupValidate());
+            resultPair = validationService.validatePartGroup(rec.getPartGroup(), buList, validationType);
+            addThisFailure(fails, resultPair, validationType,"partGroup", warningsAccepted);
+        }
+
+
+
         if(StringUtils.isNotEmpty(rec.getPartRevision()) && !"T".equals(riSetup.getIgnorePartRev())) {
 
             validationType = validationService.convertNMPtoValidationType(riSetup.getCheckPartRev());
@@ -4422,6 +4431,16 @@ public class ReceivingInspectionService {
         if (StringUtils.isEmpty(riSetup.getAppliesToSiPartCritCode())) {
             riSetup.setAppliesToSiPartCritCode("F");
         }
+
+        if (StringUtils.isEmpty(riSetup.getLockPartGroupFld())) {
+            riSetup.setLockPartGroupFld("F");
+        }
+
+        if (StringUtils.isEmpty(riSetup.getAppliesToSiPartGroup())) {
+            riSetup.setAppliesToSiPartGroup("F");
+        }
+
+
     }
 
     private void setRiSetupRequired(RiSetup riSetup) {

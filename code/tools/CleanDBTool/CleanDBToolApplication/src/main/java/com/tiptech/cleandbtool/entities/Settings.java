@@ -1,7 +1,13 @@
 package com.tiptech.cleandbtool.entities;
 
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+
+import java.util.ArrayList;
+import java.util.List;
+
 public class Settings {
-    public static int WINDOW_WIDTH = 800;
+    public static int WINDOW_WIDTH = 900;
     public static int WINDOW_HEIGHT = 800;
     public static final boolean SHOW_SQL_LOG = true;
     public static final boolean IS_CSV_WITH_HEADER = true;
@@ -9,8 +15,11 @@ public class Settings {
     public static final double RING_WIDTH = 25;
     public static final double INNER_CIRCLE_RADIUS = 90;
     public static String directory = "";
+    public static String directoryOfIniForDataConvTab = "";
+    public static List<String> directoryOfCSVFilesForDataConvTab = new ArrayList<>();
     public static String os = System.getProperty("os.name").toLowerCase();
     public static String currentProcessedModule = "";
+    public static ObservableList<String> businessUnitListInSavedDB = FXCollections.observableArrayList();
 
     public static enum InputFieldPlaceHolders {
         DATABASE_NAME("Database Name"),

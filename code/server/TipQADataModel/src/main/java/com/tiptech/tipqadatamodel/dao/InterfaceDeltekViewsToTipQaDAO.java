@@ -133,7 +133,15 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
                 str.append(" AND SUBSTR(ORG_ID, 1, "+ agentOptions.NLCharsForOrgFilter +") IN :orgIdFilter ");
             }
         } else if (agentOptions.organizations != null && !agentOptions.organizations.isEmpty()) {
-            str.append(" AND ORG_ID IN :orgIdFilter ");
+            boolean atleastOneActiveOrgExists = false;
+            for(OrganizationFilterItem list : agentOptions.organizations) {
+                if ("A".equals(list.RSTATUS)) {
+                    atleastOneActiveOrgExists = true;
+                }
+            }
+            if(atleastOneActiveOrgExists) {
+                str.append(" AND ORG_ID IN :orgIdFilter ");
+            }
         }
     }
 
@@ -164,14 +172,18 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
     private void setOrganizationIdFilterParameter(DeltekToQAOptions agentOptions, SQLQuery query) {
         if (agentOptions.organizations != null && !agentOptions.organizations.isEmpty()) {
             List<String> orgList = getOrganizationListForApplyingOrgFilter(agentOptions);
-            query.setParameterList("orgIdFilter", orgList);
+            if(!orgList.isEmpty()) {
+                query.setParameterList("orgIdFilter", orgList);
+            }
         }
     }
 
     private List<String> getOrganizationListForApplyingOrgFilter(DeltekToQAOptions agentOptions) {
         List<String> orgList = new ArrayList<>();
         for(OrganizationFilterItem list : agentOptions.organizations) {
-            orgList.add(list.filterField);
+           if ("A".equals(list.RSTATUS)) {
+                orgList.add(list.filterField);
+            }
         }
         return orgList;
     }

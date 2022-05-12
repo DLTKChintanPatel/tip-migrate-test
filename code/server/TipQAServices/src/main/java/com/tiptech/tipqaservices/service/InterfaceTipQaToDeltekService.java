@@ -1054,13 +1054,14 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
             Session session = sessionFactoryDel.openSession();
             try {
                 String mainViewName = "TIPQA_SERIAL_LOT_SUB_KEY_V";
-                Boolean isMainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDel, mainViewName, agentInfo);
+                String fullyQualifiedView = getFullyQualifiedViewName(mainViewName, getSchemaName(sessionFactoryDel));
+                Boolean isMainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDel, fullyQualifiedView, agentInfo);
                 if (!isMainViewPresent) {
                     agentLog.addAgentLogDetails(
                             agentInfo,
                             logId,
                             EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                            "Serial Lot View: " + mainViewName + " is missing",
+                            "Serial Lot View: " + fullyQualifiedView + " is missing",
                             logs);
                     sessionFactoryDel = null;
                 }
@@ -1081,18 +1082,30 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
         SessionFactory sessionFactoryDel = getSeseionFactoryToFecthSerialLotSubkey(agentInfo, logId, logs);
         if(sessionFactoryDel != null) {
             String mainViewName = "TIPQA_SERIAL_LOT_SUB_KEY_V";
-            List<Object[]> subKeyList = interfaceDeltekToTipQaDAO.getHostLotSerialSubKey(
-                    sessionFactoryDel,
-                    mainViewName,
-                    hostTrans.getWarehouse(),
-                    hostTrans.getQaOrderNumber(),
-                    null,
-                    null
-            );
-            if(subKeyList != null && subKeyList.size() > 0) {
-                for(Object[] element: subKeyList) {
-                    long subkey = element[0] == null ? 0L: ((BigDecimal)element[0]).longValue();
-                    maxSubKey = Math.max(maxSubKey, subkey);
+            String fullyQualifiedView = getFullyQualifiedViewName(mainViewName, getSchemaName(sessionFactoryDel));
+            Boolean isMainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDel, fullyQualifiedView, agentInfo);
+            if (!isMainViewPresent) {
+                agentLog.addAgentLogDetails(
+                        agentInfo,
+                        logId,
+                        EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        "Serial Lot Sub Key View: " + fullyQualifiedView + " is missing",
+                        logs);
+                sessionFactoryDel = null;
+            } else {
+                List<Object[]> subKeyList = interfaceDeltekToTipQaDAO.getHostLotSerialSubKey(
+                        sessionFactoryDel,
+                        fullyQualifiedView,
+                        hostTrans.getWarehouse(),
+                        hostTrans.getQaOrderNumber(),
+                        null,
+                        null
+                );
+                if (subKeyList != null && subKeyList.size() > 0) {
+                    for (Object[] element : subKeyList) {
+                        long subkey = element[0] == null ? 0L : ((BigDecimal) element[0]).longValue();
+                        maxSubKey = Math.max(maxSubKey, subkey);
+                    }
                 }
             }
         }
@@ -1458,7 +1471,9 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                     break;
                 }
                 GHostTransDisp gHostTransDisp = gHostTransDispDAO.getGHostTransDisp (materialTransactionRecord.getGHostTransPk(), agentInfo);
-                if(gHostTransDisp == null){
+                GBusinessUnit businessUnitObj = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
+                if(gHostTransDisp == null &&
+                        !isNull(businessUnitObj) && !isNull(businessUnitObj.getgBusinessUnitExt()) && "T".equals(businessUnitObj.getgBusinessUnitExt().getHostMatConsumption())){
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                             "TCM Material Allocation Record Failed: No G Host Trans Disp record is associated with G HOST TRANS record. G Host Trans Pk :"+ materialTransactionRecord.getGHostTransPk() +
                                     " Transaction Type Id :"+ materialTransactionRecord.getHostOrderNumber() + "  for Work Order " + materialTransactionRecord.getQaOrderNumber() + ", Component Part Number " + materialTransactionRecord.getPartNumber() + " Quantity:  "
@@ -1467,7 +1482,9 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                 }
                 processMaterialTransaction(materialTransactionRecord, gHostTransDisp, interfaceAgentLogDTO);
                 gHostTransDAO.saveOrUpdateGHostTrans(materialTransactionRecord, false);
-                gHostTransDispDAO.saveOrUpdateGHostTrans(gHostTransDisp, false);
+                if(gHostTransDisp != null) {
+                    gHostTransDispDAO.saveOrUpdateGHostTrans(gHostTransDisp, false);
+                }
             }
         } catch (Exception ex) {
             logExceptionForAgent(ex, "InterfaceTipQaToDeltekService.processAgentMaterialTransactions", interfaceAgentLogDTO);
@@ -1494,7 +1511,9 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                 validationMessage = "Material Transaction Record Validation failed: " + validationMessage;
                 materialTransactionRecord.setErrorMsg(validationMessage);
                 materialTransactionRecord.setTranstat("E");
-                gHostTransDisp.setTranstat("E");
+                if(gHostTransDisp != null) {
+                    gHostTransDisp.setTranstat("E");
+                }
                 throw new Exception(validationMessage);
             }
 
@@ -1507,11 +1526,15 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Deltek server throws Info/Warning message: " + soapResponse.getMessage(), logs);
                 case SUCCESS:
                     materialTransactionRecord.setTranstat("C");
-                    gHostTransDisp.setTranstat("C");
+                    if(gHostTransDisp != null) {
+                        gHostTransDisp.setTranstat("C");
+                    }
                     break;
                 case ERROR:
                     materialTransactionRecord.setTranstat("E");
-                    gHostTransDisp.setTranstat("E");
+                    if(gHostTransDisp != null) {
+                        gHostTransDisp.setTranstat("E");
+                    }
                     materialTransactionRecord.setErrorMsg(soapResponse.getMessage());
                     interfaceAgentNotificationService.handleAgentNotifications(materialTransactionRecord.getErrorMsg(), uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Deltek server throws Error message: " + soapResponse.getMessage(), logs);

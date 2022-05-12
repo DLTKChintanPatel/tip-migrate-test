@@ -9,6 +9,15 @@ import java.util.List;
 
 public class CaLinkedDocumentsRequestDTO extends CaLinkedDocuments {
     private List<String> ncLetters = new ArrayList<String>();
+    private String rStatus;
+
+    public String getrStatus() {
+        return rStatus;
+    }
+
+    public void setrStatus(String rStatus) {
+        this.rStatus = rStatus;
+    }
 
     public List<String> getNcLetters() {
         return ncLetters;

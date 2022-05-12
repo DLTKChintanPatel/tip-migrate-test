@@ -1,4 +1,4 @@
-// LINT_TAG 640E035EC5BE46D2FA5896168A88D36F0DA9DB09ACF33ADE3E92FBC14A8E74C7
+// LINT_TAG E79AAE0BB90ECC77B9EB62EC5B440F69CEB2A7310EDF49DFA2E109D2DC5A788B
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -20,8 +20,8 @@ public class TcmInventoryHist extends DomainBase {
     private String toolNum;
     private String inventoryStatus;
     private String poNumber;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date dateOfInventory;
     private String receivedBy;
     private String receiverNumber;

@@ -1,4 +1,4 @@
-// LINT_TAG FE1989AA232BCBC4467D302AFB6BEE3E49CDBD01A42ED87F10700092F59912FD
+// LINT_TAG 83AF839628468332BA008343E5CD6F42BCFC8CF06490C4E4C946D221981627D6
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -2762,14 +2762,14 @@ public class WorkOrderDAO extends BaseDAO {
         return response;
     }
     
-    public List<WorkOrderTravelerDetailReportDTO> getWorkOrderTravelerDetailRepor(String workOrder, String businessUnit,String serialNumber,String workCenter, long routeRev) {
+    public List<WorkOrderTravelerDetailReportDTO> getWorkOrderTravelerDetailRepor(String workOrder, String businessUnit,String serialNumber,String workCenter, long routeRev, List<String> buList) {
 
         StringBuilder sb = new StringBuilder(2048);
 
         sb.append("SELECT DISTINCT GWOPS.STEP_ORDER, GWOPS.STEP_ORDER_DESC, GWOPS.STEP_ORDER_SUB, GWOPS.OPERATION_CODE, GWOPS.OPERATION_STATUS, \n");
         sb.append("  GWOPS.WHO_MODIFIED_STEP, GP.OPERATION_DESC, GWOPS.CHANGE_EVENT_NUM, GWOPS.G_WORK_ORDER_OPER_STEPS_PK, G_WORK_ORDERS.ORDER_QTY \n");
         sb.append("FROM G_WORK_ORDER_OPERATION_STEPS GWOPS \n");
-        sb.append("INNER JOIN G_OPERATION GP ON GP.OPERATION_CODE = GWOPS.OPERATION_CODE AND GP.BUSINESS_UNIT = GWOPS.BUSINESS_UNIT \n");
+        sb.append("INNER JOIN G_OPERATION GP ON GP.OPERATION_CODE = GWOPS.OPERATION_CODE AND GP.BUSINESS_UNIT IN (:buList) \n");
         sb.append("LEFT JOIN G_OPERATION_EXT ON (GP.G_OPERATION_PK = G_OPERATION_EXT.G_OPERATION_PK) AND (GP.REVISION = G_OPERATION_EXT.REVISION) \n");
         sb.append("INNER JOIN G_WORK_ORDERS ON G_WORK_ORDERS.WORK_ORDER = GWOPS.WORK_ORDER AND G_WORK_ORDERS.BUSINESS_UNIT = GWOPS.BUSINESS_UNIT \n");
         sb.append("WHERE GWOPS.WORK_ORDER = :workOrder \n");
@@ -2793,6 +2793,7 @@ public class WorkOrderDAO extends BaseDAO {
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("workOrder", workOrder);
         query.setParameter("routeRev", routeRev);
+        query.setParameterList("buList", buList);
         if (!isNullorEmpty(workCenter)) {
            query.setParameter("workCenter", workCenter);
         }

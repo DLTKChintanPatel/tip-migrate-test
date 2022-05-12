@@ -1,4 +1,4 @@
-// LINT_TAG 819A125B6525AAB3372AFB41EE2F6CA2DAA91CEAD8FEC70EC0042CA1844E7378
+// LINT_TAG 5459D4409718CBF65FF0681DC0B45D22267D76F75CBDEB80148C36F947411482
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1105,7 +1105,7 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("LEFT JOIN NONCONFORM ON NONCONFORM.NCSN = RES.CHILD_NCSN AND NONCONFORM.BUSINESS_UNIT = RES.BUSINESS_UNIT \n");
         sql.append("WHERE RES.BUSINESS_UNIT = :busUnit \n");
         sql.append(String.format("AND RES.%s = :risn \n", snField));
-        sql.append("ORDER BY CRIT_CODE_ORDER ASC ");
+        sql.append("ORDER BY CRIT_CODE_ORDER, RI_NUM_RESULT.NUM_RESULT_SN ASC ");
 
         logger.debug("getRiCriteriaRecords: " + sql.toString());
 

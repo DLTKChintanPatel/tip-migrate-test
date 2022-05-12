@@ -1,4 +1,4 @@
-// LINT_TAG 27CC5751E05D268E5FE35701114F5EB805AC8621AD76679209BBBC84D13E0AAF
+// LINT_TAG CCCC4F98323D89D9B12684E04DC96EDB0185A3A6A4E805D1D8DD49AA7E4CE81
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -22,6 +22,7 @@ import com.tiptech.tipqadatamodel.domain.TcmInventoryHist;
 import com.tiptech.tipqadatamodel.domain.TcmPwadmin;
 import com.tiptech.tipqadatamodel.domain.TcmTransaction;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.domain.UserTimeZoneInfo;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BondingMaterialLabel;
 import com.tiptech.tipqadatamodel.dto.IMInventoryTransactionRecordDTO;
@@ -315,7 +316,7 @@ public class TemperatureControlledMaterialService {
         List<String> invalidInventoryItems = new ArrayList<>();
         for (IMInventoryTransactionRecordDTO record : records) {
 
-            TcmInventory inventoryRecord = tcmInventoryDAO.getTCMInventoryRecord(buList, record.getInventoryItemNumber(), "A");
+            TcmInventory inventoryRecord = tcmInventoryDAO.getTCMInventoryRecord(buList, record.getPartNumber(),record.getInventoryItemNumber(), "A");
 
             //Clearing Cooler Expiration Date and updating Remaining Cooler Minutes
             List<ImMaterialAllocation> materialAllocationRecords = tcmInventoryDAO.getMaterialAllocationByWorkOrder(record.getWorkOrder(), req.getBusinessUnit());
@@ -624,8 +625,13 @@ public class TemperatureControlledMaterialService {
                 TCMInventoryStatus invStatus = temperatureControlledMaterialDAO.getInventoryStatus(req.getInventoryStatus(), buList);
 //                TcmInventory inventoryRecord = new TcmInventory();
 //                BeanUtils.copyProperties(record, inventoryRecord);
-                TcmInventory inventoryRecord = tcmInventoryDAO.getTCMInventoryRecord(buList, record.getInventoryItemNumber(), "A");
-                if (inventoryRecord != null) {
+                TcmInventory inventoryRecord = tcmInventoryDAO.getTCMInventoryRecord(buList, record.getPartNumber(),record.getInventoryItemNumber(), "A");
+                // null check was added when api was added but caused issue with spit qty not saving
+                if (inventoryRecord != null || !req.isFromAPI()) {
+                    if(inventoryRecord == null) {
+                        inventoryRecord = new TcmInventory();
+                        BeanUtils.copyProperties(record, inventoryRecord);;
+                    }
                     inventoryRecord.setInventoryStatus(req.getInventoryStatus());
                     inventoryRecord.setRevisedBy(req.getLoginId());
                     inventoryRecord.setToolNum(req.getToolNum());
@@ -642,9 +648,15 @@ public class TemperatureControlledMaterialService {
                         inventoryRecord.setShelfLifeWipExpirationDate(newShelfLifeWipExpirationDate);
                     }
 
-                    TcmTransaction transactionOutRecord = temperatureControlledMaterialDAO.getTcmTransactionRecordByTransactionSn(inventoryRecord.getTransactionSn(), buList);
-
-                    if (transactionOutRecord == null) {
+                    TcmTransaction transactionOutRecord = new TcmTransaction();
+                    if(req.isFromAPI()) {
+                        transactionOutRecord = temperatureControlledMaterialDAO.getTcmTransactionRecordByTransactionSn(inventoryRecord.getTransactionSn(), buList);
+                        if(transactionOutRecord == null) {
+                            continue;
+                        }
+                    } else if(record.getTcmTransaction() != null) {
+                        BeanUtils.copyProperties(record.getTcmTransaction(), transactionOutRecord);
+                    } else {
                         continue;
                     }
                     transactionOutRecord.setRoomTemperatureExpirationDate(null);
@@ -759,6 +771,8 @@ public class TemperatureControlledMaterialService {
         }
 
         if (req.getSplitNumber() > 1) {
+            long alreadyUsedAlphabet = tcmInventoryDAO.getLatestAlphabetForInventorySplit(req.getInventory().getBusinessUnit()
+                                                                                        ,req.getInventory().getInventoryItemNumber());
             for (long i = 1; i < req.getSplitNumber(); i++) {
                 TcmInventory newInventoryRecord = new TcmInventory();
                 IMInventoryTransactionRecordDTO iMInventoryTransactionRecord = new IMInventoryTransactionRecordDTO();
@@ -766,7 +780,7 @@ public class TemperatureControlledMaterialService {
                 newInventoryRecord.setTcmInventoryPk(0L);
                 newInventoryRecord.setDateRevised(dateUtils.getCurrentUTCDate());
                 newInventoryRecord.setRevisedBy(userInfo.getLoginId());
-                newInventoryRecord.setContainer(newInventoryRecord.getContainer() + getContainerAppendAlphaFromNumber(i));
+                newInventoryRecord.setContainer(newInventoryRecord.getContainer() + getContainerAppendAlphaFromNumber(i + alreadyUsedAlphabet));
                 newInventoryRecord.setInventoryItemNumber(newInventoryRecord.getLotCode() + "/" + newInventoryRecord.getContainer());
 
                 TcmTransaction newTransactionOut = new TcmTransaction();
@@ -875,10 +889,17 @@ public class TemperatureControlledMaterialService {
         }
         label.setPartNumber(isNullorEmpty(bondingMaterialInfo.getPartNumber()) ? "-" : bondingMaterialInfo.getPartNumber());
         label.setInventoryItemNumber(isNullorEmpty(bondingMaterialInfo.getInventoryItemNumber()) ? "-" : bondingMaterialInfo.getInventoryItemNumber());
-        DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
+        DateFormat df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
         String dateOfInventory = "-";
         if (!isNull(bondingMaterialInfo.getDateOfInventory())) {
-            dateOfInventory = df.format(bondingMaterialInfo.getDateOfInventory());
+            Date inventoryDateObject = bondingMaterialInfo.getDateOfInventory();
+            if (!isNull(userInfo)) {
+                UserTimeZoneInfo timeZoneInfo = userInfo.getTimeZoneInfo();
+                if (timeZoneInfo != null && timeZoneInfo.getTimeZone() != null) {
+                    inventoryDateObject = dateUtils.convertTimeZone(inventoryDateObject, "UTC", timeZoneInfo.getTimeZone());
+                }
+            }
+            dateOfInventory = df.format(inventoryDateObject);
         }
         label.setDateOfInventory(dateOfInventory);
         df = new SimpleDateFormat("MM/dd/yyyy HH:mm");

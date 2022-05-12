@@ -1,4 +1,4 @@
-// LINT_TAG 386ABA9187AB813375A6AA6A310E687A8A37713EADACB03AD4B93E53E57179D9
+// LINT_TAG CED31CE8BF4FCE32B1E40973D79E327C98AC8C886E3CF67DE7684B4ACE9DDE2E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GCharMngmntBubbles;
@@ -23,6 +23,14 @@ public class GCharMngmntBubbleDAO extends BaseDAO{
         queryConditionList.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "gCharManagementPk", gCharManagementPk));
         queryConditionList.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "businessUnit", businessUnit));
         queryConditionList.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "rStatus", "A"));
+        List<GCharMngmntBubbles> bubbleList = queryList(GCharMngmntBubbles.class, queryConditionList, session);
+        return bubbleList;
+    }
+    public List<GCharMngmntBubbles> getCharManagementBubblesList(List<Long> gCharManagementPkList, String businessUnit) throws Exception {
+        Session session = sessionFactory.getCurrentSession();
+        List<BaseDAO.QueryCondition> queryConditionList = new ArrayList<>();
+        queryConditionList.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.IN, "gCharManagementPk", gCharManagementPkList));
+        queryConditionList.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "businessUnit", businessUnit));
         List<GCharMngmntBubbles> bubbleList = queryList(GCharMngmntBubbles.class, queryConditionList, session);
         return bubbleList;
     }

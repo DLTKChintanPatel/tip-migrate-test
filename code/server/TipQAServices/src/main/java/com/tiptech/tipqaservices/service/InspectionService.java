@@ -1,4 +1,4 @@
-// LINT_TAG 4614EA98CA78F45D510D6ECFAF53327756E540706E245313CEEBC0D2A5C486E9
+// LINT_TAG 357BB0F5B737AD4A20A8901A43C2C87E5E9CA7DFD7519085716413E58436A97D
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -256,6 +256,7 @@ import org.apache.maven.shared.utils.StringUtils;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.springframework.beans.BeansException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -1018,6 +1019,12 @@ public class InspectionService {
             }
 
         }
+        IpType ipType = inspectionDAO.getIpType( req.getIpRec().getTypeCode(), req.getIpRec().getTypeRev(), req.getIpRec().getBusinessUnit() );
+        IpSetup ipSetup = inspectionDAO.getIpSetup( req.getIpRec().getBusinessUnit() );
+        if (!checkValidOperationCode(req.getIpRec(),ipType,ipSetup)) {
+            response.setMessage( "WARNING_ENTER_VALID_OPERATION_CODE" );
+            return response;
+        }
 
         if(!isNullorEmpty(req.getIpRec().getWorkOrder()) && !isNull(req.getSerialList()) && req.getSerialList().size() > 0){
             ipDuplicateDTO duplicateReinspection = duplicateReinspection( req );
@@ -1077,8 +1084,6 @@ public class InspectionService {
             reqRec.setLotQty(gWorkOrders.getOrderQty());
         }
 
-        IpType ipType = inspectionDAO.getIpType( reqRec.getTypeCode(), reqRec.getTypeRev(), reqRec.getBusinessUnit() );
-
         IpRecord recordForValidation = new IpRecord();
         copyProperties(reqRec, recordForValidation, new String[] {"attachmentGrp", "ipRecordPk", "ipsn", "revision"});
         String message =  message = validateIpRecord(recordForValidation, ipType, true, req.getUserAcceptedWarnings());
@@ -1102,7 +1107,6 @@ public class InspectionService {
         }
 
         // Do Defaults for IpRecord
-        IpSetup ipSetup = inspectionDAO.getIpSetup( reqRec.getBusinessUnit() );
 
         if ( reqRec.getAttachmentGrp() == null ) {
             reqRec.setAttachmentGrp( Long.valueOf( 0 ) );
@@ -3282,7 +3286,7 @@ public class InspectionService {
     }
 
 
-    public SaveInspectionRowRequestDTO saveInspectionRow ( SaveInspectionRowRequestDTO req, boolean isFromInterface ) throws IllegalAccessException, InvocationTargetException, Exception {
+    public SaveInspectionRowRequestDTO saveInspectionRow ( SaveInspectionRowRequestDTO req, boolean isFromInterface ) throws IllegalAccessException, InvocationTargetException, Exception, BeansException {
         if ( isNull(req ) ) {
             throw new IllegalArgumentException( DebugUtility.objToString(req, SaveInspectionRowRequestDTO.class ) );
         }
@@ -4362,7 +4366,7 @@ public class InspectionService {
                     snProcRequestDTO.setNcsn(ipTransact.getChildNcsn());
                     snProcRequestDTO.setNcLetter(ncLetter.getNcLetter());
                     snProcRequestDTO.setDefectCode(ncLetter.getDefectCode());
-                    snProcRequestDTO.setDefectQty(ipTransact.getQuantity());
+                    snProcRequestDTO.setDefectQty(ncLetter.getDefectQty());
                     response = snProcService.executeSnProc(snProcRequestDTO,false, isFromInterface);
                 }
             }
@@ -8139,5 +8143,15 @@ public class InspectionService {
         response = ipProcessToCommonCriteriaResp.getCriteriaList().isEmpty() ? true : false;
 
         return response;
+    }
+    public boolean checkValidOperationCode(IPInspectRecord req, IpType ipType, IpSetup ipSetup) {
+        if ("F".equals(req.getIptype())
+                && "T".equals(ipType.getFirstReceipt())
+                && (isNullorEmpty(req.getOperationCode()) || req.getOperationCode().equals(ipSetup.getDfltKeyValue()))
+                && "O".equals(ipType.getFirstArticleKeyRel())) {
+            return false;
+        } else {
+            return true;
+        }
     }
 }

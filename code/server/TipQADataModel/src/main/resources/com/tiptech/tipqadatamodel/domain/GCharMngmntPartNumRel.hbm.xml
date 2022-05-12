@@ -27,6 +27,9 @@
         <property name="gCharManagementPk" type="long">
             <column name="G_CHAR_MANAGEMENT_PK" precision="10" scale="0" not-null="true"/>
         </property>
+        <property name="rStatus" type="string">
+            <column length="1" name="R_STATUS" not-null="true" default="'A'"/>
+        </property>
     </class>
 
     <database-object>

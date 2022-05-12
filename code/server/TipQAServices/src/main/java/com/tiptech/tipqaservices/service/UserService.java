@@ -1,4 +1,4 @@
-// LINT_TAG 56B23CCACC5B9E1411DE17C9D6A6E1737517DCA86C87C16FB5F1693F19CC429F
+// LINT_TAG 95EA07C321A66FE50F1B2D79FE425A4738EE330273490FAB4518B9BAE71E6824
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -26,9 +26,12 @@ import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GUserSettings;
 import com.tiptech.tipqadatamodel.dto.AcIdsPwAndSaltDTO;
 import com.tiptech.tipqadatamodel.dto.AcSecurityGroupDTO;
+import com.tiptech.tipqadatamodel.dto.BusinessUnitDTO;
 import com.tiptech.tipqadatamodel.dto.GridConfigAccessDTO;
 import com.tiptech.tipqadatamodel.dto.MasterBUDTO;
 import com.tiptech.tipqadatamodel.dto.MenuAccessDataDTO;
+import com.tiptech.tipqadatamodel.dto.MenuItemAccessMapRequestDTO;
+import com.tiptech.tipqadatamodel.dto.MenuItemAccessMapResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
 import com.tiptech.tipqadatamodel.dto.SQMDashboardPrefsDTO;
 import com.tiptech.tipqadatamodel.dto.SQMDashboardQueryDTO;
@@ -38,11 +41,11 @@ import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.APPLICATION_ID;
+import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqadatamodel.util.UserPref;
-import com.tiptech.tipqadatamodel.dto.BusinessUnitDTO;
 import com.tiptech.tipqaservices.dto.ChangeBURequestDTO;
 import com.tiptech.tipqaservices.dto.ChangeBUResponseDTO;
 import com.tiptech.tipqaservices.dto.GtMenuItemAccessRequestDTO;
@@ -1269,4 +1272,20 @@ public class UserService {
         return response;
     }
 
+    public MenuItemAccessMapResponseDTO getMenuItemAccessMap(MenuItemAccessMapRequestDTO request) {
+        MenuItemAccessMapResponseDTO response = new MenuItemAccessMapResponseDTO();
+        List<AcSecurityGroupDTO> securityGroupList = securityDAO.getSecurityGroups(request.getLoginId(), request.getBusinessUnit());
+        if (ListUtils.isListNullOrEmpty(securityGroupList)) {
+            return response;
+        }
+        MenuAccessDataDTO menuData = securityDAO.getMenuAccess(
+                securityGroupList.stream().map(secGrp -> secGrp.getSecurityGroup()).collect(Collectors.toList()),
+                request.getBusinessUnit(),
+                null,
+                null
+        );
+        Map menuAccessMap = getConsolidatedBestMenuItemAccessMap(menuData);
+        response.setMenuAccessMap(menuAccessMap);
+        return response;
+    }
 }

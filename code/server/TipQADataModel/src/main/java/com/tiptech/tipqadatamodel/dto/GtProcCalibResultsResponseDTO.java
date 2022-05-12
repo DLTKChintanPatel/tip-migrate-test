@@ -1,4 +1,4 @@
-// LINT_TAG BE37D15299F2AF40939A394A4E26731E0B0ADEF1878660F8E4F960F48061FA60
+// LINT_TAG 308E12C8B6256F3EC132E52925B3ADB12655AC1070FE92E2387EF037F2AEE05B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
+import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
 
@@ -42,7 +43,7 @@ public class GtProcCalibResultsResponseDTO extends BaseDTO{
     private String calComplete;
     private String pmComplete;
     private String cirtificateNumber;
-    private Long calibrationCost;
+    private BigDecimal calibrationCost;
     private String calibWithAdj;
     private String ncNumber;
     private String ncStatus;
@@ -92,7 +93,7 @@ public class GtProcCalibResultsResponseDTO extends BaseDTO{
         this.calComplete = (String) element[12];
         this.pmComplete = (String) element[13];
         this.cirtificateNumber = (String) element[14];
-        this.calibrationCost =  element[15] != null ? ((Number)element[15]).longValue() : null;
+        this.calibrationCost =  element[15] != null ? (BigDecimal) element[15] : BigDecimal.ZERO;
         this.calibWithAdj = (String) element[16];
         this.ncsn = element[17] != null ? ((Number)element[17]).longValue() : 0;
 //        this.ncStatus = (String) element[18];
@@ -194,11 +195,11 @@ public class GtProcCalibResultsResponseDTO extends BaseDTO{
         this.cirtificateNumber = cirtificateNumber;
     }
 
-    public Long getCalibrationCost() {
+    public BigDecimal getCalibrationCost() {
         return calibrationCost;
     }
 
-    public void setCalibrationCost(Long calibrationCost) {
+    public void setCalibrationCost(BigDecimal calibrationCost) {
         this.calibrationCost = calibrationCost;
     }
 

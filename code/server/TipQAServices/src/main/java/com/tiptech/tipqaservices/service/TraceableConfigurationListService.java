@@ -1,4 +1,4 @@
-// LINT_TAG B290810B2508064F8A8B78599F9874C5ADB90CF7A07442EF597793F8421E0A44
+// LINT_TAG 779DDA6F310B9247B4E34331427BB62BB96BD244038D35D98A17A61DC07884B6
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -4307,7 +4307,8 @@ public class TraceableConfigurationListService {
 
     public LowerLevelListResponseDTO getAllLowerLevelListByPN(GetTcBomRecordsRequestDTO req) {
         LowerLevelListResponseDTO response = new LowerLevelListResponseDTO();
-        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        //Need to Child BU on MBU Item Update
+        List<String> buList = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
         List<Object[]> objList = itemDAO.getAllLowerLevelListByPN(buList, req.getPartNumber());
         List<SnLowerLevelByPnDTO> lowerLevelList = new ArrayList<>();
         for (Object[] obj : objList) {
@@ -4340,7 +4341,7 @@ public class TraceableConfigurationListService {
             snObj.setUlPartRev((String) obj[i++]);
             snObj.setUlWorkOrder((String) obj[i++]);
             snObj.setTraceByInventoryItemNumber((String) obj[i++]);
-
+            snObj.setBusinessUnit((String) obj[i++]);
             lowerLevelList.add(snObj);
         }
         response.setSnLowerLevelList(lowerLevelList);
@@ -4799,7 +4800,7 @@ public class TraceableConfigurationListService {
         List<String> businessUnitList = businessUnitDAO.getBusinessUnitList(request.getBusinessUnit());
         GItemMasterExt itemMasterExt = itemDAO.getItemMasterExt(request.getPartNumber(), businessUnitList);
         List<DuplicateInventoryForSingleUseItemNumberResultDTO> duplicateInventoryForMatAllocList = new ArrayList<>();
-        if("T".equals(itemMasterExt.getTreatInventoryAsSingleItem())) {
+        if(!isNull(itemMasterExt) && "T".equals(itemMasterExt.getTreatInventoryAsSingleItem())) {
             duplicateInventoryForMatAllocList = traceableConfigurationListDAO.getDuplicateInventoryForLowerTCWarning(businessUnitList,
                                                     request.getInventoryItemNumber(), request.getPartNumber());
         }

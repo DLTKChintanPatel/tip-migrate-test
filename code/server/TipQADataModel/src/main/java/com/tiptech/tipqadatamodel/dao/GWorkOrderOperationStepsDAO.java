@@ -1,4 +1,4 @@
-// LINT_TAG 2D9F9D3DD5A5A29F689AC24BB70C2F80485F7DE8B9406BFB27D6046F11AD3E66
+// LINT_TAG 54C5F03678C2F04BDE2677063CF7E0EFDC3880C5B8D3CCA6CAA3E3090414AC58
 
 package com.tiptech.tipqadatamodel.dao;
 
@@ -43,7 +43,7 @@ public class GWorkOrderOperationStepsDAO extends BaseDAO{
     }
     
     public List<FindFormGWorkOrderOperationStepsDTO> getWorkOrderOperationStepsList(String workOrder, String operationCode, 
-            String operationDesc, List<String> businessUnitList, String appliesToIp, String appliesToSn, Long changeEventNum){
+            String operationDesc, List<String> businessUnitList, String appliesToIp, String appliesToSn, Long changeEventNum, boolean isFromWorkOrderHoldStep){
         StringBuilder sql = new StringBuilder(3000);
         sql.append(" SELECT G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER, ");
         sql.append(" G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB, ");
@@ -59,7 +59,7 @@ public class GWorkOrderOperationStepsDAO extends BaseDAO{
         sql.append(" ON G_WORK_ORDERS.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER AND G_WORK_ORDERS.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT ");
         sql.append(" LEFT JOIN G_OPERATION ");
         sql.append(" ON G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE = G_OPERATION.OPERATION_CODE ");
-        sql.append(" AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = G_OPERATION.BUSINESS_UNIT ");
+        sql.append(" AND G_OPERATION.BUSINESS_UNIT IN (:businessUnitList) ");
         sql.append(" LEFT JOIN G_OPERATION_EXT ON (G_OPERATION.G_OPERATION_PK = G_OPERATION_EXT.G_OPERATION_PK) AND (G_WORK_ORDER_OPERATION_STEPS.OPCODE_REVISION = G_OPERATION_EXT.REVISION)\n");
         sql.append(" WHERE G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT IN (:businessUnitList)");
         sql.append(" AND G_WORK_ORDER_OPERATION_STEPS.STEP_SN IN ( ")
@@ -89,15 +89,17 @@ public class GWorkOrderOperationStepsDAO extends BaseDAO{
         if(!isNullorEmpty(workOrder)){
             sql.append(" AND G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = (:workOrder) ");
         }
-        sql.append(" AND ( ");
-        sql.append(" (G_OPERATION.PLAN_NUMBER = G_WORK_ORDERS.PLAN_NUMBER AND G_OPERATION.PLAN_REVISION = G_WORK_ORDERS.PLAN_REVISION )");
-        sql.append("  OR (G_WORK_ORDERS.PLAN_NUMBER != 0 AND G_OPERATION_EXT.COMMON_OPERATION = 'T' AND (");
-        sql.append("  SELECT COUNT(*) FROM G_OPERATION OP2 ");
-        sql.append("    WHERE OP2.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE ");
-        sql.append("      AND OP2.PLAN_NUMBER = G_WORK_ORDERS.PLAN_NUMBER ");
-        sql.append("      AND OP2.PLAN_REVISION = G_WORK_ORDERS.PLAN_REVISION ");
-        sql.append("      AND OP2.BUSINESS_UNIT in (:businessUnitList) ) = 0 ) ");
-        sql.append(" ) ");
+        if(!isFromWorkOrderHoldStep) {
+            sql.append(" AND ( ");
+            sql.append(" (G_OPERATION.PLAN_NUMBER = G_WORK_ORDERS.PLAN_NUMBER AND G_OPERATION.PLAN_REVISION = G_WORK_ORDERS.PLAN_REVISION )");
+            sql.append("  OR (G_WORK_ORDERS.PLAN_NUMBER != 0 AND G_OPERATION_EXT.COMMON_OPERATION = 'T' AND (");
+            sql.append("  SELECT COUNT(*) FROM G_OPERATION OP2 ");
+            sql.append("    WHERE OP2.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE ");
+            sql.append("      AND OP2.PLAN_NUMBER = G_WORK_ORDERS.PLAN_NUMBER ");
+            sql.append("      AND OP2.PLAN_REVISION = G_WORK_ORDERS.PLAN_REVISION ");
+            sql.append("      AND OP2.BUSINESS_UNIT in (:businessUnitList) ) = 0 ) ");
+            sql.append(" ) ");
+        }
         sql.append(" GROUP BY G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER, G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB,");
         sql.append(" G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE, G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT, G_OPERATION.OPERATION_DESC, G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER, G_WORK_ORDER_OPERATION_STEPS.OPERATION_STATUS, G_WORK_ORDER_OPERATION_STEPS.G_OPERATION_HIST_PK");
         sql.append(" ORDER BY G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER, G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB");

@@ -1,4 +1,4 @@
-// LINT_TAG 83DD8B7AB3A37956CC6456639A9CB624B96FD5523BECD6C720092929C8FE0B7B
+// LINT_TAG B0C0468ADF4AFFBF32FDD41791D2D118E0AD025E379BFC312E606B311080EB7
 package com.tiptech.tipqadatamodel.dao;
 
 
@@ -852,6 +852,15 @@ public class TrainingManagementDAO extends BaseDAO {
         return session.createQuery(criteria).uniqueResult();
     }
 
+    public List<TmJobCodeToSkills> getTmJobCodeToSkillList(String jobCode, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(TmJobCodeToSkills.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("jobCode", jobCode));
+        List<TmJobCodeToSkills>  tmJobCodeToSkills = cr.list();
+        return tmJobCodeToSkills;
+    }
+
     public List<TmJobCodeToSkillLevelRelationDetailsDTO> getTmJobCodeToSkillRelationList(String jobCode, List<String> businessUnits) {
         StringBuilder sql = new StringBuilder(1024);
         sql.append("SELECT TM_JOB_CODE_TO_SKILLS.JOB_CODE,");
@@ -1376,7 +1385,7 @@ public class TrainingManagementDAO extends BaseDAO {
                 "TM_PERSONNEL_BUM_JOB.JOB_CODE,"+
             "TM_PERSONNEL_BUM_JOB.BUSINESS_UNIT,\n" +
             "TM_JOB_CODE.JOB_CODE_DESC,\n" +
-            "TM_JOB_CODE.R_STATUS,\n" +
+            "TM_PERSONNEL_BUM_JOB.R_STATUS,\n" +
             "TM_JOB_CODE.TM_JOB_CODE_PK\n" );
         sb.append("  FROM TM_PERSONNEL_BUM_JOB TM_PERSONNEL_BUM_JOB\n" +
             " LEFT JOIN TM_JOB_CODE  TM_JOB_CODE\n"); // since invalid values can be inserted based on validation setup
@@ -1565,6 +1574,14 @@ public class TrainingManagementDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "personnelId", personnelId));
         return queryList(TmPersonnel.class, conditions);
+    }
+
+    public TmPersonnel getActiveTmPersonnelByPersonnelId(String personnelId, String loginId) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "personnelId", personnelId));
+        conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        return querySingle(TmPersonnel.class, conditions);
     }
 
     public GSkillsToEmp getGSkillsToEmpByPk(long gSkillsToEmpPk) {
@@ -1857,5 +1874,33 @@ public class TrainingManagementDAO extends BaseDAO {
         }
         sql.append(" ORDER BY LASTNAME, FIRSTNAME, LOGINID, PERSONNEL_ID ASC \n");
         return sql.toString();
+    }
+
+    public List<String> getTmAssociatedJobCodeToSkills(String jobCode, List<String> associatedJobCodes, String businessUnit) {
+        List<String> response = new ArrayList<>();
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append(" SELECT SKILL_LEVEL from TM_JOB_CODE_TO_SKILLS");
+        sql.append("    WHERE BUSINESS_UNIT = :businessUnit AND JOB_CODE = :jobCode ");
+        if (associatedJobCodes.size() > 0) {
+            sql.append("    AND SKILL_LEVEL NOT IN (SELECT SKILL_LEVEL from TM_JOB_CODE_TO_SKILLS ");
+            sql.append("        WHERE BUSINESS_UNIT = :businessUnit and JOB_CODE in (:associatedJobCodes)) ");
+        }
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("jobCode", jobCode);
+        if (associatedJobCodes.size() > 0) {
+            query.setParameter("associatedJobCodes", associatedJobCodes);
+        }
+        List<Object[]> queryList = query.list();
+        if (queryList != null && queryList.size() > 0) {
+            for (Object element : queryList) {
+                if (element != null) {
+                    response.add((String) element);
+                }
+            }
+        }
+        return response;
     }
 }
