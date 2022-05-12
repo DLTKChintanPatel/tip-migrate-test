@@ -1,9 +1,15 @@
 // LINT_TAG FCD26C4277EA46429F9F9905DCDBE8FE149DE3BF11695ECB677AD5CD2F4DA240
 'use strict';
+import { Injectable } from '@angular/core';
+import DataService from '../../../../common/dataservice/dataService';
 
-class CountryCodeListService {
-    dataService: any;
-    constructor(dataService) {
+@Injectable({
+  providedIn: 'root',
+})
+
+export class CountryCodeListService {
+    dataService: DataService;
+    constructor(dataService: DataService) {
         this.dataService = dataService;
     }
 
@@ -33,11 +39,5 @@ class CountryCodeListService {
         ]
         return columns;
     }
-
-    static factory(dataService) {
-        return new CountryCodeListService(dataService);
-    }
 }
 
-CountryCodeListService.factory.$inject = ['dataService'];
-export default CountryCodeListService;
