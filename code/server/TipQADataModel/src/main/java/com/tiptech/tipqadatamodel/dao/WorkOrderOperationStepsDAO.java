@@ -1,4 +1,4 @@
-// LINT_TAG A532AD438C13EEEE06A88CDCEC0B146806EA970FA465E54428A5A1BCCA467A9E
+// LINT_TAG 386FBA1754B87493DD2927462990E5473FC20D65FDB5659E6B00A9AD66EF9008
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -71,7 +71,7 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
                     "                         G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT)\n" +
                     "         INNER JOIN (  SELECT MAX (STEP_SN) STEP_SN, BUSINESS_UNIT\n" +
                     "                         FROM G_WORK_ORDER_OPERATION_STEPS GWOS \n" +
-                    "                           WHERE GWOS.OPERATION_CODE = 'ASSEMBLY' \n" +
+                    "                           WHERE GWOS.OPERATION_CODE = :operationCode \n" +
                     "                           GROUP BY GROUP_ID, BUSINESS_UNIT) MAX_OP ON \n" +
                     "                    (MAX_OP.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT) \n" +
                     "                        AND MAX_OP.STEP_SN = G_WORK_ORDER_OPERATION_STEPS.STEP_SN \n" +

@@ -1,4 +1,4 @@
-// LINT_TAG 8D707987CE50151000CB9E5A90202289E123C13FFE2BBD047D48E8967EC4C3A3
+// LINT_TAG 4204C3288D3A04DCBCAB7D4153DB6B2D9E19338007C517CF930D2873847F6021
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6041,7 +6041,7 @@ public class NonconformanceDAO extends BaseDAO {
 
     public List<NcWorkflowHoldSerialsDTO> getNcWorkFlowHoldSerials(String operationCode, Long stepOrder, Long stepOrderSub,
                                                                    List<String> serialList, List<String> ncStatusList,
-                                                                   List<String> businessUnitList, String moduleType) {
+                                                                   List<String> businessUnitList, String moduleType, String partNumber) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT \n");
         sql.append("	nsm.SN, \n");
@@ -6059,9 +6059,9 @@ public class NonconformanceDAO extends BaseDAO {
         sql.append("FROM \n");
         sql.append("	NONCONFORM non \n");
         sql.append("LEFT JOIN NC_SERIAL_MASTER nsm ON \n");
-        sql.append("	nsm.NCSN = non.NCSN \n");
+        sql.append("	nsm.NCSN = non.NCSN AND nsm.BUSINESS_UNIT = non.BUSINESS_UNIT \n");
         sql.append("LEFT JOIN NC_TYPE_HIST nct ON \n");
-        sql.append("	nct.TYPE_CODE = non.NC_TYPE AND nct.TYPE_REV = non.NC_TYPE_REV \n");
+        sql.append("	nct.TYPE_CODE = non.NC_TYPE AND nct.TYPE_REV = non.NC_TYPE_REV AND nct.BUSINESS_UNIT = non.BUSINESS_UNIT \n");
         sql.append("WHERE \n");
         if (!isNull(serialList) && serialList.size() > 0) {
             sql.append("	nsm.SN IN :serialList \n");
@@ -6070,18 +6070,17 @@ public class NonconformanceDAO extends BaseDAO {
         }
         sql.append("	AND nct.ENABLE_NC_HOLD = 'T' \n");
         sql.append("	AND (nct.ACTIVATE_NCA = 'F' OR non.NC_STATUS <> 'WCA') \n");
-
-        if ("SFE".equals(moduleType)) {
-            sql.append("    AND ( \n");
-            sql.append("	      (non.OPERATION_CODE = :operationCode \n");
-            sql.append("	      AND non.STEP_ORDER = :stepOrder \n");
-            sql.append("	      AND non.STEP_ORDER_SUB = :stepOrderSub) \n");
-            sql.append("         OR \n");
-            sql.append("	      (non.HOLD_OPERATION_CODE = :operationCode \n");
-            sql.append("	      AND non.HOLD_STEP_ORDER <= :stepOrder \n");
-            sql.append("	      AND non.HOLD_STEP_ORDER_SUB <= :stepOrderSub) \n");
-            sql.append("        ) \n");
+        if(!StringHelper.isNullorEmpty(partNumber)) {
+            sql.append("	AND non.NC_PN = :partNumber \n");
         }
+
+        sql.append("    AND ( \n");
+        sql.append("	      (non.STEP_ORDER = :stepOrder \n");
+        sql.append("	      AND non.STEP_ORDER_SUB <= :stepOrderSub) \n");
+        sql.append("         OR \n");
+        sql.append("	      (non.HOLD_STEP_ORDER < :stepOrder) \n");
+        sql.append("        ) \n");
+
         if (!isNull(ncStatusList) && ncStatusList.size() > 0) {
             sql.append("	AND non.NC_STATUS NOT IN :ncStatusList \n");
         } else {
@@ -6095,11 +6094,8 @@ public class NonconformanceDAO extends BaseDAO {
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
-        if ("SFE".equals(moduleType)) {
-            query.setParameter("operationCode", operationCode);
-            query.setParameter("stepOrder", stepOrder);
-            query.setParameter("stepOrderSub", stepOrderSub);
-        }
+        query.setParameter("stepOrder", stepOrder);
+        query.setParameter("stepOrderSub", stepOrderSub);
         if (!isNull(serialList) && serialList.size() > 0) {
             query.setParameterList("serialList", serialList);
         }
@@ -6108,6 +6104,9 @@ public class NonconformanceDAO extends BaseDAO {
         }
         if (!isNull(businessUnitList) && businessUnitList.size() > 0) {
             query.setParameterList("businessUnitList", businessUnitList);
+        }
+        if(!StringHelper.isNullorEmpty(partNumber)) {
+            query.setParameter("partNumber", partNumber);
         }
 
         List<Object[]> queryResult = query.list();
