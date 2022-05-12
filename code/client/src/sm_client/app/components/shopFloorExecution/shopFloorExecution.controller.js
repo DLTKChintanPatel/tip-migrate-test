@@ -1,4 +1,4 @@
-// LINT_TAG 812D48A6ED943B34020D1C1FC465808559AB9B1913C82F8D59FE6E619FBE5C48
+// LINT_TAG 97E4CF6D4723BE8C59728A1B46A9D1FE44E867CD67AA504C2266FF669D747612
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -228,6 +228,10 @@ class ShopFloorExecutionController extends ComponentController {
 
         $scope.$on('$viewContentLoaded', function() {
             importingSplitterPosition("ShopFloorSplitter");
+        });
+
+        $scope.$on('UPDATE_OP_NOTES', function() {
+            self.getOperationNotesData();
         });
 
         $scope.$on('LAUNCH_GROUP_MANAGEMENT', function() {
@@ -1779,7 +1783,9 @@ class ShopFloorExecutionController extends ComponentController {
         self.domain.currentOperationInfo.hasBeenOverridden = false;
         self.domain.currentOperationInfo.operation = {};
         self.domain.currentOperationInfo.woOperationStepRecord = selectedRow;
-        self.addRedBorderToShopDataButton();
+        if (!self.domain.fromSfeInstruction) {
+            self.getOperationNotesData();
+        }
         self.domain.eligibleForPerformingReverse = false;
         self.domain.setSfeInstructionData(null);
         self.domain.opChngEventBroadcastedFromOpSelChange = false;
