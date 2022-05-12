@@ -1,4 +1,4 @@
-// LINT_TAG 4FC2649887F6283AE5652DA715E7C8705E928033F26DA71AA6733711179E9842
+// LINT_TAG 4CE25DAB9AD48E971444DD4E85F4A0605E5A06AC65B0DA5470E06F9479FB9556
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -427,10 +427,13 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append( "FROM DM_DOCUMENT_HIST d \n");
         sql.append( "inner join dm_document dd on dd.business_unit = d.business_unit and dd.dmsn = d.dmsn \n");
         sql.append( "left join DM_CHILD_DOCS dcd on dcd.business_unit = d.business_unit and dcd.child_dmsn = d.dmsn and dcd.owned_by_parent = 'T'\n");
-        if(req.isAuthenticated()) {
-            sql.append("inner join dm_type t on t.dm_type_code = d.dm_type_code and (t.business_unit = d.business_unit OR t.BUSINESS_UNIT IN ( :businessUnitList )) \n");
+        sql.append("inner join (select * from dm_type_hist ddh where revision = \n" +
+                "\t (select max(revision) from dm_type_hist where dm_type_code = ddh.dm_type_code))t on \n" +
+                "\t t.dm_type_code = d.dm_type_code and ");
+        if (req.isAuthenticated()) {
+            sql.append("(t.business_unit = d.business_unit OR t.BUSINESS_UNIT IN ( :businessUnitList ))\n");
         } else {
-            sql.append("inner join dm_type t on t.dm_type_code = d.dm_type_code and (t.business_unit = d.business_unit ) \n");
+            sql.append("(t.business_unit = d.business_unit )\n");
         }
         if ( StringUtils.isNotEmpty(req.getKeyword())) {
             sql.append( "inner join dm_document_to_keyword k on k.dmsn = d.dmsn and k.business_unit = d.business_unit \n");
