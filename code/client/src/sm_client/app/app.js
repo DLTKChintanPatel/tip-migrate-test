@@ -1,6 +1,5 @@
 // LINT_TAG F0BD56F6428A7C911FCC4BB3A43C36D54146FEDCBEA50B91D0A9492F143464C8
 import angular from 'angular';
-import 'angular-ui-router';
 import 'angular-ui-bootstrap'
 import 'ngStorage';
 import $log from 'hlog';
@@ -37,7 +36,7 @@ function ConfigureHttpProvider ( $httpProvider ) {
 }
 
 let appModule = angular.module( 'app', [
-    uiRouter, 'ngStorage', 'ui.bootstrap', 'grid', 'operationfindform', 'motdpopup',
+    uiRouter, 'ngStorage', 'ui.bootstrap', 'ui.router.state.events', 'grid', 'operationfindform', 'motdpopup',
     assetTypeStockRoomSelect.name,
     tipSplitter.name,
     Common.name,
