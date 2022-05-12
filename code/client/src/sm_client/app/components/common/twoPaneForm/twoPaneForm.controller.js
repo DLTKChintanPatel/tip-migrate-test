@@ -1,4 +1,4 @@
-// LINT_TAG DFD13932C80E2E7D9F9274450A4BAE70AED7CC5FBC5CEDAAE8CB9F5CDBB051D6
+// LINT_TAG 744D3B4B31F828B8059AEFD81574429B2031C79683114AB85BC5CA4D9084CE17
 'use strict';
 import $log from 'hlog';
 
@@ -18,6 +18,12 @@ class TwoPaneFormController {
         this.vari = this.dataService.returnLanguage();
         lrmc = this;
         $log.info("twopane constructor: lrmc = " + lrmc);
+
+        if (!this.vari) {
+            $scope.$on('LANGUAGE_READY', () => {
+                this.vari = this.dataService.returnLanguage();
+            });
+        }
     }
 
     moveItems ( arrayFrom, arrayTo, selectedOpts ) {

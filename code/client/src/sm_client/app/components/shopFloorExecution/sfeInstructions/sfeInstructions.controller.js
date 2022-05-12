@@ -1,4 +1,4 @@
-// LINT_TAG B34AEBC53C189966B88E56B2B0EC3596758C58C8C9855B29E11B93D95C348F40
+// LINT_TAG C9059D0BE5FED3693FFFC214D0AF1FAD3CB32F0AC86182E8503CB55D41A7A18
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -110,6 +110,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
 
     activate () {
         this.refreshPromise.then(() => {
+            this.scope.$emit("UPDATE_OP_NOTES");
             this.getSpecificInstructions();
         });
         if (this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord && this.domain.currentOperationInfo.woOperationStepRecord.orderQty) {
