@@ -1,4 +1,4 @@
-// LINT_TAG 8CC4FF56F45A0484A0B520838C95299BCBBC01A486F932E394F60B85DC4CE93A
+// LINT_TAG FE35F9D42A798B160A8DE7CB35F52C4FF0782A237BD22821C744508351334E97
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2167,10 +2167,6 @@ public class ReceivingInspectionCodeMaintenanceService {
 
             if (responses != null && responses.size() > 0) {
                 for (AttachmentResponseDTO response : responses) {
-//                        tempRequest.setAtSn(response.getAtSn());
-//                        tempRequest.setAtRev(response.getAtRev());
-//                        tempRequest.setAttachmentGrp(response.getAttachmentGrp());
-//                        tempRequest.setBusinessUnit(response.getBusinessUnit());
                     if (response.getDmsn() != 0 && !isNullorEmpty(response.getDmsnBusinessUnit())) {
                         try {
                             DMDocumentQueryRequestDTO dmDocumentQueryRequestDTO = new DMDocumentQueryRequestDTO();
