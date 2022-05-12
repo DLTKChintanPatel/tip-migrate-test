@@ -1,4 +1,4 @@
-// LINT_TAG 381C74DAA6BF08BC5315238A152E1FF930BCC25C5D9CB9E7A6EE69E5DC58160B
+// LINT_TAG E053FE0F63C09A8FEC7D0647701C180D11B7469D27BAA60813460A40CD2D5F3
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -370,7 +370,7 @@ class GTMasterCalibrationController extends GTMasterController {
                 this.enableDisableFields();
                 if (this.isFromGtMasterUIConfig) {
                     this.uiConfigSetup(); //Only for GtType maintenance
-                    if (!this.gttypedomain || this.gttypedomain.screenIsViewOnly) {
+                    if (!this.isWebAdminAndFromUiConfig() || !this.gttypedomain || this.gttypedomain.screenIsViewOnly) {
                         this.disableValidationIcons(this.criticalView);
                         this.disableValidationIcons(this.GTDrawerView);
                     }

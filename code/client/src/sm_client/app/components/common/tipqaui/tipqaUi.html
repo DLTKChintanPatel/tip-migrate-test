@@ -743,7 +743,7 @@
 				<span ng-click="vm.element.zoomMemoEvent(vm.element)" class="form-control-feedback glyphicon glyphicon-fullscreen" style="pointer-events: auto;cursor:pointer;margin-right: 10px"></span>
 			</span>
 			<!-- <textarea id="{{vm.element.id}}" name="{{vm.element.bindValue}}" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" style="height:83px" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly"></textarea> -->
-			<div id="{{vm.element.id}}" name="{{vm.element.bindValue}}" ng-model="vm.element.dataSource[vm.element.bindValue]"  contenteditable="true" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-style="{'resize': vm.element.disableResize ? '' : 'vertical'}" style="height:83px; overflow: auto" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-change="vm.element.ngChangeEvent()"></div>
+			<div id="{{vm.element.id}}" name="{{vm.element.bindValue}}" ng-model="vm.element.dataSource[vm.element.bindValue]"  contenteditable="{{!vm.element.isReadOnly}}" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-style="{'resize': vm.element.disableResize ? '' : 'vertical'}" style="height:83px; overflow: auto" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-change="vm.element.ngChangeEvent()"></div>
 		</div>
 	</div>
 	<div class="row">

@@ -1,4 +1,4 @@
-// LINT_TAG A31DA9D4A1365393618A8DB698376FD313CABBDFA17335D4FED4518CFA353858
+// LINT_TAG 1F31B7671AC64EF36CF752896E0B9A8AD0FF0874189791479B9013CE137631E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -116,7 +116,7 @@ class CmProcessingController extends ChangeManagementController {
                 this.assignUILayoutDataSources(this.adminDrawerView);
                 this.assignUILayoutDataSources(this.engineeringSectionView);
                 this.assignUILayoutDataSources(this.standardView);
-                if (this.isViewOnlyUIConfig() || this.cmTypeDomain.isScreenReadOnly) {
+                if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || this.cmTypeDomain.isScreenReadOnly) {
                     this.disableValidationIcons(this.adminDrawerView);
                     this.disableValidationIcons(this.engineeringSectionView);
                     this.disableValidationIcons(this.standardView);
@@ -987,7 +987,7 @@ class CmProcessingController extends ChangeManagementController {
             }
         ];
 
-        if (this.isViewOnlyUIConfig() || this.cmTypeDomain.isScreenReadOnly) {
+        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || this.cmTypeDomain.isScreenReadOnly) {
             this.disableValidationIcons(this.adminDrawerView);
             this.disableValidationIcons(this.engineeringSectionView);
             this.disableValidationIcons(this.standardView);

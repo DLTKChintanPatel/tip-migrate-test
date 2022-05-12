@@ -1,4 +1,4 @@
-// LINT_TAG 42557DF40EB45E5960879440D8ED377D224FF29902B6661CD2C0741755177B1C
+// LINT_TAG BB6DB4EAFCEE84A0D3E2ED8B75C177964AC7F90719A3508DAD40FA0F7A61230C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2561,6 +2561,7 @@ class NcIdentificationController extends NonconformanceController {
         this.setElementState("unitOfMeasure", "T", this.ncType.unitOfMeasureValidate, "F");
         this.setElementState("workCenter", this.ncType.lockWorkCntrFld, this.ncType.wcValidate, "F");
         this.setElementState("workSupervisor", this.ncType.lockWorkSupervisorFld, this.ncType.workSupervisorValidate, "F");
+        this.setElementState("lotNumber", this.isFromNcUIConfig, "O", "F");
         this.lookUpUIElementById.ncRecNum.isAddButtonEnable = this.ncType.allowMultipleReceivers == "T" ? true : false;
         if (this.lookUpUIElementById.ncRecNum.isAddButtonEnable) {
             this.lookUpUIElementById.ncRecNum.isAssociatedAddDeleteEnable = true;

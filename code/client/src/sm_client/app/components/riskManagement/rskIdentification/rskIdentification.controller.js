@@ -1,4 +1,4 @@
-// LINT_TAG 707252B9CF50A300E09858E0DF417904567C097DD864D8DF4B5F631F84B7807
+// LINT_TAG 1F3DAA69D3ACAB42D3C4F75A08EC3E0A81D8A30034DF7DC424BDF0EACDE27090
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskManagement.controller';
@@ -1564,7 +1564,7 @@ class RskIdentificationController extends RiskManagementController {
                 "helpdoc_key":             'SALES_ORDER_LINE_ITEM'
             }
         ];
-        if (this.isViewOnlyUIConfig() || (this.rskTypeDomain && this.rskTypeDomain.isFieldReadOnly)) {
+        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || (this.rskTypeDomain && this.rskTypeDomain.isFieldReadOnly)) {
             this.disableValidationIcons(this.adminDrawerView);
             this.disableValidationIcons(this.criticalView);
             this.disableValidationIcons(this.partView);
