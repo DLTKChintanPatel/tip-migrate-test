@@ -1,4 +1,4 @@
-// LINT_TAG 468DDAF1EFF6E897845BE772AA7CFF23CF9844FD5EDA58C08F6C08F70F31DD89
+// LINT_TAG 2CA80BB416BC7005EBCF3CA7850CC0C87AF322D2EE483D0D226555EA0E9C175D
 'use strict';
 
 class MaterialAllocationService {
@@ -106,7 +106,7 @@ class MaterialAllocationService {
             {
                 "alignment": 'center',
                 "dataField": 'roomTemperatureExpirationDate',
-                "dataType":  'date',
+                "dataType":  'datetime',
                 "caption":   lang.ROOM_TEMP_EXPIRATION
             },
             {
