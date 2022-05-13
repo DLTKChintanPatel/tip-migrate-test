@@ -73,6 +73,13 @@ const config = {
                     options: {
                         plugins: [
                             "babel-plugin-transform-typescript-metadata",
+                            [
+                                "@babel/plugin-proposal-decorators",
+                                {
+                                  "legacy": true
+                                }
+                            ],
+                            "@babel/plugin-proposal-class-properties"
                         ],
                         presets: [
                             ['@babel/preset-typescript', { allowNamespaces: true }]

@@ -25,6 +25,8 @@ import CountryCodeService from '../countryCode.svc'
 import CountryCodeDomain from '../countryCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import template from './countryCodeList.html'
+import {Column} from '../../../grid/gridAngular/grid.component'
+
 
 @Component({
 	selector: 'countrycodelist',
@@ -44,8 +46,9 @@ export class CountryCodeList implements OnInit {
     countryCodeGridContainer: string;
     countryCodeGridGenericName: string;
     countryCodeGridData: any[];
-    mapSource: any;
+    mapSource: DataSource;
     domain: CountryCodeDomain;
+    gridColumns: Array<Column>;
 
     countryCodeGridConfig: { allowColumnReordering: boolean; columnResizingMode: string; allowColumnResizing: boolean; columnAutoWidth: boolean; columnChooser: { visible: boolean; enabled: boolean; height: number; width: number; mode: string; emptyPanelText: string; }; bindingOptions: { dataSource: string; }; editorOptions: { inputAttr: { autocomplete: string; }; }; export: { enabled: boolean; fileName: string; allowExportSelectedData: boolean; }; grouping: { autoExpandAll: boolean; expandMode: string; }; groupPanel: { visible: boolean; }; filterRow: { visible: boolean; }; headerFilter: { visible: boolean; allowSearch: boolean; }; sorting: { mode: string; }; rowAlternationEnabled: boolean; selection: { mode: string; }; paging: { enabled: boolean; }; scrolling: { mode: string; showScrollbar: string; useNative: boolean; scrollByContent: boolean; scrollByThumb: boolean; }; height: number; wordWrapEnabled: boolean; cacheEnabled: boolean; onContentReady: (e: any, showRecordNum: any) => void; onCellClick: (e: any) => void; customizeColumns: (columns: any) => void; onRowScroll: (e: any) => void; onExporting: (e: any) => void; onContextMenuPreparing: (e: any) => void; };
     
@@ -94,7 +97,7 @@ export class CountryCodeList implements OnInit {
             this.countryCodeGridData = [];
         }
 
-        // this.gridColumns = this.getListGridColumns();
+        this.gridColumns = this.getListGridColumns();
         // this.countryCodeGridConfig = this.getListGridConfig(this);
     }
 

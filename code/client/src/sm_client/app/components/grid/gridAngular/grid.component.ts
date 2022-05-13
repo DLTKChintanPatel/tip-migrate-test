@@ -10,19 +10,19 @@ import template from './grid.html'
 
 
 export class GridComponent {
-  // @Input() gridColumns: Array<Column>;
-  // @Input() dataSource: any;
+  @Input() gridColumns: Array<Column>;
+  @Input() dataSource: any;
   
   constructor() {
   }
 }
 
-// export interface Column {
-//   caption: string;
-//   dataField: string;
-//   alignment: string;
-//   dataType: string;
-// }
+export interface Column {
+  caption: string;
+  dataField: string;
+  alignment: string;
+  dataType: string;
+}
 
 // angular.module('grid')
 //   .directive(
