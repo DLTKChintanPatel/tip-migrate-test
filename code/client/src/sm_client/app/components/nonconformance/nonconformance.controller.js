@@ -260,10 +260,16 @@ class NonconformanceController extends ComponentController {
     canSupEmail() {
         let res = false;
         if (this.processReport) {
+            /* Multiple selected */
             if (this.domain.pwAdmin && this.domain.pwAdmin.allowMassEmail === 'T' &&
                     this.ncProcessReport && this.ncProcessReport.ncEnableSupEmailDest === 'T' &&
                     this.processReport && this.processReport.reportOption === "selectedNc" &&
                     this.checkMultipleRecordsWithSameSupplierSelected())  {
+                res = true;
+            /* Current selected */
+            } else if (this.ncProcessReport && this.ncProcessReport.ncEnableSupEmailDest === 'T' &&
+                            this.processReport && this.processReport.reportOption === 'selectedCurNc' &&
+                            this.domain.allSelectedListRows.length == 1) {
                 res = true;
             } else {
                 this.processReport.useEmail = false;
