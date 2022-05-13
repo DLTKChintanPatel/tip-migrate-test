@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2022
     mods by: Enosis
-       date: 05/09/2022
+       date: 05/13/2022
    versions: 10.0.0.17
       issue: TWJ-5804
        desc: Add new fields in SR_SETUP and SR_SETUP_HIST table
@@ -14,7 +14,7 @@ DECLARE
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o220509a';
+  filename := 'o220513a';
   res := update_begin_step(filename, '10.0.0.17');
   if res = 1 then
     Begin

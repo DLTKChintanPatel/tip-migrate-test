@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2022
     mods by: Enosis
-       date: 05/09/2022
+       date: 05/13/2022
    versions: 10.0.0.17
       issue: TWJ-5804
        desc: Add new fields in SR_SETUP and SR_SETUP_HIST table
@@ -11,7 +11,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm220509a'
+select @filename = 'm220513a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.17';
 if @res = 1
