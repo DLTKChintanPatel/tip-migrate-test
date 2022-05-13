@@ -1,4 +1,4 @@
-// LINT_TAG 4507624A53417C7D724B1C94CAAF44E5006789304F70EF34F29A8C35A0C6D27
+// LINT_TAG 1BA05E2F58EB34B1EBB7AF1CBCB851151F958DC8792406E1E70C7EF819938DA5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -564,7 +564,7 @@ public class NonconformanceReportService {
         
         //NC Task Plan Data        
         ArrayList<NcTaskPlanReportDTO> ncTaskPlanData = new ArrayList<>();
-        fillTaskPlanData(ncTaskPlanData, ncRecord);
+        fillTaskPlanData(ncTaskPlanData, ncRecord, attachmentList);
         JRBeanCollectionDataSource ncTaskPlanDataSource = !ncTaskPlanData.isEmpty() ? new JRBeanCollectionDataSource(ncTaskPlanData) : null;
 
         // get NcHoldRel
@@ -748,7 +748,7 @@ public class NonconformanceReportService {
         
         //NC Task Plan Data        
         ArrayList<NcTaskPlanReportDTO> ncTaskPlanData = new ArrayList<>();
-        fillTaskPlanData(ncTaskPlanData, ncRecord);
+        fillTaskPlanData(ncTaskPlanData, ncRecord, new ArrayList<>());
         JRBeanCollectionDataSource ncTaskPlanDataSource = new JRBeanCollectionDataSource(ncTaskPlanData);
         
         Map parameters = new HashMap();
@@ -1544,7 +1544,7 @@ public class NonconformanceReportService {
         }
     }
     
-    private void fillTaskPlanData(ArrayList<NcTaskPlanReportDTO> response, Nonconform ncRecord) throws SQLException {  //NOPMD
+    private void fillTaskPlanData(ArrayList<NcTaskPlanReportDTO> response, Nonconform ncRecord, List<Long> attachmentList) throws SQLException {  //NOPMD
         List<NcTaskPlan> ncTaskPlansFromDb = nonconformanceTaskDAO.getNcTaskPlansFromDb(ncRecord.getBusinessUnit(), ncRecord.getNcsn(), null, null);
         String buTimeZoneId = timeZoneConvertService.getBusinessUnitTimeZoneID();
         Collections.sort(ncTaskPlansFromDb, new Comparator() {
@@ -1584,9 +1584,11 @@ public class NonconformanceReportService {
             // attachments1
             if(!isNull(ncTaskPlan.getAttachGrpResult()) && (ncTaskPlan.getAttachGrpResult() > 0)){
                 row.setResultsAttachmentsNames(reportService.getAttachmentFileNameList(ncTaskPlan.getAttachGrpResult(), ncTaskPlan.getBusinessUnit(), "A","NC"));
+                attachmentList.add(ncTaskPlan.getAttachGrpResult());
             }
             if(!isNull(ncTaskPlan.getAttachGrpTaskPlan()) && (ncTaskPlan.getAttachGrpTaskPlan() > 0)){
                 row.setInstructionAttachmentsNames(reportService.getAttachmentFileNameList(ncTaskPlan.getAttachGrpTaskPlan(), ncTaskPlan.getBusinessUnit(), "A","NC"));
+                attachmentList.add(ncTaskPlan.getAttachGrpTaskPlan());
             }
             //row.setInstructionAttachmentsNames(attachments);
             //row.setResultsAttachmentsNames(attachments);

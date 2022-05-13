@@ -1,4 +1,4 @@
-// LINT_TAG 5DC0B4BC0F15D7AC164B6581E8D6DD545D2BBBE5ED2766F368548057A0176D8C
+// LINT_TAG AA23C117FE1C83F4DEB1A79044F224AD65FB733DAC976BCD4359BD52660D1E84
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,8 +31,10 @@ import com.tiptech.tipqadatamodel.dto.CustomDataCalculationTypeDTO;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqadatamodel.dto.CustomReportFieldDTO;
 import com.tiptech.tipqadatamodel.dto.CustomResultsDTO;
+import com.tiptech.tipqadatamodel.dto.DMDocumentQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DataSegmentForReportDTO;
 import com.tiptech.tipqadatamodel.dto.DataSegmentTypeReportDTO;
+import com.tiptech.tipqadatamodel.dto.DmDocumentResultDTO;
 import com.tiptech.tipqadatamodel.dto.LabelValuePairDTO;
 import com.tiptech.tipqadatamodel.dto.LayoutItemDTO;
 import com.tiptech.tipqadatamodel.dto.LayoutObjectDTO;
@@ -165,6 +167,9 @@ public class ReportService {
 
     @Autowired
     private UiLayoutService uiLayoutService;
+    
+    @Autowired
+    private DMDocumentService dmDocumentService;
 
     /**
      * Convert only one report to pdf stream
@@ -432,7 +437,7 @@ public class ReportService {
         return result;
     }
 
-    public List<String> getAttachmentFileNameList(long attachmentGrp, String businessUnit, String rStatus, String moduleType) throws SQLException{
+    public List<String> getAttachmentFileNameList(long attachmentGrp, String businessUnit, String rStatus, String moduleType) throws SQLException {
         List<String> attachmentFileNameList = new ArrayList<>();
         AttachmentRequestDTO attachRequest = new AttachmentRequestDTO();
         attachRequest.setAttachmentGrp(attachmentGrp);
@@ -441,7 +446,33 @@ public class ReportService {
         attachRequest.setrStatus(rStatus);
         List<AttachmentResponseDTO> attachmentList = attachmentsDAO.getAttachmentList(attachRequest);
         for(AttachmentResponseDTO attchment: attachmentList){
-            attachmentFileNameList.add(attchment.getFilename());
+            if ("RI".equals(moduleType) && attchment.getDmsn() != 0 && !StringHelper.isNullorEmpty(attchment.getDmsnBusinessUnit())) {
+                try {
+                    DMDocumentQueryRequestDTO dmDocumentQueryRequestDTO = new DMDocumentQueryRequestDTO();
+                    dmDocumentQueryRequestDTO.setDmsn(String.valueOf(attchment.getDmsn()));
+                    dmDocumentQueryRequestDTO.setBusinessUnit(attchment.getDmsnBusinessUnit());
+                    dmDocumentQueryRequestDTO.setIsForAttachmentBar("T");
+                    dmDocumentQueryRequestDTO.setAuthenticated(true);
+                    List<DmDocumentResultDTO> dmDocumentResultList = dmDocumentService.getDmDocumentList(dmDocumentQueryRequestDTO);
+                    if (dmDocumentResultList.size() > 0) {
+                        Boolean businessUnitMatched = false;
+                        for (DmDocumentResultDTO dmDocumentResultDTO : dmDocumentResultList) {
+                            if (dmDocumentResultDTO.getBusinessUnit().equals(dmDocumentQueryRequestDTO.getBusinessUnit())) {
+                                attachmentFileNameList.add(dmDocumentResultDTO.getFilename());
+                                businessUnitMatched = true;
+                                break;
+                            }
+                        }
+                        if (!businessUnitMatched) {
+                            attachmentFileNameList.add(dmDocumentResultList.get(0).getFilename());
+                        }
+                    }
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            } else {
+                attachmentFileNameList.add(attchment.getFilename());
+            }
         }
         return attachmentFileNameList;
     }

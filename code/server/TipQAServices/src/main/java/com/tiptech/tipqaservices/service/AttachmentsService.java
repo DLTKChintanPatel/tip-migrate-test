@@ -1,4 +1,4 @@
-// LINT_TAG BCA7A981692C7B17177182BA40CE0E77FEFA5081FBA9078D26E94D6025210457
+// LINT_TAG EFBF9E3E554179F35F2574697BCB2F4FF495F7B1859591A66221CB35B1BEBF6D
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -135,6 +135,7 @@ public class AttachmentsService {
         }  else if(aRequest.getDmsn() !=0 && aRequest.getDmsnBusinessUnit() != null) {
             response = attachmentsDAO.getDMDocumentFileByRev(session, aRequest.getDmsn(), aRequest.getDocRev(), aRequest.getDmsnBusinessUnit(), false);
             response.setFilename((isNull(response.getDocRev()) ? "" : "Rev_" + response.getDocRev() + "_") + response.getFilename());
+            response.setStoreFile(attachmentsDAO.getAttachment(session, aRequest).getStoreFile());
             if ( !doNotMarkAsViewed && (StringUtils.isEmpty(response.getMessage()) || response.getMessage().startsWith("Success") ) ) {
                 // Mark attachment as read
                 attachmentsDAO.markAttachmentAsViewed(session, aRequest.getModuleType(), aRequest.getBusinessUnit(), aRequest.getAtSn(), aRequest.getAtRev());
