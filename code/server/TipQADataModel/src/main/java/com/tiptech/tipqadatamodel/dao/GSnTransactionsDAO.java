@@ -64,7 +64,7 @@ public class GSnTransactionsDAO {
             cr.add(Restrictions.isNull("serialnum"));
         }
         if(stgInventoryTransaction.getInvAbbr() != null) {
-            cr.add(Restrictions.eq("invAbbr", stgInventoryTransaction.getInvAbbr());
+            cr.add(Restrictions.eq("invAbbr", stgInventoryTransaction.getInvAbbr()));
         } else {
             cr.add(Restrictions.isNull("invAbbr"));
         }
