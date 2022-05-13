@@ -1,4 +1,4 @@
-// LINT_TAG 4204C3288D3A04DCBCAB7D4153DB6B2D9E19338007C517CF930D2873847F6021
+// LINT_TAG 29E2ECFE1D82DA8322D1DB179EB5A6EA3DA28E182EC3342258DA4336DC1284F8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1868,13 +1868,15 @@ public class NonconformanceDAO extends BaseDAO {
         return pwadmins;
     }
 
-    
     public void mrbUpload(Nonconform aNonconformance, String holdStatus, String masterBusinessUnit) throws Exception {
+        mrbUpload(aNonconformance,holdStatus,masterBusinessUnit,null);
+    }
+    public void mrbUpload(Nonconform aNonconformance, String holdStatus, String masterBusinessUnit, String outboundType) throws Exception {
         if(isNull(aNonconformance.getWorkOrder()) || aNonconformance.getWorkOrder().isEmpty()) {
             return;
         }
 
-        long transId = updateGHostTrans(aNonconformance, holdStatus);
+        long transId = updateGHostTrans(aNonconformance, holdStatus,outboundType);
         updateGHostTransDisp(aNonconformance, transId, masterBusinessUnit);
     }
 
@@ -1961,8 +1963,7 @@ public class NonconformanceDAO extends BaseDAO {
         return new NcApprovalResultListDTO();
     }
 
-    
-    private long updateGHostTrans(Nonconform aNonconformance, String holdStatus) throws SQLException {
+    private long updateGHostTrans(Nonconform aNonconformance, String holdStatus, String outboundType) throws SQLException {
         String QtySubSelect = "(SELECT COALESCE(SUM(LINE_QTY), 0) as %s FROM NCLINE_D WHERE NCSN = :NCSN and BUSINESS_UNIT = :BUSINESS_UNIT "
                 + " and exists (select 1 from G_DISP_CODES where NCLINE_D.DISPOSITION = G_DISP_CODES.DIS_CODE and G_DISP_CODES.MRP_DIS_CODE = '%s')), ";
 
@@ -2006,11 +2007,15 @@ public class NonconformanceDAO extends BaseDAO {
         sql.append(" OP_CONTROL_INSPECTION, OP_CONTROL_MANUFACTURING, OP_CONTROL_OSP, ");
         sql.append(" HOLD_STATUS, DATE_MODIFIED)");
         sql.append(" VALUES (:MODULE_CODE, :QA_ORDER_NUMBER, :NCSN, :NC_SUMMARY, ");
-        sql.append(String.format(QtySubSelect, "QTY_ACCEPTED", "A"));
-        sql.append(String.format(QtySubSelect, "QTY_REJECTED", "R"));
-        sql.append(String.format(QtySubSelect, "QTY_SCRAP", "S"));
-        sql.append(String.format(QtySubSelect, "QTY_MRB", "M"));
-        sql.append(String.format(QtySubSelect, "QTY_DESTROYED", "D"));
+        if (outboundType != null) {
+            sql.append("0,0,0,:QTY_MRB,0,");
+        } else {
+            sql.append(String.format(QtySubSelect, "QTY_ACCEPTED", "A"));
+            sql.append(String.format(QtySubSelect, "QTY_REJECTED", "R"));
+            sql.append(String.format(QtySubSelect, "QTY_SCRAP", "S"));
+            sql.append(String.format(QtySubSelect, "QTY_MRB", "M"));
+            sql.append(String.format(QtySubSelect, "QTY_DESTROYED", "D"));
+        }
         if(aNonconformance.getNcDateCls() != null) {
             sql.append(" :DATE_COMPLETED, ");
         }
@@ -2027,6 +2032,9 @@ public class NonconformanceDAO extends BaseDAO {
         query.setParameter("QA_ORDER_NUMBER", aNonconformance.getWorkOrder());
         query.setParameter("NCSN", aNonconformance.getNcsn());
         query.setParameter("NC_SUMMARY", aNonconformance.getNcSummary());
+        if (outboundType != null) {
+            query.setParameter("QTY_MRB", aNonconformance.getNcQtyNc());
+        }
         if(aNonconformance.getNcDateCls() != null) {
             query.setParameter("DATE_COMPLETED", aNonconformance.getNcDateCls());
         }
@@ -6076,10 +6084,9 @@ public class NonconformanceDAO extends BaseDAO {
 
         sql.append("    AND ( \n");
         sql.append("	      (non.STEP_ORDER = :stepOrder \n");
-        sql.append("	      AND non.STEP_ORDER_SUB = :stepOrderSub) \n");
+        sql.append("	      AND non.STEP_ORDER_SUB <= :stepOrderSub) \n");
         sql.append("         OR \n");
-        sql.append("	      (non.HOLD_STEP_ORDER <= :stepOrder \n");
-        sql.append("	      AND non.HOLD_STEP_ORDER_SUB <= :stepOrderSub) \n");
+        sql.append("	      (non.HOLD_STEP_ORDER < :stepOrder) \n");
         sql.append("        ) \n");
 
         if (!isNull(ncStatusList) && ncStatusList.size() > 0) {

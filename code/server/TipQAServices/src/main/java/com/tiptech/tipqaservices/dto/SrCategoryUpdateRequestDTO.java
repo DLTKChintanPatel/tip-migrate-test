@@ -1,4 +1,4 @@
-// LINT_TAG 8EA11D884EB421ACF73DF6BC22093292B7B9233731CC8C4FE7D55C23DA79D6B3
+// LINT_TAG 7BC76D4B166FD55C0DF735CF59BA4FB53048A91BEC982BA22AB0DED256B7DBCF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -105,6 +105,7 @@ public class SrCategoryUpdateRequestDTO {
     private String commodityValidate;
     private String partStatusEffectiveFrom;
     private String partStatusEffectiveTo;
+    private String parentVNumberValidate;
 
     //Report
     private String ratingAlertUser;
@@ -139,6 +140,9 @@ public class SrCategoryUpdateRequestDTO {
     private String includeDpmoCalc;
 
     private String alwNcpcsGtNcqty;
+
+    //Lock fields
+    private String lockParentVNumberFld;
 
     public String getIncludeDpmoCalc() {
         return includeDpmoCalc;
@@ -938,6 +942,22 @@ public class SrCategoryUpdateRequestDTO {
 
     public void setAlwNcpcsGtNcqty(String alwNcpcsGtNcqty) {
         this.alwNcpcsGtNcqty = alwNcpcsGtNcqty;
+    }
+
+    public String getParentVNumberValidate() {
+        return parentVNumberValidate;
+    }
+
+    public void setParentVNumberValidate(String parentVNumberValidate) {
+        this.parentVNumberValidate = parentVNumberValidate;
+    }
+
+    public String getLockParentVNumberFld() {
+        return lockParentVNumberFld;
+    }
+
+    public void setLockParentVNumberFld(String lockParentVNumberFld) {
+        this.lockParentVNumberFld = lockParentVNumberFld;
     }
 
     public boolean validate() throws Exception {
