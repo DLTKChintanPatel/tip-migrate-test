@@ -1,4 +1,4 @@
-// LINT_TAG B5542EEE2627EA5249E7147A269C1DA8416CC8063E29983E10D5CE7FF199C5E9
+// LINT_TAG B4C1D4DFA72CAAA146C1C85336EABA1F5525AACC20671ADB56004C10AC10CE6E
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1508,7 +1508,7 @@ public class NonconformanceService {
         String outboundNcType = gBusinessUnit.getNcTransType();
         String masterBusinessUnit = gBusinessUnit.getParentBu();
         if (outboundActivated && (outboundNcType.equals(outboundType) || "B".equals(outboundNcType))) { //lgh 12/15/2015: "B" indicates both at create and close.
-            nonconformanceDAO.mrbUpload(aNonconformance, holdStatus, masterBusinessUnit);
+            nonconformanceDAO.mrbUpload(aNonconformance, holdStatus, masterBusinessUnit,outboundType);
         }
     }
 
