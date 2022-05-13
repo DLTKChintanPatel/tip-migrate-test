@@ -1,4 +1,4 @@
-// LINT_TAG 639BB815E85FBADE2050CAE7353FAF45D07B773F55BE0337BBE266D5B9E2E317
+// LINT_TAG B2330A31CC86C1A4D990FE04E08E581E11E1F0E5046902CFA808179FA701EFC0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,8 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
 import com.tiptech.tipqadatamodel.dao.DMRepositoryDAO;
@@ -637,7 +639,6 @@ public class SupplierMasterService {
 
     public SmCreateOrUpdateResponseDTO createOrUpdate ( SmCreateOrUpdateRequestDTO request ) throws Exception {
         SmCreateOrUpdateResponseDTO response = new SmCreateOrUpdateResponseDTO();
-
         boolean isSuccess = false;
         boolean canSave = false;
 
@@ -683,22 +684,12 @@ public class SupplierMasterService {
             canSave = true;
         }
 
-        if(!request.isAcceptWarning() && !isNull(srSetup) && !(ValidationType.Off.equals(ValidationType.fromString(srSetup.getVendorTypeValidate())))) {
-            ValidationType supplierTypeValidationType = ValidationType.fromString(srSetup.getVendorTypeValidate());
-            ResultAndMessage supplierTypeResultAndMessage = validationService.validateSupplierType(request.getVType(),
-                    request.getBusinessUnit(),
-                    supplierTypeValidationType);
-            boolean isSupplierTypeValid = supplierTypeResultAndMessage.isIsSuccessful();
-            if(!isSupplierTypeValid) {
-                if(supplierTypeResultAndMessage.getMessage().equals("ENTER_VALID_VARIABLE")) {
-                    response.setMessage("INVALID_SUPPLIER_TYPE");
-                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                } else {
-                    response.setMessage("DO_YOU_WISH_TO_CONTINUE_WITH_INVALID_SUPPLIER_TYPE");
-                    response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
-                }
-                return response;
-            }
+        String errorMsg = validateSupplierMasterRecord(request, srSetup);
+        if (!isNullorEmpty(errorMsg)) {
+            response.setMessage(errorMsg);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setValidationFailed(true);
+            return response;
         }
 
         if ( ( "T".equalsIgnoreCase( request.getIsSmUpdating() ) || "T".equalsIgnoreCase( request.getIsSmCreating() ) ) && isNullorEmpty( response.getMessage() ) ) {
@@ -731,7 +722,7 @@ public class SupplierMasterService {
         response.setIsSuccess( isSuccess );
         return response;
     }
-    
+
     public void updateCategoryUicRanks(GVendor smRecord, GVendor originalSmRecord) throws SQLException {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -2825,5 +2816,37 @@ public class SupplierMasterService {
 
     public VendorContactDTO getVendorContactInfo(VendorContactInfoRequestDTO req) {
         return getReportEmail(req.getSupplier(), req.getSiteCode(), req.getBusinessUnit(), req.getContactType());
+    }
+
+
+    private String validateSupplierMasterRecord(SmCreateOrUpdateRequestDTO request, SrSetup srSetup) throws JsonProcessingException {
+        Map<String, String> fails = new HashMap<>();
+        String businessUnit = request.getBusinessUnit();
+        boolean userAcceptAllWarning = request.isAcceptWarning();
+        ResultAndMessage resultPair;
+        ValidationType validationType;
+
+        validationType = ValidationType.fromString(srSetup.getVendorTypeValidate());
+        resultPair = validationService.validateSupplierType(request.getVType(), request.getBusinessUnit(), validationType);
+        if (addThisFailure(resultPair, validationType, userAcceptAllWarning)) {
+            fails.put("supplierType", validationType.getText());
+        }
+
+        validationType = ValidationType.fromString(srSetup.getParentVNumberValidate());
+        resultPair = validationService.validateSupplier(request.getParentVNumber(), businessUnit, validationType);
+        if (addThisFailure(resultPair, validationType, userAcceptAllWarning)) {
+            fails.put("parentSupplierID", validationType.getText());
+        }
+
+        String tempMessage = "";
+        if (fails.size() > 0) {
+            tempMessage = new ObjectMapper().writeValueAsString(fails);
+        }
+
+        return tempMessage.trim();
+    }
+
+    private boolean addThisFailure(ResultAndMessage resultPair, ValidationType validation, boolean userAcceptedWarnings) {
+        return !resultPair.isSuccessful && (validation != ValidationType.Lookup || !userAcceptedWarnings);
     }
 }

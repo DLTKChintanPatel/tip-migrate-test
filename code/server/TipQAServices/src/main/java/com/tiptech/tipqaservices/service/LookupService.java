@@ -1,4 +1,4 @@
-// LINT_TAG 3B0245CF5861E26715A252778A8C708E1D86C97D5B12227CB1C1027EE21C96AC
+// LINT_TAG F3352555BF355F62C00524F96BEBB4D926F974C38EEF0F56AA8718A5110D6B0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -459,9 +459,6 @@ public class LookupService {
     private WorkOrderDAO workOrderDAO;
 
     @Autowired
-    private WorkOrderService workOrderService;
-
-    @Autowired
     private ChangeManagementDAO changeManagementDAO;
 
     @Autowired
@@ -564,7 +561,9 @@ public class LookupService {
         }
         List<String> buList = new ArrayList<>();
         buList.add(request.getBusinessUnit());
-        buList.add(gBusinessUnit.getParentBu());
+        if (!request.getUseReqBuOnly()) {
+            buList.add(gBusinessUnit.getParentBu());
+        }
 
         List<Object[]> supplierDataList = null;
         if("T".equals(gBusinessUnit.getActivateSupplierBySiteCode())) {
