@@ -1,4 +1,4 @@
-// LINT_TAG 526AFB44EEFE83FA7BCA19E60BE22202480DD37E786ADE2AA980A084A608D261
+// LINT_TAG 605EACF50CE03A50864693AB6C255B1BDE553D2113F1D7AD49F1AA3512312D46
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -176,14 +176,12 @@ class SmGeneralController extends SupplierMasterController {
         this.smLineItem.abc.push("Both");
 
         this.idMaker = 4;
-        this.smLineItem.srList = []; //TODO:
+        // this.smLineItem.srList = []; //TODO:
+        this.smLineItem.src = [];
         this.getSRCategoryList().then(data => {
-            this.smLineItem.srList = data.srCategoryList;
-            this.smLineItem.src = [];
-            for (var i = 0; i < this.smLineItem.srList.length; i++) {
-                this.smLineItem.src.push(this.smLineItem.srList[i].srCategory);
+            if (data.srCategoryList) {
+                this.smLineItem.src = data.srCategoryList.map(item => item.srCategory).sort();
             }
-            this.smLineItem.src.sort();
         });
 
         this.smLineItem.stList = [];
@@ -1086,14 +1084,8 @@ class SmGeneralController extends SupplierMasterController {
     enableDisableField() {
         let smType = this.domain.srSetup;
         if (smType) {
-            // Couldn't find any usage of this fields.
-            // this.lookUpUIElementById["smLotQty"].isReadOnly = smType.lockCaLotQty === 'T' ? true : false;
-            // this.lookUpUIElementById["smQtyInsp"].isReadOnly = smType.lockCaQtyInsp === 'T' ? true : false;
-            // this.lookUpUIElementById["smQtyNc"].isReadOnly = smType.lockCaQtyNc === 'T' ? true : false;
-            // this.lookUpUIElementById["smPo"].isReadOnly = smType.lockPoFld === 'T' ? true : false;
-            // this.lookUpUIElementById["smLn"].isReadOnly = smType.lockPoLineFld === 'T' ? true : false;
-            // this.lookUpUIElementById["smSupPn"].isVisible = smType.supplierPartValidate === 'D' ? false : true;
             this.lookUpUIElementById["parentSupplierID"].isReadOnly = smType.lockParentVNumberFld === 'T';
+            this.lookUpUIElementById["srCategory"].isReadOnly = this.domain.isCreating;
         }
     }
 
@@ -1179,15 +1171,6 @@ class SmGeneralController extends SupplierMasterController {
                 return this.smLineItem.src[i].name;
             }
         }
-    }
-
-    getSRCategoryList() {
-        let userData = this.dataService.getUser().getUserData();
-        let request = {
-            "businessUnit": userData.businessUnit,
-            "loginId":      this.userData.loginId
-        };
-        return this.dataService.getSupplierList(request).then(result => result.data);
     }
 
     getSupplierTypeList() {
@@ -1545,7 +1528,7 @@ class SmGeneralController extends SupplierMasterController {
 
     emptySiteInfo() {
         this.smRecord.supplier = '';
-        this.smRecord.srCategory = this.smLineItem.src ? this.smLineItem.src[0] : null;
+        this.smRecord.srCategory = this.domain.isCreating ? this.domain.selectedSrCategoryForNewSmRecord : null;
         this.smRecord.supplierName = '';
         this.smRecord.vstatus = 'U';
         this.smRecord.mrp_Status = '';
@@ -1665,6 +1648,7 @@ class SmGeneralController extends SupplierMasterController {
                                         cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
                                             this.domain.dataEdited = false;
                                             this.domain.isCreating = false;
+                                            this.domain.setSrSetup(this.domain.getOriginalSrSetup());
                                             this.cancelClick();
                                             this.$state.go(this.goingToStateWithoutSaving, {});
                                         });

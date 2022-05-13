@@ -1,4 +1,4 @@
-// LINT_TAG 40FE36B0D9C4B82A267625C0D3E7C1C53AABC5DD028BBFA9BBC73ED008E2C98B
+// LINT_TAG 684766F7019524E4A082FCB488AE61B549F6D1F69D0A20E670902CAEFBBB7B89
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -283,7 +283,35 @@ class SupplierMasterController extends ComponentController {
     }
 
     createSupplier() {
+        this.openSrCategoryModal();
+    }
+
+    openSrCategoryModal() {
+        this.domain.selectedSrCategoryForNewSmRecord = null;
+        this.populateSrCategoryListForCreatingSmRecord().then(() => {
+            angular.element("#srCategorySelectionModal").modal('show');
+        });
+    }
+
+    async okClickedFromSrCatergoryModal() {
         this.domain.isCreating = true;
+        await this.setSrSetupAndPreserveOrigSrSetupRecord();
+        this.actuallyCreateSupplier();
+        angular.element("#srCategorySelectionModal").modal('hide');
+    }
+
+    async setSrSetupAndPreserveOrigSrSetupRecord() {
+        this.domain.setOriginalSrSetup(this.domain.srSetup);
+        let categoryInfo = {
+            "srCategory":   this.domain.selectedSrCategoryForNewSmRecord,
+            "businessUnit": this.userData.businessUnit
+        };
+        return this.getSrSetupRecord(categoryInfo).then(data => {
+            this.domain.setSrSetup(data);
+        });
+    }
+
+    actuallyCreateSupplier() {
         if (this.$state.current.name.includes('smgeneral')) {
             this.scope.$broadcast('SR_RECORD_CREATE');
         } else {
@@ -305,6 +333,7 @@ class SupplierMasterController extends ComponentController {
         cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             this.domain.dataEdited = false;
             this.domain.isCreating = false;
+            this.domain.setSrSetup(this.domain.getOriginalSrSetup());
             if (this.domain.supplierSelected) {
                 this.scope.$broadcast('SR_RECORD_CANCEL');
             } else {
@@ -890,6 +919,25 @@ class SupplierMasterController extends ComponentController {
             angular.element('#' + this.focusId).trigger('focus');
             this.focusId = "";
         }
+    }
+
+    getSRCategoryList() {
+        let userData = this.dataService.getUser().getUserData();
+        let request = {
+            "businessUnit": userData.businessUnit,
+            "loginId":      this.userData.loginId
+        };
+        return this.dataService.getSupplierList(request).then(result => result.data);
+    }
+
+    populateSrCategoryListForCreatingSmRecord() {
+        return this.getSRCategoryList().then(data => {
+            this.srCategoryList = data.srCategoryList;
+            this.srCategoryList.forEach(item => {
+                item.displayName = item.srCategory + (item.srCategoryDesc ? ' - ' + item.srCategoryDesc : '');
+            });
+            this.srCategoryList.sort((a, b) => a.srCategory - b.srCategory);
+        });
     }
 }
 export default SupplierMasterController;
