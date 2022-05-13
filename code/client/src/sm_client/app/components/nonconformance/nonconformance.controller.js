@@ -260,11 +260,17 @@ class NonconformanceController extends ComponentController {
     canSupEmail() {
         let res = false;
         if (this.processReport) {
+            /* Multiple selected */
             if (this.domain.pwAdmin && this.domain.pwAdmin.allowMassEmail === 'T' &&
                     this.ncProcessReport && this.ncProcessReport.ncEnableSupEmailDest === 'T' &&
                     this.processReport && this.processReport.reportOption === "selectedNc" &&
                     this.checkMultipleRecordsWithSameSupplierSelected())  {
                 res = true;
+            /* Current selected TWJ-7703 misread ticket added functionality for "print currently selected nonconformance" */
+            // } else if (this.ncProcessReport && this.ncProcessReport.ncEnableSupEmailDest === 'T' &&
+            //                 this.processReport && this.processReport.reportOption === 'selectedCurNc' &&
+            //                 this.domain.allSelectedListRows.length == 1) {
+            //     res = true;
             } else {
                 this.processReport.useEmail = false;
             }
@@ -5424,7 +5430,7 @@ class NonconformanceController extends ComponentController {
     }
 
     checkMultipleRecordsWithSameSupplierSelected() {
-        return this.domain.allSelectedListRows.length > 1 &&
+        return this.domain.allSelectedListRows.length >= 1 &&
             !this.domain.allSelectedListRows.some(record =>
                 record.ncSupplier != this.domain.allSelectedListRows[0].ncSupplier
                 || record.siteCode != this.domain.allSelectedListRows[0].siteCode);
