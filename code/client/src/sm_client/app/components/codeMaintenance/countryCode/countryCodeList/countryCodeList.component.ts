@@ -20,6 +20,7 @@ import CountryCodeService from '../countryCode.svc'
 import CountryCodeDomain from '../countryCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import template from './countryCodeList.html'
+// import {Column} from '../../../grid/gridAngular/grid.component'
 import controller from './countryCodeList.controller';
 // var template = require('./countryCodeList.html');
 
@@ -62,8 +63,9 @@ export class CountryCodeList  {
     countryCodeGridContainer: string;
     countryCodeGridGenericName: string;
     countryCodeGridData: any[];
-    mapSource: any;
+    mapSource: DataSource;
     domain: any;
+    // gridColumns: Array<Column>;
     // dataSource: DataSource;
     // log: Logger;
 
@@ -109,6 +111,8 @@ export class CountryCodeList  {
         } else {
             this.countryCodeGridData = [];
         }
+
+        // this.gridColumns = this.getListGridColumns();
         // this.countryCodeGridConfig = this.getListGridConfig(this);
     }
 
@@ -211,27 +215,30 @@ export class CountryCodeList  {
     //     return gridConfig;
     // }
 
-    getListGridColumns(lang) {
-        let columns = [
+    getListGridColumns(lang?) {
+        let columns : Array<Column> = [
             {
                 alignment: 'center',
                 dataField: 'countryCode',
-                caption: lang.COUNTY_CODE
+                caption: 'COUNTY_CODE',
+                dataType: 'string'
             },
             {
                 alignment: 'center',
                 dataField: 'countryName',
-                caption: lang.COUNTRY_NAME
+                caption: 'COUNTRY_NAME',
+                dataType: 'string'
             },
             {
                 alignment: 'center',
                 dataField: 'whoModified',
-                caption: lang.REVISED_BY
+                caption: 'REVISED_BY',
+                dataType: 'string'
             },
             {
                 alignment: 'center',
                 dataField: 'dateModifiedValue',
-                caption: lang.DATE_REVISED,
+                caption: 'DATE_REVISED',
                 dataType : 'date'
             }
         ]

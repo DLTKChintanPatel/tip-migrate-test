@@ -1,6 +1,6 @@
-// LINT_TAG F0BD56F6428A7C911FCC4BB3A43C36D54146FEDCBEA50B91D0A9492F143464C8
+// LINT_TAG 3F4D5E2C80964446DC571C4992F62CE6B27317B9125063E7A6F6487C33AF47A2
 import angular from 'angular';
-import 'angular-ui-bootstrap'
+import 'angular-ui-bootstrap';
 import 'ngStorage';
 import $log from 'hlog';
 import '../styles/bootstrap.css';
@@ -22,6 +22,8 @@ import sfeMultiOpClock from './components/common/sfeMultiOpClock/sfeMultiOpClock
 import sfeClock from './components/common/sfeClock/sfeClock';
 import uiRouter from "@uirouter/angularjs";
 import { upgradeModule } from "@uirouter/angular-hybrid";
+import { GridComponent } from './components/grid/gridAngular/grid.component';
+import { downgradeComponent } from '@angular/upgrade/static';
 
 function ConfigureHttpProvider ( $httpProvider ) {
     $log.info( 'Configuring httpProvider' );
@@ -199,6 +201,7 @@ let appModule = angular.module( 'app', [
             }
         };
     } )
+    .directive('tipgridAngular', downgradeComponent({ "component": GridComponent }))
     .run( [ 'PrintToConsole', function ( PrintToConsole ) {
         PrintToConsole.active = true;
     } ] )
