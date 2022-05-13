@@ -1,4 +1,4 @@
-// LINT_TAG BB65CF03A053C78DA8B6762A71CE786EAF3A20A82BD9D47878E826149BEED410
+// LINT_TAG 7AAD70B4DE08812DD05C5980FD7B7CE92F733068E2741FD821704EA3DB1E4D0
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -69,7 +69,8 @@ class SupplierFindFormController extends ComponentController {
             "parentSupplierId":     this.findForm.parentSupplierId,
             "businessUnit":         this.userData.businessUnit,
             "subtierType":          null,
-            "supplierSiteCodeMap":  this.userData.supplierSiteCodeMap
+            "supplierSiteCodeMap":  this.userData.supplierSiteCodeMap,
+            "useReqBuOnly":         this.findForm.useReqBuOnly
         };
 
         if (parentScope.name == "smAssociatedSubtiers") {
@@ -253,13 +254,16 @@ export function openSupplierFindForm(pageScope, params, multi, siteReturn) {
     currentScope.findForm.mfgOnly = undefined;
     currentScope.mfgReadOnly = false;
     currentScope.readOnlySupplierAndSite = false;
-    if (params && params.mfgOnly) {
-        currentScope.findForm.mfgOnly = true;
-        currentScope.mfgReadOnly = true;
-    }
-    if (params && params.supplierId) {
-        currentScope.findForm.supplier = params.supplierId;
-        currentScope.findSuppliers();
+    if (params) {
+        if (params.mfgOnly) {
+            currentScope.findForm.mfgOnly = true;
+            currentScope.mfgReadOnly = true;
+        }
+        if (params.supplierId) {
+            currentScope.findForm.supplier = params.supplierId;
+            currentScope.findSuppliers();
+        }
+        currentScope.findForm.useReqBuOnly = params.useReqBuOnly;
     }
     if (pageScope.userData.restrictSupplier) {
         let supplierDetails = currentScope.getSupplierInfo();
