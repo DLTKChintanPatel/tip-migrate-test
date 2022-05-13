@@ -1,4 +1,4 @@
-// LINT_TAG 19CC1AF06AD0578604E6AB5457EE2CD847C3FCBCD850A6D01CF505626D3D85BD
+// LINT_TAG 9D9E925B5AE04E675C3837E3B7B3C8A7848C17D72829551D241CA88E90B93A97
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -619,6 +619,7 @@ class SupplierCategoryController extends ComponentController {
         this.commodityValidate = this.srCategorySpecificData.supplierCategory.commodityValidate;
         this.partStatusEffectiveFrom = this.srCategorySpecificData.supplierCategory.partStatusEffectiveFrom;
         this.partStatusEffectiveTo = this.srCategorySpecificData.supplierCategory.partStatusEffectiveTo;
+        this.parentVNumberValidate = this.srCategorySpecificData.supplierCategory.parentVNumberValidate;
 
         // reporting
         this.ratingAlertUser = this.srCategorySpecificData.supplierCategory.ratingAlertUser;
@@ -645,6 +646,9 @@ class SupplierCategoryController extends ComponentController {
 
         this.qicWeightsData = this.srCategorySpecificData.srQicWeights;
         this.qualitativeTotal(this.qicWeightsData);
+
+        //Lock
+        this.lockParentVNumberFld = this.srCategorySpecificData.supplierCategory.lockParentVNumberFld;
 
         if (!this.userData.menuAccessMap.SRfrmSrSetup468) {
             this.gridCanEdit = false;
@@ -783,6 +787,7 @@ class SupplierCategoryController extends ComponentController {
         this.commodityValidate = "";
         this.partStatusEffectiveFrom = "";
         this.partStatusEffectiveTo = "";
+        // this.parentVNumberValidate = "";
 
         // reporting
         this.ratingAlertUser = "";
@@ -1201,8 +1206,9 @@ class SupplierCategoryController extends ComponentController {
     }
 
     setValuesFromDomain() {
-        let vendorTypeValid = lodash.get(this.domain, 'srCategorySpecificData.supplierCategory.vendorTypeValidate');
-        this.vendorTypeValidate = vendorTypeValid;
+        this.vendorTypeValidate = lodash.get(this.domain, 'srCategorySpecificData.supplierCategory.vendorTypeValidate');
+        this.lockParentVNumberFld = lodash.get(this.domain, 'srCategorySpecificData.supplierCategory.lockParentVNumberFld');
+        this.parentVNumberValidate = lodash.get(this.domain, 'srCategorySpecificData.supplierCategory.parentVNumberValidate');
     }
 
     saveAllChanges() {
@@ -1327,7 +1333,9 @@ class SupplierCategoryController extends ComponentController {
             "valueForNoRecpt":                  this.valueForNoRecpt,
             "qualUsesDateRec":                  this.qualUsesDateRec,
             "useWorkDays":                      this.useWorkDays,
-            "alwNcpcsGtNcqty":                  this.alwNcpcsGtNcqty
+            "alwNcpcsGtNcqty":                  this.alwNcpcsGtNcqty,
+            "lockParentVNumberFld":             this.lockParentVNumberFld,
+            "parentVNumberValidate":            this.parentVNumberValidate
         };
 
         let isValidSrCategory = this.validateSrcategorySetup();
@@ -1579,6 +1587,8 @@ class SupplierCategoryController extends ComponentController {
         this.usePoDatePromised = "T";
         this.poNullDateOntime = "T";
         this.caStatusRate = "CLS";
+        this.parentVNumberValidate = "O";
+        this.lockParentVNumberFld = "F";
         //this.poDelivPieces = 100;
         this.qualitativeTotal(this.qicWeightsData);
     }
