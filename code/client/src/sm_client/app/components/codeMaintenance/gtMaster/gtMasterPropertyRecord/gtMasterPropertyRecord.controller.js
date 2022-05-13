@@ -1,4 +1,4 @@
-// LINT_TAG E4ACAD932D81ECD912E389544C2F79EBF1E32888F3611EF248C2DE47828FFC27
+// LINT_TAG C7E037B45CFEA1F07DD60A41F7FB6093E9D16079B7496E3B4F8959223BD41FEF
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -399,7 +399,7 @@ class GTMasterPropertyRecordController extends GTMasterController {
                 this.enableDisableFields();
                 if (this.isFromGtMasterUIConfig) {
                     this.uiConfigSetup(); //Only for GtType maintenance
-                    if (!this.gttypedomain || this.gttypedomain.screenIsViewOnly) {
+                    if (!this.isWebAdminAndFromUiConfig() || !this.gttypedomain || this.gttypedomain.screenIsViewOnly) {
                         this.disableValidationIcons(this.criticalView);
                         this.disableValidationIcons(this.inventoryView);
                         this.disableValidationIcons(this.contractView);

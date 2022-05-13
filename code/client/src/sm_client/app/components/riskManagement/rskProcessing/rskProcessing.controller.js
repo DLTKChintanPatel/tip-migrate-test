@@ -1,4 +1,4 @@
-// LINT_TAG 54F6473FEEA9D6EAEC15FF2106A15EA23BBC65D16C9837FCADC8F2F7751E6AA4
+// LINT_TAG B284163535F24BB8592DF02D85D5D2FB699E634509A0F2D164FB779C47187452
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskManagement.controller';
@@ -715,7 +715,7 @@ class RskProcessingController extends RiskManagementController {
             }
         ];
 
-        if (this.isViewOnlyUIConfig() || (this.rskTypeDomain && this.rskTypeDomain.isFieldReadOnly)) {
+        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || (this.rskTypeDomain && this.rskTypeDomain.isFieldReadOnly)) {
             this.disableValidationIcons(this.adminDrawerView);
             this.disableValidationIcons(this.standardView);
         }

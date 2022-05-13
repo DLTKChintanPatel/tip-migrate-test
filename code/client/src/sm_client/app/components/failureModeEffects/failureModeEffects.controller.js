@@ -1,4 +1,4 @@
-// LINT_TAG 333E494D4BE206F7D93337362C14E91DAA55F10CED1D398866B539A2C4BBFD53
+// LINT_TAG 824C59C2A26E585B459AD11E46FEB6BFCFC4F2A7D0E619FE0F667BB938D99027
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -83,6 +83,9 @@ class FailureModeEffectsController extends ComponentController {
     }
 
     drilldownRevisedBy() {
+        if (this.isFromUIConfig) {
+            return;
+        }
         this.findFormLoaded.infoDrillDown = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             this.viewInfoDrilldown(this.domain.getFmeRecord().whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);

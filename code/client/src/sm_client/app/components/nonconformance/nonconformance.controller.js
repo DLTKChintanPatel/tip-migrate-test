@@ -1,4 +1,4 @@
-// LINT_TAG 23EC2ECA320CE189EA94444DDA4B16AD7F70B550BCEA431D8120507286EC6CF4
+// LINT_TAG 9835E204266967D5D45FE8C072207AACF31E2EA71912FC126549E51BC2A8FAD0
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -5508,11 +5508,15 @@ class NonconformanceController extends ComponentController {
     }
 
     disableIconsForViewOnlyUsers(allElements) {
-        if (this.isFromNcUIConfig && this.userData.menuAccessMap.NCfrmNcType372.accessType != "E") {
+        if ((this.isFromNcUIConfig && this.userData.menuAccessMap.NCfrmNcType372.accessType != "E") || !this.isWebAdminAndFromUiConfig()) {
             allElements.forEach(elements => {
                 this.disableValidationIcons(elements);
             });
         }
+    }
+
+    isWebAdminAndFromUiConfig() {
+        return (this.userData.isWebAdmin && this.isFromNcUIConfig);
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 247FF1DBFA88559F70E3EAD640623874EB6187F03F696799096BF94F749BB636
+// LINT_TAG F39A11E2B680C88F96087494BDFD57059F3EFF863CDD1E209F557ABA41631617
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -484,7 +484,7 @@ class GTMasterToolStatusController extends GTMasterController {
 
                 if (this.isFromGtMasterUIConfig) {
                     this.uiConfigSetup(); //Only for GtType maintenance
-                    if (!this.gttypedomain || this.gttypedomain.screenIsViewOnly) {
+                    if (!this.isWebAdminAndFromUiConfig() || !this.gttypedomain || this.gttypedomain.screenIsViewOnly) {
                         this.disableValidationIcons(this.criticalView);
                         this.disableValidationIcons(this.calibrationDueView);
                         this.disableValidationIcons(this.commentView);

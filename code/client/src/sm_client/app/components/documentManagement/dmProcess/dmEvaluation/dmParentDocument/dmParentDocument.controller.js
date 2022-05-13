@@ -1,4 +1,4 @@
-// LINT_TAG 75144B2B0D58CA41A6EDF5C08E3325B0A7F5BC1D89D1412D117B5202A684E430
+// LINT_TAG 5B1951310339226EB6BE843737BC71978BE240E063B0C3289E008EC8ECC0A9B6
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -959,6 +959,9 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     clickDownload(includeReportHeader) {
+        if (this.isFromUIConfiguration) {
+            return;
+        }
         if (!includeReportHeader || !this.domain.dmData.dmType.rptHeader || this.domain.getPwadmin().alwProcessRptPrint == "F") {
             this.downloadFile(this.domain.dmData.dmRecord);
             return;

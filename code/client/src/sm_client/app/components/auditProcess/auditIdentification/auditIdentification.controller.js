@@ -1,4 +1,4 @@
-// LINT_TAG D791ECC742A9FF1BEFCFEF4D656C37DAB1C80456DCDEB3FE53FDF389B4BE800A
+// LINT_TAG 2143E3046FB953C128232D56CEDE7B7409302C3EF27B18662F978738904189F3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -74,7 +74,7 @@ class AuditIdentificationController extends AuditProcessController {
             this.amTypeDomain = amTypeDomain;
             this.domain.setAmType(this.amTypeDomain.currentSelectedRecord);
             this.domain.setAuditIdentificationParams(this.amTypeDomain.currentSelectedRecord);
-
+            this.auditIdentificationData = this.amTypeDomain.currentSelectedRecord;
             this.setIsStatusViewOnly(true);
             this.loadUILayout(this.domain.getAmType().auditTypeCode, this.domain.getAmType().typeRev);
             this.setLanguageFromUiConfiguration();
@@ -2707,6 +2707,9 @@ class AuditIdentificationController extends AuditProcessController {
     }
 
     drilldownStartedBy() {
+        if (this.isFromAmUIConfig) {
+            return;
+        }
         this.findFormLoaded.infoDrillDown = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             this.viewInfoDrilldown(this.auditIdentificationData.amRecord.startedBy, this.vari[0].STARTED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
@@ -2947,6 +2950,9 @@ class AuditIdentificationController extends AuditProcessController {
     }
 
     supplierDrillDownOpen() {
+        if (this.isFromAmUIConfig) {
+            return;
+        }
         this.showInfoDrilldownFrom(this.auditIdentificationData.amRecord.supplier, this.vari[0].SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER, this.auditIdentificationData.amRecord.siteCode);
     }
 

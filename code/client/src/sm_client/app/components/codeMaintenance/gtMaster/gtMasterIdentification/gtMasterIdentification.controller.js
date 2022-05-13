@@ -1,4 +1,4 @@
-// LINT_TAG 9E9C9386365BABCB3A9E1B72F345AF2F4F59EB5F55AFB51DBBAB69DDCEA081AA
+// LINT_TAG 20A7DE10BF24CF0E19F3B2D0637ABC14831CBB64A69AE2CB7377D95BD314E4D3
 'use strict';
 import GTMasterController from '../gtMaster.controller';
 import $log from 'hlog';
@@ -686,7 +686,7 @@ class GTMasterIdentificationController extends GTMasterController {
                 $('#catalogText').attr('contenteditable', !this.lookUpUIElementById["catalogText"].isReadOnly);
                 if (self.isFromGtMasterUIConfig) {
                     self.uiConfigSetup(); //Only for GtType maintenance
-                    if (!this.gttypedomain || this.gttypedomain.screenIsViewOnly) {
+                    if (!this.isWebAdminAndFromUiConfig() || !this.gttypedomain || this.gttypedomain.screenIsViewOnly) {
                         this.disableValidationIcons(this.criticalView);
                         this.disableValidationIcons(this.poDetailView);
                         this.disableValidationIcons(this.contractView);

@@ -1,4 +1,4 @@
-// LINT_TAG 780260D4639B32C7FB074002A6EDFBE7511E08436A636076B7461373F60A2B6D
+// LINT_TAG 1581C690E64261846BFCE8574F3A018D8BF1C03D2445809595F0CF7C38B9D5ED
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -398,6 +398,9 @@ class ChProductComplaintController extends ComplaintHandlingController {
     }
 
     limitByCHQty() {
+        if (this.isFromChUIConfig) {
+            return;
+        }
         let limit = this.chRecord.chQtyCh;
         if ( this.chProductComplaint.product.lineQty > limit) {
             this.chProductComplaint.product.lineQty = limit;
@@ -459,6 +462,9 @@ class ChProductComplaintController extends ComplaintHandlingController {
     }
 
     dataModified () {
+        if (this.isFromChUIConfig) {
+            return;
+        }
         if ( this.chRecord.chsn && !this.dataLoading ) {
             this.domain.isChUpdating = true;
             //Lock the record
@@ -469,6 +475,9 @@ class ChProductComplaintController extends ComplaintHandlingController {
     }
 
     drilldownRevisedBy () {
+        if (this.isFromChUIConfig) {
+            return;
+        }
         this.domain.findFormLoaded.tipinfodrilldownform = true;
         this.timeout(() => {
             this.viewInfoDrilldown( this.chProductComplaint.product.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
@@ -3595,6 +3604,9 @@ class ChProductComplaintController extends ComplaintHandlingController {
     }
 
     workOrderModified() {
+        if (this.isFromChUIConfig) {
+            return;
+        }
         if (!this.dataLoading) {
             this.dataModified();
             if (this.chProductComplaint.product.workOrder) {
@@ -3631,6 +3643,9 @@ class ChProductComplaintController extends ComplaintHandlingController {
     }
 
     loadPartNumberDetails() {
+        if (this.isFromChUIConfig) {
+            return;
+        }
         let params1 = {
             "partNumber":                  this.chProductComplaint.product.partNumber,
             "businessUnit":                this.userData.businessUnit,
@@ -3775,10 +3790,16 @@ class ChProductComplaintController extends ComplaintHandlingController {
     }
 
     projectChanged() {
+        if (this.isFromChUIConfig) {
+            return;
+        }
         this.projectOrContractChanged('project');
     }
 
     contractChanged() {
+        if (this.isFromChUIConfig) {
+            return;
+        }
         this.projectOrContractChanged('contract');
     }
 

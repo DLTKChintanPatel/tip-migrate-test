@@ -1,4 +1,4 @@
-// LINT_TAG B641969C53C05B3F94FC2D17C993AFAADFBC4B60A830D23560DD8C22167248DA
+// LINT_TAG 512D548A685BB4AE1CDEBB7532A707DF0C9EDFE1C055C4B403C9906930711853
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskManagement.controller';
@@ -450,7 +450,7 @@ class RskClosureController extends RiskManagementController {
                 "helpdoc_key":             "CLOSURE_COMMENTS"
             }
         ];
-        if (this.isViewOnlyUIConfig() || (this.rskTypeDomain && this.rskTypeDomain.isFieldReadOnly)) {
+        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || (this.rskTypeDomain && this.rskTypeDomain.isFieldReadOnly)) {
             this.disableValidationIcons(this.adminDrawerView);
             this.disableValidationIcons(this.generalView);
         }

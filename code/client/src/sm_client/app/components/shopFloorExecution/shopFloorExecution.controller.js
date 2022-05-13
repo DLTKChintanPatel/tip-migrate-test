@@ -1,4 +1,4 @@
-// LINT_TAG 9539C36C77CB629F65C61F85EEBD6A320B9D4D48AB5E3944CDCEC343D4184BDD
+// LINT_TAG 97E4CF6D4723BE8C59728A1B46A9D1FE44E867CD67AA504C2266FF669D747612
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -228,6 +228,10 @@ class ShopFloorExecutionController extends ComponentController {
 
         $scope.$on('$viewContentLoaded', function() {
             importingSplitterPosition("ShopFloorSplitter");
+        });
+
+        $scope.$on('UPDATE_OP_NOTES', function() {
+            self.getOperationNotesData();
         });
 
         $scope.$on('LAUNCH_GROUP_MANAGEMENT', function() {
@@ -1781,7 +1785,9 @@ class ShopFloorExecutionController extends ComponentController {
         self.domain.currentOperationInfo.hasBeenOverridden = false;
         self.domain.currentOperationInfo.operation = {};
         self.domain.currentOperationInfo.woOperationStepRecord = selectedRow;
-        self.getOperationNotesData();
+        if (!self.domain.fromSfeInstruction) {
+            self.getOperationNotesData();
+        }
         self.domain.eligibleForPerformingReverse = false;
         self.domain.setSfeInstructionData(null);
         self.domain.opChngEventBroadcastedFromOpSelChange = false;
@@ -9064,8 +9070,9 @@ class ShopFloorExecutionController extends ComponentController {
                 "businessUnit": this.userData.businessUnit
             };
 
-            this.shopFloorExecutionService.getOperationNotes(request)
+            this.dataService.getOperationNotes(request)
                 .then(data => {
+                    data = data.data;
                     $log.info('Received: ', data);
                     if (data.message && data.messageType == 'ERROR') {
                         self.$state.go('error', { "data": data.message });

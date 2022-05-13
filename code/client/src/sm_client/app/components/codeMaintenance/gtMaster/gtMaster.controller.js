@@ -1,4 +1,4 @@
-// LINT_TAG C366E35AE485B46A15D409546F5308A6C44316FD68526E8C75379520E1C96A0E
+// LINT_TAG B5CA6C45E3EF6756D5A78998FE80463EC8197E10C86D044888771FC3FBF5E8A5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -606,6 +606,10 @@ class GTMasterController extends CodeMaintenanceController {
 
     deleteReactiveGtMaster(params) {
         return this.dataService.deleteReactiveGtMaster(params).then(result => result.data);
+    }
+
+    isWebAdminAndFromUiConfig() {
+        return (this.userData.isWebAdmin && this.isFromGtMasterUIConfig);
     }
 
     handleValidationErrors(message, isFromCopyWizard = false) {

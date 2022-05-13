@@ -1,4 +1,4 @@
-// LINT_TAG 5EB71E8ABC4572B79075DEEAE36BD64914DE1F11C011300C99C72C73EAD2AB1
+// LINT_TAG D7ABE6ACE006F180A25BAF34A9570246D098E3D360E151C10289233EB07D1C34
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
@@ -772,7 +772,7 @@ class FmeProcessingController extends FailureModeEffectsController {
             }
         ];
 
-        if (this.isViewOnlyUIConfig()) {
+        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig()) {
             this.disableValidationIcons(this.adminDrawerView);
             this.disableValidationIcons(this.standardView);
         }
