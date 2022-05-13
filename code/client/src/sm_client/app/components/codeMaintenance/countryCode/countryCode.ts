@@ -16,6 +16,7 @@ import {downgradeComponent, downgradeModule, UpgradeComponent} from '@angular/up
 import {CountryCodeAngularModule} from './countryCodeAngular/countryCodeAngular.module';
 import {CountryCodeAngular} from './countryCodeAngular/countryCodeAngular.component';
 import {CountryCodeList} from './countryCodeList/countryCodeList.component';
+import {CountryCodeQuery} from './countryCodeQuery/countryCodeQuery.component';
 
 // The function that will bootstrap the Angular module (when/if necessary).
 // (This would be omitted if we provided an `NgModuleFactory` directly.)
@@ -25,7 +26,7 @@ import {CountryCodeList} from './countryCodeList/countryCodeList.component';
 let countryCode = angular.module('countryCode', [
     'ui.router',
     'ui.bootstrap',
-    countryCodeQuery.name,
+    // countryCodeQuery.name,
     // countryCodeList.name,
     countryCodeFormView.name,
     // downgradeModule(countryCodeAngularBootstrapFn)
@@ -43,6 +44,7 @@ let countryCode = angular.module('countryCode', [
 .directive('countrycode', countryCodeComponent)
 .directive('countrycodeangular', downgradeComponent({component: CountryCodeAngular}))
 .directive('countrycodelist', downgradeComponent({component: CountryCodeList}))
+.directive('countrycodequery', downgradeComponent({component: CountryCodeQuery}))
 .factory('countryCodeDomain', countryCodeDomain.factory)
 .factory('countryCodeService', countryCodeService.factory)
 export default countryCode;
