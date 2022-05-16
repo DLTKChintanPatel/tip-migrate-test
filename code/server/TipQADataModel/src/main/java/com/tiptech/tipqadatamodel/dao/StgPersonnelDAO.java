@@ -104,8 +104,13 @@ public class StgPersonnelDAO extends BaseDAO{
         return  stgPersonnelList;
     }
 
-    public TmPersonnel getTmPersonnel(String personnelId) throws Exception{
+    public TmPersonnel getTmPersonnel(String loginid, String personnelId) throws Exception{
         List<QueryCondition> conditions = new ArrayList();
+        if(loginid != null) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginid));
+        } else {
+            conditions.add(new QueryCondition(ConditionType.NULL, "loginid", null));
+        }
         conditions.add(new QueryCondition(ConditionType.EQ, "personnelId", personnelId));
         TmPersonnel tmPersonnel = (TmPersonnel) querySingle(TmPersonnel.class, conditions);
         if(Objects.isNull(tmPersonnel)) {
