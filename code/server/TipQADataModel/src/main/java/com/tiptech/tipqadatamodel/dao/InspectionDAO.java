@@ -1,4 +1,4 @@
-// LINT_TAG A0994ABE6A78DFFA9432458AB95E3382F8E8818A193C8157E2FC4BC572479888
+// LINT_TAG 2C46B10FAC228B38327886D99209694C8B3D077A8261EE4ED6D558DA18AEC1E8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -2310,7 +2310,7 @@ public class InspectionDAO extends BaseDAO {
 
         List<String> partsWithQuote = new ArrayList<>();
         for (String partNumber : partList) {
-            partsWithQuote.add("'" + partNumber +"'");
+            partsWithQuote.add("'" + partNumber.replaceAll("\'", "\'\'") +"'");
         }
 
         sb.append( "SELECT * \n" );

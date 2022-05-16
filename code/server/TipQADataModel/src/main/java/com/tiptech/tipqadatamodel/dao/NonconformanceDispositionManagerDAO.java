@@ -1,4 +1,4 @@
-// LINT_TAG B12C7204DD39E3610FD89B524BBFE11CC171E4A3276A24460365F4ADB2BD2EC
+// LINT_TAG 19F976075E7E0FE9C1C3C061A3825EBFE560B176B0A8F03AAA755A7D08E3C6A4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -454,7 +454,7 @@ public class NonconformanceDispositionManagerDAO extends BaseDAO {
 
         List<String> partsWithQuote = new ArrayList<>();
         for (String partNumber : partList) {
-            partsWithQuote.add("'" + partNumber +"'");
+            partsWithQuote.add("'" + partNumber.replaceAll("\'", "\'\'") +"'");
         }
 
         sb.append("SELECT NCLINE_D.* \n");

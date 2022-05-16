@@ -1,4 +1,4 @@
-// LINT_TAG 7932A89F64127428B0DF26E3A4D3ECBF7D09B0137BEDDC411D0C1586154A4104
+// LINT_TAG C65824EC546FEBF1E4601FDC9D56EB1BC06F4AA6DC3D32DDE619758A472D3D04
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -278,7 +278,7 @@ public class RiTransactDAO extends BaseDAO {
 
         List<String> partsWithQuote = new ArrayList<>();
         for (String partNumber : partList) {
-            partsWithQuote.add("'" + partNumber +"'");
+            partsWithQuote.add("'" + partNumber.replaceAll("\'", "\'\'") +"'");
         }
 
         sb.append("SELECT * \n");

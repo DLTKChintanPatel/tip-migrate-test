@@ -1,4 +1,4 @@
-// LINT_TAG 76522CBED62DC2B9EE33512CFDD8FF4DB0292A2AFC630F86E22922AC2E926816
+// LINT_TAG D2890FDC23365B8C501A7559EAE496E6D2E9EAC01363540D4654D4677F8945C7
 package com.tiptech.tipqadatamodel.dao;
 
 /**
@@ -277,7 +277,7 @@ public class SerialDAO extends BaseDAO {
 
         List<String> partsWithQuote = new ArrayList<>();
         for (String partNumber : partList) {
-            partsWithQuote.add("'" + partNumber +"'");
+            partsWithQuote.add("'" + partNumber.replaceAll("\'", "\'\'") +"'");
         }
 
         sb.append( "SELECT COUNT(1) \n" );
@@ -337,7 +337,7 @@ public class SerialDAO extends BaseDAO {
 
         List<String> partsWithQuote = new ArrayList<>();
         for (String partNumber : partList) {
-            partsWithQuote.add("'" + partNumber +"'");
+            partsWithQuote.add("'" + partNumber.replaceAll("\'", "\'\'") +"'");
         }
 
         sb.append( "SELECT * \n" );
