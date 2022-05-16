@@ -1,8 +1,13 @@
 <div class=" white-bk" style="padding:20px">
     <div class="row">
         <div class='col-xs-12'>
-            Country Code List
-            <tipgrid-angular [dataSource]="mapSource" [gridColumns]="newColumns"></tipgrid-angular>
+            <tipgrid-angular 
+                [gridContainer]="countryCodeGridContainer"
+                [gridConfig]="countryCodeGridConfig"
+                [results]="countryCodeGridData"
+                [stateGenericName]="countryCodeGridGenericName"
+                [lang]="vari[0]">
+            </tipgrid-angular>
 
             <!-- <tipgrid-angular -->
                 <!-- gridcontainer="vm.countryCodeGridContainer"
