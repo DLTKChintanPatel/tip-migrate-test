@@ -7625,8 +7625,7 @@ public class InterfaceToTipQaDataService {
                     if(agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue())) {
                         tmPersonnel = stgPersonnelDAO.getTmPersonnelByPersonnelIdAndMrpType(agentInfo.getMrpType(), stgPersonnel.getPersonnelId());
                     } else {
-                        tmPersonnel = stgPersonnelDAO.getTmPersonnel(loginIdLowercase,
-                                stgPersonnel.getPersonnelId());
+                        tmPersonnel = stgPersonnelDAO.getTmPersonnel(stgPersonnel.getPersonnelId());
                     }
 
                     if(!(tmPersonnel.getTmPersonnelPk() > 0L) && isIntegratingActiveDirectory(agentInfo)) {
