@@ -67,7 +67,7 @@ class sfeListService {
             {
                 "alignment": 'center',
                 "dataField": 'partDesc',
-                "caption":   lang.PART_DESC
+                "caption":   lang.PART_DESCRIPTION
             },
             {
                 "alignment": 'center',
@@ -254,7 +254,7 @@ class sfeListService {
             {
                 "alignment": 'center',
                 "dataField": 'partDesc',
-                "caption":   lang.PART_DESC
+                "caption":   lang.PART_DESCRIPTION
             },
             {
                 "alignment": 'center',
