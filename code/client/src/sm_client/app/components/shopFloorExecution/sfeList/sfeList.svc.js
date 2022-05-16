@@ -66,6 +66,11 @@ class sfeListService {
             },
             {
                 "alignment": 'center',
+                "dataField": 'partDesc',
+                "caption":   lang.PART_DESC
+            },
+            {
+                "alignment": 'center',
                 "dataField": 'partRevision',
                 "caption":   lang.PART_REVISION
             },
@@ -161,6 +166,11 @@ class sfeListService {
             },
             {
                 "alignment": 'center',
+                "dataField": 'projectDesc',
+                "caption":   lang.PROJECT_DESC
+            },
+            {
+                "alignment": 'center',
                 "dataField": 'orderQty',
                 "caption":   lang.ORDER_QUANTITY
             },
@@ -243,6 +253,11 @@ class sfeListService {
             },
             {
                 "alignment": 'center',
+                "dataField": 'partDesc',
+                "caption":   lang.PART_DESC
+            },
+            {
+                "alignment": 'center',
                 "dataField": 'partRevision',
                 "caption":   lang.PART_REVISION
             },
@@ -275,6 +290,11 @@ class sfeListService {
                 "alignment": 'center',
                 "dataField": 'project',
                 "caption":   lang.PROJECT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'projectDesc',
+                "caption":   lang.PROJECT_DESC
             },
             {
                 "alignment": 'center',
