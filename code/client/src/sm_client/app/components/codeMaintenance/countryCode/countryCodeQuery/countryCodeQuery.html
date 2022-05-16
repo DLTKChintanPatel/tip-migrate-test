@@ -4,7 +4,7 @@
             <div class="pull-right">
                 <!-- dx Checck Box Not working yet -->
                 <label>
-                    <dx-check-box [value]="true" text={{vari[0].ACTIVE}} [(ngModel)]="domain.queryData.active"></dx-check-box>
+                    <dx-check-box [(value)]="domain.queryData.active" text={{vari[0].ACTIVE}}></dx-check-box>
                 </label>
                 <button class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
                 <button class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
