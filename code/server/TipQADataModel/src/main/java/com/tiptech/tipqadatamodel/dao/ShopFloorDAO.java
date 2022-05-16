@@ -693,10 +693,11 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( "G_WORK_ORDERS.PLAN_NUMBER, \n" );
         sb.append( "G_WORK_ORDERS.PLAN_REVISION, \n" );
         sb.append( "G_WORK_ORDERS.BUSINESS_UNIT, \n" );
-        sb.append( "G_WORK_ORDERS.ROUTE_NUMBER \n" );
-        
+        sb.append( "G_WORK_ORDERS.ROUTE_NUMBER, \n" );
+        sb.append( "G_PROJECT.PROJECT_DESC \n" );
         sb.append( "FROM SN_TRANS_CURR \n" );
         sb.append( "INNER JOIN G_WORK_ORDERS ON G_WORK_ORDERS.WORK_ORDER = SN_TRANS_CURR.WORK_ORDER AND G_WORK_ORDERS.BUSINESS_UNIT IN (:buList) \n" );
+        sb.append(" LEFT JOIN G_PROJECT ON G_PROJECT.PROJECT = G_WORK_ORDERS.PROJECT AND G_PROJECT.BUSINESS_UNIT IN (:buList) \n");
         sb.append( "LEFT JOIN SFE_PRIORITY ON SFE_PRIORITY.WORK_ORDER = SN_TRANS_CURR.WORK_ORDER AND SFE_PRIORITY.BUSINESS_UNIT = SN_TRANS_CURR.BUSINESS_UNIT \n" );
         sb.append( "LEFT JOIN SFE_WORK_ORDER_PRIORITY ON SFE_WORK_ORDER_PRIORITY.PRIORITY = SFE_PRIORITY.PRIORITY AND SFE_WORK_ORDER_PRIORITY.BUSINESS_UNIT = SFE_PRIORITY.BUSINESS_UNIT \n" );
         sb.append( "LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = SN_TRANS_CURR.PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN (:buList) \n" );
@@ -829,7 +830,7 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setPlanRevision(isNull(item[51]) ? 0L : ((BigDecimal) item[51]).longValue());
             dto.setBusinessUnit((String) item[52]);
             dto.setRouteNumber(isNull(item[53]) ? 1L : ((BigDecimal) item[53]).longValue());
-            
+            dto.setProjectDesc((String) item[54]);
             response.add( dto );
         }
 

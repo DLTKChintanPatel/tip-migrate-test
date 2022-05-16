@@ -81,6 +81,8 @@ public class SFETraceableItemDTO {
     private String businessUnit;
     private long routeNumber;
 
+    private String projectDesc;
+
     public SFETraceableItemDTO () {
     }
 
@@ -522,5 +524,13 @@ public class SFETraceableItemDTO {
 
     public void setRouteNumber(long routeNumber) {
         this.routeNumber = routeNumber;
+    }
+
+    public String getProjectDesc() {
+        return projectDesc;
+    }
+
+    public void setProjectDesc(String projectDesc) {
+        this.projectDesc = projectDesc;
     }
 }
