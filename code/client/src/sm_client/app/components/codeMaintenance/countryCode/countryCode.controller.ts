@@ -44,10 +44,9 @@ class CountryCodeController extends ComponentController {
             }
         });
 
-        //TODO: previousState was not being found after integrating angular-hybrid, commenting it to skip the failure for now
-        // if (!this.$state.previousState.name.includes("app.codemaintenance.countrycode")) {
-        //     this.domain.clear();
-        // }
+        if (!this.$state.previousState.name.includes("app.codemaintenance.countrycode")) {
+            this.domain.clear();
+        }
 
         this.readOnly = this.userData.menuAccessMap.ACfrmAcCountryCode330.accessType == 'E' ? false : true;
     }
