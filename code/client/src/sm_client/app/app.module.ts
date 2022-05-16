@@ -11,6 +11,8 @@ import { FormsModule } from '@angular/forms';
  import {GridComponent} from './components/grid/gridAngular/grid.component';
  import { CountryCodeQuery } from './components/codeMaintenance/countryCode/countryCodeQuery/countryCodeQuery.component';
  import {countryCodeQueryState} from './components/codeMaintenance/countryCode/countryCodeQuery/countryCodeQueryState';
+import { CountryCodeFormView } from './components/codeMaintenance/countryCode/countryCodeFormView/countryCodeFormView.component';
+import { countryCodeFormViewState } from './components/codeMaintenance/countryCode/countryCodeFormView/countryCodeFormViewState';
 // import {CoreModule} from './core/core.module';
 
 @NgModule({
@@ -26,9 +28,10 @@ import { FormsModule } from '@angular/forms';
       countryCodeAngularState, 
       countryCodeListState, 
       countryCodeQueryState,
+      countryCodeFormViewState
     ]})
   ],
-  declarations: [GridComponent, CountryCodeList, CountryCodeQuery]
+  declarations: [GridComponent, CountryCodeList, CountryCodeQuery, CountryCodeFormView]
 })
 
 export class AppNgModule {

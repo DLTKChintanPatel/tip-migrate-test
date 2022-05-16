@@ -51,7 +51,7 @@ export class CountryCodeList implements OnInit {
     ngOnInit(): void {
         
     }
-    constructor(dataService: DataService,countryCodeService: CountryCodeService, 
+    constructor(dataService: DataService, countryCodeService: CountryCodeService, 
         countryCodeListService: CountryCodeListService, countryCodeDomain: CountryCodeDomain, 
         messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter) {
         // super("countryCodeList",countryCodeService, dataService, null, countryCodeDomain, null, null, null, null, messageDialogBoxService);
