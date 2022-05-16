@@ -1,4 +1,4 @@
-// LINT_TAG 6C0E4211BE081BD148535A19526B7F0AEF28FBB550BB667A920144787C147B03
+// LINT_TAG F029140D8427281D32E629015A8D7D1BF2754059E8BB4666537A75626510F7C2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -52,6 +52,7 @@ public class QueryRequestDTO extends RequestDTO {
     private boolean isActionItemQuery;
     private boolean isWitnessQuery;
     private boolean isInspectionQuery;
+    private Boolean includeFailChain;
     private Map<String, Set<String>> supplierSiteCodeMap;
     public QueryRequestDTO() {
         this.ignoreSupplierRestriction = false;
@@ -332,6 +333,14 @@ public class QueryRequestDTO extends RequestDTO {
 
     public void setIsInspectionQuery(boolean isInspectionQuery) {
         this.isInspectionQuery = isInspectionQuery;
+    }
+
+    public Boolean getIncludeFailChain() {
+        return includeFailChain;
+    }
+
+    public void setIncludeFailChain(Boolean includeFailChain) {
+        this.includeFailChain = includeFailChain;
     }
 
     public Map<String, Set<String>> getSupplierSiteCodeMap() {

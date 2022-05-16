@@ -1,4 +1,4 @@
-// LINT_TAG 96F242E62F6A16914CB7D63A191FFC279FE6D8D6885FD7C66F89167DDB17A909
+// LINT_TAG 47813C2FE97CC104F196243F62EFF7586D8B7803F6BF0187CD37D51EDCC5E91B
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -55,6 +55,8 @@ public class MaterialAllocationDTO {
     
     //TCM_TRANSACTION
     private String preReleaseNumber;
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date roomTemperatureExpirationDate;
     
     //TCM_INV_STAT

@@ -87,6 +87,13 @@ public class GLotTransactionsDAO {
         } else {
             cr.add(Restrictions.isNull("planningGroup"));
         }
+
+        if(stgInventoryTransaction.getInvAbbr() != null) {
+            cr.add(Restrictions.eq("invAbbr", stgInventoryTransaction.getInvAbbr()));
+        } else {
+            cr.add(Restrictions.isNull("invAbbr"));
+        }
+
         if (stgInventoryTransaction.getProjectId() != null && stgInventoryTransaction.getTaskId() != null) {
             cr.add(Restrictions.or(Restrictions.eq("projectId", stgInventoryTransaction.getProjectId()),
                     Restrictions.eq("taskId", stgInventoryTransaction.getTaskId())));

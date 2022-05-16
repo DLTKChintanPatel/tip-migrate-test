@@ -1,4 +1,4 @@
-// LINT_TAG 612895C04366A6AAFCD086870500BBA233FF75404600E85A21FC63ADFA5B633C
+// LINT_TAG DE7F4F7D0F7FC39C0AAEE4605B68234334DA94C5EDAE41FAA319780C62358CB4
 package com.tiptech.tipqadatamodel.dto;
 
 import java.util.Date;
@@ -19,6 +19,7 @@ public class GTaskPlanTemplateLowerDetailsDTO {
      private String header;
      private String riskAssessmentReq;
      private String isUpdating;
+     private String taskApprovalRequired;
 
     public GTaskPlanTemplateLowerDetailsDTO() {
     }
@@ -38,6 +39,7 @@ public class GTaskPlanTemplateLowerDetailsDTO {
         this.taskCompletion = (String) element[11];
         this.header = (element[12] == null) ? "F" : (String) element[12];
         this.riskAssessmentReq = (element[13] == null) ? "F" : (String) element[13];
+        this.taskApprovalRequired = ( element[14] == null) ? "F" : (String) element[14];
     }
 
     public String getRiskAssessmentReq() {
@@ -158,5 +160,13 @@ public class GTaskPlanTemplateLowerDetailsDTO {
 
     public void setIsUpdating(String isUpdating) {
         this.isUpdating = isUpdating;
+    }
+
+    public String getTaskApprovalRequired() {
+        return taskApprovalRequired;
+    }
+
+    public void setTaskApprovalRequired(String taskApprovalRequired) {
+        this.taskApprovalRequired = taskApprovalRequired;
     }
 }
