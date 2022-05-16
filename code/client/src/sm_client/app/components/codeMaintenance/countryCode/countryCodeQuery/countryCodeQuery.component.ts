@@ -1,15 +1,17 @@
 // LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
-// import { Logger } from "tslog";
-import CountryCodeController from '../countryCode.controller'
 
 import { Component, OnInit } from '@angular/core';
 import DataService from '../../../../common/dataservice/dataService';
 import { dataServiceProvider, 
     messageDialogBoxServiceProvider,
-    countryCodeServiceProvider,
     getDomainService,
 } from '../../../../common/ajs-upgraded-providers';
+
+import {
+    countryCodeServiceProvider,
+    countryCodeDomainProvider
+} from '../ajs-country-code-upgraded-provider';
 import {UIRouter} from '@uirouter/angular';
 import { CountryCodeQueryService } from './countryCodeQuery.svc';
 import CountryCodeService from '../countryCode.svc'
@@ -26,7 +28,7 @@ import {MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
         messageDialogBoxServiceProvider,
         countryCodeServiceProvider,
         CountryCodeQueryService,
-        getDomainService('countryCodeDomain', CountryCodeDomain), 
+        countryCodeDomainProvider, 
     ]
   })
 

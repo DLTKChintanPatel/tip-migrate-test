@@ -8,9 +8,11 @@ import { Component, OnInit } from '@angular/core';
 import DataService from '../../../../common/dataservice/dataService';
 import { dataServiceProvider, 
     messageDialogBoxServiceProvider,
-    countryCodeServiceProvider,
-    getDomainService,
 } from '../../../../common/ajs-upgraded-providers';
+import {
+    countryCodeServiceProvider,
+    countryCodeDomainProvider
+} from '../ajs-country-code-upgraded-provider';
 import { CountryCodeListService } from './countryCodeList.svc';
 import CountryCodeService from '../countryCode.svc'
 import CountryCodeDomain from '../countryCode.domain';
@@ -29,7 +31,7 @@ import {UIRouter} from '@uirouter/angular';
         messageDialogBoxServiceProvider,
         countryCodeServiceProvider,
         CountryCodeListService,
-        getDomainService('countryCodeDomain', CountryCodeDomain), 
+        countryCodeDomainProvider, 
     ]
   })
 

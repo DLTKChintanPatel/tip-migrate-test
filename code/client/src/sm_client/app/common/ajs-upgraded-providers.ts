@@ -1,6 +1,5 @@
 import DataService from './dataservice/dataService';
 import MessageDialogBoxService from '../components/messageDialogBox/messageDialogBox.service';
-import CountryCodeService from '../components/codeMaintenance/countryCode/countryCode.svc';
 
 export function dataServiceFactory($injector: any) {
   return $injector.get('dataService');
@@ -22,18 +21,8 @@ export const messageDialogBoxServiceProvider = {
   deps: ['$injector']
 };
 
-export function countryCodeServiceFactory($injector: any) {
-  return $injector.get('countryCodeService');
-}
-
-export const countryCodeServiceProvider = {
-  provide: CountryCodeService,
-  useFactory: countryCodeServiceFactory,
-  deps: ['$injector']
-};
-
-// using for Domains only now
-export function getDomainService <T> (serviceName: string, service: T) {
+// generic AngluarJS Service converter
+export function getService <T> (serviceName: string, service: T) {
   return {
       provide: service, 
       useFactory: ($injector: any) => $injector.get(serviceName), 
