@@ -618,8 +618,8 @@ public class ShopFloorDAO extends BaseDAO {
             index++;
             dto.setShopFloorHeaderEnable(StringHelper.getStringValueFromQueryResult(item[index++]));
             dto.setRouteNumber(item[index] == null ? 1L : ((BigDecimal)item[index]).longValue());
+            index++;
             dto.setProjectDesc((String) item[index++] );
-            //index++;
             if (loadAdditionalField) {
                 dto.setStepSn(item[index] == null ? 0L : ((BigDecimal)item[index]).longValue());
                 index++;
