@@ -1,4 +1,4 @@
-// LINT_TAG 42894159358D796C5654AF363D32C2B3030354B45B085DA116C8C025FE5A4400
+// LINT_TAG 249E445D6BEF2F5F3A6871F166A2E944B3D50661DF6959B04FB62B3105B4ED28
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../riPartGroupToCommonRelation.controller';
@@ -94,6 +94,16 @@ class RiPartGroupToCommonCritController extends PartGroupToCommonRelationControl
             "mode":          'cell',
             "allowUpdating": !self.isScreenReadOnly,
         };
+
+        gridConfig['onInitialized'] = (e) =>{
+            if (!this.isNullOrEmpty(this.domain.partGroupToCommonRelationGridState)) {
+                if (!this.isNullOrEmpty(this.domain.riPartGroupToCommonCritListGridData)) {
+                    this.domain.partGroupToCommonRelationGridState.selectedRowKeys = this.domain.riPartGroupToCommonCritListGridData;
+                }
+                e.component.state(this.domain.partGroupToCommonRelationGridState);
+            }
+        };
+
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {
             superOnContentReady(e);
@@ -124,6 +134,7 @@ class RiPartGroupToCommonCritController extends PartGroupToCommonRelationControl
                         self_.domain.partGroupCritList = items;
                     });
             }
+            this.domain.partGroupToCommonRelationGridState = e.component.state();
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
