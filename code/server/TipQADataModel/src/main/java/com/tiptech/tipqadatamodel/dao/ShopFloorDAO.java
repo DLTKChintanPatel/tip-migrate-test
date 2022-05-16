@@ -287,7 +287,8 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append(" G_MANUFACTURING_PLAN.SHOP_FLOOR_HEADER_MTSN, \n");
         sb.append(" G_MANUFACTURING_PLAN.SHOP_FLOOR_HEADER_ATTACH_GRP, \n");
         sb.append(" G_MANUFACTURING_PLAN.SHOP_FLOOR_HEADER_ENABLE, \n");
-        sb.append(" G_WORK_ORDERS.ROUTE_NUMBER \n");
+        sb.append(" G_WORK_ORDERS.ROUTE_NUMBER, \n");
+        sb.append(" G_PROJECT.PROJECT_DESC \n ");
         if (loadAdditionalField) {
             sb.append(" , gwoos.STEP_SN \n");
         }
@@ -617,7 +618,8 @@ public class ShopFloorDAO extends BaseDAO {
             index++;
             dto.setShopFloorHeaderEnable(StringHelper.getStringValueFromQueryResult(item[index++]));
             dto.setRouteNumber(item[index] == null ? 1L : ((BigDecimal)item[index]).longValue());
-            index++;
+            dto.setProjectDesc((String) item[index++] );
+            //index++;
             if (loadAdditionalField) {
                 dto.setStepSn(item[index] == null ? 0L : ((BigDecimal)item[index]).longValue());
                 index++;
