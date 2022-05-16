@@ -1,4 +1,4 @@
-// LINT_TAG B4C1D4DFA72CAAA146C1C85336EABA1F5525AACC20671ADB56004C10AC10CE6E
+// LINT_TAG 78BCE9A759E3EBA6C8C908DE6980982106786DB3B5BECF4BDD476ADD39188342
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -7097,6 +7097,8 @@ public class NonconformanceService {
             req.setApprovalMtsn(mtsn);
         }
         ncRecord.setApprovalMtsn(memoService.saveMemo("NC", req.getBusinessUnit(), req.getApprovalDescription(), 0L));
+        ncRecord.setDateModified(dateUtils.getCurrentUTCDate());
+        ncRecord.setWhoModified(userInfo.getLoginId());
         nonconformanceDAO.updateNonconformance(ncRecord);
         response.setNcRecord(ncRecord);
         return response;
