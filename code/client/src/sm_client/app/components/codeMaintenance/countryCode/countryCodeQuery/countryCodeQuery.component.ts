@@ -10,6 +10,7 @@ import { dataServiceProvider,
     countryCodeServiceProvider,
     getDomainService,
 } from '../../../../common/ajs-upgraded-providers';
+import {UIRouter} from '@uirouter/angular';
 import { CountryCodeQueryService } from './countryCodeQuery.svc';
 import CountryCodeService from '../countryCode.svc'
 import CountryCodeDomain from '../countryCode.domain';
@@ -35,13 +36,14 @@ export class CountryCodeQuery implements OnInit {
     vari: any[];
     domain: CountryCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
 
     ngOnInit(): void {
         
     }
 
     constructor(countryCodeQueryService: CountryCodeQueryService, dataService: DataService, 
-        countryCodeDomain: CountryCodeDomain, messageDialogBoxService: MessageDialogBoxService) {
+        countryCodeDomain: CountryCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter) {
         // super("countryCodeQuery", countryCodeQueryService, dataService, $state, countryCodeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
         // this.scope = $scope;
         // this.location = $location;
@@ -50,7 +52,8 @@ export class CountryCodeQuery implements OnInit {
         this.countryCodeQueryService = countryCodeQueryService;
         this.dataService = dataService;
         this.domain = countryCodeDomain;
-        this.messageDialogBoxService = messageDialogBoxService
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.uiRouter = uiRouter;
         let self = this;
         // log = new Logger();
 
@@ -94,6 +97,7 @@ export class CountryCodeQuery implements OnInit {
                     this.domain.originalGridData = modifiedData;
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = null;
+                    this.uiRouter.stateService.go("app.codemaintenance.countrycode.countrycodelist");
                     // this.$state.go('app.codemaintenance.countrycode.countrycodelist');
                 }
             } );
