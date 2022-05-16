@@ -5,7 +5,6 @@ import { Component, OnInit } from '@angular/core';
 import DataService from '../../../../common/dataservice/dataService';
 import { dataServiceProvider, 
     messageDialogBoxServiceProvider,
-    getDomainService,
 } from '../../../../common/ajs-upgraded-providers';
 
 import {
