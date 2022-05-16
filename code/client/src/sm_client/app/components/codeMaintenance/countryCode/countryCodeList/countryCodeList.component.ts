@@ -4,7 +4,7 @@ import CountryCodeController from '../countryCode.controller';
 import DataSource from 'devextreme/data/data_source';
 
 // import template from './countryCodeList.html';
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import DataService from '../../../../common/dataservice/dataService';
 import { dataServiceProvider, 
     messageDialogBoxServiceProvider,
@@ -21,6 +21,8 @@ import template from './countryCodeList.html'
 import GridComponent from '../../../grid/gridAngular/grid.component';
 import {Column, GridConfig, gridDoubleClick} from '../../../grid/gridAngular/grid.component'
 import {UIRouter} from '@uirouter/angular';
+import BaseComponentController from '../../../baseComponent.controller';
+import { objectIsEmpty } from '../../../../utils/objectUtils';
 
 
 @Component({
@@ -36,7 +38,7 @@ import {UIRouter} from '@uirouter/angular';
   })
 
 
-export class CountryCodeList implements OnInit {
+export class CountryCodeList extends BaseComponentController {
     countryCodeListService: CountryCodeListService;
     countryCodeGridContainer: string;
     countryCodeGridGenericName: string;
@@ -44,21 +46,14 @@ export class CountryCodeList implements OnInit {
     mapSource: DataSource;
     domain: CountryCodeDomain;
     countryCodeGridConfig: GridConfig;
-    vari: any[];
     dataService: DataService;
     uiRouter: UIRouter;
-    
-    ngOnInit(): void {
-        
-    }
+    countryCodeRowData: any;
+
     constructor(dataService: DataService, countryCodeService: CountryCodeService, 
         countryCodeListService: CountryCodeListService, countryCodeDomain: CountryCodeDomain, 
         messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter) {
-        // super("countryCodeList",countryCodeService, dataService, null, countryCodeDomain, null, null, null, null, messageDialogBoxService);
-        // this.scope = $scope;
-        // this.location = $location;
-        // this.$state = $state;
-        // this.parentScope = $scope.$parent.$parent.vm;
+        super("countryCodeList", dataService, uiRouter, countryCodeDomain);
         
         // this.countryCodeListService = countryCodeListService;
         
@@ -84,9 +79,8 @@ export class CountryCodeList implements OnInit {
         // $scope.$on( 'LANGUAGE_READY', function () {
         //     self.vari = self.dataService.returnLanguage();
         // } );
-        this.vari = this.dataService.languageObject;
 
-            this.mapSource = new DataSource({
+        this.mapSource = new DataSource({
             "store":    this.domain.originalGridData.slice(),
             "paginate": false
         });
@@ -100,7 +94,7 @@ export class CountryCodeList implements OnInit {
             this.countryCodeGridData = [];
         }
 
-        this.countryCodeGridConfig = this.getListGridConfig(this);
+        this.countryCodeGridConfig = this.getListGridConfig();
     }
 
     changeSelectedRow(dataGrid) {
@@ -109,9 +103,9 @@ export class CountryCodeList implements OnInit {
         dataGrid.selectRows(this.domain.currentSelectedRecord, false);
     }
 
-    getListGridConfig(self) {
+    getListGridConfig() {
         let gridConfig = new GridComponent().getGridDefaultConfig();
-        gridConfig.columns = self.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         
@@ -138,52 +132,52 @@ export class CountryCodeList implements OnInit {
                 // this.log.info('filter', filter);
                 let sortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
 
-                let lastSelectedRow = self.domain.currentSelectedRecord;
+                let lastSelectedRow = this.domain.currentSelectedRecord;
                 let keys = e.component.getSelectedRowKeys();
-                if (keys.length == 0 && (lastSelectedRow == null || lastSelectedRow == {})) {
+                if (keys.length == 0 && (objectIsEmpty(lastSelectedRow))) {
                     e.component.selectRowsByIndexes(0);
-                    self.countryCodeRowData = e.component.getSelectedRowsData()[0];
-                    if (self.countryCodeRowData) {
-                        this.domain.currentSelectedRecord = self.countryCodeRowData;
+                    this.countryCodeRowData = e.component.getSelectedRowsData()[0];
+                    if (this.countryCodeRowData) {
+                        this.domain.currentSelectedRecord = this.countryCodeRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow(e.component);
                 }
 
-                self.mapSource.filter(filter ? filter : null);
-                self.mapSource.sort(sortOptions ? sortOptions : null);
+                this.mapSource.filter(filter ? filter : null);
+                this.mapSource.sort(sortOptions ? sortOptions : null);
 
-                self.domain.currentCountryCodeGridResults = self.mapSource.store()._array;
+                this.domain.currentCountryCodeGridResults = (this.mapSource.store() as any)._array;
 
                 if (filter || sortOptions) {
-                    self.mapSource.load()
-                        .done(function (items) {
+                    this.mapSource.load()
+                        .then( (items) => {
                             // this.log.info('My filtered datasource', items);
-                            self.domain.currentCountryCodeGridResults = items;
-                            if (!self.domain.firstLoad) {
-                                const newCurrentRecordIndex = items.indexOf(self.domain.currentSelectedRecord);
+                            this.domain.currentCountryCodeGridResults = items;
+                            if (!this.domain.firstLoad) {
+                                const newCurrentRecordIndex = items.indexOf(this.domain.currentSelectedRecord);
                                 if (newCurrentRecordIndex === -1) {
-                                    self.domain.currentRecordIndex = 0;
+                                    this.domain.currentRecordIndex = 0;
 
                                     // will use when parent is converted and used
-                                    // self.setRecord(self.domain.currentCountryCodeGridResults[self.domain.currentRecordIndex]); 
+                                    // this.setRecord(this.domain.currentCountryCodeGridResults[this.domain.currentRecordIndex]); 
 
-                                    self.domain.currentSelectedRecord = self.domain.currentCountryCodeGridResults[self.domain.currentRecordIndex];
-                                    self.changeSelectedRow(e.component);
+                                    this.domain.currentSelectedRecord = this.domain.currentCountryCodeGridResults[this.domain.currentRecordIndex];
+                                    this.changeSelectedRow(e.component);
                                 } else {
-                                    self.domain.currentRecordIndex = newCurrentRecordIndex;
+                                    this.domain.currentRecordIndex = newCurrentRecordIndex;
                                 }
                             } else {
-                                self.domain.firstLoad = false;
+                                this.domain.firstLoad = false;
                             }
                         });
                 }
             }
         };
 
-        // gridConfig.stateStoring = initGridStateStoring(self, self.countryCodeGridContainer, self.countryCodeGridGenericName);
+        // gridConfig.stateStoring = initGridStateStoring(this, this.countryCodeGridContainer, this.countryCodeGridGenericName);
         // gridConfig.onToolbarPreparing = (e) => {
-        //     getToolBarConfig(e, self, self.countryCodeGridContainer, self.countryCodeGridGenericName, self.gridConfigList, self.vari[0]);
+        //     getToolBarConfig(e, this, this.countryCodeGridContainer, this.countryCodeGridGenericName, this.gridConfigList, this.vari[0]);
         // };
 
         gridConfig.onRowClick = (e) => {
@@ -202,7 +196,7 @@ export class CountryCodeList implements OnInit {
         return gridConfig;
     }
 
-    getListGridColumns(lang?) {
+    getListGridColumns(lang: any) {
         let columns : Array<Column> = [
             {
                 alignment: 'center',

@@ -3,7 +3,7 @@
 import $log from '../../../../scripts/hiram-logger.js';
 
 const AP = new WeakMap();
-class CountryCodeDomain {
+class CountryCodeDomain implements DomainInterface{
     currentRecordIndex: any;
     currentCountryCodeGridResults: any;
     recordEdited: any;
@@ -12,9 +12,19 @@ class CountryCodeDomain {
     newRecord: boolean;
     saveDataDisable: boolean;
     queryData: { active: boolean; countryName: String; countryCode: String};
+    businessUnit: string;
+    firstLoad: boolean;
 
     constructor () {
         this.clear();
+    }
+
+    onBusinessUnitUpdated(userData: any) {
+        this.businessUnit = userData.businessUnit
+    }
+
+    shouldClear(userData: any): boolean {
+        return !userData || !this.businessUnit || this.businessUnit !== userData.businessUnit
     }
 
     clear () {
@@ -29,6 +39,7 @@ class CountryCodeDomain {
         this.saveDataDisable = true;
         this.originalGridData = [];
         this.currentCountryCodeGridResults = [];
+        this.firstLoad = false;
     }
 
     dumpToLog () {
