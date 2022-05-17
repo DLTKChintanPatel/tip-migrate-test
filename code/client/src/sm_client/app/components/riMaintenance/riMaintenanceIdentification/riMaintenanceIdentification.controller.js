@@ -1,4 +1,4 @@
-// LINT_TAG E7B2EF9404DE9901EED544E47B1892EB7EADCDCF178A46827BE5DE8F2969AF78
+// LINT_TAG 987631D44996882A08D1BCF88C11F0C57310393B8D9DB238DCA6B6DD088A6B29
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -2578,11 +2578,11 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
     }
 
     isPartGroupRequired() {
-        if (this.isNullOrEmpty(this.domain.currentSelectedRI) || !this.domain.currentSelectedRI.inspOrigin) {
+        if (this.isNullOrEmpty(this.domain.modifiedRiIdentRec) || this.isNullOrEmpty(this.domain.modifiedRiIdentRec.riRecord)) {
             return this.domain.riSetup.partGroupValidate == 'V';
         }
 
-        return this.domain.riSetup.partGroupValidate == 'V' && (this.domain.currentSelectedRI.inspOrigin == 'R' || ( this.domain.currentSelectedRI.inspOrigin == 'S' && this.domain.riSetup.appliesToSiPartGroup == 'T' ));
+        return this.domain.riSetup.partGroupValidate == 'V' && (this.domain.modifiedRiIdentRec.riRecord.inspOrigin == 'R' || (this.domain.modifiedRiIdentRec.riRecord.inspOrigin == 'S' && this.domain.riSetup.appliesToSiPartGroup == 'T'));
     }
 }
 
