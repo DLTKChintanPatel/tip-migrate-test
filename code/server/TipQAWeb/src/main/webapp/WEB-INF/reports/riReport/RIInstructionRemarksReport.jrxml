@@ -23,7 +23,7 @@
 				<textFieldExpression><![CDATA["Inspector's Remarks"]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement x="3" y="19" width="549" height="41" isRemoveLineWhenBlank="true" uuid="bf9fb235-9fcb-42de-9a63-91ca9687f5b3"/>
+				<reportElement x="3" y="19" width="549" height="41" uuid="bf9fb235-9fcb-42de-9a63-91ca9687f5b3"/>
 				<box topPadding="1" leftPadding="1" bottomPadding="1" rightPadding="1">
 					<pen lineWidth="0.0"/>
 					<topPen lineWidth="0.0"/>
