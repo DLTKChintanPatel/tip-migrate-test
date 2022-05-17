@@ -1,4 +1,4 @@
-// LINT_TAG A79AA9CE0A811C2024A09FE52AEF71AC0F4B7BF7EEB75E044EDBAB732EA6879B
+// LINT_TAG C8743B02C4C7CBCCEEDAA3899F1B9F671BCA33C31110201716EAEAAB45793736
 /**
  * Base controller class
  */
@@ -1529,6 +1529,29 @@ class ComponentController {
         } else {
             let isValid = this.userData.approvalGroups[moduleName].includes(approvalGrpOrLoginId);
             return isValid;
+        }
+    }
+
+    isValidUserForSupplierSite(supplier, siteCode, siteCodeEnabled, whoResp, businessUnit, moduleName, loginId) {
+        if (!this.isSameLoginIdOrValidApprGrpMember(loginId, whoResp, moduleName)) {
+            let params = {
+                "loginId":      whoResp,
+                "businessUnit": businessUnit
+            };
+            this.dataService.checkWhoRespInternal(params).then(result => {
+                let data = result.data;
+                if (data) {
+                    let isValid = this.userData.suppliers.indexOf(supplier) > -1;
+                    if (isValid && siteCodeEnabled == 'T') {
+                        isValid = this.userData.supplierSiteCodeMap[supplier].indexOf(siteCode) > -1;
+                    }
+                    return isValid;
+                } else {
+                    return false;
+                }
+            });
+        } else {
+            return true;
         }
     }
 

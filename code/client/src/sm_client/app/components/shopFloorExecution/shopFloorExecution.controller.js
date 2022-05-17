@@ -18819,12 +18819,10 @@ class ShopFloorExecutionController extends ComponentController {
         let qtyMfg = this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg : groupManagementInfo.qtyMfg;
 
         if (partialQty > (workOrderQty - qtyMfg)) {
-            if (latestStepOrder != -1 && currentQty > latestQty) {
-                let warningMessage = this.getVariMessage("COMPLETION_QTY_CANNOT_BE_HIGHER_THAN_REMAINING_QTY").replace("%1%", partialQty);
-                this.warningMessage = warningMessage.replace("%2%", workOrderQty - qtyMfg);
-                angular.element('#sfeWarningMess').modal('show');
-                return false;
-            }
+            let warningMessage = this.getVariMessage("COMPLETION_QTY_CANNOT_BE_HIGHER_THAN_REMAINING_QTY").replace("%1%", partialQty);
+            this.warningMessage = warningMessage.replace("%2%", workOrderQty - qtyMfg);
+            angular.element('#sfeWarningMess').modal('show');
+            return false;
         }
 
         return true;

@@ -1,4 +1,4 @@
-// LINT_TAG 6A6FDE92AD412C9F59A53C8BC982A9FB65AE24A5A1AF3AF423F73131B9E92534
+// LINT_TAG B7624A69022B693131F0775018E6FB7894D8B4A794B8C61D7C0FBA5E2D89AAF5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11087,6 +11087,10 @@ class DataService {
 
     getMenuItemAccessMap(params) {
         return this.doPut('getMenuItemAccessMap', params);
+    }
+
+    checkWhoRespInternal(params) {
+        return this.doPut('checkWhoRespInternal', params);
     }
 
     static factory($q, $http, restService) {

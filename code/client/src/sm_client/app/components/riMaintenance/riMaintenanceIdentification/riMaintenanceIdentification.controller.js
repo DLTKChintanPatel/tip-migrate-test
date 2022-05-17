@@ -1,4 +1,4 @@
-// LINT_TAG DFC967DC197F6D3621821CDC5A3883FA855C812E6C7FB6D41F6F82EB143B0D03
+// LINT_TAG 987631D44996882A08D1BCF88C11F0C57310393B8D9DB238DCA6B6DD088A6B29
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -1473,7 +1473,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "displayLabelID":          "PART_GROUP",
                 "isVisible":               true,
                 "isReadOnly":              this.domain.isFieldsReadOnly,
-                "isRequired":              this.domain.riSetup.partGroupValidate == 'V',
+                "isRequired":              this.isPartGroupRequired(),
                 "drawRedBorder":           this.domain.drawRedBorderRiIdent['partGroup'],
                 "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
                 "maxlength":               20,
@@ -2575,6 +2575,14 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
             };
             openRiAuditTrailModal(params);
         }
+    }
+
+    isPartGroupRequired() {
+        if (this.isNullOrEmpty(this.domain.modifiedRiIdentRec) || this.isNullOrEmpty(this.domain.modifiedRiIdentRec.riRecord)) {
+            return this.domain.riSetup.partGroupValidate == 'V';
+        }
+
+        return this.domain.riSetup.partGroupValidate == 'V' && (this.domain.modifiedRiIdentRec.riRecord.inspOrigin == 'R' || (this.domain.modifiedRiIdentRec.riRecord.inspOrigin == 'S' && this.domain.riSetup.appliesToSiPartGroup == 'T'));
     }
 }
 
