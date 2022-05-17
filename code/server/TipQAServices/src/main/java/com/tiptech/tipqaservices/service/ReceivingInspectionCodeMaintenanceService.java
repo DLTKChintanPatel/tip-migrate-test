@@ -1,4 +1,4 @@
-// LINT_TAG FE35F9D42A798B160A8DE7CB35F52C4FF0782A237BD22821C744508351334E97
+// LINT_TAG 2CC899830855507D318061D7F79D3E69FD0C0B1CC38A170F57FBCEA1CBF733E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2039,7 +2039,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         inspectorRemarks.setMemoText(getMemoHtmlForRI(riRecord.getLotResultMtsn(), riRecord.getBusinessUnit()));
         if (riRecord.getAttachmentGrp() != null && !riRecord.getAttachmentGrp().equals(BigDecimal.ZERO)) {
             inspectorRemarks.setAttList(fillAttachments(request, riRecord.getAttachmentGrp(), "RI"));
-            if(isTraceable && riRecord.getAttachmentGrp() != null) {
+            if(riRecord.getAttachmentGrp() != null) {
                 AttachmentRequestDTO atReq = new AttachmentRequestDTO();
                 atReq.setAttachmentGrp(riRecord.getAttachmentGrp().longValue());
                 atReq.setModuleType("RI");
