@@ -1,4 +1,4 @@
-// LINT_TAG 2E299DC51E8D212C76261D6D42AE6D08B1A55763DF4FA843C819A074D7E5690B
+// LINT_TAG D94501B0178EF68BA49651F01A077166D1B5E561536FB91DA57525B2CB6858B0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -510,11 +510,11 @@ public class InterfaceService {
 
             Date nextStartTime = null;
             if (EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue().equals(request.getStatus())) {
-                nextStartTime = dateUtils.getCurrentUTCDate();
+                nextStartTime = com.tiptech.tipqadatamodel.util.AgentUtil.calculateNextRunTime(null, request.getScheduleType(), request.getScheduleInterval(), dateUtils.getCurrentBuTimeZoneDate(request.getBusinessUnit()));
             }
             
             if(isChangeStatus){
-                interfaceDAO.updateAgentStatusForAgent(request.getAgentStatusPk(), request.getStatus(), nextStartTime);
+                interfaceDAO.updateAgentStatusForAgent(request.getAgentStatusPk(), request.getStatus(), nextStartTime, userInfo.getTimeZoneInfo().getTimeZone());
             }          
         }
 
@@ -597,7 +597,7 @@ public class InterfaceService {
                     agentStatus.getInterfaceType(), request.getAgentOptions());
             String scheduleType = AgentUtil.getScheduleType(agentInfoDTO);
             String scheduleInterval = AgentUtil.getScheduleInterval(agentInfoDTO);
-            interfaceDAO.changeNextStartTimeForActivatedAgent(agentStatus.getAgentOptionsPk(), scheduleType, scheduleInterval);
+            interfaceDAO.changeNextStartTimeForActivatedAgent(agentStatus.getAgentOptionsPk(), scheduleType, scheduleInterval,request.getBusinessUnit());
             if(request.getAgentServer() != null) {
                 interfaceDAO.updateAgentServerForAgent(request.getAgentStatusPk(), request.getAgentServer());
             }

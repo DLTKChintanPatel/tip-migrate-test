@@ -1,4 +1,4 @@
-// LINT_TAG 76522CBED62DC2B9EE33512CFDD8FF4DB0292A2AFC630F86E22922AC2E926816
+// LINT_TAG 63C5A20BD1604EC87EA9CF26FEA02614045726353CBF2C694782EE2D4EFE3C06
 package com.tiptech.tipqadatamodel.dao;
 
 /**
@@ -7,6 +7,7 @@ package com.tiptech.tipqadatamodel.dao;
  */
 import com.tiptech.tipqadatamodel.domain.StgSerialAssign;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -277,7 +278,7 @@ public class SerialDAO extends BaseDAO {
 
         List<String> partsWithQuote = new ArrayList<>();
         for (String partNumber : partList) {
-            partsWithQuote.add("'" + partNumber +"'");
+            partsWithQuote.add(StringHelper.stringToSQLString(partNumber));
         }
 
         sb.append( "SELECT COUNT(1) \n" );
@@ -337,7 +338,7 @@ public class SerialDAO extends BaseDAO {
 
         List<String> partsWithQuote = new ArrayList<>();
         for (String partNumber : partList) {
-            partsWithQuote.add("'" + partNumber +"'");
+            partsWithQuote.add(StringHelper.stringToSQLString(partNumber));
         }
 
         sb.append( "SELECT * \n" );

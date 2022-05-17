@@ -115,7 +115,7 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
     private Long shopFloorHeaderMtsn;
     private long shopFloorHeaderAttachGrp;
     private String shopFloorHeaderEnable;
-
+    private String projectDesc;
     public String getPlanApprovalStatus() {
         return planApprovalStatus;
     }
@@ -784,5 +784,13 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
 
     public void setRouteNumber(long routeNumber) {
         this.routeNumber = routeNumber;
+    }
+
+    public String getProjectDesc() {
+        return projectDesc;
+    }
+
+    public void setProjectDesc(String projectDesc) {
+        this.projectDesc = projectDesc;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 4D6961684F684E738564D6A71913AEC0BF1731E4CAB12EB3F7861E31F1A71D1F
+// LINT_TAG 561E194ABFECFD7415EA9B9C1CB9F21335BEACCC21FF332E62860003E65E7224
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -895,7 +895,7 @@ public class InterfaceDAO {
         return response;
     }
 
-    public boolean changeNextStartTimeForActivatedAgent(long optionString, String scheduleType, String scheduleInterval) {
+    public boolean changeNextStartTimeForActivatedAgent(long optionString, String scheduleType, String scheduleInterval, String businessUnit) {
         try {
             GAgentStatus agentStatus = agentStatusDAO.getStatusByOptionPK(optionString);
             boolean shouldUpdateNextStartTime = (agentStatus.getAgentStatus().equals(EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue())
@@ -905,8 +905,9 @@ public class InterfaceDAO {
 
 
             if (shouldUpdateNextStartTime) {
-                Date nextStartTime = AgentUtil.calculateNextRunTime(null, scheduleType, scheduleInterval, dateUtils.getCurrentUTCDate());
-                this.updateAgentStatusForAgent(agentStatus.getAgentStatusPk(), agentStatus.getAgentStatus(), nextStartTime);
+                Date nextStartTime = AgentUtil.calculateNextRunTime(null, scheduleType, scheduleInterval, dateUtils.getCurrentBuTimeZoneDate(businessUnit));
+                String buTimeZoneInfo = businessUnitDAO.getBuTimeZone(businessUnit);
+                this.updateAgentStatusForAgent(agentStatus.getAgentStatusPk(), agentStatus.getAgentStatus(), nextStartTime,buTimeZoneInfo);
             }
         } catch(Exception ex) {
             logger.error(ex);
@@ -915,8 +916,9 @@ public class InterfaceDAO {
         return true;
     }
     
-    public boolean updateAgentStatusForAgent(long agentStatusPk, String agentStatus, Date nextStartTime) {
+    public boolean updateAgentStatusForAgent(long agentStatusPk, String agentStatus, Date nextStartTime,String buTimeZoneInfo) {
         StringBuilder sb = new StringBuilder(200);
+        nextStartTime = dateUtils.convertTimeZone(nextStartTime, buTimeZoneInfo, EnumTypes.TIMEZONE_ID.UTC.getValue());
         sb.append(" UPDATE G_AGENT_STATUS "
                 + " SET AGENT_STATUS = :agentStatus, "
                 + " NEXT_START_TIME = :nextStartTime ");
