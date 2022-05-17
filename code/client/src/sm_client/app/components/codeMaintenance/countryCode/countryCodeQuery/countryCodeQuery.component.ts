@@ -18,6 +18,8 @@ import CountryCodeDomain from '../countryCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import template from './countryCodeQuery.html'
 import {MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
+import {dateToFrmtDateDetailed} from '../../../../../../sm_client/app/utils/dateUtils'; 
+import BaseComponentController from '../../../baseComponent.controller';
 
 @Component({
 	selector: 'countrycodequery',
@@ -31,7 +33,7 @@ import {MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
     ]
   })
 
-export class CountryCodeQuery implements OnInit {
+export class CountryCodeQuery extends BaseComponentController {
     countryCodeQueryService: CountryCodeQueryService;
     dataService: DataService;
     vari: any[];
@@ -39,17 +41,10 @@ export class CountryCodeQuery implements OnInit {
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 
-    ngOnInit(): void {
-        
-    }
-
     constructor(countryCodeQueryService: CountryCodeQueryService, dataService: DataService, 
         countryCodeDomain: CountryCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter) {
-        // super("countryCodeQuery", countryCodeQueryService, dataService, $state, countryCodeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
-        // this.scope = $scope;
-        // this.location = $location;
-        // this.$state = $state;
-        // this.parentScope = $scope.$parent.$parent.vm;
+        super("countryCodeQuery", dataService, uiRouter, countryCodeDomain);
+        
         this.countryCodeQueryService = countryCodeQueryService;
         this.dataService = dataService;
         this.domain = countryCodeDomain;
@@ -90,7 +85,7 @@ export class CountryCodeQuery implements OnInit {
                     let modifiedData;
                     if(data.countryCodeList != null) {
                         modifiedData = data.countryCodeList.map(row => {
-                            row.dateModifiedValue = this.dateToFrmtDateDetailed(row.dateModified);
+                            row.dateModifiedValue = dateToFrmtDateDetailed(row.dateModified);
                             return row;
                         });
                     }
@@ -102,42 +97,5 @@ export class CountryCodeQuery implements OnInit {
                     // this.$state.go('app.codemaintenance.countrycode.countrycodelist');
                 }
             } );
-    }
-
-    //This should go to component.controller when created for Angular.
-    //Convert date object into detailed date string (mm/dd/yyy hh:mm:ss am/pm)
-    dateToFrmtDateDetailed(dateObj) {
-        if (dateObj) {
-            let date = new Date(dateObj);
-            let str = "" + (date.getMonth() + 1);
-            let pad = "00";
-            let month = pad.substring(0, pad.length - str.length) + str;
-            str = "" + date.getDate();
-            let day = pad.substring(0, pad.length - str.length) + str;
-            pad = "0000";
-            str = "" + date.getFullYear();
-            let year = pad.substring(0, pad.length - str.length) + str;
-            pad = "00";
-            str = "" + date.getHours();
-            let hours = pad.substring(0, pad.length - str.length) + str;
-            str = "" + date.getMinutes();
-            let minutes = pad.substring(0, pad.length - str.length) + str;
-            str = "" + date.getSeconds();
-            let seconds = pad.substring(0, pad.length - str.length) + str;
-            let hoursInNumber = parseInt(hours);
-            let amOrPm = hoursInNumber >= 12 ? ' pm' : ' am';
-            if (hoursInNumber > 12) {
-                hoursInNumber = hoursInNumber - 12;
-            }
-
-            let frmtDate = (month + '/' + day + '/' + year + " " + hoursInNumber.toString() + ":" + minutes + ":" + seconds + amOrPm);
-            if (frmtDate.includes("NaN")) {
-                return null;
-            } else {
-                return frmtDate;
-            }
-        } else {
-            return null;
-        }
     }
 }
