@@ -1,4 +1,4 @@
-// LINT_TAG 6C05E3EA762F3F1C554761C9829E8A15FE3CD508A8D57EEDD6CE21F7D191D583
+// LINT_TAG 7EF26BBAD11C5FAC0F7D413F2EDEDBF260DF110EBB160E4C137D5EF6508D67CE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1090,9 +1090,15 @@ class ncClosureController extends NonconformanceController {
                     }
                 } else if ( this.userData.restrictSupplier ) {
                     if ( this.ncRecord && this.ncRecord.ncStatus ) {
-                        if ( !this.domain.userHasEditAccess || !this.screenPerm || this.ncRecord.ncStatus != 'WCL' || this.ncData.recordAlreadyLocked == true
-                                || !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC || !this.domain.relatedNcTypeAllowsEdit) ) {
+                        if ( !this.domain.userHasEditAccess || !this.screenPerm || this.ncRecord.ncStatus != 'WCL' || this.ncData.recordAlreadyLocked == true ) {
                             this.setScreenViewOnly();
+                        } else {
+                            this.isValidUserForSupplierSite(this.ncRecord.ncSupplier, this.ncRecord.siteCode, this.userData.businessUnitObj.activateSupplierBySiteCode,
+                                this.ncRecord.ncWhoResp, this.userData.businessUnit, this.enums.MODULE_NAME.NC, this.userData.loginId).then(isValid => {
+                                if (!isValid) {
+                                    this.setScreenViewOnly();
+                                }
+                            });
                         }
                     } else {
                         this.setScreenViewOnly();
