@@ -2,8 +2,13 @@
 'use strict';
 import $log from '../../../../scripts/hiram-logger.js';
 
+import { Injectable } from '@angular/core';
+
 const AP = new WeakMap();
-class CountryCodeDomain implements DomainInterface{
+@Injectable({
+  providedIn: 'root',
+})
+export class CountryCodeDomain implements DomainInterface{
     currentRecordIndex: any;
     currentCountryCodeGridResults: any;
     recordEdited: any;
@@ -45,10 +50,4 @@ class CountryCodeDomain implements DomainInterface{
     dumpToLog () {
         $log.info( 'countryCodeDomain ', AP.get( this ) );
     }   
-
-    static factory () {
-        return new CountryCodeDomain();
-    }
 }
-
-export default CountryCodeDomain;

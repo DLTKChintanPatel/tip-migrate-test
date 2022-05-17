@@ -36,8 +36,6 @@ import department from './department/department';
 import subscriptionIdentifier from './subscriptionIdentifier/subscriptionIdentifier';
 import workShift from './workShift/workShift';
 import titleOccupation from './titleOccupation/titleOccupation';
-import countryCode from './countryCode/countryCode';
-// import countryCode from '../../../../../dist/sm_clie nt/app/components/codeMaintenance/countryCode/countryCode';
 import recordLock from './recordLock/recordLock';
 import customerMaster from './customerMaster/customerMaster';
 import warehouse from './warehouse/warehouse';
@@ -101,6 +99,9 @@ import changeDisposition from './changeDisposition/changeDisposition';
 import fracas from './fracas/fracas';
 import 'angular-ui-sortable';
 
+import {downgradeComponent} from '@angular/upgrade/static';
+import {CountryCode} from './countryCode/countryCode.component';
+
 let codemaintenance = angular.module('app.codemaintenance', [
     'ui.router',
     'ui.bootstrap',
@@ -132,7 +133,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
     department.name,
     subscriptionIdentifier.name,
     workShift.name,
-    countryCode.name,
     recordLock.name,
     warehouse.name,
     factoryCode.name,
@@ -200,5 +200,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
             });
     })
     .directive('codemaintenance', codeMaintenanceComponent)
+    .directive('countrycode', downgradeComponent({component: CountryCode}))
     .factory('codemaintenancedomain', codeMaintenanceDomain.factory);
 export default codemaintenance;

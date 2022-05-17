@@ -1,21 +1,15 @@
 // LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
-import CountryCodeController from '../countryCode.controller';
+// import CountryCodeController from '../countryCode.controller';
 import DataSource from 'devextreme/data/data_source';
-
-// import template from './countryCodeList.html';
 import { Component } from '@angular/core';
 import DataService from '../../../../common/dataservice/dataService';
 import { dataServiceProvider, 
     messageDialogBoxServiceProvider,
 } from '../../../../common/ajs-upgraded-providers';
-import {
-    countryCodeServiceProvider,
-    countryCodeDomainProvider
-} from '../ajs-country-code-upgraded-provider';
 import { CountryCodeListService } from './countryCodeList.svc';
-import CountryCodeService from '../countryCode.svc'
-import CountryCodeDomain from '../countryCode.domain';
+import {CountryCodeService} from '../countryCode.svc';
+import {CountryCodeDomain} from '../countryCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import template from './countryCodeList.html'
 import GridComponent from '../../../tipBasicComponents/grid/grid.component';
@@ -31,9 +25,9 @@ import { objectIsEmpty } from '../../../../utils/objectUtils';
     providers:  [ 
         dataServiceProvider,
         messageDialogBoxServiceProvider,
-        countryCodeServiceProvider,
+        CountryCodeService,
         CountryCodeListService,
-        countryCodeDomainProvider, 
+        CountryCodeDomain, 
     ]
   })
 

@@ -6,13 +6,9 @@ import DataService from '../../../../common/dataservice/dataService';
 import { dataServiceProvider, 
     messageDialogBoxServiceProvider
 } from '../../../../common/ajs-upgraded-providers';
-import {
-    countryCodeServiceProvider,
-    countryCodeDomainProvider
-} from '../ajs-country-code-upgraded-provider';
 import {UIRouter} from '@uirouter/angular';
 import { CountryCodeFormViewService } from './countryCodeFormView.svc';
-import CountryCodeDomain from '../countryCode.domain';
+import {CountryCodeDomain} from '../countryCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import template from './countryCodeFormView.html'
 import {MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
@@ -25,9 +21,8 @@ import BaseComponentController from '../../../baseComponent.controller';
     providers:  [ 
         dataServiceProvider,
         messageDialogBoxServiceProvider,
-        countryCodeServiceProvider,
         CountryCodeFormViewService,
-		countryCodeDomainProvider
+		CountryCodeDomain
     ]
   })
 

@@ -1,35 +1,29 @@
 // LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
-import { Component, OnInit } from '@angular/core';
+import { Component} from '@angular/core';
 import DataService from '../../../../common/dataservice/dataService';
 import { dataServiceProvider, 
     messageDialogBoxServiceProvider,
 } from '../../../../common/ajs-upgraded-providers';
-
-import {
-    countryCodeServiceProvider,
-    countryCodeDomainProvider
-} from '../ajs-country-code-upgraded-provider';
 import {UIRouter} from '@uirouter/angular';
 import { CountryCodeQueryService } from './countryCodeQuery.svc';
-import CountryCodeService from '../countryCode.svc'
-import CountryCodeDomain from '../countryCode.domain';
+// import {CountryCodeService} from '../countryCode.svc';
+import {CountryCodeDomain} from '../countryCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import template from './countryCodeQuery.html'
 import {MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import {dateToFrmtDateDetailed} from '../../../../../../sm_client/app/utils/dateUtils'; 
 import BaseComponentController from '../../../baseComponent.controller';
-
 @Component({
 	selector: 'countrycodequery',
 	template: template,
     providers:  [ 
         dataServiceProvider,
         messageDialogBoxServiceProvider,
-        countryCodeServiceProvider,
+        // countryCodeServiceProvider,
         CountryCodeQueryService,
-        countryCodeDomainProvider, 
+        CountryCodeDomain, 
     ]
   })
 

@@ -22,7 +22,6 @@ import sfeMultiOpClock from './components/common/sfeMultiOpClock/sfeMultiOpClock
 import sfeClock from './components/common/sfeClock/sfeClock';
 import uiRouter from "@uirouter/angularjs";
 import { upgradeModule } from "@uirouter/angular-hybrid";
-import { GridComponent } from './components/grid/gridAngular/grid.component';
 import { downgradeComponent } from '@angular/upgrade/static';
 
 function ConfigureHttpProvider ( $httpProvider ) {

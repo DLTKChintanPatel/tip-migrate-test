@@ -10,6 +10,8 @@ import CountryCodeList from './countryCodeList/countryCodeList.component';
 import { CountryCodeFormView } from './countryCodeFormView/countryCodeFormView.component';
 import { countryCodeListState } from './countryCodeList/countryCodeListState';
 import { countryCodeFormViewState } from './countryCodeFormView/countryCodeFormViewState';
+import { CountryCode }  from './countryCode.component';
+import { countryCodeState } from './countryCodeState';
 import { TipBasicComponentsModule } from '../../tipBasicComponents/tipBasicComponents.module';
 import { DxCheckBoxModule } from 'devextreme-angular';
 @NgModule({
@@ -19,15 +21,17 @@ import { DxCheckBoxModule } from 'devextreme-angular';
     FormsModule,
     TipBasicComponentsModule,
     DxCheckBoxModule,
+    UIRouterModule,
     UIRouterModule.forChild({
       states: [
         countryCodeQueryState,
         countryCodeListState,
-        countryCodeFormViewState
+        countryCodeFormViewState,
+        countryCodeState
       ]
-    })
+    }),
   ],
-  declarations: [CountryCodeQuery, CountryCodeList, CountryCodeFormView],
+  declarations: [CountryCodeQuery, CountryCodeList, CountryCodeFormView, CountryCode],
   entryComponents: []
 })
 class CountryCodeModule { }
