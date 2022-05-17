@@ -1,4 +1,4 @@
-// LINT_TAG CC9ED8FF68B0DA28B3B33A7AFC5C9889CAA5F386886CBE2687532005A084D276
+// LINT_TAG 561E194ABFECFD7415EA9B9C1CB9F21335BEACCC21FF332E62860003E65E7224
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -905,7 +905,7 @@ public class InterfaceDAO {
 
 
             if (shouldUpdateNextStartTime) {
-                Date nextStartTime = AgentUtil.calculateNextRunTime(null, scheduleType, scheduleInterval, dateUtils.getCurrentUTCDate());
+                Date nextStartTime = AgentUtil.calculateNextRunTime(null, scheduleType, scheduleInterval, dateUtils.getCurrentBuTimeZoneDate(businessUnit));
                 String buTimeZoneInfo = businessUnitDAO.getBuTimeZone(businessUnit);
                 this.updateAgentStatusForAgent(agentStatus.getAgentStatusPk(), agentStatus.getAgentStatus(), nextStartTime,buTimeZoneInfo);
             }

@@ -1,4 +1,4 @@
-// LINT_TAG 5D131C3BE03C614E0034685AFDB61291AD291D32137FE914148966603C75C618
+// LINT_TAG D94501B0178EF68BA49651F01A077166D1B5E561536FB91DA57525B2CB6858B0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -510,7 +510,7 @@ public class InterfaceService {
 
             Date nextStartTime = null;
             if (EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue().equals(request.getStatus())) {
-                nextStartTime = AgentUtil.calculateNextRunTime(null, request.getScheduleType(), request.getScheduleInterval(), dateUtils.getCurrentUTCDate());
+                nextStartTime = com.tiptech.tipqadatamodel.util.AgentUtil.calculateNextRunTime(null, request.getScheduleType(), request.getScheduleInterval(), dateUtils.getCurrentBuTimeZoneDate(request.getBusinessUnit()));
             }
             
             if(isChangeStatus){

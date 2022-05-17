@@ -7629,7 +7629,7 @@ public class InterfaceToTipQaDataService {
                                 stgPersonnel.getPersonnelId());
                     }
 
-                    if(!(tmPersonnel.getTmPersonnelPk() > 0L) && isIntegratingActiveDirectory(agentInfo)) {
+                    if(!(tmPersonnel.getTmPersonnelPk() > 0L) && (isIntegratingActiveDirectory(agentInfo) || agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()))) {
                         tmPersonnel = stgPersonnelDAO.getTmPersonnelByPersonnelIdAndMrpType(agentInfo.getMrpType(), stgPersonnel.getPersonnelId());
                     }
 
@@ -7637,6 +7637,8 @@ public class InterfaceToTipQaDataService {
                     if(newRecord) {
                         tmPersonnel.setLoginid(loginIdLowercase);
                         tmPersonnel.setPersonnelId(stgPersonnel.getPersonnelId());
+                    } else if (!agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.TIPQA.getValue())) {
+                        tmPersonnel.setLoginid(loginIdLowercase);
                     }
                     uniqueIdentifier = "Personnel Id " + tmPersonnel.getPersonnelId();
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Updating TM " + uniqueIdentifier, logs);
