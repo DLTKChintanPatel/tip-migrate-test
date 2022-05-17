@@ -1,4 +1,4 @@
-// LINT_TAG CF664195B3C79576BA9AC6CA19A0CDF6621F85980CC136594F4C8277A9458AE1
+// LINT_TAG F43E09AA1E56C286FF35E61C8583E3F75ACC497965AD04EA5D7C7C281987944A
 'use strict';
 import $log from 'hlog';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -1949,8 +1949,15 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                     this.canEditThisStatus = userCanEdit && (this.caRecord.caStatus == "WCA" || canEditWithoutReverse);
                     this.canEditWithoutReverse = canEditWithoutReverse;
                     this.setIsStatusViewOnly(!this.canEditThisStatus);
-                    if (!userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.caRecord.caWhoResp, this.enums.MODULE_NAME.CA))) {
+                    if (!userCanEdit || !this.canEditThisStatus) {
                         this.setScreenViewOnly();
+                    } else if (this.userData.restrictSupplier) {
+                        this.isValidUserForSupplierSite(this.caRecord.caSupplier, this.caRecord.siteCode, this.userData.businessUnitObj.activateSupplierBySiteCode, this.caRecord.caWhoResp,
+                            this.userData.businessUnit, this.enums.MODULE_NAME.CA, this.userData.loginId).then(data => {
+                            if (!data) {
+                                this.setScreenViewOnly();
+                            }
+                        });
                     }
 
                     if (!this.canEditThisRecord(this.caRecord)) {
