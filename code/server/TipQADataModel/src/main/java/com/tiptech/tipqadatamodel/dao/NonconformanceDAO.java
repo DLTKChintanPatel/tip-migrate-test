@@ -1,4 +1,4 @@
-// LINT_TAG 29E2ECFE1D82DA8322D1DB179EB5A6EA3DA28E182EC3342258DA4336DC1284F8
+// LINT_TAG C054EB23E3DE812EED9D4417D43D0C7DBA89845F9CAC31BE0786FB8E46F4207D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,6 +31,7 @@ import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.domain.NcSerialCls;
 import com.tiptech.tipqadatamodel.domain.NcSerialCreate;
 import com.tiptech.tipqadatamodel.domain.NcSerialDisp;
+import com.tiptech.tipqadatamodel.domain.NcSerialList;
 import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.domain.NcTypeRptTypeRel;
@@ -6304,6 +6305,44 @@ public class NonconformanceDAO extends BaseDAO {
         List<NCLetterDTO> response = new ArrayList();
         for (Object[] queryResponse : queryResponseList) {
             response.add(new NCLetterDTO(queryResponse));
+        }
+        return response;
+    }
+    public List<NcSerialList> getNcSerialList(String busUnit, String partNumber, List<String> serialNumberList){
+        StringBuilder sql = new StringBuilder(512);
+
+
+        sql.append("SELECT \n");
+        sql.append("NONCONFORM.NCNUMBER, \n");
+        sql.append("NONCONFORM.NC_PN, \n");
+        sql.append("NONCONFORM.NC_STATUS, \n");
+        sql.append("NC_SERIAL_MASTER.SN, \n");
+        sql.append("NONCONFORM.NC_DATE_CREAT \n");
+        sql.append("FROM NONCONFORM \n");
+        sql.append("INNER JOIN NC_SERIAL_MASTER ON (NONCONFORM.NCSN = NC_SERIAL_MASTER.NCSN) ");
+        sql.append("AND (NONCONFORM.BUSINESS_UNIT = NC_SERIAL_MASTER.BUSINESS_UNIT) \n");
+
+        sql.append("WHERE NONCONFORM.BUSINESS_UNIT = :busUnit \n");
+        sql.append("AND (NONCONFORM.NC_PN = :partNumber) \n");
+        sql.append("AND (NC_SERIAL_MASTER.SN IN (:serialNumberList)) \n");
+
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("busUnit", busUnit);
+        query.setParameter("partNumber", partNumber);
+        query.setParameter("serialNumberList", serialNumberList);
+        List<Object[]> queryResponse = query.list();
+        List<NcSerialList> response = new ArrayList<>();
+        for (Object[] item : queryResponse) {
+            NcSerialList dto = new NcSerialList();
+            dto.setNcnumber((String) item[0]);
+            dto.setNcPn((String) item[1]);
+            dto.setNcStatus((String) item[2]);
+            dto.setSn((String) item[3]);
+            dto.setNcDateCreat((Date) item[4]);
+
+            response.add(dto);
         }
         return response;
     }
