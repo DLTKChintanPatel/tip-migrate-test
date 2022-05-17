@@ -1,4 +1,4 @@
-// LINT_TAG B3D4D03F523587976C8DB4235ADC9C568070C138898C7D54B0D17DEA1EC757E
+// LINT_TAG B7624A69022B693131F0775018E6FB7894D8B4A794B8C61D7C0FBA5E2D89AAF5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11070,6 +11070,10 @@ class DataService {
 
     getCharManagementPartNumbers(params) {
         return this.doPut('getCharManagementPartNumbers', params);
+    }
+
+    checkWhoRespInternal(params) {
+        return this.doPut('checkWhoRespInternal', params);
     }
 
     static factory($q, $http, restService) {
