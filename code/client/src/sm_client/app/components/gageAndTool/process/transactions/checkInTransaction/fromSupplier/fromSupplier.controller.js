@@ -1,4 +1,5 @@
 // LINT_TAG 205E36FC643B6B6C13B3ADA33781B201723A8AE5B64B4B2382EF14BDF1B448AB
+// LINT_TAG CA0929CE32236A0F752E43BB38E73242035630BD4C6A6E7C2CA5608A080DC3E2
 'use strict';
 import moment from 'moment';
 import CheckInTransactionController from '../checkInTransaction.controller';
@@ -41,7 +42,9 @@ class FromSupplierController extends CheckInTransactionController {
         gridRow.certificateNum = this.currentSelectedRecord.certificateNum;
         gridRow.calibrationCost = this.currentSelectedRecord.calibrationCost;
         gridRow.supplierAuthDoc = this.currentSelectedRecord.supplierAuthDoc;
-        gridRow.contractAuthDate = this.currentSelectedRecord.contractAuthDate;
+        gridRow.supplierAuthDate = this.currentSelectedRecord.supplierAuthDate;
+        gridRow.contractAuthDoc = this.currentSelectedRecord.supplierAuthDoc;
+        gridRow.contractAuthDate = this.currentSelectedRecord.supplierAuthDate;
         gridRow.calDueDate = this.currentSelectedRecord.calDueDate;
         gridRow.inDateCompleted = this.currentSelectedRecord.inDateCompleted;
         gridRow.location = this.currentSelectedRecord.location;
