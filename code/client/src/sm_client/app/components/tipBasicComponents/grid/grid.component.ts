@@ -39,7 +39,6 @@ export class GridComponent implements OnInit{
         "columnAutoWidth":       true,
         // TODO: migrate
         "columnChooser":         {
-            "visible":        true,
             "enabled":        true,
             "height":         550,
             "width":          400,
@@ -299,7 +298,7 @@ export interface GridConfig {
   columnResizingMode: string; 
   allowColumnResizing: boolean; 
   columnAutoWidth: boolean; 
-  columnChooser: { visible: boolean; enabled: boolean; height: number; width: number; mode: string; emptyPanelText: string; }; 
+  columnChooser: { visible?: boolean; enabled: boolean; height: number; width: number; mode: string; emptyPanelText: string; }; 
   bindingOptions?: { dataSource: string; }; 
   // editorOptions: { inputAttr: { autocomplete: string; }; }; 
   export: { enabled: boolean; fileName: string; allowExportSelectedData: boolean; }; 

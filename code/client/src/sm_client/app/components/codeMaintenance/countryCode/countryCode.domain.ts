@@ -24,7 +24,7 @@ class CountryCodeDomain implements DomainInterface{
     }
 
     shouldClear(userData: any): boolean {
-        return !userData || !this.businessUnit || this.businessUnit !== userData.businessUnit
+        return false;
     }
 
     clear () {
