@@ -1,4 +1,4 @@
-// LINT_TAG E66090F0B538D03296257A8855215D71AD1B89BDE42DC41F33F84A43847F4E57
+// LINT_TAG 114F4F36A7177F99DD5A066C428DC0DC212D04DA03DD52D7079D6C4CB0D3B62
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -81,6 +81,8 @@ class NcIdentificationController extends NonconformanceController {
         this.userData = this.dataService.getUser().getUserData();
         this.ncPwAdmin = this.domain.getPwadmin();
         this.ncIdentificationService = ncIdentificationService;
+        this.ncSerialListGridContainer = this.enums.NC_SERIAL_LIST_GRID_CONTAINER;
+        this.ncSerialListGenericName = this.enums.NC_SERIAL_LIST_GRID_GENERIC_NAME;
         this.ncTypeUpdateListGridContainer = "ncTypeUpdateListGridContainer";
         this.traceGridContainer = "traceGridContainer";
         this.assignGridContainer = "assignGridContainer";
@@ -150,7 +152,7 @@ class NcIdentificationController extends NonconformanceController {
         if (this.stateParams.isCreateFromOtherMod) {
             this.handleIncomingDataFromOtherModule();
         }
-
+        this.ncSerialListGridData = [];
         $scope.$on('tip:logout', () => {
             $log.info("ncIdent tip:logout");
             this.removeOrAddListeners(false);
@@ -226,6 +228,7 @@ class NcIdentificationController extends NonconformanceController {
         //         // $('html').css('cursor', 'auto');
         //     }
         // });
+        this.disableValidateSerial = false;
     }
 
     setLanguageFromUiConfiguration() {
@@ -1864,34 +1867,65 @@ class NcIdentificationController extends NonconformanceController {
 
     traceBySerialOk(disableValidateSerial = false, confirm) {
         angular.element( '#warningMessYesNoSerialNumber' ).modal( 'hide' );
+        this.disableValidateSerial = disableValidateSerial;
         if (this.traceBySerialGridData.length == 0 && !confirm) {
             this.warningMessage = this.vari[0].NO_SERIAL_NUMBER_WARN;
-            angular.element( '#warningMessYesNoSerialNumber' ).modal( 'show' );
+            angular.element('#warningMessYesNoSerialNumber').modal('show');
         } else {
-            // validation
-            if (!this.disSerial) {
-                this.domain.isNcUpdating = true;
-                this.isNcUpdating = true;
-            }
-            $log.info('traceBySerialOk');
-            if (!disableValidateSerial) {
-                this.validateTraceBySerial().then(success => {
-                    if (success) {
-                        angular.element('#traceBySerial').modal('hide');
-                        this.processNextFromSerialModel();
-                    }
-                });
+            if (!this.isNullOrEmpty(this.ncRecord.ncPn) && this.traceBySerialGridData.length != 0 && this.domain.ncType.notifyPriorSnPnUsage == "T") {
+                this.ncSerialListGridConfig = this.getNcSerialListGridConfigs(this.ncSerialListGridContainer);
+                let serialList = [];
+                for (let i = 0;i < this.traceBySerialGridData.length;i++) {
+                    serialList.push(this.traceBySerialGridData[i].serialNumber);
+                }
+                let params = {
+                    "partNumber":   this.ncRecord.ncPn,
+                    "serialList":   serialList,
+                    "businessUnit": this.userData.businessUnit
+                };
+                this.ncIdentificationService.getNcSerialList(params)
+                    .then(data => {
+                        if (data.message) {
+                            this.messageDialogBoxService.show(this.getVariMessage( data.message ), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else {
+                            if (data.serialList.length !== 0) {
+                                this.ncSerialListGridData = data.serialList;
+                                angular.element('#NcSerialList').modal('show');
+                            } else {
+                                this.traceBySerial( this.disableValidateSerial );
+                            }
+                        }
+                    });
             } else {
-                if (this.traceBySerialGridData.length > this.ncRecord.ncLotQty) {
-                    this.warningMessForSerial = this.vari[0].SERIAL_NUMS_MUST_LESS_EQUAL_THAN_LOT_QTY;
+                this.traceBySerial( this.disableValidateSerial );
+            }
+        }
+    }
+
+    traceBySerial( disableValidateSerial) {
+        //validation
+        if (!this.disSerial) {
+            this.domain.isNcUpdating = true;
+            this.isNcUpdating = true;
+        }
+        $log.info('traceBySerialOk');
+        if (!disableValidateSerial) {
+            this.validateTraceBySerial().then(success => {
+                if (success) {
                     angular.element('#traceBySerial').modal('hide');
-                    angular.element('#warningMessForSerial').modal('show');
-                } else {
-                    if (this.traceBySerialGridData.length > this.ncRecord.ncQtyNc) {
-                        this.ncRecord.ncQtyNc = this.traceBySerialGridData.length;
-                    }
                     this.processNextFromSerialModel();
                 }
+            });
+        } else {
+            if (this.traceBySerialGridData.length > this.ncRecord.ncLotQty) {
+                this.warningMessForSerial = this.vari[0].SERIAL_NUMS_MUST_LESS_EQUAL_THAN_LOT_QTY;
+                angular.element('#traceBySerial').modal('hide');
+                angular.element('#warningMessForSerial').modal('show');
+            } else {
+                if (this.traceBySerialGridData.length > this.ncRecord.ncQtyNc) {
+                    this.ncRecord.ncQtyNc = this.traceBySerialGridData.length;
+                }
+                this.processNextFromSerialModel();
             }
         }
     }
@@ -7549,6 +7583,13 @@ class NcIdentificationController extends NonconformanceController {
 
     isNcPopulatedFromIP() {
         return this.ncRecord.modLinkFrom == "IP" && !this.isNullOrEmpty(this.ncRecord.modLinkSn);
+    }
+    getNcSerialListGridConfigs(containerName) {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.ncIdentificationService.getNcSerialListGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        return gridConfig;
     }
 }
 
