@@ -18,8 +18,8 @@ import CountryCodeService from '../countryCode.svc'
 import CountryCodeDomain from '../countryCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import template from './countryCodeList.html'
-import GridComponent from '../../../grid/gridAngular/grid.component';
-import {Column, GridConfig, gridDoubleClick} from '../../../grid/gridAngular/grid.component'
+import GridComponent from '../../../tipBasicComponents/grid/grid.component';
+import {Column, GridConfig, gridDoubleClick} from '../../../tipBasicComponents/grid/grid.component'
 import {UIRouter} from '@uirouter/angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { objectIsEmpty } from '../../../../utils/objectUtils';
