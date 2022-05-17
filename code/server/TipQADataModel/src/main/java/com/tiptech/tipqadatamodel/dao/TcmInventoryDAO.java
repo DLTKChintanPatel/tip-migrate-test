@@ -1,4 +1,4 @@
-// LINT_TAG A31F8175978725F8A744EBEB842BCFF9F109B29535A62D8D66B70143BE2AADD4
+// LINT_TAG 1D43693E354395A6261DF087D54BC9FCFC0D1E36E11698C2904E0BE945629EDD
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -8,7 +8,6 @@ import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
 import com.tiptech.tipqadatamodel.domain.TCMAllocationStatus;
 import com.tiptech.tipqadatamodel.domain.TcmInventory;
 import com.tiptech.tipqadatamodel.domain.TcmInventoryHist;
-import com.tiptech.tipqadatamodel.domain.UserTimeZoneInfo;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRecordDTO;
 import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRequestDTO;
@@ -32,6 +31,7 @@ import com.tiptech.tipqadatamodel.dto.ViewTransactionDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.commons.lang.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -1193,7 +1193,7 @@ public class TcmInventoryDAO extends BaseDAO{
             // TWJ-6383 - To handle more than 2100 lot codes in List
             List<String> lotCodesWithQuote = new ArrayList<>();
             for (String lotCode : req.getLotCodeList()) {
-                lotCodesWithQuote.add("'" + lotCode +"'");
+                lotCodesWithQuote.add(StringHelper.stringToSQLString(lotCode));
             }
             sql.append(" and ");
             sql.append(getInClause("TCM_INVENTORY.LOT_CODE", lotCodesWithQuote));
@@ -1899,7 +1899,7 @@ public class TcmInventoryDAO extends BaseDAO{
 
         List<String> workOrdersWithQuote = new ArrayList<>();
         for (String item : workOrderList) {
-            workOrdersWithQuote.add("'" + item +"'");
+            workOrdersWithQuote.add(StringHelper.stringToSQLString(item));
         }
         sql.append("       AND " + getInClause("IM_MATERIAL_ALLOCATION.WORK_ORDER", workOrdersWithQuote));
 
