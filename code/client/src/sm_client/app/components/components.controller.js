@@ -1,4 +1,4 @@
-// LINT_TAG C8743B02C4C7CBCCEEDAA3899F1B9F671BCA33C31110201716EAEAAB45793736
+// LINT_TAG 92D5AC0DB1B41B26609D2DF50BC79C7849B163A1E98849EB4C7C5A60E537CA0
 /**
  * Base controller class
  */
@@ -1532,24 +1532,23 @@ class ComponentController {
         }
     }
 
-    isValidUserForSupplierSite(supplier, siteCode, siteCodeEnabled, whoResp, businessUnit, moduleName, loginId) {
+    async isValidUserForSupplierSite(supplier, siteCode, siteCodeEnabled, whoResp, businessUnit, moduleName, loginId) {
         if (!this.isSameLoginIdOrValidApprGrpMember(loginId, whoResp, moduleName)) {
             let params = {
                 "loginId":      whoResp,
                 "businessUnit": businessUnit
             };
-            this.dataService.checkWhoRespInternal(params).then(result => {
-                let data = result.data;
-                if (data) {
-                    let isValid = this.userData.suppliers.indexOf(supplier) > -1;
-                    if (isValid && siteCodeEnabled == 'T') {
-                        isValid = this.userData.supplierSiteCodeMap[supplier].indexOf(siteCode) > -1;
-                    }
-                    return isValid;
-                } else {
-                    return false;
+            const result = await this.dataService.checkWhoRespInternal(params);
+            let data = result.data;
+            if (data) {
+                let isValid = this.userData.suppliers.indexOf(supplier) > -1;
+                if (isValid && siteCodeEnabled == 'T') {
+                    isValid = this.userData.supplierSiteCodeMap[supplier].indexOf(siteCode) > -1;
                 }
-            });
+                return isValid;
+            } else {
+                return false;
+            }
         } else {
             return true;
         }
