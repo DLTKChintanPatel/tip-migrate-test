@@ -1328,7 +1328,17 @@ class ShopFloorExecutionService {
                     let cellvalue = (data.commonStockFl === 'Y' || data.commonStockFl === true) ? true : false;
                     return cellvalue;
                 },
-            }
+            },
+            {
+                "alignment": "center",
+                "dataField": 'locatorId',
+                "caption":   lang.LOCATION
+            },
+            {
+                "alignment": "center",
+                "dataField": 'locationDescription',
+                "caption":   lang.LOCATION_DESC
+            },
 
         ];
     }
