@@ -4,7 +4,7 @@
   "version": "0.0.0",
   "scripts": {
     "init": "npm install",
-    "start": "webpack serve",
+    "start": "node --max-old-space-size=8192 node_modules/webpack-dev-server/bin/webpack-dev-server.js",
     "test": "gulp test"
   },
   "dependencies": {

@@ -11,7 +11,8 @@ import {CountryCodeDomain} from '../countryCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import lodash from 'lodash';
-import BaseComponentController from '../../../baseComponent.controller';
+import {CountryCodeCommonController} from '../countryCodeCommon.controller';
+import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
 
 @Component({
 	selector: 'countrycodeformview',
@@ -22,7 +23,7 @@ import BaseComponentController from '../../../baseComponent.controller';
         CountryCodeFormViewService
     ]
   })
-export class CountryCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
+export class CountryCodeFormView extends CountryCodeCommonController implements OnInit, OnDestroy {
     countryCodeFormViewService: CountryCodeFormViewService;
     dataService: DataService;
     domain: CountryCodeDomain;
@@ -45,9 +46,9 @@ export class CountryCodeFormView extends BaseComponentController implements OnIn
         this.domain = countryCodeDomain;
         this.dataService = dataService;
 
-        this.newCountryCodeRecord = {};
-        //     "whoModified": this.userData.loginId
-        // };
+        this.newCountryCodeRecord = {
+            "whoModified": this.userData.loginId
+        };
 
         if (this.domain.newRecord) {
             this.changeRecordTo(this.newCountryCodeRecord);
@@ -55,6 +56,9 @@ export class CountryCodeFormView extends BaseComponentController implements OnIn
             this.changeRecordTo(this.domain.currentSelectedRecord);
         }
         this.vari = this.dataService.languageObject;
+
+        this.uiRouter = uiRouter;
+        this.messageDialogBoxService = messageDialogBoxService;
 
         // $scope.$on('COUNTRY_CODE_RECORD_CHANGED', function (event, arg) {
         //     self.changeRecordTo(self.domain.currentSelectedRecord);
@@ -90,8 +94,7 @@ export class CountryCodeFormView extends BaseComponentController implements OnIn
     }
 
     valueChanged() {
-		// TODO: parent method
-        // this.recordIsEdited();
+        this.recordIsEdited();
     }
 
     validationCheck() {
@@ -122,8 +125,7 @@ export class CountryCodeFormView extends BaseComponentController implements OnIn
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else if (data.gCountryCode) {
                 let countryCodeRecord = data.gCountryCode;
-				// TODO: use when component finished
-                // countryCodeRecord.dateModifiedValue = self.dateToFrmtDateDetailed(countryCodeRecord.dateModified);
+                countryCodeRecord.dateModifiedValue = dateToFrmtDateDetailed(countryCodeRecord.dateModified);
                 let index = self.domain.originalGridData.findIndex(item => item.countryCode == countryCodeRecord.countryCode);
                 if (index != -1) {
                     self.domain.originalGridData[index] = countryCodeRecord;
@@ -139,46 +141,38 @@ export class CountryCodeFormView extends BaseComponentController implements OnIn
                 }
                 self.domain.currentSelectedRecord = countryCodeRecord;
                 self.changeRecordTo(countryCodeRecord);
-				// TODO: parent method
-                // this.clearDomainFlags();
+                this.clearDomainFlags();
             }
         });
     }
 
-    // checkGoingToStateToSaveModifiedData () {
-    //     let goingToState = super.getGoingToState();
-    //     if (goingToState == "app.codemaintenance.countrycode.countrycodeformview") {
-    //         return false;
-    //     }
-    //     return true;
-    // }
 
-    // cleanup ( eventType, event? ) {
-    //     $log.info( "cleanup eventType =" + eventType );
-    //     var doLogout = true;
-    //     switch ( eventType ) {
-    //         case "stateChange":
-    //             super.cleanup();
-    //             $log.info( "goingtostate=", super.getGoingToState() );
-    //             if (this.domain.recordEdited && this.checkGoingToStateToSaveModifiedData() && event) {
-    //                 event.preventDefault();
-    //                 let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-    //                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-    //             }
-    //             doLogout = false;
+    cleanup ( eventType, event? ) {
+        // $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                // TODO: going to state
+                // $log.info( "goingtostate=", super.getGoingToState() );
+                if (this.domain.recordEdited) {
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                doLogout = false;
 
-    //             break;
-    //         case "tip:download":
-    //             doLogout = false;
-    //             break;
-    //         case "unloadHandler":
-    //             super.cleanup("unloadHandler");
-    //             break;
-    //         case "tip:logout":
-    //             $log.info( "unloadHandler" );
-    //             doLogout = false;
-    //             break;
-    //     }
-    //     return doLogout;
-    // }
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
+            case "tip:logout":
+                // $log.info( "unloadHandler" );
+                doLogout = false;
+                break;
+        }
+        return doLogout;
+    }
 }

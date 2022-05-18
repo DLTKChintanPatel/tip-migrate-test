@@ -13,6 +13,7 @@ import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.ser
 import {MESSAGE_DIALOG_BOX} from '../../../components/common/enums-angular';
 import {dateToFrmtDateDetailed} from '../../../../../sm_client/app/utils/dateUtils'; 
 import BaseComponentController from '../../baseComponent.controller';
+import { CountryCodeCommonController } from './countryCodeCommon.controller';
 
 @Component({
 	selector: 'countrycode',
@@ -25,7 +26,7 @@ import BaseComponentController from '../../baseComponent.controller';
     ]
   })
 
-export class CountryCode extends BaseComponentController implements OnInit, OnDestroy{
+export class CountryCode extends CountryCodeCommonController implements OnInit, OnDestroy{
     countryCodeService: CountryCodeService;
     dataService: DataService;
     vari: any[];
@@ -197,19 +198,8 @@ export class CountryCode extends BaseComponentController implements OnInit, OnDe
         // this.scope.$broadcast('CANCEL_COUNTRY_CODE_CHANGES');
     }
 
-    clearDomainFlags() {
-        this.domain.recordEdited = false;
-        this.domain.newRecord = false;
-        this.domain.saveDataDisable = true;
-    }
-
     saveChanges() {
         // this.scope.$broadcast('SAVE_COUNTRY_CODE_CHANGES');
-    }
-
-    recordIsEdited() {
-        this.domain.recordEdited = true;
-        this.domain.saveDataDisable = false;
     }
 
 }
