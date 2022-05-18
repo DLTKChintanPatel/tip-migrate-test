@@ -11415,3 +11415,4 @@ ENTER_VALID_SR_CATEGORY = Please enter a SR Category before continuing?
 PRIOR_USAGE_OF_PART_NUMBER_SERIAL_NUMBER_CONFIGURATION= Prior Usage Of Part Number/Serial Number Configuration
 EXPORT_SETTINGS_NO_RECORDS_SELECTED = The following module(s) have been enabled but have no selected records: \n%1%\nPlease select at least one record to continue or uncheck the module(s).
 EXPORT_SETTINGS_NO_PARAMETERS_OR_TYPES_SELECTED = No Parameter Settings and Modules have been enabled. Please select at least one Parameter Settings or enable one Module with at least one selected record to continue.
+RISK_COMMENTS = Risk Comments
