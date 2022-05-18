@@ -1,4 +1,4 @@
-// LINT_TAG EEDACD804F264FE52F1D5B51B46CDFE0AA48BBE3E74377034E4E0C7CAB26C45F
+// LINT_TAG 1C122D76CA2C1D8DA029A8937FA56A5292EDD46F884EB7D0F9D6102C2C7BE3F2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1839,6 +1839,8 @@ public class TrainingManagementService {
             }
         }
 
+        TmPersonnel tmPersonnel = null;
+
         if(!isNull(tmPersonnelDTO)){
             if(!request.isBypassValidation()) {
                 TmValidateDTO tmVal = new TmValidateDTO(tmPersonnelDTO.getBusinessUnit(), tmPersonnelDTO.getDeptNum(), tmPersonnelDTO.getWorkCenter(), tmPersonnelDTO.getLocationCode(), tmPersonnelDTO.getSupervisor(), tmPersonnelDTO.getPersonnelType(), tmPersonnelDTO.getPersonnelClass(), tmPersonnelDTO.getWorkShift());
@@ -1849,7 +1851,6 @@ public class TrainingManagementService {
                 }
             }
 
-            TmPersonnel tmPersonnel = null;
             if(tmPersonnelDTO.getTmPersonnelPk() > 0){
                tmPersonnel =  tmPersonnelDAO.getTmPersonnelRecordByPk(tmPersonnelDTO.getTmPersonnelPk());
             }
@@ -1891,8 +1892,11 @@ public class TrainingManagementService {
             }
         }
 
-        TmPersonnel tmPersonnel = new TmPersonnel();
+        if (isNull(tmPersonnel)) {
+            tmPersonnel = new TmPersonnel();
+        }
         BeanUtils.copyProperties(tmPersonnelDTO , tmPersonnel);
+
         if (!isNullorEmpty(tmPersonnelDTO.getCommentsText())) {
             tmPersonnel.setCommentsText(new SerialClob(tmPersonnelDTO.getCommentsText().toCharArray()));
         }

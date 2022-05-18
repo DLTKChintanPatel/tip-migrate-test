@@ -1,4 +1,4 @@
-// LINT_TAG 233B3EF92EED84AFD4D3D9498CC0AFC322DD07CFDDEAD4B177BDA12C028D1EF
+// LINT_TAG A02FBF5EEEF374AB373A2C81AF044947002EEF4468E65067D21069F61D1A9057
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,7 @@ public class SmCreateOrUpdateResponseDTO extends BaseDTO{
     private boolean isSuccess;
     private GVendor smRecord;
     private boolean defualtSiteCreated;
+    private boolean validationFailed;
 
     public boolean isIsSuccess() {
         return isSuccess;
@@ -47,6 +48,14 @@ public class SmCreateOrUpdateResponseDTO extends BaseDTO{
 
     public void setDefualtSiteCreated(boolean defualtSiteCreated) {
         this.defualtSiteCreated = defualtSiteCreated;
+    }
+
+    public boolean isValidationFailed() {
+        return validationFailed;
+    }
+
+    public void setValidationFailed(boolean validationFailed) {
+        this.validationFailed = validationFailed;
     }
 
     @Override

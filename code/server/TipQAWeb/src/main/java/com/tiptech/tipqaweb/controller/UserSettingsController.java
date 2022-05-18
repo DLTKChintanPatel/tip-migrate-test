@@ -1,4 +1,4 @@
-// LINT_TAG 5C73F07424F5D738A454440591843087C8747AA5B87F4763DF0DB801009159E6
+// LINT_TAG 2528C897717B19B2D2F8405A5DC4A136317892BDE8F8D54D194D95337645C3C3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.domain.GUserSettings;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.UserSettingsGenericRequestDTO;
 import com.tiptech.tipqaservices.dto.UserSettingsRequestDTO;
 import com.tiptech.tipqaservices.dto.UserSettingsResponseDTO;
@@ -228,6 +229,11 @@ public class UserSettingsController {
             response.setMessage(e.getMessage());
         }
         return response;
+    }
+
+    @RequestMapping(value = "/checkWhoRespInternal", method = RequestMethod.PUT)
+    public boolean checkWhoRespInternal(@RequestBody UserLoginRequestDTO request) {
+        return userSettingsService.checkWhoRespInternal(request);
     }
 
 }

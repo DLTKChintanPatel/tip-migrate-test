@@ -1,4 +1,4 @@
-// LINT_TAG 5CEF137978687BECE2355B384DC0533DE2F322FB745B47E15FDE1EAB93B04991
+// LINT_TAG 179DC89A197056D0CE086DC72821B36A0FEE830ABBFD742C01858E802A4C3F5C
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -146,7 +146,9 @@ public class SrSetup  extends DomainBase {
      private String poNullDateOntime;
      private String defaultInternalContact1;
      private String defaultInternalContact2;
-    private String includeDpmoCalc;
+     private String includeDpmoCalc;
+     private String lockParentVNumberFld;
+     private String parentVNumberValidate;
 
     public String getIncludeDpmoCalc() {
         return includeDpmoCalc;
@@ -1210,6 +1212,21 @@ public class SrSetup  extends DomainBase {
         this.defaultInternalContact2 = defaultInternalContact2;
     }
 
+    public String getLockParentVNumberFld() {
+        return lockParentVNumberFld;
+    }
+
+    public void setLockParentVNumberFld(String lockParentVNumberFld) {
+        this.lockParentVNumberFld = lockParentVNumberFld;
+    }
+
+    public String getParentVNumberValidate() {
+        return parentVNumberValidate;
+    }
+
+    public void setParentVNumberValidate(String parentVNumberValidate) {
+        this.parentVNumberValidate = parentVNumberValidate;
+    }
 }
 
 

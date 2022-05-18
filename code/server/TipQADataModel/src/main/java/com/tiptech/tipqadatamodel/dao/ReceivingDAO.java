@@ -1,4 +1,4 @@
-// LINT_TAG 5459D4409718CBF65FF0681DC0B45D22267D76F75CBDEB80148C36F947411482
+// LINT_TAG E305F8FD7769B6EF8E6B04004F6BD977BA1A37A9E5910C58B082898A453C4EE9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2641,7 +2641,7 @@ public class ReceivingDAO extends BaseDAO {
             // TWJ-6383 - To handle more than 2100 serials in List
             List<String> serialNumsWithQuote = new ArrayList<>();
             for (String serial : serialNums) {
-                serialNumsWithQuote.add("'" + serial +"'");
+                serialNumsWithQuote.add(StringHelper.stringToSQLString(serial));
             }
             sb.append("      AND ");
             sb.append(getInClause("rt.BEGINNING_SN", serialNumsWithQuote));

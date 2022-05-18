@@ -1,4 +1,4 @@
-// LINT_TAG 2E9B832F02526AC8FAFF19705DD7CCA32EFFAE78DD28CF180805B774DE923407
+// LINT_TAG EED23F57BF58EBD289D81802E84E265187BA1192AA3098EE3732B361ACEF2FC8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,6 +25,7 @@ import com.tiptech.tipqadatamodel.dao.GLocationCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GManufacturerDAO;
 import com.tiptech.tipqadatamodel.dao.GPartGroupDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
+import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.GtCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.GtCommCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GtFedSupplyClassDAO;
@@ -379,6 +380,9 @@ public class ValidationService {
     
     @Autowired
     private GtTypeDOA gtTypeDAO;
+
+    @Autowired
+    private GVendorDAO gVendorDAO;
 
     public ValidationType convertNMPtoValidationType(String in) {
         ValidationType validationType;
@@ -3724,5 +3728,30 @@ public class ValidationService {
             return "INVALID_NOTIFICATION_TEMPLATE";
         }
         return "";
+    }
+
+    public ResultAndMessage validateParentSupplier(String value, String aBusinessUnit, ValidationType aValidationType) {
+        return validateParentSupplier(null, value, aBusinessUnit, aValidationType);
+    }
+
+    public ResultAndMessage validateParentSupplier(Session session, String value, String aBusinessUnit, ValidationType aValidationType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+
+        if(commonValidate(value, aValidationType)) {
+            resultPair.isSuccessful = true;
+        } else {
+            GVendor aRecord;
+            if(session == null) {
+                aRecord = gVendorDAO.getGVendor(value, aBusinessUnit);
+            } else {
+                aRecord = gVendorDAO.getGVendor(session, value, aBusinessUnit);
+            }
+            resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getVNumber()));
+            if(!resultPair.isSuccessful) {
+                resultPair.message = constructFailMessage(aValidationType, "Supplier number", value);
+            }
+        }
+
+        return resultPair;
     }
 }
