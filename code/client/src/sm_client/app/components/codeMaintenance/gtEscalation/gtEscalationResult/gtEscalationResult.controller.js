@@ -1,4 +1,4 @@
-// LINT_TAG 4A8399C1BCC7040316681F410AA73E9A34B980EC11FA68D1203DF16BE68E2C0F
+// LINT_TAG A4D5AE1137A9EEA57418DA67E8A743DF66904F6BE789CBF8BD7999AC49AA8831
 'use strict';
 import $log from 'hlog';
 import gtEscalationController from '../gtEscalation.controller';
@@ -158,7 +158,7 @@ class gtEscalationResultController extends gtEscalationController {
                         this.domain.escalationList[index] = data;
                     }
                     this.domain.escalationListGridData[this.domain.currentRecordIndex] = data;
-                    this.domain.selectedEscalation = data;
+                    this.domain.selectedEscalation = data.data;
 
                     this.domain.escalationDataEdited = false;
                     this.domain.disabledNavigationBar = false;
@@ -202,9 +202,11 @@ class gtEscalationResultController extends gtEscalationController {
         angular.element('#loginIdQuery').modal('hide');
         if (this.openFrom == "CalibID") {
             this.escCalibLoginid = data[0].loginId;
+            this.escalationUpdated();
         }
         if (this.openFrom == "Trans") {
             this.escTransLoginid = data[0].loginId;
+            this.escalationUpdated();
         }
         if (this.openFrom == "PM") {
             let index = this.loginIdFindFormClickIndex;

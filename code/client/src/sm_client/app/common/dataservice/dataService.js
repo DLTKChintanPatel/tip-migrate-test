@@ -1,4 +1,4 @@
-// LINT_TAG 6A6FDE92AD412C9F59A53C8BC982A9FB65AE24A5A1AF3AF423F73131B9E92534
+// LINT_TAG 2CC7724087C674636B387B0BDF02EDF85EF9C3B40A11CE1930271BAB72742493
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3508,6 +3508,10 @@ class DataService {
 
     getAssociatedWorkOrders(params) {
         return this.doPut('nc/getAssociatedWorkOrders', params);
+    }
+
+    getNcSerialList(params) {
+        return this.doPut('nc/getNcSerialList', params);
     }
 
     getGSerialAssignRecordsForWos(params) {
@@ -11087,6 +11091,10 @@ class DataService {
 
     getMenuItemAccessMap(params) {
         return this.doPut('getMenuItemAccessMap', params);
+    }
+
+    checkWhoRespInternal(params) {
+        return this.doPut('checkWhoRespInternal', params);
     }
 
     static factory($q, $http, restService) {

@@ -1,4 +1,4 @@
-// LINT_TAG D9839E283AF929DA47068A0FF75B736AA8FB4ADB0E4B60ADC806E4E6AC6831A2
+// LINT_TAG EEE0647EDEA3C8BF697D2D45E3BFDA53C4AB04D6E908CA84BD16ACEE9D371CC2
 'use strict';
 
 class ncIdentificationService {
@@ -577,6 +577,49 @@ class ncIdentificationService {
 
     saveCustomElementDataForNc ( request ) {
         return this.dataService.saveCustomElementDataForNc( request ).then( result => result.data );
+    }
+
+    getNcSerialList(params) {
+        return this.dataService.getNcSerialList( params ).then( result => result.data );
+    }
+
+    getNcSerialListGridColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'ncnumber',
+                "dataType":  'string',
+                "sortOrder": 'asc',
+                "caption":   lang.NC_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncPn',
+                "dataType":  'string',
+                "caption":   lang.PART_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncStatus',
+                "dataType":  'string',
+                "caption":   lang.STATUS
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'sn',
+                "dataType":  'string',
+                "caption":   lang.SERIAL_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncDateCreat',
+                "dataType":  "datetime",
+                "format":    "MM/dd/yyyy hh:mm:ss a",
+                "caption":   lang.DATE_CREATED
+            }
+
+        ];
+        return columns;
     }
 
     static factory ( dataService ) {

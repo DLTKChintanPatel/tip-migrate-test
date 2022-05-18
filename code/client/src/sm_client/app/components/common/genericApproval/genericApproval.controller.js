@@ -1,4 +1,4 @@
-// LINT_TAG 3D3F15589765186907B0D07FA4A640D0198D16B21D689EACBF4BFCCB29E8D653
+// LINT_TAG 66FD1255DCCED466FB31201D9E73FC0ADCA53E01DE9D8976B0E0DCA4F2F5A080
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../components/grid/grid.controller';
@@ -312,13 +312,14 @@ class GaApprovalsController extends ComponentController {
         this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 let params = {
-                    "planItem":              this.planItem,
-                    "itemValue":             this.itemValue,
-                    "specInstSn":            this.specInstSn,
-                    "planNumber":            this.planNumber,
-                    "businessUnit":          this.businessUnit,
-                    "planRevision":          this.planRevision,
-                    "gPlanningApprovalType": this.planningApprovalType
+                    "planItem":                  this.planItem,
+                    "itemValue":                 this.itemValue,
+                    "specInstSn":                this.specInstSn,
+                    "planNumber":                this.planNumber,
+                    "businessUnit":              this.businessUnit,
+                    "planRevision":              this.planRevision,
+                    "gPlanningApprovalType":     this.planningApprovalType,
+                    "revisionForCancelApproval": this.stateName.includes("workinstruction") ? this.revision : null,
                 };
                 this.gaApprovalsService.cancelApproval(params).then(data => {
                     if (data.message) {
