@@ -1,4 +1,4 @@
-// LINT_TAG 5459D4409718CBF65FF0681DC0B45D22267D76F75CBDEB80148C36F947411482
+// LINT_TAG 7237AA22A68F21BCCA2F5D5F08EBCAFDF0B9355B3B1A4F423A501EC4065F1F03
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1212,7 +1212,9 @@ public class ReceivingDAO extends BaseDAO {
                 dto.setAttachmentGrpViewable(((BigDecimal)item[24]).longValue());
                 dto.setComponentPartNumber((String)item[25]);
                 dto.setComponentPartDesc((String)item[26]);
-                dto.setInstMtsn(!isNull(item[28]) ? ((BigDecimal)item[28]).longValue() : 0);
+                if(!"X".equals(dto.getCritType())) {
+                    dto.setInstMtsn(!isNull(item[28]) ? ((BigDecimal)item[28]).longValue() : 0);
+                }
                 dto.setMeasurementReq((String)item[29]);
 
                 if(item[41] != null) {
@@ -1228,7 +1230,9 @@ public class ReceivingDAO extends BaseDAO {
                 if(item[49] != null) {
                     dto.setMinDecimalPrecision(((BigDecimal)item[49]).longValue());
                 }
-                dto.setCritDesc((String)item[59]);
+                if(!"X".equals(dto.getCritType())) {
+                    dto.setCritDesc((String)item[59]);
+                }
                 dto.setPreloadQtyType((String)item[64]);
                 if(item[66] != null) {
                     dto.setNumberRowsPerPiece(((BigDecimal)item[66]).longValue());
@@ -1263,7 +1267,9 @@ public class ReceivingDAO extends BaseDAO {
                 dto.setAttachmentGrp(((BigDecimal)item[31]).longValue());
                 dto.setAttachmentGrpTemplate(((BigDecimal)item[32]).longValue());
                 dto.setAttachmentGrpViewable(((BigDecimal)item[33]).longValue());
-                dto.setInstMtsn(!isNull(item[35]) ? ((BigDecimal)item[35]).longValue() : 0);
+                if(!"X".equals(dto.getCritType())) {
+                    dto.setInstMtsn(!isNull(item[35]) ? ((BigDecimal)item[35]).longValue() : 0);
+                }
                 dto.setMeasurementReq((String)item[36]);
 
                 if(item[42] != null) {
@@ -1279,7 +1285,9 @@ public class ReceivingDAO extends BaseDAO {
                 if(item[50] != null) {
                     dto.setMinDecimalPrecision(((BigDecimal)item[50]).longValue());
                 }
-                dto.setCritDesc((String)item[60]);
+                if(!"X".equals(dto.getCritType())) {
+                    dto.setCritDesc((String)item[60]);
+                }
                 dto.setPreloadQtyType((String)item[65]);
                 if(item[67] != null) {
                     dto.setNumberRowsPerPiece(((BigDecimal)item[67]).longValue());
@@ -2641,7 +2649,7 @@ public class ReceivingDAO extends BaseDAO {
             // TWJ-6383 - To handle more than 2100 serials in List
             List<String> serialNumsWithQuote = new ArrayList<>();
             for (String serial : serialNums) {
-                serialNumsWithQuote.add("'" + serial +"'");
+                serialNumsWithQuote.add(StringHelper.stringToSQLString(serial));
             }
             sb.append("      AND ");
             sb.append(getInClause("rt.BEGINNING_SN", serialNumsWithQuote));

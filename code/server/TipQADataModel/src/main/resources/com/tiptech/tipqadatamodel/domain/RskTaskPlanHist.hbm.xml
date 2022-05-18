@@ -179,6 +179,11 @@
                 <comment>The owner.</comment>
             </column>
         </property>
+        <property name="taskPlanMtsn" type="java.lang.Long">
+            <column name="TASK_PLAN_MTSN" precision="10" scale="0">
+                <comment>A numerical value used to reference the Task Plan memo field.</comment>
+            </column>
+        </property>
     </class>
 
     <database-object>

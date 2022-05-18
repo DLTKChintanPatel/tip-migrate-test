@@ -1,4 +1,4 @@
-// LINT_TAG 9CB70F0F00CE8197FF51A69F98EC8A09905E14A3977E2843998AE55D86D2D02F
+// LINT_TAG 5BE7838144BAACA8320FC2B1348095C30EAF9D7FF631CA80BE2E66A2AD5A9997
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1905,6 +1905,8 @@ public class GageAndToolService {
                 gtMaster.setCertificateNum(transaction.getCertificateNum());
                 gtMaster.setLastCalDate(transaction.getInDateCompleted());
                 gtMaster.setLocation(transaction.getLocation());
+                gtMaster.setContractAuthDoc(transaction.getSupplierAuthDoc());
+                gtMaster.setContractAuthDate(transaction.getSupplierAuthDate());
                 this.clearEscalationInfoOnCheckIn(gtMaster);
                 // Update Vend Use
                 gtVendUse.setToolNumStatus("I");

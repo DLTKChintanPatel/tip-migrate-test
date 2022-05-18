@@ -1,4 +1,4 @@
-// LINT_TAG 2F57DD436B39836F2D91AF749F100970860DE3389945010E4425C67BD762DFBA
+// LINT_TAG 5410AB0E55CCDBFAB7DFDDDF930A23F80FD6750B83B0FF11F00BDCD1026DBEB9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +17,7 @@ import com.tiptech.tipqaservices.dto.SetSplitterSettingsResponseDTO;
 import com.tiptech.tipqaservices.dto.SplitterSettingsDTO;
 import com.tiptech.tipqaservices.dto.UserSettingsRequestDTO;
 import com.tiptech.tipqaservices.dto.UserSettingsResponseDTO;
+import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import java.sql.Clob;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -209,5 +210,9 @@ public class UserSettingsService {
         SuccessDTO responseDto = new SuccessDTO();
         responseDto.setSuccess(success);
         return responseDto;
+    }
+
+    public boolean checkWhoRespInternal(UserLoginRequestDTO request) {
+        return gUserSettingDAO.checkWhoRespInternal(request.getLoginId(), request.getBusinessUnit());
     }
 }

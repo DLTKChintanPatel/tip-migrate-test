@@ -1,4 +1,4 @@
-// LINT_TAG FE35F9D42A798B160A8DE7CB35F52C4FF0782A237BD22821C744508351334E97
+// LINT_TAG 8E366808ABCB5645BB77CB9F7B5A8F82BC3CA0E8B9A86B3348BE46C06C01520E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1817,7 +1817,7 @@ public class ReceivingInspectionCodeMaintenanceService {
                                 }
                                 List <AttachmentResponseDTO> attachmentResponseList = getAttachmentListForReport(attachmentGroup.getAttachmentGrp(), request.getBusinessUnit(), "RI");
                                 for (AttachmentResponseDTO attachmentResponse : attachmentResponseList) {
-                                    if("T".equals(attachmentResponse.getStoreFile())) {
+                                    if("T".equals(attachmentResponse.getStoreFile()) && "Success: ".equals(attachmentResponse.getMessage())) {
                                         OutputStream attachmentOutputStream = new FileOutputStream(actualfolderPath+ File.separator + insideFolderName
                                                 +File.separator + attachmentResponse.getFilename());
                                         if(attachmentResponse.getAttachment() != null) {
@@ -2039,7 +2039,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         inspectorRemarks.setMemoText(getMemoHtmlForRI(riRecord.getLotResultMtsn(), riRecord.getBusinessUnit()));
         if (riRecord.getAttachmentGrp() != null && !riRecord.getAttachmentGrp().equals(BigDecimal.ZERO)) {
             inspectorRemarks.setAttList(fillAttachments(request, riRecord.getAttachmentGrp(), "RI"));
-            if(isTraceable && riRecord.getAttachmentGrp() != null) {
+            if(riRecord.getAttachmentGrp() != null) {
                 AttachmentRequestDTO atReq = new AttachmentRequestDTO();
                 atReq.setAttachmentGrp(riRecord.getAttachmentGrp().longValue());
                 atReq.setModuleType("RI");

@@ -1,4 +1,4 @@
-// LINT_TAG B5542EEE2627EA5249E7147A269C1DA8416CC8063E29983E10D5CE7FF199C5E9
+// LINT_TAG 101CDA23E74ED865DA16D77D689EA4F9EAA4097B5C180CECAEEC9C48412C5F67
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -100,6 +100,7 @@ import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.domain.NcSerialCls;
 import com.tiptech.tipqadatamodel.domain.NcSerialCreate;
 import com.tiptech.tipqadatamodel.domain.NcSerialDisp;
+import com.tiptech.tipqadatamodel.domain.NcSerialList;
 import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlan;
@@ -147,6 +148,8 @@ import com.tiptech.tipqadatamodel.dto.NcReverseResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialDataDTO;
+import com.tiptech.tipqadatamodel.dto.NcSerialListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcSerialListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcTracePopupDetailInfoDTO;
 import com.tiptech.tipqadatamodel.dto.NcTraceableHistObj;
 import com.tiptech.tipqadatamodel.dto.NcTraceableHistoryRequestDTO;
@@ -1173,6 +1176,15 @@ public class NonconformanceService {
         response.setKeyData(nonconformanceDAO.getNcKeyData(req.getNcsn(), businessUnitList));
         return response;
     }
+
+    public NcSerialListResponseDTO getNcSerialList(NcSerialListRequestDTO req) {
+        NcSerialListResponseDTO response = new NcSerialListResponseDTO();
+        if( !isNull(req.getSerialList()) && req.getSerialList().size() !=0 ){
+            List<NcSerialList> ncList = nonconformanceDAO.getNcSerialList(req.getBusinessUnit(),req.getPartNumber(), req.getSerialList());
+            response.setSerialList(ncList);
+        }
+        return response;
+    }
     
     public BaseDTO updateNcKeyData(NcKeyDataUpdateListRequestDTO req) {
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
@@ -1508,7 +1520,7 @@ public class NonconformanceService {
         String outboundNcType = gBusinessUnit.getNcTransType();
         String masterBusinessUnit = gBusinessUnit.getParentBu();
         if (outboundActivated && (outboundNcType.equals(outboundType) || "B".equals(outboundNcType))) { //lgh 12/15/2015: "B" indicates both at create and close.
-            nonconformanceDAO.mrbUpload(aNonconformance, holdStatus, masterBusinessUnit);
+            nonconformanceDAO.mrbUpload(aNonconformance, holdStatus, masterBusinessUnit,outboundType);
         }
     }
 

@@ -38,6 +38,7 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -954,7 +955,7 @@ public class NonconformanceListService {
                     userInfo.getRestrictCustomer(), userInfo.getBusinessUnit(), businessUnitList, ncTypesToView, includeFailChainRecord,
                     maxplus, businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit())));
 
-            tempNcRecords.stream()
+            tempNcRecords.stream().filter(tempNcRecord -> Objects.nonNull(tempNcRecord.getNcFailChain()))
                     .collect(Collectors.groupingBy(NcSQMListDTO::getNcFailChain, Collectors.toList()))
                     .forEach((key, value) -> {
                         value.sort(Comparator.comparing(NcSQMListDTO::getNcFailChainLvl));
