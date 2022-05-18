@@ -1,4 +1,4 @@
-// LINT_TAG 342E0158DDBC7B40928E69C9AAE1F80754DF2F1F65CD6F29F68AB032B752A26D
+// LINT_TAG 3056FBC29C5E8E7A0CBBFE9D91620AE96870835B02574C4997BBF81866B2B0B8
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -720,14 +720,40 @@ class ApqIdentificationController extends AdvProductQualityController {
     projectFindFormGridClickOK(projectRowData) {
         angular.element('#projectQuery').modal('hide');
         if (this.apqRecord) {
-            this.apqRecord.apqProject = projectRowData[0].project;
-            this.apqRecord.apqPriority = projectRowData[0].priorityRating;
-            if (projectRowData[0].contract) {
-                this.apqRecord.apqContract = projectRowData[0].contract;
+            this.populateProjectRelatedFields(projectRowData[0]);
+        }
+    }
+
+    lookUpProject() {
+        let project = lodash.get(this, "apqRecord.apqProject", null);
+        if (!this.isNullOrEmpty(project)) {
+            let params = {
+                "project":      project,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getProjectList(params).then(data =>{
+                if (data.data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.data.projectList && data.data.projectList.length > 0) {
+                    this.populateProjectRelatedFields(data.data.projectList[0]);
+                } else {
+                    this.populateProjectRelatedFields({});
+                }
+            });
+        } else {
+            this.populateProjectRelatedFields({});
+        }
+    }
+
+    populateProjectRelatedFields(projectRecord) {
+        if (this.apqRecord) {
+            this.apqRecord.apqProject = projectRecord.project;
+            this.apqRecord.apqPriority = projectRecord.priorityRating;
+            this.apqRecord.apqProjectDesc = projectRecord.projectDesc;
+            if (projectRecord.contract) {
+                this.apqRecord.apqContract = projectRecord.contract;
             }
             this.dataModified();
-            this.focusId = "apqProject";
-            this.doFocus();
         }
     }
 
@@ -921,7 +947,26 @@ class ApqIdentificationController extends AdvProductQualityController {
     }
 
     defaultUiFields() {
-        this.adminDrawerView = [];
+        this.adminDrawerView = [
+            {
+                "id":                      "apqProjectDesc",
+                "elementType":             "input",
+                "displayLabelID":          "PROJECT_DESC",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "apqRecord",
+                "bindValue":               "apqProjectDesc",
+                "maxlength":               60,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "PROJECT_DESC"
+            }
+        ];
         this.criticalView = [
             {
                 "id":                      "apqSummary",
@@ -1320,6 +1365,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "dataSourceName":          "apqRecord",
                 "bindValue":               "apqProject",
                 "ngClickEventName":        "projectFindForm",
+                "ngBlurEventName":         "lookUpProject",
                 "ngChangeEventName":       "dataModified",
                 "maxlength":               50,
                 "isLockIconVisible":       true,
