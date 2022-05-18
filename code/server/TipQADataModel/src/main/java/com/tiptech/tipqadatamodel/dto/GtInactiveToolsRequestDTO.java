@@ -1,4 +1,4 @@
-// LINT_TAG 90911D32E5BC9B6B4C66389AFA542C601FFC10550AC4A0B6D9E74A31916265F3
+// LINT_TAG 4D5376A9456A4C48E1BD2F9119313B0195E7BDC112DD6561DE1C9711164B774
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -18,6 +18,7 @@ public class GtInactiveToolsRequestDTO extends BaseRequestDTO {
     private String stockRoom;
     private String activeStatus;
     private boolean showQuery;
+    private boolean isReportTypePDF;
 
     public Date getDateCreatedFrom() {
         return dateCreatedFrom;
@@ -66,4 +67,6 @@ public class GtInactiveToolsRequestDTO extends BaseRequestDTO {
     public void setShowQuery(boolean showQuery) {
         this.showQuery = showQuery;
     }
+    public boolean isIsReportTypePDF() { return isReportTypePDF; }
+    public void setReportTypePDF(boolean reportTypePDF) { isReportTypePDF = reportTypePDF; }
 }
