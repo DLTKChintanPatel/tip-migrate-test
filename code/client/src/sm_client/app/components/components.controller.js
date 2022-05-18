@@ -1,4 +1,4 @@
-// LINT_TAG 3B1284D5CE6779F590420C6B79CCC60D4DA596408A60E79202A6E62834D852D4
+// LINT_TAG FFD444AF8712F122FC6CE3103E1E10A113BDC5D5403E7DD362CACEB38655BD10
 /**
  * Base controller class
  */
@@ -3198,20 +3198,20 @@ class ComponentController {
             }
         });
         let warningMessages = [];
-        for (let i = 0; i < opStepsList.length; i++) {
-            if (opStepsList[i].stepOrderSub === 1 && opStepsList[i].launchExternalType === 'P') {
-                let currentStepOrder = opStepsList[i].stepOrder;
-                i++;
-                while (i < opStepsList.length && currentStepOrder === opStepsList[i].stepOrder) {
-                    if (opStepsList[i].stepOrderSub > 1 && opStepsList[i].fromHost === 'T') {
+        for (let opStepIndex = 0; opStepIndex < opStepsList.length; opStepIndex++) {
+            if (opStepsList[opStepIndex].stepOrderSub === 1 && opStepsList[opStepIndex].launchExternalType === 'P') {
+                let currentStepOrder = opStepsList[opStepIndex].stepOrder;
+                opStepIndex++;
+                while (opStepIndex < opStepsList.length && currentStepOrder === opStepsList[opStepIndex].stepOrder) {
+                    if (opStepsList[opStepIndex].stepOrderSub > 1 && opStepsList[opStepIndex].fromHost === 'T') {
                         let warningMessage = this.vari[0].VALIDATE_OPERATION_STEP_RELATION_FOR_PARENT_OPERATION;
                         warningMessage = warningMessage.replace(/%1%/g, currentStepOrder)
-                            .replace(/%2%/g, opStepsList[i].stepOrderSub);
+                            .replace(/%2%/g, opStepsList[opStepIndex].stepOrderSub);
                         warningMessages.push(warningMessage);
                     }
-                    i++;
+                    opStepIndex++;
                 }
-                i--;
+                opStepIndex--;
             }
         }
         if (warningMessages.length) {
@@ -3223,8 +3223,8 @@ class ComponentController {
 
     showWarningForOpStepList(warningMessages) {
         let warningMessage = warningMessages[0];
-        for (let i = 1; i < warningMessages.length; i++) {
-            warningMessage = warningMessage.concat("\n" + warningMessages[i]);
+        for (let warningMessageIndex = 1; warningMessageIndex < warningMessages.length; warningMessageIndex++) {
+            warningMessage = warningMessage.concat("\n" + warningMessages[warningMessageIndex]);
         }
         this.messageDialogBoxService.show(this.getVariMessage(warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
     }

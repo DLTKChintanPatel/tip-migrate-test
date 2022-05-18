@@ -1,4 +1,4 @@
-// LINT_TAG FAA03A943D5ACB15DF2B317917909E221E6A4D2D3F4B1D4584CE3B28A764D291
+// LINT_TAG 4DF13B043252D6E10470E618B37C002BE3FE632084D423D1EF52710A7351B4FB
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../components/grid/grid.controller';
@@ -280,7 +280,7 @@ class GaApprovalsController extends ComponentController {
     }
 
     readyForApproval() {
-        if (this.fromWorkInstruction && !this.validateOperationStepsList(this.parentVm.domain.workInstructions.opListGridData)) {
+        if (this.shouldValidateOperationSteps && !this.validateOperationStepsList(this.parentVm.domain.workInstructions.opListGridData)) {
             return;
         }
         let d = $.Deferred();
