@@ -17,7 +17,7 @@ import template from './countryCode.html'
 
 @Component({
 	selector: 'countrycode',
-	template: template,
+	templateUrl: './countryCode.html',
     providers:  [ 
         dataServiceProvider,
         messageDialogBoxServiceProvider,
