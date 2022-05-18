@@ -1438,9 +1438,7 @@ public class InterfaceService {
                         add("qtyScrap");
                         add("qtyMrb");
                         add("location");
-                        add("transId");
                         add("inspId");
-                        add("inspBy");
                         add("ncsn");
                         add("hostOrganization");
                         add("hostPoKey");
@@ -1491,7 +1489,6 @@ public class InterfaceService {
                     {
                         add("gHostTransPk");
                         add("GHostTransDispPk");
-                        add("transId");
                         add("dateCode");
                         add("disposition");
                         add("hostInspId");
