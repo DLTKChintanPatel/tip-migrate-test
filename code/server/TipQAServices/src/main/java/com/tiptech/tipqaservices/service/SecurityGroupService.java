@@ -1,4 +1,4 @@
-// LINT_TAG DE2EBF852E33B0B604FD8A60EAC7E8646D4D5A83D90791D3809137B19CAE1CE
+// LINT_TAG 1DBD6F175C4E40E472EE72C2A162DB0A8BD2A8DB6725366D2BBE9435AE207A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,7 @@ import com.tiptech.tipqadatamodel.dao.NonconformanceGeneralDAO;
 import com.tiptech.tipqadatamodel.dao.RskTypeDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SprTypeDAO;
+import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
 import com.tiptech.tipqadatamodel.domain.AcItemMasterUiConfig;
 import com.tiptech.tipqadatamodel.domain.AcPwadmin;
@@ -71,6 +72,7 @@ import com.tiptech.tipqadatamodel.domain.SprType;
 import com.tiptech.tipqadatamodel.domain.SrPwadmin;
 import com.tiptech.tipqadatamodel.domain.TcmPwadmin;
 import com.tiptech.tipqadatamodel.domain.TmPwadmin;
+import com.tiptech.tipqadatamodel.domain.AcModuleAccess;
 import com.tiptech.tipqadatamodel.dto.AcSecurityGroupDTO;
 import com.tiptech.tipqadatamodel.dto.GetItemMasterUiConfigRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetItemMasterUiConfigResponseDTO;
@@ -210,6 +212,9 @@ public class SecurityGroupService {
     @Autowired
     private UserService userService;
 
+    @Autowired
+    private AccessControlDAO accessControlDAO;
+
     @Transactional
     public GetItemMasterUiConfigResponseDTO getItemMasterUiConfig(GetItemMasterUiConfigRequestDTO req) {
         Session session = sessionFactory.getCurrentSession();
@@ -264,6 +269,7 @@ public class SecurityGroupService {
             } else if( !request.isIsNewSecurityGroup() && securityGroup == null ){
                 response.setMessage("SECURITY_GROUP_NOT_FOUND");
             }
+            boolean viewOnlySecurityGroupUpdate = false;
             if(StringHelper.isNullorEmpty(response.getMessage())) {
                 secGrpExt = securityGroup.getAcSecurityGroupExt();
                 Set<String> nullProps = PropertyHelper.getNullPropertyNamesSet(securityGroupDto);
@@ -271,10 +277,13 @@ public class SecurityGroupService {
                 String[] excludedProperties = new String[nullProps.size()];
                 excludedProperties = nullProps.toArray(excludedProperties);
                 PropertyHelper.copyProperties(securityGroupDto, securityGroup, excludedProperties);
+
                 if ( secGrpExt == null) {
                     secGrpExt = new AcSecurityGroupExt();
                     securityGroup.setAcSecurityGroupExt(secGrpExt);
                     secGrpExt.setAcSecurityGroup(securityGroup);
+                } else if ( "F".equals(secGrpExt.getViewOnlySecurityGroup()) && "T".equals(securityGroupDto.getViewOnlySecurityGroup()) ) {
+                    viewOnlySecurityGroupUpdate = true;
                 }
                 PropertyHelper.copyProperties(securityGroupDto, secGrpExt, excludedProperties);
                 success = securityDao.saveOrUpdate(securityGroup);
@@ -284,9 +293,21 @@ public class SecurityGroupService {
             }
             if( success && request.isIsNewSecurityGroup()) {
                 this.createPwadminRecords(request.getSecurityGroup().getSecurityGroup(), request.getSecurityGroup().getBusinessUnit());
+            } else if (viewOnlySecurityGroupUpdate) {
+                this.updateMenuItemAccess(request.getSecurityGroup().getSecurityGroup(), request.getSecurityGroup().getBusinessUnit());
             }
         }
         return response;
+    }
+
+    public void updateMenuItemAccess(String securityGroup, String businessUnit) {
+        List<AcModuleAccess> acModuleAccessList = accessControlDAO.getAcModuleAccessList(securityGroup, businessUnit);
+        for (AcModuleAccess acModuleAccess : acModuleAccessList) {
+            if ("E".equals(acModuleAccess.getAccessType())) {
+                acModuleAccess.setAccessType("V");
+            }
+        }
+        securityDao.saveOrUpdateModuleAccess(acModuleAccessList);
     }
     
     public void setDeafultPwadmins(CaPwadmin caPwadmin, AcPwadmin acPwadmin, ChPwadmin chPwadmin, IpPwadmin ipPwadmin,
