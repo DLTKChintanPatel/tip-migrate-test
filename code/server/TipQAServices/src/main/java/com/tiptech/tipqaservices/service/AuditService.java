@@ -1,4 +1,4 @@
-// LINT_TAG D9C9656E8A32CB8A6CC01BF795248DA8480D4EFF1E0A02D9037F756AE584C14B
+// LINT_TAG F0815A670E7D27B1E589C6503CFC697CB21613A0F785A1F702624A8E983D3F01
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -386,6 +386,7 @@ public class AuditService {
         AuditIdentificationResponseDTO  response = new AuditIdentificationResponseDTO();
 
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
 
         List<String> businessUnits = new ArrayList<>();
         businessUnits.add(req.getBusinessUnit());
@@ -406,9 +407,9 @@ public class AuditService {
                 return response;
             }
             temp = auditDAO.getAuditIdentification(req.getAmSn(), req.getBusinessUnit(), true,
-                    userInfo.getSuppliers(), qOptions, userInfo.getRestrictCustomer(), auditTypesToView);
+                    userInfo.getSuppliers(), qOptions, userInfo.getRestrictCustomer(), auditTypesToView, businessUnitList);
         } else {
-            temp = auditDAO.getAuditIdentification(req.getAmSn(),req.getBusinessUnit());
+            temp = auditDAO.getAuditIdentification(req.getAmSn(),req.getBusinessUnit(), businessUnitList);
         }
         mainRecord = setDataIntoAuditIdentificationDTO(temp);
 
@@ -916,9 +917,11 @@ public class AuditService {
         String cond = projectAccess.createProjectSQL("AM_RECORD.PROJECT", userInfo.getLoginId(), userInfo.getBusinessUnit(), true);
         qOptions.getCriteria().add(cond);
 
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+
         List<AuditListResultDTO> tempList = auditDAO.getAuditList(userInfo.getSuppliers(), userInfo.getBusinessUnit(),
                 auditTypesToView, qOptions, req.getrStatus(), userInfo.getRestrictCustomer(), maxplus,
-                req.getSupplierSiteCodeMap());
+                req.getSupplierSiteCodeMap(), businessUnitList);
         if (!tempList.isEmpty() && max > 0 && tempList.size() > max) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
@@ -1248,6 +1251,7 @@ public class AuditService {
             }
             amRecordAndDesc.setCompletedByName((String) temp[66]);
             amRecordAndDesc.setAuditPerformedByName((String) temp[67]);
+            amRecordAndDesc.setProjectDesc((String) temp[68]);
         } else {
             logger.debug("Audit identification information fetched from database is null or empty.");
         }
@@ -1484,7 +1488,7 @@ public class AuditService {
             operationStatus.add(statusCodeObj);
         }
 
-        Object[] amRecordObj =  auditDAO.getAuditIdentification(request.getAmSn(), request.getBusinessUnit());
+        Object[] amRecordObj =  auditDAO.getAuditIdentification(request.getAmSn(), request.getBusinessUnit(), businessUnits);
         AmRecordAndDescriptionDTO amRecord = setDataIntoAuditIdentificationDTO(amRecordObj);
         AmType amTypeRecord  = auditDAO.getAmType(request.getAuditTypeCode(), request.getAuditTypeRev(), businessUnits);
         CaPwadmin caPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), CaPwadmin.class);
