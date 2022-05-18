@@ -1,4 +1,4 @@
-// LINT_TAG 8C607026EC6F6E4232BC74286B2A56E3A41A85AC0F485AE02D04EB84013383CC
+// LINT_TAG FBB455A2703EFB72CB54EAF402026429CC26103EC8AA4DA2347095202147E605
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -109,6 +109,7 @@ public class ApqRecord extends DomainBase {
     private String businessUnit;
     private long revision;
     private long apqRecordPk;
+    private String apqProjectDesc;
 
   public long getApqsn() {
     return apqsn;
@@ -716,5 +717,13 @@ public class ApqRecord extends DomainBase {
 
   public void setApqRecordPk(long apqRecordPk) {
     this.apqRecordPk = apqRecordPk;
+  }
+
+  public String getApqProjectDesc() {
+    return apqProjectDesc;
+  }
+
+  public void setApqProjectDesc(String apqProjectDesc) {
+    this.apqProjectDesc = apqProjectDesc;
   }
 }
