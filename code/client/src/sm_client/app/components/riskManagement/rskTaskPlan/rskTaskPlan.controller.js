@@ -1,4 +1,4 @@
-// LINT_TAG 99DE07B7DF459FD95D7A2A54A957ECC7B7D635CA580AF91E826A02542E3E3834
+// LINT_TAG EC2E8262B240FBF0BECD65A4EE0DB3AF92FE7D9D23946DD16915CD21FB063FE
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskManagement.controller';
@@ -877,20 +877,20 @@ class RskTaskPlanController extends RiskManagementController {
         ];
 
         let taskObject = {
-            "rsksn":           this.rskRecord.rsksn,
-            "businessUnit":    this.userData.businessUnit,
-            "riskRatio":       null,
-            "reEvalRiskRatio": null,
-            "whoModified":     this.userData.loginId,
-            "taskSequence":    this.getLastSequence() + 1,
-            "taskComplete":    "F",
-            "existInDb":       "F",
-            "occurrence":      0,
-            "daysRequired":    0,
-            "caRequired":      "F",
-            "tpsn":            0,
-            "revision":        0,
-            "escsn":           1
+            "rsksn":                 this.rskRecord.rsksn,
+            "businessUnit":          this.userData.businessUnit,
+            "riskRatio":             null,
+            "reEvalRiskRatio":       null,
+            "whoModified":           this.userData.loginId,
+            "taskSequence":          this.getLastSequence() + 1,
+            "taskComplete":          "F",
+            "existInDb":             "F",
+            "occurrence":            0,
+            "daysRequired":          0,
+            "caRequired":            "F",
+            "tpsn":                  0,
+            "revision":              0,
+            "escsn":                 1,
         };
 
         nullFields.forEach(field => {
