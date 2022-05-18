@@ -2,8 +2,8 @@
    Quality Database ModIFication SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2022
     mods by: Enosis
-       date: 05/16/2022
-   versions: 10.0.0.16
+       date: 05/18/2022
+   versions: 10.0.0.17
       issue: TWJ-7737
        desc: Added TASK_PLAN_MTSN to RSK_TASK_PLAN and RSK_TASK_PLAN_HIST
 */
@@ -15,8 +15,8 @@ DECLARE
 	PRAGMA EXCEPTION_INIT(column_exists, -1430);
 	
 BEGIN
-	filename := 'o220516a';
-	res := update_BEGIN_step(filename, '10.0.0.16');
+	filename := 'o220518a';
+	res := update_BEGIN_step(filename, '10.0.0.17');
 	
 	IF res = 1 THEN
 	BEGIN
