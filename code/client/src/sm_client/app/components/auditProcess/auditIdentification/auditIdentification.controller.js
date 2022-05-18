@@ -1,4 +1,4 @@
-// LINT_TAG 2143E3046FB953C128232D56CEDE7B7409302C3EF27B18662F978738904189F3
+// LINT_TAG 856C318BE9D3EA9901BA0812F07FE7E31A8DAC3EFE0F981CC44B4C6D4D1FC742
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -824,6 +824,24 @@ class AuditIdentificationController extends AuditProcessController {
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "REVISION"
             },
+            {
+                "id":                      "projectDesc",
+                "elementType":             "input",
+                "displayLabelID":          "PROJECT_DESC",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "auditIdentificationData.amRecord",
+                "bindValue":               "projectDesc",
+                "maxlength":               60,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "PROJECT_DESC"
+            }
         ];
         this.criticalView = [
             {
@@ -1094,6 +1112,7 @@ class AuditIdentificationController extends AuditProcessController {
                 "bindValue":               "project",
                 "ngChangeEventName":       "dataUpdated",
                 "ngClickEventName":        "projectFindForm",
+                "ngBlurEventName":         "lookUpProject",
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
@@ -2641,10 +2660,40 @@ class AuditIdentificationController extends AuditProcessController {
 
     projectFindFormGridClickOK(projectRowData) {
         angular.element('#projectQuery').modal('hide');
-        this.auditIdentificationData.amRecord.project = projectRowData[0].project;
-        this.auditIdentificationData.amRecord.contract = projectRowData[0].contract;
-        this.auditIdentificationData.amRecord.priorityRating = projectRowData[0].priorityRating;
-        this.dataUpdated();
+        this.populateProjectRelatedFields(projectRowData[0]);
+    }
+
+    lookUpProject() {
+        let project = lodash.get(this, "auditIdentificationData.amRecord.project", null);
+        if (!this.isNullOrEmpty(project)) {
+            let params = {
+                "project":      project,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getProjectList(params).then(data =>{
+                if (data.data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.data.projectList && data.data.projectList.length > 0) {
+                    this.populateProjectRelatedFields(data.data.projectList[0]);
+                } else {
+                    this.populateProjectRelatedFields({});
+                }
+            });
+        } else {
+            this.populateProjectRelatedFields({});
+        }
+    }
+
+    populateProjectRelatedFields(projectRecord) {
+        if (this.auditIdentificationData.amRecord) {
+            this.auditIdentificationData.amRecord.project = projectRecord.project;
+            this.auditIdentificationData.amRecord.projectDesc = projectRecord.projectDesc;
+            this.auditIdentificationData.amRecord.priorityRating = projectRecord.priorityRating;
+            if (projectRecord.contract) {
+                this.auditIdentificationData.amRecord.contract = projectRecord.contract;
+            }
+            this.dataUpdated();
+        }
     }
 
     openZoomMemoForm(element) {
