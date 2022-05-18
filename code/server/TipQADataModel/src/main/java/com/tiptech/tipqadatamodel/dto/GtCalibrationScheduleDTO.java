@@ -1,4 +1,4 @@
-// LINT_TAG 3E5867CB432242A9041228CC64D1F5095B955AFDCCFBAFDACA813B1F11CD62D9
+// LINT_TAG B3374F6003C9F1F636149A792B0EAC20AEB9ABAB0253C358071F87A6AD1887B5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -41,6 +41,7 @@ public class GtCalibrationScheduleDTO {
     private String reportOption;
     private String orderBy;
     private String businessUnit;
+    private boolean isReportTypePDF;
 
     public Date getDateCreatedFrom() {
         return dateCreatedFrom;
@@ -201,5 +202,7 @@ public class GtCalibrationScheduleDTO {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
+    public boolean isIsReportTypePDF() { return isReportTypePDF; }
+    public void setIsReportTypePDF(boolean isReportTypePDF) { this.isReportTypePDF = isReportTypePDF; }
     
 }
