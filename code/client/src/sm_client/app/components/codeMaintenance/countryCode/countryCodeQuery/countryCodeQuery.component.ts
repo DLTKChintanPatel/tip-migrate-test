@@ -21,9 +21,7 @@ import BaseComponentController from '../../../baseComponent.controller';
     providers:  [ 
         dataServiceProvider,
         messageDialogBoxServiceProvider,
-        // countryCodeServiceProvider,
-        CountryCodeQueryService,
-        CountryCodeDomain, 
+        CountryCodeQueryService
     ]
   })
 export class CountryCodeQuery extends BaseComponentController implements OnInit, OnDestroy {

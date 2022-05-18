@@ -27,9 +27,7 @@ import { objectIsEmpty } from '../../../../utils/objectUtils';
     providers:  [ 
         dataServiceProvider,
         messageDialogBoxServiceProvider,
-        CountryCodeService,
-        CountryCodeListService,
-        CountryCodeDomain, 
+        CountryCodeListService
     ]
   })
 
@@ -47,12 +45,11 @@ export class CountryCodeList extends BaseComponentController implements OnInit, 
     countryCodeRowData: any;
     vari: any[];
 
-    constructor(dataService: DataService, countryCodeService: CountryCodeService, 
-        countryCodeListService: CountryCodeListService, countryCodeDomain: CountryCodeDomain, 
-        messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter) {
+    constructor(countryCodeListService: CountryCodeListService, dataService: DataService, 
+         countryCodeDomain: CountryCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter) {
         super("countryCodeList", dataService, uiRouter, countryCodeDomain);
         
-        // this.countryCodeListService = countryCodeListService;
+        this.countryCodeListService = countryCodeListService;
         
 
         // this.countryCodeGridContainer = this.enums.COUNTRY_CODE_GRID_CONTAINER;

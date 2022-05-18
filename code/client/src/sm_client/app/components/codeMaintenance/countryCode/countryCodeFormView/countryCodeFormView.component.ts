@@ -19,8 +19,7 @@ import BaseComponentController from '../../../baseComponent.controller';
     providers:  [ 
         dataServiceProvider,
         messageDialogBoxServiceProvider,
-        CountryCodeFormViewService,
-		CountryCodeDomain
+        CountryCodeFormViewService
     ]
   })
 export class CountryCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
@@ -87,9 +86,7 @@ export class CountryCodeFormView extends BaseComponentController implements OnIn
     }
 	
     changeRecordTo(record) {
-        // this.timeout(() => {
-            this.record = lodash.cloneDeep(record);
-        // }, 0);
+        this.record = record ? lodash.cloneDeep(record) : {};
     }
 
     valueChanged() {
