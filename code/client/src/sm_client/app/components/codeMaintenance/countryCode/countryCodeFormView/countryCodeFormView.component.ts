@@ -1,7 +1,6 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
-'use strict';
 // var template = require('./countryCodeFormView.html');
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import DataService from '../../../../common/dataservice/dataService';
 import { dataServiceProvider, 
     messageDialogBoxServiceProvider
@@ -17,7 +16,7 @@ import BaseComponentController from '../../../baseComponent.controller';
 
 @Component({
 	selector: 'countrycodeformview',
-	template: template,
+	templateUrl: './countryCodeFormView.html',
     providers:  [ 
         dataServiceProvider,
         messageDialogBoxServiceProvider,
@@ -25,8 +24,7 @@ import BaseComponentController from '../../../baseComponent.controller';
 		CountryCodeDomain
     ]
   })
-
-export class CountryCodeFormView extends BaseComponentController {
+export class CountryCodeFormView extends BaseComponentController implements OnInit {
     countryCodeFormViewService: CountryCodeFormViewService;
     dataService: DataService;
     domain: CountryCodeDomain;
@@ -34,6 +32,8 @@ export class CountryCodeFormView extends BaseComponentController {
     uiRouter: UIRouter;
 	newCountryCodeRecord: any;
 	record: any;
+    vari: any[];
+    readOnly: boolean;
 
 	constructor(countryCodeFormViewService: CountryCodeFormViewService, dataService: DataService, 
         countryCodeDomain: CountryCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter) {
@@ -56,6 +56,7 @@ export class CountryCodeFormView extends BaseComponentController {
         } else {
             this.changeRecordTo(this.domain.currentSelectedRecord);
         }
+        this.vari = this.dataService.languageObject;
 
         // $scope.$on('COUNTRY_CODE_RECORD_CHANGED', function (event, arg) {
         //     self.changeRecordTo(self.domain.currentSelectedRecord);
@@ -76,6 +77,10 @@ export class CountryCodeFormView extends BaseComponentController {
         // $scope.$on('SAVE_COUNTRY_CODE_CHANGES', (event) => {
         //     self.saveData();
         // });
+    }
+
+    ngOnInit(): void {
+        
     }
 	
     changeRecordTo(record) {

@@ -5,7 +5,7 @@ import DataSource from 'devextreme/data/data_source';
 
 @Component({
   selector: 'tipgrid-angular',
-  template: template
+  templateUrl: './grid.html'
 })
 
 

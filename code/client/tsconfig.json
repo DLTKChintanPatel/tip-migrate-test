@@ -10,14 +10,17 @@
     "sourceMap": true,
     "emitDecoratorMetadata": true,
     "experimentalDecorators": true,
+    "strict": false,
+    "strictNullChecks": false,
+    "strictFunctionTypes": false,
+    "strictBindCallApply": false,
+    "strictPropertyInitialization": false,
+    "noImplicitThis": false,
+    "alwaysStrict": false,
+    "noImplicitReturns": false,
+    "noFallthroughCasesInSwitch": false,
     "module": "es6",
     "paths": {
-      "DevExpress": [
-        "./node_modules/devextreme/bundles/dx.all.d.ts"
-      ],
-      "DataSource": [
-        "./node_modules/devextreme/data/data_source.d.ts"
-      ],
       "hlog": ["src/sm_client/scripts/hiram-logger.js"]
     },
     "baseUrl": "./",
@@ -26,7 +29,7 @@
       "./node_modules/devextreme"
     ],
     "types": [
-      "node"
+      "angular"
     ], 
     "lib": [
       "es2018",
@@ -35,6 +38,13 @@
     "allowSyntheticDefaultImports": true,
     "forceConsistentCasingInFileNames": false,
     "skipLibCheck": true
+  },
+  "angularCompilerOptions": { 
+    "entryModule": "./src/sm_client/app/app.module#AppNgModule",
+    "strictInjectionParameters": false,
+    "strictInputAccessModifiers": false,
+    "strictTemplates": false,
+    "fullTemplateTypeCheck": false
   },
   "include": [
     "./src/**/*.ts",

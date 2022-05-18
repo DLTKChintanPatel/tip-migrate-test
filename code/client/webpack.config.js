@@ -4,10 +4,10 @@ const path = require('path');
 const webpack = require('webpack');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const CopyPlugin = require('copy-webpack-plugin');
+const ngtools = require('@ngtools/webpack');
 
 const isProduction = process.env.NODE_ENV == 'production';
 const stylesHandler = 'style-loader';
-
 
 const config = {
     context: __dirname + "/src/sm_client",
@@ -41,6 +41,10 @@ const config = {
                 {from: "styles", to: "styles"},
                 {from: "clock_assets", to: "clock_assets"},
             ]
+        }),
+        new ngtools.AngularWebpackPlugin({
+            tsConfigPath: './tsconfig.json',
+            // jitMode: true
         })
         // Add your plugins here
         // Learn more about plugins from https://webpack.js.org/configuration/plugins/
@@ -53,9 +57,18 @@ const config = {
             },
             // {
             //     test: /\.(ts|tsx)$/i,
-            //     loader: 'ts-loader',
-            //     exclude: ['/node_modules/'],
+            //     exclude: /(node_modules)|(\.json)/,
+            //     use: [{
+            //         loader: 'ts-loader',
+            //         options: {
+            //             configFile: "tsconfig.json"
+            //         }
+            //     }]
             // },
+            {
+                test: /\.ts$/,
+                loader: '@ngtools/webpack'
+            },
             {
                 test: /\.css$/i,
                 use: [
@@ -66,25 +79,25 @@ const config = {
                 ],
             },
             {
-                test: /\.js|ts$/,
+                test: /\.js$/,
                 exclude: /(node_modules)|(\.json)/,
                 use: [{
                     loader: 'babel-loader',
-                    options: {
-                        plugins: [
-                            "babel-plugin-transform-typescript-metadata",
-                            [
-                                "@babel/plugin-proposal-decorators",
-                                {
-                                  "legacy": true
-                                }
-                            ],
-                            "@babel/plugin-proposal-class-properties"
-                        ],
-                        presets: [
-                            ['@babel/preset-typescript', { allowNamespaces: true }]
-                        ]
-                    }
+                    // options: {
+                    //     plugins: [
+                    //         // "babel-plugin-transform-typescript-metadata",
+                    //         [
+                    //             "@babel/plugin-proposal-decorators",
+                    //             {
+                    //               "legacy": true
+                    //             }
+                    //         ],
+                    //         "@babel/plugin-proposal-class-properties"
+                    //     ],
+                    //     presets: [  
+                    //         ['@babel/preset-typescript', { allowNamespaces: true}]
+                    //     ]
+                    // }
                 }]
             },
             {

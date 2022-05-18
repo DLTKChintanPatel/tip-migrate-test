@@ -29,7 +29,8 @@ const USER = new WeakMap();
 const MYSCOPE = new WeakMap();
 var currentElement = "";      //Used in helpModalListener() to hold the current listener. Used to check with a local var, so only one will listen runs at once.
 const NOT_SUPPORTED_FORMATS_FOR_JASPER = new Set([ "alignCenter", "alignRight", "alignJustify", "codeBlock", "blockquote" ]);
-class BaseComponentController implements OnInit, OnDestroy{
+
+class BaseComponentController {
     vari:any;
     userData: any;
     messageHandler: any;
@@ -104,14 +105,6 @@ class BaseComponentController implements OnInit, OnDestroy{
             this.cleanup("tip:download");
         };
 
-    }
-    
-    ngOnInit(): void {
-        this.initModal();
-    }
-
-    ngOnDestroy(): void {
-        this.deregisterAllEvents();
     }
 
     registerDefaultTransitionStart() {

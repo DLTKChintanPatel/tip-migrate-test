@@ -17,7 +17,7 @@ import {dateToFrmtDateDetailed} from '../../../../../../sm_client/app/utils/date
 import BaseComponentController from '../../../baseComponent.controller';
 @Component({
 	selector: 'countrycodequery',
-	template: template,
+	templateUrl: './countryCodeQuery.html',
     providers:  [ 
         dataServiceProvider,
         messageDialogBoxServiceProvider,
@@ -26,8 +26,7 @@ import BaseComponentController from '../../../baseComponent.controller';
         CountryCodeDomain, 
     ]
   })
-
-export class CountryCodeQuery extends BaseComponentController {
+export class CountryCodeQuery extends BaseComponentController implements OnInit {
     countryCodeQueryService: CountryCodeQueryService;
     dataService: DataService;
     vari: any[];
@@ -51,6 +50,10 @@ export class CountryCodeQuery extends BaseComponentController {
         // $scope.$on( 'LANGUAGE_READY', function () {
         // } );
     } 
+
+    ngOnInit(): void {
+        
+    }
 
     clearQuery(){
 

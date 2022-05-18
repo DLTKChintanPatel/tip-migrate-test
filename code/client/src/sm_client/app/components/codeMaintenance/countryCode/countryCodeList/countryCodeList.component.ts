@@ -2,7 +2,9 @@
 'use strict';
 // import CountryCodeController from '../countryCode.controller';
 import DataSource from 'devextreme/data/data_source';
-import { Component } from '@angular/core';
+
+// import template from './countryCodeList.html';
+import { Component, OnInit } from '@angular/core';
 import DataService from '../../../../common/dataservice/dataService';
 import { dataServiceProvider, 
     messageDialogBoxServiceProvider,
@@ -21,7 +23,7 @@ import { objectIsEmpty } from '../../../../utils/objectUtils';
 
 @Component({
 	selector: 'countrycodelist',
-	template: template,
+	templateUrl: './countryCodeList.html',
     providers:  [ 
         dataServiceProvider,
         messageDialogBoxServiceProvider,
@@ -32,7 +34,7 @@ import { objectIsEmpty } from '../../../../utils/objectUtils';
   })
 
 
-export class CountryCodeList extends BaseComponentController {
+export class CountryCodeList extends BaseComponentController implements OnInit {
     countryCodeListService: CountryCodeListService;
     countryCodeGridContainer: string;
     countryCodeGridGenericName: string;
@@ -43,6 +45,7 @@ export class CountryCodeList extends BaseComponentController {
     dataService: DataService;
     uiRouter: UIRouter;
     countryCodeRowData: any;
+    vari: any[];
 
     constructor(dataService: DataService, countryCodeService: CountryCodeService, 
         countryCodeListService: CountryCodeListService, countryCodeDomain: CountryCodeDomain, 
@@ -73,12 +76,16 @@ export class CountryCodeList extends BaseComponentController {
         // $scope.$on( 'LANGUAGE_READY', function () {
         //     self.vari = self.dataService.returnLanguage();
         // } );
-
+        this.vari = this.dataService.languageObject;
         this.mapSource = new DataSource({
             "store":    this.domain.originalGridData.slice(),
             "paginate": false
         });
         this.loadData();
+    }
+
+    ngOnInit(): void {
+        
     }
 
     loadData() {
