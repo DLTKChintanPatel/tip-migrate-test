@@ -1443,7 +1443,6 @@ public class InterfaceService {
                         add("inspBy");
                         add("ncsn");
                         add("hostOrganization");
-                        add("errorMsg");
                         add("hostPoKey");
                         add("lineNumber");
                         add("useInvtAbbrv");
@@ -2265,7 +2264,7 @@ public class InterfaceService {
                     break;
                 case "MaterialTransactions":
                     if (!StringHelper.isNullorEmpty(request.getParentTable()) && "gHostTrans".equals(request.getParentTable())) {
-                        List<GHostTrans> gHostTransData;
+                        List<GHostTrans> gHostTransData;//BADRI
                         AgentMaintenanceGridDataQueryDTO<GHostTrans> materialTransactionHostTransGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(GHostTrans.class, request, true);
                         materialTransactionHostTransGridDataQueryDTO.setModuleCode("TCM");
                         materialTransactionHostTransGridDataQueryDTO.setHostMrpType(null);
