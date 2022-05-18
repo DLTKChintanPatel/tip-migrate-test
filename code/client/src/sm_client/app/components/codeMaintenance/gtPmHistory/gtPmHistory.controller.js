@@ -21,6 +21,8 @@ class gtPmHistoryController extends CodeMaintenanceController {
         this.record = {};
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
+        /* Initial reportType for download form selector (*.xls or *.pdf) */
+        this.domain.reportType = { 'value': 'PDF', 'text': '{{vm.vari[0].PDF_FILE}}' };
         // this.screenIsViewOnly = !this.userData.gtData.gtAccessMap.GTfrmGtPmHistRpt239.accessType || this.userData.gtData.gtAccessMap.GTfrmGtPmHistRpt239.accessType != 'E';
         this.activate();
     }
@@ -66,10 +68,8 @@ class gtPmHistoryController extends CodeMaintenanceController {
                 days = -1;
             }
             if (days >= 0) {
-                let params = this.prepParamsForReport();
-                this.domain.downloadReportScope = undefined;
-                angular.element('#downloadCommentsModel').modal('hide');
-                downloadFileFromServer('PUT', 'gt/generatePmHistoryReport', params);
+                this.domain.downloadReportScope = this;
+                angular.element('#downloadCommentsModel').modal('show');
             } else {
                 if (days < 0) {
                     this.scope.$emit("SET_WARNING_MESS", "Enter valid date range");
@@ -77,6 +77,12 @@ class gtPmHistoryController extends CodeMaintenanceController {
                 }
             }
         }
+    }
+
+    downloadReport() {
+        angular.element('#downloadCommentsModel').modal('hide');
+        downloadFileFromServer('PUT', 'gt/generatePmHistoryReport', this.prepParamsForReport());
+        this.domain.downloadReportScope = undefined;
     }
 
     prepParamsForReport() {
@@ -124,6 +130,7 @@ class gtPmHistoryController extends CodeMaintenanceController {
             "groupBy":             this.record.groupBy,
             "showSqlQuery":        this.record.showSqlQuery,
             "businessUnit":        this.userData.businessUnit,
+            "isReportTypePDF": this.domain.reportType.value == "PDF"
         };
 
         return params;
