@@ -1,4 +1,4 @@
-// LINT_TAG 2CF71A836E41BAB7ACAA1BD44BE082DEB57918B04C5B69A37B01E6F555B1DA5D
+// LINT_TAG 8ECBA51F68BE780DFECA719132DF817A29E811AFF658B42999682AC9FAE25C87
 'use strict';
 import $log from 'hlog';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -297,6 +297,9 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
         let message = this.vari[0].SETTING_THIS_PLAN_FOR_READY_FOR_APPROVAL_WARNING;
         this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (!this.validateOperationStepsList(this.domain.routingData.operationSteps) ) {
+                    return;
+                }
                 if (this.doOtherApprovalsHasStatus()) {
                     let params = {
                         "specInstSn":            this.specInstSn,

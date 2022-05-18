@@ -1,4 +1,4 @@
-// LINT_TAG 3D3F15589765186907B0D07FA4A640D0198D16B21D689EACBF4BFCCB29E8D653
+// LINT_TAG FAA03A943D5ACB15DF2B317917909E221E6A4D2D3F4B1D4584CE3B28A764D291
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../components/grid/grid.controller';
@@ -280,6 +280,9 @@ class GaApprovalsController extends ComponentController {
     }
 
     readyForApproval() {
+        if (this.fromWorkInstruction && !this.validateOperationStepsList(this.parentVm.domain.workInstructions.opListGridData)) {
+            return;
+        }
         let d = $.Deferred();
         if (!this.planApprovalType) {
             let warningMessage = this.vari[0].PLEASE_ENTER_PLAN_APPROVAL_TYPE_BEFORE_CONTINUING;
