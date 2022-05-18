@@ -1,4 +1,4 @@
-// LINT_TAG 52646825074E228E3F1AB3C47A98D96F52D6192E4A42E40F255A4DEE137477AB
+// LINT_TAG FF7426B2B48137FE144BBC68217EC541E7BE0573DE57790B3FC019A6E792E964
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.dao.GRiskAssessmentLevelDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
+import com.tiptech.tipqadatamodel.dao.ProjectDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.domain.ApqAging;
 import com.tiptech.tipqadatamodel.domain.ApqAppr;
@@ -26,6 +27,7 @@ import com.tiptech.tipqadatamodel.domain.ApqType;
 import com.tiptech.tipqadatamodel.domain.ApqTypeHist;
 import com.tiptech.tipqadatamodel.domain.GCategory;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GRiskAssessmentLevel;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GTaskCode;
@@ -218,6 +220,9 @@ public class AdvProductQualityService extends BaseDAO {
 
     @Autowired
     private UtilService utilService;
+    
+    @Autowired
+    private ProjectDAO projectDAO;
 
     public ApqListResponseDTO queryApqList(QueryRequestDTO request) throws Throwable {
         ApqListResponseDTO response = new ApqListResponseDTO();
@@ -581,6 +586,13 @@ public class AdvProductQualityService extends BaseDAO {
             apqType = typeHist;
             additionalInfoDTO = getApqAdditionalInfo(session, apqRecord, businessUnitList);
             isApqViewOnly = isApqTypeViewOnly(apqType);
+
+            if (!isNull(apqRecord.getApqProject())) {
+                GProject gProject = projectDAO.getProject(apqRecord.getApqProject(), businessUnitList);
+                if(gProject != null) {
+                    apqRecord.setApqProjectDesc(gProject.getProjectDesc());
+                }
+            }
         }
 
         response.setApqRecord(apqRecord);
