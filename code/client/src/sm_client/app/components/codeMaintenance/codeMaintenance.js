@@ -100,7 +100,7 @@ import fracas from './fracas/fracas';
 import 'angular-ui-sortable';
 
 import {downgradeComponent} from '@angular/upgrade/static';
-import {CountryCode} from './countryCode/countryCode.component';
+// import {CountryCode} from './countryCode/countryCode.component';
 
 let codemaintenance = angular.module('app.codemaintenance', [
     'ui.router',
@@ -200,6 +200,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
             });
     })
     .directive('codemaintenance', codeMaintenanceComponent)
-    .directive('countrycode', downgradeComponent({component: CountryCode}))
+    // .directive('countrycode', downgradeComponent({component: CountryCode}))
     .factory('codemaintenancedomain', codeMaintenanceDomain.factory);
 export default codemaintenance;

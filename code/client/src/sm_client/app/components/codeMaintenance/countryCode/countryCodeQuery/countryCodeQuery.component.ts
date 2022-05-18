@@ -1,7 +1,7 @@
 // LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
-import { Component, OnInit} from '@angular/core';
+import { Component, OnInit, OnDestroy} from '@angular/core';
 import DataService from '../../../../common/dataservice/dataService';
 import { dataServiceProvider, 
     messageDialogBoxServiceProvider,
@@ -26,7 +26,7 @@ import BaseComponentController from '../../../baseComponent.controller';
         CountryCodeDomain, 
     ]
   })
-export class CountryCodeQuery extends BaseComponentController implements OnInit {
+export class CountryCodeQuery extends BaseComponentController implements OnInit, OnDestroy {
     countryCodeQueryService: CountryCodeQueryService;
     dataService: DataService;
     vari: any[];
@@ -49,10 +49,14 @@ export class CountryCodeQuery extends BaseComponentController implements OnInit 
         self.vari = self.dataService.languageObject;
         // $scope.$on( 'LANGUAGE_READY', function () {
         // } );
-    } 
+    }
 
     ngOnInit(): void {
-        
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
     }
 
     clearQuery(){

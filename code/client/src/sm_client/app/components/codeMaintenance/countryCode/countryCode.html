@@ -1,7 +1,7 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-8 col-sm-8 font-weight-bold">
-            <h5> <strong>{{ vari[0].COUNTRY_CODE_MAINTENANCE_HEADER_LABEL ? vari[0].COUNTRY_CODE_MAINTENANCE_HEADER_LABEL : COUNTRY_CODE_MAINTENANCE_HEADER_LABEL}}</strong></h5>
+            <h5> <strong>{{ vari[0].COUNTRY_CODE_MAINTENANCE_HEADER_LABEL ? vari[0].COUNTRY_CODE_MAINTENANCE_HEADER_LABEL : "COUNTRY_CODE_MAINTENANCE_HEADER_LABEL"}}</strong></h5>
         </div>
         <div class="col-md-4 col-sm-4">
             <div class="pull-right">
@@ -22,18 +22,18 @@
 <div id="print-view-container">
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
-            <li role="presentation" ui-sref-active="active">
-                <a id="tab_7" class="inner_tab wrap-lablel" aria-controls="tab_disposition" ui-sref="app.codemaintenance.countrycode.countrycodequery" role="tab">
+            <li role="presentation" uiSrefActive="active">
+                <a id="tab_7" class="inner_tab wrap-lablel" aria-controls="tab_disposition" uiSref="app.codemaintenance.countrycode.countrycodequery" role="tab">
                     {{vari[0].QUERY}}
                 </a>
             </li>
-            <li role="presentation" ui-sref-active="active">
-                <a id="tab_7" class="inner_tab wrap-lablel" aria-controls="tab_disposition" ui-sref="app.codemaintenance.countrycode.countrycodelist" role="tab">
+            <li role="presentation" uiSrefActive="active">
+                <a id="tab_7" class="inner_tab wrap-lablel" aria-controls="tab_disposition" uiSref="app.codemaintenance.countrycode.countrycodelist" role="tab">
                     {{vari[0].LIST}}
                 </a>
             </li>
-            <li role="presentation" ui-sref-active="active">
-                <a id="tab_7" class="inner_tab wrap-lablel" aria-controls="tab_disposition" ui-sref="app.codemaintenance.countrycode.countrycodeformview" role="tab">
+            <li role="presentation" uiSrefActive="active">
+                <a id="tab_7" class="inner_tab wrap-lablel" aria-controls="tab_disposition" uiSref="app.codemaintenance.countrycode.countrycodeformview" role="tab">
                     {{vari[0].COUNTRY_CODE}}
                 </a>
             </li>

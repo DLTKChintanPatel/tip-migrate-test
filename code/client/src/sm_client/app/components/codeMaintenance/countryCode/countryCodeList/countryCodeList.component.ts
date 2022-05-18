@@ -4,7 +4,7 @@
 import DataSource from 'devextreme/data/data_source';
 
 // import template from './countryCodeList.html';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import DataService from '../../../../common/dataservice/dataService';
 import { dataServiceProvider, 
     messageDialogBoxServiceProvider,
@@ -34,7 +34,7 @@ import { objectIsEmpty } from '../../../../utils/objectUtils';
   })
 
 
-export class CountryCodeList extends BaseComponentController implements OnInit {
+export class CountryCodeList extends BaseComponentController implements OnInit, OnDestroy {
     countryCodeListService: CountryCodeListService;
     countryCodeGridContainer: string;
     countryCodeGridGenericName: string;
@@ -85,7 +85,11 @@ export class CountryCodeList extends BaseComponentController implements OnInit {
     }
 
     ngOnInit(): void {
-        
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
     }
 
     loadData() {

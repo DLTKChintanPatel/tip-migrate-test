@@ -1,6 +1,6 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 // var template = require('./countryCodeFormView.html');
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import DataService from '../../../../common/dataservice/dataService';
 import { dataServiceProvider, 
     messageDialogBoxServiceProvider
@@ -9,7 +9,6 @@ import {UIRouter} from '@uirouter/angular';
 import { CountryCodeFormViewService } from './countryCodeFormView.svc';
 import {CountryCodeDomain} from '../countryCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import template from './countryCodeFormView.html'
 import {MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import lodash from 'lodash';
 import BaseComponentController from '../../../baseComponent.controller';
@@ -24,7 +23,7 @@ import BaseComponentController from '../../../baseComponent.controller';
 		CountryCodeDomain
     ]
   })
-export class CountryCodeFormView extends BaseComponentController implements OnInit {
+export class CountryCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
     countryCodeFormViewService: CountryCodeFormViewService;
     dataService: DataService;
     domain: CountryCodeDomain;
@@ -80,7 +79,11 @@ export class CountryCodeFormView extends BaseComponentController implements OnIn
     }
 
     ngOnInit(): void {
-        
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
     }
 	
     changeRecordTo(record) {

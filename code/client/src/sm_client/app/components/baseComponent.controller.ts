@@ -106,6 +106,14 @@ class BaseComponentController {
         };
 
     }
+    
+    onInit(): void {
+        this.initModal();
+    }
+
+    onDestroy(): void {
+        this.deregisterAllEvents();
+    }
 
     registerDefaultTransitionStart() {
         this.deregisterTransitionOnStart = this.uiRouter.transitionService.onBefore({to: "**"}, (transition) => {

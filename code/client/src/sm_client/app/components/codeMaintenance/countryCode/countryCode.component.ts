@@ -1,6 +1,6 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import DataService from '../../../common/dataservice/dataService';
 import { dataServiceProvider, 
     messageDialogBoxServiceProvider,
@@ -13,7 +13,6 @@ import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.ser
 import {MESSAGE_DIALOG_BOX} from '../../../components/common/enums-angular';
 import {dateToFrmtDateDetailed} from '../../../../../sm_client/app/utils/dateUtils'; 
 import BaseComponentController from '../../baseComponent.controller';
-import template from './countryCode.html'
 
 @Component({
 	selector: 'countrycode',
@@ -26,7 +25,7 @@ import template from './countryCode.html'
     ]
   })
 
-export class CountryCode extends BaseComponentController {
+export class CountryCode extends BaseComponentController implements OnInit, OnDestroy{
     countryCodeService: CountryCodeService;
     dataService: DataService;
     vari: any[];
@@ -77,6 +76,14 @@ export class CountryCode extends BaseComponentController {
     
 
         
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
     }
 
     prevRecord() {
