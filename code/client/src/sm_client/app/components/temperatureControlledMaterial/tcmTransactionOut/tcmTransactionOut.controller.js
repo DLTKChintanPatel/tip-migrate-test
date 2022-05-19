@@ -59,7 +59,6 @@ class TcmTransactionOutController extends ComponentController {
         this.gridListContainer = this.enums.TCM_TRANSACTION_OUT_GRID_CONTAINER;
         this.gridListConfig = this.getListGridConfig();
         this.getInventoryStatusByStatusType();
-        this.getAllocationStatusList();
         this.resetScreen();
         this.initAttachmentBars();
         this.getTcmSetup();
@@ -319,22 +318,6 @@ class TcmTransactionOutController extends ComponentController {
         return this.userData.menuAccessMap[key] ? this.userData.menuAccessMap[key].accessType : "N";
     }
 
-    getAllocationStatusList() {
-        let params = {
-            "businessUnit": this.userData.businessUnit,
-            "rStatus":      "A"
-        };
-        this.tcmTransactionOutService.getAllocationStatusList(params).then(data => {
-            if (data.message) {
-                this.showWarningMessage(data.message);
-            } else {
-                this.allocationStatusList = data.allocationStatusRecords ? data.allocationStatusRecords.map(row => {
-                    return row.allocStatus;
-                }).sort() : [];
-            }
-        });
-    }
-
     getInventoryStatusByStatusType() {
         let params = {
             "businessUnit": this.userData.businessUnit,
@@ -440,7 +423,6 @@ class TcmTransactionOutController extends ComponentController {
             "inventoryStatus":     '',
             "locationCode":        '',
             "workOrder":           '',
-            "allocationStatus":    '',
             "partNumber":          ''
         };
         this.setFocusToMainField();
@@ -611,8 +593,7 @@ class TcmTransactionOutController extends ComponentController {
         this.validateLocationCode().then(cont => {
             if (cont) {
                 if (this.currentRecord.inventoryStatus && (
-                    this.currentRecord.transactionType != 'WorkOrder' ||
-                        this.currentRecord.allocationStatus
+                    this.currentRecord.transactionType != 'WorkOrder' 
                 )) {
                     let params = {
                         "containerTransacCB":        this.openContainerTransaction ? 'T' : 'F',
@@ -683,7 +664,7 @@ class TcmTransactionOutController extends ComponentController {
     canSubmit() {
         return this.transactionGridData && this.screenReadOnly == false  && this.transactionGridData.length &&
             this.currentRecord.inventoryStatus &&
-            (this.currentRecord.transactionType != 'WorkOrder' || this.currentRecord.allocationStatus);
+            (this.currentRecord.transactionType != 'WorkOrder');
     }
 
     openInventoryItemNumberFindForm() {
@@ -880,10 +861,7 @@ class TcmTransactionOutController extends ComponentController {
         this.currentRecord.workOrder = '';
     }
 
-    allocationStatusChanged() {
-
-    }
-
+    
     ///
     prevRecord() {
         let currentRecordIndex = this.visibleItems.indexOf(this.currentSelectedRecord);
