@@ -1,4 +1,4 @@
-// LINT_TAG EA92D12661F98F32399559E751EBD491D5273CAF29227AA0D5DE14EAB4C34772
+// LINT_TAG 9D4E07D63EBE186B9A5E703D05386254C27A98217337F4C1D763766BB598E719
 
 'use strict';
 import $log from 'hlog';
@@ -2057,8 +2057,15 @@ class caDiscrepancyController extends CorrectiveActionController {
                     this.canEditThisStatus = userCanEdit && (this.caRecord.caStatus == "NEW" || this.caRecord.caStatus == "NA" || canEditWithoutReverse);
                     this.setIsStatusViewOnly(!this.canEditThisStatus || this.hasEditAccessForContainmentOnly(), this.canEditThisStatus);
                     this.canEditWithoutReverse = canEditWithoutReverse;
-                    if (!userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.caRecord.caWhoResp, this.enums.MODULE_NAME.CA))) {
+                    if (!userCanEdit || !this.canEditThisStatus) {
                         this.setScreenViewOnly();
+                    } else if (this.userData.restrictSupplier) {
+                        this.isValidUserForSupplierSite(this.caRecord.caSupplier, this.caRecord.siteCode, this.userData.businessUnitObj.activateSupplierBySiteCode, this.caRecord.caWhoResp,
+                            this.userData.businessUnit, this.enums.MODULE_NAME.CA, this.userData.loginId).then(data => {
+                            if (!data) {
+                                this.setScreenViewOnly();
+                            }
+                        });
                     }
 
                     if (!this.canEditThisRecord(this.caRecord)) {

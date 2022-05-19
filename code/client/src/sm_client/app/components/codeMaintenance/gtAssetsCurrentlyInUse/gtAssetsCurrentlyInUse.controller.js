@@ -23,6 +23,8 @@ class gtAssetsCurrentlyInUseController extends CodeMaintenanceController {
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
         this.record = {};
+        /* Initial reportType for download form selector (*.xls or *.pdf) */
+        this.domain.reportType = { 'value': 'PDF', 'text': '{{vm.vari[0].PDF_FILE}}' };
         this.activate();
     }
 
@@ -81,17 +83,18 @@ class gtAssetsCurrentlyInUseController extends CodeMaintenanceController {
             if (this.record.workCenter) {
                 this.dataService.addMRUEntry('workCenterMRU', this.record.workCenter);
             }
-            this.downloadReport();
+            
+            this.domain.downloadReportScope = this;
+            angular.element('#downloadCommentsModel').modal('show');
         } else {
             this.messageDialogBoxService.show(this.vari[0].ENTER_VALID_DATE_RANGE, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
     downloadReport () {
-        let params = this.prepParamsForReport();
-        this.domain.downloadReportScope = undefined;
         angular.element('#downloadCommentsModel').modal('hide');
-        downloadFileFromServer('PUT', 'gt/generateAssetsCurrInUseReport', params);
+        downloadFileFromServer('PUT', 'gt/generateAssetsCurrInUseReport', this.prepParamsForReport());
+        this.domain.downloadReportScope = undefined;
     }
 
     prepParamsForReport () {
@@ -115,7 +118,8 @@ class gtAssetsCurrentlyInUseController extends CodeMaintenanceController {
             "stockRoom":          this.record.stockRoom || "",
             "businessUnit":       this.userData.businessUnit,
             "groupByFactoryCode": this.record.groupByFactoryCode ? "T" : "F",
-            "showQuery":          this.record.showQuery ? "T" : "F"
+            "showQuery":          this.record.showQuery ? "T" : "F",
+            "isReportTypePDF": this.domain.reportType.value == "PDF"
         };
 
         return params;

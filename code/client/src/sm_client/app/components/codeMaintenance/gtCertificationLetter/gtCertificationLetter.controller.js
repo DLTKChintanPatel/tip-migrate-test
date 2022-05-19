@@ -14,6 +14,8 @@ class gtCertificationLetterController extends CodeMaintenanceController {
         this.record = [];
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
+        /* Initial reportType for download form selector (*.xls or *.pdf) */
+        this.domain.reportType = { 'value': 'PDF', 'text': '{{vm.vari[0].PDF_FILE}}' };
         this.activate();
     }
 
@@ -33,7 +35,8 @@ class gtCertificationLetterController extends CodeMaintenanceController {
                     angular.element('#warningCertLetter').modal('show');
                 } else {
                     if (data.gtCalRecord && data.gtCalRecord.calComplete && data.gtCalRecord.calComplete === "T") {
-                        this.downloadReport();
+                        this.domain.downloadReportScope = this;
+                        angular.element('#downloadCommentsModel').modal('show');
                     } else {
                         this.warningMessage = this.vari[0].ENTER_VALID_CLOSED_GTSN;
                         angular.element('#warningCertLetter').modal('show');
@@ -43,7 +46,9 @@ class gtCertificationLetterController extends CodeMaintenanceController {
     }
 
     downloadReport () {
+        angular.element('#downloadCommentsModel').modal('hide');
         downloadFileFromServer('POST', 'gt/gtCertificationLetter', this.prepParamsForReport());
+        this.domain.downloadReportScope = undefined;
     }
 
     prepParamsForReport () {
@@ -51,6 +56,7 @@ class gtCertificationLetterController extends CodeMaintenanceController {
             "gtsn":         this.record.gtsn,
             "showImage":    this.record.showImage,
             "businessUnit": this.userData.businessUnit,
+            "isReportTypePDF": this.domain.reportType.value == "PDF"
         };
 
         return params;

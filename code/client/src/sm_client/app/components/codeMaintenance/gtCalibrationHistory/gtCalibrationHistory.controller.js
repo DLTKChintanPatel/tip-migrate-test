@@ -22,6 +22,8 @@ class gtCalibrationScheduleController extends CodeMaintenanceController {
         this.record = {};
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
+        /* Initial reportType for download form selector (*.xls or *.pdf) */
+        this.domain.reportType = { 'value': 'PDF', 'text': '{{vm.vari[0].PDF_FILE}}' };
         // this.screenIsViewOnly = !this.userData.gtData.gtAccessMap.GTfrmGtCalibHistRpt239.accessType || this.userData.gtData.gtAccessMap.GTfrmGtCalibHistRpt239.accessType != 'E';
         this.activate();
     }
@@ -60,7 +62,8 @@ class gtCalibrationScheduleController extends CodeMaintenanceController {
             }
 
             if (days >= 0) {
-                this.downloadReport();
+                this.domain.downloadReportScope = this;
+                angular.element('#downloadCommentsModel').modal('show');
             } else {
                 if (days < 0) {
                     this.scope.$emit("SET_WARNING_MESS", "Enter valid date range");
@@ -71,7 +74,9 @@ class gtCalibrationScheduleController extends CodeMaintenanceController {
     }
 
     downloadReport () {
+        angular.element('#downloadCommentsModel').modal('hide');
         downloadFileFromServer('POST', 'gt/gtCalibrationHistory', this.prepParamsForReport());
+        this.domain.downloadReportScope = undefined;
     }
 
     prepParamsForReport () {
@@ -92,6 +97,7 @@ class gtCalibrationScheduleController extends CodeMaintenanceController {
             "groupBy":         this.record.groupBy,
             "businessUnit":    this.userData.businessUnit,
             "showSql":         this.record.showSqlQuery ? "T" : "F",
+            "isReportTypePDF": this.domain.reportType.value == "PDF"
         };
 
         return params;

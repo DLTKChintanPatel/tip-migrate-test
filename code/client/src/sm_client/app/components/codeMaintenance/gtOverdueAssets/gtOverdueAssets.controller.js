@@ -19,6 +19,8 @@ class gtOverdueAssetsController extends CodeMaintenanceController {
         this.record = {};
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
+        /* Initial reportType for download form selector (*.xls or *.pdf) */
+        this.domain.reportType = { 'value': 'PDF', 'text': '{{vm.vari[0].PDF_FILE}}' };
         // this.screenIsViewOnly = !this.userData.gtData.gtAccessMap.GTfrmGtOverdueToolsRpt245.accessType || this.userData.gtData.gtAccessMap.GTfrmGtOverdueToolsRpt245.accessType != 'E';
         this.activate();
     }
@@ -57,15 +59,19 @@ class gtOverdueAssetsController extends CodeMaintenanceController {
                 days = -1;
             }
             if (days >= 0) {
-                let params = this.prepParamsForReport();
-                this.domain.downloadReportScope = undefined;
-                angular.element('#downloadCommentsModel').modal('hide');
-                downloadFileFromServer('PUT', 'gt/generateOverdueAssetsReport', params);
+                this.domain.downloadReportScope = this;
+                angular.element('#downloadCommentsModel').modal('show');
             } else {
                 this.scope.$emit("SET_WARNING_MESS", "Enter valid date range");
                 angular.element('#warningMess').modal('show');
             }
         }
+    }
+
+    downloadReport() {
+        angular.element('#downloadCommentsModel').modal('hide');
+        downloadFileFromServer('PUT', 'gt/generateOverdueAssetsReport', this.prepParamsForReport());
+        this.domain.downloadReportScope = undefined;
     }
 
     prepParamsForReport() {
@@ -84,6 +90,7 @@ class gtOverdueAssetsController extends CodeMaintenanceController {
             "transactionBy":     this.record.transactionBy,
             "showSqlQuery":      this.record.showSqlQuery,
             "businessUnit":      this.userData.businessUnit,
+            "isReportTypePDF": this.domain.reportType.value == "PDF"
         };
 
         return params;
