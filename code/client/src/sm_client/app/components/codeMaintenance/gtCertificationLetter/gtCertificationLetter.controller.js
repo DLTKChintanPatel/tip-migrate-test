@@ -1,4 +1,4 @@
-// LINT_TAG 308A58F49D7F5807C7BEE6B90EE69CC4D3E16CAF12D8EFCD52AD8328CF17D21A
+// LINT_TAG BD2D1F792C28DF717E2BB2E509AD851AAE7F90EE3306F1C6F7AA26C9E78EF327
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -53,9 +53,9 @@ class gtCertificationLetterController extends CodeMaintenanceController {
 
     prepParamsForReport () {
         let params = {
-            "gtsn":         this.record.gtsn,
-            "showImage":    this.record.showImage,
-            "businessUnit": this.userData.businessUnit,
+            "gtsn":            this.record.gtsn,
+            "showImage":       this.record.showImage,
+            "businessUnit":    this.userData.businessUnit,
             "isReportTypePDF": this.domain.reportType.value == "PDF"
         };
 

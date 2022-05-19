@@ -1,4 +1,4 @@
-// LINT_TAG DF3BD197709AA6707E3A840EB8E75329DEFD95331A1975856D2EF897E8D09402
+// LINT_TAG 35517B09714978FA60390A6A45E1A8C1436440AF871EC2342800C085FE7E9CAD
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -596,6 +596,9 @@ class WOOpStepRelController extends WorkInstructionController {
 
     applyStepRelation() {
         var allowSave = true;
+        if (!this.validateOperationStepsList(this.opStepListGridData)) {
+            return;
+        }
         for (var i = 0; i < this.opStepListGridData.length; i++) {
             if (!this.RowValidation(this.opStepListGridData[i], true)) {
                 allowSave = false;
