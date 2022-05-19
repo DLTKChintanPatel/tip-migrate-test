@@ -4,7 +4,6 @@ import {AppNgModule} from './app/app.module';
 import angular from 'angular';
 import { UIRouter, UrlService } from '@uirouter/core';
 import './app/common/html/template';
-import './allModules';
 import {platformBrowserDynamic} from '@angular/platform-browser-dynamic';
 import {setAngularJSGlobal} from '@angular/upgrade/static';
 import "summernote/dist/summernote.min.js";
