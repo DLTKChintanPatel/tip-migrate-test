@@ -24,7 +24,7 @@ import {AppEventType} from '../../../appEvent/event.type';
         dataServiceProvider,
         messageDialogBoxServiceProvider,
         CountryCodeService,
-        rootScopeProvider
+        rootScopeProvider,
         // CountryCodeDomain,
         EventQueueService,
     ]
