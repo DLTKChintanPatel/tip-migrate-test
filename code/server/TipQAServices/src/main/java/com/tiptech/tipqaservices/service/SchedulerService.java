@@ -1,4 +1,4 @@
-// LINT_TAG B2D8BBC118583698A0D944D9F3E2AEF8CAAB286819CF83E6C9EA0B12A59FEBB3
+// LINT_TAG 21CD913A0F2197D21701EA6647B06FB12354B4ADB6400F9A683F11019F3918F5
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -373,6 +373,8 @@ public class SchedulerService {
 
     private String formatQuery(GDashboardConfigWebQuery q, QueryOptionsDTO queryOptions) throws JsonProcessingException {
         StringBuilder query = new StringBuilder(2048);
+        StringBuilder joinClauses = new StringBuilder(2048);
+        StringBuilder conditions = new StringBuilder(2048);
         String delim = " ";
         String dbField;
         String tableName = "";
@@ -386,23 +388,25 @@ public class SchedulerService {
             dbField = queryDAO.getFieldById(columnId).getDbField();
             tableName = dbField.split("[.]")[0];
             column = dbField.split("[.]")[1];
-
             query.append(delim)
-                    .append("qb.")
+                    .append(tableName)
+                    .append(".")
                     .append(column);
             delim = ", ";
         }
-
+        for(String joinClause: queryOptions.getJoins()){
+            joinClauses.append(" ").append(joinClause).append("\n");
+        }
+        for (String crit : queryOptions.getCriteria()) {
+            conditions.append(crit).append("\n");
+        }
         query.append(" FROM ")
                 .append(tableName)
-                .append(" qb WHERE 1=1 ");
-
-        for (String crit : queryOptions.getCriteria()) {
-            query.append(crit.replace(tableName, "qb"));
-            query.append("\n");
-        }
+                .append(joinClauses)
+                .append(" WHERE 1=1 ")
+                .append(conditions);
         //check for businessUnit
-        query.append(" and qb.BUSINESS_UNIT = '").append(q.getExecuteBusinessUnit()).append("'")
+        query.append(" AND " + tableName + ".BUSINESS_UNIT = '").append(q.getExecuteBusinessUnit()).append("'")
                 .append("\n");
         return query.toString();
     }
@@ -447,11 +451,10 @@ public class SchedulerService {
         return delay;
     }
 
-    private Long getValueForDefinedConfig(GDashboardConfigWebQuery q, List<Object[]> response) {
+    private Long getValueForDefinedConfig(GDashboardConfigWebQuery q, List<Object[]> response) throws Throwable {
         Long value = 0L;
         try {
             QueryOptionsDTO qOptions = dashboardService.processQuery(q);
-
             if (!StringHelper.isNullorEmpty(q.getQueryType()) && q.getColumnList().size() > 0 && q.getConditions().size() > 0) {
                 String query = formatValueQuery(q, qOptions);
                 LOGGER.debug("Value Query formed :: \n" + query);

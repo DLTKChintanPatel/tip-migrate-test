@@ -1,4 +1,4 @@
-// LINT_TAG 59B9B2E72C23D9BED1546B0926F202FC6D8048254093CE87D43640B13F5B5191
+// LINT_TAG 2A7B4A00A34BC15D0ABB2C70BE073CE5AB0022D255CD99566CC51C42AD1A008B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqaservices.service;
 import com.beust.jcommander.internal.Lists;
 import com.beust.jcommander.internal.Maps;
 import com.fasterxml.jackson.core.JsonParser;
+import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
@@ -450,7 +451,6 @@ public class DashboardService {
     public List<String> getQueryTypes() {
         return gDashboardChartDAO.getQueryTypes();
     }
-
     public Map<String, List<FieldOperatorDTO>> getFieldOperators() {
         //get Qoperation List
         List<QOperation> qOperationList = gDashboardChartDAO.getFieldOperators();
@@ -505,8 +505,9 @@ public class DashboardService {
         try {
             String clob = record.getDrilldownValue().getSubString(1, (int)record.getDrilldownValue().length());
             LOGGER.info("Clob : " + clob);
-            DrillDownData drillDownDataInfo = new ObjectMapper().readerFor(DrillDownData.class).readValue(clob);
-            response.setHeaders(drillDownDataInfo.getColumnList());
+            ObjectMapper mapper = new ObjectMapper();
+            mapper.configure(DeserializationFeature.ACCEPT_SINGLE_VALUE_AS_ARRAY, true);
+            DrillDownData drillDownDataInfo = mapper.readerFor(DrillDownData.class).readValue(clob);
             List<Map<String, Object>> entries = Lists.newArrayList();
             List<List<Object>> data = drillDownDataInfo.getValues();
             
@@ -538,7 +539,7 @@ public class DashboardService {
             String query = queryClob.getSubString(1, (int) queryClob.length());
             response.setQueryData(query);
             response.setData(entries);
-            response.setHeaders(displayKeys);
+            response.setHeaders(new ArrayList<>(columNames.values()));
             response.setDisplayKeys(drillDownDataInfo.getColumnList());
             response.setDataTypes(dataTypes);
         } catch (Exception e) {
