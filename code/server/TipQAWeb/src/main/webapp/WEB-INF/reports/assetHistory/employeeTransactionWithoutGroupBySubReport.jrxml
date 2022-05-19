@@ -13,9 +13,9 @@
 	<group name="groupByEmployee" isReprintHeaderOnEachPage="true">
 		<groupExpression><![CDATA[$F{gType}]]></groupExpression>
 		<groupHeader>
-			<band height="24" splitType="Stretch">
+			<band height="28" splitType="Stretch">
 				<textField isBlankWhenNull="true">
-					<reportElement mode="Opaque" x="10" y="2" width="227" height="22" backcolor="#A1A1A1" uuid="172796c8-2490-43ed-8e54-98a7c8543297"/>
+					<reportElement mode="Opaque" x="7" y="2" width="227" height="22" backcolor="#A1A1A1" uuid="172796c8-2490-43ed-8e54-98a7c8543297"/>
 					<box leftPadding="5">
 						<topPen lineWidth="1.0"/>
 						<leftPen lineWidth="1.0"/>
@@ -25,14 +25,7 @@
 					<textElement verticalAlignment="Middle">
 						<font size="12"/>
 					</textElement>
-					<textFieldExpression><![CDATA["Asset Type:  "]]></textFieldExpression>
-				</textField>
-				<textField isBlankWhenNull="true">
-					<reportElement mode="Opaque" x="83" y="6" width="148" height="16" backcolor="#A1A1A1" uuid="d0c9d9e3-4f3f-4175-a8ca-361c415894d2"/>
-					<textElement verticalAlignment="Middle">
-						<font size="12"/>
-					</textElement>
-					<textFieldExpression><![CDATA[$F{gType}]]></textFieldExpression>
+					<textFieldExpression><![CDATA["Asset Type:  "+ $F{gType}]]></textFieldExpression>
 				</textField>
 			</band>
 		</groupHeader>
