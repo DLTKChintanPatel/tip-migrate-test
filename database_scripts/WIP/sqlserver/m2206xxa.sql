@@ -10,6 +10,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @projectOrder int
 DECLARE @cnt int
 select @filename = 'm2206xxa'
 
@@ -26,8 +27,42 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 	
-	UPDATE Q_TYPE_FIELDS SET Q_ORDER = 35
-	WHERE Q_TYPE = 'CA' AND Q_FIELD_ID = 278 and Q_ORDER = 34
+	
+	--Start Shifting Q_ORDER of Q_TYPE_FIELDS(APQ) --
+	
+	SELECT @projectOrder = qtf.Q_ORDER 
+		FROM Q_TYPE_FIELDS qtf inner join Q_FIELD qf 
+		ON qtf.Q_FIELD_ID = qf.ID 
+		WHERE qf.DISPLAY_KEY = 'PROJECT' AND qf.GROUPING_KEY = 'APQ_INFO_GROUP';
+		
+	SELECT @cnt = COUNT(1) FROM Q_TYPE_FIELDS WHERE Q_TYPE = 'APQ' AND Q_ORDER = (@projectOrder + 1);
+	if @cnt = 1
+    BEGIN
+	  UPDATE Q_TYPE_FIELDS SET Q_ORDER = Q_ORDER + 1
+	  WHERE Q_TYPE = 'APQ' AND Q_ORDER > @projectOrder;
+    End; 
+	
+	--End Shifting Q_ORDER of Q_TYPE_FIELD(APQ) --
+	
+	
+	
+	--Start Shifting Q_ORDER of Q_TYPE_FIELDS(AM) --
+	
+	SELECT @projectOrder = qtf.Q_ORDER 
+		FROM Q_TYPE_FIELDS qtf inner join Q_FIELD qf 
+		ON qtf.Q_FIELD_ID = qf.ID 
+		WHERE qf.DISPLAY_KEY = 'PROJECT' AND qf.GROUPING_KEY = 'AUDIT_INFO_GROUP';
+		
+	SELECT @cnt = COUNT(1) FROM Q_TYPE_FIELDS WHERE Q_TYPE = 'AM' AND Q_ORDER = (@projectOrder + 1);
+	if @cnt = 1
+    BEGIN
+	  UPDATE Q_TYPE_FIELDS SET Q_ORDER = Q_ORDER + 1
+	  WHERE Q_TYPE = 'AM' AND Q_ORDER > @projectOrder;
+    End; 
+	
+	--End Shifting Q_ORDER of Q_TYPE_FIELD(AM) --
+	
+	
     
   
 	-- ----------------------------------------------------------------------
