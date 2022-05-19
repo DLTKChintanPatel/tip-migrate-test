@@ -1,4 +1,4 @@
-// LINT_TAG AF7A86B696A5F5445A1BE1E8142C1DBC9B2052B42DF89D59851559A6D24CB951
+// LINT_TAG 2B28F13DDE64AB8E12231F73AB5AE408EC9B1E20373D878BAA40D1978FE88986
 'use strict';
 import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { openFactoryFindForm } from '../../common/factoryFindForm/factoryFindForm.controller';
@@ -23,6 +23,8 @@ class gtAssetsCurrentlyInUseController extends CodeMaintenanceController {
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
         this.record = {};
+        /* Initial reportType for download form selector (*.xls or *.pdf) */
+        this.domain.reportType = { 'value': 'PDF', 'text': '{{vm.vari[0].PDF_FILE}}' };
         this.activate();
     }
 
@@ -81,17 +83,18 @@ class gtAssetsCurrentlyInUseController extends CodeMaintenanceController {
             if (this.record.workCenter) {
                 this.dataService.addMRUEntry('workCenterMRU', this.record.workCenter);
             }
-            this.downloadReport();
+
+            this.domain.downloadReportScope = this;
+            angular.element('#downloadCommentsModel').modal('show');
         } else {
             this.messageDialogBoxService.show(this.vari[0].ENTER_VALID_DATE_RANGE, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
     downloadReport () {
-        let params = this.prepParamsForReport();
-        this.domain.downloadReportScope = undefined;
         angular.element('#downloadCommentsModel').modal('hide');
-        downloadFileFromServer('PUT', 'gt/generateAssetsCurrInUseReport', params);
+        downloadFileFromServer('PUT', 'gt/generateAssetsCurrInUseReport', this.prepParamsForReport());
+        this.domain.downloadReportScope = undefined;
     }
 
     prepParamsForReport () {
@@ -115,7 +118,8 @@ class gtAssetsCurrentlyInUseController extends CodeMaintenanceController {
             "stockRoom":          this.record.stockRoom || "",
             "businessUnit":       this.userData.businessUnit,
             "groupByFactoryCode": this.record.groupByFactoryCode ? "T" : "F",
-            "showQuery":          this.record.showQuery ? "T" : "F"
+            "showQuery":          this.record.showQuery ? "T" : "F",
+            "isReportTypePDF":    this.domain.reportType.value == "PDF"
         };
 
         return params;

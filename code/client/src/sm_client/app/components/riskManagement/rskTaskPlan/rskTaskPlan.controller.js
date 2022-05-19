@@ -1,4 +1,4 @@
-// LINT_TAG 99DE07B7DF459FD95D7A2A54A957ECC7B7D635CA580AF91E826A02542E3E3834
+// LINT_TAG EB3F3776E20BCB6FBA90E070E8432262810396CCB473525AC445F51CD59CEC0D
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskManagement.controller';
@@ -6,7 +6,7 @@ import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/re
 
 import GridController from '../../grid/grid.controller';
 import { getGridInstance, gridGetSelectedRowsData, initGridStateStoring, getToolBarConfig, gridSaveEditData, gridGetRowIndexByKey, gridGetSelectedRowsDataAll, gridGetSelectedRowKeys } from '../../grid/grid.controller';
-// import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
+import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import { openDetectionControlFindForm } from '../../common/detectionControlFindForm/detectionControlFindForm.controller';
 import { openPreventionControlFindForm } from '../../common/preventionControlFindForm/preventionControlFindForm.controller';
 import { openFailureModeFindForm } from '../../common/failureModeFindForm/failureModeFindForm.controller';
@@ -29,6 +29,8 @@ class RskTaskPlanController extends RiskManagementController {
         // this.rskTaskCodeGridContainer = this.enums.RSK_TASK_CODE_GRID_CONTAINER;
         // this.taskPlanTemplateUpperGridContainer = this.enums.RSK_TASK_PLAN_TEMPLATE_UPPER_GRID_CONTAINER;
         // this.taskPlanTemplateLowerGridContainer = this.enums.RSK_TASK_PLAN_TEMPLATE_LOWER_GRID_CONTAINER;
+
+        this.forceLoadRskTaskRelatedMemo = false;
 
         this.activate();
 
@@ -91,13 +93,13 @@ class RskTaskPlanController extends RiskManagementController {
             this.isTaskPlanRestrictToClose = true;
         }
 
-        // this.taskDescriptionComment = {
-        //     "id":            "taTask",
-        //     "isReadOnly":    this.isScreenViewOnly,
-        //     "dataSource":    this,
-        //     "bindValue":     "taskDescText",
-        //     "ngChangeEvent": this.updateTaskDescriptionText
-        // };
+        this.taskDescriptionComment = {
+            "id":            "taTask",
+            "isReadOnly":    this.isScreenViewOnly,
+            "dataSource":    this,
+            "bindValue":     "taskDescText",
+            "ngChangeEvent": this.updateTaskDescriptionText
+        };
 
         // this.taskResultsComment = {
         //     "id":            "taFollow",
@@ -147,9 +149,25 @@ class RskTaskPlanController extends RiskManagementController {
             superOnContentReady( e );
             if (self.rskTaskPlanGridData.length > 0) {
                 let keys = e.component.getSelectedRowKeys();
-                if (keys.length == 0 && self.selectedRskTaskPlanRowIndex < 1) {
-                    self.selectedRskTaskPlanRowIndex = 0;
-                    e.component.selectRowsByIndexes(self.selectedRskTaskPlanRowIndex);
+                if ( keys.length == 0) {
+                    self.selectedRskTaskPlanRowIndex = self.selectedRskTaskPlanRowIndex ? self.selectedRskTaskPlanRowIndex : 0;
+                    if (self.selectedRskTaskPlanRowIndex >= 0)
+                        e.component.selectRowsByIndexes(self.selectedRskTaskPlanRowIndex);
+                    else if (self.rskTaskPlanGridData && self.rskTaskPlanGridData.length > 0) {
+                        self.selectedRskTaskPlanRowIndex = 0;
+                        e.component.selectRowsByIndexes(0);
+                    }
+                    self.updateViews();
+                } else if (self.rskTaskPlanGridData) {
+                    let index = this.rskTaskPlanGridData.findIndex(row => row.rskTaskPlanPk === keys[0].rskTaskPlanPk);
+                    if (index >= 0) {
+                        self.selectedRskTaskPlanRowIndex = index;
+                        e.component.selectRowsByIndexes(index);
+                        if (self.forceLoadRskTaskRelatedMemo) {
+                            self.updateViews();
+                            self.forceLoadRskTaskRelatedMemo = false;
+                        }
+                    }
                 }
             }
         };
@@ -222,6 +240,7 @@ class RskTaskPlanController extends RiskManagementController {
                             });
                         } );
                     }
+                    self.updateViews();
                 }
             }
         };
@@ -824,10 +843,12 @@ class RskTaskPlanController extends RiskManagementController {
                         this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         return false;
                     } else {
+                        this.forceLoadRskTaskRelatedMemo = true;
                         this.isModified = false;
                         this.rskTaskPlanGridData.splice(0, this.rskTaskPlanGridData.length,
                             ...(data.rskTaskPlanList ? data.rskTaskPlanList : []));
                         this.resequence();
+                        this.rskTaskPlanGridData.forEach(row => row.isTaskPlanTextRevised = "F");
                         return true;
                     }
                 });
@@ -877,20 +898,23 @@ class RskTaskPlanController extends RiskManagementController {
         ];
 
         let taskObject = {
-            "rsksn":           this.rskRecord.rsksn,
-            "businessUnit":    this.userData.businessUnit,
-            "riskRatio":       null,
-            "reEvalRiskRatio": null,
-            "whoModified":     this.userData.loginId,
-            "taskSequence":    this.getLastSequence() + 1,
-            "taskComplete":    "F",
-            "existInDb":       "F",
-            "occurrence":      0,
-            "daysRequired":    0,
-            "caRequired":      "F",
-            "tpsn":            0,
-            "revision":        0,
-            "escsn":           1
+            "rsksn":                 this.rskRecord.rsksn,
+            "businessUnit":          this.userData.businessUnit,
+            "riskRatio":             null,
+            "reEvalRiskRatio":       null,
+            "whoModified":           this.userData.loginId,
+            "taskSequence":          this.getLastSequence() + 1,
+            "taskComplete":          "F",
+            "existInDb":             "F",
+            "occurrence":            0,
+            "daysRequired":          0,
+            "caRequired":            "F",
+            "tpsn":                  0,
+            "revision":              0,
+            "escsn":                 1,
+            "taskPlanMtsn":          null,
+            "taskPlanText":          null,
+            "isTaskPlanTextRevised": "F"
         };
 
         nullFields.forEach(field => {
@@ -940,6 +964,7 @@ class RskTaskPlanController extends RiskManagementController {
                 let newRskTaskPlanGridData = this.filter('orderBy')(data.rskTaskPlanList ? data.rskTaskPlanList : [], 'taskSequence');
                 this.rskTaskPlanGridData.splice(0, this.rskTaskPlanGridData.length, ...newRskTaskPlanGridData);
                 this.originalRskTaskPlanGridData.splice(0, this.originalRskTaskPlanGridData.length, ...angular.copy(newRskTaskPlanGridData));
+                this.rskTaskPlanGridData.forEach(row => row.isTaskPlanTextRevised = "F");
                 this.rskTaskPlanGridData.forEach(row => this.updateRiskRatio(row));
                 this.rskTaskPlanGridData.forEach(row => this.updateReEvalRiskRatio(row));
             }
@@ -1010,6 +1035,86 @@ class RskTaskPlanController extends RiskManagementController {
             }
         } else {
             return '#00ff00';
+        }
+    }
+
+    openZoomMemoForm(element) {
+        this.zoomElement = element;
+        angular.element("#zoomMemo").modal("show");
+        openZoomMemoForm(this);
+    }
+
+    // Risk Comments Memo Section
+    getEditorConfigTaskDescription() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function (delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.updateTaskDescriptionText();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.isScreenViewOnly';
+        editorConfig.bindingOptions = {
+            "value":    'vm.taskDescText',
+            "readOnly": 'vm.isScreenViewOnly',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    updateTaskDescriptionText(self) {
+        if (!self) {
+            self = this;
+        }
+        let row = self.getSelectedRow();
+        if (row != null) {
+            self.isModified = true;
+            row.isTaskPlanTextRevised = 'T';
+            row.taskPlanText = self.taskDescText;
+            if (self.bindValue && self.bindValue == "taskDescText") {
+                row.taskPlanText = angular.copy(self.textValue);
+            }
+            if (self.domain.lockedSnInCurrentSession != self.rskRecord.rsksn) {
+                self.lockrsk(self.rskRecord.rsksn);
+            }
+        }
+    }
+
+    updateViews() {
+        let row = this.getSelectedRow();
+        if (row) {
+            let index = this.rskTaskPlanGridData.findIndex(element => element.rskTaskPlanPk === row.rskTaskPlanPk);
+            if (index >= 0) {
+                this.updateMemoText(row);
+                return;
+            }
+        }
+        this.taskDescText = '';
+    }
+
+    updateMemoText (row) {
+        this.taskDescText = '';
+        this.getMemoText(row.taskPlanMtsn);
+        row.isTaskPlanTextRevised = 'F';
+    }
+
+    getMemoText(mtsn) {
+        let resultTextReqDto = {
+            "moduleType":   "RSK",
+            "rStatus":      "A",
+            "mtsn":         mtsn,
+            "businessUnit": this.userData.businessUnit
+        };
+        if ( resultTextReqDto.mtsn != null && resultTextReqDto.mtsn != 0 ) {
+            this.rskTaskPlanService.getMemoText( resultTextReqDto )
+                .then( data => {
+                    this.taskDescText = data.text;
+                });
         }
     }
 }

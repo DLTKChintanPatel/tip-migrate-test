@@ -1,4 +1,4 @@
-// LINT_TAG A982C33F2EE559BA2119A343F08FBD9C0E70350A2905EAFED13FC92F5F46C41C
+// LINT_TAG 4330B0C054DA48B48F90317C2EE05AEBE1FD1A1C2CB82A3BEF2DAD01DDDE03E5
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -1335,7 +1335,17 @@ class ShopFloorExecutionService {
                     let cellvalue = (data.commonStockFl === 'Y' || data.commonStockFl === true) ? true : false;
                     return cellvalue;
                 },
-            }
+            },
+            {
+                "alignment": "center",
+                "dataField": 'locatorId',
+                "caption":   lang.LOCATION
+            },
+            {
+                "alignment": "center",
+                "dataField": 'locationDescription',
+                "caption":   lang.LOCATION_DESC
+            },
 
         ];
     }

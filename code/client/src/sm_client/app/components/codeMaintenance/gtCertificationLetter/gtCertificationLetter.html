@@ -42,3 +42,32 @@
         </div>
     </div>
 </div>
+<!-- Download model -->
+<div class="modal" id="downloadCommentsModel" tabindex="-1" role="dialog" data-backdrop="static"
+    aria-labelledby="myModalLabel">
+    <div class="container" role="document" style="margin-top: 160px;">
+        <div style="margin-top:50px;" class="mainbox col-md-6 col-md-offset-3 col-sm-8 col-sm-offset-2">
+            <div class="panel panel-info">
+                <div class="modal-header">
+                    <div class="modal-title text-center">{{vm.vari[0].Export_Report}}</div>
+                </div>
+                <div style="padding-top:30px" class="panel-body">
+                    <div class="row" style="margin-left: 10px;">
+                        <div class="col-sm-6">
+                            <select ng-model="vm.domain.reportType" style="height:inherit" style="height:200px" class="form-control" ng-options="obj.text for obj in [{'value': 'PDF', 'text':'{{vm.vari[0].PDF_FILE}}'},{'value': 'EXCEL', 'text':'{{vm.vari[0].EXCEL_FILE}}'}] track by obj.value"></select>
+                        </div>
+                    </div>
+                    <div style="margin-top:10px; float:right" class="form-group">
+                        <!-- Button -->
+                        <div class="col-sm-12 controls">
+                            <a href="#" class="btn btn-default" data-dismiss="modal"
+                                ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL}}</a>
+                            <a href="#" class="btn btn-primary" ng-click="vm.downloadReport()"
+                                ng-attr-title="{{vm.vari[0].OK }}">{{vm.vari[0].OK}}</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
