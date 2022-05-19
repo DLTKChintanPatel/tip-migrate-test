@@ -1,5 +1,5 @@
 'use strict';
-import template from './tcManageIndentureRouting.html';
+import template from './tcManageIndentureRouting.html-modified.js';
 import controller from './tcManageIndentureRouting.controller';
 
 let tcManageIndentureRoutingComponent = function () {

@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './commodityToCommonQuery.html';
+import template from './commodityToCommonQuery.html-modified.js';
 import controller from './commodityToCommonQuery.controller';
 
 let commodityToCommonQueryComponent = function(){

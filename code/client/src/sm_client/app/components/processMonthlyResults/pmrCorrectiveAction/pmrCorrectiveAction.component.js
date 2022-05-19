@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './pmrCorrectiveAction.html';
+import template from './pmrCorrectiveAction.html-modified.js';
 import controller from './pmrCorrectiveAction.controller';
 
 let pmrCorrectiveActionComponent = function(){

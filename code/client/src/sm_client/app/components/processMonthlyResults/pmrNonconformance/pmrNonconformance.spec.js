@@ -6,7 +6,7 @@ import 'angular-mocks';
 import PmrNonconformance from './pmrNonconformance'
 import PmrNonconformanceController from './pmrNonconformance.controller';
 import PmrNonconformanceComponent from './pmrNonconformance.component';
-import PmrNonconformanceTemplate from './pmrNonconformance.html';
+import PmrNonconformanceTemplate from './pmrNonconformance.html-modified.js';
 
 describe('PmrNonconformance', ()=>{
 	let $rootScope,

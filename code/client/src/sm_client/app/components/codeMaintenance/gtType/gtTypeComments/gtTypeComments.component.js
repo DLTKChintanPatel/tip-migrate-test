@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './gtTypeComments.html';
+import template from './gtTypeComments.html-modified.js';
 import controller from './gtTypeComments.controller';
 
 let gtTypeCommentsComponent = function(){

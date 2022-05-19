@@ -1,5 +1,5 @@
 'use strict';
-import template from './caCauseCorrectiveAction.html';
+import template from './caCauseCorrectiveAction.html-modified.js';
 import controller from './caCauseCorrectiveAction.controller';
 
 let caCauseCorrectiveActionComponent = function(){

@@ -4,7 +4,7 @@ import 'angular-ui';
 import 'angular-ui-router';
 import 'angular-sanitize';
 import 'angular-ui-sortable';
-import template from './maintenanceDetails.html'; 
+import template from './maintenanceDetails.html-modified.js'; 
 import controller from './maintenanceDetails.controller'; 
 
 let maintenanceDetailsComponent = function(){

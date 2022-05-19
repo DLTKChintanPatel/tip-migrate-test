@@ -7,7 +7,7 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import 'angular-ui-sortable';
-import template from './copyMultiNcForm.html';
+import template from './copyMultiNcForm.html-modified.js';
 import controller from './copyMultiNcForm.controller';
 
 let copyMultiNcFormComponent = function(){

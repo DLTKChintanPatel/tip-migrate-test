@@ -7,7 +7,7 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import 'angular-ui-sortable';
-import template from './infoDrilldownForm.html';
+import template from './infoDrilldownForm.html-modified.js';
 import controller from './infoDrilldownForm.controller';
 
 let infoDrilldownFormComponent = function() {

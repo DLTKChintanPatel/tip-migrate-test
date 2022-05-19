@@ -6,7 +6,7 @@ import 'angular-mocks';
 import rskClosure from './rskClosure';
 import CaClosureController from './rskClosure.controller';
 import rskClosureComponent from './rskClosure.component';
-import CaClosureTemplate from './rskClosure.html';
+import CaClosureTemplate from './rskClosure.html-modified.js';
 
 describe('rskClosure', ()=>{
 	let $rootScope,

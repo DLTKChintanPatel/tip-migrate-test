@@ -6,7 +6,7 @@ import 'angular-mocks';
 import sourceIdentification from './sourceIdentification';
 import SourceIdentificationController from './sourceIdentification.controller';
 import sourceIdentificationComponent from './sourceIdentification.component';
-import SourceIdentificationTemplate from './sourceIdentification.html';
+import SourceIdentificationTemplate from './sourceIdentification.html-modified.js';
 
 describe('sourceIdentification', ()=>{
 	let $rootScope,

@@ -1,5 +1,5 @@
 'use strict';
-import template from './riSpecificCriteriaList.html';
+import template from './riSpecificCriteriaList.html-modified.js';
 import controller from './riSpecificCriteriaList.controller';
 
 let riSpecificCriteriaListComponent = function(){

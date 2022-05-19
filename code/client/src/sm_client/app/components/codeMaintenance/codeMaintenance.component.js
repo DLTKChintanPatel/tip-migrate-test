@@ -1,5 +1,5 @@
 'use strict';
-import template from './codeMaintenance.html';
+import template from './codeMaintenance.html-modified.js';
 import controller from './codeMaintenance.controller';
 
 let codeMaintenanceComponent = function(){

@@ -10,7 +10,7 @@ import uiConfigCaCauseCorrectiveAction from './uiConfigCaCauseCorrectiveAction/u
 import uiConfigCaFollowup from './uiConfigCaFollowup/uiConfigCaFollowup';
 import uiConfigCaClosure from './uiConfigCaClosure/uiConfigCaClosure';
 
-import template from './uiConfig.html';
+import template from './uiConfig.html-modified.js';
 import controller from '../caTypeState.controller';
 import languageOptions from "../../../../../common/languageOptions/languageOptions";
 

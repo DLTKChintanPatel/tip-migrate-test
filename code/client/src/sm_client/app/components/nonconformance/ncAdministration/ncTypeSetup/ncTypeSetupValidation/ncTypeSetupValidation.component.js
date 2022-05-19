@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './ncTypeSetupValidation.html';
+import template from './ncTypeSetupValidation.html-modified.js';
 import controller from './ncTypeSetupValidation.controller';
 
 let ncTypeSetupValidationComponent = function(){

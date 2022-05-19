@@ -6,7 +6,7 @@ import 'angular-mocks';
 import AuditTypeList from './auditTypeList';
 import AuditTypeListController from './auditTypeList.controller';
 import AuditTypeListComponent from './auditTypeList.component';
-import AuditTypeListTemplate from './auditTypeList.html';
+import AuditTypeListTemplate from './auditTypeList.html-modified.js';
 
 describe('AuditTypeList', ()=>{
 	let $rootScope,

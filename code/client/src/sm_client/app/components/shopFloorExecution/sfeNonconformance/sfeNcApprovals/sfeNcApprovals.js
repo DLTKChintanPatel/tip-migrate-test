@@ -11,7 +11,7 @@ import ReassigneeFindForm from '../../../common/reassigneeFindForm/reassigneeFin
 import ncApprovalsService from '../../../nonconformance/ncApprovals/ncApprovals.svc';
 // merged in from .component.js
 import controller from '../../../nonconformance/ncApprovals/ncApprovals.controller';
-import template from '../../../nonconformance/ncApprovals/ncApprovals.html';
+import template from '../../../nonconformance/ncApprovals/ncApprovals.html-modified.js';
 
 let ncApprovalsComponent = function() {
     return {

@@ -6,7 +6,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import receivingInspectionIdentificationService from '../../../../receivingInspection/receivingInspectionIdentification/receivingInspectionIdentification.svc';
 import controller from '../../../../receivingInspection/receivingInspectionIdentification/receivingInspectionIdentification.controller';
-import template from '../../../../receivingInspection/receivingInspectionIdentification/receivingInspectionIdentification.html';
+import template from '../../../../receivingInspection/receivingInspectionIdentification/receivingInspectionIdentification.html-modified.js';
 
 let riSetupUiConfigIdentificationComponent = function () {
     return {

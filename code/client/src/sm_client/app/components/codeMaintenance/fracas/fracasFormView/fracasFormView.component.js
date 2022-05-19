@@ -1,5 +1,5 @@
 'use strict';
-import template from './fracasFormView.html';
+import template from './fracasFormView.html-modified.js';
 import controller from './fracasFormView.controller';
 
 let fracasFormViewComponent = function() {

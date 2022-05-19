@@ -10,7 +10,7 @@ import ZoomMemoForm from '../../../common/zoomMemoForm/zoomMemoForm';
 import ncClosureService from '../../../nonconformance/ncClosure/ncClosure.svc';
 // merged in from .component.js
 import controller from '../../../nonconformance/ncClosure/ncClosure.controller';
-import template from '../../../nonconformance/ncClosure/ncClosure.html';
+import template from '../../../nonconformance/ncClosure/ncClosure.html-modified.js';
 
 let ncClosureComponent = function(){
 	return {

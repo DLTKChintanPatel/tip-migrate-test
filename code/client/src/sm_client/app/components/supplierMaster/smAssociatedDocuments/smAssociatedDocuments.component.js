@@ -1,5 +1,5 @@
 'use strict';
-import template from './smAssociatedDocuments.html';
+import template from './smAssociatedDocuments.html-modified.js';
 import controller from './smAssociatedDocuments.controller';
 
 let smAssociatedDocumentsComponent = function(){

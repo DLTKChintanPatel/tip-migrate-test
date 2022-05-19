@@ -11,7 +11,7 @@ import tcDetailService from '../tcDetail/tcDetail.svc';
 
 // import sfeTcManageIndentureConfig from '../sfeTcManageIndenture/sfeTcManageIndentureConfig/sfeTcManageIndentureConfig'
 import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
-import template from '../tcDetail/tcDetail.html';
+import template from '../tcDetail/tcDetail.html-modified.js';
 import controller from '../tcDetail/tcDetail.controller';
 'zoommemoform'
 let traceConfigMassDataEntryComponent = function () {

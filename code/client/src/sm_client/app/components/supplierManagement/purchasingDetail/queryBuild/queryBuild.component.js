@@ -1,5 +1,5 @@
 'use strict';
-import template from './queryBuild.html';
+import template from './queryBuild.html-modified.js';
 import controller from './queryBuild.controller';
 
 let queryBuildComponent = function(){

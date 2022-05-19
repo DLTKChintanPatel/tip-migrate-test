@@ -1,5 +1,5 @@
 'use strict';
-import template from './processMonthlyResults.html';
+import template from './processMonthlyResults.html-modified.js';
 import controller from './processMonthlyResultsState.controller';
 
 let processMonthlyResultsComponent = function(){

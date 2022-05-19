@@ -6,7 +6,7 @@ import 'angular-mocks';
 import PmrCorrectiveAction from './pmrCorrectiveAction'
 import PmrCorrectiveActionController from './pmrCorrectiveAction.controller';
 import PmrCorrectiveActionComponent from './pmrCorrectiveAction.component';
-import PmrCorrectiveActionTemplate from './pmrCorrectiveAction.html';
+import PmrCorrectiveActionTemplate from './pmrCorrectiveAction.html-modified.js';
 
 describe('PmrCorrectiveAction', ()=>{
 	let $rootScope,

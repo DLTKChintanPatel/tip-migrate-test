@@ -1,6 +1,6 @@
 // LINT_TAG 54BD6F33A680602AA2F6A2123086765BB8A176600D5F0C0FC0533CC24CBA58A9
 'use strict';
-import template from './changePriorityList.html';
+import template from './changePriorityList.html-modified.js';
 import controller from './changePriorityList.controller';
 
 let changePriorityListComponent = function() {

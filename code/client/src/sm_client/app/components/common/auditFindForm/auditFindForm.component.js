@@ -5,7 +5,7 @@ import 'angular-ui';
 import 'angular-ui-router';
 import 'angular-sanitize';
 import 'angular-ui-sortable';
-import template from './auditFindForm.html';
+import template from './auditFindForm.html-modified.js';
 import controller from './auditFindForm.controller';
 
 let auditFindFormComponent = function () {

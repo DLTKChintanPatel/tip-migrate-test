@@ -1,5 +1,5 @@
 'use strict';
-import template from './chartWizard.html';
+import template from './chartWizard.html-modified.js';
 import controller from './chartWizard.controller';
 
 let chartWizardComponent = function(){

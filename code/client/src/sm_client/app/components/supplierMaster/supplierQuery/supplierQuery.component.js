@@ -1,5 +1,5 @@
 'use strict';
-import template from './supplierQuery.html';
+import template from './supplierQuery.html-modified.js';
 import controller from './supplierQuery.controller';
 
 let supplierQueryComponent = function(){

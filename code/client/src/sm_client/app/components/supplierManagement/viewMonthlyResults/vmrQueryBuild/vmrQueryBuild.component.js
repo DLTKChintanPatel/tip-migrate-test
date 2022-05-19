@@ -1,5 +1,5 @@
 'use strict';
-import template from './vmrQueryBuild.html';
+import template from './vmrQueryBuild.html-modified.js';
 import controller from './vmrQueryBuild.controller';
 
 let vmrQueryBuildComponent = function(){

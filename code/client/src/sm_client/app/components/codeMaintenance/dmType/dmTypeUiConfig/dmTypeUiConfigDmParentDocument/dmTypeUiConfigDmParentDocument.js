@@ -6,7 +6,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import dmParentDocumentService from '../../../../documentManagement/dmProcess/dmEvaluation/dmParentDocument/dmParentDocument.svc';
 import controller from '../../../../documentManagement/dmProcess/dmEvaluation/dmParentDocument/dmParentDocument.controller';
-import template from '../../../../documentManagement/dmProcess/dmEvaluation/dmParentDocument/dmParentDocument.html';
+import template from '../../../../documentManagement/dmProcess/dmEvaluation/dmParentDocument/dmParentDocument.html-modified.js';
 
 let dmTypeUiConfigParentDocumentComponent = function() {
     return {

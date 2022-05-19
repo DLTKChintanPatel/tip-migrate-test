@@ -7,7 +7,7 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import 'angular-ui-sortable';
-import template from './fracasIdentifierFindForm.html';
+import template from './fracasIdentifierFindForm.html-modified.js';
 import controller from './fracasIdentifierFindForm.controller';
 
 let fracasIdentifierFindFormComponent = function(){

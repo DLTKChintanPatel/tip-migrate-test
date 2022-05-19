@@ -6,7 +6,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import uiConfigTcDetail from './uiConfigTcDetail/uiConfigTcDetail';
 
-import template from './uiConfig.html';
+import template from './uiConfig.html-modified.js';
 import controller from '../snParamsState.controller';
 import languageOptions from "../../../../common/languageOptions/languageOptions";
 

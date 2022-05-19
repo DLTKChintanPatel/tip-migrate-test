@@ -3,7 +3,7 @@
 import angular from 'angular';
 import 'angular-ui';
 import 'angular-ui-router';
-import template from './documentBar.html';
+import template from './documentBar.html-modified.js';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';

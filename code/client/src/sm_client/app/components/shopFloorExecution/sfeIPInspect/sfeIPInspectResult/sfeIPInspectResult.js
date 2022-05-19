@@ -14,7 +14,7 @@ import uidForm from '../../../common/uidForm/uidForm';
 import spcPastResultDetailsStandalone from '../../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetails.standalone';
 
 import controller from '../../../ipInspect/ipInspectResult/ipInspectResult.controller';
-import template from '../../../ipInspect/ipInspectResult/ipInspectResult.html';
+import template from '../../../ipInspect/ipInspectResult/ipInspectResult.html-modified.js';
 
 let ipInspectResultComponent = function(){
 	return {

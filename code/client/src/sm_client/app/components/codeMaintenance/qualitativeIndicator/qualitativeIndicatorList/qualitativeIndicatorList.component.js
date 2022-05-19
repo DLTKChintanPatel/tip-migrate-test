@@ -1,5 +1,5 @@
 'use strict';
-import template from './qualitativeIndicatorList.html';
+import template from './qualitativeIndicatorList.html-modified.js';
 import controller from './qualitativeIndicatorList.controller';
 
 let qualitativeIndicatorListComponent = function() {

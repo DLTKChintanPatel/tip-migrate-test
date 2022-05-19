@@ -8,7 +8,7 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'devextreme/dist/js/dx.all';
 import rskProcessingService from '../../../../../rskProcessing/rskProcessing.svc';
-import template from '../../../../../rskProcessing/rskProcessing.html';
+import template from '../../../../../rskProcessing/rskProcessing.html-modified.js';
 import controller from '../../../../../rskProcessing/rskProcessing.controller';
 
 let rskTypeUiConfigRskProcessingComponent = function() {

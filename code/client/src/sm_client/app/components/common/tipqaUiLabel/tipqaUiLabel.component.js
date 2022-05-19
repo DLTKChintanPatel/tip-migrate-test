@@ -6,7 +6,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import template from './tipqaUiLabel.html';
+import template from './tipqaUiLabel.html-modified.js';
 import controller from './tipqaUiLabel.controller';
 
 let tipqaUiLabelComponent = function () {

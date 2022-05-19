@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './dmTypeVoidRevReassign.html';
+import template from './dmTypeVoidRevReassign.html-modified.js';
 import controller from './dmTypeVoidRevReassign.controller';
 
 let dmTypeVoidRevReassignComponent = function(){

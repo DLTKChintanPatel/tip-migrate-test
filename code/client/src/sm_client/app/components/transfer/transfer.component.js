@@ -1,5 +1,5 @@
 'use strict';
-import template from './transfer.html';
+import template from './transfer.html-modified.js';
 import controller from './transfer.controller';
 
 let transferComponent = function(){

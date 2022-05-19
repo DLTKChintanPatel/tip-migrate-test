@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './amToCaRelationReport.html';
+import template from './amToCaRelationReport.html-modified.js';
 import controller from './amToCaRelationReport.controller';
 
 let amToCaRelationReportComponent = function(){

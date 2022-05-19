@@ -6,7 +6,7 @@ import 'angular-mocks';
 import correctiveAction from './correctiveAction'
 import CorrectiveActionController from './correctiveAction.controller';
 import CorrectiveActionComponent from './correctiveAction.component';
-import CorrectiveActionTemplate from './correctiveAction.html';
+import CorrectiveActionTemplate from './correctiveAction.html-modified.js';
 
 describe('correctiveAction', ()=>{
 	let $rootScope,

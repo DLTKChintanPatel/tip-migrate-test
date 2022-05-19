@@ -7,21 +7,21 @@
 
 'use strict';
 import angular from 'angular';
-import changeLanguage from './admin/userpref/changeLanguage.html';
-import enableLanguage from './admin/userpref/enableLanguage.html';
-import changeBusinessUnit from './admin/businessUnit.html';
-import changePassword from './admin/passwordMgmt.html';
-import sessionTimeoutAndLogout from './admin/sessionTimeoutAndLogout.html';
-import about from './admin/about.html';
-import userPreference from './admin/userpref/userPreference.html';
-import warningMessage from './global/warningMessage.html';
-import licenseVerification from './global/licenseVerification.html';
-import clockONOFFhandler from './sfe/clockONOFFhandler.html';
-import ncCostPopup from './nc/ncCostPopup.html';
-import auditTrail from './global/auditTrail.html';
-import validationSetup from './global/validationSetup.html';
-import validationTypeInfo from './global/validationTypeInfo.html';
-import newUserDetect from './admin/newUserDetectAndLogout.html';
+import changeLanguage from './admin/userpref/changeLanguage.html-modified.js';
+import enableLanguage from './admin/userpref/enableLanguage.html-modified.js';
+import changeBusinessUnit from './admin/businessUnit.html-modified.js';
+import changePassword from './admin/passwordMgmt.html-modified.js';
+import sessionTimeoutAndLogout from './admin/sessionTimeoutAndLogout.html-modified.js';
+import about from './admin/about.html-modified.js';
+import userPreference from './admin/userpref/userPreference.html-modified.js';
+import warningMessage from './global/warningMessage.html-modified.js';
+import licenseVerification from './global/licenseVerification.html-modified.js';
+import clockONOFFhandler from './sfe/clockONOFFhandler.html-modified.js';
+import ncCostPopup from './nc/ncCostPopup.html-modified.js';
+import auditTrail from './global/auditTrail.html-modified.js';
+import validationSetup from './global/validationSetup.html-modified.js';
+import validationTypeInfo from './global/validationTypeInfo.html-modified.js';
+import newUserDetect from './admin/newUserDetectAndLogout.html-modified.js';
 import appModule from './../../app';
 
 appModule

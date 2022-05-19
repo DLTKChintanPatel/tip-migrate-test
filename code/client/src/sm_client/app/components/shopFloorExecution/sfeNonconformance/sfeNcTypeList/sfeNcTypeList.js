@@ -9,7 +9,7 @@ import Grid from '../../../grid/grid';
 import ncTypeListService from '../../../nonconformance/ncTypeList/ncTypeList.svc';
 // merged in from .component.js
 import controller from '../../../nonconformance/ncTypeList/ncTypeList.controller';
-import template from '../../../nonconformance/ncTypeList/ncTypeList.html';
+import template from '../../../nonconformance/ncTypeList/ncTypeList.html-modified.js';
 
 let ncTypeListComponent = function(){
 	return {

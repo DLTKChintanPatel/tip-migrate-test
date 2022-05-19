@@ -1,5 +1,5 @@
 'use strict';
-import template from './documentManagement.html';
+import template from './documentManagement.html-modified.js';
 import controller from './documentManagementState.controller';
 
 let documentManagementComponent = function(){

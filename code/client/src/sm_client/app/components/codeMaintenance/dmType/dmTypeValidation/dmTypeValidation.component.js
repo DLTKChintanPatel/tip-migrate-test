@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './dmTypeValidation.html';
+import template from './dmTypeValidation.html-modified.js';
 import controller from './dmTypeValidation.controller';
 
 let dmTypeValidationComponent = function(){

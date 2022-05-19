@@ -1,5 +1,5 @@
 'use strict';
-import template from './workCenterFormView.html';
+import template from './workCenterFormView.html-modified.js';
 import controller from './workCenterFormView.controller';
 
 let workCenterFormViewComponent = function(){

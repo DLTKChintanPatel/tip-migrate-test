@@ -6,7 +6,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import chClosureService from '../../../../../chClosure/chClosure.svc';
 import controller from '../../../../../chClosure/chClosure.controller';
-import template from '../../../../../chClosure/chClosure.html';
+import template from '../../../../../chClosure/chClosure.html-modified.js';
 
 let chTypeUiConfigClosureComponent = function(){
     return {

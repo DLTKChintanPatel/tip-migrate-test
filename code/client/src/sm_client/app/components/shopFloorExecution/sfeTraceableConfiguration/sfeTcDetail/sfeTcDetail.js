@@ -10,7 +10,7 @@ import Grid from '../../../grid/grid';
 import tcDetailService from '../../../traceableConfiguration/tcDetail/tcDetail.svc';
 // import sfeTcManageIndentureConfig from '../sfeTcManageIndenture/sfeTcManageIndentureConfig/sfeTcManageIndentureConfig'
 import ZoomMemoForm from '../../../common/zoomMemoForm/zoomMemoForm';
-import template from '../../../traceableConfiguration/tcDetail/tcDetail.html';
+import template from '../../../traceableConfiguration/tcDetail/tcDetail.html-modified.js';
 import controller from '../../../traceableConfiguration/tcDetail/tcDetail.controller';
 
 let tcDetailComponent = function () {

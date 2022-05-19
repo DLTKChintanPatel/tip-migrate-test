@@ -6,7 +6,7 @@ import 'angular-mocks';
 import caClosure from './caClosure';
 import CaClosureController from './caClosure.controller';
 import caClosureComponent from './caClosure.component';
-import CaClosureTemplate from './caClosure.html';
+import CaClosureTemplate from './caClosure.html-modified.js';
 
 describe('caClosure', ()=>{
 	let $rootScope,

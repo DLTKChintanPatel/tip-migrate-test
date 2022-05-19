@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './processToCommonCriteria.html';
+import template from './processToCommonCriteria.html-modified.js';
 import controller from './processToCommonCriteria.controller';
 
 let processToCommonCriteriaComponent = function () {

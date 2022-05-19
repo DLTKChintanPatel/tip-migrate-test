@@ -1,5 +1,5 @@
 'use strict';
-import template from './binLocation.html';
+import template from './binLocation.html-modified.js';
 import controller from './binLocation.controller';
 
 let binLocationComponent = function(){

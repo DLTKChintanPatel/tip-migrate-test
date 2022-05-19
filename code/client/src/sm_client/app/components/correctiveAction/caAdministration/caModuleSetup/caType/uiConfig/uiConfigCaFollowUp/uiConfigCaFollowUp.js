@@ -11,7 +11,7 @@ import caFollowUpService from '../../../../../caFollowUp/caFollowUp.svc';
 import ReassigneeFindForm from '../../../../../../common/reassigneeFindForm/reassigneeFindForm';
 import ZoomMemoForm from '../../../../../../common/zoomMemoForm/zoomMemoForm';
 import infoDrilldownForm from '../../../../../../common/infoDrilldownForm/infoDrilldownForm';
-import template from '../../../../../caFollowUp/caFollowUp.html';
+import template from '../../../../../caFollowUp/caFollowUp.html-modified.js';
 import controller from '../../../../../caFollowUp/caFollowUp.controller';
 
 let caTypeUiConfigCaFollowUpComponent = function(){

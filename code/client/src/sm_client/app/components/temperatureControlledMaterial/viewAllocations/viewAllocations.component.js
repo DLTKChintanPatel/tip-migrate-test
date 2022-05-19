@@ -1,6 +1,6 @@
 // LINT_TAG 1DDE78ADA91F113A8AE4F7B69A6493507A9301654D7848BE50BC570B73DA8882
 'use strict';
-import template from './viewAllocations.html';
+import template from './viewAllocations.html-modified.js';
 import controller from './viewAllocationsState.controller';
 
 let viewAllocationsComponent = function(){

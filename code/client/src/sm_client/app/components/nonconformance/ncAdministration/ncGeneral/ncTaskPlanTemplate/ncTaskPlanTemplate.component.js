@@ -1,5 +1,5 @@
 'use strict';
-import template from './ncTaskPlanTemplate.html';
+import template from './ncTaskPlanTemplate.html-modified.js';
 import controller from './ncTaskPlanTemplateState.controller';
 
 let ncTaskPlanTemplateComponent = function(){

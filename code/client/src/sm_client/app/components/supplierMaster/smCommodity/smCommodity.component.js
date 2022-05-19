@@ -1,5 +1,5 @@
 'use strict';
-import template from './smCommodity.html';
+import template from './smCommodity.html-modified.js';
 import controller from './smCommodity.controller';
 
 let smCommodityComponent = function(){

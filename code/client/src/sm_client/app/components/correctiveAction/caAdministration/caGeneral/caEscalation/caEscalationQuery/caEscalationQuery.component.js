@@ -1,7 +1,7 @@
 // LINT_TAG 2C1121DEE395EC89975F0C82C60C6D2C001CBC333FF9D1B9FDD75B0637B333C3
 'use strict';
 
-import template from './caEscalationQuery.html';
+import template from './caEscalationQuery.html-modified.js';
 import controller from './caEscalationQuery.controller';
 
 let caEscalationQueryComponent = function(){

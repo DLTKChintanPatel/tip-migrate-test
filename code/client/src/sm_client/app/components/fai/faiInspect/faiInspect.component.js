@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './faiInspect.html';
+import template from './faiInspect.html-modified.js';
 import controller from './faiInspect.controller';
 
 let faiInspectComponent = function () {

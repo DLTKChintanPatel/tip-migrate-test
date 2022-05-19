@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './receivingQuality.html';
+import template from './receivingQuality.html-modified.js';
 import controller from './receivingQuality.controller';
 
 let receivingQualityComponent = function(){

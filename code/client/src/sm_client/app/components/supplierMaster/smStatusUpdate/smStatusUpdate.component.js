@@ -1,5 +1,5 @@
 'use strict';
-import template from './smStatusUpdate.html';
+import template from './smStatusUpdate.html-modified.js';
 import controller from './smStatusUpdate.controller';
 
 let smStatusUpdateComponent = function(){

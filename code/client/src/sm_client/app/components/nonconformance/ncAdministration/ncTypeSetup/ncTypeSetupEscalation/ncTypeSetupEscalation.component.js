@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './ncTypeSetupEscalation.html';
+import template from './ncTypeSetupEscalation.html-modified.js';
 import controller from './ncTypeSetupEscalation.controller';
 
 let ncTypeSetupEscalationComponent = function(){

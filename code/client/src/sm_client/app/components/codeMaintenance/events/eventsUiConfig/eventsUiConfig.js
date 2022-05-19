@@ -6,7 +6,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import logEventsViewEventService from '../../../logEvents/logEventsViewEvent/logEventsViewEvent.svc';
 import controller from '../../../logEvents/logEventsViewEvent/logEventsViewEvent.controller';
-import template from '../../../logEvents/logEventsViewEvent/logEventsViewEvent.html';
+import template from '../../../logEvents/logEventsViewEvent/logEventsViewEvent.html-modified.js';
 import logEventsDomain from '../../../logEvents/logEvents.domain';
 let eventsUiConfigComponent = function() {
     return {

@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './surveyApproval.html';
+import template from './surveyApproval.html-modified.js';
 import controller from './surveyApproval.controller';
 
 let surveyApprovalComponent = function() {

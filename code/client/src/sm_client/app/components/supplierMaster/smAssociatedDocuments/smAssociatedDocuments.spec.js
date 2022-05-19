@@ -6,7 +6,7 @@ import 'angular-mocks';
 import smAssociatedDocuments from './smAssociatedDocuments';
 import SmAssociatedDocumentsController from './smAssociatedDocuments.controller';
 import smAssociatedDocumentsComponent from './smAssociatedDocuments.component';
-import SmAssociatedDocumentsTemplate from './smAssociatedDocuments.html';
+import SmAssociatedDocumentsTemplate from './smAssociatedDocuments.html-modified.js';
 
 describe('smAssociatedDocuments', ()=>{
 	let $rootScope,

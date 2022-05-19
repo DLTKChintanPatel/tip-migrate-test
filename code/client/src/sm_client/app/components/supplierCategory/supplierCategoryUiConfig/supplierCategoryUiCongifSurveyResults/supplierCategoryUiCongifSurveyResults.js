@@ -6,7 +6,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import smSurveyResultsService from '../../../supplierMaster/smSurveyResults/smSurveyResults.svc';
 import controller from '../../../supplierMaster/smSurveyResults/smSurveyResults.controller';
-import template from '../../../supplierMaster/smSurveyResults/smSurveyResults.html';
+import template from '../../../supplierMaster/smSurveyResults/smSurveyResults.html-modified.js';
 
 let supplierCategoryUiConfigSurveyResultsComponent = function() {
     return {

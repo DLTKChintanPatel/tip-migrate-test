@@ -1,5 +1,5 @@
 'use strict';
-import template from './masterData.html';
+import template from './masterData.html-modified.js';
 import controller from './masterDataState.controller';
 
 let masterDataComponent = function(){

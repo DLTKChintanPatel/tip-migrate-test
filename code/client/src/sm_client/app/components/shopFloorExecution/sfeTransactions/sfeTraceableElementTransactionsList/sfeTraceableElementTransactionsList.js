@@ -11,7 +11,7 @@ import Grid from '../../../grid/grid';
 import traceableElementTransactionsListService from '../../../serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactionsList/traceableElementTransactionsList.svc';
 // merged in from .component.js
 import controller from '../../../serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactionsList/traceableElementTransactionsList.controller';
-import template from '../../../serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactionsList/traceableElementTransactionsList.html';
+import template from '../../../serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactionsList/traceableElementTransactionsList.html-modified.js';
 
 
 let traceableElementTransactionsListComponent = function(){

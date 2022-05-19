@@ -1,5 +1,5 @@
 'use strict';
-import template from './tcDetail.html';
+import template from './tcDetail.html-modified.js';
 import controller from './tcDetail.controller';
 
 let tcDetailComponent = function () {

@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './mdManufacturingPlanFormView.html';
+import template from './mdManufacturingPlanFormView.html-modified.js';
 import controller from './mdManufacturingPlanFormView.controller';
 
 let mdManufacturingPlanFormViewComponent = function() {

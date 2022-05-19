@@ -1,5 +1,5 @@
 'use strict';
-import template from './tmJobTypeFormView.html';
+import template from './tmJobTypeFormView.html-modified.js';
 import controller from './tmJobTypeFormView.controller';
 
 let tmJobTypeFormViewComponent = function(){

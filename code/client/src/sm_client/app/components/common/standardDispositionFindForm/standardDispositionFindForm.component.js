@@ -7,7 +7,7 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import 'angular-ui-sortable';
-import template from './standardDispositionFindForm.html';
+import template from './standardDispositionFindForm.html-modified.js';
 import controller from './standardDispositionFindForm.controller';
 
 let standardDispositionFindFormComponent = function(){

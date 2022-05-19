@@ -1,5 +1,5 @@
 'use strict';
-import template from './woOpStepRel.html';
+import template from './woOpStepRel.html-modified.js';
 import controller from './woOpStepRel.controller';
 
 let woOpStepRelComponent = function(){

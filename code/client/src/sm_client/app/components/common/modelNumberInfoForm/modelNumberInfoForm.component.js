@@ -7,7 +7,7 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import 'angular-ui-sortable';
-import template from './modelNumberInfoForm.html';
+import template from './modelNumberInfoForm.html-modified.js';
 import controller from './modelNumberInfoForm.controller';
 
 let modelNumberInfoFormComponent = function() {

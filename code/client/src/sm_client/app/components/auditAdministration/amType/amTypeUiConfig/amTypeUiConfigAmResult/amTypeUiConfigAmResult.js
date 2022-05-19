@@ -6,7 +6,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import amResultService from '../../../../auditProcess/auditResult/auditResult.svc';
 import controller from '../../../../auditProcess/auditResult/auditResult.controller';
-import template from '../../../../auditProcess/auditResult/auditResult.html';
+import template from '../../../../auditProcess/auditResult/auditResult.html-modified.js';
 
 let amTypeUiConfigResultComponent = function(){
     return {

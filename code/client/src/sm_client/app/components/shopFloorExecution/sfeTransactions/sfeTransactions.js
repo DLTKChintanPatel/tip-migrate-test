@@ -13,7 +13,7 @@ import sfeTraceableElementTransactionsFormView from './sfeTraceableElementTransa
 import traceableElementTransactionsDomain from '../../serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactions.domain';
 import traceableElementTransactionsService from '../../serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactions.svc';
 import 'angular-ui-sortable';
-import template from './sfeTransactions.html';
+import template from './sfeTransactions.html-modified.js';
 import controller from '../../serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactionsState.controller';
 
 

@@ -6,7 +6,7 @@ import 'angular-mocks';
 import supplierMaster from './supplierMaster'
 import SupplierMasterController from './supplierMaster.controller';
 import SupplierMasterComponent from './supplierMaster.component';
-import SupplierMasterTemplate from './supplierMaster.html';
+import SupplierMasterTemplate from './supplierMaster.html-modified.js';
 
 describe('supplierMaster', ()=>{
 	let $rootScope,

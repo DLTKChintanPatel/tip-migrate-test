@@ -3,7 +3,7 @@
 import angular from 'angular';
 import 'angular-ui';
 import 'angular-ui-router';
-import template from './attachmentBar.html';
+import template from './attachmentBar.html-modified.js';
 //import controller from './attachmentBar.controller';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';

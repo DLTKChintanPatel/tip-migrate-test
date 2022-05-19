@@ -1,5 +1,5 @@
 'use strict';
-import template from './defaultCalibrationList.html';
+import template from './defaultCalibrationList.html-modified.js';
 import controller from './defaultCalibrationList.controller';
 
 let defaultCalibrationListComponent = function(){

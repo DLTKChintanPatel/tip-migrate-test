@@ -6,7 +6,7 @@ import 'angular-mocks';
 import smSurveyResults from './smSurveyResults';
 import SmSurveyResultsController from './smSurveyResults.controller';
 import smSurveyResultsComponent from './smSurveyResults.component';
-import SmSurveyResultsTemplate from './smSurveyResults.html';
+import SmSurveyResultsTemplate from './smSurveyResults.html-modified.js';
 
 describe('smSurveyResults', ()=>{
 	let $rootScope,

@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './defectToFactoryRelationFactoryCode.html';
+import template from './defectToFactoryRelationFactoryCode.html-modified.js';
 import controller from './defectToFactoryRelationFactoryCode.controller';
 
 let defectToFactoryRelationFactoryCodeComponent = function(){

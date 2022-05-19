@@ -6,7 +6,7 @@ import 'angular-mocks';
 import ReceivingQuality from './receivingQuality'
 import ReceivingQualityController from './receivingQuality.controller';
 import ReceivingQualityComponent from './receivingQuality.component';
-import ReceivingQualityTemplate from './receivingQuality.html';
+import ReceivingQualityTemplate from './receivingQuality.html-modified.js';
 
 describe('ReceivingQuality', ()=>{
 	let $rootScope,

@@ -1,7 +1,7 @@
 // LINT_TAG EB2942ACC558CA469388D5035C26A9381D84A5D746BAF79BFE686956F515276C
 'use strict';
 import controller from './messageDialogBox.controller';
-import template from './messageDialogBox.html';
+import template from './messageDialogBox.html-modified.js';
 
 class MessageDialogBoxService {
     constructor($uibModal, $q, dataService) {

@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './ncTaskPlanTemplateQuery.html';
+import template from './ncTaskPlanTemplateQuery.html-modified.js';
 import controller from './ncTaskPlanTemplateQuery.controller';
 
 let ncTaskPlanTemplateQueryComponent = function(){

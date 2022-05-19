@@ -6,7 +6,7 @@ import 'angular-mocks';
 import ReceivingDelivery from './receivingDelivery'
 import ReceivingDeliveryController from './receivingDelivery.controller';
 import ReceivingDeliveryComponent from './receivingDelivery.component';
-import ReceivingDeliveryTemplate from './receivingDelivery.html';
+import ReceivingDeliveryTemplate from './receivingDelivery.html-modified.js';
 
 describe('ReceivingDelivery', ()=>{
 	let $rootScope,

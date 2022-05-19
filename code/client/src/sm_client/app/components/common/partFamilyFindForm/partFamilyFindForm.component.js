@@ -7,7 +7,7 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import 'angular-ui-sortable';
-import template from './partFamilyFindForm.html';
+import template from './partFamilyFindForm.html-modified.js';
 import controller from './partFamilyFindForm.controller';
 
 let partFamilyFindFormComponent = function(){

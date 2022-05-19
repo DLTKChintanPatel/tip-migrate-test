@@ -1,7 +1,7 @@
 // LINT_TAG 539E72E9307D1543D8291BA4FB20C338E67DF27C68A6299AB3FD6DD7CEB120F9
 'use strict';
 
-import template from './caEscalationList.html';
+import template from './caEscalationList.html-modified.js';
 import controller from './caEscalationList.controller';
 
 let caEscalationListComponent = function(){

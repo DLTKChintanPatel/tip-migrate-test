@@ -9,7 +9,7 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../../../../../grid/grid';
 import rskIdentificationService from '../../../../../rskIdentification/rskIdentification.svc';
-import template from '../../../../../rskIdentification/rskIdentification.html';
+import template from '../../../../../rskIdentification/rskIdentification.html-modified.js';
 import controller from '../../../../../rskIdentification/rskIdentification.controller';
 
 let rskTypeUiConfigRskIdentificationComponent = function() {

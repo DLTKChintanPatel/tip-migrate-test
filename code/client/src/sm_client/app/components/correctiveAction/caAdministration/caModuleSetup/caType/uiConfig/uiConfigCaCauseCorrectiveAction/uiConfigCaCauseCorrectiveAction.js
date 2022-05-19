@@ -11,7 +11,7 @@ import ReassigneeFindForm from '../../../../../../common/reassigneeFindForm/reas
 import caCauseCorrectiveActionService from '../../../../../caCauseCorrectiveAction/caCauseCorrectiveAction.svc';
 import ZoomMemoForm from '../../../../../../common/zoomMemoForm/zoomMemoForm';
 import infoDrilldownForm from '../../../../../../common/infoDrilldownForm/infoDrilldownForm';
-import template from '../../../../../caCauseCorrectiveAction/caCauseCorrectiveAction.html';
+import template from '../../../../../caCauseCorrectiveAction/caCauseCorrectiveAction.html-modified.js';
 import controller from '../../../../../caCauseCorrectiveAction/caCauseCorrectiveAction.controller';
 
 let caTypeUiConfigCaCauseCorrectiveActionComponent = function(){

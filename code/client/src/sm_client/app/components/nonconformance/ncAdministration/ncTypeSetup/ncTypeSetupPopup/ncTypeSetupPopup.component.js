@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './ncTypeSetupPopup.html';
+import template from './ncTypeSetupPopup.html-modified.js';
 import controller from './ncTypeSetupPopup.controller';
 
 let ncTypeSetupPopupComponent = function(){

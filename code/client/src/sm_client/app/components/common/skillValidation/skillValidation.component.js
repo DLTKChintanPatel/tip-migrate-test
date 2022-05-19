@@ -7,7 +7,7 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import 'angular-ui-sortable';
-import template from './skillValidation.html';
+import template from './skillValidation.html-modified.js';
 import controller from './skillValidation.controller';
 
 let skillValidationComponent = function(){

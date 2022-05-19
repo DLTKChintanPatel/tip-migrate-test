@@ -6,7 +6,7 @@ import 'angular-mocks';
 import caDiscrepancy from './caDiscrepancy';
 import CaDiscrepancyController from './caDiscrepancy.controller';
 import caDiscrepancyComponent from './caDiscrepancy.component';
-import CaDiscrepancyTemplate from './caDiscrepancy.html';
+import CaDiscrepancyTemplate from './caDiscrepancy.html-modified.js';
 
 describe('caDiscrepancy', ()=>{
 	let $rootScope,

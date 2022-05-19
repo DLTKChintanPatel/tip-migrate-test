@@ -6,7 +6,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import chProductComplaintService from '../../../../../chProductComplaint/chProductComplaint.svc';
 import controller from '../../../../../chProductComplaint/chProductComplaint.controller';
-import template from '../../../../../chProductComplaint/chProductComplaint.html';
+import template from '../../../../../chProductComplaint/chProductComplaint.html-modified.js';
 
 let chTypeUiConfigProductComplaintComponent = function(){
     return {

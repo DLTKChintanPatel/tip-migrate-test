@@ -1,5 +1,5 @@
 'use strict';
-import template from './specificCriteriaUsage.html';
+import template from './specificCriteriaUsage.html-modified.js';
 import controller from './specificCriteriaUsage.controller';
 
 let specificCriteriaUsageComponent = function(){

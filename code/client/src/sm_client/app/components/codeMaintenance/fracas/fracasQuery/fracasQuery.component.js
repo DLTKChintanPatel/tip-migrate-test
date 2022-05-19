@@ -1,5 +1,5 @@
 'use strict';
-import template from './fracasQuery.html';
+import template from './fracasQuery.html-modified.js';
 import controller from './fracasQuery.controller';
 
 let fracasQueryComponent = function() {

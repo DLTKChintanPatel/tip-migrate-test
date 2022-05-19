@@ -1,5 +1,5 @@
 'use strict';
-import template from './workCenterQuery.html';
+import template from './workCenterQuery.html-modified.js';
 import controller from './workCenterQuery.controller';
 
 let workCenterQueryComponent = function(){

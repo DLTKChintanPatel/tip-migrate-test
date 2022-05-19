@@ -1,5 +1,5 @@
 'use strict';
-import template from './mdRoutingList.html';
+import template from './mdRoutingList.html-modified.js';
 import controller from './mdRoutingList.controller';
 
 let mdRoutingListComponent = function(){

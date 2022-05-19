@@ -6,7 +6,7 @@ import 'angular-mocks';
 import sourceResults from './sourceResults';
 import SourceResultsController from './sourceResults.controller';
 import sourceResultsComponent from './sourceResults.component';
-import SourceResultsTemplate from './sourceResults.html';
+import SourceResultsTemplate from './sourceResults.html-modified.js';
 
 describe('sourceResults', ()=>{
 	let $rootScope,

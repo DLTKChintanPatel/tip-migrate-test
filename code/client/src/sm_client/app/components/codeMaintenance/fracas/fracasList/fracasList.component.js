@@ -1,5 +1,5 @@
 'use strict';
-import template from './fracasList.html';
+import template from './fracasList.html-modified.js';
 import controller from './fracasList.controller';
 
 let fracasListComponent = function() {

@@ -10,7 +10,7 @@ import Grid from '../../../grid/grid';
 // import ncActionHistoryComponent from '../../../nonconformance/ncActionHistory.component';
 import ncActionHistoryService from '../../../nonconformance/ncActionHistory/ncActionHistory.svc';
 // merged in from .component.js
-import template from '../../../nonconformance/ncActionHistory/ncActionHistory.html';
+import template from '../../../nonconformance/ncActionHistory/ncActionHistory.html-modified.js';
 import controller from '../../../nonconformance/ncActionHistory/ncActionHistory.controller';
 import TipAdminUIDrawer from '../../../common/adminUiDrawer/adminUiDrawer';
 import TipqaUi from '../../../common/tipqaui/tipqaUi';

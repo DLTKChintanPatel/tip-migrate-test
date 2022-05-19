@@ -8,7 +8,7 @@ import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../../../grid/grid';
 import tcManageIndentureDmService from '../../../../traceableConfiguration/tcManageIndenture/tcManageIndentureDm/tcManageIndentureDm.svc';
 
-import template from '../../../../traceableConfiguration/tcManageIndenture/tcManageIndentureDm/tcManageIndentureDm.html';
+import template from '../../../../traceableConfiguration/tcManageIndenture/tcManageIndentureDm/tcManageIndentureDm.html-modified.js';
 import controller from '../../../../traceableConfiguration/tcManageIndenture/tcManageIndentureDm/tcManageIndentureDm.controller';
 
 

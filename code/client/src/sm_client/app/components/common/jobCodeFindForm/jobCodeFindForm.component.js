@@ -6,7 +6,7 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import 'angular-ui-sortable';
-import template from './jobCodeFindForm.html';
+import template from './jobCodeFindForm.html-modified.js';
 import controller from './jobCodeFindForm.controller';
 
 let jobCodeFindFormComponent = function() {

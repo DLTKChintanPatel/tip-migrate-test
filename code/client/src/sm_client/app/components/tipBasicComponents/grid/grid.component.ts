@@ -1,5 +1,5 @@
 import { Component, Input, ViewChild, OnInit } from '@angular/core';
-import template from './grid.html'
+import template from './grid.html-modified.js'
 import lodash from 'lodash';
 import DataSource from 'devextreme/data/data_source';
 

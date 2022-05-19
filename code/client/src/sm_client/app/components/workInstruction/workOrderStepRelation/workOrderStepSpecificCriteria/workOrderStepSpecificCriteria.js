@@ -21,7 +21,7 @@ import specificCriteriaUsage from './workOrderStepSpecCritUsage/workOrderStepSpe
 import specificCriteriaDomain from '../../../codeMaintenance/specificCriteria/specificCriteria.domain';
 import specificCriteriaService from '../../../codeMaintenance/specificCriteria/specificCriteria.svc';
 import 'angular-ui-sortable';
-import template from './workOrderStepSpecificCriteria.html';
+import template from './workOrderStepSpecificCriteria.html-modified.js';
 import controller from '../../../codeMaintenance/specificCriteria/specificCriteriaState.controller';
 
 let workOrderSpecificCriteriaComponent = function() {

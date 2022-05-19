@@ -6,7 +6,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import amIdentificationService from '../../../../auditProcess/auditIdentification/auditIdentification.svc';
 import controller from '../../../../auditProcess/auditIdentification/auditIdentification.controller';
-import template from '../../../../auditProcess/auditIdentification/auditIdentification.html';
+import template from '../../../../auditProcess/auditIdentification/auditIdentification.html-modified.js';
 
 let amTypeUiConfigIdentificationComponent = function(){
     return {

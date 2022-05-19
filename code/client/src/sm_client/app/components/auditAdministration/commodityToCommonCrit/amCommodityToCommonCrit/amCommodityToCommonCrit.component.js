@@ -1,5 +1,5 @@
 'use strict';
-import template from './amCommodityToCommonCrit.html';
+import template from './amCommodityToCommonCrit.html-modified.js';
 import controller from './amCommodityToCommonCrit.controller';
 
 let amCommodityToCommonCritComponent = function(){

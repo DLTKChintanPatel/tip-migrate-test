@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './loggedInUsersChart.html';
+import template from './loggedInUsersChart.html-modified.js';
 import controller from './loggedInUsersChart.controller';
 
 let loggedInUsersChartComponent = function() {

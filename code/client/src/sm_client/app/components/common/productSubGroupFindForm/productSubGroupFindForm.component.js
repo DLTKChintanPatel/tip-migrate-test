@@ -6,7 +6,7 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import 'angular-ui-sortable';
-import template from './productSubGroupFindForm.html';
+import template from './productSubGroupFindForm.html-modified.js';
 import controller from './productSubGroupFindForm.controller';
 
 let productSubGroupFindFormComponent = function(){

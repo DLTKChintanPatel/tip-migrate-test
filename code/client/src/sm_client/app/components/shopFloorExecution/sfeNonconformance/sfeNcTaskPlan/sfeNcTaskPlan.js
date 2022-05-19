@@ -11,7 +11,7 @@ import ZoomMemoForm from '../../../common/zoomMemoForm/zoomMemoForm';
 import ncTaskPlanService from '../../../nonconformance/ncTaskPlan/ncTaskPlan.svc';
 // merged in from .component.js
 import controller from '../../../nonconformance/ncTaskPlan/ncTaskPlan.controller';
-import template from '../../../nonconformance/ncTaskPlan/ncTaskPlan.html';
+import template from '../../../nonconformance/ncTaskPlan/ncTaskPlan.html-modified.js';
 
 let ncTaskPlanComponent = function(){
     return {

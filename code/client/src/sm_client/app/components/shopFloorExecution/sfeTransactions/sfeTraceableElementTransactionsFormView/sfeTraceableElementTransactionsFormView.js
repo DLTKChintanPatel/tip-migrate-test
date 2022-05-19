@@ -14,7 +14,7 @@ import traceableElementTransactionsFormViewService from '../../../serializedTest
 
 // merged in from .component.js
 import controller from '../../../serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactionsFormView/traceableElementTransactionsFormView.controller';
-import template from '../../../serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactionsFormView/traceableElementTransactionsFormView.html';
+import template from '../../../serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactionsFormView/traceableElementTransactionsFormView.html-modified.js';
 
 let traceableElementTransactionsFormViewComponent = function(){
     return {

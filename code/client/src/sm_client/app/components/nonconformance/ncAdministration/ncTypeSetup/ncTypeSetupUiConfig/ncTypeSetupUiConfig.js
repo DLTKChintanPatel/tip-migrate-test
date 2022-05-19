@@ -11,7 +11,7 @@ import ncTypeSetupUiConfigDisposition from './ncTypeSetupUiConfigDisposition/ncT
 import ncTypeSetupUiConfigClosure from './ncTypeSetupUiConfigClosure/ncTypeSetupUiConfigClosure';
 import languageOptions from "../../../../common/languageOptions/languageOptions";
 
-import template from './ncTypeSetupUiConfig.html';
+import template from './ncTypeSetupUiConfig.html-modified.js';
 import controller from '../ncTypeSetupState.controller';
 
 let ncTypeSetupUiConfigComponent = function() {

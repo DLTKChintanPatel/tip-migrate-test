@@ -1,5 +1,5 @@
 'use strict';
-import template from './amAuditTypeToCommonCrit.html';
+import template from './amAuditTypeToCommonCrit.html-modified.js';
 import controller from './amAuditTypeToCommonCrit.controller';
 
 let amAuditTypeToCommonCritComponent = function(){

@@ -6,7 +6,7 @@ import 'angular-mocks';
 import dmApprovals from './dmApprovals';
 import DmApprovalsController from './dmApprovals.controller';
 import dmApprovalsComponent from './dmApprovals.component';
-import DmApprovalsTemplate from './dmApprovals.html';
+import DmApprovalsTemplate from './dmApprovals.html-modified.js';
 
 describe('dmApprovals', ()=>{
 

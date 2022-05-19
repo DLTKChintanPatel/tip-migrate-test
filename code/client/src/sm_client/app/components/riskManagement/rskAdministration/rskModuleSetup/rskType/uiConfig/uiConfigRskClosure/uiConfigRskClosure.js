@@ -8,7 +8,7 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'devextreme/dist/js/dx.all';
 import rskClosureService from '../../../../../rskClosure/rskClosure.svc';
-import template from '../../../../../rskClosure/rskClosure.html';
+import template from '../../../../../rskClosure/rskClosure.html-modified.js';
 import controller from '../../../../../rskClosure/rskClosure.controller';
 
 let rskTypeUiConfigRskClosureComponent = function() {

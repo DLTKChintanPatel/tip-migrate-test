@@ -10,7 +10,7 @@ import ipInspectListService from '../../../ipInspect/ipInspectList/ipInspectList
 import itemMasterControlForm from '../../../common/itemMasterControlForm/itemMasterControlForm';
 
 import controller from '../../../ipInspect/ipInspectList/ipInspectList.controller';
-import template from '../../../ipInspect/ipInspectList/ipInspectList.html';
+import template from '../../../ipInspect/ipInspectList/ipInspectList.html-modified.js';
 
 let ipInspectListComponent = function(){
 	return {

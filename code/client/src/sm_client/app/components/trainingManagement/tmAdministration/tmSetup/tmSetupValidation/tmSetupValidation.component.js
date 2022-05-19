@@ -1,5 +1,5 @@
 'use strict';
-import template from './tmSetupValidation.html';
+import template from './tmSetupValidation.html-modified.js';
 import controller from './tmSetupValidation.controller';
 
 let tmSetupValidationComponent = function(){

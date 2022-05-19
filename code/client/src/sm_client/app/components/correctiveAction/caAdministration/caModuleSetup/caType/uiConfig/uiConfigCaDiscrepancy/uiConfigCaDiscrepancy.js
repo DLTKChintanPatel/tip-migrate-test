@@ -11,7 +11,7 @@ import caDiscrepancyService from '../../../../../caDiscrepancy/caDiscrepancy.svc
 import ReassigneeFindForm from '../../../../../../common/reassigneeFindForm/reassigneeFindForm';
 import ZoomMemoForm from '../../../../../../common/zoomMemoForm/zoomMemoForm';
 import infoDrilldownForm from '../../../../../../common/infoDrilldownForm/infoDrilldownForm';
-import template from '../../../../../caDiscrepancy/caDiscrepancy.html';
+import template from '../../../../../caDiscrepancy/caDiscrepancy.html-modified.js';
 import controller from '../../../../../caDiscrepancy/caDiscrepancy.controller';
 
 let caTypeUiConfigCaDiscrepancyComponent = function(){

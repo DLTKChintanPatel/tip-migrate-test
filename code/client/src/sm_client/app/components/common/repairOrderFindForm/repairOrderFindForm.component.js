@@ -6,7 +6,7 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import 'angular-ui-sortable';
-import template from './repairOrderFindForm.html';
+import template from './repairOrderFindForm.html-modified.js';
 import controller from './repairOrderFindForm.controller';
 
 let repairOrderFindFormComponent = function(){

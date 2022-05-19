@@ -9,7 +9,7 @@ import Grid from '../../../grid/grid';
 import deviceApprovalService from '../../../traceableConfiguration/deviceApproval/deviceApproval.svc';
 import itemMasterControlForm from '../../../common/itemMasterControlForm/itemMasterControlForm';
 
-import template from '../../../traceableConfiguration/deviceApproval/deviceApproval.html';
+import template from '../../../traceableConfiguration/deviceApproval/deviceApproval.html-modified.js';
 import controller from '../../../traceableConfiguration/deviceApproval/deviceApproval.controller';
 
 let deviceApprovalComponent = function () {

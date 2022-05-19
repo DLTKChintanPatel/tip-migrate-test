@@ -38,7 +38,7 @@ import Grid from '../../../grid/grid';
 import specificCriteriaDetailService from '../../../codeMaintenance/specificCriteria/specificCriteriaDetail/specificCriteriaDetail.svc';
 // merged in from .component.js
 import controller from '../../../codeMaintenance/specificCriteria/specificCriteriaDetail/specificCriteriaDetail.controller';
-import template from '../../../codeMaintenance/specificCriteria/specificCriteriaDetail/specificCriteriaDetail.html';
+import template from '../../../codeMaintenance/specificCriteria/specificCriteriaDetail/specificCriteriaDetail.html-modified.js';
 
 let specificCriteriaDetailComponent = function() {
     return {

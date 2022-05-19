@@ -5,7 +5,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import gtPropertyRecordService from '../../../gtMaster/gtMasterPropertyRecord/gtMasterPropertyRecord.svc';
 import controller from '../../../gtMaster/gtMasterPropertyRecord/gtMasterPropertyRecord.controller';
-import template from '../../../gtMaster/gtMasterPropertyRecord/gtMasterPropertyRecord.html';
+import template from '../../../gtMaster/gtMasterPropertyRecord/gtMasterPropertyRecord.html-modified.js';
 
 let gtTypeUiConfigGtMasterPropertyRecordComponent = function(){
     return {

@@ -11,7 +11,7 @@ import caClosureService from '../../../../../caClosure/caClosure.svc';
 import ReassigneeFindForm from '../../../../../../common/reassigneeFindForm/reassigneeFindForm';
 import ZoomMemoForm from '../../../../../../common/zoomMemoForm/zoomMemoForm';
 import infoDrilldownForm from '../../../../../../common/infoDrilldownForm/infoDrilldownForm';
-import template from '../../../../../caClosure/caClosure.html';
+import template from '../../../../../caClosure/caClosure.html-modified.js';
 import controller from '../../../../../caClosure/caClosure.controller';
 
 let caTypeUiConfigCaClosureComponent = function(){

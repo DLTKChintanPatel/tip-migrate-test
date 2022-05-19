@@ -7,7 +7,7 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import 'angular-ui-sortable';
-import template from './uidForm.html';
+import template from './uidForm.html-modified.js';
 import controller from './uidForm.controller';
 
 let uidFormComponent = function() {

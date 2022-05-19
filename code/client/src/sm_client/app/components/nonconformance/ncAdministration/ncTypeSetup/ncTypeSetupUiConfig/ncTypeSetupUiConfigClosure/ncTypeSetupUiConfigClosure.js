@@ -6,7 +6,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import ncClosureService from '../../../../ncClosure/ncClosure.svc';
 import controller from '../../../../ncClosure/ncClosure.controller';
-import template from '../../../../ncClosure/ncClosure.html';
+import template from '../../../../ncClosure/ncClosure.html-modified.js';
 
 let ncTypeSetupUiConfigClosureComponent = function(){
     return {

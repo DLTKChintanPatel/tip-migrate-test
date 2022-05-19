@@ -6,7 +6,7 @@ import 'angular-mocks';
 import smPartCertification from './smPartCertification';
 import smPartCertificationController from './smPartCertification.controller';
 import smPartCertificationComponent from './smPartCertification.component';
-import smPartCertificationTemplate from './smPartCertification.html';
+import smPartCertificationTemplate from './smPartCertification.html-modified.js';
 
 describe('smPartCertification', ()=>{
 	let $rootScope,

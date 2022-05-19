@@ -30,7 +30,7 @@ import partCriticalityFindForm from '../../../common/partCriticalityFindForm/par
 import fracasIdentifierFindForm from '../../../common/fracasIdentifierFindForm/fracasIdentifierFindForm';
 
 import controller from '../../../ipInspect/ipInspectIdent/ipInspectIdent.controller';
-import template from '../../../ipInspect/ipInspectIdent/ipInspectIdent.html';
+import template from '../../../ipInspect/ipInspectIdent/ipInspectIdent.html-modified.js';
 
 let ipInspectIdentComponent = function () {
     return {

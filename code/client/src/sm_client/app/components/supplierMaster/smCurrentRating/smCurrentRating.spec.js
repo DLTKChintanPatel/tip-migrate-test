@@ -6,7 +6,7 @@ import 'angular-mocks';
 import smCurrentRating from './smCurrentRating';
 import SmCurrentRatingController from './smCurrentRating.controller';
 import smCurrentRatingComponent from './smCurrentRating.component';
-import SmCurrentRatingTemplate from './smCurrentRating.html';
+import SmCurrentRatingTemplate from './smCurrentRating.html-modified.js';
 
 describe('smCurrentRating', ()=>{
 	let $rootScope,

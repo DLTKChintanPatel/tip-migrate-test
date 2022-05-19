@@ -1,5 +1,5 @@
 'use strict';
-import template from './documentViewer.html';
+import template from './documentViewer.html-modified.js';
 import controller from './documentViewerState.controller';
 
 let documentViewerComponent = function(){

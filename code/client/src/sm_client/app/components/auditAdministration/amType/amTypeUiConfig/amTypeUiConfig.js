@@ -6,7 +6,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import uiConfigAmIdentification from './amTypeUiConfigAmIdentification/amTypeUiConfigAmIdentification';
 import uiConfigAmResult from './amTypeUiConfigAmResult/amTypeUiConfigAmResult';
-import template from './amTypeUiConfig.html';
+import template from './amTypeUiConfig.html-modified.js';
 import controller from '../amTypeState.controller';
 import languageOptions from "../../../common/languageOptions/languageOptions";
 

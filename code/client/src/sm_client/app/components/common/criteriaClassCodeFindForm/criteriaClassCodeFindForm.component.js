@@ -7,7 +7,7 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import 'angular-ui-sortable';
-import template from './criteriaClassCodeFindForm.html';
+import template from './criteriaClassCodeFindForm.html-modified.js';
 import controller from './criteriaClassCodeFindForm.controller';
 
 let criteriaClassCodeFindFormComponent = function() {

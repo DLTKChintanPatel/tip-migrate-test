@@ -8,7 +8,7 @@ import uiConfigRskIdentification from './uiConfigRskIdentification/uiConfigRskId
 import uiConfigRskProcessing from './uiConfigRskProcessing/uiConfigRskProcessing';
 import uiConfigRskClosure from './uiConfigRskClosure/uiConfigRskClosure';
 
-import template from './uiConfig.html';
+import template from './uiConfig.html-modified.js';
 import controller from '../rskTypeState.controller';
 import languageOptions from "../../../../../common/languageOptions/languageOptions";
 

@@ -6,7 +6,7 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import 'angular-ui-sortable';
-import template from './supplierFindForm.html';
+import template from './supplierFindForm.html-modified.js';
 import controller from './supplierFindForm.controller';
 
 let supplierFindFormComponent = function(){

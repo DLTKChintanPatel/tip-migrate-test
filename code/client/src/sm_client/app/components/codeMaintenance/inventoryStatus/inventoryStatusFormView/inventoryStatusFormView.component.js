@@ -1,5 +1,5 @@
 'use strict';
-import template from './inventoryStatusFormView.html';
+import template from './inventoryStatusFormView.html-modified.js';
 import controller from './inventoryStatusFormView.controller'
 
 let inventoryStatusFormViewComponent = function(){

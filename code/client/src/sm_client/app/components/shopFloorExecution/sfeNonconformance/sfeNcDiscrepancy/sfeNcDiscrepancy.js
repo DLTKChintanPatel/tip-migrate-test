@@ -11,7 +11,7 @@ import ZoomMemoForm from '../../../common/zoomMemoForm/zoomMemoForm';
 import ncDiscrepancyService from '../../../nonconformance/ncDiscrepancy/ncDiscrepancy.svc';
 // merged in from .component.js
 import controller from '../../../nonconformance/ncDiscrepancy/ncDiscrepancy.controller';
-import template from '../../../nonconformance/ncDiscrepancy/ncDiscrepancy.html';
+import template from '../../../nonconformance/ncDiscrepancy/ncDiscrepancy.html-modified.js';
 
 let ncDiscrepancyComponent = function(){
 	return {

@@ -5,7 +5,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import gtToolStatusService from '../../../gtMaster/gtMasterToolStatus/gtMasterToolStatus.svc';
 import controller from '../../../gtMaster/gtMasterToolStatus/gtMasterToolStatus.controller';
-import template from '../../../gtMaster/gtMasterToolStatus/gtMasterToolStatus.html';
+import template from '../../../gtMaster/gtMasterToolStatus/gtMasterToolStatus.html-modified.js';
 
 let gtTypeUiConfigGtMasterToolStatusComponent = function(){
     return {

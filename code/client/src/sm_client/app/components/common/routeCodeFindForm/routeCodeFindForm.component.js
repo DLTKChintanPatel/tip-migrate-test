@@ -6,7 +6,7 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import 'angular-ui-sortable';
-import template from './routeCodeFindForm.html';
+import template from './routeCodeFindForm.html-modified.js';
 import controller from './routeCodeFindForm.controller';
 
 let routeCodeFindFormComponent = function(){

@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './ncTypeSetupCodeUsageForce.html';
+import template from './ncTypeSetupCodeUsageForce.html-modified.js';
 import controller from './ncTypeSetupCodeUsageForce.controller';
 
 let ncTypeSetupCodeUsageForceComponent = function(){

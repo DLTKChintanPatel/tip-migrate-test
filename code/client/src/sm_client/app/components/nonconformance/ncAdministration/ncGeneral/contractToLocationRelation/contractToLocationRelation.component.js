@@ -1,5 +1,5 @@
 'use strict';
-import template from './contractToLocationRelation.html';
+import template from './contractToLocationRelation.html-modified.js';
 import controller from './contractToLocationRelationState.controller';
 
 let contractToLocationRelationComponent = function(){

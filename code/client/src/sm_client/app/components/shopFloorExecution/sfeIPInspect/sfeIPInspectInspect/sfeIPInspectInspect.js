@@ -16,7 +16,7 @@ import assetNumberFindForm  from '../../../common/assetNumberFindForm/assetNumbe
 import messageDialogBox from '../../../messageDialogBox/messageDialogBox';
 
 import controller from '../../../ipInspect/ipInspectInspect/ipInspectInspect.controller';
-import template from '../../../ipInspect/ipInspectInspect/ipInspectInspect.html';
+import template from '../../../ipInspect/ipInspectInspect/ipInspectInspect.html-modified.js';
 
 let ipInspectInspectComponent = function(){
 	return {

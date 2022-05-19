@@ -6,7 +6,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import smAddressService from '../../../supplierMaster/smAddress/smAddress.svc';
 import controller from '../../../supplierMaster/smAddress/smAddress.controller';
-import template from '../../../supplierMaster/smAddress/smAddress.html';
+import template from '../../../supplierMaster/smAddress/smAddress.html-modified.js';
 
 let supplierCategoryUiConfigAddressComponent = function() {
     return {

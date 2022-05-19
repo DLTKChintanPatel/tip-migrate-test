@@ -6,7 +6,7 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import 'angular-ui-sortable';
-import template from './personnelToSkillRelPrompt.html';
+import template from './personnelToSkillRelPrompt.html-modified.js';
 import controller from './personnelToSkillRelPrompt.controller';
 
 let personnelToSkillRelPromptComponent = function(){

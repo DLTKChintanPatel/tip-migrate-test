@@ -6,7 +6,7 @@ import 'angular-mocks';
 import ncApprovals from './ncApprovals';
 import NcApprovalsController from './ncApprovals.controller';
 import ncApprovalsComponent from './ncApprovals.component';
-import NcApprovalsTemplate from './ncApprovals.html';
+import NcApprovalsTemplate from './ncApprovals.html-modified.js';
 
 describe('ncApprovals', ()=>{
 

@@ -6,7 +6,7 @@ import 'angular-mocks';
 import sourceList from './sourceList';
 import SourceListController from './sourceList.controller';
 import sourceListComponent from './sourceList.component';
-import SourceListTemplate from './sourceList.html';
+import SourceListTemplate from './sourceList.html-modified.js';
 
 describe('sourceList', ()=>{
 	let $rootScope,

@@ -10,7 +10,7 @@ import itemMasterUiConfigPartNumber from './itemMasterUiConfigPartNumber/itemMas
 import itemMasterUiConfigDomain from './itemMasterUiConfig.domain';
 // import itemMasterUiConfigService from './itemMasterUiConfig.svc';
 
-import template from './itemMasterUiConfig.html';
+import template from './itemMasterUiConfig.html-modified.js';
 import controller from './itemMasterUiConfigState.controller';
 
 let itemMasterUiConfigComponent = function() {

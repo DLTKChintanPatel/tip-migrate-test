@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './operationToCommonRelation.html';
+import template from './operationToCommonRelation.html-modified.js';
 import controller from './operationToCommonRelationState.controller';
 
 let operationToCommonRelationComponent = function(){

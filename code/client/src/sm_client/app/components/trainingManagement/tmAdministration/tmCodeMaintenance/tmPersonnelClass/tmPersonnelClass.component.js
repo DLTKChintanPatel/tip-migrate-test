@@ -1,5 +1,5 @@
 'use strict';
-import template from './tmPersonnelClass.html';
+import template from './tmPersonnelClass.html-modified.js';
 import controller from './tmPersonnelClass.controller';
 
 let tmPersonnelClassComponent = function(){

@@ -1,5 +1,5 @@
 'use strict';
-import template from './tcManageIndentureNc.html';
+import template from './tcManageIndentureNc.html-modified.js';
 import controller from './tcManageIndentureNc.controller';
 
 let tcManageIndentureNcComponent = function () {

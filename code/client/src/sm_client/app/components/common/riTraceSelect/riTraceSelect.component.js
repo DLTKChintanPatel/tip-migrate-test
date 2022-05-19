@@ -7,7 +7,7 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import 'angular-ui-sortable';
-import template from './riTraceSelect.html';
+import template from './riTraceSelect.html-modified.js';
 import controller from './riTraceSelect.controller';
 
 let riTraceSelectComponent = function() {

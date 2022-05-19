@@ -6,7 +6,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import Grid from '../../../../../../grid/grid';
 import cmClosureService from '../../../../../cmClosure/cmClosure.svc';
-import template from '../../../../../cmClosure/cmClosure.html';
+import template from '../../../../../cmClosure/cmClosure.html-modified.js';
 import controller from '../../../../../cmClosure/cmClosure.controller';
 
 let cmTypeUiConfigCmClosureComponent = function() {

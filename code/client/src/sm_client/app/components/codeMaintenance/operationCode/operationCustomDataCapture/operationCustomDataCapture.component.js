@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './operationCustomDataCapture.html';
+import template from './operationCustomDataCapture.html-modified.js';
 import controller from './operationCustomDataCapture.controller';
 
 let operationCustomDataCaptureComponent = function () {

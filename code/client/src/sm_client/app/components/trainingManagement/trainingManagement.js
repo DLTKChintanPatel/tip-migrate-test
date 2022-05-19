@@ -7,7 +7,7 @@ import 'angular-sanitize';
 import trainingManagementDomain from './trainingManagement.domain';
 import trainingManagementService from './trainingManagement.svc';
 import 'angular-ui-sortable';
-import template from './trainingManagement.html';
+import template from './trainingManagement.html-modified.js';
 import controller from './trainingManagementState.controller';
 
 import tmJobType from './tmAdministration/tmCodeMaintenance/tmJobType/tmJobType';

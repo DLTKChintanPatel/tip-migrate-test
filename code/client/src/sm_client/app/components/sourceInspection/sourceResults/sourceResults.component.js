@@ -1,5 +1,5 @@
 'use strict';
-import template from './sourceResults.html';
+import template from './sourceResults.html-modified.js';
 import controller from './sourceResults.controller';
 
 let sourceResultsComponent = function(){

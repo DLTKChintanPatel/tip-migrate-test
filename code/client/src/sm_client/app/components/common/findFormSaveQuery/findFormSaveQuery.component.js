@@ -7,7 +7,7 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import 'angular-ui-sortable';
-import template from './findFormSaveQuery.html';
+import template from './findFormSaveQuery.html-modified.js';
 import controller from './findFormSaveQuery.controller';
 
 let findFormSaveQueryComponent = function() {

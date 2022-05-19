@@ -2,7 +2,7 @@
 'use strict';
 import angular from 'angular';
 import 'angular-sanitize';
-import template from './tipDateField.html';
+import template from './tipDateField.html-modified.js';
 import controller from './tipDateField.controller';
 
 let tipDateFieldComponent = function () {

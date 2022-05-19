@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './projectToPlanApprovalRelationFormView.html';
+import template from './projectToPlanApprovalRelationFormView.html-modified.js';
 import controller from './projectToPlanApprovalRelationFormView.controller';
 
 let projectToPlanApprovalRelationFormViewComponent = function() {

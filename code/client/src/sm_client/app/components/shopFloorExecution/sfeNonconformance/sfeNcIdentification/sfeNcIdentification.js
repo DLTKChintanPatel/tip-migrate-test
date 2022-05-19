@@ -11,7 +11,7 @@ import Grid from '../../../grid/grid';
 import ncIdentificationService from '../../../nonconformance/ncIdentification/ncIdentification.svc';
 // merged in from .component.js
 import controller from '../../../nonconformance/ncIdentification/ncIdentification.controller';
-import template from '../../../nonconformance/ncIdentification/ncIdentification.html';
+import template from '../../../nonconformance/ncIdentification/ncIdentification.html-modified.js';
 import TipAdminUIDrawer from '../../../common/adminUiDrawer/adminUiDrawer';
 import TipqaUi from '../../../common/tipqaui/tipqaUi';
 import AlternatePartFindForm from '../../../common/alternatePartFindForm/alternatePartFindForm';

@@ -9,7 +9,7 @@ import Grid from '../../../grid/grid';
 import specificCriteriaUsageService from '../../../codeMaintenance/specificCriteria/specificCriteriaUsage/specificCriteriaUsage.svc';
 // merged in from .component.js
 import controller from '../../../codeMaintenance/specificCriteria/specificCriteriaUsage/specificCriteriaUsage.controller';
-import template from '../../../codeMaintenance/specificCriteria/specificCriteriaUsage/specificCriteriaUsage.html';
+import template from '../../../codeMaintenance/specificCriteria/specificCriteriaUsage/specificCriteriaUsage.html-modified.js';
 
 let specificCriteriaUsageComponent = function(){
 	return {

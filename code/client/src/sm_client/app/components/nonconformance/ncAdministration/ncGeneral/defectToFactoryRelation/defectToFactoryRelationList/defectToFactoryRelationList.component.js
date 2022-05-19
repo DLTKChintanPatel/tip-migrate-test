@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './defectToFactoryRelationList.html';
+import template from './defectToFactoryRelationList.html-modified.js';
 import controller from './defectToFactoryRelationList.controller';
 
 let defectToFactoryRelationListComponent = function(){

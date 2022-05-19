@@ -10,7 +10,7 @@ import ZoomMemoForm from '../../../common/zoomMemoForm/zoomMemoForm';
 import ncCauseCorrectiveActionService from '../../../nonconformance/ncCauseCorrectiveAction/ncCauseCorrectiveAction.svc';
 // merged in from .component.js
 import controller from '../../../nonconformance/ncCauseCorrectiveAction/ncCauseCorrectiveAction.controller';
-import template from '../../../nonconformance/ncCauseCorrectiveAction/ncCauseCorrectiveAction.html';
+import template from '../../../nonconformance/ncCauseCorrectiveAction/ncCauseCorrectiveAction.html-modified.js';
 
 
 let ncCauseCorrectiveActionComponent = function(){

@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './amCommodityQuery.html';
+import template from './amCommodityQuery.html-modified.js';
 import controller from './amCommodityQuery.controller';
 
 let amCommodityQueryComponent = function(){

@@ -34,8 +34,8 @@ import ipInspectService from '../../ipInspect/ipInspect.svc';
 
 import emailReport from '../../common/emailReport/emailReport';
 
-import template from './sfeIpInspect.html';
-//import template from '../../ipInspect/ipInspect.html'
+import template from './sfeIpInspect.html-modified.js';
+//import template from '../../ipInspect/ipInspect.html-modified.js'
 import controller from '../../ipInspect/ipInspectState.controller';
 import ncWorkflowHoldStatusPromptModule from '../../common/ncWorkflowHoldStatusPrompt/ncWorkflowHoldStatusPrompt';
 

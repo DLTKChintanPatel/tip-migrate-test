@@ -6,7 +6,7 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import 'angular-ui-sortable';
-import template from './surveyApprovalFindForm.html';
+import template from './surveyApprovalFindForm.html-modified.js';
 import controller from './surveyApprovalFindForm.controller';
 
 let surveyApprovalFindFormComponent = function() {

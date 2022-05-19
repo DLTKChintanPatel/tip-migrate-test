@@ -1,6 +1,6 @@
 // LINT_TAG 698CBF2C485B6BD4BAC610EF6EF1D9E0323113F37071D433CA5FB2D379959B20
 'use strict';
-import template from './keywordQuery.html';
+import template from './keywordQuery.html-modified.js';
 import controller from './keywordQuery.controller';
 
 let keywordQueryComponent = function(){

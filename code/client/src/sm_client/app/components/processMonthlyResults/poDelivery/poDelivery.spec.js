@@ -6,7 +6,7 @@ import 'angular-mocks';
 import PODelivery from './poDelivery'
 import PODeliveryController from './poDelivery.controller';
 import PODeliveryComponent from './poDelivery.component';
-import PODeliveryTemplate from './poDelivery.html';
+import PODeliveryTemplate from './poDelivery.html-modified.js';
 
 describe('PODelivery', ()=>{
 	let $rootScope,

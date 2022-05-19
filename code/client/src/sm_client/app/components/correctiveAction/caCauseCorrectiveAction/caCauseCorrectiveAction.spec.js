@@ -6,7 +6,7 @@ import 'angular-mocks';
 import caCauseCorrectiveAction from './caCauseCorrectiveAction';
 import CaCauseCorrectiveActionController from './caCauseCorrectiveAction.controller';
 import caCauseCorrectiveActionComponent from './caCauseCorrectiveAction.component';
-import CaCauseCorrectiveActionTemplate from './caCauseCorrectiveAction.html';
+import CaCauseCorrectiveActionTemplate from './caCauseCorrectiveAction.html-modified.js';
 
 describe('caCauseCorrectiveAction', ()=>{
 	let $rootScope,

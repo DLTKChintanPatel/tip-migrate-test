@@ -11,7 +11,7 @@ import ipTypeListComponent from '../../../ipInspect/ipTypeList/ipTypeList.compon
 import ipTypeListService from '../../../ipInspect/ipTypeList/ipTypeList.svc';
 
 import controller from '../../../ipInspect/ipInspectResult/ipInspectResult.controller';
-import template from '../../../ipInspect/ipInspectResult/ipInspectResult.html';
+import template from '../../../ipInspect/ipInspectResult/ipInspectResult.html-modified.js';
 
 
 let ipTypeList = angular.module('sfeiptypelist', [

@@ -6,7 +6,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import chIdentificationService from '../../../../../chIdentification/chIdentification.svc';
 import controller from '../../../../../chIdentification/chIdentification.controller';
-import template from '../../../../../chIdentification/chIdentification.html';
+import template from '../../../../../chIdentification/chIdentification.html-modified.js';
 
 let chTypeUiConfigIdentificationComponent = function() {
     return {

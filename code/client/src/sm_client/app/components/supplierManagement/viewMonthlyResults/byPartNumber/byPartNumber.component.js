@@ -1,5 +1,5 @@
 'use strict';
-import template from './byPartNumber.html';
+import template from './byPartNumber.html-modified.js';
 import controller from './byPartNumber.controller';
 
 let byPartNumberComponent = function(){

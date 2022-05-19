@@ -9,7 +9,7 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../../../../../grid/grid';
 import cmIdentificationService from '../../../../../cmIdentification/cmIdentification.svc';
-import template from '../../../../../cmIdentification/cmIdentification.html';
+import template from '../../../../../cmIdentification/cmIdentification.html-modified.js';
 import controller from '../../../../../cmIdentification/cmIdentification.controller';
 
 let cmTypeUiConfigCmIdentificationComponent = function() {

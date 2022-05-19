@@ -6,7 +6,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import ncDiscrepancyService from '../../../../ncDiscrepancy/ncDiscrepancy.svc';
 import controller from '../../../../ncDiscrepancy/ncDiscrepancy.controller';
-import template from '../../../../ncDiscrepancy/ncDiscrepancy.html';
+import template from '../../../../ncDiscrepancy/ncDiscrepancy.html-modified.js';
 
 let ncTypeSetupUiConfigDiscrepancyComponent = function(){
     return {

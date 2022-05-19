@@ -9,7 +9,7 @@ import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../../grid/grid';
 import tcListService from '../../../traceableConfiguration/tcList/tcList.svc';
 
-import template from '../../../traceableConfiguration/tcList/tcList.html';
+import template from '../../../traceableConfiguration/tcList/tcList.html-modified.js';
 import controller from '../../../traceableConfiguration/tcList/tcList.controller';
 
 let tcListComponent = function () {

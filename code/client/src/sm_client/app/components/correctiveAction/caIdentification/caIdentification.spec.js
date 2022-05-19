@@ -6,7 +6,7 @@ import 'angular-mocks';
 import caIdentification from './caIdentification';
 import CaIdentificationController from './caIdentification.controller';
 import caIdentificationComponent from './caIdentification.component';
-import CaIdentificationTemplate from './caIdentification.html';
+import CaIdentificationTemplate from './caIdentification.html-modified.js';
 
 describe('caIdentification', ()=>{
 	let $rootScope,

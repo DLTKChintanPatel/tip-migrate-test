@@ -11,7 +11,7 @@ import ZoomMemoForm from '../../../common/zoomMemoForm/zoomMemoForm';
 import ncDispositionService from '../../../nonconformance/ncDisposition/ncDisposition.svc';
 // merged in from .component.js
 import controller from '../../../nonconformance/ncDisposition/ncDisposition.controller';
-import template from '../../../nonconformance/ncDisposition/ncDisposition.html';
+import template from '../../../nonconformance/ncDisposition/ncDisposition.html-modified.js';
 
 let ncDispositionComponent = function(){
 	return {

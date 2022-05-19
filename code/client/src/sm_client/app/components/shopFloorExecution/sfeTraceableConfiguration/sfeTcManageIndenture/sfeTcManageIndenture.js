@@ -17,7 +17,7 @@ import tcManageIndentureDm from './sfeTcManageIndentureDm/sfeTcManageIndentureDm
 import tcManageIndentureRouting from './sfeTcManageIndentureRouting/sfeTcManageIndentureRouting';
 import tcManageIndentureConfig from './sfeTcManageIndentureConfig/sfeTcManageIndentureConfig';
 
-import template from './sfeTcManageIndenture.html';
+import template from './sfeTcManageIndenture.html-modified.js';
 import controller from '../../../traceableConfiguration/tcManageIndenture/tcManageIndenture.controller';
 
 import sfeTcDetail from '../sfeTcDetail/sfeTcDetail'

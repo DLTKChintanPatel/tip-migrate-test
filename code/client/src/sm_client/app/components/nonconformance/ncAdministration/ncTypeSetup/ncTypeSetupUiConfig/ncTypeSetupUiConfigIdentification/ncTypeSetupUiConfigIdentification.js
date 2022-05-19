@@ -6,7 +6,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import ncIdentificationService from '../../../../ncIdentification/ncIdentification.svc';
 import controller from '../../../../ncIdentification/ncIdentification.controller';
-import template from '../../../../ncIdentification/ncIdentification.html';
+import template from '../../../../ncIdentification/ncIdentification.html-modified.js';
 
 let ncTypeSetupUiConfigIdentificationComponent = function(){
     return {

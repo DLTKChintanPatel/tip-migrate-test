@@ -1,5 +1,5 @@
 'use strict';
-import template from './loginIdQuery.html';
+import template from './loginIdQuery.html-modified.js';
 import controller from './loginIdQuery.controller';
 
 let loginIdQueryComponent = function(){

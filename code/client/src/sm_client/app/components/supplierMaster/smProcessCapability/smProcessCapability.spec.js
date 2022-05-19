@@ -6,7 +6,7 @@ import 'angular-mocks';
 import smProcessCapability from './smProcessCapability';
 import SmProcessCapabilityController from './smProcessCapability.controller';
 import smProcessCapabilityComponent from './smProcessCapability.component';
-import SmProcessCapabilityTemplate from './smProcessCapability.html';
+import SmProcessCapabilityTemplate from './smProcessCapability.html-modified.js';
 
 describe('smProcessCapability', ()=>{
 	let $rootScope,

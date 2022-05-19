@@ -6,7 +6,7 @@ import 'angular-mocks';
 import smPartStatus from './smPartStatus';
 import SmPartStatusController from './smPartStatus.controller';
 import smPartStatusComponent from './smPartStatus.component';
-import SmPartStatusTemplate from './smPartStatus.html';
+import SmPartStatusTemplate from './smPartStatus.html-modified.js';
 
 describe('smPartStatus', ()=>{
 	let $rootScope,

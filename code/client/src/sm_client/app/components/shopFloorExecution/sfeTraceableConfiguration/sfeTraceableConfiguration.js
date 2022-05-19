@@ -14,7 +14,7 @@ import tcMassDataEntry from './sfeTcMassDataEntry/sfeTcMassDataEntry';
 import tcManageIndenture from './sfeTcManageIndenture/sfeTcManageIndenture';
 import traceableConfigurationDomain from '../../traceableConfiguration/traceableConfiguration.domain';
 import 'angular-ui-sortable';
-import template from './sfeTraceableConfiguration.html';
+import template from './sfeTraceableConfiguration.html-modified.js';
 import controller from '../../traceableConfiguration/traceableConfigurationState.controller';
 
 let sfeTraceableConfigurationComponent = function () {

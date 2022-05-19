@@ -1,5 +1,5 @@
 'use strict';
-import template from './caApprovals.html';
+import template from './caApprovals.html-modified.js';
 import controller from './caApprovals.controller';
 
 let caApprovalsComponent = function(){

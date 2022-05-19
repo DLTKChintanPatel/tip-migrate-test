@@ -1,5 +1,5 @@
 'use strict';
-import template from './viewMonthlyResults.html';
+import template from './viewMonthlyResults.html-modified.js';
 import controller from './viewMonthlyResults.controller';
 
 let viewMonthlyResultsComponent = function(){

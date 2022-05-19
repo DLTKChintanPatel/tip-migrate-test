@@ -4,7 +4,7 @@ import 'angular-ui';
 import 'angular-ui-router';
 import 'angular-sanitize';
 import 'angular-ui-sortable';
-import template from './massUpdateWorkOrder.html';
+import template from './massUpdateWorkOrder.html-modified.js';
 import controller from './massUpdateWorkOrder.controller';
 
 let MassUpdateWorkOrderComponent = function () {

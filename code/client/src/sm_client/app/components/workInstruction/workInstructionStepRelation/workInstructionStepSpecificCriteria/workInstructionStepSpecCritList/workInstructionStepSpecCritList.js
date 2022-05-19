@@ -10,7 +10,7 @@ import Grid from '../../../../grid/grid';
 import specificCriteriaListService from '../../../../codeMaintenance/specificCriteria/specificCriteriaList/specificCriteriaList.svc';
 // merged in from .component.js
 import controller from '../../../../codeMaintenance/specificCriteria/specificCriteriaList/specificCriteriaList.controller';
-import template from '../../../../codeMaintenance/specificCriteria/specificCriteriaList/specificCriteriaList.html';
+import template from '../../../../codeMaintenance/specificCriteria/specificCriteriaList/specificCriteriaList.html-modified.js';
 
 let specificCriteriaListComponent = function() {
     return {

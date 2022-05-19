@@ -6,7 +6,7 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import 'angular-ui-sortable';
-import template from './trainingTypeFindForm.html';
+import template from './trainingTypeFindForm.html-modified.js';
 import controller from './trainingTypeFindForm.controller';
 
 let trainingTypeFindFormComponent = function(){

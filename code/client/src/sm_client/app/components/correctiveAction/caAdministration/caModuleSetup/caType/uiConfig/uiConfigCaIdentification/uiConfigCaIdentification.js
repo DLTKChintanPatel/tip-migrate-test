@@ -21,7 +21,7 @@ import FactoryFindForm from '../../../../../../common/factoryFindForm/factoryFin
 import LocationFindForm from '../../../../../../common/locationFindForm/locationFindForm';
 import ZoomMemoForm from '../../../../../../common/zoomMemoForm/zoomMemoForm';
 import infoDrilldownForm from '../../../../../../common/infoDrilldownForm/infoDrilldownForm';
-import template from '../../../../../caIdentification/caIdentification.html';
+import template from '../../../../../caIdentification/caIdentification.html-modified.js';
 import controller from '../../../../../caIdentification/caIdentification.controller';
 
 let caTypeUiConfigCaIdentificationComponent = function(){

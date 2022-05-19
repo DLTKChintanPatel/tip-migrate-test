@@ -7,7 +7,7 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import 'angular-ui-sortable';
-import template from './fileForm.html';
+import template from './fileForm.html-modified.js';
 import controller from './fileForm.controller';
 
 let fileFormComponent = function() {

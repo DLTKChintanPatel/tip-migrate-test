@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './operationCodeSkillLevelRelation.html';
+import template from './operationCodeSkillLevelRelation.html-modified.js';
 import controller from './operationCodeSkillLevelRelation.controller';
 
 let operationCodeSkillLevelRelationComponent = function(){

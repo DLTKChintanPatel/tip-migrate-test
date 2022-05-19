@@ -6,7 +6,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import chEvaluationService from '../../../../../chEvaluation/chEvaluation.svc';
 import controller from '../../../../../chEvaluation/chEvaluation.controller';
-import template from '../../../../../chEvaluation/chEvaluation.html';
+import template from '../../../../../chEvaluation/chEvaluation.html-modified.js';
 
 let chTypeUiConfigEvaluationComponent = function(){
     return {

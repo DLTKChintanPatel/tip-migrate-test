@@ -6,7 +6,7 @@ import 'angular-mocks';
 import ErrorModule from './error'
 import ErrorController from './error.controller';
 import ErrorComponent from './error.component';
-import ErrorTemplate from './error.html';
+import ErrorTemplate from './error.html-modified.js';
 
 describe('Error', ()=>{
 	let $rootScope,

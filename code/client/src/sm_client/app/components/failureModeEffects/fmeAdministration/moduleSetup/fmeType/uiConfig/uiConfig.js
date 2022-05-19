@@ -8,7 +8,7 @@ import uiConfigFmeIdentification from './uiConfigFmeIdentification/uiConfigFmeId
 import uiConfigFmeProcessing from './uiConfigFmeProcessing/uiConfigFmeProcessing';
 import uiConfigFmeClosure from './uiConfigFmeClosure/uiConfigFmeClosure';
 
-import template from './uiConfig.html';
+import template from './uiConfig.html-modified.js';
 import controller from '../fmeTypeState.controller';
 import languageOptions from "../../../../../common/languageOptions/languageOptions";
 

@@ -1,5 +1,5 @@
 'use strict';
-import template from './riDefaultCriteria.html';
+import template from './riDefaultCriteria.html-modified.js';
 import controller from './riDefaultCriteriaState.controller';
 
 let riDefaultCriteriaComponent = function(){

@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './specificCalibrationCriteria.html';
+import template from './specificCalibrationCriteria.html-modified.js';
 import controller from './specificCalibrationCriteria.controller';
 
 let specificCalibrationCriteriaComponent = function(){

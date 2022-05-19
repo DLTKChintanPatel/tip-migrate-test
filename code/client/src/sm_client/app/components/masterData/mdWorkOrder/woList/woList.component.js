@@ -1,5 +1,5 @@
 'use strict';
-import template from './woList.html';
+import template from './woList.html-modified.js';
 import controller from './woList.controller';
 
 let woListComponent = function(){

@@ -6,7 +6,7 @@ import 'angular-mocks';
 import AuditResult from './auditResult'
 import AuditResultController from './auditResult.controller';
 import AuditResultComponent from './auditResult.component';
-import AuditResultTemplate from './auditResult.html';
+import AuditResultTemplate from './auditResult.html-modified.js';
 
 describe('AuditResult', ()=>{
 	let $rootScope,

@@ -6,7 +6,7 @@ import 'angular-sanitize';
 import spcPastResultsDetailsService from './spcPastResultsDetails.svc';
 import spcPastResultsDomainStandalone from './spcPastResults.standalone.domain';
 import spcPastResultsService from './../spcPastResults.svc';
-import template from './spcPastResultsDetails.standalone.html';
+import template from './spcPastResultsDetails.standalone.html-modified.js';
 import controller from './spcPastResultsDetailsStandalone.controller';
 
 let spcPastResultsDetailsComponent = function(){

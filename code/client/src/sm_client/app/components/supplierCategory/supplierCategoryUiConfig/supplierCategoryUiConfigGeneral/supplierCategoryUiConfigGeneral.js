@@ -6,7 +6,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import smGeneralService from '../../../supplierMaster/smGeneral/smGeneral.svc';
 import controller from '../../../supplierMaster/smGeneral/smGeneral.controller';
-import template from '../../../supplierMaster/smGeneral/smGeneral.html';
+import template from '../../../supplierMaster/smGeneral/smGeneral.html-modified.js';
 
 let supplierCategoryUiConfigGeneralComponent = function() {
     return {

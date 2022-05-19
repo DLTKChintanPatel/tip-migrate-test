@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './amCommodityCodeList.html';
+import template from './amCommodityCodeList.html-modified.js';
 import controller from './amCommodityCodeList.controller';
 
 let amCommodityCodeListComponent = function(){

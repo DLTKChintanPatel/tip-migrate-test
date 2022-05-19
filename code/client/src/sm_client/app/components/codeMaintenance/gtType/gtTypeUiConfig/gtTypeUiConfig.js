@@ -8,7 +8,7 @@ import uiConfigGtMasterIdentification from './gtTypeUiConfigGtMasterIdentificati
 import uiConfigGtMasterCalibration from './gtTypeUiConfigGtMasterCalibration/gtTypeUiConfigGtMasterCalibration';
 import uiConfigGtMasterPropertyRecord from './gtTypeUiConfigGtMasterPropertyRecord/gtTypeUiConfigGtMasterPropertyRecord';
 import uiConfigGtMasterToolStatus from './gtTypeUiConfigGtMasterMasterToolStatus/gtTypeUiConfigGtMasterMasterToolStatus';
-import template from './gtTypeUiConfig.html';
+import template from './gtTypeUiConfig.html-modified.js';
 import controller from '../gtTypeState.controller';
 import languageOptions from "../../../common/languageOptions/languageOptions";
 

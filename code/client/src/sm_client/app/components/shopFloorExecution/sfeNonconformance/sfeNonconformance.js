@@ -21,7 +21,7 @@ import ncActionHistory from './sfeNcActionHistory/sfeNcActionHistory';
 import nonconformanceDomain from '../../nonconformance/nonconformance.domain';
 import nonconformanceService from '../../nonconformance/nonconformance.svc';
 import 'angular-ui-sortable';
-import template from './sfeNonconformance.html';
+import template from './sfeNonconformance.html-modified.js';
 import controller from '../../nonconformance/nonconformanceState.controller';
 import ncWorkflowHoldStatusPrompt from '../../common/ncWorkflowHoldStatusPrompt/ncWorkflowHoldStatusPrompt';
 

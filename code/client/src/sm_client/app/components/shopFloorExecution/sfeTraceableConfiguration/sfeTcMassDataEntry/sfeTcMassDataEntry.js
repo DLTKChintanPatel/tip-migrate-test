@@ -9,7 +9,7 @@ import Grid from '../../../grid/grid';
 import tcMassDataEntryService from '../../../traceableConfiguration/tcMassDataEntry/tcMassDataEntry.svc';
 // import sfeTcManageIndentureConfig from '../sfeTcManageIndenture/sfeTcManageIndentureConfig/sfeTcManageIndentureConfig'
 
-import template from '../../../traceableConfiguration/tcMassDataEntry/tcMassDataEntry.html';
+import template from '../../../traceableConfiguration/tcMassDataEntry/tcMassDataEntry.html-modified.js';
 import controller from '../../../traceableConfiguration/tcMassDataEntry/tcMassDataEntry.controller';
 
 let tcMassDataEntryComponent = function () {

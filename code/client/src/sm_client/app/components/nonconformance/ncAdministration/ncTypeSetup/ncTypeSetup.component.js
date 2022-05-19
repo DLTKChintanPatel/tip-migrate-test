@@ -1,5 +1,5 @@
 'use strict';
-import template from './ncTypeSetup.html';
+import template from './ncTypeSetup.html-modified.js';
 import controller from './ncTypeSetupState.controller';
 
 let ncTypeSetupComponent = function(){

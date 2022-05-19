@@ -4,7 +4,7 @@
 // import 'DevExpress/css/dx.common.css!';
 // import '../../../styles/devExTheme.css!';
 
-import template from './treeList.html';
+import template from './treeList.html-modified.js';
 import controller from './treeList.controller';
 
 let treeListComponent = function () {

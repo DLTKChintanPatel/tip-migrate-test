@@ -1,5 +1,5 @@
 'use strict';
-import template from './capabilityCodeFormView.html';
+import template from './capabilityCodeFormView.html-modified.js';
 import controller from './capabilityCodeFormView.controller';
 
 let capabilityCodeFormViewComponent = function() {

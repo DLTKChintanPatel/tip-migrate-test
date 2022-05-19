@@ -6,7 +6,7 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import 'angular-ui-sortable';
-import template from './emailReport.html';
+import template from './emailReport.html-modified.js';
 import controller from './emailReport.controller';
 
 let emailReportComponent = function() {
