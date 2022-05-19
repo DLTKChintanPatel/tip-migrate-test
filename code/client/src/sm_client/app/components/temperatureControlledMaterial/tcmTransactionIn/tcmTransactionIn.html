@@ -147,17 +147,7 @@
         </div>
     </div>
     <div class="row margin-btn-rows">
-        <div class="col-md-4">
-            <label class="ng-binding">{{vm.vari[0].ALLOCATION_STATUS}}</label><span>
-                <font ng-hide="vm.currentRecord.transactionType == 'Inventory'" color="red">*</font>
-            </span>
-            <select class="form-control" ng-class="{'required-field': vm.currentRecord.transactionType != 'Inventory'}" ng-change="vm.allocationStatusChanged()"
-                ng-model="vm.currentRecord.allocationStatus" ng-disabled="vm.currentRecord.transactionType == 'Inventory'|| vm.screenReadOnly"
-                ng-options = "type for type in vm.allocationStatusList"
-                ng-focus="vm.helpModalListener(vm.vari[0].ALLOCATION_STATUS, 'Allocation_Status')">
-            </select>
-        </div>
-        <div class = "col-md-4"> 
+        <div class = "col-md-6"> 
             <label>{{vm.vari[0].STORAGE_TYPE}} </label> 
             <span>
                 <select class="form-control" ng-model="vm.currentRecord.storageType" ng-disabled="vm.screenReadOnly" ng-focus="vm.helpModalListener(vm.vari[0].STORAGE_TYPE, 'STORAGE_TYPE', 'a7cb55c1796e440a57288d86ad98436b5eb4ffd9187b0e68fa564420bd65e5ff:8')">
@@ -165,7 +155,7 @@
                 </select> 
             </span>
         </div>
-        <div class = "col-md-4">
+        <div class = "col-md-6">
             <label>{{vm.vari[0].STOCK_ROOM_LOCATION}} </label>
             <span>
                  <select id="stockRoomLocation" ng-model="vm.currentRecord.stockRoomLocation"
