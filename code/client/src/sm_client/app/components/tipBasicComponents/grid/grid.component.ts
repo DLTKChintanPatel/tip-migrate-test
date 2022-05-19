@@ -1,6 +1,7 @@
 import { Component, Input, ViewChild, OnInit } from '@angular/core';
 import lodash from 'lodash';
 import DataSource from 'devextreme/data/data_source';
+import { DxDataGridComponent } from 'devextreme-angular';
 
 @Component({
   selector: 'tipgrid-angular',
@@ -17,6 +18,7 @@ export class GridComponent implements OnInit{
   @Input() lang: any;
   gridDefaultConfig: GridConfig;
   dataSource : DataSource;
+  @ViewChild(DxDataGridComponent) dataGrid: DxDataGridComponent;
   
   constructor() {
     
@@ -209,7 +211,7 @@ export class GridComponent implements OnInit{
         },
         "onContextMenuPreparing": function(e) {
             let dataGrid = e.component;
-            if (e.target == "header" && dataGrid && this.isGridInGroupMode(dataGrid)) {
+            if (e.target == "header" && dataGrid && isGridInGroupMode(dataGrid)) {
                 // e.items can be undefined
                 if (!e.items) e.items = [];
                 if (e.column.dataType == 'number') {
@@ -279,6 +281,10 @@ export class GridComponent implements OnInit{
     //     }
     // });
     return this.gridDefaultConfig;
+  }
+
+  getGridInstance() {
+    return this.dataGrid.instance;
   }
   
 }

@@ -3,6 +3,7 @@
 import $log from '../../../../scripts/hiram-logger.js';
 
 import { Injectable } from '@angular/core';
+import GridComponent from '../../tipBasicComponents/grid/grid.component.js';
 
 const AP = new WeakMap();
 @Injectable({
@@ -19,6 +20,7 @@ export class CountryCodeDomain implements DomainInterface{
     queryData: { active: boolean; countryName: String; countryCode: String};
     businessUnit: string;
     firstLoad: boolean;
+    dataGrid: GridComponent;
 
     constructor () {
         this.clear();

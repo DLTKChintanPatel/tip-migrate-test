@@ -4,7 +4,7 @@
 import DataSource from 'devextreme/data/data_source';
 
 // import template from './countryCodeList.html';
-import { Component, OnDestroy, OnInit, Inject } from '@angular/core';
+import { Component, OnDestroy, OnInit, Inject, ViewChild } from '@angular/core';
 import DataService from '../../../../common/dataservice/dataService';
 import { dataServiceProvider, 
     messageDialogBoxServiceProvider,
@@ -43,6 +43,7 @@ export class CountryCodeList extends CountryCodeCommonController implements OnIn
     uiRouter: UIRouter;
     countryCodeRowData: any;
     vari: any[];
+    @ViewChild(GridComponent) dataGrid: GridComponent;
 
     constructor(countryCodeListService: CountryCodeListService, dataService: DataService, 
          countryCodeDomain: CountryCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
@@ -84,6 +85,10 @@ export class CountryCodeList extends CountryCodeCommonController implements OnIn
         super.onInit();
     }
 
+    ngAfterViewInit() {
+        this.domain.dataGrid = this.dataGrid;
+    }
+
     ngOnDestroy(): void {
         super.onDestroy();
     }
@@ -98,9 +103,9 @@ export class CountryCodeList extends CountryCodeCommonController implements OnIn
         this.countryCodeGridConfig = this.getListGridConfig();
     }
 
-    changeSelectedRow(dataGrid) {
+    changeSelectedRow(samp) {
         // TODO: need to find how can we fetch dataGrid instance
-        // let dataGrid = this.dataGrid.instance;
+        let dataGrid = this.domain.dataGrid.getGridInstance();
         dataGrid.selectRows(this.domain.currentSelectedRecord, false);
     }
 
