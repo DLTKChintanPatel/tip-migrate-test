@@ -1,4 +1,4 @@
-// LINT_TAG D94501B0178EF68BA49651F01A077166D1B5E561536FB91DA57525B2CB6858B0
+// LINT_TAG BD10CF52F399A380463F79ADCDF23BCDD1B8D17419759C2A4B41FC5AF698EAA4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1438,16 +1438,12 @@ public class InterfaceService {
                         add("qtyScrap");
                         add("qtyMrb");
                         add("location");
-                        add("transId");
                         add("inspId");
-                        add("inspBy");
                         add("ncsn");
                         add("hostOrganization");
-                        add("errorMsg");
                         add("hostPoKey");
                         add("lineNumber");
                         add("useInvtAbbrv");
-                        add("personnelId");
                         add("locationMrb");
                         add("locationReject");
                         add("reasonCdReject");
@@ -1493,7 +1489,6 @@ public class InterfaceService {
                     {
                         add("gHostTransPk");
                         add("GHostTransDispPk");
-                        add("transId");
                         add("dateCode");
                         add("disposition");
                         add("hostInspId");

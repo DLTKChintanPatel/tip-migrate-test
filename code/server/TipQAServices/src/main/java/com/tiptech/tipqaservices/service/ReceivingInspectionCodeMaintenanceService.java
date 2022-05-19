@@ -1,4 +1,4 @@
-// LINT_TAG 2CC899830855507D318061D7F79D3E69FD0C0B1CC38A170F57FBCEA1CBF733E
+// LINT_TAG A7B1F579E9E96201704DCCB66E5133E12661850DC0CF065986E192B03B10D791
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1817,7 +1817,7 @@ public class ReceivingInspectionCodeMaintenanceService {
                                 }
                                 List <AttachmentResponseDTO> attachmentResponseList = getAttachmentListForReport(attachmentGroup.getAttachmentGrp(), request.getBusinessUnit(), "RI");
                                 for (AttachmentResponseDTO attachmentResponse : attachmentResponseList) {
-                                    if("T".equals(attachmentResponse.getStoreFile())) {
+                                    if("T".equals(attachmentResponse.getStoreFile()) && "Success: ".equals(attachmentResponse.getMessage())) {
                                         OutputStream attachmentOutputStream = new FileOutputStream(actualfolderPath+ File.separator + insideFolderName
                                                 +File.separator + attachmentResponse.getFilename());
                                         if(attachmentResponse.getAttachment() != null) {

@@ -1,4 +1,4 @@
-// LINT_TAG 1A37FC6471BD6583F9D4CE9678DA7810FF6C277FC33218FC936A8B44C476B8C2
+// LINT_TAG 10B6919DAB835DF2C9942FC0B8BABCF0CAE8040D67FB5F2F1AB13B9743CC24C9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3976,7 +3976,7 @@ public class ShopFloorService {
         UpdateWorkOrderOperationStepsRequestDTO completedParentOpStep = checkUpdateParentOperation(request.getWorkOrderOperationStep());
         boolean isParentOpStepCompleted = !isNullorEmpty(completedParentOpStep.getOperationCode()) && "C".equals(completedParentOpStep.getOperationStatus());
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
-        List<WorkOrderOperationsResponseDTO> operationList = workOrderDAO.getWorkOrderOperationsItems(request.getWorkOrderOperationStep().getWorkOrder(), userInfo.getBusinessUnit(), businessUnitList, request.getRouteRev(), false, request.getPlanNumber(), request.getPlanRevision(), 0, "F");
+        List<WorkOrderOperationsResponseDTO> operationList = workOrderDAO.getWorkOrderOperationsItems(request.getWorkOrderOperationStep().getWorkOrder(), request.getWorkOrderOperationStep().getBusinessUnit(), businessUnitList, request.getRouteRev(), false, request.getPlanNumber(), request.getPlanRevision(), 0, "F");
         boolean lastSubStep = isLastSubStepForReqStepOrder(request.getWorkOrderOperationStep().getStepOrder(),
                 request.getWorkOrderOperationStep().getStepOrderSub(), operationList);
 
@@ -8144,7 +8144,7 @@ public class ShopFloorService {
                 .filter(item -> item.getStepOrder()== stepOrder)
                 .collect(Collectors.toList());
         int lastIndex = operationListOfSameStepOrderAsOfReq.size() - 1;
-        return operationListOfSameStepOrderAsOfReq.size() == 1 || subStepOrder == operationListOfSameStepOrderAsOfReq.get(lastIndex).getStepOrderSub();
+        return lastIndex < 0 || operationListOfSameStepOrderAsOfReq.size() == 1 || subStepOrder == operationListOfSameStepOrderAsOfReq.get(lastIndex).getStepOrderSub();
     }
 
 

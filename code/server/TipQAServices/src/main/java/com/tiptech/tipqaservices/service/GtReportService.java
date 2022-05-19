@@ -1,4 +1,4 @@
-// LINT_TAG D5413C700C9191DCBD73017EFDDF2201BE0A96C6E9728351A54C8C783CD8E701
+// LINT_TAG B8DF15C0A659C8B8943B8BDB985D3E314F4D0E3A8422AB32EF6B0C9070DFA6E9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -301,7 +301,12 @@ public class GtReportService {
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, "Calibration Schedule.pdf");
+
+        if(req.isIsReportTypePDF()) {
+            reportService.exportToPdf(jasperPrint, response, "Calibration Schedule.pdf");
+        } else {
+            reportService.exportToExcel(jasperPrint, response, "Calibration Schedule.pdf");
+        }
         return response;
     }
     
@@ -375,7 +380,12 @@ public class GtReportService {
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, "Asset History.pdf");
+
+        if (req.isIsReportTypePDF()) {
+            reportService.exportToPdf(jasperPrint, response, "Asset History.pdf");
+        } else {
+            reportService.exportToExcel(jasperPrint, response, "Asset History.pdf");
+        }
         return response;
     }
     
@@ -512,7 +522,12 @@ public class GtReportService {
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, "Certificate Of Calibration.pdf");
+
+        if(req.isIsReportTypePDF()) {
+            reportService.exportToPdf(jasperPrint, response, "Certificate Of Calibration.pdf");
+        } else {
+            reportService.exportToExcel(jasperPrint, response, "Certificate Of Calibration.pdf");
+        }
         return response;
     }
     
@@ -577,7 +592,13 @@ public class GtReportService {
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, "Preventive Maintenance Schedule.pdf");
+
+        if(req.isIsReportTypePDF()) {
+            reportService.exportToPdf(jasperPrint, response, "Preventive Maintenance Schedule.pdf");
+        } else {
+            reportService.exportToExcel(jasperPrint, response, "Preventive Maintenance Schedule.pdf");
+        }
+
         return response;
     }
     
@@ -691,7 +712,13 @@ public class GtReportService {
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, "Inactive_Tools.pdf");
+
+        if(req.isIsReportTypePDF()) {
+            reportService.exportToPdf(jasperPrint, response, "Inactive_Tools.pdf");
+        } else {
+            reportService.exportToExcel(jasperPrint, response, "Inactive_Tools.pdf");
+        }
+
         return response;
     }
     
@@ -721,7 +748,12 @@ public class GtReportService {
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, gtOverdueAssetSource);
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
-        reportService.exportToPdf(jasperPrint, response, "Overdue Assets.pdf");
+        if(request.isIsReportTypePdf()) {
+            reportService.exportToPdf(jasperPrint, response, "Overdue_Assets.pdf");
+        }
+        else {
+            reportService.exportToExcel(jasperPrint, response, "Overdue_Assets.pdf");
+        }
         return response;
     }
     
@@ -738,7 +770,12 @@ public class GtReportService {
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, gtOverdueAssetSource);
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
-        reportService.exportToPdf(jasperPrint, response, "Overdue_Assets.pdf");
+        if(request.isIsReportTypePdf()) {
+            reportService.exportToPdf(jasperPrint, response, "Overdue_Assets.pdf");
+        }
+        else {
+            reportService.exportToExcel(jasperPrint, response, "Overdue_Assets.pdf");
+        }
         return response;
     }
     public ReportResponseDTO generateCalibrationHistory(GtCalibrationHistoryRequestDTO req) throws JRException {
@@ -793,8 +830,13 @@ public class GtReportService {
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters,  new JREmptyDataSource());
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
-        
-        reportService.exportToPdf(jasperPrint, response, "Calibration History.pdf");
+
+        if(request.isIsReportTypePDF()) {
+            reportService.exportToPdf(jasperPrint, response, "Calibration History.pdf");
+        } else {
+            reportService.exportToExcel(jasperPrint, response, "Calibration History.pdf");
+        }
+
         return response;
     }
     
@@ -837,7 +879,13 @@ public class GtReportService {
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
         System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, "Reprint_Receipt_By_Employee.pdf");
+
+        if(request.isIsReportTypePDF()) {
+            reportService.exportToPdf(jasperPrint, response, "Reprint_Receipt_By_Transfer.pdf");
+        } else {
+            reportService.exportToExcel(jasperPrint, response, "Reprint_Receipt_By_Transfer.pdf");
+        }
+
         return response;
     }
 
@@ -866,7 +914,13 @@ public class GtReportService {
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
         System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, "Reprint_Receipt_By_Transfer.pdf");
+
+        if(request.isIsReportTypePDF()) {
+            reportService.exportToPdf(jasperPrint, response, "Reprint_Receipt_By_Transfer.pdf");
+        } else {
+            reportService.exportToExcel(jasperPrint, response, "Reprint_Receipt_By_Transfer.pdf");
+        }
+
         return response;
     }
 
@@ -1493,7 +1547,13 @@ public class GtReportService {
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, "PM_History.pdf");
+
+        if(request.isIsReportTypePDF()) {
+            reportService.exportToPdf(jasperPrint, response, "PM_History.pdf");
+        } else {
+            reportService.exportToExcel(jasperPrint, response, "PM_History.pdf");
+        }
+
         return response;
     }
     
@@ -1549,8 +1609,14 @@ public class GtReportService {
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters,  new JREmptyDataSource());
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
-        
-        reportService.exportToPdf(jasperPrint, response, "Assets_Currently_In_Use.pdf");
+
+        if (request.isIsReportTypePDF()) {
+            reportService.exportToPdf(jasperPrint, response, "Assets_Currently_In_Use.pdf");
+        } else {
+            reportService.exportToExcel(jasperPrint, response, "Assets_Currently_In_Use.pdf");
+        }
+
+        //    reportService.exportToPdf(jasperPrint, response, "Assets_Currently_In_Use.pdf");
         return response;
     }
 
