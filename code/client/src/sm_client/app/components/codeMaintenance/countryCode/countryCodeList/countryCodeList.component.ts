@@ -4,21 +4,20 @@
 import DataSource from 'devextreme/data/data_source';
 
 // import template from './countryCodeList.html';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, Inject } from '@angular/core';
 import DataService from '../../../../common/dataservice/dataService';
 import { dataServiceProvider, 
     messageDialogBoxServiceProvider,
 } from '../../../../common/ajs-upgraded-providers';
 import { CountryCodeListService } from './countryCodeList.svc';
-import {CountryCodeService} from '../countryCode.svc';
 import {CountryCodeDomain} from '../countryCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import template from './countryCodeList.html'
 import GridComponent from '../../../tipBasicComponents/grid/grid.component';
 import {Column, GridConfig, gridDoubleClick} from '../../../tipBasicComponents/grid/grid.component'
 import {UIRouter} from '@uirouter/angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { objectIsEmpty } from '../../../../utils/objectUtils';
+import { CountryCodeCommonController } from '../countryCodeCommon.controller';
 
 
 @Component({
@@ -32,7 +31,7 @@ import { objectIsEmpty } from '../../../../utils/objectUtils';
   })
 
 
-export class CountryCodeList extends BaseComponentController implements OnInit, OnDestroy {
+export class CountryCodeList extends CountryCodeCommonController implements OnInit, OnDestroy {
     countryCodeListService: CountryCodeListService;
     countryCodeGridContainer: string;
     countryCodeGridGenericName: string;
@@ -46,8 +45,8 @@ export class CountryCodeList extends BaseComponentController implements OnInit, 
     vari: any[];
 
     constructor(countryCodeListService: CountryCodeListService, dataService: DataService, 
-         countryCodeDomain: CountryCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter) {
-        super("countryCodeList", dataService, uiRouter, countryCodeDomain);
+         countryCodeDomain: CountryCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
+        super("countryCodeList", dataService, uiRouter, countryCodeDomain, rootScope);
         
         this.countryCodeListService = countryCodeListService;
         

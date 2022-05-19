@@ -1,6 +1,6 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 // var template = require('./countryCodeFormView.html');
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import DataService from '../../../../common/dataservice/dataService';
 import { dataServiceProvider, 
     messageDialogBoxServiceProvider
@@ -13,6 +13,7 @@ import {MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import lodash from 'lodash';
 import {CountryCodeCommonController} from '../countryCodeCommon.controller';
 import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
+import $log from 'hlog';
 
 @Component({
 	selector: 'countrycodeformview',
@@ -35,8 +36,8 @@ export class CountryCodeFormView extends CountryCodeCommonController implements 
     readOnly: boolean;
 
 	constructor(countryCodeFormViewService: CountryCodeFormViewService, dataService: DataService, 
-        countryCodeDomain: CountryCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter) {
-        super("countryCodeFormView", dataService, uiRouter, countryCodeDomain)
+        countryCodeDomain: CountryCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
+        super("countryCodeFormView", dataService, uiRouter, countryCodeDomain, rootScope)
         // this.scope = $scope;
         // this.location = $location;
         // this.$state = $state;
@@ -147,32 +148,23 @@ export class CountryCodeFormView extends CountryCodeCommonController implements 
     }
 
 
-    cleanup ( eventType, event? ) {
-        // $log.info( "cleanup eventType =" + eventType );
-        var doLogout = true;
+    cleanup ( eventType, transitionInfo? ) {
+        $log.info( "cleanup eventType =" + eventType );
         switch ( eventType ) {
             case "stateChange":
-                super.cleanup();
-                // TODO: going to state
-                // $log.info( "goingtostate=", super.getGoingToState() );
+                super.cleanup()
+                $log.info( "goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
                 }
-                doLogout = false;
-
-                break;
-            case "tip:download":
-                doLogout = false;
                 break;
             case "unloadHandler":
-                super.cleanup("unloadHandler");
-                break;
             case "tip:logout":
-                // $log.info( "unloadHandler" );
-                doLogout = false;
+                super.cleanup(eventType);
                 break;
         }
-        return doLogout;
+        return true;
     }
 }

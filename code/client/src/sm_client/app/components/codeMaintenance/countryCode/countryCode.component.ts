@@ -1,9 +1,10 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import DataService from '../../../common/dataservice/dataService';
 import { dataServiceProvider, 
     messageDialogBoxServiceProvider,
+    rootScopeProvider
 } from '../../../common/ajs-upgraded-providers';
 
 import {UIRouter} from '@uirouter/angular';
@@ -22,7 +23,8 @@ import { CountryCodeCommonController } from './countryCodeCommon.controller';
         dataServiceProvider,
         messageDialogBoxServiceProvider,
         CountryCodeService,
-        CountryCodeDomain, 
+        CountryCodeDomain,
+        rootScopeProvider
     ]
   })
 
@@ -37,8 +39,8 @@ export class CountryCode extends CountryCodeCommonController implements OnInit, 
 
     constructor(countryCodeService: CountryCodeService, dataService: DataService, 
         countryCodeDomain: CountryCodeDomain, messageDialogBoxService: MessageDialogBoxService, 
-        uiRouter : UIRouter) {
-        super("countryCode", dataService, uiRouter, countryCodeDomain);
+        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
+        super("countryCode", dataService, uiRouter, countryCodeDomain, rootScope);
 
         this.domain = countryCodeDomain;
         this.dataService = dataService;

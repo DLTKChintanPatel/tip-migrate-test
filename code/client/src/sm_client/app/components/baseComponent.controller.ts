@@ -13,7 +13,6 @@ import { showHelpForm } from './common/modalHelpDoc/helpForm.controller';
 import DataService from '../common/dataservice/dataService';
 import { UIRouter } from '@uirouter/core';
 import { hideModal, makeAllTipUsedModalResizableAndDraggable, showModal, unhideBackgroundTab } from '../utils/htmlComponentUtils';
-import { OnDestroy, OnInit } from '@angular/core';
 import { fillUpFromToDatesIfNull } from '../utils/tipElementUtils';
 
 export type StateTransitionInfo = {
@@ -53,8 +52,10 @@ class BaseComponentController {
     lang: any;
     deregisterTransitionOnStart?: Function;
     selectedGridColumnsWithOriginalOrder: any;
-    constructor(public name: string, public dataService: DataService, public uiRouter: UIRouter, domain: DomainInterface|null) {
+
+    constructor(public name: string, public dataService: DataService, public uiRouter: UIRouter, domain: DomainInterface|null, rootScope: any) {
         USER.set(this, dataService.getUser());
+        MYSCOPE.set(this, rootScope);
         this.initialize();
         this.stateTransitionList = [ "app.ipinspection.ipinspectiondetail", "app.nonconformance.nccreate", "app.nonconformance.ncclosure", "app.nonconformance.ncdispositionmanager", "app.nonconformance.nctaskplan", "app.traceableconfiguration.tcdetail" ];
         this.stateToList = [ "app.transfer", "app.dashboard", /*"app.auditscheduling",*/ "app.auditprocessing", "app.correctiveaction", "app.nonconformance.nclist", "app.auditprocess.auditlist", "app.ipinspection.ipinspectionlist", "app.wostatus", "app.processmonthlyresults", "app.suppliermaster.supplierquery" ];
@@ -110,6 +111,7 @@ class BaseComponentController {
     onInit(): void {
         this.registerDefaultTransitionStart();
         this.initModal();
+        this.addLogoutEventListener();
     }
 
     onDestroy(): void {
@@ -1211,7 +1213,7 @@ class BaseComponentController {
      * @param {EventListener | Function} listener the callback that will be called on logout, if null/undefined then this.commonLogoutEventListener will be called
      *
      */
-    addLogoutEventListener(listener) {
+    addLogoutEventListener(listener?) {
         MYSCOPE.get(this).$on('tip:logout', () => {
             if (listener) {
                 listener();

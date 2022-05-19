@@ -1,4 +1,4 @@
-// LINT_TAG DEFDA67F55DCDB71A336103B2771BAAF36C76E0E6CB92863BD6106170CE933C
+// LINT_TAG 417022D201855AA98E7A4A753E4F99783F1C6AA1E85C2D4242D589CADCF5FAF6
 import angular from 'angular';
 import 'angular-ui-bootstrap';
 import 'ngStorage';
@@ -200,7 +200,6 @@ let appModule = angular.module( 'app', [
             }
         };
     } )
-    // .directive('tipgridAngular', downgradeComponent({ "component": GridComponent }))
     .run( [ 'PrintToConsole', function ( PrintToConsole ) {
         PrintToConsole.active = true;
     } ] )

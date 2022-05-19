@@ -29,3 +29,11 @@ export function getService <T> (serviceName: string, service: T) {
       deps: ['$injector']
   }
 }
+
+export const rootScopeProvider = {
+  provide: '$rootScope',
+  useFactory: ($injector: any) => $injector.get('$rootScope'),
+  deps: ['$injector']
+}
+
+

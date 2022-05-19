@@ -1,7 +1,7 @@
 // LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
-import { Component, OnInit, OnDestroy} from '@angular/core';
+import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
 import DataService from '../../../../common/dataservice/dataService';
 import { dataServiceProvider, 
     messageDialogBoxServiceProvider,
@@ -15,6 +15,7 @@ import template from './countryCodeQuery.html'
 import {MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import {dateToFrmtDateDetailed} from '../../../../../../sm_client/app/utils/dateUtils'; 
 import BaseComponentController from '../../../baseComponent.controller';
+import { CountryCodeCommonController } from '../countryCodeCommon.controller';
 @Component({
 	selector: 'countrycodequery',
 	templateUrl: './countryCodeQuery.html',
@@ -24,7 +25,7 @@ import BaseComponentController from '../../../baseComponent.controller';
         CountryCodeQueryService
     ]
   })
-export class CountryCodeQuery extends BaseComponentController implements OnInit, OnDestroy {
+export class CountryCodeQuery extends CountryCodeCommonController implements OnInit, OnDestroy {
     countryCodeQueryService: CountryCodeQueryService;
     dataService: DataService;
     vari: any[];
@@ -33,8 +34,8 @@ export class CountryCodeQuery extends BaseComponentController implements OnInit,
     uiRouter: UIRouter;
 
     constructor(countryCodeQueryService: CountryCodeQueryService, dataService: DataService, 
-        countryCodeDomain: CountryCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter) {
-        super("countryCodeQuery", dataService, uiRouter, countryCodeDomain);
+        countryCodeDomain: CountryCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
+        super("countryCodeQuery", dataService, uiRouter, countryCodeDomain, rootScope);
         
         this.countryCodeQueryService = countryCodeQueryService;
         this.dataService = dataService;
