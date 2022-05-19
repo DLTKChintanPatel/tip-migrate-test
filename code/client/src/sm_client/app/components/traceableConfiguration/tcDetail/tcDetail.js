@@ -9,12 +9,12 @@ import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../grid/grid';
 import tcDetailComponent from './tcDetail.component';
 import tcDetailService from './tcDetail.svc';
-import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
-import partNumberFindForm  from '../../common/partNumberFindForm/partNumberFindForm';
-import operationFindForm  from '../../common/operationFindForm/operationFindForm';
-import serialAssignFindForm  from '../../common/serialAssignFindForm/serialAssignFindForm';
-import receiverFindForm  from '../../common/receiverFindForm/receiverFindForm';
-import workOrderFindForm  from '../../common/workOrderFindForm/workOrderFindForm';
+import '../../common/zoomMemoForm/zoomMemoForm';
+import '../../common/partNumberFindForm/partNumberFindForm';
+import '../../common/operationFindForm/operationFindForm';
+import '../../common/serialAssignFindForm/serialAssignFindForm';
+import '../../common/receiverFindForm/receiverFindForm';
+import '../../common/workOrderFindForm/workOrderFindForm';
 import uidForm from '../../common/uidForm/uidForm';
 import riTraceSelect from '../../common/riTraceSelect/riTraceSelect';
 

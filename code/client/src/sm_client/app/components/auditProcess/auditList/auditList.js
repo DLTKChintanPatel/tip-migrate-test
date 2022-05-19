@@ -13,7 +13,7 @@ import auditListService from './auditList.svc';
 import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 
 let auditList = angular.module('auditList', [
-	'ui.router','dx','ngSanitize','app.common', 'grid','pivotgrid', 'infodrilldownform'
+	'ui.router','dx','ngSanitize','app.common', 'grid', PivotGrid.name, 'infodrilldownform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

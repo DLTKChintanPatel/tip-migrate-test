@@ -9,8 +9,8 @@ import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../../grid/grid';
 import itemMasterIntegrationComponent from './itemMasterIntegration.component';
 import itemMasterIntegrationService from './itemMasterIntegration.svc';
-import countryCodeFindForm from '../../../common/countryCodeFindForm/countryCodeFindForm';
-import desginAuthorityFindForm from '../../../common/designAuthorityFindForm/designAuthorityFindForm';
+import '../../../common/countryCodeFindForm/countryCodeFindForm';
+import '../../../common/designAuthorityFindForm/designAuthorityFindForm';
 
 let itemMasterIntegration = angular.module('itemMasterIntegration', [
     'ui.router','dx','ngSanitize','app.common', 'grid','countrycodefindform','designauthorityfindform'

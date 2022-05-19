@@ -32,7 +32,7 @@ let riskManagement = angular.module('app.riskmanagement', [
     rskIdentification.name,
     rskClosure.name,
     rskProcessing.name,
-    'rsksubscription',
+    rskSubscription.name,
     ReassigneeFindForm.name,
     rskApprovals.name,
     rskTaskPlan.name,

@@ -2270,8 +2270,6 @@ import './app/components/correctiveAction/caSupplierRecoveryPopUp/caSupplierReco
 
 import './app/components/correctiveAction/caTaskPlan/caTaskPlan.js';
 
-import './app/components/correctiveAction/caTypeList/caTypeList.js';
-
 import './app/components/dashboard/dashboard.js';
 
 import './app/components/dashboard/chartWizard/chartWizard.js';

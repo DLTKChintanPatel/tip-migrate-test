@@ -32,7 +32,7 @@ let auditProcess = angular.module('app.auditprocess', [
     auditIdentification.name,
     auditResult.name,
     offlineAudit.name,
-    'auditSchedulingQuery',
+    auditSchedulingQuery.name,
     'infodrilldownform',
     amType.name,
     queryBuilder.name,

@@ -10,7 +10,7 @@ import ncTaskCodeFindForm from '../../../../../common/ncTaskCodeFindForm/ncTaskC
 
 let nctaskplantemplateresult = angular.module( 'nctaskplantemplateresult', [
     'ui.router',
-    'ui.bootstrap','nctaskcodefindform'
+    'ui.bootstrap', ncTaskCodeFindForm.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

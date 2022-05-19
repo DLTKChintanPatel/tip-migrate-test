@@ -8,11 +8,11 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../grid/grid';
 import mfgPlanFindForm from '../mfgPlanFindForm/mfgPlanFindForm';
-import findFormSaveQuery from '../findFormSaveQuery/findFormSaveQuery';
+import '../findFormSaveQuery/findFormSaveQuery';
 import operationFindFormComponent from './operationFindForm.component';
 
 let operationFindFormModule = angular.module('operationfindform', [
-    'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar', 'mfgplanfindform', 'findformsavequery'
+    'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar', mfgPlanFindForm.name, 'findformsavequery'
 ])
     .directive('tipoperationfindform', operationFindFormComponent);
 
