@@ -32,7 +32,7 @@ let advProductQuality = angular.module('app.advproductquality', [
     apqIdentification.name,
     apqClosure.name,
     apqProcessing.name,
-    'apqsubscription',
+    apqSubscription.name,
     ReassigneeFindForm.name,
     apqApprovals.name,
     apqTaskPlan.name,

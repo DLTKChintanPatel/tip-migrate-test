@@ -9,10 +9,10 @@ import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../../../grid/grid';
 import tmSkillLevelTrainingComponent from './tmSkillLevelTraining.component';
 import tmSkillLevelTrainingService from './tmSkillLevelTraining.svc';
-import skillLevelFindForm   from '../../../../common/skillLevelFindForm/skillLevelFindForm';
-import trainingTypeFindForm   from '../../../../common/trainingTypeFindForm/trainingTypeFindForm';
-import skillClassificationFindForm   from '../../../../common/skillClassificationFindForm/skillClassificationFindForm';
-import courseTemplateFindForm   from '../../../../common/courseTemplateFindForm/courseTemplateFindForm';
+import '../../../../common/skillLevelFindForm/skillLevelFindForm';
+import '../../../../common/trainingTypeFindForm/trainingTypeFindForm';
+import '../../../../common/skillClassificationFindForm/skillClassificationFindForm';
+import '../../../../common/courseTemplateFindForm/courseTemplateFindForm';
 
 
 let tmSkillLevelTraining = angular.module('tmSkillLevelTraining', [

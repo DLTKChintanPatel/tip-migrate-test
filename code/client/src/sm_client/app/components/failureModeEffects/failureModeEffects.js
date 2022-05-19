@@ -31,7 +31,7 @@ let failureModeEffects = angular.module('app.failuremodeeffects', [
     fmeIdentification.name,
     fmeClosure.name,
     fmeProcessing.name,
-    'fmesubscription',
+    fmeSubscription.name,
     ReassigneeFindForm.name,
     fmeApprovals.name,
     fmeTaskPlan.name,
