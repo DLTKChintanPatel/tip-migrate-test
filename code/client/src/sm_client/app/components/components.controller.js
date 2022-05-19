@@ -1,4 +1,4 @@
-// LINT_TAG C8743B02C4C7CBCCEEDAA3899F1B9F671BCA33C31110201716EAEAAB45793736
+// LINT_TAG FFD444AF8712F122FC6CE3103E1E10A113BDC5D5403E7DD362CACEB38655BD10
 /**
  * Base controller class
  */
@@ -1532,24 +1532,23 @@ class ComponentController {
         }
     }
 
-    isValidUserForSupplierSite(supplier, siteCode, siteCodeEnabled, whoResp, businessUnit, moduleName, loginId) {
+    async isValidUserForSupplierSite(supplier, siteCode, siteCodeEnabled, whoResp, businessUnit, moduleName, loginId) {
         if (!this.isSameLoginIdOrValidApprGrpMember(loginId, whoResp, moduleName)) {
             let params = {
                 "loginId":      whoResp,
                 "businessUnit": businessUnit
             };
-            this.dataService.checkWhoRespInternal(params).then(result => {
-                let data = result.data;
-                if (data) {
-                    let isValid = this.userData.suppliers.indexOf(supplier) > -1;
-                    if (isValid && siteCodeEnabled == 'T') {
-                        isValid = this.userData.supplierSiteCodeMap[supplier].indexOf(siteCode) > -1;
-                    }
-                    return isValid;
-                } else {
-                    return false;
+            const result = await this.dataService.checkWhoRespInternal(params);
+            let data = result.data;
+            if (data) {
+                let isValid = this.userData.suppliers.indexOf(supplier) > -1;
+                if (isValid && siteCodeEnabled == 'T') {
+                    isValid = this.userData.supplierSiteCodeMap[supplier].indexOf(siteCode) > -1;
                 }
-            });
+                return isValid;
+            } else {
+                return false;
+            }
         } else {
             return true;
         }
@@ -3186,6 +3185,48 @@ class ComponentController {
         } else {
             this.$state.go('app.dashboard', { "data": this.vari[0].NOT_AUTHORIZED_ANY_PAGE });
         }
+    }
+
+    validateOperationStepsList(opStepsList) {
+        opStepsList.sort((a, b)=> {
+            if (a.stepOrder < b.stepOrder) {
+                return -1;
+            } else if (a.stepOrder > b.stepOrder) {
+                return 1;
+            } else {
+                return a.stepOrderSub - b.stepOrderSub;
+            }
+        });
+        let warningMessages = [];
+        for (let opStepIndex = 0; opStepIndex < opStepsList.length; opStepIndex++) {
+            if (opStepsList[opStepIndex].stepOrderSub === 1 && opStepsList[opStepIndex].launchExternalType === 'P') {
+                let currentStepOrder = opStepsList[opStepIndex].stepOrder;
+                opStepIndex++;
+                while (opStepIndex < opStepsList.length && currentStepOrder === opStepsList[opStepIndex].stepOrder) {
+                    if (opStepsList[opStepIndex].stepOrderSub > 1 && opStepsList[opStepIndex].fromHost === 'T') {
+                        let warningMessage = this.vari[0].VALIDATE_OPERATION_STEP_RELATION_FOR_PARENT_OPERATION;
+                        warningMessage = warningMessage.replace(/%1%/g, currentStepOrder)
+                            .replace(/%2%/g, opStepsList[opStepIndex].stepOrderSub);
+                        warningMessages.push(warningMessage);
+                    }
+                    opStepIndex++;
+                }
+                opStepIndex--;
+            }
+        }
+        if (warningMessages.length) {
+            this.showWarningForOpStepList(warningMessages);
+            return false;
+        }
+        return true;
+    }
+
+    showWarningForOpStepList(warningMessages) {
+        let warningMessage = warningMessages[0];
+        for (let warningMessageIndex = 1; warningMessageIndex < warningMessages.length; warningMessageIndex++) {
+            warningMessage = warningMessage.concat("\n" + warningMessages[warningMessageIndex]);
+        }
+        this.messageDialogBoxService.show(this.getVariMessage(warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 }
 

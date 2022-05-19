@@ -1,4 +1,4 @@
-// LINT_TAG 85794C45228F3DAD17441D3DA8C44822877810940DEF3E359C5BDC31F659755
+// LINT_TAG 7E839EF6EFE73FEB08B3D5115006848F45C493483FCC67D9103CA51DB1D900F1
 'use strict';
 
 class Enums {
@@ -621,6 +621,8 @@ class Enums {
         // NC Pivot Grid
         this.NC_LIST_PIVOT_CONTAINER = 'ncListPivotContainer';
         this.NC_LIST_PIVOT_GENERIC_NAME = 'ncListPivotGenericName';
+        this.NC_SERIAL_LIST_GRID_CONTAINER = 'ncSerialListGridContainer';
+        this.NC_SERIAL_LIST_GRID_GENERIC_NAME = "ncSerialList";
 
         //Item Master
         this.ITEM_MASTER_LIST_GRID_CONTAINER = "itemMasterListGridContainer";

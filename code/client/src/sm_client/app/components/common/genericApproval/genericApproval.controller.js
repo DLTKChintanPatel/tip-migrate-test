@@ -1,4 +1,4 @@
-// LINT_TAG 3D3F15589765186907B0D07FA4A640D0198D16B21D689EACBF4BFCCB29E8D653
+// LINT_TAG 7546D818468CC03F9D3632835D7F80E34BF766D0F2C62251FA6472A8E1A2C8CB
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../components/grid/grid.controller';
@@ -280,6 +280,9 @@ class GaApprovalsController extends ComponentController {
     }
 
     readyForApproval() {
+        if (this.shouldValidateOperationSteps && !this.validateOperationStepsList(this.parentVm.domain.workInstructions.opListGridData)) {
+            return;
+        }
         let d = $.Deferred();
         if (!this.planApprovalType) {
             let warningMessage = this.vari[0].PLEASE_ENTER_PLAN_APPROVAL_TYPE_BEFORE_CONTINUING;
@@ -312,13 +315,14 @@ class GaApprovalsController extends ComponentController {
         this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 let params = {
-                    "planItem":              this.planItem,
-                    "itemValue":             this.itemValue,
-                    "specInstSn":            this.specInstSn,
-                    "planNumber":            this.planNumber,
-                    "businessUnit":          this.businessUnit,
-                    "planRevision":          this.planRevision,
-                    "gPlanningApprovalType": this.planningApprovalType
+                    "planItem":                  this.planItem,
+                    "itemValue":                 this.itemValue,
+                    "specInstSn":                this.specInstSn,
+                    "planNumber":                this.planNumber,
+                    "businessUnit":              this.businessUnit,
+                    "planRevision":              this.planRevision,
+                    "gPlanningApprovalType":     this.planningApprovalType,
+                    "revisionForCancelApproval": this.stateName.includes("workinstruction") ? this.revision : null,
                 };
                 this.gaApprovalsService.cancelApproval(params).then(data => {
                     if (data.message) {

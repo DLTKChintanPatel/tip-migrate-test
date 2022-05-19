@@ -1,4 +1,4 @@
-// LINT_TAG 26C393EA238B99480F0EBAF4D7A7B1A274E3F647DA11E26C6FCB942E92058880
+// LINT_TAG C44C4DB477EAF95542F368EC43DBC8EA81B465D37736AA653287CBA945DCDA2F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -27,6 +27,7 @@ class ImportExportBuSettingsController extends ComponentController {
         super.activate();
 
         this.isScreenReadOnly = this.userData.menuAccessMap.ACfrmImportExportBuSettings332.accessType == 'E' ? false : "T";
+        this.moduleTypeValidationMapList = [];
         this.loadData();
 
         let self = this;
@@ -244,70 +245,89 @@ class ImportExportBuSettingsController extends ComponentController {
         this.prepareSrCategorySelector(data);
     }
 
+    addToModuleTypeValidationMapList(moduleCheckboxName, typeSelectionListName, errorMsgEntry) {
+        this.moduleTypeValidationMapList.push({
+            "moduleCheckboxName":    moduleCheckboxName,
+            "typeSelectionListName": typeSelectionListName,
+            "errorMsgEntry":         errorMsgEntry
+        });
+    }
+
     prepareAmTypeSelector(data) {
         this.uiDataSource.amTypeCheckBox = "F";
         this.uiDataSource.selectedAmTypes = [];
         this.uiDataSource.amTypeList = lodash.get(data, "amTypeList", []);
+        this.addToModuleTypeValidationMapList("amTypeCheckBox", "selectedAmTypes", "AM Types");
     }
 
     prepareApqTypeSelector(data) {
         this.uiDataSource.apqTypeCheckBox = "F";
         this.uiDataSource.selectedApqTypes = [];
         this.uiDataSource.apqTypeList = lodash.get(data, "apqTypeList", []);
+        this.addToModuleTypeValidationMapList("apqTypeCheckBox", "selectedApqTypes", "APQ Types");
     }
 
     prepareCaTypeSelector(data) {
         this.uiDataSource.caTypeCheckBox = "F";
         this.uiDataSource.selectedCaTypes = [];
         this.uiDataSource.caTypeList = lodash.get(data, "caTypeList", []);
+        this.addToModuleTypeValidationMapList("caTypeCheckBox", "selectedCaTypes", "CA Types");
     }
 
     prepareChTypeSelector(data) {
         this.uiDataSource.chTypeCheckBox = "F";
         this.uiDataSource.selectedChTypes = [];
         this.uiDataSource.chTypeList = lodash.get(data, "chTypeList", []);
+        this.addToModuleTypeValidationMapList("chTypeCheckBox", "selectedChTypes", "CH Types");
     }
 
     prepareDmTypeSelector(data) {
         this.uiDataSource.dmTypeCheckBox = "F";
         this.uiDataSource.selectedDmTypes = [];
         this.uiDataSource.dmTypeList = lodash.get(data, "dmTypeList", []);
+        this.addToModuleTypeValidationMapList("dmTypeCheckBox", "selectedDmTypes", "DM Types");
     }
 
     prepareGtTypeSelector(data) {
         this.uiDataSource.gtTypeCheckBox = "F";
         this.uiDataSource.selectedGtTypes = [];
         this.uiDataSource.gtTypeList = lodash.get(data, "gtTypeList", []);
+        this.addToModuleTypeValidationMapList("gtTypeCheckBox", "selectedGtTypes", "GT Types");
     }
 
     prepareIpTypeSelector(data) {
         this.uiDataSource.ipTypeCheckBox = "F";
         this.uiDataSource.selectedIpTypes = [];
         this.uiDataSource.ipTypeList = lodash.get(data, "ipTypeList", []);
+        this.addToModuleTypeValidationMapList("ipTypeCheckBox", "selectedIpTypes", "IP Types");
     }
 
     prepareNcTypeSelector(data) {
         this.uiDataSource.ncTypeCheckBox = "F";
         this.uiDataSource.selectedNcTypes = [];
         this.uiDataSource.ncTypeList = lodash.get(data, "ncTypeList", []);
+        this.addToModuleTypeValidationMapList("ncTypeCheckBox", "selectedNcTypes", "NC Types");
     }
 
     prepareFmeTypeSelector(data) {
         this.uiDataSource.fmeTypeCheckBox = "F";
         this.uiDataSource.selectedFmeTypes = [];
         this.uiDataSource.fmeTypeList = lodash.get(data, "fmeTypeList", []);
+        this.addToModuleTypeValidationMapList("fmeTypeCheckBox", "selectedFmeTypes", "FME Types");
     }
 
     prepareRskTypeSelector(data) {
         this.uiDataSource.rskTypeCheckBox = "F";
         this.uiDataSource.selectedRskTypes = [];
         this.uiDataSource.rskTypeList = lodash.get(data, "rskTypeList", []);
+        this.addToModuleTypeValidationMapList("rskTypeCheckBox", "selectedRskTypes", "RSK Types");
     }
 
     prepareSrCategorySelector(data) {
         this.uiDataSource.srCategoryCheckBox = "F";
         this.uiDataSource.selectedSrCategories = [];
         this.uiDataSource.srCategoryList = lodash.get(data, "srCategoryList", []);
+        this.addToModuleTypeValidationMapList("srCategoryCheckBox", "selectedSrCategories", "SR Categories");
     }
 
     onIncludeUiConfigValueChanged() {
@@ -402,8 +422,50 @@ class ImportExportBuSettingsController extends ComponentController {
         }
     }
 
+    isExportingAllowed() {
+        let allowed = false;
+        let returnFalse = false;
+        let modulesWithNoSelection = "";
+
+        if (this.currentBuSettings.exportAcParameters == "T" || this.currentBuSettings.exportIpParameters == "T" ||
+        this.currentBuSettings.exportRiParameters == "T" || this.currentBuSettings.exportSnParameters == "T" ||
+        this.currentBuSettings.exportSpcParameters == "T" || this.currentBuSettings.exportTcmParameters == "T" ||
+        this.currentBuSettings.exportTmParameters == "T" || this.currentBuSettings.exportIpParameters == "T") {
+            allowed = true;
+        }
+
+        this.moduleTypeValidationMapList.forEach(item => {
+            if (this.uiDataSource[item.moduleCheckboxName] == "T") {
+                if (this.uiDataSource[item.typeSelectionListName].length > 0) {
+                    allowed = true;
+                } else {
+                    returnFalse = true;
+                    modulesWithNoSelection = modulesWithNoSelection.concat(item.errorMsgEntry + ", ");
+                }
+            }
+        });
+
+        if (returnFalse) allowed = false;
+
+        if (!allowed) {
+            let warnMsg = "";
+            if (modulesWithNoSelection.length > 0) {
+                warnMsg = this.getVariMessage("EXPORT_SETTINGS_NO_RECORDS_SELECTED");
+                warnMsg = warnMsg.replace("%1%", modulesWithNoSelection.slice(0, modulesWithNoSelection.length - 2));
+            } else {
+                warnMsg = this.getVariMessage("EXPORT_SETTINGS_NO_PARAMETERS_OR_TYPES_SELECTED");
+            }
+            this.messageDialogBoxService.show(warnMsg, this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
+        return allowed;
+    }
+
     // WIP, exporting BU settings
     exportBuSettings() {
+        if (!this.isExportingAllowed()) {
+            return;
+        }
+
         $log.info("Export BU Settings");
         let params = {
             ...this.currentBuSettings,

@@ -1,4 +1,4 @@
-// LINT_TAG 5934FC11D8C71EDE345AF589662C4227F79052E3925FA72504177C75B0EB50EA
+// LINT_TAG EBC36DCFD2E10F36DDA13D849AE8DE4738F03FF3390160E95E9E425F3FE288C2
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -30,6 +30,8 @@ class gtAssetHistoryController extends CodeMaintenanceController {
         this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
         this.workCenterMRUValues = this.dataService.getMRUList("workCenterMRU");
         this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
+        /* Initial reportType for download form selector (*.xls or *.pdf) */
+        this.domain.reportType = { 'value': 'PDF', 'text': '{{vm.vari[0].PDF_FILE}}' };
         this.activate();
     }
 
@@ -141,7 +143,9 @@ class gtAssetHistoryController extends CodeMaintenanceController {
                 if (this.record.supplier) {
                     this.dataService.addMRUEntry('supplierMRU', this.record.supplier);
                 }
-                this.downloadReport();
+
+                this.domain.downloadReportScope = this;
+                angular.element('#downloadCommentsModel').modal('show');
             } else {
                 if (days < 0) {
                     this.scope.$emit("SET_WARNING_MESS", "Enter valid date range");
@@ -155,9 +159,9 @@ class gtAssetHistoryController extends CodeMaintenanceController {
     }
 
     downloadReport () {
-        let params = this.prepParamsForReport();
         angular.element('#downloadCommentsModel').modal('hide');
-        downloadFileFromServer('PUT', 'gt/gtAssetHistory', params);
+        downloadFileFromServer('PUT', 'gt/gtAssetHistory', this.prepParamsForReport());
+        this.domain.downloadReportScope = undefined;
     }
 
     validateDates(a, b) {
@@ -197,6 +201,7 @@ class gtAssetHistoryController extends CodeMaintenanceController {
             "businessUnit":    this.userData.businessUnit,
             "description":     this.record.description,
             "showSqlQuery":    this.record.showSqlQuery,
+            "isReportTypePDF": this.domain.reportType.value == "PDF"
         };
 
         return params;

@@ -1105,6 +1105,40 @@
         </div>
     </div>
 </div>
+<!-- NC Serial List  -->
+<div class="modal" id="NcSerialList" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 80px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].PRIOR_USAGE_OF_PART_NUMBER_SERIAL_NUMBER_CONFIGURATION}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <tipgrid
+                                    gridcontainer="vm.ncSerialListGridContainer"
+                                    gridconfig="vm.ncSerialListGridConfig"
+                                    results="vm.ncSerialListGridData"
+                                    stategenericname="vm.ncSerialListGenericName"
+                                    selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.ncSerialListGridContainer]"
+                                    lang="vm.vari[0]"
+                                    securitygroups= "vm.securityGroups"
+                                    pagescope="vm">
+                                </tipgrid>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal"
+                        ng-click="vm.traceBySerial( vm.disableValidateSerial )">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
 
 <tipinfodrilldownform lang='vm.vari[0]' pagescope='vm' ng-if="vm.domain.findFormLoaded.infoDrillDown"></tipinfodrilldownform>
 
