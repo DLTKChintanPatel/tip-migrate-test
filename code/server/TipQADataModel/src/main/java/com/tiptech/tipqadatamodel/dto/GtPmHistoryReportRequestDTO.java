@@ -1,4 +1,4 @@
-// LINT_TAG 5881F93FADF2480459ECA452C6B4DDA7D99FCA065E7AA56C2B0F68AAFEEEC281
+// LINT_TAG 4219427BE1CB5EFF2E520E1CDFCE8DC882B0242EF02E21B71BA46DE8EA85E848
 package com.tiptech.tipqadatamodel.dto;
 
 import java.util.Date;
@@ -19,6 +19,7 @@ public class GtPmHistoryReportRequestDTO extends BaseRequestDTO{
     private String groupBy;
     private List<String> pmTypes;
     private boolean showSqlQuery;
+    private boolean isReportTypePDF;
 
     public Date getMaintenanceDateFrom() {
         return maintenanceDateFrom;
@@ -131,4 +132,6 @@ public class GtPmHistoryReportRequestDTO extends BaseRequestDTO{
     public void setShowSqlQuery(boolean showSqlQuery) {
         this.showSqlQuery = showSqlQuery;
     }
+    public boolean isIsReportTypePDF() { return isReportTypePDF; }
+    public void setReportTypePDF(boolean reportTypePDF) { isReportTypePDF = reportTypePDF; }
 }

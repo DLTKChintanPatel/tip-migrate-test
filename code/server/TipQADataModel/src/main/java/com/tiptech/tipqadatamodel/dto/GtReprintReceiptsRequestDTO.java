@@ -1,4 +1,4 @@
-// LINT_TAG 21AB57CE72C755948B04649A13970EAE2E5C528918F2DCD8CB2DBD0B5F93234
+// LINT_TAG 921F4FDD136E4C04D3FFC92454BE70D666921D227B44E20484E908CD2086B643
 package com.tiptech.tipqadatamodel.dto;
 
 public class GtReprintReceiptsRequestDTO extends BaseRequestDTO {
@@ -8,6 +8,7 @@ public class GtReprintReceiptsRequestDTO extends BaseRequestDTO {
     private String transaction;
     private String reportOption;
     private boolean showSqlQuery;
+    private boolean isReportTypePDF;
 
     public String getGtype() {
         return gtype;
@@ -49,11 +50,9 @@ public class GtReprintReceiptsRequestDTO extends BaseRequestDTO {
         this.reportOption = reportOption;
     }
 
-    public boolean getShowSqlQuery() {
-        return showSqlQuery;
-    }
+    public boolean getShowSqlQuery() { return showSqlQuery; }
 
-    public void setShowSqlQuery(boolean showSqlQuery) {
-        this.showSqlQuery = showSqlQuery;
-    }
+    public void setShowSqlQuery(boolean showSqlQuery) { this.showSqlQuery = showSqlQuery; }
+    public boolean isIsReportTypePDF() { return isReportTypePDF; }
+    public void setIsReportTypePDF(boolean isReportTypePDF) { this.isReportTypePDF = isReportTypePDF; }
 }

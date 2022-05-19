@@ -1,4 +1,4 @@
-// LINT_TAG A7622D088E38DE59402C75FC7E9A3DE27333150CF53E2AD5C9C13E47DA2D50C
+// LINT_TAG 96D6D6FC1D9C1F0C6263FE4C92013EB426156F4A056787A08F1A85D134A44C85
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -45,6 +45,7 @@ public class GtPmScheduleDTO extends BaseRequestDTO {
     private String reportSelection;
     private String reportOption;
     private String orderBy;
+    private boolean isReportTypePDF;
 
     public GtPmScheduleDTO(Date dateCreatedFrom, Date dateCreatedTo, String toolNum, String toolNumDesc, String category, String location, String gtStatusCode, String commRefNum, String workCenter, String locationCode, String gtype, String stockRoom, Boolean useToolFilter, Boolean filterArticle, Boolean filterWeekly, Boolean filterMonthly, Boolean filterSemiAnnual, Boolean filterAnnual, Boolean filterUses, Boolean filterInterval, String reportSelection, String reportOption, String orderBy) {
         this.dateCreatedFrom = dateCreatedFrom;
@@ -266,4 +267,6 @@ public class GtPmScheduleDTO extends BaseRequestDTO {
     public void setOrderBy(String orderBy) {
         this.orderBy = orderBy;
     }
+    public boolean isIsReportTypePDF() { return isReportTypePDF; }
+    public void setIsReportTypePDF(boolean isReportTypePDF) { this.isReportTypePDF = isReportTypePDF;}
 }

@@ -1,4 +1,4 @@
-// LINT_TAG E5A89221FBD52F6510297F189C82948EB841B81AE509D2C54973784F4815E6CE
+// LINT_TAG 19A9CF18379F0E43A4B18D4758BAF108273ACDCFE4471BFD254E992CF97C836A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,7 +29,7 @@ public class GtCalibrationHistoryRequestDTO extends BaseRequestDTO{
     private String stockRoom;
     private String groupBy;
     private String showSql;
-
+    private boolean isReportTypePDF;
     public Date getDateCreatedFrom() {
         return dateCreatedFrom;
     }
@@ -125,4 +125,6 @@ public class GtCalibrationHistoryRequestDTO extends BaseRequestDTO{
     public void setShowSql(String showSql) {
         this.showSql = showSql;
     }
+    public boolean isIsReportTypePDF() { return isReportTypePDF; }
+    public void setIsReportTypePDF(boolean isReportTypePDF) { this.isReportTypePDF = isReportTypePDF; }
 }

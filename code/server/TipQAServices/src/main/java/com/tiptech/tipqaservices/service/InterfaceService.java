@@ -1438,16 +1438,12 @@ public class InterfaceService {
                         add("qtyScrap");
                         add("qtyMrb");
                         add("location");
-                        add("transId");
                         add("inspId");
-                        add("inspBy");
                         add("ncsn");
                         add("hostOrganization");
-                        add("errorMsg");
                         add("hostPoKey");
                         add("lineNumber");
                         add("useInvtAbbrv");
-                        add("personnelId");
                         add("locationMrb");
                         add("locationReject");
                         add("reasonCdReject");
@@ -1493,7 +1489,6 @@ public class InterfaceService {
                     {
                         add("gHostTransPk");
                         add("GHostTransDispPk");
-                        add("transId");
                         add("dateCode");
                         add("disposition");
                         add("hostInspId");
