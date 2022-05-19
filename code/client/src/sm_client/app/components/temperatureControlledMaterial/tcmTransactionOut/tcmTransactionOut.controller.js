@@ -592,9 +592,7 @@ class TcmTransactionOutController extends ComponentController {
     submitTransactions() {
         this.validateLocationCode().then(cont => {
             if (cont) {
-                if (this.currentRecord.inventoryStatus && (
-                    this.currentRecord.transactionType != 'WorkOrder' 
-                )) {
+                if (this.currentRecord.inventoryStatus) {
                     let params = {
                         "containerTransacCB":        this.openContainerTransaction ? 'T' : 'F',
                         "inventoryList":             this.transactionGridData,
@@ -663,8 +661,7 @@ class TcmTransactionOutController extends ComponentController {
 
     canSubmit() {
         return this.transactionGridData && this.screenReadOnly == false  && this.transactionGridData.length &&
-            this.currentRecord.inventoryStatus &&
-            (this.currentRecord.transactionType != 'WorkOrder');
+            this.currentRecord.inventoryStatus;
     }
 
     openInventoryItemNumberFindForm() {

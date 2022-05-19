@@ -427,10 +427,7 @@ class TcmTransactionInController extends ComponentController {
     }
 
     submitTransactions(validateAssetNumber = true) {
-        if (this.currentRecord.inventoryStatus && (
-            this.currentRecord.transactionType != 'WorkOrder' 
-            //||  this.currentRecord.allocationStatus
-        )) {
+        if (this.currentRecord.inventoryStatus) {
             this.warningOverdueFreezerOrCoolerCalibrations().then(res => {
                 if (res === true) {
                     this.validateStockRoomLocation().then(res => {
@@ -554,9 +551,7 @@ class TcmTransactionInController extends ComponentController {
 
     canSubmit() {
         return this.screenReadOnly == false && this.transactionGridData && this.transactionGridData.length &&
-            this.currentRecord.inventoryStatus &&
-            (this.currentRecord.transactionType != 'WorkOrder' //|| this.currentRecord.allocationStatus
-            );
+            this.currentRecord.inventoryStatus ;
     }
 
     openInventoryItemNumberFindForm() {
