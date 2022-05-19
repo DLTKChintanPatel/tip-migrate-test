@@ -1,4 +1,4 @@
-// LINT_TAG 114F4F36A7177F99DD5A066C428DC0DC212D04DA03DD52D7079D6C4CB0D3B62
+// LINT_TAG 1C42A5C679EFE00083B4640BC2EABEE20DB2E77B61138A0F65A13ECE7F645F01
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4512,7 +4512,7 @@ class NcIdentificationController extends NonconformanceController {
                         }
                         // this.isSaveDisable = true
                     } else {
-                        this.poValidationSuccess();
+                        this.poValidationSuccess(data);
                     }
                 });
         }
@@ -4533,7 +4533,7 @@ class NcIdentificationController extends NonconformanceController {
         this.lookUpUIElementById.siteCode.isReadOnly = this.lookUpUIElementById.ncSupplier.isReadOnly == true ? true : false;
     }
 
-    poValidationSuccess() {
+    poValidationSuccess(data) {
         // this.isSaveDisable = false;
         this.ncRecord.ncPn = data.partNumber;
         this.ncRecord.ncPnDesc = data.partDesc;
@@ -4550,8 +4550,6 @@ class NcIdentificationController extends NonconformanceController {
         this.ncRecord.ncSupplier = data.supplier;
         this.ncRecord.siteCode = data.siteCode;
         this.updateSiteCode();
-        this.lookUpUIElementById.ncSupplier.isReadOnly = this.lookUpUIElementById.ncSupplier.isVisible == true ? true : this.lookUpUIElementById.ncSupplier.isReadOnly;
-        this.lookUpUIElementById.siteCode.isReadOnly = this.lookUpUIElementById.siteCode.isVisible == true ? true : this.lookUpUIElementById.siteCode.isReadOnly;
         this.isPoValid = true;
     }
 
@@ -5362,9 +5360,9 @@ class NcIdentificationController extends NonconformanceController {
         this.ncRecord.ncPnDesc = rec.partDesc;
         this.ncRecord.planner = rec.partPlanner;
         /**
-         * Only if there is no workorder or receiver number or PO
+         * Only if there is no workorder or receiver number
          */
-        if (!this.ncRecord.workOrder && !this.ncRecord.ncRecNum  && !this.ncRecord.ncPo) {
+        if (!this.ncRecord.workOrder && !this.ncRecord.ncRecNum) {
             this.ncRecord.ncPnRev = rec.partRevision;
         }
         this.ncRecord.ncCommodity = rec.commRefNum;
