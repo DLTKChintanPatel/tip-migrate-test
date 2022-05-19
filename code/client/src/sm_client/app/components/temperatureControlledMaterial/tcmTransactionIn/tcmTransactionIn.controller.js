@@ -56,7 +56,7 @@ class TcmTransactionInController extends ComponentController {
         this.gridListConfig = this.getListGridConfig();
         this.screenReadOnly = this.getUserAccessTypeValue('TCMfrmTransactionIn998') == 'V';
         this.getInventoryStatusByStatusType();
-        this.getAllocationStatusList();
+        //this.getAllocationStatusList();
         this.resetScreen();
         this.initAttachmentBars();
         this.loadGtLocationList();
@@ -108,7 +108,7 @@ class TcmTransactionInController extends ComponentController {
         return this.userData.menuAccessMap[key] ? this.userData.menuAccessMap[key].accessType : "N";
     }
 
-    getAllocationStatusList() {
+    /*getAllocationStatusList() {
         let params = {
             "businessUnit": this.userData.businessUnit,
             "rStatus":      "A"
@@ -122,7 +122,7 @@ class TcmTransactionInController extends ComponentController {
                 }).sort() : [];
             }
         });
-    }
+    }*/
 
     getInventoryStatusByStatusType() {
         let params = {
@@ -163,7 +163,7 @@ class TcmTransactionInController extends ComponentController {
             "inventoryStatus":     '',
             "toolNum":             '',
             "workOrder":           '',
-            "allocationStatus":    '',
+            //"allocationStatus":    '',
             "storageType":         '',
             "partNumber":          ''
         };
@@ -428,8 +428,8 @@ class TcmTransactionInController extends ComponentController {
 
     submitTransactions(validateAssetNumber = true) {
         if (this.currentRecord.inventoryStatus && (
-            this.currentRecord.transactionType != 'WorkOrder' ||
-                this.currentRecord.allocationStatus
+            this.currentRecord.transactionType != 'WorkOrder' 
+            //||  this.currentRecord.allocationStatus
         )) {
             this.warningOverdueFreezerOrCoolerCalibrations().then(res => {
                 if (res === true) {
@@ -555,7 +555,8 @@ class TcmTransactionInController extends ComponentController {
     canSubmit() {
         return this.screenReadOnly == false && this.transactionGridData && this.transactionGridData.length &&
             this.currentRecord.inventoryStatus &&
-            (this.currentRecord.transactionType != 'WorkOrder' || this.currentRecord.allocationStatus);
+            (this.currentRecord.transactionType != 'WorkOrder' //|| this.currentRecord.allocationStatus
+            );
     }
 
     openInventoryItemNumberFindForm() {
@@ -750,9 +751,9 @@ class TcmTransactionInController extends ComponentController {
         this.currentRecord.workOrder = '';
     }
 
-    allocationStatusChanged() {
+    /**allocationStatusChanged() {
 
-    }
+    }*/
 
     ///
     prevRecord() {
