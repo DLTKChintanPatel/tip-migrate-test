@@ -8,10 +8,8 @@ import { dataServiceProvider,
 } from '../../../../common/ajs-upgraded-providers';
 import {UIRouter} from '@uirouter/angular';
 import { CountryCodeQueryService } from './countryCodeQuery.svc';
-// import {CountryCodeService} from '../countryCode.svc';
 import {CountryCodeDomain} from '../countryCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import template from './countryCodeQuery.html'
 import {MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import {dateToFrmtDateDetailed} from '../../../../../../sm_client/app/utils/dateUtils'; 
 import BaseComponentController from '../../../baseComponent.controller';

@@ -10,7 +10,7 @@ export class CountryCodeCommonController extends BaseComponentController {
     domain: CountryCodeDomain;
 
     constructor(name, dataService: DataService, uiRouter : UIRouter, countryCodeDomain: CountryCodeDomain, rootScope: any) {
-        super("name", dataService, uiRouter, countryCodeDomain, rootScope);
+        super(name, dataService, uiRouter, countryCodeDomain, rootScope);
 
         this.domain = countryCodeDomain;
     }

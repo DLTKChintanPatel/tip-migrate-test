@@ -11,20 +11,22 @@ import {UIRouter} from '@uirouter/angular';
 import {CountryCodeService} from './countryCode.svc';
 import {CountryCodeDomain} from './countryCode.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import {MESSAGE_DIALOG_BOX} from '../../../components/common/enums-angular';
-import {dateToFrmtDateDetailed} from '../../../../../sm_client/app/utils/dateUtils'; 
-import BaseComponentController from '../../baseComponent.controller';
 import { CountryCodeCommonController } from './countryCodeCommon.controller';
+import {EventQueueService} from '../../../appEvent/event.queue.service';
+import {AppEvent} from '../../../appEvent/app.event.class';
+import {AppEventType} from '../../../appEvent/event.type';
+
 
 @Component({
 	selector: 'countrycode',
-	templateUrl: './countryCode.html',
+    templateUrl: './countryCode.html',
     providers:  [ 
         dataServiceProvider,
         messageDialogBoxServiceProvider,
         CountryCodeService,
-        CountryCodeDomain,
         rootScopeProvider
+        // CountryCodeDomain,
+        EventQueueService,
     ]
   })
 
@@ -36,10 +38,11 @@ export class CountryCode extends CountryCodeCommonController implements OnInit, 
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     readOnly: boolean;
+    eventQueue: EventQueueService;
 
     constructor(countryCodeService: CountryCodeService, dataService: DataService, 
         countryCodeDomain: CountryCodeDomain, messageDialogBoxService: MessageDialogBoxService, 
-        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
+        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any, eventQueue: EventQueueService) {
         super("countryCode", dataService, uiRouter, countryCodeDomain, rootScope);
 
         this.domain = countryCodeDomain;
@@ -48,6 +51,7 @@ export class CountryCode extends CountryCodeCommonController implements OnInit, 
         this.userData = this.dataService.getUser().getUserData();
         this.countryCodeService = countryCodeService;
         this.vari = this.dataService.returnLanguage();
+        this.eventQueue = eventQueue;
         console.log("CountryCode:", this);
         // if (!this.vari) {
         //    this.initLanguage($timeout);
@@ -120,6 +124,7 @@ export class CountryCode extends CountryCodeCommonController implements OnInit, 
     setRecord(record) {
         this.domain.currentSelectedRecord = record;
         // this.scope.$broadcast('COUNTRY_CODE_RECORD_CHANGED');
+        this.eventQueue.dispatch(new AppEvent(AppEventType.COUNTRY_CODE_RECORD_CHANGED, null));
     }
 
     openDeleteConfirmModal() {
@@ -193,15 +198,29 @@ export class CountryCode extends CountryCodeCommonController implements OnInit, 
         this.domain.saveDataDisable = false;
         this.uiRouter.stateService.go('app.codemaintenance.countrycode.countrycodeformview');
         // this.scope.$broadcast('CREATE_COUNTRY_CODE_RECORD');
+        this.eventQueue.dispatch(new AppEvent(AppEventType.CREATE_COUNTRY_CODE_RECORD, null));
     }
 
     cancelChanges() {
         this.clearDomainFlags();
         // this.scope.$broadcast('CANCEL_COUNTRY_CODE_CHANGES');
+        this.eventQueue.dispatch(new AppEvent(AppEventType.CANCEL_COUNTRY_CODE_CHANGES, null));
+    }
+
+    clearDomainFlags() {
+        this.domain.recordEdited = false;
+        this.domain.newRecord = false;
+        this.domain.saveDataDisable = true;
     }
 
     saveChanges() {
         // this.scope.$broadcast('SAVE_COUNTRY_CODE_CHANGES');
+        this.eventQueue.dispatch(new AppEvent(AppEventType.SAVE_COUNTRY_CODE_CHANGES, null));
+    }
+
+    recordIsEdited() {
+        this.domain.recordEdited = true;
+        this.domain.saveDataDisable = false;
     }
 
 }

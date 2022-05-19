@@ -14,6 +14,8 @@ import lodash from 'lodash';
 import {CountryCodeCommonController} from '../countryCodeCommon.controller';
 import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
 import $log from 'hlog';
+import {EventQueueService} from '../../../../appEvent/event.queue.service';
+import {AppEventType} from '../../../../appEvent/event.type';
 
 @Component({
 	selector: 'countrycodeformview',
@@ -34,9 +36,11 @@ export class CountryCodeFormView extends CountryCodeCommonController implements 
 	record: any;
     vari: any[];
     readOnly: boolean;
+    eventQueue: EventQueueService;
 
 	constructor(countryCodeFormViewService: CountryCodeFormViewService, dataService: DataService, 
-        countryCodeDomain: CountryCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
+        countryCodeDomain: CountryCodeDomain, messageDialogBoxService: MessageDialogBoxService, 
+        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any,  eventQueue: EventQueueService) {
         super("countryCodeFormView", dataService, uiRouter, countryCodeDomain, rootScope)
         // this.scope = $scope;
         // this.location = $location;
@@ -46,6 +50,7 @@ export class CountryCodeFormView extends CountryCodeCommonController implements 
         // this.timeout = $timeout;
         this.domain = countryCodeDomain;
         this.dataService = dataService;
+        this.eventQueue = eventQueue;
 
         this.newCountryCodeRecord = {
             "whoModified": this.userData.loginId
@@ -84,6 +89,23 @@ export class CountryCodeFormView extends CountryCodeCommonController implements 
 
     ngOnInit(): void {
         super.onInit();
+
+        this.eventQueue.on(AppEventType.COUNTRY_CODE_RECORD_CHANGED).subscribe(event => {
+            this.changeRecordTo(this.domain.currentSelectedRecord);
+        });
+
+        this.eventQueue.on(AppEventType.CREATE_COUNTRY_CODE_RECORD).subscribe(event => {
+            this.changeRecordTo(this.newCountryCodeRecord);
+        });
+
+        this.eventQueue.on(AppEventType.CANCEL_COUNTRY_CODE_CHANGES).subscribe(event => {
+            this.changeRecordTo(this.domain.currentSelectedRecord);
+        });        
+
+        this.eventQueue.on(AppEventType.SAVE_COUNTRY_CODE_CHANGES).subscribe(event => {
+            this.saveData();
+        });
+
     }
 
     ngOnDestroy(): void {

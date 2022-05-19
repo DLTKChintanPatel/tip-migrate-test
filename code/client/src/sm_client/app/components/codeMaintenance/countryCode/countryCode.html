@@ -6,15 +6,15 @@
         </div>
         <div class="col-md-4 col-sm-4">
             <div class="pull-right">
-                <!-- <button class="btn" title="Beginning" ng-disabled="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" ng-disabled="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" ng-disabled="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" ng-disabled="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button class="btn" title="New" ng-disabled="!domain.saveDataDisable || readOnly" ng-hide="domain.currentSelectedRecord.rstatus == 'I'" (click)="createNewCountryCode()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" ng-disabled="!domain.saveDataDisable || readOnly" ng-hide="domain.currentSelectedRecord.rstatus == 'I'" (click)="openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button class="btn" title="Save" ng-disabled="domain.saveDataDisable || readOnly" ng-hide="domain.currentSelectedRecord.rstatus == 'I'" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" ng-disabled="domain.saveDataDisable" ng-hide="domain.currentSelectedRecord.rstatus == 'I'" ng-mousedown="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
-                <button class="btn btn-primary" title="Reactivate" ng-hide="!domain.currentSelectedRecord.rstatus || domain.currentSelectedRecord.rstatus != 'I' || readOnly" (click)="reactivateSelectedRecord()"> {{ vari[0].REACTIVATE }} </i></button>                -->
+                <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button class="btn" title="New" [disabled]="!domain.saveDataDisable || readOnly" *ngIf="!(domain?.currentSelectedRecord?.rstatus == 'I')" (click)="createNewCountryCode()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button class="btn" title="Delete" [disabled]="!domain.saveDataDisable || readOnly" *ngIf="!(domain?.currentSelectedRecord?.rstatus &&  domain.currentSelectedRecord.rstatus == 'I')" (click)="openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button class="btn" title="Save" [disabled]="domain.saveDataDisable || readOnly" *ngIf="!(domain?.currentSelectedRecord?.rstatus &&  domain.currentSelectedRecord.rstatus == 'I')" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button class="btn" title="Cancel" [disabled]="domain.saveDataDisable" *ngIf="!(domain?.currentSelectedRecord?.rstatus == 'I')" (click)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
+                <button class="btn btn-primary" title="Reactivate" *ngIf="!(domain?.currentSelectedRecord?.rstatus != 'I' || readOnly)" (click)="reactivateSelectedRecord()"> {{ vari[0].REACTIVATE }}</button>               
             </div>
         </div>
     </div>
