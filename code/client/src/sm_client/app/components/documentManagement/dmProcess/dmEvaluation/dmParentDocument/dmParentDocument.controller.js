@@ -1,4 +1,4 @@
-// LINT_TAG 5B1951310339226EB6BE843737BC71978BE240E063B0C3289E008EC8ECC0A9B6
+// LINT_TAG A489159D1391B837A9F5CF40BE8C55FE4CC57A3B2C11B5545493E5CE5FBCB0A8
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -3551,7 +3551,7 @@ class DmParentDocumentController extends dmEvaluationController {
         this.domain.dmData.dmRecord.poNumber = row.poNumber ? row.poNumber : null;
         this.domain.dmData.dmRecord.docLinkSn = row.risn;
         this.domain.dmData.dmRecord.poLine = row.lineNumber ? row.lineNumber : null;
-        this.domain.dmData.dmRecord.releaseNum = row.releaseNum ? row.releaseNum : null;
+        this.domain.dmData.dmRecord.releaseNum = row.releaseNum ? row.releaseNum : 0;
         this.dataUpdated();
         this.loadUILayout(this.domain.dmData.dmType.dmTypeCode);
     }

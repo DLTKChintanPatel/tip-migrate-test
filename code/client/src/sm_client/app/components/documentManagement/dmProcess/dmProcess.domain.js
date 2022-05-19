@@ -1,4 +1,4 @@
-// LINT_TAG 464E698DAFFCB28CF886DE45782E2C96EB1C84288AD2297F971744A309751787
+// LINT_TAG 69FC5B69F66CB07923A6C54D34EC96F6EFDB27FF0733770FFABB89F270055EE4
 'use strict';
 import $log from 'hlog';
 
@@ -112,12 +112,12 @@ class DmProcessDomain {
                 this.dmData.dmRecord.risn = dmType.risn;
                 this.dmData.dmRecord.poNumber = dmType.poNumber ? dmType.poNumber : null;
                 this.dmData.dmRecord.poLine = dmType.poLine ? dmType.poLine : null;
-                this.dmData.dmRecord.releaseNum = dmType.releaseNum ? dmType.releaseNum : null;
+                this.dmData.dmRecord.releaseNum = dmType.releaseNum ? dmType.releaseNum : 0;
             } else if (dmType.type.autoLinkDoc === "P") {
                 this.dmData.dmRecord.poNumber = "PO";
                 this.dmData.dmRecord.poNumber = dmType.poNumber;
                 this.dmData.dmRecord.poLine = dmType.poLine;
-                this.dmData.dmRecord.releaseNum = dmType.releaseNum ? dmType.releaseNum : null;
+                this.dmData.dmRecord.releaseNum = dmType.releaseNum ? dmType.releaseNum : 0;
             }
         }
     }
