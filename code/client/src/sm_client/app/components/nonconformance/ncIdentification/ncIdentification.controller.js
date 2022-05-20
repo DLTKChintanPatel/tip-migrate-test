@@ -2483,7 +2483,6 @@ class NcIdentificationController extends NonconformanceController {
                 this.isValidUserForSupplierSite(this.ncRecord.ncSupplier, this.ncRecord.siteCode, this.userData.businessUnitObj.activateSupplierBySiteCode,
                     this.ncRecord.ncWhoResp, this.userData.businessUnit, this.enums.MODULE_NAME.NC, this.userData.loginId).then(isValid => {
                     if (!isValid) {
-                        this.setScreenViewOnly(canEditThisStatus);
                         this.setScreenViewOnly(this.canEditThisStatus);
                     }
                 });
