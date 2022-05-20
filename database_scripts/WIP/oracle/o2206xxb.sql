@@ -93,6 +93,71 @@ BEGIN
     END IF;
 	
 	-- End Updating for AM --
+	
+	
+	
+	-- Start Updating for CM --
+	
+	-- Insert into Q_FIELD --
+	
+	SELECT COUNT(1) INTO cnt FROM Q_FIELD WHERE GROUPING_KEY = 'CM_INFO_GROUP' AND DISPLAY_KEY = 'PROJECT_DESCRIPTION';
+    IF cnt < 1 THEN
+		BEGIN
+			SELECT MAX(ID) INTO maxIndex FROM Q_FIELD WHERE id < 100000;
+			INSERT INTO Q_FIELD (ID, DISPLAY_KEY , GROUPING_KEY , Q_OP_GROUP_NAME , DB_FIELD , FORCE_UPPER )
+			VALUES (maxIndex + 1, 'PROJECT_DESCRIPTION', 'CM_INFO_GROUP', 'text', 'G_PROJECT.PROJECT_DESC', 'F');
+		End;
+	END IF;
+	
+	
+	-- Insert into Q_TYPE_FIELDS --
+
+	SELECT ID INTO projectDescID FROM Q_FIELD WHERE GROUPING_KEY = 'CM_INFO_GROUP' AND DISPLAY_KEY = 'PROJECT_DESCRIPTION';
+    SELECT count(1) INTO cnt from Q_TYPE_FIELDS WHERE Q_TYPE = 'CM' AND Q_FIELD_ID = projectDescID;
+    if cnt < 1 THEN
+		BEGIN
+			SELECT qtf.Q_ORDER INTO projectOrder
+				FROM Q_TYPE_FIELDS qtf inner join Q_FIELD qf 
+				ON qtf.Q_FIELD_ID = qf.ID 
+				WHERE qf.DISPLAY_KEY = 'PROJECT' AND qf.GROUPING_KEY = 'CM_INFO_GROUP';
+			INSERT INTO Q_TYPE_FIELDS (Q_TYPE , Q_FIELD_ID , Q_ORDER)
+			VALUES ('CM', projectDescID, projectOrder + 1);
+		END;
+    END IF;
+	
+	-- End Updating for CM --
+	
+	
+	-- Start Updating for CH --
+	
+	-- Insert into Q_FIELD --
+	
+	SELECT COUNT(1) INTO cnt FROM Q_FIELD WHERE GROUPING_KEY = 'PROD_GROUP' AND DISPLAY_KEY = 'PROJECT_DESCRIPTION';
+    IF cnt < 1 THEN
+		BEGIN
+			SELECT MAX(ID) INTO maxIndex FROM Q_FIELD WHERE id < 100000;
+			INSERT INTO Q_FIELD (ID, DISPLAY_KEY , GROUPING_KEY , Q_OP_GROUP_NAME , DB_FIELD , FORCE_UPPER )
+			VALUES (maxIndex + 1, 'PROJECT_DESCRIPTION', 'PROD_GROUP', 'text', 'G_PROJECT.PROJECT_DESC', 'F');
+		End;
+	END IF;
+	
+	
+	-- Insert into Q_TYPE_FIELDS --
+
+	SELECT ID INTO projectDescID FROM Q_FIELD WHERE GROUPING_KEY = 'PROD_GROUP' AND DISPLAY_KEY = 'PROJECT_DESCRIPTION';
+    SELECT count(1) INTO cnt from Q_TYPE_FIELDS WHERE Q_TYPE = 'CH' AND Q_FIELD_ID = projectDescID;
+    if cnt < 1 THEN
+		BEGIN
+			SELECT qtf.Q_ORDER INTO projectOrder
+				FROM Q_TYPE_FIELDS qtf inner join Q_FIELD qf 
+				ON qtf.Q_FIELD_ID = qf.ID 
+				WHERE qf.DISPLAY_KEY = 'PROJECT' AND qf.GROUPING_KEY = 'PROD_GROUP';
+			INSERT INTO Q_TYPE_FIELDS (Q_TYPE , Q_FIELD_ID , Q_ORDER)
+			VALUES ('CH', projectDescID, projectOrder + 1);
+		END;
+    END IF;
+	
+	-- End Updating for CH --
 
 	
 	  -- ----------------------------------------------------------------------
