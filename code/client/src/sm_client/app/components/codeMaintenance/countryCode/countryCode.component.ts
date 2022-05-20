@@ -13,8 +13,6 @@ import {CountryCodeDomain} from './countryCode.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { CountryCodeCommonController } from './countryCodeCommon.controller';
 import {EventQueueService} from '../../../appEvent/event.queue.service';
-import {AppEvent} from '../../../appEvent/app.event.class';
-import {AppEventType} from '../../../appEvent/event.type';
 
 
 @Component({
@@ -38,12 +36,11 @@ export class CountryCode extends CountryCodeCommonController implements OnInit, 
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     readOnly: boolean;
-    eventQueue: EventQueueService;
 
     constructor(countryCodeService: CountryCodeService, dataService: DataService, 
         countryCodeDomain: CountryCodeDomain, messageDialogBoxService: MessageDialogBoxService, 
         uiRouter : UIRouter, @Inject('$rootScope') rootScope: any, eventQueue: EventQueueService) {
-        super("countryCode", dataService, uiRouter, countryCodeDomain, rootScope);
+        super("countryCode", dataService, uiRouter, countryCodeDomain, rootScope, eventQueue);
 
         this.domain = countryCodeDomain;
         this.dataService = dataService;
@@ -51,7 +48,6 @@ export class CountryCode extends CountryCodeCommonController implements OnInit, 
         this.userData = this.dataService.getUser().getUserData();
         this.countryCodeService = countryCodeService;
         this.vari = this.dataService.returnLanguage();
-        this.eventQueue = eventQueue;
         console.log("CountryCode:", this);
         // if (!this.vari) {
         //    this.initLanguage($timeout);
@@ -119,12 +115,6 @@ export class CountryCode extends CountryCodeCommonController implements OnInit, 
 
     allowNext() {
         return !this.domain.recordEdited && this.domain.currentCountryCodeGridResults && this.domain.currentRecordIndex < this.domain.currentCountryCodeGridResults.length - 1;
-    }
-
-    setRecord(record) {
-        this.domain.currentSelectedRecord = record;
-        // this.scope.$broadcast('COUNTRY_CODE_RECORD_CHANGED');
-        this.eventQueue.dispatch(new AppEvent(AppEventType.COUNTRY_CODE_RECORD_CHANGED, null));
     }
 
     openDeleteConfirmModal() {
@@ -197,14 +187,12 @@ export class CountryCode extends CountryCodeCommonController implements OnInit, 
         this.domain.newRecord = true;
         this.domain.saveDataDisable = false;
         this.uiRouter.stateService.go('app.codemaintenance.countrycode.countrycodeformview');
-        // this.scope.$broadcast('CREATE_COUNTRY_CODE_RECORD');
-        this.eventQueue.dispatch(new AppEvent(AppEventType.CREATE_COUNTRY_CODE_RECORD, null));
+        this.dispatchEvent('CREATE_COUNTRY_CODE_RECORD');
     }
 
     cancelChanges() {
         this.clearDomainFlags();
-        // this.scope.$broadcast('CANCEL_COUNTRY_CODE_CHANGES');
-        this.eventQueue.dispatch(new AppEvent(AppEventType.CANCEL_COUNTRY_CODE_CHANGES, null));
+        this.dispatchEvent('CANCEL_COUNTRY_CODE_CHANGES');
     }
 
     clearDomainFlags() {
@@ -214,8 +202,7 @@ export class CountryCode extends CountryCodeCommonController implements OnInit, 
     }
 
     saveChanges() {
-        // this.scope.$broadcast('SAVE_COUNTRY_CODE_CHANGES');
-        this.eventQueue.dispatch(new AppEvent(AppEventType.SAVE_COUNTRY_CODE_CHANGES, null));
+        this.dispatchEvent('SAVE_COUNTRY_CODE_CHANGES');
     }
 
     recordIsEdited() {

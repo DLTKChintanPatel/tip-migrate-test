@@ -20,6 +20,8 @@ import { CountryCodeCommonController } from '../countryCodeCommon.controller';
 
 import {EventQueueService} from '../../../../appEvent/event.queue.service';
 import {AppEventType} from '../../../../appEvent/event.type';
+import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../../components/common/enums-angular';
+import $log from 'hlog';
 
 @Component({
 	selector: 'countrycodelist',
@@ -50,32 +52,19 @@ export class CountryCodeList extends CountryCodeCommonController implements OnIn
     constructor(countryCodeListService: CountryCodeListService, dataService: DataService, 
         countryCodeDomain: CountryCodeDomain, messageDialogBoxService: MessageDialogBoxService, 
         uiRouter : UIRouter, @Inject('$rootScope') rootScope: any, eventQueue: EventQueueService) {
-        super("countryCodeList", dataService, uiRouter, countryCodeDomain, rootScope);
+        super("countryCodeList", dataService, uiRouter, countryCodeDomain, rootScope, eventQueue);
         
         this.countryCodeListService = countryCodeListService;
 
-        // this.countryCodeGridContainer = this.enums.COUNTRY_CODE_GRID_CONTAINER;
-        // this.countryCodeGridGenericName = this.enums.COUNTRY_CODE_GRID_GENERIC_NAME;
+        this.countryCodeGridContainer = GRID_CONTAINERS_GENERIC_NAMES.COUNTRY_CODE_GRID_CONTAINER;
+        this.countryCodeGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.COUNTRY_CODE_GRID_GENERIC_NAME;
 
-        this.countryCodeGridContainer = "loginIdCountryCodeListGridContainer";
-        this.countryCodeGridGenericName = "loginIdCountryCodeList";
         this.domain = countryCodeDomain;
         this.countryCodeGridData = [];
         this.uiRouter = uiRouter;
         this.dataService = dataService;
         this.eventQueue = eventQueue;
         
-        // $scope.$on('COUNTRY_CODE_RECORD_CHANGED', function (event, arg) {
-        //     self.loadData();
-        //     self.changeSelectedRow();
-        // });
-        // $scope.$on('DELETE_DATA', function (event, arg) {
-        //     self.changeSelectedRow();
-        // });
-
-        // $scope.$on( 'LANGUAGE_READY', function () {
-        //     self.vari = self.dataService.returnLanguage();
-        // } );
         this.vari = this.dataService.languageObject;
         this.mapSource = new DataSource({
             "store":    this.domain.originalGridData.slice(),
@@ -111,7 +100,6 @@ export class CountryCodeList extends CountryCodeCommonController implements OnIn
     }
 
     changeSelectedRow(samp) {
-        // TODO: need to find how can we fetch dataGrid instance
         let dataGrid = this.domain.dataGrid.getGridInstance();
         dataGrid.selectRows(this.domain.currentSelectedRecord, false);
     }
@@ -137,12 +125,12 @@ export class CountryCodeList extends CountryCodeCommonController implements OnIn
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            //  this.log.info('onContentReady');
+             $log.info('onContentReady');
             superOnContentReady(e);
 
             if (this.domain.originalGridData.length > 0) {
                 let filter = e.component.getCombinedFilter();
-                // this.log.info('filter', filter);
+                $log.info('filter', filter);
                 let sortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
 
                 let lastSelectedRow = this.domain.currentSelectedRecord;
@@ -165,15 +153,14 @@ export class CountryCodeList extends CountryCodeCommonController implements OnIn
                 if (filter || sortOptions) {
                     this.mapSource.load()
                         .then( (items) => {
-                            // this.log.info('My filtered datasource', items);
+                            $log.info('My filtered datasource', items);
                             this.domain.currentCountryCodeGridResults = items;
                             if (!this.domain.firstLoad) {
                                 const newCurrentRecordIndex = items.indexOf(this.domain.currentSelectedRecord);
                                 if (newCurrentRecordIndex === -1) {
                                     this.domain.currentRecordIndex = 0;
 
-                                    // will use when parent is converted and used
-                                    // this.setRecord(this.domain.currentCountryCodeGridResults[this.domain.currentRecordIndex]); 
+                                    this.setRecord(this.domain.currentCountryCodeGridResults[this.domain.currentRecordIndex]); 
 
                                     this.domain.currentSelectedRecord = this.domain.currentCountryCodeGridResults[this.domain.currentRecordIndex];
                                     this.changeSelectedRow(e.component);
@@ -196,7 +183,7 @@ export class CountryCodeList extends CountryCodeCommonController implements OnIn
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    // this.clearDomainFlags();
+                    this.clearDomainFlags();
                     this.uiRouter.stateService.go("app.codemaintenance.countrycode.countrycodeformview");
                 } else {
                     this.domain.currentSelectedRecord = e.data;

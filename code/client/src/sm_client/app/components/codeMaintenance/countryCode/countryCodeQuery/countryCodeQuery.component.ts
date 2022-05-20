@@ -12,8 +12,8 @@ import {CountryCodeDomain} from '../countryCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import {dateToFrmtDateDetailed} from '../../../../../../sm_client/app/utils/dateUtils'; 
-import BaseComponentController from '../../../baseComponent.controller';
 import { CountryCodeCommonController } from '../countryCodeCommon.controller';
+import {EventQueueService} from '../../../../appEvent/event.queue.service';
 @Component({
 	selector: 'countrycodequery',
 	templateUrl: './countryCodeQuery.html',
@@ -32,8 +32,8 @@ export class CountryCodeQuery extends CountryCodeCommonController implements OnI
     uiRouter: UIRouter;
 
     constructor(countryCodeQueryService: CountryCodeQueryService, dataService: DataService, 
-        countryCodeDomain: CountryCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("countryCodeQuery", dataService, uiRouter, countryCodeDomain, rootScope);
+        countryCodeDomain: CountryCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any, eventQueue: EventQueueService) {
+        super("countryCodeQuery", dataService, uiRouter, countryCodeDomain, rootScope, eventQueue);
         
         this.countryCodeQueryService = countryCodeQueryService;
         this.dataService = dataService;

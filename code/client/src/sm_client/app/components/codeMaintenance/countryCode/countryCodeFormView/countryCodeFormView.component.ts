@@ -41,7 +41,7 @@ export class CountryCodeFormView extends CountryCodeCommonController implements 
 	constructor(countryCodeFormViewService: CountryCodeFormViewService, dataService: DataService, 
         countryCodeDomain: CountryCodeDomain, messageDialogBoxService: MessageDialogBoxService, 
         uiRouter : UIRouter, @Inject('$rootScope') rootScope: any,  eventQueue: EventQueueService) {
-        super("countryCodeFormView", dataService, uiRouter, countryCodeDomain, rootScope)
+        super("countryCodeFormView", dataService, uiRouter, countryCodeDomain, rootScope, eventQueue)
         // this.scope = $scope;
         // this.location = $location;
         // this.$state = $state;
