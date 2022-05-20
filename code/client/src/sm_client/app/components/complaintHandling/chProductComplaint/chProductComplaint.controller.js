@@ -1,4 +1,4 @@
-// LINT_TAG 1581C690E64261846BFCE8574F3A018D8BF1C03D2445809595F0CF7C38B9D5ED
+// LINT_TAG 9C34267EEBAC99BB30A66BA830CAD16FD0D21C2E41CB460C73C8D8BD82EDC8DA
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -493,7 +493,24 @@ class ChProductComplaintController extends ComplaintHandlingController {
 
     defaultUiFields () {
         this.CHDrawerView = [
-
+            {
+                "id":                      "projectDesc",
+                "elementType":             "input",
+                "displayLabelID":          "PROJECT_DESC",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "chProductComplaint.product",
+                "bindValue":               "projectDesc",
+                "maxlength":               60,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "PROJECT_DESC"
+            }
         ];
         this.generalView = [
             {
@@ -3842,6 +3859,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                     this.chProductComplaint.product.contract = this.projectList[index].contract;
                 }
                 this.chProductComplaint.product.priorityRating = this.projectList[index].priorityRating;
+                this.chProductComplaint.product.projectDesc = this.projectList[index].projectDesc;
             } else {
                 this.chProductComplaint.product.priorityRating = null;
             }
