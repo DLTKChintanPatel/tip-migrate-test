@@ -1273,7 +1273,9 @@ public class InspectionService {
             inspectionResponseDTO.setOperation( ipRec.getOperationCode() );
             inspectionResponseDTO.setSubStepOrder( ipRec.getStepOrderSub() );
             inspectionResponseDTO.setSerialList(response.getSerialList());
-            saveGHostTrans( inspectionResponseDTO, ipRec.getIpsn(), ipRec.getHostOrderNumber(), null );
+            if("T".equals(inspectionResponseDTO.getFromHost())) {
+                saveGHostTrans(inspectionResponseDTO, ipRec.getIpsn(), ipRec.getHostOrderNumber(), null);
+            }
         }
 
         if (!isNull(req.getIpSkipLotRecord())) {
@@ -2001,7 +2003,7 @@ public class InspectionService {
             }
             inspectionResponseDTO.setSpecificCriteriaDTOList( critList );
 
-            if ( "T".equals( gBusinessUnit.getActivateOutboundIpInspect() ) && ( "T".equals( gBusinessUnit.getIpCreateOutboundOnInsert() ) ) ) {
+            if ( "T".equals(ipRecord.getFromHost()) && "T".equals( gBusinessUnit.getActivateOutboundIpInspect() ) && ( "T".equals( gBusinessUnit.getIpCreateOutboundOnInsert() ) ) ) {
                 saveGHostTrans( inspectionResponseDTO, ipRecord.getIpsn(), ipRecord.getHostOrderNumber(), null );
             }
         }
@@ -7256,8 +7258,9 @@ public class InspectionService {
         inspectionResponseDTO.setOperation( ipRecord.getOperationCode() );
         inspectionResponseDTO.setSubStepOrder( ipRecord.getStepOrderSub() );
         inspectionResponseDTO.setSerialList(response.getSerialList());
-        saveGHostTrans( inspectionResponseDTO, ipRecord.getIpsn(), ipRecord.getHostOrderNumber(), ipRecord.getDateCompleted() );
-
+        if("T".equals(inspectionResponseDTO.getFromHost())) {
+            saveGHostTrans(inspectionResponseDTO, ipRecord.getIpsn(), ipRecord.getHostOrderNumber(), ipRecord.getDateCompleted());
+        }
         //inserting ip transact record
         if ( !isNull(response.getSerialList()) && !response.getSerialList().isEmpty() ) {
             for ( SerialDTO serialNumberSaveDTO : response.getSerialList() ) {
