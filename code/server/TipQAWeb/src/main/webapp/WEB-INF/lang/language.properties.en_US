@@ -11417,3 +11417,4 @@ EXPORT_SETTINGS_NO_RECORDS_SELECTED = The following module(s) have been enabled 
 EXPORT_SETTINGS_NO_PARAMETERS_OR_TYPES_SELECTED = No Parameter Settings and Modules have been enabled. Please select at least one Parameter Settings or enable one Module with at least one selected record to continue.
 RISK_COMMENTS = Risk Comments
 LOCATION_DESC = Location Description
+VALIDATE_OPERATION_STEP_RELATION_FOR_PARENT_OPERATION=Host Step %1% Sub-Step %2% cannot be associated to a higher Step %1% Sub-Step 1 Parent operation.

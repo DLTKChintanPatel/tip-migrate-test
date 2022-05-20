@@ -37,7 +37,7 @@
 				<textFieldExpression><![CDATA[$F{toolNum}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement positionType="FixRelativeToBottom" x="130" y="0" width="80" height="14" uuid="f2ef6795-407e-44ad-8b2c-8abbada377ca"/>
+				<reportElement positionType="FixRelativeToBottom" x="130" y="0" width="78" height="14" uuid="f2ef6795-407e-44ad-8b2c-8abbada377ca"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="10"/>
 				</textElement>
@@ -58,7 +58,7 @@
 				<textFieldExpression><![CDATA[$F{commRefNum} == null ? " " : $F{commRefNum}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement positionType="FixRelativeToBottom" x="317" y="1" width="65" height="14" uuid="85126095-92ef-4449-8f72-5ba34b92d27c"/>
+				<reportElement positionType="FixRelativeToBottom" x="317" y="0" width="65" height="14" uuid="85126095-92ef-4449-8f72-5ba34b92d27c"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="10"/>
 				</textElement>

@@ -1,4 +1,4 @@
-// LINT_TAG 3E4B3FC01CF83F15E0849E1F2ADFC5C6BA6B34A0D55FC25CD218D9244D76B933
+// LINT_TAG 9F7BD210D479851B7CF55721532594DADC11FBA58D8964E6B3640DFA80D108E7
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -815,6 +815,9 @@ public class CorrectiveActionService extends BaseDAO {
         } else {
             //Filter those which doesn't have cause code
             for (CAListResultDTO caRecord : caRecordsWithCauseCode) {
+                if ("VD".equals(caRecord.getCaStatus())) {
+                    continue;
+                }
                 boolean hasSite = utilService.hasSupplierSiteCodeAccess(caRecord.getCaSupplier(), caRecord.getSiteCode());
                 //TWJ-4571 Now grabbing max type record not rev specific
                 CaTypeHist caTypes = caTypeDAO.getCaTypeHist(caRecord.getCaType(), caRecord.getTypeRev(), businessUnitList);
