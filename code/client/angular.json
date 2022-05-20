@@ -43,24 +43,6 @@
               "src/sm_client/app/sass/app.scss"
             ],
             "scripts": [
-              "src/sm_client/assets/global/plugins/jquery.min.js",
-              "src/sm_client/scripts/jspdf.min.js",
-              "src/sm_client/scripts/jspdf.plugin.autotable.js",
-              "src/sm_client/scripts/html2pdf.bundle.js",
-              "src/sm_client/scripts/exceljs.min.js",
-              "src/sm_client/scripts/FileSaver.min.js",
-              "src/sm_client/scripts/dx-quill.min.js",
-              "node_modules/jquery-ui-dist/jquery-ui.min.js",
-              "src/sm_client/scripts/dropzone.min.js",
-              "src/sm_client/scripts/jszip.min.js",
-              "src/sm_client/scripts/dx-gantt.min.js",
-              "src/sm_client/scripts/tesseract.min.js",
-              "src/sm_client/scripts/createjs.min.js",
-              "src/sm_client/scripts/marvinj-1.0.js",
-              "src/sm_client/scripts/pdf.min.js",
-              "src/sm_client/scripts/moment.min.js",
-              "node_modules/summernote/dist/summernote.min.js",
-              "src/sm_client/scripts/jquery.orgchart.min.js"
             ]
           },
           "configurations": {

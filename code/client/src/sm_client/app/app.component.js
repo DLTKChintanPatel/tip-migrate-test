@@ -2,10 +2,6 @@
 'use strict';
 
 import template from './app.html-modified.js';
-import 'bootstrap';
-// import 'bootstrap/css/bootstrap.css!';
-// import 'DevExpress/css/dx.common.css!';
-// import './sass/app.scss';
 import controller from './app.controller';
 
 let appComponent = function() {
