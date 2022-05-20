@@ -1,4 +1,4 @@
-// LINT_TAG 1146049E528228BF6E8A099FE486534DD1D64426BD3B5B3865734F630A485391
+// LINT_TAG 7EC6AEB594A156E32A496C7B84CE13802CC73DB91486656A4CEB31893646C223
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -1401,6 +1401,27 @@ public class ManufacturingPlanDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.EQ, "planItem", "WORK ORDER"));
         conditions.add(new QueryCondition(ConditionType.EQ, "itemValue", workOrder));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        List<GPlanAppr> gPlanApprList = queryList(GPlanAppr.class, conditions, session);
+
+        for (GPlanAppr gPlanAppr : gPlanApprList) {
+            session.delete(gPlanAppr);
+        }
+
+        return response;
+    }
+
+    public BaseDTO deleteGWorkOrdersPlanApprs(String workOrder, String businessUnit, String revision, Session session) throws Exception {
+        if (session == null) {
+            session = sessionFactory.getCurrentSession();
+        }
+
+        BaseDTO response = new BaseDTO();
+
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "planItem", "WORK ORDER"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "itemValue", workOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "revision", revision));
         List<GPlanAppr> gPlanApprList = queryList(GPlanAppr.class, conditions, session);
 
         for (GPlanAppr gPlanAppr : gPlanApprList) {

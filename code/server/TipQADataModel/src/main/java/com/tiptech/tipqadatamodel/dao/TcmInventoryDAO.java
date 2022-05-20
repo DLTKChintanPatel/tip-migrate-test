@@ -1,4 +1,4 @@
-// LINT_TAG 1D43693E354395A6261DF087D54BC9FCFC0D1E36E11698C2904E0BE945629EDD
+// LINT_TAG 97DBC3B4F4962149B0CE75C1CFE44BBF338BE64BA6FC6F303E1C4D156DFB5A1B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -908,7 +908,8 @@ public class TcmInventoryDAO extends BaseDAO{
     @Transactional
     public List<ViewTransactionDTO> getViewTransactionQueryList(QueryOptionsDTO qOptions, String rStatus, String businessUnit, List<String> businessUnitList, int limit) {
         StringBuilder sql = new StringBuilder(4096);
-        sql.append("SELECT TCM_TRANSACTION.TCM_TRANSACTION_PK, ");
+        sql.append("SELECT  DISTINCT ");
+        sql.append("        TCM_TRANSACTION.TCM_TRANSACTION_PK, ");
         sql.append("        TCM_TRANSACTION.LOT_CODE, ");
         sql.append("        TCM_TRANSACTION.CONTAINER, ");
         sql.append("        TCM_TRANSACTION.INVENTORY_STATUS, ");

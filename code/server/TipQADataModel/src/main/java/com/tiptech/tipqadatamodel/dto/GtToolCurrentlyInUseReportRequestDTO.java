@@ -1,4 +1,4 @@
-// LINT_TAG C8AA9E3FC8AC8C0C9FD2B3EE7F6EFFA024CE5AA9C2154ED7E57EA12293B6538D
+// LINT_TAG 2D791E67140BE37C7BDF255DADACC61B9698153749A7BA11EDBE5CD0BA9C07D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -46,6 +46,7 @@ public class GtToolCurrentlyInUseReportRequestDTO extends BaseRequestDTO{
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date shipperDocTo;
+    private boolean isReportTypePDF;
 
     public Date getDateTakenFrom() {
         return dateTakenFrom;
@@ -206,5 +207,7 @@ public class GtToolCurrentlyInUseReportRequestDTO extends BaseRequestDTO{
     public void setShipperDocTo(Date shipperDocTo) {
         this.shipperDocTo = shipperDocTo;
     }
+    public boolean isIsReportTypePDF() { return isReportTypePDF; }
 
+    public void setReportTypePDF(boolean reportTypePDF) { isReportTypePDF = reportTypePDF; }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 4C45C298614B54DCFE5C88CAB6286A7542CC89F53C71E3193E499FD8D9CE056C
+// LINT_TAG 37DF5A08C65B5D7728F27E6C64956749BA0578605D550C980F157BD316A41FFC
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -86,7 +86,6 @@ public class GtTransactionInFromSupplierDTO {
         this.outStockRoom = (String) element[i++];
         this.contractAuthDoc = (String) element[i++];
         this.gtStatusCode = (String) element[i++];
-        this.calibrationCost = (BigDecimal) element[i++];
         this.certificateNum = (String) element[i++];
         this.supplierAuthDoc = (String) element[i++];
         this.supplierAuthDate = (Date) element[i++];
