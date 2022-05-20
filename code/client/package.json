@@ -5,7 +5,8 @@
   "scripts": {
     "ng": "ng",
     "init": "npm install",
-    "start": "start gulp watch-html && ng serve",
+    "ng-serve": "node --max-old-space-size=8192 node_modules/@angular/cli/bin/ng.js serve",
+    "start": "concurrently --kill-others \"npm:watch-html\" \"npm:ng-serve\"",
     "webpack-start": "node --max-old-space-size=8192 node_modules/webpack-dev-server/bin/webpack-dev-server.js",
     "watch-html": "gulp watch-html"
   },
@@ -48,6 +49,7 @@
     "base64-js": "^1.5.1",
     "body-parser": "^1.14.2",
     "bootstrap": "^3.3.7",
+    "concurrently": "^7.2.0",
     "copy-webpack-plugin": "^10.2.4",
     "core-js": "^3.22.5",
     "css-loader": "^6.7.1",
