@@ -1,4 +1,4 @@
-// LINT_TAG E66090F0B538D03296257A8855215D71AD1B89BDE42DC41F33F84A43847F4E57
+// LINT_TAG 25230294A083BA5F59FA11212C3A6772C0FE303ABD00989AD147A8A25D55A242
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2449,6 +2449,7 @@ class NcIdentificationController extends NonconformanceController {
                     this.ncRecord.ncWhoResp, this.userData.businessUnit, this.enums.MODULE_NAME.NC, this.userData.loginId).then(isValid => {
                     if (!isValid) {
                         this.setScreenViewOnly(canEditThisStatus);
+                        this.setScreenViewOnly(this.canEditThisStatus);
                     }
                 });
             }
