@@ -13,6 +13,8 @@ import { countryCodeFormViewState } from './countryCodeFormView/countryCodeFormV
 import { CountryCode }  from './countryCode.component';
 import { countryCodeState } from './countryCodeState';
 import { TipBasicComponentsModule } from '../../tipBasicComponents/tipBasicComponents.module';
+import { TipAttributeDirectivesModule } from '../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { CapitalizeDirective } from '../../../common/tipAttributeDirectives/capitalize/capitalize.directive'; 
 import { DxCheckBoxModule } from 'devextreme-angular';
 @NgModule({
   imports: [
@@ -21,6 +23,7 @@ import { DxCheckBoxModule } from 'devextreme-angular';
     FormsModule,
     TipBasicComponentsModule,
     DxCheckBoxModule,
+    TipAttributeDirectivesModule,
     UIRouterModule,
     UIRouterModule.forChild({
       states: [
