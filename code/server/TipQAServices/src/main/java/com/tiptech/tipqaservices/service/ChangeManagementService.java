@@ -1,4 +1,4 @@
-// LINT_TAG 1A46E82A3536F21D9C05B7CB703486E6F21612E7FEFCFED42D4AED7579D42566
+// LINT_TAG 487FBFFC278016039CD6C59A4FEFA22982E12FDA27FDC193438DB00E366F8994
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -22,6 +22,7 @@ import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.ManufacturingPlanDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
+import com.tiptech.tipqadatamodel.dao.ProjectDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.domain.CmAging;
 import com.tiptech.tipqadatamodel.domain.CmAppr;
@@ -42,6 +43,7 @@ import com.tiptech.tipqadatamodel.domain.DmDocument;
 import com.tiptech.tipqadatamodel.domain.GCategory;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
+import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -258,6 +260,9 @@ public class ChangeManagementService {
 
     @Autowired
     private UtilService utilService;
+    
+    @Autowired
+    private ProjectDAO projectDAO;
     
     
     public CmListResponseDTO queryCmList(QueryRequestDTO request) throws Throwable {
@@ -785,6 +790,13 @@ public class ChangeManagementService {
         CmTypeHist cmType = null;
         if (!isNull(cmRecord)) {
             cmType = cmTypeDAO.getCmTypeHistByRevision(cmRecord.getCmType(), cmRecord.getTypeRev(), businessUnitList);
+
+            if (!isNullorEmpty(cmRecord.getCmProject())) {
+                GProject gProject = projectDAO.getProject(cmRecord.getCmProject(), businessUnitList);
+                if(gProject != null) {
+                    cmRecord.setCmProjectDesc(gProject.getProjectDesc());
+                }
+            }
         }
 
         return getCmDataForCmRecord(null, cmRecord, cmType, businessUnitList);
