@@ -682,7 +682,7 @@ public class TcmInventoryDAO extends BaseDAO{
     @Transactional
     public List<MaterialAllocationDTO> getMaterialAllocationList(String workOrder, String businessUnit, List<String> businessUnitList) throws SQLException {
         StringBuilder sql = new StringBuilder(2056);
-        sql.append("SELECT IM_MATERIAL_ALLOCATION.IM_MATERIAL_ALLOCATION_PK, ");
+        sql.append("SELECT DISTINCT IM_MATERIAL_ALLOCATION.IM_MATERIAL_ALLOCATION_PK, ");
         sql.append("       IM_MATERIAL_ALLOCATION.WORK_ORDER, ");
         sql.append("       IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER, ");
         sql.append("       IM_MATERIAL_ALLOCATION.ALLOCATION_STATUS, ");
