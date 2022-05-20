@@ -76,7 +76,6 @@ export class CountryCodeList extends CountryCodeCommonController implements OnIn
     ngOnInit(): void {
         super.onInit();
         this.eventQueue.on(AppEventType.COUNTRY_CODE_RECORD_CHANGED).subscribe(event => {
-            this.loadData();
             this.changeSelectedRow(null); 
         });
     }

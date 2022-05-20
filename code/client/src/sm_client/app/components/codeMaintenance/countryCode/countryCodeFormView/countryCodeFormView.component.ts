@@ -176,7 +176,7 @@ export class CountryCodeFormView extends CountryCodeCommonController implements 
             case "stateChange":
                 super.cleanup()
                 $log.info( "goingtostate=", transitionInfo.goingToState);
-                if (this.domain.recordEdited) {
+                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
