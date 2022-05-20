@@ -4,12 +4,13 @@ import $log from '../../../../scripts/hiram-logger.js';
 
 import { Injectable } from '@angular/core';
 import GridComponent from '../../tipBasicComponents/grid/grid.component.js';
+import {EventQueueService} from '../../../appEvent/event.queue.service';
 
 const AP = new WeakMap();
 @Injectable({
   providedIn: 'root',
 })
-export class CountryCodeDomain implements DomainInterface{
+export class CountryCodeDomain extends EventQueueService implements DomainInterface {
     currentRecordIndex: any;
     currentCountryCodeGridResults: any;
     recordEdited: any;
@@ -23,6 +24,7 @@ export class CountryCodeDomain implements DomainInterface{
     dataGrid: GridComponent;
 
     constructor () {
+        super();
         this.clear();
     }
 

@@ -6,18 +6,15 @@ import {CountryCodeDomain} from './countryCode.domain';
 import BaseComponentController from '../../baseComponent.controller';
 import {AppEvent} from '../../../appEvent/app.event.class';
 import {AppEventType} from '../../../appEvent/event.type';
-import {EventQueueService} from '../../../appEvent/event.queue.service';
 
 
 export class CountryCodeCommonController extends BaseComponentController {
     domain: CountryCodeDomain;
-    eventQueue: EventQueueService;
 
-    constructor(name, dataService: DataService, uiRouter : UIRouter, countryCodeDomain: CountryCodeDomain, rootScope: any, eventQueue: EventQueueService) {
+    constructor(name, dataService: DataService, uiRouter : UIRouter, countryCodeDomain: CountryCodeDomain, rootScope: any) {
         super(name, dataService, uiRouter, countryCodeDomain, rootScope);
 
         this.domain = countryCodeDomain;
-        this.eventQueue = eventQueue; 
     }
 
     recordIsEdited() {
@@ -37,6 +34,6 @@ export class CountryCodeCommonController extends BaseComponentController {
     }
 
     dispatchEvent(eventType : string) {
-        this.eventQueue.dispatch(new AppEvent(AppEventType[eventType], null));
+        this.domain.dispatch(new AppEvent(AppEventType[eventType], null));
     }
 }

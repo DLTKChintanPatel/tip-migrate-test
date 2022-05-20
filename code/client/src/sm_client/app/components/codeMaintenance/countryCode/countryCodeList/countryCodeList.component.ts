@@ -18,7 +18,6 @@ import {UIRouter} from '@uirouter/angular';
 import { objectIsEmpty } from '../../../../utils/objectUtils';
 import { CountryCodeCommonController } from '../countryCodeCommon.controller';
 
-import {EventQueueService} from '../../../../appEvent/event.queue.service';
 import {AppEventType} from '../../../../appEvent/event.type';
 import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../../components/common/enums-angular';
 import $log from 'hlog';
@@ -45,12 +44,11 @@ export class CountryCodeList extends CountryCodeCommonController implements OnIn
     countryCodeRowData: any;
     vari: any[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    eventQueue: EventQueueService;
 
     constructor(countryCodeListService: CountryCodeListService, dataService: DataService, 
         countryCodeDomain: CountryCodeDomain, messageDialogBoxService: MessageDialogBoxService, 
-        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any, eventQueue: EventQueueService) {
-        super("countryCodeList", dataService, uiRouter, countryCodeDomain, rootScope, eventQueue);
+        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
+        super("countryCodeList", dataService, uiRouter, countryCodeDomain, rootScope);
         
         this.countryCodeListService = countryCodeListService;
 
@@ -61,7 +59,6 @@ export class CountryCodeList extends CountryCodeCommonController implements OnIn
         this.countryCodeGridData = [];
         this.uiRouter = uiRouter;
         this.dataService = dataService;
-        this.eventQueue = eventQueue;
         
         this.vari = this.dataService.languageObject;
         this.mapSource = new DataSource({
@@ -73,7 +70,7 @@ export class CountryCodeList extends CountryCodeCommonController implements OnIn
 
     ngOnInit(): void {
         super.onInit();
-        this.eventQueue.on(AppEventType.COUNTRY_CODE_RECORD_CHANGED).subscribe(event => {
+        this.domain.on(AppEventType.COUNTRY_CODE_RECORD_CHANGED).subscribe(() => {
             this.changeSelectedRow(); 
         });
     }

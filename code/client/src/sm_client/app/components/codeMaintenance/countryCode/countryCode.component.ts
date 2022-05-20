@@ -11,7 +11,6 @@ import {CountryCodeService} from './countryCode.svc';
 import {CountryCodeDomain} from './countryCode.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { CountryCodeCommonController } from './countryCodeCommon.controller';
-import {EventQueueService} from '../../../appEvent/event.queue.service';
 
 @Component({
 	selector: 'countrycode',
@@ -20,8 +19,6 @@ import {EventQueueService} from '../../../appEvent/event.queue.service';
         dataServiceProvider,
         messageDialogBoxServiceProvider,
         CountryCodeService,
-        // CountryCodeDomain,
-        EventQueueService,
     ]
   })
 export class CountryCode extends CountryCodeCommonController implements OnInit, OnDestroy{
@@ -35,8 +32,8 @@ export class CountryCode extends CountryCodeCommonController implements OnInit, 
 
     constructor(countryCodeService: CountryCodeService, dataService: DataService, 
         countryCodeDomain: CountryCodeDomain, messageDialogBoxService: MessageDialogBoxService, 
-        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any, eventQueue: EventQueueService) {
-        super("countryCode", dataService, uiRouter, countryCodeDomain, rootScope, eventQueue);
+        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
+        super("countryCode", dataService, uiRouter, countryCodeDomain, rootScope);
 
         this.domain = countryCodeDomain;
         this.dataService = dataService;

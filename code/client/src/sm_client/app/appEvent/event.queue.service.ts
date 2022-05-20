@@ -1,10 +1,9 @@
 import { AppEventType } from "./event.type";
 import { AppEvent } from "./app.event.class";
-import { Injectable } from '@angular/core';
 import { Subject, Observable } from 'rxjs';
 import { filter } from 'rxjs/operators';
 
-@Injectable()
+
 export class EventQueueService {
 
   private eventBroker = new Subject<AppEvent<any>>();
