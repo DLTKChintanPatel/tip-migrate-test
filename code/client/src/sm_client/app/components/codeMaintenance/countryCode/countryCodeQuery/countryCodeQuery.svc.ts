@@ -2,7 +2,7 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import DataService from '../../../../common/dataservice/dataService';
-
+import { CountryCodeQueryRequestDTO } from '../../../../common/dataservice/dto/countryCodeQueryRequestDTO';
 @Injectable({
   providedIn: 'root',
 })
@@ -13,7 +13,7 @@ export class CountryCodeQueryService {
         this.dataService = dataService;
     }
 
-    getCountryCodeList(params) {
-        return this.dataService.getCountryCodeQueryResult(params).then(result => result.data);
+    getCountryCodeList(params : CountryCodeQueryRequestDTO) {
+        return this.dataService.getCountryCodeQueryResult(params).then((result: any) => result.data);
     }
 }

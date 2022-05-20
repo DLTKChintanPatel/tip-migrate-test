@@ -13,6 +13,7 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import {MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import {dateToFrmtDateDetailed} from '../../../../../../sm_client/app/utils/dateUtils'; 
 import { CountryCodeCommonController } from '../countryCodeCommon.controller';
+import { CountryCodeQueryResponseDTO } from '../../../../common/dataservice/dto/countryCodeQueryResponseDTO';
 
 @Component({
 	selector: 'countrycodequery',
@@ -68,7 +69,7 @@ export class CountryCodeQuery extends CountryCodeCommonController implements OnI
             rstatus: this.domain.queryData.active == true ? "A" : "I"
         };
         this.countryCodeQueryService.getCountryCodeList( params )
-            .then( data => {
+            .then( (data: CountryCodeQueryResponseDTO) => {
                 // log.info( 'countryCodeList: ', data );
                 if ( data.message ) {
                     let warningMessage = data.message;
@@ -77,7 +78,7 @@ export class CountryCodeQuery extends CountryCodeCommonController implements OnI
                     let modifiedData;
                     if(data.countryCodeList != null) {
                         modifiedData = data.countryCodeList.map(row => {
-                            row.dateModifiedValue = dateToFrmtDateDetailed(row.dateModified);
+                            row["dateModifiedValue"] = dateToFrmtDateDetailed(row.dateModified);
                             return row;
                         });
                     }
