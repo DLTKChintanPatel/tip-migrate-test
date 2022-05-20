@@ -14,6 +14,7 @@ import DataService from '../common/dataservice/dataService';
 import { UIRouter } from '@uirouter/core';
 import { hideModal, makeAllTipUsedModalResizableAndDraggable, showModal, unhideBackgroundTab } from '../utils/htmlComponentUtils';
 import { fillUpFromToDatesIfNull } from '../utils/tipElementUtils';
+import {environment} from "../../../environment/environment";
 
 export type StateTransitionInfo = {
     leavingState: string,
@@ -84,9 +85,13 @@ class BaseComponentController {
             if (event.data === 'iframe_close') {
                 $log.info("CAPTURED iframe_close.");
                 if (this.cleanup("unloadHandler")) {
-                    this.logout(true);
+                    if(environment.production) {
+                        this.logout(true);
+                    }
                 } else {
-                    this.logout(false);
+                    if(environment.production) {
+                        this.logout(false);
+                    }
                 }
             }
         };
@@ -95,7 +100,9 @@ class BaseComponentController {
         this.unloadHandler = () => {
             $log.info("CAPTURED unload via unload event.");
             if (this.cleanup("unloadHandler")) { //JPC 5/27/16 ID#32765 Don't logout in some cases of this event. Let decendent decide.
-                this.logout(true); //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
+                if(environment.production) {
+                    this.logout(true); //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
+                }
             }
         };
 
