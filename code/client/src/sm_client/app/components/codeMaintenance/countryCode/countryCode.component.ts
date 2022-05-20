@@ -13,7 +13,6 @@ import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.ser
 import { CountryCodeCommonController } from './countryCodeCommon.controller';
 import {EventQueueService} from '../../../appEvent/event.queue.service';
 
-
 @Component({
 	selector: 'countrycode',
     templateUrl: './countryCode.html',
@@ -25,7 +24,6 @@ import {EventQueueService} from '../../../appEvent/event.queue.service';
         EventQueueService,
     ]
   })
-
 export class CountryCode extends CountryCodeCommonController implements OnInit, OnDestroy{
     countryCodeService: CountryCodeService;
     dataService: DataService;
@@ -46,37 +44,13 @@ export class CountryCode extends CountryCodeCommonController implements OnInit, 
         this.userData = this.dataService.getUser().getUserData();
         this.countryCodeService = countryCodeService;
         this.vari = this.dataService.returnLanguage();
-        console.log("CountryCode:", this);
-        // if (!this.vari) {
-        //    this.initLanguage($timeout);
-        // }
+        this.uiRouter = uiRouter;
 
-        let self = this;
-        // $scope.$on('UPDATE_LANG', function (event, arg) {
-        //     self.vari = self.dataService.returnLanguage();
-        // });
-
-        // $scope.$on('tip:logout', (event) => {
-        //     this.removeOrAddListeners(false);
-        //     var doLogout = this.cleanup("tip:logout");
-        //     if (doLogout === undefined) {
-        //         doLogout = true;
-        //     }
-        //     if (doLogout) {
-        //         this.logout(true);
-        //     } else {
-        //         this.springlogout();
-        //     }
-        // });
-
-        // if (!this.$state.previousState.name.includes("app.codemaintenance.countrycode")) {
+        // if (!this.uiRouter.stateService.previousState.name.includes("app.codemaintenance.countrycode")) {
         //     this.domain.clear();
         // }
 
         this.readOnly = this.userData.menuAccessMap.ACfrmAcCountryCode330.accessType == 'E' ? false : true;
-    
-
-        
     }
 
     ngOnInit(): void {

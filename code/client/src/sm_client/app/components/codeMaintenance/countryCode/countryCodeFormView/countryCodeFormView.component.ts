@@ -42,12 +42,8 @@ export class CountryCodeFormView extends CountryCodeCommonController implements 
         countryCodeDomain: CountryCodeDomain, messageDialogBoxService: MessageDialogBoxService, 
         uiRouter : UIRouter, @Inject('$rootScope') rootScope: any,  eventQueue: EventQueueService) {
         super("countryCodeFormView", dataService, uiRouter, countryCodeDomain, rootScope, eventQueue)
-        // this.scope = $scope;
-        // this.location = $location;
-        // this.$state = $state;
+
         this.countryCodeFormViewService = countryCodeFormViewService;
-        // this.parentScope = $scope.$parent.$parent.vm;
-        // this.timeout = $timeout;
         this.domain = countryCodeDomain;
         this.dataService = dataService;
         this.eventQueue = eventQueue;
@@ -65,26 +61,6 @@ export class CountryCodeFormView extends CountryCodeCommonController implements 
 
         this.uiRouter = uiRouter;
         this.messageDialogBoxService = messageDialogBoxService;
-
-        // $scope.$on('COUNTRY_CODE_RECORD_CHANGED', function (event, arg) {
-        //     self.changeRecordTo(self.domain.currentSelectedRecord);
-        // });
-
-        // $scope.$on('CANCEL_COUNTRY_CODE_CHANGES', function() {
-        //     self.changeRecordTo(self.domain.currentSelectedRecord);
-        // });
-
-        // $scope.$on('CREATE_COUNTRY_CODE_RECORD', function (event, arg) {
-        //     self.changeRecordTo(self.newCountryCodeRecord);
-        // } );
-
-        // $scope.$on('DELETE_COUNTRY_CODE_RECORD', function (event, arg) {
-        //     self.changeRecordTo(self.domain.currentSelectedRecord);
-        // } );
-
-        // $scope.$on('SAVE_COUNTRY_CODE_CHANGES', (event) => {
-        //     self.saveData();
-        // });
     }
 
     ngOnInit(): void {

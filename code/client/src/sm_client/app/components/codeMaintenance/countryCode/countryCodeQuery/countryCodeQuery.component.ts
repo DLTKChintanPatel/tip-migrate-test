@@ -14,6 +14,7 @@ import {MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import {dateToFrmtDateDetailed} from '../../../../../../sm_client/app/utils/dateUtils'; 
 import { CountryCodeCommonController } from '../countryCodeCommon.controller';
 import {EventQueueService} from '../../../../appEvent/event.queue.service';
+
 @Component({
 	selector: 'countrycodequery',
 	templateUrl: './countryCodeQuery.html',
@@ -40,12 +41,7 @@ export class CountryCodeQuery extends CountryCodeCommonController implements OnI
         this.domain = countryCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        let self = this;
-        // log = new Logger();
-
-        self.vari = self.dataService.languageObject;
-        // $scope.$on( 'LANGUAGE_READY', function () {
-        // } );
+        this.vari = this.dataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -57,7 +53,6 @@ export class CountryCodeQuery extends CountryCodeCommonController implements OnI
     }
 
     clearQuery(){
-
         // log.info( 'clearQuery' );
         this.domain.queryData = {
             active: true,
@@ -92,7 +87,6 @@ export class CountryCodeQuery extends CountryCodeCommonController implements OnI
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = null;
                     this.uiRouter.stateService.go("app.codemaintenance.countrycode.countrycodelist");
-                    // this.$state.go('app.codemaintenance.countrycode.countrycodelist');
                 }
             } );
     }

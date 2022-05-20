@@ -32,8 +32,6 @@ import $log from 'hlog';
         CountryCodeListService
     ]
   })
-
-
 export class CountryCodeList extends CountryCodeCommonController implements OnInit, OnDestroy {
     countryCodeListService: CountryCodeListService;
     countryCodeGridContainer: string;
@@ -76,7 +74,7 @@ export class CountryCodeList extends CountryCodeCommonController implements OnIn
     ngOnInit(): void {
         super.onInit();
         this.eventQueue.on(AppEventType.COUNTRY_CODE_RECORD_CHANGED).subscribe(event => {
-            this.changeSelectedRow(null); 
+            this.changeSelectedRow(); 
         });
     }
 
@@ -98,7 +96,7 @@ export class CountryCodeList extends CountryCodeCommonController implements OnIn
         this.countryCodeGridConfig = this.getListGridConfig();
     }
 
-    changeSelectedRow(samp) {
+    changeSelectedRow() {
         let dataGrid = this.domain.dataGrid.getGridInstance();
         dataGrid.selectRows(this.domain.currentSelectedRecord, false);
     }
@@ -141,7 +139,7 @@ export class CountryCodeList extends CountryCodeCommonController implements OnIn
                         this.domain.currentSelectedRecord = this.countryCodeRowData;
                     }
                 } else if (lastSelectedRow) {
-                    this.changeSelectedRow(e.component);
+                    this.changeSelectedRow();
                 }
 
                 this.mapSource.filter(filter ? filter : null);
@@ -162,7 +160,7 @@ export class CountryCodeList extends CountryCodeCommonController implements OnIn
                                     this.setRecord(this.domain.currentCountryCodeGridResults[this.domain.currentRecordIndex]); 
 
                                     this.domain.currentSelectedRecord = this.domain.currentCountryCodeGridResults[this.domain.currentRecordIndex];
-                                    this.changeSelectedRow(e.component);
+                                    this.changeSelectedRow();
                                 } else {
                                     this.domain.currentRecordIndex = newCurrentRecordIndex;
                                 }
@@ -187,7 +185,7 @@ export class CountryCodeList extends CountryCodeCommonController implements OnIn
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-                    this.changeSelectedRow(e.component);
+                    this.changeSelectedRow();
                 }
             }
         };
