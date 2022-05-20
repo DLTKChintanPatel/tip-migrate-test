@@ -5,13 +5,15 @@
        date: 06/xx/2022
    versions: 10.0.0.17
       issue: TWJ-7728
-       desc: Add new Q_FIELD and Q_TYPE_FIELDS for project description in ca and nc process
+       desc: Add new row in Q_FIELD and Q_TYPE_FIELDS for project description
 */
 
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @cnt int
 DECLARE @projectOrder int
+DECLARE @maxIndex int
+DECLARE @projectDescID int
 select @filename = 'm2206xxb'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.17';
@@ -27,16 +29,23 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 	
-	-- Start Updating for APQ Process --
+	-- Start Updating for APQ --
+	
+	-- Insert into Q_FIELD --
 
-    select @cnt = count(1) from q_field where id = 1342;
-    if @cnt < 1
+    SELECT @cnt = COUNT(1) FROM Q_FIELD WHERE GROUPING_KEY = 'APQ_INFO_GROUP' AND DISPLAY_KEY = 'PROJECT_DESCRIPTION';
+	IF @cnt < 1
     BEGIN
+	  SELECT @maxIndex = MAX(ID) FROM Q_FIELD WHERE id < 100000;
       INSERT INTO Q_FIELD (ID, DISPLAY_KEY , GROUPING_KEY , Q_OP_GROUP_NAME , DB_FIELD , FORCE_UPPER )
-      VALUES (1342, 'PROJECT_DESCRIPTION', 'APQ_INFO_GROUP', 'text', 'G_PROJECT.PROJECT_DESC', 'F');
+      VALUES (@maxIndex + 1, 'PROJECT_DESCRIPTION', 'APQ_INFO_GROUP', 'text', 'G_PROJECT.PROJECT_DESC', 'F');
     End;
+	
+	
+	-- Insert into Q_TYPE_FIELDS --
 
-    select @cnt = count(1) from q_type_fields where q_type = 'APQ' and q_field_id = 1342;
+	SELECT @projectDescID = ID FROM Q_FIELD WHERE GROUPING_KEY = 'APQ_INFO_GROUP' AND DISPLAY_KEY = 'PROJECT_DESCRIPTION';
+    SELECT @cnt = count(1) from Q_TYPE_FIELDS WHERE Q_TYPE = 'APQ' AND Q_FIELD_ID = @projectDescID;
     if @cnt < 1
     BEGIN
 	  SELECT @projectOrder = qtf.Q_ORDER 
@@ -44,13 +53,43 @@ Begin
 		ON qtf.Q_FIELD_ID = qf.ID 
 		WHERE qf.DISPLAY_KEY = 'PROJECT' AND qf.GROUPING_KEY = 'APQ_INFO_GROUP';
       INSERT INTO Q_TYPE_FIELDS (Q_TYPE , Q_FIELD_ID , Q_ORDER)
-      VALUES ('APQ', 1342, @projectOrder + 1);
+      VALUES ('APQ', @projectDescID, @projectOrder + 1);
     End;
 	
-	-- End Updating for APQ Process --
+	-- End Updating for APQ --
 	
 	
-	-- Start Updating for AM Process --
+	
+	-- Start Updating for AM --
+	
+	-- Insert into Q_FIELD --
+
+    SELECT @cnt = COUNT(1) FROM Q_FIELD WHERE GROUPING_KEY = 'AUDIT_INFO_GROUP' AND DISPLAY_KEY = 'PROJECT_DESCRIPTION';
+	IF @cnt < 1
+    BEGIN
+	  SELECT @maxIndex = MAX(ID) FROM Q_FIELD WHERE id < 100000;
+      INSERT INTO Q_FIELD (ID, DISPLAY_KEY , GROUPING_KEY , Q_OP_GROUP_NAME , DB_FIELD , FORCE_UPPER )
+      VALUES (@maxIndex + 1, 'PROJECT_DESCRIPTION', 'AUDIT_INFO_GROUP', 'text', 'G_PROJECT.PROJECT_DESC', 'F');
+    End;
+	
+	
+	-- Insert into Q_TYPE_FIELDS --
+
+	SELECT @projectDescID = ID FROM Q_FIELD WHERE GROUPING_KEY = 'AUDIT_INFO_GROUP' AND DISPLAY_KEY = 'PROJECT_DESCRIPTION';
+    SELECT @cnt = count(1) from Q_TYPE_FIELDS WHERE Q_TYPE = 'AM' AND Q_FIELD_ID = @projectDescID;
+    if @cnt < 1
+    BEGIN
+	  SELECT @projectOrder = qtf.Q_ORDER 
+		FROM Q_TYPE_FIELDS qtf inner join Q_FIELD qf 
+		ON qtf.Q_FIELD_ID = qf.ID 
+		WHERE qf.DISPLAY_KEY = 'PROJECT' AND qf.GROUPING_KEY = 'AUDIT_INFO_GROUP';
+      INSERT INTO Q_TYPE_FIELDS (Q_TYPE , Q_FIELD_ID , Q_ORDER)
+      VALUES ('AM', @projectDescID, @projectOrder + 1);
+    End;
+	
+	-- End Updating for AM --
+	
+	
 	
 	
 	-- ----------------------------------------------------------------------
@@ -58,3 +97,4 @@ Begin
 	-- ----------------------------------------------------------------------
   execute update_end_step @p_update_filename = @filename;
 end
+go

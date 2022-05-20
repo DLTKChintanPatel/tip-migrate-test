@@ -525,7 +525,7 @@ public class TemperatureControlledMaterialService {
                     response.setTakeConfirmation(false);
                     break;
                 }
-                if (!"OUT".equals(invStatus.getStatus())) {
+                if (workOrder == null && !"OUT".equals(invStatus.getStatus())) {
                     success = false;
                     response.setMessage("STATUS_TYPE_OF_THE_INVENTORY_STATUS_1_IS_NOT_OUT");
                     response.setErrorValue(invStatus.getTitle());

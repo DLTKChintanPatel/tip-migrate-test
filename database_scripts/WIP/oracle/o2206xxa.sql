@@ -11,6 +11,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  projectOrder NUMBER;
+  cnt NUMBER;
 BEGIN
   filename := 'o2206xxa';
   res := update_BEGIN_step(filename, '10.0.0.17');
@@ -26,7 +28,23 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 	
+	--Start Shifting Q_ORDER of Q_TYPE_FIELDS IF NEEDED(APQ) --
+	
+	SELECT qtf.Q_ORDER INTO projectOrder
+		FROM Q_TYPE_FIELDS qtf inner join Q_FIELD qf 
+		ON qtf.Q_FIELD_ID = qf.ID 
+		WHERE qf.DISPLAY_KEY = 'PROJECT' AND qf.GROUPING_KEY = 'APQ_INFO_GROUP';
 		
+	SELECT COUNT(1) INTO cnt FROM Q_TYPE_FIELDS WHERE Q_TYPE = 'APQ' AND Q_ORDER = (projectOrder + 1);
+	
+	IF cnt = 1 THEN
+		BEGIN
+			UPDATE Q_TYPE_FIELDS SET Q_ORDER = Q_ORDER + 1
+			WHERE Q_TYPE = 'APQ' AND Q_ORDER > projectOrder;
+		END;
+	END IF;
+	
+	--End Shifting Q_ORDER of Q_TYPE_FIELDS IF NEEDED(APQ) --
 	
 	
 

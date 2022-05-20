@@ -55,7 +55,7 @@
 		</band>
 		<band height="34">
 			<textField isBlankWhenNull="true">
-				<reportElement x="87" y="14" width="102" height="20" uuid="a7cdd228-f0aa-42b9-8ee8-3c906cf3e188"/>
+				<reportElement x="88" y="14" width="102" height="20" uuid="a7cdd228-f0aa-42b9-8ee8-3c906cf3e188"/>
 				<textElement textAlignment="Left">
 					<font size="12" isBold="true"/>
 				</textElement>

@@ -98,7 +98,7 @@
 				<textFieldExpression><![CDATA[$F{inStockRoomLocation}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" pattern="M/d/yyyy HH:mm:ss" isBlankWhenNull="true">
-				<reportElement x="1" y="0" width="50" height="20" uuid="363352fa-de0d-43cb-a468-2245de7da034"/>
+				<reportElement x="0" y="0" width="50" height="20" uuid="363352fa-de0d-43cb-a468-2245de7da034"/>
 				<textFieldExpression><![CDATA[$F{outDateTaken}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" pattern="M/d/yyyy HH:mm:ss" isBlankWhenNull="true">

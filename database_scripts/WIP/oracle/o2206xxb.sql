@@ -13,6 +13,8 @@ DECLARE
   res NUMBER;
   cnt NUMBER;
   projectOrder NUMBER;
+  maxIndex NUMBER;
+  projectDescID NUMBER;
 BEGIN
   filename := 'o2206xxb';
   res := update_begin_step(filename, '10.0.0.17');
@@ -28,35 +30,71 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 		
-		-- Start Updating for APQ Process --
+	-- Start Updating for APQ --
+	
+	-- Insert into Q_FIELD --
 
-    SELECT COUNT(1) INTO cnt from q_field where id = 1342;
+	SELECT COUNT(1) INTO cnt FROM Q_FIELD WHERE GROUPING_KEY = 'APQ_INFO_GROUP' AND DISPLAY_KEY = 'PROJECT_DESCRIPTION';
     IF cnt < 1 THEN
 		BEGIN
+			SELECT MAX(ID) INTO maxIndex FROM Q_FIELD WHERE id < 100000;
 			INSERT INTO Q_FIELD (ID, DISPLAY_KEY , GROUPING_KEY , Q_OP_GROUP_NAME , DB_FIELD , FORCE_UPPER )
-			VALUES (1342, 'PROJECT_DESCRIPTION', 'APQ_INFO_GROUP', 'text', 'G_PROJECT.PROJECT_DESC', 'F');
+			VALUES (maxIndex + 1, 'PROJECT_DESCRIPTION', 'APQ_INFO_GROUP', 'text', 'G_PROJECT.PROJECT_DESC', 'F');
 		End;
 	END IF;
+	
+	
+	-- Insert into Q_TYPE_FIELDS --
 
-    SELECT COUNT(1) INTO cnt from q_type_fields where q_type = 'APQ' and q_field_id = 1342;
-    IF cnt < 1 THEN
+	SELECT ID INTO projectDescID FROM Q_FIELD WHERE GROUPING_KEY = 'APQ_INFO_GROUP' AND DISPLAY_KEY = 'PROJECT_DESCRIPTION';
+    SELECT count(1) INTO cnt from Q_TYPE_FIELDS WHERE Q_TYPE = 'APQ' AND Q_FIELD_ID = projectDescID;
+    if cnt < 1 THEN
 		BEGIN
-			SELECT qtf.Q_ORDER INTO projectOrder 
+			SELECT qtf.Q_ORDER INTO projectOrder
 				FROM Q_TYPE_FIELDS qtf inner join Q_FIELD qf 
 				ON qtf.Q_FIELD_ID = qf.ID 
 				WHERE qf.DISPLAY_KEY = 'PROJECT' AND qf.GROUPING_KEY = 'APQ_INFO_GROUP';
 			INSERT INTO Q_TYPE_FIELDS (Q_TYPE , Q_FIELD_ID , Q_ORDER)
-			VALUES ('APQ', 1342, projectOrder + 1);
+			VALUES ('APQ', projectDescID, projectOrder + 1);
+		END;
+    END IF;
+	
+	-- End Updating for APQ --
+	
+	
+	
+	-- Start Updating for AM --
+	
+	-- Insert into Q_FIELD --
+	
+	SELECT COUNT(1) INTO cnt FROM Q_FIELD WHERE GROUPING_KEY = 'AUDIT_INFO_GROUP' AND DISPLAY_KEY = 'PROJECT_DESCRIPTION';
+    IF cnt < 1 THEN
+		BEGIN
+			SELECT MAX(ID) INTO maxIndex FROM Q_FIELD WHERE id < 100000;
+			INSERT INTO Q_FIELD (ID, DISPLAY_KEY , GROUPING_KEY , Q_OP_GROUP_NAME , DB_FIELD , FORCE_UPPER )
+			VALUES (maxIndex + 1, 'PROJECT_DESCRIPTION', 'AUDIT_INFO_GROUP', 'text', 'G_PROJECT.PROJECT_DESC', 'F');
 		End;
 	END IF;
 	
-	-- End Updating for APQ Process --
 	
+	-- Insert into Q_TYPE_FIELDS --
+
+	SELECT ID INTO projectDescID FROM Q_FIELD WHERE GROUPING_KEY = 'AUDIT_INFO_GROUP' AND DISPLAY_KEY = 'PROJECT_DESCRIPTION';
+    SELECT count(1) INTO cnt from Q_TYPE_FIELDS WHERE Q_TYPE = 'AM' AND Q_FIELD_ID = projectDescID;
+    if cnt < 1 THEN
+		BEGIN
+			SELECT qtf.Q_ORDER INTO projectOrder
+				FROM Q_TYPE_FIELDS qtf inner join Q_FIELD qf 
+				ON qtf.Q_FIELD_ID = qf.ID 
+				WHERE qf.DISPLAY_KEY = 'PROJECT' AND qf.GROUPING_KEY = 'AUDIT_INFO_GROUP';
+			INSERT INTO Q_TYPE_FIELDS (Q_TYPE , Q_FIELD_ID , Q_ORDER)
+			VALUES ('AM', projectDescID, projectOrder + 1);
+		END;
+    END IF;
 	
-	-- Start Updating for AM Process --
-	  
+	-- End Updating for AM --
+
 	
-	  	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
