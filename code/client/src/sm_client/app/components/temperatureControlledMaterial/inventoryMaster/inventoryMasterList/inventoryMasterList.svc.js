@@ -203,12 +203,6 @@ class inventoryMasterListService {
                 "alignment": 'center',
                 "dataField": 'inventoryItemNumber',
                 "caption":   lang.INVENTORY_ITEM_NUMBER
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'dateRevised',
-                "dataType":  'datetime',
-                "caption":   lang.DATE_OF_TRANSACTION
             }
         ];
     }
