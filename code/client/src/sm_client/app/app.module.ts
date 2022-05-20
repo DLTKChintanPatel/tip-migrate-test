@@ -5,6 +5,7 @@ import {UIRouterModule} from '@uirouter/angular';
 import {UpgradeModule} from '@angular/upgrade/static';
 import { FormsModule } from '@angular/forms';
 import { ComponentModule } from './components/components.module';
+import { rootScopeProvider } from './common/ajs-upgraded-providers';
 
 @NgModule({
   imports: [
@@ -12,8 +13,9 @@ import { ComponentModule } from './components/components.module';
     UpgradeModule,
     UIRouterUpgradeModule,
     FormsModule,
-    ComponentModule,
+    ComponentModule
   ],
+  providers: [rootScopeProvider]
 })
 
 export class AppNgModule {

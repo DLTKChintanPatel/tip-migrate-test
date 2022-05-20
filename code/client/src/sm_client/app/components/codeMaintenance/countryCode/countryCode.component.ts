@@ -3,8 +3,7 @@
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import DataService from '../../../common/dataservice/dataService';
 import { dataServiceProvider, 
-    messageDialogBoxServiceProvider,
-    rootScopeProvider
+    messageDialogBoxServiceProvider
 } from '../../../common/ajs-upgraded-providers';
 
 import {UIRouter} from '@uirouter/angular';
@@ -22,7 +21,6 @@ import {EventQueueService} from '../../../appEvent/event.queue.service';
         dataServiceProvider,
         messageDialogBoxServiceProvider,
         CountryCodeService,
-        rootScopeProvider,
         // CountryCodeDomain,
         EventQueueService,
     ]

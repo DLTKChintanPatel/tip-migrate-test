@@ -25,7 +25,6 @@ export type AttachmentModuleName = "AC"|"AM"|"CA"|"CH"|"DM"|"G"|"GT"|"IP"|"NC"|"
 export type MemoModuleName = "AC"|"AM"|"CA"|"CH"|"DM"|"G"|"GT"|"IP"|"NC"|"RI"|"SN"|"SPC"|"SR"|"TM"|"TCM"|"APQ"|"FME"|"RSK"|"CM";
 /** Contains the USER information */
 const USER = new WeakMap();
-const MYSCOPE = new WeakMap();
 var currentElement = "";      //Used in helpModalListener() to hold the current listener. Used to check with a local var, so only one will listen runs at once.
 const NOT_SUPPORTED_FORMATS_FOR_JASPER = new Set([ "alignCenter", "alignRight", "alignJustify", "codeBlock", "blockquote" ]);
 
@@ -51,11 +50,12 @@ class BaseComponentController {
     warningMessage: any;
     lang: any;
     deregisterTransitionOnStart?: Function;
+    deregisterLogOutListener?: Function;
     selectedGridColumnsWithOriginalOrder: any;
+    rootScope: any;
 
     constructor(public name: string, public dataService: DataService, public uiRouter: UIRouter, domain: DomainInterface|null, rootScope: any) {
         USER.set(this, dataService.getUser());
-        MYSCOPE.set(this, rootScope);
         this.initialize();
         this.stateTransitionList = [ "app.ipinspection.ipinspectiondetail", "app.nonconformance.nccreate", "app.nonconformance.ncclosure", "app.nonconformance.ncdispositionmanager", "app.nonconformance.nctaskplan", "app.traceableconfiguration.tcdetail" ];
         this.stateToList = [ "app.transfer", "app.dashboard", /*"app.auditscheduling",*/ "app.auditprocessing", "app.correctiveaction", "app.nonconformance.nclist", "app.auditprocess.auditlist", "app.ipinspection.ipinspectionlist", "app.wostatus", "app.processmonthlyresults", "app.suppliermaster.supplierquery" ];
@@ -65,6 +65,7 @@ class BaseComponentController {
         this.configListMap = {};
         this.securityGroups = {};
         this.enums = new Enums();
+        this.rootScope = rootScope;
         //Added to clear domain on business Unit change
         this.userData = dataService.getUser().getUserData();
         if (domain) {
@@ -130,7 +131,7 @@ class BaseComponentController {
     }
 
     deregisterAllEvents() {
-        const deregisterFunctions = [this.deregisterTransitionOnStart]
+        const deregisterFunctions = [this.deregisterTransitionOnStart, this.deregisterLogOutListener]
         deregisterFunctions
             .filter(func => Boolean(func))
             .forEach(func => func());
@@ -193,7 +194,7 @@ class BaseComponentController {
     }
 
     languageReady() {
-        MYSCOPE.get(this).$broadcast('LANGUAGE_READY');
+        this.rootScope.$broadcast('LANGUAGE_READY');
     }
 
     setLanguage() {
@@ -902,7 +903,7 @@ class BaseComponentController {
 
     //Create listeners for the modal help and calls the help. Only one will run at a time (the last thing the user gets into focus).
     helpModalListener(name, helpPage, element) {
-        let scope = MYSCOPE.get(this);      //The current scope.
+        let scope = this.rootScope;      //The current scope.
         var map = { "18": false, "112": false };    //The keys Alt (18) and F1 (112).
 
         function helpEventListener(e) {
@@ -1214,7 +1215,7 @@ class BaseComponentController {
      *
      */
     addLogoutEventListener(listener?) {
-        MYSCOPE.get(this).$on('tip:logout', () => {
+        this.deregisterLogOutListener = this.rootScope.$on('tip:logout', () => {
             if (listener) {
                 listener();
             } else {
