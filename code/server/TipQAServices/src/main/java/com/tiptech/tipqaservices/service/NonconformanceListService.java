@@ -951,6 +951,7 @@ public class NonconformanceListService {
             List<Long> excludeNcSnList = new ArrayList(tempNcRecords.stream().map(NcSQMListDTO::getNcsn).distinct().toList());
             QueryOptionsDTO includeFailChainRecord = getQueryOptionForFailChain(failChainList, excludeNcSnList);
 
+            List<NcSQMListDTO> tempNcRecordsWithNullFailChain = tempNcRecords.stream().filter(tempNcRecord -> !(Objects.nonNull(tempNcRecord.getNcFailChain()))).toList();
             tempNcRecords.addAll(nonconformanceListDAO.getListNc(supplierSiteCodeMap,
                     userInfo.getRestrictCustomer(), userInfo.getBusinessUnit(), businessUnitList, ncTypesToView, includeFailChainRecord,
                     maxplus, businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit())));
@@ -962,6 +963,9 @@ public class NonconformanceListService {
                         combinedNcRecords.addAll(value);
                     });
             tempNcRecords = combinedNcRecords;
+            if(!tempNcRecordsWithNullFailChain.isEmpty()) {
+                tempNcRecords.addAll(tempNcRecordsWithNullFailChain);
+            }
         }
 
         if (!tempNcRecords.isEmpty() && max > 0 && tempNcRecords.size() > max) {
