@@ -1,4 +1,4 @@
-// LINT_TAG 5850CDAB3B7CA5FF93F69ADAB6F15D5A8B61F59399BC3C57AC5ABEE6A973AAB1
+// LINT_TAG D04B33EEE801F0C40C27998B26023331677F09DA02DB4CB2E946019841F9D78E
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -17,7 +17,6 @@ import { openRiTraceSelect } from '../../common/riTraceSelect/riTraceSelect.cont
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 import { openDataSegmentFindForm } from '../../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 import lodash from 'lodash';
-import moment from 'moment';
 
 class TcDetailController extends TraceableConfigurationController {
     constructor ( tcDetailService, traceableconfigurationservice, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout, shopfloorexecutiondomain, $compile, messageDialogBoxService, notificationService, snparamsdomain) {
@@ -1327,13 +1326,7 @@ class TcDetailController extends TraceableConfigurationController {
                 } else if (col.dataField == 'shelfLifeWipExpiration') {
                     col.cellTemplate = (container, options) => {
                         // container.append('<span style="color: white">');
-                        let formattedDateTime = '';
-                        if (options.data.shelfLifeWipExpiration) {
-                            let dateObj = self.frmtDateToDate(options.data.shelfLifeWipExpiration);
-                            formattedDateTime = moment(dateObj).format("MM/DD/YYYY, hh:mm A");
-                        }
-
-                        container.append(formattedDateTime);
+                        container.append(options.data.shelfLifeWipExpiration ? options.data.shelfLifeWipExpiration : '');
                         // container.append('</span>');
                         if (self.isTraceabilityReadOnly(options.data)) {
                             container.addClass('readonly');
