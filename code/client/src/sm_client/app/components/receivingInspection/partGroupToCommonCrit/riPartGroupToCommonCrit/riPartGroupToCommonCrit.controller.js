@@ -1,4 +1,4 @@
-// LINT_TAG 249E445D6BEF2F5F3A6871F166A2E944B3D50661DF6959B04FB62B3105B4ED28
+// LINT_TAG 76ED46AE0C5829CEFA9B26D3C06F7DB790B4198C9E0C1DE0AF369F79C9A52A31
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../riPartGroupToCommonRelation.controller';
@@ -513,8 +513,10 @@ class RiPartGroupToCommonCritController extends PartGroupToCommonRelationControl
         };
         this.riPartGroupToCommonCritListGridData.push(newPartGroupToCommonCrit);
         this.refreshMapSource();
-        this.currentSelectedRecord = newPartGroupToCommonCrit;
-        this.changeSelectedRow();
+        let index = this.riPartGroupToCommonCritListGridData.length - 1;
+        this.currentSelectedRecord =  this.riPartGroupToCommonCritListGridData[index];
+        let datagrid = getGridInstance(this.riPartGroupToCommonCritListGridContainer);
+        datagrid.selectRowsByIndexes(index);
         this.relationDataEdited = true;
         this.relationNewRecord = true;
     }
