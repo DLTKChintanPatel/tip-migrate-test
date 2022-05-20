@@ -1,4 +1,4 @@
-// LINT_TAG F355050155E258AFA1CFD49C8BAF06250071F5AE1E76ACB0922A18D60C6708EA
+// LINT_TAG FC380E9159EE6E8C6A8E1D23241BFA109CE04458E727C9730B1BFA1F4D27B608
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -108,7 +108,7 @@ class gtPMScheduleController extends CodeMaintenanceController {
             "reportOption":     this.record.reportOption,
             "orderBy":          this.record.orderBy,
             "businessUnit":     this.userData.businessUnit,
-            "isReportTypePDF": this.domain.reportType.value == "PDF"
+            "isReportTypePDF":  this.domain.reportType.value == "PDF"
         };
 
         return params;
