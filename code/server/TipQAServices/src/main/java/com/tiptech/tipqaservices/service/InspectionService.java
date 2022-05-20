@@ -4002,7 +4002,7 @@ public class InspectionService {
             }
 
             //INSERTING IN GHOST_TRANS FOR NON_TRACEABLE RECORD
-            if (!"T".equals(ipRecord.getIsSerialized()) && !"T".equals(ipRecord.getIsLotControlled())) {
+            if ("T".equals(inspectionResponseDTO.getFromHost()) && !"T".equals(ipRecord.getIsSerialized()) && !"T".equals(ipRecord.getIsLotControlled())) {
                 //Insert each disposition into seperate row of G_HOST_TRANS
                 if (ipRecordQtyMrb.compareTo(BigDecimal.ZERO) != 0) {
                     saveGHostTables(BigDecimal.ZERO, ipRecordQtyMrb, BigDecimal.ZERO, BigDecimal.ZERO, inspectionResponseDTO, ipRecord.getIpsn(), ipRecord.getHostOrderNumber(), ipRecord.getDateCompleted());
@@ -4040,31 +4040,34 @@ public class InspectionService {
             }
             inspectionResponseDTO.setSerialList(snList);
 
-            logger.log(Level.DEBUG, "callsaveGHostTrans");
-            Map<String, Map<String, BigDecimal>> hostOrderNumberToQtyMap = mergeIpTransactQuantityByHostOrderNumber(ipTransactsList, oldIpTransactList, ipRecord.getHostOrderNumber());
-            for (String hostOrderNumber : hostOrderNumberToQtyMap.keySet()) {
-                Map<String, BigDecimal> dispositionToQtyMap = hostOrderNumberToQtyMap.get(hostOrderNumber);
-                for (String disposition : dispositionToQtyMap.keySet()) {
-                    BigDecimal qty = dispositionToQtyMap.get(disposition);
-                    //Insert MRB qty first so if there is any negative qty, then we meed to insert qty decrement before inserting qty to increment
-                    if ("N".equals(disposition)) {
-                        saveGHostTables(BigDecimal.ZERO, qty, BigDecimal.ZERO, BigDecimal.ZERO, inspectionResponseDTO, ipRecord.getIpsn(), ipRecord.getHostOrderNumber(), ipRecord.getDateCompleted());
+            if ("T".equals(inspectionResponseDTO.getFromHost())) {
+                logger.log(Level.DEBUG, "callsaveGHostTrans");
+                Map<String, Map<String, BigDecimal>> hostOrderNumberToQtyMap = mergeIpTransactQuantityByHostOrderNumber(ipTransactsList, oldIpTransactList, ipRecord.getHostOrderNumber());
+                for (String hostOrderNumber : hostOrderNumberToQtyMap.keySet()) {
+                    Map<String, BigDecimal> dispositionToQtyMap = hostOrderNumberToQtyMap.get(hostOrderNumber);
+                    for (String disposition : dispositionToQtyMap.keySet()) {
+                        BigDecimal qty = dispositionToQtyMap.get(disposition);
+                        //Insert MRB qty first so if there is any negative qty, then we meed to insert qty decrement before inserting qty to increment
+                        if ("N".equals(disposition)) {
+                            saveGHostTables(BigDecimal.ZERO, qty, BigDecimal.ZERO, BigDecimal.ZERO, inspectionResponseDTO, ipRecord.getIpsn(), ipRecord.getHostOrderNumber(), ipRecord.getDateCompleted());
+                        }
                     }
-                }
-                for (String disposition : dispositionToQtyMap.keySet()) {
-                    BigDecimal qty = dispositionToQtyMap.get(disposition);
-                    switch (disposition) {
-                        case "A":
-                            saveGHostTables(qty, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, inspectionResponseDTO, ipRecord.getIpsn(), ipRecord.getHostOrderNumber(), ipRecord.getDateCompleted());
-                            break;
-                        case "S":
-                            saveGHostTables(BigDecimal.ZERO, BigDecimal.ZERO, qty, BigDecimal.ZERO, inspectionResponseDTO, ipRecord.getIpsn(), ipRecord.getHostOrderNumber(), ipRecord.getDateCompleted());
-                            break;
-                        case "R":
-                            saveGHostTables(BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, qty, inspectionResponseDTO, ipRecord.getIpsn(), ipRecord.getHostOrderNumber(), ipRecord.getDateCompleted());
-                            break;
-                        default:
-                            break;
+
+                    for (String disposition : dispositionToQtyMap.keySet()) {
+                        BigDecimal qty = dispositionToQtyMap.get(disposition);
+                        switch (disposition) {
+                            case "A":
+                                saveGHostTables(qty, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, inspectionResponseDTO, ipRecord.getIpsn(), ipRecord.getHostOrderNumber(), ipRecord.getDateCompleted());
+                                break;
+                            case "S":
+                                saveGHostTables(BigDecimal.ZERO, BigDecimal.ZERO, qty, BigDecimal.ZERO, inspectionResponseDTO, ipRecord.getIpsn(), ipRecord.getHostOrderNumber(), ipRecord.getDateCompleted());
+                                break;
+                            case "R":
+                                saveGHostTables(BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, qty, inspectionResponseDTO, ipRecord.getIpsn(), ipRecord.getHostOrderNumber(), ipRecord.getDateCompleted());
+                                break;
+                            default:
+                                break;
+                        }
                     }
                 }
             }
