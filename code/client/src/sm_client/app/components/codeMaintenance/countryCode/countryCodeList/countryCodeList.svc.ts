@@ -2,6 +2,7 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import DataService from '../../../../common/dataservice/dataService';
+import { Column } from '../../../tipBasicComponents/grid/grid.component'
 
 @Injectable({
   providedIn: 'root',
@@ -13,27 +14,27 @@ export class CountryCodeListService {
         this.dataService = dataService;
     }
 
-    getListGridColumns(lang) {
-        let columns = [
+    getListGridColumns(lang: Map<string, string>) {
+        let columns : Array<Column> = [
             {
                 alignment: 'center',
                 dataField: 'countryCode',
-                caption: lang.COUNTY_CODE
+                caption: lang["COUNTRY_CODE"]
             },
             {
                 alignment: 'center',
                 dataField: 'countryName',
-                caption: lang.COUNTRY_NAME
+                caption: lang["COUNTRY_NAME"]
             },
             {
                 alignment: 'center',
                 dataField: 'whoModified',
-                caption: lang.REVISED_BY
+                caption: lang["REVISED_BY"]
             },
             {
                 alignment: 'center',
                 dataField: 'dateModifiedValue',
-                caption: lang.DATE_REVISED,
+                caption: lang["DATE_REVISED"],
                 dataType : 'date'
             }
         ]

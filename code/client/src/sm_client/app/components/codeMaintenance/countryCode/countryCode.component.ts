@@ -11,6 +11,8 @@ import {CountryCodeService} from './countryCode.svc';
 import {CountryCodeDomain} from './countryCode.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { CountryCodeCommonController } from './countryCodeCommon.controller';
+import { SaveCountryCodeResponseDTO } from '../../../common/dataservice/dto/saveCountryCodeResponseDTO.model';
+import { SaveCountryCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveCountryCodeRequestDTO.model';
 
 @Component({
 	selector: 'countrycode',
@@ -102,13 +104,13 @@ export class CountryCode extends CountryCodeCommonController implements OnInit, 
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    let params = {
+                   let params : SaveCountryCodeRequestDTO = {
                         "gCountryCode": {
                             ...this.domain.currentSelectedRecord,
                             "rstatus": 'A'
                         }
                     };
-                    this.countryCodeService.deleteOrReactivateCountryCodeRecord(params).then(data => {
+                    this.countryCodeService.deleteOrReactivateCountryCodeRecord(params).then((data : SaveCountryCodeResponseDTO) => {
                         if (!data.success) {
                             let warningMessage = data.message;
                             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -122,14 +124,14 @@ export class CountryCode extends CountryCodeCommonController implements OnInit, 
     }
 
     deleteSelectedRecord() {
-        let params = {
+        let params : SaveCountryCodeRequestDTO = {
             "gCountryCode": {
                 ...this.domain.currentSelectedRecord,
                 "rstatus": 'I'
             }
         };
 
-        this.countryCodeService.deleteOrReactivateCountryCodeRecord(params).then(data => {
+        this.countryCodeService.deleteOrReactivateCountryCodeRecord(params).then((data : SaveCountryCodeResponseDTO) => {
             if (!data.success) {
                 let warningMessage = data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

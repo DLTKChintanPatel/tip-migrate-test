@@ -13,7 +13,7 @@ import { CountryCodeListService } from './countryCodeList.svc';
 import {CountryCodeDomain} from '../countryCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import GridComponent from '../../../tipBasicComponents/grid/grid.component';
-import {Column, GridConfig, gridDoubleClick} from '../../../tipBasicComponents/grid/grid.component'
+import {GridConfig, gridDoubleClick} from '../../../tipBasicComponents/grid/grid.component'
 import {UIRouter} from '@uirouter/angular';
 import { objectIsEmpty } from '../../../../utils/objectUtils';
 import { CountryCodeCommonController } from '../countryCodeCommon.controller';
@@ -100,7 +100,7 @@ export class CountryCodeList extends CountryCodeCommonController implements OnIn
 
     getListGridConfig() {
         let gridConfig = new GridComponent().getGridDefaultConfig();
-        gridConfig.columns = this.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.countryCodeListService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         
@@ -189,36 +189,7 @@ export class CountryCodeList extends CountryCodeCommonController implements OnIn
 
         return gridConfig;
     }
-
-    getListGridColumns(lang: any) {
-        let columns : Array<Column> = [
-            {
-                alignment: 'center',
-                dataField: 'countryCode',
-                caption: lang.COUNTY_CODE,
-                dataType: 'string'
-            },
-            {
-                alignment: 'center',
-                dataField: 'countryName',
-                caption: lang.COUNTRY_NAME,
-                dataType: 'string'
-            },
-            {
-                alignment: 'center',
-                dataField: 'whoModified',
-                caption: lang.REVISED_BY,
-                dataType: 'string'
-            },
-            {
-                alignment: 'center',
-                dataField: 'dateModifiedValue',
-                caption: lang.DATE_REVISED,
-                dataType : 'date'
-            }
-        ]
-        return columns;
-    }
+    
 }
 
 export default CountryCodeList;

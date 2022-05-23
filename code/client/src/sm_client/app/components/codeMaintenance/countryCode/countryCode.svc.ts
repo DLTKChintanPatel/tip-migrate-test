@@ -2,6 +2,7 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import DataService from '../../../common/dataservice/dataService';
+import { SaveCountryCodeRequestDTO } from '../../../common/dataservice/dto/saveCountryCodeRequestDTO.model';
 
 @Injectable({
   providedIn: 'root',
@@ -13,7 +14,7 @@ export class CountryCodeService {
         this.dataService = dataService;
     }
 
-    deleteOrReactivateCountryCodeRecord(params) {
-         return this.dataService.saveOrUpdateCountryCode(params).then(result => result.data);
+    deleteOrReactivateCountryCodeRecord(params: SaveCountryCodeRequestDTO) {
+         return this.dataService.saveOrUpdateCountryCode(params).then((result:any) => result.data);
     }
 }

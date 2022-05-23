@@ -18,7 +18,7 @@ export class CountryCodeDomain extends EventQueueService implements DomainInterf
     originalGridData: any;
     newRecord: boolean;
     saveDataDisable: boolean;
-    queryData: { active: boolean; countryName: String; countryCode: String};
+    queryData: { active: boolean; countryName: string; countryCode: string};
     businessUnit: string;
     firstLoad: boolean;
     dataGrid: GridComponent;

@@ -15,6 +15,8 @@ import {CountryCodeCommonController} from '../countryCodeCommon.controller';
 import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
 import $log from 'hlog';
 import {AppEventType} from '../../../../appEvent/event.type';
+import { SaveCountryCodeResponseDTO } from '../../../../common/dataservice/dto/saveCountryCodeResponseDTO.model';
+import { SaveCountryCodeRequestDTO } from '../../../../common/dataservice/dto/saveCountryCodeRequestDTO.model';
 
 @Component({
 	selector: 'countrycodeformview',
@@ -35,7 +37,7 @@ export class CountryCodeFormView extends CountryCodeCommonController implements 
 	record: any;
     vari: any[];
     readOnly: boolean;
-
+    
 	constructor(countryCodeFormViewService: CountryCodeFormViewService, dataService: DataService, 
         countryCodeDomain: CountryCodeDomain, messageDialogBoxService: MessageDialogBoxService, 
         uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
@@ -106,14 +108,15 @@ export class CountryCodeFormView extends CountryCodeCommonController implements 
         if ( this.validationCheck() ) {
             return;
         }
-        let params = {
+        
+        let params : SaveCountryCodeRequestDTO = {
             "gCountryCode": {
                 ...this.record,
                 "rstatus": this.domain.newRecord ? 'A' : this.record.rstatus
             },
         };
 
-        this.countryCodeFormViewService.saveOrUpdateCountryCode(params).then(data => {
+        this.countryCodeFormViewService.saveOrUpdateCountryCode(params).then((data : SaveCountryCodeResponseDTO) => {
             let self = this;
             if (data.message) {
                 let message = data.message;
@@ -121,7 +124,7 @@ export class CountryCodeFormView extends CountryCodeCommonController implements 
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else if (data.gCountryCode) {
                 let countryCodeRecord = data.gCountryCode;
-                countryCodeRecord.dateModifiedValue = dateToFrmtDateDetailed(countryCodeRecord.dateModified);
+                countryCodeRecord["dateModifiedValue"] = dateToFrmtDateDetailed(countryCodeRecord.dateModified);
                 let index = self.domain.originalGridData.findIndex(item => item.countryCode == countryCodeRecord.countryCode);
                 if (index != -1) {
                     self.domain.originalGridData[index] = countryCodeRecord;

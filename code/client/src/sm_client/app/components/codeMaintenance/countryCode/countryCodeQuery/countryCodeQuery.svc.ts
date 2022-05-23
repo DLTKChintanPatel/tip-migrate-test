@@ -2,7 +2,8 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import DataService from '../../../../common/dataservice/dataService';
-import { CountryCodeQueryRequestDTO } from '../../../../common/dataservice/dto/countryCodeQueryRequestDTO';
+import { CountryCodeQueryRequestDTO } from '../../../../common/dataservice/dto/countryCodeQueryRequestDTO.model';
+
 @Injectable({
   providedIn: 'root',
 })
