@@ -2,11 +2,12 @@
 'use strict';
 
 class PartCriticalityCodeListService {
+    dataService: any;
     constructor(dataService) {
         this.dataService = dataService;
     }
 
-    getListGridColumns(lang) {
+    getListGridColumns(lang: any) {
         let columns = [
             {
                 "alignment": 'center',

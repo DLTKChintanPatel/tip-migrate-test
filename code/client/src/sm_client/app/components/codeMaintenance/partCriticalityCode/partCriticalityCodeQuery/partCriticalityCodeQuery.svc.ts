@@ -2,15 +2,16 @@
 'use strict';
 
 class PartCriticalityCodeQueryService {
+    dataService: any;
     constructor ( dataService ) {
         this.dataService = dataService;
     }
 
-    listPartCriticalities(params) {
+    listPartCriticalities(params: any) {
         return this.dataService.listPartCriticalities(params).then(result => result.data);
     }
 
-    static factory ( dataService ) {
+    static factory ( dataService: any ) {
         return new PartCriticalityCodeQueryService( dataService );
     }
 }

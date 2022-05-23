@@ -2,15 +2,16 @@
 'use strict';
 
 class PartCriticalityCodeService {
-    constructor ( dataService ) {
+    dataService: any;
+    constructor ( dataService: any ) {
         this.dataService = dataService;
     }
 
-    saveOrUpdatePartCriticality(params) {
+    saveOrUpdatePartCriticality(params: any) {
         return this.dataService.saveOrUpdatePartCriticality(params).then(result => result.data);
     }
 
-    static factory ( dataService ) {
+    static factory ( dataService: any ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new PartCriticalityCodeService( dataService );
     }

@@ -11,6 +11,15 @@ import {
 } from './../../../grid/grid.controller';
 
 class PartCriticalityCodeListController extends PartCriticalityCodeController {
+    scope: any;
+    location: any;
+    partCriticalityCodeListService: any;
+    parentScope: any;
+    partCriticalityCodeGridContainer: any;
+    partCriticalityCodeGridGenericName: any;
+    partCriticalityCodeListData: any[];
+    partCriticalityCodeGridConfig: { allowColumnReordering: boolean; columnResizingMode: string; allowColumnResizing: boolean; columnAutoWidth: boolean; columnChooser: { visible: boolean; enabled: boolean; height: number; width: number; mode: string; emptyPanelText: string; }; bindingOptions: { dataSource: string; }; editorOptions: { inputAttr: { autocomplete: string; }; }; export: { enabled: boolean; fileName: string; allowExportSelectedData: boolean; }; grouping: { autoExpandAll: boolean; expandMode: string; }; groupPanel: { visible: boolean; }; filterRow: { visible: boolean; }; headerFilter: { visible: boolean; allowSearch: boolean; }; sorting: { mode: string; }; rowAlternationEnabled: boolean; selection: { mode: string; }; paging: { enabled: boolean; }; scrolling: { mode: string; showScrollbar: string; useNative: boolean; scrollByContent: boolean; scrollByThumb: boolean; }; height: number; wordWrapEnabled: boolean; cacheEnabled: boolean; onContentReady: (e: any, showRecordNum: any) => void; onCellClick: (e: any) => void; customizeColumns: (columns: any) => void; onRowScroll: (e: any) => void; onExporting: (e: any) => void; onContextMenuPreparing: (e: any) => void; };
+    
     constructor(partCriticalityCodeListService, dataService, $state, partCriticalityCodeDomain, $stateParams, $q, $scope, $location, $timeout, partCriticalityCodeService, messageDialogBoxService) {
         super("partCriticalityCodeList", partCriticalityCodeService, dataService, $state, partCriticalityCodeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
@@ -44,10 +53,16 @@ class PartCriticalityCodeListController extends PartCriticalityCodeController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            "enabled": true
+            "enabled": true,
+            "fileName": 'DataFile',
+            "allowExportSelectedData": true
         };
         gridConfig.scrolling = {
-            "mode": 'standard'
+            "mode": 'standard',
+            "showScrollbar": 'always',
+            "useNative": false,
+            "scrollByContent": true,
+            "scrollByThumb": true
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
@@ -66,7 +81,7 @@ class PartCriticalityCodeListController extends PartCriticalityCodeController {
 
                 let lastSelectedRow = self.domain.currentSelectedRecord;
                 let keys = dataGrid.getSelectedRowKeys();
-                if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
+                if (keys.length == 0 && (lastSelectedRow == null || lastSelectedRow === {})) {
                     e.component.selectRowsByIndexes(0);
                     self.partCriticalityCodeRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.partCriticalityCodeRowData) {

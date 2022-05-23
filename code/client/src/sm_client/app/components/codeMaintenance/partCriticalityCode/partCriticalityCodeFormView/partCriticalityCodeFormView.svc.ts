@@ -2,6 +2,7 @@
 'use strict';
 
 class PartCriticalityCodeFormViewService {
+    dataService: any;
     constructor ( dataService ) {
         this.dataService = dataService;
     }

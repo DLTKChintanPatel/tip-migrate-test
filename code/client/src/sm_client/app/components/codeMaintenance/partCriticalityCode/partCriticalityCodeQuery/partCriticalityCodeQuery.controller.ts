@@ -4,6 +4,9 @@ import $log from 'hlog';
 import PartCriticalityCodeController from '../partCriticalityCode.controller';
 
 class PartCriticalityCodeQueryController extends PartCriticalityCodeController {
+    partCriticalityCodeQueryService: any;
+    parentScope: any;
+    location: any;
     constructor(partCriticalityCodeQueryService, dataService, $state, partCriticalityCodeDomain, $stateParams, $q, $scope, $location, $timeout, partCriticalityCodeService, messageDialogBoxService) {
         super("partCriticalityCodeQuery", partCriticalityCodeService, dataService, $state, partCriticalityCodeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;

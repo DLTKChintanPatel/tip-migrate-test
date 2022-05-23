@@ -3,9 +3,6 @@
 import angular from 'angular';
 import 'angular-ui-router';
 import 'angular-sanitize';
-import * as jQuery from 'jquery';
-import * as Globalize from 'jquery/globalize';
-import * as dx from 'devextreme/dist/js/dx.all';
 import partCriticalityCodeQueryComponent from './partCriticalityCodeQuery.component';
 import partCriticalityCodeQueryService from './partCriticalityCodeQuery.svc';
 

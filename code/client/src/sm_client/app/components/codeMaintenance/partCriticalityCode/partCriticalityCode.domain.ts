@@ -1,9 +1,18 @@
 // LINT_TAG CC4CCFB224BD4D47D54A7149D7F951499923B4999BA8F4ADBA8C9023048F3C88
 'use strict';
-import $log from 'hlog';
+import DataSource from 'devextreme/data/data_source';
+import $log from '../../../../scripts/hiram-logger.js';
 
 const AP = new WeakMap();
 class PartCriticalityCodeDomain {
+    recordEdited: boolean;
+    newRecord: boolean;
+    currentSelectedRecord: any;
+    originalGridData: any;
+    originalGridDataResults: any;
+    isScreenReadOnly: boolean;
+    query: {active: boolean, usingChildren: boolean };
+    mapSource: DataSource;
     constructor () {
         this.clear();
     }
@@ -20,13 +29,13 @@ class PartCriticalityCodeDomain {
             "active":        true,
             "usingChildren": false
         };
-        this.mapSource = {};
+        this.mapSource = undefined;
     }
 
     createMapSource() {
-        this.mapSource = new DevExpress.data.DataSource({
-            "store":    this.originalGridData.slice(),
-            "paginate": false
+        this.mapSource = new DataSource({
+           "store":    this.originalGridData.slice(),
+           "paginate": false
         });
     }
 

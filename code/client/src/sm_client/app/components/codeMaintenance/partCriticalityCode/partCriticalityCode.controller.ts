@@ -1,16 +1,20 @@
 // LINT_TAG 2E4D0CDE02D835BCF79D3C37CB092C1D6F7D1B4E3D2506AAA65AA4D723D1F8CB
 'use strict';
-import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
 
 class PartCriticalityCodeController extends CodeMaintenanceController {
+    partCriticalityCodeService: any;
+    domain: any;
+    scope: any;
+    timeout: any;
+    messageDialogBoxService: any;
     constructor(name, partCriticalityCodeService, dataService, $state, partCriticalityCodeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super(name, dataService, partCriticalityCodeDomain, $state, $stateParams, $q, $scope);
         this.partCriticalityCodeService = partCriticalityCodeService;
         this.dataService = dataService;
         this.$state = $state;
         this.domain = partCriticalityCodeDomain;
-        this.Scope = $scope;
+        this.scope = $scope;
         this.timeout = $timeout;
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
@@ -20,7 +24,7 @@ class PartCriticalityCodeController extends CodeMaintenanceController {
         }
         console.log("PartCriticalityCode:", this);
         if (!this.vari) {
-            this.initLanguage(timeout);
+            this.initLanguage($timeout);
         }
 
         let self = this;
@@ -31,7 +35,7 @@ class PartCriticalityCodeController extends CodeMaintenanceController {
         $scope.$on('tip:logout', (event) => {
             this.removeOrAddListeners(false);
             var doLogout = this.cleanup("tip:logout");
-            if (angular.isUndefined(doLogout)) {
+            if (doLogout === undefined) {
                 doLogout = true;
             }
             if (doLogout) {
@@ -84,7 +88,7 @@ class PartCriticalityCodeController extends CodeMaintenanceController {
     setRecord(record) {
         this.domain.currentSelectedRecord = record;
         this.setAccess();
-        this.Scope.$broadcast('PART_CRITICALITY_CODE_RECORD_CHANGED');
+        this.scope.$broadcast('PART_CRITICALITY_CODE_RECORD_CHANGED');
     }
 
     openDeleteConfirmModal() {
@@ -136,7 +140,7 @@ class PartCriticalityCodeController extends CodeMaintenanceController {
 
     removeFromGrid() {
         this.domain.originalGridDataResults.splice(this.domain.currentRecordIndex, 1);
-        this.domain.originalGridData = this.domain.originalGridData.filter(item => !angular.equals(item, this.domain.currentSelectedRecord));
+        this.domain.originalGridData = this.domain.originalGridData.filter((item) => item !== this.domain.currentSelectedRecord);
         if (this.domain.originalGridDataResults.length == 0) {
             this.domain.currentRecordIndex = 0;
             this.domain.currentSelectedRecord = {};
@@ -147,19 +151,19 @@ class PartCriticalityCodeController extends CodeMaintenanceController {
             this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
         }
         this.domain.createMapSource();
-        this.Scope.$broadcast('PART_CRITICALITY_CODE_RECORD_CHANGED');
+        this.scope.$broadcast('PART_CRITICALITY_CODE_RECORD_CHANGED');
     }
 
     createNewPartCriticalityCode() {
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
-        this.Scope.$broadcast('PART_CRITICALITY_CODE_RECORD_CHANGED');
+        this.scope.$broadcast('PART_CRITICALITY_CODE_RECORD_CHANGED');
         this.$state.go('app.codemaintenance.partcriticalitycode.partcriticalitycodeformview');
     }
 
     cancelChanges() {
         this.clearFlags();
-        this.Scope.$broadcast('PART_CRITICALITY_CODE_RECORD_CHANGED');
+        this.scope.$broadcast('PART_CRITICALITY_CODE_RECORD_CHANGED');
     }
 
     clearFlags() {
@@ -168,7 +172,7 @@ class PartCriticalityCodeController extends CodeMaintenanceController {
     }
 
     saveChanges() {
-        this.Scope.$broadcast('SAVE_PART_CRITICALITY_CODE_CHANGES');
+        this.scope.$broadcast('SAVE_PART_CRITICALITY_CODE_CHANGES');
     }
 
     dataModified() {

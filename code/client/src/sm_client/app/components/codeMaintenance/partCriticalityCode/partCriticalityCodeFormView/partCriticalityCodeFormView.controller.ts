@@ -4,6 +4,9 @@ import $log from 'hlog';
 import PartCriticalityCodeController from '../partCriticalityCode.controller';
 
 class PartCriticalityCodeFormViewController extends PartCriticalityCodeController {
+    location: any;
+    partCriticalityCodeFormViewService: any;
+    record: any;
     constructor(partCriticalityCodeFormViewService, dataService, $state, partCriticalityCodeDomain, $stateParams, $q, $scope, $location, $timeout, partCriticalityCodeService, messageDialogBoxService) {
         super("partCriticalityCodeFormView", partCriticalityCodeService, dataService, $state, partCriticalityCodeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
@@ -38,7 +41,7 @@ class PartCriticalityCodeFormViewController extends PartCriticalityCodeControlle
 
     changeRecordTo(record) {
         this.timeout(() => {
-            this.record = angular.copy(record);
+            this.record = Object.assign({}, record);
             if (this.userData.menuAccessMap.MDfrmPartCriticalityCode953 && this.userData.menuAccessMap.MDfrmPartCriticalityCode953.accessType == 'E' && this.userData.businessUnit == this.record.businessUnit && this.record.RStatus != "I") {
                 this.domain.isScreenReadOnly = false;
             } else {
@@ -112,7 +115,7 @@ class PartCriticalityCodeFormViewController extends PartCriticalityCodeControlle
         });
     }
 
-    cleanup ( eventType, event ) {
+    cleanup ( eventType, event? ) {
         $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         switch ( eventType ) {
