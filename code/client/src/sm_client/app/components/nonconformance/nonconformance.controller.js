@@ -1,4 +1,4 @@
-// LINT_TAG 9835E204266967D5D45FE8C072207AACF31E2EA71912FC126549E51BC2A8FAD0
+// LINT_TAG 28079AF09A75493825034CFB30DC962D9E5D8F909499A199272ABE5BF63625D
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -2228,7 +2228,7 @@ class NonconformanceController extends ComponentController {
                     //let stateToGo = 'app.nonconformance.ncidentification';
                     let stateToGo = null;
                     if (!this.domain.isShopFloorNc) {
-                        stateToGo = 'app.nonconformance.ncdisposition';
+                        stateToGo = this.domain.stateToReturn;
                     } else {
                         stateToGo = 'app.shopfloorexecution.sfenonconformance.sfencdisposition';
                     }
