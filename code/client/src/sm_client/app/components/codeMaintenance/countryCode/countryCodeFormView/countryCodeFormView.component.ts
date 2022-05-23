@@ -78,7 +78,7 @@ export class CountryCodeFormView extends CountryCodeCommonController implements 
         });        
 
         this.domain.on(AppEventType.SAVE_COUNTRY_CODE_CHANGES).subscribe(() => {
-            this.saveData();
+            this.saveButtonClicked();
         });
 
     }
@@ -102,6 +102,12 @@ export class CountryCodeFormView extends CountryCodeCommonController implements 
             return true;
         }
         return false;
+    }
+
+    saveButtonClicked() {
+        setTimeout(()=>{
+            this.saveData();
+        }, 200);
     }
 
     saveData() {
