@@ -11,9 +11,9 @@
 	<field name="memoText" class="java.lang.String"/>
 	<field name="attList" class="java.util.ArrayList"/>
 	<detail>
-		<band height="231" splitType="Stretch">
+		<band height="231">
 			<rectangle>
-				<reportElement stretchType="ElementGroupHeight" x="2" y="0" width="552" height="120" uuid="3b9555c2-b9e8-4483-9e9f-815dd1f379f0"/>
+				<reportElement stretchType="RelativeToTallestObject" x="2" y="0" width="552" height="120" isPrintWhenDetailOverflows="true" uuid="3b9555c2-b9e8-4483-9e9f-815dd1f379f0"/>
 			</rectangle>
 			<textField>
 				<reportElement positionType="Float" mode="Opaque" x="189" y="3" width="160" height="16" backcolor="#A1A1A1" uuid="01643933-39f3-46f1-b021-a79f45164de8"/>
