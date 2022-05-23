@@ -1,4 +1,4 @@
-// LINT_TAG 3DF7DF828609210B6282C2EB5DBC4E09A5AEA384E250B9EA1F8C148A1718CE32
+// LINT_TAG 201D28B206A70E739D375A58EDE5A047BB56C1BA2BDE8D48E99F1D002C08AFE3
 'use strict';
 import { openAssetCategoryFindForm } from '../../common/assetCategoryFindForm/assetCategoryFindForm.controller';
 import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
@@ -130,7 +130,7 @@ class gtPmHistoryController extends CodeMaintenanceController {
             "groupBy":             this.record.groupBy,
             "showSqlQuery":        this.record.showSqlQuery,
             "businessUnit":        this.userData.businessUnit,
-            "isReportTypePDF": this.domain.reportType.value == "PDF"
+            "isReportTypePDF":     this.domain.reportType.value == "PDF"
         };
 
         return params;
