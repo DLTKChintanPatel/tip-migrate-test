@@ -63,12 +63,12 @@
 				<text><![CDATA[]]></text>
 			</staticText>
 			<rectangle>
-				<reportElement x="0" y="27" width="569" height="20" uuid="44e85508-093d-4864-a1a3-71fd1fe7294d">
+				<reportElement x="0" y="27" width="569" height="23" uuid="44e85508-093d-4864-a1a3-71fd1fe7294d">
 					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1)]]></printWhenExpression>
 				</reportElement>
 			</rectangle>
 			<staticText>
-				<reportElement x="15" y="27" width="59" height="20" uuid="7e10c343-5138-47a4-abac-c7dbbf5479cd">
+				<reportElement x="0" y="27" width="78" height="22" uuid="7e10c343-5138-47a4-abac-c7dbbf5479cd">
 					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1)]]></printWhenExpression>
 				</reportElement>
 				<textElement>
@@ -77,13 +77,13 @@
 				<text><![CDATA[Date Range:]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement x="78" y="27" width="136" height="20" uuid="27575c8d-98fc-4dcc-9e07-8ee0e7487c45">
+				<reportElement x="79" y="27" width="148" height="22" uuid="27575c8d-98fc-4dcc-9e07-8ee0e7487c45">
 					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1)]]></printWhenExpression>
 				</reportElement>
 				<textFieldExpression><![CDATA[$P{dateRange}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="227" y="27" width="73" height="20" uuid="cd969478-c6b4-4b40-845f-8efd862607d8">
+				<reportElement x="227" y="27" width="73" height="22" uuid="cd969478-c6b4-4b40-845f-8efd862607d8">
 					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1)]]></printWhenExpression>
 				</reportElement>
 				<textElement>
@@ -92,13 +92,13 @@
 				<text><![CDATA[Transaction:]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement x="302" y="27" width="82" height="20" uuid="650b0cf5-b298-4b91-a39b-119e94507326">
+				<reportElement x="302" y="27" width="82" height="22" uuid="650b0cf5-b298-4b91-a39b-119e94507326">
 					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1)]]></printWhenExpression>
 				</reportElement>
 				<textFieldExpression><![CDATA[$P{transaction}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="397" y="27" width="74" height="20" uuid="aebaf5c5-d4f9-4f74-9575-d34a21b71be1">
+				<reportElement x="384" y="27" width="86" height="22" uuid="aebaf5c5-d4f9-4f74-9575-d34a21b71be1">
 					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1)]]></printWhenExpression>
 				</reportElement>
 				<textElement>
@@ -107,7 +107,7 @@
 				<text><![CDATA[Report Option:]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement x="471" y="27" width="98" height="20" uuid="8d16933a-4113-4ea6-a86c-fe8c0b635395">
+				<reportElement x="471" y="27" width="98" height="22" uuid="8d16933a-4113-4ea6-a86c-fe8c0b635395">
 					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1)]]></printWhenExpression>
 				</reportElement>
 				<textFieldExpression><![CDATA[$P{reportOption}]]></textFieldExpression>

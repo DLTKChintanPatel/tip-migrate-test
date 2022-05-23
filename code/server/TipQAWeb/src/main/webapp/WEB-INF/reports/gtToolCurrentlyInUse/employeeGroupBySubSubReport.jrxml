@@ -49,15 +49,15 @@
 	<detail>
 		<band height="30" splitType="Stretch">
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement x="249" y="5" width="71" height="20" uuid="5b997f30-a808-4a5b-9984-6808ad71ed91"/>
+				<reportElement x="248" y="5" width="71" height="20" uuid="5b997f30-a808-4a5b-9984-6808ad71ed91"/>
 				<textFieldExpression><![CDATA[$F{stockRoomLocation}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement x="186" y="5" width="54" height="20" uuid="43f013de-c310-4021-a139-40cbab2643cb"/>
+				<reportElement x="184" y="5" width="54" height="20" uuid="43f013de-c310-4021-a139-40cbab2643cb"/>
 				<textFieldExpression><![CDATA[$F{stockRoom}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement x="335" y="5" width="71" height="20" uuid="164c9cc5-5d6c-4dd3-8992-26a4791d4b72"/>
+				<reportElement x="334" y="5" width="71" height="20" uuid="164c9cc5-5d6c-4dd3-8992-26a4791d4b72"/>
 				<textFieldExpression><![CDATA[$F{issueToLocationCode}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" pattern="M/d/yyyy HH:mm:ss" isBlankWhenNull="true">
@@ -65,15 +65,15 @@
 				<textFieldExpression><![CDATA[$F{dateTaken}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement x="101" y="5" width="70" height="20" uuid="8c66243a-8a04-4d65-81b4-3c039fd4abd2"/>
+				<reportElement x="99" y="5" width="70" height="20" uuid="8c66243a-8a04-4d65-81b4-3c039fd4abd2"/>
 				<textFieldExpression><![CDATA[$F{assetDesc}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement x="422" y="5" width="64" height="20" uuid="2d9e644a-fa90-4452-bdd6-427ed875f06a"/>
+				<reportElement x="418" y="5" width="64" height="20" uuid="2d9e644a-fa90-4452-bdd6-427ed875f06a"/>
 				<textFieldExpression><![CDATA[$F{workOrder}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement x="1" y="5" width="84" height="20" uuid="c4dd7098-b58b-40d4-b806-bcc575ce2028"/>
+				<reportElement x="4" y="5" width="84" height="20" uuid="c4dd7098-b58b-40d4-b806-bcc575ce2028"/>
 				<textFieldExpression><![CDATA[$F{assetNumber}]]></textFieldExpression>
 			</textField>
 		</band>
