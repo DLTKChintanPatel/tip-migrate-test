@@ -1,4 +1,4 @@
-// LINT_TAG 25230294A083BA5F59FA11212C3A6772C0FE303ABD00989AD147A8A25D55A242
+// LINT_TAG 85B72ED699DAE9EABB5D214B70972F779ACC191D9AA0C42C9FF321C035071891
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1350,11 +1350,7 @@ class NcIdentificationController extends NonconformanceController {
                 this.isTraceByLotDateHeat = false;
                 this.isTraceByNone = true;
             }
-            if (this.ncType && this.ncType.promptForTraceability == 'T') {
-                angular.element('#tracebility').modal('show');
-            } else {
-                this.clickOkOnTraceModal();
-            }
+            angular.element('#tracebility').modal('show');
             return;
         }
         this.workOrderSerials = [];
