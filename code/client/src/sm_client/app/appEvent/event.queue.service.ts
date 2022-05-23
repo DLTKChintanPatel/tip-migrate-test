@@ -1,5 +1,5 @@
 import { AppEventType } from "./event.type";
-import { AppEvent } from "./app.event.class";
+import { AppEvent } from "./event.class";
 import { Subject, Observable } from 'rxjs';
 import { filter } from 'rxjs/operators';
 
