@@ -1,4 +1,4 @@
-// LINT_TAG F3352555BF355F62C00524F96BEBB4D926F974C38EEF0F56AA8718A5110D6B0
+// LINT_TAG 218F341B1259A5AA727CCF9AE1942CEC4B9D10BEC7AA22415CAD7C0752FFFEF0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -469,6 +469,9 @@ public class LookupService {
 
     @Autowired
     private ProgramAccess programAccess;
+
+    @Autowired
+    private WorkOrderService workOrderService;
 
     final static Logger logger = LogManager.getLogger(LookupService.class);
 
