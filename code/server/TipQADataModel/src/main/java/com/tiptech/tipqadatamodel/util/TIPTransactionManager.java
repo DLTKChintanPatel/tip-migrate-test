@@ -23,7 +23,7 @@ public class TIPTransactionManager extends HibernateTransactionManager {
         try {
             super.doBegin(transaction, definition);
         }catch (Exception e) {
-            logger.error("Hibernate TransactionManager Error is : " + e);
+            logger.error("Hibernate TransactionManager Error is : " + e.getMessage(), e);
             e.printStackTrace();
         }
     }
