@@ -1,4 +1,4 @@
-// LINT_TAG 8F65419834C57F33F99B92B8B7C8F0F7625510416E513FC792E70D89E083DE29
+// LINT_TAG 6DA878B0A760F1C9851BB83B7778957C26E66BA3FC2FF8FF77E4BB8A08182B73
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -195,7 +195,7 @@ public class QicRanksDAO extends BaseDAO{
         query.setParameter("revisedBy", revisedBy);
         query.executeUpdate();
         addQicRankAuditRecord(session, supplierNumber, srCategory, qicCode, businessUnit, qicWeight,
-                siteCode, rank, null, attachmentGrp, revision, revisedBy, currentDate);
+                siteCode, rank, 0L, attachmentGrp, revision, revisedBy, currentDate);
     }
     
     public boolean migrateQicRanks(Session session, String srCategory, String supplierNumber, String defaultSiteCode, String siteCode, String businessUnit, List<SrQicRanks> qicRanks, List<String> qicList) {

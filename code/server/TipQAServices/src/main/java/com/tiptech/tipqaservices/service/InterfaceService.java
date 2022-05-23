@@ -1787,7 +1787,12 @@ public class InterfaceService {
                         || ("BigDecimal").equals(dataType)) {
                     column.setDataType("number");
                 } else if(("Date").equalsIgnoreCase(dataType)) {
-                    column.setDataType("date");
+                    // TCS-2030 - setting Date datatype to datetime for gHostTransMaterialTransactions only for now.
+                    if (tableType.equals("gHostTransMaterialTransactions")) {
+                        column.setDataType("datetime");
+                    } else {
+                        column.setDataType("date");
+                    }
                 } else if(("Timestamp").equalsIgnoreCase(dataType)){
                     column.setDataType("datetime");
                 }

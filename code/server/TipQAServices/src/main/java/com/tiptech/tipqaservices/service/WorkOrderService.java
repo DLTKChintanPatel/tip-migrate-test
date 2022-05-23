@@ -1,4 +1,4 @@
-// LINT_TAG 3D64085FC38FF80A631D713775C9032ECDBC01239FE1A59483596C94C213C033
+// LINT_TAG 9FF1E85954DE1475704BEB6167CEE10BEA56DD2361504C7018EA307B5CCA325D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -473,14 +473,14 @@ public class WorkOrderService {
                     }
 
                     if("CLS".equals(nc.getNcStatus())) {
-                        if(StringUtils.isNotEmpty(nc.getReworkOperationCode())
+                        if(!isNullorEmpty(nc.getReworkOperationCode())
                                 && nc.getReworkOperationCode().equals(item.getOperationCode())
                                 && nc.getReworkStepOrder() == item.getStepOrder()
                                 && nc.getReworkStepOrderSub() == item.getStepOrderSub()) {
                             reworkCloseCnt = isStepTheLastInNcWorkFlow(nc, item) ? reworkCloseCnt + 1 : reworkCloseCnt;
                             continue nextNc;
                         }
-                        if(StringUtils.isNotEmpty(nc.getHoldOperationCode())
+                        if(!isNullorEmpty(nc.getHoldOperationCode())
                                 && nc.getHoldOperationCode().equals(item.getOperationCode())
                                 && nc.getHoldStepOrder() == item.getStepOrder()
                                 && nc.getHoldStepOrderSub() == item.getStepOrderSub()) {
@@ -489,7 +489,7 @@ public class WorkOrderService {
                         }
                     }
 
-                    if(StringUtils.isNotEmpty(nc.getReworkOperationCode())
+                    if(!isNullorEmpty(nc.getReworkOperationCode())
                             && ("WCL".equals(nc.getNcStatus())
                             || ("WCA".equals(nc.getNcStatus()) && "T".equals(nt.getMoveCcaToCls())))) {
 
@@ -501,7 +501,7 @@ public class WorkOrderService {
                         continue nextNc;
                     }
 
-                    if(StringUtils.isNotEmpty(nc.getHoldOperationCode())
+                    if(!isNullorEmpty(nc.getHoldOperationCode())
                             && ("SPR".equals(nc.getNcStatus())
                             || "WPD".equals(nc.getNcStatus())
                             || "WD".equals(nc.getNcStatus())
@@ -536,7 +536,7 @@ public class WorkOrderService {
                     continue nextNc;
                 }
 
-                if(StringUtils.isNotEmpty(nc.getOperationCode())
+                if(!isNullorEmpty(nc.getOperationCode())
                         && nc.getOperationCode().equals(item.getOperationCode())
                         && nc.getStepOrder() == item.getStepOrder()
                         && nc.getStepOrderSub() == item.getStepOrderSub() && holdOpCheck) {
