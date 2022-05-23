@@ -1,4 +1,4 @@
-// LINT_TAG A31F8175978725F8A744EBEB842BCFF9F109B29535A62D8D66B70143BE2AADD4
+// LINT_TAG 2BA4794B8ADD06EC17703D18856F3DCC215DFA6637D26EC77C4178446E5F29F8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -8,7 +8,6 @@ import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
 import com.tiptech.tipqadatamodel.domain.TCMAllocationStatus;
 import com.tiptech.tipqadatamodel.domain.TcmInventory;
 import com.tiptech.tipqadatamodel.domain.TcmInventoryHist;
-import com.tiptech.tipqadatamodel.domain.UserTimeZoneInfo;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRecordDTO;
 import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRequestDTO;
@@ -32,6 +31,7 @@ import com.tiptech.tipqadatamodel.dto.ViewTransactionDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.commons.lang.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -682,7 +682,7 @@ public class TcmInventoryDAO extends BaseDAO{
     @Transactional
     public List<MaterialAllocationDTO> getMaterialAllocationList(String workOrder, String businessUnit, List<String> businessUnitList) throws SQLException {
         StringBuilder sql = new StringBuilder(2056);
-        sql.append("SELECT IM_MATERIAL_ALLOCATION.IM_MATERIAL_ALLOCATION_PK, ");
+        sql.append("SELECT DISTINCT IM_MATERIAL_ALLOCATION.IM_MATERIAL_ALLOCATION_PK, ");
         sql.append("       IM_MATERIAL_ALLOCATION.WORK_ORDER, ");
         sql.append("       IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER, ");
         sql.append("       IM_MATERIAL_ALLOCATION.ALLOCATION_STATUS, ");
@@ -908,7 +908,8 @@ public class TcmInventoryDAO extends BaseDAO{
     @Transactional
     public List<ViewTransactionDTO> getViewTransactionQueryList(QueryOptionsDTO qOptions, String rStatus, String businessUnit, List<String> businessUnitList, int limit) {
         StringBuilder sql = new StringBuilder(4096);
-        sql.append("SELECT TCM_TRANSACTION.TCM_TRANSACTION_PK, ");
+        sql.append("SELECT  DISTINCT ");
+        sql.append("        TCM_TRANSACTION.TCM_TRANSACTION_PK, ");
         sql.append("        TCM_TRANSACTION.LOT_CODE, ");
         sql.append("        TCM_TRANSACTION.CONTAINER, ");
         sql.append("        TCM_TRANSACTION.INVENTORY_STATUS, ");
@@ -1143,13 +1144,14 @@ public class TcmInventoryDAO extends BaseDAO{
         for(Object[] element : queryResponse) {
             ViewAllocationDTO viewTransactionDTO = new ViewAllocationDTO(element);
             viewTransactionDTO.setDateCured(dateUtils.convertToBuTimeZone(viewTransactionDTO.getDateCured(), timeZone));
-            viewTransactionDTO.setMatHandlingExpLifeDate(dateUtils.convertToBuTimeZone(viewTransactionDTO.getMatHandlingExpLifeDate(), timeZone));
-            viewTransactionDTO.setDateOfInventory(dateUtils.convertToBuTimeZone(viewTransactionDTO.getDateOfInventory(), timeZone));
-            viewTransactionDTO.setShelfLifeExpirationDate(dateUtils.convertToBuTimeZone(viewTransactionDTO.getShelfLifeExpirationDate(), timeZone));
-            viewTransactionDTO.setDateReceiverCompleted(dateUtils.convertToBuTimeZone(viewTransactionDTO.getDateReceiverCompleted(), timeZone));
-            viewTransactionDTO.setShelfLifeWipExpirationDate(dateUtils.convertToBuTimeZone(viewTransactionDTO.getShelfLifeWipExpirationDate(), timeZone));
-            viewTransactionDTO.setCoolerExpirationDate(dateUtils.convertToBuTimeZone(viewTransactionDTO.getCoolerExpirationDate(), timeZone));
-            viewTransactionDTO.setRoomTemperatureExpirationDate(dateUtils.convertToBuTimeZone(viewTransactionDTO.getRoomTemperatureExpirationDate(), timeZone));
+
+//            viewTransactionDTO.setMatHandlingExpLifeDate(dateUtils.convertToBuTimeZone(viewTransactionDTO.getMatHandlingExpLifeDate(), timeZone));
+//            viewTransactionDTO.setDateOfInventory(dateUtils.convertToBuTimeZone(viewTransactionDTO.getDateOfInventory(), timeZone));
+//            viewTransactionDTO.setShelfLifeExpirationDate(dateUtils.convertToBuTimeZone(viewTransactionDTO.getShelfLifeExpirationDate(), timeZone));
+//            viewTransactionDTO.setDateReceiverCompleted(dateUtils.convertToBuTimeZone(viewTransactionDTO.getDateReceiverCompleted(), timeZone));
+//            viewTransactionDTO.setShelfLifeWipExpirationDate(dateUtils.convertToBuTimeZone(viewTransactionDTO.getShelfLifeWipExpirationDate(), timeZone));
+//            viewTransactionDTO.setCoolerExpirationDate(dateUtils.convertToBuTimeZone(viewTransactionDTO.getCoolerExpirationDate(), timeZone));
+//            viewTransactionDTO.setRoomTemperatureExpirationDate(dateUtils.convertToBuTimeZone(viewTransactionDTO.getRoomTemperatureExpirationDate(), timeZone));
             response.add(viewTransactionDTO);
         }
         
@@ -1193,7 +1195,7 @@ public class TcmInventoryDAO extends BaseDAO{
             // TWJ-6383 - To handle more than 2100 lot codes in List
             List<String> lotCodesWithQuote = new ArrayList<>();
             for (String lotCode : req.getLotCodeList()) {
-                lotCodesWithQuote.add("'" + lotCode +"'");
+                lotCodesWithQuote.add(StringHelper.stringToSQLString(lotCode));
             }
             sql.append(" and ");
             sql.append(getInClause("TCM_INVENTORY.LOT_CODE", lotCodesWithQuote));
@@ -1899,7 +1901,7 @@ public class TcmInventoryDAO extends BaseDAO{
 
         List<String> workOrdersWithQuote = new ArrayList<>();
         for (String item : workOrderList) {
-            workOrdersWithQuote.add("'" + item +"'");
+            workOrdersWithQuote.add(StringHelper.stringToSQLString(item));
         }
         sql.append("       AND " + getInClause("IM_MATERIAL_ALLOCATION.WORK_ORDER", workOrdersWithQuote));
 

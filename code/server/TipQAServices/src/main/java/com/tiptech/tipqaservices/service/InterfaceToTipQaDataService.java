@@ -7655,7 +7655,7 @@ public class InterfaceToTipQaDataService {
                                 stgPersonnel.getPersonnelId());
                     }
 
-                    if(!(tmPersonnel.getTmPersonnelPk() > 0L) && isIntegratingActiveDirectory(agentInfo)) {
+                    if(!(tmPersonnel.getTmPersonnelPk() > 0L) && (isIntegratingActiveDirectory(agentInfo) || agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()))) {
                         tmPersonnel = stgPersonnelDAO.getTmPersonnelByPersonnelIdAndMrpType(agentInfo.getMrpType(), stgPersonnel.getPersonnelId());
                     }
 

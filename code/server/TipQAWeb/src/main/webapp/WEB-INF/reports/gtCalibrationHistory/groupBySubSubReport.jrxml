@@ -52,7 +52,7 @@
 	<detail>
 		<band height="17" splitType="Stretch">
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="59" y="-1" width="56" height="15" uuid="aec9cf48-d0f6-4c95-a1af-d14b7c93a93b"/>
+				<reportElement positionType="Float" x="59" y="-1" width="55" height="15" uuid="aec9cf48-d0f6-4c95-a1af-d14b7c93a93b"/>
 				<textElement textAlignment="Center">
 					<font size="11"/>
 					<paragraph lineSpacing="1_1_2"/>
@@ -116,7 +116,7 @@
 				<textFieldExpression><![CDATA[$F{ncNumber}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="0" y="-1" width="60" height="15" uuid="32967368-334d-4d45-8f5e-641fbd262c49"/>
+				<reportElement positionType="Float" x="0" y="-1" width="59" height="15" uuid="32967368-334d-4d45-8f5e-641fbd262c49"/>
 				<textElement textAlignment="Center">
 					<font size="11"/>
 					<paragraph lineSpacing="1_1_2"/>

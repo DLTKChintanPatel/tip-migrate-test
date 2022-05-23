@@ -52,7 +52,7 @@
 				<textFieldExpression><![CDATA[$P{reportHeader}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="0" y="40" width="213" height="19" uuid="d347e231-1cdf-4ccf-b114-596dbc611bdc"/>
+				<reportElement x="0" y="40" width="211" height="19" uuid="d347e231-1cdf-4ccf-b114-596dbc611bdc"/>
 				<box leftPadding="5">
 					<topPen lineWidth="1.0"/>
 					<leftPen lineWidth="1.0"/>
@@ -64,7 +64,7 @@
 				<textFieldExpression><![CDATA["Date Range:  " + $P{dateRange}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="212" y="40" width="177" height="19" uuid="7da8d5dc-58d5-4f3c-8fb7-a475d3125cc8"/>
+				<reportElement x="211" y="40" width="178" height="19" uuid="7da8d5dc-58d5-4f3c-8fb7-a475d3125cc8"/>
 				<box rightPadding="5">
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>

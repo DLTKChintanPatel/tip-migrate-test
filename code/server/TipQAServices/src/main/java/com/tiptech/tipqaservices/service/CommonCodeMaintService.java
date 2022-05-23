@@ -1,4 +1,4 @@
-// LINT_TAG 5E8EFB053C54CED48FA48A78AA10B50C304B1EFDC61FCF1FC136AE4F59E313AA
+// LINT_TAG 12E940F4171166541EECDCD502755755CACA7DE84125D7D19022851EAAC1C822
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6335,6 +6335,12 @@ public class CommonCodeMaintService {
             gtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
             gtMasterDAO.saveOrUpdateGtMaster(gtMaster, false);
         }
+
+        response.setToolNum(req.getToolNum());
+        response.setEscCalibLoginid(req.getEscCalibLoginid());
+        response.setEscCalibDate(req.getEscCalibDate());
+        response.setEscTransLoginid(req.getEscTransLoginid());
+        response.setEscTransDate(req.getEscTransDate());
 
         for (GtPreventMaintenance gtPreventMaintenance : gtPreventMaintenancesFromDb) {
             for (int i = 0; i < gtPreventMaintenances.size(); i++) {

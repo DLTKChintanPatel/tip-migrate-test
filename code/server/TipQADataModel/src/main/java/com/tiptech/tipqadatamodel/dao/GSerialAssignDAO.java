@@ -1,4 +1,4 @@
-// LINT_TAG 3388425308513EE49EA81B919A545BEB001AE4A93DE49303920918DC8E82CA48
+// LINT_TAG A1AB19E794077346528F2CC37853D9CF83981040DFF00E77CCD319AFFF77224C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,7 @@ import com.tiptech.tipqadatamodel.dto.TraceElemTransactionsQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TraceElemTransactionsQueryResponseObj;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -429,7 +430,7 @@ public class GSerialAssignDAO extends BaseDAO {
         boolean includePart = (!isNullorEmpty(snUniqueOrSnPn) && "P".equals(snUniqueOrSnPn));
         List<String> serialsWithQuote = new ArrayList<>();
         for (String serial : serialNums) {
-            serialsWithQuote.add("'" + serial +"'");
+            serialsWithQuote.add(StringHelper.stringToSQLString(serial));
         }
         sql.append("SELECT SERIALNUM \n");
         sql.append("FROM G_SERIAL_ASSIGN \n");

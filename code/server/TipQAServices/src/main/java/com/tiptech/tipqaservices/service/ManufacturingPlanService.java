@@ -1,4 +1,4 @@
-// LINT_TAG DD9489E2E846D0E513C4BBEEBD996FA678329A8811B2AA12E2ABA8F1F482C647
+// LINT_TAG 7DD93DBD58EF720FDEE03F97F9DFE4F8F40E5DBF9FC5459F747EDDFFE5900526
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -3222,8 +3222,12 @@ public class ManufacturingPlanService {
                                     request.getgPlanningApprovalType(),
                                     request.getBusinessUnit(),
                                     utilService.getCurrentLoginId());
+                            if(isNullorEmpty(request.getRevisionForCancelApproval())) {
+                                manufacturingPlanDAO.deleteGWorkOrdersPlanApprs(request.getItemValue(), request.getBusinessUnit(), session);
+                            } else {
+                                manufacturingPlanDAO.deleteGWorkOrdersPlanApprs(request.getItemValue(), request.getBusinessUnit(), request.getRevisionForCancelApproval(), session);
+                            }
 
-                            manufacturingPlanDAO.deleteGWorkOrdersPlanApprs(request.getItemValue(), request.getBusinessUnit(), session);
                         }
                         break;
                         default:

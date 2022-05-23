@@ -11,9 +11,9 @@
 	<field name="memoText" class="java.lang.String"/>
 	<field name="attList" class="java.util.ArrayList"/>
 	<detail>
-		<band height="75" splitType="Stretch">
+		<band height="231" splitType="Stretch">
 			<rectangle>
-				<reportElement stretchType="RelativeToBandHeight" x="2" y="0" width="552" height="75" uuid="3b9555c2-b9e8-4483-9e9f-815dd1f379f0"/>
+				<reportElement stretchType="ElementGroupHeight" x="2" y="0" width="552" height="120" uuid="3b9555c2-b9e8-4483-9e9f-815dd1f379f0"/>
 			</rectangle>
 			<textField>
 				<reportElement positionType="Float" mode="Opaque" x="189" y="3" width="160" height="16" backcolor="#A1A1A1" uuid="01643933-39f3-46f1-b021-a79f45164de8"/>
@@ -23,7 +23,7 @@
 				<textFieldExpression><![CDATA["Inspector's Remarks"]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement x="3" y="19" width="549" height="20" isRemoveLineWhenBlank="true" uuid="bf9fb235-9fcb-42de-9a63-91ca9687f5b3"/>
+				<reportElement x="3" y="19" width="549" height="31" uuid="bf9fb235-9fcb-42de-9a63-91ca9687f5b3"/>
 				<box topPadding="1" leftPadding="1" bottomPadding="1" rightPadding="1">
 					<pen lineWidth="0.0"/>
 					<topPen lineWidth="0.0"/>
@@ -36,11 +36,33 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{memoText}]]></textFieldExpression>
 			</textField>
+			<staticText>
+				<reportElement positionType="Float" mode="Opaque" x="10" y="60" width="121" height="17" backcolor="#CCCCCC" uuid="00c5b08b-8a72-4bae-8304-5d8e5398a563">
+					<printWhenExpression><![CDATA[$F{attList}.size() > 0]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Attachments]]></text>
+			</staticText>
 			<subreport>
-				<reportElement positionType="Float" x="3" y="39" width="549" height="36" isRemoveLineWhenBlank="true" uuid="a0e634df-616e-4bc7-9458-e05303fbcacc"/>
+				<reportElement positionType="Float" x="10" y="80" width="542" height="36" isRemoveLineWhenBlank="true" uuid="a0e634df-616e-4bc7-9458-e05303fbcacc"/>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{attList})]]></dataSourceExpression>
-				<subreportExpression><![CDATA["RIAttachementReport.jasper"]]></subreportExpression>
+				<subreportExpression><![CDATA["RIAttachmentReport_1.jasper"]]></subreportExpression>
 			</subreport>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement x="4" y="60" width="549" height="17" uuid="787f4194-27c6-429a-b19c-533e67c0acf0"/>
+				<box topPadding="1" leftPadding="1" bottomPadding="1" rightPadding="1">
+					<pen lineWidth="0.0"/>
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<textElement markup="html">
+					<font size="11"/>
+				</textElement>
+			</textField>
 		</band>
 	</detail>
 </jasperReport>

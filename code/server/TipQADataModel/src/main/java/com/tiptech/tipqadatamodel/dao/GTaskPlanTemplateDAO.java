@@ -1,4 +1,4 @@
-// LINT_TAG 62C7E4137BEA13DF41EB567401BCB1A631164598BE6C51C4D9661EBD82FC6E86
+// LINT_TAG BC7DFE0AA5EB50CC8F2306B9175BFCBC71374B20C629218F73D61763A10EAAAC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -281,7 +281,8 @@ public class GTaskPlanTemplateDAO extends BaseDAO {
         sql.append(" G_TASK_PLAN_TEMPLATE_LOWER.ASSIGN_TO,");
         sql.append(" G_TASK_CODE.TASK_COMPLETION, ");
         sql.append(" G_TASK_CODE.HEADER, ");
-        sql.append(" G_TASK_CODE.RISK_ASSESSMENT_REQ ");
+        sql.append(" G_TASK_CODE.RISK_ASSESSMENT_REQ, ");
+        sql.append(" G_TASK_CODE.TASK_APPROVAL_REQUIRED ");
         sql.append(" FROM G_TASK_PLAN_TEMPLATE_LOWER");
         sql.append(" LEFT JOIN G_TASK_CODE");
         sql.append(" ON  G_TASK_PLAN_TEMPLATE_LOWER.TASK_CODE = G_TASK_CODE.TASK_CODE AND G_TASK_PLAN_TEMPLATE_LOWER.BUSINESS_UNIT = G_TASK_CODE.BUSINESS_UNIT");

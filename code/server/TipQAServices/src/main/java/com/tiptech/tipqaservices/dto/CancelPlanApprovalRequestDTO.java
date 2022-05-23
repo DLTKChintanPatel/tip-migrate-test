@@ -1,4 +1,4 @@
-// LINT_TAG DDEE77C494A8B8FCBADE55F2A2B03FACB9A96645A953D6BF9239ED26B99C5853
+// LINT_TAG 61E411CD2F4CAA9D562A14D4577F2C7DF123201FC053EDF593A257EFE3FC6A52
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -15,6 +15,7 @@ public class CancelPlanApprovalRequestDTO extends BaseDTO{
     public String businessUnit;
     public Long planRevision;
     public String gPlanningApprovalType;
+    public String revisionForCancelApproval;
 
     public String getPlanItem() {
         return planItem;
@@ -67,6 +68,10 @@ public class CancelPlanApprovalRequestDTO extends BaseDTO{
     public String getgPlanningApprovalType() {
         return gPlanningApprovalType;
     }
+
+    public void setRevisionForCancelApproval(String revisionForCancelApproval) { this.revisionForCancelApproval = revisionForCancelApproval; }
+
+    public String getRevisionForCancelApproval() { return  revisionForCancelApproval; }
 
     public void setgPlanningApprovalType(String gPlanningApprovalType) {
         this.gPlanningApprovalType = gPlanningApprovalType;

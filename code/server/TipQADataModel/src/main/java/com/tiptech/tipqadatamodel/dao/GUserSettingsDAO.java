@@ -1,6 +1,7 @@
-// LINT_TAG F9CA2CF4059745A392C572F0A0CDE83089E01958AD8C3B9D2226E1FC9193DA85
+// LINT_TAG E3401AB32FDE44C05E83BB78790BF9E2480301F7DB82F6FB70118D802CB87BF2
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
 import com.tiptech.tipqadatamodel.domain.GAudit;
 import com.tiptech.tipqadatamodel.domain.GLoggedInUsers;
 import com.tiptech.tipqadatamodel.domain.GUserSettings;
@@ -347,5 +348,13 @@ public class GUserSettingsDAO extends BaseDAO{
         Clob clob = org.hibernate.Hibernate.getLobCreator(session).createClob(ldata);
         gUserSettings.setLData(clob);
         return gUserSettings;
+    }
+
+    public boolean checkWhoRespInternal(String loginId, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AcIdSupplierRel.class);
+        cr.add(Restrictions.eq("loginid", loginId));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        return cr.list().size() > 0;
     }
 }

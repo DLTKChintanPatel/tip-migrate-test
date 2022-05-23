@@ -1,4 +1,4 @@
-// LINT_TAG B12C7204DD39E3610FD89B524BBFE11CC171E4A3276A24460365F4ADB2BD2EC
+// LINT_TAG D1AC80D233FA2626E245C04421506493F9E063A2B837BC696F9B4187F98CBBD8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.NcDispManagerHist;
 import com.tiptech.tipqadatamodel.domain.NclineD;
 import com.tiptech.tipqadatamodel.dto.DispositionManagerRequestDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -454,7 +455,7 @@ public class NonconformanceDispositionManagerDAO extends BaseDAO {
 
         List<String> partsWithQuote = new ArrayList<>();
         for (String partNumber : partList) {
-            partsWithQuote.add("'" + partNumber +"'");
+            partsWithQuote.add(StringHelper.stringToSQLString(partNumber));
         }
 
         sb.append("SELECT NCLINE_D.* \n");

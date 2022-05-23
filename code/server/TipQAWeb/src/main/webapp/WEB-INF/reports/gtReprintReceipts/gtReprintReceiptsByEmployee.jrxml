@@ -49,17 +49,35 @@
 					<bottomPen lineWidth="1.25"/>
 					<rightPen lineWidth="1.25"/>
 				</box>
+				<staticText>
+					<reportElement style="BoldFont" x="259" y="1" width="100" height="20" uuid="c99ff809-e8f7-4216-8a58-379a69f2b014"/>
+					<textElement textAlignment="Right">
+						<font isBold="true"/>
+					</textElement>
+					<text><![CDATA[Transaction]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="361" y="2" width="100" height="20" uuid="c6087528-bc6f-46f8-8c23-f09cbac4e4fc"/>
+					<textElement>
+						<font size="9" isBold="false"/>
+					</textElement>
+					<text><![CDATA[By Employee]]></text>
+				</staticText>
+				<textField isBlankWhenNull="true">
+					<reportElement x="139" y="3" width="111" height="17" uuid="ba2fc0a7-e8a3-4425-a672-2d51793a0fa4"/>
+					<textElement>
+						<font size="9"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$P{reportOption}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement style="BoldFont" x="37" y="2" width="100" height="20" uuid="45aaf963-a457-4911-94a6-ee856d0b4e4d"/>
+					<textElement textAlignment="Right">
+						<font isBold="true"/>
+					</textElement>
+					<text><![CDATA[Report Option]]></text>
+				</staticText>
 			</frame>
-			<rectangle>
-				<reportElement x="0" y="0" width="570" height="24" forecolor="#CCCCCC" backcolor="#CCCCCC" uuid="c0a38d58-cd41-4bcb-b7ae-8b233720f4a8"/>
-			</rectangle>
-			<staticText>
-				<reportElement x="397" y="34" width="100" height="20" uuid="c6087528-bc6f-46f8-8c23-f09cbac4e4fc"/>
-				<textElement>
-					<font size="9" isBold="false"/>
-				</textElement>
-				<text><![CDATA[By Employee]]></text>
-			</staticText>
 			<line>
 				<reportElement x="0" y="58" width="552" height="1" uuid="7c7fa517-42a3-4555-82bb-7c1cf63c8373"/>
 				<graphicElement>
@@ -67,28 +85,7 @@
 				</graphicElement>
 			</line>
 			<staticText>
-				<reportElement style="BoldFont" x="68" y="33" width="100" height="20" uuid="45aaf963-a457-4911-94a6-ee856d0b4e4d"/>
-				<textElement textAlignment="Right">
-					<font isBold="true"/>
-				</textElement>
-				<text><![CDATA[Report Option]]></text>
-			</staticText>
-			<staticText>
-				<reportElement style="BoldFont" x="291" y="33" width="100" height="20" uuid="c99ff809-e8f7-4216-8a58-379a69f2b014"/>
-				<textElement textAlignment="Right">
-					<font isBold="true"/>
-				</textElement>
-				<text><![CDATA[Transaction]]></text>
-			</staticText>
-			<textField isBlankWhenNull="true">
-				<reportElement x="174" y="34" width="111" height="17" uuid="ba2fc0a7-e8a3-4425-a672-2d51793a0fa4"/>
-				<textElement>
-					<font size="9"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$P{reportOption}]]></textFieldExpression>
-			</textField>
-			<staticText>
-				<reportElement x="164" y="0" width="227" height="22" forecolor="#000000" uuid="eed3034f-77eb-4958-8919-d09e5234fc52"/>
+				<reportElement mode="Opaque" x="0" y="0" width="570" height="22" forecolor="#000000" backcolor="#CCCCCC" uuid="eed3034f-77eb-4958-8919-d09e5234fc52"/>
 				<textElement textAlignment="Center">
 					<font size="15" isBold="true"/>
 				</textElement>
@@ -116,7 +113,7 @@
 	<pageFooter>
 		<band height="27">
 			<textField>
-				<reportElement x="462" y="0" width="57" height="18" uuid="2f366461-4ef3-470c-a0c7-681585624ed3"/>
+				<reportElement x="460" y="0" width="58" height="18" uuid="2f366461-4ef3-470c-a0c7-681585624ed3"/>
 				<box>
 					<topPen lineWidth="2.0"/>
 				</box>
@@ -124,7 +121,7 @@
 				<textFieldExpression><![CDATA["Page " + $V{PAGE_NUMBER}]]></textFieldExpression>
 			</textField>
 			<textField evaluationTime="Report">
-				<reportElement x="519" y="0" width="48" height="18" uuid="49bac4c0-639b-43cc-bf67-217fe0925a55"/>
+				<reportElement x="518" y="0" width="48" height="18" uuid="49bac4c0-639b-43cc-bf67-217fe0925a55"/>
 				<box>
 					<topPen lineWidth="2.0"/>
 				</box>
@@ -132,7 +129,7 @@
 				<textFieldExpression><![CDATA[" of " + $V{PAGE_NUMBER}]]></textFieldExpression>
 			</textField>
 			<textField pattern="MMMMM dd, yyyy HH:mm">
-				<reportElement x="0" y="0" width="467" height="18" uuid="08f30fa9-efb3-4215-bfc9-e7a82c503f5c"/>
+				<reportElement x="0" y="0" width="460" height="18" uuid="08f30fa9-efb3-4215-bfc9-e7a82c503f5c"/>
 				<box>
 					<topPen lineWidth="2.0"/>
 				</box>

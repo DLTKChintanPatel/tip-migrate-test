@@ -19,7 +19,7 @@
 	<detail>
 		<band height="33" splitType="Stretch">
 			<textField pattern="MM/dd/yyyy" isBlankWhenNull="true">
-				<reportElement x="0" y="5" width="60" height="26" uuid="bd4b62a5-2a47-45d4-ae7e-89720c5f8bce">
+				<reportElement x="0" y="5" width="59" height="26" uuid="bd4b62a5-2a47-45d4-ae7e-89720c5f8bce">
 					<property name="ireport.zoom" value="1.6105100000000008"/>
 					<property name="ireport.x" value="0"/>
 					<property name="ireport.y" value="0"/>
@@ -36,7 +36,7 @@
 				<textFieldExpression><![CDATA[$F{outDate}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement x="59" y="5" width="40" height="26" uuid="286956b9-4538-4506-b2b0-d754a2848815">
+				<reportElement x="59" y="5" width="39" height="26" uuid="286956b9-4538-4506-b2b0-d754a2848815">
 					<property name="ireport.zoom" value="1.6105100000000008"/>
 					<property name="ireport.x" value="0"/>
 					<property name="ireport.y" value="0"/>

@@ -1,4 +1,4 @@
-// LINT_TAG F4D6A0F8C813D2161D802C2F6DA5FB9A3A6590C34372B4E6D35582AD55F967CA
+// LINT_TAG FAAF623C0BD371517E833F802ECC939A39B4B6A731B32308F0B4A4FC66FCA36A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcCritAttach;
@@ -1068,7 +1068,8 @@ public class AttachmentsDAO extends BaseDAO {
             responseDTO.setBusinessUnit(businessUnit);
             responseDTO.setDmsn(dmsn);
             responseDTO.setDmsnBusinessUnit(businessUnit);
-            responseDTO.setDocRev(docRev); // This code is incorrect, the following line should be used
+            responseDTO.setDocRev(docRev);
+            responseDTO.setMessage("Success: ");// This code is incorrect, the following line should be used
 //            responseDTO.setDocRev(getDocRevForDmrsn(session, row.getDmrsn(), row.getBusinessUnit()));
 
             return responseDTO;

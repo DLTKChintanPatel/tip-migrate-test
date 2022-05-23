@@ -1,4 +1,4 @@
-// LINT_TAG 2F57DD436B39836F2D91AF749F100970860DE3389945010E4425C67BD762DFBA
+// LINT_TAG 4CE508D1301B648560FA6AAD813E57B8D3A8C525A6E6F6857594E8EF876F7A30
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,17 +10,19 @@ import com.tiptech.tipqadatamodel.dao.GUserSettingsDAO;
 import com.tiptech.tipqadatamodel.domain.GUserSettings;
 import com.tiptech.tipqadatamodel.dto.CollapsiblePanelStateSettingsDTO;
 import com.tiptech.tipqadatamodel.dto.GetCollapsibleStateRequestDTO;
-import com.tiptech.tipqaservices.dto.SuccessDTO;
-import com.tiptech.tipqaservices.dto.UserSettingsGenericRequestDTO;
 import com.tiptech.tipqaservices.dto.GetSplitterSettingsRequestDTO;
 import com.tiptech.tipqaservices.dto.SetSplitterSettingsResponseDTO;
 import com.tiptech.tipqaservices.dto.SplitterSettingsDTO;
+import com.tiptech.tipqaservices.dto.SuccessDTO;
+import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
+import com.tiptech.tipqaservices.dto.UserSettingsGenericRequestDTO;
 import com.tiptech.tipqaservices.dto.UserSettingsRequestDTO;
 import com.tiptech.tipqaservices.dto.UserSettingsResponseDTO;
-import java.sql.Clob;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+
+import java.sql.Clob;
 
 /**
  *
@@ -32,6 +34,9 @@ public class UserSettingsService {
     
     @Autowired
     private GUserSettingsDAO gUserSettingDAO;
+    
+    @Autowired
+    private UserInfo userInfo;
     
     public UserSettingsResponseDTO getUserPreferences(UserSettingsRequestDTO request) throws Exception{
         final String settingType = "4";
@@ -209,5 +214,21 @@ public class UserSettingsService {
         SuccessDTO responseDto = new SuccessDTO();
         responseDto.setSuccess(success);
         return responseDto;
+    }
+
+    public boolean checkWhoRespInternal(UserLoginRequestDTO request) {
+        return gUserSettingDAO.checkWhoRespInternal(request.getLoginId(), request.getBusinessUnit());
+    }
+    
+    public boolean isValidRecordForSupplierRestrictedUser(String supplier, String siteCode, String whoResp, String businessUnit, String siteCodeEnabled) {
+        boolean isWhoRespSupplierRestricted = gUserSettingDAO.checkWhoRespInternal(whoResp, businessUnit);
+        if(isWhoRespSupplierRestricted) {
+            boolean isValid = userInfo.getSuppliers().contains(supplier);
+            if(isValid && "T".equals(siteCodeEnabled)) {
+                isValid = userInfo.getSiteCodesBySupplierNum().get(supplier).contains(siteCode);
+            }
+            return isValid;
+        }
+        return false;
     }
 }

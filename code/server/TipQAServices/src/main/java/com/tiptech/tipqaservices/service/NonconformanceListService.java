@@ -1,11 +1,13 @@
-// LINT_TAG 72544F3DE4886256DC7D84D2980EA174CCBC08CE57D580AA2946D054E6FD26A5
+// LINT_TAG A5239E320978F7C6840F9AF2155F32D34D76C5A7F8091F14EFC8A9EF7FDB70A3
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceListDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.dto.ExportItemDTO;
@@ -34,9 +36,11 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -79,6 +83,12 @@ public class NonconformanceListService {
     
     @Autowired
     private ProjectAccess projectAccess;
+    
+    @Autowired
+    private UserSettingsService userSettingsService;
+
+    @Autowired
+    private BusinessUnitDAO businessUnitDao;
 
     public NonconformanceListResponseDTO getNonconformanceList(NonconformanceListRequestDTO request) throws Exception{
         if(isNull(request)){
@@ -890,11 +900,11 @@ public class NonconformanceListService {
 
     private NcSQMListResponseDTO queryList(QueryOptionsDTO qOptions, Boolean ignoreSupplierRestriction, Boolean showLine, Boolean showTrace,
                                            Boolean limitToLevelOne) throws Throwable {
-        return queryList(qOptions, ignoreSupplierRestriction, showLine, showTrace, limitToLevelOne, null);
+        return queryList(qOptions, ignoreSupplierRestriction, showLine, showTrace, limitToLevelOne, null, false);
     }
 
     private NcSQMListResponseDTO queryList(QueryOptionsDTO qOptions, Boolean ignoreSupplierRestriction, Boolean showLine, Boolean showTrace,
-                                           Boolean limitToLevelOne, Map<String, Set<String>> supplierSiteCodeMap) throws Throwable {
+                                           Boolean limitToLevelOne, Map<String, Set<String>> supplierSiteCodeMap, Boolean includeFailChain) throws Throwable {
         logger.debug("queryList start: " + Long.toString(System.currentTimeMillis()));
         
         if(!isNull(ignoreSupplierRestriction)) {}
@@ -942,6 +952,30 @@ public class NonconformanceListService {
         List<NcSQMListDTO> tempNcRecords = nonconformanceListDAO.getListNc(supplierSiteCodeMap ,
                 userInfo.getRestrictCustomer(), userInfo.getBusinessUnit(), businessUnitList, ncTypesToView, qOptions,
                 maxplus, businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit()));
+
+        if (includeFailChain != null && includeFailChain) {
+            List<NcSQMListDTO> combinedNcRecords = new ArrayList();
+            List<String> failChainList = new ArrayList(tempNcRecords.stream().map(NcSQMListDTO::getNcFailChain).distinct().toList());
+            List<Long> excludeNcSnList = new ArrayList(tempNcRecords.stream().map(NcSQMListDTO::getNcsn).distinct().toList());
+            QueryOptionsDTO includeFailChainRecord = getQueryOptionForFailChain(failChainList, excludeNcSnList);
+
+            List<NcSQMListDTO> tempNcRecordsWithNullFailChain = tempNcRecords.stream().filter(tempNcRecord -> !(Objects.nonNull(tempNcRecord.getNcFailChain()))).toList();
+            tempNcRecords.addAll(nonconformanceListDAO.getListNc(supplierSiteCodeMap,
+                    userInfo.getRestrictCustomer(), userInfo.getBusinessUnit(), businessUnitList, ncTypesToView, includeFailChainRecord,
+                    maxplus, businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit())));
+
+            tempNcRecords.stream().filter(tempNcRecord -> Objects.nonNull(tempNcRecord.getNcFailChain()))
+                    .collect(Collectors.groupingBy(NcSQMListDTO::getNcFailChain, Collectors.toList()))
+                    .forEach((key, value) -> {
+                        value.sort(Comparator.comparing(NcSQMListDTO::getNcFailChainLvl));
+                        combinedNcRecords.addAll(value);
+                    });
+            tempNcRecords = combinedNcRecords;
+            if(!tempNcRecordsWithNullFailChain.isEmpty()) {
+                tempNcRecords.addAll(tempNcRecordsWithNullFailChain);
+            }
+        }
+
         if (!tempNcRecords.isEmpty() && max > 0 && tempNcRecords.size() > max) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
@@ -979,6 +1013,8 @@ public class NonconformanceListService {
             List<NcCauseCodePortableParametersDTO> causeCodeParamsList = nonconformanceListDAO.getCauseCodePortableParametersByNcsnList(
                     ncsnList, userInfo.getBusinessUnit());
 
+            GBusinessUnit userBusinessUnitObj = businessUnitDao.getGBusinessUnit(userInfo.getBusinessUnit());
+
             for(NcSQMListDTO ncRecord : ncRecordsWithCauseCode){
                 boolean hasSite = utilService.hasSupplierSiteCodeAccess(ncRecord.getNcSupplier(), ncRecord.getSiteCode());
                 if(!hasSite) {
@@ -987,25 +1023,17 @@ public class NonconformanceListService {
                 if(userInfo.getLoginId().equals(ncRecord.getNcWhoResp())) {
                     ncRecords.add(ncRecord);
                 } else {
-                    List<NcCauseCodePortableParametersDTO> causeCodeParamsForNcsn = new ArrayList<>();
-
-                    if (!isNull(causeCodeParamsList) && !causeCodeParamsList.isEmpty()) {
-                        if ("T".equals(ncRecord.getTypeSrRate())) {
-                            causeCodeParamsForNcsn = causeCodeParamsList.stream().filter(param ->
-                                    param.getNcsn() == ncRecord.getNcsn() &&
-                                        param.getTabCode().equals(ncRecord.getSrCauseCodeUsedFromTab())
-                            ).collect(Collectors.toList());
-                        } else {
-                            causeCodeParamsForNcsn = causeCodeParamsList.stream().filter(param ->
-                                    param.getNcsn() == ncRecord.getNcsn()).collect(Collectors.toList());
-                        }
-                    }
-
-                    if ((!causeCodeParamsForNcsn.isEmpty()
-                            && causeCodeParamsForNcsn.stream().noneMatch(param -> "F".equals(param.getAllowPortableView()) && "F".equals(param.getChargeV())))
-                            || (causeCodeParamsForNcsn.isEmpty() && "T".equals(ncRecord.getAllowPortalViewWoCause()))) {
+                    //TWJ-4873: If the NC record is not assigned to the currently logged in user 
+                    //then regardless of the parameters, show all the records that are assigned to logins associated to the same supplier/site code
+                    boolean isNcWhoRespHasAssociatedToSameSupplierSiteComb = userSettingsService.isValidRecordForSupplierRestrictedUser(ncRecord.getNcSupplier(), 
+                            ncRecord.getSiteCode(), ncRecord.getNcWhoResp(), userInfo.getBusinessUnit(), userBusinessUnitObj.getActivateSupplierBySiteCode());
+                    if(isNcWhoRespHasAssociatedToSameSupplierSiteComb) {
                         ncRecords.add(ncRecord);
                     }
+
+                    //TWJ-4873: For now we are overlooking all the cause code parameters if the whoResp is associated to same supplier combination
+//                    addToNcQueryListBasedOnCauseCodeParamsForSupplierRestricted(ncRecords, ncRecord, causeCodeParamsList);
+                    
                 }
 
             }
@@ -1050,9 +1078,44 @@ public class NonconformanceListService {
         return response;
     }
     
+    private void addToNcQueryListBasedOnCauseCodeParamsForSupplierRestricted(List<NcSQMListDTO> ncRecords, NcSQMListDTO ncRecord,  List<NcCauseCodePortableParametersDTO> causeCodeParamsList) {
+        List<NcCauseCodePortableParametersDTO> causeCodeParamsForNcsn = new ArrayList<>();
+
+        if (!isNull(causeCodeParamsList) && !causeCodeParamsList.isEmpty()) {
+            if ("T".equals(ncRecord.getTypeSrRate())) {
+                causeCodeParamsForNcsn = causeCodeParamsList.stream().filter(param ->
+                        param.getNcsn() == ncRecord.getNcsn() &&
+                                param.getTabCode().equals(ncRecord.getSrCauseCodeUsedFromTab())
+                ).collect(Collectors.toList());
+            } else {
+                causeCodeParamsForNcsn = causeCodeParamsList.stream().filter(param ->
+                        param.getNcsn() == ncRecord.getNcsn()).collect(Collectors.toList());
+            }
+        }
+
+        if ((!causeCodeParamsForNcsn.isEmpty()
+                && causeCodeParamsForNcsn.stream().noneMatch(param -> "F".equals(param.getAllowPortableView()) && "F".equals(param.getChargeV())))
+                || (causeCodeParamsForNcsn.isEmpty() && "T".equals(ncRecord.getAllowPortalViewWoCause()))) {
+            ncRecords.add(ncRecord);
+        }
+    }
+
+    private QueryOptionsDTO getQueryOptionForFailChain(List<String> failChainList, List<Long> excludeNcSnList) {
+        QueryOptionsDTO option = new QueryOptionsDTO();
+
+        option.getCriteria().add(" AND (NONCONFORM.NC_FAIL_CHAIN IN (:failChainList)) ");
+        option.getLists().put("failChainList", failChainList);
+
+        option.getCriteria().add(" AND (NONCONFORM.NCSN NOT IN (:excludeNcSnList)) ");
+        option.getLists().put("excludeNcSnList", excludeNcSnList);
+
+        return option;
+    }
+    
     public NcSQMListResponseDTO queryListNc(QueryRequestDTO request) throws Throwable {
         QueryOptionsDTO qOptions = queryService.processQuery(request.getQueryType(), request.getConditions());
-        return queryList(qOptions, request.getIgnoreSupplierRestriction(), request.getShowLine(), request.getShowTrace(), request.getLimitToLevelOne(), request.getSupplierSiteCodeMap());
+        return queryList(qOptions, request.getIgnoreSupplierRestriction(), request.getShowLine(), request.getShowTrace(),
+                request.getLimitToLevelOne(), request.getSupplierSiteCodeMap(), request.getIncludeFailChain());
     }
     
     private String getStringQuery(String name, String val) {
