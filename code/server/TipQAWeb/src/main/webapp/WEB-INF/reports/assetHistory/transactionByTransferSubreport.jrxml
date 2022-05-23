@@ -13,7 +13,7 @@
 	<detail>
 		<band height="32" splitType="Stretch">
 			<textField isBlankWhenNull="true">
-				<reportElement mode="Opaque" x="2" y="8" width="263" height="22" isRemoveLineWhenBlank="true" backcolor="#A1A1A1" uuid="ea894bdd-f462-4fa5-a441-9b6f8c1fcbe8"/>
+				<reportElement mode="Opaque" x="7" y="8" width="198" height="22" isRemoveLineWhenBlank="true" backcolor="#A1A1A1" uuid="ea894bdd-f462-4fa5-a441-9b6f8c1fcbe8"/>
 				<box leftPadding="5">
 					<topPen lineWidth="1.0"/>
 					<leftPen lineWidth="1.0"/>
@@ -22,19 +22,7 @@
 				<textElement verticalAlignment="Middle">
 					<font size="12"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Asset Number  "]]></textFieldExpression>
-			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement mode="Opaque" x="93" y="8" width="105" height="22" isRemoveLineWhenBlank="true" backcolor="#A1A1A1" uuid="fdf2107b-bf76-4568-a8d1-cc8201ae5038"/>
-				<box leftPadding="5">
-					<topPen lineWidth="1.0"/>
-					<leftPen lineWidth="1.0"/>
-					<bottomPen lineWidth="1.0"/>
-				</box>
-				<textElement verticalAlignment="Middle">
-					<font size="12"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{toolNum}]]></textFieldExpression>
+				<textFieldExpression><![CDATA["Asset Number  " + $F{toolNum}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement mode="Opaque" x="205" y="8" width="368" height="22" backcolor="#A1A1A1" uuid="733e4aea-7dfa-4c35-a8e5-11b9c2b53897"/>
@@ -71,122 +59,122 @@
 				<text><![CDATA[Transferred In or Restock]]></text>
 			</staticText>
 			<textField textAdjust="StretchHeight">
-				<reportElement x="0" y="20" width="58" height="50" uuid="f022a9d9-5154-4a38-bd5e-8bc0794827b1"/>
+				<reportElement x="0" y="20" width="40" height="60" uuid="f022a9d9-5154-4a38-bd5e-8bc0794827b1"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
-					<font size="12" isBold="true" isItalic="false" isUnderline="false"/>
+					<font size="10" isBold="true" isItalic="false" isUnderline="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Date"]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight">
-				<reportElement x="101" y="20" width="35" height="50" uuid="d28acb84-c785-4e9f-b16e-16875509d021"/>
+				<reportElement x="93" y="20" width="37" height="60" uuid="d28acb84-c785-4e9f-b16e-16875509d021"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
-					<font size="12" isBold="true" isUnderline="false"/>
+					<font size="10" isBold="true" isUnderline="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Stock Room"]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight">
-				<reportElement x="137" y="20" width="52" height="50" uuid="76a827aa-89cb-4d4a-9c05-162ea5b18805"/>
+				<reportElement x="130" y="20" width="58" height="60" uuid="76a827aa-89cb-4d4a-9c05-162ea5b18805"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
-					<font size="12" isBold="true" isUnderline="false"/>
+					<font size="10" isBold="true" isUnderline="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Employee"]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight">
-				<reportElement x="190" y="20" width="50" height="50" uuid="a69d4030-5c4e-4da8-835a-f006eb04e2e1"/>
+				<reportElement x="188" y="20" width="52" height="60" uuid="a69d4030-5c4e-4da8-835a-f006eb04e2e1"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
-					<font size="12" isBold="true" isUnderline="false"/>
+					<font size="10" isBold="true" isUnderline="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Quantity"]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight">
-				<reportElement x="293" y="20" width="58" height="50" uuid="63db10a5-5043-4f1d-977c-e25123ab19ae"/>
+				<reportElement x="292" y="20" width="38" height="60" uuid="63db10a5-5043-4f1d-977c-e25123ab19ae"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
-					<font size="12" isBold="true"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Date"]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="351" y="20" width="45" height="50" uuid="65035e18-5d76-411a-99f4-bb11443325dc"/>
+				<reportElement x="330" y="20" width="53" height="60" uuid="65035e18-5d76-411a-99f4-bb11443325dc"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
-					<font size="12" isBold="true" isUnderline="false"/>
+					<font size="10" isBold="true" isUnderline="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Stock Room Location"]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="396" y="20" width="35" height="50" uuid="c2474e85-7663-4f7a-8c28-ce232a154599"/>
+				<reportElement x="383" y="20" width="42" height="60" uuid="c2474e85-7663-4f7a-8c28-ce232a154599"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
-					<font size="12" isBold="true" isUnderline="false"/>
+					<font size="10" isBold="true" isUnderline="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Stock Room"]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight">
-				<reportElement x="535" y="20" width="38" height="50" uuid="2dff108c-bc16-4c08-ad4e-934aab17c11c"/>
+				<reportElement x="534" y="20" width="38" height="60" uuid="2dff108c-bc16-4c08-ad4e-934aab17c11c"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
-					<font size="12" isBold="true" isUnderline="false"/>
+					<font size="10" isBold="true" isUnderline="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA["In Asset Type"]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight">
-				<reportElement x="431" y="20" width="52" height="50" uuid="01e23dcd-9fa4-43c6-992d-8d2363618b77"/>
+				<reportElement x="425" y="20" width="59" height="60" uuid="01e23dcd-9fa4-43c6-992d-8d2363618b77"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
-					<font size="12" isBold="true" isUnderline="false"/>
+					<font size="10" isBold="true" isUnderline="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Employee"]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight">
-				<reportElement x="484" y="20" width="50" height="50" uuid="8c5625c4-e637-439c-841d-2d3362f9e67d"/>
+				<reportElement x="484" y="20" width="50" height="60" uuid="8c5625c4-e637-439c-841d-2d3362f9e67d"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
-					<font size="12" isBold="true" isUnderline="false"/>
+					<font size="10" isBold="true" isUnderline="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Quantity"]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight">
-				<reportElement x="58" y="20" width="42" height="50" uuid="cec9fa21-9ee4-480a-95b6-d9121a3c6635"/>
+				<reportElement x="40" y="20" width="53" height="60" uuid="cec9fa21-9ee4-480a-95b6-d9121a3c6635"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
-					<font size="12" isBold="true" isUnderline="false"/>
+					<font size="10" isBold="true" isUnderline="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Stock Room Location"]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight">
-				<reportElement x="241" y="20" width="52" height="50" uuid="a85866ec-f19c-402a-a5d2-49dab1f4268d"/>
+				<reportElement x="240" y="20" width="52" height="60" uuid="a85866ec-f19c-402a-a5d2-49dab1f4268d"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
-					<font size="12" isBold="true" isUnderline="false"/>
+					<font size="10" isBold="true" isUnderline="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Out Asset Type"]]></textFieldExpression>
 			</textField>

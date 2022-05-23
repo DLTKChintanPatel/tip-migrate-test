@@ -1,4 +1,4 @@
-// LINT_TAG B864E9DAAA4980172C87FF9687B56058D15F859E3AA9CA1289C66A938C056B9E
+// LINT_TAG B53648A923BE2621F5B7489B7C6F4D29C4B42E6396FECBA18650C716E2AA6B52
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -43,7 +43,7 @@ public class FindSupplierRequestDTO {
     private String businessUnit;
     private String subtierType;
     private Map<String, Set<String>> supplierSiteCodeMap;
-    private Boolean useReqBuOnly;
+    private boolean useReqBuOnly;
 
     public String getSupplier() {
         return supplier;
@@ -197,11 +197,11 @@ public class FindSupplierRequestDTO {
         this.supplierSiteCodeMap = supplierSiteCodeMap;
     }
 
-    public Boolean getUseReqBuOnly() {
+    public boolean getUseReqBuOnly() {
         return useReqBuOnly;
     }
 
-    public void setUseReqBuOnly(Boolean useReqBuOnly) {
+    public void setUseReqBuOnly(boolean useReqBuOnly) {
         this.useReqBuOnly = useReqBuOnly;
     }
 

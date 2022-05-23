@@ -634,7 +634,6 @@ public class NonconformanceListDAO extends BaseDAO {
                 sql.append(crit);
                 sql.append("\n");
             }
-            ////
             sql.append("ORDER BY NONCONFORM.NCSN");
             
             logger.debug( "getListNc: " + sql.toString() );

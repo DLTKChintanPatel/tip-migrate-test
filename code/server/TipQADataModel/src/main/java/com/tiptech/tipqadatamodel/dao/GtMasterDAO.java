@@ -1,4 +1,4 @@
-// LINT_TAG 6ED85FAA7ACB07D5F08E1791B351C073AD2D6B7EB8B411CA4281F6F5DD0C8622
+// LINT_TAG CEDED1F46DA923EDC61198E955C47E623B649059EB71F3FBD6E4AD6089744F36
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1032,7 +1032,6 @@ public class GtMasterDAO extends BaseDAO {
             sql.append("        GT_VEND_USE.OUT_STOCK_ROOM, ");
             sql.append("        GT_MASTER.CONTRACT_AUTH_DOC, ");
             sql.append("        GT_MASTER.GT_STATUS_CODE, ");
-            sql.append("        GT_MASTER.CALIBRATION_COST, ");
             sql.append("        GT_MASTER.CERTIFICATE_NUM, ");
             sql.append("        GT_VEND_USE.SUPPLIER_AUTH_DOC, ");
             sql.append("        GT_VEND_USE.SUPPLIER_AUTH_DATE, ");

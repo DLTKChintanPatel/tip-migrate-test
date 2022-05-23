@@ -19,7 +19,7 @@
 		<band splitType="Stretch"/>
 	</background>
 	<columnHeader>
-		<band height="53" splitType="Stretch">
+		<band height="77" splitType="Stretch">
 			<textField>
 				<reportElement positionType="Float" mode="Opaque" x="0" y="1" width="572" height="20" backcolor="#A1A1A1" uuid="f424cc77-2f84-4874-af3e-22818b7d88ce"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
@@ -28,7 +28,7 @@
 				<textFieldExpression><![CDATA[$P{reportHeader}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight">
-				<reportElement x="391" y="21" width="181" height="19" uuid="7da8d5dc-58d5-4f3c-8fb7-a475d3125cc8">
+				<reportElement x="280" y="46" width="292" height="19" uuid="7da8d5dc-58d5-4f3c-8fb7-a475d3125cc8">
 					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1)]]></printWhenExpression>
 				</reportElement>
 				<box rightPadding="5">
@@ -36,25 +36,26 @@
 					<bottomPen lineWidth="1.0"/>
 					<rightPen lineWidth="1.0"/>
 				</box>
-				<textElement textAlignment="Right" verticalAlignment="Middle">
+				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="12"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Report Option:  " + "Gage and Asset"]]></textFieldExpression>
 			</textField>
 			<line direction="BottomUp">
-				<reportElement x="0" y="45" width="572" height="1" backcolor="#000000" uuid="7241dbc2-19b8-439e-b932-f82b6e060e95"/>
+				<reportElement x="0" y="73" width="572" height="1" backcolor="#000000" uuid="7241dbc2-19b8-439e-b932-f82b6e060e95"/>
 				<graphicElement>
 					<pen lineWidth="2.0" lineStyle="Solid"/>
 				</graphicElement>
 			</line>
 			<textField>
-				<reportElement x="0" y="21" width="259" height="19" uuid="cc1b6491-1e0a-493b-8807-d4017f2935d6">
+				<reportElement x="0" y="22" width="572" height="19" uuid="cc1b6491-1e0a-493b-8807-d4017f2935d6">
 					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1)]]></printWhenExpression>
 				</reportElement>
 				<box leftPadding="5">
 					<topPen lineWidth="1.0"/>
 					<leftPen lineWidth="1.0"/>
 					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
 				</box>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font size="12"/>
@@ -62,12 +63,12 @@
 				<textFieldExpression><![CDATA["Date Range:  " + $P{dateRange}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="224" y="21" width="169" height="19" uuid="201d52ae-91da-4c31-8fcd-1df56cda1312">
+				<reportElement x="0" y="46" width="280" height="19" uuid="201d52ae-91da-4c31-8fcd-1df56cda1312">
 					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1)]]></printWhenExpression>
 				</reportElement>
 				<box rightPadding="5">
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
@@ -79,7 +80,7 @@
 		</band>
 	</columnHeader>
 	<detail>
-		<band height="33" splitType="Stretch">
+		<band height="46" splitType="Stretch">
 			<subreport runToBottom="false">
 				<reportElement x="0" y="0" width="572" height="29" uuid="cb90e101-f1bd-4aea-91e0-fb912431c68f">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>

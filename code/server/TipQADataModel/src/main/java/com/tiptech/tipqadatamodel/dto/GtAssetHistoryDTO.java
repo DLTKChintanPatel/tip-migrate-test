@@ -1,4 +1,4 @@
-// LINT_TAG A360670EFD5C229493F3BFC8021766572240D6382D032E1C44C480828B244A2F
+// LINT_TAG FBB298CCF2A5BE58F1F6E16A5E18637D7619916BFDF804E3E6E270A05906CAC9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -37,6 +37,8 @@ public class GtAssetHistoryDTO {
     private String description;
     private Boolean showSqlQuery;
     private Date toAddedDate;
+    private boolean isReportTypePDF;
+
 
     public Date getToAddedDate() {
         return toAddedDate;
@@ -229,5 +231,9 @@ public class GtAssetHistoryDTO {
     public void setShowSqlQuery(Boolean showSqlQuery) {
         this.showSqlQuery = showSqlQuery;
     }
+
+    public boolean isIsReportTypePDF() { return isReportTypePDF; }
+
+    public void setReportTypePDF(boolean reportTypePDF) { isReportTypePDF = reportTypePDF; }
     
 }

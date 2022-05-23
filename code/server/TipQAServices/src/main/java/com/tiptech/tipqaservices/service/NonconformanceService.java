@@ -1,4 +1,4 @@
-// LINT_TAG B4C1D4DFA72CAAA146C1C85336EABA1F5525AACC20671ADB56004C10AC10CE6E
+// LINT_TAG 78BCE9A759E3EBA6C8C908DE6980982106786DB3B5BECF4BDD476ADD39188342
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -100,6 +100,7 @@ import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.domain.NcSerialCls;
 import com.tiptech.tipqadatamodel.domain.NcSerialCreate;
 import com.tiptech.tipqadatamodel.domain.NcSerialDisp;
+import com.tiptech.tipqadatamodel.domain.NcSerialList;
 import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlan;
@@ -147,6 +148,8 @@ import com.tiptech.tipqadatamodel.dto.NcReverseResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialDataDTO;
+import com.tiptech.tipqadatamodel.dto.NcSerialListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcSerialListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcTracePopupDetailInfoDTO;
 import com.tiptech.tipqadatamodel.dto.NcTraceableHistObj;
 import com.tiptech.tipqadatamodel.dto.NcTraceableHistoryRequestDTO;
@@ -1171,6 +1174,15 @@ public class NonconformanceService {
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
         NcKeyDataGetResponseDTO response = new NcKeyDataGetResponseDTO();
         response.setKeyData(nonconformanceDAO.getNcKeyData(req.getNcsn(), businessUnitList));
+        return response;
+    }
+
+    public NcSerialListResponseDTO getNcSerialList(NcSerialListRequestDTO req) {
+        NcSerialListResponseDTO response = new NcSerialListResponseDTO();
+        if( !isNull(req.getSerialList()) && req.getSerialList().size() !=0 ){
+            List<NcSerialList> ncList = nonconformanceDAO.getNcSerialList(req.getBusinessUnit(),req.getPartNumber(), req.getSerialList());
+            response.setSerialList(ncList);
+        }
         return response;
     }
     
@@ -7097,6 +7109,8 @@ public class NonconformanceService {
             req.setApprovalMtsn(mtsn);
         }
         ncRecord.setApprovalMtsn(memoService.saveMemo("NC", req.getBusinessUnit(), req.getApprovalDescription(), 0L));
+        ncRecord.setDateModified(dateUtils.getCurrentUTCDate());
+        ncRecord.setWhoModified(userInfo.getLoginId());
         nonconformanceDAO.updateNonconformance(ncRecord);
         response.setNcRecord(ncRecord);
         return response;
