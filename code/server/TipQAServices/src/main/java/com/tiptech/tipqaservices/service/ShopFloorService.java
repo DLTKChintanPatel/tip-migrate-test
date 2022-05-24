@@ -3822,6 +3822,11 @@ public class ShopFloorService {
                 batchRecord.setWhoModified(userInfo.getLoginId());
                 batchRecord.setDateModified(now);
                 batchRecord.setRevision(batchRecord.getRevision() + 1);
+                //Check if SFE Batch Records Hist Exists for the new Revision record
+                SfeBatchRecordsHist histRecord = shopFloorDAO.getMaxSfeBatchRecordsHistByRevision(batchRecord.getSnsn(), batchRecord.getBusinessUnit(), batchRecord.getBatchNumber());
+                if(histRecord != null && histRecord.getRevision() >= batchRecord.getRevision()) {
+                    batchRecord.setRevision(histRecord.getRevision()+1);
+                }
                 shopFloorDAO.updateOrSaveSfeBatchRecords(batchRecord, false, null, null);
             } else {
                 //Complete all, update all batches in that particular step
@@ -3833,6 +3838,11 @@ public class ShopFloorService {
                         record.setWhoModified(userInfo.getLoginId());
                         record.setDateModified(now);
                         record.setRevision(record.getRevision() + 1);
+                        //Check if SFE Batch Records Hist Exists for the new Revision record
+                        SfeBatchRecordsHist histRecord = shopFloorDAO.getMaxSfeBatchRecordsHistByRevision(batchRecord.getSnsn(), batchRecord.getBusinessUnit(), batchRecord.getBatchNumber());
+                        if(histRecord != null && histRecord.getRevision() >= batchRecord.getRevision()) {
+                            batchRecord.setRevision(histRecord.getRevision()+1);
+                        }
                         shopFloorDAO.updateOrSaveSfeBatchRecords(record, false, null, null);
                     }
                 }
@@ -3921,6 +3931,11 @@ public class ShopFloorService {
                     batchRecord.setWhoModified(userInfo.getLoginId());
                     batchRecord.setDateModified(now);
                     batchRecord.setRevision(batchRecord.getRevision() + 1);
+                    //Check if SFE Batch Records Hist Exists for the new Revision record
+                    SfeBatchRecordsHist histRecord = shopFloorDAO.getMaxSfeBatchRecordsHistByRevision(batchRecord.getSnsn(), batchRecord.getBusinessUnit(), batchRecord.getBatchNumber());
+                    if(histRecord != null && histRecord.getRevision() >= batchRecord.getRevision()) {
+                        batchRecord.setRevision(histRecord.getRevision()+1);
+                    }
                     shopFloorDAO.updateOrSaveSfeBatchRecords(batchRecord, false, null, null);
                 }
             } else {
@@ -3942,6 +3957,11 @@ public class ShopFloorService {
                                 batchRecord.setWhoModified(userInfo.getLoginId());
                                 batchRecord.setDateModified(now);
                                 batchRecord.setRevision(batchRecord.getRevision() + 1);
+                                //Check if SFE Batch Records Hist Exists for the new Revision record
+                                SfeBatchRecordsHist histRecord = shopFloorDAO.getMaxSfeBatchRecordsHistByRevision(batchRecord.getSnsn(), batchRecord.getBusinessUnit(), batchRecord.getBatchNumber());
+                                if(histRecord != null && histRecord.getRevision() >= batchRecord.getRevision()) {
+                                    batchRecord.setRevision(histRecord.getRevision()+1);
+                                }
                                 shopFloorDAO.updateOrSaveSfeBatchRecords(batchRecord, false, null, null);
                             }
                         }

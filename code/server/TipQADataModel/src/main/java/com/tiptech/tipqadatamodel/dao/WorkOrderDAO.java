@@ -1,15 +1,7 @@
 // LINT_TAG 83AF839628468332BA008343E5CD6F42BCFC8CF06490C4E4C946D221981627D6
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.GSetup;
-import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
-import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
-import com.tiptech.tipqadatamodel.domain.GWorkOrders;
-import com.tiptech.tipqadatamodel.domain.GWorkOrdersAudit;
-import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
-import com.tiptech.tipqadatamodel.domain.SnBomLower;
-import com.tiptech.tipqadatamodel.domain.SnTransCurr;
-import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.domain.*;
 import com.tiptech.tipqadatamodel.dto.MaterialAllocationWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WoOpStepResultDTO;
@@ -3772,5 +3764,16 @@ public class WorkOrderDAO extends BaseDAO {
             modifiedOpInfoList.add(modifiedOpInfo);
         }
         return modifiedOpInfoList;
+    }
+
+    public GWorkOrdersAudit getMaxGWorkOrdersAuditByRevision(String workOrder, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        List<OrderCondition> orders = new ArrayList<>();
+        orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "workOrderRevision"));
+        List<GWorkOrdersAudit> gWorkOrdersAuditList = queryList(GWorkOrdersAudit.class, conditions, orders, 1);
+        return (gWorkOrdersAuditList.isEmpty() || gWorkOrdersAuditList.get(0) == null ? null: gWorkOrdersAuditList.get(0));
     }
 }
