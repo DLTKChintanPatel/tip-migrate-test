@@ -1,4 +1,4 @@
-// LINT_TAG CCCC4F98323D89D9B12684E04DC96EDB0185A3A6A4E805D1D8DD49AA7E4CE81
+// LINT_TAG F27E6E2C17D5088BB13C3AF95D8DD2C9E85B6177869EA445F300873E3EFF5184
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -764,7 +764,12 @@ public class TemperatureControlledMaterialService {
         TcmTransaction transactionOutRecord = new TcmTransaction();
 
         if (req.getInventory() != null) {
-            BeanUtils.copyProperties(req.getInventory(), inventoryRecord);
+            inventoryRecord = tcmInventoryDAO.getTCMInventoryRecord(withParentBuList, req.getInventory().getInventoryItemNumber(), "A");
+            if(isNull(inventoryRecord)) {
+                response.setMessage("Entered Inventory Number is invalid.");
+                return response;
+            }
+            //BeanUtils.copyProperties(req.getInventory(), inventoryRecord);
             if (req.getInventory().getTcmTransaction() != null) {
                 BeanUtils.copyProperties(req.getInventory().getTcmTransaction(), transactionOutRecord);
             }
