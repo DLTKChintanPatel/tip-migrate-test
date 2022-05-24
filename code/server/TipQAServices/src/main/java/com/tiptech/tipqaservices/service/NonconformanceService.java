@@ -1,4 +1,4 @@
-// LINT_TAG D1135CE3558FE3CBD6B059D9C16A98F19C4D616686342FB6C3F5D5CCFA895CD2
+// LINT_TAG 30B9C19E7F6A2FD5794DD08C626B62ECE289146EF0AE7B2BDD728406A5C5B5DA
 
 package com.tiptech.tipqaservices.service;
 
@@ -6218,7 +6218,7 @@ public class NonconformanceService {
             if (gDispositionCode != null && "T".equals(gDispositionCode.getForceFailChain()) && (null != updatesNcline.getChildDocNcsn() && updatesNcline.getChildDocNcsn() == 0) && "F".equals(ncType.getActivateDis())) {
                 List<NcPwadmin> ncPwadmins = nonconformanceDAO.getNcPwadmins(req.getLoginId(), req.getBusinessUnit());
                 NcPwadmin ncPwadmin = PropertyHelper.consolidateSecurityProperties(ncPwadmins, NcPwadmin.class);
-                if (!"F".equals(ncPwadmin.getAllowDocumentCreation())) {
+                if ("T".equals(ncPwadmin.getAllowDocumentCreation())) {
                     NcBaseDTO param = new NcBaseDTO();
                     NcTaskPlanTemplatesDTO res = null;
                     param.setBusinessUnit(ncline.getBusinessUnit());
