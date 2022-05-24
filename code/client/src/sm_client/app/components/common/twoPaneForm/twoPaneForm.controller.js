@@ -1,4 +1,4 @@
-// LINT_TAG 744D3B4B31F828B8059AEFD81574429B2031C79683114AB85BC5CA4D9084CE17
+// LINT_TAG 68A21D76FBB5C8AF2A32C600FF25F5AB5298461BC7335BBF6F678B50E86A6AE8
 'use strict';
 import $log from 'hlog';
 
@@ -95,8 +95,8 @@ class TwoPaneFormController {
         this.minLeft = params.minLeft;
         this.minRight = params.minRight;
         this.twoPaneCaller = params.twoPaneCaller;
-        this.langOK = params.OK ? params.OK : this.vari[0].OK;
-        this.langCancel = params.CANCEL ? params.CANCEL : this.vari[0].CANCEL;
+        this.langOK = params.OK ? params.OK : this.pagescope.vari[0].OK;
+        this.langCancel = params.CANCEL ? params.CANCEL : this.pagescope.vari[0].CANCEL;
         this.scrapStatusBySerial = params.scrapStatusBySerial ? params.scrapStatusBySerial : {};
         this.hasDestroyedSerial = false;
         for (let key in this.scrapStatusBySerial) {
