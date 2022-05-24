@@ -1,4 +1,4 @@
-// LINT_TAG 61608B61729B3F7A3CBC0DAACA54E4133A9F519E817DF4297A14BEA2559CAF8D
+// LINT_TAG 17E23AEBEDA4C872A2A116D97CAD96C495846956E1A5F83DC9EBB5D29C58BD5B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1976,91 +1976,12 @@ class ncDiscrepancyController extends NonconformanceController {
                                     this.processChildNc();
                                     deferred.resolve([]);
                                 } else {
-                                    if (!this.domain.saveDispositionCalled) {
-                                        this.saveDiscrepancyData(ncLineList, overWriteTaskPlan, currentLine, notUpdateViews).then( () => {
-                                            deferred.resolve([]);
-                                        });
-                                    }
+                                    this.saveDiscrepancyData(ncLineList, overWriteTaskPlan, currentLine, notUpdateViews).then( () => {
+                                        deferred.resolve([]);
+                                    });
                                 }
                                 deferred.resolve([]);
                             });
-
-                        //todo
-                        //
-                        // this.updateMemosTextForLetter();
-                        // this.ncDiscrepancyService.saveNcDiscrepancy(params)
-                        //     .then(data => {
-                        //         $log.info('Received: ', data);
-                        //         let message = data.message;
-                        //         if (message) {
-                        //             if (message.indexOf("exception") >= 0) {
-                        //                 this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                        //             } else if (message == "FORCE_TO_CREATE_CHILD_NC") {
-                        //                 this.processChildNc();
-                        //             } else {
-                        //                 this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                        //             }
-                        //             deferred.resolve([]);
-                        //         } else {
-                        //             if (data.ncLineC) {
-                        //                 this.ncData.nclinesCaCo = data.ncLineC;
-                        //             }
-                        //             let docRevision = this.getDocRevision(this.ncLineItem, data.ncLineList);
-                        //
-                        //             self.saveCustomElementsData(self.ncLineItem.ncLetter, null, null, docRevision).then(() => {
-                        //                 self.ncData.nclines = data.ncLineList;
-                        //                 self.ncLineItem = self.getNCLine(self.scope.currentNumber);
-                        //                 self.resetMemoTextFlags();
-                        //                 this.domain.lineItemUpdated = true;
-                        //                 super.ncDataWasSaved();
-                        //                 this.checkModifyNcline();
-                        //                 this.caChanged.forEach(index => {
-                        //                     if (index < self.ncData.nclines.length) {
-                        //                         let line = self.ncData.nclines[index];
-                        //                         let oldCaNumber = this.oldCaValues.get(index) || null;
-                        //                         let newCaNumber = line.canumber || null;
-                        //                         if (oldCaNumber != newCaNumber) {
-                        //                             let params2 = {
-                        //                                 "oldCaNumber":  oldCaNumber,
-                        //                                 "oldCaSn":      null,
-                        //                                 "caNumber":     newCaNumber,
-                        //                                 "caSn":         null,
-                        //                                 "modLinkFrom":  'NC',
-                        //                                 "modLinkSn":    this.ncRecord.ncsn,
-                        //                                 "modLinkNum":   this.ncRecord.ncnumber,
-                        //                                 "isMaster":     'F',
-                        //                                 "businessUnit": this.userData.businessUnit,
-                        //                                 "loginId":      this.userData.loginId
-                        //                             };
-                        //                             this.ncDiscrepancyService.insertCaLinkedDocument(params2);
-                        //                         }
-                        //                     }
-                        //                 });
-                        //                 this.caChanged.clear();
-                        //                 this.oldCaValues.clear();
-                        //                 for (let i = 0; i < this.ncData.nclines.length; i++) {
-                        //                     this.oldCaValues.set(i, this.ncData.nclines[i].canumber);
-                        //                 }
-                        //                 self.dataLoading = true;
-                        //                 this.textLoadedSet.clear();
-                        //                 this.investTextLoadedSet.clear();
-                        //                 if (!notUpdateViews) {
-                        //                     self.updateViews();
-                        //                 }
-                        //                 setTimeout(function () {
-                        //                     self.dataLoading = false;
-                        //                 }, 250);
-                        //                 if (!self.processClick) {
-                        //                     self.checkFromState();
-                        //                 }
-                        //                 if (currentLine && !this.isNullOrEmpty(currentLine.disposition) && this.checkForTaskPlan) {
-                        //                     return this.checkAddTaskTemplate();
-                        //                 }
-                        //                 deferred.resolve([]);
-                        //             });
-                        //         }
-                        //     });
-                        //todo
                     }
                 }).catch(() => {
                     deferred.reject([]);
