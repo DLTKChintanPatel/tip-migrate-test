@@ -1,4 +1,4 @@
-// LINT_TAG 2C73BC4001FCF1276291F25EF8070F537F1AEC6A612A9F9D02B30E6C9877D030
+// LINT_TAG 6A59D0A5677CCBCA4E733B2C932BBD573BBCD6B39B44C88D01B0840E3F29DD6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -317,7 +317,7 @@ public class SecurityGroupService {
             for (String module : allowedModules) {
                 if (!"GT".equals(module)) {
                     menuItemAccessList = securityDAO.getMenuItemAccessList( securityGroup, businessUnit, module, (long)0);
-                    acModuleAccessList.addAll(acModuleAccessListFromMenuItemAccessList(menuItemAccessList, securityGroup, businessUnit, (long)0));
+                    acModuleAccessList.addAll(getDefaultVModuleAccessListFromMenuItemAccessList(menuItemAccessList, securityGroup, businessUnit, (long)0));
                 }
             }
 
@@ -332,7 +332,7 @@ public class SecurityGroupService {
         securityDao.saveOrUpdateModuleAccess(acModuleAccessList);
     }
 
-    public List<AcModuleAccess> acModuleAccessListFromMenuItemAccessList(List<AcMenuItemDTO> menuItemAccessList, String securityGroup, String businessUnit, Long acGtsn) {
+    public List<AcModuleAccess> getDefaultVModuleAccessListFromMenuItemAccessList(List<AcMenuItemDTO> menuItemAccessList, String securityGroup, String businessUnit, Long acGtsn) {
         List<AcModuleAccess> acModuleAccessList = new ArrayList<>();
         for (AcMenuItemDTO acMenuItemDTO : menuItemAccessList) {
             if (!StringHelper.isNullorEmpty(acMenuItemDTO.getMenuItem())) {
@@ -578,6 +578,7 @@ public class SecurityGroupService {
     public SecGrpToGtTypeRelResponseDTO saveUpdateSecToGtTypeRel(SecGrpToGtTypeRelSaveRequestDTO request) throws Exception {
         SecGrpToGtTypeRelResponseDTO response = new SecGrpToGtTypeRelResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        AcSecurityGroup securityGroup = securityDao.getSecurityGroup(request.getSecurityGroup(), request.getBusinessUnit());
         for (int i = 0; i < request.getSecGrpToGtTypeRelList().size(); i++) {
             if(!request.isIsDeleting()) {
                 GtType gtType = gtTypeDao.getGtType(request.getSecGrpToGtTypeRelList().get(i).getGtype(), request.getBusinessUnit(), businessUnits);
@@ -586,9 +587,8 @@ public class SecurityGroupService {
                     request.getSecGrpToGtTypeRelList().get(i).setWhoModified(userInfo.getLoginId());
                     boolean isNew = request.getSecGrpToGtTypeRelList().get(i).getAcGtAccessPk() == 0;
                     gtTypeDao.saveOrUpdateAcGtAccess(request.getSecGrpToGtTypeRelList().get(i));
-                    AcSecurityGroup securityGroup = securityDao.getSecurityGroup(request.getSecGrpToGtTypeRelList().get(i).getSecurityGroup(), request.getSecGrpToGtTypeRelList().get(i).getBusinessUnit());
                     if (isNew && "T".equals(securityGroup.getAcSecurityGroupExt().getViewOnlySecurityGroup())) {
-                        updateGTMenuItemAccess(request.getSecGrpToGtTypeRelList().get(i).getSecurityGroup(), request.getSecGrpToGtTypeRelList().get(i).getBusinessUnit(), request.getSecGrpToGtTypeRelList().get(i));
+                        updateGTMenuItemAccess(request.getSecGrpToGtTypeRelList().get(i));
                     }
                 } else {
                     if(isNull(gtType)) {
@@ -611,9 +611,9 @@ public class SecurityGroupService {
         return response;
     }
 
-    public void updateGTMenuItemAccess(String securityGroup, String businessUnit, AcGtAccess acGtAccess) {
-        List<AcMenuItemDTO> menuItemAccessList = securityDAO.getMenuItemAccessList( securityGroup, businessUnit, "GT", acGtAccess.getAcGtsn());
-        List<AcModuleAccess> acModuleAccessList = acModuleAccessListFromMenuItemAccessList(menuItemAccessList, securityGroup, businessUnit, acGtAccess.getAcGtsn());
+    public void updateGTMenuItemAccess(AcGtAccess acGtAccess) {
+        List<AcMenuItemDTO> menuItemAccessList = securityDAO.getMenuItemAccessList( acGtAccess.getSecurityGroup(), acGtAccess.getBusinessUnit(), "GT", acGtAccess.getAcGtsn());
+        List<AcModuleAccess> acModuleAccessList = getDefaultVModuleAccessListFromMenuItemAccessList(menuItemAccessList, acGtAccess.getSecurityGroup(), acGtAccess.getBusinessUnit(), acGtAccess.getAcGtsn());
         securityDao.saveOrUpdateModuleAccess(acModuleAccessList);
     }
     
