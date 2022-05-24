@@ -1,4 +1,4 @@
-// LINT_TAG 6C752BAABA759AE9EC102616D1DBB2AC37B137ED7F147E7B0D82031CAA8A93DD
+// LINT_TAG 2D02208FCF28847296C7A2A2C4A8123BD3907C47D92D91E2EE08FC9634B57B5B
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -59,7 +59,6 @@ class TcmTransactionOutController extends ComponentController {
         this.gridListContainer = this.enums.TCM_TRANSACTION_OUT_GRID_CONTAINER;
         this.gridListConfig = this.getListGridConfig();
         this.getInventoryStatusByStatusType();
-        this.getAllocationStatusList();
         this.resetScreen();
         this.initAttachmentBars();
         this.getTcmSetup();
@@ -319,22 +318,6 @@ class TcmTransactionOutController extends ComponentController {
         return this.userData.menuAccessMap[key] ? this.userData.menuAccessMap[key].accessType : "N";
     }
 
-    getAllocationStatusList() {
-        let params = {
-            "businessUnit": this.userData.businessUnit,
-            "rStatus":      "A"
-        };
-        this.tcmTransactionOutService.getAllocationStatusList(params).then(data => {
-            if (data.message) {
-                this.showWarningMessage(data.message);
-            } else {
-                this.allocationStatusList = data.allocationStatusRecords ? data.allocationStatusRecords.map(row => {
-                    return row.allocStatus;
-                }).sort() : [];
-            }
-        });
-    }
-
     getInventoryStatusByStatusType() {
         let params = {
             "businessUnit": this.userData.businessUnit,
@@ -440,7 +423,6 @@ class TcmTransactionOutController extends ComponentController {
             "inventoryStatus":     '',
             "locationCode":        '',
             "workOrder":           '',
-            "allocationStatus":    '',
             "partNumber":          ''
         };
         this.setFocusToMainField();
@@ -610,10 +592,7 @@ class TcmTransactionOutController extends ComponentController {
     submitTransactions() {
         this.validateLocationCode().then(cont => {
             if (cont) {
-                if (this.currentRecord.inventoryStatus && (
-                    this.currentRecord.transactionType != 'WorkOrder' ||
-                        this.currentRecord.allocationStatus
-                )) {
+                if (this.currentRecord.inventoryStatus) {
                     let params = {
                         "containerTransacCB":        this.openContainerTransaction ? 'T' : 'F',
                         "inventoryList":             this.transactionGridData,
@@ -682,8 +661,7 @@ class TcmTransactionOutController extends ComponentController {
 
     canSubmit() {
         return this.transactionGridData && this.screenReadOnly == false  && this.transactionGridData.length &&
-            this.currentRecord.inventoryStatus &&
-            (this.currentRecord.transactionType != 'WorkOrder' || this.currentRecord.allocationStatus);
+            this.currentRecord.inventoryStatus;
     }
 
     openInventoryItemNumberFindForm() {
@@ -878,10 +856,6 @@ class TcmTransactionOutController extends ComponentController {
 
     clearWorkOrder() {
         this.currentRecord.workOrder = '';
-    }
-
-    allocationStatusChanged() {
-
     }
 
     ///

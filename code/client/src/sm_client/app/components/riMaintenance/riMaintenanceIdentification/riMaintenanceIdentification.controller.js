@@ -1,6 +1,7 @@
-// LINT_TAG 987631D44996882A08D1BCF88C11F0C57310393B8D9DB238DCA6B6DD088A6B29
+// LINT_TAG E9137CB69255E476709F42F91A56DF08D3832D5DA12C22404F759BF79EBB1B1F
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import RiMaintenanceController from '../riMaintenance.controller';
 import GridController from '../../grid/grid.controller';
 import {
@@ -652,7 +653,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "displayLabelID":          "PART_CRITICALITY_CODE",
                 "isVisible":               true,
                 "isReadOnly":              this.domain.isFieldsReadOnly,
-                "isRequired":              this.domain.riSetup.partCritCodeValidate == 'V',
+                "isRequired":              this.isRequiredFieldBasedOnValidationTypeAndAppliesToSI('partCritCodeValidate', 'appliesToSiPartCritCode'),
                 "drawRedBorder":           this.domain.drawRedBorderRiIdent['partCriticalityCode'],
                 "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
                 "maxlength":               15,
@@ -1473,7 +1474,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "displayLabelID":          "PART_GROUP",
                 "isVisible":               true,
                 "isReadOnly":              this.domain.isFieldsReadOnly,
-                "isRequired":              this.isPartGroupRequired(),
+                "isRequired":              this.isRequiredFieldBasedOnValidationTypeAndAppliesToSI('partGroupValidate', 'appliesToSiPartGroup'),
                 "drawRedBorder":           this.domain.drawRedBorderRiIdent['partGroup'],
                 "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
                 "maxlength":               20,
@@ -2577,12 +2578,10 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
         }
     }
 
-    isPartGroupRequired() {
-        if (this.isNullOrEmpty(this.domain.modifiedRiIdentRec) || this.isNullOrEmpty(this.domain.modifiedRiIdentRec.riRecord)) {
-            return this.domain.riSetup.partGroupValidate == 'V';
-        }
-
-        return this.domain.riSetup.partGroupValidate == 'V' && (this.domain.modifiedRiIdentRec.riRecord.inspOrigin == 'R' || (this.domain.modifiedRiIdentRec.riRecord.inspOrigin == 'S' && this.domain.riSetup.appliesToSiPartGroup == 'T'));
+    isRequiredFieldBasedOnValidationTypeAndAppliesToSI(validationTypeName, appliesToSiName) {
+        let inspOrigin = lodash.get(this, 'domain.modifiedRiIdentRec.riRecord.inspOrigin');
+        return this.domain.riSetup[validationTypeName] == 'V'
+            && (inspOrigin == 'R' || (inspOrigin == 'S' && this.domain.riSetup[appliesToSiName] == 'T'));
     }
 }
 

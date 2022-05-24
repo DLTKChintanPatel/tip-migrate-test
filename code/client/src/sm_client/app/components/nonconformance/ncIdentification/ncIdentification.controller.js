@@ -1,4 +1,4 @@
-// LINT_TAG 1C42A5C679EFE00083B4640BC2EABEE20DB2E77B61138A0F65A13ECE7F645F01
+// LINT_TAG 141CDECD2B2A2FF84BFAFE3FF30C1B86FEA09B76FDD0867E4756CDA9616CA674
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1350,11 +1350,7 @@ class NcIdentificationController extends NonconformanceController {
                 this.isTraceByLotDateHeat = false;
                 this.isTraceByNone = true;
             }
-            if (this.ncType && this.ncType.promptForTraceability == 'T') {
-                angular.element('#tracebility').modal('show');
-            } else {
-                this.clickOkOnTraceModal();
-            }
+            angular.element('#tracebility').modal('show');
             return;
         }
         this.workOrderSerials = [];
@@ -2483,7 +2479,7 @@ class NcIdentificationController extends NonconformanceController {
                 this.isValidUserForSupplierSite(this.ncRecord.ncSupplier, this.ncRecord.siteCode, this.userData.businessUnitObj.activateSupplierBySiteCode,
                     this.ncRecord.ncWhoResp, this.userData.businessUnit, this.enums.MODULE_NAME.NC, this.userData.loginId).then(isValid => {
                     if (!isValid) {
-                        this.setScreenViewOnly(canEditThisStatus);
+                        this.setScreenViewOnly(this.canEditThisStatus);
                     }
                 });
             }

@@ -1,4 +1,4 @@
-// LINT_TAG 75B4219400B958D5DC375514BA54A89CEED3C0A1F6D96C8BDA7F6F45F242561C
+// LINT_TAG 46451E9E6E4A2933397BEB3A1734015344C24ECC9AE430B47006EF194E51E6C7
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -56,7 +56,7 @@ class TcmTransactionInController extends ComponentController {
         this.gridListConfig = this.getListGridConfig();
         this.screenReadOnly = this.getUserAccessTypeValue('TCMfrmTransactionIn998') == 'V';
         this.getInventoryStatusByStatusType();
-        this.getAllocationStatusList();
+        //this.getAllocationStatusList();
         this.resetScreen();
         this.initAttachmentBars();
         this.loadGtLocationList();
@@ -108,7 +108,7 @@ class TcmTransactionInController extends ComponentController {
         return this.userData.menuAccessMap[key] ? this.userData.menuAccessMap[key].accessType : "N";
     }
 
-    getAllocationStatusList() {
+    /*getAllocationStatusList() {
         let params = {
             "businessUnit": this.userData.businessUnit,
             "rStatus":      "A"
@@ -122,7 +122,7 @@ class TcmTransactionInController extends ComponentController {
                 }).sort() : [];
             }
         });
-    }
+    }*/
 
     getInventoryStatusByStatusType() {
         let params = {
@@ -163,7 +163,7 @@ class TcmTransactionInController extends ComponentController {
             "inventoryStatus":     '',
             "toolNum":             '',
             "workOrder":           '',
-            "allocationStatus":    '',
+            //"allocationStatus":    '',
             "storageType":         '',
             "partNumber":          ''
         };
@@ -427,10 +427,7 @@ class TcmTransactionInController extends ComponentController {
     }
 
     submitTransactions(validateAssetNumber = true) {
-        if (this.currentRecord.inventoryStatus && (
-            this.currentRecord.transactionType != 'WorkOrder' ||
-                this.currentRecord.allocationStatus
-        )) {
+        if (this.currentRecord.inventoryStatus) {
             this.warningOverdueFreezerOrCoolerCalibrations().then(res => {
                 if (res === true) {
                     this.validateStockRoomLocation().then(res => {
@@ -554,8 +551,7 @@ class TcmTransactionInController extends ComponentController {
 
     canSubmit() {
         return this.screenReadOnly == false && this.transactionGridData && this.transactionGridData.length &&
-            this.currentRecord.inventoryStatus &&
-            (this.currentRecord.transactionType != 'WorkOrder' || this.currentRecord.allocationStatus);
+            this.currentRecord.inventoryStatus ;
     }
 
     openInventoryItemNumberFindForm() {
@@ -750,9 +746,9 @@ class TcmTransactionInController extends ComponentController {
         this.currentRecord.workOrder = '';
     }
 
-    allocationStatusChanged() {
+    /**allocationStatusChanged() {
 
-    }
+    }*/
 
     ///
     prevRecord() {
