@@ -16,6 +16,7 @@ import sfeClock from './components/common/sfeClock/sfeClock';
 import uiRouter from "@uirouter/angularjs";
 import { upgradeModule } from "@uirouter/angular-hybrid";
 import { downgradeComponent } from '@angular/upgrade/static';
+import { environment } from 'src/environments/environment';
 
 function ConfigureHttpProvider ( $httpProvider ) {
     $log.info( 'Configuring httpProvider' );
@@ -140,8 +141,8 @@ let appModule = angular.module( 'app', [
     .config( ( restServiceProvider ) => {
         //njp 8/2/2018 : Do not format following block. Build script specificaly search for this text and it will remove the base URL and leave it blank. Build script is not able to find formated text with whitespace.
         /* eslint-disable */ 
-        restServiceProvider.setBaseUrl('http://localhost:8080');
-        restServiceProvider.setApiPath('/TipQAWeb/');
+        restServiceProvider.setBaseUrl(environment.production ? '' : 'http://localhost:8080');
+        restServiceProvider.setApiPath(environment.production ? './../../TipQAWeb/': '/TipQAWeb/');
         /* eslint-enable */
     } )
     .config( [ '$httpProvider', ConfigureHttpProvider ] )

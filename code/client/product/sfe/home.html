@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <base href="/TipQAWeb/views/">
   <meta charset="UTF-8">
   <title>TIPQA</title>
   <link href="/TipQAWeb/views/images/icons/TIPQA.ico" rel="icon" type="image/x-icon" />
@@ -22,6 +23,7 @@
         .then(
             function success(propertyInfo) {
                 console.log(JSON.stringify(propertyInfo[0]));
+                let url = new URL(window.location.href);
                 if(propertyInfo[0].THIRD_PARTY_AUTHENTICATION == 'TRUE' && propertyInfo[0].TIP_AUTHENTICATION == 'TRUE' && propertyInfo[0].SAML_AUTHENTICATION == 'TRUE'){
                     alert("system.properties is invalid. Please contact your administrator");
                 }else if(propertyInfo[0].THIRD_PARTY_AUTHENTICATION == 'TRUE' && propertyInfo[0].TIP_AUTHENTICATION == 'TRUE'){
@@ -31,15 +33,24 @@
                 }else if(propertyInfo[0].TIP_AUTHENTICATION == 'TRUE' && propertyInfo[0].SAML_AUTHENTICATION == 'TRUE'){
                     alert("system.properties is invalid. Please contact your administrator");
                 }else if(propertyInfo[0].TIP_AUTHENTICATION == 'TRUE'){
-                    window.location.replace("login.html");
+                    let pathName = url.pathname.replace("home", "login");
+                    url.pathname = pathName;
+                    window.location.replace(url.href);
+                    //window.location.replace("login.html");
                 }else if(propertyInfo[0].THIRD_PARTY_AUTHENTICATION == 'TRUE'){
                     if(propertyInfo[0].THIRD_PARTY_AUTHENTICATION_URL){
-                       window.location.replace(propertyInfo[0].THIRD_PARTY_AUTHENTICATION_URL);
+                        if(url.search) {
+                            window.location.replace(propertyInfo[0].THIRD_PARTY_AUTHENTICATION_URL + url.search);
+                        } else {
+                            window.location.replace(propertyInfo[0].THIRD_PARTY_AUTHENTICATION_URL);    
+                        }
                     }else{
                        alert("Contact your administrator to set third partly authentication URL."); 
                     }
                 }else if(propertyInfo[0].SAML_AUTHENTICATION == 'TRUE'){
-                    window.location.replace("../saml/login");
+                    let urlParamsEscaped = url.search.replaceAll("&", "%26");
+                    let pathToReplace = urlParamsEscaped ? "../saml/login?relayState="+urlParamsEscaped : "../saml/login";
+                    window.location.replace(pathToReplace);
                 }else if(propertyInfo[0].THIRD_PARTY_AUTHENTICATION == 'FALSE' && propertyInfo[0].TIP_AUTHENTICATION == 'FALSE' && propertyInfo[0].SAML_AUTHENTICATION == 'FALSE'){
                     alert("Contact your administrator to set authentication provider."); 
                 }else{
