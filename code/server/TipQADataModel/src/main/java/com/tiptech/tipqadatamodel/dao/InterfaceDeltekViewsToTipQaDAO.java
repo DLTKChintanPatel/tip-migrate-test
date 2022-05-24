@@ -1,4 +1,4 @@
-// LINT_TAG 46F3E258E06BBD2AB3AC361D6E545B3EADE97D907F52BF78059CEABC0F07A303
+// LINT_TAG FA09D4EC1C41D5714DA5DB38503B8E5D6C59D7DAF70D5134AE922BE7D7D00AEF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1876,6 +1876,7 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
         if (!agentOptions.warehouses.isEmpty()) {
             sql.append(" AND WAREHOUSE IN :warehouseFilter ");
         }
+        sql.append(" AND TRANSACTION_QUANTITY <> 0 ");
 
         try {
             session = sessionFactoryDeltek.openSession();
