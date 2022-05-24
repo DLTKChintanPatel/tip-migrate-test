@@ -1,4 +1,4 @@
-// LINT_TAG 3C1A5DFCA194BCD0028B17769E1B1BD36010EEAA059AE68A3C7209591F298454
+// LINT_TAG 1DDBF296F89AE1D42A5F8D0458A26C507AA056A98A9D60214F0F4EE9A8E6F85B
 'use strict';
 import $log from 'hlog';
 import InventoryMasterController from './../inventoryMaster.controller';
@@ -961,7 +961,6 @@ class inventoryController extends InventoryMasterController {
         this.record.inventoryItemNumber = "";
         this.record.container = "";
         this.record.requalificationPerformed = 0;
-        this.record.preReleaseNumber = "";
         this.record.revisedBy = this.userData.loginId;
         this.record.dateRevised = null;
         this.record.revision = 1;
