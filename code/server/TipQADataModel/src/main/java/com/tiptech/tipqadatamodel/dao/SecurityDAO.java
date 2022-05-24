@@ -1,4 +1,4 @@
-// LINT_TAG 7C86422FF2593D16D7402F4B8F9CC86D298141BBB623B7573D369249210188D
+// LINT_TAG 959658B23138EA313F689C4A2E824B46B148CC14E76AD51EFD875C8D4EDF23DC
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -322,6 +322,12 @@ public class SecurityDAO extends BaseDAO {
         return acSecurityGroups;
     }
 
+    public List<String> getAllModules() {
+        return new ArrayList<>(Arrays.asList("GT", "CH", "DM", "SR", "PS", "AM", "IP", "CA",
+                "NC", "RI", "SFE", "SN", "MD",
+                "AC", "SPC", "TM","TCM", "APQ","RSK", "FME", "CM"));
+    }
+
     /**
      * getMenuAccess retrieves all menu item access settings for all menu items
      * in the passed in business unit and list of security groups. The output
@@ -335,9 +341,7 @@ public class SecurityDAO extends BaseDAO {
      */
     public MenuAccessDataDTO getMenuAccess(List securityGroupList, String businessUnit, List<String> modules, List<Long> gtsnGroup) {
         if (modules == null || modules.isEmpty()) {
-            modules = new ArrayList<>(Arrays.asList("GT", "CH", "DM", "SR", "PS", "AM", "IP", "CA",
-                    "NC", "RI", "SFE", "SN", "MD",
-                    "AC", "SPC", "TM","TCM", "APQ","RSK", "FME", "CM"));
+            modules = getAllModules();
         }
         StringBuilder sb = new StringBuilder(2000);
         sb.append("SELECT MA.ACCESS_TYPE, MNU.MENU_ITEM, MA.MODULE_TYPE, MNU.PARENT_MENU_ID ");
