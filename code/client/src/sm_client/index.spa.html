@@ -4,20 +4,35 @@
     <head>
         <meta charset="UTF-8">
         <title>TIPQA</title>
-        <link href="/TipQAWeb/views/images/icons/TIPQA.ico" rel="icon" type="image/x-icon" />
+        <link href="images/icons/TIPQA.ico" rel="icon" type="image/x-icon" />
         <link rel="manifest" href="manifest.json">
         <meta name="viewport" content="width=device-width, initial-scale=1">
+        <script src="assets/global/plugins/jquery.min.js"></script>
+        <script src="assets/global/plugins/bootstrap/js/bootstrap.min.js"></script>
+        <script src="scripts/jspdf.min.js"></script>
+        <script src="scripts/jspdf.plugin.autotable.js"></script>
+        <script src="scripts/html2pdf.bundle.js"></script>
+        <script src="scripts/exceljs.min.js"></script>
+        <script src="scripts/FileSaver.min.js"></script>
+        <script src="scripts/dx-quill.min.js"></script>
+        <script src="scripts/dropzone.min.js"></script>
+        <script src="scripts/jszip.min.js"></script>
+        <script src="scripts/dx-gantt.min.js"></script>
+        <script src="scripts/tesseract.min.js"></script>
+        <script src="scripts/createjs.min.js"></script>
+        <script src="scripts/marvinj-1.0.js"></script>
+        <script src="scripts/pdf.min.js"></script>
+        <script src="scripts/moment.min.js"></script>
+        <script src="scripts/jquery.orgchart.min.js"></script>
+        <script src="scripts/jquery-ui.js"></script>
+        <script src="scripts/globalize.js"></script>
 
-        <!--<link rel="stylesheet" href="./app/app.css">-->
-        <link rel="stylesheet" href="./styles/bootstrap.css">
-        <link rel="stylesheet" href="./styles/dx.common.css">
-        <link rel="stylesheet" href="./styles/devExTheme.css">
-
-        <script src="./scripts/jspdf.min.js"></script>
-        <script src="./scripts/jspdf.plugin.autotable.js"></script>
-        <script src="./scripts/html2pdf.bundle.js"></script>
-        <script src="./scripts/exceljs.min.js"></script>
-        <script src="./scripts/FileSaver.min.js"></script>
+        <!-- <script src="assets/global/plugins/jquery.min.js"></script> -->
+        <!-- <script src="scripts/jspdf.min.js"></script> -->
+        <!-- <script src="scripts/jspdf.plugin.autotable.js"></script> -->
+        <!-- <script src="scripts/html2pdf.bundle.js"></script> -->
+        <!-- <script src="scripts/exceljs.min.js"></script> -->
+        <!-- <script src="scripts/FileSaver.min.js"></script> -->
 
     </head>
     <body class="page-header-fixed page-sidebar-closed-hide-logo page-content-white page-sidebar-fixed" style="overflow-y:hidden">
@@ -26,39 +41,29 @@
         </div>
 
         <!-- build:js -->
-        <script src="./scripts/dx-quill.min.js"></script>
-        <link rel="stylesheet" href="./assets/global/css/jquery.orgchart.min.css">
-        <link rel="stylesheet" href="./assets/global/css/summernote.css">
-        <link rel="stylesheet" href="./assets/global/css/dx-gantt.min.css">
-        <link rel="stylesheet" href="./assets/global/css/jquery-ui.css">
-        <link rel="stylesheet" href="./assets/global/css/dropzone.css">
-        <script src="./scripts/dropzone.min.js"></script>
-        <script src="./scripts/jszip.min.js"></script>
-        <script src="jspm_packages/system.js"></script>
-        <script src="./scripts/dx-gantt.min.js"></script>
-        <script src="./scripts/tesseract.min.js"></script>
-        <script src="./scripts/createjs.min.js"></script>
-        <script src="./scripts/marvinj-1.0.js"></script>
-        <script src="./scripts/pdf.min.js"></script>
-        <script src="config.js"></script>
+        <!-- <script src="scripts/dx-quill.min.js"></script> -->
+        <!-- <script src="../../node_modules//jquery-ui-dist/jquery-ui.min.js"></script> -->
+        <!-- <script src="scripts/dropzone.min.js"></script> -->
+        <!-- <script src="scripts/jszip.min.js"></script> -->
+        <!-- <script src="scripts/dx-gantt.min.js"></script> -->
+        <!-- <script src="scripts/tesseract.min.js"></script> -->
+        <!-- <script src="scripts/createjs.min.js"></script> -->
+        <!-- <script src="scripts/marvinj-1.0.js"></script> -->
+        <!-- <script src="scripts/pdf.min.js"></script> -->
+        <!-- <script src="scripts/moment.min.js"></script> -->
+        <!-- <script src="../../node_modules/summernote/dist/summernote.min.js"></script> -->
+        <!-- <script src="scripts/jquery.orgchart.min.js"></script> -->
+        <!-- <script src="../../node_modules/angular/angular.js"></script> -->
         <script>
-            System.import('./bootstrap').catch(console.error.bind(console));
-        </script>
-        <script>
-            System.import('./jspm_packages/github/angular/bower-angular@1.8.2/angular.js').catch(console.error.bind(console));
-            System.import('./jspm_packages/npm/devextreme@21.2.6/dist/js/dx.all.js').catch(console.error.bind(console));
-            System.import('./scripts/jquery.orgchart.min.js').catch(console.error.bind(console));
-            System.import('./assets/global/plugins/jquery.min.js').catch(console.error.bind(console));
-            System.import('./jspm_packages/github/summernote/summernote@0.8.12/summernote.min.js').catch(console.error.bind(console));
+            // System.import('./assets/global/plugins/jquery.min.js').catch(console.error.bind(console));
             // System.import('./assets/layouts/layout/scripts/layout.min.js').catch(console.error.bind(console));
             // System.import('./scripts/quill.min.js').catch(console.error.bind(console));
-            System.import('./scripts/moment.min.js').catch(console.error.bind(console));
-            let frame = document.getElementById('nav');
-            frame.contentWindow.postMessage({}, '*');
-            let frame2 = document.getElementById('toolbar');
-            frame2.contentWindow.postMessage({}, '*');
-            let frame3 = document.getElementById('blank');
-            frame3.contentWindow.postMessage({}, '*');
+            // let frame = document.getElementById('nav');
+            // frame.contentWindow.postMessage({}, '*');
+            // let frame2 = document.getElementById('toolbar');
+            // frame2.contentWindow.postMessage({}, '*');
+            // let frame3 = document.getElementById('blank');
+            // frame3.contentWindow.postMessage({}, '*');
         </script>
         <!-- endbuild -->
 

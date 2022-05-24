@@ -6,7 +6,7 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import 'angular-ui-sortable';
-import template from './assetCriticalityFindForm.html!text';
+import template from './assetCriticalityFindForm.html-modified.js';
 import controller from './assetCriticalityFindForm.controller';
 
 let assetCriticalityFindFormComponent = function() {

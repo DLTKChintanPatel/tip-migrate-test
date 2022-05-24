@@ -4,7 +4,7 @@ import 'angular-ui';
 import 'angular-ui-router';
 import 'angular-sanitize';
 import 'angular-ui-sortable';
-import template from './massUpdateRoute.html!text';
+import template from './massUpdateRoute.html-modified.js';
 import controller from './massUpdateRoute.controller';
 
 let MassUpdateRouteComponent = function () {

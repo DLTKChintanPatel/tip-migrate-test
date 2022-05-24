@@ -2,7 +2,7 @@
 
 'use strict';
 
-import template from './ncReportsHistory.html!text';
+import template from './ncReportsHistory.html-modified.js';
 import controller from './ncReportsHistory.controller';
 
 let ncReportsHistoryComponent = function() {

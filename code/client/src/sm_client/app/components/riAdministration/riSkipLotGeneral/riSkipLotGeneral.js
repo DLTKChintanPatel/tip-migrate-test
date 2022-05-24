@@ -7,7 +7,7 @@ import riSkipLotGeneralComponent from './riSkipLotGeneral.component';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import riSkipLotGeneralQuery from './riSkipLotGeneralQuery/riSkipLotGeneralQuery';
 import riSkipLotGeneralList from './riSkipLotGeneralList/riSkipLotGeneralList';
 import riSkipLotGeneralFormView from './riSkipLotGeneralFormView/riSkipLotGeneralFormView';

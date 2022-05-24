@@ -8,7 +8,7 @@ import riClauseToCommonRelationComponent from './riClauseToCommonRelation.compon
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import riClauseToCommonRelationDomain from './riClauseToCommonRelation.domain';
 import riClauseToCommonRelationService from './riClauseToCommonRelation.svc';
 import riClauseQuery from './riClauseQuery/riClauseQuery';

@@ -8,7 +8,7 @@ import globalProductParametersComponent from './globalProductParameters.componen
 import globalProductParametersDomain from './globalProductParameters.domain';
 import globalProductParametersService from './globalProductParameters.svc';
 import 'angular-ui-sortable';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import globalProductParametersActivation from './globalProductParametersActivation/globalProductParametersActivation';
 import globalProductParametersCompanySetup from './globalProductParametersCompanySetup/globalProductParametersCompanySetup';
 import globalProductParametersPasswordRequirements from './globalProductParametersPasswordRequirements/globalProductParametersPasswordRequirements';

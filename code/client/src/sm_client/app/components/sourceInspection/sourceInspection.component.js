@@ -1,5 +1,5 @@
 'use strict';
-import template from './sourceInspection.html!text';
+import template from './sourceInspection.html-modified.js';
 import controller from './sourceInspectionState.controller';
 
 let sourceInspectionComponent = function(){

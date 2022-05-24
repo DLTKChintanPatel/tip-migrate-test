@@ -3,12 +3,12 @@
 import angular from 'angular';
 import 'angular-ui';
 import 'angular-ui-router';
-import template from './attachmentBar.html!text';
+import template from './attachmentBar.html-modified.js';
 //import controller from './attachmentBar.controller';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 //import base64js from 'npm:base64-js@1.0.4/lib/b64.js';
 import RestServiceProvider from '../../common/dataservice/restServiceProvider';
 import { openDmDocumentFindForm } from '../common/dmDocumentFindForm/dmDocumentFindForm.controller';

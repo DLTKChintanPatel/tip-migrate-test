@@ -5,7 +5,7 @@ import dmTypeController from '../dmType.controller';
 import { openDMCategoryFindForm } from '../../../common/dmCategoryFindForm/dmCategoryFindForm.controller';
 import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, gridGetSelectedRowsDataAll, gridGetRowIndexByKey, gridDeleteRow } from '../../../grid/grid.controller';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 
 class dmCategoryController extends dmTypeController {
     constructor(ncTypeSetupTaskPlanTemplateService, dataService, $state, dmtypedomain, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService) {

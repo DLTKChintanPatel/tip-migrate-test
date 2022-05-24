@@ -1,5 +1,5 @@
 'use strict';
-import template from './workOrderApproval.html!text';
+import template from './workOrderApproval.html-modified.js';
 import controller from './workOrderApproval.controller';
 
 let workOrderApproval = function(){

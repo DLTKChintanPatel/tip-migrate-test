@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './operationToCommonList.html!text';
+import template from './operationToCommonList.html-modified.js';
 import controller from './operationToCommonList.controller';
 
 let operationToCommonListComponent = function(){

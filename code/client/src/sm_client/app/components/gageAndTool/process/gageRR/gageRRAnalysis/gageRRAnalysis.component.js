@@ -1,5 +1,5 @@
 'use strict';
-import template from './gageRRAnalysis.html!text';
+import template from './gageRRAnalysis.html-modified.js';
 import controller from './gageRRAnalysis.controller';
 
 let gageRRAnalysisComponent = function(){

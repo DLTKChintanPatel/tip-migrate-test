@@ -6,7 +6,7 @@ import tmJobTypeComponent from './tmJobType.component';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import tmJobTypeService from './tmJobType.svc';
 import tmJobTypeQuery from './tmJobTypeQuery/tmJobTypeQuery';
 import tmJobTypeList from './tmJobTypeList/tmJobTypeList';

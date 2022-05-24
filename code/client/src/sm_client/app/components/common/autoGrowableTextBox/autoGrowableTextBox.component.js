@@ -6,7 +6,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import template from './autoGrowableTextBox.html!text';
+import template from './autoGrowableTextBox.html-modified.js';
 import controller from './autoGrowableTextBox.controller';
 
 let autoGrowableTextBoxComponent = function () {

@@ -6,7 +6,7 @@ import inventoryStatusComponent from './inventoryStatus.component';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import  inventoryStatusService from  './inventoryStatus.svc';
 import inventoryStatusDomain from  './inventoryStatus.domain';
 import inventoryStatusList from './inventoryStatusList/inventoryStatusList';

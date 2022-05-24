@@ -9,7 +9,7 @@ import chTypeUiConfigEvaluation from './chTypeUiConfigEvaluation/chTypeUiConfigE
 import chTypeUiConfigProductComplaint from './chTypeUiConfigProductComplaint/chTypeUiConfigProductComplaint';
 import chTypeUiConfigCauseCorrectiveAction from './chTypeUiConfigCauseCorrectiveAction/chTypeUiConfigCauseCorrectiveAction';
 import chTypeUiConfigClosure from './chTypeUiConfigClosure/chTypeUiConfigClosure';
-import template from './chTypeUiConfig.html!text';
+import template from './chTypeUiConfig.html-modified.js';
 import controller from '../chTypeState.controller';
 import languageOptions from "../../../../../common/languageOptions/languageOptions";
 

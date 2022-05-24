@@ -9,7 +9,7 @@ import SfeClock from '../../../common/sfeClock/sfeClock';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 
 import attachmentBarModule from '../../../attachmentBar/attachmentBar';
 import messageDialogBox from "../../../messageDialogBox/messageDialogBox";

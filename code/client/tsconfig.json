@@ -1,22 +1,29 @@
 {
   "compilerOptions": {
     "allowJs": true,
-    "target": "es6",
+    "target": "ES2015",
     "rootDir": "./src",
     "outDir": "./dist",
     "noImplicitAny": false,
     "declaration": true,
     "moduleResolution": "node",
     "sourceMap": true,
-    "module": "es6",
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "strict": false,
+    "strictNullChecks": false,
+    "strictFunctionTypes": false,
+    "strictBindCallApply": false,
+    "strictPropertyInitialization": false,
+    "noImplicitThis": false,
+    "alwaysStrict": false,
+    "noImplicitReturns": false,
+    "noFallthroughCasesInSwitch": false,
+    "module": "ESNext",
     "paths": {
-      "DevExpress": [
-        "./node_modules/devextreme/bundles/dx.all.d.ts"
-      ],
-      "DataSource": [
-        "./node_modules/devextreme/data/data_source.d.ts"
-      ],
-      "hlog": ["src/sm_client/scripts/hiram-logger.js"]
+      "hlog": ["src/sm_client/scripts/hiram-logger.js"],
+      "jquery/globalize": ["src/sm_client/scripts/globalize.js"],
+      "angular-ui-bootstrap": ["src/sm_client/scripts/ui-bootstrap-tpls.min.js"]
     },
     "baseUrl": "./",
     "typeRoots": [
@@ -24,23 +31,38 @@
       "./node_modules/devextreme"
     ],
     "types": [
-      "node"
+      "angular"
     ], 
     "lib": [
-      "es2018",
+      "ESNext",
+      "ES2020",
+      "ES2019",
+      "ES2018",
+      "ES2017",
+      "ES2016",
+      "ES2015",
       "dom"
     ],
     "allowSyntheticDefaultImports": true,
     "forceConsistentCasingInFileNames": false,
     "skipLibCheck": true
   },
+  "compileOnSave": true,
+  "angularCompilerOptions": { 
+    "entryModule": "./src/sm_client/app/app.module#AppNgModule",
+    "strictInjectionParameters": false,
+    "strictInputAccessModifiers": false,
+    "strictTemplates": false,
+    "fullTemplateTypeCheck": false
+  },
   "include": [
     "./src/**/*.ts",
-    "./node_modules/tslog/dist/**/*.ts",
     "./node_modules/devextreme/**/*.ts"
   ],
   "exclude": [
     "node_modules",
-    "product"
+    "product",
+    "*.json",
+    "**/*.json"
   ]
 }

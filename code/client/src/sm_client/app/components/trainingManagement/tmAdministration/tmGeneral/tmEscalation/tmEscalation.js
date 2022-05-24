@@ -7,7 +7,7 @@ import tmEscalationComponent from './tmEscalation.component';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import tmEscalationQuery from './tmEscalationQuery/tmEscalationQuery';
 import tmEscalationList from './tmEscalationList/tmEscalationList';
 import tmEscalationFormView from './tmEscalationFormView/tmEscalationFormView';

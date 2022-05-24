@@ -6,7 +6,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import accessControlComponent from './accessControl.component';
 import accessControlDomain from './accessControl.domain';
 import loginId from './loginId/loginId';

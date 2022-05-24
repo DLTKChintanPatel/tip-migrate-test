@@ -1,4 +1,4 @@
-// LINT_TAG 668877D4707269294A03CA348CE00446055DD45421A7348DAF083321E4750602
+// LINT_TAG 74B3B80BAB6A14D205AEDC49AB995B31676A91366665E16962C5EBE51FDD0DD1
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -6,7 +6,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import messageDialogBox from '../messageDialogBox/messageDialogBox';
 
 import codeMaintenanceComponent from './codeMaintenance.component';
@@ -36,8 +36,6 @@ import department from './department/department';
 import subscriptionIdentifier from './subscriptionIdentifier/subscriptionIdentifier';
 import workShift from './workShift/workShift';
 import titleOccupation from './titleOccupation/titleOccupation';
-// import countryCode from './countryCode/countryCode';
-import countryCode from '../../../../../dist/sm_client/app/components/codeMaintenance/countryCode/countryCode';
 import recordLock from './recordLock/recordLock';
 import customerMaster from './customerMaster/customerMaster';
 import warehouse from './warehouse/warehouse';
@@ -101,6 +99,9 @@ import changeDisposition from './changeDisposition/changeDisposition';
 import fracas from './fracas/fracas';
 import 'angular-ui-sortable';
 
+import {downgradeComponent} from '@angular/upgrade/static';
+// import {CountryCode} from './countryCode/countryCode.component';
+
 let codemaintenance = angular.module('app.codemaintenance', [
     'ui.router',
     'ui.bootstrap',
@@ -132,7 +133,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
     department.name,
     subscriptionIdentifier.name,
     workShift.name,
-    countryCode.name,
     recordLock.name,
     warehouse.name,
     factoryCode.name,
@@ -200,5 +200,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
             });
     })
     .directive('codemaintenance', codeMaintenanceComponent)
+    // .directive('countrycode', downgradeComponent({component: CountryCode}))
     .factory('codemaintenancedomain', codeMaintenanceDomain.factory);
 export default codemaintenance;

@@ -1,0 +1,92 @@
+import moment from "moment";
+
+/** Convert string date into javascript object */
+export function frmtDateToDate(strDate, ignoreSeconds?: boolean) {
+    if (strDate) {
+        let date = new Date(strDate);
+        if (ignoreSeconds) {
+            date.setSeconds(0);
+        }
+        return date;
+    } else {
+        return null;
+    }
+}
+
+/** Convert string date into javascript object without time*/
+export function frmtDateToDateWithoutTime(strDate) {
+    if (strDate) {
+        let date = new Date(strDate);
+        date.setHours(0, 0, 0, 0);
+        return date;
+    } else {
+        return null;
+    }
+}
+
+/** Convert date object into mm/dd/yyyy format */
+export function dateToFrmtDate(dateObj) {
+    if (dateObj) {
+        let date = new Date(dateObj);
+        return moment(date).format("MM/DD/YYYY")
+    } else {
+        return null;
+    }
+}
+
+//Convert date object into yyyy-mm-dd
+export function dateToFrmtDateYyyyMmDd(dateObj) {
+    if (dateObj) {
+        let date = new Date(dateObj);
+        
+        return moment(date).format("YYYY-MM-DD")
+    } else {
+        return null;
+    }
+}
+
+//Convert date object into detailed date string (mm/dd/yyy hh:mm:ss am/pm)
+export function dateToFrmtDateDetailed(dateObj) {
+    if (dateObj) {
+        let date = new Date(dateObj);
+        return moment(date).format("MM/DD/YYYY hh:mm:ss a");
+    }
+    return null;
+}
+
+/**
+ * 
+ * @deprecated Use dateToFrmtDateDetailed instead
+ */
+export function dateToFrmtDateDetailedCorrectHours(dateObj) {
+    return dateToFrmtDateDetailed(dateObj);
+}
+
+//Convert date object into detailed date string (mm/dd/yyy HH:mm:ss)
+export function dateToFrmtDateDetailedWithoutAmPm(dateObj, includeMilliSeconds?: boolean) {
+    if (dateObj) {
+        let date = new Date(dateObj);
+        let format = "MM/DD/YYYY HH:mm:ss";
+        if(includeMilliSeconds) {
+            format += ".SSS"
+        }
+        return moment(date).format(format);
+    }
+    return null;
+}
+
+export function dateToFrmtDateDetailsWithMilliSeconds(dateObj) {
+    return dateToFrmtDateDetailedWithoutAmPm(dateObj, true)
+}
+
+//Convert date object/string into detailedDate string for DB saving (MM/dd/yyyy HH:mm:ss.SSS)
+/**
+ * @deprecated use dateToFrmtDateDetailsWithMilliSeconds or dateToFrmtDateDetailedWithoutAmPm instead
+ */
+export function frmtDateDetailedToDate(dateObj, ignoreMilliSeconds?: boolean) {
+    if (dateObj) {
+        return dateToFrmtDateDetailedWithoutAmPm(dateObj, !ignoreMilliSeconds)
+    } else {
+        return null;
+    }
+}

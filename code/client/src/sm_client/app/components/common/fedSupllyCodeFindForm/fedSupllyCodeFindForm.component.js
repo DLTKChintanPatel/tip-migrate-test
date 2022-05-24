@@ -7,7 +7,7 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import 'angular-ui-sortable';
-import template from './fedSupllyCodeFindForm.html!text';
+import template from './fedSupllyCodeFindForm.html-modified.js';
 import controller from './fedSupllyCodeFindForm.controller';
 
 let fedSupplyCodeFindFormComponent = function(){

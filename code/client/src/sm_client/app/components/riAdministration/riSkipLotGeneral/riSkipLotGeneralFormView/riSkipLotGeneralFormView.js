@@ -5,7 +5,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import riSkipLotGeneralFormViewComponent from './riSkipLotGeneralFormView.component';
 import riSkipLotGeneralFormViewService from './riSkipLotGeneralFormView.svc';
 import PartGroupFindForm from '../../../common/partGroupFindForm/partGroupFindForm';

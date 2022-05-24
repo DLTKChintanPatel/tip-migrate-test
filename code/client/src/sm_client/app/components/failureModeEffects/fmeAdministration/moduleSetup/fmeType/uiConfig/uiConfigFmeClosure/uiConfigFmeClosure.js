@@ -6,9 +6,9 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import fmeClosureService from '../../../../../fmeClosure/fmeClosure.svc';
-import template from '../../../../../fmeClosure/fmeClosure.html!text';
+import template from '../../../../../fmeClosure/fmeClosure.html-modified.js';
 import controller from '../../../../../fmeClosure/fmeClosure.controller';
 
 let fmeTypeUiConfigFmeClosureComponent = function() {

@@ -7,7 +7,7 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import 'angular-ui-sortable';
-import template from './helpForm.html!text';
+import template from './helpForm.html-modified.js';
 import controller from './helpForm.controller';
 
 let helpFormComponent = function() {

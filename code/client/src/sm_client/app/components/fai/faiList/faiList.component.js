@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './faiList.html!text';
+import template from './faiList.html-modified.js';
 import controller from './faiList.controller';
 
 let faiListComponent = function () {

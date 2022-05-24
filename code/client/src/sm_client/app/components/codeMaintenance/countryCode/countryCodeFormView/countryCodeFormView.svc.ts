@@ -1,20 +1,21 @@
 // LINT_TAG 844590BE7C5BC94E76731EB79338BE855FAB0BBAE377F4C511398A90EF9789BE
 'use strict';
+import { Injectable } from '@angular/core';
+import DataService from '../../../../common/dataservice/dataService';
+import { SaveCountryCodeRequestDTO } from '../../../../common/dataservice/dto/saveCountryCodeRequestDTO.model';
 
-class CountryCodeFormViewService {
-    dataService: any;
-    constructor ( dataService ) {
+@Injectable({
+    providedIn: 'root',
+})
+  
+export class CountryCodeFormViewService {
+    dataService: DataService;
+    constructor ( dataService: DataService ) {
         this.dataService = dataService;
     }
 
-    saveOrUpdateCountryCode(params) {
-        return this.dataService.saveOrUpdateCountryCode(params).then(result => result.data);
-    }
-
-    static factory ( dataService ) {
-        return new CountryCodeFormViewService( dataService );
+    saveOrUpdateCountryCode(params: SaveCountryCodeRequestDTO) {
+        return this.dataService.saveOrUpdateCountryCode(params).then((result: any) => result.data);
     }
 }
 
-CountryCodeFormViewService.factory.$inject = [ 'dataService' ];
-export default CountryCodeFormViewService;

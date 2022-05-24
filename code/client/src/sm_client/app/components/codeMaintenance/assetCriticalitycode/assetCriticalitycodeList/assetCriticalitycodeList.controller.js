@@ -1,7 +1,7 @@
 // LINT_TAG 40E0F6240FE2288CFF0D1A31F823E637FB855494278394BFF7EFBD1A46BFECA8
 'use strict';
 import $log from 'hlog';
-import AssetCriticalitycodeController from '../AssetCriticalitycode.controller';
+import AssetCriticalitycodeController from '../assetCriticalitycode.controller';
 import GridController from './../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick, getAllSortOptions } from './../../../grid/grid.controller';
 

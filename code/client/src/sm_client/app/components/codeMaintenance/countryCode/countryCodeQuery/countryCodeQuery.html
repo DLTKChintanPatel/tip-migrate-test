@@ -1,30 +1,32 @@
+<!-- --ignore-html-conversion -->
 <div class=" white-bk" style="padding:20px" ng-keyup="$event.keyCode == 13 && vm.queryData()">
     <div class="row">
         <div class="col-md-12">
             <div class="pull-right">
+                <!-- dx Checck Box Not working yet -->
                 <label>
-                    <div dx-check-box='{value: true, text: vm.vari[0].ACTIVE}' ng-model="vm.domain.queryData.active" class="dx-check-box-font-fix"></div>
+                    <dx-check-box [(value)]="domain.queryData.active" text={{vari[0].ACTIVE}}></dx-check-box>
                 </label>
-                <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
+                <button class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
+                <button class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label>{{vm.vari[0].COUNTRY_CODE}}</label>
-                <input type="text" maxlength="3" class="form-control input-sm" ng-model="vm.domain.queryData.countryCode" capitalize="true" name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].COUNTRY_CODE, 'Country', 'ceb41ec84c0a891f8b8fd08ee27ed1cdc25e52da4e0927d91cc68a09d93ca48e:0')" />
+                <label>{{vari[0].COUNTRY_CODE}}</label>
+                <input type="text" maxlength="3" class="form-control input-sm" [(ngModel)]="domain.queryData.countryCode" capitalize="true" name="countryCode" autocomplete="off" 
+                (focus)="helpModalListener(vari[0].COUNTRY_CODE, 'Country', 'ceb41ec84c0a891f8b8fd08ee27ed1cdc25e52da4e0927d91cc68a09d93ca48e:0')" />
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label>{{vm.vari[0].COUNTRY_NAME}}</label>
-                <input type="text" maxlength="20" class="form-control input-sm" ng-model="vm.domain.queryData.countryName" name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].COUNTRY_NAME, 'Description', 'ceb41ec84c0a891f8b8fd08ee27ed1cdc25e52da4e0927d91cc68a09d93ca48e:1')"/>
+                <label>{{vari[0].COUNTRY_NAME}}</label>
+                <input type="text" maxlength="20" class="form-control input-sm" [(ngModel)]="domain.queryData.countryName" name="countryName" autocomplete="off"
+                (focus)="helpModalListener(vari[0].COUNTRY_NAME, 'Description', 'ceb41ec84c0a891f8b8fd08ee27ed1cdc25e52da4e0927d91cc68a09d93ca48e:1')"/>
             </div>
         </div>
     </div>

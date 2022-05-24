@@ -5,13 +5,13 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../../../../../grid/grid';
 import caDiscrepancyService from '../../../../../caDiscrepancy/caDiscrepancy.svc';
 import ReassigneeFindForm from '../../../../../../common/reassigneeFindForm/reassigneeFindForm';
 import ZoomMemoForm from '../../../../../../common/zoomMemoForm/zoomMemoForm';
 import infoDrilldownForm from '../../../../../../common/infoDrilldownForm/infoDrilldownForm';
-import template from '../../../../../caDiscrepancy/caDiscrepancy.html!text';
+import template from '../../../../../caDiscrepancy/caDiscrepancy.html-modified.js';
 import controller from '../../../../../caDiscrepancy/caDiscrepancy.controller';
 
 let caTypeUiConfigCaDiscrepancyComponent = function(){

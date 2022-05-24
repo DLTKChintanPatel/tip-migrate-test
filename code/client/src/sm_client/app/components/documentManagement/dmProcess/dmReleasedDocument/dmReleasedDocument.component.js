@@ -1,5 +1,5 @@
 'use strict';
-import template from './dmReleasedDocument.html!text';
+import template from './dmReleasedDocument.html-modified.js';
 import controller from './dmReleasedDocument.controller';
 
 let dmReleasedDocumentComponent = function(){

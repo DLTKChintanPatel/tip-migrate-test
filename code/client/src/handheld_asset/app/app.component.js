@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './app.html!text';
+import template from './app.html';
 import 'bootstrap';
 // import 'bootstrap/css/bootstrap.css!';
 // import 'DevExpress/css/dx.common.css!';

@@ -1,5 +1,5 @@
 'use strict';
-import template from './capabilityCodeList.html!text';
+import template from './capabilityCodeList.html-modified.js';
 import controller from './capabilityCodeList.controller';
 
 let capabilityCodeListComponent = function() {

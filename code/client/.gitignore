@@ -17,3 +17,5 @@ dist/
 tmp
 reports
 temp
+.angular
+**/*.html-modified.js

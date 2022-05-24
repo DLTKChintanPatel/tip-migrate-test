@@ -7,21 +7,21 @@
 
 'use strict';
 import angular from 'angular';
-import changeLanguage from './admin/userpref/changeLanguage.html!text';
-import enableLanguage from './admin/userpref/enableLanguage.html!text';
-import changeBusinessUnit from './admin/businessUnit.html!text';
-import changePassword from './admin/passwordMgmt.html!text';
-import sessionTimeoutAndLogout from './admin/sessionTimeoutAndLogout.html!text';
-import about from './admin/about.html!text';
-import userPreference from './admin/userpref/userPreference.html!text';
-import warningMessage from './global/warningMessage.html!text';
-import licenseVerification from './global/licenseVerification.html!text';
-import clockONOFFhandler from './sfe/clockONOFFhandler.html!text';
-import ncCostPopup from './nc/ncCostPopup.html!text';
-import auditTrail from './global/auditTrail.html!text';
-import validationSetup from './global/validationSetup.html!text';
-import validationTypeInfo from './global/validationTypeInfo.html!text';
-import newUserDetect from './admin/newUserDetectAndLogout.html!text';
+import changeLanguage from './admin/userpref/changeLanguage.html-modified.js';
+import enableLanguage from './admin/userpref/enableLanguage.html-modified.js';
+import changeBusinessUnit from './admin/businessUnit.html-modified.js';
+import changePassword from './admin/passwordMgmt.html-modified.js';
+import sessionTimeoutAndLogout from './admin/sessionTimeoutAndLogout.html-modified.js';
+import about from './admin/about.html-modified.js';
+import userPreference from './admin/userpref/userPreference.html-modified.js';
+import warningMessage from './global/warningMessage.html-modified.js';
+import licenseVerification from './global/licenseVerification.html-modified.js';
+import clockONOFFhandler from './sfe/clockONOFFhandler.html-modified.js';
+import ncCostPopup from './nc/ncCostPopup.html-modified.js';
+import auditTrail from './global/auditTrail.html-modified.js';
+import validationSetup from './global/validationSetup.html-modified.js';
+import validationTypeInfo from './global/validationTypeInfo.html-modified.js';
+import newUserDetect from './admin/newUserDetectAndLogout.html-modified.js';
 import appModule from './../../app';
 
 appModule

@@ -1,6 +1,6 @@
 // LINT_TAG E607099073EE736F443F944CFEC1771C309029F8FD9A1BF03FD1AE8671C664FB
 'use strict';
-import template from './intervalTypeFormView.html!text';
+import template from './intervalTypeFormView.html-modified.js';
 import controller from './intervalTypeFormView.controller';
 
 let intervalTypeFormViewComponent = function(){

@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './assetCheckOut.html!text';
+import template from './assetCheckOut.html';
 import controller from './assetCheckOut.controller';
 import './assetCheckOut.css!';
 

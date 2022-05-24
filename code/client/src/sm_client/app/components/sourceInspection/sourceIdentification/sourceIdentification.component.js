@@ -1,5 +1,5 @@
 'use strict';
-import template from './sourceIdentification.html!text';
+import template from './sourceIdentification.html-modified.js';
 import controller from './sourceIdentification.controller';
 
 let sourceIdentificationComponent = function(){

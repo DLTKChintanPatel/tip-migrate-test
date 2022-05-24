@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './amPartGroupQuery.html!text';
+import template from './amPartGroupQuery.html-modified.js';
 import controller from './amPartGroupQuery.controller';
 
 let amPartGroupQueryComponent = function(){

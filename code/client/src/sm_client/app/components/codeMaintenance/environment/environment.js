@@ -7,7 +7,7 @@ import environmentComponent from './environment.component';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import environmentQuery from './environmentQuery/environmentQuery';
 import environmentList from './environmentList/environmentList';
 import environmentFormView from './environmentFormView/environmentFormView';

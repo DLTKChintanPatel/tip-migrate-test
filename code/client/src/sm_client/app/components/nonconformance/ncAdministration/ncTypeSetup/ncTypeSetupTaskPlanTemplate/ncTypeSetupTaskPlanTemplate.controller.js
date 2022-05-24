@@ -4,7 +4,7 @@ import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
 import GridController from '../../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, gridGetSelectedRowsDataAll, gridGetRowIndexByKey, gridDeleteRow } from '../../../../grid/grid.controller';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 
 class ncTypeSetupTaskPlanTemplateController extends ncTypeSetupController {
     constructor(ncTypeSetupTaskPlanTemplateService, dataService, $state, nctypesetupdomain, $stateParams, $q, $scope, $timeout, $compile) {

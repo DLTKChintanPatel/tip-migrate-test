@@ -1,5 +1,5 @@
 'use strict';
-import template from './trainingManagement.html!text';
+import template from './trainingManagement.html-modified.js';
 import controller from './trainingManagementState.controller';
 
 let trainingManagementComponent = function(){

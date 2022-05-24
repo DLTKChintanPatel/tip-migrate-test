@@ -6,7 +6,7 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import 'angular-ui-sortable';
-import template from './dmCategoryFindForm.html!text';
+import template from './dmCategoryFindForm.html-modified.js';
 import controller from './dmCategoryFindForm.controller';
 
 let dmCategoryFindFormComponent = function(){

@@ -1,5 +1,5 @@
 'use strict';
-import template from './ncClosure.html!text';
+import template from './ncClosure.html-modified.js';
 import controller from './ncClosure.controller';
 
 let ncClosureComponent = function(){

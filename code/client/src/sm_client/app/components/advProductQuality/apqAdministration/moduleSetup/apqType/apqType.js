@@ -8,7 +8,7 @@ import 'angular-ui-sortable';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import apqTypeService from './apqType.svc';
 import apqTypeDomain from './apqType.domain';
 import apqTypeComponent from './apqType.component';

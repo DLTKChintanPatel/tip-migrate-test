@@ -9,7 +9,7 @@ import 'angular-sanitize';
 import 'angular-ui-sortable';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import grid from '../../../../grid/grid';
 import operationCodeListComponent from '../../../../codeMaintenance/operationCode/operationCodeList/operationCodeList.component';
 import operationCodeListService from '../../../../codeMaintenance/operationCode/operationCodeList/operationCodeList.svc';

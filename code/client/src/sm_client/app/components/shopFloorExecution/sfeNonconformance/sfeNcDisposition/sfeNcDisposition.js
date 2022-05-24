@@ -4,14 +4,14 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../../grid/grid';
 import PartNumberFindForm from '../../../common/partNumberFindForm/partNumberFindForm';
 import ZoomMemoForm from '../../../common/zoomMemoForm/zoomMemoForm';
 import ncDispositionService from '../../../nonconformance/ncDisposition/ncDisposition.svc';
 // merged in from .component.js
 import controller from '../../../nonconformance/ncDisposition/ncDisposition.controller';
-import template from '../../../nonconformance/ncDisposition/ncDisposition.html!text';
+import template from '../../../nonconformance/ncDisposition/ncDisposition.html-modified.js';
 
 let ncDispositionComponent = function(){
 	return {

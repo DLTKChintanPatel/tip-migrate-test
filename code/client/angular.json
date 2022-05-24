@@ -1,0 +1,141 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "newProjectRoot": "projects",
+  "projects": {
+    "tipiframe": {
+      "projectType": "application",
+      "schematics": {
+        "@schematics/angular:application": {
+          "strict": false
+        }
+      },
+      "root": "",
+      "sourceRoot": "src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:browser",
+          "options": {
+            "outputPath": "dist/tipiframe",
+            "baseHref": "/TipQAWeb/views/",
+            "index": "src/sm_client/index.spa.html",
+            "main": "src/sm_client/bootstrap.ts",
+            "polyfills": "src/sm_client/polyfills.ts",
+            "tsConfig": "tsconfig.json",
+            "assets": [
+              {"glob": "login.html","input": "src/sm_client", "output": ""},
+              {"glob": "home.html","input": "src/sm_client", "output": ""},
+              {"glob": "favicon","input": "src/sm_client", "output": ""},
+              {"glob": "manifest.json","input": "src/sm_client", "output": ""},
+              {"glob": "**/*", "input": "src/sm_client/assets", "output": "assets/"},
+              {"glob": "**/*", "input": "src/sm_client/fonts", "output": "fonts/"},
+              {"glob": "**/*", "input": "src/sm_client/images", "output": "images/"},
+              {"glob": "**/*", "input": "src/sm_client/scripts", "output": "scripts/"},
+              {"glob": "**/*", "input": "src/sm_client/styles", "output": "styles/"},
+              {"glob": "**/*", "input": "src/sm_client/clock_assets", "output": "clock_assets/"}
+            ],
+            "styles": [
+              "src/sm_client/styles/bootstrap.css",
+              "src/sm_client/styles/devExTheme.css",
+              "src/sm_client/assets/global/css/jquery.orgchart.min.css",
+              "node_modules/summernote/dist/summernote.css",
+              "node_modules/devexpress-gantt/dist/dx-gantt.css",
+              "node_modules/jquery-ui-dist/jquery-ui.css",
+              "src/sm_client/assets/global/css/dropzone.css",
+              "src/sm_client/app/sass/app.scss"
+            ],
+            "scripts": [
+            ]
+          },
+          "configurations": {
+            "production": {
+              "optimization": false,
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "100mb",
+                  "maximumError": "400mb"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "100mb",
+                  "maximumError": "400mb"
+                }
+              ],
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.prod.ts"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "buildOptimizer": false,
+              "optimization": false,
+              "vendorChunk": true,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "namedChunks": true,
+              "assets": [
+                {"glob": "login.html","input": "src/sm_client", "output": ""},
+                {"glob": "home.html","input": "src/sm_client", "output": ""},
+                {"glob": "favicon","input": "src/sm_client", "output": ""},
+                {"glob": "manifest.json","input": "src/sm_client", "output": ""},
+                {"glob": "**/*", "input": "src/sm_client/assets", "output": "assets/"},
+                {"glob": "**/*", "input": "src/sm_client/fonts", "output": "fonts/"},
+                {"glob": "**/*", "input": "src/sm_client/images", "output": "images/"},
+                {"glob": "**/*", "input": "src/sm_client/scripts", "output": "scripts/"},
+                {"glob": "**/*", "input": "src/sm_client/styles", "output": "styles/"},
+                {"glob": "**/*", "input": "src/sm_client/clock_assets", "output": "clock_assets/"},
+                {"glob": "**/*", "input": "src/sm_client/sfe", "output": "sfe/"}
+              ]
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "configurations": {
+            "production": {
+              "browserTarget": "tipiframe:build:production"
+            },
+            "development": {
+              "browserTarget": "tipiframe:build:development"
+            }
+          },
+          "defaultConfiguration": "development",
+          "options": {
+            "port": 3000,
+            "open": true
+          }
+        },
+        "extract-i18n": {
+          "builder": "@angular-devkit/build-angular:extract-i18n",
+          "options": {
+            "browserTarget": "tipiframe:build"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "src/test.ts",
+            "polyfills": "src/polyfills.ts",
+            "tsConfig": "tsconfig.spec.json",
+            "karmaConfig": "karma.conf.js",
+            "assets": [
+              "src/favicon.ico",
+              "src/assets"
+            ],
+            "styles": [
+              "src/styles.css"
+            ],
+            "scripts": []
+          }
+        }
+      }
+    }
+  },
+  "defaultProject": "tipiframe"
+}

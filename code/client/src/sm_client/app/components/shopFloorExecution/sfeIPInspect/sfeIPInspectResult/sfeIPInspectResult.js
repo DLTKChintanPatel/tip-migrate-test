@@ -4,7 +4,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../../grid/grid';
 import ipInspectResultService from '../../../ipInspect/ipInspectResult/ipInspectResult.svc';
 import tcDetailService from '../../../traceableConfiguration/tcDetail/tcDetail.svc';
@@ -14,7 +14,7 @@ import uidForm from '../../../common/uidForm/uidForm';
 import spcPastResultDetailsStandalone from '../../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetails.standalone';
 
 import controller from '../../../ipInspect/ipInspectResult/ipInspectResult.controller';
-import template from '../../../ipInspect/ipInspectResult/ipInspectResult.html!text';
+import template from '../../../ipInspect/ipInspectResult/ipInspectResult.html-modified.js';
 
 let ipInspectResultComponent = function(){
 	return {

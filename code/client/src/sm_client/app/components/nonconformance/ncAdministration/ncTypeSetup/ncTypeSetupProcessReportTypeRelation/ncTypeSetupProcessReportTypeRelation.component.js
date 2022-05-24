@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './ncTypeSetupProcessReportTypeRelation.html!text';
+import template from './ncTypeSetupProcessReportTypeRelation.html-modified.js';
 import controller from './ncTypeSetupProcessReportTypeRelation.controller';
 
 let ncTypeSetupProcessReportTypeRelationComponent = function(){

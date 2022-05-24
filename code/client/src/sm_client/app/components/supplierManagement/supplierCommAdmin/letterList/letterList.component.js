@@ -1,5 +1,5 @@
 'use strict';
-import template from './letterList.html!text';
+import template from './letterList.html-modified.js';
 import controller from './letterList.controller';
 
 let letterListComponent = function(){

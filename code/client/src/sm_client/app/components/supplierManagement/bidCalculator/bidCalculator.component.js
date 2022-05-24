@@ -1,5 +1,5 @@
 'use strict';
-import template from './bidCalculator.html!text';
+import template from './bidCalculator.html-modified.js';
 import controller from './bidCalculator.controller';
 
 let bidCalculatorComponent = function(){

@@ -1,6 +1,6 @@
 // LINT_TAG 8F1CD3F27B57138A2292B4EE83220721E12E77BB9ED41FAEE1F119A1FAAB9173
 'use strict';
-import template from './assetTransactionQuery.html!text';
+import template from './assetTransactionQuery.html-modified.js';
 import controller from './assetTransactionQuery.controller';
 
 let assetTransactionQueryComponent = function(){

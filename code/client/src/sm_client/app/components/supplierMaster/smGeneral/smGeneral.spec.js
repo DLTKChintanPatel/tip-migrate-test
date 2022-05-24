@@ -6,7 +6,7 @@ import 'angular-mocks';
 import smGeneral from './smGeneral';
 import SmGeneralController from './smGeneral.controller';
 import smGeneralComponent from './smGeneral.component';
-import SmGeneralTemplate from './smGeneral.html!text';
+import SmGeneralTemplate from './smGeneral.html-modified.js';
 
 describe('smGeneral', ()=>{
 	let $rootScope,

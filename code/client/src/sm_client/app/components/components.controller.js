@@ -11,6 +11,7 @@ import GridController from './grid/grid.controller';
 import Enums from './common/enums';
 import { showInfoDrilldown } from './common/infoDrilldownForm/infoDrilldownForm.controller';
 import { showHelpForm } from './common/modalHelpDoc/helpForm.controller';
+import {environment} from "../../../environments/environment";
 
 /** Contains the USER information */
 const USER = new WeakMap();
@@ -117,9 +118,13 @@ class ComponentController {
             if (event.data === 'iframe_close') {
                 $log.info("CAPTURED iframe_close.");
                 if (this.cleanup("unloadHandler")) {
-                    this.logout(true);
+                    if(environment.production) {
+                        this.logout(true);
+                    }
                 } else {
-                    this.logout(false);
+                    if(environment.production) {
+                        this.logout(false);
+                    }
                 }
             }
         };
@@ -128,7 +133,9 @@ class ComponentController {
         this.unloadHandler = () => {
             $log.info("CAPTURED unload via unload event.");
             if (this.cleanup("unloadHandler")) { //JPC 5/27/16 ID#32765 Don't logout in some cases of this event. Let decendent decide.
-                this.logout(true); //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
+                if(environment.production) {
+                    this.logout(true); //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
+                }
             }
         };
 

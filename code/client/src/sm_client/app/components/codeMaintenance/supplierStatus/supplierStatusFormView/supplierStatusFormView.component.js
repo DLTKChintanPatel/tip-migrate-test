@@ -1,6 +1,6 @@
 // LINT_TAG D3D25143741804771E96E6C549A7C6513B383F42938EEE3FD3991B07467E646B
 'use strict';
-import template from './supplierStatusFormView.html!text';
+import template from './supplierStatusFormView.html-modified.js';
 import controller from './supplierStatusFormView.controller';
 
 let supplierStatusFormViewComponent = function() {

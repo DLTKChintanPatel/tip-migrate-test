@@ -7,7 +7,7 @@ import defectLocationComponent from './defectLocation.component';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import defectLocationService from './defectLocation.svc';
 import defectLocationQuery from './defectLocationQuery/defectLocationQuery';
 import defectLocationList from './defectLocationList/defectLocationList';

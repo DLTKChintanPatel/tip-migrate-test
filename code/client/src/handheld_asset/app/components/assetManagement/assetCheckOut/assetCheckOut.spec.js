@@ -6,7 +6,7 @@ import 'angular-mocks';
 import AssetCheckOutModule from './assetCheckOut'
 import AssetCheckOutController from './assetCheckOut.controller';
 import AssetCheckOutComponent from './assetCheckOut.component';
-import AssetCheckOutTemplate from './assetCheckOut.html!text';
+import AssetCheckOutTemplate from './assetCheckOut.html';
 
 describe('AssetCheckOut', ()=>{
 	let $rootScope,

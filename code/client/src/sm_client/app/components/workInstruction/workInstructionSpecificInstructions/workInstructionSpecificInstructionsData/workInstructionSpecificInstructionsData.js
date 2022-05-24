@@ -7,12 +7,12 @@ import workInstructionSpecificInstructionsDataComponent from './workInstructionS
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import workInstructionSpecificInstructionsDataService from './workInstructionSpecificInstructionsData.svc';
 import DataSegmentFindForm  from './../../../common/dataSegmentFindForm/dataSegmentFindForm';
 
 import 'angular-ui-sortable';
-import 'angular-summernote';
+import 'angular-summernote/dist/angular-summernote';
 
 let workInstructionSpecificInstructionsData = angular.module('workinstructionspecificinstructionsData', [
     'ui.router',

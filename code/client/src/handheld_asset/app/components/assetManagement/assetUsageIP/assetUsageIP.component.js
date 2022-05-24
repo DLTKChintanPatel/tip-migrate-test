@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './assetUsageIP.html!text';
+import template from './assetUsageIP.html';
 import controller from './assetUsageIP.controller';
 import './assetUsageIP.css!';
 

@@ -7,7 +7,7 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import 'angular-ui-sortable';
-import template from './queryBuilder.html!text';
+import template from './queryBuilder.html-modified.js';
 import controller from './queryBuilder.controller';
 
 let queryBuilderComponent = function() {

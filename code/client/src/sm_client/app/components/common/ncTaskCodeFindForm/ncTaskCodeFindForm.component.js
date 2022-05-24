@@ -6,7 +6,7 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import 'angular-ui-sortable';
-import template from './ncTaskCodeFindForm.html!text';
+import template from './ncTaskCodeFindForm.html-modified.js';
 import controller from './ncTaskCodeFindForm.controller';
 
 let ncTaskCodeFindFormComponent = function(){

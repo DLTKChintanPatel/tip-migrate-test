@@ -6,7 +6,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import Grid from '../../../../../../grid/grid';
 import cmProcessingService from '../../../../../cmProcessing/cmProcessing.svc';
-import template from '../../../../../cmProcessing/cmProcessing.html!text';
+import template from '../../../../../cmProcessing/cmProcessing.html-modified.js';
 import controller from '../../../../../cmProcessing/cmProcessing.controller';
 
 let cmTypeUiConfigCmProcessingComponent = function() {

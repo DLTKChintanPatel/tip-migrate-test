@@ -599,7 +599,7 @@ class NcListController extends NonconformanceController {
             self.changeSelectedRow();
             self.domain.setNcType({});
             this.domain.ncTypeObject = null;
-            setTimeout(function () {
+            setTimeout(() => {
                 let request = {
                     "loginId":        self.userData.loginId,
                     "businessUnit":   self.userData.businessUnit,

@@ -1,5 +1,5 @@
 'use strict';
-import template from './specificCalibrationDetail.html!text';
+import template from './specificCalibrationDetail.html-modified.js';
 import controller from './specificCalibrationDetail.controller';
 
 let specificCalibrationDetailComponent = function(){

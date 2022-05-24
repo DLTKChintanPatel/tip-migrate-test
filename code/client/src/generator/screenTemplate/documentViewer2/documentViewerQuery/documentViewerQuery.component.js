@@ -1,5 +1,5 @@
 'use strict';
-import template from './documentViewerQuery.html!text';
+import template from './documentViewerQuery.html';
 import controller from './documentViewerQuery.controller';
 
 let documentViewerQueryComponent = function(){

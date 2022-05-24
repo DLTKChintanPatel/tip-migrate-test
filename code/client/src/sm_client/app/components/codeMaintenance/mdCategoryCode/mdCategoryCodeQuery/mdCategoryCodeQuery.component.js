@@ -1,7 +1,7 @@
 // LINT_TAG DAED9456EFED2A3DB1DF56DC53C34D901C8F3B32BBA52F480F6D755E8D8BFE7B
 'use strict';
 
-import template from './mdCategoryCodeQuery.html!text';
+import template from './mdCategoryCodeQuery.html-modified.js';
 import controller from './mdCategoryCodeQuery.controller';
 
 let mdCategoryCodeQueryComponent = function() {

@@ -6,9 +6,9 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import apqClosureService from '../../../../../apqClosure/apqClosure.svc';
-import template from '../../../../../apqClosure/apqClosure.html!text';
+import template from '../../../../../apqClosure/apqClosure.html-modified.js';
 import controller from '../../../../../apqClosure/apqClosure.controller';
 
 let apqTypeUiConfigApqClosureComponent = function() {

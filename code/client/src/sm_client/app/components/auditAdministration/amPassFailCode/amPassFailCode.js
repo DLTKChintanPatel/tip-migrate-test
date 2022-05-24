@@ -8,7 +8,7 @@ import amPassFailCodeComponent from './amPassFailCode.component';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import amPassFailCodeDomain from './amPassFailCode.domain';
 import amPassFailCodeService from './amPassFailCode.svc';
 import amPassFailCodeList from './amPassFailCodeList/amPassFailCodeList';

@@ -1,7 +1,7 @@
 // LINT_TAG 9DE28885CDE3CD6D674979DD27A4FE0FE80AFE8E605C9C2334EE2D04C467F
 'use strict';
 import $log from 'hlog';
-import ApprovalGroupController from './ApprovalGroup.controller';
+import ApprovalGroupController from './approvalGroup.controller';
 
 class ApprovalGroupStateController extends ApprovalGroupController{
       constructor(dataService, approvalgroupdomain, approvalgroupservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService){

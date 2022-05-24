@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './ncTypeSetupActivationAutoAssign.html!text';
+import template from './ncTypeSetupActivationAutoAssign.html-modified.js';
 import controller from './ncTypeSetupActivationAutoAssign.controller';
 
 let ncTypeSetupActivationAutoAssignComponent = function(){

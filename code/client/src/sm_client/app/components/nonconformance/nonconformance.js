@@ -17,7 +17,7 @@ import ncActionHistory from './ncActionHistory/ncActionHistory';
 import nonconformanceDomain from './nonconformance.domain';
 import nonconformanceService from './nonconformance.svc';
 import 'angular-ui-sortable';
-import template from './nonconformance.html!text';
+import template from './nonconformance.html-modified.js';
 import controller from './nonconformanceState.controller';
 import messageDialogBox from '../messageDialogBox/messageDialogBox';
 import StepOrderFindForm from '../common/stepOrderFindForm/stepOrderFindForm';

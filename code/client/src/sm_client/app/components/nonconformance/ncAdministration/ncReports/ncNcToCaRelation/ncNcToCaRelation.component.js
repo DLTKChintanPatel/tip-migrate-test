@@ -1,7 +1,7 @@
 // LINT_TAG 7456E3416D5FBA85561073672C6C4AA53C1981CAF5963B64E683A9864A4C5CCD
 'use strict';
 
-import template from './ncNcToCaRelation.html!text';
+import template from './ncNcToCaRelation.html-modified.js';
 import controller from './ncNcToCaRelation.controller';
 
 let ncNcToCaRelationComponent = function() {

@@ -4,7 +4,7 @@ import 'angular-ui';
 import 'angular-ui-router';
 import 'angular-sanitize';
 import 'angular-ui-sortable';
-import template from './rskSubscription.html!text';
+import template from './rskSubscription.html-modified.js';
 import controller from './rskSubscription.controller';
 
 let rskSubscriptionComponent = function() {

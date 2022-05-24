@@ -7,7 +7,7 @@ import riPriorityByProjectComponent from './riPriorityByProject.component';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import riPriorityByProjectQuery from './riPriorityByProjectQuery/riPriorityByProjectQuery';
 import riPriorityByProjectList from './riPriorityByProjectList/riPriorityByProjectList';
 import riPriorityByProjectFormView from './riPriorityByProjectFormView/riPriorityByProjectFormView';

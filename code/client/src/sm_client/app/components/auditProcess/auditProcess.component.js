@@ -1,5 +1,5 @@
 'use strict';
-import template from './auditProcess.html!text';
+import template from './auditProcess.html-modified.js';
 import controller from './auditProcessState.controller';
 
 let auditProcessComponent = function(){

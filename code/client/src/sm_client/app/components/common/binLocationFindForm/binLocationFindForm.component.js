@@ -7,7 +7,7 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import 'angular-ui-sortable';
-import template from './binLocationFindForm.html!text';
+import template from './binLocationFindForm.html-modified.js';
 import controller from './binLocationFindForm.controller';
 
 let binLocationFindFormComponent = function() {

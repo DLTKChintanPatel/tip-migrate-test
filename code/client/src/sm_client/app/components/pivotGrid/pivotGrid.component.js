@@ -4,7 +4,7 @@
 // import 'DevExpress/css/dx.common.css!';
 // import '../../../styles/devExTheme.css!';
 
-import template from './pivotGrid.html!text';
+import template from './pivotGrid.html-modified.js';
 import controller from './pivotGrid.controller';
 
 let pivotGridComponent = function() {

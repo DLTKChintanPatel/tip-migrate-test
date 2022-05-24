@@ -5,7 +5,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import gtIdentificationService from '../../../gtMaster/gtMasterIdentification/gtMasterIdentification.svc';
 import controller from '../../../gtMaster/gtMasterIdentification/gtMasterIdentification.controller';
-import template from '../../../gtMaster/gtMasterIdentification/gtMasterIdentification.html!text';
+import template from '../../../gtMaster/gtMasterIdentification/gtMasterIdentification.html-modified.js';
 
 let gtTypeUiConfigGtMasterIdentificationComponent = function(){
     return {

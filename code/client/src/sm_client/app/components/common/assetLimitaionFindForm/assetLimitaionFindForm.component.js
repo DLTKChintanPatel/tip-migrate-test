@@ -7,7 +7,7 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import 'angular-ui-sortable';
-import template from './assetLimitaionFindForm.html!text';
+import template from './assetLimitaionFindForm.html-modified.js';
 import controller from './assetLimitaionFindForm.controller';
 
 let assetLimitaionFindFormComponent = function(){

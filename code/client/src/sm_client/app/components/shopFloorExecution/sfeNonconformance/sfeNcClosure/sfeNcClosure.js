@@ -4,13 +4,13 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../../grid/grid';
 import ZoomMemoForm from '../../../common/zoomMemoForm/zoomMemoForm';
 import ncClosureService from '../../../nonconformance/ncClosure/ncClosure.svc';
 // merged in from .component.js
 import controller from '../../../nonconformance/ncClosure/ncClosure.controller';
-import template from '../../../nonconformance/ncClosure/ncClosure.html!text';
+import template from '../../../nonconformance/ncClosure/ncClosure.html-modified.js';
 
 let ncClosureComponent = function(){
 	return {

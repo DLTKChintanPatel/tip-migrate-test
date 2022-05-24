@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './partGroupToCommonRelation.html!text';
+import template from './partGroupToCommonRelation.html-modified.js';
 import controller from './partGroupToCommonRelationState.controller';
 
 let partGroupToCommonRelationComponent = function () {

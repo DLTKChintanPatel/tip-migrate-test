@@ -6,7 +6,7 @@ import 'angular-mocks';
 import UpdateLocationModule from './updateLocation'
 import UpdateLocationController from './updateLocation.controller';
 import UpdateLocationComponent from './updateLocation.component';
-import UpdateLocationTemplate from './updateLocation.html!text';
+import UpdateLocationTemplate from './updateLocation.html';
 
 describe('UpdateLocation', ()=>{
 	let $rootScope,

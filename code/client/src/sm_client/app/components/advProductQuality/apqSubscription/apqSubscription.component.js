@@ -4,7 +4,7 @@ import 'angular-ui';
 import 'angular-ui-router';
 import 'angular-sanitize';
 import 'angular-ui-sortable';
-import template from './apqSubscription.html!text';
+import template from './apqSubscription.html-modified.js';
 import controller from './apqSubscription.controller';
 
 let apqSubscriptionComponent = function() {

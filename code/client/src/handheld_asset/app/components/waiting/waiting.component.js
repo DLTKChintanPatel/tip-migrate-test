@@ -1,5 +1,5 @@
 'use strict';
-import template from './waiting.html!text';
+import template from './waiting.html';
 import controller from './waiting.controller';
 import './waiting.css!';
 

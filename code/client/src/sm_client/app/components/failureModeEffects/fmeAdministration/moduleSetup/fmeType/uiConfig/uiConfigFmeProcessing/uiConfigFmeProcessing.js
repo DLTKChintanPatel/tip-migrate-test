@@ -6,9 +6,9 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import fmeProcessingService from '../../../../../fmeProcessing/fmeProcessing.svc';
-import template from '../../../../../fmeProcessing/fmeProcessing.html!text';
+import template from '../../../../../fmeProcessing/fmeProcessing.html-modified.js';
 import controller from '../../../../../fmeProcessing/fmeProcessing.controller';
 
 let fmeTypeUiConfigFmeProcessingComponent = function() {

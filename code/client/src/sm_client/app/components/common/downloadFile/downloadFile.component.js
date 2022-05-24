@@ -7,7 +7,7 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import 'angular-ui-sortable';
-import template from './downloadFile.html!text';
+import template from './downloadFile.html-modified.js';
 import controller from './downloadFile.controller';
 
 let downloadFileComponent = function() {

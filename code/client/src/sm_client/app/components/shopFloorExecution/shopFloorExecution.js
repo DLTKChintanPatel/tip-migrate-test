@@ -7,7 +7,7 @@ import shopFloorExecutionComponent from './shopFloorExecution.component';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import shopFloorExecutionService from './shopFloorExecution.svc';
 import sfeList from './sfeList/sfeList';
 import sfeOperations from './sfeOperations/sfeOperations';

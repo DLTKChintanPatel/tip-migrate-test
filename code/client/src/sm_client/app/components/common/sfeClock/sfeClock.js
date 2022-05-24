@@ -5,11 +5,11 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../grid/grid';
 import sfeClockComponent from './sfeClock.component';
-import NonconformanceFindForm from '../nonconformanceFindForm/nonconformanceFindForm';
-import TwoPaneForm from '../twoPaneForm/twoPaneForm';
+import '../nonconformanceFindForm/nonconformanceFindForm';
+import '../twoPaneForm/twoPaneForm';
 import messageDialogBox from '../../messageDialogBox/messageDialogBox';
 
 let sfeClockModule = angular.module('sfeclock', [

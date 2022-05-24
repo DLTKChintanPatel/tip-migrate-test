@@ -7,14 +7,14 @@ import commodityCodeLoginIdRelationComponent from './commodityCodeLoginIdRelatio
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import commodityCodeLoginIdRelationService from './commodityCodeLoginIdRelation.svc';
 import 'angular-ui-sortable';
 import Grid from '../../../grid/grid';
 import PivotGrid from '../../../pivotGrid/pivotGrid';
 import loginIdFindForm from '../../../common/loginIdFindForm/loginIdFindForm';
 // import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
-// import TipqaUi from '../../common/tipqaUi/tipqaUi';
+// import TipqaUi from '../../common/tipqaui/tipqaUi';
 
 let commoditycodeloginIdrelation = angular.module('commoditycodeloginidrelation', [
     'ui.router','dx','ngSanitize','app.common','ui.sortable', 'grid', 'pivotgrid', loginIdFindForm.name

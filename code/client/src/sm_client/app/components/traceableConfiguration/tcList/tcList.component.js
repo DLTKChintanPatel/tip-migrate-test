@@ -1,5 +1,5 @@
 'use strict';
-import template from './tcList.html!text';
+import template from './tcList.html-modified.js';
 import controller from './tcList.controller';
 
 let tcListComponent = function () {

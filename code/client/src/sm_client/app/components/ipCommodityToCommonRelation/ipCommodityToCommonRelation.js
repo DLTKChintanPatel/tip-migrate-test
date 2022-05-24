@@ -7,7 +7,7 @@ import ipCommodityToCommonRelationComponent from './ipCommodityToCommonRelation.
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import ipCommodityToCommonRelationDomain from './ipCommodityToCommonRelation.domain';
 import ipCommodityToCommonRelationService from './ipCommodityToCommonRelation.svc';
 import commodityToCommonQuery from './commodityToCommonQuery/commodityToCommonQuery';

@@ -6,8 +6,8 @@ import adminUiComponent from './adminUiDrawer.component';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
-import TipQaUi from '../tipqaUi/tipqaUi';
+import * as dx from 'devextreme/dist/js/dx.all';
+import TipQaUi from '../tipqaui/tipqaUi';
 import 'angular-ui-sortable';
 
 let adminUiDrawerModule = angular.module('adminuidrawer', [

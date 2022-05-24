@@ -1,5 +1,5 @@
 'use strict';
-import template from './ncIdentification.html!text';
+import template from './ncIdentification.html-modified.js';
 import controller from './ncIdentification.controller';
 
 let ncIdentificationComponent = function(){

@@ -6,7 +6,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../../grid/grid';
 import ZoomMemoForm from '../../../common/zoomMemoForm/zoomMemoForm';
 
@@ -14,7 +14,7 @@ import traceableElementTransactionsFormViewService from '../../../serializedTest
 
 // merged in from .component.js
 import controller from '../../../serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactionsFormView/traceableElementTransactionsFormView.controller';
-import template from '../../../serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactionsFormView/traceableElementTransactionsFormView.html!text';
+import template from '../../../serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactionsFormView/traceableElementTransactionsFormView.html-modified.js';
 
 let traceableElementTransactionsFormViewComponent = function(){
     return {

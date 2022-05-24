@@ -7,7 +7,7 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import 'angular-ui-sortable';
-import template from './notificationTemplateFindForm.html!text';
+import template from './notificationTemplateFindForm.html-modified.js';
 import controller from './notificationTemplateFindForm.controller';
 
 let notificationTemplateFindFormComponent = function() {

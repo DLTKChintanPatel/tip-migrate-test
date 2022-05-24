@@ -6,7 +6,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import TwoPaneForm from '../../common/twoPaneForm/twoPaneForm';
 import PartNumberFindForm from '../../common/partNumberFindForm/partNumberFindForm';
 import FactoryFindForm from '../../common/factoryFindForm/factoryFindForm';
@@ -34,8 +34,8 @@ import ipInspectService from '../../ipInspect/ipInspect.svc';
 
 import emailReport from '../../common/emailReport/emailReport';
 
-import template from './sfeIpInspect.html!text';
-//import template from '../../ipInspect/ipInspect.html!text'
+import template from './sfeIpInspect.html-modified.js';
+//import template from '../../ipInspect/ipInspect.html-modified.js'
 import controller from '../../ipInspect/ipInspectState.controller';
 import ncWorkflowHoldStatusPromptModule from '../../common/ncWorkflowHoldStatusPrompt/ncWorkflowHoldStatusPrompt';
 

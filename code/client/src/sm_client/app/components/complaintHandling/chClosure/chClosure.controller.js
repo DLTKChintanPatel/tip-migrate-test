@@ -1,7 +1,7 @@
 // LINT_TAG B3218607D99A4ED20C9F0C6E802AB7D6205707F9389F2DE589A667DBC6E7E454
 'use strict';
 import $log from 'hlog';
-import ComplaintHandlingController from '../complainthandling.controller';
+import ComplaintHandlingController from '../complaintHandling.controller';
 import GridController from '../../grid/grid.controller';
 import { getGridInstance } from '../../grid/grid.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';

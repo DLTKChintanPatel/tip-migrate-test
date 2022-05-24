@@ -7,7 +7,7 @@ import tmTrainingTypeComponent from './tmTrainingType.component';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import tmTrainingTypeService from './tmTrainingType.svc';
 import tmTrainingTypeQuery from './tmTrainingTypeQuery/tmTrainingTypeQuery';
 import tmTrainingTypeList from './tmTrainingTypeList/tmTrainingTypeList';

@@ -10,12 +10,12 @@ import gageRRService from './gageRR.svc';
 import 'angular-ui-sortable';
 import gageRRQuery from './gageRRQuery/gageRRQuery';
 import gageRRList from './gageRRList/gageRRList';
-import gageRRAnalysis from './gageRRAnalysis/gageRRAnalysis';
+import './gageRRAnalysis/gageRRAnalysis';
 //
-import partNumberFindForm from '../../../common/partNumberFindForm/partNumberFindForm';
-import customerFindForm from '../../../common/customerFindForm/customerFindForm';
-import assetNumberFindForm from '../../../common/assetNumberFindForm/assetNumberFindForm';
-import assetFamilyFindForm from '../../../common/assetFamilyFindForm/assetFamilyFindForm';
+import '../../../common/partNumberFindForm/partNumberFindForm';
+import '../../../common/customerFindForm/customerFindForm';
+import '../../../common/assetNumberFindForm/assetNumberFindForm';
+import '../../../common/assetFamilyFindForm/assetFamilyFindForm';
 
 
 let gageRR = angular.module( 'app.gagerr', [

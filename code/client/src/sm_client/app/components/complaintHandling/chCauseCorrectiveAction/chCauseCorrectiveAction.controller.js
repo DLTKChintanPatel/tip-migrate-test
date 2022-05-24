@@ -1,7 +1,7 @@
 // LINT_TAG D173150DD6CD9571CA86ADE9FC422F7B73E874494F6F3ECCEB98E042EC7D7342
 'use strict';
 import $log from 'hlog';
-import ComplaintHandlingController from '../complainthandling.controller';
+import ComplaintHandlingController from '../complaintHandling.controller';
 import GridController from '../../grid/grid.controller';
 import { getGridInstance } from '../../grid/grid.controller';
 import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';

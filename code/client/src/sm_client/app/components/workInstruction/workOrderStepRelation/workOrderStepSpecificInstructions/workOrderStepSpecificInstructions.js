@@ -7,7 +7,7 @@ import workInstructionSpecificInstructionsComponent from './../../workInstructio
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import workInstructionSpecificInstructionsService from './../../workInstructionSpecificInstructions/workInstructionSpecificInstructions.svc';
 import workOrderSpecificInstructionsList from './workOrderStepSpecificInstructionsList/workOrderStepSpecificInstructionsList';
 import workOrderSpecificInstructionsData from './workOrderStepSpecificInstructionsData/workOrderStepSpecificInstructionsData';

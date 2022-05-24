@@ -10,7 +10,7 @@ import charManagementDomain from './charManagement.domain';
 import charManagementQuery from './charManagementQuery/charManagementQuery';
 import charManagementList from './charManagementList/charManagementList';
 import charManagementFormView from './charManagementFormView/charManagementFormView';
-import tipAdminUIDrawer from '../common/adminUiDrawer/adminUIDrawer';
+import tipAdminUIDrawer from '../common/adminUiDrawer/adminUiDrawer';
 import PartNumberFindForm from '../common/partNumberFindForm/partNumberFindForm';
 import riSpecificCriteriaDetails from '../riAdministration/riSpecificCritreria/riSpecificCriteriaDetails/riSpecificCriteriaDetails';
 import specificCriteriaDetail from '../codeMaintenance/specificCriteria/specificCriteriaDetail/specificCriteriaDetail';

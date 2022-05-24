@@ -1,5 +1,5 @@
 'use strict';
-import template from './tmSetupEscalation.html!text';
+import template from './tmSetupEscalation.html-modified.js';
 import controller from './tmSetupEscalation.controller';
 
 let tmSetupEscalationComponent = function(){

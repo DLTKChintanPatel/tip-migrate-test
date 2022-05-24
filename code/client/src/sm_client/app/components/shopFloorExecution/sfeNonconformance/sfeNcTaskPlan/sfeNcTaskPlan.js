@@ -4,14 +4,14 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../../grid/grid';
 import ZoomMemoForm from '../../../common/zoomMemoForm/zoomMemoForm';
 
 import ncTaskPlanService from '../../../nonconformance/ncTaskPlan/ncTaskPlan.svc';
 // merged in from .component.js
 import controller from '../../../nonconformance/ncTaskPlan/ncTaskPlan.controller';
-import template from '../../../nonconformance/ncTaskPlan/ncTaskPlan.html!text';
+import template from '../../../nonconformance/ncTaskPlan/ncTaskPlan.html-modified.js';
 
 let ncTaskPlanComponent = function(){
     return {

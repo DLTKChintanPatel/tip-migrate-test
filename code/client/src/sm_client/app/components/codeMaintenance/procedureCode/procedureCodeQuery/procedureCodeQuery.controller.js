@@ -2,7 +2,6 @@
 'use strict';
 import $log from 'hlog';
 import ProcedureCodeController from '../procedureCode.controller';
-import { openProcedureFindForm } from "../../../common/procedureCodeFindForm/procedureCodeFindForm.controller";
 
 class ProcedureCodeQueryController extends ProcedureCodeController {
     constructor(procedureCodeQueryService, dataService, $state, procedurecodedomain, $stateParams, $q, $scope, $location, $timeout, procedurecodeservice) {
@@ -51,10 +50,6 @@ class ProcedureCodeQueryController extends ProcedureCodeController {
                     this.navToListTab();
                 }
             } );
-    }
-    openProcedureFindForm() {
-        angular.element('#procedureFindQuery').modal('show');
-        openProcedureFindForm(this);
     }
 
     listProcedureCode( params ) {

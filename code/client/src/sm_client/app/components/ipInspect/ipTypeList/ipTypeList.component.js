@@ -1,5 +1,5 @@
 'use strict';
-import template from './ipTypeList.html!text';
+import template from './ipTypeList.html-modified.js';
 import controller from './ipTypeList.controller';
 
 let ipTypeListComponent = function(){

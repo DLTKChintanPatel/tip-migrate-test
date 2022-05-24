@@ -1,5 +1,5 @@
 'use strict';
-import template from './traceableConfiguration.html!text';
+import template from './traceableConfiguration.html-modified.js';
 import controller from './traceableConfigurationState.controller';
 
 let traceableConfigurationComponent = function () {

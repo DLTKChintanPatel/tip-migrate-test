@@ -6,12 +6,12 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import letterDistributionFormViewComponent from './letterDistributionFormView.component';
 import LetterDistributionFormViewService from './letterDistributionFormView.svc';
 import Grid from '../../../grid/grid';
 import TipAdminUIDrawer from '../../../common/adminUiDrawer/adminUiDrawer';
-import TipqaUi from '../../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../../common/tipqaui/tipqaUi';
 import SupplierFindForm from '../../../common/supplierFindForm/supplierFindForm';
 import 'angular-ui-sortable';
 

@@ -1,7 +1,7 @@
 // LINT_TAG 36E175A8828B37D82C7DCA177746BBCB7A3A9BE40417972E2CB41EB9CED6384E
 'use strict';
 import $log from 'hlog';
-import NcTypeSetupController from './nctypesetup.controller';
+import NcTypeSetupController from './ncTypeSetup.controller';
 import LocalizationService from "../../../../common/localizationService/localizationService";
 
 //Place any required functionality for ncTypeSetup state in NcTypeSetupController, not here.

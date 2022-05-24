@@ -7,7 +7,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import operationFindForm from '../../common/operationFindForm/operationFindForm';
 import processCodeFindForm from '../../common/processCodeFindForm/processCodeFindForm';
 import PartNumberFindForm from '../../common/partNumberFindForm/partNumberFindForm';
@@ -21,7 +21,7 @@ import specificCriteriaUsage from './workInstructionSpecCritUsage/workInstructio
 import specificCriteriaDomain from '../../codeMaintenance/specificCriteria/specificCriteria.domain';
 import specificCriteriaService from '../../codeMaintenance/specificCriteria/specificCriteria.svc';
 import 'angular-ui-sortable';
-import template from './workInstructionSpecificCriteria.html!text';
+import template from './workInstructionSpecificCriteria.html-modified.js';
 import controller from '../../codeMaintenance/specificCriteria/specificCriteriaState.controller';
 
 let workInstructionSpecificCriteriaComponent = function() {

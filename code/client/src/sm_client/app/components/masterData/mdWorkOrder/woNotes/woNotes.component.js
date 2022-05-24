@@ -1,5 +1,5 @@
 'use strict';
-import template from './woNotes.html!text';
+import template from './woNotes.html-modified.js';
 import controller from './woNotes.controller';
 
 let woNotesComponent = function(){

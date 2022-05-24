@@ -6,7 +6,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import ncCauseCorrectiveActionService from '../../../../ncCauseCorrectiveAction/ncCauseCorrectiveAction.svc';
 import controller from '../../../../ncCauseCorrectiveAction/ncCauseCorrectiveAction.controller';
-import template from '../../../../ncCauseCorrectiveAction/ncCauseCorrectiveAction.html!text';
+import template from '../../../../ncCauseCorrectiveAction/ncCauseCorrectiveAction.html-modified.js';
 
 let ncTypeSetupUiConfigCauseCorrectiveActionComponent = function(){
     return {

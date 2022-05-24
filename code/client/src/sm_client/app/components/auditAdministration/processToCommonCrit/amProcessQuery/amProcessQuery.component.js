@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './amProcessQuery.html!text';
+import template from './amProcessQuery.html-modified.js';
 import controller from './amProcessQuery.controller';
 
 let amProcessQueryComponent = function(){

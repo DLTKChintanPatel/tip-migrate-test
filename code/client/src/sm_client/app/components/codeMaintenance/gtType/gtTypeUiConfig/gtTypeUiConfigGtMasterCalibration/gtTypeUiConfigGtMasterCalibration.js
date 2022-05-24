@@ -5,7 +5,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import gtCalibrationService from '../../../gtMaster/gtMasterCalibration/gtMasterCalibration.svc';
 import controller from '../../../gtMaster/gtMasterCalibration/gtMasterCalibration.controller';
-import template from '../../../gtMaster/gtMasterCalibration/gtMasterCalibration.html!text';
+import template from '../../../gtMaster/gtMasterCalibration/gtMasterCalibration.html-modified.js';
 
 let gtTypeUiConfigGtMasterCalibrationComponent = function(){
     return {

@@ -7,7 +7,7 @@ import angular from 'angular';
 import * as jQuery from 'jquery';
 import Grid from '../../grid/grid';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import fmeApprovalsService from './fmeApprovals.svc';
 import fmeApprovalsComponent from './fmeApprovals.component';
 import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';

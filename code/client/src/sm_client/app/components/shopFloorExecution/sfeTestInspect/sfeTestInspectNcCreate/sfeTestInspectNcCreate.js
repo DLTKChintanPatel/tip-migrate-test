@@ -4,10 +4,10 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../../grid/grid';
-import sfeTestInspectNcCreateComponent from './sfetestinspectnccreate.component';
-import sfeTestInspectNcCreateService from './sfetestinspectnccreate.svc';
+import sfeTestInspectNcCreateComponent from './sfeTestInspectNcCreate.component';
+import sfeTestInspectNcCreateService from './sfeTestInspectNcCreate.svc';
 
 let sfeTestInspectNcCreateModule = angular.module('sfetestinspectnccreate', [
 	'ui.router','dx','ngSanitize','app.common', 'grid'

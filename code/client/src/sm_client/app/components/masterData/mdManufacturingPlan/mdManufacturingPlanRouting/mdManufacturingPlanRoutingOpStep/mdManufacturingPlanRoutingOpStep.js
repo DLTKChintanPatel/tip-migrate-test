@@ -7,7 +7,7 @@ import mdManufacturingPlanRoutingOpStepComponent from './mdManufacturingPlanRout
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import mdManufacturingPlanRoutingOpStepService from './mdManufacturingPlanRoutingOpStep.svc';
 import operationFindForm from '../../../../common/operationFindForm/operationFindForm';
 import workCenterFind from '../../../../common/workCenterFind/workCenterFind';

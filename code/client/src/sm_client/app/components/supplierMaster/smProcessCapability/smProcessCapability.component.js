@@ -1,5 +1,5 @@
 'use strict';
-import template from './smProcessCapability.html!text';
+import template from './smProcessCapability.html-modified.js';
 import controller from './smProcessCapability.controller';
 
 let smProcessCapabilityComponent = function(){

@@ -8,7 +8,7 @@ import amPartGroupToCommonRelationComponent from './amPartGroupToCommonRelation.
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import amPartGroupToCommonRelationDomain from './amPartGroupToCommonRelation.domain';
 import amPartGroupToCommonRelationService from './amPartGroupToCommonRelation.svc';
 import amPartGroupList from './amPartGroupList/amPartGroupList';

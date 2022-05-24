@@ -5,13 +5,13 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../../../../../grid/grid';
 import ReassigneeFindForm from '../../../../../../common/reassigneeFindForm/reassigneeFindForm';
 import caCauseCorrectiveActionService from '../../../../../caCauseCorrectiveAction/caCauseCorrectiveAction.svc';
 import ZoomMemoForm from '../../../../../../common/zoomMemoForm/zoomMemoForm';
 import infoDrilldownForm from '../../../../../../common/infoDrilldownForm/infoDrilldownForm';
-import template from '../../../../../caCauseCorrectiveAction/caCauseCorrectiveAction.html!text';
+import template from '../../../../../caCauseCorrectiveAction/caCauseCorrectiveAction.html-modified.js';
 import controller from '../../../../../caCauseCorrectiveAction/caCauseCorrectiveAction.controller';
 
 let caTypeUiConfigCaCauseCorrectiveActionComponent = function(){

@@ -1,7 +1,7 @@
 // LINT_TAG 346C0AAB808B1EAEC715F1DB80773FA57794ED4BCF03BCA717695BDE786CAA8F
 'use strict';
 
-import template from './procedureToCommonRelationQuery.html!text';
+import template from './procedureToCommonRelationQuery.html-modified.js';
 import controller from './procedureToCommonRelationQuery.controller';
 
 let procedureToCommonRelationQueryComponent = function(){

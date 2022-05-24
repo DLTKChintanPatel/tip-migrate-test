@@ -7,11 +7,11 @@ import operationCustomDataCaptureComponent from './operationCustomDataCapture.co
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import operationCustomDataCaptureService from './operationCustomDataCapture.svc';
 import 'angular-ui-sortable';
 // import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
-// import TipqaUi from '../../common/tipqaUi/tipqaUi';
+// import TipqaUi from '../../common/tipqaui/tipqaUi';
 import DataSegmentFindForm from './../../../common/dataSegmentFindForm/dataSegmentFindForm';
 
 let operationCustomDataCapture = angular.module( 'operationcustomdatacapture', [

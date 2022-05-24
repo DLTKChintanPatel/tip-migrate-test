@@ -7,7 +7,7 @@ import productGroupComponent from './productGroup.component';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import productGroupService from './productGroup.svc';
 import productGroupQuery from './productGroupQuery/productGroupQuery';
 import productGroupList from './productGroupList/productGroupList';

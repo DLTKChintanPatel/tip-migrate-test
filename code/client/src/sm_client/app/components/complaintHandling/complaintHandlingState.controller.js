@@ -1,7 +1,7 @@
 // LINT_TAG 5AB8C4A4C28BC5DDF214AAC3752F49CEA14B0CA045D4A8C3AEA2618202DDF419
 'use strict';
 import $log from 'hlog';
-import ComplaintHandlingController from './complainthandling.controller';
+import ComplaintHandlingController from './complaintHandling.controller';
 
 //This controller is used by the correctiveAction directive.  It just passes the name to correctiveActionController
 //Place any required functionality for correctiveAction state in correctiveActionController, not here.

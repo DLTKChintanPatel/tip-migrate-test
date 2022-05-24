@@ -1,38 +1,39 @@
+<!-- --ignore-html-conversion -->
 <div class=" white-bk" style="padding:20px">
         <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
-                <label>{{vm.vari[0].COUNTRY_CODE}}</label>
-                <input type="text" maxlength="3" ng-disabled="vm.readOnly || vm.record.rstatus == 'I' || vm.record.gcountryCodePk" class="form-control input-sm"
-                ng-model="vm.record.countryCode" ng-change="vm.valueChanged()" capitalize="true" name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].COUNTRY_CODE, 'Country', '4cfc489789aec39e5eaeab8cea352e2fedbb00c8f528009eaf5d61065f1eb5e3:0')"/>
+                <label>{{vari[0].COUNTRY_CODE}}</label>
+                <input type="text" maxlength="3" [disabled]="readOnly || record.rstatus == 'I' || record.gcountryCodePk" class="form-control input-sm"
+                [(ngModel)]="record.countryCode" (change)="valueChanged()" capitalize="true" name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].COUNTRY_CODE, 'Country', '4cfc489789aec39e5eaeab8cea352e2fedbb00c8f528009eaf5d61065f1eb5e3:0')"/>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
-                <label>{{vm.vari[0].COUNTRY_NAME}}</label>
-                <input type="text" maxlength="20" ng-disabled="vm.readOnly || vm.record.rstatus == 'I'" class="form-control input-sm" ng-model="vm.record.countryName"
-                ng-change="vm.valueChanged()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].COUNTRY_NAME, 'Description', '4cfc489789aec39e5eaeab8cea352e2fedbb00c8f528009eaf5d61065f1eb5e3:1')" />
+                <label>{{vari[0].COUNTRY_NAME}}</label>
+                <input type="text" maxlength="20" [disabled]="readOnly || record.rstatus == 'I'" class="form-control input-sm" [(ngModel)]="record.countryName"
+                (change)="valueChanged()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].COUNTRY_NAME, 'Description', '4cfc489789aec39e5eaeab8cea352e2fedbb00c8f528009eaf5d61065f1eb5e3:1')" />
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
-                <label>{{vm.vari[0].REVISED_BY}}</label>
-                <input type="text" class="form-control input-sm" ng-model="vm.record.whoModified" ng-change="vm.valueChanged()" readonly name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '4cfc489789aec39e5eaeab8cea352e2fedbb00c8f528009eaf5d61065f1eb5e3:2')" />
+                <label>{{vari[0].REVISED_BY}}</label>
+                <input type="text" class="form-control input-sm" [(ngModel)]="record.whoModified" (change)="valueChanged()" readonly name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '4cfc489789aec39e5eaeab8cea352e2fedbb00c8f528009eaf5d61065f1eb5e3:2')" />
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
-                <label>{{vm.vari[0].DATE_REVISED}}</label>
-                <input type="text" class="form-control input-sm" ng-model="vm.record.dateModifiedValue" ng-change="vm.valueChanged()" readonly name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '4cfc489789aec39e5eaeab8cea352e2fedbb00c8f528009eaf5d61065f1eb5e3:3')" />
+                <label>{{vari[0].DATE_REVISED}}</label>
+                <input type="text" class="form-control input-sm" [(ngModel)]="record.dateModifiedValue" (change)="valueChanged()" readonly name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '4cfc489789aec39e5eaeab8cea352e2fedbb00c8f528009eaf5d61065f1eb5e3:3')" />
             </div>
         </div>
     </div>

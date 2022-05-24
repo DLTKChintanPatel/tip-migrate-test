@@ -12,7 +12,7 @@ import tmSkillLevelDetail from './tmSkillLevelDetail/tmSkillLevelDetail';
 import tmSkillLevelTraining from './tmSkillLevelTraining/tmSkillLevelTraining';
 import tmSkillLevelDomain from './tmSkillLevel.domain';
 import Grid from '../../../grid/grid';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 
 import 'angular-ui-sortable';
 

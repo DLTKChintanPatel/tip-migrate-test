@@ -6,7 +6,7 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import 'angular-ui-sortable';
-import template from './itemMasterControlForm.html!text';
+import template from './itemMasterControlForm.html-modified.js';
 import controller from './itemMasterControlForm.controller';
 
 let itemMasterControlFormComponent = function(){

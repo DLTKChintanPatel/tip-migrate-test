@@ -1,7 +1,7 @@
 // LINT_TAG 4F8ED0F3C740710B1BC8E1B33FDCAED66DD3AE7C9EE5AF2D30E1D93D5B6BBFDF
 'use strict';
 
-import template from './ncProcessReportTypeGeneral.html!text';
+import template from './ncProcessReportTypeGeneral.html-modified.js';
 import controller from './ncProcessReportTypeGeneral.controller';
 
 let ncProcessReportTypeGeneralComponent = function(){

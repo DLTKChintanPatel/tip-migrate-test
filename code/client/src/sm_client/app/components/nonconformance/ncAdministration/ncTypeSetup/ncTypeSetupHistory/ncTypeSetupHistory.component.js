@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './ncTypeSetupHistory.html!text';
+import template from './ncTypeSetupHistory.html-modified.js';
 import controller from './ncTypeSetupHistory.controller';
 
 let ncTypeSetupHistoryComponent = function(){

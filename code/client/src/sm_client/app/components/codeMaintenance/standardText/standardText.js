@@ -7,7 +7,7 @@ import standardTextComponent from './standardText.component';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import standardTextQuery from './standardTextQuery/standardTextQuery';
 import standardTextList from './standardTextList/standardTextList';
 import standardTextFormView from './standardTextFormView/standardTextFormView';

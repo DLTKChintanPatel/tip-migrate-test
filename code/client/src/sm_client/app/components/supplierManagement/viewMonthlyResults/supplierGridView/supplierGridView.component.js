@@ -1,5 +1,5 @@
 'use strict';
-import template from './supplierGridView.html!text';
+import template from './supplierGridView.html-modified.js';
 import controller from './supplierGridView.controller';
 
 let supplierGridViewComponent = function(){

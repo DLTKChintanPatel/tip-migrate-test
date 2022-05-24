@@ -6,7 +6,7 @@ import 'angular-mocks';
 import smRatingHistory from './smRatingHistory';
 import SmRatingHistoryController from './smRatingHistory.controller';
 import smRatingHistoryComponent from './smRatingHistory.component';
-import SmListTemplate from './smRatingHistory.html!text';
+import SmListTemplate from './smRatingHistory.html-modified.js';
 
 describe('smRatingHistory', ()=>{
 	let $rootScope,

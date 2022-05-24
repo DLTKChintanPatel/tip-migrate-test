@@ -1,5 +1,5 @@
 'use strict';
-import template from './sfeTestInspectList.html!text';
+import template from './sfeTestInspectList.html-modified.js';
 import controller from './sfeTestInspectList.controller';
 
 let sfeTestInspectListComponent = function(){

@@ -4,7 +4,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../../grid/grid';
 import ipInspectInspectService from '../../../ipInspect/ipInspectInspect/ipInspectInspect.svc';
 import CommonCriteriaFindForm from '../../../common/commonCriteriaFindForm/commonCriteriaFindForm';
@@ -16,7 +16,7 @@ import assetNumberFindForm  from '../../../common/assetNumberFindForm/assetNumbe
 import messageDialogBox from '../../../messageDialogBox/messageDialogBox';
 
 import controller from '../../../ipInspect/ipInspectInspect/ipInspectInspect.controller';
-import template from '../../../ipInspect/ipInspectInspect/ipInspectInspect.html!text';
+import template from '../../../ipInspect/ipInspectInspect/ipInspectInspect.html-modified.js';
 
 let ipInspectInspectComponent = function(){
 	return {

@@ -6,7 +6,7 @@ import 'angular-mocks';
 import rskIdentification from './rskIdentification';
 import RskIdentificationController from './rskIdentification.controller';
 import rskIdentificationComponent from './rskIdentification.component';
-import RskIdentificationTemplate from './rskIdentification.html!text';
+import RskIdentificationTemplate from './rskIdentification.html-modified.js';
 
 describe('rskIdentification', ()=>{
 	let $rootScope,

@@ -7,7 +7,7 @@ import inspectionLevelComponent from './inspectionLevel.component';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import inspectionLevelList from './inspectionLevelList/inspectionLevelList';
 import inspectionLevelFormView from './inspectionLevelFormView/inspectionLevelFormView';
 import inspectionLevelService from './inspectionLevel.svc';

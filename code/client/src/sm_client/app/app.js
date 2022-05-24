@@ -1,7 +1,7 @@
-// LINT_TAG D414A40506395C9D80AC713656C222A5A88019E3D50D30756D78303EDFCC555D
+// LINT_TAG 417022D201855AA98E7A4A753E4F99783F1C6AA1E85C2D4242D589CADCF5FAF6
 import angular from 'angular';
-import 'angular-ui-router';
-import 'gsklee/ngStorage';
+import 'angular-ui-bootstrap';
+import 'ngStorage';
 import $log from 'hlog';
 import AppComponent from './app.component';
 import Common from './common/common';
@@ -13,6 +13,10 @@ import helpForm from './components/common/modalHelpDoc/helpForm';
 import downloadFile from './components/common/downloadFile/downloadFile';
 import sfeMultiOpClock from './components/common/sfeMultiOpClock/sfeMultiOpClock';
 import sfeClock from './components/common/sfeClock/sfeClock';
+import uiRouter from "@uirouter/angularjs";
+import { upgradeModule } from "@uirouter/angular-hybrid";
+import { downgradeComponent } from '@angular/upgrade/static';
+import { environment } from 'src/environments/environment';
 
 function ConfigureHttpProvider ( $httpProvider ) {
     $log.info( 'Configuring httpProvider' );
@@ -27,7 +31,7 @@ function ConfigureHttpProvider ( $httpProvider ) {
 }
 
 let appModule = angular.module( 'app', [
-    'ui.router', 'ngStorage', 'ui.bootstrap', 'grid', 'operationfindform', 'motdpopup',
+    uiRouter, 'ngStorage', 'ui.bootstrap', 'ui.router.state.events', 'grid', 'operationfindform', 'motdpopup',
     assetTypeStockRoomSelect.name,
     tipSplitter.name,
     Common.name,
@@ -35,7 +39,8 @@ let appModule = angular.module( 'app', [
     helpForm.name,
     downloadFile.name,
     sfeMultiOpClock.name,
-    sfeClock.name
+    sfeClock.name,
+    upgradeModule.name
 ] ).factory( 'domain', domain.factory )
 // .config(function($urlRouterProvider){
 //     // when there is an empty route, redirect to /app/dashboard
@@ -136,8 +141,8 @@ let appModule = angular.module( 'app', [
     .config( ( restServiceProvider ) => {
         //njp 8/2/2018 : Do not format following block. Build script specificaly search for this text and it will remove the base URL and leave it blank. Build script is not able to find formated text with whitespace.
         /* eslint-disable */ 
-        restServiceProvider.setBaseUrl('http://localhost:8080');
-        restServiceProvider.setApiPath('/TipQAWeb/');
+        restServiceProvider.setBaseUrl(environment.production ? '' : 'http://localhost:8080');
+        restServiceProvider.setApiPath(environment.production ? './../../TipQAWeb/': '/TipQAWeb/');
         /* eslint-enable */
     } )
     .config( [ '$httpProvider', ConfigureHttpProvider ] )

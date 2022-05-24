@@ -1,5 +1,5 @@
 'use strict';
-import template from './projectToPlanApprovalRelation.html!text';
+import template from './projectToPlanApprovalRelation.html-modified.js';
 import controller from './projectToPlanApprovalRelationState.controller';
 
 let projectToPlanApprovalRelationComponent = function() {

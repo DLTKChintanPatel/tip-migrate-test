@@ -1,5 +1,5 @@
 'use strict';
-import template from './dataManager.html!text';
+import template from './dataManager.html-modified.js';
 import controller from './dataManager.controller';
 
 let dataManagerComponent = function(){

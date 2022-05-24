@@ -1,6 +1,6 @@
 // LINT_TAG AAAF9B22C3B7725E0A4D2B6C83047A08D20F67C313957F1578705554EFB1AA8F
 'use strict';
-import template from './nonTraceableResult.html!text';
+import template from './nonTraceableResult.html-modified.js';
 import controller from './nonTraceableResult.controller';
 
 let nonTraceableResultComponent = function(){

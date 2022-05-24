@@ -6,7 +6,7 @@ import 'angular-mocks';
 import caList from './caList';
 import CaListController from './caList.controller';
 import caListComponent from './caList.component';
-import CaListTemplate from './caList.html!text';
+import CaListTemplate from './caList.html-modified.js';
 
 describe('caList', ()=>{
 	let $rootScope,

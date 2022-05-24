@@ -7,7 +7,7 @@ import chEscalationComponent from './chEscalation.component';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import chEscalationQuery from './chEscalationQuery/chEscalationQuery';
 import chEscalationList from './chEscalationList/chEscalationList';
 import chEscalationFormView from './chEscalationFormView/chEscalationFormView';

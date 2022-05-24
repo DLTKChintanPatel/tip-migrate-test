@@ -1,7 +1,7 @@
 // LINT_TAG 7BAF5B72BDF4B3ED116FF1B6A5E8084701175C6654B82B02394447E5A7256DC9
 'use strict';
 import $log from 'hlog';
-import AssetRepairController from '../AssetRepair.controller';
+import AssetRepairController from '../assetRepair.controller';
 import GridController from './../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick, getAllSortOptions } from './../../../grid/grid.controller';
 

@@ -12,7 +12,7 @@ import traceableElementTransactionsQuery from './traceableElementTransactionsQue
 import traceableElementTransactionsList from './traceableElementTransactionsList/traceableElementTransactionsList.js';
 import traceableElementTransactionsFormView from './traceableElementTransactionsFormView/traceableElementTransactionsFormView.js';
 import TipAdminUIDrawer from '../../../common/adminUiDrawer/adminUiDrawer';
-import TipqaUi from '../../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../../common/tipqaui/tipqaUi';
 import infoDrilldownForm from '../../../common/infoDrilldownForm/infoDrilldownForm';
 
 

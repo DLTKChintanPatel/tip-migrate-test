@@ -1,5 +1,5 @@
 'use strict';
-import template from './ncDisposition.html!text';
+import template from './ncDisposition.html-modified.js';
 import controller from './ncDisposition.controller';
 
 let ncDispositionComponent = function(){

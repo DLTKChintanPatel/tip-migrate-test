@@ -6,12 +6,12 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../../../../../grid/grid';
 import caIdentificationService from '../../../../../caIdentification/caIdentification.svc';
 import TipAdminUIDrawer from '../../../../../../common/adminUiDrawer/adminUiDrawer';
 import ReassigneeFindForm from '../../../../../../common/reassigneeFindForm/reassigneeFindForm';
-import TipqaUi from '../../../../../../common/tipqaUi/tipqaUi';
+import TipqaUi from '../../../../../../common/tipqaui/tipqaUi';
 import SupplierFindForm from '../../../../../../common/supplierFindForm/supplierFindForm';
 import PartNumberFindForm from '../../../../../../common/partNumberFindForm/partNumberFindForm';
 import PoNumberFindForm from '../../../../../../common/poNumberFindForm/poNumberFindForm';
@@ -21,7 +21,7 @@ import FactoryFindForm from '../../../../../../common/factoryFindForm/factoryFin
 import LocationFindForm from '../../../../../../common/locationFindForm/locationFindForm';
 import ZoomMemoForm from '../../../../../../common/zoomMemoForm/zoomMemoForm';
 import infoDrilldownForm from '../../../../../../common/infoDrilldownForm/infoDrilldownForm';
-import template from '../../../../../caIdentification/caIdentification.html!text';
+import template from '../../../../../caIdentification/caIdentification.html-modified.js';
 import controller from '../../../../../caIdentification/caIdentification.controller';
 
 let caTypeUiConfigCaIdentificationComponent = function(){

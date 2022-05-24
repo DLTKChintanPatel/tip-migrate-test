@@ -3,11 +3,11 @@
 import angular from 'angular';
 import 'angular-ui';
 import 'angular-ui-router';
-import template from './documentBar.html!text';
+import template from './documentBar.html-modified.js';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import RestServiceProvider from '../../common/dataservice/restServiceProvider';
 
 let documentBarModule = angular.module('documentBar', [ 'ui.router', 'ui.bootstrap' ]);

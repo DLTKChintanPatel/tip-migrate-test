@@ -8,7 +8,7 @@ import uiConfigApqIdentification from './uiConfigApqIdentification/uiConfigApqId
 import uiConfigApqProcessing from './uiConfigApqProcessing/uiConfigApqProcessing';
 import uiConfigApqClosure from './uiConfigApqClosure/uiConfigApqClosure';
 
-import template from './uiConfig.html!text';
+import template from './uiConfig.html-modified.js';
 import controller from '../apqTypeState.controller';
 import languageOptions from "../../../../../common/languageOptions/languageOptions";
 

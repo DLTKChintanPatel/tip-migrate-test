@@ -7,7 +7,7 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import 'angular-ui-sortable';
-import template from './dmDocumentFindForm.html!text';
+import template from './dmDocumentFindForm.html-modified.js';
 import controller from './dmDocumentFindForm.controller';
 
 let dmDocumentFindFormComponent = function() {

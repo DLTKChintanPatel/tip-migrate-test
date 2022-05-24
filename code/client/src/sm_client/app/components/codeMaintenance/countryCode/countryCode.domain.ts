@@ -2,8 +2,15 @@
 'use strict';
 import $log from '../../../../scripts/hiram-logger.js';
 
+import { Injectable } from '@angular/core';
+import GridComponent from '../../tipBasicComponents/grid/grid.component.js';
+import {EventQueueService} from '../../../appEvent/event.queue.service';
+
 const AP = new WeakMap();
-class CountryCodeDomain {
+@Injectable({
+  providedIn: 'root',
+})
+export class CountryCodeDomain extends EventQueueService implements DomainInterface {
     currentRecordIndex: any;
     currentCountryCodeGridResults: any;
     recordEdited: any;
@@ -11,10 +18,22 @@ class CountryCodeDomain {
     originalGridData: any;
     newRecord: boolean;
     saveDataDisable: boolean;
-    queryData: { active: boolean; countryName: String; countryCode: String};
+    queryData: { active: boolean; countryName: string; countryCode: string};
+    businessUnit: string;
+    firstLoad: boolean;
+    dataGrid: GridComponent;
 
     constructor () {
+        super();
         this.clear();
+    }
+
+    onBusinessUnitUpdated(userData: any) {
+        this.businessUnit = userData.businessUnit
+    }
+
+    shouldClear(userData: any): boolean {
+        return false;
     }
 
     clear () {
@@ -29,15 +48,10 @@ class CountryCodeDomain {
         this.saveDataDisable = true;
         this.originalGridData = [];
         this.currentCountryCodeGridResults = [];
+        this.firstLoad = false;
     }
 
     dumpToLog () {
         $log.info( 'countryCodeDomain ', AP.get( this ) );
     }   
-
-    static factory () {
-        return new CountryCodeDomain();
-    }
 }
-
-export default CountryCodeDomain;

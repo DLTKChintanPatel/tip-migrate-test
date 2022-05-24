@@ -4,13 +4,13 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../../grid/grid';
 import ZoomMemoForm from '../../../common/zoomMemoForm/zoomMemoForm';
 import ncCauseCorrectiveActionService from '../../../nonconformance/ncCauseCorrectiveAction/ncCauseCorrectiveAction.svc';
 // merged in from .component.js
 import controller from '../../../nonconformance/ncCauseCorrectiveAction/ncCauseCorrectiveAction.controller';
-import template from '../../../nonconformance/ncCauseCorrectiveAction/ncCauseCorrectiveAction.html!text';
+import template from '../../../nonconformance/ncCauseCorrectiveAction/ncCauseCorrectiveAction.html-modified.js';
 
 
 let ncCauseCorrectiveActionComponent = function(){

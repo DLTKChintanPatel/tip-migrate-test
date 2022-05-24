@@ -1,5 +1,5 @@
 'use strict';
-import template from './tcManageIndentureIp.html!text';
+import template from './tcManageIndentureIp.html-modified.js';
 import controller from './tcManageIndentureIp.controller';
 
 let tcManageIndentureIpComponent = function () {

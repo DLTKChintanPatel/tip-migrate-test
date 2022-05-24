@@ -6,7 +6,7 @@ import 'angular-mocks';
 import AuditIdentification from './auditIdentification'
 import AuditIdentificationController from './auditIdentification.controller';
 import AuditIdentificationComponent from './auditIdentification.component';
-import AuditIdentificationTemplate from './auditIdentification.html!text';
+import AuditIdentificationTemplate from './auditIdentification.html-modified.js';
 
 describe('AuditIdentification', ()=>{
 	let $rootScope,

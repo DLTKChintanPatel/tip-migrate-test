@@ -1,0 +1,80 @@
+<!-- --ignore-html-conversion -->
+<dx-data-grid
+      [id]="gridContainer"
+      [dataSource]="dataSource"
+      [allowColumnReordering]="gridConfig.allowColumnReordering"
+      [allowColumnResizing]="gridConfig.allowColumnResizing"
+      [columnResizingMode]="gridConfig.columnResizingMode"
+      [columnAutoWidth]="gridConfig.columnAutoWidth"
+      [rowAlternationEnabled]="gridConfig.rowAlternationEnabled"
+      [height]="gridConfig.height"
+      [wordWrapEnabled]="gridConfig.wordWrapEnabled"
+      [cacheEnabled]="gridConfig.cacheEnabled"
+      (onContentReady)="gridConfig.onContentReady($event)"
+      (onCellClick)="gridConfig.onCellClick($event)"
+      (onRowScroll)="gridConfig.onRowScroll($event)"
+      (onExporting)="gridConfig.onExporting($event)"
+      (onContextMenuPreparing)="gridConfig.onContextMenuPreparing($event)"
+      (onRowClick)="gridConfig.onRowClick($event)">
+
+    <dxi-column *ngFor="let col of gridConfig.columns" 
+        [dataField]="col.dataField" 
+        [caption]="col.caption"
+        [alignment]="col.alignment"
+        [dataType]="col.dataType">
+    </dxi-column>
+
+  <dxo-column-chooser 
+      [enabled]="gridConfig.columnChooser.enabled"
+      [height]="gridConfig.columnChooser.height"
+      [width]="gridConfig.columnChooser.width"
+      [mode]="gridConfig.columnChooser.mode"
+      [emptyPanelText]="gridConfig.columnChooser.emptyPanelText">
+  </dxo-column-chooser>
+
+  <dxo-export 
+      [enabled]="gridConfig.export.enabled" 
+      [fileName]="gridConfig.export.fileName"
+      [allowExportSelectedData]="gridConfig.export.allowExportSelectedData">
+  </dxo-export>
+
+  <dxo-grouping 
+      [autoExpandAll]="gridConfig.grouping.autoExpandAll"
+      [expandMode]="gridConfig.grouping.expandMode"> 
+  </dxo-grouping>
+
+  <dxo-group-panel 
+      [visible]="gridConfig.groupPanel.visible"> 
+  </dxo-group-panel>
+  
+  <dxo-filter-row 
+      [visible]="gridConfig.filterRow.visible"> 
+  </dxo-filter-row>
+  
+  <dxo-header-filter 
+      [visible]="gridConfig.headerFilter.visible"
+      [allowSearch]="gridConfig.headerFilter.allowSearch"> 
+  </dxo-header-filter>
+  
+  <dxo-sorting 
+      [mode]="gridConfig.sorting.mode"> 
+  </dxo-sorting>
+  
+  <dxo-selection 
+      [mode]="gridConfig.selection.mode"> 
+  </dxo-selection>
+  
+  <dxo-paging 
+      [enabled]="gridConfig.paging.enabled"> 
+  </dxo-paging>
+  
+  <dxo-scrolling 
+      [mode]="gridConfig.scrolling.mode"
+      [showScrollbar]="gridConfig.scrolling.showScrollbar"
+      [useNative]="gridConfig.scrolling.useNative"
+      [scrollByContent]="gridConfig.scrolling.scrollByContent"
+      [scrollByThumb]="gridConfig.scrolling.scrollByThumb"> 
+  </dxo-scrolling>
+  <!-- <dxi-column *ngFor="let item of gridColumns" [alignment]="item.alignment" 
+                [dataType]="item.dataType" [dataField]="item.dataField"></dxi-column> -->
+</dx-data-grid>

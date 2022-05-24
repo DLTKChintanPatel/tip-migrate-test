@@ -7,7 +7,7 @@ import defectCodeComponent from './defectCode.component';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import defectCodeService from './defectCode.svc';
 import defectCodeQuery from './defectCodeQuery/defectCodeQuery';
 import defectCodeList from './defectCodeList/defectCodeList';

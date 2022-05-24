@@ -1,5 +1,5 @@
 'use strict';
-import template from './caIdentification.html!text';
+import template from './caIdentification.html-modified.js';
 import controller from './caIdentification.controller';
 
 let caIdentificationComponent = function(){

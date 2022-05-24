@@ -1,5 +1,5 @@
 'use strict';
-import template from './tmJobTypeList.html!text';
+import template from './tmJobTypeList.html-modified.js';
 import controller from './tmJobTypeList.controller';
 
 let tmJobTypeListComponent = function(){

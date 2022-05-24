@@ -1,5 +1,5 @@
 'use strict';
-import template from './caTypeRelReportType.html!text';
+import template from './caTypeRelReportType.html-modified.js';
 import controller from './caTypeRelReportType.controller';
 
 let caTypeRelReportTypeComponent = function() {

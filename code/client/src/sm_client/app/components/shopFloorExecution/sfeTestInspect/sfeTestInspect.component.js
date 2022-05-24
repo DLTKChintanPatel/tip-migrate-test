@@ -1,6 +1,6 @@
 'use strict';
 
-import template from './sfetestinspect.html!text';
+import template from './sfetestinspect.html-modified.js';
 
 let sfeTestInspectComponent = function(){
     return {

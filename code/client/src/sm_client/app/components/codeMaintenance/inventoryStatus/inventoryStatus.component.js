@@ -1,5 +1,5 @@
 'use strict';
-import template from './inventoryStatus.html!text';
+import template from './inventoryStatus.html-modified.js';
 import controller from './inventoryStatusState.controller'
 
 let inventoryStatusComponent = function(){

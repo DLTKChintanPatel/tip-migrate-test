@@ -7,7 +7,7 @@ import apprRejectComponent from './apprReject.component';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 import apprRejectService from './apprReject.svc';
 import apprRejectQuery from './apprRejectQuery/apprRejectQuery';
 import apprRejectList from './apprRejectList/apprRejectList';

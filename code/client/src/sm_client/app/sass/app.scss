@@ -60,42 +60,42 @@ input[type="number"]::-webkit-outer-spin-button {
   font-family: 'Open Sans';
   font-weight: 400;
   font-style: normal;
-  src: url('../fonts/Open-Sans-regular/Open-Sans-regular.eot');
-  src: url('../fonts/Open-Sans-regular/Open-Sans-regular.eot?#iefix') format('embedded-opentype'),
+  src: url('../../fonts/Open-Sans-regular/Open-Sans-regular.eot');
+  src: url('../../fonts/Open-Sans-regular/Open-Sans-regular.eot?#iefix') format('embedded-opentype'),
        local('Open Sans'),
        local('Open-Sans-regular'),
-       url('../fonts/Open-Sans-regular/Open-Sans-regular.woff2') format('woff2'),
-       url('../fonts/Open-Sans-regular/Open-Sans-regular.woff') format('woff'),
-       url('../fonts/Open-Sans-regular/Open-Sans-regular.ttf') format('truetype'),
-       url('../fonts/Open-Sans-regular/Open-Sans-regular.svg#OpenSans') format('svg');
+       url('../../fonts/Open-Sans-regular/Open-Sans-regular.woff2') format('woff2'),
+       url('../../fonts/Open-Sans-regular/Open-Sans-regular.woff') format('woff'),
+       url('../../fonts/Open-Sans-regular/Open-Sans-regular.ttf') format('truetype'),
+       url('../../fonts/Open-Sans-regular/Open-Sans-regular.svg#OpenSans') format('svg');
 }
 
 @font-face {
   font-family: 'Open Sans';
   font-weight: 400;
   font-style: italic;
-  src: url('../fonts/Open-Sans-italic/Open-Sans-italic.eot');
-  src: url('../fonts/Open-Sans-italic/Open-Sans-italic.eot?#iefix') format('embedded-opentype'),
+  src: url('../../fonts/Open-Sans-italic/Open-Sans-italic.eot');
+  src: url('../../fonts/Open-Sans-italic/Open-Sans-italic.eot?#iefix') format('embedded-opentype'),
        local('Open Sans Italic'),
        local('Open-Sans-italic'),
-       url('../fonts/Open-Sans-italic/Open-Sans-italic.woff2') format('woff2'),
-       url('../fonts/Open-Sans-italic/Open-Sans-italic.woff') format('woff'),
-       url('../fonts/Open-Sans-italic/Open-Sans-italic.ttf') format('truetype'),
-       url('../fonts/Open-Sans-italic/Open-Sans-italic.svg#OpenSans') format('svg');
+       url('../../fonts/Open-Sans-italic/Open-Sans-italic.woff2') format('woff2'),
+       url('../../fonts/Open-Sans-italic/Open-Sans-italic.woff') format('woff'),
+       url('../../fonts/Open-Sans-italic/Open-Sans-italic.ttf') format('truetype'),
+       url('../../fonts/Open-Sans-italic/Open-Sans-italic.svg#OpenSans') format('svg');
 }
 
 @font-face {
   font-family: 'Open Sans';
   font-weight: 300;
   font-style: normal;
-  src: url('../fonts/Open-Sans-300/Open-Sans-300.eot');
-  src: url('../fonts/Open-Sans-300/Open-Sans-300.eot?#iefix') format('embedded-opentype'),
+  src: url('../../fonts/Open-Sans-300/Open-Sans-300.eot');
+  src: url('../../fonts/Open-Sans-300/Open-Sans-300.eot?#iefix') format('embedded-opentype'),
        local('Open Sans Light'),
        local('Open-Sans-300'),
-       url('../fonts/Open-Sans-300/Open-Sans-300.woff2') format('woff2'),
-       url('../fonts/Open-Sans-300/Open-Sans-300.woff') format('woff'),
-       url('../fonts/Open-Sans-300/Open-Sans-300.ttf') format('truetype'),
-       url('../fonts/Open-Sans-300/Open-Sans-300.svg#OpenSans') format('svg');
+       url('../../fonts/Open-Sans-300/Open-Sans-300.woff2') format('woff2'),
+       url('../../fonts/Open-Sans-300/Open-Sans-300.woff') format('woff'),
+       url('../../fonts/Open-Sans-300/Open-Sans-300.ttf') format('truetype'),
+       url('../../fonts/Open-Sans-300/Open-Sans-300.svg#OpenSans') format('svg');
 }
 
 @font-face {
@@ -1201,11 +1201,11 @@ a {
 @font-face {
 	font-family: 'Simple-Line-Icons';
 
-	src:url('../fonts/Simple-Line-Icons.eot');
-	src:url('../fonts/Simple-Line-Icons.eot?#iefix') format('embedded-opentype'),
-		url('../fonts/Simple-Line-Icons.woff') format('woff'),
-		url('../fonts/Simple-Line-Icons.ttf') format('truetype'),
-		url('../fonts/Simple-Line-Icons.svg#Simple-Line-Icons') format('svg');
+	src:url('../../fonts/Simple-Line-Icons.eot');
+	src:url('../../fonts/Simple-Line-Icons.eot?#iefix') format('embedded-opentype'),
+		url('../../fonts/Simple-Line-Icons.woff') format('woff'),
+		url('../../fonts/Simple-Line-Icons.ttf') format('truetype'),
+		url('../../fonts/Simple-Line-Icons.svg#Simple-Line-Icons') format('svg');
 	font-weight: normal;
 	font-style: normal;
 }
@@ -2295,8 +2295,8 @@ $screen-md-min: 992px !default;
 //fa
 @font-face {
   font-family: 'FontAwesome';
-  src: url('../fonts/fontawesome-webfont.eot?v=4.4.0');
-  src: url('../fonts/fontawesome-webfont.eot?#iefix&v=4.4.0') format('embedded-opentype'), url('../fonts/fontawesome-webfont.woff2?v=4.4.0') format('woff2'), url('../fonts/fontawesome-webfont.woff?v=4.4.0') format('woff'), url('../fonts/fontawesome-webfont.ttf?v=4.4.0') format('truetype'), url('../fonts/fontawesome-webfont.svg?v=4.4.0#fontawesomeregular') format('svg');
+  src: url('../../fonts/fontawesome-webfont.eot?v=4.4.0');
+  src: url('../../fonts/fontawesome-webfont.eot?#iefix&v=4.4.0') format('embedded-opentype'), url('../../fonts/fontawesome-webfont.woff2?v=4.4.0') format('woff2'), url('../../fonts/fontawesome-webfont.woff?v=4.4.0') format('woff'), url('../../fonts/fontawesome-webfont.ttf?v=4.4.0') format('truetype'), url('../../fonts/fontawesome-webfont.svg?v=4.4.0#fontawesomeregular') format('svg');
   font-weight: normal;
   font-style: normal;
 }
@@ -3298,12 +3298,12 @@ attachmentbar .noMargin {
 }
 
 .tip-custom-icon.corrective-action {
-  background: url('../images/icon_corrective_action.png');
+  background: url('../../images/icons/corrective_action.png');
   background-size: cover;
 }
 
 .tip-custom-icon.supplier-master {
-  background: url('../images/icon_supplier_master.png');
+  background: url('../../images/icons/supplier_management.png');
   background-size: cover;
 }
 
@@ -4328,8 +4328,8 @@ input[type=checkbox], input[type=radio] {
 
 @font-face {
   font-family: 'verisurfgdt';
-  src: url('../fonts/verisurf-webfont.woff2') format('woff2'),
-       url('../fonts/verisurf-webfont.woff') format('woff');
+  src: url('../../fonts/verisurf-webfont.woff2') format('woff2'),
+       url('../../fonts/verisurf-webfont.woff') format('woff');
   font-weight: normal;
   font-style: normal;
 }

@@ -1,5 +1,5 @@
 'use strict';
-import template from './ncActionHistory.html!text';
+import template from './ncActionHistory.html-modified.js';
 import controller from './ncActionHistory.controller';
 
 let ncActionHistoryComponent = function(){

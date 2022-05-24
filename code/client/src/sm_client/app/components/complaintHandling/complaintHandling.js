@@ -19,15 +19,15 @@ import chPersonOrApprovalGroup from './chPersonOrApprovalGroup/chPersonOrApprova
 import complaintHandlingDomain from './complaintHandling.domain';
 import complaintHandlingService from './complaintHandling.svc';
 import 'angular-ui-sortable';
-import template from './complaintHandling.html!text';
+import template from './complaintHandling.html-modified.js';
 import controller from './complaintHandlingState.controller';
-import infoDrilldownForm from '../common/infoDrilldownForm/infoDrilldownForm';
-import LoginIdFindForm from '../common/loginIdFindForm/loginIdFindForm';
+import '../common/infoDrilldownForm/infoDrilldownForm';
+import '../common/loginIdFindForm/loginIdFindForm';
 import '../common/reassigneeFindForm/reassigneeFindForm';
 import chType from './chAdministration/chModuleSetup/chType/chType';
 import messageDialogBox from '../messageDialogBox/messageDialogBox';
-import LinkedCaCreationPrompt from '../common/linkedCaCreationPrompt/linkedCaCreationPrompt';
-import LinkedNcCreationPrompt from '../common/linkedNcCreationPrompt/linkedNcCreationPrompt';
+import '../common/linkedCaCreationPrompt/linkedCaCreationPrompt';
+import '../common/linkedNcCreationPrompt/linkedNcCreationPrompt';
 import StandardTextFindForm from '../common/standardTextFindForm/standardTextFindForm';
 
 let complaintHandlingComponent = function () {

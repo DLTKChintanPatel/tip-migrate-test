@@ -6,7 +6,7 @@ import ganttComponent from './gantt.component';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress/dist/js/dx.all';
+import * as dx from 'devextreme/dist/js/dx.all';
 
 let ganttModule = angular.module('tipgantt', [
     'ui.router', 'ui.bootstrap', 'app.common'

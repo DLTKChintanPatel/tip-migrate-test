@@ -6,7 +6,7 @@ import 'angular-mocks';
 import AssetCheckInModule from './assetCheckIn'
 import AssetCheckInController from './assetCheckIn.controller';
 import AssetCheckInComponent from './assetCheckIn.component';
-import AssetCheckInTemplate from './assetCheckIn.html!text';
+import AssetCheckInTemplate from './assetCheckIn.html';
 
 describe('AssetCheckIn', ()=>{
 	let $rootScope,
