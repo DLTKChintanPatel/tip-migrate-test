@@ -1,4 +1,4 @@
-// LINT_TAG B789967B56596ED38DB6608575DD4B9CAA991CB11C4D8B4E8EC458DCFE604F1A
+// LINT_TAG B98C380E19135B4AA36A8CC4E4AA735EF74B391474E2272E4EAC9268DCE519EA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -630,7 +630,7 @@ class SFEClockController extends ComponentController {
             "workCenter":     lodash.get(this, "sfeDomain.currentOperationInfo.woOperationStepRecord.workCenter", null),
             "clockInOutTime": currentDateTime ? currentDateTime : null,
             "businessUnit":   this.userData.businessUnit,
-            "laborType":      this.laborType,
+            "laborType":      this.isNullOrEmptyZeroAsNotNull(this.laborType) ? "REG" : this.laborType,
             "rejectDocument": this.ncNumber,
             "deptNum":        lodash.get(this, "sfeDomain.currentOperationInfo.woOperationStepRecord.deptCode", null)
         };
