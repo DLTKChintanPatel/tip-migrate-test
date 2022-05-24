@@ -5202,13 +5202,13 @@ class ShopFloorExecutionController extends ComponentController {
                         let workOrderOperationStep = {
                             "workOrder":             workOrderObj.workOrder,
                             "operationCode":         operationStepObj.operationCode,
-                            "operationStatus":       operationStepObj.workOrderQty == (qtyMfg + this.completionQty + this.domain.scrapQty) ? "C" : "S",
+                            "operationStatus":       operationStepObj.workOrderQty >= (qtyMfg + this.completionQty + this.domain.scrapQty) ? "C" : "S",
                             "whoModifiedStep":       this.userData.loginId,
                             "stepOrder":             operationStepObj.stepOrder,
                             "stepOrderSub":          operationStepObj.stepOrderSub,
                             "businessUnit":          this.userData.businessUnit,
                             "routeRev":              operationStepObj.routeRev,
-                            "mfgQty":                qtyMfg + this.completionQty,
+                            "mfgQty":                qtyMfg + this.completionQty > operationStepObj.workOrderQty ? operationStepObj.workOrderQty : qtyMfg + this.completionQty,
                             "partNumber":            workOrderObj.partNumber,
                             "partRevision":          workOrderObj.partRevision,
                             "dateCodeQuantity":      this.completionQty,
@@ -5309,9 +5309,13 @@ class ShopFloorExecutionController extends ComponentController {
             if (data.data.message == "NOT_SAVED") {
                 this.warningMessage = "NOT_SAVED";
                 angular.element("#warningModalParent").modal("show");
+                //reload operation list if warning exists
+                this.loadWoOperationsList(this.domain.selectedWorkOrderData, this, false, false);
             } else if (data.data.message) {
                 this.warningMessage = this.getVariMessage(data.data.message);
                 angular.element("#warningModalParent").modal("show");
+                //reload operation list if warning exists
+                this.loadWoOperationsList(this.domain.selectedWorkOrderData, this, false, false);
             } else {
                 if (data.data.isWorkOrderComplete == true) {
                     let msg;
