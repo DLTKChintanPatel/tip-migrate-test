@@ -1,4 +1,4 @@
-// LINT_TAG 97E4CF6D4723BE8C59728A1B46A9D1FE44E867CD67AA504C2266FF669D747612
+// LINT_TAG 1D95E2DF3D38CB90EC35B95EFB1B8031760DCE6AFCA16ED7822A4075BE922A18
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5367,8 +5367,7 @@ class ShopFloorExecutionController extends ComponentController {
                                     this.domain.offClockOffWarn = true;
                                     this.clockOff(!this.objectIsEmpty(groupManagementInfo)).then(() => {
                                         this.domain.offClockOffWarn = false;
-                                        this.advanceOperation(groupManagementInfo);
-                                        this.loadWoOperationsList(this.domain.selectedWorkOrderData, this, false, false);
+                                        this.loadWoOperationsList(this.domain.selectedWorkOrderData, this, false, false).then(() =>  this.advanceOperation(groupManagementInfo));
                                     });
                                     // } else {
                                     //     this.performMultiClock().then(() => {
@@ -5377,13 +5376,11 @@ class ShopFloorExecutionController extends ComponentController {
                                     //     });
                                     // }
                                 } else {
-                                    this.advanceOperation(groupManagementInfo);
-                                    this.loadWoOperationsList(this.domain.selectedWorkOrderData, this, false, false);
+                                    this.loadWoOperationsList(this.domain.selectedWorkOrderData, this, false, false).then(() =>  this.advanceOperation(groupManagementInfo));
                                 }
                             });
                         } else {
-                            this.advanceOperation(groupManagementInfo);
-                            this.loadWoOperationsList(this.domain.selectedWorkOrderData, this, false, false);
+                            this.loadWoOperationsList(this.domain.selectedWorkOrderData, this, false, false).then(() =>  this.advanceOperation(groupManagementInfo))  ;
                         }
                     });
                 });
@@ -20346,6 +20343,11 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     isOperationNotesNotBlank() {
+        // if(this.isNullOrEmpty(this.domain.currentOperationInfo) || this.isNullOrEmpty(this.domain.currentOperationInfo.woOperationStepRecord)) {
+        //     return false;;
+        // }
+        // let opRecord = this.domain.opGridResults[this.domain.opResIndex];
+        // return opRecord.operationStatus != 'C' && !this.isNullOrEmpty(this.operationNotes) && !this.isNullOrEmpty(this.operationNotes.text)
         return  !this.isNullOrEmpty(this.domain.currentOperationInfo) && !this.isNullOrEmpty(this.domain.currentOperationInfo.woOperationStepRecord) && this.domain.currentOperationInfo.woOperationStepRecord.operationStatus != 'C' && !this.isNullOrEmpty(this.operationNotes) && !this.isNullOrEmpty(this.operationNotes.text);
     }
 }
