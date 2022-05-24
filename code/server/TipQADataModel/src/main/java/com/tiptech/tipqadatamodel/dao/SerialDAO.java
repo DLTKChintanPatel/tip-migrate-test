@@ -8,6 +8,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.StgSerialAssign;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -356,7 +357,17 @@ public class SerialDAO extends BaseDAO {
 //        query.setParameterList( "partList", partList );
         query.setParameter( "serialNum", serialNum );
 
-        List<SnTransCurr> qlist = query.list();
+        List<SnTransCurr> qlist;
+        try {
+             qlist = query.list();
+        } catch (Exception e) {
+            logger.error("Single quote query: " + query.getQueryString());
+            logger.error("Single quote query parameter: BU List: " + StringUtils.join(buList, ", "));
+            logger.error("Single quote query parameter: Serial Number: " + serialNum);
+            logger.error("Single quote exception: " + e.getMessage(), e);
+            throw e;
+        }
+
         SnTransCurr response = null;
         if ( qlist != null && qlist.size() > 0 ) {
             // most recent record
