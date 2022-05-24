@@ -14,7 +14,7 @@ import DataService from '../common/dataservice/dataService';
 import { UIRouter } from '@uirouter/core';
 import { hideModal, makeAllTipUsedModalResizableAndDraggable, showModal, unhideBackgroundTab } from '../utils/htmlComponentUtils';
 import { fillUpFromToDatesIfNull } from '../utils/tipElementUtils';
-import {environment} from "../../../environment/environment";
+import {environment} from "../../../environments/environment";
 
 export type StateTransitionInfo = {
     leavingState: string,

@@ -9,7 +9,10 @@
     "start": "concurrently --kill-others \"npm:watch-html\" \"npm:ng-serve\"",
     "webpack-start": "node --max-old-space-size=8192 node_modules/webpack-dev-server/bin/webpack-dev-server.js",
     "watch-html": "gulp watch-html",
-    "build": "node --max-old-space-size=8192 node_modules/@angular/cli/bin/ng.js build"
+    "ng-build": "node --max-old-space-size=8192 node_modules/@angular/cli/bin/ng.js build",
+    "convert-html": "gulp convert-html",
+    "prebuild":"npm run convert-html",
+    "build": "npm run ng-build"
   },
   "browser": {
     "net": false

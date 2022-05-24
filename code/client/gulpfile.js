@@ -10,29 +10,43 @@ var ngAnnotate = require('gulp-ng-annotate');
 var uglify = require('gulp-uglify-es').default;
 var gulp = require('gulp');
 var ts = require('gulp-typescript');
+var concurrently = require('concurrently')
 
 // To watch individually changed files
 var watch = require('gulp-watch');
+const { glob } = require('glob');
 
-function convertHtml(path) {
-    realFs.readFile(path,{encoding: "utf-8"}, (err, data) => {
-        if(data.startsWith("<!-- --ignore-html-conversion -->")) {
-            console.log("Ignore parsing for " + path);
-            return;
-        }
-        const template = `
-export default /*html*/\`
-${data}
-\`;
-`;
-        realFs.writeFile(path + "-modified.js", template, {encoding: "utf-8"}, (err) => {
-            if(err) {
-                console.log("error occurred while converting " + path);
-            } else {
-                console.log("Write " + path + "-modified.js")
+function convertHtmlAsync(path) {
+    return new Promise((res, rej) => {
+
+        realFs.readFile(path,{encoding: "utf-8"}, (err, data) => {
+            if(data.startsWith("<!-- --ignore-html-conversion -->")) {
+                console.log("Ignore parsing for " + path);
+                return;
             }
+            const template = `
+    export default /*html*/\`
+    ${data}
+    \`;
+    `;
+            realFs.writeFile(path + "-modified.js", template, {encoding: "utf-8"}, (err) => {
+                if(err) {
+                    rej(err);
+                } else {
+                    console.log("Write " + path + "-modified.js")
+                    res();
+                }
+            });
         });
-    });
+    })
+}
+
+async function convertHtml(path) {
+    try {
+        convertHtmlAsync(path);
+    } catch(ex) {
+        console.log("Error occurred while converting " + path, ex)
+    }
 }
 
 gulp.task("watch-html", () => {
@@ -41,6 +55,11 @@ gulp.task("watch-html", () => {
             convertHtml(file.path);
         }))
 });
+
+gulp.task("convert-html", () => {
+    return gulp.src('./src/sm_client/app/**/*.html')
+        .on("data", ({path}) => convertHtmlAsync(path));
+})
 
 
 // /**

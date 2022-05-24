@@ -11,7 +11,7 @@ import GridController from './grid/grid.controller';
 import Enums from './common/enums';
 import { showInfoDrilldown } from './common/infoDrilldownForm/infoDrilldownForm.controller';
 import { showHelpForm } from './common/modalHelpDoc/helpForm.controller';
-import {environment} from "../../../environment/environment";
+import {environment} from "../../../environments/environment";
 
 /** Contains the USER information */
 const USER = new WeakMap();
