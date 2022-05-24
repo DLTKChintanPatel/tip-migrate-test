@@ -1,4 +1,5 @@
-// LINT_TAG 78BCE9A759E3EBA6C8C908DE6980982106786DB3B5BECF4BDD476ADD39188342
+// LINT_TAG D1135CE3558FE3CBD6B059D9C16A98F19C4D616686342FB6C3F5D5CCFA895CD2
+
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -5068,6 +5069,21 @@ public class NonconformanceService {
             if(!approvalsWithoutDuplicates.contains(approvalGroups.getApprovalGroup()) &&
                     validateExtendedCostRelation(aNonconformance.getPartExtendedCost(),
                             approvalGroups.getMaximumExtendedCost(), approvalGroups.getMinimumExtendedCost())) {
+                NcAppr ncAppr = new NcAppr();
+                ncAppr.setNcsn(aNonconformance.getNcsn());
+                ncAppr.setPresp(approvalGroups.getApprovalGroup());
+                if (approvalGroups.getDisposition() != null) {
+                    GDispCodes gDispositionCode = dispositionCodesDAO.getActiveDisposition(approvalGroups.getDisposition(), businessUnitList);
+                    ncAppr.setMarkNoNaAppr(gDispositionCode.getMarkNoNaAppr());
+                }
+                ncAppr.setRevision(aNonconformance.getNcRev());
+                ncAppr.setBusinessUnit(aNonconformance.getBusinessUnit());
+                ncAppr.setAsmntOrder(approvalGroups.getAsmntOrder());
+                nonconformanceDAO.saveNcAppr(ncAppr);
+                approvalsWithoutDuplicates.add(approvalGroups.getApprovalGroup());
+            }
+            if(!approvalsWithoutDuplicates.contains(approvalGroups.getApprovalGroup()) &&
+                    (approvalGroups.getLocateCode().equals("") || (aNonconformance.getNcLocation() != null && aNonconformance.getNcLocation().equals(approvalGroups.getLocateCode())))) {
                 NcAppr ncAppr = new NcAppr();
                 ncAppr.setNcsn(aNonconformance.getNcsn());
                 ncAppr.setPresp(approvalGroups.getApprovalGroup());
