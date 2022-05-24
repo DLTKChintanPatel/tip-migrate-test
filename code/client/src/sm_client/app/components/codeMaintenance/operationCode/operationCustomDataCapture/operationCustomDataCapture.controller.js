@@ -432,7 +432,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                         "caption":            customDataCaptureView[i].label,
                         "dataType":           this.getColumnDataTypeByElement(customDataCaptureView[i].elementType),
                         "headerCellTemplate": (columnHeader, headerInfo) => {
-                            columnHeader.append(self.$compile(`<br/><a href="#" ng-click="vm.openModalForPieceLevelElements(${headerInfo.column.dataField})">${customDataCaptureView[i].label}</a> <i class="glyphicon glyphicon-remove show-pointer" ng-click="vm.deleteElementGridClick(${headerInfo.column.dataField})"></i>`)(self.scope));
+                            columnHeader.append(self.$compile(`<br/><a   ng-click="vm.openModalForPieceLevelElements(${headerInfo.column.dataField})">${customDataCaptureView[i].label}</a> <i class="glyphicon glyphicon-remove show-pointer" ng-click="vm.deleteElementGridClick(${headerInfo.column.dataField})"></i>`)(self.scope));
                         }
                     };
                     columns.push(column);
