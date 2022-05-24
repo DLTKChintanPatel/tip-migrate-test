@@ -1,4 +1,4 @@
-// LINT_TAG 4EDA7C1D6E636AA13BC0D3BA92A3FB204F99B3CB12E0A49EF2C618E5D66BAAFC
+// LINT_TAG 1681291D75569F50BA0E51E7E09547F7FC5FFD14017A72295C5314193B9ADA8E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2246,7 +2246,7 @@ public class DMDocumentService {
                         } else if(tempResponse.getChildDocsFailures() != null && !tempResponse.getChildDocsFailures().isEmpty()) {
                             failedProcessList.addAll(tempResponse.getChildDocsFailures());
                         }
-                    }
+
                 }
             }
             response.setChildDocsFailures(failedProcessList);
