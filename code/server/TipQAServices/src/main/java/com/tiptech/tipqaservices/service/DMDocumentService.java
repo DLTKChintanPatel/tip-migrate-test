@@ -1,4 +1,4 @@
-// LINT_TAG 184AF764747F409234920D1F0D88BC14A7A11438943AD5D139B91E6E723D3855
+// LINT_TAG 4EDA7C1D6E636AA13BC0D3BA92A3FB204F99B3CB12E0A49EF2C618E5D66BAAFC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1497,6 +1497,10 @@ public class DMDocumentService {
                 tx = session.beginTransaction();
                 tx.setTimeout(1000);
 
+                List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+                DmDocument parentDmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn());
+                DmType parentDmType = dmDocumentDAO.getDmType(parentDmDocument.getDmTypeCode(), businessUnits);
+
                 String[] exclude = {"dmChildDocsPk", "childDocRev"};
                 for (DmChildDocs dmChildDoc : req.getDmChildDocsList()) {
                     DmChildDocs dbChild = dmDocumentDAO.getDmChildDocument(session, req.getDmsn(), dmChildDoc.getChildDmsn(), req.getBusinessUnit());
@@ -1516,6 +1520,12 @@ public class DMDocumentService {
                         PropertyHelper.copyProperties(dmChildDoc, dbChild, exclude);
                     } else {
                         PropertyHelper.copyProperties(dmChildDoc, dbChild);
+                    }
+
+                    if(parentDmType.getEnableLinkedPc().equals("T")) {
+                        DmDocument childDmDocument = dmDocumentDAO.getDmDocument(dmChildDoc.getBusinessUnit(), dmChildDoc.getChildDmsn());
+                        childDmDocument.setWhoResp(parentDmDocument.getWhoResp());
+                        dmDocumentDAO.saveDmDocument(childDmDocument);
                     }
 
                     Date curDate = utilDAO.getCurrentUTCDate();
@@ -1792,7 +1802,7 @@ public class DMDocumentService {
                             DmAppr childAppr = dmApprDAO.getDmAppr(child.getChildDmsn(), req.getPresp(),
                                     req.getDocRev(), businessUnits);
                             if(!isNull(childAppr) && isNullorEmpty(childAppr.getApprovalStatus())) {
-                                childAppr.setApprovedBy(req.getApprovedBy());
+                                childAppr.setApprovedBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                                 childAppr.setApprovalStatus(req.getApprovalStatus());
                                 if(req.getApprovalStatus()!= null){
                                     childAppr.setDatetimeAppr(currentDateTime);
@@ -2224,19 +2234,19 @@ public class DMDocumentService {
             List<DmChildDocsResponseDTO> childDocs = dmDocumentDAO.getDmChildDocsList(dmDocument.getDmsn(),
                     dmDocument.getBusinessUnit());
             for(DmChildDocsResponseDTO child : childDocs) {
-                if(child.getOwnedByParent().equals("T")){
-                    if (child.getChildDmStatus().equals(req.getDmStatus())) {
+                if(child.getOwnedByParent().equals("T") && child.getChildDmStatus().equals(req.getDmStatus())) {
                         DmDocumentRequestDTO tempRequest = new DmDocumentRequestDTO(child.getBusinessUnit(),
                                 child.getChildDmsn(), child.getChildDmStatus());
                         tempRequest.setChildCheckConfirmed(true);
                         tempRequest.setReqLevel(req.getReqLevel() + 1);
                         DmDocumentNextStatusResponseDTO tempResponse = documentProcessToNextStatus(tempRequest);
                         if(!isNullorEmpty(tempResponse.getMessage())){
+                            child.setChildErrMsg(tempResponse.getMessage());
                             failedProcessList.add(child);
+                        } else if(tempResponse.getChildDocsFailures() != null && !tempResponse.getChildDocsFailures().isEmpty()) {
+                            failedProcessList.addAll(tempResponse.getChildDocsFailures());
                         }
-                    } else {
-                        failedProcessList.add(child);
-                    } 
+                    }
                 }
             }
             response.setChildDocsFailures(failedProcessList);
