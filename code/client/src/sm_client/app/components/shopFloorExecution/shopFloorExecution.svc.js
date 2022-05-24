@@ -1,4 +1,4 @@
-// LINT_TAG 4330B0C054DA48B48F90317C2EE05AEBE1FD1A1C2CB82A3BEF2DAD01DDDE03E5
+// LINT_TAG D1DA616F9B37BA0F920CD95A8199AFA308983084F7B99DE63FD950F883321D4B
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -1267,6 +1267,16 @@ class ShopFloorExecutionService {
             },
             {
                 "alignment": "center",
+                "dataField": 'locatorId',
+                "caption":   lang.LOCATION
+            },
+            {
+                "alignment": "center",
+                "dataField": 'locationDescription',
+                "caption":   lang.LOCATION_DESC
+            },
+            {
+                "alignment": "center",
                 "dataField": 'row',
                 "caption":   lang.ROW
             },
@@ -1295,6 +1305,7 @@ class ShopFloorExecutionService {
                 "dataField": 'lotNumber',
                 "caption":   lang.LOT_CODE
             },
+        
             {
                 "alignment": "center",
                 "dataField": 'expirationDate',
@@ -1336,17 +1347,6 @@ class ShopFloorExecutionService {
                     return cellvalue;
                 },
             },
-            {
-                "alignment": "center",
-                "dataField": 'locatorId',
-                "caption":   lang.LOCATION
-            },
-            {
-                "alignment": "center",
-                "dataField": 'locationDescription',
-                "caption":   lang.LOCATION_DESC
-            },
-
         ];
     }
 
