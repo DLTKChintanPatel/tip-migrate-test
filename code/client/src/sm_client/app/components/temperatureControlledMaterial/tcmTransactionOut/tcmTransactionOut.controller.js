@@ -1,4 +1,4 @@
-// LINT_TAG 6C752BAABA759AE9EC102616D1DBB2AC37B137ED7F147E7B0D82031CAA8A93DD
+// LINT_TAG 2D02208FCF28847296C7A2A2C4A8123BD3907C47D92D91E2EE08FC9634B57B5B
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -858,7 +858,6 @@ class TcmTransactionOutController extends ComponentController {
         this.currentRecord.workOrder = '';
     }
 
-    
     ///
     prevRecord() {
         let currentRecordIndex = this.visibleItems.indexOf(this.currentSelectedRecord);
