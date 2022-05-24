@@ -1,4 +1,4 @@
-// LINT_TAG 1D95E2DF3D38CB90EC35B95EFB1B8031760DCE6AFCA16ED7822A4075BE922A18
+// LINT_TAG 459801189ECAAA6070821A572B87DA7F00DBF2E45453BAC2BF532413E6D75511
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2735,7 +2735,13 @@ class ShopFloorExecutionController extends ComponentController {
             Promise.all([ promise1, promise2, promise3 ]).then(data => {
                 this.dataCaptureIndex = this.snTransHistSnList.length - 1;
                 if (this.domain.workOrderSerializable) {
-                    this.validateNcWorkFlowHoldStatus(groupManagementInfo, this.domain.workOrderSerialNumbers.map(item => item.serialnum));
+                    this.validateNcWorkFlowHoldStatus(groupManagementInfo, this.domain.workOrderSerialNumbers.map(item => item.serialnum)).then(()=> {
+                        this.updateShopDataViewOnlyFlag(false);
+                    }).catch(()=> {
+                        this.updateShopDataViewOnlyFlag(true);
+                    });
+                } else {
+                    this.updateShopDataViewOnlyFlag(false);
                 }
                 this.getSavedElementsData(null, groupManagementInfo);
                 this.loadUILayout(groupManagementInfo);
@@ -2749,9 +2755,7 @@ class ShopFloorExecutionController extends ComponentController {
             this.invItemNumberGridConfig = this.getListInvItemNumberGridConfig(this);
             this.timeLapseInfoGridDataCollection = this.timeLapseInfoGridDataCollection || {};
             this.timeLapseInfoGridConfig = this.getTimeLapseInfoGridConfig();
-            this.recordIsViewOnly = this.domain.currentOperationInfo.isOperationReadOnly || this.sfeViewOnly || this.domain.readonlyOpSteps;
-            this.operationAttachSettings.isViewOnly = this.recordIsViewOnly;
-            this.lowerLevelAttachSettings.isViewOnly = this.recordIsViewOnly;
+
             this.lowerLevelTransactionTypeList = [];
             this.lowerLevelTransactMaterialGridData = [];
             this.domain.isTimeLapseElementInStep = false;
@@ -2762,6 +2766,12 @@ class ShopFloorExecutionController extends ComponentController {
             this.filterChange(this);
             this.activateActionItemsTab();
         });
+    }
+
+    updateShopDataViewOnlyFlag(viewOnly = false) {
+        this.recordIsViewOnly = viewOnly || this.domain.currentOperationInfo.isOperationReadOnly || this.sfeViewOnly || this.domain.readonlyOpSteps;
+        this.operationAttachSettings.isViewOnly = this.recordIsViewOnly;
+        this.lowerLevelAttachSettings.isViewOnly = this.recordIsViewOnly;
     }
 
     applyValue () {
@@ -19944,12 +19954,12 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     canCreateActionItem() {
-        return !this.isNullOrUndefined(this.domain.selectedWorkOrderData) && this.domain.selectedWorkOrderData.workOrderStatus !== 'CLS' && !this.domain.sfeViewOnly && !this.recordEditedActionItem;
+        return !this.isNullOrUndefined(this.domain.selectedWorkOrderData) && this.domain.selectedWorkOrderData.workOrderStatus !== 'CLS' && !this.domain.sfeViewOnly && !this.recordEditedActionItem && !this.recordIsViewOnly;
     }
 
     canEditActionItem() {
         return !this.isNullOrUndefined(this.selectedActionItem) && this.selectedActionItem.status !== 'CLS' && !this.domain.sfeViewOnly &&
-                (this.selectedActionItem.actionItemNumber !== this.actionItemLockedNum || !this.actionItemlockedByOther);
+                (this.selectedActionItem.actionItemNumber !== this.actionItemLockedNum || !this.actionItemlockedByOther) && !this.recordIsViewOnly;
     }
 
     actionItemEdited(textUpdated) {

@@ -1,4 +1,4 @@
-// LINT_TAG 9835E204266967D5D45FE8C072207AACF31E2EA71912FC126549E51BC2A8FAD0
+// LINT_TAG 4439C94A1D9E255B02C7C08E0BD5C5D7F4575071056E20C11294FC311C30B08
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -1160,6 +1160,7 @@ class NonconformanceController extends ComponentController {
                 lodash.merge(selectedListRowItem, ncRecord);
                 this.domain.setSelectedListRow(selectedListRowItem);
             }
+            this.loadWoOperationsListIfWorkFlowUpdatedFromSFE();
         }
     }
 
