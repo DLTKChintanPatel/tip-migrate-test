@@ -2474,8 +2474,13 @@
                         <tipgrid 
                             gridcontainer="vm.sfeTransactMaterialGridContainer"
                             gridconfig="vm.lowerLevelTransactMaterialGridConfig" 
+                            stategenericname="vm.sfeTransactMaterialGridGenericName"
+                            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.sfeTransactMaterialGridContainer]"
                             results="vm.lowerLevelTransactMaterialGridData"
                             gridcanedit="false" 
+                            securitygroups= "vm.securityGroups"
+                            savestate="vm.saveGridConfigOkClick"
+                            deletestate="vm.onGridConfigDeleteClick"
                             lang="vm.vari[0]" 
                             pagescope="vm">
                         </tipgrid>

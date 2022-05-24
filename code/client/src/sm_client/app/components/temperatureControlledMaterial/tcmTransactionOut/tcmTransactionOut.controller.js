@@ -1,12 +1,9 @@
-// LINT_TAG 50E2CD0809D2E42823FDC4F411B892F72261226FCCBF2CE97A34B502D81DEFB8
+// LINT_TAG C842DDE65CD3007305F55460A7B74095C5725B3C8242CAB5ED9A82FE301C849
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
 import GridController from './../../grid/grid.controller';
-import {
-    getGridInstance, gridDoubleClick
-} from './../../grid/grid.controller';
-
+import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick, getAllSortOptions } from './../../grid/grid.controller';
 import { openWorkOrderFindForm } from "../../common/workOrderFindForm/workOrderFindForm.controller";
 import { openInventoryItemNumberFindForm } from '../../common/inventoryItemNumberFindForm/inventoryItemNumberFindForm.controller';
 import { openMaterialExpirationWarningMessages } from './../../common/materialExpirationWarningMessages/materialExpirationWarningMessages.controller';
@@ -57,6 +54,7 @@ class TcmTransactionOutController extends ComponentController {
         this.screenReadOnly = this.getUserAccessTypeValue('TCMfrmTransactionOut998') == 'V';
         this.transactionGridData = [];
         this.gridListContainer = this.enums.TCM_TRANSACTION_OUT_GRID_CONTAINER;
+        this.gridListGenericName = this.enums.TCM_TRANSACTION_OUT_GRID_GENERIC_NAME;
         this.gridListConfig = this.getListGridConfig();
         this.getInventoryStatusByStatusType();
         this.resetScreen();
@@ -497,6 +495,12 @@ class TcmTransactionOutController extends ComponentController {
                 grid.selectRows([ this.currentSelectedRecord ]);
             }
         };
+
+        gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.gridListContainer, self.gridListGenericName, self.gridConfigList, self.vari[0]);
+        };
+
         return gridConfig;
     }
 
