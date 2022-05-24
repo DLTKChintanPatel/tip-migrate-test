@@ -2,9 +2,6 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import DataService from '../../../common/dataservice/dataService';
-import { dataServiceProvider, 
-    messageDialogBoxServiceProvider
-} from '../../../common/ajs-upgraded-providers';
 
 import {UIRouter} from '@uirouter/angular';
 import {CountryCodeService} from './countryCode.svc';
@@ -15,13 +12,8 @@ import { SaveCountryCodeResponseDTO } from '../../../common/dataservice/dto/save
 import { SaveCountryCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveCountryCodeRequestDTO.model';
 
 @Component({
-	selector: 'countrycode',
-    templateUrl: './countryCode.html',
-    providers:  [ 
-        dataServiceProvider,
-        messageDialogBoxServiceProvider,
-        CountryCodeService,
-    ]
+	selector: 'country-code',
+    templateUrl: './countryCode.html'
   })
 export class CountryCode extends CountryCodeCommonController implements OnInit, OnDestroy{
     countryCodeService: CountryCodeService;

@@ -1,21 +1,25 @@
 import {BrowserModule} from '@angular/platform-browser';
 import {NgModule} from '@angular/core';
 import {UIRouterUpgradeModule} from '@uirouter/angular-hybrid';
-import {UIRouterModule} from '@uirouter/angular';
 import {UpgradeModule} from '@angular/upgrade/static';
 import { FormsModule } from '@angular/forms';
 import { ComponentModule } from './components/components.module';
-import { rootScopeProvider } from './common/ajs-upgraded-providers';
+import { commonAJSProviders, rootScopeProvider } from './common/ajs-upgraded-providers';
+import { CommonModule } from '@angular/common';
 
 @NgModule({
   imports: [
     BrowserModule,
     UpgradeModule,
     UIRouterUpgradeModule,
+    CommonModule,
     FormsModule,
     ComponentModule
   ],
-  providers: [rootScopeProvider]
+  providers: [
+    rootScopeProvider, 
+    ...commonAJSProviders
+  ]
 })
 
 export class AppNgModule {

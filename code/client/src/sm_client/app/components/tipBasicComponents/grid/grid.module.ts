@@ -1,12 +1,10 @@
 import { NgModule } from "@angular/core";
 
-import { BrowserModule } from '@angular/platform-browser';
 import { DxDataGridModule } from "devextreme-angular";
-import GridComponent from "./grid/grid.component";
+import { GridComponent } from "./grid.component";
 
 @NgModule({
     imports: [
-        BrowserModule,
         DxDataGridModule,
     ],
     declarations: [GridComponent],
@@ -14,6 +12,6 @@ import GridComponent from "./grid/grid.component";
         GridComponent
     ]
 })
-class TipBasicComponentsModule { }
+class GridModule { }
 
-export { TipBasicComponentsModule };
+export { GridModule };

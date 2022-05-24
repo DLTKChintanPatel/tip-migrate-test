@@ -20,8 +20,19 @@ function convertHtmlAsync(path) {
     return new Promise((res, rej) => {
 
         realFs.readFile(path,{encoding: "utf-8"}, (err, data) => {
+            if(data == undefined || data == null) {
+                console.log("Ignore possible corrupted file " + path);
+                res();
+                return;
+            }
             if(data.startsWith("<!-- --ignore-html-conversion -->")) {
                 console.log("Ignore parsing for " + path);
+                res();
+                return;
+            }
+            if(err) {
+                console.log("Error occurred while reading file " + path, err);
+                res();
                 return;
             }
             const template = `
@@ -31,7 +42,8 @@ function convertHtmlAsync(path) {
     `;
             realFs.writeFile(path + "-modified.js", template, {encoding: "utf-8"}, (err) => {
                 if(err) {
-                    rej(err);
+                    console.log("Error occurred while writing file " + path + "-modified.js", err);
+                    res();
                 } else {
                     console.log("Write " + path + "-modified.js")
                     res();

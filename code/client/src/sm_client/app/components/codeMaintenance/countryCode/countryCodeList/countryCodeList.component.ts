@@ -6,13 +6,10 @@ import DataSource from 'devextreme/data/data_source';
 // import template from './countryCodeList.html';
 import { Component, OnDestroy, OnInit, Inject, ViewChild } from '@angular/core';
 import DataService from '../../../../common/dataservice/dataService';
-import { dataServiceProvider, 
-    messageDialogBoxServiceProvider,
-} from '../../../../common/ajs-upgraded-providers';
 import { CountryCodeListService } from './countryCodeList.svc';
 import {CountryCodeDomain} from '../countryCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import GridComponent from '../../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import {GridConfig, gridDoubleClick} from '../../../tipBasicComponents/grid/grid.component'
 import {UIRouter} from '@uirouter/angular';
 import { objectIsEmpty } from '../../../../utils/objectUtils';
@@ -23,13 +20,8 @@ import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../../components/common/enums
 import $log from 'hlog';
 
 @Component({
-	selector: 'countrycodelist',
-	templateUrl: './countryCodeList.html',
-    providers:  [ 
-        dataServiceProvider,
-        messageDialogBoxServiceProvider,
-        CountryCodeListService
-    ]
+	selector: 'country-code-list',
+	templateUrl: './countryCodeList.html'
   })
 export class CountryCodeList extends CountryCodeCommonController implements OnInit, OnDestroy {
     countryCodeListService: CountryCodeListService;
@@ -191,5 +183,3 @@ export class CountryCodeList extends CountryCodeCommonController implements OnIn
     }
     
 }
-
-export default CountryCodeList;

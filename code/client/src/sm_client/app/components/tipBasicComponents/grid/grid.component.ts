@@ -4,7 +4,7 @@ import DataSource from 'devextreme/data/data_source';
 import { DxDataGridComponent } from 'devextreme-angular';
 
 @Component({
-  selector: 'tipgrid-angular',
+  selector: 'tip-grid-angular',
   templateUrl: './grid.html'
 })
 
@@ -421,6 +421,3 @@ export function isGridInGroupMode (dataGrid) {
 export function getGridInstance ( containerName ) {
     return (<any>$("#" + containerName)).dxDataGrid( 'instance' );
 }
-
-
-export default GridComponent;

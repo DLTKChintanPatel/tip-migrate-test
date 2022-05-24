@@ -37,3 +37,4 @@ export const rootScopeProvider = {
 }
 
 
+export const commonAJSProviders = [dataServiceProvider, messageDialogBoxServiceProvider]

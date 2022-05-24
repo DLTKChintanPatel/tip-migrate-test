@@ -3,9 +3,6 @@
 
 import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
 import DataService from '../../../../common/dataservice/dataService';
-import { dataServiceProvider, 
-    messageDialogBoxServiceProvider,
-} from '../../../../common/ajs-upgraded-providers';
 import {UIRouter} from '@uirouter/angular';
 import { CountryCodeQueryService } from './countryCodeQuery.svc';
 import {CountryCodeDomain} from '../countryCode.domain';
@@ -17,13 +14,8 @@ import { CountryCodeQueryResponseDTO } from '../../../../common/dataservice/dto/
 import { CountryCodeQueryRequestDTO } from '../../../../common/dataservice/dto/countryCodeQueryRequestDTO.model';
 
 @Component({
-	selector: 'countrycodequery',
-	templateUrl: './countryCodeQuery.html',
-    providers:  [ 
-        dataServiceProvider,
-        messageDialogBoxServiceProvider,
-        CountryCodeQueryService
-    ]
+	selector: 'country-code-query',
+	templateUrl: './countryCodeQuery.html'
   })
 export class CountryCodeQuery extends CountryCodeCommonController implements OnInit, OnDestroy {
     countryCodeQueryService: CountryCodeQueryService;

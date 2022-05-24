@@ -3,7 +3,7 @@
 import $log from '../../../../scripts/hiram-logger.js';
 
 import { Injectable } from '@angular/core';
-import GridComponent from '../../tipBasicComponents/grid/grid.component.js';
+import { GridComponent } from '../../tipBasicComponents/grid/grid.component.js';
 import {EventQueueService} from '../../../appEvent/event.queue.service';
 
 const AP = new WeakMap();

@@ -2,9 +2,6 @@
 // var template = require('./countryCodeFormView.html');
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import DataService from '../../../../common/dataservice/dataService';
-import { dataServiceProvider, 
-    messageDialogBoxServiceProvider
-} from '../../../../common/ajs-upgraded-providers';
 import {UIRouter} from '@uirouter/angular';
 import { CountryCodeFormViewService } from './countryCodeFormView.svc';
 import {CountryCodeDomain} from '../countryCode.domain';
@@ -19,13 +16,8 @@ import { SaveCountryCodeResponseDTO } from '../../../../common/dataservice/dto/s
 import { SaveCountryCodeRequestDTO } from '../../../../common/dataservice/dto/saveCountryCodeRequestDTO.model';
 
 @Component({
-	selector: 'countrycodeformview',
-	templateUrl: './countryCodeFormView.html',
-    providers:  [ 
-        dataServiceProvider,
-        messageDialogBoxServiceProvider,
-        CountryCodeFormViewService
-    ]
+	selector: 'country-code-form-view',
+	templateUrl: './countryCodeFormView.html'
   })
 export class CountryCodeFormView extends CountryCodeCommonController implements OnInit, OnDestroy {
     countryCodeFormViewService: CountryCodeFormViewService;
