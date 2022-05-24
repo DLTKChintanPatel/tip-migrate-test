@@ -1,4 +1,4 @@
-// LINT_TAG 9FF1E85954DE1475704BEB6167CEE10BEA56DD2361504C7018EA307B5CCA325D
+// LINT_TAG 52CF8E37F9EDE80B08C1130E5914C814666E902880F16843FB76C2D1BA3347B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -491,7 +491,7 @@ public class WorkOrderService {
 
                     if(!isNullorEmpty(nc.getReworkOperationCode())
                             && ("WCL".equals(nc.getNcStatus())
-                            || ("WCA".equals(nc.getNcStatus()) && "T".equals(nt.getMoveCcaToCls())))) {
+                            || ("WCA".equals(nc.getNcStatus()) && "F".equals(nt.getMoveCcaToCls())))) {
 
                         if(nc.getReworkOperationCode().equals(item.getOperationCode())
                                 && nc.getReworkStepOrder() == item.getStepOrder()

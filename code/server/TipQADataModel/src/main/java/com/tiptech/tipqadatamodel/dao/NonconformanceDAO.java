@@ -1,4 +1,4 @@
-// LINT_TAG C054EB23E3DE812EED9D4417D43D0C7DBA89845F9CAC31BE0786FB8E46F4207D
+// LINT_TAG 268AA16FBE82485682680601E79B576CEF724FFCD9CFE4FC1717E4E31826D52
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6078,7 +6078,7 @@ public class NonconformanceDAO extends BaseDAO {
             sql.append("    1 = 0 \n");
         }
         sql.append("	AND nct.ENABLE_NC_HOLD = 'T' \n");
-        sql.append("	AND (nct.ACTIVATE_NCA = 'F' OR non.NC_STATUS <> 'WCA') \n");
+        sql.append("	AND (nct.MOVE_CCA_TO_CLS = 'F' OR non.NC_STATUS <> 'WCA') \n");
         if(!StringHelper.isNullorEmpty(partNumber)) {
             sql.append("	AND non.NC_PN = :partNumber \n");
         }
