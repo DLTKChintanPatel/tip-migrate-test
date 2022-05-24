@@ -1,4 +1,4 @@
-// LINT_TAG 17E23AEBEDA4C872A2A116D97CAD96C495846956E1A5F83DC9EBB5D29C58BD5B
+// LINT_TAG EB0EA96B9BF0B52712AC2ABC20876E6E5045811B5200A60DAAA963ECABFDF0B6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -356,7 +356,7 @@ class ncDiscrepancyController extends NonconformanceController {
             }
         };
         this.sortableOptionsChildView = {
-            "connectWith": '#NCDispositionId .tipitem',
+            "connectWith": '#NCDiscrepancyParentId .tipitem',
             'ui-floating': true,
             "helper":      'clone',
             "receive":     () => {
@@ -1974,13 +1974,11 @@ class ncDiscrepancyController extends NonconformanceController {
                                         deferred.resolve([]);
                                     });
                                     this.processChildNc();
-                                    deferred.resolve([]);
                                 } else {
                                     this.saveDiscrepancyData(ncLineList, overWriteTaskPlan, currentLine, notUpdateViews).then( () => {
                                         deferred.resolve([]);
                                     });
                                 }
-                                deferred.resolve([]);
                             });
                     }
                 }).catch(() => {
@@ -5801,6 +5799,13 @@ class ncDiscrepancyController extends NonconformanceController {
             return false;
         }
         return true;
+    }
+    navigateToChildNc() {
+        if (!this.domain.isShopFloorNc && this.ncLineItem.childDocNcsn) {
+            this.$state.go('app.nonconformance.ncidentification', { "ncsn": this.ncLineItem.childDocNcsn, "stateToReturn": this.$state.current.name });
+        } else if (this.ncLineItem.childDocNcsn) {
+            this.$state.go('app.shopfloorexecution.sfenonconformance.sfencidentification', { "ncsn": this.ncLineItem.childDocNcsn, "stateToReturn": this.$state.current.name });
+        }
     }
 }
 

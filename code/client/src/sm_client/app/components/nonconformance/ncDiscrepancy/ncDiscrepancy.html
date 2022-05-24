@@ -94,7 +94,7 @@
             <div style="clear: both;"></div>
         </div>
 
-        <div ng-show=" ( vm.ncType.activateDis == 'F' ) && (vm.isFromUIConfiguration || (vm.childView && vm.childView.length > 0)) " >
+        <div ng-show="vm.ncType.activateDis == 'F'  ||  vm.isFromUIConfiguration" >
             <fieldset class="scheduler-border tipitem" ui-sortable="vm.sortableOptionsChildView" ng-model="vm.childView">
                 <div ng-class="{'form-group col-xs-6 col-sm-6 col-md-6': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"  ng-if="element.isVisible" ng-repeat="element in vm.childView">
                     <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
