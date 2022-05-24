@@ -1,4 +1,4 @@
-// LINT_TAG 706D2183A7D055945D31EE4425094AC8624AB8593EB1EF095B24E4D03865496F
+// LINT_TAG C5628C526C083D535C6EB5BEDED12074E4C8ECCF9225E112CF21F1DD0242A2B6
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -995,7 +995,7 @@ class dmProcessController extends ComponentController {
                     //fill in child docs
                     let childDocsFailureList = [];
                     for (var i = 0;i < data.data.childDocsFailures.length;i++) {
-                        childDocsFailureList.push(data.data.childDocsFailures[i].dmsn);
+                        childDocsFailureList.push(data.data.childDocsFailures[i].childDmsn);
                     }
                     this.warningMessage = this.warningMessage.replace("%1%", childDocsFailureList);
                     angular.element("#warningMessDm").modal("show");
@@ -1059,7 +1059,7 @@ class dmProcessController extends ComponentController {
                         let childDocsFailureList = [];
                         // eslint-disable-next-line no-redeclare
                         for (var i = 0;i < data.data.childDocsFailures.length; i++) {
-                            childDocsFailureList.push(data.data.childDocsFailures[i].childDmsn);
+                            childDocsFailureList.push("\n" + data.data.childDocsFailures[i].childDmsn + " - " + this.getVariMessage(data.data.childDocsFailures[i].childErrMsg));
                         }
                         this.warningMessage = this.vari[0].FAILED_TO_PROCESS_CHILD_DOCS;
                         this.warningMessage = this.warningMessage.replace("%1%", childDocsFailureList.toString());
