@@ -71,6 +71,11 @@
                 <comment>Remaining Handling Life Minutes at Cure</comment>
             </column>
         </property>
+        <property name="transactionSn" type="java.lang.Long">
+            <column name="TRANSACTION_SN" precision="10" scale="0">
+                <comment>Points to the record transacted (either in or out) against this material allocation record</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>
