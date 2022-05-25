@@ -1,4 +1,4 @@
-// LINT_TAG 75B4219400B958D5DC375514BA54A89CEED3C0A1F6D96C8BDA7F6F45F242561C
+// LINT_TAG 58FCD9C3E9F6439C0792000AB8BAD4413D033D134DE367857D1CF678A3A266E8
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -53,6 +53,7 @@ class TcmTransactionInController extends ComponentController {
         this.nextId = 1;
         this.transactionGridData = [];
         this.gridListContainer = this.enums.TCM_TRANSACTION_IN_GRID_CONTAINER;
+        this.gridListGenericName = this.enums.TCM_TRANSACTION_IN_GRID_GENERIC_NAME;
         this.gridListConfig = this.getListGridConfig();
         this.screenReadOnly = this.getUserAccessTypeValue('TCMfrmTransactionIn998') == 'V';
         this.getInventoryStatusByStatusType();
@@ -306,6 +307,11 @@ class TcmTransactionInController extends ComponentController {
                 self.currentSelectedRecord = e.data;
                 self.currentRecordIndex = self.visibleItems.indexOf(e.data);
             }
+        };
+
+        gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.gridListContainer, self.gridListGenericName, self.gridConfigList, self.vari[0]);
         };
 
         return gridConfig;

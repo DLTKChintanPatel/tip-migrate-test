@@ -1,4 +1,4 @@
-// LINT_TAG C9059D0BE5FED3693FFFC214D0AF1FAD3CB32F0AC86182E8503CB55D41A7A18
+// LINT_TAG 306A2471D045626C2962EC885E63150FD7D85A547A0F66F2A2DA7C708949734F
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -52,6 +52,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             $log.info( "specificInstructions OPERATION_CHANGED" );
             let doNotResetBatch = arg ? arg.doNotResetBatch : false;
             self.getSpecificInstructions(doNotResetBatch);
+            $scope.$emit('UPDATE_OP_NOTES');
         } );
 
         $scope.$on( 'SFE_RECORD_CHANGED', function ( event, arg ) {
