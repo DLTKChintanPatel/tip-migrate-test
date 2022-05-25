@@ -3804,4 +3804,15 @@ public class WorkOrderDAO extends BaseDAO {
         }
         return modifiedOpInfoList;
     }
+
+    public GWorkOrdersAudit getMaxGWorkOrdersAuditByRevision(String workOrder, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        List<OrderCondition> orders = new ArrayList<>();
+        orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "workOrderRevision"));
+        List<GWorkOrdersAudit> gWorkOrdersAuditList = queryList(GWorkOrdersAudit.class, conditions, orders, 1);
+        return (gWorkOrdersAuditList.isEmpty() || gWorkOrdersAuditList.get(0) == null ? null: gWorkOrdersAuditList.get(0));
+    }
 }

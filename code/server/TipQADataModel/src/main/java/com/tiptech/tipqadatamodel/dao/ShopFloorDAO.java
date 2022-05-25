@@ -6,41 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.ActionItem;
-import com.tiptech.tipqadatamodel.domain.DataSegmentSupOverride;
-import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
-import com.tiptech.tipqadatamodel.domain.GHostTrans;
-import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
-import com.tiptech.tipqadatamodel.domain.GItemMaster;
-import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
-import com.tiptech.tipqadatamodel.domain.GLotTransactions;
-import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
-import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
-import com.tiptech.tipqadatamodel.domain.GOperation;
-import com.tiptech.tipqadatamodel.domain.GSerialAssign;
-import com.tiptech.tipqadatamodel.domain.GSkillLevelOverride;
-import com.tiptech.tipqadatamodel.domain.GSnTransactions;
-import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
-import com.tiptech.tipqadatamodel.domain.GWorkOrders;
-import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
-import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
-import com.tiptech.tipqadatamodel.domain.OpTimeLapseBatchRel;
-import com.tiptech.tipqadatamodel.domain.SfeBatchRecords;
-import com.tiptech.tipqadatamodel.domain.SfeBatchRecordsHist;
-import com.tiptech.tipqadatamodel.domain.SfeBatchToSerialNums;
-import com.tiptech.tipqadatamodel.domain.SfeWitnessTrans;
-import com.tiptech.tipqadatamodel.domain.SfeWorkOrderGroups;
-import com.tiptech.tipqadatamodel.domain.SfeWorkOrderGroupsHist;
-import com.tiptech.tipqadatamodel.domain.SnAssetCustomData;
-import com.tiptech.tipqadatamodel.domain.SnCustomData;
-import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
-import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
-import com.tiptech.tipqadatamodel.domain.SnTransCurr;
-import com.tiptech.tipqadatamodel.domain.SnTransCurrAudit;
-import com.tiptech.tipqadatamodel.domain.SnTransHist;
-import com.tiptech.tipqadatamodel.domain.SnTransSpecInstRel;
-import com.tiptech.tipqadatamodel.domain.TCMAllocationStatus;
-import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.domain.*;
 import com.tiptech.tipqadatamodel.dto.DataSegmentExportDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
@@ -2918,6 +2884,18 @@ public class ShopFloorDAO extends BaseDAO {
     public List<SfeBatchRecords> getBatchRecordsBySnsn(long snsn, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
         return getBatchRecordsBySnsn(session, snsn, businessUnitList);
+    }
+
+    public SfeBatchRecordsHist getMaxSfeBatchRecordsHistByRevision(long snsn, String businessUnit, String batchNumber) {
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "snsn", snsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "batchNumber", batchNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        List<OrderCondition> orders = new ArrayList<>();
+        orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "revision"));
+        List<SfeBatchRecordsHist> sfeBatchRecordsHistList = queryList(SfeBatchRecordsHist.class, conditions, orders, 1);
+        return (sfeBatchRecordsHistList.isEmpty() || sfeBatchRecordsHistList.get(0) == null ? null: sfeBatchRecordsHistList.get(0));
     }
 
     public SfeBatchRecords getBatchRecordBySnsnAndBatchNumber(long snsn, String batchNumber, String businessUnit) {

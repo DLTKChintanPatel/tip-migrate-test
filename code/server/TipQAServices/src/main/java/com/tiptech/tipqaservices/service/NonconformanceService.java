@@ -1,4 +1,4 @@
-// LINT_TAG D1135CE3558FE3CBD6B059D9C16A98F19C4D616686342FB6C3F5D5CCFA895CD2
+// LINT_TAG 5D5B33823B43A1E98013AC6910E88960E416CE37FF3A0B6576DE5D1418CD9174
 
 package com.tiptech.tipqaservices.service;
 
@@ -3370,6 +3370,11 @@ public class NonconformanceService {
             ncRecord.setStepOrderSub(request.getNonconformance().getStepOrderSub());
             ncRecord.setMslLevel(request.getNonconformance().getMslLevel());
             ncRecord.setOperationCode(request.getNonconformance().getOperationCode());
+            if("T".equals(ncType.getEnableNcHold())) {
+                ncRecord.setHoldOperationCode(ncRecord.getOperationCode());
+                ncRecord.setHoldStepOrder(ncRecord.getStepOrder());
+                ncRecord.setHoldStepOrderSub(ncRecord.getStepOrderSub());
+            }
         }
             //TODO Set ca date required (due date) based on default response days parameter of CA Type.// need to discuss more about the parameter for the workdays count....
             ncRecord.setWhoModified(request.getLoginId());
@@ -8734,12 +8739,18 @@ public class NonconformanceService {
         for (NcWorkflowHoldSerialsDTO serial : serialList) {
             if (!isNull(request.getStepOrder()) && !isNull(request.getStepOrderSub())) {
                 int stepCmp;
+                int reworkStepCmp;
                 int stepSubCmp;
+                int reworkStepSubCmp;
                 if (Arrays.asList("WCA", "WCL").contains(serial.getNcStatus())) {
-                    stepCmp = request.getStepOrder().compareTo(serial.getReworkStepOrder());
-                    stepSubCmp = request.getStepOrderSub().compareTo(serial.getReworkStepOrderSub());
-                    if ((stepCmp == 1 && serial.getReworkStepOrder() > 0)
-                            || (stepCmp == 0 && stepSubCmp >= 0 && serial.getReworkStepOrderSub() > 0)) {
+                    reworkStepCmp = request.getStepOrder().compareTo(serial.getReworkStepOrder());
+                    reworkStepSubCmp = request.getStepOrderSub().compareTo(serial.getReworkStepOrderSub());
+                    stepCmp = request.getStepOrder().compareTo(serial.getHoldStepOrder());
+                    stepSubCmp = request.getStepOrderSub().compareTo(serial.getHoldStepOrderSub());
+                    if (((reworkStepCmp == 1 && serial.getReworkStepOrder() > 0)
+                            || (reworkStepCmp == 0 && reworkStepSubCmp >= 0 && serial.getReworkStepOrderSub() > 0)) ||
+                            ("WCA".equals(serial.getNcStatus()) && ((stepCmp == 1 && serial.getHoldStepOrder() > 0)
+                            || (stepCmp == 0 && stepSubCmp >= 0 && serial.getHoldStepOrderSub() > 0)))) {
                         serial.setHold(true);
                         serial.setReworkFailed(true);
                     }

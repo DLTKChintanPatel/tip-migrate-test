@@ -1,4 +1,4 @@
-// LINT_TAG 926BEF9D98AD3964D3F64948D19FFA662EC8DEFE648475D4BC111C4D9755A149
+// LINT_TAG 9210B400989818714FAC7DA5AB746D85A9B1F986617A673EBD4E65D935501381
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -96,6 +96,7 @@ public class TCMInventoryRecordDTO extends BaseDTO {
     private Date lifeLimitExpDate;
     private Long lifeLimitDays;
     private String stockRoomLocation;
+    private Long transactionSn;
 
     public TCMInventoryRecordDTO() {
     }
@@ -608,5 +609,13 @@ public class TCMInventoryRecordDTO extends BaseDTO {
 
     public void setStockRoomLocation(String stockRoomLocation) {
         this.stockRoomLocation = stockRoomLocation;
+    }
+
+    public Long getTransactionSn() {
+        return transactionSn;
+    }
+
+    public void setTransactionSn(Long transactionSn) {
+        this.transactionSn = transactionSn;
     }
 }
