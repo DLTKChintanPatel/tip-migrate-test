@@ -1,16 +1,19 @@
 // LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
-import $log from '../../../../scripts/hiram-logger.js';
 
 import { Injectable } from '@angular/core';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component.js';
 import {EventQueueService} from '../../../appEvent/event.queue.service';
 
-const AP = new WeakMap();
+export type CountryCodeDomainEventTypes = 'COUNTRY_CODE_RECORD_CHANGED' |
+    'CREATE_COUNTRY_CODE_RECORD' |
+    'CANCEL_COUNTRY_CODE_CHANGES' |
+    'SAVE_COUNTRY_CODE_CHANGES';
+
 @Injectable({
   providedIn: 'root',
 })
-export class CountryCodeDomain extends EventQueueService implements DomainInterface {
+export class CountryCodeDomain extends EventQueueService<CountryCodeDomainEventTypes, any> implements DomainInterface {
     currentRecordIndex: any;
     currentCountryCodeGridResults: any;
     recordEdited: any;
@@ -37,7 +40,6 @@ export class CountryCodeDomain extends EventQueueService implements DomainInterf
     }
 
     clear () {
-        AP.set( this, {} );
         this.queryData = {
             active: true,
             countryName: null,
@@ -50,8 +52,4 @@ export class CountryCodeDomain extends EventQueueService implements DomainInterf
         this.currentCountryCodeGridResults = [];
         this.firstLoad = false;
     }
-
-    dumpToLog () {
-        $log.info( 'countryCodeDomain ', AP.get( this ) );
-    }   
 }

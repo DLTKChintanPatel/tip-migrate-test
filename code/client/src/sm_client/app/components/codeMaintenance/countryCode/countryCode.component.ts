@@ -24,8 +24,8 @@ export class CountryCode extends CountryCodeCommonController implements OnInit, 
     uiRouter: UIRouter;
     readOnly: boolean;
 
-    constructor(countryCodeService: CountryCodeService, dataService: DataService, 
-        countryCodeDomain: CountryCodeDomain, messageDialogBoxService: MessageDialogBoxService, 
+    constructor(countryCodeService: CountryCodeService, dataService: DataService,
+        countryCodeDomain: CountryCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
         super("countryCode", dataService, uiRouter, countryCodeDomain, rootScope);
 
@@ -151,12 +151,12 @@ export class CountryCode extends CountryCodeCommonController implements OnInit, 
         this.domain.newRecord = true;
         this.domain.saveDataDisable = false;
         this.uiRouter.stateService.go('app.codemaintenance.countrycode.countrycodeformview');
-        this.dispatchEvent('CREATE_COUNTRY_CODE_RECORD');
+        this.domain.dispatchEvent('CREATE_COUNTRY_CODE_RECORD');
     }
 
     cancelChanges() {
         this.clearDomainFlags();
-        this.dispatchEvent('CANCEL_COUNTRY_CODE_CHANGES');
+        this.domain.dispatchEvent('CANCEL_COUNTRY_CODE_CHANGES');
     }
 
     clearDomainFlags() {
@@ -166,7 +166,7 @@ export class CountryCode extends CountryCodeCommonController implements OnInit, 
     }
 
     saveChanges() {
-        this.dispatchEvent('SAVE_COUNTRY_CODE_CHANGES');
+        this.domain.dispatchEvent('SAVE_COUNTRY_CODE_CHANGES');
     }
 
     recordIsEdited() {

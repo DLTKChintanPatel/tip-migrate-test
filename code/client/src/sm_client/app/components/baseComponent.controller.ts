@@ -15,6 +15,9 @@ import { UIRouter } from '@uirouter/core';
 import { hideModal, makeAllTipUsedModalResizableAndDraggable, showModal, unhideBackgroundTab } from '../utils/htmlComponentUtils';
 import { fillUpFromToDatesIfNull } from '../utils/tipElementUtils';
 import {environment} from "../../../environments/environment";
+import { Subscription} from "rxjs";
+import {EventQueueService} from "../appEvent/event.queue.service";
+import { AppEvent } from '../appEvent/event.class';
 
 export type StateTransitionInfo = {
     leavingState: string,
@@ -54,6 +57,7 @@ class BaseComponentController {
     deregisterLogOutListener?: Function;
     selectedGridColumnsWithOriginalOrder: any;
     rootScope: any;
+    private eventQueueServiceSubscriptions: Subscription[]
 
     constructor(public name: string, public dataService: DataService, public uiRouter: UIRouter, domain: DomainInterface|null, rootScope: any) {
         USER.set(this, dataService.getUser());
@@ -67,6 +71,7 @@ class BaseComponentController {
         this.securityGroups = {};
         this.enums = new Enums();
         this.rootScope = rootScope;
+        this.eventQueueServiceSubscriptions = []
         //Added to clear domain on business Unit change
         this.userData = dataService.getUser().getUserData();
         if (domain) {
@@ -115,7 +120,14 @@ class BaseComponentController {
         };
 
     }
-    
+
+    subscribeToEventQueueService<T,R>(eventQueueService: EventQueueService<T,R>, eventType: T,
+            next?: (value: AppEvent<T,R>) => void, error?: (error: any) => void, complete?: () => void) {
+        const subscription = eventQueueService.on(eventType).subscribe(next, error, complete);
+        this.eventQueueServiceSubscriptions.push(subscription);
+        return subscription;
+    }
+
     onInit(): void {
         this.registerDefaultTransitionStart();
         this.initModal();
@@ -142,6 +154,9 @@ class BaseComponentController {
         deregisterFunctions
             .filter(func => Boolean(func))
             .forEach(func => func());
+        this.eventQueueServiceSubscriptions
+            .filter(subscription => !subscription.closed)
+            .forEach(subscription => subscription.unsubscribe())
     }
 
     initModal() {
@@ -370,7 +385,7 @@ class BaseComponentController {
     activate() {
         this.removeOrAddListeners(true);
     }
-    
+
     loadUILayout(params, disableCache) {
         return this.dataService.loadUILayout(params).then(result => {
             return result.data;
@@ -714,7 +729,7 @@ class BaseComponentController {
     }
 
     /**
-     * 
+     *
      * @deprecated move to a util or own component
      */
     getDefaultHtmlEditorConfig() {
@@ -783,7 +798,7 @@ class BaseComponentController {
     }
 
     /**
-     * 
+     *
      * @deprecated move to a util or own component
      */
     handleBarcode(barcode, partNumberFunc, serialNumberFunc) {
@@ -828,7 +843,7 @@ class BaseComponentController {
 
     /** Convert C300000454 into 454 */
     /**
-     * 
+     *
      * @deprecated move to a util or own component
      */
     getSnFromNumber( documentNumber ) {
@@ -1054,7 +1069,7 @@ class BaseComponentController {
     }
 
     /**
-     * 
+     *
      * @deprecated create a util and move these code there, once moved please mention the usage in this jsdoc
      */
     getAdditionalGridColumns(dataGrid, gridDataList, gridColumns, fieldsToIgnore, scope) {
@@ -1117,7 +1132,7 @@ class BaseComponentController {
     }
 
     /**
-     * 
+     *
      * @deprecated create an editor util and move these code there, once moved please mention the usage in this jsdoc
      */
     getJasperSupportedToolbarItems(toolbar) {
@@ -1141,7 +1156,7 @@ class BaseComponentController {
     }
 
     /**
-     * 
+     *
      * @deprecated Should create a angular service and use that instead; after creating the memo service please update this comment with the new service and its usage
      */
     async getMemoText( mtsn: number, moduleName: MemoModuleName ) {
@@ -1161,7 +1176,7 @@ class BaseComponentController {
     }
 
     /**
-     * 
+     *
      * @deprecated Should create a angular service and use that instead; after creating the attachment service please update this comment with the new service and its usage
      */
     async copyAttachmentFromSourceModuleToDestModule(srcModule: AttachmentModuleName, srcBusinessUnit: string, srcAttachmentGroup: number, destModule: AttachmentModuleName, destBusinessUnit: string) {
@@ -1188,7 +1203,7 @@ class BaseComponentController {
     }
 
     /**
-     * 
+     *
      * @deprecated Use htmlComponentUtils.unhideBackgroundTab
      */
     unhideBackgroundTab(tabElementId) {
@@ -1232,7 +1247,7 @@ class BaseComponentController {
     }
 
     /**
-     * 
+     *
      * @deprecated use tipElementUtils.fillUpFromToDatesIfNull
      */
     fillUpFromToDatesIfNull(record, fromField, toField) {

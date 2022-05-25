@@ -1,9 +1,6 @@
-import { AppEventType } from "./event.type";
-
-export class AppEvent<T> {
+export class AppEvent<T, P> {
     constructor(
-      public type: AppEventType,
-      public payload: T,
+      public type: T,
+      public payload?: P,
     ) {}
   }
-  

@@ -1,9 +1,7 @@
 // LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
-// import CountryCodeController from '../countryCode.controller';
 import DataSource from 'devextreme/data/data_source';
 
-// import template from './countryCodeList.html';
 import { Component, OnDestroy, OnInit, Inject, ViewChild } from '@angular/core';
 import DataService from '../../../../common/dataservice/dataService';
 import { CountryCodeListService } from './countryCodeList.service';
@@ -15,7 +13,6 @@ import {UIRouter} from '@uirouter/angular';
 import { objectIsEmpty } from '../../../../utils/objectUtils';
 import { CountryCodeCommonController } from '../countryCodeCommon.controller';
 
-import {AppEventType} from '../../../../appEvent/event.type';
 import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../../components/common/enums-angular';
 import $log from 'hlog';
 
@@ -37,11 +34,11 @@ export class CountryCodeList extends CountryCodeCommonController implements OnIn
     vari: any[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
-    constructor(countryCodeListService: CountryCodeListService, dataService: DataService, 
-        countryCodeDomain: CountryCodeDomain, messageDialogBoxService: MessageDialogBoxService, 
+    constructor(countryCodeListService: CountryCodeListService, dataService: DataService,
+        countryCodeDomain: CountryCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
         super("countryCodeList", dataService, uiRouter, countryCodeDomain, rootScope);
-        
+
         this.countryCodeListService = countryCodeListService;
 
         this.countryCodeGridContainer = GRID_CONTAINERS_GENERIC_NAMES.COUNTRY_CODE_GRID_CONTAINER;
@@ -51,7 +48,7 @@ export class CountryCodeList extends CountryCodeCommonController implements OnIn
         this.countryCodeGridData = [];
         this.uiRouter = uiRouter;
         this.dataService = dataService;
-        
+
         this.vari = this.dataService.languageObject;
         this.mapSource = new DataSource({
             "store":    this.domain.originalGridData.slice(),
@@ -62,8 +59,8 @@ export class CountryCodeList extends CountryCodeCommonController implements OnIn
 
     ngOnInit(): void {
         super.onInit();
-        this.domain.on(AppEventType.COUNTRY_CODE_RECORD_CHANGED).subscribe(() => {
-            this.changeSelectedRow(); 
+        this.subscribeToEventQueueService(this.domain, "COUNTRY_CODE_RECORD_CHANGED", () => {
+            this.changeSelectedRow();
         });
     }
 
@@ -95,7 +92,7 @@ export class CountryCodeList extends CountryCodeCommonController implements OnIn
         gridConfig.columns = this.countryCodeListService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        
+
         gridConfig.export = {
             "enabled": true,
             "fileName": "DataFile",
@@ -146,7 +143,7 @@ export class CountryCodeList extends CountryCodeCommonController implements OnIn
                                 if (newCurrentRecordIndex === -1) {
                                     this.domain.currentRecordIndex = 0;
 
-                                    this.setRecord(this.domain.currentCountryCodeGridResults[this.domain.currentRecordIndex]); 
+                                    this.setRecord(this.domain.currentCountryCodeGridResults[this.domain.currentRecordIndex]);
 
                                     this.domain.currentSelectedRecord = this.domain.currentCountryCodeGridResults[this.domain.currentRecordIndex];
                                     this.changeSelectedRow();
@@ -181,5 +178,5 @@ export class CountryCodeList extends CountryCodeCommonController implements OnIn
 
         return gridConfig;
     }
-    
+
 }

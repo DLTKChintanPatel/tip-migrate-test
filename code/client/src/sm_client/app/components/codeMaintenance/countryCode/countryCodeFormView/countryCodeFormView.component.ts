@@ -2,37 +2,36 @@
 // var template = require('./countryCodeFormView.html');
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import DataService from '../../../../common/dataservice/dataService';
-import {UIRouter} from '@uirouter/angular';
+import { UIRouter } from '@uirouter/angular';
 import { CountryCodeFormViewService } from './countryCodeFormView.service';
-import {CountryCodeDomain} from '../countryCode.domain';
+import { CountryCodeDomain } from '../countryCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import {MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
+import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
 import lodash from 'lodash';
-import {CountryCodeCommonController} from '../countryCodeCommon.controller';
+import { CountryCodeCommonController } from '../countryCodeCommon.controller';
 import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
 import $log from 'hlog';
-import {AppEventType} from '../../../../appEvent/event.type';
 import { SaveCountryCodeResponseDTO } from '../../../../common/dataservice/dto/saveCountryCodeResponseDTO.model';
 import { SaveCountryCodeRequestDTO } from '../../../../common/dataservice/dto/saveCountryCodeRequestDTO.model';
 
 @Component({
-	selector: 'country-code-form-view',
-	templateUrl: './countryCodeFormView.html'
-  })
+    selector: 'country-code-form-view',
+    templateUrl: './countryCodeFormView.html'
+})
 export class CountryCodeFormView extends CountryCodeCommonController implements OnInit, OnDestroy {
     countryCodeFormViewService: CountryCodeFormViewService;
     dataService: DataService;
     domain: CountryCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
-	newCountryCodeRecord: any;
-	record: any;
+    newCountryCodeRecord: any;
+    record: any;
     vari: any[];
     readOnly: boolean;
-    
-	constructor(countryCodeFormViewService: CountryCodeFormViewService, dataService: DataService, 
-        countryCodeDomain: CountryCodeDomain, messageDialogBoxService: MessageDialogBoxService, 
-        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
+
+    constructor(countryCodeFormViewService: CountryCodeFormViewService, dataService: DataService,
+        countryCodeDomain: CountryCodeDomain, messageDialogBoxService: MessageDialogBoxService,
+        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
         super("countryCodeFormView", dataService, uiRouter, countryCodeDomain, rootScope)
 
         this.countryCodeFormViewService = countryCodeFormViewService;
@@ -57,19 +56,19 @@ export class CountryCodeFormView extends CountryCodeCommonController implements 
     ngOnInit(): void {
         super.onInit();
 
-        this.domain.on(AppEventType.COUNTRY_CODE_RECORD_CHANGED).subscribe(() => {
+        this.subscribeToEventQueueService(this.domain, "COUNTRY_CODE_RECORD_CHANGED", () => {
             this.changeRecordTo(this.domain.currentSelectedRecord);
         });
 
-        this.domain.on(AppEventType.CREATE_COUNTRY_CODE_RECORD).subscribe(() => {
+        this.subscribeToEventQueueService(this.domain, "CREATE_COUNTRY_CODE_RECORD", () => {
             this.changeRecordTo(this.newCountryCodeRecord);
         });
 
-        this.domain.on(AppEventType.CANCEL_COUNTRY_CODE_CHANGES).subscribe(() => {
+        this.subscribeToEventQueueService(this.domain, "CANCEL_COUNTRY_CODE_CHANGES", () => {
             this.changeRecordTo(this.domain.currentSelectedRecord);
-        });        
+        });
 
-        this.domain.on(AppEventType.SAVE_COUNTRY_CODE_CHANGES).subscribe(() => {
+        this.subscribeToEventQueueService(this.domain, "SAVE_COUNTRY_CODE_CHANGES", () => {
             this.saveButtonClicked();
         });
 
@@ -78,7 +77,7 @@ export class CountryCodeFormView extends CountryCodeCommonController implements 
     ngOnDestroy(): void {
         super.onDestroy();
     }
-	
+
     changeRecordTo(record) {
         this.record = record ? lodash.cloneDeep(record) : {};
     }
@@ -88,7 +87,7 @@ export class CountryCodeFormView extends CountryCodeCommonController implements 
     }
 
     validationCheck() {
-        if ( !this.record.countryCode ) {
+        if (!this.record.countryCode) {
             let warningMessage = this.vari[0].ENTER_COUNTRY_CODE;
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             return true;
@@ -97,24 +96,24 @@ export class CountryCodeFormView extends CountryCodeCommonController implements 
     }
 
     saveButtonClicked() {
-        setTimeout(()=>{
+        setTimeout(() => {
             this.saveData();
         }, 200);
     }
 
     saveData() {
-        if ( this.validationCheck() ) {
+        if (this.validationCheck()) {
             return;
         }
-        
-        let params : SaveCountryCodeRequestDTO = {
+
+        let params: SaveCountryCodeRequestDTO = {
             "gCountryCode": {
                 ...this.record,
                 "rstatus": this.domain.newRecord ? 'A' : this.record.rstatus
             },
         };
 
-        this.countryCodeFormViewService.saveOrUpdateCountryCode(params).then((data : SaveCountryCodeResponseDTO) => {
+        this.countryCodeFormViewService.saveOrUpdateCountryCode(params).then((data: SaveCountryCodeResponseDTO) => {
             let self = this;
             if (data.message) {
                 let message = data.message;
@@ -144,12 +143,12 @@ export class CountryCodeFormView extends CountryCodeCommonController implements 
     }
 
 
-    cleanup ( eventType, transitionInfo? ) {
-        $log.info( "cleanup eventType =" + eventType );
-        switch ( eventType ) {
+    cleanup(eventType, transitionInfo?) {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info( "goingtostate=", transitionInfo.goingToState);
+                $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

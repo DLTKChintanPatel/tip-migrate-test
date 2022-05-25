@@ -11,7 +11,7 @@ import {AppEventType} from '../../../appEvent/event.type';
 export class CountryCodeCommonController extends BaseComponentController {
     domain: CountryCodeDomain;
 
-    constructor(name, dataService: DataService, uiRouter : UIRouter, countryCodeDomain: CountryCodeDomain, rootScope: any) {
+    constructor(name: string, dataService: DataService, uiRouter : UIRouter, countryCodeDomain: CountryCodeDomain, rootScope: any) {
         super(name, dataService, uiRouter, countryCodeDomain, rootScope);
 
         this.domain = countryCodeDomain;
@@ -30,10 +30,6 @@ export class CountryCodeCommonController extends BaseComponentController {
 
     setRecord(record) {
         this.domain.currentSelectedRecord = record;
-        this.dispatchEvent("COUNTRY_CODE_RECORD_CHANGED");
-    }
-
-    dispatchEvent(eventType : string) {
-        this.domain.dispatch(new AppEvent(AppEventType[eventType], null));
+        this.domain.dispatchEvent("COUNTRY_CODE_RECORD_CHANGED");
     }
 }
