@@ -1,4 +1,4 @@
-// LINT_TAG 45269B3887780AA4AADF9096CC7B761E14F8FDF9D1EA8A3F65426A6F86548FB0
+// LINT_TAG 3AC560904627DB2B5CFF0F3033A58B7174344E66E3E91C93F27FB7E48A729395
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -738,6 +738,9 @@ class TcmTransactionInController extends ComponentController {
     }
 
     inventoryOutStatusChanged() {
+        if (!this.currentRecord) {
+            return;
+        }
         this.selectedInventoryStatus =  this.inventoryStatusListData.filter((data)=> data.title == this.currentRecord.inventoryStatus)[0];
         this.openContainerTransaction =  this.selectedInventoryStatus.dfltOpnCntnrTransVal == "T" ? true : false;
     }
