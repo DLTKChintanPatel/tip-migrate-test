@@ -2,19 +2,34 @@
 'use strict';
 import DataSource from 'devextreme/data/data_source';
 import $log from '../../../../scripts/hiram-logger.js';
+import { EventQueueService } from '../../../appEvent/event.queue.service';
 
 const AP = new WeakMap();
-class PartCriticalityCodeDomain {
+
+export type PartCriticalityCodeDomainEventType = '';
+
+class PartCriticalityCodeDomain extends EventQueueService<PartCriticalityCodeDomainEventType, any> implements DomainInterface {
     recordEdited: boolean;
     newRecord: boolean;
     currentSelectedRecord: any;
     originalGridData: any;
     originalGridDataResults: any;
     isScreenReadOnly: boolean;
-    query: {active: boolean, usingChildren: boolean };
+    query: {active: boolean, usingChildren: boolean, partCriticalityCode: string, partCriticalityDesc: string };
+    currentRecordIndex: number;
+    businessUnit: string;
     mapSource: DataSource;
     constructor () {
+        super();
         this.clear();
+    }
+
+    onBusinessUnitUpdated(userData: any) {
+        this.businessUnit = userData.businessUnit
+    }
+
+    shouldClear(userData: any): boolean {
+        return false;
     }
 
     clear () {
@@ -27,7 +42,9 @@ class PartCriticalityCodeDomain {
         this.isScreenReadOnly = false;
         this.query = {
             "active":        true,
-            "usingChildren": false
+            "usingChildren": false,
+            "partCriticalityCode": "",
+            "partCriticalityDesc": "",
         };
         this.mapSource = undefined;
     }

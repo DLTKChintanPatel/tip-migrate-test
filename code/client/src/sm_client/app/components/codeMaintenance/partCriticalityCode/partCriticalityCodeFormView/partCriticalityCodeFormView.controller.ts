@@ -41,6 +41,7 @@ class PartCriticalityCodeFormViewController extends PartCriticalityCodeControlle
 
     changeRecordTo(record) {
         this.timeout(() => {
+            // TODO : replace Object.assign for deep copy
             this.record = Object.assign({}, record);
             if (this.userData.menuAccessMap.MDfrmPartCriticalityCode953 && this.userData.menuAccessMap.MDfrmPartCriticalityCode953.accessType == 'E' && this.userData.businessUnit == this.record.businessUnit && this.record.RStatus != "I") {
                 this.domain.isScreenReadOnly = false;

@@ -1,17 +1,84 @@
-// LINT_TAG 49B55A2F399CE9D276594836125A1C8D5588EAAC500A1B9549679FE8CAED6757
+// LINT_TAG CAC9C353995C0435AD5F41A06B7C73987C8253F63305581C424C2A236C2AD2D6
 'use strict';
-import template from './partCriticalityCodeQuery.html-modified.js';
-import controller from './partCriticalityCodeQuery.controller';
+import $log from 'hlog';
 
-let partCriticalityCodeQueryComponent = function(){
-	return {
-		template,
-		controller,
-		restrict: 'E',
-		controllerAs: 'vm',
-		scope: {},
-		bindToController: true
-	};
-};
+import { Component, OnDestroy, OnInit, Inject } from '@angular/core';
+import { UIRouter } from '@uirouter/angular';
+import { PartCriticalityCodeCommonController } from '../partCriticalityCodeCommon.controller';
+import { PartCriticalityCodeQueryService } from './partCriticalityCodeQuery.svc';
+import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
+import DataService from '../../../../common/dataservice/dataService';
+import PartCriticalityCodeDomain from '../partCriticalityCode.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 
-export default partCriticalityCodeQueryComponent;
+@Component({
+    selector: 'part-criticality-code-query',
+    templateUrl: './partCriticalityCodeQuery.html',
+})
+
+export class PartCriticalityCodeQuery extends PartCriticalityCodeCommonController implements OnInit, OnDestroy {
+    partCriticalityCodeQueryService: PartCriticalityCodeQueryService;
+    dataService: DataService;
+    domain: PartCriticalityCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    vari: any[];
+    constructor(partCriticalityCodeQueryService: PartCriticalityCodeQueryService, dataService: DataService, partCriticalityCodeDomain: PartCriticalityCodeDomain,
+        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
+        super("partCriticalityCodeQuery", dataService, uiRouter, partCriticalityCodeDomain, rootScope);
+        
+        this.partCriticalityCodeQueryService = partCriticalityCodeQueryService;
+        this.dataService = dataService;
+        this.domain = partCriticalityCodeDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.uiRouter = uiRouter;
+        this.vari = this.dataService.languageObject
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+    
+    clearQuery() {
+        // $log.info( 'clearQuery' );
+        this.domain.query = {
+            "active":        true,
+            "usingChildren": false,
+            "partCriticalityCode": "",
+            "partCriticalityDesc": "",
+        };
+    }
+
+    query() {
+        $log.info( 'query' );
+        let params = {
+            "partCriticalityCode": this.domain.query.partCriticalityCode,
+            "partCriticalityDesc": this.domain.query.partCriticalityDesc,
+            "RStatus":             this.domain.query.active == true ? "A" : "I",
+            "businessUnit":        this.userData.businessUnit,
+            "queryLbu":            this.domain.query.usingChildren
+        };
+        this.partCriticalityCodeQueryService.listPartCriticalities( params )
+            .then( data => {
+                $log.info( 'partCriticalityCodeList: ', data );
+                if ( data.message ) {
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (data.partCriticalityList != null) {
+                        this.domain.originalGridData = data.partCriticalityList;
+                    } else {
+                        this.domain.originalGridData = [];
+                    }
+                    this.domain.currentRecordIndex = 0;
+                    this.domain.currentSelectedRecord = {};
+                    this.domain.createMapSource();
+                    this.uiRouter.stateService.go('app.codemaintenance.partcriticalitycode.partcriticalitycodelist');
+                }
+            });
+    }
+}

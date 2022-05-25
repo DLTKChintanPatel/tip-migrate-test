@@ -101,6 +101,7 @@ import 'angular-ui-sortable';
 
 import {downgradeComponent} from '@angular/upgrade/static';
 // import {CountryCode} from './countryCode/countryCode.component';
+import { PartCriticalityCodeQuery } from './partCriticalityCode/partCriticalityCodeQuery/partCriticalityCodeQuery.component';
 
 let codemaintenance = angular.module('app.codemaintenance', [
     'ui.router',
@@ -201,5 +202,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
     })
     .directive('codemaintenance', codeMaintenanceComponent)
     // .directive('countrycode', downgradeComponent({component: CountryCode}))
+    .directive('partcriticalitycodequery', downgradeComponent({component: PartCriticalityCodeQuery}))
     .factory('codemaintenancedomain', codeMaintenanceDomain.factory);
 export default codemaintenance;

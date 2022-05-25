@@ -5,18 +5,20 @@ import 'angular-ui';
 import 'angular-ui-router';
 import partCriticalityCodeComponent from './partCriticalityCode.component';
 import 'angular-sanitize';
-import partCriticalityCodeQuery from './partCriticalityCodeQuery/partCriticalityCodeQuery';
+//import partCriticalityCodeQuery from './partCriticalityCodeQuery/partCriticalityCodeQuery';
 import partCriticalityCodeList from './partCriticalityCodeList/partCriticalityCodeList';
 import partCriticalityCodeFormView from './partCriticalityCodeFormView/partCriticalityCodeFormView';
 import partCriticalityCodeService from './partCriticalityCode.svc';
 import partCriticalityCodeDomain from './partCriticalityCode.domain';
 
 import 'angular-ui-sortable';
+import { PartCriticalityCodeQuery } from './partCriticalityCodeQuery/partCriticalityCodeQuery.component';
+import {downgradeComponent} from '@angular/upgrade/static';
 
 let partCriticalityCode = angular.module('partCriticalityCode', [
     'ui.router',
     'ui.bootstrap',
-    partCriticalityCodeQuery.name,
+    // partCriticalityCodeQuery.name,
     partCriticalityCodeList.name,
     partCriticalityCodeFormView.name
 ])
@@ -31,6 +33,7 @@ let partCriticalityCode = angular.module('partCriticalityCode', [
             });
     })
 .directive('partcriticalitycode', partCriticalityCodeComponent)
+.directive('partCriticalityCodeQuery', downgradeComponent({component: PartCriticalityCodeQuery}))
 .factory('partCriticalityCodeDomain', partCriticalityCodeDomain.factory)
 .factory('partCriticalityCodeService', partCriticalityCodeService.factory)
 export default partCriticalityCode;
