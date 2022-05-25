@@ -4,7 +4,7 @@ import {UIRouterUpgradeModule} from '@uirouter/angular-hybrid';
 import {UpgradeModule} from '@angular/upgrade/static';
 import { FormsModule } from '@angular/forms';
 import { ComponentModule } from './components/components.module';
-import { commonAJSProviders, rootScopeProvider } from './common/ajs-upgraded-providers';
+import { commonAJSProviders, rootScopeProvider, sharedAJSProviders } from './common/ajs-upgraded-providers';
 import { CommonModule } from '@angular/common';
 
 @NgModule({
@@ -18,7 +18,8 @@ import { CommonModule } from '@angular/common';
   ],
   providers: [
     rootScopeProvider, 
-    ...commonAJSProviders
+    ...commonAJSProviders,
+    ...sharedAJSProviders
   ]
 })
 
