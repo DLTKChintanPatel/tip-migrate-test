@@ -1,4 +1,4 @@
-// LINT_TAG 7546D818468CC03F9D3632835D7F80E34BF766D0F2C62251FA6472A8E1A2C8CB
+// LINT_TAG 7EC0BDC34475DD6DB1B0E422E9BCABAC7941BAE5FBC2E52781140CF2CB9EEEEA
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../components/grid/grid.controller';
@@ -381,7 +381,7 @@ class GaApprovalsController extends ComponentController {
         let newApproval = {
             "planItem":     this.planItem,
             "itemValue":    this.itemValue,
-            "specInstSn":   this.specInstSn,
+            "specInstSn":   this.specInstSn ? this.specInstSn : 0,
             "planNumber":   this.planNumber,
             "planRevision": this.planRevision,
             "businessUnit": this.businessUnit,
