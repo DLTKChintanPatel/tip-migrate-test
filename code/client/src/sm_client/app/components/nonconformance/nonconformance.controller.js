@@ -1,4 +1,4 @@
-// LINT_TAG B50E795C4D68569AE05E3578AF5EC62FA91B626172E322ABF31847D23820C2FF
+// LINT_TAG 8227FA3C541C80E528797A60F345B7FB9C08EFCCE21D3358C671027EB60A0A7
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -3966,7 +3966,7 @@ class NonconformanceController extends ComponentController {
 
     loadWoOperationsListIfWorkFlowUpdatedFromSFE() {
         this.ncWorkflowUpdated = false;
-        this.scope.$emit("UPDATE_STEP_NC_STATUS");
+        this.ncscope.$emit("UPDATE_STEP_NC_STATUS");
     }
 
     workFlowActive() {
