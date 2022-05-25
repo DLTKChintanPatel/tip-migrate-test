@@ -1,4 +1,4 @@
-// LINT_TAG 18AC403EC29BF61631FBC5DD25837322990F93C127CF2B44752F25C666A1949D
+// LINT_TAG 41D520C2A0B99AAD38FD4B6BCC804C6FB3AB5594A98C61FA2C42E07E837F8F58
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -1998,9 +1998,19 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
 
     openProgramFindForm() {
         this.findFormLoaded.tipprogramfindform = true;
+        let params = {};
+        let riRecord = lodash.get(this, 'domain.modifiedRiIdentRec.riRecord');
+
+        if (!this.isNullOrEmpty(riRecord)) {
+            params = {
+                "useProjectToProgram": riRecord.wdsProject ? "T" : "F",
+                "project":             riRecord.wdsProject ? riRecord.wdsProject : null
+            };
+        }
+
         this.timeout(() => {
             angular.element('#programQuery').modal('show');
-            openProgramFindForm(this);
+            openProgramFindForm(this, params);
         }, 0);
     }
     programFindFormGridClickOK(rowData) {
