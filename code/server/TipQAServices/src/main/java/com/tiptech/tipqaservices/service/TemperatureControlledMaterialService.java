@@ -319,7 +319,8 @@ public class TemperatureControlledMaterialService {
             TcmInventory inventoryRecord = tcmInventoryDAO.getTCMInventoryRecord(buList, record.getPartNumber(),record.getInventoryItemNumber(), "A");
 
             long transactionSnValue = 0;
-            long transactionSnPreviousValue = inventoryRecord.getTransactionSn();
+            long transactionSnPreviousValue =
+                    ((inventoryRecord!= null && inventoryRecord.getTransactionSn() != null) ?inventoryRecord.getTransactionSn() : 0L);
             if (completedInventoryRecords.contains(record.getInventoryItemNumber()) == false) {
                 TCMInventoryStatus invStatus = temperatureControlledMaterialDAO.getInventoryStatus(req.getInventoryStatus(), buList);
                 inventoryRecord = tcmInventoryDAO.getTCMInventoryRecord(buList, record.getPartNumber(), record.getInventoryItemNumber(), "A");
@@ -636,7 +637,8 @@ public class TemperatureControlledMaterialService {
 
                     TcmTransaction transactionOutRecord = new TcmTransaction();
                     if(req.isFromAPI()) {
-                        transactionOutRecord = temperatureControlledMaterialDAO.getTcmTransactionRecordByTransactionSn(inventoryRecord.getTransactionSn(), buList);
+                        transactionOutRecord = temperatureControlledMaterialDAO.getTcmTransactionRecordByTransactionSn(
+                                ((inventoryRecord!= null && inventoryRecord.getTransactionSn() != null) ?inventoryRecord.getTransactionSn() : 0L), buList);
                         if(transactionOutRecord == null) {
                             continue;
                         }
@@ -683,7 +685,7 @@ public class TemperatureControlledMaterialService {
 
                     List<Object> saveObjectList = new ArrayList<>();
                     if ("WorkOrder".equals(req.getTransactionType())) {
-                        inventoryRecordCpy.setTransactionSn(inventoryRecord.getTransactionSn());
+                        inventoryRecordCpy.setTransactionSn(((inventoryRecord!= null && inventoryRecord.getTransactionSn() != null) ?inventoryRecord.getTransactionSn() : 0L));
                         BeanUtils.copyProperties(inventoryRecordCpy, inventoryHist);
                         saveObjectList.add(inventoryRecordCpy);
                     } else {
