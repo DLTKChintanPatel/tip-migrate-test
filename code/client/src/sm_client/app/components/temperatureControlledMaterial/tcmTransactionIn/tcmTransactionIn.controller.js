@@ -1,4 +1,4 @@
-// LINT_TAG 12864787AABBBB4A7FC9B25C9AE236BF901F768BA772C88EBB878CBBF7B5BE2C
+// LINT_TAG 45269B3887780AA4AADF9096CC7B761E14F8FDF9D1EA8A3F65426A6F86548FB0
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -12,7 +12,7 @@ import { openAssetNumberFindForm } from './../../common/assetNumberFindForm/asse
 import { openMaterialExpirationWarningMessages } from './../../common/materialExpirationWarningMessages/materialExpirationWarningMessages.controller';
 import { downloadFileFromServer } from '../../common/downloadFile/downloadFile.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
-
+import lodash from 'lodash';
 class TcmTransactionInController extends ComponentController {
     constructor(tcmTransactionInService, tcmTransactionInDomain, $timeout, messageDialogBoxService,
         dataService, $state, $q, $scope) {
@@ -57,6 +57,7 @@ class TcmTransactionInController extends ComponentController {
         this.gridListConfig = this.getListGridConfig();
         this.screenReadOnly = this.getUserAccessTypeValue('TCMfrmTransactionIn998') == 'V';
         this.getInventoryStatusByStatusType();
+        this.getInventoryOutStatusByStatusType();
         //this.getAllocationStatusList();
         this.resetScreen();
         this.initAttachmentBars();
@@ -136,6 +137,26 @@ class TcmTransactionInController extends ComponentController {
             } else {
                 this.inventoryStatusList = data.inventoryStatusList ? data.inventoryStatusList.map(row => {
                     if (row.defaultForNew === 'T') {
+                        this.currentRecord.inventoryStatus = row.title;
+                    }
+                    return row.title;
+                }).sort() : [];
+            }
+        });
+    }
+
+    getInventoryOutStatusByStatusType() {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "statusType":   this.enums.INVENTORY_STATUS_TYPES.OUT
+        };
+        this.tcmTransactionInService.getInventoryStatusByStatusType(params).then(data => {
+            if (data.message) {
+                this.showWarningMessage(data.message);
+            } else {
+                this.inventoryOutStatusListData = data.inventoryStatusList ? data.inventoryStatusList.sort() : [];
+                this.inventoryOutStatusList = data.inventoryStatusList ? data.inventoryStatusList.map(row => {
+                    if (row.defaultForNew === 'T' && this.currentRecord && !this.currentRecord.transactIn ) {
                         this.currentRecord.inventoryStatus = row.title;
                     }
                     return row.title;
@@ -714,6 +735,22 @@ class TcmTransactionInController extends ComponentController {
 
     inventoryStatusChanged() {
 
+    }
+
+    inventoryOutStatusChanged() {
+        this.selectedInventoryStatus =  this.inventoryStatusListData.filter((data)=> data.title == this.currentRecord.inventoryStatus)[0];
+        this.openContainerTransaction =  this.selectedInventoryStatus.dfltOpnCntnrTransVal == "T" ? true : false;
+    }
+
+    inventoryOutStatusDisabled () {
+        return (lodash.get(this.currentRecord, "transactionType", "") != "Inventory")
+                    && !this.allowOutStatus();
+    }
+
+    allowOutStatus() {
+        return this.transactionGridData && this.transactionGridData.length && this.transactionGridData.some((transData)=>{
+            return transData.transactIn;
+        });
     }
 
     valueChanged(event, fieldName) {
