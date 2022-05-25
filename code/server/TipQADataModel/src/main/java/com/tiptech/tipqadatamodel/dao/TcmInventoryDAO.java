@@ -910,11 +910,10 @@ public class TcmInventoryDAO extends BaseDAO{
     public List<ViewTransactionDTO> getViewTransactionQueryList(QueryOptionsDTO qOptions, String rStatus, String businessUnit, List<String> businessUnitList, int limit) {
         StringBuilder sql = new StringBuilder(4096);
 
-        sql.append("SELECT \n");
+        sql.append("SELECT DISTINCT \n");
         if(limit > 0 && ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)){
             sql.append("TOP(:maxRecordCount) \n");
         }
-        sql.append(" DISTINCT ");
         sql.append("        TCM_TRANSACTION.TCM_TRANSACTION_PK, ");
         sql.append("        TCM_TRANSACTION.LOT_CODE, ");
         sql.append("        TCM_TRANSACTION.CONTAINER, ");
