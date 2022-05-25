@@ -4,7 +4,7 @@
 import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
 import DataService from '../../../../common/dataservice/dataService';
 import {UIRouter} from '@uirouter/angular';
-import { CountryCodeQueryService } from './countryCodeQuery.svc';
+import { CountryCodeQueryService } from './countryCodeQuery.service';
 import {CountryCodeDomain} from '../countryCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';

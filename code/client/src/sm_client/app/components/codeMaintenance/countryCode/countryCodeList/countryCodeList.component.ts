@@ -6,7 +6,7 @@ import DataSource from 'devextreme/data/data_source';
 // import template from './countryCodeList.html';
 import { Component, OnDestroy, OnInit, Inject, ViewChild } from '@angular/core';
 import DataService from '../../../../common/dataservice/dataService';
-import { CountryCodeListService } from './countryCodeList.svc';
+import { CountryCodeListService } from './countryCodeList.service';
 import {CountryCodeDomain} from '../countryCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';

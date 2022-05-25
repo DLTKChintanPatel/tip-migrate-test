@@ -4,7 +4,7 @@ import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import DataService from '../../../common/dataservice/dataService';
 
 import {UIRouter} from '@uirouter/angular';
-import {CountryCodeService} from './countryCode.svc';
+import {CountryCodeService} from './countryCode.service';
 import {CountryCodeDomain} from './countryCode.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { CountryCodeCommonController } from './countryCodeCommon.controller';
