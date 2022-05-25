@@ -1,4 +1,4 @@
-// LINT_TAG 706D2183A7D055945D31EE4425094AC8624AB8593EB1EF095B24E4D03865496F
+// LINT_TAG 6943988EA900992B2A835A19EE9B158DDD53BBAE88CBDF0053D0E9C246D662E1
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -946,7 +946,10 @@ class dmProcessController extends ComponentController {
         }
     }
 
-    processDm(loginId) {
+    processDm(loginId, isUpdateButtonClicked) {
+        if (isUpdateButtonClicked) {
+            this.dmProcessValid.childCheckConfirmed = true;
+        }
         let params = {
             "businessUnit":            this.userData.businessUnit,
             "dmsn":                    this.domain.dmData.dmRecord.dmsn,
