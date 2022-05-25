@@ -1,4 +1,4 @@
-// LINT_TAG 14CEAD3F56B3A2B4198FBAE71A4B328C12B8CA80025CBC88C82B29F875FD57E9
+// LINT_TAG D7BF9359B04668886D9ADAF22A0B5FD0D2CA603AA9DFAC9F82FB02D24130ADE3
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -778,13 +778,16 @@ class TcmTransactionInController extends ComponentController {
     }
 
     inventoryOutStatusChanged() {
-        this.selectedInventoryStatus =  this.inventoryStatusListData.filter((data)=> data.title == this.currentRecord.inventoryStatus)[0];
+        if (!this.currentRecord || !this.inventoryOutStatusListData) {
+            return;
+        }
+        this.selectedInventoryStatus =  this.inventoryOutStatusListData.filter((data)=> data.title == this.currentRecord.inventoryStatus)[0];
         this.openContainerTransaction =  this.selectedInventoryStatus.dfltOpnCntnrTransVal == "T" ? true : false;
     }
 
     inventoryOutStatusDisabled () {
         return (lodash.get(this.currentRecord, "transactionType", "") != "Inventory")
-                    && !this.allowOutStatus();
+                    || !this.allowOutStatus();
     }
 
     allowOutStatus() {
